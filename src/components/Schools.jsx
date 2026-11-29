@@ -46,14 +46,14 @@ const schoolUnit = n => n === 2 ? 'مدرستين' : (n >= 3 && n <= 10) ? 'مد
 // Bundled schools (schools.js + the lazy egyptschools.info chunk) are the source of truth: no Firestore reads for the directory (free-tier limits).
 // Set true only to re-enable the server catalog.
 const SCHOOLS_REMOTE = false
-export default function Schools({ onOpenService, lang='ar' }) {
+export default function Schools({ onOpenService, lang='ar', initialQuery = '', onConsumeInitialQuery }) {
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
-  const [sub, setSub] = useState('wizard')
+  const [sub, setSub] = useState(() => String(initialQuery || '').trim() ? 'dir' : 'wizard')
   const [flowId, setFlowId] = useState(SCHOOL_FLOWS[0].id)
   const [filter, setFilter] = useState('الكل')
   const [region, setRegion] = useState('الكل')
   const [areaFilter, setAreaFilter] = useState('الكل')
-  const [q, setQ] = useState('')
+  const [q, setQ] = useState(() => String(initialQuery || '').trim())
   const [stage, setStage] = useState('الكل')
   const [egyptRows, setEgyptRows] = useState([])
   const [egyptState, setEgyptState] = useState('idle')
@@ -125,6 +125,16 @@ export default function Schools({ onOpenService, lang='ar' }) {
       setManagedSchools(old => mergeManagedSchoolPage(append ? old : [], result.value.rows))
     } else setManagedAppendFailed(append)
   }, [])
+  // Global search hands over a picked school: open the directory pre-filtered, then clear the handoff.
+  useEffect(() => {
+    const incoming = String(initialQuery || '').trim()
+    if (!incoming) return
+    setQ(incoming)
+    setSub('dir')
+    setVisibleCount(PAGE_SIZE)
+    onConsumeInitialQuery?.()
+  }, [initialQuery])
+
   useEffect(() => {
     if (sub === 'dir') loadManaged()
     return () => { managedEpoch.current++; managedLock.current = false }

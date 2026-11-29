@@ -99,7 +99,8 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
   for (const x of SCHOOLS) {
     records.push({
       id: 'school:' + (x.id || x.name), group: 'schools', tab: 'schools',
-      title: x.name, keywords: join(x.name, x.area, x.type, x.address)
+      title: x.name, keywords: join(x.name, x.area, x.type, x.address),
+      intent: { query: x.name }
     })
   }
   for (const x of EMBASSIES) {
@@ -226,6 +227,26 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
   for (const r of records) {
     r.titleKey = foldSearchText(r.title)
     r.keywordKey = foldSearchText(r.keywords)
+  }
+  return records
+}
+
+// The 831-school egyptschools.info directory is a lazy chunk: GlobalSearch loads it with
+// loadEgyptSchoolsInfo() on first focus (same loader as the schools directory, so it never
+// joins the main bundle) and builds its records here once the rows arrive.
+export function buildEgyptSchoolSearchRecords(rows) {
+  if (!Array.isArray(rows)) return []
+  const records = []
+  for (const x of rows) {
+    if (!x || typeof x.name !== 'string' || !x.name.trim()) continue
+    const r = {
+      id: 'egschool:' + (x.id || x.name), group: 'schools', tab: 'schools',
+      title: x.name, keywords: join(x.name, x.area, x.type, x.address),
+      intent: { query: x.name }
+    }
+    r.titleKey = foldSearchText(r.title)
+    r.keywordKey = foldSearchText(r.keywords)
+    records.push(r)
   }
   return records
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Plus, Settings2, Trash2, Check, Wallet, Utensils, Bus, ShoppingBag, Home, Pill, Baby, PartyPopper, Package, Share2, Loader2 } from 'lucide-react'
+import { Plus, Settings2, Trash2, Check, Wallet, Utensils, Bus, ShoppingBag, Home, Pill, Baby, PartyPopper, Package, Pencil, Share2, Loader2 } from 'lucide-react'
 import BudgetPanel from './BudgetPanel'
+import DateInput from './ui/DateInput'
 import { haptic } from '../utils/haptics'
 import { useSubscription } from '../utils/pro'
 import DataBackupCard from './DataBackupCard'
@@ -11,7 +12,7 @@ import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/
 import { syncAllWidgets } from '../utils/widgets'
 import {
   EXPENSE_CATS, catOf, cairoDateKey, fmtDay, fmtMoney, loadExpenses, loadStartDay, makeExpense,
-  EXPENSES_CHANGED_EVENT, periodFor, saveExpenses, saveStartDay, summarize
+  EXPENSES_CHANGED_EVENT, periodFor, saveExpenses, saveStartDay, summarize, updateExpense
 } from '../utils/expensesStore'
 
 const ICONS = { Utensils, Bus, ShoppingBag, Home, Pill, Baby, PartyPopper, Package }
@@ -30,8 +31,10 @@ export default function Expenses({ focusAdd = false }){
   const [amount,setAmount]=useState('')
   const [category,setCategory]=useState('food')
   const [note,setNote]=useState('')
+  const [date,setDate]=useState(()=>cairoDateKey())
+  const [editingId,setEditingId]=useState('')
   const [error,setError]=useState('')
-  const [saved,setSaved]=useState(false)
+  const [saved,setSaved]=useState('')
   const [shareBusy,setShareBusy]=useState(false)
   const [shareErr,setShareErr]=useState('')
   const [settings,setSettings]=useState(false)
@@ -39,6 +42,7 @@ export default function Expenses({ focusAdd = false }){
   const {isPro}=useSubscription()
   const [shown,setShown]=useState(SHOW_STEP)
   const amountRef=useRef(null)
+  const formRef=useRef(null)
   const todayKey=cairoDateKey()
   const period=useMemo(()=>periodFor(todayKey,startDay),[todayKey,startDay])
   const sum=useMemo(()=>summarize(rows,period,todayKey),[rows,period,todayKey])
@@ -71,9 +75,39 @@ export default function Expenses({ focusAdd = false }){
     w.document.write(expensesReportHtml(rows,period));w.document.close()
   }
 
+  const cancelEdit=()=>{setEditingId('');setAmount('');setNote('');setDate(todayKey);setCategory('food');setError('')}
+
+  const startEdit=r=>{
+    setEditingId(r.id)
+    setSaved('')
+    setAmount(String(r.amount))
+    setCategory(catOf(r.category).id)
+    setNote(r.note||'')
+    setDate(r.date)
+    setError('')
+    setConfirmId('')
+    formRef.current?.scrollIntoView({behavior:'smooth',block:'start'})
+    setTimeout(()=>amountRef.current?.focus(),350)
+  }
+
   const submit=e=>{
     e.preventDefault()
-    const r=makeExpense({amount,category,note})
+    if(!date||date>todayKey){setError('اكتب التاريخ بالشكل ده: يوم/شهر/سنة (مثال: 05/03/2026) ومش بعد النهارده.');return}
+    if(editingId){
+      const r=updateExpense(rows,editingId,{amount,category,note,date})
+      if(!r.ok){
+        setError(r.error==='missing'?'المصروف ده مش موجود. ممكن يكون اتمسح.':r.error==='amount_too_large'?'المبلغ كبير قوي. راجعه تاني.':'اكتب المبلغ بالأرقام (مثال: 150).')
+        if(r.error!=='missing')amountRef.current?.focus()
+        return
+      }
+      setError('')
+      persist(r.rows)
+      cancelEdit()
+      setSaved('edit');setTimeout(()=>setSaved(''),1600)
+      haptic(10)
+      return
+    }
+    const r=makeExpense({amount,category,note,date})
     if(!r.ok){
       setError(r.error==='amount_too_large'?'المبلغ كبير قوي. راجعه تاني.':'اكتب المبلغ بالأرقام (مثال: 150).')
       amountRef.current?.focus()
@@ -82,7 +116,7 @@ export default function Expenses({ focusAdd = false }){
     setError('')
     persist([r.entry,...rows])
     setAmount('');setNote('')
-    setSaved(true);setTimeout(()=>setSaved(false),1600)
+    setSaved('add');setTimeout(()=>setSaved(''),1600)
     haptic(10)
     amountRef.current?.focus()
   }
@@ -142,13 +176,18 @@ export default function Expenses({ focusAdd = false }){
       </div>}
     </section>
 
-    <form onSubmit={submit} className="rounded-[20px] border border-line bg-white p-3.5 shadow-sm dark:border-night-line dark:bg-night-2" aria-label="تسجيل مصروف">
+    <form ref={formRef} onSubmit={submit} className="rounded-[20px] border border-line bg-white p-3.5 shadow-sm dark:border-night-line dark:bg-night-2" aria-label={editingId?'تعديل مصروف':'تسجيل مصروف'}>
+      {editingId&&<p className="mb-2 text-[12px] font-bold text-brand dark:text-mint">بتعدّل مصروف مسجّل</p>}
       <label className="block">
         <span className="mb-1 block text-[12px] font-semibold text-slate-600 dark:text-slate-300">صرفت كام؟</span>
         <div className="rf-field flex items-center gap-2 rounded-2xl border border-line bg-paper px-3 dark:border-night-line dark:bg-night">
           <input ref={amountRef} value={amount} onChange={e=>{setAmount(e.target.value);setError('')}} inputMode="decimal" autoComplete="off" placeholder="0" dir="ltr" aria-label="المبلغ بالجنيه" className="min-w-0 flex-1 bg-transparent py-2.5 text-right text-[20px] font-extrabold text-ink outline-none placeholder:text-slate-400 dark:text-white rf-num"/>
           <span className="shrink-0 text-[13px] font-bold text-slate-500">ج.م</span>
         </div>
+      </label>
+      <label className="mt-3 block">
+        <span className="mb-1 block text-[12px] font-semibold text-slate-600 dark:text-slate-300">التاريخ</span>
+        <DateInput value={date} max={todayKey} onChange={e=>{setDate(e.target.value);setError('')}} aria-label="تاريخ المصروف" className="rf-field w-full rounded-2xl border border-line bg-paper px-3 py-2.5 text-right text-[14px] font-bold text-ink outline-none dark:border-night-line dark:bg-night dark:text-white rf-num"/>
       </label>
       <div className="mt-3 flex flex-wrap gap-1.5" role="radiogroup" aria-label="النوع">
         {EXPENSE_CATS.map(c=><button type="button" key={c.id} role="radio" aria-checked={category===c.id} onClick={()=>setCategory(c.id)}
@@ -157,8 +196,9 @@ export default function Expenses({ focusAdd = false }){
       <input value={note} onChange={e=>setNote(e.target.value)} maxLength={80} placeholder="ملحوظة (اختياري)" aria-label="ملحوظة" className="rf-field mt-3 w-full rounded-2xl border border-line bg-paper px-3 py-2.5 text-[13px] text-ink outline-none placeholder:text-slate-400 dark:border-night-line dark:bg-night dark:text-white"/>
       {error&&<p role="alert" className="mt-2 text-[12px] font-semibold text-red-600 dark:text-red-400">{error}</p>}
       <button type="submit" className="rf-tap mt-3 flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-2xl bg-brand text-[14px] font-extrabold text-white">
-        {saved?<><Check size={16}/> اتسجّل</>:<><Plus size={16}/> سجّل المصروف</>}
+        {saved?<><Check size={16}/> {saved==='edit'?'اتحفظ التعديل':'اتسجّل'}</>:editingId?<><Check size={16}/> احفظ التعديل</>:<><Plus size={16}/> سجّل المصروف</>}
       </button>
+      {editingId&&<button type="button" onClick={cancelEdit} className="rf-tap mt-2 min-h-[44px] w-full rounded-2xl border border-line text-[13px] font-bold text-slate-600 dark:border-night-line dark:text-slate-300">إلغاء التعديل</button>}
     </form>
 
     {sum.cats.length>0&&<section aria-label="حسب النوع" className="rounded-[20px] border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
@@ -197,6 +237,10 @@ export default function Expenses({ focusAdd = false }){
                   {r.note&&<p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{cat.label}</p>}
                 </div>
                 <p className="shrink-0 whitespace-nowrap text-[13px] font-extrabold text-ink rf-num dark:text-white">{fmtMoney(r.amount)} <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">ج.م</span></p>
+                <button type="button" onClick={()=>startEdit(r)} aria-label="عدّل المصروف"
+                  className="rf-tap flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-400">
+                  <Pencil size={16}/>
+                </button>
                 <button type="button" onClick={()=>remove(r.id)} aria-label={asking?'اضغط تاني للحذف':'حذف المصروف'}
                   className={'rf-tap flex h-11 shrink-0 items-center justify-center rounded-full text-[12px] font-bold '+(asking?'min-w-[64px] bg-red-600 px-3 text-white':'w-11 text-slate-400')}>
                   {asking?'احذف؟':<Trash2 size={17}/>}

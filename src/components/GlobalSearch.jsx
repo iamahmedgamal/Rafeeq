@@ -1,12 +1,13 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpen, Bus, FileText, Globe, GraduationCap, Landmark, LayoutGrid, MapPin,
   MessageSquare, Search, ShoppingBag, Siren, Train, Volume2, X
 } from 'lucide-react'
 import {
-  buildGlobalSearchIndex, foldSearchText, groupGlobalResults,
+  buildEgyptSchoolSearchRecords, buildGlobalSearchIndex, foldSearchText, groupGlobalResults,
   searchGlobalIndex, searchGroupLabel
 } from '../utils/globalSearch'
+import { loadEgyptSchoolsInfo } from '../data/schools'
 import { pushRecentSearch } from '../utils/recentSections'
 
 const GROUP_ICONS = {
@@ -28,16 +29,30 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
   const [focused, setFocused] = useState(false)
   const [activeIdx, setActiveIdx] = useState(0)
   const [recentQ, setRecentQ] = useState(() => pushRecentSearch(lsGet('rfq_recent_searches', []), ''))
+  const [egyptSchools, setEgyptSchools] = useState(null) // null = the lazy directory chunk was not loaded yet
+  const egyptRequested = useRef(false)
   const input = useRef(null)
   const listRef = useRef(null)
 
+  // The 831-school directory stays out of the main bundle: load it on first focus, then merge its records.
+  useEffect(() => {
+    if (!focused || egyptRequested.current) return
+    egyptRequested.current = true
+    let active = true
+    loadEgyptSchoolsInfo()
+      .then(rows => { if (active) setEgyptSchools(buildEgyptSchoolSearchRecords(rows)) })
+      .catch(() => { if (active) setEgyptSchools([]) })
+    return () => { active = false }
+  }, [focused])
+
   const index = useMemo(() => buildGlobalSearchIndex({ lang, sections, live }), [lang, sections, live])
+  const fullIndex = useMemo(() => egyptSchools?.length ? index.concat(egyptSchools) : index, [index, egyptSchools])
   const queryKey = foldSearchText(q)
   const disabledTabs = (Array.isArray(remoteCfg.disabledTabs) ? remoteCfg.disabledTabs : [])
     .filter(id => !live?.cards?.some(row => row.id === id && row.state))
   const results = useMemo(
-    () => searchGlobalIndex(index, queryKey, { live, disabledTabs }),
-    [index, queryKey, live, remoteCfg.disabledTabs])
+    () => searchGlobalIndex(fullIndex, queryKey, { live, disabledTabs }),
+    [fullIndex, queryKey, live, remoteCfg.disabledTabs])
   const groups = useMemo(() => groupGlobalResults(results, { perGroup: PER_GROUP }), [results])
   // Flattened display order for keyboard navigation and Enter-picks-first.
   const flat = useMemo(() => groups.flatMap(g => g.items), [groups])
@@ -48,6 +63,7 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
     setRecentQ(nr); lsSet('rfq_recent_searches', nr)
     const intent = result.intent || {}
     if (intent.serviceId) openService(intent.serviceId)
+    else if (result.tab === 'schools') openPortal('schools', intent)
     else if (result.tab === 'worship') openPortal('worship', { sub: intent.sub, page: intent.page })
     else if (result.tab === 'transit') openPortal('transit', intent)
     else if (result.tab === 'products') openPortal('products', { query: intent.query || result.title })
@@ -82,7 +98,7 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
         onFocus={() => setFocused(true)} onBlur={() => setTimeout(() => setFocused(false), 150)}
         onKeyDown={onKeyDown}
         aria-label={en ? 'Search everything in Rafeeq' : 'دوّر في كل رفيق'}
-        placeholder={en ? 'Search: service, product, station, surah…' : 'دوّر: خدمة، منتج، محطة، سورة…'}
+        placeholder={en ? 'Search: service, school, product, station, surah…' : 'دوّر: خدمة، مدرسة، منتج، محطة، سورة…'}
         className="min-h-12 min-w-0 flex-1 bg-transparent py-2 text-sm font-medium leading-6 outline-none placeholder:text-[13px] placeholder:font-normal" />
       {q && <button type="button" onClick={clear} aria-label={t('clearSearch')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-slate-600 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={17} aria-hidden="true" /></button>}
     </form>
@@ -93,7 +109,7 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
     </div>}
     {searching && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
       <p role="status" className={results.length ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
-        {results.length ? (en ? `${results.length} results in ${groups.length} groups` : `${results.length} نتيجة في ${groups.length} أقسام`) : t('noResults')}</p>
+        {results.length ? (en ? `${results.length} results in ${groups.length} groups` : `${results.length} نتيجة في ${groups.length} أقسام`) : egyptSchools === null ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : t('noResults')}</p>
       {!!results.length && <div id="rfq-search-list" role="listbox" ref={listRef} aria-label={en ? 'Search results' : 'نتائج البحث'} className="max-h-[60vh] overflow-y-auto overscroll-contain">
         {groups.map(g => {
           const Icon = GROUP_ICONS[g.group] || Search

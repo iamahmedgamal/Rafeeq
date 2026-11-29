@@ -87,6 +87,27 @@ function clean(rows) {
   return rows.filter(r => r && typeof r.id === 'string' && Number.isFinite(r.amount) && r.amount > 0 && isDateKey(r.date))
 }
 
+/** Edit one saved entry. Keeps id and createdAt; an invalid date keeps the entry's own date (never jumps to today). Returns {ok, rows} or {ok:false, error}. */
+export function updateExpense(rows, id, { amount, category, note, date } = {}) {
+  const list = clean(rows)
+  const idx = list.findIndex(r => r.id === id)
+  if (idx < 0) return { ok: false, error: 'missing' }
+  const value = parseAmount(typeof amount === 'string' ? amount : Number(amount))
+  if (!Number.isFinite(value) || value <= 0) return { ok: false, error: 'amount' }
+  if (value > MAX_AMOUNT) return { ok: false, error: 'amount_too_large' }
+  const day = date && isDateKey(date) ? date : list[idx].date
+  return {
+    ok: true,
+    rows: list.map((r, i) => i === idx ? {
+      ...r,
+      amount: cents(value),
+      category: CAT_IDS.has(category) ? category : 'other',
+      note: String(note || '').trim().slice(0, 80),
+      date: day
+    } : r)
+  }
+}
+
 const store = storage => storage || (typeof localStorage !== 'undefined' ? localStorage : null)
 
 export const LEGACY_EXPENSES_KEY = 'rfq_smart_expenses'

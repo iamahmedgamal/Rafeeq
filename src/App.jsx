@@ -962,6 +962,7 @@ export default function SuperApp({theme,setTheme}){
   const activePane=section.state==='active'
   const [targetSvc,setTargetSvc]=useState(null)
   const [productQuery,setProductQuery]=useState('')
+  const [schoolQuery,setSchoolQuery]=useState('')
   const [transitFocus,setTransitFocus]=useState(null)
   const [visaCountry,setVisaCountry]=useState('')
   const [ok,setOk]=useState(ls.get('disclaimer')==='1')
@@ -1191,6 +1192,7 @@ export default function SuperApp({theme,setTheme}){
   const openPortal=(id,worshipIntent)=>{if(!VALID_TABS.includes(id))return;haptic(6);if(id!==tab){try{history.pushState({rfqTab:id},'')}catch{}}
     if(id==='abroad'){setAbroadSection(worshipIntent?.section||'currency');setVisaCountry(worshipIntent?.section==='visas'?worshipIntent?.country||'':'')}
     if(id==='products')setProductQuery(worshipIntent?.query||'')
+    if(id==='schools')setSchoolQuery(worshipIntent?.query||'')
     if(id==='transit')setTransitFocus(worshipIntent||null)
     if(id==='worship'&&worshipIntent?.sub){
       setWorshipSub(worshipIntent.sub)
@@ -1446,7 +1448,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='cards'&&<CardsGallery key={cardId} initialId={cardId} lang={lang} title={section.title}/>}
       {tab==='products'&&<ProductsDirectory lang={lang} title={section.title} initialQuery={productQuery} onConsumeInitialQuery={()=>setProductQuery('')}/>}
-      {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);openPortal('services')}} lang={lang}/>}
+      {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);openPortal('services')}} lang={lang} initialQuery={schoolQuery} onConsumeInitialQuery={()=>setSchoolQuery('')}/>}
       
       {tab==='abroad'&&<Abroad lang={lang} initialSection={abroadSection} initialCountry={visaCountry} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined}/>}
       {tab==='goals'&&<Goals/>}
