@@ -1,4 +1,5 @@
 import {REFERRAL_PAGE,referralPage,mergeReferrals} from './referralPages'
+import { apiUrl } from '../utils/apiBase'
 import { dmyTime } from '../utils/dateFormat.js'
 import {releaseSnapshot,releaseDraft,commitReleaseSettings} from './releaseEditor'
 import ConfirmModal from '../components/ui/ConfirmModal'
@@ -162,7 +163,7 @@ export function AdminReleases({ d, setMsg }) {
     const controller = new AbortController()
     setSettingsState('loading'); setManifestState('loading'); setManifest(null)
     readAdminSource(async () => {
-      const response = await fetch('/version.json?t=' + Date.now(), { signal: controller.signal })
+      const response = await fetch(apiUrl('/api/account?action=android_release'), { signal: controller.signal, cache: 'no-store' })
       if (!response.ok) throw { status: response.status }
       const value = await response.json()
       if (!validReleaseManifest(value)) throw { code: 'invalid-response' }
@@ -183,9 +184,9 @@ export function AdminReleases({ d, setMsg }) {
         ...EMPTY_RELEASE,
         ...Object.fromEntries(Object.keys(EMPTY_RELEASE).filter(k => x[k] !== undefined).map(k => [k, x[k]])),
         latestVersion: x.latestVersion ?? APP_VERSION,
-        latestBuild: String(x.latestBuild ?? APP_BUILD),
+        latestBuild: String(Number(x.latestBuild) > 0 ? x.latestBuild : APP_BUILD),
         apkUrl: x.apkUrl ?? '',
-        minSupportedBuild: String(x.minSupportedBuild ?? ''),
+        minSupportedBuild: Number(x.minSupportedBuild) > 0 ? String(x.minSupportedBuild) : '',
         releaseNotesAr: x.releaseNotesAr ?? ''
       }
       setR(loadedForm);setReleaseInitial(loadedForm)
@@ -202,7 +203,7 @@ export function AdminReleases({ d, setMsg }) {
       apkUrl: manifest.apkUrl || p.apkUrl || 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk',
       releaseNotesAr: mfNotes || p.releaseNotesAr
     }))
-    setMsg?.('تمت قراءة الإصدار والجديد تلقائياً من version.json ✓')
+    setMsg?.('تمت قراءة الإصدار والجديد تلقائياً من آخر إصدار منشور ✓')
   }
   const set = (k, v) => setR(p => ({ ...p, [k]: v }))
   const sample = useMemo(() => releaseSample(d, r.minSupportedBuild), [d, r.minSupportedBuild])
@@ -244,7 +245,7 @@ export function AdminReleases({ d, setMsg }) {
       {settingsState === 'ready' && formError && <p role="alert" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{formError}</p>}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="نسخة لوحة التحكم" value={`v${APP_VERSION}`} foot={`Build ${APP_BUILD}`} icon={Rocket} />
-        <Stat label="version.json على الموقع" value={manifest ? `v${manifest.version}` : '—'} foot={manifest ? `Build ${manifest.build} · ملف الموقع، مش إثبات نشر APK` : sourceMessage(manifestState)} />
+        <Stat label="آخر إصدار منشور (GitHub)" value={manifest ? `v${manifest.version}` : '—'} foot={manifest ? `Build ${manifest.build} · من إصدار GitHub الحالي` : sourceMessage(manifestState)} />
         <Stat label="سجلات ببناء غير مدعوم في العينة" value={fmtNum(settingsState === 'ready' ? sample.outdated : null)} tone={sample.outdated ? 'warn' : 'brand'} foot={(settingsState !== 'ready' ? 'إعدادات الحد الأدنى غير مؤكدة. ' : r.minSupportedBuild && Number(r.minSupportedBuild) > 0 ? `أقل من Build ${r.minSupportedBuild}. ` : 'مفيش حد أدنى صالح محدد، المؤشر مش منطبق. ') + sampleFoot} />
         <Stat label="شكل التحديث للمستخدم" value={settingsState === 'ready' ? { optional: 'اختياري', mandatory: 'إجباري', silent: 'بدون إشعار', none: '—' }[preview] || '—' : '—'} />
       </div>
