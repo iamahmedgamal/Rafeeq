@@ -59,13 +59,13 @@ test('experimental Media3 radio path falls back to MediaPlayer before audio star
   assert.match(read('.github/workflows/android-apk.yml'), /androidx\.media3:media3-exoplayer:1\.3\.1/)
 })
 
-test('radio 354: native wait up to 15 s while loading, web pause keeps the notification, timing line shown', () => {
+test('radio 354: native wait up to 15 s while loading, web pause keeps the notification', () => {
   const w = read('src/components/Worship.jsx')
   assert.match(w, /setTimeout\(\(\) => finish\(false\), 15000\)/)
   assert.match(w, /r\?\.state !== 'loading'/)
   assert.match(w, /const pauseWebRadio = /)
   assert.match(w, /syncMediaPlaybackNotif\(false, '', '', '', \[\], false, true\)/)
-  assert.match(w, /data-testid="radio-timing"/)
+  assert.doesNotMatch(w, /data-testid="radio-timing"/) // diagnostic line hidden from users (Ahmed 29/11 7:42)
   assert.match(read('android-src/eg/rafeeq/app/MediaNotifPlugin.java'), /paused \? android\.R\.drawable\.ic_media_play/)
   assert.match(read('android-src/eg/rafeeq/app/RafeeqAudioService.java'), /trace\("mp_prepared"\)[\s\S]*trace\("exo_ready"\)/)
 })

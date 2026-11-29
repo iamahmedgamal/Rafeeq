@@ -1393,7 +1393,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           </button>
           <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
           {radioErr && !radioOn && !radioLoading && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
-          {radioTiming && <p dir="ltr" data-testid="radio-timing" className="break-all text-[10px] text-slate-500 dark:text-slate-400">{radioTiming}</p>}
         </div>
       )}
     </div>}
