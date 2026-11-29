@@ -559,7 +559,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <PfSheet open={sheet==='widgets'} onClose={closeSheet} title={en?'Home screen widgets':'ويدجت الشاشة الرئيسية'}>
       <div className="space-y-3 text-xs">
         <p className="rounded-2xl bg-paper px-3 py-2.5 leading-6 text-slate-600 dark:bg-night dark:text-slate-300">
-          {en?'Long-press your Android home screen → Widgets → Rafeeq to add any of these 4 widgets:':'اضغط مطولاً على شاشة الموبايل الرئيسية ← الويدجت (Widgets) ← رفيق لإضافة أي من الـ 4 ويدجت:'}
+          {en?`Long-press your Android home screen → Widgets → Rafeeq to add any of these ${WIDGET_DEFS.length} widgets:`:`اضغط مطولاً على شاشة الموبايل الرئيسية ← الويدجت (Widgets) ← رفيق لإضافة أي من الـ ${WIDGET_DEFS.length} ويدجت:`}
         </p>
         <div className="space-y-2">
           {WIDGET_DEFS.map(w=><div key={w.id} className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night">
@@ -567,7 +567,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{w.desc}</p>
           </div>)}
         </div>
-        <button type="button" onClick={async()=>{const r=await syncAllWidgets();setCMsg(r.ok?'تمت مزامنة بيانات الويدجت بنجاح ✓':'تعذرت المزامنة');closeSheet()}} className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">تحديث ومزامنة بيانات الويدجت الآن</button>
+        <button type="button" onClick={async()=>{const r=await syncAllWidgets();setCMsg(r.ok?'تمت مزامنة بيانات الويدجت بنجاح':'تعذرت المزامنة');closeSheet()}} className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">تحديث ومزامنة بيانات الويدجت الآن</button>
       </div>
     </PfSheet>
     <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':'تعديل البروفايل'}>

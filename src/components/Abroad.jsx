@@ -1,4 +1,6 @@
 import LocalGold from './LocalGold'
+import ShareCardButton from './ShareCardButton'
+import { appPricesCardSpec } from '../utils/shareCardSpecs'
 import { fxAgeLabel, orderedRates } from '../utils/fxLabels'
 import { embassyDetailsFor, embassyMapAllowed } from '../utils/embassyDetails'
 import EmbassySelector from './EmbassySelector'
@@ -25,6 +27,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
   const [convCur, setConvCur] = useState('USD')
   const [egpToForeign, setEgpToForeign] = useState(false)
   const [showGuide, setShowGuide] = useState(false)
+  const [goldData, setGoldData] = useState(null)
   const cur = EMBASSIES[sel]
   const detailsOverride = embassyDetailsFor(appContent?.items, cur.cityEn)
   const detail = detailsOverride?.patch || {}
@@ -95,7 +98,8 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
         </div>
       )}
 
-      <LocalGold active={section==='currency'}/>
+      {(rates || goldData?.snapshot) && <ShareCardButton label="شارك الأسعار" filename="rafeeq-prices.png" title="أسعار الدولار واليورو والدهب من رفيق" spec={() => appPricesCardSpec({ rates, gold: goldData?.snapshot, goldStale: !!goldData?.stale, fxStale: !!rates?.stale })} />}
+      <LocalGold active={section==='currency'} onData={setGoldData}/>
       </div>
       <div id="travel-panel-embassies" role="tabpanel" aria-labelledby="travel-tab-embassies" hidden={section!=='embassies'} className="space-y-4">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">

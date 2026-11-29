@@ -1,6 +1,6 @@
 import {readCachedPrayerSchedule,prayerCityPreference} from './prayerSchedule'
 import {PRAYER_CITY_COORDS} from './prayerCities'
-import { ADHKAR } from '../data/worship'
+import { ADHKAR, WORSHIP_META } from '../data/worship'
 import { getDatedPrayerState } from './worshipHelpers'
 import { expensesWidgetData } from './expensesStore'
 import { HEALTH_FEATURES } from './features'
@@ -10,8 +10,19 @@ export const WIDGET_DEFS = [
   { id: 'dhikr', title: '📿 ذكر اليوم', desc: 'يعرض ذكر أو دعاء يومي متجدد من حصن المسلم' },
   ...(HEALTH_FEATURES ? [{ id: 'med', title: '💊 متابعة الأدوية', desc: 'يعرض أقرب دواء مسجل للأسرة أو الأطفال' }] : []),
   { id: 'expenses', title: '💸 مصروفاتك', desc: 'صرفت كام الشهر ده، وزرار تسجّل مصروف بسرعة' },
+  { id: 'radio', title: 'إذاعة القرآن', desc: 'اضغط يشتغل البث واضغط تاني يوقف، من غير ما تفتح التطبيق' },
   { id: 'quick', title: '🚌 رفيق السريع', desc: 'ملخص سريع لحالة التذكير والوصول السريع للخدمات' }
 ]
+
+// The Quran radio widget plays the same stream the worship screen plays, through RafeeqAudioService.
+function radioWidgetData() {
+  const urls = [WORSHIP_META.radioStream, ...(WORSHIP_META.radioFallbacks || [])].filter(u => /^https:\/\//i.test(u || ''))
+  return {
+    radioTitle: 'إذاعة القرآن الكريم',
+    radioUrl: urls[0] || '',
+    radioAlts: JSON.stringify(urls.slice(1))
+  }
+}
 
 function safeExpenses() {
   try { return expensesWidgetData() } catch { return {} }
@@ -95,7 +106,8 @@ export function buildWidgetSnapshot() {
     quickTitle: '🚌 رفيق السريع',
     quickMain: 'المصالح · المواصلات · المصحف',
     quickSub: 'اضغط للفتح السريع',
-    ...safeExpenses()
+    ...safeExpenses(),
+    ...radioWidgetData()
   }
 }
 

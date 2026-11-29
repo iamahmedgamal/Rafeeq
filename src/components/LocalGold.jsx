@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react'
 import {apiUrl} from '../utils/apiBase'
 import {validLocalGold,LOCAL_GOLD_SOURCE} from '../utils/localGoldPreparation'
 const labels={'gold-24k':'عيار 24','gold-21k':'عيار 21','gold-18k':'عيار 18','gold-pound':'الجنيه الدهب'}
-export default function LocalGold({active=true}){
+export default function LocalGold({active=true,onData}){
  const[value,setValue]=useState(null),[loading,setLoading]=useState(false)
  useEffect(()=>{
   if(!active)return
@@ -15,6 +15,8 @@ export default function LocalGold({active=true}){
  },[active])
  const candidate=validLocalGold(value?.snapshot)?value.snapshot:null
  const snapshot=candidate?.rows.some(row=>row.sellers.some(s=>s.name==='iSagha'))?candidate:null
+ // lets the parent (Abroad) build the share card from the same snapshot the screen shows
+ useEffect(()=>{onData?.({snapshot,stale:!!value?.stale})},[snapshot,value?.stale]) // eslint-disable-line react-hooks/exhaustive-deps
  return <section aria-label="أسعار الدهب المحلي" className="space-y-3 rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2">
   <h3 className="text-sm font-bold text-nile dark:text-white">الدهب في السوق المصري</h3>
   {loading&&<p role="status">جاري قراءة أسعار الدهب…</p>}

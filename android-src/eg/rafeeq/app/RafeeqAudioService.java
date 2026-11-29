@@ -480,6 +480,8 @@ public class RafeeqAudioService extends Service {
     if (status.equals(radioStatus)) return;
     radioStatus = status;
     sendBroadcast(new Intent(ACT_RADIO_STATE).setPackage(getPackageName()).putExtra("state", status));
+    // Manifest receivers no longer get implicit broadcasts, so the home-screen radio widget is addressed directly.
+    try { sendBroadcast(new Intent(ACT_RADIO_STATE).setComponent(new android.content.ComponentName(getPackageName(), RadioWidgetProvider.class.getName())).putExtra("state", status)); } catch (Exception ignored) {}
   }
 
   private void updateSessionState() {
