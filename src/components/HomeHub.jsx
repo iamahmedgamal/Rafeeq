@@ -284,19 +284,19 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           {grp.title&&<p className="px-0.5 text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>}
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
             {items.map((c,cardIdx)=>{
-              const Icon=c.I,isNew=!visited.includes(c.id)
+              const Icon=c.I,isNew=!visited.includes(c.id),big=cardIdx<4
               const tone='bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint'
               const isDragged=drag&&drag.id===c.id
               const isTarget=drag&&drag.to===cardIdx&&drag.id!==c.id
-              return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,items,e)} onClick={()=>{if(!editOrder)openPortal(c.id)}} onKeyDown={e=>{if(editOrder&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveCard(c.id,e.key==='ArrowUp'?-1:1)}}} className={(items.length%2===1&&cardIdx===items.length-1?'col-span-2 sm:col-span-1 ':'')+'rf-service-card rf-tap flex min-h-[96px] min-w-0 flex-col gap-2.5 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2 '+align+(editOrder?' select-none border-brand ring-1 ring-brand/50 ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>
-                <span className="flex w-full items-start justify-between">
-                  <span className={'grid h-9 w-9 place-items-center rounded-xl '+tone}><Icon size={17}/></span>
+              return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,items,e)} onClick={()=>{if(!editOrder)openPortal(c.id)}} onKeyDown={e=>{if(editOrder&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveCard(c.id,e.key==='ArrowUp'?-1:1)}}} className={(items.length%2===1&&cardIdx===items.length-1?'col-span-2 sm:col-span-1 ':'')+'rf-service-card rf-tap flex min-w-0 rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(big?'min-h-[96px] flex-col gap-2.5 p-3 ':'min-h-[56px] flex-row items-center gap-2.5 p-2.5 ')+align+(editOrder?' select-none border-brand ring-1 ring-brand/50 ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>
+                <span className={(big?'w-full ':'shrink-0 ')+'flex items-start justify-between'}>
+                  <span className={(big?'h-9 w-9 ':'h-8 w-8 ')+'grid place-items-center rounded-xl '+tone}><Icon size={big?17:15}/></span>
                   {editOrder&&<span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-brand text-white"><Check size={16}/></span>}
                   {!editOrder&&isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title="لسه ما فتحتهوش"/>}
                 </span>
                 <span className="block min-w-0 break-words">
                   <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
-                  <span className="mt-0.5 block text-[11px] leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>
+                  {big&&<span className="mt-0.5 block text-[11px] leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>}
                 </span>
               </button>
             })}
