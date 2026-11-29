@@ -23,9 +23,9 @@ export function fxRefreshDecision(state, now) {
   return { allow: true, month, attempts: used + 1, lastAttemptMs: now, retryAtMs: now + FX_REFRESH_MS }
 }
 
-function response(snapshot, stale, reason, retryAtMs, now) {
+function response(snapshot, stale, reason, retryAtMs, now, detail) {
   const safe = validStoredFx(snapshot, now) ? snapshot : null
-  return { snapshot: safe, stale: Boolean(stale), reason, retryAtMs: Number.isFinite(retryAtMs) ? retryAtMs : null }
+  return { snapshot: safe, stale: Boolean(stale), reason, retryAtMs: Number.isFinite(retryAtMs) ? retryAtMs : null, ...(detail ? { detail } : {}) }
 }
 
 // Storage CAS reserves an attempt before any provider call. Failed calls/crashes consume the slot.
@@ -59,7 +59,8 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
   } catch (error) {
     console.error('fx_refresh_failed', String(error?.message || error).slice(0, 80))
     if (retryAtMs > plan.retryAtMs) await finish(reserved, { retryAtMs }).catch(() => false)
-    return response(state.snapshot, true, 'unavailable', retryAtMs, now)
+    const detail = String(error?.message || error).replace(/[^A-Za-z0-9_ :.-]/g, '').slice(0, 40)
+    return response(state.snapshot, true, 'unavailable', retryAtMs, now, detail)
   }
 }
 
