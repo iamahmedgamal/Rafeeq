@@ -1,6 +1,8 @@
 import {manualMedicationSchedule} from '../utils/manualMedication.js'
 import {refreshedOverrides} from '../utils/referenceRefresh'
 import VaccineEvidence from './VaccineEvidence'
+import EmergencyCard from './EmergencyCard'
+import VitalsLog from './VitalsLog'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, mergeFamilyVaccineOverrides } from '../utils/appContent'
 import { familyHealthWorkbook, medicationsWorkbook } from '../utils/xlsx'
@@ -11,7 +13,7 @@ import { syncAllWidgets } from '../utils/widgets'
 import { trEn } from '../utils/i18nContent'
 import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
-import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,Thermometer,Camera,ShieldCheck, Stethoscope, ClipboardList, AlertTriangle, Phone, Clock } from 'lucide-react'
+import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,Thermometer,Camera,ShieldCheck, Stethoscope, ClipboardList, AlertTriangle, Phone, Clock, Activity } from 'lucide-react'
 import {ensurePermission,isNative,syncGroup,takeMissed,testReminder} from '../utils/reminders'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../firebase'
@@ -106,6 +108,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   const [gW,setGW]=useState(''),[gH,setGH]=useState(''),[gHead,setGHead]=useState(''),[gDate,setGDate]=useState(new Date().toISOString().slice(0,10))
 
   // Lab results (record-only, strictly NO medical advice)
+  const [vitals,setVitals]=useState(()=>ls.get('rfq_fam_vitals',[]))
   const [labs,setLabs]=useState(()=>ls.get('rfq_fam_labs',[]))
   const [labName,setLabName]=useState(''),[labVal,setLabVal]=useState(''),[labDate,setLabDate]=useState(new Date().toISOString().slice(0,10)),[labNote,setLabNote]=useState('')
 
@@ -119,6 +122,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   useEffect(()=>{ls.set('rfq_fam_fevers',fevers)},[fevers])
   useEffect(()=>{ls.set('rfq_fam_growth',growth)},[growth])
   useEffect(()=>{ls.set('rfq_fam_labs',labs)},[labs])
+  useEffect(()=>{ls.set('rfq_fam_vitals',vitals)},[vitals])
   useEffect(()=>{ls.set('rfq_rem_on',remOn);ls.set('rfq_rem_names',showNames)},[remOn,showNames])
   useEffect(()=>{
     if(loading)return
@@ -328,7 +332,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   const allQa=[...PARENTING_QA,...remoteGuides.filter(x=>!x.type||x.type==='qa')]
   const filteredQa=allQa.filter(q=>(qaAge==='الكل'||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
-  return <div className="space-y-4"><p className="rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">{lang==='en'?'This section is for organising your family\'s records and reminders. It is not medical advice. Ask your doctor about any treatment.':'القسم ده لتنظيم سجلات وتذكيرات أسرتك بس، مش نصيحة طبية. اسأل دكتورك في أي علاج.'}</p><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setFevers(fevers.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id))}}/>
+  return <div className="space-y-4"><p className="rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">{lang==='en'?'This section is for organising your family\'s records and reminders. It is not medical advice. Ask your doctor about any treatment.':'القسم ده لتنظيم سجلات وتذكيرات أسرتك بس، مش نصيحة طبية. اسأل دكتورك في أي علاج.'}</p><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setFevers(fevers.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id));setVitals(vitals.filter(x=>x.memberId!==id))}}/>
     {!famPro&&children.length>policy.freeChildren&&<div className="rounded-2xl bg-paper p-4 text-sm dark:bg-night">
       <p>اختار {policy.freeChildren===1?'الطفل النشط في الباقة المجانية':`لحد ${policy.freeChildren} أطفال نشطين`}. باقي الملفات محفوظة للقراءة والتصدير والحذف.</p>
       <div className="mt-2 flex flex-wrap gap-2">{children.map(child=><button type="button" key={child.id} aria-pressed={activeFree.includes(child.id)} onClick={()=>chooseFree(child.id)} className="rounded-lg border border-line px-3 py-2">{child.name}{activeFree.includes(child.id)?' ✓':''}</button>)}</div>
@@ -392,10 +396,10 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     </div>
 
     <SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab} scroll
-      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||key!=='vaccines') } />
+      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['vitals','قراءاتي',Activity],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck],['emergency','بطاقة طوارئ QR',ShieldCheck]].filter(([key])=>!isAdultMem(active)||key!=='vaccines') } />
 
     {locked&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night">الملف محفوظ للقراءة. اختار الطفل المجاني أو جدّد Pro عشان تعدّل بياناته.</p>}
-    <fieldset disabled={locked&&!['qa','firstaid'].includes(tab)} className="min-w-0 space-y-4">
+    <fieldset disabled={locked&&!['qa','firstaid','emergency','vitals'].includes(tab)} className="min-w-0 space-y-4">
     {/* 1. Vaccines */}
     {tab==='vaccines'&&<div className="space-y-3">
       {(()=>{
@@ -686,6 +690,8 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     </div>}
 
     {/* 6. Offline Pediatric & Household First-Aid Guide (Non-diagnostic) */}
+    {tab==='vitals'&&active&&<VitalsLog member={active} adult={isAdultMem(active)} vitals={vitals} setVitals={setVitals} readOnly={locked}/>}
+    {tab==='emergency'&&active&&<EmergencyCard member={active} readOnly={locked} onSave={medicalCard=>setMembers(members.map(m=>m.id===active.id?{...m,medicalCard}:m))}/>}
     {tab==='firstaid'&&<div className="space-y-3">
       <div className="rounded-2xl border border-amber-300/70 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-600/40 dark:bg-amber-950/30 dark:text-amber-100">
         <AlertTriangle size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> إرشادات إسعافات أولية عامة من وزارة الصحة المصرية ومنظمة الصحة العالمية (تعمل أوفلاين) — لا تُعد تشخيصاً طبياً ولا تحدد جرعات أدوية. في الطوارئ اتصل بالإسعاف (123).

@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process'
 // Sentinels are strings that exist only in health modules. Generic words (تطعيم, صحة, أدوية) are NOT used: visa guides,
 // government services and emergency numbers legitimately mention them and stay in both flavours.
 const SENTINELS = [
-  'rfq_fam_meds', 'rfq_fam_members', 'rfq_fam_growth', 'rfq_fam_labs', 'rfq_fam_fevers', 'rfq_med_grace_end',
+  'rfq_fam_meds', 'rfq_fam_members', 'rfq_fam_growth', 'rfq_fam_labs', 'rfq_fam_fevers', 'rfq_fam_vitals', 'قراءاتي', 'بطاقة طوارئ QR', 'rfq_med_grace_end',
   'generateFamilyHealthCardPng', 'الأدوية والجرعات', 'سجل الحرارة', 'تذكير دواء', 'تذكيرات الدواء',
   'متابعة الأدوية', 'rafeeq-medications', 'تذكيرات الأسرة', 'نصائح تربوية وصحة الأسرة'
 ]
