@@ -9106,5 +9106,166 @@ export const EGYPT_PRODUCTS_SEED = [
       "Dove"
     ],
     "alternatives": []
+  },
+  {
+    "name": "صانسيلك (2)",
+    "nameEn": "Sunsilk (Egypt barcode 6221048210617)",
+    "source": "https://www.buycott.com/upc/6221048210617",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221048210617",
+    "id": "06221048210617",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Sunsilk",
+    "parent": "Unilever",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Sunsilk من منتجات Unilever ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%b5%d8%a7%d9%86%d8%b3%d9%8a%d9%84%d9%83-sunsilk/",
+    "logo": "",
+    "category": "personal care",
+    "aliases": [
+      "صانسيلك",
+      "Sunsilk"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "صانسيلك (4)",
+    "nameEn": "Sunsilk (Egypt barcode 6221048210099)",
+    "source": "https://www.buycott.com/upc/6221048210099",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221048210099",
+    "id": "06221048210099",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Sunsilk",
+    "parent": "Unilever",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Sunsilk من منتجات Unilever ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%b5%d8%a7%d9%86%d8%b3%d9%8a%d9%84%d9%83-sunsilk/",
+    "logo": "",
+    "category": "personal care",
+    "aliases": [
+      "صانسيلك",
+      "Sunsilk"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "جالاكسي (1)",
+    "nameEn": "Galaxy (Egypt barcode 6221134004922)",
+    "source": "https://www.buycott.com/upc/6221134004922",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221134004922",
+    "id": "06221134004922",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Galaxy",
+    "parent": "Mars",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Galaxy من منتجات Mars ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d9%83%d8%b3%d9%8a-%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-galaxy-chocolate/",
+    "logo": "",
+    "category": "snacks",
+    "aliases": [
+      "جالاكسي",
+      "Galaxy"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "جالاكسي (3)",
+    "nameEn": "Galaxy (Egypt barcode 6221134009231)",
+    "source": "https://www.buycott.com/upc/6221134009231",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221134009231",
+    "id": "06221134009231",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Galaxy",
+    "parent": "Mars",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Galaxy من منتجات Mars ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d9%83%d8%b3%d9%8a-%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-galaxy-chocolate/",
+    "logo": "",
+    "category": "snacks",
+    "aliases": [
+      "جالاكسي",
+      "Galaxy"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "جالاكسي (4)",
+    "nameEn": "Galaxy (Egypt barcode 6221134001464)",
+    "source": "https://www.buycott.com/upc/6221134001464",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221134001464",
+    "id": "06221134001464",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Galaxy",
+    "parent": "Mars",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Galaxy من منتجات Mars ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d9%83%d8%b3%d9%8a-%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-galaxy-chocolate/",
+    "logo": "",
+    "category": "snacks",
+    "aliases": [
+      "جالاكسي",
+      "Galaxy"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "جالاكسي (5)",
+    "nameEn": "Galaxy (Egypt barcode 6221134009316)",
+    "source": "https://www.buycott.com/upc/6221134009316",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221134009316",
+    "id": "06221134009316",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Galaxy",
+    "parent": "Mars",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Galaxy من منتجات Mars ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d9%83%d8%b3%d9%8a-%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-galaxy-chocolate/",
+    "logo": "",
+    "category": "snacks",
+    "aliases": [
+      "جالاكسي",
+      "Galaxy"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "جالاكسي (6)",
+    "nameEn": "Galaxy (Egypt barcode 6221134008395)",
+    "source": "https://www.buycott.com/upc/6221134008395",
+    "verifiedAt": "2026-11-29",
+    "gtin": "6221134008395",
+    "id": "06221134008395",
+    "classification": "listed",
+    "listed": true,
+    "brand": "Galaxy",
+    "parent": "Mars",
+    "origin": "",
+    "campaign": "دليل البدائل (albadeel.org)",
+    "reason": "Galaxy من منتجات Mars ومدرجة في دليل البدائل. الباركود مسجل لمصر.",
+    "campaignSource": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d9%83%d8%b3%d9%8a-%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-galaxy-chocolate/",
+    "logo": "",
+    "category": "snacks",
+    "aliases": [
+      "جالاكسي",
+      "Galaxy"
+    ],
+    "alternatives": []
   }
 ]
