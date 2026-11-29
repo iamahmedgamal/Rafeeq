@@ -1448,7 +1448,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='products'&&<ProductsDirectory lang={lang} title={section.title} initialQuery={productQuery} onConsumeInitialQuery={()=>setProductQuery('')}/>}
       {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);openPortal('services')}} lang={lang}/>}
       
-      {tab==='abroad'&&<Abroad lang={lang} initialSection={abroadSection} initialCountry={visaCountry}/>}
+      {tab==='abroad'&&<Abroad lang={lang} initialSection={abroadSection} initialCountry={visaCountry} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined}/>}
       {tab==='goals'&&<Goals/>}
       {tab==='emergency'&&<Emergency lang={lang} extra={remoteCfg?.extraEmergency||[]}/>}
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}

@@ -1,0 +1,30 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
+
+test('App hands Abroad the existing support screen as the rate fallback', () => {
+  const app = read('src/App.jsx')
+  assert.match(app, /<Abroad[^>]*onOpenSupport=\{visible\('suggest'\)\?\(\)=>openPortal\('suggest'\):undefined\}/)
+})
+
+test('Abroad wires RateReport to the tickets collection with rule-compliant fields', () => {
+  const s = read('src/components/Abroad.jsx')
+  assert.match(s, /import RateReport from '\.\/RateReport'/)
+  assert.match(s, /onRateFallback=\{onOpenSupport\}/)
+  assert.match(s, /onSubmitReport=\{submitReport\}/)
+  assert.match(s, /addDoc\(collection\(db, 'tickets'\), \{ \.\.\.payload, uid: u\.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp\(\), ts: serverTimestamp\(\) \}\)/)
+  assert.match(s, /appVersion=\{`v\$\{APP_VERSION\} \(Build \$\{APP_BUILD\}\)`\}/)
+})
+
+test('the exact ticket keys the report writes are all allowed by the create rule', () => {
+  const rules = read('firestore.rules')
+  const block = rules.slice(rules.indexOf('match /tickets/{id}'))
+  const m = /allow create:[\s\S]*?keys\(\)\.hasOnly\(\[([^\]]+)\]\)/.exec(block)
+  assert.ok(m, 'tickets create rule not found')
+  const allowed = new Set(m[1].split(',').map(x => x.trim().replace(/^'|'$/g, '')))
+  const written = ['text', 'kind', 'appVersion', 'uid', 'status', 'lastBy', 'updatedAt', 'ts']
+  for (const k of written) assert.ok(allowed.has(k), `rule rejects "${k}"`)
+  assert.match(block, /request\.resource\.data\.status == 'open'/)
+  assert.match(block, /request\.resource\.data\.lastBy == 'user'/)
+})

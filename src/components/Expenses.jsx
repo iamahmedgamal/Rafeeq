@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Plus, Settings2, Trash2, Check, Wallet, Utensils, Bus, ShoppingBag, Home, Pill, Baby, PartyPopper, Package } from 'lucide-react'
+import { Plus, Settings2, Trash2, Check, Wallet, Utensils, Bus, ShoppingBag, Home, Pill, Baby, PartyPopper, Package, Share2, Loader2 } from 'lucide-react'
 import BudgetPanel from './BudgetPanel'
 import { haptic } from '../utils/haptics'
 import { useSubscription } from '../utils/pro'
 import DataBackupCard from './DataBackupCard'
 import { expensesToCsv } from '../utils/expensesCsv'
 import { expensesReportHtml } from '../utils/expensesReport'
+import { expensesShareCardSpec } from '../utils/expensesShare'
+import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { syncAllWidgets } from '../utils/widgets'
 import {
   EXPENSE_CATS, catOf, cairoDateKey, fmtDay, fmtMoney, loadExpenses, loadStartDay, makeExpense,
@@ -30,6 +32,8 @@ export default function Expenses({ focusAdd = false }){
   const [note,setNote]=useState('')
   const [error,setError]=useState('')
   const [saved,setSaved]=useState(false)
+  const [shareBusy,setShareBusy]=useState(false)
+  const [shareErr,setShareErr]=useState('')
   const [settings,setSettings]=useState(false)
   const [confirmId,setConfirmId]=useState('')
   const {isPro}=useSubscription()
@@ -81,6 +85,19 @@ export default function Expenses({ focusAdd = false }){
     setSaved(true);setTimeout(()=>setSaved(false),1600)
     haptic(10)
     amountRef.current?.focus()
+  }
+
+  const shareSummary=async()=>{
+    if(shareBusy)return
+    const spec=expensesShareCardSpec({sum,period,lastDay})
+    if(!spec)return
+    setShareBusy(true);setShareErr('')
+    try{
+      const blob=await generateServiceSummaryCardPng(spec)
+      if(!blob)throw new Error('empty')
+      await shareOrDownloadPngBlob(blob,'rafeeq-expenses-'+todayKey+'.png','ملخص مصروفاتك من رفيق')
+    }catch{setShareErr('الكارت ما اتجهزش. جرّب تاني.')}
+    finally{setShareBusy(false)}
   }
 
   const remove=id=>{
@@ -189,6 +206,13 @@ export default function Expenses({ focusAdd = false }){
         </ul>}
       {sum.rows.length>shown&&<button type="button" onClick={()=>setShown(n=>n+SHOW_STEP)} className="rf-tap min-h-[44px] w-full border-t border-line text-[12px] font-bold text-brand dark:border-night-line">عرض أكتر</button>}
     </section>
+
+    {sum.count>0&&<div>
+      <button type="button" onClick={shareSummary} disabled={shareBusy} aria-busy={shareBusy} className="rf-tap flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-2xl bg-brand text-[14px] font-extrabold text-white">
+        {shareBusy?<Loader2 size={16} className="animate-spin" aria-hidden="true"/>:<Share2 size={16} aria-hidden="true"/>} {shareBusy?'جاري تجهيز الكارت…':'شارك ملخص الشهر ككارت'}
+      </button>
+      {shareErr&&<p role="alert" className="mt-1 text-center text-[12px] font-semibold text-red-600 dark:text-red-400">{shareErr}</p>}
+    </div>}
 
     <BudgetPanel lang="ar"/>
     {isPro&&rows.length>0&&<button type="button" onClick={exportCsv} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">تصدير المصروفات كملف CSV (برو)</button>}

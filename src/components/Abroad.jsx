@@ -1,6 +1,10 @@
 import LocalGold from './LocalGold'
 import ShareCardButton from './ShareCardButton'
 import { appPricesCardSpec } from '../utils/shareCardSpecs'
+import RateReport from './RateReport'
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
+import { db, ensureAuth } from '../firebase'
+import { APP_VERSION, APP_BUILD } from '../utils/updater'
 import { fxAgeLabel, orderedRates } from '../utils/fxLabels'
 import { embassyDetailsFor, embassyMapAllowed } from '../utils/embassyDetails'
 import EmbassySelector from './EmbassySelector'
@@ -16,7 +20,7 @@ import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, embassyNoteFor, consularGuideFor, mergeAbroadServiceOverrides } from '../utils/appContent'
 import { dmy } from '../utils/dateFormat.js'
 
-export default function Abroad({ initialSection = 'currency', initialCountry = '' }) {
+export default function Abroad({ initialSection = 'currency', initialCountry = '', onOpenSupport }) {
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [sel, setSel] = useState(0)
   const [section, setSection] = useState(['visas','embassies','currency'].includes(initialSection)?initialSection:'currency')
@@ -28,6 +32,11 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
   const [egpToForeign, setEgpToForeign] = useState(false)
   const [showGuide, setShowGuide] = useState(false)
   const [goldData, setGoldData] = useState(null)
+  // Report goes to the same tickets collection the suggest form uses; buildReport() keeps the payload inside the create rule.
+  const submitReport = async (payload) => {
+    const u = await ensureAuth()
+    await addDoc(collection(db, 'tickets'), { ...payload, uid: u.uid, status: 'open', lastBy: 'user', updatedAt: serverTimestamp(), ts: serverTimestamp() })
+  }
   const cur = EMBASSIES[sel]
   const detailsOverride = embassyDetailsFor(appContent?.items, cur.cityEn)
   const detail = detailsOverride?.patch || {}
@@ -100,6 +109,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
 
       {(rates || goldData?.snapshot) && <ShareCardButton label="شارك الأسعار" filename="rafeeq-prices.png" title="أسعار الدولار واليورو والدهب من رفيق" spec={() => appPricesCardSpec({ rates, gold: goldData?.snapshot, goldStale: !!goldData?.stale, fxStale: !!rates?.stale })} />}
       <LocalGold active={section==='currency'} onData={setGoldData}/>
+      <RateReport rateUrl='' onRateFallback={onOpenSupport} onSubmitReport={submitReport} appVersion={`v${APP_VERSION} (Build ${APP_BUILD})`}/>
       </div>
       <div id="travel-panel-embassies" role="tabpanel" aria-labelledby="travel-tab-embassies" hidden={section!=='embassies'} className="space-y-4">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
