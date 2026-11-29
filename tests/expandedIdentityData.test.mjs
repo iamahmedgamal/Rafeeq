@@ -10,9 +10,9 @@ test('expanded extract retains exact counts, valid source codes and no added cou
  assert.equal(rows.filter(r=>r.verifiedAt==='2026-11-21').length,898)
  assert.equal(rows.filter(r=>r.verifiedAt==='2026-11-22').length,1649)
  for(const r of rows){assert.equal(productBarcode(new URL(r.source).pathname.split('/')[2]),r.gtin);assert.equal(r.origin,'');assert.equal(r.manufacture,'');assert.equal(r.ownership,'')}
- const metadata=JSON.parse(read('public/open-data/EXTRACTION_2026_11_22.json'))
+ const metadata=JSON.parse(read('open-data-archive/EXTRACTION_2026_11_22.json'))
  assert.equal(metadata.heldRows.length,8);assert.match(metadata.selection.recordLevelCountryTags,/not independently verified/)
- assert.equal(read('src/data/productsOpenFoodFacts.json'),read('public/open-data/egypt-products-open-food-facts.json'))
+ assert.equal(read('src/data/productsOpenFoodFacts.json'),read('open-data-archive/egypt-products-open-food-facts.json'))
 })
 test('new logos retain hashes and separate first-party provenance from a license grant',()=>{
  assert.equal(Object.keys(FIRST_PARTY_BRAND_LOGOS).length,24)

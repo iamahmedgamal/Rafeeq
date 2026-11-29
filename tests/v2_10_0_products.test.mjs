@@ -44,7 +44,7 @@ test('catalogue data stays unconfirmed; derived policy requires an exact verifie
 })
 
 test('share-alike compliance files ship with the data and match the bundled copy', () => {
-  const pub = fs.readFileSync(new URL('../public/open-data/egypt-products-open-food-facts.json', import.meta.url), 'utf8')
+  const pub = fs.readFileSync(new URL('../open-data-archive/egypt-products-open-food-facts.json', import.meta.url), 'utf8')
   const src = fs.readFileSync(new URL('../src/data/productsOpenFoodFacts.json', import.meta.url), 'utf8')
   assert.equal(pub, src)
   const notice = fs.readFileSync(new URL('../public/open-data/OPEN_FOOD_FACTS_NOTICE.md', import.meta.url), 'utf8')

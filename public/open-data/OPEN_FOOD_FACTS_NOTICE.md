@@ -1,5 +1,7 @@
 # Open Food Facts extract (Egypt)
 
+Availability: the extract ships inside the Rafeeq app. The standalone JSON files (`egypt-products-open-food-facts.json` and the two `EXTRACTION_*.json` summaries) are kept in the project repository under `open-data-archive/` and are no longer served by the website. The licence terms below are unchanged.
+
 `egypt-products-open-food-facts.json` (identical copy in `src/data/productsOpenFoodFacts.json`) is a
 Derived Database built from Open Food Facts product records for Egypt.
 
