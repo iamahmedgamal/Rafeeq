@@ -46,7 +46,7 @@ export default function BrandReference({ tr }) {
         <div className="mt-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={row} tr={tr} /></div>
       </details>
     })}</div>
-    {!rows.length && <p role="status" className="text-sm">{tr('الموقف غير مؤكد: معندناش معلومات كفاية عن الشركة دي في المصادر المراجعة.', 'Status unconfirmed: we do not have enough reviewed evidence for this company.')}</p>}
+    {!rows.length && <p role="status" className="text-sm">{tr('لا توجد في قوائم المقاطعة اللي بنراجعها.', 'Not on the boycott lists we review.')}</p>}
     {!term.trim() && rows.length > shown.length && <button className={link + ' text-sm'} type="button" onClick={() => setExpanded(true)}>{tr('عرض كل الشركات', 'Show all companies')}</button>}
     <p className="text-[11px] leading-5 text-slate-500">{tr('الشعارات للتعريف بالشركات فقط، ولا تعني رعاية أو تأييدًا. حقوق العلامات لأصحابها.', 'Logos identify companies only and do not imply sponsorship or endorsement. Trademarks belong to their owners.')}</p>
   </section>

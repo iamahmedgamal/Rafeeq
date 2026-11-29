@@ -6,7 +6,7 @@ import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit
 import { Camera, ChevronDown, CupSoda, ExternalLink, Info, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
-import { codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
+import { alternativesFor, codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 import { reportBarcodeMiss } from '../utils/barcodeMiss'
 import { watchBarcode, readWatched } from '../utils/barcodeWatch'
@@ -282,6 +282,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     setSheetRow(current=>current&&current.id===match.id?current:match)
   }, [exact,match])
   const [showUnconfirmed,setShowUnconfirmed]=useState(false)
+  const [miss,setMiss]=useState('')
   const defaultBrowse=browsing&&!filters.classification&&!filters.alternatives&&!filters.category&&!filters.origin&&!filters.company&&!filters.campaign
   const confirmedRows=useMemo(()=>records.filter(row=>currentProductClassification(row,criteria)!=='unknown'),[records,criteria])
   const hiddenCount=defaultBrowse&&!showUnconfirmed&&confirmedRows.length>0?records.length-confirmedRows.length:0
@@ -441,6 +442,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       {narrowed&&<button type="button" className={link} onClick={()=>{setFilters({});setSearch('')}}>{tr('امسح البحث والفلاتر','Clear search and filters')}</button>}
       {exact&&gs1CountryHint(exact)&&<p className="text-xs text-slate-500 dark:text-slate-400">{tr('بلد تسجيل الباركود (معلومة مساعدة وليست دليل ملكية): ','Barcode prefix (registration only, not ownership): ')}{gs1CountryHint(exact)[en?'en':'ar']}</p>}
       {exact&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('اتبعت رقم الباركود بس للمراجعة، من غير أي بيانات عنك.','Only the barcode number was sent for review, with no personal data.')}</p>}
+      {exact&&<button type="button" className={link} disabled={miss==='busy'||miss==='sent'} onClick={async()=>{setMiss('busy');const r=await reportBarcodeMiss(exact);setMiss(r==='failed'?'failed':'sent')}}>{miss==='sent'?tr('اتبعت الباركود، شكراً','Barcode sent, thank you'):miss==='failed'?tr('ماتبعتش. جرّب تاني','Not sent. Try again'):tr('ابعت الباركود','Send the barcode')}</button>}
       {exact&&<button type="button" className={link} disabled={watchState==='busy'||watchState==='watching'||readWatched().includes(exact)} onClick={async()=>{setWatchState('busy');setWatchState(await watchBarcode(exact))}}>{watchState==='watching'||watchState==='already'||readWatched().includes(exact)?tr('تمام، هنبلغك لما يتضاف','OK, we will tell you when it is added'):watchState==='failed'?tr('ما نفعش. جرّب تاني','Failed. Try again'):tr('ابلغني لما يتضاف','Notify me when it is added')}</button>}
       {exact&&<button type="button" className={link} disabled={busy} onClick={openSuggest}>{tr('الباركود ده مش عندنا. ابلّغ عنه عشان نراجعه','Not in our directory. Report this barcode')}</button>}
     </section>}
@@ -499,7 +501,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
           {row.brand&&!brandDuplicatesName&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
         </div>
         {!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-2.5 text-xs dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
-        {classification!=='unknown'&&!!row.alternatives?.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-mint">{tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{row.alternatives.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
+        {classification!=='unknown'&&!!alternativesFor(row).items.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-mint">{alternativesFor(row).categoryLevel?tr('بدائل مصرية في نفس القسم:','Egyptian alternatives in the same category:'):tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{alternativesFor(row).items.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
         {variants.length>0&&<div className="rounded-xl bg-paper p-2.5 text-xs dark:bg-night"><p className="font-bold">{tr('منتجات من نفس العلامة عندنا بتفاصيل أكتر:','More products from this brand, with more detail:')}</p><ul className="mt-1 space-y-1">{variants.map(item=><li key={item.id}><button type="button" className={link} onClick={()=>setSearch(item.gtin||item.id)}>{((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim()}</button>{item.gtin&&<bdi className="text-slate-500 dark:text-slate-400"> · {item.gtin}</bdi>}</li>)}</ul></div>}
         <details className="text-xs" open={Boolean(exact)}>
           <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr('التفاصيل والمصادر','Details & sources')}</summary>

@@ -37,7 +37,7 @@ test('current attributed boycott, grassroots and pressure status preserve distin
 test('old press and no source never become a current boycott or no-boycott verdict', () => {
   assert.equal(brandPresentation(PRESS_ONLY).tone,'unknown')
   assert.equal(brandPresentation(null).tone,'unknown')
-  assert.match(brandPresentation(null).en,/not confirmed/)
+  assert.match(brandPresentation(null).en,/Not on boycott lists/)
   assert.equal(findBrandReference('unknown testing company'),null)
   const press = PRESS_ONLY
   assert.equal(brandPresentation(press).checkedAt,press.checkedAt)
@@ -69,8 +69,8 @@ test('card faces are short, red only for supported boycott, and preserve conditi
     assert.equal(brandCardPresentation(findBrandReference(brand)).tone,'boycott')
   }
   for (const brand of ['Microsoft','Google']) assert.equal(brandCardPresentation(findBrandReference(brand)).ar,'مقاطعة')
-  assert.equal(brandCardPresentation(PRESS_ONLY).ar,'غير مؤكد')
-  assert.equal(brandCardPresentation(null).ar,'غير مؤكد')
+  assert.equal(brandCardPresentation(PRESS_ONLY).ar,'لا توجد في قوائم المقاطعة')
+  assert.equal(brandCardPresentation(null).ar,'لا توجد في قوائم المقاطعة')
   assert.ok(!BOYCOTT_BRAND_REFERENCE.some(row => brandCardPresentation(row).tone==='nonboycott'))
 })
 

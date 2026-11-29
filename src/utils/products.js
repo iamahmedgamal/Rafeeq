@@ -1,3 +1,4 @@
+import { CATEGORY_ALTERNATIVES } from '../data/categoryAlternatives.js'
 import { brandAliasesFor } from '../data/brandAliases.js'
 import { findBrandReference } from './brandPresentation.js'
 import { isValidHttpsUrl } from './dataValidation.js'
@@ -175,4 +176,12 @@ export function gs1CountryHint(gtin) {
   if (p2 === 76) return { code: '76', ar: 'سويسرا', en: 'Switzerland' }
   if (p2 === 87) return { code: '87', ar: 'هولندا', en: 'Netherlands' }
   return null
+}
+
+// Product-specific alternatives first; otherwise a short sourced list for the same category.
+export function alternativesFor(row) {
+  if (row?.alternatives?.length) return { items: row.alternatives, categoryLevel: false }
+  const own = String(row?.brand || '').toLowerCase()
+  const items = (CATEGORY_ALTERNATIVES[String(row?.category || '').toLowerCase()] || []).filter(a => a.name.toLowerCase() !== own)
+  return { items, categoryLevel: items.length > 0 }
 }

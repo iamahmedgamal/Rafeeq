@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ExternalLink, Share2, X } from 'lucide-react'
-import { currentProductClassification, isValidProductImage, PRODUCT_CATEGORIES } from '../utils/products'
+import { alternativesFor, currentProductClassification, isValidProductImage, PRODUCT_CATEGORIES } from '../utils/products'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { reportBarcodeMiss } from '../utils/barcodeMiss'
 import { CPA_COMPLAINT_URL, rightsChecklist, changeReportCode, takeChangeReportSlot } from '../utils/productRights'
@@ -79,9 +79,9 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
         {row.campaign && <p className="mt-1 text-slate-600 dark:text-slate-300">{row.campaign}</p>}
         {hasCampaignSource && <a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر الحملة', 'Campaign source')}</a>}
       </div>}
-      {classification !== 'unknown' && !!row.alternatives?.length && <div className="mt-3 rounded-2xl bg-emerald-50/70 p-3 text-xs dark:bg-emerald-950/20">
-        <p className="font-bold text-emerald-900 dark:text-emerald-200">{tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):', 'Alternatives named in the review record (not a current assessment):')}</p>
-        <ul className="mt-1.5 space-y-1.5">{row.alternatives.map(item => <li key={item.name + item.source}>
+      {classification !== 'unknown' && !!alternativesFor(row).items.length && <div className="mt-3 rounded-2xl bg-emerald-50/70 p-3 text-xs dark:bg-emerald-950/20">
+        <p className="font-bold text-emerald-900 dark:text-emerald-200">{alternativesFor(row).categoryLevel ? tr('بدائل مصرية في نفس القسم:', 'Egyptian alternatives in the same category:') : tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):', 'Alternatives named in the review record (not a current assessment):')}</p>
+        <ul className="mt-1.5 space-y-1.5">{alternativesFor(row).items.map(item => <li key={item.name + item.source}>
           <a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>
           {item.reason && <span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}
         </li>)}</ul>

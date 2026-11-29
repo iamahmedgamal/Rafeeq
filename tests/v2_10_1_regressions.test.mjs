@@ -19,7 +19,7 @@ test('products: plain browsing keeps the page size, unconfirmed hidden by defaul
   assert.match(s, /if \(!term && !exact\) return remoteRows/)
   assert.match(s, /\.slice\(0, 25\)/)
   assert.match(s, /showUnconfirmed/)
-  assert.match(s, /classification!=='unknown'&&!!row\.alternatives\?\.length/)
+  assert.match(s, /classification!=='unknown'&&!!alternativesFor\(row\)\.items\.length/)
   assert.doesNotMatch(s, /brandInitials/)
 })
 

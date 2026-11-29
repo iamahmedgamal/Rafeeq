@@ -14,7 +14,7 @@ test('company identity evidence is unknown-status, not old press or a campaign v
   assert.equal(detail.checkedAt, fixture.checkedAt)
   assert.match(detail.reason[1], /identifies the company or brand only/)
   assert.doesNotMatch(detail.reason[1], /older press|BDS lists/)
-  assert.equal(brandCardPresentation(fixture).ar, 'غير مؤكد')
+  assert.equal(brandCardPresentation(fixture).ar, 'لا توجد في قوائم المقاطعة')
   assert.equal(BOYCOTT_TIERS['brand-identity'].kind, 'identity')
 })
 
