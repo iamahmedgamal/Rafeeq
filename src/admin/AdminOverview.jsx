@@ -14,6 +14,7 @@ import { adminApi } from './api'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { REVIEW_STATES } from './paymentMetrics'
 import { validAndroidRelease } from './releaseMetrics'
+import { apiUrl } from '../utils/apiBase'
 
 const QUEUES = [
   { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة' },
@@ -65,7 +66,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       }else if(id==='release'){
         setAndroidRelease(null);setDownloads({state:'loading',value:null})
         const [releaseResult,downloadResult]=await Promise.all([
-          readAdminSource(async()=>{const response=await fetch('/api/account?action=android_release');if(!response.ok)throw {status:response.status};const value=await response.json();if(!validAndroidRelease(value))throw {code:'invalid-response'};return value}),
+          readAdminSource(async()=>{const response=await fetch(apiUrl('/api/account?action=android_release'));if(!response.ok)throw {status:response.status};const value=await response.json();if(!validAndroidRelease(value))throw {code:'invalid-response'};return value}),
           readAdminSource(async()=>{const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases/latest');if(!response.ok)throw {status:response.status};return latestApkDownloadCount(await response.json())})
         ])
         if(mounted.current){setAndroidRelease(releaseResult.value);setDownloads(downloadResult)}

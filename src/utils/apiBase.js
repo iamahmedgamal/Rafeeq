@@ -13,6 +13,8 @@ export function apiUrl(path) {
     if (Capacitor.isNativePlatform()) return `${PROD_API_ORIGIN}${cleanPath}`
     if (typeof window !== 'undefined' && window.location) {
       const { protocol, hostname, port } = window.location
+      // The dashboard project (no API secrets of its own) calls the main site's API.
+      if (/^rafeeq-panel(-[a-z0-9]+)?\.pages\.dev$/.test(hostname)) return `${PROD_API_ORIGIN}${cleanPath}`
       if (protocol === 'capacitor:' || protocol === 'file:' || (hostname === 'localhost' && !port)) {
         return `${PROD_API_ORIGIN}${cleanPath}`
       }

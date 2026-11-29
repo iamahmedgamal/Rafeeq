@@ -4,6 +4,7 @@ const EXACT_ORIGINS = new Set([
   'https://www.rafeeq.app',
   'https://rafeeq-eg.vercel.app',
   'https://rafeeq-eg.pages.dev',
+  'https://rafeeq-panel.pages.dev',
   'https://rafeeq-iamahmedgamalag-1645.vercel.app',
   'capacitor://localhost',
   'ionic://localhost',
