@@ -185,7 +185,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
     <section className="space-y-2">
       <div className="px-0.5">
-        <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">{todayStr}</p>
+        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{todayStr}</p>
         <h2 className="text-[18px] font-extrabold leading-snug text-nile dark:text-white">{welcomeTitle}</h2>
       </div>
       <SearchComponent openPortal={openPortal} openService={openService} sections={searchSections} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
@@ -195,7 +195,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     <div className="space-y-2">
       {(sectionActive('worship')||nextVac||nextMed||nextTrip)&&<section aria-label="النهارده" className="rf-today overflow-hidden rounded-[20px] bg-nile text-white shadow-sm">
         {sectionActive('worship')&&<button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-tap block w-full px-4 py-3 '+align}>
-          <div className="flex items-center justify-between gap-2 text-[11px] text-white/75">
+          <div className="flex items-center justify-between gap-2 text-xs text-white/75">
             <span className="font-medium">{np?'الصلاة الجاية':'مواقيت الصلاة'}{prayerPlace?` · ${prayerPlace}`:''}</span>
             <span className="flex items-center gap-1">
               {fr&&<span className="rounded-full bg-brass/20 px-2 py-0.5 text-[10px] font-bold text-brass">{fr.title}</span>}
@@ -206,7 +206,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             ?<div className="mt-1 flex items-baseline justify-between gap-3">
               <div className="flex items-baseline gap-2">
                 <p className="text-[21px] font-extrabold leading-none">{np.label}</p>
-                <span className="text-[11px] text-white/80 rf-num">{`متبقي ${hrs?hrs+' س ':''}${mins} د`}</span>
+                <span className="text-xs text-white/80 rf-num">{`متبقي ${hrs?hrs+' س ':''}${mins} د`}</span>
               </div>
               <p className="text-[21px] font-extrabold leading-none rf-num whitespace-nowrap">{formatPrayerTime(np.time,lang)}</p>
             </div>
@@ -220,24 +220,24 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         {((HEALTH_FEATURES&&(nextVac||nextMed))||nextTrip)&&<div className="divide-y divide-white/10 border-t border-white/10 bg-black/15">
           {HEALTH_FEATURES&&nextVac&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
             <Syringe size={14} className="shrink-0 text-brass"/>
-            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">{nextVac.monthsLeft<=1?'تطعيم قرّب ميعاده':`التطعيم القادم (بعد ${nextVac.monthsLeft} شهور)`} <span className="text-[11px] font-normal text-white/70">· {nextVac.member}</span></span>
+            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">{nextVac.monthsLeft<=1?'تطعيم قرّب ميعاده':`التطعيم القادم (بعد ${nextVac.monthsLeft} شهور)`} <span className="text-xs font-normal text-white/70">· {nextVac.member}</span></span>
             <Chev size={13} className="shrink-0 text-white/50"/>
           </button>}
           {HEALTH_FEATURES&&nextMed&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
             <Pill size={14} className="shrink-0 text-mint"/>
-            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">ميعاد دوا <span className="text-[11px] font-normal text-white/70">· {nextMed.name} ({nextMed.dose})</span></span>
+            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">ميعاد دوا <span className="text-xs font-normal text-white/70">· {nextMed.name} ({nextMed.dose})</span></span>
             <Chev size={13} className="shrink-0 text-white/50"/>
           </button>}
           {nextTrip&&<button onClick={()=>openPortal('services')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
             <FileText size={14} className="shrink-0 text-brass"/>
-            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">مشوار قادم{nextTrip.name?<span className="text-[11px] font-normal text-white/70"> · {nextTrip.name}</span>:''}</span>
+            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">مشوار قادم{nextTrip.name?<span className="text-xs font-normal text-white/70"> · {nextTrip.name}</span>:''}</span>
             <Chev size={13} className="shrink-0 text-white/50"/>
           </button>}
         </div>}
       </section>}
 
       {/* Weather and clearly sourced indicative exchange snapshot. */}
-      {(abroadActive&&fx?.rates?.USD)&&<div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-[11px] font-bold shadow-sm dark:border-night-line dark:bg-night-2">
+      {(abroadActive&&fx?.rates?.USD)&&<div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-xs font-bold shadow-sm dark:border-night-line dark:bg-night-2">
         {weather
           ?<span className="flex min-w-0 items-center gap-1.5 text-nile dark:text-slate-200">
             <CloudSun size={14} className="shrink-0 text-brand"/>
@@ -251,7 +251,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     </div>
 
     {wird&&!editOrder&&<button type="button" data-testid="wird-resume" onClick={()=>openPortal('worship',{sub:'quran',page:wird.page})} className="rf-tap flex w-full items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-3 text-right dark:border-night-line dark:bg-night-2">
-      <span className="min-w-0"><span className="block text-sm font-extrabold text-nile dark:text-white">كمّل وردك</span><span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">{wirdResumeLabel(wird)}{wird.audio&&wird.audio.page===wird.page?` · آخر تلاوة آية ${wird.audio.ayah}`:''}</span></span>
+      <span className="min-w-0"><span className="block text-sm font-extrabold text-nile dark:text-white">كمّل وردك</span><span className="block truncate text-xs text-slate-500 dark:text-slate-400">{wirdResumeLabel(wird)}{wird.audio&&wird.audio.page===wird.page?` · آخر تلاوة آية ${wird.audio.ayah}`:''}</span></span>
       <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
     </button>}
 
@@ -261,7 +261,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
 
     {(()=>{const rc=(Array.isArray(recent)?recent:[]).map(id=>cards.find(c=>c.id===id)).filter(c=>c&&!(disabledTabs||[]).includes(c.id)&&liveSection(live,c.id).state!=='hidden').slice(0,3)
       return rc.length>0&&!editOrder&&<section aria-label={lang==='en'?'Last opened':'آخر ما فتحته'} className="space-y-1.5">
-        <p className="px-0.5 text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{lang==='en'?'Last opened':'آخر ما فتحته'}</p>
+        <p className="px-0.5 text-xs font-extrabold text-slate-500 dark:text-slate-400">{lang==='en'?'Last opened':'آخر ما فتحته'}</p>
         <div className="flex flex-wrap gap-2">{rc.map(c=>{const Ic=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-tap inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white"><Ic size={15} className="text-brand dark:text-mint"/>{cardTitle(c)}</button>})}</div>
       </section>})()}
 
@@ -269,19 +269,19 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
         <h2 className="text-[14px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
         <span className="flex items-center gap-2">
-          {userOrder&&!editOrder&&<button type="button" onClick={()=>{saveOrder(null);setEditOrder(false)}} className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line px-3 text-[11px] font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><RotateCcw size={12}/>{lang==='en'?'Reset order':'رجّع الترتيب الأصلي'}</button>}
-          <button type="button" onClick={()=>setEditOrder(v=>!v)} className="inline-flex min-h-9 items-center rounded-full bg-mint-wash px-3 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint">{editOrder?(lang==='en'?'Done':'تم'):(lang==='en'?'Arrange cards':'رتّب الأقسام')}</button>
-          {editOrder&&<button type="button" onClick={()=>saveOrder(null)} disabled={!userOrder} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-[11px] font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{lang==='en'?'Reset to default':'رجّع الترتيب الأصلي'}</button>}
+          {userOrder&&!editOrder&&<button type="button" onClick={()=>{saveOrder(null);setEditOrder(false)}} className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><RotateCcw size={12}/>{lang==='en'?'Reset order':'رجّع الترتيب الأصلي'}</button>}
+          <button type="button" onClick={()=>setEditOrder(v=>!v)} className="inline-flex min-h-9 items-center rounded-full bg-mint-wash px-3 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">{editOrder?(lang==='en'?'Done':'تم'):(lang==='en'?'Arrange cards':'رتّب الأقسام')}</button>
+          {editOrder&&<button type="button" onClick={()=>saveOrder(null)} disabled={!userOrder} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-xs font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{lang==='en'?'Reset to default':'رجّع الترتيب الأصلي'}</button>}
         </span>
       </div>
-      {editOrder&&<p className="px-0.5 pb-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'Press and hold a card, then drag it where you want.':'اضغط مطوّل على أي قسم واسحبه للمكان اللي تحبه.'}</p>}
+      {editOrder&&<p className="px-0.5 pb-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'Press and hold a card, then drag it where you want.':'اضغط مطوّل على أي قسم واسحبه للمكان اللي تحبه.'}</p>}
       {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
         { title: '', ids: ['services','worship','transit','family','expenses','community','bills','vault','cards','products','schools','goals','emergency','abroad'] }
       ]).map(grp=>{
         const items=(userOrder?userOrderedCards:live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
         if(!items.length)return null
         return <div key={grp.title} className="space-y-1.5 pt-0.5">
-          {grp.title&&<p className="px-0.5 text-[11px] font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>}
+          {grp.title&&<p className="px-0.5 text-xs font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>}
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
             {items.map((c,cardIdx)=>{
               const Icon=c.I,isNew=!visited.includes(c.id),big=cardIdx<4
@@ -296,7 +296,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 </span>
                 <span className="block min-w-0 break-words">
                   <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
-                  {big&&<span className="mt-0.5 block text-[11px] leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>}
+                  {big&&<span className="mt-0.5 block text-xs leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>}
                 </span>
               </button>
             })}

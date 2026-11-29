@@ -1,4 +1,5 @@
 import {privacyIdentity,privacySections,deletionAttemptMessage} from './privacyCopy.js'
+import { arCount, REQUEST_TYPES_FORMS } from './utils/arPlural'
 import HolidaysCard from './components/HolidaysCard'
 import SupportChoiceDialog from './components/SupportChoiceDialog'
 import {feedbackDue} from './utils/feedbackTiming.js'
@@ -318,7 +319,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       <div role="group" aria-label="تصنيف الخدمات" className="grid grid-cols-3 gap-1.5">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>setCat(c)} className={'min-h-10 rounded-2xl px-2 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {[...filtered].sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0)).map(s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
-      <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-[11px] font-normal text-slate-500">{varsOf(s).length} أنواع طلب</span>}</button>
+      <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-[11px] font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</span>}</button>
       <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-2.5 '+(isFav?'text-gold':'text-slate-300 dark:text-slate-600')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
       <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-nile dark:text-mint">افتح</span>
     </div>})}
@@ -346,7 +347,7 @@ function PfGroup({id,title,children,note}){
   return <section id={id} className="mb-5 scroll-mt-20">
     {title&&<h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{title}</h2>}
     <div className="overflow-hidden rounded-[20px] border border-line bg-white dark:border-night-line dark:bg-night-2">{children}</div>
-    {note&&<p className="mt-1.5 px-1 text-[11px] leading-5 text-slate-400">{note}</p>}
+    {note&&<p className="mt-1.5 px-1 text-[11px] leading-5 text-slate-500 dark:text-slate-400">{note}</p>}
   </section>
 }
 function PfRow({icon:I,label,hint,onClick,href,danger,badge,end}){
@@ -648,7 +649,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
                 <div key={cat.key} className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2.5 last:border-0 dark:border-night-line">
                   <div className="min-w-0 flex-1">
                     <span className="block text-[12px] font-bold text-nile dark:text-white">{cat.label}</span>
-                    {cat.sub&&<span className="block text-[10px] text-slate-400">{cat.sub}</span>}
+                    {cat.sub&&<span className="block text-xs text-slate-500 dark:text-slate-400">{cat.sub}</span>}
                   </div>
                   <div className="flex shrink-0 gap-1 rounded-xl bg-paper p-0.5 dark:bg-night">
                     {[['sound','بصوت',Volume2],['silent','صامت',BellOff],['off','إيقاف',Ban]].map(([m,ml,Ic])=>(
@@ -872,7 +873,7 @@ function Inbox({msgs,onOpenMsg}){
         <div className="min-w-0 flex-1 space-y-0.5">
           <p className="text-[13px] font-bold text-nile dark:text-white">{x.title}</p>
           <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{x.body}</p>
-          <p className="text-[10px] text-slate-400">{[tAgo(x.ts),isActionable?'اضغط لفتح المشاركة ←':''].filter(Boolean).join(' · ')}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{[tAgo(x.ts),isActionable?'اضغط لفتح المشاركة ←':''].filter(Boolean).join(' · ')}</p>
         </div>
         {isActionable&&<ChevronLeft size={16} className="mt-1 shrink-0 text-brand"/>}
       </button>

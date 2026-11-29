@@ -19,7 +19,7 @@
   --c-ink: 23 42 46;          /* #172A2E body text */
   --c-night: 9 29 32;         /* #091D20 */
   --c-night-2: 15 41 45;      /* #0F292D deep teal surface */
-  --c-night-line: 30 61 66;   /* #1E3D42 dark teal borders */
+  --c-night-line: 44 78 84;   /* #2C4E54 dark teal borders, about 13% lighter than the base */
   --rf-grad: linear-gradient(135deg, rgb(var(--c-nile)) 0%, rgb(var(--c-brand)) 100%);
   --c-success: 16 185 129;    /* #10B981 */
   --c-warning: 245 158 11;    /* #F59E0B */
