@@ -651,3 +651,6 @@ button.rf-a-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -1
 }
 .rf-admin-gate-btn:hover{ filter:brightness(1.1); transform:translateY(-1px); }
 .rf-admin-gate-btn:active{ transform:translateY(0); }
+
+/* Extra room under page content so the floating assistant button never covers the last card */
+#app-content { padding-bottom: 56px; }

@@ -137,8 +137,8 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     <>
       {!visible&&createPortal(<button type="button" data-testid="assistant-floating-entry" onClick={() => setOpen(true)} aria-label={isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}
         style={{position:'fixed',right:'max(12px, env(safe-area-inset-right, 0px))',bottom:'calc(78px + env(safe-area-inset-bottom, 0px))',zIndex:40,opacity:scrolling?0:1,pointerEvents:scrolling?'none':'auto'}}
-        className="rf-ai-fab inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-nile px-2.5 py-1.5 text-[12px] font-bold text-white shadow-lg ring-2 ring-white/70 transition-opacity hover:!opacity-100 focus:!opacity-100 active:scale-95 dark:bg-brand dark:ring-night">
-        <Avatar size={20} /><span>{isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}</span>
+        className="rf-ai-fab inline-flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-nile p-0 text-[12px] font-bold text-white shadow-lg ring-2 ring-white/70 transition-opacity hover:!opacity-100 focus:!opacity-100 active:scale-95 dark:bg-brand dark:ring-night">
+        <Avatar size={24} />
       </button>,document.body)}
 
       {visible && createPortal(
