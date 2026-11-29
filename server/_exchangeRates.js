@@ -49,14 +49,15 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
       const until = Number.isFinite(seconds) && seconds >= 0 ? now + seconds * 1000 : Date.parse(result.retryAfter)
       if (Number.isFinite(until)) retryAtMs = Math.max(retryAtMs, until)
     }
-    if (!result.ok) throw Error('upstream')
+    if (!result.ok) throw Error('upstream_' + result.status)
     const snapshot = normalizeGenehFx(result.body, now)
     if (!snapshot) throw Error('invalid')
     const saved = await finish(reserved, { snapshot, retryAtMs })
     // Do not claim durable success if the state write failed. The reserved slot still holds.
     if (!saved) return response(state.snapshot, true, 'storage', retryAtMs, now)
     return response(snapshot, false, 'refreshed', retryAtMs, now)
-  } catch {
+  } catch (error) {
+    console.error('fx_refresh_failed', String(error?.message || error).slice(0, 80))
     if (retryAtMs > plan.retryAtMs) await finish(reserved, { retryAtMs }).catch(() => false)
     return response(state.snapshot, true, 'unavailable', retryAtMs, now)
   }
@@ -122,7 +123,8 @@ export async function handleExchangeRates(req, res) {
     })().finally(() => { pending = null })
     const result = await pending
     return res.status(result.snapshot ? 200 : 503).json(result)
-  } catch {
+  } catch (error) {
+    console.error('fx_handler_failed', String(error?.message || error).slice(0, 80))
     return res.status(503).json({ error: 'fx_unavailable' })
   }
 }
