@@ -28,6 +28,7 @@ import {SUPERJET_APP_NOTES} from '../data/superjetAppNotes'
 import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
+import TransferTips from './TransferTips'
 import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent,mergeMetroSubscriptionOverrides,mergeMetroLineOverrides,mergeMetroStationOverrides} from '../utils/appContent'
 import {normalizeSiteContent} from '../utils/siteContent'
@@ -493,6 +494,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       const fHubs=allHubs.filter(h=>hubMatchesCity(h,hubCity)&&hubMatchesSearch(h,hubQ))
       return <div className="w-full min-w-0 space-y-4">
         <CommunityTransit openSignal={suggestSignal} activeMode={sub} lang={lang}/>
+        <TransferTips/>
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-bold text-sm text-nile dark:text-white flex items-center gap-1.5"><Bus size={16} className="text-brand"/>دليل المواقف الكبرى والميكروباصات ({fHubs.length} سجل)</h3>

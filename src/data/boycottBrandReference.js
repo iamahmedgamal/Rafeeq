@@ -13,6 +13,11 @@ export const BOYCOTT_TIERS = {
     "en": "Listed as boycotted in the albadeel.org alternatives guide",
     "kind": "boycott"
   },
+  "community-boycott-list": {
+    "ar": "مدرجة كمقاطعة في قائمة مجتمعية (boykotmu)، مش هدف أولوية رسمي لـ BDS",
+    "en": "Listed as boycotted on a community list (boykotmu); not an official BDS priority target",
+    "kind": "boycott"
+  },
   "egypt-boycott-americana": {
     "ar": "مقاطعة موثقة في مصر لمشغّل الامتياز أمريكانا (الجزيرة نت)",
     "en": "Documented boycott in Egypt of the franchise operator Americana (Al Jazeera)",
@@ -428,10 +433,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "H&M",
-    "company": "H&M",
-    "tier": "egypt-press-documented",
-    "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
-    "checkedAt": "2026-11-21"
+    "company": "H&M Hennes & Mauritz (Sweden); Egypt franchise Alshaya (Kuwait)",
+    "tier": "community-boycott-list",
+    "source": "https://boykotmu.com/h-m-boykot-mu?lang=ar",
+    "checkedAt": "2026-11-29"
   },
   {
     "brand": "PepsiCo",
@@ -785,10 +790,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Spotify",
-    "company": "Spotify",
-    "tier": "egypt-press-reported-list",
-    "source": "https://www.cairo24.com/1896213",
-    "checkedAt": "2026-11-26"
+    "company": "Spotify AB (Sweden)",
+    "tier": "bds-priority",
+    "source": "https://www.bdsmovement.net/boycott-spotify",
+    "checkedAt": "2026-11-29"
   },
   {
     "brand": "IKEA",
@@ -1541,10 +1546,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Beyti",
-    "company": "Beyti (International Dairy and Juice - IDJ; 100% Almarai, Saudi Arabia, since 2023-02-17)",
+    "company": "Beyti (International Dairy and Juice - IDJ; 100% Almarai, Saudi Arabia, since 2023)",
     "tier": "not-boycotted-verified",
-    "source": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details?anCat=67&anId=72054&cs=2280&locale=en",
-    "checkedAt": "2026-11-27"
+    "source": "https://sustainability.almarai.com/en/beyti.html",
+    "checkedAt": "2026-11-29"
   },
   {
     "brand": "McVitie's",
@@ -1822,8 +1827,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Aqua Delta",
     "company": "Water Products Egypt Co. (WAPCO), BPC Holding, Egyptian company, launched 2001",
-    "tier": "brand-identity",
-    "source": "https://aquadelta.net/about-us/",
+    "tier": "egypt-local-verified",
+    "source": "https://wapcoegypt.com/ar/who-we-are/",
     "checkedAt": "2026-11-29"
   },
   {
@@ -1854,6 +1859,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
     "checkedAt": "2026-11-29"
   },
+  {
+    "brand": "Fine",
+    "company": "Fine Hygienic Holding (Nuqul Group, Jordan/UAE)",
+    "tier": "not-boycotted-verified",
+    "source": "https://finehh.com/about/",
+    "checkedAt": "2026-11-29"
+  },
   ...IDENTITY_BRAND_REFERENCE
 ]
-
