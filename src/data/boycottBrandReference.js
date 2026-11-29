@@ -1532,9 +1532,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Bisco Misr",
-    "company": "Bisco Misr (Egypt). Kellogg's owned it until 2024, now HSA Group; the label follows albadeel",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%D8%A8%D8%B3%D9%83%D9%88-%D9%85%D8%B5%D8%B1-%D8%A8%D8%B3%D9%83%D9%88%D9%8A%D8%AA-%D8%AC%D9%88%D8%B2-%D9%87%D9%86%D8%AF-%D9%86%D8%A7%D9%8A%D8%B3-biscomisr-nice-coconut-biscuits/",
+    "company": "Egyptian Company for Foods - Bisco Misr (owned by Nile Valley Industries / Hayel Saeed Anam Group via Arma Group, Yemen). Ownership moved from Kellogg's (US); Ahmed 29/11/2026: not boycott since the ownership change",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.hsaglobal.com/news/arma-group-announces-promising-investments-in-the-egyptian-economy-and-starts-operations-at-bisco-misr",
     "checkedAt": "2026-11-29"
   },
   {
