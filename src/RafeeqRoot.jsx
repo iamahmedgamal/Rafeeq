@@ -72,9 +72,9 @@ export default function RafeeqRoot() {
     addEventListener('hashchange', update)
     return () => removeEventListener('hashchange', update)
   }, [])
-  const admin = PANEL || hash === '#admin'
   const native = window.Capacitor?.isNativePlatform?.()
   const preview = new URLSearchParams(location.search).get('admin_preview') === '1'
+  const admin = hash === '#admin' || (PANEL && !preview)
   if (LANDING_ONLY) return <Landing theme={theme} setTheme={setTheme}/>
   if (!admin && !native && !preview) {
     const params=new URLSearchParams(location.search)
