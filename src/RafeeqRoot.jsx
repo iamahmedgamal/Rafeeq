@@ -6,10 +6,12 @@ import { usePublishedConfig } from './utils/publishedConfig'
 import { liveConfiguration, liveSection } from './utils/liveControl'
 import SiteLanding from './site/SiteLanding'
 
-const AndroidApp = lazy(() => import('./App'))
-const CardsGallery = lazy(() => import('./components/CardsGallery'))
-const ProductsDirectory = lazy(() => import('./components/ProductsDirectory'))
-const Admin = lazy(() => import('./Admin'))
+// Public landing-only build: the app, dashboard and directory chunks (and the data tables they import) are not built at all.
+const LANDING_ONLY = import.meta.env.VITE_LANDING_ONLY === '1'
+const AndroidApp = LANDING_ONLY ? null : lazy(() => import('./App'))
+const CardsGallery = LANDING_ONLY ? null : lazy(() => import('./components/CardsGallery'))
+const ProductsDirectory = LANDING_ONLY ? null : lazy(() => import('./components/ProductsDirectory'))
+const Admin = LANDING_ONLY ? null : lazy(() => import('./Admin'))
 
 function useTheme(){
   const [theme,setTheme]=useState(readTheme()||'light')
@@ -71,6 +73,7 @@ export default function RafeeqRoot() {
   const admin = hash === '#admin'
   const native = window.Capacitor?.isNativePlatform?.()
   const preview = new URLSearchParams(location.search).get('admin_preview') === '1'
+  if (LANDING_ONLY) return <Landing theme={theme} setTheme={setTheme}/>
   if (!admin && !native && !preview) {
     const params=new URLSearchParams(location.search)
     if (params.get('directory')==='products'||params.has('card')) {

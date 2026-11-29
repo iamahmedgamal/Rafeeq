@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
 import { SITE_ORIGIN } from './src/site/siteOrigin.js'
 
 const revision=command=>{try{return execFileSync('git',command,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()}catch{return ''}}
@@ -10,6 +11,23 @@ const version=process.env.VITE_ANDROID_RELEASE_VERSION||process.env.PLAY_VERSION
 const build=Number(process.env.VITE_ANDROID_RELEASE_BUILD)||Number(process.env.PLAY_VERSION_CODE)||defaults.build
 const sha=process.env.VERCEL_GIT_COMMIT_SHA||revision(['rev-parse','HEAD'])
 const branch=process.env.VERCEL_GIT_COMMIT_REF||revision(['branch','--show-current'])
+// Landing-only public site: set VITE_LANDING_ONLY=1, or let the public Cloudflare Pages project opt in through site-mode.json.
+const siteMode=JSON.parse(readFileSync(new URL('./site-mode.json',import.meta.url),'utf8'))
+const landingOnly=process.env.VITE_LANDING_ONLY==='1'||(process.env.CF_PAGES==='1'&&siteMode.publicLandingOnly===true&&String(process.env.CF_PAGES_URL||'').includes(siteMode.publicProjectHost))
+const PRUNE_FROM_LANDING=['services','product-logos','brand-logos','audio','profile-starter','rank-insignia','schools','transit','cairo-metro-map-hires.png','cairo-metro-map-2024.jpg','open-data/egypt-products-open-food-facts.json']
+const landingPrune={
+  name:'rafeeq-landing-prune',
+  apply:()=>landingOnly,
+  closeBundle(){
+    const out=join(process.cwd(),'dist')
+    for(const item of PRUNE_FROM_LANDING)rmSync(join(out,item),{recursive:true,force:true})
+    const map=join(out,'sitemap.xml')
+    if(existsSync(map)){
+      const kept=readFileSync(map,'utf8').split('\n').filter(line=>!/<loc>[^<]*\/(services|schools|transit)\//.test(line)).join('\n')
+      writeFileSync(map,kept)
+    }
+  }
+}
 const webBuild={version,build,sha:/^[a-f0-9]{40}$/.test(sha)?sha:'',branch}
 
 // Play flavour: replace the HEALTH_FEATURES constant with a literal in every source file, so the minifier removes
@@ -33,11 +51,11 @@ const siteOrigin={
 }
 
 export default defineConfig({
-  plugins: [healthFold,react(),siteOrigin,{
+  plugins: [healthFold,react(),siteOrigin,landingPrune,{
     name:'rafeeq-build-info',
     generateBundle(){this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(webBuild)})}
   }],
-  define:{'import.meta.env.VITE_RAFEEQ_WEB_BUILD':JSON.stringify(webBuild)},
+  define:{'import.meta.env.VITE_RAFEEQ_WEB_BUILD':JSON.stringify(webBuild),'import.meta.env.VITE_LANDING_ONLY':JSON.stringify(landingOnly?'1':'')},
   build: {
     chunkSizeWarningLimit: 900,
     rollupOptions: {
