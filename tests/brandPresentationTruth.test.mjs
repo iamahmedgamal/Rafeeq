@@ -28,7 +28,7 @@ test('spelling aliases do not merge distinct brands, related brands or bare ambi
 })
 test('current attributed boycott, grassroots and pressure status preserve distinct source claims', () => {
   assert.equal(brandPresentation(findBrandReference('Intel')).tone,'boycott')
-  assert.match(brandPresentation(findBrandReference('Coca-Cola')).en,/supported/)
+  assert.equal(brandPresentation(findBrandReference('Coca-Cola')).tone,'boycott') // parent rule (Ahmed 29/11/2026)
   assert.equal(brandPresentation(findBrandReference('Google')).tone,'pressure')
   assert.equal(brandPresentation(findBrandReference('Microsoft')).tone,'pressure')
   assert.match(brandPresentation(findBrandReference('Microsoft')).en,/alternatives/)
@@ -76,7 +76,12 @@ test('card faces are short, red only for supported boycott, and preserve conditi
 
 test('verified family policy propagates only exact researched ownership chains',async()=>{
  const {currentProductClassification}=await import('../src/utils/products.js')
- for(const name of ['Sprite','Fanta','PepsiCo','Pepsi','Chipsy','Lay’s']){
+ for(const name of ['Sprite','Fanta']){
+  const r=findBrandReference(name)
+  assert.equal(r.tier,'albadeel-boycott-list') // Coca-Cola parent row, albadeel
+  assert.equal(brandCardPresentation(r).tone,'boycott')
+ }
+ for(const name of ['PepsiCo','Pepsi','Chipsy','Lay’s']){
   const r=findBrandReference(name)
   assert.equal(r.tier,'rafeeq-verified-family-policy')
   assert.ok(r.relationship.source.startsWith('https://'))
@@ -88,5 +93,4 @@ test('verified family policy propagates only exact researched ownership chains',
   assert.notEqual(findBrandReference(name)?.tier,'rafeeq-verified-family-policy')
   assert.equal(currentProductClassification({brand:name,classification:'unknown'},{}),'unknown')
  }
- assert.notEqual(findBrandReference('Sprite').source,findBrandReference('Sprite').relationship.source)
 })

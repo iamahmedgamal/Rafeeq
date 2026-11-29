@@ -105,7 +105,7 @@ test('V7 and Vicola show the sourced Egyptian-owned, not-boycotted state', async
 
 test('sourced green brands from the 2026-11-27 batch show not-boycotted with a source', async () => {
   const { findBrandReference, brandCardPresentation } = await import('../src/utils/brandPresentation.js')
-  for (const name of ['EVA', 'Fresh', 'Kiriazi', 'TORNADO', 'Oxi', 'Harpic', 'Finish', 'Molfix', 'Molped', 'Papia', 'Olympic Electric', 'مولفيكس', 'Domty', 'المراعي', 'Almarai']) {
+  for (const name of ['EVA', 'Fresh', 'Kiriazi', 'TORNADO', 'Oxi', 'Molfix', 'Molped', 'Papia', 'Olympic Electric', 'مولفيكس', 'Domty', 'المراعي', 'Almarai']) {
     const row = findBrandReference(name)
     assert.ok(row, name)
     assert.ok(['egypt-local-verified', 'not-boycotted-verified'].includes(row.tier), name)

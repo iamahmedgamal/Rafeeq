@@ -106,10 +106,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Harpic",
-    "company": "Reckitt (UK)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.reckitt.com/brands/",
-    "checkedAt": "2026-11-26"
+    "company": "Reckitt Benckiser",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
+    "checkedAt": "2026-11-29"
   },
   {
     "brand": "Vanish",
@@ -120,10 +120,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Finish",
-    "company": "Reckitt (UK)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.reckitt.com/brands/",
-    "checkedAt": "2026-11-26"
+    "company": "Reckitt Benckiser",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
+    "checkedAt": "2026-11-29"
   },
   {
     "brand": "Molfix",
@@ -260,10 +260,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Coca-Cola",
-    "company": "The Coca-Cola Company",
-    "tier": "bds-grassroots",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "checkedAt": "2026-11-27"
+    "company": "The Coca-Cola Company (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.bdsmovement.net/news/coca-cola-quenching-israel%E2%80%99s-genocidal-soldiers%E2%80%99-thirst",
+    "checkedAt": "2026-11-29"
   },
   {
     "brand": "Burger King",
@@ -1845,6 +1845,13 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Safi / Wataneya Natural Water Co., owned by the NSPO (Egyptian armed forces)",
     "tier": "egypt-local-verified",
     "source": "https://www.nspo.com.eg/nspo/ar/safi.html",
+    "checkedAt": "2026-11-29"
+  },
+  {
+    "brand": "Reckitt",
+    "company": "Reckitt Benckiser (UK/Netherlands)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
     "checkedAt": "2026-11-29"
   },
   ...IDENTITY_BRAND_REFERENCE

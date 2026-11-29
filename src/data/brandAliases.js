@@ -174,6 +174,7 @@ export const BRAND_ALIASES = {
   'kelloggs': ['كيلوجز'],
   'kraft heinz': ['كرافت هاينز'],
   'johnson & johnson': ['جونسون آند جونسون'],
+  'reckitt': ['ريكيت بنكيزر', 'ريكيت'],
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 export const normalizeBrandAlias = aliasKey
