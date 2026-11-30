@@ -1873,5 +1873,572 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://directory.abbottandkeefer.com/parent/hugo-boss-ag",
     "checkedAt": "2026-11-29"
   },
+  {
+    "brand": "Monster",
+    "company": "Monster Beverage Corporation (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/monster-energy-%d9%85%d9%88%d9%86%d8%b3%d8%aa%d8%b1-%d8%a7%d9%86%d8%b1%d8%ac%d9%8a/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Nivea",
+    "company": "Beiersdorf AG (Germany)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%D9%86%D9%8A%D9%81%D9%8A%D8%A7-nivea/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Clorox",
+    "company": "The Clorox Company (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d9%83%d8%b3-clorox/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Pril",
+    "company": "Henkel AG (Germany)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d8%b1%d9%8a%d9%84-pril/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Milka",
+    "company": "Mondelez International (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d9%8a%d9%84%d9%83%d8%a7-milka/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Cadbury Dairy Milk",
+    "company": "Mondelez International (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a7%d9%86%d9%88%d8%a7%d8%b9-%d8%a7%d9%84%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%a7%d8%b7%d8%b9%d8%a9-%d9%88%d8%a8%d8%af%d8%a7%d8%a6%d9%84%d9%87%d8%a7/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Nestlé Pure Life",
+    "company": "Nestlé (Switzerland)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Red Bull",
+    "company": "Red Bull GmbH (Austria)",
+    "tier": "not-boycotted-verified",
+    "source": "https://albadeel.org/%d8%b1%d9%8a%d8%af-%d8%a8%d9%88%d9%84-red-bull/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Spuds",
+    "company": "Food Trip for Food Industries (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.foodtripegypt.com/about-food-trip/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Food Trip",
+    "company": "Food Trip for Food Industries (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.foodtripegypt.com/about-food-trip/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Nutella",
+    "company": "Ferrero (Italy)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%86%d9%88%d8%aa%d9%8a%d9%84%d8%a7-nutella/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "AJAX",
+    "company": "Colgate-Palmolive (US)",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/Ajax_(cleaning_product)",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Colgate",
+    "company": "Colgate-Palmolive (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Cheetos crunchy",
+    "company": "PepsiCo (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%aa%d8%b4%d9%8a%d8%aa%d9%88%d8%b3-cheetos/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Close Up",
+    "company": "Unilever (Closeup, Unilever Mashreq in Egypt) (UK)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b3-%d8%a7%d8%a8-close-up/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "7UP, Pepsi",
+    "company": "PepsiCo (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b3%d9%81%d9%86-%d8%a2%d8%a8-7up/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Anastasia Beverly Hills",
+    "company": "Anastasia Beverly Hills, Inc. (private) (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.happi.com/top-company-profile/anastasia-beverly-hills/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "cadbyry",
+    "company": "Mondelez International (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mondelezinternational.com/our-brands/cadbury/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Daim",
+    "company": "Mondelez International (US)",
+    "tier": "us-parent-rule",
+    "source": "https://brandtree.org/brand/daim",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Twinkies",
+    "company": "J.M. Smucker (acquired Hostess Brands 2023) (US)",
+    "tier": "us-parent-rule",
+    "source": "https://investors.jmsmucker.com/news/news-details/2023/The-J.M.-Smucker-Co.-Completes-the-Acquisition-of-Hostess-Brands-to-Advance-Strategy-and-Expand-Family-of-Brands-in-Growing-Categories/default.aspx",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Coco pops",
+    "company": "Mars (acquired Kellanova/Kellogg's Dec 2025) (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Abu Auf - Coffe & chocolate",
+    "company": "Agthia Group (ADQ), about 80% of Auf Group; Auf family founders remain shareholders (UAE / Egypt)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Abu Auf Instant Coffee Gold",
+    "company": "Agthia Group (ADQ), about 80% of Auf Group; Auf family founders remain shareholders (UAE / Egypt)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Crystal",
+    "company": "Arma Group, subsidiary of Hayel Saeed Anam (HSA) Group (Yemen (operating in Egypt))",
+    "tier": "not-boycotted-verified",
+    "source": "https://linkedin.com/company/armagroupeg",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Bake rollz",
+    "company": "Edita Food Industries, controlled by Quantum Investment B.V. (Dutch holding of the Berzi family) about 49%; Egyptian-based",
+    "tier": "not-boycotted-verified",
+    "source": "https://disclosures.ifc.org/project-detail/SII/52787/edita-iraq",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Bake Rolz",
+    "company": "Edita Food Industries, controlled by Quantum Investment B.V. (Dutch holding of the Berzi family) about 49%; Egyptian-based",
+    "tier": "not-boycotted-verified",
+    "source": "https://disclosures.ifc.org/project-detail/SII/52787/edita-iraq",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "American Garden",
+    "company": "GEMCO Ltd (per Zawya) / US-based brand (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a3%d9%85%d9%8a%d8%b1%d9%8a%d9%83%d8%a7%d9%86-%d8%ac%d8%a7%d8%b1%d8%af%d9%86-american-garden/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Maltesers",
+    "company": "Mars, Incorporated (United States)",
+    "tier": "us-parent-rule",
+    "source": "https://www.whobrands.com/brands/maltesers",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Jolly Rancher",
+    "company": "The Hershey Company (United States)",
+    "tier": "us-parent-rule",
+    "source": "https://investors.thehersheycompany.com/content/hersheyland/en-us/home/our-brands/jolly-rancher.html",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Hefty",
+    "company": "Reynolds Consumer Products (United States)",
+    "tier": "us-parent-rule",
+    "source": "https://www.hefty.com/about-hefty",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Lenor",
+    "company": "Procter & Gamble (United States)",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/lenor",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "LU",
+    "company": "Mondelēz International (United States)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mondelezinternational.com/our-brands/lu/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "LOL Surprise",
+    "company": "MGA Entertainment (United States)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mgae.com/modern-slavery-act-statement/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Kroger",
+    "company": "The Kroger Co. (United States)",
+    "tier": "us-parent-rule",
+    "source": "https://www.thekrogerco.com/about/our-business/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Mega - Nestle",
+    "company": "Nestlé (Switzerland)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/آيس-كريم-ميجا-نستله-nestle-mega-ice-cream/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Froneri",
+    "company": "Froneri (JV of Nestlé and PAI Partners) (UK/Switzerland)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/آيس-كريم-outshine-ice-cream/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "London Dairy",
+    "company": "IFFCO (United Arab Emirates)",
+    "tier": "not-boycotted-verified",
+    "source": "https://albadeel.org/لندن-ديري-london-dairy/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Mcvitiee",
+    "company": "pladis (Yıldız Holding) (Turkey)",
+    "tier": "not-boycotted-verified",
+    "source": "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%af%d8%a7%d9%8a%d8%ac%d8%b3%d8%aa%d9%81-digestive-biscuit/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Godiva",
+    "company": "Yıldız Holding via pladis (Turkey)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.foodprocessing.com/workforce/people-on-the-move/news/55017401/godiva-integrated-into-pladis-names-steve-lesnard-ceo",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Ganna",
+    "company": "Savola Group (Saudi joint stock company) (Saudi Arabia)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.savola.com/en/investments/food-investments/savola-foods/ganna",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Masreya",
+    "company": "Juhayna Food Industries (Pharon Investment 50.1%, RIMCO 10.9%, Baladna 16.3%, free float 22.7%; Masreya plant acquired 2005) (Egypt)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.juhayna.com/ownership-profile/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Jaouda",
+    "company": "COPAG (Coopérative Agricole de Taroudant, farmer cooperative) (Morocco)",
+    "tier": "not-boycotted-verified",
+    "source": "https://madeometer.com/b/69753bf90b663a28bd41e824/Jaouda",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Haday",
+    "company": "Foshan Haitian Flavouring & Food Co. (China)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.haday.com/en/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "konti",
+    "company": "KONTI Group (owner Borys Kolesnikov) (Ukraine)",
+    "tier": "not-boycotted-verified",
+    "source": "https://en.wikipedia.org/wiki/Konti_Group",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Migros",
+    "company": "Federation of Migros Cooperatives (CH)",
+    "tier": "not-boycotted-verified",
+    "source": "https://corporate.migros.ch/en/about-us",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Milky Way",
+    "company": "Mars, Incorporated (US)",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/Milky_Way_(chocolate_bar)",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Mondelez group",
+    "company": "Mondelez International (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mondelezinternational.com/contact-us/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Monini",
+    "company": "Monini S.p.A. (family-owned) (IT)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.monini.com/wp-content/uploads/2025/06/Monini_Brochure-2021_ENG_es_low.pdf",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Morrisons",
+    "company": "Clayton, Dubilier & Rice (CD&R) (US (owner) / UK)",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/Morrisons",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Mountain dew",
+    "company": "PepsiCo, Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.whobrands.com/brands/mountain-dew",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Nesstle",
+    "company": "Nestlé S.A. (Nestlé Breakfast Cereals via Cereal Partners Worldwide JV with General Mills) (CH)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.nestle.com/brands/cereals",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Nestle fitness",
+    "company": "Nestlé S.A. (Nestlé Breakfast Cereals via Cereal Partners Worldwide JV with General Mills) (CH)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.nestle.com/brands/cereals",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Ogx beauty pure and simple",
+    "company": "Kenvue (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvue.com/news-features/5-things-to-know-about-ogx",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Palette",
+    "company": "Henkel AG & Co. KGaA (DE)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.schwarzkopf.de/meta/impressum.html",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Palmer's",
+    "company": "E.T. Browne Drug Co. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://palmers.com/pages/our-story",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "PepsiCo Inc.",
+    "company": "PepsiCo, Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.whobrands.com/brands/mountain-dew",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Perdue",
+    "company": "Perdue Farms (family-owned) (US)",
+    "tier": "us-parent-rule",
+    "source": "https://corporate.perduefarms.com/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Pharco",
+    "company": "Pharco Corporation (Egyptian, founded by Dr. Hassan Helmy) (EG)",
+    "tier": "not-boycotted-verified",
+    "source": "https://pharco.com/en/history",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "POWER ADE",
+    "company": "The Coca-Cola Company (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.coca-colacompany.com/brands/waters-and-hydration/powerade",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Prego",
+    "company": "Campbell's (US)",
+    "tier": "us-parent-rule",
+    "source": "https://brandtree.org/brand/prego",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Puritan's Pride",
+    "company": "Puritan's Pride (Holbrook NY; listed under Nestlé Health Science) (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.puritan.com/catalogrequest",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Quaker",
+    "company": "PepsiCo, Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/Quaker_Oats_Company",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Rodolfi",
+    "company": "Rodolfi Mansueto S.p.A. (completely family-owned) (IT)",
+    "tier": "not-boycotted-verified",
+    "source": "https://tomatonews.com/interview-aldo-rodolfi/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Sante",
+    "company": "Sante, Kowalski family company (PL)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.sante.com.pl/about-sante/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Schwarzkopf",
+    "company": "Henkel AG & Co. KGaA (DE)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.schwarzkopf.de/meta/impressum.html",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Sensodyne",
+    "company": "Haleon plc (UK)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b3%d9%86%d8%b3%d9%88%d8%af%d8%a7%d9%8a%d9%86-sensodyne/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Simple Truth",
+    "company": "The Kroger Co. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.thekrogerco.com/about/our-business/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Skittles",
+    "company": "Mars, Incorporated (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.whobrands.com/brands/skittles",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Staedtler",
+    "company": "STAEDTLER Foundation (holds all shares) (DE)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.staedtler.com/intl/en/discover/staedtler-company-facts-and-figures/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Strepsils",
+    "company": "Reckitt (UK/NL) (UK)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.reckitt.com/brands/strepsils/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Sunquick",
+    "company": "CO-RO A/S (Danish-owned) (DK)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.co-ro.com/our-company/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Veet Pure",
+    "company": "Reckitt (UK/NL) (UK)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.reckitt.com/news/how-veet-turned-consumer-insight-into-a-century-of-growth/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Vitafusion",
+    "company": "Church & Dwight, sold to Piping Rock Health Products (both US) (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.businesswire.com/news/home/20251209447986/en/Church-Dwight-to-Sell-VitaFusion-and-Lil-Critters-Brands",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "WAITROSE",
+    "company": "John Lewis Partnership (employee-owned) (UK)",
+    "tier": "not-boycotted-verified",
+    "source": "https://en.wikipedia.org/wiki/Waitrose",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Westland Kaasexport B.V.",
+    "company": "Westland Holding BV (100% family-owned) (NL)",
+    "tier": "not-boycotted-verified",
+    "source": "https://westlandkaas.nl/en/about-us/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "White Castle",
+    "company": "White Castle System, Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/White_Castle_(restaurant)",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Wilkinson",
+    "company": "Edgewell Personal Care (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.business-live.co.uk/economic-development/wilkinson-sword-turns-profit-after-31486511",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Wilkinson Razors",
+    "company": "Edgewell Personal Care (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.business-live.co.uk/economic-development/wilkinson-sword-turns-profit-after-31486511",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Wilkinson Sword",
+    "company": "Edgewell Personal Care (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.business-live.co.uk/economic-development/wilkinson-sword-turns-profit-after-31486511",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Wonderful",
+    "company": "The Wonderful Company (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.wonderful.com/press/Wonderful-Fortune-Best-Place-To-Work/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Wrigley",
+    "company": "Mars, Incorporated (Wrigley) (US)",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/Wrigley_Company",
+    "checkedAt": "2026-11-30"
+  },
   ...IDENTITY_BRAND_REFERENCE
 ]
