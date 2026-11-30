@@ -401,7 +401,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       </div>}
 
       <CatalogEvidence record={TRANSIT_SOURCES.metro} lang={lang}/>
-      <p className="text-xs text-slate-600 px-2 dark:text-slate-400">المصدر: {TRANSIT_SOURCES.metro.source} · تاريخ مذكور في الدليل: {TRANSIT_SOURCES.metro.verifiedAt}. {TRANSIT_SOURCES.metro.note}</p>
+      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><p className="mt-1">المصدر: {TRANSIT_SOURCES.metro.source} · تاريخ مذكور في الدليل: {TRANSIT_SOURCES.metro.verifiedAt}. {TRANSIT_SOURCES.metro.note}</p></details>
     </div>}
 
     {sub==='brt'&&<div className="w-full min-w-0 space-y-3">
@@ -447,7 +447,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <div className="flex flex-1 items-center justify-between gap-2 pb-2.5"><p className="text-xs font-semibold">{idx+1}. {s}</p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("محطة الأتوبيس الترددي " + s + " الدائري القاهرة")}`} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-paper px-2 py-0.5 text-[11px] font-bold text-brand dark:bg-night">موقعها ↗</a></div>
         </div>)}
       </div>
-      <p className="text-xs text-slate-600 px-2 dark:text-slate-400">المصدر: {BRT_ROUTE.source} · التعريفة المسجلة تحتاج مراجعة دورية قبل اعتمادها كسعر حالي.</p>
+      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><p className="mt-1">المصدر: {BRT_ROUTE.source} · التعريفة المسجلة تحتاج مراجعة دورية قبل اعتمادها كسعر حالي.</p></details>
     </div>}
 
     {(sub==='lrt'||sub==='monorail')&&<div className="w-full min-w-0 space-y-3">
@@ -632,7 +632,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         })()}
       </div>)}
       <CatalogEvidence record={TRANSIT_SOURCES.rail} lang={lang}/>
-      <p className="text-xs text-slate-600 px-2 dark:text-slate-400">المصدر: {TRANSIT_SOURCES.rail.source}. الأسعار والمواعيد في القائمة مش متراجعة كلها: القطارات اللي عليها «عينة أسعار» بس اتطابقت مع موقع الحجز يوم {ENR_SAMPLE.observedOn} لرحلة {ENR_SAMPLE.tripDate}، وباقي الأسعار والمواعيد محتاجة تأكيد. {TRANSIT_SOURCES.rail.note}</p>
+      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><p className="mt-1">المصدر: {TRANSIT_SOURCES.rail.source}. الأسعار والمواعيد في القائمة مش متراجعة كلها: القطارات اللي عليها «عينة أسعار» بس اتطابقت مع موقع الحجز يوم {ENR_SAMPLE.observedOn} لرحلة {ENR_SAMPLE.tripDate}، وباقي الأسعار والمواعيد محتاجة تأكيد. {TRANSIT_SOURCES.rail.note}</p></details>
       </details>
     </div>}
 
