@@ -26,6 +26,7 @@ import {SUPERJET_SAMPLE} from '../data/superjetSample'
 import {SUPERJET_SAMPLE_24} from '../data/superjetSample24'
 import {SUPERJET_APP_NOTES} from '../data/superjetAppNotes'
 import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
+import {routePriceLabel} from '../utils/routePrice'
 import {haptic} from '../utils/haptics'
 import CommunityTransit from './CommunityTransit'
 import TransferTips from './TransferTips'
@@ -604,6 +605,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         {t.contentEdit?.verification==='unconfirmed'&&<p data-testid="train-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(t.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(t.contentEdit.sourceUrl||'')?t.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. رقم القطار ومحطاته محفوظة؛ المصدر القديم مش اعتماد للمواعيد أو الدرجة المعدلة. راجع الجهة لتاريخ رحلتك.</p>}
         <p className="leading-5">{t.leg.scheduled?'المواعيد المجدولة':'مواعيد استرشادية من الدليل'}: قيام {t.leg.dep||'—'} · وصول {t.leg.arr||'—'}</p>
         {t.unconfirmed&&<p data-testid="train-unconfirmed" className="text-xs leading-6 text-amber-800 dark:text-amber-200">بيانات القطار غير مؤكدة رسمياً — اتأكد من موقع الحجز الرسمي لتاريخ رحلتك.</p>}
+        {routePriceLabel(t)&&<p data-testid="route-start-price" className="text-xs font-bold leading-6 text-amber-800 dark:text-amber-200">{routePriceLabel(t)}</p>}
         {t.sampleDate&&<p data-testid="train-dated-sample" className="text-xs leading-6 text-amber-800 dark:text-amber-200">عينة مواعيد وأسعار ليوم <bdi>{dmy(t.sampleDate)}</bdi> من موقع الحجز الرسمي (اتقرا <bdi>{dmy(t.checkedAt)}</bdi>). المواعيد تتغير حسب اليوم والموسم — اتأكد قبل الحجز.</p>}
         {siteContent.trainNotes[t.no]&&<p className="rounded-xl bg-amber-50 px-3 py-2 leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة من فريق رفيق (آخر مراجعة <bdi dir="ltr" className="whitespace-nowrap">{dmy(siteContent.trainNotes[t.no].reviewedAt)}</bdi>): {siteContent.trainNotes[t.no].note}{siteContent.trainNotes[t.no].source&&<> <a className="font-bold underline" href={siteContent.trainNotes[t.no].source} target="_blank" rel="noopener noreferrer">المصدر</a></>}</p>}
         <details className="rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
@@ -721,6 +723,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             <span><Coins size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
             <span>{item.scheduleVerifiedAt?'الموعد المسجّل':'موعد غير مؤكد (اتأكد من الشركة)'}: {item.schedule||'راجع الشركة'}</span>
+            {routePriceLabel(item)&&<span data-testid="route-start-price" className="w-full font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(item)}</span>}
             {item.duration&&<span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true"/>{item.duration}</span>}
             {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من الشركة قبل التحرك.</span>}
           </div>
