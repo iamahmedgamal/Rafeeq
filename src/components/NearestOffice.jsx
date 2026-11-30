@@ -39,7 +39,7 @@ export default function NearestOffice({ lang = 'ar' }) {
   }
   return <div className="space-y-2" data-testid="nearest-office">
     <button type="button" onClick={locate} disabled={busy}
-      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2.5 text-xs font-bold text-white disabled:opacity-60">
+      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2.5 text-xs font-bold text-brand disabled:opacity-60 dark:border-night-line dark:bg-night-2 dark:text-mint">
       <Compass size={15} aria-hidden="true" />{busy ? (en ? 'Locating you…' : 'بنحدد موقعك...') : (en ? 'Nearest government offices to me' : 'أقرب مكتب حكومي لموقعي دلوقتي')}
     </button>
     {result?.error && <p className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{result.error}</p>}
