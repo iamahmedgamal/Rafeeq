@@ -534,3 +534,7 @@ html:has(.rs-site) { scroll-behavior: smooth; }
   .rs-trust li { align-items: flex-start; line-height: 1.5; text-align: start; }
   .rs-trust svg { margin-top: 3px; }
 }
+@media (min-width: 1024px) {
+  .rs-feature-panel { grid-template-columns: minmax(0, 520px) auto; justify-content: center; gap: 72px; }
+  .rs-feature-shot .rs-phone { width: 380px; }
+}
