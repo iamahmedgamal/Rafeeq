@@ -546,6 +546,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>
               {!b.contentEdit&&b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}
+              {b.fareSourceNote&&<details className="text-xs text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">عن المصدر</summary><p className="mt-1 leading-5">{b.fareSourceNote}</p></details>}
               {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
               {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="ltr" className="whitespace-nowrap">{dmy(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
               {b.unconfirmed&&!b.contentEdit&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.</p>}

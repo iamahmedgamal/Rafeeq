@@ -58,3 +58,14 @@ test('research data: every docs row is within 60 chars, steps within 2 x 80, pas
   assert.ok(SERVICE_RESEARCH['passport-renew'][0].options.some(o => o.feeEgp === 705))
   assert.ok(SERVICE_RESEARCH['vehicle-data-certificate'][0].options.some(o => o.feeEgp === 260))
 })
+
+test('hand mappings: criminal-record gets speed options on every purpose variant, driving renewal and lost map to private-licence types', async () => {
+  const { overlayVariants } = await import('../src/utils/serviceTemplate.js')
+  const { SERVICE_RESEARCH } = await import('../src/data/serviceResearch.js')
+  const V = { 'criminal-record': [{ name: 'للعمل داخل مصر: التقديم في وحدة إصدار', docs: ['x'] }, { name: 'للسفر أو الهجرة: تحقق من متطلبات الجهة', docs: ['y'] }], driving: [{ name: 'تجديد رخصة' }, { name: 'بدل تالف' }] }
+  const o = overlayVariants(V, SERVICE_RESEARCH)
+  for (const v of o['criminal-record']) assert.ok(v.options.length >= 2)
+  assert.deepEqual(o['criminal-record'][0].docs, ['x'])
+  assert.ok(o.driving[0].options.some(x => x.feeEgp === 1140))
+  assert.ok(o.driving[1].options.some(x => x.feeEgp === 1250))
+})

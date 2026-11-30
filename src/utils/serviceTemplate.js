@@ -64,13 +64,25 @@ export const researchFields = type => {
   for (const k of FIELDS) { const val = type[k]; if (Array.isArray(val) ? val.length : (val && val !== 'unknown')) f[k] = val }
   return f
 }
+// Hand-made mappings (parent ruling 30/11): criminal-record fees are by speed, so every purpose variant gets the speed options and keeps its own docs/steps/where.
+const MANUAL = {
+  'criminal-record': { all: ['options', 'sourceNote', 'sources'] },
+  driving: { byName: { 'تجديد رخصة': 'تجديد رخصة قيادة خاصة (10 سنوات)', 'بدل فاقد': 'بدل فاقد أو تالف رخصة قيادة خاصة', 'بدل تالف': 'بدل فاقد أو تالف رخصة قيادة خاصة' } }
+}
 export function overlayVariants(variants, research) {
   if (!research) return variants
   const out = { ...variants }
   for (const id of Object.keys(variants || {})) {
     const types = research[id]
     if (!types) continue
-    out[id] = variants[id].map(v => { const t = matchType(types, v.name, variants[id]); return t ? { ...v, ...researchFields(t) } : v })
+    const man = MANUAL[id]
+    out[id] = variants[id].map(v => {
+      if (man) {
+        if (man.all) { const t = types[0]; if (!t) return v; const f = researchFields(t); const g = {}; for (const k of man.all) if (f[k] !== undefined) g[k] = f[k]; return { ...v, ...g } }
+        if (man.byName && man.byName[v.name]) { const t = types.find(x => x.type === man.byName[v.name]); if (t) return { ...v, ...researchFields(t) } }
+      }
+      const t = matchType(types, v.name, variants[id]); return t ? { ...v, ...researchFields(t) } : v
+    })
   }
   return out
 }
@@ -79,6 +91,9 @@ export function overlayServices(items, variants, research) {
   return items.map(s => {
     const types = research[s.id]
     if (!types || (variants?.[s.id] || []).length) return s
-    return types.length === 1 ? { ...s, ...researchFields(types[0]) } : s
+    if (types.length === 1) return { ...s, ...researchFields(types[0]) }
+    // two types (lost / damaged) with identical fee rows: same single option set
+    if (s.id === 'lost-driving-license') return { ...s, ...researchFields(types[0]) }
+    return s
   })
 }
