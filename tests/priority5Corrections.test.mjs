@@ -1,0 +1,20 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { BUILTIN } from '../src/data/services.js'
+
+const by = id => BUILTIN.find(s => s.id === id)
+
+test('priority5 corrections: online claims match the official pages, fees stay unconfirmed with no number', () => {
+  assert.match(by('id-lost').online, /أونلاين بشروط/)
+  assert.match(by('id-lost').online, /48 ساعة/)
+  assert.match(by('vehicle-license-lost').online, /رخصة القيادة خدمة منفصلة، راجعها على مصر الرقمية/)
+  assert.ok(by('vehicle-license-lost').steps.includes('رخصة القيادة خدمة منفصلة، راجعها على مصر الرقمية'))
+  assert.ok(!/رخصة القيادة[^.]*أونلاين رسميًا/.test(by('vehicle-license-lost').online))
+  assert.match(by('marital-affairs-poa').online, /حضور/)
+  assert.match(by('divorce-doc-mechanized').online, /أونلاين بشروط/)
+  assert.match(by('civil-case-filing-lawyer').online, /للمحامين فقط/)
+  for (const id of ['id-lost', 'vehicle-license-lost', 'marital-affairs-poa', 'divorce-doc-mechanized', 'civil-case-filing-lawyer']) {
+    for (const f of by(id).fees) { assert.equal(f.price, 'غير مؤكد'); assert.equal(f.label, 'ماقدرناش نتأكد من الرسوم') }
+    assert.equal(by(id).checkedAt, '2026-11-30')
+  }
+})
