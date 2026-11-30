@@ -154,7 +154,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   }
 
   const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')].map(normalizeTransitHub)
-  const allBuses=mergeBusCatalog(PUBLIC_BUSES,remoteTransit)
+  const allBuses=mergeBusCatalog(PUBLIC_BUSES,remoteTransit).filter(b=>!b.hidden)
   const trainNumber=no=>catalogSearchKey(no).split(' ')[0]
   const managedTrains=remoteTransit.filter(item=>item.type==='train'&&item.no)
   const managedNumbers=new Set(managedTrains.map(item=>trainNumber(item.no)))
