@@ -2482,5 +2482,47 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://albadeel.org/%d8%a8%d9%8a%d8%b1%d9%8a%d9%84-birell/",
     "checkedAt": "2026-11-30"
   },
+  {
+    "brand": "Evian",
+    "company": "Danone (France)",
+    "source": "https://albadeel.org/%d8%a5%d9%8a%d9%81%d9%8a%d8%a7%d9%86-evian/",
+    "tier": "albadeel-boycott-list",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Kiri",
+    "company": "Bel Group (France)",
+    "source": "https://albadeel.org/%d9%83%d9%8a%d8%b1%d9%8a-kiri/",
+    "tier": "albadeel-boycott-list",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Maybelline",
+    "company": "L'Oréal (France)",
+    "source": "https://albadeel.org/maybelline-%d9%85%d9%8a%d8%a8%d9%8a%d9%84%d9%8a%d9%86/",
+    "tier": "albadeel-boycott-list",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Cerave",
+    "company": "L'Oréal (France)",
+    "source": "https://albadeel.org/cerave-%d8%b3%d9%8a%d8%b1%d8%a7%d9%81%d9%8a/",
+    "tier": "albadeel-boycott-list",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Garnier",
+    "company": "L'Oréal (France)",
+    "source": "https://albadeel.org/loreal-%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d9%84%d9%88%d8%b1%d9%8a%d8%a7%d9%84/",
+    "tier": "albadeel-boycott-list",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Danone Oikos",
+    "company": "Danone (France)",
+    "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
+    "tier": "albadeel-boycott-list",
+    "checkedAt": "2026-11-30"
+  },
   ...IDENTITY_BRAND_REFERENCE
 ]
