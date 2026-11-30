@@ -235,7 +235,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
     <div className="space-y-2 px-1">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
         <button onClick={locateAnyTransit} disabled={nearAllBusy} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60"><Compass size={15}/>{nearAllBusy?'بنحدد موقعك...':'الأقرب ليا من كل المواصلات'}</button>
         {['community','trains','lrt','monorail','metro'].includes(sub)&&<button onClick={()=>{
           haptic(10)
@@ -253,8 +253,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                     : []
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
         }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا (ميكروباص)':sub==='lrt'?'أقرب محطة LRT':sub==='monorail'?'أقرب محطة مونوريل':sub==='trains'?'أقرب محطة قطار':'أقرب محطة مترو'}</button>}
-        {sub!=='community'&&<button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-white px-3.5 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-slate-100"><Plus size={14}/>اقترح خط مواصلات</button>}
-        {onOpenCommunity&&<button onClick={onOpenCommunity} className="rf-glow-comm inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-xs font-extrabold shadow-sm"><MessageCircle size={14} aria-hidden="true"/> اسأل مجرّب (المواصلات)</button>}
+        {sub!=='community'&&<button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 px-2 py-2 text-[11px] font-bold text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"><Plus size={12}/>اقترح خط مواصلات</button>}
+        {onOpenCommunity&&<button onClick={onOpenCommunity} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-2 text-[11px] font-bold text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"><MessageCircle size={12} aria-hidden="true"/> اسأل مجرّب (المواصلات)</button>}
       </div>
     </div>
 
