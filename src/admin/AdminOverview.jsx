@@ -107,6 +107,13 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const platforms = useMemo(() => breakdown(users, u => u.platform, PLATFORM_LABELS), [users])
   const versions = useMemo(() => breakdown(users.filter(u => u.appVersion), u => 'v' + u.appVersion).slice(0, 6), [users])
   const total = d.st?.usersTotal
+  const outdated = useMemo(() => {
+    const cur = String(androidRelease?.version || '').split('.').map(n => parseInt(n, 10))
+    if (cur.length < 2 || cur.some(Number.isNaN)) return null
+    const older = v => { const p = String(v).split('.').map(n => parseInt(n, 10)); for (let i = 0; i < cur.length; i++) { const x = Number.isNaN(p[i]) ? 0 : (p[i] || 0); if (x !== cur[i]) return x < cur[i] }; return false }
+    const withVer = users.filter(u => u.appVersion)
+    return { old: withVer.filter(u => older(u.appVersion)).length, of: withVer.length }
+  }, [users, androidRelease])
   const sampleCount = provider => d.usersLoaded ? users.filter(u => providerOf(u) === provider).length : null
   const providerCount = provider => authStats?.byProvider ? authStats.byProvider[provider] ?? 0 : sampleCount(provider)
   const googleAccountsCount = providerCount('google.com')
@@ -190,7 +197,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Card title="المنصة" subtitle="من عينة المستخدمين المحمّلة فقط">{d.usersLoaded ? <BarList items={platforms} total={users.length} scaleToTotal /> : <Empty title={status('users')} />}</Card>
-        <Card title="إصدارات التطبيق المستخدمة" subtitle="الإصدار المحفوظ في العينة؛ النسب من كل المستخدمين المحمّلين">{d.usersLoaded ? <BarList items={versions} total={users.length} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('users')} />}</Card>
+        <Card title="إصدارات التطبيق المستخدمة" subtitle="الإصدار المحفوظ في العينة؛ النسب من كل المستخدمين المحمّلين">{d.usersLoaded && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">على إصدار أقدم من v{androidRelease.version}: {outdated.old} من {outdated.of}</p>}{d.usersLoaded ? <BarList items={versions} total={users.length} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('users')} />}</Card>
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
           <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
             { label: `زيارات الموقع ضمن أحدث ${eventsCap} حدث / 90 يوم`, value: Array.isArray(events)?countSince(events.filter(e=>e.p==='landing_visit'),e=>e.ts,90*DAY,metricNow):null },
