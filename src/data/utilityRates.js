@@ -1,5 +1,8 @@
 // Other household prices (research 30/11/2026). state: official = read on the official page, estimate = press/people only.
 export const UTILITY_RATES = [
+  { id: 'electricity', title: 'شرائح الكهرباء المنزلية بعد 01/08/2026', state: 'estimate', checkedAt: '2026-11-30',
+    lines: ['المستخدم في الحاسبة (بالقرش): 68، 87، 100، 173، 218، 235، 289، تقدير من 4 مصادر صحفية على الأقل', 'أرقام تانية متداولة: 68، 98، 115، 173، 214، 241، 274 (مصدرين)', 'الشريحة الأولى 68 قرش مؤكدة من بيان الوزارة (31/07/2026)، وباقي الشرائح زيادة متوسطها 12%'],
+    source: 'https://gate.ahram.org.eg/News/5870777.aspx', note: 'جدول جهاز تنظيم مرفق الكهرباء الرسمي الجديد ما اتقراش لسه، فالأرقام دي تقدير.' },
   { id: 'butane', title: 'أنبوبة البوتاجاز', state: 'official', checkedAt: '2026-11-30',
     lines: ['أنبوبة 12.5 كجم منزلي: 275 جنيه', 'أنبوبة 25 كجم تجاري: 550 جنيه', 'سارية من 10/03/2026'],
     source: 'https://www.petroleum.gov.eg/ar-eg/Pages/HomePage.aspx', note: 'الصفحة الرسمية بدون تاريخ، والقرار مؤكد من الصحافة (مصراوي 10/03/2026).' },
