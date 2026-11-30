@@ -1470,7 +1470,7 @@ export default function SuperApp({theme,setTheme}){
     </main>
 
     {exitToast&&<div className="fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 pointer-events-none"><div className="rounded-full bg-nile/95 px-4 py-2 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">اضغط رجوع مرة تانية لإغلاق التطبيق</div></div>}
-    <nav className="rf-tabbar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white pb-[env(safe-area-inset-bottom,0px)] dark:border-night-line dark:bg-night-2" aria-label={lang==='en'?'Main':'التنقل الرئيسي'}>
+    <nav className="rf-tabbar fixed inset-x-0 bottom-0 z-30 md:inset-x-auto md:left-1/2 md:w-[36rem] md:-translate-x-1/2 md:rounded-t-2xl md:border-x border-t border-line bg-white pb-[env(safe-area-inset-bottom,0px)] dark:border-night-line dark:bg-night-2" aria-label={lang==='en'?'Main':'التنقل الرئيسي'}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
           const active=tab===k
