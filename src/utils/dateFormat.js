@@ -54,3 +54,11 @@ export function hijriWords(value = new Date()) {
   if (!Number.isFinite(d.getTime())) return ''
   try { return new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric' }).format(d) } catch { return '' }
 }
+
+// One countdown format for home and the prayer tab: «متبقي 39 د», «متبقي 2 س و 12 د», «متبقي 3 س».
+export function remainingAr(totalMinutes){
+  const t=Math.max(0,Math.floor(Number(totalMinutes)||0))
+  const h=Math.floor(t/60),m=t%60
+  if(!h)return `متبقي ${m} د`
+  return m?`متبقي ${h} س و ${m} د`:`متبقي ${h} س`
+}

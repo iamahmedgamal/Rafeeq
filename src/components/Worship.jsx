@@ -1,3 +1,4 @@
+import { remainingAr } from '../utils/dateFormat'
 import { PRAYER_CITIES } from '../utils/prayerCities'
 import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
@@ -1182,7 +1183,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <div>
                   <div className="flex items-center justify-between text-xs font-extrabold">
                     <span className="whitespace-nowrap">الصلاة القادمة: {prayerProg.nextLabel}</span>
-                    <span className="tabular-nums" style={{ color: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--rf-brand-text))' }}>متبقي {Math.floor(prayerProg.minsLeft / 60)} س و {prayerProg.minsLeft % 60} د</span>
+                    <span className="tabular-nums" style={{ color: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--rf-brand-text))' }}>{remainingAr(prayerProg.minsLeft)}</span>
                   </div>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
                     <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }} />

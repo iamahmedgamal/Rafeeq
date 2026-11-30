@@ -1,5 +1,5 @@
 import { prayerCityLabel } from '../utils/prayerCities'
-import { dmyTime, weekdayAr } from '../utils/dateFormat'
+import { dmyTime, weekdayAr, remainingAr } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -207,7 +207,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             ?<div className="mt-1 flex items-baseline justify-between gap-3">
               <div className="flex items-baseline gap-2">
                 <p className="text-[21px] font-extrabold leading-none">{np.label}</p>
-                <span className="text-xs text-white/80 rf-num">{`متبقي ${hrs?hrs+' س ':''}${mins} د`}</span>
+                <span className="text-xs text-white/80 rf-num">{remainingAr((hrs||0)*60+mins)}</span>
               </div>
               <p className="text-[21px] font-extrabold leading-none rf-num whitespace-nowrap">{formatPrayerTime(np.time,lang)}</p>
             </div>
