@@ -515,7 +515,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     </section>}
 
     <section id="pf-notif" className="mb-5 scroll-mt-20">
-      <h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{en?'Notifications':'الإشعارات'}</h2>
+      <h2 className="sr-only">{en?'Notifications':'الإشعارات'}</h2>
       <NotificationHealth/>
       <div className="mt-2.5 overflow-hidden rounded-[20px] border border-line bg-white dark:border-night-line dark:bg-night-2">
         <PfRow icon={Bell} label={en?'Prayer alerts & sounds':'تنبيهات الصلاة والنغمات'} hint={`${prayersOn} من 5 صلوات · ${nprefs.adhanStyle==='silent'?'صامت':'صوتي'}`} onClick={()=>setSheet('notif')}/>
