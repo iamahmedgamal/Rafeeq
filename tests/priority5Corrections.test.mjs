@@ -18,3 +18,9 @@ test('priority5 corrections: online claims match the official pages, fees stay u
     assert.equal(by(id).checkedAt, '2026-11-30')
   }
 })
+
+test('id-lost: no in-person-only claim for the damaged card survives in the services row or the variants', async () => {
+  const { VARIANTS } = await import('../src/data/variants.js').catch(() => ({}))
+  const txt = JSON.stringify(by('id-lost')) + JSON.stringify(VARIANTS ? VARIANTS['id-lost'] : '')
+  assert.ok(!/للتالف حضوريًا|للتالف بمركز خدمات مصر|بدل تالف: قائمة حضور|محتواها لم يظهر|المحتوى الرقمي الحالي غير ظاهر/.test(txt))
+})
