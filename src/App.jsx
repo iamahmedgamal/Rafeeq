@@ -38,6 +38,7 @@ import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
 import {feeEstimate,feeIsUnconfirmed,formatFeeRange,tripFeeTotals,feeShareLine} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
+import OfficialSources from './components/OfficialSources'
 import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera} from 'lucide-react'
 import {loadRefCollection} from './utils/refCache'
 import RefStatus from './components/RefStatus'
@@ -727,11 +728,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       </div>
     </PfSheet>
     <PfSheet open={sheet==='official'} onClose={closeSheet} title={en?'Official sources':'المصادر الرسمية'}>
-      <div className="space-y-3 text-xs leading-7 text-slate-600 dark:text-slate-300">
-        <p className="rounded-2xl bg-mint-wash/60 p-3 font-bold text-nile dark:bg-brand/15 dark:text-mint">رفيق تطبيق مستقل غير حكومي، ارجع للموقع الرسمي قبل أي إجراء</p>
-        <ul className="space-y-2">{[['khadamatmisr.gov.eg','بوابة خدمات مصر'],['moi.gov.eg','وزارة الداخلية'],['traffic.moi.gov.eg','المرور'],['cso.moi.gov.eg','الأحوال المدنية'],['mfa.gov.eg','وزارة الخارجية'],['moj.gov.eg','وزارة العدل'],['nosi.gov.eg','التأمينات الاجتماعية'],['moe.gov.eg','وزارة التربية والتعليم'],['cairo.gov.eg','محافظة القاهرة']].map(([d,n])=><li key={d}><a href={'https://'+d} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 rounded-xl border border-line p-3 font-bold text-brand dark:border-night-line"><span>{n}</span><bdi dir="ltr" className="break-all underline">{d}</bdi></a></li>)}</ul>
-        <button type="button" onClick={closeSheet} className="mt-2 w-full rounded-xl bg-brand py-2.5 text-center text-xs font-extrabold text-white">رجوع لحسابي</button>
-      </div>
+      <OfficialSources onClose={closeSheet}/>
     </PfSheet>
     <PfSheet open={sheet==='privacy'} onClose={closeSheet} title={en?'Privacy Policy & Data Rights':'سياسة الخصوصية وحذف البيانات'}>
       <div className="space-y-4 text-xs leading-7 text-slate-600 dark:text-slate-300">

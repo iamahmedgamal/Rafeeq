@@ -31,30 +31,30 @@ export const NEW_VISA_RECORDS = [
     "id": "visit-and-work-entry",
     "name": "زيارة ودخول للعمل",
     "eligibility": {
-     "text": "Egyptian-side prior security permit needed for most first-time travellers; Libyan entry visa rules differ by age/sex",
+     "text": "لازم تصريح أمني مسبق من الجانب المصري لمعظم المسافرين لأول مرة، وشروط التأشيرة الليبية بتختلف حسب السن والنوع",
      "src": []
     },
     "documents": [
      {
-      "text": "Passport valid",
+      "text": "جواز سفر ساري",
       "src": []
      }
     ],
     "steps": [
      {
-      "text": "First-time travellers get the security permit before travel",
+      "text": "المسافر لأول مرة بياخد التصريح الأمني قبل السفر",
       "src": [
        "s2"
       ]
      },
      {
-      "text": "Apply at the MFA attestation office, Ahmed Orabi St, Mohandessin, Giza",
+      "text": "قدّم في مكتب التصديقات بوزارة الخارجية، شارع أحمد عرابي، المهندسين، الجيزة",
       "src": [
        "s2"
       ]
      },
      {
-      "text": "Companies sending workers apply at the same office for prior approval",
+      "text": "الشركات اللي بتبعت عمال بتقدّم في نفس المكتب للموافقة المسبقة",
       "src": [
        "s3"
       ]
@@ -64,7 +64,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "رسم",
-      "amount": "Individual path USD 63; corporate path USD 82",
+      "amount": "المسار الفردي 63 دولار، ومسار الشركات 82 دولار",
       "src": [
        "s1"
       ],
@@ -76,8 +76,8 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: 2 to 4 business days, approval as a visa code sent by email (secondary) (مصدر ثانوي، تقدير، اطّلعنا 30/11/2026)",
-     "Egypt MFA: sticking to announced rules avoids denied boarding and lost tickets (خبر أو ثانوي)"
+     "مدة المعالجة: من يومين لـ4 أيام عمل، والموافقة بتوصل ككود تأشيرة على الإيميل (مصدر ثانوي) (مصدر ثانوي، تقدير، اطّلعنا 30/11/2026)",
+     "الخارجية المصرية: الالتزام بالقواعد المعلنة بيمنع رفض الصعود للطيارة وضياع التذاكر (خبر أو ثانوي)"
     ]
    },
    {
@@ -103,7 +103,7 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "Egypt MFA: sticking to announced rules avoids denied boarding and lost tickets (خبر أو ثانوي)"
+     "الخارجية المصرية: الالتزام بالقواعد المعلنة بيمنع رفض الصعود للطيارة وضياع التذاكر (خبر أو ثانوي)"
     ]
    },
    {
@@ -129,7 +129,7 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "Egypt MFA: sticking to announced rules avoids denied boarding and lost tickets (خبر أو ثانوي)"
+     "الخارجية المصرية: الالتزام بالقواعد المعلنة بيمنع رفض الصعود للطيارة وضياع التذاكر (خبر أو ثانوي)"
     ]
    },
    {
@@ -155,7 +155,7 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "Egypt MFA: sticking to announced rules avoids denied boarding and lost tickets (خبر أو ثانوي)"
+     "الخارجية المصرية: الالتزام بالقواعد المعلنة بيمنع رفض الصعود للطيارة وضياع التذاكر (خبر أو ثانوي)"
     ]
    }
   ]
@@ -179,14 +179,14 @@ export const NEW_VISA_RECORDS = [
     "id": "visit",
     "name": "زيارة",
     "eligibility": {
-     "text": "Reported visa-free for Egyptians except males 18-49; confirm with Sudanese embassy",
+     "text": "مذكور إن المصريين معفيين من التأشيرة إلا الذكور من 18 لـ49 سنة. اتأكد من السفارة السودانية",
      "src": []
     },
     "documents": [],
     "steps": [],
     "where": [
      {
-      "text": "Embassy of Sudan in Cairo. New address: Villa 110, St 79, 2nd district, 5th Settlement, New Cairo. Older listed address: 8 Ahmed El-Shatoury St, Dokki. Phones +20 2 3748 5641 and +20 2 2313 1774, email cairo@sudanembassyeg.gov.sd",
+      "text": "سفارة السودان في القاهرة. العنوان الجديد: فيلا 110، شارع 79، الحي الثاني، التجمع الخامس، القاهرة الجديدة. العنوان القديم المذكور: 8 شارع أحمد الشتوري، الدقي. التليفونات +20 2 3748 5641 و +20 2 2313 1774، الإيميل cairo@sudanembassyeg.gov.sd",
       "src": [
        "s1"
       ]
@@ -206,7 +206,7 @@ export const NEW_VISA_RECORDS = [
     },
     "caveats": [
      "أسباب الرفض:  (مصدر ثانوي، تقدير، اطّلعنا 30/11/2026)",
-     "Civil war: UK FCDO advises against travel; Egypt-side advice not checked (رسمي)"
+     "حرب أهلية: الخارجية البريطانية بتنصح بعدم السفر، ونصيحة الخارجية المصرية ما اتراجعتش (رسمي)"
     ]
    },
    {
@@ -232,7 +232,7 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "Civil war: UK FCDO advises against travel; Egypt-side advice not checked (رسمي)"
+     "حرب أهلية: الخارجية البريطانية بتنصح بعدم السفر، ونصيحة الخارجية المصرية ما اتراجعتش (رسمي)"
     ]
    },
    {
@@ -258,7 +258,7 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "Civil war: UK FCDO advises against travel; Egypt-side advice not checked (رسمي)"
+     "حرب أهلية: الخارجية البريطانية بتنصح بعدم السفر، ونصيحة الخارجية المصرية ما اتراجعتش (رسمي)"
     ]
    },
    {
@@ -284,7 +284,7 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "Civil war: UK FCDO advises against travel; Egypt-side advice not checked (رسمي)"
+     "حرب أهلية: الخارجية البريطانية بتنصح بعدم السفر، ونصيحة الخارجية المصرية ما اتراجعتش (رسمي)"
     ]
    },
    {
@@ -310,7 +310,7 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "Civil war: UK FCDO advises against travel; Egypt-side advice not checked (رسمي)"
+     "حرب أهلية: الخارجية البريطانية بتنصح بعدم السفر، ونصيحة الخارجية المصرية ما اتراجعتش (رسمي)"
     ]
    }
   ]
@@ -364,24 +364,24 @@ export const NEW_VISA_RECORDS = [
     "id": "tourist-social-visit",
     "name": "سياحة وزيارة اجتماعية",
     "eligibility": {
-     "text": "Egypt is NOT on Malaysia's visa-required list, so no visa for social visit. Pass is stamped on arrival.",
+     "text": "مصر مش على قائمة الدول اللي محتاجة تأشيرة لماليزيا، فمفيش تأشيرة للزيارة الاجتماعية. الختم بيتحط عند الوصول.",
      "src": []
     },
     "documents": [
      {
-      "text": "Passport with validity (period not confirmed in sources)",
+      "text": "جواز سفر ساري (المدة مش مؤكدة في المصادر)",
       "src": [
        "s2"
       ]
      },
      {
-      "text": "Ticket to home or third country + enough funds",
+      "text": "تذكرة رجوع أو لدولة تانية ومبلغ كافي",
       "src": [
        "s2"
       ]
      },
      {
-      "text": "Not on Malaysian blacklist or prohibited immigrant",
+      "text": "مش على القائمة السودا ولا مصنّف ممنوع دخول",
       "src": [
        "s2"
       ]
@@ -392,7 +392,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "رسم",
-      "amount": "No fee for visa-free social visit found; the only official MY visa fee mentioned is for e-Visa nationalities (not Egypt)",
+      "amount": "ملقيناش رسوم لزيارة اجتماعية من غير تأشيرة، والرسم الرسمي الوحيد المذكور لجنسيات الـe-Visa (مش مصر)",
       "src": [
        "s1"
       ]
@@ -403,25 +403,25 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "أسباب الرفض: Entry can be refused at the border for: no ticket onward, not enough funds, blacklist or prohibited-immigrant status (مصدر رسمي، اطّلعنا 30/11/2026)"
+     "أسباب الرفض: ممكن يترفض دخولك على الحدود لو مفيش تذكرة استكمال، أو فلوس مش كفاية، أو اسمك على القائمة السودا أو مصنّف ممنوع دخول (مصدر رسمي، اطّلعنا 30/11/2026)"
     ]
    },
    {
     "id": "work-employment-pass",
     "name": "عمل (Employment Pass)",
     "eligibility": {
-     "text": "Employer applies, not the worker. Company must be registered with ESD.",
+     "text": "صاحب العمل هو اللي بيقدّم مش العامل. والشركة لازم تكون مسجلة عند ESD.",
      "src": []
     },
     "documents": [
      {
-      "text": "Degree + 3 yrs, or diploma + 5 yrs, or technical cert + 7 yrs",
+      "text": "بكالوريوس + 3 سنين خبرة، أو دبلوم + 5 سنين، أو شهادة فنية + 7 سنين",
       "src": [
        "s3"
       ]
      },
      {
-      "text": "Approval for the post from Expatriate Committee",
+      "text": "موافقة لجنة الأجانب على الوظيفة",
       "src": [
        "s4"
       ]
@@ -430,7 +430,7 @@ export const NEW_VISA_RECORDS = [
     "steps": [],
     "where": [
      {
-      "text": "esd.imi.gov.my (employer account)",
+      "text": "esd.imi.gov.my (حساب صاحب العمل)",
       "src": [
        "s5"
       ]
@@ -449,7 +449,7 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "مدة الصلاحية: contract-based, up to 60 months (مصدر رسمي، اطّلعنا 30/11/2026)"
+     "مدة الصلاحية: حسب العقد، لحد 60 شهر (مصدر رسمي، اطّلعنا 30/11/2026)"
     ]
    },
    {
@@ -461,31 +461,31 @@ export const NEW_VISA_RECORDS = [
     },
     "documents": [
      {
-      "text": "Passport valid 18+ months",
+      "text": "جواز سفر ساري 18 شهر على الأقل",
       "src": [
        "s6"
       ]
      },
      {
-      "text": "Offer letter from the institution",
+      "text": "خطاب قبول من الجهة التعليمية",
       "src": [
        "s6"
       ]
      },
      {
-      "text": "Health declaration form",
+      "text": "استمارة إقرار صحي",
       "src": [
        "s6"
       ]
      },
      {
-      "text": "Academic certificates and transcripts",
+      "text": "الشهادات الدراسية وكشوف الدرجات",
       "src": [
        "s6"
       ]
      },
      {
-      "text": "Passport photo, white background, 35x45 mm",
+      "text": "صورة شخصية خلفية بيضا مقاس 35×45 مم",
       "src": [
        "s6"
       ]
@@ -494,7 +494,7 @@ export const NEW_VISA_RECORDS = [
     "steps": [],
     "where": [
      {
-      "text": "visa.educationmalaysia.gov.my (EMGS) via the institution",
+      "text": "visa.educationmalaysia.gov.my (EMGS) من خلال الجهة التعليمية",
       "src": [
        "s6"
       ]
@@ -613,50 +613,50 @@ export const NEW_VISA_RECORDS = [
     "id": "visitor-visa-trv",
     "name": "زيارة (TRV)",
     "eligibility": {
-     "text": "Egypt is on the Canada list of countries needing a visitor visa.",
+     "text": "مصر على قائمة كندا للدول اللي محتاجة تأشيرة زيارة.",
      "src": [
       "s1"
      ]
     },
     "documents": [
      {
-      "text": "Valid passport",
+      "text": "جواز سفر ساري",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Personalised document checklist generated in the portal",
+      "text": "قائمة أوراق مخصصة بتطلع من البوابة",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Proof of funds: at least 6 months of bank statements",
+      "text": "إثبات مبلغ كافي: كشوف حساب 6 شهور على الأقل",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Trip plan: flights and accommodation",
+      "text": "خطة الرحلة: الطيران والإقامة",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Previous visas copies (recommended)",
+      "text": "صور من التأشيرات القديمة (يُفضّل)",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Invitation letter + proof of relationship if visiting family",
+      "text": "خطاب دعوة + إثبات صلة القرابة لو الزيارة لعيلة",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Scanner or camera and a credit/debit card for payment",
+      "text": "سكانر أو كاميرا وكارت ائتمان أو خصم للدفع",
       "src": [
        "s1"
       ]
@@ -664,25 +664,25 @@ export const NEW_VISA_RECORDS = [
     ],
     "steps": [
      {
-      "text": "Gather documents and check Egypt-specific office requirements",
+      "text": "جهّز الأوراق وراجع متطلبات المكتب الخاص بمصر",
       "src": [
        "s4"
       ]
      },
      {
-      "text": "Apply online in the IRCC Portal and pay fees by card",
+      "text": "قدّم أونلاين على بوابة IRCC وادفع الرسوم بالكارت",
       "src": [
        "s4"
       ]
      },
      {
-      "text": "Book biometrics appointment at the VFS centre in Cairo (as soon as possible)",
+      "text": "احجز ميعاد البصمة في مركز VFS في القاهرة (بأسرع وقت)",
       "src": [
        "s4"
       ]
      },
      {
-      "text": "Wait for processing; passport collected via VFS after decision",
+      "text": "استنى المعالجة، وبتستلم الجواز من VFS بعد القرار",
       "src": [
        "s4"
       ]
@@ -690,7 +690,7 @@ export const NEW_VISA_RECORDS = [
     ],
     "where": [
      {
-      "text": "IRCC online portal; biometrics at VFS Global Cairo",
+      "text": "بوابة IRCC أونلاين، والبصمة في VFS Global القاهرة",
       "src": [
        "s2"
       ]
@@ -698,22 +698,22 @@ export const NEW_VISA_RECORDS = [
     ],
     "costs": [
      {
-      "label": "Processing",
-      "amount": "CAD 100 per person (family of 5+: CAD 500)",
+      "label": "رسوم المعالجة",
+      "amount": "100 دولار كندي للفرد (عيلة 5 أفراد أو أكتر: 500)",
       "src": [
        "s1"
       ]
      },
      {
-      "label": "Biometrics",
-      "amount": "CAD 85 per person (family up to CAD 170)",
+      "label": "البصمة",
+      "amount": "85 دولار كندي للفرد (العيلة لحد 170)",
       "src": [
        "s1"
       ]
      },
      {
-      "label": "VFS Cairo service fee",
-      "amount": "approx CAD 30-50",
+      "label": "رسوم خدمة VFS القاهرة",
+      "amount": "حوالي 30 لـ50 دولار كندي",
       "src": [
        "s2"
       ],
@@ -721,14 +721,14 @@ export const NEW_VISA_RECORDS = [
      }
     ],
     "medical": {
-     "text": "Stay of 6 months or less: usually no medical exam unless certain jobs (health care, labs etc.)",
+     "text": "إقامة 6 شهور أو أقل: غالبًا مفيش فحص طبي إلا لوظايف معينة (رعاية صحية، معامل وغيرها)",
      "src": [
       "s3"
      ]
     },
     "caveats": [
-     "مدة المعالجة: Official: varies by country (live tool at canada.ca/check-processing-times, JS page). Estimate 4-8 weeks from 1 secondary site (مصدر رسمي، اطّلعنا 30/11/2026)",
-     "أسباب الرفض: Not convincing the officer you have ties that take you home، Not convincing the officer you will leave at the end of the stay، Insufficient funds، Health or criminal/immigration inadmissibility، Refusal letter lists the reasons (مصدر رسمي، اطّلعنا 30/11/2026)"
+     "مدة المعالجة: رسميًا بتختلف حسب الدولة (أداة مباشرة على canada.ca/check-processing-times). تقدير من موقع ثانوي واحد: 4 لـ8 أسابيع (مصدر رسمي، اطّلعنا 30/11/2026)",
+     "أسباب الرفض: عدم إقناع الضابط إن عندك ارتباطات ترجّعك بلدك، عدم إقناعه إنك هتغادر بعد انتهاء الإقامة، مبلغ غير كافي، مانع صحي أو جنائي أو هجرة. خطاب الرفض بيوضح الأسباب (مصدر رسمي، اطّلعنا 30/11/2026)"
     ]
    },
    {
@@ -744,7 +744,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "رسم",
-      "amount": "Study permit CAD 150 (+ biometrics CAD 85)",
+      "amount": "تصريح دراسة 150 دولار كندي (+ بصمة 85 دولار كندي)",
       "src": [
        "s5"
       ]
@@ -755,7 +755,7 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: varies by country (مصدر رسمي، اطّلعنا 30/11/2026)"
+     "مدة المعالجة: بتختلف حسب الدولة (مصدر رسمي، اطّلعنا 30/11/2026)"
     ]
    },
    {
@@ -771,7 +771,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "رسم",
-      "amount": "Work permit CAD 155 per person; employer-specific also has employer fees",
+      "amount": "تصريح عمل 155 دولار كندي للفرد، والتصريح المرتبط بصاحب عمل ليه رسوم تانية على صاحب العمل",
       "src": [
        "s6"
       ]
@@ -852,24 +852,24 @@ export const NEW_VISA_RECORDS = [
     "id": "visitor-600",
     "name": "زيارة (فئة 600)",
     "eligibility": {
-     "text": "Egypt is not on the ETA or eVisitor lists, so apply for Visitor visa subclass 600 online.",
+     "text": "مصر مش على قوائم ETA ولا eVisitor، فقدّم على تأشيرة الزيارة فئة 600 أونلاين.",
      "src": []
     },
     "documents": [
      {
-      "text": "Return ticket and evidence of ties to Egypt (job, family, property)",
+      "text": "تذكرة رجوع وإثبات ارتباطك بمصر (شغل، عيلة، ملكية)",
       "src": [
        "s3"
       ]
      },
      {
-      "text": "Evidence of funds and trip purpose",
+      "text": "إثبات مبلغ كافي وغرض الرحلة",
       "src": [
        "s3"
       ]
      },
      {
-      "text": "Do not book flights before the decision",
+      "text": "ما تحجزش طيران قبل القرار",
       "src": [
        "s4"
       ]
@@ -877,25 +877,25 @@ export const NEW_VISA_RECORDS = [
     ],
     "steps": [
      {
-      "text": "Create an ImmiAccount",
+      "text": "اعمل حساب ImmiAccount",
       "src": [
        "s5"
       ]
      },
      {
-      "text": "Lodge the 600 application online and pay the charge",
+      "text": "قدّم طلب الفئة 600 أونلاين وادفع الرسوم",
       "src": [
        "s5"
       ]
      },
      {
-      "text": "Upload documents; complete health exam if requested (HAP ID)",
+      "text": "ارفع الأوراق واعمل الفحص الصحي لو اتطلب (رقم HAP ID)",
       "src": [
        "s5"
       ]
      },
      {
-      "text": "Wait for the decision",
+      "text": "استنى القرار",
       "src": [
        "s5"
       ]
@@ -905,7 +905,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "رسم",
-      "amount": "AUD 250 (outside Australia)",
+      "amount": "250 دولار أسترالي (من خارج أستراليا)",
       "src": [
        "s1"
       ],
@@ -913,15 +913,15 @@ export const NEW_VISA_RECORDS = [
      }
     ],
     "medical": {
-     "text": "Only if requested, via a HAP ID at approved panel physician; age 75+ visitors get a medical (secondary)",
+     "text": "بس لو اتطلب، من خلال رقم HAP ID عند دكتور معتمد. اللي عمرهم 75 سنة فأكتر بيتطلب منهم فحص (مصدر ثانوي)",
      "src": [
       "s2"
      ]
     },
     "caveats": [
-     "مدة المعالجة: 50% in 21 days, 90% in 31 days (all nationalities) (مصدر ثانوي، تقدير، اطّلعنا 30/11/2026)",
-     "مدة الصلاحية: Usually 3 months stay, up to 12 months (مصدر ثانوي، تقدير، اطّلعنا 30/11/2026)",
-     "أسباب الرفض: Not satisfying the genuine temporary stay criterion (clause 600.211): limited previous international travel, weak ties/return evidence, funds unclear (مصدر رسمي، اطّلعنا 30/11/2026)"
+     "مدة المعالجة: 50% في 21 يوم، و90% في 31 يوم (لكل الجنسيات) (مصدر ثانوي، تقدير، اطّلعنا 30/11/2026)",
+     "مدة الصلاحية: غالبًا إقامة 3 شهور، ولحد 12 شهر (مصدر ثانوي، تقدير، اطّلعنا 30/11/2026)",
+     "أسباب الرفض: عدم تحقق شرط الإقامة المؤقتة الحقيقية (البند 600.211): سفر دولي قليل قبل كده، ارتباطات أو إثبات رجوع ضعيف، أو مبلغ مش واضح (مصدر رسمي، اطّلعنا 30/11/2026)"
     ]
    },
    {
@@ -936,8 +936,8 @@ export const NEW_VISA_RECORDS = [
     "where": [],
     "costs": [
      {
-      "label": "Student visa 500",
-      "amount": "AUD 2,500 main applicant, 1,530 each adult family member, 500 each child",
+      "label": "تأشيرة الطالب فئة 500",
+      "amount": "2,500 دولار أسترالي للمتقدم الأساسي، و1,530 لكل فرد بالغ في العيلة، و500 لكل طفل",
       "src": [
        "s1"
       ],
@@ -1034,8 +1034,8 @@ export const NEW_VISA_RECORDS = [
     "where": [],
     "costs": [
      {
-      "label": "482 Skills in Demand",
-      "amount": "AUD 4,015 main applicant; 186 ENS and 494: AUD 6,140; 189 Skilled Independent: AUD 6,135",
+      "label": "فئة 482 (Skills in Demand)",
+      "amount": "4,015 دولار أسترالي للمتقدم الأساسي. فئة 186 ENS و494: 6,140 دولار أسترالي. فئة 189: 6,135 دولار أسترالي",
       "src": [
        "s1"
       ],
@@ -1060,8 +1060,8 @@ export const NEW_VISA_RECORDS = [
     "where": [],
     "costs": [
      {
-      "label": "Partner visa",
-      "amount": "AUD 11,710 main applicant (one charge for temporary and permanent stages); Child 101/802: AUD 4,040",
+      "label": "تأشيرة الشريك",
+      "amount": "11,710 دولار أسترالي للمتقدم الأساسي (رسم واحد للمرحلتين المؤقتة والدائمة). الطفل فئة 101/802: 4,040 دولار أسترالي",
       "src": [
        "s1"
       ],
@@ -1081,7 +1081,7 @@ export const NEW_VISA_RECORDS = [
   "country": "الكويت",
   "countryEn": "Kuwait",
   "readAt": "2026-11-30",
-  "intro": "ملخص المصدر (بالإنجليزي): Egypt is NOT on Kuwait's tourist eVisa/VOA country list. Egyptians travel on sponsored visas (family/commercial visit via sponsor in Kuwait) or work visas; GCC-resident Egyptians with eligible professions can get eVisa/VOA. Embassy route in Cairo for work/join-family.",
+  "intro": "ملخص المصدر: مصر مش على قائمة الكويت للتأشيرة السياحية الإلكترونية أو عند الوصول. المصريين بيسافروا بتأشيرة بكفالة (زيارة عائلية أو تجارية عن طريق كفيل في الكويت) أو تأشيرة عمل. المصريين المقيمين في دول الخليج بمهن مؤهلة ممكن ياخدوا التأشيرة الإلكترونية أو عند الوصول. وفيه مسار عن طريق السفارة في القاهرة للعمل أو لمّ الشمل.",
   "sources": [
    {
     "id": "s1",
@@ -1119,7 +1119,7 @@ export const NEW_VISA_RECORDS = [
     "id": "tourist",
     "name": "سياحية",
     "eligibility": {
-     "text": "Tourist eVisa/VOA: NOT available for Egyptian passports (official eligible-countries list excludes Egypt) · GCC-resident Egyptians with eligible professions: eVisa/VOA available · Commercial/family visit via sponsor in Kuwait (sponsored route)",
+     "text": "التأشيرة السياحية الإلكترونية أو عند الوصول: مش متاحة لجوازات السفر المصرية (القائمة الرسمية مش فيها مصر). المصريين المقيمين في الخليج بمهن مؤهلة: متاحة. زيارة تجارية أو عائلية بكفيل في الكويت (مسار الكفالة)",
      "src": [
       "s1",
       "s2"
@@ -1127,19 +1127,19 @@ export const NEW_VISA_RECORDS = [
     },
     "documents": [
      {
-      "text": "Passport 6+ months; no security restriction",
+      "text": "جواز ساري 6 شهور أو أكتر، ومفيش منع أمني",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "GCC residence copy showing profession (GCC-resident route)",
+      "text": "صورة من الإقامة الخليجية بتوضح المهنة (لمسار المقيم في الخليج)",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Confirmed ticket + hotel booking + recent photo",
+      "text": "تذكرة مؤكدة + حجز فندق + صورة حديثة",
       "src": [
        "s1"
       ]
@@ -1147,77 +1147,77 @@ export const NEW_VISA_RECORDS = [
     ],
     "steps": [
      {
-      "text": "GCC-resident: apply on kuwaitvisa.moi.gov.kw or on arrival",
+      "text": "المقيم في الخليج: قدّم على kuwaitvisa.moi.gov.kw أو عند الوصول",
       "src": []
      },
      {
-      "text": "Others: sponsor in Kuwait files visit application at General Dept of Immigration",
+      "text": "غيرهم: الكفيل في الكويت بيقدّم طلب الزيارة في الإدارة العامة للهجرة",
       "src": []
      }
     ],
     "where": [
      {
-      "text": "kuwaitvisa.moi.gov.kw (eligible categories); sponsor via MOI Kuwait",
+      "text": "kuwaitvisa.moi.gov.kw (للفئات المؤهلة)، والكفيل عن طريق وزارة الداخلية الكويتية",
       "src": []
      }
     ],
     "costs": [
      {
-      "label": "Tourist visa (eligible categories)",
-      "amount": "KWD 3 (may vary by nationality) (حوالي 535 جنيه، تقريبي)",
+      "label": "تأشيرة سياحية (للفئات المؤهلة)",
+      "amount": "3 دينار كويتي (ممكن تختلف حسب الجنسية) (حوالي 535 جنيه، تقريبي)",
       "src": [
        "s1"
       ]
      }
     ],
     "medical": {
-     "text": "None for visit",
+     "text": "مفيش للزيارة",
      "src": []
     },
     "caveats": [
      "المصدر بيقول إن المصريين مش مشمولين بالنوع ده بالطريقة العادية",
-     "مدة المعالجة: Unknown - not published on the official page",
-     "الصلاحية: Visa valid 1 month from issue; single entry; stay up to 3 months; overstay KWD 10/day + possible ban",
-     "أسباب رفض مذكورة: Security restriction flag، Profession not on GCC-resident eligible list",
-     "غير مؤكد: Current availability of unsponsored tourist visas for Egyptians in Egypt: none found in official sources; embassy directs visit visas to the online platform"
+     "مدة المعالجة: غير معروفة، مش منشورة على الصفحة الرسمية",
+     "الصلاحية: التأشيرة سارية شهر من الإصدار، دخول مرة واحدة، والإقامة لحد 3 شهور. تجاوز المدة: 10 دينار كويتي في اليوم وممكن منع دخول",
+     "أسباب رفض مذكورة: علامة منع أمني، مهنة مش على قائمة المقيمين في الخليج المؤهلة",
+     "غير مؤكد: التأشيرة السياحية من غير كفيل للمصريين في مصر مش متاحة حاليًا حسب المصادر الرسمية. السفارة بتوجّه تأشيرات الزيارة للمنصة الإلكترونية"
     ]
    },
    {
     "id": "family-visit",
     "name": "زيارة عائلية",
     "eligibility": {
-     "text": "Sponsor (Kuwaiti or resident) applies at General Department of Immigration",
+     "text": "الكفيل (كويتي أو مقيم) بيقدّم في الإدارة العامة للهجرة",
      "src": [
       "s3"
      ]
     },
     "documents": [
      {
-      "text": "Visit application form",
+      "text": "استمارة طلب الزيارة",
       "src": [
        "s3"
       ]
      },
      {
-      "text": "Visitor passport copy (6+ months)",
+      "text": "صورة جواز الزائر (ساري 6 شهور أو أكتر)",
       "src": [
        "s3"
       ]
      },
      {
-      "text": "Kinship proof (embassy oath certificates not accepted)",
+      "text": "إثبات القرابة (شهادات القسم من السفارة مش مقبولة)",
       "src": [
        "s3"
       ]
      },
      {
-      "text": "Sponsor recent salary certificate",
+      "text": "شهادة مرتب حديثة للكفيل",
       "src": [
        "s3"
       ]
      },
      {
-      "text": "Sponsor Civil ID copy",
+      "text": "صورة البطاقة المدنية للكفيل",
       "src": [
        "s3"
       ]
@@ -1225,49 +1225,49 @@ export const NEW_VISA_RECORDS = [
     ],
     "steps": [
      {
-      "text": "Sponsor submits at Immigration dept in governorate",
+      "text": "الكفيل بيقدّم في إدارة الهجرة بالمحافظة",
       "src": []
      },
      {
-      "text": "Pay fees",
+      "text": "ادفع الرسوم",
       "src": []
      },
      {
-      "text": "Visa sent to visitor for travel",
+      "text": "التأشيرة بتتبعت للزائر عشان يسافر",
       "src": []
      }
     ],
     "where": [
      {
-      "text": "General Department of Immigration (Kuwait); e.gov.kw info",
+      "text": "الإدارة العامة للهجرة (الكويت)، ومعلومات على e.gov.kw",
       "src": []
      }
     ],
     "costs": [
      {
-      "label": "Family visit visa",
-      "amount": "KWD 10 per month (fixed) + variable fees (حوالي 1780/month جنيه، تقريبي)",
+      "label": "تأشيرة زيارة عائلية",
+      "amount": "10 دينار كويتي في الشهر (ثابت) + رسوم متغيرة (حوالي 1780/شهر جنيه، تقريبي)",
       "src": [
        "s3"
       ]
      }
     ],
     "medical": {
-     "text": "None for visit",
+     "text": "مفيش للزيارة",
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: Unknown - not published",
-     "الصلاحية: Per issued duration (month-based fees)",
-     "أسباب رفض مذكورة: Insufficient sponsor salary، Unrecognised kinship proof",
-     "غير مؤكد: Minimum sponsor salary figure not stated on the official page"
+     "مدة المعالجة: غير معروفة، مش منشورة",
+     "الصلاحية: حسب المدة المصدرة (الرسوم بالشهر)",
+     "أسباب رفض مذكورة: مرتب الكفيل مش كافي، إثبات قرابة مش معترف بيه",
+     "غير مؤكد: الحد الأدنى لمرتب الكفيل مش مذكور في الصفحة الرسمية"
     ]
    },
    {
     "id": "work",
     "name": "عمل (المادة 18)",
     "eligibility": {
-     "text": "Employer: PAM work permit (As-hal) then MOI work entry visa; Article 18 residence after arrival",
+     "text": "صاحب العمل: تصريح عمل من الهيئة العامة للقوى العاملة (As-hal) وبعدين تأشيرة دخول عمل من الداخلية. إقامة المادة 18 بعد الوصول",
      "src": [
       "s4",
       "s3"
@@ -1275,31 +1275,31 @@ export const NEW_VISA_RECORDS = [
     },
     "documents": [
      {
-      "text": "PAM work permit (employer, As-hal service)",
+      "text": "تصريح عمل الهيئة العامة للقوى العاملة (صاحب العمل، خدمة As-hal)",
       "src": [
        "s4"
       ]
      },
      {
-      "text": "Passport valid 2+ years at application",
+      "text": "جواز ساري سنتين أو أكتر وقت التقديم",
       "src": [
        "s4"
       ]
      },
      {
-      "text": "Criminal record cert <3 months, MFA+embassy attested",
+      "text": "صحيفة حالة جنائية أقل من 3 شهور، مصدّقة من الخارجية والسفارة",
       "src": [
        "s4"
       ]
      },
      {
-      "text": "Company signature authorisation",
+      "text": "تفويض بتوقيع الشركة",
       "src": [
        "s4"
       ]
      },
      {
-      "text": "Post-arrival: medical, biometrics, health insurance",
+      "text": "بعد الوصول: فحص طبي وبصمة وتأمين صحي",
       "src": [
        "s4"
       ]
@@ -1307,90 +1307,90 @@ export const NEW_VISA_RECORDS = [
     ],
     "steps": [
      {
-      "text": "Employer gets PAM permit then MOI work entry visa",
+      "text": "صاحب العمل بياخد تصريح الهيئة وبعدين تأشيرة دخول العمل من الداخلية",
       "src": []
      },
      {
-      "text": "Attest criminal record (Egypt MFA then Kuwait embassy, Dokki office)",
+      "text": "صدّق صحيفة الحالة الجنائية (الخارجية المصرية وبعدين السفارة الكويتية، مكتب الدقي)",
       "src": []
      },
      {
-      "text": "Travel; medical at Expatriate Labourer Examination Centre",
+      "text": "السفر، والفحص الطبي في مركز فحص العمالة الوافدة",
       "src": []
      },
      {
-      "text": "Biometric fingerprints (Sahel/Meta appointment)",
+      "text": "بصمة الأصابع (ميعاد Sahel/Meta)",
       "src": []
      },
      {
-      "text": "Article 18 residence via Sahel; Civil ID from PACI within 1 month",
+      "text": "إقامة المادة 18 عن طريق Sahel، والبطاقة المدنية من PACI خلال شهر",
       "src": []
      }
     ],
     "where": [
      {
-      "text": "Employer: As-hal/PAM + MOI Immigration; Egypt side: Kuwait embassy Cairo (Dokki attestation office, 12 Nabil El-Wakkad St)",
+      "text": "صاحب العمل: As-hal والهيئة العامة للقوى العاملة والهجرة. من الجانب المصري: السفارة الكويتية في القاهرة (مكتب التصديقات بالدقي، 12 Nabil El-Wakkad St)",
       "src": []
      }
     ],
     "costs": [
      {
-      "label": "Article 18 residence",
-      "amount": "KWD 20 (variable fee) (حوالي 3560 جنيه، تقريبي)",
+      "label": "إقامة المادة 18",
+      "amount": "20 دينار كويتي (رسم متغير) (حوالي 3560 جنيه، تقريبي)",
       "src": [
        "s4"
       ]
      },
      {
-      "label": "Civil ID late registration fine",
-      "amount": "KWD 20 (حوالي 3560 جنيه، تقريبي)",
+      "label": "غرامة التسجيل المتأخر للبطاقة المدنية",
+      "amount": "20 دينار كويتي (حوالي 3560 جنيه، تقريبي)",
       "src": [
        "s4"
       ]
      },
      {
-      "label": "Wafid appointment",
-      "amount": "USD 10 (حوالي 547 جنيه، تقريبي)",
+      "label": "ميعاد وافد",
+      "amount": "10 دولار (حوالي 547 جنيه، تقريبي)",
       "src": [
        "s5"
       ]
      },
      {
-      "label": "Kuwait embassy attestation (Cairo)",
-      "amount": "EGP 1500 per document (report) (حوالي 1500 جنيه، تقريبي)",
+      "label": "تصديق السفارة الكويتية (القاهرة)",
+      "amount": "1500 جنيه للمستند الواحد (تقرير) (حوالي 1500 جنيه، تقريبي)",
       "src": [
        "s2"
       ]
      }
     ],
     "medical": {
-     "text": "Post-arrival screening: HIV, hepatitis B/C, TB, malaria; Wafid pre-departure booking also applies for GCC (Egypt listed on wafid.com)",
+     "text": "فحص بعد الوصول: HIV والتهاب كبدي B/C والدرن والملاريا. وكمان حجز وافد قبل السفر ينطبق على دول الخليج (مصر مدرجة على wafid.com)",
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: Not officially published; allow margin (report)",
-     "الصلاحية: Article 18 residence renewable annually (not verified in checked sources)",
-     "أسباب رفض مذكورة: Passport under 2 years validity، Criminal record older than 3 months or unattested، Medical unfit result، Missing biometric appointment",
-     "غير مؤكد: PAM permit and entry visa fees not confirmed on official page (shown at payment)"
+     "مدة المعالجة: مش منشورة رسميًا، سيب هامش وقت (تقرير)",
+     "الصلاحية: إقامة المادة 18 بتتجدد سنويًا (مش متحقق منها في المصادر)",
+     "أسباب رفض مذكورة: جواز أقل من سنتين صلاحية، صحيفة جنائية أقدم من 3 شهور أو مش مصدّقة، نتيجة طبية غير لائقة، عدم حجز ميعاد البصمة",
+     "غير مؤكد: رسوم تصريح الهيئة وتأشيرة الدخول مش مؤكدة في الصفحة الرسمية (بتظهر عند الدفع)"
     ]
    },
    {
     "id": "study",
     "name": "دراسة",
     "eligibility": {
-     "text": "University admission then visa via Kuwait embassy",
+     "text": "قبول جامعي وبعدين تأشيرة عن طريق السفارة الكويتية",
      "src": []
     },
     "documents": [
      {
-      "text": "University acceptance letter",
+      "text": "خطاب قبول الجامعة",
       "src": []
      }
     ],
     "steps": [],
     "where": [
      {
-      "text": "Kuwait embassy Cairo",
+      "text": "السفارة الكويتية في القاهرة",
       "src": []
      }
     ],
@@ -1403,13 +1403,13 @@ export const NEW_VISA_RECORDS = [
      }
     ],
     "medical": {
-     "text": "Unknown",
+     "text": "غير معروف",
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: Unknown",
-     "الصلاحية: Unknown",
-     "غير مؤكد: No checkable source for Kuwait study visa details for Egyptians within time budget"
+     "مدة المعالجة: غير معروفة",
+     "الصلاحية: غير معروفة",
+     "غير مؤكد: مفيش مصدر نقدر نتحقق منه لتفاصيل تأشيرة الدراسة في الكويت للمصريين في الوقت المتاح"
     ]
    },
    {
@@ -1435,9 +1435,9 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: Unknown",
-     "الصلاحية: Unknown",
-     "غير مؤكد: Kuwait transit visa rules for Egyptians not verified in checked sources"
+     "مدة المعالجة: غير معروفة",
+     "الصلاحية: غير معروفة",
+     "غير مؤكد: قواعد تأشيرة العبور للكويت للمصريين مش متحقق منها في المصادر"
     ]
    }
   ]
@@ -1447,7 +1447,7 @@ export const NEW_VISA_RECORDS = [
   "country": "لبنان",
   "countryEn": "Lebanon",
   "readAt": "2026-11-30",
-  "intro": "ملخص المصدر (بالإنجليزي): Egyptians get a 1-month visa on arrival at Beirut airport (extendable to 3) under conditions, or a prior visa from the embassy in Cairo. Egyptian women travellers need prior General Security approval. No entry with Israeli stamps.",
+  "intro": "ملخص المصدر: المصريين بياخدوا تأشيرة شهر عند الوصول في مطار بيروت (تتمد لـ3 شهور) بشروط، أو تأشيرة مسبقة من السفارة في القاهرة. المسافرات المصريات محتاجات موافقة مسبقة من الأمن العام. مفيش دخول بأختام إسرائيلية.",
   "sources": [
    {
     "id": "s1",
@@ -1467,7 +1467,7 @@ export const NEW_VISA_RECORDS = [
     "id": "tourist",
     "name": "سياحية",
     "eligibility": {
-     "text": "Visa on arrival - Beirut Rafic Hariri Intl Airport ONLY · Prior visa from Lebanese embassy Cairo / consulate Alexandria · GCC-resident professionals (business, managers, doctors, engineers, lawyers): visa up to 11 months at border",
+     "text": "تأشيرة عند الوصول في مطار بيروت رفيق الحريري الدولي بس · تأشيرة مسبقة من السفارة اللبنانية في القاهرة أو القنصلية في الإسكندرية · المهنيين المقيمين في الخليج (أعمال، مديرين، دكاترة، مهندسين، محامين): تأشيرة لحد 11 شهر عند الحدود",
      "src": [
       "s1",
       "s2"
@@ -1475,37 +1475,37 @@ export const NEW_VISA_RECORDS = [
     },
     "documents": [
      {
-      "text": "Non-refundable round-trip ticket",
+      "text": "تذكرة ذهاب وعودة غير قابلة للاسترداد",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Hotel booking or full address + phone",
+      "text": "حجز فندق أو عنوان كامل + رقم تليفون",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "USD 2000 cash or certified cheque of same value",
+      "text": "2000 دولار كاش أو شيك مصدّق بنفس القيمة",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Passport valid 6+ months (recommended)",
+      "text": "جواز ساري 6 شهور أو أكتر (يُفضّل)",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Women travellers: prior General Security approval",
+      "text": "المسافرات: موافقة مسبقة من الأمن العام",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "No Israeli visa/stamps in passport",
+      "text": "مفيش تأشيرات أو أختام إسرائيلية في الجواز",
       "src": [
        "s1"
       ]
@@ -1513,80 +1513,80 @@ export const NEW_VISA_RECORDS = [
     ],
     "steps": [
      {
-      "text": "VOA: present documents at Beirut airport, get 1-month stamp",
+      "text": "التأشيرة عند الوصول: قدّم الأوراق في مطار بيروت وخد ختم شهر",
       "src": []
      },
      {
-      "text": "Extend at General Security inside Lebanon up to 3 months",
+      "text": "مدّ الإقامة في الأمن العام جوه لبنان لحد 3 شهور",
       "src": []
      },
      {
-      "text": "Embassy route: apply ~1 month before travel; security review in Lebanon",
+      "text": "مسار السفارة: قدّم قبل السفر بحوالي شهر، وفيه مراجعة أمنية في لبنان",
       "src": []
      },
      {
-      "text": "Conference attendees exempt from hotel+cash conditions with invitation proof",
+      "text": "حضور المؤتمرات معفيين من شرط الفندق والكاش لو معاهم إثبات الدعوة",
       "src": []
      }
     ],
     "where": [
      {
-      "text": "Beirut airport (VOA); Lebanese Embassy, 22 Mansour Mohamed St, Zamalek, Cairo; Alexandria consulate",
+      "text": "مطار بيروت (تأشيرة عند الوصول)، والسفارة اللبنانية، 22 شارع منصور محمد، الزمالك، القاهرة، وقنصلية الإسكندرية",
       "src": []
      }
     ],
     "costs": [
      {
-      "label": "Tourist visa fee",
-      "amount": "LBP 2,000,000 (~USD 22) (حوالي 1220 جنيه، تقريبي)",
+      "label": "رسم التأشيرة السياحية",
+      "amount": "2,000,000 ليرة لبنانية (حوالي 22 دولار) (حوالي 1220 جنيه، تقريبي)",
       "src": [
        "s2"
       ]
      },
      {
-      "label": "Extension",
-      "amount": "LBP 2,000,000 (حوالي 1220 جنيه، تقريبي)",
+      "label": "التمديد",
+      "amount": "2,000,000 ليرة لبنانية (حوالي 1220 جنيه، تقريبي)",
       "src": [
        "s2"
       ]
      }
     ],
     "medical": {
-     "text": "None stated",
+     "text": "مفيش مذكور",
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: VOA immediate; embassy route ~1 month (security review)",
-     "الصلاحية: VOA: 1 month extendable to 3. Embassy visa: use within 90 days; stays 15 days-6 months by type",
-     "أسباب رفض مذكورة: Missing $2000 cash/certified cheque or non-refundable ticket، No prior approval (women travellers category)، Israeli stamps in passport، Incomplete host address (report, 1 source)",
-     "غير مؤكد: Embassy visa fee in EGP not published online - confirm with embassy",
-     "غير مؤكد: Land/sea entry requires prior visa (not VOA)"
+     "مدة المعالجة: عند الوصول فورية، ومسار السفارة حوالي شهر (مراجعة أمنية)",
+     "الصلاحية: عند الوصول شهر وتتمد لـ3 شهور. تأشيرة السفارة: استخدمها خلال 90 يوم، والإقامة من 15 يوم لـ6 شهور حسب النوع",
+     "أسباب رفض مذكورة: مفيش 2000 دولار كاش أو شيك مصدّق أو تذكرة غير قابلة للاسترداد، مفيش موافقة مسبقة (فئة المسافرات)، أختام إسرائيلية في الجواز، عنوان الإقامة ناقص (تقرير، مصدر واحد)",
+     "غير مؤكد: رسم تأشيرة السفارة بالجنيه مش منشور أونلاين، اتأكد من السفارة",
+     "غير مؤكد: الدخول برًا أو بحرًا بيحتاج تأشيرة مسبقة (مش عند الوصول)"
     ]
    },
    {
     "id": "work",
     "name": "عمل",
     "eligibility": {
-     "text": "Prior authorisation from General Security + Ministry of Labour work permit",
+     "text": "تصريح مسبق من الأمن العام + تصريح عمل من وزارة العمل",
      "src": [
       "s2"
      ]
     },
     "documents": [
      {
-      "text": "Mandatory prior approval from General Security",
+      "text": "موافقة مسبقة إجبارية من الأمن العام",
       "src": [
        "s2"
       ]
      },
      {
-      "text": "Work visa duration 3 months after approval",
+      "text": "تأشيرة العمل مدتها 3 شهور بعد الموافقة",
       "src": [
        "s2"
       ]
      },
      {
-      "text": "Employer in Lebanon initiates permit",
+      "text": "صاحب العمل في لبنان هو اللي بيبدأ التصريح",
       "src": [
        "s2"
       ]
@@ -1594,21 +1594,21 @@ export const NEW_VISA_RECORDS = [
     ],
     "steps": [
      {
-      "text": "Employer applies for work permit",
+      "text": "صاحب العمل بيقدّم على تصريح العمل",
       "src": []
      },
      {
-      "text": "General Security prior authorisation",
+      "text": "تصريح مسبق من الأمن العام",
       "src": []
      },
      {
-      "text": "Work visa issued for 3 months",
+      "text": "تأشيرة العمل بتتصدر لمدة 3 شهور",
       "src": []
      }
     ],
     "where": [
      {
-      "text": "Lebanese embassy Cairo after approvals",
+      "text": "السفارة اللبنانية في القاهرة بعد الموافقات",
       "src": []
      }
     ],
@@ -1621,14 +1621,14 @@ export const NEW_VISA_RECORDS = [
      }
     ],
     "medical": {
-     "text": "Unknown - not verified",
+     "text": "غير معروف، مش متحقق منه",
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: ~1 month for approval (report)",
-     "الصلاحية: 3 months post-approval",
-     "أسباب رفض مذكورة: No prior authorisation",
-     "غير مؤكد: Work permit fees not verified"
+     "مدة المعالجة: حوالي شهر للموافقة (تقرير)",
+     "الصلاحية: 3 شهور بعد الموافقة",
+     "أسباب رفض مذكورة: مفيش تصريح مسبق",
+     "غير مؤكد: رسوم تصريح العمل مش متحقق منها"
     ]
    },
    {
@@ -1642,7 +1642,7 @@ export const NEW_VISA_RECORDS = [
     "steps": [],
     "where": [
      {
-      "text": "Lebanese embassy Cairo",
+      "text": "السفارة اللبنانية في القاهرة",
       "src": []
      }
     ],
@@ -1659,9 +1659,9 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: Unknown",
-     "الصلاحية: Unknown",
-     "غير مؤكد: Study visa details for Egyptians not verified in checked sources"
+     "مدة المعالجة: غير معروفة",
+     "الصلاحية: غير معروفة",
+     "غير مؤكد: تفاصيل تأشيرة الدراسة للمصريين مش متحقق منها في المصادر"
     ]
    },
    {
@@ -1687,9 +1687,9 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: Unknown",
-     "الصلاحية: Unknown",
-     "غير مؤكد: Transit rules for Egyptians not verified in checked sources"
+     "مدة المعالجة: غير معروفة",
+     "الصلاحية: غير معروفة",
+     "غير مؤكد: قواعد العبور للمصريين مش متحقق منها في المصادر"
     ]
    }
   ]
@@ -1699,7 +1699,7 @@ export const NEW_VISA_RECORDS = [
   "country": "العراق",
   "countryEn": "Iraq",
   "readAt": "2026-11-30",
-  "intro": "ملخص المصدر (بالإنجليزي): as of 2026-11-30 Egyptians CANNOT use Iraq's e-visa and there is no VOA. Visas only via Iraqi embassy/consulate in Cairo, or group tourist visas via tourism companies. On 2026-11-23 Egypt and Iraq announced a mutual visa-lifting agreement (visa on arrival once implemented) - NOT yet in force, no implementation date. الاتفاق المعلن بين مصر والعراق لإلغاء التأشيرة (23/11/2026) خبر بس ولسه مش مطبّق، ومفيش تاريخ للتنفيذ.",
+  "intro": "ملخص المصدر: لحد 30/11/2026 المصريين مش بيقدروا يستخدموا التأشيرة الإلكترونية للعراق ومفيش تأشيرة عند الوصول. التأشيرات بس عن طريق السفارة أو القنصلية العراقية في القاهرة، أو تأشيرات سياحية جماعية عن طريق شركات السياحة. يوم 23/11/2026 مصر والعراق أعلنوا اتفاق متبادل لإلغاء التأشيرة (تأشيرة عند الوصول بعد التطبيق)، لكنه لسه مش مطبّق ومفيش تاريخ للتنفيذ. الاتفاق المعلن بين مصر والعراق لإلغاء التأشيرة (23/11/2026) خبر بس ولسه مش مطبّق، ومفيش تاريخ للتنفيذ.",
   "sources": [
    {
     "id": "s1",
@@ -1731,7 +1731,7 @@ export const NEW_VISA_RECORDS = [
     "id": "tourist",
     "name": "سياحية/زيارة",
     "eligibility": {
-     "text": "Embassy visa from Iraqi embassy Cairo / consulate · Group tourist/religious visa via Egyptian tourism company with licensed Iraqi partner · Kurdistan Region (KRI) e-visa or VOA - valid inside KRI only, NOT Baghdad/Najaf/Karbala",
+     "text": "تأشيرة من السفارة العراقية في القاهرة أو القنصلية · تأشيرة سياحية أو دينية جماعية عن طريق شركة سياحة مصرية مع شريك عراقي مرخّص · تأشيرة إقليم كردستان (KRI) الإلكترونية أو عند الوصول: صالحة جوه الإقليم بس، مش بغداد ولا النجف ولا كربلاء",
      "src": [
       "s1",
       "s2"
@@ -1739,37 +1739,37 @@ export const NEW_VISA_RECORDS = [
     },
     "documents": [
      {
-      "text": "Passport valid 6+ months",
+      "text": "جواز ساري 6 شهور أو أكتر",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Application form + 2 photos",
+      "text": "استمارة الطلب + صورتين",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Full address in Iraq + visit purpose proof",
+      "text": "عنوان كامل في العراق + إثبات غرض الزيارة",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Proof of funds for the stay",
+      "text": "إثبات مبلغ كافي لفترة الإقامة",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "No security/health ban; no deportation record",
+      "text": "مفيش منع أمني أو صحي، ومفيش سجل ترحيل",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Return/onward ticket (airline may refuse boarding without)",
+      "text": "تذكرة رجوع أو استكمال (شركة الطيران ممكن ترفض الصعود من غيرها)",
       "src": [
        "s1"
       ]
@@ -1777,75 +1777,75 @@ export const NEW_VISA_RECORDS = [
     ],
     "steps": [
      {
-      "text": "Submit application at Iraqi embassy Cairo",
+      "text": "قدّم الطلب في السفارة العراقية في القاهرة",
       "src": []
      },
      {
-      "text": "Mission gets approval; visa stamped in passport",
+      "text": "البعثة بتاخد الموافقة والتأشيرة بتتختم في الجواز",
       "src": []
      },
      {
-      "text": "Groups: tourism company files traveller lists",
+      "text": "الجروبات: شركة السياحة بتقدّم قوائم المسافرين",
       "src": []
      },
      {
-      "text": "Check airline boarding requirements 2 days before travel",
+      "text": "راجع شروط الصعود للطيارة قبل السفر بيومين",
       "src": []
      }
     ],
     "where": [
      {
-      "text": "Embassy of Iraq, Cairo (mofa.gov.iq/cairo); e-visa portal evisa.iq NOT for Egyptians",
+      "text": "سفارة العراق، القاهرة (mofa.gov.iq/cairo)، وبوابة التأشيرة الإلكترونية evisa.iq مش للمصريين",
       "src": []
      }
     ],
     "costs": [
      {
-      "label": "Group tourist/religious visa",
-      "amount": "USD 30 (حوالي 1640 جنيه، تقريبي)",
+      "label": "تأشيرة سياحية أو دينية جماعية",
+      "amount": "30 دولار (حوالي 1640 جنيه، تقريبي)",
       "src": [
        "s1"
       ]
      },
      {
-      "label": "Regular/individual visa",
-      "amount": "USD 40 (حوالي 2190 جنيه، تقريبي)",
+      "label": "تأشيرة عادية فردية",
+      "amount": "40 دولار (حوالي 2190 جنيه، تقريبي)",
       "src": [
        "s1"
       ]
      },
      {
-      "label": "Multi visa (3/6/12 months)",
-      "amount": "USD 100 (حوالي 5470 جنيه، تقريبي)",
+      "label": "تأشيرة متعددة (3 أو 6 أو 12 شهر)",
+      "amount": "100 دولار (حوالي 5470 جنيه، تقريبي)",
       "src": [
        "s1"
       ]
      },
      {
-      "label": "e-visa (other nationalities, reference)",
-      "amount": "USD 160, valid 60 days (حوالي 8750 جنيه، تقريبي)",
+      "label": "تأشيرة إلكترونية (لجنسيات تانية، للمعلومة)",
+      "amount": "160 دولار، صالحة 60 يوم (حوالي 8750 جنيه، تقريبي)",
       "src": [
        "s3"
       ]
      }
     ],
     "medical": {
-     "text": "HIV + hepatitis blood test within 10 days of arrival, repeated every 90 days (unless on visit visa)",
+     "text": "تحليل دم HIV والتهاب كبدي خلال 10 أيام من الوصول، ويتكرر كل 90 يوم (إلا لو على تأشيرة زيارة)",
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: Unknown - ask embassy before non-refundable bookings (report)",
-     "الصلاحية: Tourist: single entry within 3 months of grant; stay 1 month. Expired visas not extendable",
-     "أسباب رفض مذكورة: Security check bar (record check against banned list)، Incomplete address/purpose fields on form، Assuming e-visa or VOA applies to Egyptians (it does not)، Israeli stamps may cause issues (report, 1 source)",
-     "غير مؤكد: Implementation date/mechanism of Nov-2026 visa-lifting agreement",
-     "غير مؤكد: Embassy processing time not published"
+     "مدة المعالجة: غير معروفة، اسأل السفارة قبل أي حجز غير قابل للاسترداد (تقرير)",
+     "الصلاحية: سياحية: دخول مرة واحدة خلال 3 شهور من الإصدار، والإقامة شهر. التأشيرات المنتهية مش بتتمدد",
+     "أسباب رفض مذكورة: الفحص الأمني (مطابقة مع قائمة الممنوعين)، خانات العنوان أو الغرض ناقصة في الاستمارة، افتراض إن التأشيرة الإلكترونية أو عند الوصول بتنطبق على المصريين (مش بتنطبق)، الأختام الإسرائيلية ممكن تعمل مشاكل (تقرير، مصدر واحد)",
+     "غير مؤكد: تاريخ وطريقة تنفيذ اتفاق إلغاء التأشيرة المعلن في نوفمبر 2026",
+     "غير مؤكد: مدة معالجة السفارة مش منشورة"
     ]
    },
    {
     "id": "work",
     "name": "عمل",
     "eligibility": {
-     "text": "Work permit from Iraqi Ministry of Labour and Social Affairs, then work visa",
+     "text": "تصريح عمل من وزارة العمل والشؤون الاجتماعية العراقية، وبعدين تأشيرة العمل",
      "src": [
       "s1",
       "s2"
@@ -1853,19 +1853,19 @@ export const NEW_VISA_RECORDS = [
     },
     "documents": [
      {
-      "text": "Iraqi employer obtains work permit",
+      "text": "صاحب العمل العراقي بياخد تصريح العمل",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "No visas/residence without Ministry of Labour work permit",
+      "text": "مفيش تأشيرات أو إقامة من غير تصريح عمل من وزارة العمل",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Exceptions: diplomats, intl orgs, gov contractors",
+      "text": "استثناءات: الدبلوماسيين والمنظمات الدولية ومقاولين الحكومة",
       "src": [
        "s1"
       ]
@@ -1873,21 +1873,21 @@ export const NEW_VISA_RECORDS = [
     ],
     "steps": [
      {
-      "text": "Employer gets work permit",
+      "text": "صاحب العمل بياخد تصريح العمل",
       "src": []
      },
      {
-      "text": "Apply for work visa at embassy",
+      "text": "قدّم على تأشيرة العمل في السفارة",
       "src": []
      },
      {
-      "text": "Residence registration after arrival",
+      "text": "تسجيل الإقامة بعد الوصول",
       "src": []
      }
     ],
     "where": [
      {
-      "text": "Iraqi embassy Cairo; Ministry of Labour (Iraq)",
+      "text": "السفارة العراقية في القاهرة، ووزارة العمل (العراق)",
       "src": []
      }
     ],
@@ -1900,34 +1900,34 @@ export const NEW_VISA_RECORDS = [
      }
     ],
     "medical": {
-     "text": "HIV/hepatitis tests after arrival (repeat every 90 days)",
+     "text": "تحاليل HIV والتهاب كبدي بعد الوصول (بتتكرر كل 90 يوم)",
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: Unknown - not published",
-     "الصلاحية: Unknown - not verified",
-     "أسباب رفض مذكورة: No Ministry of Labour work permit، Tourist visa cannot convert to work residence",
-     "غير مؤكد: Work visa fee not verified"
+     "مدة المعالجة: غير معروفة، مش منشورة",
+     "الصلاحية: غير معروفة، مش متحقق منها",
+     "أسباب رفض مذكورة: مفيش تصريح عمل من وزارة العمل، والتأشيرة السياحية مش بتتحول لإقامة عمل",
+     "غير مؤكد: رسم تأشيرة العمل مش متحقق منه"
     ]
    },
    {
     "id": "transit",
     "name": "ترانزيت",
     "eligibility": {
-     "text": "Transit visa via embassy (single entry within 3 months, stay up to 7 days)",
+     "text": "تأشيرة عبور من السفارة (دخول مرة واحدة خلال 3 شهور، وإقامة لحد 7 أيام)",
      "src": [
       "s1"
      ]
     },
     "documents": [
      {
-      "text": "Passport 6+ months",
+      "text": "جواز 6 شهور أو أكتر",
       "src": [
        "s1"
       ]
      },
      {
-      "text": "Onward travel proof",
+      "text": "إثبات استكمال السفر",
       "src": [
        "s1"
       ]
@@ -1935,13 +1935,13 @@ export const NEW_VISA_RECORDS = [
     ],
     "steps": [
      {
-      "text": "Apply at Iraqi embassy Cairo",
+      "text": "قدّم في السفارة العراقية في القاهرة",
       "src": []
      }
     ],
     "where": [
      {
-      "text": "Iraqi embassy Cairo",
+      "text": "السفارة العراقية في القاهرة",
       "src": []
      }
     ],
@@ -1958,9 +1958,9 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: Unknown",
-     "الصلاحية: 7 days stay",
-     "غير مؤكد: Transit visa fee not stated on embassy page"
+     "مدة المعالجة: غير معروفة",
+     "الصلاحية: إقامة 7 أيام",
+     "غير مؤكد: رسم تأشيرة العبور مش مذكور في صفحة السفارة"
     ]
    },
    {
@@ -1974,7 +1974,7 @@ export const NEW_VISA_RECORDS = [
     "steps": [],
     "where": [
      {
-      "text": "Iraqi embassy Cairo",
+      "text": "السفارة العراقية في القاهرة",
       "src": []
      }
     ],
@@ -1991,9 +1991,9 @@ export const NEW_VISA_RECORDS = [
      "src": []
     },
     "caveats": [
-     "مدة المعالجة: Unknown",
-     "الصلاحية: Unknown",
-     "غير مؤكد: Study visa details for Egyptians not verified in checked sources"
+     "مدة المعالجة: غير معروفة",
+     "الصلاحية: غير معروفة",
+     "غير مؤكد: تفاصيل تأشيرة الدراسة للمصريين مش متحقق منها في المصادر"
     ]
    }
   ]
@@ -2002,15 +2002,15 @@ export const NEW_VISA_RECORDS = [
 export const VISA_SUPPLEMENTS = {
  "sa": [
   {
-   "type": "tourist evisa",
+   "type": "سياحة (eVisa)",
    "items": [
     {
-     "label": "مدة المعالجة: Maximum 3 working days, longer in exceptions",
+     "label": "مدة المعالجة: 3 أيام عمل كحد أقصى، وأكتر في حالات استثنائية",
      "url": "https://ksavisa.sa/faqs",
      "checked": "30/11/2026"
     },
     {
-     "label": "مدة الصلاحية: One year, multiple entry, up to 90 days stay",
+     "label": "مدة الصلاحية: سنة، دخول متعدد، وإقامة لحد 90 يوم",
      "url": "https://visa.visitsaudi.com/",
      "checked": "30/11/2026"
     }
@@ -2021,7 +2021,7 @@ export const VISA_SUPPLEMENTS = {
    "type": "عمل",
    "items": [
     {
-     "label": "Wafid appointment: USD 10 (حوالي 547 جنيه، تقريبي)",
+     "label": "ميعاد وافد: 10 دولار (حوالي 547 جنيه، تقريبي)",
      "url": "https://wafid.com/en/faq/",
      "checked": "30/11/2026"
     }
@@ -2031,15 +2031,15 @@ export const VISA_SUPPLEMENTS = {
  ],
  "tr": [
   {
-   "type": "tourist or business evisa",
+   "type": "سياحة أو أعمال (eVisa)",
    "items": [
     {
-     "label": "مدة المعالجة: Minutes online (MFA says about 3 minutes)",
+     "label": "مدة المعالجة: دقايق أونلاين (الخارجية بتقول حوالي 3 دقايق)",
      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
      "checked": "30/11/2026"
     },
     {
-     "label": "مدة الصلاحية: 30 days, single entry (age 15-45 route)",
+     "label": "مدة الصلاحية: 30 يوم، دخول مرة واحدة (مسار السن من 15 لـ45)",
      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
      "checked": "30/11/2026"
     }
@@ -2050,7 +2050,7 @@ export const VISA_SUPPLEMENTS = {
    "type": "عمل",
    "items": [
     {
-     "label": "Work permit fee 2026: TRY 12,574.90 up to 1 year; 25,149.80 up to 2; 37,724.70 up to 3; 50,299.60 up to 4; 62,874.50 up to 5; permanent 125,802.20 (valuable paper fee is separate)",
+     "label": "رسم تصريح العمل 2026: 12,574.90 ليرة تركية لحد سنة، و25,149.80 لحد سنتين، و37,724.70 لحد 3 سنين، و50,299.60 لحد 4 سنين، و62,874.50 لحد 5 سنين، والدائم 125,802.20 (رسم الورقة ذات القيمة منفصل)",
      "url": "https://calismaizni.csgb.gov.tr/en/general-information/payment-of-fees-and-valuable-paper-fees/",
      "checked": "30/11/2026"
     }
@@ -2060,35 +2060,35 @@ export const VISA_SUPPLEMENTS = {
  ],
  "schengen": [
   {
-   "type": "short stay tourist visit",
+   "type": "سياحة قصيرة",
    "items": [
     {
-     "label": "Adult: EUR 90 (EGP 5400 at TLScontact Cairo rate)",
+     "label": "بالغ: 90 يورو (5400 جنيه بسعر TLScontact القاهرة)",
      "url": "https://visas-be.tlscontact.com/en-us/country/eg/vac/egCAI2be/application-fees",
      "checked": "30/11/2026"
     },
     {
-     "label": "Child 6-11: EUR 45; under 6: free",
+     "label": "طفل من 6 لـ11: 45 يورو، وتحت 6 سنين: مجاني",
      "url": "https://home-affairs.ec.europa.eu/news/schengen-visa-fee-increased-11-june-2024-2024-06-13_en",
      "checked": "30/11/2026"
     },
     {
-     "label": "TLScontact service fee: EGP 1545",
+     "label": "رسم خدمة TLScontact: 1545 جنيه",
      "url": "https://visas-be.tlscontact.com/en-us/country/eg/vac/egCAI2be/application-fees",
      "checked": "30/11/2026"
     },
     {
-     "label": "Italy VIP lounge optional: EGP 510",
+     "label": "صالة VIP إيطاليا اختيارية: 510 جنيه",
      "url": "https://visa.vfsglobal.com/one-pager/italy/egypt/english/",
      "checked": "30/11/2026"
     },
     {
-     "label": "مدة المعالجة: Germany (TLScontact Cairo): about 2 to 4 weeks. EU Visa Code: decision within 15 days of an admissible application.",
+     "label": "مدة المعالجة: ألمانيا (TLScontact القاهرة): حوالي من 2 لـ4 أسابيع. قانون التأشيرات الأوروبي: القرار خلال 15 يوم من استلام طلب مقبول.",
      "url": "https://static.tlscontact.com/media/eg/tlscontact_documents_list_eg_en_tourism_visa.pdf",
      "checked": "30/11/2026"
     },
     {
-     "label": "مدة الصلاحية: Up to 90 days in any 180-day period",
+     "label": "مدة الصلاحية: لحد 90 يوم في أي فترة 180 يوم",
      "url": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en",
      "checked": "30/11/2026"
     }
@@ -2096,10 +2096,10 @@ export const VISA_SUPPLEMENTS = {
    "notes": []
   },
   {
-   "type": "long stay national visa",
+   "type": "إقامة طويلة (تأشيرة وطنية)",
    "items": [
     {
-     "label": "EUR 250 (EGP 15000) at TLScontact Cairo",
+     "label": "250 يورو (15000 جنيه) في TLScontact القاهرة",
      "url": "https://visas-be.tlscontact.com/en-us/country/eg/vac/egCAI2be/application-fees",
      "checked": "30/11/2026"
     }
@@ -2109,35 +2109,35 @@ export const VISA_SUPPLEMENTS = {
  ],
  "uk": [
   {
-   "type": "standard visitor",
+   "type": "زيارة عادية",
    "items": [
     {
-     "label": "Standard Visitor, up to 6 months: GBP 135",
+     "label": "زيارة عادية لحد 6 شهور: 135 جنيه إسترليني",
      "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
      "checked": "30/11/2026"
     },
     {
-     "label": "For medical reasons (11 months): GBP 234",
+     "label": "لأسباب طبية (11 شهر): 234 جنيه إسترليني",
      "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
      "checked": "30/11/2026"
     },
     {
-     "label": "Long-term 2 / 5 / 10 years: GBP 506 / 903 / 1,128",
+     "label": "طويلة المدى 2 / 5 / 10 سنين: 506 / 903 / 1,128 جنيه إسترليني",
      "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
      "checked": "30/11/2026"
     },
     {
-     "label": "VFS Alexandria user-pays centre extra fee: GBP 76.50",
+     "label": "رسم إضافي لمركز VFS الإسكندرية (المستخدم بيدفع): 76.50 جنيه إسترليني",
      "url": "https://visa.vfsglobal.com/egy/en/gbr/attend-centre/alexandria",
      "checked": "30/11/2026"
     },
     {
-     "label": "مدة المعالجة: Usually within 3 weeks",
+     "label": "مدة المعالجة: غالبًا خلال 3 أسابيع",
      "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
      "checked": "30/11/2026"
     },
     {
-     "label": "مدة الصلاحية: Up to 6 months per visit",
+     "label": "مدة الصلاحية: لحد 6 شهور في الزيارة",
      "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
      "checked": "30/11/2026"
     }
@@ -2145,10 +2145,10 @@ export const VISA_SUPPLEMENTS = {
    "notes": []
   },
   {
-   "type": "skilled worker",
+   "type": "عامل ماهر (Skilled Worker)",
    "items": [
     {
-     "label": "GBP 819 (certificate of sponsorship up to 3 years) or GBP 1,618 (over 3 years), main applicant and each dependant; Health and Care visa GBP 324 / GBP 628; Immigration Salary List jobs GBP 628 / GBP 1,235",
+     "label": "819 جنيه إسترليني (شهادة الكفالة لحد 3 سنين) أو 1,618 (أكتر من 3 سنين)، للمتقدم الأساسي ولكل معال. تأشيرة الصحة والرعاية 324 / 628 جنيه إسترليني. وظايف قائمة الرواتب للهجرة 628 / 1,235 جنيه إسترليني",
      "url": "https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-8-october-2026",
      "checked": "30/11/2026"
     }
@@ -2156,10 +2156,10 @@ export const VISA_SUPPLEMENTS = {
    "notes": []
   },
   {
-   "type": "student",
+   "type": "دراسة",
    "items": [
     {
-     "label": "GBP 558 from outside the UK, per person; plus the healthcare surcharge",
+     "label": "558 جنيه إسترليني من خارج بريطانيا للفرد، + رسم الرعاية الصحية",
      "url": "https://www.gov.uk/student-visa",
      "checked": "30/11/2026"
     }
@@ -2169,30 +2169,30 @@ export const VISA_SUPPLEMENTS = {
  ],
  "us": [
   {
-   "type": "visitor b1 b2",
+   "type": "زيارة (B1/B2)",
    "items": [
     {
-     "label": "Application (MRV) fee: USD 185",
+     "label": "رسم الطلب (MRV): 185 دولار",
      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
      "checked": "30/11/2026"
     },
     {
-     "label": "Issuance (reciprocity) fee for Egypt B visas: none",
+     "label": "رسم الإصدار (المعاملة بالمثل) لتأشيرات B للمصريين: مفيش",
      "url": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Egypt.html",
      "checked": "30/11/2026"
     },
     {
-     "label": "USD 250 visa integrity fee: enacted by law (8 USC 1806) but not on the official fee page, which still lists only USD 185. State Dept guidance of Sep 2026 reportedly says no implementation date is set and collection has not begun (news). Treat as not collected, recheck before publishing.",
+     "label": "رسم نزاهة التأشيرة 250 دولار: صدر بقانون (8 USC 1806) لكنه مش على صفحة الرسوم الرسمية اللي لسه مكتوب فيها 185 دولار بس. إرشاد الخارجية الأمريكية في سبتمبر 2026 بيقول حسب الخبر إن مفيش تاريخ تطبيق ومفيش تحصيل بدأ (خبر). اعتبره مش بيتحصّل، وراجعه قبل أي قرار.",
      "url": "https://uscode.house.gov/us/usc/119-149/t8/s1806/",
      "checked": "30/11/2026"
     },
     {
-     "label": "مدة المعالجة: Interview wait at Cairo: 1 month for visitor visas (State Dept table, 18 Jun 2026 update); passport held about 2 weeks after approval",
+     "label": "مدة المعالجة: انتظار المقابلة في القاهرة: شهر لتأشيرات الزيارة (جدول الخارجية الأمريكية، تحديث 18/06/2026). والجواز بيتحجز حوالي أسبوعين بعد الموافقة",
      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html",
      "checked": "30/11/2026"
     },
     {
-     "label": "مدة الصلاحية: Up to 60 months, multiple entries (reciprocity schedule for Egypt, B-1/B-2)",
+     "label": "مدة الصلاحية: لحد 60 شهر، دخول متعدد (جدول المعاملة بالمثل لمصر، B-1/B-2)",
      "url": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Egypt.html",
      "checked": "30/11/2026"
     }
@@ -2200,15 +2200,15 @@ export const VISA_SUPPLEMENTS = {
    "notes": []
   },
   {
-   "type": "student f1",
+   "type": "دراسة (F-1)",
    "items": [
     {
-     "label": "Application fee USD 185 (non-petition NIV); plus SEVIS I-901 fee (not fetched)",
+     "label": "رسم الطلب 185 دولار (تأشيرة غير مهاجر بدون التماس)، + رسم SEVIS I-901 (مش متراجع)",
      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
      "checked": "30/11/2026"
     },
     {
-     "label": "مدة الصلاحية: 60 months, multiple entries (F-1 reciprocity, Egypt)",
+     "label": "مدة الصلاحية: 60 شهر، دخول متعدد (المعاملة بالمثل F-1 لمصر)",
      "url": "https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Egypt.html",
      "checked": "30/11/2026"
     }
@@ -2216,10 +2216,10 @@ export const VISA_SUPPLEMENTS = {
    "notes": []
   },
   {
-   "type": "work h1b and others",
+   "type": "عمل (H-1B وغيرها)",
    "items": [
     {
-     "label": "Petition-based NIV application fee USD 205; E visas USD 315",
+     "label": "رسم طلب التأشيرة المبنية على التماس: 205 دولار، وتأشيرات E: 315 دولار",
      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
      "checked": "30/11/2026"
     }
@@ -2232,12 +2232,12 @@ export const VISA_SUPPLEMENTS = {
    "type": "سياحية",
    "items": [
     {
-     "label": "GDRFA 30-day single entry: AED 200 + 5% VAT (=210) (حوالي 3130 جنيه، تقريبي)",
+     "label": "دخول مرة واحدة 30 يوم (GDRFA): 200 درهم + 5% ضريبة قيمة مضافة (= 210) (حوالي 3130 جنيه، تقريبي)",
      "url": "https://www.gdrfad.gov.ae/en/services/f9e586fe-0642-11ec-0320-0050569629e8",
      "checked": "30/11/2026"
     },
     {
-     "label": "GDRFA 60-day single entry: AED 300 + 5% VAT (=315) (حوالي 4690 جنيه، تقريبي)",
+     "label": "دخول مرة واحدة 60 يوم (GDRFA): 300 درهم + 5% ضريبة قيمة مضافة (= 315) (حوالي 4690 جنيه، تقريبي)",
      "url": "https://www.gdrfad.gov.ae/en/services/f9e586fe-0642-11ec-0320-0050569629e8",
      "checked": "30/11/2026"
     }
@@ -2248,7 +2248,7 @@ export const VISA_SUPPLEMENTS = {
    "type": "ترانزيت",
    "items": [
     {
-     "label": "Transit visa 48/96h: AED 50 + airline service fee (حوالي 745+ جنيه، تقريبي)",
+     "label": "تأشيرة عبور 48/96 ساعة: 50 درهم + رسم خدمة شركة الطيران (حوالي 745+ جنيه، تقريبي)",
      "url": "https://www.gdrfad.gov.ae/en/services/ee043e3c-5c61-11ea-0320-0050569629e8",
      "checked": "30/11/2026"
     }
@@ -2261,7 +2261,7 @@ export const VISA_SUPPLEMENTS = {
    "type": "سياحية (هيّا A1)",
    "items": [
     {
-     "label": "Hayya A1/A2/A3 visa: QAR 100, paid on final approval, non-refundable (حوالي 1505 جنيه، تقريبي)",
+     "label": "تأشيرة Hayya (A1/A2/A3): 100 ريال قطري، بتتدفع عند الموافقة النهائية وغير قابلة للاسترداد (حوالي 1505 جنيه، تقريبي)",
      "url": "https://visitqatar.com/intl-en/plan-your-trip/visas",
      "checked": "30/11/2026"
     }
@@ -2272,7 +2272,7 @@ export const VISA_SUPPLEMENTS = {
    "type": "ترانزيت",
    "items": [
     {
-     "label": "Transit visa: Not officially published (reported free for QR transit tours)",
+     "label": "تأشيرة العبور: مش منشورة رسميًا (مذكور إنها مجانية لجولات العبور مع القطرية)",
      "url": "https://visitqatar.com/intl-en/plan-your-trip/visas",
      "checked": "30/11/2026"
     }
@@ -2285,7 +2285,7 @@ export const VISA_SUPPLEMENTS = {
    "type": "عمل",
    "items": [
     {
-     "label": "Wafid appointment: USD 10 (حوالي 547 جنيه، تقريبي)",
+     "label": "ميعاد وافد: 10 دولار (حوالي 547 جنيه، تقريبي)",
      "url": "https://wafid.com/en/faq/",
      "checked": "30/11/2026"
     }
@@ -2298,30 +2298,30 @@ export const VISA_SUPPLEMENTS = {
    "type": "سياحية (eVisa)",
    "items": [
     {
-     "label": "2-week single entry eVisa (bahrain.bh): BHD 9 visa + 4 application (حوالي 1890 جنيه، تقريبي)",
+     "label": "تأشيرة إلكترونية دخول مرة واحدة أسبوعين (bahrain.bh): 9 دينار بحريني رسم تأشيرة + 4 رسم طلب (حوالي 1890 جنيه، تقريبي)",
      "url": "https://www.bahrain.bh/wps/portal/en/BNP/ServicesCatalogue/GSX-UI-PServiceDetails?psID=1871",
      "checked": "30/11/2026"
     },
     {
-     "label": "2-week eVisa (NPRA page): BHD 5 application + 5 issuance (non-refundable) (حوالي 1455 جنيه، تقريبي)",
+     "label": "تأشيرة إلكترونية أسبوعين (صفحة NPRA): 5 دينار بحريني رسم طلب + 5 رسم إصدار (غير قابلة للاسترداد) (حوالي 1455 جنيه، تقريبي)",
      "url": "https://www.npra.gov.bh/en/services/visas-residence-permit/visa-services/e-visa/evisa1/visit-visa-two-weeks-single-entry/",
      "checked": "30/11/2026"
     },
     {
-     "label": "Extension 14 days (NPRA): BHD 25 (حوالي 3640 جنيه، تقريبي)",
+     "label": "تمديد 14 يوم (NPRA): 25 دينار بحريني (حوالي 3640 جنيه، تقريبي)",
      "url": "https://www.npra.gov.bh/en/services/visas-residence-permit/visa-services/e-visa/evisa1/visit-visa-two-weeks-single-entry/",
      "checked": "30/11/2026"
     }
    ],
    "notes": [
-    "تعارض بين مصدرين رسميين، ومش هنختار رقم واحد: Fee discrepancy between bahrain.bh (9+4 BHD) and NPRA page (5+5 BHD) - both official; confirm at application"
+    "تعارض بين مصدرين رسميين، ومش هنختار رقم واحد: فيه فرق في الرسوم بين bahrain.bh (9 و4 دينار بحريني) وصفحة NPRA (5 و5 دينار بحريني). الاتنين رسميين، فاتأكد وقت التقديم"
    ]
   },
   {
    "type": "عمل",
    "items": [
     {
-     "label": "Wafid appointment: USD 10 (حوالي 547 جنيه، تقريبي)",
+     "label": "ميعاد وافد: 10 دولار (حوالي 547 جنيه، تقريبي)",
      "url": "https://wafid.com/en/faq/",
      "checked": "30/11/2026"
     }
@@ -2334,32 +2334,32 @@ export const VISA_SUPPLEMENTS = {
    "type": "سياحية",
    "items": [
     {
-     "label": "VOA single entry, 3-month validity: JOD 40 (حوالي 3085 جنيه، تقريبي)",
+     "label": "تأشيرة عند الوصول دخول مرة واحدة، صلاحية 3 شهور: 40 دينار أردني (حوالي 3085 جنيه، تقريبي)",
      "url": "https://www.gov.uk/foreign-travel-advice/jordan/entry-requirements",
      "checked": "30/11/2026"
     },
     {
-     "label": "eVisa 3-month double entry: JOD 60 (حوالي 4630 جنيه، تقريبي)",
+     "label": "تأشيرة إلكترونية 3 شهور دخول مرتين: 60 دينار أردني (حوالي 4630 جنيه، تقريبي)",
      "url": "https://www.moi.gov.jo/AR/Pages/%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A9_%D8%A7%D9%84%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9",
      "checked": "30/11/2026"
     },
     {
-     "label": "eVisa 6-month multiple: JOD 120 (حوالي 9260 جنيه، تقريبي)",
+     "label": "تأشيرة إلكترونية 6 شهور متعددة: 120 دينار أردني (حوالي 9260 جنيه، تقريبي)",
      "url": "https://www.mota.gov.jo/En/Pages/Visa_information",
      "checked": "30/11/2026"
     },
     {
-     "label": "eVisa 1-year multiple: JOD 200 (حوالي 15430 جنيه، تقريبي)",
+     "label": "تأشيرة إلكترونية سنة متعددة: 200 دينار أردني (حوالي 15430 جنيه، تقريبي)",
      "url": "https://www.mota.gov.jo/En/Pages/Visa_information",
      "checked": "30/11/2026"
     },
     {
-     "label": "Jordan Pass: JOD 70-80 (includes visa fee) (حوالي 5400-6170 جنيه، تقريبي)",
+     "label": "Jordan Pass: 70 لـ80 دينار أردني (شامل رسم التأشيرة) (حوالي 5400-6170 جنيه، تقريبي)",
      "url": "https://www.gov.uk/foreign-travel-advice/jordan/entry-requirements",
      "checked": "30/11/2026"
     },
     {
-     "label": "Land departure tax: JOD 10 cash at land borders (حوالي 770 جنيه، تقريبي)",
+     "label": "رسم المغادرة البرية: 10 دينار أردني كاش في المعابر البرية (حوالي 770 جنيه، تقريبي)",
      "url": "https://www.gov.uk/foreign-travel-advice/jordan/entry-requirements",
      "checked": "30/11/2026"
     }
