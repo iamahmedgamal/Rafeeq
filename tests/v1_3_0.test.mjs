@@ -42,7 +42,7 @@ test('v1.3.0 supports clickable @mentions, FCM push on mentions/replies, compact
   assert.ok(comJsx.includes('openUserByUsername') && comJsx.includes('onMentionClick'))
   assert.ok(comApi.includes('sendFcmToUid') && comApi.includes('notifyUserInboxAndPush'))
   assert.ok(subJsx.includes('expanded') && subJsx.includes('الباقة الأساسية'))
-  assert.ok(fs.readFileSync('src/components/HomeHub.jsx','utf8').includes('إيه اللي محتاج تخلصه النهارده؟') && appJsx.includes('خلينا نجهز الورق خطوة بخطوة') && appJsx.includes('topToast'))
+  assert.ok(fs.readFileSync('src/components/HomeHub.jsx','utf8').includes('إيه اللي محتاج تخلصه النهارده؟') && appJsx.includes('جهّز ورقك') && appJsx.includes('topToast'))
   assert.ok(admJsx.includes('sidebarCollapsed') && admJsx.includes('disabledTabs') && admJsx.includes('welcomeTitle'))
 })
 
