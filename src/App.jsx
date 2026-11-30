@@ -1437,7 +1437,7 @@ export default function SuperApp({theme,setTheme}){
 
     {!IS_PLAY_BUILD&&<SupportChoiceDialog externalModalRef={feedbackRef} open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>}
     </div>
-    <main id="app-content" tabIndex={-1}>
+    <main id="app-content" tabIndex={-1} className="pb-14">
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {!activePane&&<section className="space-y-3 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2" aria-live="polite">
         <h1 className="text-xl font-extrabold">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):(section.title||(lang==='en'?'Under maintenance':'القسم تحت الصيانة'))}</h1>
