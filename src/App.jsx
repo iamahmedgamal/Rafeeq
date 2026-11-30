@@ -216,7 +216,6 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {x.goto&&<span className="text-xs font-bold text-brand">صفحة مستقلة</span>}
         </button>})}
       </div>}
-      {SVC_GROUPS[cur.id]?.some(id=>!/^cairo-giza/.test(id)&&!vs.some(x=>x.goto===id)&&byId(id))&&<div className="space-y-2"><p className="text-xs font-extrabold text-slate-600 dark:text-slate-300">حالات تانية قريبة</p><div className="flex flex-wrap gap-2">{SVC_GROUPS[cur.id].filter(id=>!/^cairo-giza/.test(id)&&!vs.some(x=>x.goto===id)).map(id=>byId(id)).filter(Boolean).map(m=><button key={m.id} type="button" onClick={()=>goSvc(m.id)} className="min-h-10 rounded-full border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{m.name}</button>)}</div></div>}
           {(()=>{
             const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(d,cur.id)?.fees?.[0]).filter(Boolean)
             const est=feeEstimate(pf,depFees),feeUnconfirmed=est.unconfirmed,extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
