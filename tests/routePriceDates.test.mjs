@@ -19,3 +19,10 @@ test('the label shows both dates and says the price is not fixed; no label witho
   assert.equal(routePriceLabel({ startFrom: 280, priceTravelDate: '2026-12-05' }), '')
   assert.equal(routePriceLabel({ startFrom: 0, priceTravelDate: '2026-12-05', priceFetchedAt: '2026-11-30' }), '')
 })
+
+test('no undated price anywhere: a price or fare string with digits needs a date on the row', () => {
+  const bad = []
+  for (const r of INTERCITY_BUSES) if (/\d/.test(r.fare || '') && !r.fareVerifiedAt && !routePriceValid(r)) bad.push(r.id)
+  for (const r of TRAINS) if (/\d/.test(r.price || '') && !r.sampleDate && !r.priceVerifiedAt && !routePriceValid(r)) bad.push(r.no)
+  assert.deepEqual(bad, [])
+})
