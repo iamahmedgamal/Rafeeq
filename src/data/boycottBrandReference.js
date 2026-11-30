@@ -2524,5 +2524,19 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "albadeel-boycott-list",
     "checkedAt": "2026-11-30"
   },
+  {
+    "brand": "La Vache qui rit",
+    "company": "Bel Group (France)",
+    "source": "https://albadeel.org/%d9%84%d8%a7%d9%81%d8%a7%d8%b4-%d9%83%d9%8a%d8%b1%d9%8a-la-vache-qui-rit/",
+    "tier": "albadeel-boycott-list",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Bel",
+    "company": "Bel Group (France)",
+    "source": "https://albadeel.org/%d9%84%d8%a7%d9%81%d8%a7%d8%b4-%d9%83%d9%8a%d8%b1%d9%8a-la-vache-qui-rit/",
+    "tier": "albadeel-boycott-list",
+    "checkedAt": "2026-11-30"
+  },
   ...IDENTITY_BRAND_REFERENCE
 ]
