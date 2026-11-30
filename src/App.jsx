@@ -944,6 +944,7 @@ const searchKey=value=>foldSearchText(value)
 
 export default function SuperApp({theme,setTheme}){
   const [themeIntro,setThemeIntro]=useState(()=>{try{return localStorage.getItem('rfq_theme_intro_pending')==='1'}catch{return false}})
+  useEffect(()=>{document.documentElement.classList.add('rf-app-on');return()=>document.documentElement.classList.remove('rf-app-on')},[])
   const closeThemeIntro=()=>{try{localStorage.removeItem('rfq_theme_intro_pending');localStorage.setItem('rfq_theme_intro_done','1')}catch{}setThemeIntro(false)}
   const [whatsNewInstalled,setWhatsNewInstalled]=useState({version:APP_VERSION,build:APP_BUILD})
   useEffect(()=>{installedAppVersion().then(setWhatsNewInstalled)},[])
@@ -1217,7 +1218,6 @@ export default function SuperApp({theme,setTheme}){
 
   const handleDisclaimerAgree=()=>{
     ls.set('disclaimer','1');setOk(true)
-    if(ls.get('tour_done')!=='1')setTour(true)
     getNotificationPermissionState().then(state=>{
       if(state==='granted')return
       if(state==='denied'){
@@ -1374,7 +1374,7 @@ export default function SuperApp({theme,setTheme}){
     </div>}
     {notice&&<div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">{notice}</div>}
 
-    {pushPrompt&&tab==='home'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+    {pushPrompt&&!themeIntro&&tab==='home'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
       <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>تفعيل إشعارات رفيق</h3>
       <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{(HEALTH_FEATURES?'عشان تستفيد بكل الخدمات وتوصلك تذكيرات الأدوية والتطعيمات وتجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.':'عشان تستفيد بكل الخدمات وتوصلك تذكيرات تجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.')}</p>
       <div className="flex gap-2">
@@ -1384,7 +1384,7 @@ export default function SuperApp({theme,setTheme}){
       {pushStatus&&<p role="status" className="mt-2 text-xs font-semibold leading-5 text-brand dark:text-mint">{pushStatus}</p>}
     </div>}
 
-    {pushDeniedHelp&&tab==='home'&&<div className="mb-4 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-xs leading-6 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
+    {pushDeniedHelp&&!themeIntro&&tab==='home'&&<div className="mb-4 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-xs leading-6 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
       <div className="flex items-start justify-between gap-2">
         <p className="font-bold">الإشعارات مش مفعّلة على موبايلك</p>
         <button onClick={()=>{setPushDeniedHelp(false);ls.set('push_denied_seen','1')}}><X size={15}/></button>
@@ -1393,7 +1393,7 @@ export default function SuperApp({theme,setTheme}){
       {isNative()&&<button type="button" onClick={()=>{openNotificationSettings();setPushDeniedHelp(false);ls.set('push_denied_seen','1')}} className="mt-2 rounded-xl bg-amber-900 px-3.5 py-2 text-xs font-bold text-white dark:bg-amber-200 dark:text-amber-950">افتح إعدادات الإشعارات</button>}
     </div>}
 
-    {popup&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
+    {popup&&!themeIntro&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
 
     {needUname&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
       <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(unameRef.trim()){await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'claim_referral',code:unameRef.trim()})}).catch(()=>{})}setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
@@ -1444,7 +1444,7 @@ export default function SuperApp({theme,setTheme}){
       <div className="mb-3"><PfSegment value={theme} onChange={setTheme} options={[['light','فاتح',Sun],['dark','غامق',Moon],['system','تلقائي',Smartphone]]}/></div>
       <button type="button" onClick={closeThemeIntro} className="w-full rounded-2xl bg-brand px-4 py-3 text-sm font-bold text-white">تمام</button>
     </PfSheet>
-    <main id="app-content" tabIndex={-1} className="pb-14">
+    <main id="app-content" tabIndex={-1} className="pb-[72px]">
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {!activePane&&<section className="space-y-3 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2" aria-live="polite">
         <h1 className="text-xl font-extrabold">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):(section.title||(lang==='en'?'Under maintenance':'القسم تحت الصيانة'))}</h1>

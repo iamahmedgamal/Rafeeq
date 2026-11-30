@@ -484,7 +484,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       return <article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night">
         <button type="button" onClick={()=>setSheetRow(row)} className="flex w-full items-center gap-3 text-start">
           {imageSrc
-            ?<img src={imageSrc} alt={row.brand||row.name||''} loading="lazy" className="h-11 w-11 shrink-0 rounded-xl border border-line bg-white object-contain p-1 dark:border-night-line" onError={e=>{e.currentTarget.style.display='none'}}/>
+            ?<img src={imageSrc} alt={row.brand||row.name||''} loading="lazy" className="h-12 w-12 shrink-0 rounded-xl border border-line bg-white object-contain p-1 dark:border-night-line dark:bg-[#F1F3F2]/90" onError={e=>{e.currentTarget.style.display='none'}}/>
             :(()=>{const Icon=CATEGORY_ICONS[row.category]||Package;return <span aria-hidden="true" className={'grid h-11 w-11 shrink-0 place-items-center rounded-xl '+(classification==='listed'?'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200':classification==='unknown'?'bg-slate-100 text-slate-600 dark:bg-night-2 dark:text-slate-300':'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-mint')}><Icon size={22}/></span>})()}
           <div className="min-w-0 flex-1">
             <h2 dir="auto" className="text-lg font-bold leading-snug">{displayName}</h2>

@@ -358,7 +358,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-[160px] flex-1">
           <h2 className="font-bold text-base text-nile dark:text-white">{trEn('بيتك وأسرتك', lang)}</h2>
-          <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">سجل صحة الأسرة، التطعيمات، الروشتات، والحرارة — محفوظ بخصوصية تامة على جهازك.</p>
+          <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">محفوظ على جهازك بخصوصية تامة.</p>
         </div>
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm"><Plus size={15}/>إضافة فرد</button>
       </div>
@@ -739,11 +739,11 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         <button onClick={toggleRem} className={'shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold '+(remOn?'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-white':'bg-brand text-white')}>{remOn?'إيقاف':'تفعيل'}</button>
       </div>
       <p className="leading-6 text-slate-500 dark:text-slate-400">{isNative()?'التذكيرات بتتجدول على جهازك وبتشتغل حتى لو التطبيق مقفول والنت مقفول.':'التذكيرات هنا بتشتغل طول ما التطبيق مفتوح. عشان توصلك والموبايل مقفول، استخدم نسخة التطبيق (APK).'}</p>
-      {remOn&&<div className="space-y-2">
+      {remOn&&<details className="rounded-xl border border-line px-3 py-2 dark:border-night-line"><summary className="cursor-pointer select-none font-bold">تفاصيل التذكيرات والتجربة</summary><div className="mt-2 space-y-2">
         <p className="font-bold">تذكيرات مجدولة: {remCount} (أدوية وتطعيمات وحرارة){dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
         <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>اظهر اسم الدواء والطفل في الإشعار (مش مفضّل لو الموبايل بيشوفه غيرك)</label>
         <button onClick={async()=>setRemMsg(await testReminder())} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">جرّب إشعار بعد 5 ثواني</button>
-      </div>}
+      </div></details>}
       {remMsg&&<p className="font-semibold text-emerald">{remMsg}</p>}
       <p className="text-xs text-slate-500">التذكيرات بتتبع المواعيد اللي بتسجلها إنت أو الطبيب، ورفيق مش بيحدد جرعات.</p>
     </div>

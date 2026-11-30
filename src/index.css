@@ -654,3 +654,8 @@ button.rf-a-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -1
 
 /* Extra room under page content so the floating assistant button never covers the last card */
 #app-content { padding-bottom: 56px; }
+
+/* Light theme eye comfort (app only, classic theme): off-white cards on a soft grey-green page, no large pure white areas */
+html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:232 238 234;--c-line:214 223 219;--c-ink:30 43 40;--c-mint-wash:222 236 230;--rf-surface:#F0F4F2}
+html.rf-app-on[data-theme="classic"]:not(.dark) .bg-white{background-color:#F0F4F2}
+html.rf-app-on[data-theme="classic"]:not(.dark) body{color:#1E2B28}

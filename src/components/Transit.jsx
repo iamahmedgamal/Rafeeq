@@ -252,7 +252,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                     ? visibleStations
                     : []
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
-        }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full bg-mint-wash px-3.5 py-2 text-xs font-bold text-brand dark:bg-brand/15"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا (ميكروباص)':sub==='lrt'?'أقرب محطة LRT':sub==='monorail'?'أقرب محطة مونوريل':sub==='trains'?'أقرب محطة قطار':'أقرب محطة مترو'}</button>}
+        }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-transparent px-3.5 py-2 text-xs font-bold text-nile dark:border-night-line dark:text-slate-200"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا (ميكروباص)':sub==='lrt'?'أقرب محطة LRT':sub==='monorail'?'أقرب محطة مونوريل':sub==='trains'?'أقرب محطة قطار':'أقرب محطة مترو'}</button>}
         {sub!=='community'&&<button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 px-2 py-2 text-xs font-bold text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"><Plus size={12}/>اقترح خط مواصلات</button>}
         {onOpenCommunity&&<button onClick={onOpenCommunity} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-2 text-xs font-bold text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"><MessageCircle size={12} aria-hidden="true"/> اسأل مجرّب (المواصلات)</button>}
       </div>

@@ -54,7 +54,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
       <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line dark:bg-night-line" aria-hidden="true"/>
       <div className="flex items-start gap-3">
         {imageSrc
-          ? <img src={imageSrc} alt={row.brand || row.name || ''} className="h-16 w-16 shrink-0 rounded-2xl border border-line bg-white object-contain p-1.5 dark:border-night-line" onError={event => { event.currentTarget.style.display = 'none' }}/>
+          ? <img src={imageSrc} alt={row.brand || row.name || ''} className="h-16 w-16 shrink-0 rounded-2xl border border-line bg-white object-contain p-1.5 dark:border-night-line dark:bg-[#F1F3F2]/90" onError={event => { event.currentTarget.style.display = 'none' }}/>
           : <span aria-hidden="true" className={'grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-2xl font-extrabold ' + (classification === 'listed' ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{(displayName || '?').slice(0, 1)}</span>}
         <div className="min-w-0 flex-1">
           <h2 id="product-sheet-title" dir="auto" className="text-xl font-extrabold leading-snug text-nile dark:text-white">{displayName}</h2>
