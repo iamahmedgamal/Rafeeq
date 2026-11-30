@@ -77,6 +77,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
   const [tab,setTab]=useState('vaccines')
+  const [medFormOpen,setMedFormOpen]=useState(false)
   const [delMemberId,setDelMemberId]=useState(null)
   const [notice,setNotice]=useState('')
   const [limitHit,setLimitHit]=useState(false)
@@ -236,6 +237,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     let schedule;try{schedule=manualMedicationSchedule({hours:medHrs,days:medDays,ongoing:medOngoing,startAt:medStart})}catch(error){setNotice(error.message);return}
     const {hrs,days,total,startAt}=schedule
     haptic(10)
+    setMedFormOpen(false)
     setMeds([{
       id:'med_'+Date.now(),
       memberId:active.id,
@@ -497,9 +499,11 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
 
     {/* 2. Medications (Manual reminder entry, no clinical presets) */}
     {tab==='meds'&&<div className="space-y-4">
-      <form onSubmit={addMed} className="space-y-4 rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+      {!medFormOpen&&<button type="button" onClick={()=>setMedFormOpen(true)} className="rf-tap flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-2xl bg-brand text-sm font-extrabold text-white"><Plus size={16}/> إضافة دواء أو مكمل</button>}
+      {medFormOpen&&<form onSubmit={addMed} className="space-y-4 rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-bold text-base text-nile dark:text-white">إضافة دواء أو مكمل</h3>
+          <button type="button" onClick={()=>setMedFormOpen(false)} className="rf-tap min-h-[40px] rounded-xl px-3 text-xs font-bold text-slate-600 dark:text-slate-300">إخفاء</button>
         </div>
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">سجّل اسم الدواء والجرعة والفاصل والمدة كما وصفهم الطبيب أو الصيدلي. رفيق بينظم التذكيرات بس، ومش بيختار علاج أو جرعة أو مدة.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -523,7 +527,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           </details>
         </div>
         <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ الدواء في الروشتة</button>
-      </form>
+      </form>}
       <div className="space-y-2.5">
         {mMeds.map(m=>{
           const pct=m.ongoing?100:Math.min(100,Math.round((m.taken/m.total)*100))
