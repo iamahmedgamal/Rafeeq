@@ -430,8 +430,8 @@ export default function SiteLanding() {
               <p>{tx('رفيق مجاني وبيفضل مجاني للكل.', 'Rafeeq is free, and stays free for everyone.')}</p>
               <p>{tx('لو ساعدك، دعمك بيخلّينا نكمّل ونضيف أكتر.', 'If it helped you, your support keeps us building.')}</p>
               <div className="rs-support">
-                {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="rs-support-btn"><InstaPayLogo />{tx('انستاباي', 'InstaPay')}</a>}
-                {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer" className="rs-support-btn"><PayPalLogo />{tx('باي بال', 'PayPal')}</a>}
+                {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="rs-support-btn"><span className="rs-pay-chip"><InstaPayLogo className="h-4 w-4" /></span>{tx('انستاباي', 'InstaPay')}</a>}
+                {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer" className="rs-support-btn"><span className="rs-pay-chip"><PayPalLogo /></span>{tx('باي بال', 'PayPal')}</a>}
               </div>
             </div>}
             {!!socials.length && <div className="rs-socials">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" aria-label={en ? e : a} title={en ? e : a}>{SOCIAL_LOGO_PATHS[e.toLowerCase()]?<SocialLogo platform={e.toLowerCase()} />:(en ? e : a)}</a>)}</div>}

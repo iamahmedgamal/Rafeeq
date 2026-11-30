@@ -527,3 +527,10 @@ html:has(.rs-site) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .rs-cta:active, .rs-ghost:active, .rs-play:active, .rs-tab:active, .rs-support a:active, .rs-step:active { transform: none; }
 }
+
+.rs-pay-chip { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: #fff; flex-shrink: 0; }
+@media (max-width: 639px) {
+  .rs-trust { display: grid; grid-template-columns: 1fr 1fr; justify-items: start; align-items: start; gap: 12px 14px; }
+  .rs-trust li { align-items: flex-start; line-height: 1.5; text-align: start; }
+  .rs-trust svg { margin-top: 3px; }
+}
