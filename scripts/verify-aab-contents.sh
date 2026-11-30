@@ -7,6 +7,8 @@ AAB="${1:?usage: verify-aab-contents.sh app-release.aab}"
 test -s "$AAB" || { echo "missing bundle: $AAB" >&2; exit 2; }
 FORBIDDEN=(
   android.permission.REQUEST_INSTALL_PACKAGES
+  android.permission.USE_EXACT_ALARM
+  ApkInstallerPlugin
   android.permission.ACTIVITY_RECOGNITION
   android.permission.BODY_SENSORS
   android.permission.health

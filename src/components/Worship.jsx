@@ -1223,11 +1223,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </div>
               </div>
             )}
-            <div data-testid="prayer-travel-note" className="mt-3 rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
-              <p className="font-bold text-nile dark:text-white">الصلاة في السفر</p>
+            <details data-testid="prayer-travel-note" className="mt-3 rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
+              <summary className="cursor-pointer font-bold text-nile dark:text-white">الصلاة في السفر</summary>
               <p>المواقيت دي محسوبة على: {prayers?.gov||(city?PRAYER_CITIES.find(([v])=>v===city)?.[1]:'')||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):'توقيت مصر'}. لو مسافر، غيّر المدينة من القايمة فوق.</p>
               <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
-            </div>
+            </details>
             <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة الهيئة المصرية العامة للمساحة. قارن المواقيت بأذان مسجدك المحلي.</p></details>
           </div>
           {fasting && (
@@ -1280,9 +1280,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 )
               })}
             </div>
-            <div>
-              <p className="mb-2 text-xs font-bold text-slate-500">سجل الشهر الحالي</p>
-              <div className="grid grid-cols-7 gap-1 text-center text-xs">
+            <details data-testid="prayer-month-log">
+              <summary className="cursor-pointer text-xs font-bold text-slate-500">سجل الشهر الحالي</summary>
+              <div className="mt-2 grid grid-cols-7 gap-1 text-center text-xs">
                 {Array.from({ length: cal.startWeekday }).map((_, i) => <span key={'e' + i} />)}
                 {cal.cells.map(c => (
                   <div key={c.key} title={`${c.key}: ${c.done}/5`} className={'rounded-lg py-1 font-bold ' + (c.done === 5 ? 'bg-brand text-white' : c.done > 0 ? 'bg-mint text-nile dark:bg-brand/35 dark:text-mint' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-400')}>
@@ -1290,7 +1290,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   </div>
                 ))}
               </div>
-            </div>
+            </details>
           </div>
         </div>
       )}

@@ -72,7 +72,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
   private static void scheduleNextRefresh(Context context, long at) {
     AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
     if (alarms == null) return;
-    // Exact alarm that also fires in Doze. USE_EXACT_ALARM is already declared by the build, so no new permission.
+    // Exact alarm that also fires in Doze when allowed. The Play flavour declares only SCHEDULE_EXACT_ALARM, so fall back to an inexact alarm when the user has not granted it.
     // The clock and the countdown are drawn by the system from the real time (TextClock / Chronometer), so a late alarm never shows a wrong time.
     try {
       if (android.os.Build.VERSION.SDK_INT >= 31 && !alarms.canScheduleExactAlarms()) alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, refreshIntent(context));

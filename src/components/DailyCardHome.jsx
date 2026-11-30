@@ -34,7 +34,7 @@ export function useDailyCardNotifications(config,available) {
   },[config,available])
 }
 
-export default function DailyCardHome({config,lang='ar',openCard}) {
+export default function DailyCardHome({config,lang='ar',openCard,titleHidden=false}) {
   const en=lang==='en'
   const [day,setDay]=useState(()=>cairoDay())
   const [enabled,setEnabled]=useState(optedIn)
@@ -70,7 +70,7 @@ export default function DailyCardHome({config,lang='ar',openCard}) {
   const label=en?'Open the card':'افتح البطاقة'
   const updateQuiet=next=>{setQuiet(next);saveNotifPrefs({...getNotifPrefs(),quietHours:next})}
   return <section className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-    <h2 dir="auto" className="mb-2 text-lg font-extrabold">{card.title}</h2>
+    <h2 dir="auto" className={titleHidden?'sr-only':'mb-2 text-lg font-extrabold'}>{card.title}</h2>
     <div className="flex flex-wrap items-center gap-3">
       {openCard?<button type="button" onClick={()=>openCard(card.id)} className="rf-tap rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white">{label}</button>:
         <a href={`?card=${encodeURIComponent(card.id)}&lang=${lang}`} className="rf-tap rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white">{label}</a>}

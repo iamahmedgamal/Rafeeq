@@ -223,6 +223,8 @@ jobs:
             npx cap copy android
             bash scripts/play-sdk-bump.sh apply
             bash scripts/play-strip-health.sh apply
+            bash scripts/play-strip-installer.sh apply
+            bash scripts/verify-play-manifest.sh android/app/src/main/AndroidManifest.xml
             cd android
             echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > app/release.keystore
             ./gradlew bundleRelease \
@@ -232,6 +234,7 @@ jobs:
               -Pandroid.injected.signing.key.password="$KEY_PASS"
             cd ..
             # back to the direct-APK flavour for the steps below (current SDK, self-update web bundle)
+            bash scripts/play-strip-installer.sh restore
             bash scripts/play-strip-health.sh restore
             bash scripts/play-sdk-bump.sh restore
             rm -f android/app/release.keystore
