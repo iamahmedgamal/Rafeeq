@@ -230,7 +230,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}</span>
               </div>}
               <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
-                <div className="px-2"><p className="text-xs text-slate-500">{feeUnconfirmed?'الرسوم (المبلغ الحالي)':extraDocsFee>0?'الإجمالي التقديري':'الرسوم الاسترشادية'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{feeUnconfirmed?'غير مؤكد':formatFeeRange(totalRange)}</p></div>
+                <div className="px-2"><p className="text-xs text-slate-500">{feeUnconfirmed?'الرسوم':extraDocsFee>0?'الإجمالي التقديري':'الرسوم الاسترشادية'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{feeUnconfirmed?'غير مؤكدة، اسأل المكتب':formatFeeRange(totalRange)}</p></div>
                 <div className="px-2"><p className="text-xs text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{dynDur}</p></div>
             <div className="px-2"><p className="text-xs text-slate-500">تروح فين؟</p><p className="mt-0.5 text-xs font-extrabold text-brand leading-4">{office}</p><button type="button" onClick={()=>document.getElementById('svc-places')?.scrollIntoView({block:'start'})} className="text-xs font-bold text-brand underline dark:text-mint">شوف المكاتب</button></div>
               </div></>
@@ -246,7 +246,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       {!!SVC_GROUPS[cur.id]?.length&&<div className="space-y-2"><p className="text-xs font-extrabold text-slate-600 dark:text-slate-300">حالات تانية قريبة</p><div className="flex flex-wrap gap-2">{SVC_GROUPS[cur.id].map(id=>byId(id)).filter(Boolean).map(m=><button key={m.id} type="button" onClick={()=>goSvc(m.id)} className="min-h-10 rounded-full border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{m.name}</button>)}</div></div>}
 
       <div className="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-sm leading-7">
-        {(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{t}</p>:null})()}
+        {(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');const longT=t&&(String(t).length>140||/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/.test(String(t)));return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{longT?'التقديم: في المكتب. الأونلاين غير مؤكد.':t}</p>:null})()}
         {(!vs.length||v||!BUILTIN_VARIANTS[cur.id]?.length)&&<>
           {!!ds.length&&<div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
@@ -255,6 +255,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             </div>
             <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200/70 dark:divide-night-line dark:border-night-line">
               {ds.map((d,i)=>{const key=dk(cur,v,i),checked=!!docHave[key],dep=findDep(d,cur.id)
+                if(/^لم نثبت/.test(String(d)))return null
                 return <div key={key} className="flex items-center justify-between gap-2 px-3 py-2.5">
                   <button type="button" onClick={()=>{haptic(6);setDocHave(p=>({...p,[key]:!p[key]}))}} className="flex flex-1 items-center justify-between gap-2 text-right">
                     <span className={'text-xs font-bold '+(checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{d}</span>
@@ -273,32 +274,42 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
 
           <button onClick={()=>toggleTrip(cur,v)} className={'w-full rounded-2xl px-4 py-3 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           <div id="svc-places"><Places id={cur.id}/></div>
-          {v&&v.note&&<p className="text-xs text-amber-700 dark:text-amber-300">{v.note}</p>}
-          {Array.isArray(v?.sources)&&<div className="flex flex-col gap-1 text-xs">{v.sources.filter(source=>/^https:\/\//.test(source.url)).map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{source.label}</a>)}</div>}
-          {cur.radarNote?.verification==='unconfirmed'&&<p data-testid="service-radar-note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة لسه ما اتأكدتش من مصدر رسمي: {cur.radarNote.text}. <a href={/^https:\/\//.test(cur.radarNote.sourceUrl||'')?cur.radarNote.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الملاحظة</a>. الملاحظة مش استبدال للرسوم أو الأوراق المعروضة، ومش مراجعة جديدة لكل حقول الخدمة.</p>}
-          {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-source" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">فيه حقول اتعدّلت يدويًا ولسه ما اتأكدتش: {(Array.isArray(cur.contentEdit.fields)?cur.contentEdit.fields:[]).map(k=>({name:'اسم الخدمة',online:'طريقة التقديم',docs:'الأوراق',steps:'الخطوات',fees:'الرسوم',link:'الرابط',note:'الملاحظة',source:'المصدر'}[k]||k)).join('، ')}. مصدر الإدخال: {cur.contentEdit.source}. تاريخ التسجيل: <bdi dir="ltr">{String(cur.contentEdit.recordedAt||'').slice(0,10)}</bdi>. ده مش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم تحت يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
-          {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر: <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
-          {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من فريق رفيق. المصدر: <a href={v.contentSource.url} target="_blank" rel="noreferrer" className="underline">{v.contentSource.url}</a> (تاريخ {v.contentSource.date})</p>}
-          {(()=>{const m=maskedVariantFields(cur,BUILTIN.find(b=>b.id===cur.id),v);return m.length>0&&<p data-testid="variant-masks-live-edit" className="rounded-xl bg-amber-50 p-2.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">اتعدّلت بيانات الخدمة الأساسية، لكن ({m.map(f=>VARIANT_FIELD_LABELS[f]).join('، ')}) للحالة دي لسه من دليل التطبيق ومش متأثرة بالتعديل. راجع المصدر الرسمي.</p>})()}
-          {vs.length>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{VARIANTS_NOTE}</p>}
-          {cur.note&&<div className="space-y-1.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{String(cur.note).split('\n').map((line,i)=><p key={i}>{line}</p>)}</div>}
-          {(() => { const g = getServiceGovernance(cur.id); return (
-            <div className="rounded-xl border border-softgray bg-cream p-3 text-xs dark:border-night-line dark:bg-night">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-bold text-ink dark:text-softgray">المصدر: {cur.source || g.sourceLabel}</span>
-                <span className="rounded-full bg-mint/50 px-2 py-0.5 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">
-                  {g.feeType === 'official' ? 'رسوم رسمية' : g.feeType === 'unconfirmed' ? 'الرسوم الحالية غير مؤكدة' : 'تقدير استرشادي — راجع الجهة'}
-                </span>
-              </div>
-              <CatalogEvidence record={cur} lang={lang}/>
-              <p className="text-xs leading-4 text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق مبادرة مستقلة ومش تابعة لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
-            </div>
-          ) })()}
-          <Report s={cur}/>
-          {cur.link&&<a className="inline-flex items-center gap-1 text-emerald underline" href={cur.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-1.5 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
-            <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm"><Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة المصلحة (صورة بهوية رفيق)</button>
+          {(()=>{
+            const SN_RE=/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/
+            const isSn=t=>String(t).length>140||SN_RE.test(String(t))
+            const lines=[v&&v.note,cur.note].flatMap(t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean))
+            const onl=v&&v.online!==undefined?v.online:(cur.online?pickLang(cur,'online',lang):'')
+            const sn=[...lines.filter(isSn),...(onl&&isSn(onl)?[String(onl)]:[]),...ds.filter(d=>/^لم نثبت/.test(String(d)))],keep=lines.filter(l=>!isSn(l))
+            const vname=String(v?.name||'')
+            const short=(cur.id==='driving'||cur.id==='driving-renew')?'الرسوم والتفاصيل تختلف من مرور لمرور، اتأكد من وحدتك.':(cur.id==='passport'||cur.id==='passport-renew')?(/فاقد|ضائع|تالف|مسروق/.test(vname)?'ابلّغ عن الفقد في قسم الشرطة وجهّز صور البطاقة، واسأل الجوازات عن الرسم.':'الرسوم من 47 إلى 58.50 جنيه حسب المدة، والعاجل +100 جنيه (تعريفة منشورة، اسأل الجوازات).'):''
+            const g=getServiceGovernance(cur.id)
+            return <>
+              {short&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{short}</p>}
+              {keep.map((line,i)=><p key={i} className="text-xs leading-5 text-slate-500 dark:text-slate-400">{line}</p>)}
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">الأوراق والرسوم للحالات الشائعة، واتأكد من المكتب قبل ما تروح. رفيق مش جهة حكومية.</p>
+              <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">عن المصدر والمراجعة</summary>
+                <div className="mt-2 space-y-2 leading-5 text-slate-600 dark:text-slate-300">
+                  <p className="font-bold">المصدر: {cur.source||g.sourceLabel}</p>
+                  <CatalogEvidence record={cur} lang={lang}/>
+                  {sn.map((line,i)=><p key={i}>{line}</p>)}
+                  {vs.length>0&&<p>{VARIANTS_NOTE}</p>}
+            {Array.isArray(v?.sources)&&<div className="flex flex-col gap-1 text-xs">{v.sources.filter(source=>/^https:\/\//.test(source.url)).map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{source.label}</a>)}</div>}
+            {cur.radarNote?.verification==='unconfirmed'&&<p data-testid="service-radar-note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة لسه ما اتأكدتش من مصدر رسمي: {cur.radarNote.text}. <a href={/^https:\/\//.test(cur.radarNote.sourceUrl||'')?cur.radarNote.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الملاحظة</a>. الملاحظة مش استبدال للرسوم أو الأوراق المعروضة، ومش مراجعة جديدة لكل حقول الخدمة.</p>}
+            {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-source" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">فيه حقول اتعدّلت يدويًا ولسه ما اتأكدتش: {(Array.isArray(cur.contentEdit.fields)?cur.contentEdit.fields:[]).map(k=>({name:'اسم الخدمة',online:'طريقة التقديم',docs:'الأوراق',steps:'الخطوات',fees:'الرسوم',link:'الرابط',note:'الملاحظة',source:'المصدر'}[k]||k)).join('، ')}. مصدر الإدخال: {cur.contentEdit.source}. تاريخ التسجيل: <bdi dir="ltr">{String(cur.contentEdit.recordedAt||'').slice(0,10)}</bdi>. ده مش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم تحت يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
+            {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر: <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
+            {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من فريق رفيق. المصدر: <a href={v.contentSource.url} target="_blank" rel="noreferrer" className="underline">{v.contentSource.url}</a> (تاريخ {v.contentSource.date})</p>}
+                  <p className="text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق مبادرة مستقلة ومش تابعة لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
+                </div>
+              </details>
+            </>
+          })()}
+          <div className="flex items-center justify-between gap-3 text-xs">
+            <Report s={cur}/>
+            {cur.link&&<a className="inline-flex shrink-0 items-center gap-1 text-emerald underline" href={cur.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
+          </div>
+          <div className="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="col-span-2 inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
+            <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white shadow-sm"><Camera size={14} aria-hidden="true"/>بطاقة المصلحة</button>
           </div>
         </>}
       </div>

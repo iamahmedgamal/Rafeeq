@@ -158,7 +158,7 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
 
   const modal = (
     <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/55 sm:items-center sm:p-4" onClick={dismiss} role="dialog" aria-modal="true" aria-label={data.title}>
-      <div ref={panelRef} tabIndex={-1} className="rf-dialog-panel rf-sheet-up w-full max-w-md rounded-t-[26px] bg-white px-5 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-3 sm:rounded-[26px] dark:bg-night-line dark:shadow-2xl dark:ring-1 dark:ring-white/10" onClick={e => e.stopPropagation()}>
+      <div ref={panelRef} tabIndex={-1} className="rf-dialog-panel rf-sheet-up max-h-[55vh] overflow-y-auto w-full max-w-md rounded-t-[26px] bg-white px-5 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-3 sm:rounded-[26px] dark:bg-night-line dark:shadow-2xl dark:ring-1 dark:ring-white/10" onClick={e => e.stopPropagation()}>
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line dark:bg-night-line" />
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>

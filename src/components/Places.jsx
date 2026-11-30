@@ -98,7 +98,7 @@ export default function Places({id}){
         {!filteredList.length&&<p className="text-xs text-slate-500 py-2">لا توجد فروع مطابقة للفلتر الحالي.</p>}
       </div>
     </div>}
-    <p className="text-xs text-slate-500 dark:text-slate-400">الترتيب من إحداثيات الدليل التقريبية، والمسافة خط مستقيم مش وقت أو مسافة قيادة. وجود رابط أو مراجعة نصية مش توثيق للدبوس. اتأكد من المكتب قبل ما تتحرك.</p>
+    <p className="text-xs text-slate-500 dark:text-slate-400">المسافة خط مستقيم تقريبي، اتصل بالمكتب قبل ما تتحرك.</p>
 
     {sheet&&createPortal(<div onClick={()=>setSheet(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
       <div onClick={e=>e.stopPropagation()} className="rf-sheet-panel max-h-[90dvh] overflow-y-auto w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3">
