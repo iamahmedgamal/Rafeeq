@@ -83,7 +83,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
     setReadState('ready')
   }
   const pageControls=name=><div className="space-y-2 text-xs" data-testid={'radar-page-'+name}>
-    <p role="status">محمّل {pageState[name]?.count||0} سجل: {RADAR_LISTS[name].label}. {(pageState[name]?.scope||'dated')==='all'?'كل الهويات، بما فيها بلا تاريخ، بترتيب الهوية مش الأحدث.':'المرتب بالتاريخ فقط، السجلات بلا تاريخ مش ضمن القراءة دي.'} مش إجمالي التاريخ ولا لقطة ثابتة.</p>
+    <div role="status">محمّل <bdi className="rf-num">{pageState[name]?.count||0}</bdi> سجل: {RADAR_LISTS[name].label}. <details className="inline"><summary className="inline cursor-pointer font-bold underline">تفاصيل القراءة</summary> {(pageState[name]?.scope||'dated')==='all'?'كل الهويات، بما فيها بلا تاريخ، بترتيب الهوية مش الأحدث.':'المرتب بالتاريخ فقط، السجلات بلا تاريخ مش ضمن القراءة دي.'} مش إجمالي التاريخ ولا لقطة ثابتة.</details></div>
     <label className="grid gap-1">نطاق {RADAR_LISTS[name].label}<select aria-label={'نطاق '+RADAR_LISTS[name].label} className={inp} value={pageState[name]?.scope||'dated'} disabled={reviewBusy||!!queueReview||pageState[name]?.state==='loading'} onChange={event=>loadPage(name,false,event.target.value)}><option value="dated">السجلات المرتبة بالتاريخ</option><option value="all">كل الهويات، بما فيها بلا تاريخ</option></select></label>
     {pageState[name]?.state==='error'&&<p role="alert">فشلت قراءة {RADAR_LISTS[name].label}. السجلات السابقة ظاهرة للمراجعة فقط. إعادة المحاولة تحتفظ بمكان القراءة.</p>}
     {pageState[name]?.state==='error'&&<Button disabled={reviewBusy||!!queueReview} onClick={()=>{const retry=pageRetries.current[name];loadPage(name,retry?.append||false,retry?.scope||'dated')}}>إعادة محاولة: {RADAR_LISTS[name].label}</Button>}
@@ -322,7 +322,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       <ConfirmModal open={!!confirmRemove} danger title={'حذف نتيجة الطابور: '+(confirmRemove?.title||'')} message={<span className="block break-words"><bdi className="block">{confirmRemove?.id}</bdi><span className="block">{confirmRemove?.summary||confirmRemove?.description||''}</span><span className="block">الإزالة من طابور المراجعة فقط، مش حذف سجلات منشورة أو سجل التدقيق. أي تغيير في النتيجة بعد فتح التأكيد يوقف الإزالة.</span></span>} error={removeError} confirmDisabled={reviewBusy||!!removeError} cancelDisabled={reviewBusy}
         onCancel={()=>{if(!reviewBusy){setConfirmRemove(null);setRemoveError('')}}} onConfirm={()=>review(()=>removeQueueItem(confirmRemove))}/>
 
-      <p className="text-xs text-slate-500 dark:text-slate-400">عدادات القوائم تخص السجلات المحمّلة فقط. حمّل دفعات إضافية لكل قائمة للوصول للتاريخ الأقدم.</p>
+      <details className="text-xs text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">العدادات للمحمّل فقط</summary><p>عدادات القوائم تخص السجلات المحمّلة فقط. حمّل دفعات إضافية لكل قائمة للوصول للتاريخ الأقدم.</p></details>
       {/* Workflow Pipeline Banner */}
       {(()=>{const all=[...queue,...staged],cnt=k=>all.filter(q=>(q.workflowStage||q.status)===k||q.status===k).length
         const steps=[['detected','مرصود',Radio,'bg-amber-100 text-amber-900',cnt('detected')],['needs_verification','مراجعة',Eye,'bg-orange-100 text-orange-900',cnt('needs_verification')],['approved','معتمد',CheckCircle2,'bg-teal-100 text-teal-900',cnt('approved')],['published','منشور',Rocket,'bg-brand text-white',cnt('published')]]
