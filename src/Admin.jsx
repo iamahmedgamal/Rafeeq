@@ -535,7 +535,7 @@ function AdminSession({s}){
     ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
     ['rewards','متجر المكافآت','people',role==='owner'],
     ['msgs','الإشعارات والحملات','people',can(s,'outbound')],
-    ['tickets',`الدعم الفني`,'engage',can(s,'tickets'),openCount],
+    ['tickets',`الدعم الفني`,'community',can(s,'tickets'),openCount],
     ['community','المجتمع','community',canUseCommunityAdmin(s)],
     ['ai','المساعد الذكي','community',can(s,'ai')||can(s,'settings')],
     ['services','الخدمات الحكومية','content',true],
