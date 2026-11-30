@@ -67,11 +67,10 @@ export default function DailyCardHome({config,lang='ar',openCard}) {
     }catch{setMessage(en?'The reminder setting could not be saved.':'إعداد التذكير ما اتحفظش.')}
     finally{setWorking(false)}
   }
-  const label=en?'View today’s card':'شوف بطاقة النهاردة'
+  const label=en?'Open the card':'افتح البطاقة'
   const updateQuiet=next=>{setQuiet(next);saveNotifPrefs({...getNotifPrefs(),quietHours:next})}
   return <section className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
-    <p className="text-sm font-semibold text-brand dark:text-mint">{en?'Rafeeq card of the day':'بطاقة رفيق اليوم'}</p>
-    <h2 dir="auto" className="my-2 text-lg font-extrabold">{card.title}</h2>
+    <h2 dir="auto" className="mb-2 text-lg font-extrabold">{card.title}</h2>
     <div className="flex flex-wrap items-center gap-3">
       {openCard?<button type="button" onClick={()=>openCard(card.id)} className="rf-tap rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white">{label}</button>:
         <a href={`?card=${encodeURIComponent(card.id)}&lang=${lang}`} className="rf-tap rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white">{label}</a>}
