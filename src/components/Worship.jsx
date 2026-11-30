@@ -1066,7 +1066,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           }
         }} />
     {readingOpen ? renderReader() : <div className="space-y-4">
-      <SectionSwitch scroll label={en?'Worship sections':'أقسام العبادات'} value={sub} onChange={key=>{haptic(6);setSub(key)}}
+      <SectionSwitch scroll compact label={en?'Worship sections':'أقسام العبادات'} value={sub} onChange={key=>{haptic(6);setSub(key)}}
         options={ [['prayers','المواقيت'],['quran','المصحف'],['adhkar',en?'Adhkar':'الأذكار'],['radio','الاستماع'],['tasbih','المسبحة']] } />
 
       {sub === 'quran' && (
@@ -1183,10 +1183,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <div>
                   <div className="flex items-center justify-between text-xs font-extrabold">
                     <span className="whitespace-nowrap">الصلاة القادمة: {prayerProg.nextLabel}</span>
-                    <span className="tabular-nums" style={{ color: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--rf-brand-text))' }}>{remainingAr(prayerProg.minsLeft)}</span>
+                    <span className={'tabular-nums '+(prayerProg.minsLeft <= 15 ? 'font-bold text-amber-700 dark:text-amber-300' : '')} style={prayerProg.minsLeft <= 15 ? undefined : { color: 'rgb(var(--rf-brand-text))' }}>{remainingAr(prayerProg.minsLeft)}</span>
                   </div>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
-                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? prayerProg.urgencyColor : 'rgb(var(--c-brand))' }} />
+                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? '#D9A93E' : 'rgb(var(--c-brand))' }} />
                   </div>
                 </div>
               )}

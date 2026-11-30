@@ -37,14 +37,14 @@ export function SectionCard({ children, className = '' }) {
   )
 }
 
-export function SectionSwitch({ label, value, onChange, options, grid = false, scroll = false }) {
-  return <div role="group" aria-label={label} className={(scroll ? "flex gap-1.5 overflow-x-auto px-3 pb-0.5 [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : grid ? "grid auto-rows-fr grid-cols-2 gap-1.5 " : "grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>
+export function SectionSwitch({ label, value, onChange, options, grid = false, scroll = false, compact = false }) {
+  return <div role="group" aria-label={label} className={(compact ? "flex gap-1 overflow-x-auto px-1.5 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : scroll ? "flex gap-1.5 overflow-x-auto px-3 pb-0.5 [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : grid ? "grid auto-rows-fr grid-cols-2 gap-1.5 " : "grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>
     {options.map(([key, name, Icon]) => {
       const selected = key === value
       return <button type="button" key={key} aria-pressed={selected} onClick={() => onChange(key)}
-        className={(scroll ? 'shrink-0 ' : '') + 'rf-press inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition-colors ' +
+        className={(compact ? 'flex-1 ' : scroll ? 'shrink-0 ' : '') + 'rf-press inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl ' + (compact ? 'px-1.5' : 'px-2.5') + ' py-2 text-xs font-bold transition-colors ' +
           (selected ? 'bg-nile text-white dark:bg-brand-deep' : 'bg-white text-nile hover:bg-mint-wash dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night-line')}>
-        {Icon && <Icon aria-hidden="true" size={15} className="shrink-0" />}
+        {Icon && !compact && <Icon aria-hidden="true" size={15} className="shrink-0" />}
         <span className={scroll ? "whitespace-nowrap" : "min-w-0 text-center leading-4 [overflow-wrap:anywhere]"}>{name}</span>
       </button>
     })}
