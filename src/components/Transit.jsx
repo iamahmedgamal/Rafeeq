@@ -1,5 +1,6 @@
 import {isValidHttpsUrl} from '../utils/dataValidation'
 import EnrDatedSamples from './EnrDatedSamples'
+import TransportPrices from './TransportPrices'
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
@@ -639,6 +640,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><p className="mt-1">المصدر: {TRANSIT_SOURCES.rail.source}. الأسعار والمواعيد في القائمة مش متراجعة كلها: القطارات اللي عليها «عينة أسعار» بس اتطابقت مع موقع الحجز يوم {ENR_SAMPLE.observedOn} لرحلة {ENR_SAMPLE.tripDate}، وباقي الأسعار والمواعيد محتاجة تأكيد. {TRANSIT_SOURCES.rail.note}</p></details>
       </details>
     </div>}
+    {sub==='trains'&&<TransportPrices kind="train"/>}
 
     {picker&&<div onClick={()=>setPicker(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
       <div ref={pickerRef} role="dialog" aria-modal="true" aria-label={picker==='from'?'محطة الركوب':'محطة النزول'} onClick={e=>e.stopPropagation()} className="rf-sheet-panel flex max-h-[82vh] w-full max-w-md flex-col rounded-t-3xl bg-white p-4 shadow-xl dark:bg-night-2 sm:rounded-3xl space-y-3">
@@ -740,6 +742,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </div>)}
       </div>
     })()}
+    {sub==='intercity'&&<TransportPrices kind="bus"/>}
     {metroMapOpen&&createPortal(<div ref={metroMapRef} role="dialog" aria-modal="true" aria-label="خريطة مترو القاهرة" onClick={()=>setMetroMapOpen(false)} style={{height:'100dvh',paddingTop:'max(12px, env(safe-area-inset-top))',paddingBottom:'max(12px, env(safe-area-inset-bottom))'}} className="fixed inset-x-0 top-0 z-[140] flex flex-col bg-black px-3 select-none">
       <div onClick={e=>e.stopPropagation()} className="flex flex-wrap items-center justify-between gap-2 pb-2.5 text-white">
         <span className="text-xs font-extrabold truncate"><MapIcon size={14} className="ml-1 inline" aria-hidden="true"/> خريطة مترو القاهرة (اسحب وكبّر بإصبعين)</span>
