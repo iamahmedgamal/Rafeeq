@@ -1333,7 +1333,7 @@ export default function SuperApp({theme,setTheme}){
     </header>
       {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-floating-host">
         {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
-        {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} style={{position:'fixed',right:12,bottom:'calc(78px + env(safe-area-inset-bottom, 0px))',zIndex:40}} className="min-h-[44px] rounded-full bg-nile px-2.5 py-1.5 text-[12px] font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
+        {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} style={{position:'fixed',right:'max(12px, calc((100vw - 36rem) / 2 + 12px))',bottom:'calc(78px + env(safe-area-inset-bottom, 0px))',zIndex:40}} className="min-h-[44px] rounded-full bg-nile px-2.5 py-1.5 text-[12px] font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
       </div>}
 
     <OfflineModeNotice lang={lang}/>
