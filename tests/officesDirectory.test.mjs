@@ -29,10 +29,12 @@ test('offices directory: all 323 official tax districts, and service ids map to 
 })
 
 test('offices directory: every shown non-official row has two sources, both dated 2024 or later; civil and courts stay hidden; no civil hours', () => {
-  for (const r of R.filter(x => !x.official && !HIDDEN_OFFICE_CATS.includes(x.cat))) {
+  for (const r of R.filter(x => !x.official && !x.hidden && !HIDDEN_OFFICE_CATS.includes(x.cat))) {
     assert.ok(r.sources.length >= 2, r.id)
     for (const s of r.sources) assert.ok(/^\d{4}/.test(s.checkedAt) && +s.checkedAt.slice(0, 4) >= 2024, r.id + ' ' + s.url)
   }
-  assert.deepEqual([...HIDDEN_OFFICE_CATS].sort(), ['civil', 'courts'])
-  assert.ok(R.filter(r => r.cat === 'civil').every(r => !r.hours))
+  assert.deepEqual([...HIDDEN_OFFICE_CATS].sort(), ['courts'])
+  assert.ok(R.filter(r => r.cat === 'civil' && !r.hidden).every(r => r.official))
+  assert.equal(R.filter(r => r.cat === 'civil' && !r.hidden).length, 25)
+  assert.ok(R.filter(r => r.cat === 'civil' && r.hidden).every(r => !r.hours))
 })

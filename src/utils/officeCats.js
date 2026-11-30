@@ -6,5 +6,5 @@ export const OFFICE_CATS_BY_SERVICE={
   'civil-case-filing-lawyer':'courts','case-inquiries-lawyer':'courts'
 }
 
-// Categories kept in the data file but not shown: each needs a second dated 2024+ source (civil, courts). Remove from this list when it has one.
-export const HIDDEN_OFFICE_CATS=['civil','courts']
+// Categories kept in the data file but not shown: each needs a second dated 2024+ source (courts) and per row with hidden:true (the 48 base civil rows). Remove from this list when it has one.
+export const HIDDEN_OFFICE_CATS=['courts']

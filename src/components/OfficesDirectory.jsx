@@ -13,7 +13,7 @@ export default function OfficesDirectory({id}){
   const [group,setGroup]=useState('')
   const [q,setQ]=useState('')
   const load=e=>{if(!e.target.open||rows||err)return;import('../data/officesDirectory').then(m=>setRows(m.OFFICES_DIRECTORY)).catch(()=>setErr(true))}
-  const mine=useMemo(()=>(rows||[]).filter(r=>r.cat===cat),[rows,cat])
+  const mine=useMemo(()=>(rows||[]).filter(r=>r.cat===cat&&!r.hidden),[rows,cat])
   const groups=useMemo(()=>[...new Set(mine.map(r=>r.group))].sort((a,b)=>a.localeCompare(b,'ar')),[mine])
   const shown=useMemo(()=>{const t=q.trim();return mine.filter(r=>(!group||r.group===group)&&(!t||(r.name+' '+r.address).includes(t)))},[mine,group,q])
   if(!cat)return null
