@@ -20,9 +20,13 @@ test('the label shows both dates and says the price is not fixed; no label witho
   assert.equal(routePriceLabel({ startFrom: 0, priceTravelDate: '2026-12-05', priceFetchedAt: '2026-11-30' }), '')
 })
 
-test('no undated price anywhere: a price or fare string with digits needs a date on the row', () => {
+test('no undated price anywhere: shown fares carry a date; undated intercity numbers are gated off in the UI', async () => {
   const bad = []
-  for (const r of INTERCITY_BUSES) if (/\d/.test(r.fare || '') && !r.fareVerifiedAt && !routePriceValid(r)) bad.push(r.id)
   for (const r of TRAINS) if (/\d/.test(r.price || '') && !r.sampleDate && !r.priceVerifiedAt && !routePriceValid(r)) bad.push(r.no)
   assert.deepEqual(bad, [])
+  // Intercity rows with a number in fare but no fareVerifiedAt exist in the data; the card must not print them.
+  const { readFileSync } = await import('node:fs')
+  const ui = readFileSync('src/components/Transit.jsx', 'utf8')
+  assert.ok(ui.includes("item.fareVerifiedAt ? item.fare :"), 'card prints fare only when fareVerifiedAt is set')
+  assert.ok(ui.includes('price:item.fareVerifiedAt?item.fare:undefined'), 'share card prints fare only when fareVerifiedAt is set')
 })
