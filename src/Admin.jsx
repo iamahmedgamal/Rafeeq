@@ -531,37 +531,37 @@ function AdminSession({s}){
   const NAV=[
     ['home','نظرة عامة','today',true],
     ['users','المستخدمون','people',can(s,'outbound')||can(s,'tickets')],
-    ['promos','الاشتراكات والمدفوعات','people',can(s,'settings')||can(s,'payments')],
     ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
-    ['rewards','متجر المكافآت','people',role==='owner'],
-    ['msgs','الإشعارات والحملات','people',can(s,'outbound')],
-    ['tickets',`الدعم الفني`,'community',can(s,'tickets'),openCount],
+    ['staff','المشرفون والصلاحيات','people',top],
     ['community','المجتمع','community',canUseCommunityAdmin(s)],
+    ['tickets',`الدعم الفني`,'community',can(s,'tickets'),openCount],
+    ['msgs','الإشعارات والحملات','community',can(s,'outbound')],
     ['ai','المساعد الذكي','community',can(s,'ai')||can(s,'settings')],
     ['services','الخدمات الحكومية','content',true],
     ['prices','أسعار الخدمات','content',can(s,'services')],
-    ['radar','الرادار واستخراج البيانات','content',can(s,'services')],
-    ['automation','المهام التلقائية','content',can(s,'services')||can(s,'settings')],
+    ['radar','الرادار والبيانات','content',can(s,'services')],
     ['data','استيراد ومراجعة الدليل','content',can(s,'catalog')],
-    ['transit','المواصلات المجتمعية','content',can(s,'catalog')],
-    ['products','دليل المنتجات والبدائل','content',can(s,'catalog')||can(s,'services')],
+    ['automation','المهام التلقائية','content',can(s,'services')||can(s,'settings')],
+    ['transit','المواصلات','content',can(s,'catalog')],
+    ['products','المنتجات','content',can(s,'catalog')||can(s,'services')],
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
     ['family','الأسرة والخزنة','content',can(s,'catalog')],
-    ['siteContent','محتوى الموقع والقطارات','content',can(s,'settings')],
-    ['appContent','محتوى الخدمات والأسرة والسفر','content',can(s,'settings')],
-    ['audio','الأذان والنغمات','content',can(s,'settings')],
-    ['cards','استوديو بطاقات رفيق','content',can(s,'settings')],
-    ['profileAssets','استوديو أصول البروفايل','content',can(s,'settings')],
-    ['releases','الإصدارات والتحديثات','system',can(s,'settings')],
-    ['website','الموقع','system',can(s,'settings')],
-    ['live','التحكم المباشر','system',can(s,'settings')],
-    ['entitlements','حدود \u2066Free\u2069 و\u2066Pro\u2069','system',can(s,'settings')],
-    ['export','تصدير بيانات العملاء','system',role==='owner'],
+    ['live','التحكم المباشر','product',can(s,'settings')],
+    ['releases','الإصدارات','product',can(s,'settings')],
+    ['website','الموقع','product',can(s,'settings')],
+    ['siteContent','محتوى الموقع والقطارات','product',can(s,'settings')],
+    ['appContent','محتوى الخدمات والأسرة والسفر','product',can(s,'settings')],
+    ['cards','بطاقات رفيق','product',can(s,'settings')],
+    ['profileAssets','أصول البروفايل','product',can(s,'settings')],
+    ['audio','الأذان والنغمات','product',can(s,'settings')],
+    ['promos','الاشتراكات والمدفوعات','revenue',can(s,'settings')||can(s,'payments')],
+    ['rewards','متجر المكافآت','revenue',role==='owner'],
+    ['entitlements','حدود \u2066Free\u2069 و\u2066Pro\u2069','revenue',can(s,'settings')],
     ['health','التكاملات وسجل التدقيق','system',top],
-    ['staff','المشرفون والصلاحيات','system',top],
+    ['export','تصدير بيانات العملاء','system',role==='owner'],
     ['set','الإعدادات العامة','system',can(s,'settings')]
   ].filter(x=>x[3])
-  const NAV_GROUPS=[['today','النهارده'],['people','الناس'],['community','المجتمع والدعم'],['content','المحتوى'],['system','النظام']]
+  const NAV_GROUPS=[['today','النهارده'],['people','الناس'],['community','المجتمع والدعم'],['content','المحتوى'],['product','المنتج والموقع'],['revenue','الإيرادات'],['system','النظام']]
   const tabs=NAV.map(([k,l])=>[k,l])
   const TAB_ICONS={export:Download,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,audio:Volume2,set:Settings}
   const groups=[
@@ -662,10 +662,10 @@ function AdminSession({s}){
       <header className="sticky top-0 z-30 flex min-h-16 items-center gap-3 py-2 border-b border-line bg-white/90 px-4 backdrop-blur dark:border-night-line dark:bg-night-2/90 lg:px-6">
         <button type="button" onClick={()=>setMobileNavOpen(true)} className="rounded-lg p-2 hover:bg-paper lg:hidden dark:hover:bg-night" aria-label="القائمة"><Menu size={19}/></button>
         <button type="button" onClick={()=>setSidebarCollapsed(c=>!c)} className="hidden rounded-lg p-2 text-slate-500 hover:bg-paper lg:inline-flex dark:hover:bg-night" aria-label="طي القائمة">{sidebarCollapsed?<PanelRightOpen size={18}/>:<PanelRightClose size={18}/>}</button>
-        <div className="min-w-0 flex-1"><p className="text-xs text-slate-500 dark:text-slate-400">{curGroup}</p><p className="break-words text-[15px] font-bold leading-snug">{curNav[1]}</p></div>
+        <div className="min-w-0 flex-1" aria-label={curNav[1]}><p className="hidden text-xs text-slate-500 dark:text-slate-400 lg:block">{curGroup}</p><p className="hidden text-[15px] font-bold leading-snug lg:block">{curNav[1]}</p></div>
         <button type="button" onClick={()=>setCmdOpen(true)} className="hidden h-9 w-64 items-center gap-2 rounded-xl border border-line bg-paper px-3 text-[13px] text-slate-500 hover:border-brand/40 md:flex dark:border-night-line dark:bg-night"><Search size={15}/><span className="flex-1 text-start">بحث وأوامر</span><kbd className="rounded border border-line bg-white px-1.5 text-[10px] font-semibold dark:border-night-line dark:bg-night-2" dir="ltr">Ctrl K</kbd></button>
         <button type="button" onClick={()=>setCmdOpen(true)} className="rounded-lg p-2 hover:bg-paper md:hidden dark:hover:bg-night" aria-label="بحث"><Search size={18}/></button>
-        <button type="button" onClick={()=>setLivePreviewOpen(v=>!v)} aria-pressed={livePreviewOpen} className={'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold '+(livePreviewOpen?'bg-mint-wash text-brand dark:bg-brand/20':'hover:bg-paper dark:hover:bg-night')} title="معاينة التطبيق"><ChevronsUpDown size={16} className="rotate-90"/><span>معاينة التطبيق</span></button>
+        <button type="button" onClick={()=>setLivePreviewOpen(v=>!v)} aria-pressed={livePreviewOpen} className={'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold '+(livePreviewOpen?'bg-mint-wash text-brand dark:bg-brand/20':'hover:bg-paper dark:hover:bg-night')} title="معاينة التطبيق" aria-label="معاينة التطبيق"><ChevronsUpDown size={16} className="rotate-90"/><span className="hidden sm:inline">معاينة التطبيق</span></button>
         <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night" aria-label="الوضع الليلي">{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
       </header>
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1400px] space-y-4 px-4 py-6 lg:px-8">
