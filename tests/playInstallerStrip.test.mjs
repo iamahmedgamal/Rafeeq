@@ -64,7 +64,7 @@ test('build paths strip the installer for Play only and keep the direct APK step
   const wf = fs.readFileSync('.github/workflows/android-apk.yml', 'utf8')
   const playStep = wf.slice(wf.indexOf('Build Play Store AAB'), wf.indexOf('Enable self-update permission'))
   assert.ok(playStep.includes('play-strip-installer.sh apply') && playStep.includes('play-strip-installer.sh restore') && playStep.includes('verify-play-manifest.sh'))
-  assert.ok(wf.slice(wf.indexOf('Enable self-update permission')).includes('REQUEST_INSTALL_PACKAGES'))
+  assert.ok(wf.slice(wf.indexOf('Enable self-update permission')).includes('direct-apk-permissions.sh'))
   const sh = fs.readFileSync('scripts/build-play-aab.sh', 'utf8')
   assert.ok(sh.includes('play-strip-installer.sh apply') && sh.includes('verify-play-manifest.sh'))
 })
@@ -76,4 +76,20 @@ test('missing exact-alarm permission degrades to an in-app prompt, not a silent 
   assert.ok(sys.includes('canScheduleExactAlarms') && sys.includes('ACTION_REQUEST_SCHEDULE_EXACT_ALARM'))
   const widget = fs.readFileSync('android-src/eg/rafeeq/app/PrayerWidgetProvider.java', 'utf8')
   assert.ok(widget.includes('canScheduleExactAlarms()') && widget.includes('catch (SecurityException'))
+})
+
+test('direct flavour manifest has both permissions after Play apply and restore', () => {
+  const { root, main } = fixture()
+  const manifest = path.join(main, 'AndroidManifest.xml')
+  // Base tree as CI generates it before the direct step: neither restricted permission present.
+  fs.writeFileSync(manifest, MANIFEST.replace(/ *<uses-permission android:name="android.permission.(USE_EXACT_ALARM|REQUEST_INSTALL_PACKAGES)" \/>\n/g, ''))
+  run(root, 'apply')
+  run(root, 'restore')
+  const env = { ...process.env, SKIP_ACTIVITY_CHECK: '1' }
+  execFileSync('bash', ['scripts/direct-apk-permissions.sh', manifest], { env, stdio: 'pipe' })
+  execFileSync('bash', ['scripts/direct-apk-permissions.sh', manifest], { env, stdio: 'pipe' }) // idempotent
+  const m = fs.readFileSync(manifest, 'utf8')
+  for (const p of ['REQUEST_INSTALL_PACKAGES', 'USE_EXACT_ALARM', 'SCHEDULE_EXACT_ALARM']) assert.equal(m.split('android.permission.' + p + '"').length - 1, 1, p)
+  assert.ok(fs.existsSync(path.join(main, 'java/eg/rafeeq/app/ApkInstallerPlugin.java')))
+  assert.ok(fs.readFileSync(path.join(main, 'java/eg/rafeeq/app/MainActivity.java'), 'utf8').includes('registerPlugin(ApkInstallerPlugin.class)'))
 })

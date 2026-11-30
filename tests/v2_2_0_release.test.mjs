@@ -39,7 +39,7 @@ test('native RafeeqSystem plugin ships with the APK and the APK version follows 
   assert.match(java, /@CapacitorPlugin\(\s*name = "RafeeqSystem"/)
   const wf = read('.github/workflows/android-apk.yml')
   assert.ok(wf.includes('cp android-src/eg/rafeeq/app/*.java') && wf.includes('registerPlugin(RafeeqSystemPlugin.class);'))
-  assert.ok(wf.includes('USE_EXACT_ALARM'), 'direct APK can deliver prayer alerts on time')
+  assert.ok(wf.includes('direct-apk-permissions.sh') && read('scripts/direct-apk-permissions.sh').includes('USE_EXACT_ALARM'), 'direct APK can deliver prayer alerts on time')
   assert.ok(read('src/utils/nativeSystem.js').includes("registerPlugin('RafeeqSystem')"))
 })
 
