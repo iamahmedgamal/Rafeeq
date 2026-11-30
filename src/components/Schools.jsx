@@ -404,11 +404,13 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
         </div>
       )}
 
-      <p className="text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
+      <p className="text-center text-xs leading-5 text-slate-500 dark:text-slate-400">المواعيد بتتغير كل سنة. راجع بوابة التقديم قبل ما تبدأ.</p>
+      <details className="text-xs text-slate-500 dark:text-slate-400"><summary className="cursor-pointer">عن مصادر دليل المدارس</summary>      <p className="text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
         {SCHOOLS_META.note}<br />
         المصدر: <a href="https://egyptschools.info/" target="_blank" rel="noreferrer" className="font-bold text-brand underline">دليل المدارس المصرية (EgyptSchools.info)</a> وبوابات وزارة التربية والتعليم
         {typeof syncedSchools?.syncedAt === 'string' && syncedSchools.syncedAt ? ` · آخر مزامنة: ${syncedSchools.syncedAt.slice(0, 10)}` : ` · تاريخ قديم في الدليل (${SCHOOLS_META.legacyVerifiedAt}) وده مش تحقق من الصفحات الرسمية، راجع بوابة الجهة قبل التقديم`}
       </p>
+</details>
 
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <h3 className="font-bold text-sm text-nile dark:text-white">دليل التقديم والتربية والتعليم</h3>

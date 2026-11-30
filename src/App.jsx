@@ -214,10 +214,10 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       {/* Cost, time and where to go: first thing under the stepper */}
       {!!vs.length&&<div className="grid grid-cols-2 gap-2">
         {!BUILTIN_VARIANTS[cur.id]?.length&&<button onClick={()=>setVarPick(p=>({...p,[cur.id]:null}))} className="rounded-2xl border p-3 text-xs font-bold">الدليل الأساسي للخدمة</button>}
-        {vs.map((x,i)=>{const isAct=v&&v.id===x.id;const oddLast=vs.length%2===1&&i===vs.length-1;return <button key={x.id} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={(oddLast?'col-span-2 ':'')+'flex flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white p-3 text-center transition-all dark:bg-night-2 '+(isAct?'border-2 border-brand bg-brand/10 text-nile shadow-sm dark:bg-brand/20 dark:text-white':'border-slate-200/80 text-slate-600 dark:border-night-line dark:text-slate-300')}>
+        {vs.map((x,i)=>{const isAct=v&&v.id===x.id;const oddLast=vs.length%2===1&&i===vs.length-1;return <button key={x.id} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={(oddLast||x.goto?'col-span-2 ':'')+'flex flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white p-3 text-center transition-all dark:bg-night-2 '+(isAct?'border-2 border-brand bg-brand/10 text-nile shadow-sm dark:bg-brand/20 dark:text-white':'border-slate-200/80 text-slate-600 dark:border-night-line dark:text-slate-300')}>
           <span className={'grid h-8 w-8 place-items-center rounded-xl '+(isAct?'bg-brand text-white':'bg-paper text-brand dark:bg-night')}><FileText size={16}/></span>
           <span className="text-xs font-extrabold leading-snug">{x.name}</span>
-          {x.goto&&<span className="text-xs font-bold text-brand">صفحة مستقلة</span>}
+          
         </button>})}
       </div>}
           {(()=>{
@@ -272,7 +272,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             const onl=v&&v.online!==undefined?v.online:(cur.online?pickLang(cur,'online',lang):'')
             const sn=[...lines.filter(isSn),...(onl&&isSn(onl)?[String(onl)]:[]),...ds.filter(d=>/^لم نثبت/.test(String(d)))],keep=lines.filter(l=>!isSn(l))
             const vname=String(v?.name||'')
-            const short=(cur.id==='driving'||cur.id==='driving-renew')?'الرسوم والتفاصيل تختلف من مرور لمرور، اتأكد من وحدتك.':(cur.id==='passport'||cur.id==='passport-renew')?(/فاقد|ضائع|تالف|مسروق/.test(vname)?'ابلّغ عن الفقد في قسم الشرطة وجهّز صور البطاقة، واسأل الجوازات عن الرسم.':'الرسوم من 47 إلى 58.50 جنيه حسب المدة، والعاجل +100 جنيه (تعريفة منشورة، اسأل الجوازات).'):''
+            const short=(cur.id==='driving'||cur.id==='driving-renew')?'الرسوم والتفاصيل تختلف من مرور لمرور، اتأكد من وحدتك.':(cur.id==='passport'||cur.id==='passport-renew')?(/فاقد|ضائع|تالف|مسروق/.test(vname)?'ابلّغ عن الفقد في قسم الشرطة وجهّز صور البطاقة، واسأل الجوازات عن الرسم.':'الرسم المنشور 705 جنيه، و1155 لبدل الفاقد أو التالف. العاجل +100 ونفس اليوم +500. راجع الجوازات قبل الدفع.'):''
             const g=getServiceGovernance(cur.id)
             return <>
               <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{String((v&&v.warning)||cur.warning||'').slice(0,80)||'الأوراق والرسوم للحالات الشائعة، واتأكد من المكتب. رفيق مش جهة حكومية.'}</p>
@@ -1344,7 +1344,7 @@ export default function SuperApp({theme,setTheme}){
     </header>
       {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-floating-host">
         {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
-        {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')} style={{position:'fixed',right:'max(12px, calc((100vw - 36rem) / 2 + 12px))',bottom:'calc(78px + env(safe-area-inset-bottom, 0px))',zIndex:40}} className="min-h-[44px] rounded-full bg-nile px-2.5 py-1.5 text-[12px] font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
+        {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')}  className="mb-3 min-h-[44px] rounded-full bg-nile px-2.5 py-1.5 text-[12px] font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
       </div>}
 
     <OfflineModeNotice lang={lang}/>
