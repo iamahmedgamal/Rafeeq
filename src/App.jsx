@@ -315,20 +315,28 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     <div className={cardCls+' space-y-2.5'}>
       <div className="space-y-2">
         <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
-        <RefStatus compact names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged)setItems(merged)}}/>
-        <div className="flex items-center gap-2">
-          <button onClick={()=>setView('trips')} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand/15 px-3 py-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
-          {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-paper px-3 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>غرفة المصالح</button>}
+        <div className="flex flex-wrap items-center gap-2">
+          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
+          {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-paper px-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>غرفة المصالح</button>}
+          <NearestOffice lang={lang} inline/>
         </div>
-        <NearestOffice lang={lang}/>
       </div>
-      <div role="group" aria-label="تصنيف الخدمات" className="-mx-1 flex gap-1.5 overflow-x-auto px-3 pb-1 [mask-image:linear-gradient(to_right,transparent,black_36px,black_calc(100%-36px),transparent)]">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>setCat(c)} className={'min-h-10 shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
+      <div role="group" aria-label="تصنيف الخدمات" className="-mx-1 flex gap-1.5 overflow-x-auto px-3 pb-1 [mask-image:linear-gradient(to_right,transparent,black_32px)]">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>setCat(c)} className={'min-h-10 shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
-    {[...filtered].sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0)).map(s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
+    {(()=>{
+      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
       <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-xs font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</span>}</button>
       <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-2.5 '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
       <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-nile dark:text-mint">افتح</span>
-    </div>})}
+    </div>}
+      const favFirst=a=>(favs.includes(a.id)?0:1)
+      if(nq||cat!=='الكل')return [...filtered].sort((a,b)=>favFirst(a)-favFirst(b)).map(renderRow)
+      const favRows=filtered.filter(x=>favs.includes(x.id)),seen=new Set(favRows.map(x=>x.id)),secs=[...(favRows.length?[{name:'المفضلة',rows:favRows}]:[]),...Object.keys(SVC_CATS).map(name=>{const ids=SVC_CATS[name];const rows=ids.map(id=>filtered.find(x=>x.id===id)).filter(x=>x&&!seen.has(x.id));rows.forEach(x=>seen.add(x.id));return {name,rows}})]
+      const other=filtered.filter(x=>!seen.has(x.id))
+      if(other.length)secs.push({name:'أخرى',rows:other})
+      return secs.filter(g=>g.rows.length).map(g=><section key={g.name} data-testid="svc-family" aria-label={g.name} className="space-y-2"><h2 className="px-1 pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{g.name}</h2>{g.rows.map(renderRow)}</section>)
+    })()}
+    <div data-testid="services-ref-status"><RefStatus compact names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged)setItems(merged)}}/></div>
   </div>
 }
 
@@ -534,7 +542,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled',en?'Black':'أسود',Moon],['system',en?'Auto':'تلقائي',Smartphone]]}/>
 
 
-        <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Touch vibration (Haptic)':'اهتزاز اللمس (Haptic)'}</p>
+        <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Touch vibration':'اهتزاز اللمس'}</p>
         <PfSegment value={hapticLvl} onChange={v=>{const next=setHapticLevel(v,true);setHapticLvl(next)}} options={HAPTIC_LEVELS.map(h=>[h.id,h.label])}/>
       </div>
       <PfRow icon={Palette} label={en?'Color themes':'ثيمات الألوان'} hint={themeName} onClick={()=>setSheet('themes')}/>

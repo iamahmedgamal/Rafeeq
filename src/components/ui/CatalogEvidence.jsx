@@ -10,7 +10,7 @@ const labels={
 export default function CatalogEvidence({record,lang='ar'}) {
   const {state,date,source}=catalogEvidence(record)
   const en=lang==='en'
-  return <p className={'text-xs leading-5 '+(state==='recorded'?'text-brand dark:text-mint':'text-amber-800 dark:text-amber-200')}>
+  return <p className={'text-xs leading-5 '+'text-slate-500 dark:text-slate-400'}>
     {labels[state][en?1:0]} {date&&<>· <bdi dir="ltr" className="whitespace-nowrap">{dmy(date)}</bdi></>} {source&&<>· <a href={source} target="_blank" rel="noreferrer" className="font-semibold underline">{en?'Source':'المصدر'}</a></>}
   </p>
 }

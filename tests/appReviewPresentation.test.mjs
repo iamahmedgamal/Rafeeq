@@ -2,10 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const read=p=>fs.readFileSync(new URL('../src/'+p,import.meta.url),'utf8')
-test('assistant entry stays in document flow so it cannot cover screen content',()=>{
+test('assistant entry is a floating button above the tab bar and is named اسأل رفيق',()=>{
  const s=read('components/AiAssistant.jsx')
  const entry=s.slice(s.indexOf('data-testid="assistant-floating-entry"'),s.indexOf('{visible && createPortal'))
- assert.doesNotMatch(entry,/position:'fixed'|bottom:/)
+ assert.match(entry,/fixed bottom-\[calc\(env\(safe-area-inset-bottom,0px\)\+76px\)\]/)
+ assert.match(entry,/اسأل رفيق/)
  assert.match(entry,/rf-ai-entry/)
 })
 test('visa citations are available once at the bottom and detailed cost evidence is collapsed',()=>{

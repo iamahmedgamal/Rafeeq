@@ -40,8 +40,8 @@ export const OFFLINE_ESSENTIALS = Object.freeze([
 
 // Features that genuinely need a connection.
 export const OFFLINE_NEEDS_NET = Object.freeze([
-  { id: 'community', tab: 'community', ar: 'اسأل مجرّب (المجتمع)',            en: 'Community' },
-  { id: 'ask',       tab: 'ask',       ar: 'اسأل رفيق (المساعد)',             en: 'Ask Rafeeq assistant' },
+  { id: 'community', tab: 'community', ar: 'اسأل مجرّب',                       en: 'Community' },
+  { id: 'ask',       tab: 'ask',       ar: 'اسأل رفيق',                       en: 'Ask Rafeeq assistant' },
   { id: 'rates',     tab: 'abroad',    ar: 'أسعار العملات والدهب الحية',        en: 'Live currency and gold rates' },
   { id: 'refresh',   tab: 'worship',   ar: 'تحديث المواقيت والطقس والبيانات الجديدة', en: 'Refreshing schedules, weather and new data' }
 ])

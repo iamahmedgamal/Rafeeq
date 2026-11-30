@@ -270,8 +270,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* ───────── Identity v2: app chrome ───────── */
 .text-\[9px\], .text-\[10px\] { font-size: 12px !important; line-height: 1.5 !important; }
-.rf-appbar { background: rgb(var(--c-paper) / .97); }
-.dark .rf-appbar { background: rgb(var(--c-night) / .9); }
+.rf-appbar { background: rgb(var(--c-paper)); }
+.dark .rf-appbar { background: rgb(var(--c-night)); }
 .rf-icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: rgb(var(--c-nile)); transition: background-color .15s ease; }
 .rf-icon-btn:hover, .rf-icon-btn:active { background: rgb(var(--c-nile) / .07); }
 .dark .rf-icon-btn { color: #E4ECEA; }
@@ -506,7 +506,7 @@ button, a {
 /* AMOLED true black: big surfaces are #000 so OLED pixels switch off; cards keep a hairline for depth */
 html.amoled { --c-night: 0 0 0; --c-night-2: 10 10 10; --c-night-line: 38 38 38; --rf-bg: #000; --rf-surface: #0a0a0a; --rf-border: #262626; }
 html.amoled body { background: #000 !important; }
-html.amoled .rf-appbar { background: rgb(0 0 0 / .92); }
+html.amoled .rf-appbar { background: rgb(0 0 0); }
 html.amoled .rf-today { background-color: #0a0a0a; outline: 1px solid #262626; background-image: radial-gradient(circle at 100% 0%, rgb(var(--c-brand) / .35), transparent 55%); }
 
 html, body { touch-action: pan-x pan-y; overscroll-behavior-y: contain; }

@@ -17,15 +17,11 @@ export default function HolidaysCard() {
   const left = Math.round((utc(next.date) - utc(today)) / 86400000)
   const dayName = iso => DAYS[new Date(utc(iso)).getUTCDay()]
   const when = left === 0 ? 'النهارده' : left === 1 ? 'بكرة' : `بعد ${left} يوم`
-  return <div className="rounded-[20px] border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2" data-testid="holidays-card">
-    <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex w-full items-center gap-3 text-right">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><CalendarDays size={20} aria-hidden="true" /></span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-xs font-bold text-slate-500 dark:text-slate-400">الإجازة الرسمية الجاية</span>
-        <span className="block truncate text-sm font-extrabold text-nile dark:text-white">{next.name}</span>
-        <span className="rf-num block text-[12px] font-semibold text-slate-600 dark:text-slate-300">{dayName(next.date)} {isoToDmy(next.date)} · {when}</span>
-      </span>
-      <ChevronDown size={18} aria-hidden="true" className={'shrink-0 text-slate-400 transition-transform ' + (open ? 'rotate-180' : '')} />
+  return <div className="rounded-2xl border border-line bg-white px-3 py-1 shadow-sm dark:border-night-line dark:bg-night-2" data-testid="holidays-card">
+    <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex min-h-11 w-full items-center gap-2 text-right">
+      <CalendarDays size={18} aria-hidden="true" className="shrink-0 text-brand dark:text-mint" />
+      <span className="min-w-0 flex-1 truncate text-xs font-bold text-nile dark:text-white">{next.name} <span className="rf-num font-semibold text-slate-600 dark:text-slate-300">· {isoToDmy(next.date)} · {when}</span></span>
+      <ChevronDown size={16} aria-hidden="true" className={'shrink-0 text-slate-400 transition-transform ' + (open ? 'rotate-180' : '')} />
     </button>
     {open && <div className="mt-3 space-y-2 border-t border-line pt-3 dark:border-night-line">
       <ul className="space-y-1.5">

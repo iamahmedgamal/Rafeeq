@@ -82,10 +82,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [nearAllBusy,setNearAllBusy]=useState(false)
   const [shareAspect,setShareAspect]=useState('16:9')
   const [shareStatus,setShareStatus]=useState('')
-  const shareTripCard=async (card, filename, title)=>{
-    setShareStatus('')
+  const [sharePick,setSharePick]=useState(null)
+  const shareTripCard=(card, filename, title)=>{setShareStatus('');setSharePick({card,filename,title})}
+  const runShareTripCard=async (card, filename, title, aspect)=>{
+    setShareStatus('');setShareAspect(aspect);setSharePick(null)
     try{
-      const blob=await generateTransitRouteCardPng({...card,aspect:shareAspect})
+      const blob=await generateTransitRouteCardPng({...card,aspect})
       if(!blob)throw new Error('No transit PNG')
       await shareOrDownloadPngBlob(blob,filename,title,{preview:true})
     }catch{setShareStatus('الصورة ما اتجهزتش. جرّب تاني.')}
@@ -233,12 +235,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
 
   return <div className="space-y-4">
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
-    <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} scroll
+    <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} wrap
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
     <div className="space-y-2 px-1">
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-        <button onClick={locateAnyTransit} disabled={nearAllBusy} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-brand px-3.5 py-2 text-xs font-bold text-white disabled:opacity-60"><Compass size={15}/>{nearAllBusy?'بنحدد موقعك...':'الأقرب ليا من كل المواصلات'}</button>
+      <div data-testid="transit-mini-actions" className="flex items-center gap-1.5">
+        <button onClick={locateAnyTransit} aria-label="الأقرب ليا من كل المواصلات" disabled={nearAllBusy} className="inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 rounded-full bg-brand px-2 text-xs font-bold text-white disabled:opacity-60"><Compass size={15}/>{nearAllBusy?'بنحدد...':'الأقرب ليا'}</button>
         {['community','trains','lrt','monorail','metro'].includes(sub)&&<button onClick={()=>{
           haptic(10)
           setNearest(null)
@@ -254,9 +256,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                     ? visibleStations
                     : []
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
-        }} className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-line bg-transparent px-3.5 py-2 text-xs font-bold text-nile dark:border-night-line dark:text-slate-200"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا (ميكروباص)':sub==='lrt'?'أقرب محطة LRT':sub==='monorail'?'أقرب محطة مونوريل':sub==='trains'?'أقرب محطة قطار':'أقرب محطة مترو'}</button>}
-        {sub!=='community'&&<button onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 px-2 py-2 text-xs font-bold text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"><Plus size={12}/>اقترح خط مواصلات</button>}
-        {onOpenCommunity&&<button onClick={onOpenCommunity} className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2 py-2 text-xs font-bold text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"><MessageCircle size={12} aria-hidden="true"/> اسأل مجرّب (المواصلات)</button>}
+        }} className="inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 rounded-full border border-line bg-transparent px-2 text-xs font-bold text-nile dark:border-night-line dark:text-slate-200"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة'}</button>}
+        {sub!=='community'&&<button aria-label="اقترح خط مواصلات" onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 px-1 text-xs font-bold text-slate-600 dark:text-slate-300"><Plus size={12}/>اقترح خط</button>}
+        {onOpenCommunity&&<button onClick={onOpenCommunity} className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap px-1 text-xs font-bold text-slate-600 dark:text-slate-300"><MessageCircle size={12} aria-hidden="true"/> اسأل مجرّب</button>}
       </div>
     </div>
 
@@ -403,8 +405,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </div>
       </div>}
 
-      <CatalogEvidence record={TRANSIT_SOURCES.metro} lang={lang}/>
-      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><p className="mt-1">المصدر: {TRANSIT_SOURCES.metro.source} · تاريخ مذكور في الدليل: {TRANSIT_SOURCES.metro.verifiedAt}. {TRANSIT_SOURCES.metro.note}</p></details>
+      {TRANSIT_SOURCES.metro.verifiedAt&&<p data-testid="transit-data-date" className="px-2 text-xs text-slate-500 dark:text-slate-400">بيانات {TRANSIT_SOURCES.metro.verifiedAt}</p>}
+      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><CatalogEvidence record={TRANSIT_SOURCES.metro} lang={lang}/><p className="mt-1">المصدر: {TRANSIT_SOURCES.metro.source} · تاريخ مذكور في الدليل: {TRANSIT_SOURCES.metro.verifiedAt}. {TRANSIT_SOURCES.metro.note}</p></details>
     </div>}
 
     {sub==='brt'&&<div className="w-full min-w-0 space-y-3">
@@ -558,11 +560,13 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </div>
       </div>
     </div>}
-    {['trains','intercity'].includes(sub)&&<div className="flex flex-wrap items-center justify-between gap-2">
-      <label className="flex items-center gap-2 text-xs font-semibold">مقاس بطاقة المشاركة
-        <select value={shareAspect} onChange={e=>setShareAspect(e.target.value)} className="rounded-lg border border-line bg-paper px-2 py-1 dark:bg-night" dir="ltr">{['16:9','1:1','4:5','9:16'].map(ratio=><option key={ratio}>{ratio}</option>)}</select>
-      </label>
-      {shareStatus&&<p role="alert" className="text-xs text-red-700 dark:text-red-300">{shareStatus}</p>}
+    {['trains','intercity'].includes(sub)&&shareStatus&&<p role="alert" className="text-xs text-red-700 dark:text-red-300">{shareStatus}</p>}
+    {sharePick&&<div role="dialog" aria-modal="true" aria-label="شكل بطاقة المشاركة" data-testid="share-aspect-sheet" onClick={()=>setSharePick(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-3">
+      <div onClick={e=>e.stopPropagation()} className="w-full max-w-md space-y-2 rounded-3xl bg-white p-4 dark:bg-night-2">
+        <p className="text-sm font-extrabold text-nile dark:text-white">شكل البطاقة</p>
+        <div className="grid grid-cols-2 gap-2">{[['16:9','عريض'],['1:1','مربع'],['4:5','طولي'],['9:16','ستوري']].map(([ratio,name])=><button key={ratio} type="button" onClick={()=>runShareTripCard(sharePick.card,sharePick.filename,sharePick.title,ratio)} className={'min-h-11 rounded-xl px-3 text-xs font-bold '+(shareAspect===ratio?'bg-nile text-white dark:bg-brand-deep':'bg-paper text-nile dark:bg-night dark:text-slate-100')}>{name} <bdi dir="ltr">{ratio}</bdi></button>)}</div>
+        <button type="button" onClick={()=>setSharePick(null)} className="min-h-11 w-full rounded-xl border border-line text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">إلغاء</button>
+      </div>
     </div>}
     {sub==='trains'&&<div className="w-full min-w-0 space-y-3">
       <EnrDatedSamples/>
@@ -636,8 +640,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
         })()}
       </div>)}
-      <CatalogEvidence record={TRANSIT_SOURCES.rail} lang={lang}/>
-      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><p className="mt-1">المصدر: {TRANSIT_SOURCES.rail.source}. الأسعار والمواعيد في القائمة مش متراجعة كلها: القطارات اللي عليها «عينة أسعار» بس اتطابقت مع موقع الحجز يوم {ENR_SAMPLE.observedOn} لرحلة {ENR_SAMPLE.tripDate}، وباقي الأسعار والمواعيد محتاجة تأكيد. {TRANSIT_SOURCES.rail.note}</p></details>
+      {TRANSIT_SOURCES.rail.verifiedAt&&<p data-testid="transit-data-date" className="px-2 text-xs text-slate-500 dark:text-slate-400">{TRANSIT_SOURCES.rail.verifiedAt.startsWith("غير") ? "بيانات " + TRANSIT_SOURCES.rail.verifiedAt.replace("غير مؤكد ","(غير مؤكدة) ").replace(/[()]/g,"") : "بيانات " + TRANSIT_SOURCES.rail.verifiedAt}</p>}
+      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><CatalogEvidence record={TRANSIT_SOURCES.rail} lang={lang}/><p className="mt-1">المصدر: {TRANSIT_SOURCES.rail.source}. الأسعار والمواعيد في القائمة مش متراجعة كلها: القطارات اللي عليها «عينة أسعار» بس اتطابقت مع موقع الحجز يوم {ENR_SAMPLE.observedOn} لرحلة {ENR_SAMPLE.tripDate}، وباقي الأسعار والمواعيد محتاجة تأكيد. {TRANSIT_SOURCES.rail.note}</p></details>
       </details>
     </div>}
     {sub==='trains'&&<TransportPrices kind="train"/>}
@@ -706,12 +710,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </div>
         <details className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <summary className="cursor-pointer text-xs font-bold text-nile dark:text-mint">عينة مواعيد من القاهرة ليوم 22 نوفمبر 2026</summary>
-          <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})>'2026-11-22'?'التاريخ ده عدّى، فالعينة للمرجعية بس. ':''}سوبر جيت، موقع الحجز الرسمي: دي عينة من نتيجة بحث يوم واحد في موقع الحجز الرسمي (تم الاستعلام 21 نوفمبر 2026 حوالي 8:15 م)، اتجاه واحد بس: من القاهرة. الأسعار بالجنيه المصري. مش بيانات مباشرة ولا جدول دائم ولا أسعار حالية ولا مقاعد متاحة، ومش كل خطوط سوبر جيت. اتأكد من الموعد والسعر الحالي من موقع الحجز الرسمي قبل السفر.</p>
+          <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})>'2026-11-22'?'التاريخ ده عدّى، فالعينة للمرجعية بس. ':''}سوبر جيت، موقع الحجز الرسمي: دي عينة من نتيجة بحث يوم واحد في موقع الحجز الرسمي (تم الاستعلام 21/11/2026 حوالي 8:15 م)، اتجاه واحد بس: من القاهرة. الأسعار بالجنيه المصري. مش بيانات مباشرة ولا جدول دائم ولا أسعار حالية ولا مقاعد متاحة، ومش كل خطوط سوبر جيت. اتأكد من الموعد والسعر الحالي من موقع الحجز الرسمي قبل السفر.</p>
           <ul className="mt-2 space-y-1.5">
             {SUPERJET_SAMPLE.routes.map(r=><li key={r.to} className="rounded-xl bg-paper p-2 text-xs dark:bg-night">
               <span className="font-bold text-nile dark:text-white">القاهرة ← {ROUTE_AR[r.to]||r.to}</span>
               <span className="block text-slate-600 dark:text-slate-300">{r.trips} نتيجة في العينة (بتتعد لكل نقطة ركوب، مش عدد الأتوبيسات)، من {r.firstDeparture} إلى {r.lastDeparture} · {r.priceMinEgp===r.priceMaxEgp?`${r.priceMinEgp} ج.م`:`${r.priceMinEgp} إلى ${r.priceMaxEgp} ج.م`}</span>
-            {(()=>{const d=SUPERJET_SAMPLE_24.routes.find(x=>x.to===r.to);return d?<span data-testid="superjet-24" className="mt-0.5 block text-slate-500 dark:text-slate-400">قراءة تانية يوم 24-11-2026 (اتقرت 22-11): {d.rides} رحلة، من {d.firstDeparture} إلى {d.lastDeparture} · {d.priceMinEgp===d.priceMaxEgp?`${d.priceMinEgp} ج.م`:`${d.priceMinEgp} إلى ${d.priceMaxEgp} ج.م`}. عينة يوم واحد، مش سعر ثابت.</span>:null})()}
+            {(()=>{const d=SUPERJET_SAMPLE_24.routes.find(x=>x.to===r.to);return d?<span data-testid="superjet-24" className="mt-0.5 block text-slate-500 dark:text-slate-400">قراءة تانية يوم 24/11/2026 (اتقرت 22/11/2026): {d.rides} رحلة، من {d.firstDeparture} إلى {d.lastDeparture} · {d.priceMinEgp===d.priceMaxEgp?`${d.priceMinEgp} ج.م`:`${d.priceMinEgp} إلى ${d.priceMaxEgp} ج.م`}. عينة يوم واحد، مش سعر ثابت.</span>:null})()}
             </li>)}
           </ul>
           <a href="https://superjet.com.eg" target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-brand underline dark:text-mint">موقع سوبر جيت الرسمي للحجز</a>

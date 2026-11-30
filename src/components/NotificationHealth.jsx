@@ -112,7 +112,7 @@ export default function NotificationHealth() {
   const exactOk = !info || info.exactAlarms !== false
   const batteryOk = !info || info.batteryUnrestricted !== false
   const blocked = info?.blockedChannels?.length || 0
-  const label = granted ? 'مفعّلة' : denied ? 'مقفولة' : state === 'unsupported' ? 'غير مدعومة' : state === 'checking' ? 'بنتأكد…' : 'لسه متطلبتش'
+  const label = granted ? 'مفعّلة' : denied ? 'مقفولة' : state === 'unsupported' ? 'غير مدعومة' : state === 'checking' ? 'بنتأكد…' : 'مش مفعّلة'
   const allGood = granted && exactOk && !blocked
 
   return (
@@ -121,17 +121,17 @@ export default function NotificationHealth() {
         <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (allGood ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300')}><BellRing size={19} /></span>
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-bold text-nile dark:text-white">الإشعارات <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>{label}</span></p>
-          <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+          {(granted||denied)&&<p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
             {allGood ? 'كل حاجة جاهزة. جرّب كل نوع لوحده عشان تتأكد إنه بيوصلك.' : (HEALTH_FEATURES?'عشان توصلك أوقات الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.':'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.')}
-          </p>
+          </p>}
         </div>
       </div>
 
       {state !== 'unsupported' && (
         <ul className="mt-2 divide-y divide-line dark:divide-night-line">
-          <Row ok={granted} icon={BellRing} title="إذن الإشعارات"
+          {(granted||denied)?<Row ok={granted} icon={BellRing} title="إذن الإشعارات"
             note={granted ? null : denied ? (native ? 'اترفض قبل كده، فأندرويد مش هيسأل تاني. فعّله من الإعدادات.' : 'افتح إعدادات الموقع من علامة القفل جنب الرابط واسمح بالإشعارات.') : 'هيظهرلك طلب من أندرويد، اختار «السماح».'}
-            action={busy === 'perm' ? 'جاري…' : denied && native ? 'افتح الإعدادات' : 'اسمح'} onAction={allow} />
+            action={busy === 'perm' ? 'جاري…' : denied && native ? 'افتح الإعدادات' : 'اسمح'} onAction={allow} />:<li className="py-2"><button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="min-h-11 w-full rounded-xl bg-brand px-4 text-sm font-bold text-white disabled:opacity-60">{busy==='perm'?'جاري…':'اسمح'}</button></li>}
           {native && info && info.sdk >= 31 && (
             <Row ok={exactOk} warn icon={AlarmClock} title="المنبهات والتذكيرات"
               note={exactOk ? null : (HEALTH_FEATURES?'من غيرها أندرويد ممكن يأخر الأذان والأدوية دقايق.':'من غيرها أندرويد ممكن يأخر الأذان والتذكيرات دقايق.')} action="فعّلها" onAction={async () => { await openExactAlarmSettings() }} />
