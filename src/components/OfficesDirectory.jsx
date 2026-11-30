@@ -1,13 +1,13 @@
 import {useState,useMemo} from 'react'
 import {isValidHttpsUrl} from '../utils/dataValidation'
-import {OFFICE_CATS_BY_SERVICE} from '../utils/officeCats'
+import {OFFICE_CATS_BY_SERVICE,HIDDEN_OFFICE_CATS} from '../utils/officeCats'
 
 // Offices we have no map pin for. Plain list by governorate (or tax region), with the source and its date on every row.
 const CAT_LABEL={civil:'سجلات مدنية',traffic:'مرور',tax:'مأموريات ضرائب',courts:'محاكم'}
 const dmy=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?`${m[3]}/${m[2]}/${m[1]}`:(/^\d{4}$/.test(String(s||''))?String(s):'')}
 
 export default function OfficesDirectory({id}){
-  const cat=OFFICE_CATS_BY_SERVICE[id]
+  const cat0=OFFICE_CATS_BY_SERVICE[id],cat=HIDDEN_OFFICE_CATS.includes(cat0)?undefined:cat0
   const [rows,setRows]=useState(null)
   const [err,setErr]=useState(false)
   const [group,setGroup]=useState('')
@@ -24,7 +24,7 @@ export default function OfficesDirectory({id}){
     {rows&&<div className="mt-2 space-y-2">
       <p className="leading-6 text-slate-500 dark:text-slate-400">مكاتب مؤكدة من مصدر رسمي أو من مصدرين. مفيش لها موقع على الخريطة، وبعضها من غير مواعيد أو تليفون. راجع المكتب قبل ما تروح.</p>
       <div className="grid grid-cols-2 gap-2">
-        <select aria-label={cat==='tax'?'المنطقة الضريبية':'المحافظة'} value={group} onChange={e=>setGroup(e.target.value)} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"><option value="">{cat==='tax'?'كل المناطق':'كل المحافظات'}</option>{groups.map(g=><option key={g} value={g}>{g}</option>)}</select>
+        <select aria-label={cat==='tax'?'المنطقة الضريبية':'المحافظة'} value={group} onChange={e=>setGroup(e.target.value)} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"><option value="">{cat==='tax'?'المنطقة':'المحافظة'}</option>{groups.map(g=><option key={g} value={g}>{g}</option>)}</select>
         <input aria-label="ابحث بالاسم أو العنوان" placeholder="ابحث" value={q} onChange={e=>setQ(e.target.value)} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"/>
       </div>
       <p className="text-slate-500 dark:text-slate-400"><bdi className="rf-num">{shown.length}</bdi> من <bdi className="rf-num">{mine.length}</bdi></p>
