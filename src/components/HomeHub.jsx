@@ -293,11 +293,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 <span className={(big?'w-full ':'shrink-0 ')+'flex items-start justify-between'}>
                   <span className={(big?'h-9 w-9 ':'h-8 w-8 ')+'grid place-items-center rounded-xl '+tone}><Icon size={big?17:15}/></span>
                   {editOrder&&<span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-brand text-white"><Check size={16}/></span>}
-                  {!editOrder&&isNew&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title="لسه ما فتحتهوش"/>}
+                  {!editOrder&&isNew&&big&&<span className="mt-1 h-2 w-2 rounded-full bg-brand" title="لسه ما فتحتهوش"/>}
                 </span>
                 <span className="block min-w-0 break-words">
                   <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
-                  {big&&<span className="mt-0.5 block text-xs leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>}
+                  {(c.liveDescription||cardDesc(c))&&<span className="mt-0.5 block text-xs leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>}
                 </span>
               </button>
             })}
