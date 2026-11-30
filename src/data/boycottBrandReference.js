@@ -2573,5 +2573,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://edita.com.eg/edita-expands-ownership-of-hohos-twinkies-tiger-tail-brands-across-africa/",
     "checkedAt": "2026-11-30"
   },
+  {
+    "brand": "Nestlé Mega (ice cream)",
+    "company": "Nestlé (Switzerland)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%85%d9%8a%d8%ac%d8%a7-%d9%86%d8%b3%d8%aa%d9%84%d9%87-nestle-mega-ice-cream/",
+    "checkedAt": "2026-11-30"
+  },
   ...IDENTITY_BRAND_REFERENCE
 ]
