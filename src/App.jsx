@@ -8,6 +8,7 @@ import {mergeServiceRequestCases} from './utils/serviceRequestCases'
 import Places from './components/Places'
 import {mergeServiceCatalog} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
+import {normalizeOptions,channelBadge,docText,docCondition} from './utils/serviceTemplate'
 import CatalogEvidence from './components/ui/CatalogEvidence'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
@@ -149,7 +150,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const back=()=>{if(stack.length){setOpenId(stack[stack.length-1]);setStack(s=>s.slice(0,-1))}else setOpenId(null)}
   const varsOf=s=>VARIANTS[s.id]||[]
   const curVarOf=s=>varsOf(s).find(v=>v.id===varPick[s.id])
-  const docsOf=(s,v)=>(v&&v.docs)||s.docs||[],stepsOf=(s,v)=>(v&&v.steps)||s.steps||[],feesOf=(s,v)=>(v&&v.fees)||s.fees||[]
+  const docsRaw=(s,v)=>(v&&v.docs)||s.docs||[],docsOf=(s,v)=>docsRaw(s,v).map(docText),stepsOf=(s,v)=>(v&&v.steps)||s.steps||[],feesOf=(s,v)=>(v&&v.fees)||s.fees||[]
   const dk=(s,v,i)=>`${s.id}.${v?v.id:'x'}.${v?.customVariant&&Array.isArray(v.documentKeys)?v.documentKeys[i]:!v&&Array.isArray(s.documentKeys)?s.documentKeys[i]??i:i}`
   const tripKey=(s,v)=>`${s.id}.${v?v.id:'x'}`
   const inTrip=(s,v)=>trips.some(t=>t.k===tripKey(s,v))
@@ -193,6 +194,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   if(cur){
     const vs=varsOf(cur),v=curVarOf(cur)
     const ds=docsOf(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
+    const tplHas=normalizeOptions(cur,v,fs).some(o=>o.fee||o.duration)
     const doneDocs=ds.filter((_,i)=>docHave[dk(cur,v,i)]).length
     const durChecked=!cur.checkedAt||(cur.checkedFields||[]).some(f=>/delivery-time|duration/.test(f))
     const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?'غير مؤكد':null)||'اسأل المكتب'
@@ -224,13 +226,15 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 <span className="font-bold text-nile dark:text-mint">إجمالي تقديري (الإجراء + أوراق ناقصة):</span>
                 <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}</span>
               </div>}
-              <p data-testid="service-info-line" className="rounded-2xl border border-slate-200/80 bg-paper px-3 py-2.5 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">{(()=>{const timeKnown=dynDur&&!['اسأل المكتب','غير مؤكد'].includes(dynDur),feeKnown=!feeUnconfirmed&&pf
-                return <>الرسوم والمدة: {feeKnown||timeKnown?<b className="font-extrabold text-nile dark:text-white rf-num">{[feeKnown?formatFeeRange(totalRange):null,timeKnown?dynDur:null].filter(Boolean).join(' · ')}</b>:'اسأل المكتب'} · المكان: <b className="font-bold text-nile dark:text-white">{office}</b></>})()}</p>
+              {(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
+                if(opts.length>=2&&known.length)return <div data-testid="service-options" className="grid grid-cols-2 gap-2">{opts.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex flex-col items-start gap-1 rounded-2xl border px-3 py-2 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile dark:text-white':'border-slate-200 bg-white dark:border-night-line dark:bg-night-2')}><span className="font-extrabold">{o.label}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span>}{o.duration&&<span className="text-slate-500 dark:text-slate-400">{o.duration}</span>}{channelBadge(o.channel)&&<span className="rounded-full bg-mint-wash px-2 py-0.5 font-bold text-nile dark:bg-brand/20 dark:text-mint">{channelBadge(o.channel)}</span>}</button>})}</div>
+                if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service-options" className="rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{[o.label,channelBadge(o.channel)||channelBadge(chan),o.fee,o.duration].filter(Boolean).join(' · ')}{o.feeTag&&<span className="ms-1 text-amber-700 dark:text-gold">({o.feeTag})</span>}</p>}
+                return <p data-testid="service-options-unknown" className="text-xs leading-6 text-slate-500 dark:text-slate-400">{[channelBadge(chan)&&(channelBadge(chan)+(chanNote?': '+chanNote:'')),'الرسوم والمدة: اسأل المكتب',where&&('المكان: '+where)].filter(Boolean).join(' · ')}</p>})()}
             </>
           })()}
 
       <div className="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-sm leading-7">
-        {(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');const longT=t&&(String(t).length>140||/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/.test(String(t)));return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{longT?'التقديم: في المكتب. الأونلاين غير مؤكد.':t}</p>:null})()}
+        {!tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');const longT=t&&(String(t).length>140||/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/.test(String(t)));return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{longT?'التقديم: في المكتب. الأونلاين غير مؤكد.':t}</p>:null})()}
         {(!vs.length||v||!BUILTIN_VARIANTS[cur.id]?.length)&&<>
           {!!ds.length&&<div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
@@ -243,7 +247,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 return <div key={key} className="flex items-center justify-between gap-2 px-3 py-2.5">
                   <button type="button" onClick={()=>{haptic(6);setDocHave(p=>({...p,[key]:!p[key]}))}} className="flex flex-1 items-center justify-between gap-2 text-right">
                     {(()=>{const str=String(d),m=str.length>60?str.match(/^(.{10,}?)\s*([(،].*)$/):null,a=m?m[1]:str,b=m?m[2].replace(/^،\s*/,''):''
-                      return <span className={'min-w-0 text-xs font-bold '+(checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{a}{b&&<span className="mt-0.5 block text-[12px] font-medium text-slate-500 dark:text-slate-400">{b}</span>}</span>})()}
+                      return <span className={'min-w-0 text-xs font-bold '+(checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{a}{b&&<span className="mt-0.5 block text-[12px] font-medium text-slate-500 dark:text-slate-400">{b}</span>}{docCondition(docsRaw(cur,v)[i])&&<span className="ms-1.5 rounded-full bg-paper px-2 py-0.5 text-[12px] font-medium text-slate-500 dark:bg-night dark:text-slate-400">{docCondition(docsRaw(cur,v)[i])}</span>}</span>})()}
                     {checked
                       ?<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-xs font-extrabold text-white"><CheckCircle2 size={11}/>معايا</span>
                       :<span className="h-4 w-4 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
@@ -253,12 +257,11 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             </div>
           </div>}
 
-          {!!fs.length&&<div className="ps-12"><h3 className="mb-1.5 text-xs font-extrabold text-nile dark:text-white">سرعة الاستخراج والرسوم (جنيه)</h3><div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'flex items-start justify-between gap-3 rounded-2xl border px-3 py-2 text-start text-xs rf-num '+(on?'border-brand bg-brand/10 font-bold text-nile dark:text-white':'border-slate-200 dark:border-night-line')}><span className="min-w-0 flex-1 break-words">{x.label}{feeTag(x)&&<span className="ms-1.5 inline-block rounded-md bg-gold/20 px-1.5 text-xs font-bold text-amber-700 dark:text-gold">{feeTag(x)}</span>}</span><span className="max-w-[45%] shrink-0 break-words text-end">{x.price}</span></button>})}</div></div>}
-          {!!st.length&&<div><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{(cur.id==='id-card'?['روح السجل المدني أو مركز خدمات مصر للتصوير ومعاك المستندات.','اتأكد من الرسم وموعد الاستلام قبل ما تدفع.']:st.filter(x=>!/^حدد نوع الطلب|^راجع مستندات القناة/.test(String(x)))).map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
+          {!!st.length&&<div><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{(cur.id==='id-card'?['روح السجل المدني أو مركز خدمات مصر للتصوير ومعاك المستندات.','اتأكد من الرسم وموعد الاستلام قبل ما تدفع.']:st.filter(x=>!/^حدد نوع الطلب|^راجع مستندات القناة/.test(String(x)))).slice(0,2).map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
 
 
-          <button onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           <div id="svc-places"><Places id={cur.id}/></div>
+          <button onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           {(()=>{
             const SN_RE=/مصادر إخبارية|قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/
             const isSn=t=>String(t).length>140||SN_RE.test(String(t))
@@ -269,12 +272,15 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             const short=(cur.id==='driving'||cur.id==='driving-renew')?'الرسوم والتفاصيل تختلف من مرور لمرور، اتأكد من وحدتك.':(cur.id==='passport'||cur.id==='passport-renew')?(/فاقد|ضائع|تالف|مسروق/.test(vname)?'ابلّغ عن الفقد في قسم الشرطة وجهّز صور البطاقة، واسأل الجوازات عن الرسم.':'الرسوم من 47 إلى 58.50 جنيه حسب المدة، والعاجل +100 جنيه (تعريفة منشورة، اسأل الجوازات).'):''
             const g=getServiceGovernance(cur.id)
             return <>
-              {short&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{short}</p>}
-              {keep.map((line,i)=><p key={i} className="text-xs leading-5 text-slate-500 dark:text-slate-400">{line}</p>)}
-              <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">الأوراق والرسوم للحالات الشائعة، واتأكد من المكتب. رفيق مش جهة حكومية.</p>
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">{String((v&&v.warning)||cur.warning||'').slice(0,80)||'الأوراق والرسوم للحالات الشائعة، واتأكد من المكتب. رفيق مش جهة حكومية.'}</p>
               <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">عن المصدر والمراجعة</summary>
                 <div className="mt-2 space-y-2 leading-5 text-slate-600 dark:text-slate-300">
                   <p className="font-bold">المصدر: {cur.source||g.sourceLabel}</p>
+                  {short&&<p>{short}</p>}
+                  {keep.map((line,i)=><p key={i}>{line}</p>)}
+                  {tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');return t?<p>{t}</p>:null})()}
+                  {((v&&v.sourceNote)||cur.sourceNote)&&<p>{(v&&v.sourceNote)||cur.sourceNote}</p>}
+                  {((v&&v.checkedAt)||cur.checkedAt)&&<p>آخر مراجعة: {String((v&&v.checkedAt)||cur.checkedAt)}</p>}
                   <CatalogEvidence record={cur} lang={lang}/>
                   {sn.map((line,i)=><p key={i}>{line}</p>)}
                   {vs.length>0&&<p>{VARIANTS_NOTE}</p>}
