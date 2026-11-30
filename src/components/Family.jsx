@@ -362,11 +362,6 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         </div>
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm"><Plus size={15}/>إضافة فرد</button>
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 text-xs">
-        <span className="shrink-0 whitespace-nowrap font-bold text-slate-500 dark:text-slate-400">صفتك في الأسرة:</span>
-        {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
-      </div>
-
       <div className="space-y-1"><div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400"><span>أفراد الأسرة</span><span>{arCount(members.length,MEMBERS_FORMS)}</span></div><div className="flex flex-wrap gap-2">
         {members.map(m=><button key={m.id} onClick={()=>{setIncludeVaccines(false);setSelId(m.id)}} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
           {m.name}{calcAge(m.birthDate).label?` · ${calcAge(m.birthDate).label}`:''}
@@ -385,6 +380,13 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         {active.id!=='self'&&active.relation!=='شخصي'&&<button onClick={delMember} className="whitespace-nowrap rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">حذف</button>}
       </div>}
 
+      <details className="text-xs">
+        <summary className="cursor-pointer select-none font-bold text-slate-500 dark:text-slate-400">صفتك في الأسرة: <span className="text-nile dark:text-white">{selfRole}</span> (تغيير)</summary>
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
+        </div>
+      </details>
+
       {showAddMem&&<form onSubmit={addMember} className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-night-line">
         <input type="text" value={mName} onChange={e=>setMName(e.target.value)} placeholder="اللقب العائلي (مثال: الطفل الثاني)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         <select value={mRel} onChange={e=>setMRel(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night">
@@ -399,7 +401,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     </div>
 
     <SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab} scroll
-      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['vitals','قراءاتي',Activity],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck],['emergency','بطاقة طوارئ QR',ShieldCheck]].filter(([key])=>!isAdultMem(active)||key!=='vaccines') } />
+      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['vitals','قراءاتي',Activity],['emergency','بطاقة طوارئ QR',ShieldCheck],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||key!=='vaccines') } />
 
     {locked&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night">الملف محفوظ للقراءة. اختار الطفل المجاني أو جدّد Pro عشان تعدّل بياناته.</p>}
     <fieldset disabled={locked&&!['qa','firstaid','emergency','vitals'].includes(tab)} className="min-w-0 space-y-4">
