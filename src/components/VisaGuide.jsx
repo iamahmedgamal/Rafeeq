@@ -8,7 +8,7 @@ import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, mergeVisaCreations, visaNoteFor, visaProcedureFor, visaEligibilityFor, visaPracticalFor } from '../utils/appContent'
 import { dmy } from '../utils/dateFormat.js'
 
-const KIND = { official: 'رسمي', 'official-listing': 'قائمة على منصة رسمية', 'authorized-agent': 'وكيل معتمد' }
+const KIND = { official: 'رسمي', 'official-listing': 'قائمة على منصة رسمية', 'authorized-agent': 'وكيل معتمد', news: 'خبر', secondary: 'مصدر ثانوي (تقدير)' }
 
 function Srcs({ ids, byId }) {
   if (!ids || !ids.length) return <span className="text-xs text-slate-500 dark:text-slate-400"> (غير متاح)</span>
@@ -84,6 +84,15 @@ export default function VisaGuide({ initialCountry = '' }) {
         {!!(eligibility?.patch.caveats || t.caveats)?.length && <Block title="لازم تعرف"><ul className="list-disc ps-5">{(eligibility?.patch.caveats || t.caveats).map((c, i) => <li key={i}>{c}</li>)}</ul>{eligibility?.patch.caveats&&<p className="mt-2"><a data-testid="visa-caveats-source" href={eligibility.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل التنبيهات · <bdi dir="ltr">{dmy(eligibility.sourceDate)}</bdi></a></p>}</Block>}
         {eligibility&&<p data-testid="visa-eligibility-scope" className="rounded-xl border border-line p-3 text-xs leading-6">تعديل بمصدر على {Object.keys(eligibility.patch).map(key=>key==='eligibility'?'الأهلية':'التنبيهات').join(' و')} فقط. <a href={eligibility.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر التعديل</a> · اتقرا <bdi dir="ltr">{dmy(eligibility.sourceDate)}</bdi>. مش تأكيد جديد للأوراق أو الرسوم أو الفحص الطبي، ومش ضمان قبول التأشيرة.</p>}
       </div>
+      {!!g.supplement?.length && (
+        <details data-testid="visa-supplement" className="rounded-2xl bg-paper p-3 text-xs leading-6 dark:bg-night">
+          <summary className="cursor-pointer font-bold">تحديث <bdi dir="ltr" className="inline-block whitespace-nowrap">30/11/2026</bdi> · أرقام من مصادر رسمية</summary>
+          <p className="py-1 text-slate-600 dark:text-slate-400">الأرقام دي من مصادر رسمية اطّلعنا عليها في التاريخ ده، وممكن تختلف عن الأرقام اللي فوق لو القراءة القديمة اتغيرت. راجع المصدر قبل ما تدفع.</p>
+          {g.supplement.map((s, i) => <div key={i} className="pt-2"><b>{s.type}</b>
+            <ul className="list-disc ps-5">{s.items.map((x, j) => <li key={j}><bdi dir="auto">{x.label}</bdi> <a href={x.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر الرسمي</a> · اطّلعنا <bdi dir="ltr" className="whitespace-nowrap">{x.checked}</bdi></li>)}</ul>
+            {s.notes.map((n, j) => <p key={j} className="text-amber-800 dark:text-amber-200">{n}</p>)}</div>)}
+        </details>
+      )}
       {t.id === 'work' && !!g.medicalCenters && (
         <details className="rounded-2xl bg-paper p-3 text-xs dark:bg-night">
           <summary className="cursor-pointer font-bold">مراكز الفحص المدرجة على وافد في مصر ({medicalCenters.length})</summary>

@@ -1,5 +1,6 @@
 // Production reference content preserved; stable internal center IDs added for existing-record editing.
-export const VISA_GUIDES = [
+import { NEW_VISA_RECORDS, VISA_SUPPLEMENTS } from './visaGuidesNov30.js'
+const BASE_VISA_GUIDES = [
   {
     "id": "sa",
     "country": "السعودية",
@@ -2959,4 +2960,4 @@ export const VISA_GUIDES = [
     ]
   }
 ];
-
+export const VISA_GUIDES = [...BASE_VISA_GUIDES.map(g => (VISA_SUPPLEMENTS[g.id] ? { ...g, supplement: VISA_SUPPLEMENTS[g.id] } : g)), ...NEW_VISA_RECORDS]
