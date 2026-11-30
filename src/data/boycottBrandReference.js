@@ -2440,5 +2440,40 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://en.wikipedia.org/wiki/Wrigley_Company",
     "checkedAt": "2026-11-30"
   },
+  {
+    "brand": "Fayroz",
+    "company": "Al Ahram Beverages (Heineken group; albadeel cites Pepsi Egypt) (Egypt/Netherlands)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/فيروز-fayrouz/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Temmy's",
+    "company": "Mass Food SAE, Kellanova, now Mars (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Temmy",
+    "company": "Mass Food SAE, Kellanova, now Mars (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Tic Tac",
+    "company": "Ferrero Group (Italy). Ownership: ferrero.com/us/en/our-brands/tic-tac",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Power Crunch",
+    "company": "Ferrero Group (Italy), acquired Jan 2025. Ownership: ferrero.com news",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+    "checkedAt": "2026-11-30"
+  },
   ...IDENTITY_BRAND_REFERENCE
 ]

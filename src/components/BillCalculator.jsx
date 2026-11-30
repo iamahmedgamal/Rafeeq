@@ -1,6 +1,7 @@
 import CatalogEvidence from './ui/CatalogEvidence'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {useState,useEffect} from 'react'
+import {UTILITY_RATES} from '../data/utilityRates'
 import {Zap,Droplets,Flame,ExternalLink,Info} from 'lucide-react'
 import {calcElectricityBill,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS,EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {haptic} from '../utils/haptics'
@@ -108,6 +109,16 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       <p>1. <strong>الاستهلاك الشهري</strong> = القراءة الحالية في العداد − قراءة الشهر اللي فات (بالكيلووات للكهرباء أو بالمتر المكعب للمياه).</p>
       <p>2. <strong>الحسبة</strong> = استهلاكك بيتقسم على الشريحة المناسبة + <strong>خدمة العملاء</strong> (رسوم ثابتة بتحددها الشركة حسب الشريحة، زي 11 ج.م في شريحة 4 كهرباء) + الصرف الصحي للمياه.</p>
     </div>
+    <details data-testid="utility-rates" className="rounded-2xl border border-softgray bg-paper p-3 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">
+      <summary className="cursor-pointer select-none font-extrabold text-nile dark:text-mint">أسعار تانية: الأنبوبة والإنترنت وتعريفة المياه</summary>
+      <div className="mt-2 space-y-3">
+        {UTILITY_RATES.map(r=><div key={r.id}>
+          <p className="font-bold">{r.title}{r.state==='estimate'&&<span className="mr-1 rounded-md bg-amber-100 px-1.5 text-[11px] text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">تقدير</span>}</p>
+          <ul className="list-disc pr-4">{r.lines.map((l,i)=><li key={i}>{l}</li>)}</ul>
+          <p className="text-slate-500 dark:text-slate-400">{r.note} آخر مراجعة <bdi dir="ltr">{r.checkedAt.split('-').reverse().join('/')}</bdi>.{r.source&&<> <a href={r.source} target="_blank" rel="noreferrer" className="underline">المصدر</a></>}</p>
+        </div>)}
+      </div>
+    </details>
     <p className="flex items-start gap-1.5 text-xs text-slate-500 dark:text-slate-400">
       <Info size={12} className="shrink-0 mt-0.5"/>
       الأرقام تقديرية للاسترشاد ولا تشمل متأخرات أو دمغات خاصة بالمحافظة أو قراءات تراكمية.

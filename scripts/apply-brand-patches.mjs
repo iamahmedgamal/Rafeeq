@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import { BOYCOTT_BRAND_REFERENCE as R } from '../src/data/boycottBrandReference.js'
 import { canonicalBrandKey } from '../src/data/brandAliases.js'
 const D = '/downloads/'
-const HOLD = new Set(['Fayroz', 'Liguori', 'Labanita', 'EVA Cosmetics', 'Lametna', 'Kenton', 'Evian', 'Kiri', 'Maybelline New York', 'Cerave', 'Danon', 'Danone oiko', 'Thiriet', 'Shea Moisture', 'Tropicana', 'Velveta', 'Phillip Morr', 'Dina Farm', 'Butlers', 'Aroy-D', 'Argeta', 'Compal', 'Isispharma', 'La Vache qui rit', 'Garnier', 'Tic Tac', 'Power Crunch', 'Halawani Bros', 'Halwani Broa', 'Tasty', 'Nutrifit', 'Rehana', 'Sofianopoulo'])
+const HOLD = new Set(['Liguori', 'Labanita', 'EVA Cosmetics', 'Lametna', 'Kenton', 'Evian', 'Kiri', 'Maybelline New York', 'Cerave', 'Danon', 'Danone oiko', 'Thiriet', 'Shea Moisture', 'Tropicana', 'Velveta', 'Phillip Morr', 'Dina Farm', 'Butlers', 'Aroy-D', 'Argeta', 'Compal', 'Isispharma', 'La Vache qui rit', 'Garnier', 'Tic Tac', 'Power Crunch', 'Halawani Bros', 'Halwani Broa', 'Tasty', 'Nutrifit', 'Rehana', 'Sofianopoulo'])
 const load = f => { const d = JSON.parse(fs.readFileSync(D + f, 'utf8')); return (d.updates || d).map(u => u.to ? { brand: u.brand, label: u.to === 'not-boycotted-verified' ? 'not_boycotted' : 'boycott', tierOut: u.to, owner: u.company, sources: u.sources, checked: u.checkedAt } : u) }
 const files = ['brand-patch-2026-11-30-a-0a6eded3.json', 'brand-patch-2026-11-30-c-48f9a519.json', 'brand-patch-2026-11-30-d-c9963056.json', 'rafeeq-brands-151-330-v2-bb1833b7.json', 'patch_rows_331-510_partial2-1b2ea69c.json', 'patch_511_781_final-e5ae8a96.json']
 const have = new Map(R.map(r => [canonicalBrandKey(r.brand), r]))
