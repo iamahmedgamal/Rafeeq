@@ -669,11 +669,11 @@ function AdminSession({s}){
         <button type="button" onClick={()=>setAdminDark(v=>!v)} className="rounded-lg p-2 hover:bg-paper dark:hover:bg-night" aria-label="الوضع الليلي">{adminDark?<Sun size={18}/>:<Moon size={18}/>}</button>
       </header>
       <main id="admin-main" tabIndex={-1} className="rf-admin-main mx-auto min-w-0 max-w-[1400px] space-y-4 px-4 py-6 lg:px-8">
-        {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brass/50 bg-brass/15 px-4 py-2.5 text-xs font-bold text-nile dark:text-brass">
-          <span>تنبيهات تحتاج مراجعتك الآن: {openCount>0?`تذاكر مفتوحة (${openCount}) `:''}{pendingPays>0?`· طلبات دفع معلّقة (${pendingPays})`:''}</span>
-          <div className="flex gap-1.5">
-            {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="rounded-xl bg-nile px-2.5 py-1 text-[11px] text-white">فتح التذاكر</button>}
-            {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="rounded-xl bg-brand px-2.5 py-1 text-[11px] text-white">مراجعة الدفع</button>}
+        {!['home','tickets','promos'].includes(tab)&&(openCount>0||pendingPays>0)&&<div data-testid="admin-attention-bar" className="flex items-center justify-between gap-2 rounded-2xl border border-brass/50 bg-brass/15 px-3 py-1.5 text-xs font-bold text-nile dark:text-brass">
+          <span className="min-w-0 truncate">{openCount>0?`${openCount} تذكرة مفتوحة`:''}{openCount>0&&pendingPays>0?' · ':''}{pendingPays>0?`${pendingPays} دفع معلّق`:''}</span>
+          <div className="flex shrink-0 gap-1.5">
+            {openCount>0&&<button type="button" onClick={()=>go('tickets')} className="rounded-xl bg-nile px-2.5 py-1 text-[11px] text-white">التذاكر</button>}
+            {pendingPays>0&&<button type="button" onClick={()=>go('promos')} className="rounded-xl bg-brand px-2.5 py-1 text-[11px] text-white">الدفع</button>}
           </div>
         </div>}
         {msg&&<div role="status" className="flex items-start justify-between gap-3 rounded-xl border border-brand/25 bg-mint-wash px-4 py-2.5 text-[13px] font-medium text-nile dark:border-brand/30 dark:bg-brand/15 dark:text-white"><span>{msg}</span><button type="button" onClick={()=>setMsg('')} className="shrink-0 text-slate-500 hover:text-nile dark:hover:text-white" aria-label="إغلاق"><XIcon size={15}/></button></div>}

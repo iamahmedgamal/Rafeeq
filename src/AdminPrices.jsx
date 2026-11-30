@@ -15,7 +15,7 @@ const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:borde
 
 export default function AdminPrices(){
   const [over,setOver]=useState({}),[id,setId]=useState(BUILTIN[0].id),[vals,setVals]=useState({}),[src,setSrc]=useState(''),[log,setLog]=useState([]),[st,setSt]=useState('')
-  const [loadState,setLoadState]=useState('loading'),[historyState,setHistoryState]=useState('loading'),[saving,setSaving]=useState(false),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
+  const [onlyUnconfirmed,setOnlyUnconfirmed]=useState(false),[loadState,setLoadState]=useState('loading'),[historyState,setHistoryState]=useState('loading'),[saving,setSaving]=useState(false),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
   const lock=useRef(false),historyLock=useRef(false),historyScopeRef=useRef('dated'),historyRevision=useRef(0),historyRetry=useRef({append:false,scope:'dated'})
   const [historyScope,setHistoryScope]=useState('dated')
   const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
@@ -76,10 +76,10 @@ export default function AdminPrices(){
     <div className={card+' space-y-2'}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">حوكمة المحتوى وحالة المراجعة</h2>
-        {loadState==='ready'&&<span className="rounded-full bg-coral/15 px-2.5 py-0.5 text-xs font-bold text-coral">{unconfirmedFees} خدمة من {reviewList.length} رسومها محتاجة تحقق أو مراجعة حديثة</span>}
+        {loadState==='ready'&&<button type="button" aria-pressed={onlyUnconfirmed} data-testid="prices-unconfirmed-filter" onClick={()=>setOnlyUnconfirmed(v=>!v)} className="min-h-11 rounded-full bg-coral/15 px-2.5 py-0.5 text-xs font-bold text-coral underline-offset-2 hover:underline">{unconfirmedFees} خدمة من {reviewList.length} رسومها محتاجة تحقق أو مراجعة حديثة · {onlyUnconfirmed?'عرض الكل':'عرضها'}</button>}
       </div>
-      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-        {reviewList.slice(0, 6).map(r => (
+      <div className="grid max-h-96 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-2">
+        {(onlyUnconfirmed?reviewList.filter(r=>!r.feesReviewed||r.state==='stale'):reviewList.slice(0, 6)).map(r => (
           <div key={r.id} className="flex min-w-0 flex-col items-start gap-1 rounded-xl border border-softgray px-2.5 py-1.5 text-xs">
             <span className="w-full min-w-0 break-words font-semibold">{r.name}</span>
             <span className="text-slate-500 dark:text-slate-400">{r.feesReviewed&&r.state!=='stale'?'فحص حقول يشمل الرسوم، مش ضمان سعر حالي':'الرسوم غير مؤكدة'} · <bdi>{r.date||'بدون تاريخ فحص'}</bdi></span>
