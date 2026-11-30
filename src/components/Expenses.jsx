@@ -189,9 +189,9 @@ export default function Expenses({ focusAdd = false }){
         <span className="mb-1 block text-[12px] font-semibold text-slate-600 dark:text-slate-300">التاريخ</span>
         <DateInput value={date} max={todayKey} onChange={e=>{setDate(e.target.value);setError('')}} aria-label="تاريخ المصروف" className="rf-field w-full rounded-2xl border border-line bg-paper px-3 py-2.5 text-right text-[14px] font-bold text-ink outline-none dark:border-night-line dark:bg-night dark:text-white rf-num"/>
       </label>
-      <div className="mt-3 flex flex-wrap gap-1.5" role="radiogroup" aria-label="النوع">
+      <div className="mt-3 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="النوع">
         {EXPENSE_CATS.map(c=><button type="button" key={c.id} role="radio" aria-checked={category===c.id} onClick={()=>setCategory(c.id)}
-          className={'rf-tap flex min-h-[40px] items-center gap-1.5 rounded-full border px-3 text-[12px] font-bold '+(category===c.id?'border-brand bg-brand text-white':'border-line bg-paper text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200')}><CatIcon id={c.id} size={15}/>{c.label}</button>)}
+          className={'rf-tap flex min-h-[40px] min-w-0 items-center justify-center gap-1 rounded-full border px-2 text-[12px] font-bold '+(category===c.id?'border-brand bg-brand text-white':'border-line bg-paper text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200')}><CatIcon id={c.id} size={15}/>{c.label}</button>)}
       </div>
       <input value={note} onChange={e=>setNote(e.target.value)} maxLength={80} placeholder="ملحوظة (اختياري)" aria-label="ملحوظة" className="rf-field mt-3 w-full rounded-2xl border border-line bg-paper px-3 py-2.5 text-[13px] text-ink outline-none placeholder:text-slate-400 dark:border-night-line dark:bg-night dark:text-white"/>
       {error&&<p role="alert" className="mt-2 text-[12px] font-semibold text-red-600 dark:text-red-400">{error}</p>}
