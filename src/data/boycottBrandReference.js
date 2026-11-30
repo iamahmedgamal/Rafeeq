@@ -1910,7 +1910,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Cadbury Dairy Milk",
-    "company": "Mondelez International (US)",
+    "company": "مملوكة لشركة Mondelez International (US)، اللي ألبديل بيدرجها",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a7%d9%86%d9%88%d8%a7%d8%b9-%d8%a7%d9%84%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%a7%d8%b7%d8%b9%d8%a9-%d9%88%d8%a8%d8%af%d8%a7%d8%a6%d9%84%d9%87%d8%a7/",
     "checkedAt": "2026-11-30"
