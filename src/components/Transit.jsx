@@ -286,10 +286,11 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <Search size={14} className="text-brand"/>
           </button>
         </div>
-        <label className="flex items-center gap-2 text-xs cursor-pointer">
+        <details className="text-xs"><summary className="cursor-pointer select-none font-bold text-slate-500 dark:text-slate-400">خيارات إضافية</summary>
+        <label className="mt-2 flex items-center gap-2 text-xs cursor-pointer">
           <input type="checkbox" checked={incLine4} onChange={e=>setIncLine4(e.target.checked)} className="accent-brand"/>
           <span>تضمين محطات الخط الرابع (قيد التنفيذ: حدائق الأشجار - الهرم - الفسطاط)</span>
-        </label>
+        </label></details>
       </div>
 
       {!route&&<p role="status" className="rounded-3xl bg-white p-4 text-center text-xs leading-6 text-slate-600 shadow-sm dark:bg-night-2 dark:text-slate-300">{fromSt&&toSt&&fromSt===toSt?'محطة الركوب والنزول نفس المحطة. اختار محطتين مختلفتين.':'اختار من أنهي محطة هتركب وفين هتنزل، وهنحسبلك المسار والأجرة وعدد المحطات.'}</p>}

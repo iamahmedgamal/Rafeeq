@@ -1,4 +1,3 @@
-import CatalogEvidence from './ui/CatalogEvidence'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {useState,useEffect} from 'react'
 import {Zap,Droplets,Flame,ExternalLink,Info} from 'lucide-react'
@@ -31,7 +30,6 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       <div>
         <h3 className="font-bold text-sm text-nile dark:text-white">حاسبة الكهرباء والمياه والغاز</h3>
         <p className="text-xs text-slate-500">{en?'Approximate, based on the August 2026 tariff. Check the current tariff with your provider.':'تقريبي حسب تعريفة أغسطس 2026. راجع التعريفة الحالية عند شركة المرافق.'}</p>
-        <CatalogEvidence record={tariff} lang={lang}/>
       </div>
       <div className="inline-flex rounded-2xl bg-paper p-1 dark:bg-night">
         <button onClick={()=>switchMode('elec')} className={'inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-all '+(mode==='elec'?'bg-brand text-white shadow-sm':'text-slate-600 dark:text-slate-300')}>

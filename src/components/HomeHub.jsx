@@ -3,7 +3,7 @@ import { dmyTime, weekdayAr, remainingAr } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, RotateCcw, Syringe } from 'lucide-react'
+import { Check, MessageCircle, Plus, ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, RotateCcw, Syringe } from 'lucide-react'
 import { fetchLocalWeather } from '../utils/freeApis'
 import { useExchangeRates } from '../utils/useExchangeRates'
 import { exchangeRateLabel } from '../utils/exchangeDisplay'
@@ -15,6 +15,7 @@ import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
 import { loadPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { clearObsoleteGpsPrayerNotifications, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
+import { expensesWidgetData } from '../utils/expensesStore'
 import { readWirdResume, wirdResumeLabel } from '../utils/wirdResume'
 
 const ls={
@@ -22,7 +23,7 @@ const ls={
   setJson:(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val))}catch{}}
 }
 
-export default function HomeHub({live,cards,SearchComponent,searchSections=[],openPortal,openService,visited,recent=[],openTour,disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
+export default function HomeHub({live,cards,SearchComponent,searchSections=[],openPortal,openService,visited,recent=[],openTour,onAddExpense=()=>{},disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
   const sectionActive=id=>liveSection(live,id).state==='active'
   const worshipActive=sectionActive('worship')
   const abroadActive=sectionActive('abroad')
@@ -237,6 +238,13 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         </div>}
       </section>}
 
+      {(()=>{const cm=(cards||[]).find(c=>c.id==='community');if(!cm||editOrder||(disabledTabs||[]).includes('community')||liveSection(live,'community').state==='hidden')return null
+        return <section aria-label="اسأل مجرّب" data-testid="home-ask-banner" className="rounded-[20px] bg-gradient-to-br from-brand to-nile p-4 text-white">
+          <h2 className="text-lg font-extrabold">اسأل مجرّب</h2>
+          <p className="mt-1 text-xs leading-5 text-white/85">سؤال في مصلحة أو مواصلات؟ ناس جرّبت قبلك بتجاوبك</p>
+          <button type="button" onClick={()=>openPortal('community')} className="rf-tap mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-brass px-4 py-2.5 text-sm font-extrabold text-nile"><MessageCircle size={16}/>اسأل سؤالك دلوقتي</button>
+        </section>})()}
+
       {/* Weather and clearly sourced indicative exchange snapshot. */}
       {(abroadActive&&fx?.rates?.USD)&&<div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-xs font-bold shadow-sm dark:border-night-line dark:bg-night-2">
         {weather
@@ -283,6 +291,24 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         if(!items.length)return null
         return <div key={grp.title} className="space-y-1.5 pt-0.5">
           {grp.title&&<p className="px-0.5 text-xs font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>}
+          {!editOrder?(
+          (()=>{const core=items.filter(c=>c.id!=='community'&&c.id!=='expenses'),big=core.slice(0,4),rest=core.slice(4),ex=items.find(c=>c.id==='expenses')
+            const e=(()=>{try{return expensesWidgetData(localStorage)}catch{return {}}})()
+            return <>
+              <div className="grid auto-rows-fr grid-cols-2 gap-3">{big.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex flex-col items-start gap-2 rounded-[18px] border border-line bg-white p-3 text-start dark:border-night-line dark:bg-night-2">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={28}/></span>
+                <span className="block min-w-0"><span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>{(c.liveDescription||cardDesc(c))&&<span className="mt-0.5 block text-xs leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>}</span>
+              </button>})}</div>
+              {ex&&<div data-testid="home-expenses-row" className="flex items-center justify-between gap-3 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2">
+                <button type="button" onClick={()=>openPortal('expenses')} className="rf-tap min-w-0 flex-1 text-start"><span className="block text-sm font-bold text-nile dark:text-white">{ex.liveTitle||cardTitle(ex)}</span><span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">الشهر ده: <span className="rf-num font-bold">{e.expMain||'0.00 ج.م'}</span></span></button>
+                <button type="button" onClick={onAddExpense} className="rf-tap inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-xs font-bold text-white"><Plus size={15}/>سجّل مصروف</button>
+              </div>}
+              {rest.length>0&&<div className="grid grid-cols-3 gap-2">{rest.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex flex-col items-center gap-1.5 rounded-[16px] border border-line bg-white px-1.5 py-3 text-center dark:border-night-line dark:bg-night-2">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><Icon size={20}/></span>
+                <span className="text-xs font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+              </button>})}</div>}
+            </>})()
+          ):(
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
             {items.map((c,cardIdx)=>{
               const Icon=c.I,big=cardIdx<4
@@ -301,6 +327,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               </button>
             })}
           </div>
+          )}
         </div>
       })}
     </section>

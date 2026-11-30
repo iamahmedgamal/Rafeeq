@@ -222,7 +222,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
       {sub === 'wizard' && (
         <div className="space-y-3">
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
-            <h3 className="flex items-center gap-2 text-sm font-bold"><HelpCircle size={16} className="text-emerald" />اختار حالتك عشان تشوف الشروط والورق المطلوب:</h3>
+            <h3 className="flex items-center gap-2 text-sm font-bold"><HelpCircle size={16} className="text-emerald" />اختار حالتك:</h3>
             <div className="flex flex-wrap gap-1.5">
               {flows.map(f => (
                 <button key={f.id} onClick={() => setFlowId(f.id)} className={'rounded-2xl px-3 py-1.5 text-xs font-bold ' + (flowId === f.id ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-slate-700')}>
@@ -271,7 +271,6 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
 
       {sub === 'portals' && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-          <h3 className="mb-3 flex items-center gap-2 font-bold"><GraduationCap size={18} className="text-emerald" />بوابات التقديم الرسمية</h3>
           <div className="space-y-2">
             {mergeSchoolPortalOverrides(SCHOOL_PORTALS, appContent.items).map((p, i) => (
               <a key={i} href={p.url} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-2xl bg-slate-50 px-3.5 py-2.5 text-sm font-semibold dark:bg-slate-700/60">
