@@ -10,6 +10,7 @@ import ConfirmModal from './components/ui/ConfirmModal'
 import { Button, PageHeader } from './admin/ui'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
+import { CheckCircle2, Eye, Radio, Rocket } from 'lucide-react'
 import { addDoc, collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, documentId } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { BUILTIN } from './data/services'
@@ -323,18 +324,11 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
 
       <p className="text-xs text-slate-500 dark:text-slate-400">عدادات القوائم تخص السجلات المحمّلة فقط. حمّل دفعات إضافية لكل قائمة للوصول للتاريخ الأقدم.</p>
       {/* Workflow Pipeline Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-brand/30 bg-mint-wash/40 px-4 py-2.5 text-xs dark:bg-night">
-        <span className="font-extrabold text-nile dark:text-mint">مسار حوكمة البيانات الصارم:</span>
-        <div className="flex flex-wrap items-center gap-1.5 font-bold">
-          <span className="rounded-lg bg-amber-100 px-2.5 py-1 text-amber-900">1. Detected (مرصود)</span>
-          <span>←</span>
-          <span className="rounded-lg bg-orange-100 px-2.5 py-1 text-orange-900">2. Needs Verification (مراجعة)</span>
-          <span>←</span>
-          <span className="rounded-lg bg-teal-100 px-2.5 py-1 text-teal-900">3. Approved (معتمد)</span>
-          <span>←</span>
-          <span className="rounded-lg bg-brand px-2.5 py-1 text-white">4. Published (منشور + نسخة Rollback)</span>
-        </div>
-      </div>
+      {(()=>{const all=[...queue,...staged],cnt=k=>all.filter(q=>(q.workflowStage||q.status)===k||q.status===k).length
+        const steps=[['detected','مرصود',Radio,'bg-amber-100 text-amber-900',cnt('detected')],['needs_verification','مراجعة',Eye,'bg-orange-100 text-orange-900',cnt('needs_verification')],['approved','معتمد',CheckCircle2,'bg-teal-100 text-teal-900',cnt('approved')],['published','منشور',Rocket,'bg-brand text-white',cnt('published')]]
+        return <div data-testid="radar-strip" className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-brand/30 bg-mint-wash/40 px-4 py-2.5 text-xs font-bold dark:bg-night">
+          {steps.map(([k,l,Icon,tone,n],i)=><span key={k} className="inline-flex items-center gap-1.5">{i>0&&<span aria-hidden="true">←</span>}<span className={'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 '+tone}><Icon size={13}/>{l} <bdi className="rf-num">{n}</bdi></span></span>)}
+        </div>})()}
 
       <div className="flex flex-wrap gap-1.5">
         {[
@@ -392,7 +386,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="rounded-full bg-brand/15 px-2 py-0.5 text-[10px] font-extrabold text-brand dark:text-mint">{item.description || item.mode}</span>
-                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">{item.workflowStage || 'detected'}</span>
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">{({detected:'مرصود',needs_verification:'مراجعة',approved:'معتمد',published:'منشور'})[item.workflowStage||'detected']||item.workflowStage}</span>
                   <p className="font-bold text-sm">{item.title}</p>
                 </div>
                 {item.sourcePostId&&<p dir="auto">مرجع مشاركة المجتمع: {item.sourcePostId}</p>}

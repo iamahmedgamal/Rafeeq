@@ -529,13 +529,15 @@ function AdminSession({s}){
   const answeredCount=d.tickets.filter(x=>x.status==='answered').length
   // Navigation: [key, label, group]. Every page from earlier versions is still here.
   const NAV=[
-    ['home','نظرة عامة','main',true],
-    ['users','المستخدمون','main',can(s,'outbound')||can(s,'tickets')],
+    ['home','نظرة عامة','today',true],
+    ['users','المستخدمون','people',can(s,'outbound')||can(s,'tickets')],
+    ['promos','الاشتراكات والمدفوعات','people',can(s,'settings')||can(s,'payments')],
+    ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
+    ['rewards','متجر المكافآت','people',role==='owner'],
+    ['msgs','الإشعارات والحملات','people',can(s,'outbound')],
     ['tickets',`الدعم الفني`,'engage',can(s,'tickets'),openCount],
-    ['community','المجتمع','engage',canUseCommunityAdmin(s)],
-    ['msgs','الإشعارات والحملات','engage',can(s,'outbound')],
-    ['ai','المساعد الذكي','engage',can(s,'ai')||can(s,'settings')],
-    ['referrals','الدعوات','engage',can(s,'analytics')||can(s,'settings')],
+    ['community','المجتمع','community',canUseCommunityAdmin(s)],
+    ['ai','المساعد الذكي','community',can(s,'ai')||can(s,'settings')],
     ['services','الخدمات الحكومية','content',true],
     ['prices','أسعار الخدمات','content',can(s,'services')],
     ['radar','الرادار واستخراج البيانات','content',can(s,'services')],
@@ -545,23 +547,21 @@ function AdminSession({s}){
     ['products','دليل المنتجات والبدائل','content',can(s,'catalog')||can(s,'services')],
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
     ['family','الأسرة والخزنة','content',can(s,'catalog')],
-    ['promos','الاشتراكات والمدفوعات','revenue',can(s,'settings')||can(s,'payments')],
-    ['releases','الإصدارات والتحديثات','product',can(s,'settings')],
-    ['profileAssets','استوديو أصول البروفايل','product',can(s,'settings')],
-    ['cards','استوديو بطاقات رفيق','product',can(s,'settings')],
-    ['website','الموقع','product',can(s,'settings')],
-    ['audio','الأذان والنغمات','product',can(s,'settings')],
+    ['siteContent','محتوى الموقع والقطارات','content',can(s,'settings')],
+    ['appContent','محتوى الخدمات والأسرة والسفر','content',can(s,'settings')],
+    ['audio','الأذان والنغمات','content',can(s,'settings')],
+    ['cards','استوديو بطاقات رفيق','content',can(s,'settings')],
+    ['profileAssets','استوديو أصول البروفايل','content',can(s,'settings')],
+    ['releases','الإصدارات والتحديثات','system',can(s,'settings')],
+    ['website','الموقع','system',can(s,'settings')],
+    ['live','التحكم المباشر','system',can(s,'settings')],
+    ['entitlements','حدود \u2066Free\u2069 و\u2066Pro\u2069','system',can(s,'settings')],
     ['export','تصدير بيانات العملاء','system',role==='owner'],
     ['health','التكاملات وسجل التدقيق','system',top],
     ['staff','المشرفون والصلاحيات','system',top],
-    ['live','التحكم المباشر','product',can(s,'settings')],
-    ['siteContent','محتوى الموقع والقطارات','product',can(s,'settings')],
-    ['appContent','محتوى الخدمات والأسرة والسفر','product',can(s,'settings')],
-    ['rewards','متجر المكافآت','revenue',role==='owner'],
-    ['entitlements','حدود \u2066Free\u2069 و\u2066Pro\u2069','revenue',can(s,'settings')],
     ['set','الإعدادات العامة','system',can(s,'settings')]
   ].filter(x=>x[3])
-  const NAV_GROUPS=[['main','الرئيسية'],['engage','المستخدمون والتفاعل'],['content','المحتوى والبيانات'],['revenue','الإيرادات'],['product','المنتج'],['system','النظام']]
+  const NAV_GROUPS=[['today','النهارده'],['people','الناس'],['community','المجتمع والدعم'],['content','المحتوى'],['system','النظام']]
   const tabs=NAV.map(([k,l])=>[k,l])
   const TAB_ICONS={export:Download,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,audio:Volume2,set:Settings}
   const groups=[
@@ -889,7 +889,7 @@ function AdminSession({s}){
           {tab==='tickets'&&can(s,'tickets')&&<AdminDesk onOpenUser={uid=>{const u=d.users.find(x=>x.uid===uid)||{uid,email:'',name:''};openUser360(u.uid||uid)}}/>}
           {tab==='community'&&canUseCommunityAdmin(s)&&<AdminCommunity onInspectUser={openUser360}/>}
           {tab==='msgs'&&can(s,'outbound')&&<div className="space-y-4"><NotifyTools setMsg={setMsg}/><AdminAudience canReadTickets={can(s,'tickets')}/></div>}
-          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={()=>loadStatic(false,['users','profiles','usersTotal'])} openUser360={openUser360} exportCsv={exportCsv}/>}
+          {tab==='users'&&<AdminUsers d={d} loading={staticLoading} reload={()=>loadStatic(false,['users','profiles','usersTotal'])} openUser360={openUser360} exportCsv={exportCsv} isOwner={role==='owner'}/>}
           {tab==='ai'&&<AdminAI users={d.users||[]} profiles={d.cProfs||[]} openUser360={openUser360} exportCsv={exportCsv} aiOn={aiOn} setAiOn={setAiOn} aiFreeLim={aiFreeLim} setAiFreeLim={setAiFreeLim} aiProLim={aiProLim} setAiProLim={setAiProLim} onSave={()=>saveAllSettings('المساعد الذكي')} aiDiag={aiDiag} runDiagnostic={async()=>{setAiDiag('جاري الفحص…');const r=await adminApi('/api/ai',{action:'ask',question:'اختبار سريع: ما عاصمة مصر؟'},30000);setAiDiag(r.ok&&r.answer?`يعمل — ${r.model||'Gemini'}`:`لا يعمل — ${r.reason||r.error||'سبب غير معروف'}${r.reason==='no_key'?' (أضف GEMINI_API_KEY في Vercel)':''}`)}}/>}
           {tab==='referrals'&&<AdminReferrals d={d} openUser360={openUser360}/>}
           {tab==='releases'&&<AdminReleases d={d} setMsg={setMsg}/>}

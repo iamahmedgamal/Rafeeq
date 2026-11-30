@@ -53,7 +53,7 @@ test('AdminReferrals includes searchable per-user referral codes table and Admin
   assert.ok(growth.includes('جدول أكواد الدعوة وإحصائيات كل عضو'))
   assert.ok(growth.includes('filteredCodeHolders'))
   assert.ok(overview.includes('حسابات مسجلة بـ Google'))
-  assert.ok(overview.includes('زوار بدون حساب (Guests)'))
+  assert.ok(overview.includes('زوار بدون حساب'))
   assert.ok(overview.includes('تنزيلات أحدث APK'))
 })
 

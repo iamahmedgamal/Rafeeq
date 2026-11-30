@@ -122,7 +122,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const openTickets = queueCounts.tickets?.value
   const sources = d.sources || {}
   const status = key => sourceMessage(sources[key] || 'not_requested')
-  const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من Firebase Auth' : 'من Firebase Auth'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في عينة التطبيق، حتى 1000 سجل' : status('users')
+  const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في عينة التطبيق، حتى 1000 سجل' : status('users')
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
   const lastRefresh = Math.max(0, ...Object.values(familyStates).map(row => row?.asOf || 0)) || null
 
@@ -130,46 +130,32 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     <div>
       <PageHeader
         title="نظرة عامة"
-        subtitle="المؤشرات بتتحمل تلقائيًا مع فتح الصفحة بقراءات محدودة تحفظ الحصة المجانية. قراءتين ثقيلتين بس يدويتين عند الحاجة: عينة أحداث أكبر وقراءة Auth. الشرطة (—) مش صفر."
+        subtitle="اللي محتاج انتباهك دلوقتي وأهم الأرقام."
         actions={<Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
-      <div className="mb-4 flex flex-wrap items-center gap-2 text-xs">
-        <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث البيانات</Button>
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+        <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>
+        <details className="relative" data-testid="overview-tools">
+          <summary className="cursor-pointer select-none rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line">أدوات</summary>
+          <div className="absolute z-20 mt-1 flex w-64 flex-col gap-2 rounded-xl border border-line bg-white p-3 shadow-lg dark:border-night-line dark:bg-night-2" style={{insetInlineStart:0}}>
         <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{await loadFamily('events');if(mounted.current)setEventsCap(5000)}}>عينة أحداث أكبر (5000)</Button>
         {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>طرق الدخول من Auth</Button>}
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={async()=>{if(!window.confirm('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)'))return;try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?('اتفحص '+r.scanned+' · يتيم '+r.orphans+' · اتمسح '+r.removed+(r.more?' · فيه كمان، شغّلها تاني':'')):(r.error||'تعذر التنظيف'))}catch(e){window.alert(e?.message||'تعذر التنظيف')}}}>تنظيف إشعارات البوستات المحذوفة</Button>
+          </div>
+        </details>
         {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{dmyTime(new Date(lastRefresh))}</time></span>}
       </div>
-      {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
-        Web build · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
-      </p>}
-      <div className="mb-3 rounded-xl border border-line p-3 text-sm text-slate-700 dark:border-night-line dark:text-slate-200">
-        <b>آخر Android منشور ومتحقق</b>
-        {androidRelease?<div className="mt-1 flex flex-wrap gap-2">
+      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-line px-3 py-1.5 text-xs text-slate-600 dark:border-night-line dark:text-slate-300">
+        <b>آخر Android منشور</b>
+        {androidRelease?<>
           <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi>
           {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{dmyTime(new Date(androidRelease.publishedAt))}</time>}
           <a className="underline" href={androidRelease.apkUrl}>تحميل APK</a>
           {androidRelease.workflowRunId&&<a className="underline" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
-        </div>:<p className="mt-1 text-slate-500">بيانات النشر المتحقق مش متاحة حاليًا.</p>}
+        </>:<span className="text-slate-500">بيانات النشر المتحقق مش متاحة حاليًا.</span>}
       </div>
-
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
-        <Stat label="زوار بدون حساب (Guests)" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?'حسب السجل المحفوظ في عينة التطبيق، حتى 1000 سجل':status('users')} />
-        <Stat label="نشطين آخر 30 يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?'آخر ظهور مسجل من عينة المستخدمين، مش اتصال حي':status('users')} />
-        <Stat label="تنزيلات أحدث APK" value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'من GitHub Releases'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
-        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
-        <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'سجلات fcmTokens، مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
-        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?(familyStates.queues?.state==='loading'?'loading':'not_requested'):'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
-        <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
-      </div>
-
-      <ManualPresence />
-      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2" title="أول ظهور في السجلات يومياً" subtitle={`آخر ${days} يوم بتوقيت القاهرة من سجلات التطبيق المحمّلة، مش تاريخ إنشاء الحساب`}>
-          {d.usersLoaded?<ColumnChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />}
-        </Card>
-        {queue.length > 0 && <Card title="مستني المراجعة" pad={false}>
+      <div className="mb-4">
+        {queue.length > 0 && <Card title="محتاج انتباهك" pad={false}>
           <ul className="divide-y divide-line dark:divide-night-line">
             {queue.map(item => {
               const count = queueCounts[item.tab]
@@ -183,6 +169,27 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           </ul>
         </Card>}
       </div>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
+        <Stat label="نشطين آخر 30 يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?'آخر ظهور مسجل من عينة المستخدمين، مش اتصال حي':status('users')} />
+        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?(familyStates.queues?.state==='loading'?'loading':'not_requested'):'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
+        <Stat label="تنزيلات أحدث APK" value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'من إصدارات GitHub'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+      </div>
+      <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">مؤشرات تانية</summary>
+        <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="زوار بدون حساب" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?'حسب السجل المحفوظ في عينة التطبيق، حتى 1000 سجل':status('users')} />
+        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+        <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'سجلات ربط الإشعارات، مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
+        <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
+        </div>
+      </details>
+
+      <ManualPresence />
+      <div className="mt-4 grid grid-cols-1 gap-4">
+        <Card title="أول ظهور في السجلات يومياً" subtitle={`آخر ${days} يوم بتوقيت القاهرة من سجلات التطبيق المحمّلة، مش تاريخ إنشاء الحساب`}>
+          {d.usersLoaded?<ColumnChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />}
+        </Card>
+      </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث استخدام مسجلة، مش أشخاص فريدين · آخر ${days} يوم بتوقيت القاهرة من أحدث ${eventsCap} حدث`}>
@@ -191,7 +198,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل في عينة التطبيق، مش كل الطرق المرتبطة'}>
           {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} scaleToTotal /> : <Empty title={status('users')} />}
           {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
-          {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من Firebase Auth غير متاحة: {authErr}</p>}
+          {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من نظام الدخول غير متاحة: {authErr}</p>}
         </Card>
       </div>
 
@@ -202,13 +209,19 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
             { label: `زيارات الموقع ضمن أحدث ${eventsCap} حدث / 90 يوم`, value: Array.isArray(events)?countSince(events.filter(e=>e.p==='landing_visit'),e=>e.ts,90*DAY,metricNow):null },
             { label: 'أحداث تثبيت مسجلة داخل التطبيق', value: d.st?.installs },
-            { label: 'سجلات مستخدمين في Firestore', value: total },
+            { label: 'سجلات المستخدمين المحفوظة', value: total },
             { label: 'الطريقة المسجلة Google', value: googleAccountsCount },
             { label: 'سجلات ربط إشعارات، مش وصول مؤكد', value: d.tokensCount },
             { label: 'علامة Pro ضمن عينة الملفات', value: d.profilesLoaded?proUsersCount:null }
           ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{fmtNum(item.value)}</dd></div>)}</dl>
         </Card>
       </div>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="about-numbers">
+        <summary className="cursor-pointer font-bold">عن الأرقام</summary>
+        <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">المؤشرات بتتحمل تلقائيًا مع فتح الصفحة بقراءات محدودة تحفظ الحصة المجانية. قراءتين ثقيلتين بس يدويتين عند الحاجة: عينة أحداث أكبر وقراءة Auth. الشرطة (—) مش صفر.</p>
+      {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
+        نسخة الموقع · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
+      </p>}
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line">
         <summary className="cursor-pointer font-bold">حالة مصادر الداشبورد</summary>
         <dl className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -223,7 +236,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           {METRIC_DEFINITIONS.map(([label, definition]) => <div key={label}><dt className="font-bold">{label}</dt><dd className="mt-1 leading-7 text-slate-600 dark:text-slate-300">{definition}</dd></div>)}
         </dl>
       </details>
-      <p className="mt-4 flex items-center gap-1.5 text-[11px] text-slate-400"><Bell size={12} />سجلات التطبيق المحمّلة: {fmtNum(d.usersLoaded?users.length:null)} · الإجمالي من Firestore: {fmtNum(total)}.</p>
+      <p className="mt-4 flex items-center gap-1.5 text-[11px] text-slate-400"><Bell size={12} />سجلات التطبيق المحمّلة: {fmtNum(d.usersLoaded?users.length:null)} · الإجمالي المحفوظ: {fmtNum(total)}.</p>
+      </details>
     </div>
   )
 }

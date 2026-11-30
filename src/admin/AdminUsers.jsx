@@ -18,7 +18,7 @@ const rel = v => {
   return dd < 60 ? `من ${dd} يوم` : d.toISOString().slice(0, 10)
 }
 
-export default function AdminUsers({ d, loading, reload, openUser360, exportCsv }) {
+export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false }) {
   const metricNow = useMetricClock()
   const [q, setQ] = useState('')
   const [prov, setProv] = useState('all')
@@ -62,15 +62,8 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
 
   return (
     <div>
-      <PageHeader title="المستخدمون" subtitle="أحدث 1000 سجل عنده lastSeen. الطريقة المحفوظة مش كل طرق Auth ولا تاريخ التسجيل. اضغط على أي صف لعرض ملفه."
+      <PageHeader title="المستخدمون" subtitle="دوّر على مستخدم، واضغط على صفه تشوف ملفه."
         actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','المنصة','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></>} />
-      <UserDirectory onOpen={openUser360}/>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal)} إجمالي`} />
-        <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={`${rows.length ? Math.round((google / rows.length) * 100) : 0}% من المحمّل`} />
-        <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)} · آخر ظهور مسجل في العينة`} />
-        <Stat label="Pro" value={fmtNum(d.profilesLoaded ? rows.filter(r => r.isPro).length : null)} foot="من الملفات المطابقة" />
-      </div>
       <Card className="mt-4" pad={false}>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
           <div className="relative w-full flex-1 basis-56">
@@ -96,6 +89,16 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv 
             </div>
           </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} />}
       </Card>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">عن الأرقام</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">أحدث 1000 سجل له آخر ظهور. الطريقة المحفوظة مش كل طرق Auth ولا تاريخ التسجيل. اضغط على أي صف لعرض ملفه.</p></details>
+      <div className="mt-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal)} إجمالي`} />
+        <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={`${rows.length ? Math.round((google / rows.length) * 100) : 0}% من المحمّل`} />
+        <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)} · آخر ظهور مسجل في العينة`} />
+        <Stat label="Pro" value={fmtNum(d.profilesLoaded ? rows.filter(r => r.isPro).length : null)} foot="من الملفات المطابقة" />
+      </div>
+      </div>
+      {isOwner&&<details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="users-advanced"><summary className="cursor-pointer font-bold">أدوات متقدمة</summary><div className="mt-3"><UserDirectory onOpen={openUser360}/></div></details>}
     </div>
   )
 }
