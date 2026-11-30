@@ -16,7 +16,7 @@ const ProductsDirectory = LANDING_ONLY ? null : lazy(() => import('./components/
 const Admin = LANDING_ONLY ? null : lazy(() => import('./Admin'))
 
 function useTheme(){
-  const [theme,setTheme]=useState(readTheme()||'light')
+  const [theme,setTheme]=useState(()=>{const t=readTheme();if(t)return t;try{if(!localStorage.getItem('rfq_theme_intro_done'))localStorage.setItem('rfq_theme_intro_pending','1')}catch{}return 'system'})
   useEffect(()=>{
     const mq=window.matchMedia?.('(prefers-color-scheme: dark)')
     const apply=()=>{

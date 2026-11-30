@@ -943,6 +943,8 @@ const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 const searchKey=value=>foldSearchText(value)
 
 export default function SuperApp({theme,setTheme}){
+  const [themeIntro,setThemeIntro]=useState(()=>{try{return localStorage.getItem('rfq_theme_intro_pending')==='1'}catch{return false}})
+  const closeThemeIntro=()=>{try{localStorage.removeItem('rfq_theme_intro_pending');localStorage.setItem('rfq_theme_intro_done','1')}catch{}setThemeIntro(false)}
   const [whatsNewInstalled,setWhatsNewInstalled]=useState({version:APP_VERSION,build:APP_BUILD})
   useEffect(()=>{installedAppVersion().then(setWhatsNewInstalled)},[])
   const {isPro:appIsPro,ownExpiresAt:proExpiry,loading:entitlementLoading}=useSubscription()
@@ -1437,6 +1439,11 @@ export default function SuperApp({theme,setTheme}){
 
     {!IS_PLAY_BUILD&&<SupportChoiceDialog externalModalRef={feedbackRef} open={supportChoiceOpen} onClose={closeSupportChoice} lang={lang}/>}
     </div>
+    <PfSheet open={themeIntro} onClose={closeThemeIntro} title="مظهر التطبيق">
+      <p className="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">رفيق فاتح أو غامق أو تلقائي. التلقائي بيمشي على إعداد موبايلك، يعني غامق لو موبايلك غامق. تقدر تغيّره في أي وقت من «حسابي».</p>
+      <div className="mb-3"><PfSegment value={theme} onChange={setTheme} options={[['light','فاتح',Sun],['dark','غامق',Moon],['system','تلقائي',Smartphone]]}/></div>
+      <button type="button" onClick={closeThemeIntro} className="w-full rounded-2xl bg-brand px-4 py-3 text-sm font-bold text-white">تمام</button>
+    </PfSheet>
     <main id="app-content" tabIndex={-1} className="pb-14">
     <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {!activePane&&<section className="space-y-3 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2" aria-live="polite">
