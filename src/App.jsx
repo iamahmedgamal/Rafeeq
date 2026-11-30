@@ -328,7 +328,15 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
 
 function Emergency({lang='ar',extra=[]}){
   const emergencyContent=usePublishedConfig('appContent',normalizeAppContent)
-  return <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{[...mergeEmergencyOverrides(EMERGENCY,emergencyContent?.items),...(Array.isArray(extra)?extra:[])].map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
+  const all=[...mergeEmergencyOverrides(EMERGENCY,emergencyContent?.items),...(Array.isArray(extra)?extra:[])]
+  const BIG=['122','123','180']
+  const big=BIG.map(num=>all.find(r=>r[1]===num)).filter(Boolean)
+  const rest=all.filter(r=>!big.includes(r))
+  const label=(n,p)=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return enE?enE.n:n}
+  return <div className="space-y-3">
+    {big.length>0&&<div className="grid grid-cols-3 gap-2" data-testid="emergency-big">{big.map(([n,p])=><a key={p} href={'tel:'+p} aria-label={label(n,p)+' '+p} className="rf-press flex min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-white p-3 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><span className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand dark:text-mint"><Phone size={20}/></span><span className="text-sm font-bold">{label(n,p)}</span><span className="text-lg font-black text-brand dark:text-mint" dir="ltr">{p}</span></a>)}</div>}
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{rest.map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
+  </div>
 }
 
 function PfSheet({open,onClose,title,children}){
