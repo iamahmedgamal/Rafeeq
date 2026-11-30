@@ -1,6 +1,6 @@
 import { SITE_ORIGIN } from '../site/siteOrigin.js'
 
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.13'
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.48'
 // Google Play build: the store owns updates, so the in-app APK self-update path stays off.
 export const IS_PLAY_BUILD = import.meta.env?.VITE_PLAY_BUILD === '1'
 export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 305

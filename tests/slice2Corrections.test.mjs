@@ -20,3 +20,12 @@ test('slice 2: delivery wording only where the row channel says delivery; fees s
   assert.ok(by('car-license-renewal').online.includes('2030'))
   for (const id of ['death-cert', 'birth-cert', 'traffic-fines', 'marriage-doc', 'notary', 'car-poa']) for (const f of by(id).fees) assert.equal(f.price, 'غير مؤكد')
 })
+
+test('no bracketed row tag leaks into any BUILTIN online, steps or docs string', () => {
+  const tag = /\[[A-Z]{2,5}-\d{1,3}\]/
+  for (const s of BUILTIN) {
+    for (const v of [s.online, ...(s.steps || []), ...(s.docs || [])]) {
+      if (typeof v === 'string') assert.ok(!tag.test(v), s.id + ' leaks a row tag')
+    }
+  }
+})
