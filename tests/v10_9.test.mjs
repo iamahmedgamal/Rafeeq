@@ -11,11 +11,11 @@ test('Electricity slab calculator computes expected tiers',()=>{
 
   const r2=calcElectricityBill(150)
   assert.equal(r2.slabIndex,2)
-  assert.equal(r2.energyCost,150)
+  assert.equal(r2.energyCost,142.5)
 
   const r3=calcElectricityBill(700)
   assert.equal(r3.slabIndex,5)
-  assert.equal(r3.energyCost,1645)
+  assert.equal(r3.energyCost,1470)
 })
 
 test('Water slab calculator computes progressive tiers + sewage',()=>{

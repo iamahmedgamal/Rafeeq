@@ -31,7 +31,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div>
         <h3 className="font-bold text-sm text-nile dark:text-white">حاسبة الكهرباء والمياه والغاز</h3>
-        <p className="text-xs text-slate-500">{en?'Approximate, based on the August 2026 tariff. Check the current tariff with your provider.':'تقريبي. شرائح الكهرباء بعد أغسطس 2026 «تقدير غير مؤكد» من الصحافة، مش من جدول رسمي. راجع التعريفة الحالية عند شركة المرافق.'}</p>
+        <p className="text-xs text-slate-500">{en?'Approximate, based on the August 2026 tariff. Check the current tariff with your provider.':'تقريبي، بآخر جدول رسمي منشور للكهرباء (أبريل 2026). الوزارة أعلنت زيادة متوسطها 12% من فاتورة أغسطس 2026 والأرقام بالشريحة لسه غير مؤكدة. راجع التعريفة الحالية عند شركة المرافق.'}</p>
         <details className="mt-1 text-xs text-slate-500"><summary className="cursor-pointer select-none">{en?'About the source':'عن المصدر والمراجعة'}</summary><CatalogEvidence record={tariff} lang={lang}/></details>
       </div>
       <div className="inline-flex rounded-2xl bg-paper p-1 dark:bg-night">
