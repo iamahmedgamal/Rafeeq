@@ -22,5 +22,10 @@ test('priority5 corrections: online claims match the official pages, fees stay u
 test('id-lost: no in-person-only claim for the damaged card survives in the services row or the variants', async () => {
   const { VARIANTS } = await import('../src/data/variants.js').catch(() => ({}))
   const txt = JSON.stringify(by('id-lost')) + JSON.stringify(VARIANTS ? VARIANTS['id-lost'] : '')
-  assert.ok(!/للتالف حضوريًا|للتالف بمركز خدمات مصر|بدل تالف: قائمة حضور|محتواها لم يظهر|المحتوى الرقمي الحالي غير ظاهر/.test(txt))
+  assert.ok(!/للتالف حضوريًا|بدل تالف: قائمة حضور|محتواها لم يظهر|المحتوى الرقمي الحالي غير ظاهر/.test(txt))
+})
+
+test('id-lost: the center documents line is kept and attributed to the Egypt Services Center list', () => {
+  const l = by('id-lost').docs.find(d => d.startsWith('للتالف بمركز خدمات مصر'))
+  assert.ok(l && l.includes('بحسب قائمته المنشورة'))
 })
