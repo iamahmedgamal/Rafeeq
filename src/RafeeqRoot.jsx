@@ -13,7 +13,8 @@ const LANDING_ONLY = import.meta.env.VITE_LANDING_ONLY === '1'
 const AndroidApp = LANDING_ONLY ? null : lazy(() => import('./App'))
 const CardsGallery = LANDING_ONLY ? null : lazy(() => import('./components/CardsGallery'))
 const ProductsDirectory = LANDING_ONLY ? null : lazy(() => import('./components/ProductsDirectory'))
-const Admin = LANDING_ONLY ? null : lazy(() => import('./Admin'))
+const PLAY_BUILD = import.meta.env.VITE_PLAY_BUILD === '1'
+const Admin = LANDING_ONLY || PLAY_BUILD ? null : lazy(() => import('./Admin'))
 
 function useTheme(){
   const [theme,setTheme]=useState(()=>{const t=readTheme();if(t)return t;try{if(!localStorage.getItem('rfq_theme_intro_done'))localStorage.setItem('rfq_theme_intro_pending','1')}catch{}return 'system'})
@@ -86,7 +87,7 @@ export default function RafeeqRoot() {
   }
   return <ErrorBoundary>
     <Suspense fallback={<LoadingScreen admin={admin}/>}>
-      {admin ? <Admin/> : native ? <AndroidApp theme={theme} setTheme={setTheme}/> : <AppPreview theme={theme} setTheme={setTheme}/>}
+      {admin && Admin ? <Admin/> : native ? <AndroidApp theme={theme} setTheme={setTheme}/> : <AppPreview theme={theme} setTheme={setTheme}/>}
     </Suspense>
   </ErrorBoundary>
 }

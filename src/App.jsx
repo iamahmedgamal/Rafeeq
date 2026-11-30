@@ -542,6 +542,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       {onOpenSupport&&<PfRow icon={MessageSquare} label="تواصل معانا والرسائل" hint={en?'Questions, problems, suggestions':'سؤال، مشكلة، أو اقتراح'} badge={unreadSupport} onClick={onOpenSupport}/>}
       {!IS_PLAY_BUILD&&<PfRow icon={RefreshCw} label={en?'Check for updates':'التحقق من التحديثات'} hint={updMsg||`v${installed.version} (Build ${installed.build})`} onClick={checkUpdates}/>}
       <PfRow icon={BookOpen} label={en?'Information sources':'مصادر المعلومات'} hint={en?'Prices and how to verify them':'مصادر الأسعار وطريقة التحقق'} onClick={()=>setSheet('sources')}/>
+      <PfRow icon={Landmark} label={en?'Official sources':'المصادر الرسمية'} hint={en?'Official government websites':'روابط المواقع الحكومية الرسمية'} onClick={()=>setSheet('official')}/>
       <PfRow icon={ShieldCheck} label={en?'Privacy policy':'سياسة الخصوصية'} hint={en?'Local encryption & data rights':'خصوصية بياناتك وحذف الحساب'} onClick={()=>setSheet('privacy')}/>
     </PfGroup>
 
@@ -723,6 +724,13 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <div><h3 className="font-bold">أسعار الدهب المحلي</h3><p>دليلك، بنقل سعر بيع آي صاغة للمشتري لعيارات18 و21 و24 والجنيه الدهب. ليس متوسط السوق ولا أفضل سعر مضمون. السعر لا يشمل المصنعية والدمغة، وقد يختلف عند التاجر. لا نستبدله بسعر عالمي محوّل.</p><a className="underline text-brand" href="https://getdaleelak.com/ar/api" target="_blank" rel="noreferrer">دليلك، بيانات الأسعار</a></div>
         <p>وقت التحديث هو وقت بيانات المصدر، مش وقت فتحك للتطبيق. السعر للمعلومة فقط، وليس توصية بالشراء أو البيع. اتأكد من البنك أو التاجر قبل أي معاملة.</p>
         <button type="button" className="w-full rounded-xl bg-brand py-2 text-white" onClick={closeSheet}>رجوع لحسابي</button>
+      </div>
+    </PfSheet>
+    <PfSheet open={sheet==='official'} onClose={closeSheet} title={en?'Official sources':'المصادر الرسمية'}>
+      <div className="space-y-3 text-xs leading-7 text-slate-600 dark:text-slate-300">
+        <p className="rounded-2xl bg-mint-wash/60 p-3 font-bold text-nile dark:bg-brand/15 dark:text-mint">رفيق تطبيق مستقل غير حكومي، ارجع للموقع الرسمي قبل أي إجراء</p>
+        <ul className="space-y-2">{[['khadamatmisr.gov.eg','بوابة خدمات مصر'],['moi.gov.eg','وزارة الداخلية'],['traffic.moi.gov.eg','المرور'],['cso.moi.gov.eg','الأحوال المدنية'],['mfa.gov.eg','وزارة الخارجية'],['moj.gov.eg','وزارة العدل'],['nosi.gov.eg','التأمينات الاجتماعية'],['moe.gov.eg','وزارة التربية والتعليم'],['cairo.gov.eg','محافظة القاهرة']].map(([d,n])=><li key={d}><a href={'https://'+d} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-2 rounded-xl border border-line p-3 font-bold text-brand dark:border-night-line"><span>{n}</span><bdi dir="ltr" className="break-all underline">{d}</bdi></a></li>)}</ul>
+        <button type="button" onClick={closeSheet} className="mt-2 w-full rounded-xl bg-brand py-2.5 text-center text-xs font-extrabold text-white">رجوع لحسابي</button>
       </div>
     </PfSheet>
     <PfSheet open={sheet==='privacy'} onClose={closeSheet} title={en?'Privacy Policy & Data Rights':'سياسة الخصوصية وحذف البيانات'}>
