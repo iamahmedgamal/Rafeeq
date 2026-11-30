@@ -706,7 +706,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             <li className="rounded-xl bg-paper px-3 py-2 dark:bg-night">أنهي خط مواصلات أسرع من المعادي للتحرير الصبح؟</li>
             <li className="rounded-xl bg-paper px-3 py-2 dark:bg-night">حد جرّب يجدد رخصة العربية من غير ما يروح المرور؟</li>
           </ul>
-          <p className="text-xs text-slate-500 dark:text-slate-400">دي أمثلة بس، مش أسئلة حقيقية من حد. سجّل دخولك عشان تشوف أسئلة الناس وتسأل.</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">أمثلة فقط.</p>
         </section>
         <div className="rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-night-2 space-y-3">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-night">
@@ -714,7 +714,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
           </div>
           <h2 className="text-base font-extrabold text-nile dark:text-white">شارك وساعد (الخطوط والخبرات)</h2>
           <p className="mx-auto max-w-sm text-xs leading-6 text-slate-600 dark:text-slate-300">
-            للحفاظ على خصوصية الأعضاء وجودة النقاشات، تصفح المشاركات والتعليقات والنشر متاح فقط بعد تسجيل الدخول بحساب Google.
+            سجّل دخولك بجوجل عشان تسأل وتشارك.
           </p>
           <button onClick={() => signInWithGoogle().catch(e => setMsg(googleErrorText(e)))} className="rf-grad-btn inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 text-xs font-bold shadow-sm">
             تسجيل الدخول بحساب Google للمتابعة

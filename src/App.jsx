@@ -202,10 +202,10 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       <div className="flex items-center justify-between gap-2">
         <button onClick={back} aria-label="رجوع" className="grid h-10 w-10 place-items-center rounded-full border border-slate-200/80 bg-white text-nile shadow-sm dark:border-night-line dark:bg-night-2 dark:text-white"><ArrowRight size={18}/></button>
         <div className="text-center">
-          <h2 className="text-lg font-extrabold text-nile dark:text-white">{lang==='en'?'Step-by-Step Document Prep':'خلينا نجهز الورق خطوة بخطوة'}</h2>
+          <h2 className="text-lg font-extrabold text-nile dark:text-white">{lang==='en'?'Prepare your papers':'جهّز ورقك'}</h2>
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?pickLang(cur,'name',lang):'خدمة '+cur.name}</p>
         </div>
-        <button onClick={()=>{setView('trips')}} className="inline-flex items-center gap-1 rounded-full bg-brand/15 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={13}/>{trips.length}</button>
+        <button onClick={()=>{setView('trips')}} className="inline-flex items-center gap-1 rounded-full bg-brand/15 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={13}/>{trips.length>0&&trips.length}</button>
       </div>
 
       {/* 5-Step Progress Stepper */}
@@ -258,7 +258,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 if(/^لم نثبت/.test(String(d)))return null
                 return <div key={key} className="flex items-center justify-between gap-2 px-3 py-2.5">
                   <button type="button" onClick={()=>{haptic(6);setDocHave(p=>({...p,[key]:!p[key]}))}} className="flex flex-1 items-center justify-between gap-2 text-right">
-                    <span className={'text-xs font-bold '+(checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{d}</span>
+                    {(()=>{const str=String(d),m=str.length>32?str.match(/^(.{10,}?)\s*([(،].*)$/):null,a=m?m[1]:str,b=m?m[2].replace(/^،\s*/,''):''
+                      return <span className={'min-w-0 text-xs font-bold '+(checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{a}{b&&<span className="mt-0.5 block text-[12px] font-medium text-slate-500 dark:text-slate-400">{b}</span>}</span>})()}
                     {checked
                       ?<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-xs font-extrabold text-white"><CheckCircle2 size={11}/>معايا</span>
                       :<span className="h-4 w-4 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}

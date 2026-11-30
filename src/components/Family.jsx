@@ -399,8 +399,8 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       </form>}
     </div>
 
-    <SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab} scroll
-      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['vitals','قراءاتي',Activity],['emergency','بطاقة طوارئ QR',ShieldCheck],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||key!=='vaccines') } />
+    <div className="[mask-image:linear-gradient(to_right,transparent,black_32px)]"><SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab} scroll
+      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['vitals','قراءاتي',Activity],['emergency','بطاقة طوارئ QR',ShieldCheck],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||key!=='vaccines') } /></div>
 
     {locked&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night">الملف محفوظ للقراءة. اختار الطفل المجاني أو جدّد Pro عشان تعدّل بياناته.</p>}
     <fieldset disabled={locked&&!['qa','firstaid','emergency','vitals'].includes(tab)} className="min-w-0 space-y-4">
