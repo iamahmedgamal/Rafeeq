@@ -546,7 +546,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
               <span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{!en&&alias?alias:oneLanguageBrand(group.brand)}</span>
               {group.rows.length>0&&<span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{group.rows.length===1?tr('سجل منتج واحد','1 product record'):tr(group.rows.length+' سجلات منتجات',group.rows.length+' product records')}</span>}
             </span>
-            <span className={'shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}>{tr(status.ar,status.en)}</span>
+            <span className={'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current"/>{tr(status.ar,status.en)}</span>
             <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-slate-400 transition-transform group-open:rotate-180"/>
           </summary>
           <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/>{group.rows.length>0&&<details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr('المنتجات المتاحة للشركة','Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details>}</div>

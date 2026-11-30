@@ -8,10 +8,10 @@ import { dmy } from '../utils/dateFormat.js'
 
 const link = 'break-words font-bold text-brand underline dark:text-mint'
 export const BRAND_STATUS_TONES = {
-  boycott: 'bg-rose-600 text-white',
+  boycott: 'border border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-400/40 dark:bg-rose-950/40 dark:text-rose-200',
   pressure: 'bg-orange-100 text-orange-950',
   unknown: 'bg-slate-200 text-slate-800',
-  clear: 'bg-emerald-700 text-white',
+  clear: 'border border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-400/40 dark:bg-emerald-950/40 dark:text-emerald-200',
 }
 export function BrandSourceDetails({ row, tr }) {
   const status = brandPresentation(row)
