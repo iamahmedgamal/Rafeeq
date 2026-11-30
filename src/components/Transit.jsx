@@ -231,7 +231,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
 
   return <div className="space-y-4">
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
-    <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub}
+    <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} scroll
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
     <div className="space-y-2 px-1">
@@ -274,6 +274,30 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     </div>}
 
     {sub==='metro'&&<div className="space-y-4">
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
+          <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('from')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
+            <div><span className="block text-[10px] text-slate-600 dark:text-slate-400">محطة الركوب</span><span className={'text-xs font-extrabold '+(fromSt?'':'text-slate-600 font-semibold dark:text-slate-400')}>{fromSt||'اختار محطة الركوب (مثلًا: عدلي منصور)'}</span></div>
+            <Search size={14} className="text-brand"/>
+          </button>
+          <button onClick={()=>{haptic(8);const t=fromSt;setFromSt(toSt);setToSt(t)}} className="mx-auto my-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-night active:scale-95 transition-transform sm:col-span-1 sm:my-0 sm:h-auto sm:w-auto sm:rounded-xl sm:p-2.5" aria-label="تبديل"><ArrowUpDown size={15}/></button>
+          <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('to')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
+            <div><span className="block text-[10px] text-slate-600 dark:text-slate-400">محطة النزول</span><span className={'text-xs font-extrabold '+(toSt?'':'text-slate-600 font-semibold dark:text-slate-400')}>{toSt||'اختار محطة النزول (مثلًا: السادات)'}</span></div>
+            <Search size={14} className="text-brand"/>
+          </button>
+        </div>
+        <label className="flex items-center gap-2 text-xs cursor-pointer">
+          <input type="checkbox" checked={incLine4} onChange={e=>setIncLine4(e.target.checked)} className="accent-brand"/>
+          <span>تضمين محطات الخط الرابع (قيد التنفيذ: حدائق الأشجار - الهرم - الفسطاط)</span>
+        </label>
+      </div>
+
+      {!route&&<p role="status" className="rounded-3xl bg-white p-4 text-center text-xs leading-6 text-slate-600 shadow-sm dark:bg-night-2 dark:text-slate-300">{fromSt&&toSt&&fromSt===toSt?'محطة الركوب والنزول نفس المحطة. اختار محطتين مختلفتين.':'اختار من أنهي محطة هتركب وفين هتنزل، وهنحسبلك المسار والأجرة وعدد المحطات.'}</p>}
+      {route&&<MetroRouteSummary key={`${route.from}:${route.to}`} route={route} tier={tier} stations={metroStationsView}
+        onShare={async()=>{const noteTxt=route.interchanges?.length?`تبديل في محطة ${route.interchanges.map(ic=>ic.station).join(' ثم ')}`:'مسار مباشر على نفس الخط بدون تبديل';const blob=await generateTransitRouteCardPng({title:tier?.name||'مترو القاهرة الكبرى',from:route.from,to:route.to,price:route.fare,stationsCount:route.count,mins:route.minutes,note:noteTxt});await shareOrDownloadPngBlob(blob,`rafeeq-route-${route.from}-${route.to}.png`,`مسار ${route.from} إلى ${route.to} — رفيق`)}}
+        onExpense={()=>logTripExpense(`مترو: ${route.from} ← ${route.to}`,route.fare)} onSave={saveTrip}/>}
+      {route&&<button type="button" data-testid="route-share-card" onClick={()=>shareTextCard(buildRouteShareCard({title:tier?.name||'مترو القاهرة الكبرى',from:route.from,to:route.to,price:route.fare,sourceLabel:'الهيئة القومية للأنفاق',sourceUrl:'https://www.nat.gov.eg/',date:TRANSIT_SOURCES?.metro?.verifiedAt}),`مسار ${route.from} إلى ${route.to}`)} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-emerald/15 px-3 text-[11px] font-bold text-brand">شارك المسار على واتساب</button>}
+
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2 space-y-2">
         <button type="button" onClick={()=>setMetroMapSlide(v=>!v)} className="flex w-full items-center justify-between gap-2 text-right">
           <span className="text-xs font-extrabold text-nile dark:text-mint"><MapIcon size={14} className="ml-1 inline" aria-hidden="true"/> خريطة مترو القاهرة الرسمية</span>
@@ -349,29 +373,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
         </div>
       )}
-      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
-        <div className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center">
-          <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('from')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
-            <div><span className="block text-[10px] text-slate-600 dark:text-slate-400">محطة الركوب</span><span className={'text-xs font-extrabold '+(fromSt?'':'text-slate-600 font-semibold dark:text-slate-400')}>{fromSt||'اختار محطة الركوب (مثلًا: عدلي منصور)'}</span></div>
-            <Search size={14} className="text-brand"/>
-          </button>
-          <button onClick={()=>{haptic(8);const t=fromSt;setFromSt(toSt);setToSt(t)}} className="mx-auto my-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-night active:scale-95 transition-transform sm:col-span-1 sm:my-0 sm:h-auto sm:w-auto sm:rounded-xl sm:p-2.5" aria-label="تبديل"><ArrowUpDown size={15}/></button>
-          <button onClick={()=>{haptic(6);setStQ('');setStLine('all');setPicker('to')}} className="sm:col-span-5 flex items-center justify-between rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-right dark:border-night-line dark:bg-night">
-            <div><span className="block text-[10px] text-slate-600 dark:text-slate-400">محطة النزول</span><span className={'text-xs font-extrabold '+(toSt?'':'text-slate-600 font-semibold dark:text-slate-400')}>{toSt||'اختار محطة النزول (مثلًا: السادات)'}</span></div>
-            <Search size={14} className="text-brand"/>
-          </button>
-        </div>
-        <label className="flex items-center gap-2 text-xs cursor-pointer">
-          <input type="checkbox" checked={incLine4} onChange={e=>setIncLine4(e.target.checked)} className="accent-brand"/>
-          <span>تضمين محطات الخط الرابع (قيد التنفيذ: حدائق الأشجار - الهرم - الفسطاط)</span>
-        </label>
-      </div>
-
-      {!route&&<p role="status" className="rounded-3xl bg-white p-4 text-center text-xs leading-6 text-slate-600 shadow-sm dark:bg-night-2 dark:text-slate-300">{fromSt&&toSt&&fromSt===toSt?'محطة الركوب والنزول نفس المحطة. اختار محطتين مختلفتين.':'اختار من أنهي محطة هتركب وفين هتنزل، وهنحسبلك المسار والأجرة وعدد المحطات.'}</p>}
-      {route&&<MetroRouteSummary key={`${route.from}:${route.to}`} route={route} tier={tier} stations={metroStationsView}
-        onShare={async()=>{const noteTxt=route.interchanges?.length?`تبديل في محطة ${route.interchanges.map(ic=>ic.station).join(' ثم ')}`:'مسار مباشر على نفس الخط بدون تبديل';const blob=await generateTransitRouteCardPng({title:tier?.name||'مترو القاهرة الكبرى',from:route.from,to:route.to,price:route.fare,stationsCount:route.count,mins:route.minutes,note:noteTxt});await shareOrDownloadPngBlob(blob,`rafeeq-route-${route.from}-${route.to}.png`,`مسار ${route.from} إلى ${route.to} — رفيق`)}}
-        onExpense={()=>logTripExpense(`مترو: ${route.from} ← ${route.to}`,route.fare)} onSave={saveTrip}/>}
-      {route&&<button type="button" data-testid="route-share-card" onClick={()=>shareTextCard(buildRouteShareCard({title:tier?.name||'مترو القاهرة الكبرى',from:route.from,to:route.to,price:route.fare,sourceLabel:'الهيئة القومية للأنفاق',sourceUrl:'https://www.nat.gov.eg/',date:TRANSIT_SOURCES?.metro?.verifiedAt}),`مسار ${route.from} إلى ${route.to}`)} className="inline-flex min-h-10 items-center justify-center rounded-xl bg-emerald/15 px-3 text-[11px] font-bold text-brand">شارك المسار على واتساب</button>}
 
       {!!saved.length&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
         <p className="text-xs font-bold">مشاويرك المحفوظة:</p>
