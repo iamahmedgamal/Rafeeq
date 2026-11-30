@@ -335,7 +335,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   const allQa=[...PARENTING_QA,...remoteGuides.filter(x=>!x.type||x.type==='qa')]
   const filteredQa=allQa.filter(q=>(qaAge==='الكل'||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
-  return <div className="space-y-4"><p className="rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">{lang==='en'?'This section is for organising your family\'s records and reminders. It is not medical advice. Ask your doctor about any treatment.':'القسم ده لتنظيم سجلات وتذكيرات أسرتك بس، مش نصيحة طبية. اسأل دكتورك في أي علاج.'}</p><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setFevers(fevers.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id));setVitals(vitals.filter(x=>x.memberId!==id))}}/>
+  return <div className="space-y-4"><p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">{lang==='en'?'This section is for organising your family\'s records and reminders. It is not medical advice. Ask your doctor about any treatment.':'القسم ده لتنظيم سجلات وتذكيرات أسرتك بس، مش نصيحة طبية. اسأل دكتورك في أي علاج.'}</p><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setFevers(fevers.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id));setVitals(vitals.filter(x=>x.memberId!==id))}}/>
     {!famPro&&children.length>policy.freeChildren&&<div className="rounded-2xl bg-paper p-4 text-sm dark:bg-night">
       <p>اختار {policy.freeChildren===1?'الطفل النشط في الباقة المجانية':`لحد ${policy.freeChildren} أطفال نشطين`}. باقي الملفات محفوظة للقراءة والتصدير والحذف.</p>
       <div className="mt-2 flex flex-wrap gap-2">{children.map(child=><button type="button" key={child.id} aria-pressed={activeFree.includes(child.id)} onClick={()=>chooseFree(child.id)} className="rounded-lg border border-line px-3 py-2">{child.name}{activeFree.includes(child.id)?' ✓':''}</button>)}</div>
@@ -347,7 +347,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       <details className="basis-full space-y-2"><summary className="cursor-pointer text-xs font-bold text-slate-600 dark:text-slate-300">خيارات تصدير كل بيانات الأسرة (اختياري)</summary>
       <button type="button" onClick={exportHealth} className="min-h-10 rounded-xl bg-mint-wash px-3 py-2 text-start text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">ملف Excel لكل الأسرة (اختياري)</button>
       {famPro&&active&&<button type="button" onClick={printReport} className="min-h-10 rounded-xl bg-mint-wash px-3 py-2 text-start text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">تقرير PDF للتطعيمات والنمو ({active.name}) (برو)</button>}
-      <p className="basis-full text-[11px] leading-5 text-slate-600 dark:text-slate-400">ملف مقروء فيه سجل أفراد الأسرة والأدوية والجرعات والتطعيمات والحرارة والنمو والتحاليل زي ما اتسجلوا، من غير صور مرفقات التحاليل أو نصيحة طبية. بيانات صحية حساسة وغير مشفّرة، بتتحفظ على جهازك من غير مشاركة. احفظه في مكان آمن. للصورة استخدم «بطاقة متابعة الأدوية» ومعاينتها.</p>
+      <p className="basis-full text-xs leading-5 text-slate-600 dark:text-slate-400">ملف مقروء فيه سجل أفراد الأسرة والأدوية والجرعات والتطعيمات والحرارة والنمو والتحاليل زي ما اتسجلوا، من غير صور مرفقات التحاليل أو نصيحة طبية. بيانات صحية حساسة وغير مشفّرة، بتتحفظ على جهازك من غير مشاركة. احفظه في مكان آمن. للصورة استخدم «بطاقة متابعة الأدوية» ومعاينتها.</p>
       </details>
     </section>
     {notice&&limitHit&&<ProLimitCard text={notice}/>}
@@ -362,12 +362,12 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         </div>
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm"><Plus size={15}/>إضافة فرد</button>
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+      <div className="flex flex-wrap items-center gap-1.5 text-xs">
         <span className="shrink-0 whitespace-nowrap font-bold text-slate-500 dark:text-slate-400">صفتك في الأسرة:</span>
         {['شخصي','الزوج','الزوجة','أب','أم'].map(r=><button key={r} type="button" onClick={()=>setSelfRole(r)} className={'min-h-11 shrink-0 whitespace-nowrap rounded-full px-3 py-2 font-bold transition-colors '+(selfRole===r?'bg-brand text-white shadow-sm':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{r}</button>)}
       </div>
 
-      <div className="space-y-1"><div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400"><span>أفراد الأسرة</span><span>{arCount(members.length,MEMBERS_FORMS)}</span></div><div className="flex flex-wrap gap-2">
+      <div className="space-y-1"><div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400"><span>أفراد الأسرة</span><span>{arCount(members.length,MEMBERS_FORMS)}</span></div><div className="flex flex-wrap gap-2">
         {members.map(m=><button key={m.id} onClick={()=>{setIncludeVaccines(false);setSelId(m.id)}} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
           {m.name}{calcAge(m.birthDate).label?` · ${calcAge(m.birthDate).label}`:''}
         </button>)}
@@ -379,7 +379,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           {!isAdultMem(active)&&<label className="flex items-center gap-1"><input type="checkbox" checked={includeVaccines} onChange={event=>setIncludeVaccines(event.target.checked)}/> تضمين التطعيمات</label>}
           <button type="button" disabled={cardWorking} onClick={shareHealthCard} className="rounded-xl border border-line px-3 py-1.5 font-bold disabled:opacity-60">{cardWorking?'جاري تجهيز الصورة…':'معاينة الصورة'}</button>
           <button type="button" disabled={!mMeds.length} onClick={exportMedsXlsx} className="rounded-xl border border-line px-3 py-1.5 font-bold text-slate-600 disabled:opacity-60 dark:text-slate-300">ملف Excel (اختياري)</button>
-          <p className="basis-full text-[11px] leading-5 text-slate-600 dark:text-slate-400">ملف Excel فيه أدوية <bdi className="font-bold">{active.name}</bdi> بس (مش كل الأسرة) زي ما اتسجلت، وبيتحفظ على جهازك من غير مشاركة. ده بيانات صحية حساسة، فاحفظه في مكان آمن.</p>
+          <p className="basis-full text-xs leading-5 text-slate-600 dark:text-slate-400">ملف Excel فيه أدوية <bdi className="font-bold">{active.name}</bdi> بس (مش كل الأسرة) زي ما اتسجلت، وبيتحفظ على جهازك من غير مشاركة. ده بيانات صحية حساسة، فاحفظه في مكان آمن.</p>
         </div>}
         <button disabled={locked} onClick={startEdit} className="whitespace-nowrap rounded-xl border border-line bg-transparent text-slate-700 dark:border-night-line dark:text-slate-200 px-3 py-1.5 font-bold disabled:opacity-50">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
         {active.id!=='self'&&active.relation!=='شخصي'&&<button onClick={delMember} className="whitespace-nowrap rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">حذف</button>}
@@ -423,7 +423,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         }
         return <div className="space-y-2.5">
           {nextStage&&<div className="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 p-4 text-white shadow-sm">
-            <div className="flex items-center justify-between text-[11px] font-bold opacity-90">
+            <div className="flex items-center justify-between text-xs font-bold opacity-90">
               <span>موعد التطعيم الجاي · {active?.name}</span>
               <span>{nextStage.label}</span>
             </div>
@@ -457,7 +457,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           <h3 className="font-bold text-sm">{st.label}</h3>
         </div>
         <div className="space-y-2">
-          <p className="rounded-xl border border-coral/30 bg-coral/10 p-2.5 text-[11px] leading-5 text-ink dark:text-softgray">تنبيه طبي: الجداول هنا استرشادية، ومواعيد الأدوية تتبع ما تسجله أنت أو يحدده الطبيب المختص. تطعيمات وزارة الصحة إجبارية ومجانية بمكاتب الصحة.</p>
+          <p className="rounded-xl border border-coral/30 bg-coral/10 p-2.5 text-xs leading-5 text-ink dark:text-softgray">تنبيه طبي: الجداول هنا استرشادية، ومواعيد الأدوية تتبع ما تسجله أنت أو يحدده الطبيب المختص. تطعيمات وزارة الصحة إجبارية ومجانية بمكاتب الصحة.</p>
           {vacFilter!=='optional'&&<><p className="inline-block rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">إجباري · جدول وزارة الصحة</p>
           {st.mandatory.map(v=>{
             const ok=(active?.vaccines||[]).includes(v.id)
@@ -468,14 +468,14 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
                 <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p>{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.supplement&&<p className="text-amber-700 dark:text-amber-300">مكمّل مش تطعيم، ومش داخل في «تحديد السابقة».</p>}</div>
               </label>
               {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
-                <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
-                <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / مكتب الصحة / رقم التشغيلة" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
+                <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
+                <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / مكتب الصحة / رقم التشغيلة" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2"/>
               </div>}
             </div>
           })}</>}
           {vacFilter!=='mandatory'&&!!st.optional.length&&<>
             <p className="mt-1 inline-block rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">اختياري</p>
-            <p className="text-[11px] leading-5 text-slate-500">راجع «المصدر الطبي والحدود» لكل بند: فيه معلومات رسمية تخص منتجات بعينها، لكن مش جدول اختياري موحّد لكل الأطفال. عنوان العمر للترتيب فقط، مش توصية. التوفر والسعر مش متحققين، والقرار حسب المنتج وسجل الطفل والطبيب.</p>
+            <p className="text-xs leading-5 text-slate-500">راجع «المصدر الطبي والحدود» لكل بند: فيه معلومات رسمية تخص منتجات بعينها، لكن مش جدول اختياري موحّد لكل الأطفال. عنوان العمر للترتيب فقط، مش توصية. التوفر والسعر مش متحققين، والقرار حسب المنتج وسجل الطفل والطبيب.</p>
             {st.optional.map(v=>{
               const ok=(active?.vaccines||[]).includes(v.id)
               const vMeta=active?.vacMeta?.[v.id]||{}
@@ -486,8 +486,8 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
                 </label>
                 <VaccineEvidence itemId={v.id} hasOverride={!!v.contentSource}/>
                 {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
-                  <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
-                  <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / فرع فاكسيرا" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] dark:border-night-line dark:bg-night-2"/>
+                  <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2"/>
+                  <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / فرع فاكسيرا" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2"/>
                 </div>}
               </div>
             })}
@@ -535,7 +535,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
             <div className="flex justify-between items-start gap-2">
               <div>
                 <span className="font-bold text-sm">{m.name} — {m.dose}</span>
-                <div className="mt-0.5 flex flex-wrap gap-1.5 text-[10px]">
+                <div className="mt-0.5 flex flex-wrap gap-1.5 text-xs">
                   {m.ongoing&&<span className="rounded-full bg-brand/15 px-2 py-0.5 font-extrabold text-brand dark:text-mint">{m.stopped?'مكمل متوقف':'مستمر يومياً (فيتامين/مكمل)'}</span>}
                   {m.doctor&&<span className="rounded-full bg-paper px-2 py-0.5 font-bold text-nile dark:bg-night dark:text-slate-300"><Stethoscope size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> د. {m.doctor}</span>}
                   {m.diagnosis&&<span className="rounded-full bg-amber-50 px-2 py-0.5 font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><ClipboardList size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> {m.diagnosis}</span>}
@@ -545,11 +545,11 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
             </div>
             <p className="text-slate-500">{m.ongoing?`كل ${m.hrs} ساعة · تم أخذ ${m.taken} جرعة`:`كل ${m.hrs} ساعات لمدة ${m.days} أيام (${m.taken} من ${m.total} جرعة)`}</p>
             {nextDoseOf(m)&&<p className="font-bold text-brand dark:text-mint">الجرعة الجاية: {hm(nextDoseOf(m))}</p>}
-            {!!m.doseHistory?.length&&<p className="text-[11px] text-slate-500 dark:text-slate-400">آخر جرعة اتاخدت: {dmyTime(m.doseHistory[m.doseHistory.length-1],{year:false})}</p>}
+            {!!m.doseHistory?.length&&<p className="text-xs text-slate-500 dark:text-slate-400">آخر جرعة اتاخدت: {dmyTime(m.doseHistory[m.doseHistory.length-1],{year:false})}</p>}
             {(()=>{const perDay=Math.max(1,Math.round(24/(Number(m.hrs)||8)));const curDay=m.ongoing?(Math.floor((m.taken||0)/perDay)+1):Math.min(Number(m.days)||1,Math.floor((m.taken||0)/perDay)+1);const dayTaken=(m.taken||0)%perDay;return <div className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">
-              <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">متابعة الجرعات اليومية · {m.ongoing?`اليوم ${curDay}`:`يوم ${curDay} من ${m.days}`}</span>
+              <span className="text-xs font-bold text-slate-600 dark:text-slate-300">متابعة الجرعات اليومية · {m.ongoing?`اليوم ${curDay}`:`يوم ${curDay} من ${m.days}`}</span>
               <div className="flex items-center gap-1.5">
-                {Array.from({length:perDay}).map((_,di)=>{const done=di<dayTaken||(!m.ongoing&&m.taken>=m.total);return <button type="button" key={di} onClick={()=>{if(!done&&!m.stopped){haptic(10);setMeds(meds.map(x=>x.id===m.id?{...x,taken:m.ongoing?(x.taken+1):Math.min(x.total,x.taken+1),doseHistory:[...(x.doseHistory||[]).slice(-20),new Date().toISOString()]}:x))}}} className={'grid h-6 w-6 place-items-center rounded-lg border text-[11px] font-bold '+(done?'border-brand bg-brand text-white':'border-slate-300 bg-white dark:border-night-line dark:bg-night-2')}>{done?'✓':''}</button>})}
+                {Array.from({length:perDay}).map((_,di)=>{const done=di<dayTaken||(!m.ongoing&&m.taken>=m.total);return <button type="button" key={di} onClick={()=>{if(!done&&!m.stopped){haptic(10);setMeds(meds.map(x=>x.id===m.id?{...x,taken:m.ongoing?(x.taken+1):Math.min(x.total,x.taken+1),doseHistory:[...(x.doseHistory||[]).slice(-20),new Date().toISOString()]}:x))}}} className={'grid h-6 w-6 place-items-center rounded-lg border text-xs font-bold '+(done?'border-brand bg-brand text-white':'border-slate-300 bg-white dark:border-night-line dark:bg-night-2')}>{done?'✓':''}</button>})}
               </div>
             </div>})()}
             <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-700"><div className="h-full rounded-full bg-brand" style={{width:pct+'%'}}/></div>
@@ -568,7 +568,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         <div className="flex items-center justify-between gap-2">
           <div>
             <h3 className="font-bold text-sm"><Thermometer size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> تسجيل درجة الحرارة ({active?.name})</h3>
-            <p className="text-[11px] text-slate-500">سجل قراءات الحرارة مع جرعات الأدوية في خط زمني موحد لمتابعتها مع الطبيب (للحفظ فقط دون تشخيص).</p>
+            <p className="text-xs text-slate-500">سجل قراءات الحرارة مع جرعات الأدوية في خط زمني موحد لمتابعتها مع الطبيب (للحفظ فقط دون تشخيص).</p>
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -592,7 +592,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
         <div className="flex items-center justify-between">
           <h3 className="flex items-center gap-1.5 font-extrabold text-sm text-nile dark:text-mint"><Clock size={15} aria-hidden="true"/> الخط الزمني الموحد للحرارة والجرعات ({unifiedTimeline.length})</h3>
-          {mFevers.length>0&&<button type="button" onClick={()=>setFevers(fevers.filter(x=>x.memberId!==active?.id))} className="shrink-0 whitespace-nowrap text-[11px] font-bold text-rose-600">مسح قراءات الحرارة</button>}
+          {mFevers.length>0&&<button type="button" onClick={()=>setFevers(fevers.filter(x=>x.memberId!==active?.id))} className="shrink-0 whitespace-nowrap text-xs font-bold text-rose-600">مسح قراءات الحرارة</button>}
         </div>
         {unifiedTimeline.length? (
           <div className="space-y-2 border-r-2 border-brand/30 pr-3">
@@ -600,13 +600,13 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
               <div key={ev.id} className="flex items-center justify-between gap-2 rounded-2xl bg-paper p-3 dark:bg-night">
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className={'rounded-full px-2 py-0.5 text-[10px] font-extrabold '+(ev.kind==='fever'?'bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200':'bg-brand/15 text-brand dark:text-mint')}>
+                    <span className={'rounded-full px-2 py-0.5 text-xs font-extrabold '+(ev.kind==='fever'?'bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200':'bg-brand/15 text-brand dark:text-mint')}>
                       {ev.kind==='fever'?'حرارة':'جرعة دواء'}
                     </span>
                     <span className="font-extrabold">{ev.title}</span>
                   </div>
-                  {ev.sub&&<p className="mt-0.5 text-[11px] text-slate-600 dark:text-slate-300">{ev.sub}</p>}
-                  <p className="mt-0.5 text-[10px] text-slate-400">{dmyTime(ev.at,{year:false})}</p>
+                  {ev.sub&&<p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{ev.sub}</p>}
+                  <p className="mt-0.5 text-xs text-slate-400">{dmyTime(ev.at,{year:false})}</p>
                 </div>
                 {ev.kind==='fever'&&(
                   <button type="button" onClick={()=>setFevers(fevers.filter(x=>x.id!==ev.id))} className="text-slate-400 hover:text-rose-600"><Trash2 size={14}/></button>
@@ -625,7 +625,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       {mGrowth.length>=1&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
         <div className="flex items-center justify-between">
           <p className="text-xs font-extrabold text-nile dark:text-mint">منحنى تطور الوزن ({active?.name})</p>
-          <span className="text-[10px] font-bold text-brand rf-num">{mGrowth[0]?.w?`${mGrowth[0].w} كجم (${Math.round(mGrowth[0].w*1000)} جم)`:''}</span>
+          <span className="text-xs font-bold text-brand rf-num">{mGrowth[0]?.w?`${mGrowth[0].w} كجم (${Math.round(mGrowth[0].w*1000)} جم)`:''}</span>
         </div>
         {mGrowth.length>=2?<svg viewBox="0 0 300 105" className="h-28 w-full overflow-visible">
           {(()=>{const pts=mGrowth.slice().reverse().slice(-8);const vals=pts.map(p=>Number(p.w)||0);const minW=Math.max(0,Math.min(...vals)*0.85);const maxW=Math.max(minW+0.5,...vals.map(v=>v*1.08));const span=Math.max(0.5,maxW-minW);const coords=pts.map((p,i)=>`${20+(i*(260/Math.max(1,pts.length-1)))},${78-(((Number(p.w)||0)-minW)/span)*56}`).join(' ');return <>
@@ -635,7 +635,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
             <polyline fill="none" stroke="#168B78" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points={coords}/>
             {pts.map((p,i)=>{const cx=20+(i*(260/Math.max(1,pts.length-1)));const cy=78-(((Number(p.w)||0)-minW)/span)*56;const wNum=Number(p.w)||0;const wLbl=wNum<2?`${Math.round(wNum*1000)}جم`:`${wNum}ك`;return <g key={p.id}><circle cx={cx} cy={cy} r="4.5" fill="#F4B942" stroke="#123F46" strokeWidth="1.2"/><text x={cx} y={cy-8} textAnchor="middle" fontSize="9" fill="#168B78" fontWeight="bold">{wLbl}</text><text x={cx} y="94" textAnchor="middle" fontSize="8" fill="#94A3B8">{String(p.date||'').slice(5)}</text></g>})}
           </>})()}
-        </svg>:<p className="text-[11px] text-slate-500">أضف قياساً ثانياً لعرض منحنى التطور البياني.</p>}
+        </svg>:<p className="text-xs text-slate-500">أضف قياساً ثانياً لعرض منحنى التطور البياني.</p>}
       </div>}
       <div className="rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
         النطاق الاسترشادي لعمر الطفل (WHO): الوزن <strong>{whoRef.w[0]} - {whoRef.w[1]} كجم</strong> · الطول <strong>{whoRef.h[0]} - {whoRef.h[1]} سم</strong>
@@ -674,7 +674,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
             <Camera size={14}/> {labPhoto?'تم إرفاق صورة التقرير ✓':'إرفاق صورة التقرير محلياً (اختياري)'}
             <input type="file" accept="image/*" className="hidden" onChange={handleLabPhotoPick}/>
           </label>
-          {labPhoto&&<button type="button" onClick={()=>setLabPhoto('')} className="text-[11px] font-bold text-rose-600">إزالة الصورة</button>}
+          {labPhoto&&<button type="button" onClick={()=>setLabPhoto('')} className="text-xs font-bold text-rose-600">إزالة الصورة</button>}
         </div>
         <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ النتيجة في السجل</button>
       </form>
@@ -684,8 +684,8 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <p className="font-bold">{l.name}: {l.val}</p>
-              {flag&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-[9px] font-extrabold text-amber-800">{flag}</span>}
-              {l.labCenter&&<span className="rounded-full bg-paper px-2 py-0.5 text-[9px] font-bold text-nile dark:bg-night dark:text-slate-300"><FlaskConical size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> {l.labCenter}</span>}
+              {flag&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-extrabold text-amber-800">{flag}</span>}
+              {l.labCenter&&<span className="rounded-full bg-paper px-2 py-0.5 text-xs font-bold text-nile dark:bg-night dark:text-slate-300"><FlaskConical size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> {l.labCenter}</span>}
             </div>
             <p className="text-slate-500">{l.date}{(l.min||l.max)?` · المرجع المطبوع: ${l.min||'—'}–${l.max||'—'}`:''}{l.note?' · '+l.note:''}</p>
           </div>
@@ -705,12 +705,12 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         <div key={fa.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-extrabold text-nile dark:text-white">{fa.title}</h3>
-            <a href={`tel:${fa.emergencyPhone||'123'}`} className="rounded-xl bg-rose-600 px-3 py-1 text-[11px] font-bold text-white" dir="ltr"><Phone size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> طوارئ {fa.emergencyPhone||'123'}</a>
+            <a href={`tel:${fa.emergencyPhone||'123'}`} className="rounded-xl bg-rose-600 px-3 py-1 text-xs font-bold text-white" dir="ltr"><Phone size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> طوارئ {fa.emergencyPhone||'123'}</a>
           </div>
           <ol className="list-decimal pr-4 space-y-1 text-slate-600 dark:text-slate-300 leading-6">
             {(fa.steps||[]).map((step,idx)=><li key={idx}>{step}</li>)}
           </ol>
-          <p className="text-[10px] text-slate-400">المصدر: {fa.source}</p>
+          <p className="text-xs text-slate-400">المصدر: {fa.source}</p>
         </div>
       ))}
     </div>}
@@ -723,7 +723,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand">{item.age}</span>
         <h3 className="font-bold text-sm">{item.q}</h3>
         <p className="leading-6 text-slate-600 dark:text-slate-300">{item.a}</p>
-        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-[11px] leading-6 text-amber-700 dark:text-amber-300">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-[11px] text-slate-400">المصدر: {item.source}</p>}
+        {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-xs leading-6 text-amber-700 dark:text-amber-300">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-xs text-slate-400">المصدر: {item.source}</p>}
       </div>)}
     </div>}
 
@@ -743,7 +743,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         <button onClick={async()=>setRemMsg(await testReminder())} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">جرّب إشعار بعد 5 ثواني</button>
       </div>}
       {remMsg&&<p className="font-semibold text-emerald">{remMsg}</p>}
-      <p className="text-[11px] text-slate-500">التذكيرات بتتبع المواعيد اللي بتسجلها إنت أو الطبيب، ورفيق مش بيحدد جرعات.</p>
+      <p className="text-xs text-slate-500">التذكيرات بتتبع المواعيد اللي بتسجلها إنت أو الطبيب، ورفيق مش بيحدد جرعات.</p>
     </div>
   </div>
 }

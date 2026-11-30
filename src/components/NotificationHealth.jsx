@@ -41,10 +41,10 @@ function Row({ ok, warn, icon: I, title, note, action, onAction }) {
       <I size={17} className={'shrink-0 ' + tone} />
       <div className="min-w-0 flex-1">
         <p className="text-[13px] font-semibold text-nile dark:text-white">{title}</p>
-        {note && <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">{note}</p>}
+        {note && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>}
       </div>
       {ok ? <CheckCircle2 size={17} className="shrink-0 text-brand" />
-        : action ? <button type="button" onClick={onAction} className="basis-full rounded-lg bg-nile px-2.5 py-2 text-[11px] font-bold text-white dark:bg-brand">{action}</button>
+        : action ? <button type="button" onClick={onAction} className="basis-full rounded-lg bg-nile px-2.5 py-2 text-xs font-bold text-white dark:bg-brand">{action}</button>
           : <XCircle size={17} className={'shrink-0 ' + tone} />}
     </li>
   )
@@ -120,7 +120,7 @@ export default function NotificationHealth() {
       <div className="flex items-start gap-3">
         <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (allGood ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300')}><BellRing size={19} /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-bold text-nile dark:text-white">الإشعارات <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>{label}</span></p>
+          <p className="text-[15px] font-bold text-nile dark:text-white">الإشعارات <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>{label}</span></p>
           <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
             {allGood ? 'كل حاجة جاهزة. جرّب كل نوع لوحده عشان تتأكد إنه بيوصلك.' : (HEALTH_FEATURES?'عشان توصلك أوقات الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.':'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.')}
           </p>
@@ -146,7 +146,7 @@ export default function NotificationHealth() {
         </ul>
       )}
 
-      <button type="button" onClick={() => setShowDetails(v => !v)} className="mt-3 flex w-full items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+      <button type="button" onClick={() => setShowDetails(v => !v)} className="mt-3 flex w-full items-center justify-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
         اختبار الإشعارات وتفاصيل للدعم الفني <ChevronDown size={13} className={showDetails ? 'rotate-180' : ''} />
       </button>
       {showDetails && (
@@ -156,21 +156,21 @@ export default function NotificationHealth() {
           {[['prayer', 'تنبيه صلاة', Timer, () => scheduleTestNotification(5), 'بعد 5 ثواني'], ['prayer1', 'أذان بعد دقيقة', AlarmClock, () => scheduleTestNotification(60), 'اقفل الشاشة'], ...(HEALTH_FEATURES ? [['family', 'تذكير دوا', Pill, testReminder, 'بعد 5 ثواني']] : []), ['now', 'إشعار فوري', Zap, instantNotification, 'دلوقتي']].map(([k, l, I, fn, when]) => (
             <button key={k} type="button" disabled={!!busy || !granted} onClick={() => run(k, fn)} className="flex flex-col items-center gap-1.5 rounded-xl border border-line px-2 py-3 text-xs font-semibold text-nile transition-colors hover:border-brand/40 disabled:opacity-45 dark:border-night-line dark:text-slate-100">
               <I size={18} className="text-brand dark:text-brand-light" />{busy === k ? 'جاري…' : l}
-              <span className="text-[10px] font-normal text-slate-600 dark:text-slate-400">{when}</span>
+              <span className="text-xs font-normal text-slate-600 dark:text-slate-400">{when}</span>
             </button>
           ))}
         </div>
       )}
-      {!granted && state !== 'unsupported' && <p className="mt-2 text-center text-[11px] text-slate-600 dark:text-slate-400">أزرار التجربة بتشتغل بعد ما تسمح بالإشعارات.</p>}
+      {!granted && state !== 'unsupported' && <p className="mt-2 text-center text-xs text-slate-600 dark:text-slate-400">أزرار التجربة بتشتغل بعد ما تسمح بالإشعارات.</p>}
 
       {result && (
         <div role="status" className={'mt-3 rounded-xl px-3 py-2.5 text-xs leading-5 ' + (result.ok ? 'bg-mint-wash text-nile dark:bg-brand/15 dark:text-white' : 'bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200')}>
           <p className="flex items-start gap-2">{result.ok ? <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-brand" /> : <XCircle size={15} className="mt-0.5 shrink-0" />}{result.msg}</p>
-          {result.needsExact && native && <button type="button" onClick={openExactAlarmSettings} className="mt-2 rounded-lg bg-nile px-3 py-1.5 text-[11px] font-bold text-white dark:bg-brand">فعّل المنبهات والتذكيرات</button>}
+          {result.needsExact && native && <button type="button" onClick={openExactAlarmSettings} className="mt-2 rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">فعّل المنبهات والتذكيرات</button>}
         </div>
       )}
 
-        <pre dir="ltr" className="mt-2 overflow-x-auto rounded-lg bg-paper p-2.5 text-[10px] leading-4 text-slate-600 dark:bg-night dark:text-slate-300">{[
+        <pre dir="ltr" className="mt-2 overflow-x-auto rounded-lg bg-paper p-2.5 text-xs leading-4 text-slate-600 dark:bg-night dark:text-slate-300">{[
           `app ${APP_VERSION} (${APP_BUILD}) · ${native ? 'android app' : 'web'}`,
           `permission: ${state}`,
           info ? `android ${info.release} (sdk ${info.sdk}) · ${info.manufacturer} ${info.model}` : native ? 'native info: unavailable (update the APK)' : '',

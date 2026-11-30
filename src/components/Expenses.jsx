@@ -161,7 +161,7 @@ export default function Expenses({ focusAdd = false }){
         <span className="text-[28px] font-extrabold rf-num min-[360px]:text-[32px]" dir="ltr">{fmtMoney(sum.spent)}</span>
         <span className="text-[14px] font-bold text-white/80">ج.م</span>
       </p>
-      <p className="mt-2 text-[11px] leading-5 text-white/75">
+      <p className="mt-2 text-xs leading-5 text-white/75">
         {period&&`من ${fmtDay(period.start)} لحد ${fmtDay(lastDay)}`}
         {sum.today>0&&` · النهارده ${fmtMoney(sum.today)} ج.م`}
       </p>
@@ -172,7 +172,7 @@ export default function Expenses({ focusAdd = false }){
             {DAYS.map(d=><option key={d} value={d} className="text-slate-900">{d}</option>)}
           </select>
         </label>
-        <p className="mt-2 text-[11px] leading-5 text-white/70">مثلاً لو مرتبك بينزل يوم 27، اختار 27. الأيام من 1 لـ 28 بس عشان تكون موجودة في كل شهر.</p>
+        <p className="mt-2 text-xs leading-5 text-white/70">مثلاً لو مرتبك بينزل يوم 27، اختار 27. الأيام من 1 لـ 28 بس عشان تكون موجودة في كل شهر.</p>
       </div>}
     </section>
 
@@ -229,14 +229,14 @@ export default function Expenses({ focusAdd = false }){
             const cat=catOf(r.category)
             const asking=confirmId===r.id
             return <li key={r.id}>
-              {head&&<p className="bg-paper px-3.5 py-1 text-[11px] font-bold text-slate-500 dark:bg-night dark:text-slate-400">{r.date===todayKey?'النهارده':fmtDay(r.date)}</p>}
+              {head&&<p className="bg-paper px-3.5 py-1 text-xs font-bold text-slate-500 dark:bg-night dark:text-slate-400">{r.date===todayKey?'النهارده':fmtDay(r.date)}</p>}
               <div className="flex items-center gap-2.5 py-1 ps-3.5 pe-1.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mint-wash text-brand dark:bg-night"><CatIcon id={r.category} size={17}/></span>
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 break-words text-[13px] font-semibold leading-5 text-ink dark:text-white">{r.note||cat.label}</p>
-                  {r.note&&<p className="truncate text-[11px] text-slate-500 dark:text-slate-400">{cat.label}</p>}
+                  {r.note&&<p className="truncate text-xs text-slate-500 dark:text-slate-400">{cat.label}</p>}
                 </div>
-                <p className="shrink-0 whitespace-nowrap text-[13px] font-extrabold text-ink rf-num dark:text-white">{fmtMoney(r.amount)} <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">ج.م</span></p>
+                <p className="shrink-0 whitespace-nowrap text-[13px] font-extrabold text-ink rf-num dark:text-white">{fmtMoney(r.amount)} <span className="text-xs font-bold text-slate-500 dark:text-slate-400">ج.م</span></p>
                 <button type="button" onClick={()=>startEdit(r)} aria-label="عدّل المصروف"
                   className="rf-tap flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-400">
                   <Pencil size={16}/>
@@ -262,7 +262,7 @@ export default function Expenses({ focusAdd = false }){
     {isPro&&rows.length>0&&<button type="button" onClick={exportCsv} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">تصدير المصروفات كملف CSV (برو)</button>}
     {isPro&&rows.length>0&&<button type="button" onClick={printReport} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">تقرير المصروفات الشهري PDF (برو)</button>}
     {isPro&&<DataBackupCard/>}
-    {!isPro&&rows.length>0&&<p className="px-1 text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">تصدير CSV وتقرير PDF شهري متاحين في رفيق برو.</p>}
-    <p className="px-1 text-center text-[11px] leading-5 text-slate-500 dark:text-slate-400">المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.</p>
+    {!isPro&&rows.length>0&&<p className="px-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">تصدير CSV وتقرير PDF شهري متاحين في رفيق برو.</p>}
+    <p className="px-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.</p>
   </div>
 }

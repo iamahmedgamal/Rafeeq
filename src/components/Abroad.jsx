@@ -69,23 +69,23 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white"><Coins size={16} className="text-brass" />أسعار الصرف مقابل الجنيه المصري</h3>
-            <button type="button" onClick={refreshRates} disabled={ratesLoading} className="rounded-lg border border-softgray px-2 py-1 text-[11px] font-bold text-brand disabled:opacity-50">{ratesLoading ? 'جارٍ التحقق…' : 'تحديث'}</button>
+            <button type="button" onClick={refreshRates} disabled={ratesLoading} className="rounded-lg border border-softgray px-2 py-1 text-xs font-bold text-brand disabled:opacity-50">{ratesLoading ? 'جارٍ التحقق…' : 'تحديث'}</button>
           </div>
-          <p className="text-[11px] leading-5 text-slate-600 dark:text-slate-300">سعر بيع البنك المركزي للاستعلام، مش سعر تنفيذ في البنك.</p>
-          <p className="text-[10px] leading-5 text-slate-500">تحديث السعر: {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)} · المصدر: <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="text-brand underline">جنيه</a> · مراجعة كل ساعة</p>
+          <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">سعر بيع البنك المركزي للاستعلام، مش سعر تنفيذ في البنك.</p>
+          <p className="text-xs leading-5 text-slate-500">تحديث السعر: {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)} · المصدر: <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="text-brand underline">جنيه</a> · مراجعة كل ساعة</p>
           {rates.stale && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{fxAgeLabel(rates.effectiveAt?.[convCur] || rates.updatedAt) || 'تعذّر التحديث'}. تعذّر التحديث دلوقتي، المعروض آخر سعر محفوظ.</p>}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
             {orderedRates(rates.rates).map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-paper px-3 py-2 dark:bg-night">
-                <span className="block text-[10px] text-slate-600 dark:text-slate-400">{CURRENCY_NAMES_AR[k] || k}</span>
+                <span className="block text-xs text-slate-600 dark:text-slate-400">{CURRENCY_NAMES_AR[k] || k}</span>
                 <span className="font-extrabold text-brand" dir="ltr">1 {k} ≈ {exchangeRateLabel(v)} EGP</span>
               </div>
             ))}
           </div>
-          <details className="text-[11px] text-slate-600 dark:text-slate-300">
+          <details className="text-xs text-slate-600 dark:text-slate-300">
             <summary className="cursor-pointer">مقارنة أسعار البنوك</summary>
             <p className="py-1">شراء: البنك يشتري منك. بيع: تشتري من البنك. اتأكد منه قبل الصرف.</p>
-            {(rates.bankRates?.[convCur] || []).map(bank => <p key={bank.bank} className="py-1">{{misr:'بنك مصر',nbe:'البنك الأهلي المصري',cib:'CIB'}[bank.bank]} · شراء {exchangeRateLabel(bank.buy)} · بيع {exchangeRateLabel(bank.sell)}<span className="block text-[10px] text-slate-500">{exchangeUpdatedLabel(bank.updatedAt)}</span></p>)}
+            {(rates.bankRates?.[convCur] || []).map(bank => <p key={bank.bank} className="py-1">{{misr:'بنك مصر',nbe:'البنك الأهلي المصري',cib:'CIB'}[bank.bank]} · شراء {exchangeRateLabel(bank.buy)} · بيع {exchangeRateLabel(bank.sell)}<span className="block text-xs text-slate-500">{exchangeUpdatedLabel(bank.updatedAt)}</span></p>)}
             <a href="https://geneh.app/en/rates" target="_blank" rel="noreferrer" className="underline">كل البنوك على جنيه</a>
           </details>
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
@@ -125,11 +125,11 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
             <p className="text-xs font-bold text-nile dark:text-white">أهم الخدمات التي تقدمها السفارات والقنصليات بالخارج:</p>
             <p className="text-xs leading-6 text-amber-800 dark:text-amber-200">ده دليل عام. الملخصات مربوطة ببعثات محددة، ومش قائمة أوراق نهائية لكل البلاد أو وعد بمدة إنجاز. راجع موقع البعثة المختصة قبل التجهيز أو الزيارة. أي مصدر تعديل يخص الحقول المعدّلة بس.</p>
             {CONSULAR_SERVICES_GUIDE.map(g => { const override=consularGuideFor(appContent?.items,g.id),value={...g,...override?.patch};return <div key={g.id} data-testid={'consular-guide-'+g.id} className="space-y-2 rounded-xl bg-white p-3 text-xs dark:bg-night-2">
-              <p className="font-bold text-brand">{g.title}</p><p className="text-[11px] leading-6 text-slate-500 dark:text-slate-400">{override?'مصدر تعديل الإدارة يخص الحقول المعدّلة بس. مصادر الملخص الأصلي تحت تخص النص قبل التعديل.':'ملخص مصادر لبعثات محددة، مش قواعد موحّدة لكل البلاد. راجع نطاق كل مصدر وتاريخه.'}</p>
+              <p className="font-bold text-brand">{g.title}</p><p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{override?'مصدر تعديل الإدارة يخص الحقول المعدّلة بس. مصادر الملخص الأصلي تحت تخص النص قبل التعديل.':'ملخص مصادر لبعثات محددة، مش قواعد موحّدة لكل البلاد. راجع نطاق كل مصدر وتاريخه.'}</p>
               {value.docs&&<p className="leading-6 text-slate-600 dark:text-slate-300"><strong>الأوراق:</strong> {value.docs}</p>}
               {!!value.steps?.length&&<div><b>الخطوات:</b><ol className="list-decimal space-y-1 ps-5 leading-6">{value.steps.map((text,i)=><li key={i}>{text}</li>)}</ol></div>}
-              {value.note&&<p className="text-[11px] leading-6 text-amber-700 dark:text-amber-300">{value.note}</p>}
-              {!!g.sources?.length&&<details data-testid="consular-guide-original-sources" className="rounded-lg border border-line p-2 text-[11px] leading-6"><summary className="cursor-pointer font-bold">{override?'مصادر الملخص قبل تعديل الإدارة':'مصادر الملخص ونطاقه'}</summary><ul className="space-y-2 pt-2">{g.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{source.label}</a> · {source.scope} · اتقرا <bdi dir="ltr">{source.readAt}</bdi></li>)}</ul><p>تاريخ القراءة مش تاريخ نشر أو تحديث الصفحة. الروابط مش تأكيد إن تعليمات بعثة تنطبق على بعثة تانية.</p></details>}
+              {value.note&&<p className="text-xs leading-6 text-amber-700 dark:text-amber-300">{value.note}</p>}
+              {!!g.sources?.length&&<details data-testid="consular-guide-original-sources" className="rounded-lg border border-line p-2 text-xs leading-6"><summary className="cursor-pointer font-bold">{override?'مصادر الملخص قبل تعديل الإدارة':'مصادر الملخص ونطاقه'}</summary><ul className="space-y-2 pt-2">{g.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">{source.label}</a> · {source.scope} · اتقرا <bdi dir="ltr">{source.readAt}</bdi></li>)}</ul><p>تاريخ القراءة مش تاريخ نشر أو تحديث الصفحة. الروابط مش تأكيد إن تعليمات بعثة تنطبق على بعثة تانية.</p></details>}
               {override&&<p data-testid="consular-guide-source" className="border-t border-line pt-2 leading-6">الحقول المعدّلة فقط: {Object.keys(override.patch).map(k=>({docs:'الأوراق',steps:'الخطوات',note:'الملاحظة'}[k])).join('، ')}. <a href={override.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر التعديل</a> · اتقرا <bdi dir="ltr">{dmy(override.sourceDate)}</bdi>. باقي النص من ملخص المصادر الأصلية بنطاقها، مش مراجعة جديدة.</p>}
             </div>})}
           </div>
@@ -147,7 +147,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
           {detail.address&&<p data-testid="embassy-override-map-note" className="text-xs leading-5 text-slate-500 dark:text-slate-400">زر الخريطة مخفي لأن العنوان اتعدّل، والإحداثيات الأصلية مش دليل على مكان العنوان الجديد.</p>}
           {!!cur.services?.length && (
             <div className="flex flex-wrap gap-1 pt-1">
-              {cur.services.map(sv => <span key={sv} className="rounded-full bg-emerald/15 px-2.5 py-0.5 text-[10px] font-bold text-brand dark:text-mint">{sv}</span>)}
+              {cur.services.map(sv => <span key={sv} className="rounded-full bg-emerald/15 px-2.5 py-0.5 text-xs font-bold text-brand dark:text-mint">{sv}</span>)}
             </div>
           )}
           <div className="flex flex-wrap gap-2 pt-2">

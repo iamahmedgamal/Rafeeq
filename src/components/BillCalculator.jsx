@@ -47,7 +47,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
     </div>
 
     {mode==='elec'?<div className="space-y-3">
-      <div className="flex flex-wrap gap-1.5 text-[11px]">{[['regular','منزلي عادي / كودي'],['prepaid','مسبق الدفع (كارت)'],['old','عداد قديم']].map(([k,l])=><button key={k} type="button" onClick={()=>setMeterType(k)} className={'rounded-xl px-2.5 py-1 font-bold '+(meterType===k?'bg-nile text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
+      <div className="flex flex-wrap gap-1.5 text-xs">{[['regular','منزلي عادي / كودي'],['prepaid','مسبق الدفع (كارت)'],['old','عداد قديم']].map(([k,l])=><button key={k} type="button" onClick={()=>setMeterType(k)} className={'rounded-xl px-2.5 py-1 font-bold '+(meterType===k?'bg-nile text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
       <div>
         <div className="flex items-center justify-between text-xs font-bold mb-1.5">
           <span>الاستهلاك الشهري (كيلووات/ساعة)</span>
@@ -56,17 +56,17 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
         <input type="range" min="0" max="1200" step="10" value={kwh} onChange={e=>setKwh(Number(e.target.value))} className="w-full accent-brand"/>
         <div className="flex items-center gap-2 mt-2">
           <input type="number" min="0" max="5000" value={kwh} onChange={e=>setKwh(Math.max(0,Number(e.target.value)||0))} className="w-28 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"/>
-          <span className="rounded-xl bg-mint-wash px-2.5 py-1.5 text-[11px] font-bold text-nile dark:bg-brand/20 dark:text-mint">{elecRes.slabLabel}</span>
+          <span className="rounded-xl bg-mint-wash px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{elecRes.slabLabel}</span>
         </div>
       </div>
 
       <div className="grid grid-cols-3 gap-2 rounded-2xl bg-paper p-3 text-center dark:bg-night">
-        <div><div className="text-[10px] text-slate-500">قيمة الاستهلاك</div><div className="text-sm font-extrabold">{elecRes.energyCost} ج.م</div></div>
-        <div><div className="text-[10px] text-slate-500">خدمة العملاء (رسوم ثابتة للشريحة)</div><div className="text-sm font-extrabold">{elecRes.customerFee} ج.م</div></div>
-        <div><div className="text-[10px] text-slate-500">الإجمالي التقديري</div><div className="text-base font-extrabold text-brand">{elecRes.total} ج.م</div></div>
+        <div><div className="text-xs text-slate-500">قيمة الاستهلاك</div><div className="text-sm font-extrabold">{elecRes.energyCost} ج.م</div></div>
+        <div><div className="text-xs text-slate-500">خدمة العملاء (رسوم ثابتة للشريحة)</div><div className="text-sm font-extrabold">{elecRes.customerFee} ج.م</div></div>
+        <div><div className="text-xs text-slate-500">الإجمالي التقديري</div><div className="text-base font-extrabold text-brand">{elecRes.total} ج.م</div></div>
       </div>
 
-      <a href="https://egyptera.org/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-brand hover:underline">
+      <a href="https://egyptera.org/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline">
         <ExternalLink size={12}/>جهاز تنظيم مرفق الكهرباء وحماية المستهلك
       </a>
     </div>:mode==='water'?<div className="space-y-3">
@@ -79,7 +79,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
         <div className="flex flex-wrap items-center justify-between gap-2 mt-2">
           <div className="flex items-center gap-2">
             <input type="number" min="0" max="500" value={m3} onChange={e=>setM3(Math.max(0,Number(e.target.value)||0))} className="w-24 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"/>
-            <span className="rounded-xl bg-[#EDF2F8] px-2.5 py-1.5 text-[11px] font-bold text-nile dark:bg-[#6488B9]/20 dark:text-mint">{waterRes.slabLabel}</span>
+            <span className="rounded-xl bg-[#EDF2F8] px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-[#6488B9]/20 dark:text-mint">{waterRes.slabLabel}</span>
           </div>
           <label className="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
             <input type="checkbox" checked={sewage} onChange={e=>setSewage(e.target.checked)} className="accent-brand"/>
@@ -89,12 +89,12 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       </div>
 
       <div className="grid grid-cols-3 gap-2 rounded-2xl bg-paper p-3 text-center dark:bg-night">
-        <div><div className="text-[10px] text-slate-500">المياه</div><div className="text-sm font-extrabold">{waterRes.waterCost} ج.م</div></div>
-        <div><div className="text-[10px] text-slate-500">الصرف والرسوم</div><div className="text-sm font-extrabold">{(waterRes.sewageCost+waterRes.serviceFee).toFixed(2)} ج.م</div></div>
-        <div><div className="text-[10px] text-slate-500">الإجمالي التقديري</div><div className="text-base font-extrabold text-brand">{waterRes.total} ج.م</div></div>
+        <div><div className="text-xs text-slate-500">المياه</div><div className="text-sm font-extrabold">{waterRes.waterCost} ج.م</div></div>
+        <div><div className="text-xs text-slate-500">الصرف والرسوم</div><div className="text-sm font-extrabold">{(waterRes.sewageCost+waterRes.serviceFee).toFixed(2)} ج.م</div></div>
+        <div><div className="text-xs text-slate-500">الإجمالي التقديري</div><div className="text-base font-extrabold text-brand">{waterRes.total} ج.م</div></div>
       </div>
 
-      <a href="https://dsp.hcww.com.eg/calcBill" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] font-bold text-brand hover:underline">
+      <a href="https://dsp.hcww.com.eg/calcBill" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline">
         <ExternalLink size={12}/>الحاسبة الرسمية للشركة القابضة للمياه
       </a>
     </div>:<div className="space-y-3">
@@ -103,12 +103,12 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night flex items-center justify-between"><span>{gasRes.tier}</span><strong className="text-base text-brand">{gasRes.total} ج.م</strong></div>
     </div>}
 
-        <div className="rounded-2xl border border-softgray bg-paper p-3 text-[11px] leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300 space-y-1">
+        <div className="rounded-2xl border border-softgray bg-paper p-3 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300 space-y-1">
       <p className="font-extrabold text-nile dark:text-mint">إزاي تقرأ العداد وتحسبها؟</p>
       <p>1. <strong>الاستهلاك الشهري</strong> = القراءة الحالية في العداد − قراءة الشهر اللي فات (بالكيلووات للكهرباء أو بالمتر المكعب للمياه).</p>
       <p>2. <strong>الحسبة</strong> = استهلاكك بيتقسم على الشريحة المناسبة + <strong>خدمة العملاء</strong> (رسوم ثابتة بتحددها الشركة حسب الشريحة، زي 11 ج.م في شريحة 4 كهرباء) + الصرف الصحي للمياه.</p>
     </div>
-    <p className="flex items-start gap-1.5 text-[10px] text-slate-500 dark:text-slate-400">
+    <p className="flex items-start gap-1.5 text-xs text-slate-500 dark:text-slate-400">
       <Info size={12} className="shrink-0 mt-0.5"/>
       الأرقام تقديرية للاسترشاد ولا تشمل متأخرات أو دمغات خاصة بالمحافظة أو قراءات تراكمية.
     </p>

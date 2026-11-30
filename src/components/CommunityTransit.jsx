@@ -277,7 +277,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div>
           <h3 className="flex items-center gap-2 text-sm font-bold"><Bus size={17} className="text-brand" />{isEn ? 'Community Transit Routes & Suggestions' : 'خطوط المواصلات المجتمعية واقتراح الخطوط'}</h3>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400">{isEn ? 'Pick the transport type, company or hub, origin & destination in seconds.' : 'اختر نوع المواصلة (ميكروباص، نقل عام، سوبر جيت، قطار) وحدد البداية والوصول والأجرة بضغطة زر.'}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{isEn ? 'Pick the transport type, company or hub, origin & destination in seconds.' : 'اختر نوع المواصلة (ميكروباص، نقل عام، سوبر جيت، قطار) وحدد البداية والوصول والأجرة بضغطة زر.'}</p>
         </div>
         <button onClick={() => setShowForm(v => !v)} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm">
           <Plus size={14} />{showForm ? (isEn ? 'Cancel' : 'إلغاء') : (isEn ? 'Add / Suggest Route' : 'أضف خط مواصلات')}
@@ -290,7 +290,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         <form ref={formRef} onSubmit={submitRoute} className="scroll-mt-20 space-y-3 rounded-3xl border-2 border-brand/30 bg-white p-4 shadow-md dark:border-night-line dark:bg-night-2">
           {/* Step 1: Select Transport Type */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-extrabold text-nile dark:text-mint">
+            <label className="block text-xs font-extrabold text-nile dark:text-mint">
               {isEn ? '1. Select Transport Type:' : '1. اختر نوع المواصلة:'}
             </label>
             <div className="flex flex-wrap gap-1.5">
@@ -299,7 +299,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                   key={m.id}
                   type="button"
                   onClick={() => { setSelectedMode(m.id); setSelectedProvider('') }}
-                  className={'rounded-xl px-3 py-1.5 text-[11px] font-bold transition ' + (selectedMode === m.id ? 'bg-brand text-white shadow-sm' : 'bg-paper text-nile hover:bg-mint-wash dark:bg-night dark:text-slate-200')}
+                  className={'rounded-xl px-3 py-1.5 text-xs font-bold transition ' + (selectedMode === m.id ? 'bg-brand text-white shadow-sm' : 'bg-paper text-nile hover:bg-mint-wash dark:bg-night dark:text-slate-200')}
                 >
                   {isEn ? m.labelEn : m.labelAr}
                 </button>
@@ -310,7 +310,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           {/* Step 2: Select Company / Hub / Train Class from existing data */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {providerOptions.length > 0 && <div>
-              <label className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300">
+              <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">
                 {selectedMode === 'intercity'
                   ? (isEn ? '2. Select Bus Company:' : '2. اختر شركة الباص:')
                   : selectedMode === 'bus'
@@ -326,7 +326,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
             </div>}
 
             <div>
-              <label className="mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300">
+              <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">
                 {selectedMode === 'bus'
                   ? (isEn ? 'Bus / Line Number (e.g. M5, 111):' : 'رقم الأتوبيس / الخط (مثال: M5 أو 111):')
                   : selectedMode === 'train'
@@ -346,7 +346,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           </div>
 
           <div className="space-y-1">
-            <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300">{isEn ? 'Service class (optional):' : 'فئة الخدمة (اختياري):'}</label>
+            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">{isEn ? 'Service class (optional):' : 'فئة الخدمة (اختياري):'}</label>
             <select className={inp} value={form.serviceClass} onChange={e => setForm({ ...form, serviceClass: e.target.value })}>
               <option value="">{isEn ? 'Not specified' : 'غير محددة'}</option>
               {(selectedMode === 'intercity' ? ['اقتصادي','مكيف','سياحي','VIP','رجال أعمال','مميز'] : selectedMode === 'train' ? ['ثالثة تهوية','ثالثة مكيفة','ثانية مكيفة','أولى مكيفة','VIP','نوم'] : selectedMode === 'bus' ? ['عادي','مكيف','ميني باص','مميز'] : ['عادي','مكيف','مميز']).map(x => <option key={x} value={x}>{x}</option>)}
@@ -359,7 +359,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           </datalist>
 
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-extrabold text-nile dark:text-mint">
+            <label className="block text-xs font-extrabold text-nile dark:text-mint">
               {isEn ? '3. From (Origin) & To (Destination) — Pick from list or type any area:' : '3. من فين لفين؟ (اختر من القائمة المنسدلة أو اكتب اسم المنطقة/المدينة):'}
             </label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -379,7 +379,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
               />
             </div>
             {/* Quick-pick popular origin/destination chips */}
-            <div className="flex flex-wrap items-center gap-1 text-[11px]">
+            <div className="flex flex-wrap items-center gap-1 text-xs">
               <span className="shrink-0 font-bold text-slate-400">{isEn ? 'Quick pick:' : 'اختيار سريع:'}</span>
               {placeSuggestions.slice(0, 8).map(pl => (
                 <button
@@ -400,7 +400,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
 
           {/* Step 4: Quick Fare Picker + Schedule + Notes */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-extrabold text-nile dark:text-mint">
+            <label className="block text-xs font-extrabold text-nile dark:text-mint">
               {isEn ? '4. Fare & Schedule (enter only if confirmed):' : '4. الأجرة والمواعيد (اكتب السعر لو متأكد منه فقط):'}
             </label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -420,11 +420,11 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       {/* Filter Community Routes by Mode */}
       {routes.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
-          <button type="button" onClick={() => setModeFilter('all')} className={'rounded-full px-3 py-1 text-[11px] font-bold ' + (modeFilter === 'all' ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>
+          <button type="button" onClick={() => setModeFilter('all')} className={'rounded-full px-3 py-1 text-xs font-bold ' + (modeFilter === 'all' ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>
             {isEn ? 'All Routes' : 'كل الخطوط المضافة'}
           </button>
           {TRANSPORT_MODES.map(m => (
-            <button key={m.id} type="button" onClick={() => setModeFilter(m.id)} className={'rounded-full px-3 py-1 text-[11px] font-bold ' + (modeFilter === m.id ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>
+            <button key={m.id} type="button" onClick={() => setModeFilter(m.id)} className={'rounded-full px-3 py-1 text-xs font-bold ' + (modeFilter === m.id ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>
               {isEn ? m.labelEn : m.labelAr}
             </button>
           ))}
@@ -442,9 +442,9 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
               </div>
               <StatusBadge label={st.label} tone={st.tone} />
             </div>
-            {!!r.stops?.length && <p className="text-[11px] text-slate-600 dark:text-slate-300">المحطات: {r.stops.join(' · ')}</p>}
-            {r.description && <p className="text-[11px] text-slate-500 dark:text-slate-400">{r.description}</p>}
-            <div className="flex flex-wrap gap-3 text-[11px] text-slate-500">
+            {!!r.stops?.length && <p className="text-xs text-slate-600 dark:text-slate-300">المحطات: {r.stops.join(' · ')}</p>}
+            {r.description && <p className="text-xs text-slate-500 dark:text-slate-400">{r.description}</p>}
+            <div className="flex flex-wrap gap-3 text-xs text-slate-500">
               {r.fare && (fareReviewed(r) ? <span>الأجرة: <strong>{r.fare}</strong> · اتراجعت {dmy(String(r.fareReview.verifiedAt).slice(0,10))} ({r.fareReview.evidence})</span> : <span>الأجرة: مش معروضة لحد ما تتراجع وتتوثق من مصدر</span>)}
               {r.schedule && <span>المواعيد: <strong>{r.schedule}</strong></span>}
               <span>تأكيدات: <strong>{r.confirmCount || 0}</strong></span>
@@ -465,7 +465,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                 </select>
                 {(reportReason === 'fare_change' || reportReason === 'stops_changed') && <input className={inp} aria-label="الصحيح في رأيك" placeholder={reportReason === 'fare_change' ? 'الأجرة الصحيحة في رأيك' : 'المحطات أو المسار الصحيح'} value={reportProposed} onChange={e => setReportProposed(e.target.value)} />}
                 <input className={inp} placeholder="تفاصيل أو مصدر (اختياري)" value={reportNote} onChange={e => setReportNote(e.target.value)} />
-                <p className="text-[11px] text-slate-500">اقتراحك بيروح للمراجعة. المعروض دلوقتي مش بيتغير لحد ما يتراجع.</p>
+                <p className="text-xs text-slate-500">اقتراحك بيروح للمراجعة. المعروض دلوقتي مش بيتغير لحد ما يتراجع.</p>
                 <button onClick={() => sendReport(r)} className="rounded-xl bg-coral px-4 py-1.5 text-xs font-bold text-white">إرسال البلاغ</button>
               </div>
             )}

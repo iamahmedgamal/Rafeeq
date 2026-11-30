@@ -45,7 +45,7 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
         >
           <Map size={16} className="shrink-0 text-brand" />
           <span>{title}</span>
-          <span className="mr-auto shrink-0 whitespace-nowrap rounded-full bg-paper px-2.5 py-0.5 text-[10px] font-bold text-brand dark:bg-night">
+          <span className="mr-auto shrink-0 whitespace-nowrap rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-night">
             {open ? 'إخفاء ▲' : 'عرض الخريطة ▼'}
           </span>
         </button>
@@ -63,7 +63,7 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
           {full && <div className="fixed inset-x-0 top-0 z-10 flex items-center justify-between border-b bg-white/95 px-4 py-3 text-xs font-extrabold text-nile"><button type="button" onClick={() => { setFull(false); setZoom(1); setPan({ x: 0, y: 0 }) }} className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5"><X size={14} />إغلاق</button><span>{title} (حرّك وزوّم بصباعك)</span><div className="flex gap-1"><button type="button" onClick={() => setZoom(z => Math.max(1, Number((z - 0.3).toFixed(2))))} className="rounded-lg bg-slate-100 p-1.5"><ZoomOut size={14} /></button><button type="button" onClick={() => setZoom(z => Math.min(3.5, Number((z + 0.3).toFixed(2))))} className="rounded-lg bg-slate-100 p-1.5"><ZoomIn size={14} /></button></div></div>}
           <div style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: 'center center' }} className="transition-transform duration-75">
             {mode === 'metro' && (
-              <svg viewBox="0 0 360 240" className="w-full h-auto text-[9px] font-bold">
+              <svg viewBox="0 0 360 240" className="w-full h-auto text-xs font-bold">
                 {/* Line 1: Helwan - New El Marg (Blue) */}
                 <line x1="180" y1="220" x2="180" y2="22" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" />
                 {/* Line 2: El Mounib - Shubra El Kheima (Red) */}
@@ -104,7 +104,7 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
             )}
 
             {mode === 'brt' && (
-              <svg viewBox="0 0 360 200" className="w-full h-auto text-[9px] font-bold">
+              <svg viewBox="0 0 360 200" className="w-full h-auto text-xs font-bold">
                 <ellipse cx="180" cy="100" rx="145" ry="72" fill="none" stroke="#168B78" strokeWidth="4.5" />
                 {[
                   [180, 28, 'شبرا - بنها / بهتيم'],
@@ -120,12 +120,12 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
                     <text x={cx} y={cy - 8} textAnchor="middle" fill="currentColor" className="text-nile dark:text-white">{lbl}</text>
                   </g>
                 ))}
-                <text x="180" y="103" textAnchor="middle" fill="#168B78" className="text-[11px]">الطريق الدائري — 30 محطة BRT</text>
+                <text x="180" y="103" textAnchor="middle" fill="#168B78" className="text-xs">الطريق الدائري — 30 محطة BRT</text>
               </svg>
             )}
 
             {mode === 'lrt' && (
-              <svg viewBox="0 0 360 180" className="w-full h-auto text-[9px] font-bold">
+              <svg viewBox="0 0 360 180" className="w-full h-auto text-xs font-bold">
                 {/* LRT East */}
                 <path d="M 190 45 L 250 45 L 305 60 L 330 115" fill="none" stroke="#168B78" strokeWidth="4" strokeLinecap="round" />
                 {/* Monorail East */}
@@ -149,7 +149,7 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
             )}
 
             {mode !== 'metro' && mode !== 'brt' && mode !== 'lrt' && (
-              <svg viewBox="0 0 360 190" className="w-full h-auto text-[9px] font-bold">
+              <svg viewBox="0 0 360 190" className="w-full h-auto text-xs font-bold">
                 <rect x="12" y="12" width="336" height="166" rx="14" fill="none" stroke="#CBD5E1" strokeDasharray="4 3" />
                 <path d="M 180 18 Q 175 95 168 175" fill="none" stroke="#38BDF8" strokeWidth="6" opacity="0.45" />
                 {[
@@ -169,7 +169,7 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
               </svg>
             )}
           </div>
-          <p className="mt-1.5 text-center text-[10px] text-slate-500">خريطة تخطيطية مدمجة — تعمل أوفلاين بالكامل</p>
+          <p className="mt-1.5 text-center text-xs text-slate-500">خريطة تخطيطية مدمجة — تعمل أوفلاين بالكامل</p>
         </div>
       )}
     </div>

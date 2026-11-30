@@ -33,18 +33,18 @@ export default function RateReport({ rateUrl = '', onRateFallback, onSubmitRepor
           <div role="radiogroup" aria-label="نوع البلاغ" className="flex flex-wrap gap-1.5">
             {REPORT_KINDS.map(([id, label]) => (
               <button key={id} type="button" role="radio" aria-checked={kind === id} onClick={() => setKind(id)}
-                className={'min-h-11 rounded-full px-3 text-[11px] font-bold ' + (kind === id ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{label}</button>
+                className={'min-h-11 rounded-full px-3 text-xs font-bold ' + (kind === id ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{label}</button>
             ))}
           </div>
           <textarea aria-label="تفاصيل البلاغ" rows={4} maxLength={REPORT_MAX} value={text} onChange={e => { setText(e.target.value); if (state === 'short') setState('idle') }}
             placeholder="إيه اللي حصل؟ ماتكتبش بياناتك الشخصية."
             className="w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-sm outline-none focus:border-brand dark:border-slate-600 dark:bg-slate-700" />
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">{text.length}/{REPORT_MAX}</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{text.length}/{REPORT_MAX}</span>
             <button type="button" onClick={send} disabled={state === 'sending'} className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-brand px-4 text-xs font-bold text-white disabled:opacity-60"><Send size={15} aria-hidden="true" />{state === 'sending' ? 'جاري الإرسال…' : 'إرسال'}</button>
           </div>
-          {state === 'short' && <p role="alert" className="text-[11px] text-amber-800 dark:text-amber-300">اكتب كلمتين على الأقل عشان نفهم المشكلة.</p>}
-          {state === 'failed' && <p role="alert" className="text-[11px] text-red-700 dark:text-red-300">البلاغ ما اتبعتش. اتأكد من النت وجرّب تاني، وكلامك لسه موجود.</p>}
+          {state === 'short' && <p role="alert" className="text-xs text-amber-800 dark:text-amber-300">اكتب كلمتين على الأقل عشان نفهم المشكلة.</p>}
+          {state === 'failed' && <p role="alert" className="text-xs text-red-700 dark:text-red-300">البلاغ ما اتبعتش. اتأكد من النت وجرّب تاني، وكلامك لسه موجود.</p>}
         </div>
       )}
       {state === 'sent' && <p role="status" className="flex items-center gap-2 rounded-xl bg-mint-wash/60 p-2.5 text-xs font-bold text-nile dark:bg-brand/15 dark:text-mint"><CheckCircle2 size={16} aria-hidden="true" />وصلنا بلاغك، شكراً ليك.</p>}

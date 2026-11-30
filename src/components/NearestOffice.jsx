@@ -44,15 +44,15 @@ export default function NearestOffice({ lang = 'ar' }) {
     </button>
     {result?.error && <p className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{result.error}</p>}
     {result?.hits && <div className="space-y-1.5 rounded-2xl border border-emerald/30 bg-emerald/10 p-2.5">
-      <p className="text-[11px] font-extrabold text-nile dark:text-white">{en ? 'Closest offices' : 'أقرب المكاتب'} <span className="font-semibold text-slate-500 dark:text-slate-400">{en ? '(approximate straight-line distance)' : '(مسافة خط مستقيم تقريبية)'}</span></p>
+      <p className="text-xs font-extrabold text-nile dark:text-white">{en ? 'Closest offices' : 'أقرب المكاتب'} <span className="font-semibold text-slate-500 dark:text-slate-400">{en ? '(approximate straight-line distance)' : '(مسافة خط مستقيم تقريبية)'}</span></p>
       <ul className="space-y-1.5">{result.hits.map(h => <li key={h.item.id || h.name} className="flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs dark:bg-night-2/80">
         <span className="min-w-0">
           <span className="block break-words font-bold">{h.name}</span>
-          <span className="block text-[10px] font-semibold text-slate-500 dark:text-slate-400">{SERVICE_NAMES[h.item.serviceId] || ''} · <span dir="ltr">{distanceLabel(h.km, lang)}</span></span>
+          <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{SERVICE_NAMES[h.item.serviceId] || ''} · <span dir="ltr">{distanceLabel(h.km, lang)}</span></span>
         </span>
         <a href={placeMapUrl(h.item)} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13} aria-hidden="true" />{en ? 'Directions' : 'ودّيني'}</a>
       </li>)}</ul>
-      <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">{en ? 'Coordinates are approximate, not live status. Confirm before you go.' : 'الإحداثيات تقريبية ومش حالة تشغيل حية. اتأكد من المكتب قبل ما تتحرك.'}</p>
+      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{en ? 'Coordinates are approximate, not live status. Confirm before you go.' : 'الإحداثيات تقريبية ومش حالة تشغيل حية. اتأكد من المكتب قبل ما تتحرك.'}</p>
     </div>}
   </div>
 }

@@ -268,18 +268,18 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
           <Users size={17} className="text-brand" /> مشاركة العائلة (Family Pro)
         </h3>
         <div className="flex items-center gap-1.5">
-          {isPro && <span className="inline-flex items-center gap-1 rounded-full bg-brass/20 px-2.5 py-0.5 text-[10px] font-bold text-nile dark:text-brass"><Crown size={11} /> Pro عائلي</span>}
-          {family && <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[10px] font-bold text-brand dark:text-mint">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
+          {isPro && <span className="inline-flex items-center gap-1 rounded-full bg-brass/20 px-2.5 py-0.5 text-xs font-bold text-nile dark:text-brass"><Crown size={11} /> Pro عائلي</span>}
+          {family && <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-bold text-brand dark:text-mint">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
         </div>
       </div>
 
-      <p className="rounded-2xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
+      <p className="rounded-2xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
         1. اضغط إنشاء كود دعوة وابعته لشريكك — 2. شريكك يفتح «بيتك» ويدخل الكود — 3. اشتراك Pro لصاحب الأسرة بيفتح مزايا البرو للعائلة كلها تلقائياً.
       </p>
 
       {!hasFamilyPro&&family&&<p role="status" className="rounded-xl bg-paper p-3 text-xs dark:bg-night">الأسرة المشتركة محفوظة للقراءة. تسجيل الجرعات المشتركة والدعوات يحتاجوا اشتراك صاحب الأسرة.</p>}
       {syncErr && <p role="status" className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100">تعذرت مزامنة الأسرة. تحقق من الاتصال والحساب المستخدم؛ بياناتك المحفوظة لم تُحذف.</p>}
-      {localMsg && <p role="status" className="rounded-xl bg-brand/10 px-3 py-1.5 text-[11px] font-bold text-brand dark:text-mint">{localMsg}</p>}
+      {localMsg && <p role="status" className="rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint">{localMsg}</p>}
       {!family ? (
         <div className="space-y-3 text-xs">
           <div className="flex flex-wrap gap-2">
@@ -343,7 +343,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
               {(logsState !== 'ready' || !familyCurrent || uncertainWrite) && <p role="status" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{uncertainWrite ? 'نتيجة آخر تسجيل غير مؤكدة. أعد تحميل السجل وراجعه قبل أي تسجيل جديد.' : logsState === 'loading' ? 'بنحمّل سجل الجرعات قبل السماح بتسجيل جديد.' : logsState === 'cached' || !familyCurrent ? 'المعروض نسخة محفوظة، لازم اتصال بالسجل الحالي قبل تسجيل جرعة جديدة.' : 'تعذر تأكيد سجل الجرعات الحالي. راجع السجل بعد إعادة التحميل قبل التسجيل.'} <button type="button" disabled={doseBusy} onClick={reloadLogs} className="font-bold underline">إعادة تحميل السجل</button></p>}
               <p className="text-xs leading-6">تنبيه التكرار بيعتمد على السجل اللي وصل للتطبيق، مش ضمان ضد تسجيل متزامن من جهاز تاني ولا نصيحة طبية.</p>
               {dupWarning && dupWarning.scope === doseScope && (
-                <div className="rounded-xl border border-coral/50 bg-coral/15 p-2.5 text-[11px]">
+                <div className="rounded-xl border border-coral/50 bg-coral/15 p-2.5 text-xs">
                   <p className="flex items-center gap-1 font-bold text-coral"><ShieldAlert size={14} /> تنبيه تكرار الجرعة!</p>
                   <p className="mt-1">سجل {dupWarning.childName} للدواء {dupWarning.medName}: تم تسجيل جرعة منذ {dupWarning.minutesAgo} دقيقة بواسطة ({dupWarning.lastLog?.administeredByRole}).</p>
                   <button disabled={doseBusy || uncertainWrite || logsState !== 'ready' || !familyCurrent} onClick={() => logDose(true)} className="mt-1.5 rounded-lg bg-coral px-3 py-1 font-bold text-white">تأكيد التسجيل رغم ذلك</button>
@@ -359,7 +359,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
               {medLogs.slice(0, 6).map(l => (
                 <div key={l.id} className="rounded-xl border border-slate-200/70 px-3 py-2 dark:border-night-line">
                   <p className="font-bold">{l.childName} — {l.medName} ({l.actualDose || l.prescribedDose})</p>
-                  <p className="text-[11px] text-slate-500">بواسطة: {l.administeredByRole} · {dmyTime(l.administeredAt)}</p>
+                  <p className="text-xs text-slate-500">بواسطة: {l.administeredByRole} · {dmyTime(l.administeredAt)}</p>
                 </div>
               ))}
             </div>

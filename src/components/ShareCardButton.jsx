@@ -25,7 +25,7 @@ export default function ShareCardButton({ spec, filename = 'rafeeq-card.png', ti
         {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Share2 size={16} aria-hidden="true" />}
         {busy ? 'جاري تجهيز الكارت…' : label}
       </button>
-      {err && <p role="alert" className="mt-1 text-[11px] text-red-700 dark:text-red-300">{err}</p>}
+      {err && <p role="alert" className="mt-1 text-xs text-red-700 dark:text-red-300">{err}</p>}
     </div>
   )
 }

@@ -789,7 +789,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         <div className="flex items-center justify-between gap-2 border-b border-softgray pb-2.5 dark:border-night-line">
           <div>
             <h3 id="tafsir-title" className="text-sm font-extrabold text-nile dark:text-mint"><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> تفسير آيات صفحة {page} ({curSurahName})</h3>
-            <p className="text-[11px] text-slate-500">اضغط على أي آية للاستماع لتلاوتها مباشرة بصوت القارئ المختار</p>
+            <p className="text-xs text-slate-500">اضغط على أي آية للاستماع لتلاوتها مباشرة بصوت القارئ المختار</p>
           </div>
           <button onClick={() => setTafsirOpen(false)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-night"><X size={16} /></button>
         </div>
@@ -799,15 +799,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <button
                 key={ed.id}
                 onClick={() => { setTafsirEdition(ed.id); ls.set('rafeeq_tafsir_ed', ed.id) }}
-                className={'rounded-xl px-3 py-1.5 text-[11px] font-bold ' + (tafsirEdition === ed.id ? 'bg-brand text-white' : 'bg-paper text-nile dark:bg-night dark:text-slate-300')}
+                className={'rounded-xl px-3 py-1.5 text-xs font-bold ' + (tafsirEdition === ed.id ? 'bg-brand text-white' : 'bg-paper text-nile dark:bg-night dark:text-slate-300')}
               >
                 {ed.name}
               </button>
             ))}
           </div>
           <div className="flex items-center gap-1">
-            <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className="rounded-lg bg-paper px-2.5 py-1 text-[11px] font-bold disabled:opacity-40 dark:bg-night">ص {Math.max(1, page - 1)}</button>
-            <button disabled={page >= 604} onClick={() => setPage(p => Math.min(604, p + 1))} className="rounded-lg bg-paper px-2.5 py-1 text-[11px] font-bold disabled:opacity-40 dark:bg-night">ص {Math.min(604, page + 1)}</button>
+            <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className="rounded-lg bg-paper px-2.5 py-1 text-xs font-bold disabled:opacity-40 dark:bg-night">ص {Math.max(1, page - 1)}</button>
+            <button disabled={page >= 604} onClick={() => setPage(p => Math.min(604, p + 1))} className="rounded-lg bg-paper px-2.5 py-1 text-xs font-bold disabled:opacity-40 dark:bg-night">ص {Math.min(604, page + 1)}</button>
           </div>
         </div>
         <div className="flex-1 overflow-y-auto space-y-2.5 pr-1">
@@ -817,11 +817,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             tafsirData.map((item, idx) => (
               <div key={`${item.sura}_${item.n}_${idx}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-[10px] font-extrabold text-brand dark:text-mint">{item.surahName} · آية {item.n}</span>
+                  <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-extrabold text-brand dark:text-mint">{item.surahName} · آية {item.n}</span>
                   <button
                     type="button"
                     onClick={() => playSpecificAyah({ sura: item.sura, n: item.n, surah: item.surahName }, idx, 'ayah')}
-                    className="inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1 text-[10px] font-bold text-white"
+                    className="inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1 text-xs font-bold text-white"
                   >
                     <Volume2 size={12} /> استمع للآية
                   </button>
@@ -834,7 +834,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <p className="py-6 text-center text-xs text-slate-500">تعذر جلب التفسير حالياً — تأكد من الاتصال بالإنترنت لمرة واحدة ليتم حفظه تلقائياً.</p>
           )}
         </div>
-        <p className="text-[10px] text-slate-400">المصدر: مجمع الملك فهد لطباعة المصحف الشريف عبر AlQuran Cloud API</p>
+        <p className="text-xs text-slate-400">المصدر: مجمع الملك فهد لطباعة المصحف الشريف عبر AlQuran Cloud API</p>
       </div>
     </div>
   )
@@ -864,32 +864,32 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const readerEl = (
       <div ref={readerDialog} role="dialog" aria-modal="true" aria-label={en?'Mushaf reader':'قارئ المصحف'} tabIndex={-1} className={'fixed inset-0 z-[9999] flex flex-col ' + bgClass} dir="rtl">
         {readerControls && (
-          <div className={'fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-[11px] font-bold backdrop-blur-md ' + (night ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
-            <button onClick={() => setReadingOpen(false)} className={'inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (night ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
+          <div className={'fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-xs font-bold backdrop-blur-md ' + (night ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
+            <button onClick={() => setReadingOpen(false)} className={'inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold ' + (night ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
               <ArrowRight size={14} />رجوع
             </button>
             <div className="min-w-0 flex-1 text-center truncate px-1">
               <span className={'text-xs font-extrabold ' + (night ? 'text-mint' : 'text-nile')}>{curSurahName}</span>
-              <span className={'mx-1 text-[10px] ' + (night ? 'text-white/60' : 'text-slate-500')}>· ص {page} · ج {curJuz}</span>
+              <span className={'mx-1 text-xs ' + (night ? 'text-white/60' : 'text-slate-500')}>· ص {page} · ج {curJuz}</span>
             </div>
             <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 onClick={() => setShowAyahOverlay(v => !v)}
-                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-[10px] font-extrabold ' + (showAyahOverlay ? 'border-brand bg-brand text-white' : (night ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile'))}
+                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-extrabold ' + (showAyahOverlay ? 'border-brand bg-brand text-white' : (night ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile'))}
               >
                 {showAyahOverlay ? 'صورة المصحف' : 'آيات الصفحة'}
               </button>
               <button
                 type="button"
                 onClick={() => setTafsirOpen(true)}
-                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-[10px] font-extrabold ' + (night ? 'border-mint/30 bg-mint/15 text-mint' : 'border-brand/30 bg-brand/10 text-brand')}
+                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-extrabold ' + (night ? 'border-mint/30 bg-mint/15 text-mint' : 'border-brand/30 bg-brand/10 text-brand')}
               ><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> التفسير</button>
               <button
                 type="button"
                 onClick={cycleReaderMode}
                 aria-label="وضع القراءة"
-                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-[10px] font-bold ' + (night ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-slate-700')}
+                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-bold ' + (night ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-slate-700')}
               >{night ? 'ليلي' : sepia ? 'ورقي' : 'نهاري'}</button>
               <button type="button" onClick={() => toggleBookmark(page)} aria-label="علامة مرجعية" className={'rounded-lg border p-1 ' + (isBookmarked ? 'border-brass-deep bg-brass-deep/15 text-brass-deep' : (night ? 'border-white/20 bg-white/10 text-white/70' : 'border-amber-200 bg-white text-slate-500'))}>
                 <Bookmark size={13} fill={isBookmarked ? 'currentColor' : 'none'} />
@@ -945,7 +945,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </div>
           ) : pageMeta?.ayahs?.length ? (
             <div className={'mx-auto max-h-full overflow-y-auto max-w-xl rounded-2xl border-2 p-4 text-right leading-10 shadow-sm ' + (night ? 'border-mint/30 bg-[#132226]' : 'border-brass-deep/50 bg-[#FFFDF7]')} style={{ fontFamily: "'Amiri', serif" }}>
-              <div className={'mb-2 flex items-center justify-between rounded-xl border px-3 py-1 text-[11px] font-bold ' + (night ? 'border-mint/20 bg-white/5 text-mint' : 'border-brass-deep/40 bg-[#FBF6E9] text-nile')}>
+              <div className={'mb-2 flex items-center justify-between rounded-xl border px-3 py-1 text-xs font-bold ' + (night ? 'border-mint/20 bg-white/5 text-mint' : 'border-brass-deep/40 bg-[#FBF6E9] text-nile')}>
                 <span>{curSurahName} (اضغط مطولاً على أي آية لتشغيل تلاوتها)</span>
                 <span>ص {page}</span>
               </div>
@@ -962,7 +962,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                     onContextMenu={e => { e.preventDefault(); e.stopPropagation(); playSpecificAyah(a, i) }}
                     className={'cursor-pointer rounded px-0.5 transition-colors ' + (playingAudio && playMode === 'page' && activeAyahIdx === i ? 'bg-brand/20 text-brand font-bold' : '')}
                   >
-                    {a.t} <span className={'mx-1 inline-flex h-5 w-5 items-center justify-center rounded-full border text-[10px] font-bold ' + (night ? 'border-mint/40 text-mint' : 'border-brass-deep/50 text-brand')}>{a.n}</span>{' '}
+                    {a.t} <span className={'mx-1 inline-flex h-5 w-5 items-center justify-center rounded-full border text-xs font-bold ' + (night ? 'border-mint/40 text-mint' : 'border-brass-deep/50 text-brand')}>{a.n}</span>{' '}
                   </span>
                 ))}
               </p>
@@ -978,10 +978,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         </div>
 
         {readerControls && (
-          <div className={'fixed inset-x-0 bottom-0 z-20 space-y-1 border-t px-2.5 py-1.5 text-[11px] backdrop-blur-md ' + (night ? 'border-white/10 bg-[#091A1D]/90 text-white' : 'border-amber-200/70 bg-white/90 text-slate-800')}>
+          <div className={'fixed inset-x-0 bottom-0 z-20 space-y-1 border-t px-2.5 py-1.5 text-xs backdrop-blur-md ' + (night ? 'border-white/10 bg-[#091A1D]/90 text-white' : 'border-amber-200/70 bg-white/90 text-slate-800')}>
             {pageMeta?.ayahs?.length > 0 && (
               <div onClick={e => e.stopPropagation()} className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                <span className={'shrink-0 text-[10px] font-bold ' + (night ? 'text-mint' : 'text-slate-500')}>تلاوة آية:</span>
+                <span className={'shrink-0 text-xs font-bold ' + (night ? 'text-mint' : 'text-slate-500')}>تلاوة آية:</span>
                 {pageMeta.ayahs.map((a, idx) => {
                   const isPlayingThis = playingAudio && playMode === 'page' && activeAyahIdx === idx
                   return (
@@ -989,7 +989,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                       key={idx}
                       type="button"
                       onClick={() => { haptic(12); setActiveAyahIdx(idx); setPlayMode('page'); playSpecificAyah(a, idx) }}
-                      className={'shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (night ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile'))}
+                      className={'shrink-0 rounded-full border px-2 py-0.5 text-xs font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (night ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile'))}
                       title={`تلاوة الآية ${a.n}`}
                     >
                       ﴿{a.n}﴾
@@ -1000,7 +1000,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             )}
             {pageMeta?.ayahs?.length > 0 && (
               <div className="flex items-center justify-between gap-1.5">
-                <span className="truncate text-[10px] font-bold text-brand dark:text-mint">
+                <span className="truncate text-xs font-bold text-brand dark:text-mint">
                   {playingAudio && curAyahObj ? `يتلو آية ${curAyahObj.n} (${curSurahName})` : 'اختر آية من الصفحة للاستماع المباشر:'}
                 </span>
                 <div className="flex items-center gap-1 shrink-0">
@@ -1014,7 +1014,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                         playSpecificAyah(pageMeta.ayahs[idx], idx)
                       }
                     }}
-                    className={'rounded-lg border px-2 py-0.5 text-[10px] font-bold ' + (night ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-amber-50/70 text-nile')}
+                    className={'rounded-lg border px-2 py-0.5 text-xs font-bold ' + (night ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-amber-50/70 text-nile')}
                   >
                     {pageMeta.ayahs.map((a, idx) => (
                       <option key={idx} value={idx}>آية {a.n} ({a.surah || curSurahName})</option>
@@ -1023,7 +1023,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   <button
                     type="button"
                     onClick={() => { const next = playMode === 'page' ? 'surah' : 'page'; setPlayMode(next); ls.set('rafeeq_quran_play_mode', next) }}
-                    className={'whitespace-nowrap rounded-lg border px-2 py-0.5 text-[10px] font-bold ' + (night ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile')}
+                    className={'whitespace-nowrap rounded-lg border px-2 py-0.5 text-xs font-bold ' + (night ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile')}
                   >
                     {playMode === 'page' ? 'تلاوة الصفحة' : 'تلاوة السورة'}
                   </button>
@@ -1035,7 +1035,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <ChevronRight size={13} />السابقة
               </button>
               <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5">
-                <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className={'min-w-0 max-w-[130px] truncate rounded-lg border px-2 py-1 text-[10px] font-bold ' + (night ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-white text-slate-800')}>
+                <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className={'min-w-0 max-w-[130px] truncate rounded-lg border px-2 py-1 text-xs font-bold ' + (night ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-white text-slate-800')}>
                   {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
                 </select>
               </div>
@@ -1076,7 +1076,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <div>
                 <p className="text-xs text-slate-500">استكمال القراءة والتدبر</p>
                 <p className="text-sm font-bold">{lastSurah?.name || 'الفاتحة'} · صفحة {lastPage}</p>
-                <p className="mt-0.5 text-[11px] text-slate-400">{cachedCount > 0 ? `${cachedCount} صفحة محفوظة أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
+                <p className="mt-0.5 text-xs text-slate-400">{cachedCount > 0 ? `${cachedCount} صفحة محفوظة أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
@@ -1084,7 +1084,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">كمّل من هنا</button>
               </div>
             </div>
-            <p className="mt-2 text-[10px] leading-5 text-slate-400">المصدر: مصحف المدينة المنورة برسم عثماني وتلاوة آية بآية من الصفحة الحالية + التفسير الميسر والجلالين.</p>
+            <p className="mt-2 text-xs leading-5 text-slate-400">المصدر: مصحف المدينة المنورة برسم عثماني وتلاوة آية بآية من الصفحة الحالية + التفسير الميسر والجلالين.</p>
             {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-night-line">
               <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
                 {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
@@ -1097,7 +1097,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           {showTools && <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
             <div className="mb-2 flex items-center justify-between">
               <span className="text-xs font-bold">التحميل للقراءة بدون إنترنت</span>
-              <span className="text-[11px] font-bold text-emerald">{cachedCount} / 604 صفحة محفوظة</span>
+              <span className="text-xs font-bold text-emerald">{cachedCount} / 604 صفحة محفوظة</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <select value={juzPick} onChange={e => setJuzPick(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
@@ -1129,7 +1129,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <div className="h-2 overflow-hidden rounded-full bg-softgray dark:bg-night">
                   <div className="h-full bg-brand transition-all" style={{ width: `${Math.round((dlState.done / dlState.total) * 100)}%` }} />
                 </div>
-                <p className="text-[11px] text-slate-500">تم تحميل {dlState.done} من {dlState.total} صفحة {dlState.failed ? `(تعذر ${dlState.failed})` : ''}</p>
+                <p className="text-xs text-slate-500">تم تحميل {dlState.done} من {dlState.total} صفحة {dlState.failed ? `(تعذر ${dlState.failed})` : ''}</p>
               </div>
             )}
           </div>}
@@ -1164,7 +1164,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 {filteredSurahs.map(s => (
                   <button key={s[0]} onClick={() => openPageFullScreen(SURAH_START_PAGES[s[0] - 1] || 1)} className="flex items-center justify-between rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-right text-xs font-bold hover:border-emerald/40 dark:border-night-line dark:bg-night">
                     <span>{s[0]}. {s[1]}</span>
-                    <span className="text-[10px] text-slate-500">ص {SURAH_START_PAGES[s[0] - 1] || 1}</span>
+                    <span className="text-xs text-slate-500">ص {SURAH_START_PAGES[s[0] - 1] || 1}</span>
                   </button>
                 ))}
               </div>
@@ -1206,7 +1206,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </select>
             </div>
             {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
-            <p data-testid="prayer-method-line" className="mb-2 text-[11px] text-slate-600 dark:text-slate-300">المواقيت حسب طريقة الهيئة المصرية العامة للمساحة</p>
+            <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة الهيئة المصرية العامة للمساحة</p>
             {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}
             {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت ما اتحدثتش. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
@@ -1223,7 +1223,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </div>
               </div>
             )}
-            <div data-testid="prayer-travel-note" className="mt-3 rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
+            <div data-testid="prayer-travel-note" className="mt-3 rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
               <p className="font-bold text-nile dark:text-white">الصلاة في السفر</p>
               <p>المواقيت دي محسوبة على: {prayers?.gov||(city?PRAYER_CITIES.find(([v])=>v===city)?.[1]:'')||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):'توقيت مصر'}. لو مسافر، غيّر المدينة من القايمة فوق.</p>
               <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
@@ -1241,7 +1241,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
                 <p className="flex items-center gap-1.5 font-extrabold text-nile dark:text-white"><BookOpen size={16} aria-hidden="true"/>منظم ختمة القرآن</p>
-                <select value={khatmahDays} onChange={e=>{const d=Number(e.target.value)||30;setKhatmahDays(d);ls.set('rfq_khatmah_days',d)}} className="rounded-lg border border-line bg-paper px-2 py-0.5 text-[11px] font-bold dark:border-night-line dark:bg-night">
+                <select value={khatmahDays} onChange={e=>{const d=Number(e.target.value)||30;setKhatmahDays(d);ls.set('rfq_khatmah_days',d)}} className="rounded-lg border border-line bg-paper px-2 py-0.5 text-xs font-bold dark:border-night-line dark:bg-night">
                   <option value={15}>ختمة 15 يوماً</option>
                   <option value={30}>ختمة 30 يوماً</option>
                   <option value={60}>ختمة 60 يوماً</option>
@@ -1255,7 +1255,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
               <label className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">تذكير يومي اختياري
                 <input type="time" aria-label="وقت التذكير اليومي" value={khatmahRemind} onChange={e => setKhatmahReminder(e.target.value)} className="rounded-lg border border-line bg-paper px-2 py-1 dark:border-night-line dark:bg-night" dir="ltr" />
-                {!khatmahRemind && <span className="text-[11px] font-semibold text-slate-500">اضغط لتحديد الوقت</span>}
+                {!khatmahRemind && <span className="text-xs font-semibold text-slate-500">اضغط لتحديد الوقت</span>}
                 {khatmahRemind && <button type="button" onClick={() => setKhatmahReminder('')} className="font-bold text-brand underline dark:text-mint">إلغاء</button>}
               </label>
               {khatmahNote && <p role="status" className="text-xs text-slate-500">{khatmahNote}</p>}
@@ -1265,7 +1265,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm">متابعة صلوات اليوم</h3>
-              <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[11px] font-bold text-nile dark:bg-brand/20 dark:text-mint">
+              <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">
                 {fardNames.filter(([k]) => !!todayPrayers[k]).length} / 5 فروض
               </span>
             </div>
@@ -1273,7 +1273,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               {fardNames.map(([k, label]) => {
                 const done = !!todayPrayers[k]
                 return (
-                  <button key={k} onClick={() => togglePrayerDone(k)} className={'flex flex-col items-center gap-1 rounded-2xl border px-0.5 py-2 text-[11px] font-bold whitespace-nowrap transition-all active:scale-95 ' + (done ? 'border-brand bg-brand text-white' : 'border-softgray bg-cream text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300')}>
+                  <button key={k} onClick={() => togglePrayerDone(k)} className={'flex flex-col items-center gap-1 rounded-2xl border px-0.5 py-2 text-xs font-bold whitespace-nowrap transition-all active:scale-95 ' + (done ? 'border-brand bg-brand text-white' : 'border-softgray bg-cream text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300')}>
                     {done ? <CheckCircle2 size={16} /> : <Circle size={16} />}
                     <span>{label}</span>
                   </button>
@@ -1281,8 +1281,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               })}
             </div>
             <div>
-              <p className="mb-2 text-[11px] font-bold text-slate-500">سجل الشهر الحالي</p>
-              <div className="grid grid-cols-7 gap-1 text-center text-[10px]">
+              <p className="mb-2 text-xs font-bold text-slate-500">سجل الشهر الحالي</p>
+              <div className="grid grid-cols-7 gap-1 text-center text-xs">
                 {Array.from({ length: cal.startWeekday }).map((_, i) => <span key={'e' + i} />)}
                 {cal.cells.map(c => (
                   <div key={c.key} title={`${c.key}: ${c.done}/5`} className={'rounded-lg py-1 font-bold ' + (c.done === 5 ? 'bg-brand text-white' : c.done > 0 ? 'bg-mint text-nile dark:bg-brand/35 dark:text-mint' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-400')}>
@@ -1304,7 +1304,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </div>
             <div className="flex flex-wrap gap-1.5">
               {allAdhkarCats.map(c => (
-                <button key={c} onClick={() => { haptic(6); setDhikrCat(c); setDhikrQ('') }} className={'rounded-full px-3 py-1 text-[11px] font-bold transition-colors ' + (!dhikrQ && dhikrCat === c ? 'bg-nile text-white dark:bg-brand' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-300')}>
+                <button key={c} onClick={() => { haptic(6); setDhikrCat(c); setDhikrQ('') }} className={'rounded-full px-3 py-1 text-xs font-bold transition-colors ' + (!dhikrQ && dhikrCat === c ? 'bg-nile text-white dark:bg-brand' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-300')}>
                   {c}
                 </button>
               ))}
@@ -1322,7 +1322,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             const rem = dhikrCounts[item.id] ?? item.count
             return (
               <div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-                <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+                <div className="mb-1.5 flex items-center justify-between gap-2 text-xs text-slate-500">
                   <span className="font-bold text-brand">{item.cat}</span>
                   <span>{item.ref}</span>
                 </div>
@@ -1341,7 +1341,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                           await shareOrDownloadPngBlob(blob, `rafeeq-dhikr-${item.id}.png`, `${item.cat} — تطبيق رفيق`)
                         } catch {}
                       }}
-                      className="rounded-xl border border-brand/25 bg-mint-wash/70 px-2.5 py-1.5 text-[11px] font-extrabold text-brand dark:bg-brand/15 dark:text-mint"
+                      className="rounded-xl border border-brand/25 bg-mint-wash/70 px-2.5 py-1.5 text-xs font-extrabold text-brand dark:bg-brand/15 dark:text-mint"
                     >
                       <Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة الذكر (صورة)
                     </button>
@@ -1371,10 +1371,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <button onClick={bumpTasbeeh} className="mt-8 mb-4 grid h-44 w-44 place-items-center rounded-full border-4 border-mint bg-brand text-white shadow-lg transition-transform active:scale-95">
               <div>
                 <span className="block text-2xl font-extrabold tabular-nums">{tasbeeh}</span>
-                <span className="text-[11px] font-bold text-mint">اضغط للتسبيح</span>
+                <span className="text-xs font-bold text-mint">اضغط للتسبيح</span>
               </div>
             </button>
-            <p className="text-[11px] text-slate-500">الهدف الحالي: {tasbeehTarget} تسبيحة</p>
+            <p className="text-xs text-slate-500">الهدف الحالي: {tasbeehTarget} تسبيحة</p>
           </div>
         </div>
       )}

@@ -17,7 +17,7 @@ export default function ProGate({ title = 'ميزة رفيق برو', descriptio
         </div>
         <h2 className="text-base font-bold text-ink dark:text-softgray">{title} — متاحة لباقة Pro</h2>
         {description && <p className="mx-auto mt-1 max-w-sm text-xs leading-6 text-slate-600 dark:text-slate-300">{description}</p>}
-        <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
           بياناتك المحلية المحفوظة سابقاً آمنة ولن تُحذف، وستظهر فور تفعيل اشتراك Pro.
         </p>
       </div>

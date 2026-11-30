@@ -16,12 +16,12 @@ export default function OfflineModeNotice({ lang = 'ar' }) {
       ? 'No internet right now. The essentials keep working from what is saved on your phone.'
       : 'مفيش نت دلوقتي. الأساسيات شغالة من المحفوظ على موبايلك.'} />
     <button type="button" onClick={() => setShowDetails(v => !v)} aria-expanded={showDetails}
-      className="inline-flex min-h-9 items-center gap-1 rounded-full bg-amber-100/80 px-3 text-[11px] font-bold text-amber-950 dark:bg-amber-500/15 dark:text-amber-100">
+      className="inline-flex min-h-9 items-center gap-1 rounded-full bg-amber-100/80 px-3 text-xs font-bold text-amber-950 dark:bg-amber-500/15 dark:text-amber-100">
       <WifiOff size={12} aria-hidden="true" />
       {en ? 'What works offline?' : 'إيه اللي شغال أوفلاين؟'}
       {showDetails ? <ChevronUp size={12} aria-hidden="true" /> : <ChevronDown size={12} aria-hidden="true" />}
     </button>
-    {showDetails && <div className="space-y-2 rounded-2xl border border-amber-300/70 bg-amber-50/60 p-3 text-[11px] leading-5 dark:border-amber-500/30 dark:bg-amber-950/20">
+    {showDetails && <div className="space-y-2 rounded-2xl border border-amber-300/70 bg-amber-50/60 p-3 text-xs leading-5 dark:border-amber-500/30 dark:bg-amber-950/20">
       <div>
         <p className="mb-1 font-extrabold text-emerald-900 dark:text-emerald-200">{en ? 'Working now' : 'شغال دلوقتي'}</p>
         <ul className="flex flex-wrap gap-1.5">{works.map(x => <li key={x.id} className="rounded-full bg-white px-2.5 py-1 font-semibold text-nile shadow-sm dark:bg-night-2 dark:text-slate-200">{x.label}</li>)}</ul>

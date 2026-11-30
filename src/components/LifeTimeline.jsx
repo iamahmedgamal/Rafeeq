@@ -174,7 +174,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
       >
         <Sparkles size={20} />
         {items.length > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-[16px] place-items-center rounded-full bg-amber-500 px-1 text-[9px] font-extrabold text-nile ring-2 ring-white dark:ring-night">
+          <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-[16px] place-items-center rounded-full bg-amber-500 px-1 text-xs font-extrabold text-nile ring-2 ring-white dark:ring-night">
             {items.length}
           </span>
         )}
@@ -189,7 +189,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
                 <span className="grid h-8 w-8 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/20"><Sparkles size={16} /></span>
                 <div>
                   <h3 className="text-sm font-extrabold text-nile dark:text-white">إجراءات سريعة</h3>
-                  <p className="text-[10px] text-slate-500">اختصاراتك اليومية في ضغطة واحدة</p>
+                  <p className="text-xs text-slate-500">اختصاراتك اليومية في ضغطة واحدة</p>
                 </div>
               </div>
               <button type="button" onClick={() => setOpen(false)} className="rf-icon-btn" aria-label="إغلاق"><X size={17} /></button>
@@ -200,28 +200,28 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
                 <BookOpen size={17} className="shrink-0 text-brand" />
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">ورد المصحف</p>
-                  <p className="text-[10px] font-bold text-brand" dir="ltr">ص {mushafPage} / 604</p>
+                  <p className="text-xs font-bold text-brand" dir="ltr">ص {mushafPage} / 604</p>
                 </div>
               </button>}
               {enabled('bills')&&<button type="button" onClick={() => go('bills')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
                 <Mic size={18} aria-hidden="true"/>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">مصروف بالصوت</p>
-                  <p className="text-[10px] text-slate-500">سجّل مصاريفك</p>
+                  <p className="text-xs text-slate-500">سجّل مصاريفك</p>
                 </div>
               </button>}
               {enabled('family')&&<button type="button" onClick={() => go('family')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
                 <Pill size={18} aria-hidden="true"/>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">حرارة / دواء</p>
-                  <p className="text-[10px] text-slate-500">ملف الأسرة</p>
+                  <p className="text-xs text-slate-500">ملف الأسرة</p>
                 </div>
               </button>}
               {enabled('vault')&&<button type="button" onClick={() => go('vault')} className="flex items-center gap-2.5 rounded-2xl border border-line bg-paper p-3 text-right transition hover:border-brand dark:border-night-line dark:bg-night">
                 <Lock size={18} aria-hidden="true"/>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-extrabold text-nile dark:text-white">حفظ مستند</p>
-                  <p className="text-[10px] text-slate-500">الخزنة المشفّرة</p>
+                  <p className="text-xs text-slate-500">الخزنة المشفّرة</p>
                 </div>
               </button>}
             </div>
@@ -240,7 +240,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
 
             {items.length > 0 && (
               <div className="space-y-1.5 border-t border-line pt-2.5 dark:border-night-line">
-                <p className="flex items-center gap-1 text-[11px] font-bold text-slate-500">
+                <p className="flex items-center gap-1 text-xs font-bold text-slate-500">
                   <CalendarClock size={13} className="text-brand" />
                   <span>تنبيهاتك القادمة</span>
                 </p>
@@ -255,7 +255,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
                       {iconFor(item.type)}
                       <div className="min-w-0">
                         <p className="truncate text-xs font-bold text-nile dark:text-white">{item.title}</p>
-                        <p className="truncate text-[10px] text-slate-500">{item.sub}</p>
+                        <p className="truncate text-xs text-slate-500">{item.sub}</p>
                       </div>
                     </div>
                     <ChevronLeft size={14} className="shrink-0 text-slate-400" />

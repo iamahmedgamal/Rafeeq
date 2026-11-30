@@ -13,18 +13,18 @@ export default function TransferTips() {
   return (
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3" data-testid="transfer-tips">
       <h3 className="font-bold text-sm text-nile dark:text-white">اروح ازاي؟ نصايح تحويل من تجارب ناس</h3>
-      <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">دي مشاوير مفيش لها خط واحد. الإجابات من تجارب مستخدمين اتفق عليها أكتر من تعليق، مش جدول رسمي ومن غير أسعار. اتأكد من الموقف قبل ما تتحرك.</p>
+      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">دي مشاوير مفيش لها خط واحد. الإجابات من تجارب مستخدمين اتفق عليها أكتر من تعليق، مش جدول رسمي ومن غير أسعار. اتأكد من الموقف قبل ما تتحرك.</p>
       <input value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث باسم المكان..." className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white" />
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
         {rows.map(t => (
           <div key={t.id} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
             <p className="font-extrabold text-nile dark:text-white">{t.from} ← {t.to}</p>
             <p className="leading-5 text-slate-700 dark:text-slate-200">{t.summary}</p>
-            <ol className="list-decimal space-y-0.5 pr-5 text-[11px] leading-5 text-slate-600 dark:text-slate-300">
+            <ol className="list-decimal space-y-0.5 pr-5 text-xs leading-5 text-slate-600 dark:text-slate-300">
               {t.steps.map((s, i) => <li key={i}>{MODE[s.mode] || s.mode}: {s.detail}</li>)}
             </ol>
-            {t.caveats && <p className="text-[10px] leading-5 text-amber-800 dark:text-amber-200">{t.caveats}</p>}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-500">
+            {t.caveats && <p className="text-xs leading-5 text-amber-800 dark:text-amber-200">{t.caveats}</p>}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
               <span>{CONF[t.confidence] || t.confidence}</span>
               <span>آخر مراجعة <bdi>{dmy(t.checkedAt)}</bdi></span>
               {t.evidence.filter(e => /^https:\/\//.test(e.url)).map((e, i) => <a key={i} href={e.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a>)}

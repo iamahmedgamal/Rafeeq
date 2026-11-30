@@ -32,14 +32,14 @@ export default function DataBackupCard() {
   return (
     <section className="space-y-2 rounded-2xl bg-white p-3 shadow-sm dark:bg-night-2">
       <h3 className="text-[13px] font-extrabold text-ink dark:text-softgray">نسخة احتياطية للأسرة والمصروفات (برو)</h3>
-      <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">ملف مشفر بكلمة سر من اختيارك، بيتحفظ على موبايلك بس. تقدر تنقله لموبايل جديد.</p>
+      <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">ملف مشفر بكلمة سر من اختيارك، بيتحفظ على موبايلك بس. تقدر تنقله لموبايل جديد.</p>
       <input type="password" autoComplete="off" value={pass} onChange={e => setPass(e.target.value)} placeholder="كلمة سر النسخة" className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-[13px] dark:border-night dark:bg-night" />
       <div className="flex gap-2">
         <button type="button" disabled={busy || !pass} onClick={save} className="rf-tap min-h-[44px] flex-1 rounded-xl bg-brand text-[12px] font-bold text-white disabled:opacity-50">احفظ نسخة</button>
         <button type="button" disabled={busy || !pass} onClick={() => fileRef.current?.click()} className="rf-tap min-h-[44px] flex-1 rounded-xl bg-paper text-[12px] font-bold text-brand disabled:opacity-50 dark:bg-night">استرجع من ملف</button>
         <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={restore} />
       </div>
-      {msg && <p role="status" className="text-[11px] font-bold text-brand">{msg}</p>}
+      {msg && <p role="status" className="text-xs font-bold text-brand">{msg}</p>}
     </section>
   )
 }

@@ -157,7 +157,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(t,s.id)
     return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-night-line">
       <button onClick={()=>setDocHave(p=>({...p,[key]:!p[key]}))} className="flex items-center gap-2 text-right">{docHave[key]?<CheckSquare size={18} className="text-emerald"/>:<Square size={18}/>}<span className={docHave[key]?'line-through opacity-60':''}>{t}</span></button>
-      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-[11px] font-bold text-brand dark:text-mint">إزاي أطلعها؟</button>}
+      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand dark:text-mint">إزاي أطلعها؟</button>}
     </div>}
 
   if(view==='trips'){
@@ -185,7 +185,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         <button onClick={()=>{haptic(10);const txt='مشاويري من تطبيق رفيق:\n'+rows.map(r=>'• '+r.s.name+(r.v?' ('+r.v.name+')':'')).join('\n')+'\nإجمالي الرسوم التقديرية: '+(rows.some(r=>r.v?.removedVariant)?'غير متاح':total+' ج')+'\nالأوراق الناقصة: '+(rows.some(r=>r.v?.removedVariant)?'غير متاحة للحالة المحذوفة':Object.keys(missing).length?Object.keys(missing).join('، '):'كل الأوراق جاهزة')+'\n'+withReferral(SHARE_SITE,ownReferral());if(isNative()){import('@capacitor/share').then(({Share})=>Share.share({title:'مشاويري من رفيق',text:txt})).catch(()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'))}else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Share2 size={14}/>مشاركة مشواري واتساب</button>
         <div><p className="mb-1 text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'الأوراق الناقصة: غير متاحة للحالة المحذوفة':`الأوراق الناقصة (${Object.keys(missing).length})`}</p>
           {Object.keys(missing).length?<ul className="space-y-1.5">{Object.entries(missing).map(([d,ss])=>{const dep=findDep(d,'')
-            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{ss.length>1?` (مطلوبة في ${ss.length} مشاوير)`:''}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-[11px] font-bold text-brand dark:text-mint">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?'قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.':'كل الأوراق جاهزة معاك.'}</p>}
+            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{ss.length>1?` (مطلوبة في ${ss.length} مشاوير)`:''}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand dark:text-mint">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?'قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.':'كل الأوراق جاهزة معاك.'}</p>}
         </div></div>}
     </div>}
 
@@ -205,7 +205,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           <h2 className="text-lg font-extrabold text-nile dark:text-white">{lang==='en'?'Step-by-Step Document Prep':'خلينا نجهز الورق خطوة بخطوة'}</h2>
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?pickLang(cur,'name',lang):'خدمة '+cur.name}</p>
         </div>
-        <button onClick={()=>{setView('trips')}} className="inline-flex items-center gap-1 rounded-full bg-brand/15 px-3 py-1.5 text-[11px] font-bold text-brand dark:text-mint"><ShoppingBag size={13}/>{trips.length}</button>
+        <button onClick={()=>{setView('trips')}} className="inline-flex items-center gap-1 rounded-full bg-brand/15 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={13}/>{trips.length}</button>
       </div>
 
       {/* 5-Step Progress Stepper */}
@@ -216,7 +216,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             {idx<4&&<div className={'mx-1 h-0.5 flex-1 rounded-full '+(n<activeStep?'bg-brand':'bg-slate-200 dark:bg-night-line')}/>}
           </div>)}
         </div>
-        <p className="mt-2 text-center text-[11px] font-bold text-slate-500 dark:text-slate-400 rf-num">الخطوة {activeStep} من 5</p>
+        <p className="mt-2 text-center text-xs font-bold text-slate-500 dark:text-slate-400 rf-num">الخطوة {activeStep} من 5</p>
       </div>
 
       {/* Cost, time and where to go: first thing under the stepper */}
@@ -225,14 +225,14 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             const est=feeEstimate(pf,depFees),feeUnconfirmed=est.unconfirmed,extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
             const dynDur=dynamicDuration(pf?.label,pf?.state,feeUnconfirmed,estDuration)
             return <>
-              {!feeUnconfirmed&&ds.length>0&&extraDocsFee>0&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-[11px] flex items-center justify-between gap-2">
+              {!feeUnconfirmed&&ds.length>0&&extraDocsFee>0&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-xs flex items-center justify-between gap-2">
                 <span className="font-bold text-nile dark:text-mint">إجمالي تقديري (الإجراء + أوراق ناقصة):</span>
                 <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}</span>
               </div>}
               <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
-                <div className="px-2"><p className="text-[10px] text-slate-500">{feeUnconfirmed?'الرسوم (المبلغ الحالي)':extraDocsFee>0?'الإجمالي التقديري':'الرسوم الاسترشادية'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{feeUnconfirmed?'غير مؤكد':formatFeeRange(totalRange)}</p></div>
-                <div className="px-2"><p className="text-[10px] text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{dynDur}</p></div>
-            <div className="px-2"><p className="text-[10px] text-slate-500">تروح فين؟</p><p className="mt-0.5 text-[11px] font-extrabold text-brand leading-4">{office}</p><button type="button" onClick={()=>document.getElementById('svc-places')?.scrollIntoView({block:'start'})} className="text-[11px] font-bold text-brand underline dark:text-mint">شوف المكاتب</button></div>
+                <div className="px-2"><p className="text-xs text-slate-500">{feeUnconfirmed?'الرسوم (المبلغ الحالي)':extraDocsFee>0?'الإجمالي التقديري':'الرسوم الاسترشادية'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{feeUnconfirmed?'غير مؤكد':formatFeeRange(totalRange)}</p></div>
+                <div className="px-2"><p className="text-xs text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{dynDur}</p></div>
+            <div className="px-2"><p className="text-xs text-slate-500">تروح فين؟</p><p className="mt-0.5 text-xs font-extrabold text-brand leading-4">{office}</p><button type="button" onClick={()=>document.getElementById('svc-places')?.scrollIntoView({block:'start'})} className="text-xs font-bold text-brand underline dark:text-mint">شوف المكاتب</button></div>
               </div></>
           })()}
       {!!vs.length&&<div className="grid grid-cols-2 gap-2">
@@ -240,7 +240,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         {vs.map((x,i)=>{const isAct=v&&v.id===x.id;const oddLast=vs.length%2===1&&i===vs.length-1;return <button key={x.id} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={(oddLast?'col-span-2 ':'')+'flex flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white p-3 text-center transition-all dark:bg-night-2 '+(isAct?'border-2 border-brand bg-brand/10 text-nile shadow-sm dark:bg-brand/20 dark:text-white':'border-slate-200/80 text-slate-600 dark:border-night-line dark:text-slate-300')}>
           <span className={'grid h-8 w-8 place-items-center rounded-xl '+(isAct?'bg-brand text-white':'bg-paper text-brand dark:bg-night')}><FileText size={16}/></span>
           <span className="text-xs font-extrabold leading-snug">{x.name}</span>
-          {x.goto&&<span className="text-[9px] font-bold text-brand">صفحة مستقلة</span>}
+          {x.goto&&<span className="text-xs font-bold text-brand">صفحة مستقلة</span>}
         </button>})}
       </div>}
       {!!SVC_GROUPS[cur.id]?.length&&<div className="space-y-2"><p className="text-xs font-extrabold text-slate-600 dark:text-slate-300">حالات تانية قريبة</p><div className="flex flex-wrap gap-2">{SVC_GROUPS[cur.id].map(id=>byId(id)).filter(Boolean).map(m=><button key={m.id} type="button" onClick={()=>goSvc(m.id)} className="min-h-10 rounded-full border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{m.name}</button>)}</div></div>}
@@ -251,7 +251,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {!!ds.length&&<div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-xl bg-brand/15 text-brand"><FileText size={15}/></span><h3 className="text-sm font-extrabold text-nile dark:text-white">راجع المستندات</h3></div>
-              <span className="rounded-full bg-paper px-2.5 py-0.5 text-[11px] font-bold text-brand dark:bg-night rf-num">{doneDocs} / {ds.length}</span>
+              <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} / {ds.length}</span>
             </div>
             <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200/70 dark:divide-night-line dark:border-night-line">
               {ds.map((d,i)=>{const key=dk(cur,v,i),checked=!!docHave[key],dep=findDep(d,cur.id)
@@ -259,15 +259,15 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                   <button type="button" onClick={()=>{haptic(6);setDocHave(p=>({...p,[key]:!p[key]}))}} className="flex flex-1 items-center justify-between gap-2 text-right">
                     <span className={'text-xs font-bold '+(checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{d}</span>
                     {checked
-                      ?<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-[10px] font-extrabold text-white"><CheckCircle2 size={11}/>معايا</span>
+                      ?<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-xs font-extrabold text-white"><CheckCircle2 size={11}/>معايا</span>
                       :<span className="h-4 w-4 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
                   </button>
-                  {dep&&!checked&&<button type="button" onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-[10px] font-bold text-brand">إزاي أطلعها؟</button>}
+                  {dep&&!checked&&<button type="button" onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand">إزاي أطلعها؟</button>}
                 </div>})}
             </div>
           </div>}
 
-          {!!fs.length&&<div className="ps-12"><h3 className="mb-1.5 text-xs font-extrabold text-nile dark:text-white">سرعة الاستخراج والرسوم (جنيه)</h3><div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'flex items-start justify-between gap-3 rounded-2xl border px-3 py-2 text-start text-xs rf-num '+(on?'border-brand bg-brand/10 font-bold text-nile dark:text-white':'border-slate-200 dark:border-night-line')}><span className="min-w-0 flex-1 break-words">{x.label}{feeTag(x)&&<span className="ms-1.5 inline-block rounded-md bg-gold/20 px-1.5 text-[10px] font-bold text-amber-700 dark:text-gold">{feeTag(x)}</span>}</span><span className="max-w-[45%] shrink-0 break-words text-end">{x.price}</span></button>})}</div></div>}
+          {!!fs.length&&<div className="ps-12"><h3 className="mb-1.5 text-xs font-extrabold text-nile dark:text-white">سرعة الاستخراج والرسوم (جنيه)</h3><div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'flex items-start justify-between gap-3 rounded-2xl border px-3 py-2 text-start text-xs rf-num '+(on?'border-brand bg-brand/10 font-bold text-nile dark:text-white':'border-slate-200 dark:border-night-line')}><span className="min-w-0 flex-1 break-words">{x.label}{feeTag(x)&&<span className="ms-1.5 inline-block rounded-md bg-gold/20 px-1.5 text-xs font-bold text-amber-700 dark:text-gold">{feeTag(x)}</span>}</span><span className="max-w-[45%] shrink-0 break-words text-end">{x.price}</span></button>})}</div></div>}
           {!!st.length&&<div className="ps-12"><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{st.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
 
 
@@ -277,8 +277,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {Array.isArray(v?.sources)&&<div className="flex flex-col gap-1 text-xs">{v.sources.filter(source=>/^https:\/\//.test(source.url)).map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{source.label}</a>)}</div>}
           {cur.radarNote?.verification==='unconfirmed'&&<p data-testid="service-radar-note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة لسه ما اتأكدتش من مصدر رسمي: {cur.radarNote.text}. <a href={/^https:\/\//.test(cur.radarNote.sourceUrl||'')?cur.radarNote.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الملاحظة</a>. الملاحظة مش استبدال للرسوم أو الأوراق المعروضة، ومش مراجعة جديدة لكل حقول الخدمة.</p>}
           {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-source" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">فيه حقول اتعدّلت يدويًا ولسه ما اتأكدتش: {(Array.isArray(cur.contentEdit.fields)?cur.contentEdit.fields:[]).map(k=>({name:'اسم الخدمة',online:'طريقة التقديم',docs:'الأوراق',steps:'الخطوات',fees:'الرسوم',link:'الرابط',note:'الملاحظة',source:'المصدر'}[k]||k)).join('، ')}. مصدر الإدخال: {cur.contentEdit.source}. تاريخ التسجيل: <bdi dir="ltr">{String(cur.contentEdit.recordedAt||'').slice(0,10)}</bdi>. ده مش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم تحت يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
-          {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر: <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
-          {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من فريق رفيق. المصدر: <a href={v.contentSource.url} target="_blank" rel="noreferrer" className="underline">{v.contentSource.url}</a> (تاريخ {v.contentSource.date})</p>}
+          {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر: <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
+          {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من فريق رفيق. المصدر: <a href={v.contentSource.url} target="_blank" rel="noreferrer" className="underline">{v.contentSource.url}</a> (تاريخ {v.contentSource.date})</p>}
           {(()=>{const m=maskedVariantFields(cur,BUILTIN.find(b=>b.id===cur.id),v);return m.length>0&&<p data-testid="variant-masks-live-edit" className="rounded-xl bg-amber-50 p-2.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">اتعدّلت بيانات الخدمة الأساسية، لكن ({m.map(f=>VARIANT_FIELD_LABELS[f]).join('، ')}) للحالة دي لسه من دليل التطبيق ومش متأثرة بالتعديل. راجع المصدر الرسمي.</p>})()}
           {vs.length>0&&<p className="text-xs text-slate-500 dark:text-slate-400">{VARIANTS_NOTE}</p>}
           {cur.note&&<div className="space-y-1.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{String(cur.note).split('\n').map((line,i)=><p key={i}>{line}</p>)}</div>}
@@ -286,12 +286,12 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             <div className="rounded-xl border border-softgray bg-cream p-3 text-xs dark:border-night-line dark:bg-night">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold text-ink dark:text-softgray">المصدر: {cur.source || g.sourceLabel}</span>
-                <span className="rounded-full bg-mint/50 px-2 py-0.5 text-[10px] font-bold text-navy dark:bg-emerald/20 dark:text-mint">
+                <span className="rounded-full bg-mint/50 px-2 py-0.5 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">
                   {g.feeType === 'official' ? 'رسوم رسمية' : g.feeType === 'unconfirmed' ? 'الرسوم الحالية غير مؤكدة' : 'تقدير استرشادي — راجع الجهة'}
                 </span>
               </div>
               <CatalogEvidence record={cur} lang={lang}/>
-              <p className="text-[10px] leading-4 text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق مبادرة مستقلة ومش تابعة لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
+              <p className="text-xs leading-4 text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق مبادرة مستقلة ومش تابعة لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
             </div>
           ) })()}
           <Report s={cur}/>
@@ -319,7 +319,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       <div role="group" aria-label="تصنيف الخدمات" className="-mx-1 flex gap-1.5 overflow-x-auto px-3 pb-1 [mask-image:linear-gradient(to_right,transparent,black_36px,black_calc(100%-36px),transparent)]">{['الكل',...Object.keys(SVC_CATS)].map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>setCat(c)} className={'min-h-10 shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {[...filtered].sort((a,b)=>(favs.includes(b.id)?1:0)-(favs.includes(a.id)?1:0)).map(s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
-      <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-[11px] font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</span>}</button>
+      <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-xs font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</span>}</button>
       <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-2.5 '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
       <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-nile dark:text-mint">افتح</span>
     </div>})}
@@ -335,7 +335,7 @@ function Emergency({lang='ar',extra=[]}){
   const label=(n,p)=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return enE?enE.n:n}
   return <div className="space-y-3">
     {big.length>0&&<div className="grid grid-cols-3 gap-2" data-testid="emergency-big">{big.map(([n,p])=><a key={p} href={'tel:'+p} aria-label={label(n,p)+' '+p} className="rf-press flex min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-white p-3 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><span className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand dark:text-mint"><Phone size={20}/></span><span className="text-sm font-bold">{label(n,p)}</span><span className="text-lg font-black text-brand dark:text-mint" dir="ltr">{p}</span></a>)}</div>}
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{rest.map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{rest.map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
   </div>
 }
 
@@ -355,7 +355,7 @@ function PfGroup({id,title,children,note}){
   return <section id={id} className="mb-5 scroll-mt-20">
     {title&&<h2 className="mb-2 px-1 text-[12px] font-bold tracking-wide text-slate-500 dark:text-slate-400">{title}</h2>}
     <div className="overflow-hidden rounded-[20px] border border-line bg-white dark:border-night-line dark:bg-night-2">{children}</div>
-    {note&&<p className="mt-1.5 px-1 text-[11px] leading-5 text-slate-500 dark:text-slate-400">{note}</p>}
+    {note&&<p className="mt-1.5 px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>}
   </section>
 }
 function PfRow({icon:I,label,hint,onClick,href,danger,badge,end}){
@@ -363,9 +363,9 @@ function PfRow({icon:I,label,hint,onClick,href,danger,badge,end}){
     <span className={'grid h-9 w-9 shrink-0 place-items-center rounded-xl '+(danger?'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300':'bg-mint-wash text-brand dark:bg-brand/15 dark:text-brand-light')}><I size={17}/></span>
     <span className="min-w-0 flex-1 text-start">
       <span className={'block text-[14px] font-semibold '+(danger?'text-rose-700 dark:text-rose-300':'text-nile dark:text-white')}>{label}</span>
-      {hint&&<span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">{hint}</span>}
+      {hint&&<span className="block truncate text-xs text-slate-500 dark:text-slate-400">{hint}</span>}
     </span>
-    {badge>0&&<span className="rounded-full bg-brand px-2 py-0.5 text-[11px] font-bold text-white">{badge}</span>}
+    {badge>0&&<span className="rounded-full bg-brand px-2 py-0.5 text-xs font-bold text-white">{badge}</span>}
     {end===undefined?<ChevronLeft size={17} className="shrink-0 text-slate-300 ltr:rotate-180 dark:text-slate-500"/>:end}
   </>
   const cls='flex w-full items-center gap-3 border-b border-line px-4 py-3 last:border-0 transition-colors hover:bg-paper active:bg-paper dark:border-night-line dark:hover:bg-night'
@@ -476,24 +476,24 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <div className="min-w-0 flex-1">
               <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||cColor):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" style={{textAlign:'start'}}>@{cUsername}</p>}
-              <p className="truncate text-[11px] text-white/60" dir="ltr" style={{textAlign:'start'}}>{au.email}</p>
+              <p className="truncate text-xs text-white/60" dir="ltr" style={{textAlign:'start'}}>{au.email}</p>
             </div>
             <button type="button" onClick={()=>setSheet('edit')} className="shrink-0 rounded-xl bg-white/12 px-3 py-2 text-[12px] font-bold text-white ring-1 ring-white/20 hover:bg-white/20">{en?'Edit':'تعديل'}</button>
           </div>
         </div>
         {!!(seasonalBadges.length+profileStickers.length)&&<div className="flex flex-wrap gap-2 px-4 py-2">{seasonalBadges.map(badge=><span key={badge.id} className="rounded-full bg-mint-wash px-2 py-1 text-xs font-bold text-nile">{badge.symbol} {badge.label}</span>)}{profileStickers.map(sticker=><span key={sticker.id} title={sticker.label} className="rounded-full bg-paper px-2 py-1 text-xs font-bold text-nile">{sticker.icon} {sticker.label}</span>)}</div>}
         <div className="grid grid-cols-3 divide-x divide-line border-b border-line text-center rtl:divide-x-reverse dark:divide-night-line dark:border-night-line">
-          <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.points||0}</p><p className="text-[11px] text-slate-500">{en?'Points':'نقطة'}</p></div>
-          <div className="px-2 py-3"><p className={'mx-auto inline-block rounded-full px-2.5 py-0.5 text-[12px] font-bold '+tier.bg+' '+tier.text}>{tier.label}</p><p className="mt-1 text-[11px] text-slate-500">{en?'Level':'المستوى'}</p></div>
-          <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.referralsCount||0}</p><p className="text-[11px] text-slate-500">{en?'Invites':'دعوة'}</p></div>
+          <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.points||0}</p><p className="text-xs text-slate-500">{en?'Points':'نقطة'}</p></div>
+          <div className="px-2 py-3"><p className={'mx-auto inline-block rounded-full px-2.5 py-0.5 text-[12px] font-bold '+tier.bg+' '+tier.text}>{tier.label}</p><p className="mt-1 text-xs text-slate-500">{en?'Level':'المستوى'}</p></div>
+          <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.referralsCount||0}</p><p className="text-xs text-slate-500">{en?'Invites':'دعوة'}</p></div>
         </div>
-        {!!cStats.badges.length&&<div className="flex flex-wrap gap-1.5 border-b border-line px-4 py-3 dark:border-night-line">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-[10px] font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}
+        {!!cStats.badges.length&&<div className="flex flex-wrap gap-1.5 border-b border-line px-4 py-3 dark:border-night-line">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-xs font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}
         {myRefCode&&<div className="p-4">
           <div className="flex items-center gap-3 rounded-2xl border border-dashed border-brand/40 bg-mint-wash/50 p-3 dark:bg-brand/10">
             <Gift size={20} className="shrink-0 text-brand"/>
             <div className="min-w-0 flex-1">
               <p className="text-[12px] font-bold text-nile dark:text-white">{en?'Your invite code':'كود الدعوة بتاعك'}</p>
-              <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">{en?`Friend gets ${remoteCfg?.communityPointsRules?.referralInvitee??5} pts & you get ${remoteCfg?.communityPointsRules?.referralInviter??15} pts`:`صاحبك ياخد ${remoteCfg?.communityPointsRules?.referralInvitee??5} نقط وانت تاخد ${remoteCfg?.communityPointsRules?.referralInviter??15}`}</p>
+              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?`Friend gets ${remoteCfg?.communityPointsRules?.referralInvitee??5} pts & you get ${remoteCfg?.communityPointsRules?.referralInviter??15} pts`:`صاحبك ياخد ${remoteCfg?.communityPointsRules?.referralInvitee??5} نقط وانت تاخد ${remoteCfg?.communityPointsRules?.referralInviter??15}`}</p>
             </div>
             <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);haptic(8);setCMsg('تم نسخ كود الدعوة ✓')}} className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 font-mono text-[13px] font-extrabold tracking-wider text-brand shadow-sm dark:bg-night-2" dir="ltr" aria-label="نسخ كود الدعوة">{myRefCode}<Copy size={13}/></button>
           </div>
@@ -553,7 +553,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <a className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-paper py-2.5 text-xs font-bold text-nile dark:bg-night dark:text-white" href={PAYPAL} target="_blank" rel="noreferrer"><PayPalLogo/>PayPal</a>
         </div>
         </>}
-        {!!socials.length&&<div className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3 dark:border-night-line">{socials.map(([l,u])=><a key={l} href={u} target="_blank" rel="noreferrer" className="rounded-lg bg-paper px-3 py-1.5 text-[11px] font-bold text-nile dark:bg-night dark:text-slate-200">{l}</a>)}</div>}
+        {!!socials.length&&<div className="mt-3 flex flex-wrap gap-1.5 border-t border-line pt-3 dark:border-night-line">{socials.map(([l,u])=><a key={l} href={u} target="_blank" rel="noreferrer" className="rounded-lg bg-paper px-3 py-1.5 text-xs font-bold text-nile dark:bg-night dark:text-slate-200">{l}</a>)}</div>}
       </div>
     </section>}
 
@@ -562,7 +562,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <PfRow icon={Trash2} danger label={en?'Delete my account & data':'حذف حسابي وبياناتي'} hint="نهائي ومش بيرجع" onClick={()=>setDelOpen(true)} end={null}/>
     </PfGroup>}
     <ConfirmModal open={delOpen} danger title="حذف الحساب والبيانات" message="هل أنت متأكد من حذف حسابك وبياناتك السحابية نهائياً؟ لا يمكن التراجع عن هذا الإجراء." confirmText="نعم، احذف نهائياً" onCancel={()=>setDelOpen(false)} onConfirm={deleteAccount}/>
-    <p className="pb-2 text-center text-[11px] text-slate-600 dark:text-slate-400" dir="ltr">Rafeeq v{installed.version} · build {installed.build}</p>
+    <p className="pb-2 text-center text-xs text-slate-600 dark:text-slate-400" dir="ltr">Rafeeq v{installed.version} · build {installed.build}</p>
 
         <PfSheet open={sheet==='widgets'} onClose={closeSheet} title={en?'Home screen widgets':'ويدجت الشاشة الرئيسية'}>
       <div className="space-y-3 text-xs">
@@ -572,7 +572,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <div className="space-y-2">
           {WIDGET_DEFS.map(w=><div key={w.id} className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night">
             <p className="font-extrabold text-nile dark:text-white">{w.title}</p>
-            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">{w.desc}</p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{w.desc}</p>
           </div>)}
         </div>
         <button type="button" onClick={async()=>{const r=await syncAllWidgets();setCMsg(r.ok?'تمت مزامنة بيانات الويدجت بنجاح':'تعذرت المزامنة');closeSheet()}} className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">تحديث ومزامنة بيانات الويدجت الآن</button>
@@ -580,14 +580,14 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     </PfSheet>
     <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':'تعديل البروفايل'}>
       <form onSubmit={saveCommunityProf} className="space-y-4">
-        <div className="flex flex-col items-center gap-1"><AvatarSvg avatarId={prevAv||shownAvatar} frameId={prevFrame||shownFrame} studioAvatar={prevAv||prevFrame?null:studioAvatar} studioFrame={prevAv||prevFrame?null:studioFrame} isPro={profIsPro||!!(prevAv||prevFrame)} size="md"/>{(prevAv||prevFrame)&&<p role="status" className="text-[11px] font-bold text-gold">معاينة بس. محتاج رفيق برو عشان تستخدمه. <button type="button" onClick={()=>{setPrevAv('');setPrevFrame('')}} className="underline">إلغاء المعاينة</button></p>}</div>
+        <div className="flex flex-col items-center gap-1"><AvatarSvg avatarId={prevAv||shownAvatar} frameId={prevFrame||shownFrame} studioAvatar={prevAv||prevFrame?null:studioAvatar} studioFrame={prevAv||prevFrame?null:studioFrame} isPro={profIsPro||!!(prevAv||prevFrame)} size="md"/>{(prevAv||prevFrame)&&<p role="status" className="text-xs font-bold text-gold">معاينة بس. محتاج رفيق برو عشان تستخدمه. <button type="button" onClick={()=>{setPrevAv('');setPrevFrame('')}} className="underline">إلغاء المعاينة</button></p>}</div>
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">الاسم الظاهر للناس</span><input value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
-        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-[10px] text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
+        <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-xs text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
           <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv||avatarOwned(a.id)),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
         </div>
-        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)}} className={'rounded-xl px-2.5 py-1.5 text-[11px] font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
+        <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)}} className={'rounded-xl px-2.5 py-1.5 text-xs font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
         {studioAssets.length>0&&<div className="space-y-3">
           {Object.entries({avatar:lang==='en'?'Studio avatars':'صور الاستوديو',frame:lang==='en'?'Studio frames':'إطارات الاستوديو',background:lang==='en'?'Backgrounds':'الخلفيات'}).map(([kind,label])=>{
             const rows=studioAssets.filter(asset=>asset.kind===kind)
@@ -605,7 +605,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             </fieldset>
           })}
         </div>}
-        {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">لون الاسم المتوهج (رفيق برو)</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-[11px] font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
+        {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">لون الاسم المتوهج (رفيق برو)</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
         {cMsg&&<p className="text-[12px] font-bold text-brand">{cMsg}</p>}
         <button type="submit" disabled={cBusy} className="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{cBusy?'جاري الحفظ...':'حفظ'}</button>
       </form>
@@ -614,7 +614,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <PfSheet open={sheet==='notif'} onClose={closeSheet} title="تنبيهات الصلاة والنغمات">
       <div className="space-y-4 text-xs">
         <div>
-          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">كل صلاة</p><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="shrink-0 whitespace-nowrap rounded-lg bg-rose-50 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم الكل</button></div>
+          <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">كل صلاة</p><button type="button" onClick={()=>updPref({...nprefs,prayers:{Fajr:'off',Dhuhr:'off',Asr:'off',Maghrib:'off',Isha:'off'}})} className="shrink-0 whitespace-nowrap rounded-lg bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">كتم الكل</button></div>
           <div className="overflow-hidden rounded-2xl border border-line dark:border-night-line">
             {[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']].map(([k,lbl])=>(
               <div key={k} className="flex items-center justify-between gap-2 border-b border-line px-3 py-2 last:border-0 dark:border-night-line">
@@ -630,7 +630,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         </div>
         <div>
           <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">نمط التنبيه</p>
-            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{previewPlaying?'إيقاف':'اسمع'}</button>
+            <button type="button" onClick={async()=>{if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false);return}setTestMsg('');setPreviewPlaying(true);const r=await previewAdhanSound(nprefs.muezzin,nprefs.adhanStyle,()=>setPreviewPlaying(false),'Fajr');if(!r?.ok){setPreviewPlaying(false);setTestMsg(r?.reason==='silent'?'الوضع صامت حالياً.':'تعذر تشغيل الصوت، تأكد من رفع صوت الجهاز.')}}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>{previewPlaying?'إيقاف':'اسمع'}</button>
           </div>
           <PfSegment value={nprefs.adhanStyle} onChange={v=>updPref({...nprefs,adhanStyle:v})} options={ADHAN_STYLES.map(s=>[s.id,s.label])}/>
         </div>
@@ -640,11 +640,11 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         </div>
         <div>
           <div className="mb-2 flex items-center justify-between"><p className="text-[12px] font-semibold text-slate-500">{(HEALTH_FEATURES?'نغمة الأدوية والأسرة والرسائل':'نغمة التذكيرات والرسائل')}</p>
-            {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'tone1');setTestMsg(ok?'تم تشغيل نغمة الإشعار':'تأكد من رفع صوت الموبايل.')}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-[11px] font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
+            {(nprefs.appTone||'rafeeq')!=='default'&&<button type="button" onClick={async()=>{const ok=await previewRafeeqChime(nprefs.appTone||'tone1');setTestMsg(ok?'تم تشغيل نغمة الإشعار':'تأكد من رفع صوت الموبايل.')}} className="shrink-0 whitespace-nowrap flex items-center gap-1 rounded-lg bg-mint-wash px-2.5 py-1 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint"><Volume2 size={13}/>اسمع</button>}
           </div>
           <div className="flex flex-wrap gap-1.5">
             {APP_TONES.filter(t=>!(remoteCfg?.disabledTones||[]).includes(t.id)||t.id==='default').map(t=>(
-              <button type="button" key={t.id} onClick={()=>{updPref({...nprefs,appTone:t.id});if(t.id!=='default')previewRafeeqChime(t.id)}} className={'rounded-xl px-3 py-1.5 text-[11px] font-bold '+((nprefs.appTone||'rafeeq')===t.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{t.label}</button>
+              <button type="button" key={t.id} onClick={()=>{updPref({...nprefs,appTone:t.id});if(t.id!=='default')previewRafeeqChime(t.id)}} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+((nprefs.appTone||'rafeeq')===t.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{t.label}</button>
             ))}
           </div>
         </div>
@@ -665,7 +665,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
                         const patch={[cat.key]:m}
                         if(cat.key==='smartFasting')patch.fasting=(m!=='off')
                         updPref({...nprefs,...patch})
-                      }} className={'whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-bold transition-colors '+(cur===m?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}><Ic size={12} className="ml-1 inline" aria-hidden="true"/>{ml}</button>
+                      }} className={'whitespace-nowrap rounded-lg px-2 py-1 text-xs font-bold transition-colors '+(cur===m?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-500 dark:text-slate-400')}><Ic size={12} className="ml-1 inline" aria-hidden="true"/>{ml}</button>
                     ))}
                   </div>
                 </div>
@@ -673,7 +673,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             })}
           </div>
         </div>
-        <p className="rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400">مواقيت الصلاة وتذكيراتك اللي ضبطتها بنفسك بتوصل دايماً. {advicePolicy.enabled?`النصائح والتذكيرات الاختيارية بتتوقف في ساعات الهدوء، وبحد أقصى ${advicePolicy.maxPerDay} في اليوم.`:'النصائح الاختيارية موقوفة حالياً من إعدادات رفيق.'}</p>
+        <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400">مواقيت الصلاة وتذكيراتك اللي ضبطتها بنفسك بتوصل دايماً. {advicePolicy.enabled?`النصائح والتذكيرات الاختيارية بتتوقف في ساعات الهدوء، وبحد أقصى ${advicePolicy.maxPerDay} في اليوم.`:'النصائح الاختيارية موقوفة حالياً من إعدادات رفيق.'}</p>
         <div>
           <p className="mb-2 text-[12px] font-semibold text-slate-500">ساعات الهدوء للنصائح</p>
           <PfSegment value={nprefs.quietHours?.enabled===false?'off':'on'} onChange={v=>updPref({...nprefs,quietHours:{...(nprefs.quietHours||DEFAULT_NOTIF_PREFS.quietHours),enabled:v==='on'}})} options={[['on','مفعّلة'],['off','مقفولة']]}/>
@@ -682,9 +682,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <label className="flex items-center gap-1.5">لحد <input dir="ltr" type="time" value={qh.to||'06:30'} onChange={e=>{if(e.target.value)updPref({...nprefs,quietHours:{...qh,enabled:true,to:e.target.value}})}} className="rounded-lg border border-line bg-white px-2 py-1 dark:border-night-line dark:bg-night"/></label>
           </div>})()}
         </div>
-        {isNative()&&<div className="rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400">
+        {isNative()&&<div className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400">
           <p>لو موبايلك على «عدم الإزعاج»، أندرويد بيكتم أذان رفيق زي أي إشعار. افتح إعدادات الإشعارات واختار قناة الصلاة وفعّل «تجاوز عدم الإزعاج» (الاسم بيختلف حسب الموبايل).</p>
-          <button type="button" onClick={()=>openNotificationSettings()} className="rf-press mt-2 rounded-lg bg-brand px-3 py-1.5 text-[11px] font-bold text-white">افتح إعدادات الإشعارات</button>
+          <button type="button" onClick={()=>openNotificationSettings()} className="rf-press mt-2 rounded-lg bg-brand px-3 py-1.5 text-xs font-bold text-white">افتح إعدادات الإشعارات</button>
         </div>}
         <div>
           <p className="mb-2 text-[12px] font-semibold text-slate-500">{(HEALTH_FEATURES?'تذكيرات الأدوية والأسرة والوثائق اللي ضبطتها':'تذكيرات الوثائق والخدمات اللي ضبطتها')}</p>
@@ -705,7 +705,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         {APP_THEMES.map(th=>{const isThPro=th.proOnly||remoteCfg?.proThemes?.includes?.(th.id);const lk=isThPro&&!profIsPro&&!rewardGrants.some(item=>item.kind==='theme'&&item.target===th.id);return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg('هذه السمة متاحة لمشتركي رفيق برو فقط.');return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
           <span className="h-7 w-7 shrink-0 rounded-full" style={{background:th.preview}}/>
           <span className="flex-1 truncate">{th.label}</span>
-          {lk&&<span className="rounded bg-nile px-1.5 text-[9px] text-brass">PRO</span>}
+          {lk&&<span className="rounded bg-nile px-1.5 text-xs text-brass">PRO</span>}
           {appTheme===th.id&&<CheckCircle2 size={16} className="text-brand"/>}
         </button>})}
       </div>
@@ -834,7 +834,7 @@ function Support({tickets,listState='loading',retryTickets}){
       {threadState==='error'&&<p role="status" className="text-xs text-red-600">الردود ما اتحمّلتش بالكامل.<button onClick={()=>setThreadRevision(value=>value+1)} className="ms-2 font-bold underline">حاول تاني</button></p>}
       {[{by:'user',text:cur.text,ts:cur.ts},...(cur.reply?[{by:'staff',text:cur.reply}]:[]),...thread].map((x,i)=><div key={x.id||i} className={'flex max-w-[85%] flex-col gap-0.5 '+(x.by==='staff'?'self-start':'self-end')}>
         <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(x.by==='staff'?'bg-slate-100 dark:bg-slate-700':'bg-brand text-white')}>{x.text}</div>
-        <span className="px-1 text-[10px] text-slate-500">{x.by==='staff'?'فريق رفيق':'أنت'} {tAgo(x.ts)}</span></div>)}
+        <span className="px-1 text-xs text-slate-500">{x.by==='staff'?'فريق رفيق':'أنت'} {tAgo(x.ts)}</span></div>)}
       {!canReplyToTicket(cur)&&<div className="mt-2 rounded-2xl border border-softgray bg-cream p-3 text-center text-xs dark:border-night-line dark:bg-night">
         <p className="font-semibold text-ink dark:text-softgray">تم إغلاق هذه التذكرة مع حفظ سجل المحادثة بالكامل.</p>
         <button onClick={()=>{setSel(null);setNw(true)}} className="mt-2 rounded-xl bg-brand px-4 py-1.5 text-xs font-bold text-white">فتح تذكرة جديدة</button>
@@ -858,7 +858,7 @@ function Support({tickets,listState='loading',retryTickets}){
     </div>}
     {tickets.map(x=><button key={x.id} disabled={busy} onClick={()=>{setSel(x.id);setSt('')}} className={cardCls+' flex w-full items-start justify-between gap-2 text-right'}>
       <div className="min-w-0"><p className="text-sm font-bold">{x.serviceId!=='suggestion'&&x.serviceName?'بلاغ: '+x.serviceName:(x.kind||'رسالة')}</p><p className="truncate text-xs text-slate-500">{x.lastBy==='staff'&&x.lastReply?x.lastReply:x.text}</p></div>
-      <div className="shrink-0 text-left text-[10px] text-slate-500">{tAgo(x.updatedAt||x.ts)}{x.unreadUser&&<span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500"/>}<br/>{x.status==='answered'?'تم الرد':x.status==='closed'?'مقفولة':'قيد المراجعة'}</div>
+      <div className="shrink-0 text-left text-xs text-slate-500">{tAgo(x.updatedAt||x.ts)}{x.unreadUser&&<span className="mr-1 inline-block h-2 w-2 rounded-full bg-red-500"/>}<br/>{x.status==='answered'?'تم الرد':x.status==='closed'?'مقفولة':'قيد المراجعة'}</div>
     </button>)}
     {listState==='loading'&&<p role="status" className={cardCls+' text-sm'}>جاري تحميل سجل المحادثات…</p>}
     {listState==='cached'&&<p role="status" className={cardCls+' text-sm'}>المعروض نسخة محفوظة على الجهاز لو متاحة، ولسه ما اتأكدش من السيرفر. السجل ممكن يكون ناقص.</p>}
@@ -888,7 +888,7 @@ function Inbox({msgs,onOpenMsg}){
     })}</div>:<div className="flex flex-col items-center gap-2 px-2 py-8 text-center">
       <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-brand dark:bg-night dark:text-mint"><Bell size={20}/></span>
       <p className="text-xs font-bold text-nile dark:text-white">مفيش رسائل أو إشعارات دلوقتي.</p>
-      <p className="max-w-[36ch] text-[11px] leading-5 text-slate-500 dark:text-slate-400">هتلاقي هنا تنبيهات المواقيت والتحديثات وردود رفيق على رسائلك.</p>
+      <p className="max-w-[36ch] text-xs leading-5 text-slate-500 dark:text-slate-400">هتلاقي هنا تنبيهات المواقيت والتحديثات وردود رفيق على رسائلك.</p>
     </div>}
   </div>
 }
@@ -1307,7 +1307,7 @@ export default function SuperApp({theme,setTheme}){
           <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-white"><Bell size={15}/></span>
           <div className="min-w-0">
             <p className="truncate text-xs font-extrabold text-brass">{topToast.title||'إشعار جديد'}</p>
-            <p className="truncate text-[11px] text-white/90">{topToast.body}</p>
+            <p className="truncate text-xs text-white/90">{topToast.body}</p>
           </div>
         </div>
       </button>
@@ -1320,7 +1320,7 @@ export default function SuperApp({theme,setTheme}){
           <Logo s={34}/>
           <div className="min-w-0 leading-tight">
             <p className="text-base font-bold text-nile dark:text-white">{t('appName')}</p>
-            {appIsPro&&<p className="text-[11px] font-semibold text-brass-deep dark:text-brass">{t('proBadge')}</p>}
+            {appIsPro&&<p className="text-xs font-semibold text-brass-deep dark:text-brass">{t('proBadge')}</p>}
           </div>
         </div>
         :<div className="flex min-w-0 flex-1 items-center gap-1.5">
@@ -1330,7 +1330,7 @@ export default function SuperApp({theme,setTheme}){
       <div className="flex shrink-0 items-center gap-1">
         {!isHome&&hasTutorial(tab)&&<button onClick={()=>setHelpSignal(x=>x+1)} className="rf-icon-btn" aria-label={lang==='en'?'How this section works':'شرح القسم'}><HelpCircle size={19}/></button>}
         {unread>0&&visible('suggest')&&<button onClick={()=>openPortal('suggest')} className="rf-icon-btn relative" aria-label={t('supportAria')}><MessageSquare size={18}/><span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-paper dark:ring-night"/></button>}
-        {visible('inbox')&&<button onClick={()=>openPortal('inbox')} className="rf-icon-btn relative" aria-label={t('notificationsAria')}><Bell size={19}/>{unreadInbox>0&&<span className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-rose-600 px-1 text-[9px] font-extrabold text-white ring-2 ring-paper dark:ring-night">{unreadInbox>9?'9+':unreadInbox}</span>}</button>}
+        {visible('inbox')&&<button onClick={()=>openPortal('inbox')} className="rf-icon-btn relative" aria-label={t('notificationsAria')}><Bell size={19}/>{unreadInbox>0&&<span className="absolute right-1 top-1 grid h-4 min-w-[16px] place-items-center rounded-full bg-rose-600 px-1 text-xs font-extrabold text-white ring-2 ring-paper dark:ring-night">{unreadInbox>9?'9+':unreadInbox}</span>}</button>}
       </div>
     </header>
       {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-floating-host">
@@ -1413,7 +1413,7 @@ export default function SuperApp({theme,setTheme}){
         <input value={unameRef} onChange={e=>setUnameRef(e.target.value.toUpperCase())} placeholder={lang==='en'?'Referral code (optional, e.g. RFQ1A2B3C)':'كود دعوة صديق (اختياري — مثال: RFQ1A2B3C)'} className="w-full rounded-2xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" dir="ltr"/>
         {unameErr&&<p className="text-xs font-bold text-rose-600">{unameErr}</p>}
         <button type="submit" disabled={unameBusy} className="rf-grad-btn w-full rounded-2xl py-2.5 text-sm font-bold">{unameBusy?(lang==='en'?'Saving...':'جاري الحفظ...'):(lang==='en'?'Confirm & Continue':'تأكيد وحفظ الحساب')}</button>
-        <button type="button" onClick={dismissNeedUname} className="w-full rounded-2xl py-1.5 text-[11px] font-bold text-slate-500 hover:text-rose-600">{lang==='en'?'Cancel sign-in and continue as guest':'إلغاء تسجيل الدخول والمتابعة كزائر'}</button>
+        <button type="button" onClick={dismissNeedUname} className="w-full rounded-2xl py-1.5 text-xs font-bold text-slate-500 hover:text-rose-600">{lang==='en'?'Cancel sign-in and continue as guest':'إلغاء تسجيل الدخول والمتابعة كزائر'}</button>
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
@@ -1431,7 +1431,7 @@ export default function SuperApp({theme,setTheme}){
           {!IS_PLAY_BUILD&&<button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(true)}} className="rf-press w-full rounded-2xl border border-brass/40 bg-brass/10 py-2.5 text-xs font-bold text-amber-900 dark:text-brass">{t('fbSupport')}</button>}
         </div>
         <SocialLinks lang={lang}/>
-        <div className="flex items-center justify-between pt-1 text-[11px] font-semibold text-slate-500">
+        <div className="flex items-center justify-between pt-1 text-xs font-semibold text-slate-500">
           <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false)}} className="hover:underline">{t('fbLater')}</button>
         </div>
       </div>
@@ -1481,7 +1481,7 @@ export default function SuperApp({theme,setTheme}){
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
           const active=tab===k
-          return <button key={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-start gap-1 px-0.5 pb-2 pt-2.5 text-center text-[11px] leading-tight '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
+          return <button key={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-start gap-1 px-0.5 pb-2 pt-2.5 text-center text-xs leading-tight '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
             <span className={'absolute top-0 h-[3px] w-7 rounded-b-full transition-colors '+(active?'bg-brand':'bg-transparent')}/>
             <I size={19} aria-hidden="true" strokeWidth={active?2.3:1.8}/><span className="whitespace-nowrap">{l}</span>
           </button>

@@ -26,14 +26,14 @@ export default function LocalGold({active=true,onData}){
    {value.stale&&<p role="status" className="text-amber-700 dark:text-amber-300">تعذر تحديث الأسعار. المعروض آخر بيانات متاحة، راجع وقت التحديث.</p>}
    <p>سعر بيع استرشادي للمشتري بالجنيه المصري.</p>
    <div className="grid grid-cols-2 gap-2">{snapshot.rows.filter(row=>row.sellers.some(s=>s.name==='iSagha')).map(row=><div key={row.slug} className="min-w-0 space-y-2 rounded-xl border border-softgray p-3 dark:border-night-line">
-    <h4 className="font-bold">{labels[row.slug]}</h4><p className="text-[10px]">{row.unit==='EGP/g'?'للجرام':'للجنيه'}</p>
+    <h4 className="font-bold">{labels[row.slug]}</h4><p className="text-xs">{row.unit==='EGP/g'?'للجرام':'للجنيه'}</p>
 
     <p className="text-lg font-extrabold text-brand">{row.sellers.find(s=>s.name==='iSagha').sell.toLocaleString('ar-EG-u-nu-latn',{maximumFractionDigits:2})} ج.م</p>
    </div>)}</div>
-   <p className="text-[11px] text-slate-500 dark:text-slate-400">لا تشمل المصنعية والدمغة. اتأكد من التاجر قبل التعامل، وليست نصيحة استثمارية.</p>
-   <p className="text-[11px] text-slate-500 dark:text-slate-400">آي صاغة عبر دليلك<br/>تحديث القاهرة: {dmyTime(Math.min(...snapshot.rows.map(row=>Date.parse(row.observedAt))),{time:false})} · {new Date(Math.min(...snapshot.rows.map(row=>Date.parse(row.observedAt)))).toLocaleTimeString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false})}</p>
+   <p className="text-xs text-slate-500 dark:text-slate-400">لا تشمل المصنعية والدمغة. اتأكد من التاجر قبل التعامل، وليست نصيحة استثمارية.</p>
+   <p className="text-xs text-slate-500 dark:text-slate-400">آي صاغة عبر دليلك<br/>تحديث القاهرة: {dmyTime(Math.min(...snapshot.rows.map(row=>Date.parse(row.observedAt))),{time:false})} · {new Date(Math.min(...snapshot.rows.map(row=>Date.parse(row.observedAt)))).toLocaleTimeString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false})}</p>
   </>}
-  <a href={LOCAL_GOLD_SOURCE} target="_blank" rel="noreferrer" className="inline-block text-[11px] text-slate-500 underline dark:text-slate-400">المصدر: دليلك</a>
+  <a href={LOCAL_GOLD_SOURCE} target="_blank" rel="noreferrer" className="inline-block text-xs text-slate-500 underline dark:text-slate-400">المصدر: دليلك</a>
   <DailyGoldAlerts/>
  </section>
 }

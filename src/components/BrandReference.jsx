@@ -22,7 +22,7 @@ export function BrandSourceDetails({ row, tr }) {
     {status.tone==='pressure'&&<p className="rounded-lg border border-line p-2">{tr('رفيق بيعرضها «مقاطعة» حسب سياسة الدليل، من غير تصنيف جزئي. المصدر نفسه بيفرّق بين أهداف الضغط ودعوة المقاطعة الكاملة، وبيذكر المقاطعة عند وجود بدائل معقولة. ده شرح نطاق المصدر، مش تصنيف نص نص.','Rafeeq labels this Boycott under its directory policy, without a partial label. The source distinguishes pressure targets from complete boycott calls and mentions boycotts where reasonable alternatives exist. This preserves the source scope.')}</p>}
     {row?.relationship&&<p className="rounded-lg border border-line p-2">{row.relationship.relationship} <a className={link} href={row.relationship.source} target="_blank" rel="noreferrer">{tr('مصدر التبعية والملكية','Ownership source')}</a> · <bdi>{dmy(row.relationship.checkedAt)}</bdi></p>}
     {row?.identityNoteAr && <p>{tr(row.identityNoteAr, row.identityNoteEn)}</p>}
-    {row && <><p>{tr('الشركة أو العلامة في المصدر:', 'Company or brand in the source:')} <bdi>{row.company}</bdi></p><p>{tr('آخر مراجعة للمصدر:', 'Source checked:')} <bdi className="whitespace-nowrap">{dmy(status.checkedAt)}</bdi></p><a className={link} href={row.source} target="_blank" rel="noreferrer">{tr('افتح المصدر واقرأ التفاصيل', 'Open the source and read more')}</a>{logo && <p className="pt-1"><a className={link} href={logo.source} target="_blank" rel="noreferrer">{tr('مصدر الشعار', 'Logo source')}</a></p>}{logo?.provenance === 'first-party' && <p className="text-[11px] text-slate-500">{tr('من مصدر الشركة للتعريف بها. المصدر مش ترخيص إعادة استخدام مستقل، وحقوق العلامة لأصحابها.', 'From a company source for identification. Provenance is not a separate reuse license; trademark rights remain with the owner.')}</p>}</>}
+    {row && <><p>{tr('الشركة أو العلامة في المصدر:', 'Company or brand in the source:')} <bdi>{row.company}</bdi></p><p>{tr('آخر مراجعة للمصدر:', 'Source checked:')} <bdi className="whitespace-nowrap">{dmy(status.checkedAt)}</bdi></p><a className={link} href={row.source} target="_blank" rel="noreferrer">{tr('افتح المصدر واقرأ التفاصيل', 'Open the source and read more')}</a>{logo && <p className="pt-1"><a className={link} href={logo.source} target="_blank" rel="noreferrer">{tr('مصدر الشعار', 'Logo source')}</a></p>}{logo?.provenance === 'first-party' && <p className="text-xs text-slate-500">{tr('من مصدر الشركة للتعريف بها. المصدر مش ترخيص إعادة استخدام مستقل، وحقوق العلامة لأصحابها.', 'From a company source for identification. Provenance is not a separate reuse license; trademark rights remain with the owner.')}</p>}</>}
   </div>
 }
 
@@ -41,13 +41,13 @@ export default function BrandReference({ tr }) {
           <BrandMark brand={row.brand} />
           <span className="text-sm font-extrabold text-nile dark:text-white" dir="auto">{row.brand}</span>
           {arabic && <span className="text-xs text-slate-500">{arabic}</span>}
-          <span className={'rounded-lg px-2 py-1 text-[11px] font-bold leading-5 ' + BRAND_STATUS_TONES[status.tone]}>{tr(status.ar, status.en)}</span>
+          <span className={'rounded-lg px-2 py-1 text-xs font-bold leading-5 ' + BRAND_STATUS_TONES[status.tone]}>{tr(status.ar, status.en)}</span>
         </summary>
         <div className="mt-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={row} tr={tr} /></div>
       </details>
     })}</div>
     {!rows.length && <p role="status" className="text-sm">{tr('لا توجد في قوائم المقاطعة اللي بنراجعها.', 'Not on the boycott lists we review.')}</p>}
     {!term.trim() && rows.length > shown.length && <button className={link + ' text-sm'} type="button" onClick={() => setExpanded(true)}>{tr('عرض كل الشركات', 'Show all companies')}</button>}
-    <p className="text-[11px] leading-5 text-slate-500">{tr('الشعارات للتعريف بالشركات فقط، ولا تعني رعاية أو تأييدًا. حقوق العلامات لأصحابها.', 'Logos identify companies only and do not imply sponsorship or endorsement. Trademarks belong to their owners.')}</p>
+    <p className="text-xs leading-5 text-slate-500">{tr('الشعارات للتعريف بالشركات فقط، ولا تعني رعاية أو تأييدًا. حقوق العلامات لأصحابها.', 'Logos identify companies only and do not imply sponsorship or endorsement. Trademarks belong to their owners.')}</p>
   </section>
 }

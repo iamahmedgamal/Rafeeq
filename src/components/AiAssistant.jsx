@@ -165,9 +165,9 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                   : <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
                     <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-brand dark:bg-night dark:text-mint"><History size={20}/></span>
                     <p className="text-[13px] font-bold text-nile dark:text-white">{isEn ? 'No saved conversations yet.' : 'لسه مفيش محادثات محفوظة.'}</p>
-                    <p className="max-w-[34ch] text-[11px] leading-5 text-slate-500 dark:text-slate-400">{isEn ? 'Anything you ask here is kept so you can pick it up later.' : 'أي سؤال بتسأله هنا بيتحفظ عشان ترجعله بعدين.'}</p>
+                    <p className="max-w-[34ch] text-xs leading-5 text-slate-500 dark:text-slate-400">{isEn ? 'Anything you ask here is kept so you can pick it up later.' : 'أي سؤال بتسأله هنا بيتحفظ عشان ترجعله بعدين.'}</p>
                   </div>}
-                <p className="px-4 pb-5 pt-2 text-[11px] leading-5 text-slate-400">{isEn ? 'Conversations are kept on this device. If you are signed in with Google they are also saved to your account so you can continue later; you can delete them anytime.' : 'المحادثات بتتحفظ على جهازك. لو داخل بحساب جوجل بتتحفظ كمان في حسابك عشان تكمّل بعدين، وتقدر تمسحها في أي وقت.'}</p>
+                <p className="px-4 pb-5 pt-2 text-xs leading-5 text-slate-400">{isEn ? 'Conversations are kept on this device. If you are signed in with Google they are also saved to your account so you can continue later; you can delete them anytime.' : 'المحادثات بتتحفظ على جهازك. لو داخل بحساب جوجل بتتحفظ كمان في حسابك عشان تكمّل بعدين، وتقدر تمسحها في أي وقت.'}</p>
               </div>
             ) : (
               <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-paper px-3.5 py-4 dark:bg-night" style={{ WebkitOverflowScrolling: 'touch' }}>
@@ -181,7 +181,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                         {m.text}
                         {m.note && <span className="mt-1.5 block border-t border-line pt-1.5 text-xs text-slate-500 dark:border-night-line dark:text-slate-400">{m.note}</span>}
                       </div>
-                      {!m.welcome && <div className="mt-1 flex items-center gap-3 px-1 text-[11px] text-slate-400">
+                      {!m.welcome && <div className="mt-1 flex items-center gap-3 px-1 text-xs text-slate-400">
                         {m.error ? <button onClick={() => ask(m.retryText, { retry: true })} className="inline-flex items-center gap-1 font-semibold text-brand"><RotateCw size={12} />{isEn ? 'Try again' : 'حاول تاني'}</button>
                           : <button onClick={() => copy(m.text, idx)} className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white">{copied === idx ? <Check size={12} /> : <Copy size={12} />}{copied === idx ? (isEn ? 'Copied' : 'اتنسخ') : (isEn ? 'Copy' : 'نسخ')}</button>}
                         {m.mode === 'ai' && <span className="inline-flex items-center gap-1"><Sparkles size={11} />{isEn ? 'Smart answer' : 'إجابة ذكية'}</span>}
@@ -200,14 +200,14 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
             )}
 
             <div className="shrink-0 border-t border-line bg-white px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)] pt-2.5 dark:border-night-line dark:bg-night-2">
-              <p className="mb-1.5 px-1 text-[11px] leading-4 text-slate-500 dark:text-slate-400">{isEn ? 'Smart answers are AI-generated guidance and can be wrong. They do not replace a doctor or a lawyer.' : 'إجابات المساعد الذكي مولّدة بالذكاء الاصطناعي، للإرشاد فقط وقد تكون غير دقيقة. مش بديل عن طبيب أو محامي.'}</p>
+              <p className="mb-1.5 px-1 text-xs leading-4 text-slate-500 dark:text-slate-400">{isEn ? 'Smart answers are AI-generated guidance and can be wrong. They do not replace a doctor or a lawyer.' : 'إجابات المساعد الذكي مولّدة بالذكاء الاصطناعي، للإرشاد فقط وقد تكون غير دقيقة. مش بديل عن طبيب أو محامي.'}</p>
               <form onSubmit={e => { e.preventDefault(); if (view !== 'chat') setView('chat'); ask() }} className="flex items-end gap-2">
                 <textarea ref={inputRef} rows={1} value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } }}
                   placeholder={isEn ? 'Message Rafeeq' : 'اكتب سؤالك'} maxLength={400}
                   className="max-h-28 min-h-[42px] min-w-0 flex-1 resize-none rounded-[21px] border border-line bg-paper px-4 py-2.5 text-[14px] leading-6 text-ink outline-none focus:border-brand dark:border-night-line dark:bg-night dark:text-white" />
                 <button type="submit" disabled={busy || !q.trim()} aria-label={isEn ? 'Send' : 'إرسال'} className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-brand text-white disabled:opacity-40"><Send size={17} className={isEn ? '' : '-scale-x-100'} /></button>
               </form>
-              <p className="mt-1.5 text-center text-[11px] text-slate-500 dark:text-slate-400">{isEn ? "Chats are saved to improve Rafeeq. Don't share ID numbers or private data." : 'المحادثات بتتحفظ لتحسين رفيق. متكتبش الرقم القومي أو أي بيانات خاصة.'}</p>
+              <p className="mt-1.5 text-center text-xs text-slate-500 dark:text-slate-400">{isEn ? "Chats are saved to improve Rafeeq. Don't share ID numbers or private data." : 'المحادثات بتتحفظ لتحسين رفيق. متكتبش الرقم القومي أو أي بيانات خاصة.'}</p>
             </div>
           </div>
         </div>

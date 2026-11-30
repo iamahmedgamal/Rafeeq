@@ -45,7 +45,7 @@ export default function EmergencyCard({ member, onSave, readOnly = false }) {
   return <div className="space-y-3">
     <div className="rounded-2xl bg-gradient-to-br from-rose-600 to-red-700 p-4 text-white shadow-sm">
       <div className="flex items-center gap-2 text-sm font-extrabold"><ShieldPlus size={18} aria-hidden="true"/> بطاقة طوارئ {member?.name}</div>
-      <p className="mt-1 text-[11px] leading-5 text-white/90">بيانات الطوارئ بتتحفظ على موبايلك بس ومش بتتبعت لأي سيرفر. الرمز بيطلع نص عادي يقرأه أي كاميرا، فاعرضه لحد تثق فيه وقت الحاجة.</p>
+      <p className="mt-1 text-xs leading-5 text-white/90">بيانات الطوارئ بتتحفظ على موبايلك بس ومش بتتبعت لأي سيرفر. الرمز بيطلع نص عادي يقرأه أي كاميرا، فاعرضه لحد تثق فيه وقت الحاجة.</p>
     </div>
     <fieldset disabled={readOnly} className="grid gap-2.5 rounded-2xl border border-line bg-white p-3 sm:grid-cols-2 dark:border-night-line dark:bg-night-2">
       {MEDICAL_FIELDS.map(([key, label, max]) => <label key={key} className="grid gap-1 text-xs font-bold">{label}
@@ -62,7 +62,7 @@ export default function EmergencyCard({ member, onSave, readOnly = false }) {
     {shared && !expired && <div className="space-y-2 rounded-2xl border border-line bg-white p-4 text-center shadow-sm dark:border-night-line dark:bg-night-2">
       <QrSvg text={shared.text}/>
       <p className="text-xs font-bold">يظهر لحد {formatExpiry(shared.expiresAt)}</p>
-      <p className="text-[11px] leading-5 text-slate-500">الوقت ده علامة مكتوبة جوه الرمز وبيختفي من الشاشة بعده. لو حد صوّره، الصورة تفضل تتقرأ.</p>
+      <p className="text-xs leading-5 text-slate-500">الوقت ده علامة مكتوبة جوه الرمز وبيختفي من الشاشة بعده. لو حد صوّره، الصورة تفضل تتقرأ.</p>
       <button type="button" onClick={() => setShared(null)} className="rounded-xl bg-paper px-3 py-1 text-xs font-bold dark:bg-night">إخفاء الآن</button>
     </div>}
     {shared && expired && <p role="status" className="rounded-xl bg-paper p-3 text-xs font-bold dark:bg-night">انتهت مدة الرمز واتخفى. اعرضه تاني لو محتاج.</p>}

@@ -199,7 +199,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           <div className="flex items-center justify-between gap-2 text-xs text-white/75">
             <span className="font-medium">{np?'الصلاة الجاية':'مواقيت الصلاة'}{prayerPlace?` · ${prayerPlace}`:''}</span>
             <span className="flex items-center gap-1">
-              {fr&&<span className="rounded-full bg-brass/20 px-2 py-0.5 text-[10px] font-bold text-brass">{fr.title}</span>}
+              {fr&&<span className="rounded-full bg-brass/20 px-2 py-0.5 text-xs font-bold text-brass">{fr.title}</span>}
               <Chev size={14} className="text-white/60"/>
             </span>
           </div>

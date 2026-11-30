@@ -89,7 +89,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
           <h4 className="text-sm font-extrabold text-nile dark:text-white">{en?'Monthly budget and transactions':'الميزانية الشهرية والحركات'}</h4>
           <p className="mt-1 text-slate-500">{en?'Records are stored on this device.':'الحركات بتتحفظ على الجهاز ده.'}</p>
         </div>
-        <div className="flex items-center gap-1.5 text-[11px]">
+        <div className="flex items-center gap-1.5 text-xs">
           <label htmlFor="rfq-monthly-limit" className="text-slate-500">{en?'Monthly limit':'هدف الميزانية'}</label>
           <input id="rfq-monthly-limit" type="number" min="500" step="500" value={monthlyLimit} onChange={e=>{const v=Math.max(500,Number(e.target.value)||10000);setMonthlyLimit(v);try{localStorage.setItem('rfq_monthly_budget_limit',String(v))}catch{}}} className="w-24 rounded-lg border border-line bg-paper px-2 py-1 font-extrabold text-nile dark:border-night-line dark:bg-night dark:text-mint"/>
         </div>
@@ -116,14 +116,14 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
           + تسجيل
         </button>
       </div>
-      {voiceMsg&&<p className="text-[11px] font-bold text-brand dark:text-mint">{voiceMsg}</p>}
+      {voiceMsg&&<p className="text-xs font-bold text-brand dark:text-mint">{voiceMsg}</p>}
 
       {(()=>{
         const grandTotal=budget.spending
         const rem=monthlyLimit-grandTotal
         const pct=Math.min(100,Math.round((grandTotal/Math.max(1,monthlyLimit))*100))
         return <div className="space-y-2 rounded-xl bg-paper p-3 dark:bg-night">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
             <span>{en?'Recorded spending':'المصروف الفعلي'} · <strong className="text-brand">{grandTotal} {en?'EGP':'ج.م'}</strong></span>
             <span className={rem>=0?'text-emerald':'text-rose-600'}>{rem>=0?`متبقي من الميزانية: ${rem} ج.م`:`تجاوزت الميزانية بـ ${Math.abs(rem)} ج.م`}</span>
           </div>
@@ -136,10 +136,10 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
           {budget.rows.length>0&&(
             <div className="max-h-36 overflow-y-auto space-y-1 pt-1">
               {budget.rows.slice(0,visibleEntries).map(ex=>(
-                <div key={ex.id} className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 text-[11px] dark:bg-night-2">
+                <div key={ex.id} className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 text-xs dark:bg-night-2">
                   <div className="min-w-0 truncate">
                     <span className="font-bold text-nile dark:text-white">{ex.note}</span>
-                    <span className="mx-1 text-[10px] text-slate-400">· {ex.categoryLabel}</span>
+                    <span className="mx-1 text-xs text-slate-400">· {ex.categoryLabel}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <span className="font-extrabold text-brand">{ex.kind==='income'?'+':'−'}{ex.amount} {en?'EGP':'ج.م'}</span>
@@ -158,11 +158,11 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
     <div className="rounded-2xl border border-brand/30 bg-mint-wash/40 p-3.5 text-xs dark:bg-night space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-extrabold text-nile dark:text-mint"><BookText size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> ميزانية البيت والفواتير الشهرية الموحدة</span>
-        <span className="rounded-full bg-brand px-3 py-0.5 text-[11px] font-extrabold text-white">
+        <span className="rounded-full bg-brand px-3 py-0.5 text-xs font-extrabold text-white">
           تقدير الشهر مع الفواتير: {Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)} ج.م
         </span>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-[11px]">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
         <div className="rounded-xl bg-white p-2 dark:bg-night-2">
           <span className="block text-slate-500">كهرباء + مياه + غاز</span>
           <strong className="text-nile dark:text-white">{Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total))} ج.م</strong>
@@ -191,7 +191,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
           const next=[{id:'m_'+Date.now(),month:monthLabel,total,elec:elecRes.total,water:waterRes.total,gas:gasRes.total,transit:transitSpend,smartExpenses:smartExpenseTotal},...savedMonths.slice(0,5)]
           setSavedMonths(next)
           try{localStorage.setItem('rfq_household_budget_history',JSON.stringify(next))}catch{}
-        }} className="rounded-xl bg-nile px-3 py-1.5 text-[11px] font-bold text-white dark:bg-brand">+ حفظ إجمالي هذا الشهر في السجل</button>
+        }} className="rounded-xl bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">+ حفظ إجمالي هذا الشهر في السجل</button>
         <button type="button" onClick={async()=>{
           const total=Math.round(Number(elecRes.total)+Number(waterRes.total)+Number(gasRes.total)+Number(netBill||0)+Number(mobBill||0)+transitSpend+smartExpenseTotal)
           const billRows=total>0?[
@@ -212,8 +212,8 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
             steps:[`المتبقي من ميزانية الشهر (${monthlyLimit} ج.م): ${Math.max(0,monthlyLimit-total)} ج.م`]
           })
           await shareOrDownloadPngBlob(blob,'rafeeq-monthly-budget.png','ملخص ميزانية وفواتير البيت — رفيق')
-        }} className="rounded-xl bg-brand px-3 py-1.5 text-[11px] font-bold text-white shadow-sm"><Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة الفواتير والميزانية (صورة)</button>
-        {savedMonths.length>0&&<span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">آخر شهر محفوظ ({savedMonths[0].month}): <strong>{savedMonths[0].total} ج.م</strong></span>}
+        }} className="rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm"><Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة الفواتير والميزانية (صورة)</button>
+        {savedMonths.length>0&&<span className="text-xs font-semibold text-slate-600 dark:text-slate-300">آخر شهر محفوظ ({savedMonths[0].month}): <strong>{savedMonths[0].total} ج.م</strong></span>}
       </div>
     </div>
 

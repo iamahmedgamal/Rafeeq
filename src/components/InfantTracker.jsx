@@ -56,13 +56,13 @@ export default function InfantTracker({ activeChild }) {
         <h3 className="flex items-center gap-2 text-sm font-bold text-ink dark:text-softgray">
           <Baby size={17} className="text-coral" /> المتابعة اليومية السريعة ({activeChild.name})
         </h3>
-        <span className="text-[11px] font-bold text-slate-500">آخر 24 ساعة</span>
+        <span className="text-xs font-bold text-slate-500">آخر 24 ساعة</span>
       </div>
 
       <div className="grid grid-cols-3 gap-2 text-center text-xs">
-        <div className="rounded-2xl bg-cream p-2.5 dark:bg-night"><p className="text-base font-bold text-coral">{feedCount}</p><p className="text-[10px] text-slate-500">رضعة</p></div>
-        <div className="rounded-2xl bg-cream p-2.5 dark:bg-night"><p className="text-base font-bold text-emerald">{diaperCount}</p><p className="text-[10px] text-slate-500">حفاضة</p></div>
-        <div className="rounded-2xl bg-cream p-2.5 dark:bg-night"><p className="text-base font-bold text-lavender">{sleepCount}</p><p className="text-[10px] text-slate-500">قيلولة/نوم</p></div>
+        <div className="rounded-2xl bg-cream p-2.5 dark:bg-night"><p className="text-base font-bold text-coral">{feedCount}</p><p className="text-xs text-slate-500">رضعة</p></div>
+        <div className="rounded-2xl bg-cream p-2.5 dark:bg-night"><p className="text-base font-bold text-emerald">{diaperCount}</p><p className="text-xs text-slate-500">حفاضة</p></div>
+        <div className="rounded-2xl bg-cream p-2.5 dark:bg-night"><p className="text-base font-bold text-lavender">{sleepCount}</p><p className="text-xs text-slate-500">قيلولة/نوم</p></div>
       </div>
 
       {feedStart && feedStart.childId !== activeChild.id && <p role="status" className="rounded-xl bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:bg-amber-950 dark:text-amber-100">مؤقت الرضاعة شغال لـ {feedStart.childName}، مش {activeChild.name}. الإيقاف هيحفظه في سجل {feedStart.childName} بس. ارجع لملفه عشان تشوف التسجيل.</p>}
@@ -98,7 +98,7 @@ export default function InfantTracker({ activeChild }) {
       {!!childLogs.length && (
         <div className="space-y-1.5 border-t border-softgray pt-2.5 dark:border-night-line">
           {childLogs.slice(0, 5).map(l => (
-            <div key={l.id} className="flex items-center justify-between rounded-xl bg-cream px-3 py-1.5 text-[11px] dark:bg-night">
+            <div key={l.id} className="flex items-center justify-between rounded-xl bg-cream px-3 py-1.5 text-xs dark:bg-night">
               <span><strong>{labelFor(l.type)}:</strong> {l.detail}</span>
               <div className="flex items-center gap-2 text-slate-500">
                 <span>{new Date(l.ts).toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' })}</span>
