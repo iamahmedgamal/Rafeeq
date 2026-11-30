@@ -36,7 +36,7 @@ export const SECTION_TUTORIALS = {
   transit: {
     about: 'مترو، ترددي، وقطارات',
     title: 'دليل المواصلات والخطوط',
-    subtitle: 'المترو، الترددي BRT، القطار الخفيف، والقطارات',
+    subtitle: 'المترو والترددي BRT والقطار الخفيف والقطارات',
     steps: [
       'اضغط «أقرب محطة ليا» لتحديد أقرب محطة مترو لموقعك تلقائياً.',
       'اختار محطة البداية والوصول لمعرفة عدد المحطات وسعر ولون التذكرة.',
@@ -164,7 +164,6 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
           <div>
             <h2 className="text-lg font-bold text-nile dark:text-white">{data.title}</h2>
             <p className="mt-1 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{data.subtitle}</p>
-            {data.about&&data.about!==data.subtitle&&<p className="text-[13px] font-semibold leading-6 text-nile dark:text-mint">{data.about}</p>}
           </div>
           <button type="button" onClick={dismiss} className="rf-icon-btn shrink-0" aria-label="إغلاق"><X size={18} /></button>
         </div>
