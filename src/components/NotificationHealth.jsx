@@ -146,6 +146,11 @@ export default function NotificationHealth() {
         </ul>
       )}
 
+      <button type="button" onClick={() => setShowDetails(v => !v)} className="mt-3 flex w-full items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        اختبار الإشعارات وتفاصيل للدعم الفني <ChevronDown size={13} className={showDetails ? 'rotate-180' : ''} />
+      </button>
+      {showDetails && (
+        <>
       {state !== 'unsupported' && (
         <div className="mt-2 grid grid-cols-2 gap-2 min-[380px]:grid-cols-4">
           {[['prayer', 'تنبيه صلاة', Timer, () => scheduleTestNotification(5), 'بعد 5 ثواني'], ['prayer1', 'أذان بعد دقيقة', AlarmClock, () => scheduleTestNotification(60), 'اقفل الشاشة'], ...(HEALTH_FEATURES ? [['family', 'تذكير دوا', Pill, testReminder, 'بعد 5 ثواني']] : []), ['now', 'إشعار فوري', Zap, instantNotification, 'دلوقتي']].map(([k, l, I, fn, when]) => (
@@ -165,16 +170,13 @@ export default function NotificationHealth() {
         </div>
       )}
 
-      <button type="button" onClick={() => setShowDetails(v => !v)} className="mt-3 flex w-full items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-        تفاصيل للدعم الفني <ChevronDown size={13} className={showDetails ? 'rotate-180' : ''} />
-      </button>
-      {showDetails && (
         <pre dir="ltr" className="mt-2 overflow-x-auto rounded-lg bg-paper p-2.5 text-[10px] leading-4 text-slate-600 dark:bg-night dark:text-slate-300">{[
           `app ${APP_VERSION} (${APP_BUILD}) · ${native ? 'android app' : 'web'}`,
           `permission: ${state}`,
           info ? `android ${info.release} (sdk ${info.sdk}) · ${info.manufacturer} ${info.model}` : native ? 'native info: unavailable (update the APK)' : '',
           info ? `enabled=${info.notificationsEnabled} exact=${info.exactAlarms} battery=${info.batteryUnrestricted} channels=${info.channelCount} blocked=${(info.blockedChannels || []).join(',') || '-'}` : ''
         ].filter(Boolean).join('\n')}</pre>
+        </>
       )}
     </section>
   )
