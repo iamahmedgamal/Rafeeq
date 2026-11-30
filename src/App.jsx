@@ -6,6 +6,7 @@ import {feedbackDue} from './utils/feedbackTiming.js'
 import SocialLinks from './components/SocialLinks'
 import {mergeServiceRequestCases} from './utils/serviceRequestCases'
 import Places from './components/Places'
+import OfficesDirectory from './components/OfficesDirectory'
 import {mergeServiceCatalog} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docCondition,overlayVariants,overlayServices} from './utils/serviceTemplate'
@@ -263,7 +264,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {!!st.length&&<div><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{(cur.id==='id-card'?['روح السجل المدني أو مركز خدمات مصر للتصوير ومعاك المستندات.','اتأكد من الرسم وموعد الاستلام قبل ما تدفع.']:st.filter(x=>!/^حدد نوع الطلب|^راجع مستندات القناة/.test(String(x)))).slice(0,2).map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
 
 
-          <div id="svc-places"><Places id={cur.id}/></div>
+          <div id="svc-places"><Places id={cur.id}/><OfficesDirectory id={cur.id}/></div>
           <button onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           {(()=>{
             const SN_RE=/مصادر إخبارية|قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/
