@@ -374,14 +374,14 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       </div></div>
 
       {active&&<div className="flex flex-wrap gap-2 text-xs">
-        <button type="button" aria-expanded={cardOptions} onClick={()=>{setIncludeVaccines(false);setCardOptions(value=>!value)}} className="whitespace-nowrap rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">بطاقة متابعة الأدوية</button>
+        <button type="button" aria-expanded={cardOptions} onClick={()=>{setIncludeVaccines(false);setCardOptions(value=>!value)}} className="whitespace-nowrap rounded-xl border border-line bg-transparent text-slate-700 dark:border-night-line dark:text-slate-200 px-3 py-1.5 font-bold">بطاقة متابعة الأدوية</button>
         {cardOptions&&<div className="flex flex-wrap items-center gap-2">
           {!isAdultMem(active)&&<label className="flex items-center gap-1"><input type="checkbox" checked={includeVaccines} onChange={event=>setIncludeVaccines(event.target.checked)}/> تضمين التطعيمات</label>}
           <button type="button" disabled={cardWorking} onClick={shareHealthCard} className="rounded-xl border border-line px-3 py-1.5 font-bold disabled:opacity-60">{cardWorking?'جاري تجهيز الصورة…':'معاينة الصورة'}</button>
           <button type="button" disabled={!mMeds.length} onClick={exportMedsXlsx} className="rounded-xl border border-line px-3 py-1.5 font-bold text-slate-600 disabled:opacity-60 dark:text-slate-300">ملف Excel (اختياري)</button>
           <p className="basis-full text-[11px] leading-5 text-slate-600 dark:text-slate-400">ملف Excel فيه أدوية <bdi className="font-bold">{active.name}</bdi> بس (مش كل الأسرة) زي ما اتسجلت، وبيتحفظ على جهازك من غير مشاركة. ده بيانات صحية حساسة، فاحفظه في مكان آمن.</p>
         </div>}
-        <button disabled={locked} onClick={startEdit} className="whitespace-nowrap rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
+        <button disabled={locked} onClick={startEdit} className="whitespace-nowrap rounded-xl border border-line bg-transparent text-slate-700 dark:border-night-line dark:text-slate-200 px-3 py-1.5 font-bold disabled:opacity-50">{(active.id==='self'||active.relation==='شخصي')?'تعديل بياناتي':`تعديل بيانات ${active.name}`}</button>
         {active.id!=='self'&&active.relation!=='شخصي'&&<button onClick={delMember} className="whitespace-nowrap rounded-xl bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">حذف</button>}
       </div>}
 
