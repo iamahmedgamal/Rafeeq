@@ -1191,12 +1191,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               )}
             </div>
           )}
-          {fasting && (
-            <div className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">
-              <p className="flex items-center gap-1.5 font-extrabold text-amber-900 dark:text-amber-200"><Sparkles size={15} />{fasting.title}</p>
-              <p className="mt-1 text-amber-800 dark:text-amber-300">{fasting.detail}</p>
-            </div>
-          )}
 
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
             <div className="mb-3 flex items-center justify-between gap-2">
@@ -1212,14 +1206,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </div>
             {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
             <p data-testid="prayer-method-line" className="mb-2 text-[11px] text-slate-600 dark:text-slate-300">المواقيت حسب طريقة الهيئة المصرية العامة للمساحة</p>
-            <div data-testid="prayer-travel-note" className="mb-3 rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
-              <p className="font-bold text-nile dark:text-white">الصلاة في السفر</p>
-              <p>المواقيت دي محسوبة على: {prayers?.gov||(city?PRAYER_CITIES.find(([v])=>v===city)?.[1]:'')||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):'توقيت مصر'}. لو مسافر، غيّر المدينة من القايمة فوق.</p>
-              <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
-            </div>
             {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}
             {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت ما اتحدثتش. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}
-            <details className="mb-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة الهيئة المصرية العامة للمساحة. قارن المواقيت بأذان مسجدك المحلي.</p></details>
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
             {prayerToday?.timings && (
               <div className="space-y-2">
@@ -1234,7 +1222,19 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </div>
               </div>
             )}
+            <div data-testid="prayer-travel-note" className="mt-3 rounded-xl bg-paper px-3 py-2 text-[11px] leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
+              <p className="font-bold text-nile dark:text-white">الصلاة في السفر</p>
+              <p>المواقيت دي محسوبة على: {prayers?.gov||(city?PRAYER_CITIES.find(([v])=>v===city)?.[1]:'')||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):'توقيت مصر'}. لو مسافر، غيّر المدينة من القايمة فوق.</p>
+              <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
+            </div>
+            <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة الهيئة المصرية العامة للمساحة. قارن المواقيت بأذان مسجدك المحلي.</p></details>
           </div>
+          {fasting && (
+            <div className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">
+              <p className="flex items-center gap-1.5 font-extrabold text-amber-900 dark:text-amber-200"><Sparkles size={15} />{fasting.title}</p>
+              <p className="mt-1 text-amber-800 dark:text-amber-300">{fasting.detail}</p>
+            </div>
+          )}
 
           <div>
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
