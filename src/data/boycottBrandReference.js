@@ -2008,9 +2008,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Twinkies",
-    "company": "J.M. Smucker (acquired Hostess Brands 2023) (US)",
-    "tier": "us-parent-rule",
-    "source": "https://investors.jmsmucker.com/news/news-details/2023/The-J.M.-Smucker-Co.-Completes-the-Acquisition-of-Hostess-Brands-to-Advance-Strategy-and-Expand-Family-of-Brands-in-Growing-Categories/default.aspx",
+    "company": "Edita Food Industries S.A.E. (Egypt, regional trademark owner)",
+    "tier": "egypt-local-verified",
+    "source": "https://edita.com.eg/edita-expands-ownership-of-hohos-twinkies-tiger-tail-brands-across-africa/",
     "checkedAt": "2026-11-30"
   },
   {
@@ -2536,6 +2536,41 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Bel Group (France)",
     "source": "https://albadeel.org/%d9%84%d8%a7%d9%81%d8%a7%d8%b4-%d9%83%d9%8a%d8%b1%d9%8a-la-vache-qui-rit/",
     "tier": "albadeel-boycott-list",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Molto",
+    "company": "Edita Food Industries S.A.E. (Egypt, listed on EGX)",
+    "tier": "egypt-local-verified",
+    "source": "https://edita.com.eg/our-brands/molto/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Cocoa Lovers",
+    "company": "BiscoMisr, HSA Group (ARMA Group Egypt)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.armagroupeg.com/bisco-misr-products/cocoa-lovers/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Datto",
+    "company": "BiscoMisr, HSA Group (ARMA Group Egypt)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.armagroupeg.com/bisco-masr/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "HoHos",
+    "company": "Edita Food Industries S.A.E. (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://edita.com.eg/our-brands/",
+    "checkedAt": "2026-11-30"
+  },
+  {
+    "brand": "Tiger Tail",
+    "company": "Edita Food Industries S.A.E. (Egypt, regional trademark owner)",
+    "tier": "egypt-local-verified",
+    "source": "https://edita.com.eg/edita-expands-ownership-of-hohos-twinkies-tiger-tail-brands-across-africa/",
     "checkedAt": "2026-11-30"
   },
   ...IDENTITY_BRAND_REFERENCE

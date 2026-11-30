@@ -48,7 +48,7 @@ test('new card aliases do not assign bare Corona to the chocolate company or mer
   assert.equal(findBrandReference('كورونا للشوكولاتة').brand, 'Corona (chocolate)')
   assert.equal(findBrandReference('بسكو مصر').brand, 'Bisco Misr')
   assert.equal(findBrandReference('دومتي').brand, 'Domty')
-  assert.equal(findBrandReference('Molto'), null)
+  assert.equal(findBrandReference('Molto').tier, 'egypt-local-verified')
 })
 
 test('latest product identities retain source country evidence without category or status inference', async () => {
