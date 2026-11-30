@@ -1,3 +1,4 @@
+import {dmy} from './dateFormat.js'
 import {ENR_SAMPLE_FARES} from '../data/enrSampleFares.js'
 import {ENR_TIME_CONFLICTS_1124,ENR_CONFLICT_DATES} from '../data/enrTimeConflicts.js'
 
@@ -44,8 +45,8 @@ export function enrSampleFor(train,allTrains=[]){
 export const formatEnrClasses=classes=>classes.map(([label,fare])=>`${label}: ${Number(fare).toLocaleString('en-US')} ج`).join(' · ')
 
 // Known gaps found by comparing the recorded trains with the sample. They only say what the sample showed.
-const NOT_LISTED='محطة الوصول مش موجودة في قائمة محطات موقع الحجز وقت المراجعة (21 نوفمبر 2026)، فمفيش سعر مؤكد من الموقع.'
-const NO_NUMBER='مفيش قطار بالرقم ده في عينة الموقع الرسمي لرحلة 23 نوفمبر 2026، وده مش دليل إنه مش شغال؛ السعر محتاج تأكيد.'
+const NOT_LISTED='محطة الوصول مش موجودة في قائمة محطات موقع الحجز وقت المراجعة (21/11/2026)، فمفيش سعر مؤكد من الموقع.'
+const NO_NUMBER='مفيش قطار بالرقم ده في عينة الموقع الرسمي لرحلة 23/11/2026، وده مش دليل إنه مش شغال؛ السعر محتاج تأكيد.'
 const SAMPLE_NOTES={
   '970':NO_NUMBER,
   '1110':NO_NUMBER,
@@ -65,7 +66,7 @@ export function enrSampleNote(train){
     const fares=classes.length?`، والسعر ${classes.map(([label,fare])=>`\u2066${label}: ${fare}\u2069 ج`).join(' · ')}`:''
     const sameDep=toMinutes(dep)===toMinutes(train?.dep)
     const times=sameDep?`القيام ${dep} زي الدليل، والوصول ${arr} (الدليل ${String(train?.arr||'').trim()})`:`القيام ${dep} والوصول ${arr}`
-    return `موعد مختلف في موقع الحجز الرسمي لرحلة ${ENR_CONFLICT_DATES.tripDate} (اتراجع ${ENR_CONFLICT_DATES.readOn}): ${times}${fares}. ده يوم واحد بس ومش بيلغي موعد الدليل، فراجع الحجز لتاريخ رحلتك.`
+    return `موعد مختلف في موقع الحجز الرسمي لرحلة ${dmy(ENR_CONFLICT_DATES.tripDate)} (اتراجع ${dmy(ENR_CONFLICT_DATES.readOn)}): ${times}${fares}. ده يوم واحد بس ومش بيلغي موعد الدليل، فراجع الحجز لتاريخ رحلتك.`
   }
   return SAMPLE_NOTES[no]||''
 }

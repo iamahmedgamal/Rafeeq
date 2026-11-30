@@ -634,14 +634,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           return <div className="space-y-1 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
             <p className="font-bold">عينة أسعار من موقع الحجز الرسمي</p>
             {sample.map(l=><p key={l.to} className="leading-5">إلى {l.to}: {l.classes.map(([label,fare],i)=><span key={label}>{i>0&&' · '}<bdi dir="ltr">{label}: {Number(fare).toLocaleString('en-US')}</bdi> ج</span>)}{l.dep?` · قيام ${l.dep} حسب الموقع`:''}{l.depDiffers?` (موعد الدليل ${t.dep}، راجع الفرق قبل السفر)`:''}</p>)}
-            <p className="leading-5 text-slate-600 dark:text-slate-300">رحلة {ENR_SAMPLE.tripDate}، اتراجعت {ENR_SAMPLE.observedOn}. {ENR_SAMPLE.note}. ده مش سعر ثابت، راجع الموقع الرسمي قبل الحجز.</p>
+            <p className="leading-5 text-slate-600 dark:text-slate-300">رحلة {dmy(ENR_SAMPLE.tripDate)}، اتراجعت {dmy(ENR_SAMPLE.observedOn)}. {dmy(ENR_SAMPLE.note)}. ده مش سعر ثابت، راجع الموقع الرسمي قبل الحجز.</p>
             {enrSampleNote(t)&&<p data-testid="enr-conflict-note" className="leading-5 text-amber-700 dark:text-amber-300">{enrSampleNote(t)}</p>}
             <a href={ENR_SAMPLE.source} target="_blank" rel="noreferrer" className="font-bold text-brand dark:text-mint">موقع الحجز الرسمي</a>
           </div>
         })()}
       </div>)}
       {TRANSIT_SOURCES.rail.verifiedAt&&<p data-testid="transit-data-date" className="px-2 text-xs text-slate-500 dark:text-slate-400">{TRANSIT_SOURCES.rail.verifiedAt.startsWith("غير") ? "بيانات " + TRANSIT_SOURCES.rail.verifiedAt.replace("غير مؤكد ","(غير مؤكدة) ").replace(/[()]/g,"") : "بيانات " + TRANSIT_SOURCES.rail.verifiedAt}</p>}
-      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><CatalogEvidence record={TRANSIT_SOURCES.rail} lang={lang}/><p className="mt-1">المصدر: {TRANSIT_SOURCES.rail.source}. الأسعار والمواعيد في القائمة مش متراجعة كلها: القطارات اللي عليها «عينة أسعار» بس اتطابقت مع موقع الحجز يوم {ENR_SAMPLE.observedOn} لرحلة {ENR_SAMPLE.tripDate}، وباقي الأسعار والمواعيد محتاجة تأكيد. {TRANSIT_SOURCES.rail.note}</p></details>
+      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><CatalogEvidence record={TRANSIT_SOURCES.rail} lang={lang}/><p className="mt-1">المصدر: {TRANSIT_SOURCES.rail.source}. الأسعار والمواعيد في القائمة مش متراجعة كلها: القطارات اللي عليها «عينة أسعار» بس اتطابقت مع موقع الحجز يوم {dmy(ENR_SAMPLE.observedOn)} لرحلة {dmy(ENR_SAMPLE.tripDate)}، وباقي الأسعار والمواعيد محتاجة تأكيد. {TRANSIT_SOURCES.rail.note}</p></details>
       </details>
     </div>}
     {sub==='trains'&&<TransportPrices kind="train"/>}
@@ -709,7 +709,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
         </div>
         <details className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-          <summary className="cursor-pointer text-xs font-bold text-nile dark:text-mint">عينة مواعيد من القاهرة ليوم 22 نوفمبر 2026</summary>
+          <summary className="cursor-pointer text-xs font-bold text-nile dark:text-mint">عينة مواعيد من القاهرة ليوم 22/11/2026</summary>
           <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'})>'2026-11-22'?'التاريخ ده عدّى، فالعينة للمرجعية بس. ':''}سوبر جيت، موقع الحجز الرسمي: دي عينة من نتيجة بحث يوم واحد في موقع الحجز الرسمي (تم الاستعلام 21/11/2026 حوالي 8:15 م)، اتجاه واحد بس: من القاهرة. الأسعار بالجنيه المصري. مش بيانات مباشرة ولا جدول دائم ولا أسعار حالية ولا مقاعد متاحة، ومش كل خطوط سوبر جيت. اتأكد من الموعد والسعر الحالي من موقع الحجز الرسمي قبل السفر.</p>
           <ul className="mt-2 space-y-1.5">
             {SUPERJET_SAMPLE.routes.map(r=><li key={r.to} className="rounded-xl bg-paper p-2 text-xs dark:bg-night">
@@ -734,10 +734,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من الشركة قبل التحرك.</span>}
           </div>
           {(()=>{const n=SUPERJET_APP_NOTES[item.id];if(!n)return null;const m=SUPERJET_SAMPLE_24.meta
-            const txt=n.k==='quote'?`في موقع الحجز الرسمي يوم ${m.travelDate} (اتقرا ${m.observedOn}): ${n.lo===n.hi?`${n.lo} ج.م`:`${n.lo} إلى ${n.hi} ج.م`} لراكب واحد (${n.rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.`
-              :n.k==='multi'?`بحث موقع الحجز الرسمي ليوم ${m.travelDate} (اتقرا ${m.observedOn}) لكل وجهة لوحدها من نقطة القيام المعروفة: ${n.parts.map(([to,st,fare,dep])=>st==='quote'?`${to}: ${fare} ج.م لراكب واحد، قيام ${dep}`:st==='catalog'?`${to}: مش مسجلة كمدينة في الموقع`:`${to}: نتيجة فاضية`).join(' · ')}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.`
-              :n.k==='empty'?`بحث موقع الحجز الرسمي ليوم ${m.travelDate} (اتقرا ${m.observedOn}) رجّع نتيجة فاضية للخط ده. ده مش دليل إن الخط موقوف، راجع الموقع لتاريخ رحلتك.`
-              :`المدينة دي مش مسجلة كمدينة رئيسية في موقع الحجز الرسمي وقت القراءة (${m.observedOn})، فمفيش سعر مؤكد من هناك.`
+            const txt=n.k==='quote'?`في موقع الحجز الرسمي يوم ${dmy(m.travelDate)} (اتقرا ${dmy(m.observedOn)}): ${n.lo===n.hi?`${n.lo} ج.م`:`${n.lo} إلى ${n.hi} ج.م`} لراكب واحد (${n.rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.`
+              :n.k==='multi'?`بحث موقع الحجز الرسمي ليوم ${dmy(m.travelDate)} (اتقرا ${dmy(m.observedOn)}) لكل وجهة لوحدها من نقطة القيام المعروفة: ${n.parts.map(([to,st,fare,dep])=>st==='quote'?`${to}: ${fare} ج.م لراكب واحد، قيام ${dep}`:st==='catalog'?`${to}: مش مسجلة كمدينة في الموقع`:`${to}: نتيجة فاضية`).join(' · ')}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.`
+              :n.k==='empty'?`بحث موقع الحجز الرسمي ليوم ${dmy(m.travelDate)} (اتقرا ${dmy(m.observedOn)}) رجّع نتيجة فاضية للخط ده. ده مش دليل إن الخط موقوف، راجع الموقع لتاريخ رحلتك.`
+              :`المدينة دي مش مسجلة كمدينة رئيسية في موقع الحجز الرسمي وقت القراءة (${dmy(m.observedOn)})، فمفيش سعر مؤكد من هناك.`
             return <p data-testid="superjet-app-note" className="rounded-xl bg-paper p-2 text-xs leading-relaxed text-slate-600 dark:bg-night dark:text-slate-300">{txt}</p>})()}
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
             {isValidHttpsUrl(item.url)&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>موقع الشركة المذكور</a>}
