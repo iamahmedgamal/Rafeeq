@@ -900,7 +900,7 @@ function AdminSession({s}){
           {tab==='staff'&&top&&<AdminStaff actorRole={role}/>}
 
           {tab==='schools'&&<div className="space-y-4">
-            <PageHeader title="دليل المدارس" subtitle="راجع المدارس المضافة يدويًا أو حدّث دليل المصدر الخارجي."
+            <PageHeader title="دليل المدارس" subtitle="راجع المدارس أو حدّث الدليل."
               actions={<>{can(s,'services')&&<Button variant="primary" disabled={saving} onClick={()=>run(async()=>{
                 const result=await adminApi('/api/sync-schools',{},60000)
                 if(!result.ok||!Number.isInteger(result.count))throw new Error(result.error||'فشلت مزامنة دليل المدارس.')

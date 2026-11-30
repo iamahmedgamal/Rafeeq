@@ -57,18 +57,18 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
 
   if (!d.usersLoaded) return <div>
     <PageHeader title="المستخدمون" actions={<Button onClick={reload} disabled={loading}>تحديث البيانات</Button>} />
-    <UserDirectory onOpen={openUser360}/><Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{sourceMessage(d.sources?.users)||'سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.'}</p>}</Card>
+    {isOwner&&<details className="mt-4 rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer font-bold">أدوات متقدمة</summary><UserDirectory onOpen={openUser360}/></details>}<Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{sourceMessage(d.sources?.users)||'سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.'}</p>}</Card>
   </div>
 
   return (
     <div>
-      <PageHeader title="المستخدمون" subtitle="دوّر على مستخدم، واضغط على صفه تشوف ملفه."
-        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','المنصة','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></>} />
+      <PageHeader title="المستخدمون" subtitle="كل المستخدمين المسجلين. اضغط على أي صف لعرض ملفه."
+        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','المنصة','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
       <Card className="mt-4" pad={false}>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
           <div className="relative w-full flex-1 basis-56">
             <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
-            <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="بحث جزئي في العينة المحمّلة فقط" className={inputCls + ' ps-9'} />
+            <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو البريد أو معرّف المستخدم" className={inputCls + ' ps-9'} />
           </div>
           <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-auto min-w-[170px]')} aria-label="طريقة التسجيل">
             <option value="all">كل طرق التسجيل</option>
@@ -89,7 +89,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
             </div>
           </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} />}
       </Card>
-      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">عن الأرقام</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">أحدث 1000 سجل له آخر ظهور. الطريقة المحفوظة مش كل طرق Auth ولا تاريخ التسجيل. اضغط على أي صف لعرض ملفه.</p></details>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">أحدث 1000 سجل له آخر ظهور. الطريقة المحفوظة مش كل طرق حسابات الدخول ولا تاريخ التسجيل. اضغط على أي صف لعرض ملفه.</p></details>
       <div className="mt-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal)} إجمالي`} />

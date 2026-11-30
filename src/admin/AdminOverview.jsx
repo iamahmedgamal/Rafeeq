@@ -130,7 +130,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     <div>
       <PageHeader
         title="نظرة عامة"
-        subtitle="اللي محتاج انتباهك دلوقتي وأهم الأرقام."
+        subtitle="ملخص الاستخدام والمحتاج مراجعة."
         actions={<Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
@@ -217,7 +217,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         </Card>
       </div>
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="about-numbers">
-        <summary className="cursor-pointer font-bold">عن الأرقام</summary>
+        <summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary>
         <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">المؤشرات بتتحمل تلقائيًا مع فتح الصفحة بقراءات محدودة تحفظ الحصة المجانية. قراءتين ثقيلتين بس يدويتين عند الحاجة: عينة أحداث أكبر وقراءة Auth. الشرطة (—) مش صفر.</p>
       {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
         نسخة الموقع · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
