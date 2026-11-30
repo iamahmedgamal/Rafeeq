@@ -38,7 +38,7 @@ export function SectionCard({ children, className = '' }) {
 }
 
 export function SectionSwitch({ label, value, onChange, options, grid = false, scroll = false }) {
-  return <div role="group" aria-label={label} className={(scroll ? "flex gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : grid ? "grid auto-rows-fr grid-cols-2 gap-1.5 " : "grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>
+  return <div role="group" aria-label={label} className={(scroll ? "flex gap-1.5 overflow-x-auto px-3 pb-0.5 [mask-image:linear-gradient(to_right,transparent,black_20px,black_calc(100%-20px),transparent)] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " : grid ? "grid auto-rows-fr grid-cols-2 gap-1.5 " : "grid auto-rows-fr grid-cols-[repeat(auto-fit,minmax(5.5rem,1fr))] gap-1.5 ") + "rounded-2xl border border-line bg-paper p-1.5 dark:border-night-line dark:bg-night"}>
     {options.map(([key, name, Icon]) => {
       const selected = key === value
       return <button type="button" key={key} aria-pressed={selected} onClick={() => onChange(key)}
