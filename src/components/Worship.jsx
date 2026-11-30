@@ -1066,7 +1066,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           }
         }} />
     {readingOpen ? renderReader() : <div className="space-y-4">
-      <SectionSwitch label={en?'Worship sections':'أقسام العبادات'} value={sub} onChange={key=>{haptic(6);setSub(key)}}
+      <SectionSwitch scroll label={en?'Worship sections':'أقسام العبادات'} value={sub} onChange={key=>{haptic(6);setSub(key)}}
         options={ [['prayers','المواقيت'],['quran','المصحف'],['adhkar',en?'Adhkar':'الأذكار'],['radio','الاستماع'],['tasbih','المسبحة']] } />
 
       {sub === 'quran' && (
