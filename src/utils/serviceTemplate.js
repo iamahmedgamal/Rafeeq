@@ -28,7 +28,8 @@ export function normalizeOptions(rec, v, fees) {
   const raw = (v && Array.isArray(v.options) && v.options) || (Array.isArray(rec?.options) && rec.options) || null
   if (raw) return raw.map((o, idx) => {
     const fee = Number.isFinite(Number(o.feeEgp)) && o.feeEgp !== null && o.feeEgp !== '' && o.feeState !== 'unconfirmed' ? Number(o.feeEgp) : null
-    return { idx, label: shortSpeedLabel(o.label), fee: fee == null ? '' : `${fee} جنيه`, feeTag: o.feeState === 'estimate' ? 'تقدير' : '', duration: durationText(o), channel: o.channel || 'unknown' }
+    const range = Array.isArray(o.feeRangeEgp) && o.feeRangeEgp.length === 2 && o.feeState === 'estimate' ? `${o.feeRangeEgp[0]} إلى ${o.feeRangeEgp[1]} جنيه` : ''
+    return { idx, label: shortSpeedLabel(o.label), fee: range || (fee == null ? '' : `${fee} جنيه`), feeTag: o.feeState === 'estimate' ? 'تقدير' : '', duration: o.duration || durationText(o), channel: o.channel || 'unknown' }
   })
   return (fees || []).map((f, idx) => {
     const unconfirmed = f.state === 'unconfirmed' || /غير مؤكد/.test(String(f.price || ''))
@@ -37,3 +38,47 @@ export function normalizeOptions(rec, v, fees) {
 }
 export const docText = d => (d && typeof d === 'object' ? String(d.text || '') : String(d || ''))
 export const docCondition = d => (d && typeof d === 'object' && d.condition ? String(d.condition).slice(0, 20) : '')
+
+// ---- Research overlay: map researched request types onto repo services/variants by name ----
+const STOP = new Set(['سنه', 'سنوات', 'سنة', 'او', 'أو', 'من', 'في', 'على', 'عن', 'مع', 'لو', 'الى', 'إلى', 'اول', 'أول'])
+const tok = s => new Set(String(s || '').replace(/[ًٌٍَُِّْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\u0621-\u064Aa-z0-9 ]+/g, ' ').split(/\s+/).map(w => w.replace(/^ال/, '')).filter(w => w.length > 1 && !STOP.has(w) && !/^[0-9]+$/.test(w)))
+const overlap = (a, b) => { let n = 0; for (const w of a) if (b.has(w)) n++; return n }
+const bestOf = (items, name, nameOf) => {
+  const t = tok(name)
+  const scored = items.map(x => ({ x, s: overlap(t, tok(nameOf(x))) })).sort((m, n) => n.s - m.s)
+  if (!scored[0] || scored[0].s < 1) return null
+  if (scored[1] && scored[1].s === scored[0].s) return null
+  return scored[0].x
+}
+// Mutual best match: a variant and a researched type pair up only when each is the other's unique best.
+export function matchType(types, name, variants) {
+  if (!Array.isArray(types) || !types.length) return null
+  const t = bestOf(types, name, x => x.type)
+  if (!t) return null
+  if (Array.isArray(variants) && variants.length) { const back = bestOf(variants, t.type, v => v.name); if (!back || back.name !== name) return null }
+  return t
+}
+const FIELDS = ['options', 'docs', 'steps', 'where', 'channel', 'warning', 'sourceNote', 'sources']
+export const researchFields = type => {
+  const f = {}
+  for (const k of FIELDS) { const val = type[k]; if (Array.isArray(val) ? val.length : (val && val !== 'unknown')) f[k] = val }
+  return f
+}
+export function overlayVariants(variants, research) {
+  if (!research) return variants
+  const out = { ...variants }
+  for (const id of Object.keys(variants || {})) {
+    const types = research[id]
+    if (!types) continue
+    out[id] = variants[id].map(v => { const t = matchType(types, v.name, variants[id]); return t ? { ...v, ...researchFields(t) } : v })
+  }
+  return out
+}
+export function overlayServices(items, variants, research) {
+  if (!research) return items
+  return items.map(s => {
+    const types = research[s.id]
+    if (!types || (variants?.[s.id] || []).length) return s
+    return types.length === 1 ? { ...s, ...researchFields(types[0]) } : s
+  })
+}

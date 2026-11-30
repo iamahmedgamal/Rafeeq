@@ -33,3 +33,28 @@ test('docs accept strings or {text,condition} with a 20 char tag cap', () => {
   assert.equal(docCondition({ text: 'a', condition: 'x'.repeat(30) }).length, 20)
   assert.equal(docCondition('ورقة'), '')
 })
+
+import { matchType, overlayVariants, overlayServices } from '../src/utils/serviceTemplate.js'
+import { SERVICE_RESEARCH } from '../src/data/serviceResearch.js'
+test('research maps only on a mutual unique best name match', () => {
+  const types = [{ type: 'تجديد', options: [{ label: 'عادي' }] }, { type: 'بدل فاقد أو تالف', options: [] }]
+  const vars = [{ name: 'تجديد بطاقة منتهية' }, { name: 'بطاقة تالفة' }]
+  assert.equal(matchType(types, 'تجديد بطاقة منتهية', vars)?.type, 'تجديد')
+  assert.equal(matchType(types, 'شيء مختلف تماما', vars), null)
+})
+test('overlay leaves services without research untouched and applies single types', () => {
+  const items = [{ id: 'a' }, { id: 'b' }]
+  const r = { b: [{ type: 'x', options: [{ label: 'عادي', feeEgp: 5 }], docs: ['ورقة'], steps: [], where: 'مكتب', channel: 'office', warning: '', sourceNote: '', sources: [] }] }
+  const out = overlayServices(items, {}, r)
+  assert.deepEqual(out[0], { id: 'a' })
+  assert.equal(out[1].where, 'مكتب'); assert.equal(out[1].steps, undefined)
+})
+test('research data: every docs row is within 60 chars, steps within 2 x 80, passport uses official fees', () => {
+  for (const types of Object.values(SERVICE_RESEARCH)) for (const t of types) {
+    assert.ok(t.docs.every(d => d.length <= 60)); assert.ok(t.steps.length <= 2 && t.steps.every(s => s.length <= 80)); assert.ok(t.warning.length <= 80)
+  }
+  const fees = SERVICE_RESEARCH.passport.flatMap(t => t.options.map(o => o.feeEgp))
+  assert.ok(fees.includes(705) && fees.includes(1155) && !fees.includes(1110))
+  assert.ok(SERVICE_RESEARCH['passport-renew'][0].options.some(o => o.feeEgp === 705))
+  assert.ok(SERVICE_RESEARCH['vehicle-data-certificate'][0].options.some(o => o.feeEgp === 260))
+})

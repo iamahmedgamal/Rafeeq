@@ -8,7 +8,7 @@ import {mergeServiceRequestCases} from './utils/serviceRequestCases'
 import Places from './components/Places'
 import {mergeServiceCatalog} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
-import {normalizeOptions,channelBadge,docText,docCondition} from './utils/serviceTemplate'
+import {normalizeOptions,channelBadge,docText,docCondition,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import CatalogEvidence from './components/ui/CatalogEvidence'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
@@ -130,7 +130,7 @@ const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
 const SVC_GROUPS={'id-card':['id-lost','address-change','cairo-giza-civil-malls'],'birth-cert':['family-record','death-cert','post-services'],passport:['passport-renew','cairo-giza-passport-offices','travel-movements-cert'],driving:['driving-renew','lost-driving-license','cairo-giza-traffic-units'],'car-license-renewal':['vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-ownership-transfer','vehicle-data-certificate','car-poa'],'marriage-doc':['marriage-health-cert','marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy','marital-affairs-poa'],'military-cert':['travel-permit'],'ration-card':['ration-card-service'],insurance:['social-insurance-print','universal-health'],'work-stub':['work-stub-profession-change','work-stub-verify','work-permit','skill-measure-cert','practice-license'],'tax-card':['tax-card-extract','e-invoice-receipt','commercial-reg','gafi-company','real-estate-tax'],notary:['legal-aid-notary','notary-appointment-booking','property-dispositions-cert','travel-declaration-family','mfa-attestation'],'case-data-inquiry':['civil-case-filing-lawyer','case-inquiries-lawyer'],'smart-electricity-meter':['power-bill-installment','water-meter-install'],takaful:['state-treatment','integrated-card']}
 const SVC_GROUPED=new Set(Object.values(SVC_GROUPS).flat())
 function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='ar'}){
-  const [items,setItems]=useState(BUILTIN),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
+  const [itemsBase,setItems]=useState(BUILTIN),[research,setResearch]=useState(null),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل')
   const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
   const [feePick,setFeePick]=useState({})
@@ -140,7 +140,10 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   useEffect(()=>{loadRefCollection('services').then(fs=>{const merged=mergeServiceCatalog(BUILTIN,fs);if(merged)setItems(merged)}).catch(()=>{})},[])
   useEffect(()=>lsS('rfq_svc_var',varPick),[varPick]);useEffect(()=>lsS('rfq_svc_have',docHave),[docHave]);useEffect(()=>lsS('rfq_trips',trips),[trips])
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
-  const VARIANTS=useMemo(()=>mergeServiceRequestCases(mergeVariantOverrides(BUILTIN_VARIANTS,appContent.items),items),[appContent,items])
+  const VARIANTS0=useMemo(()=>mergeServiceRequestCases(mergeVariantOverrides(BUILTIN_VARIANTS,appContent.items),itemsBase),[appContent,itemsBase])
+  useEffect(()=>{let live=true;import('./data/serviceResearch').then(m=>{if(live)setResearch(m.SERVICE_RESEARCH)}).catch(()=>{});return()=>{live=false}},[])
+  const VARIANTS=useMemo(()=>overlayVariants(VARIANTS0,research),[VARIANTS0,research])
+  const items=useMemo(()=>overlayServices(itemsBase,VARIANTS0,research),[itemsBase,VARIANTS0,research])
   const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>serviceSortKey(a.id)-serviceSortKey(b.id))
   const nq=searchKey(q)
