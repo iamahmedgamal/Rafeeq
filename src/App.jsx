@@ -194,32 +194,27 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const vs=varsOf(cur),v=curVarOf(cur)
     const ds=docsOf(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
     const doneDocs=ds.filter((_,i)=>docHave[dk(cur,v,i)]).length
-    const activeStep=vs.length&&!v&&BUILTIN_VARIANTS[cur.id]?.length?1:(doneDocs===0?2:(doneDocs<ds.length?3:(inTrip(cur,v)?5:4)))
     const durChecked=!cur.checkedAt||(cur.checkedFields||[]).some(f=>/delivery-time|duration/.test(f))
     const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?'غير مؤكد':null)||'اسأل المكتب'
     const office=(v&&v.office)||cur.office||(cur.checkedAt?'راجع أقرب مكتب في الدليل':cur.source)||'راجع أقرب مكتب في الدليل'
     return <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <button onClick={back} aria-label="رجوع" className="grid h-10 w-10 place-items-center rounded-full border border-slate-200/80 bg-white text-nile shadow-sm dark:border-night-line dark:bg-night-2 dark:text-white"><ArrowRight size={18}/></button>
-        <div className="text-center">
+        <div className="w-full text-center">
           <h2 className="text-lg font-extrabold text-nile dark:text-white">{lang==='en'?'Prepare your papers':'جهّز ورقك'}</h2>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?pickLang(cur,'name',lang):'خدمة '+cur.name}</p>
+          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?pickLang(cur,'name',lang):cur.name}</p>
         </div>
-        <button onClick={()=>{setView('trips')}} className="inline-flex items-center gap-1 rounded-full bg-brand/15 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={13}/>{trips.length>0&&trips.length}</button>
-      </div>
-
-      {/* 5-Step Progress Stepper */}
-      <div className="px-2">
-        <div className="flex items-center justify-between">
-          {[1,2,3,4,5].map((n,idx)=><div key={n} className="flex flex-1 items-center last:flex-none">
-            <div className={'grid h-8 w-8 shrink-0 place-items-center rounded-full text-xs font-extrabold transition-all rf-num '+(n<=activeStep?'bg-brand text-white shadow-sm':'bg-slate-200 text-slate-500 dark:bg-night-line dark:text-slate-400')}>{n}</div>
-            {idx<4&&<div className={'mx-1 h-0.5 flex-1 rounded-full '+(n<activeStep?'bg-brand':'bg-slate-200 dark:bg-night-line')}/>}
-          </div>)}
-        </div>
-        <p className="mt-2 text-center text-xs font-bold text-slate-500 dark:text-slate-400 rf-num">الخطوة {activeStep} من 5</p>
       </div>
 
       {/* Cost, time and where to go: first thing under the stepper */}
+      {!!vs.length&&<div className="grid grid-cols-2 gap-2">
+        {!BUILTIN_VARIANTS[cur.id]?.length&&<button onClick={()=>setVarPick(p=>({...p,[cur.id]:null}))} className="rounded-2xl border p-3 text-xs font-bold">الدليل الأساسي للخدمة</button>}
+        {vs.map((x,i)=>{const isAct=v&&v.id===x.id;const oddLast=vs.length%2===1&&i===vs.length-1;return <button key={x.id} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={(oddLast?'col-span-2 ':'')+'flex flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white p-3 text-center transition-all dark:bg-night-2 '+(isAct?'border-2 border-brand bg-brand/10 text-nile shadow-sm dark:bg-brand/20 dark:text-white':'border-slate-200/80 text-slate-600 dark:border-night-line dark:text-slate-300')}>
+          <span className={'grid h-8 w-8 place-items-center rounded-xl '+(isAct?'bg-brand text-white':'bg-paper text-brand dark:bg-night')}><FileText size={16}/></span>
+          <span className="text-xs font-extrabold leading-snug">{x.name}</span>
+          {x.goto&&<span className="text-xs font-bold text-brand">صفحة مستقلة</span>}
+        </button>})}
+      </div>}
+      {SVC_GROUPS[cur.id]?.some(id=>!/^cairo-giza/.test(id)&&!vs.some(x=>x.goto===id)&&byId(id))&&<div className="space-y-2"><p className="text-xs font-extrabold text-slate-600 dark:text-slate-300">حالات تانية قريبة</p><div className="flex flex-wrap gap-2">{SVC_GROUPS[cur.id].filter(id=>!/^cairo-giza/.test(id)&&!vs.some(x=>x.goto===id)).map(id=>byId(id)).filter(Boolean).map(m=><button key={m.id} type="button" onClick={()=>goSvc(m.id)} className="min-h-10 rounded-full border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{m.name}</button>)}</div></div>}
           {(()=>{
             const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(d,cur.id)?.fees?.[0]).filter(Boolean)
             const est=feeEstimate(pf,depFees),feeUnconfirmed=est.unconfirmed,extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
@@ -229,21 +224,10 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 <span className="font-bold text-nile dark:text-mint">إجمالي تقديري (الإجراء + أوراق ناقصة):</span>
                 <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}</span>
               </div>}
-              <div className="grid grid-cols-3 divide-x divide-x-reverse divide-slate-200 rounded-2xl border border-slate-200/80 bg-paper py-2.5 text-center dark:divide-night-line dark:border-night-line dark:bg-night">
-                <div className="px-2"><p className="text-xs text-slate-500">{feeUnconfirmed?'الرسوم':extraDocsFee>0?'الإجمالي التقديري':'الرسوم الاسترشادية'}</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white rf-num">{feeUnconfirmed?'غير مؤكدة، اسأل المكتب':formatFeeRange(totalRange)}</p></div>
-                <div className="px-2"><p className="text-xs text-slate-500">المدة المتوقعة</p><p className="mt-0.5 text-xs font-extrabold text-nile dark:text-white">{dynDur}</p></div>
-            <div className="px-2"><p className="text-xs text-slate-500">تروح فين؟</p><p className="mt-0.5 text-xs font-extrabold text-brand leading-4">{office}</p><button type="button" onClick={()=>document.getElementById('svc-places')?.scrollIntoView({block:'start'})} className="text-xs font-bold text-brand underline dark:text-mint">شوف المكاتب</button></div>
-              </div></>
+              <p data-testid="service-info-line" className="rounded-2xl border border-slate-200/80 bg-paper px-3 py-2.5 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">{(()=>{const timeKnown=dynDur&&!['اسأل المكتب','غير مؤكد'].includes(dynDur),feeKnown=!feeUnconfirmed&&pf
+                return <>الرسوم والمدة: {feeKnown||timeKnown?<b className="font-extrabold text-nile dark:text-white rf-num">{[feeKnown?formatFeeRange(totalRange):null,timeKnown?dynDur:null].filter(Boolean).join(' · ')}</b>:'اسأل المكتب'} · المكان: <b className="font-bold text-nile dark:text-white">{office}</b></>})()}</p>
+            </>
           })()}
-      {!!vs.length&&<div className="grid grid-cols-2 gap-2">
-        {!BUILTIN_VARIANTS[cur.id]?.length&&<button onClick={()=>setVarPick(p=>({...p,[cur.id]:null}))} className="rounded-2xl border p-3 text-xs font-bold">الدليل الأساسي للخدمة</button>}
-        {vs.map((x,i)=>{const isAct=v&&v.id===x.id;const oddLast=vs.length%2===1&&i===vs.length-1;return <button key={x.id} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={(oddLast?'col-span-2 ':'')+'flex flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white p-3 text-center transition-all dark:bg-night-2 '+(isAct?'border-2 border-brand bg-brand/10 text-nile shadow-sm dark:bg-brand/20 dark:text-white':'border-slate-200/80 text-slate-600 dark:border-night-line dark:text-slate-300')}>
-          <span className={'grid h-8 w-8 place-items-center rounded-xl '+(isAct?'bg-brand text-white':'bg-paper text-brand dark:bg-night')}><FileText size={16}/></span>
-          <span className="text-xs font-extrabold leading-snug">{x.name}</span>
-          {x.goto&&<span className="text-xs font-bold text-brand">صفحة مستقلة</span>}
-        </button>})}
-      </div>}
-      {!!SVC_GROUPS[cur.id]?.length&&<div className="space-y-2"><p className="text-xs font-extrabold text-slate-600 dark:text-slate-300">حالات تانية قريبة</p><div className="flex flex-wrap gap-2">{SVC_GROUPS[cur.id].map(id=>byId(id)).filter(Boolean).map(m=><button key={m.id} type="button" onClick={()=>goSvc(m.id)} className="min-h-10 rounded-full border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{m.name}</button>)}</div></div>}
 
       <div className="rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-sm leading-7">
         {(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');const longT=t&&(String(t).length>140||/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/.test(String(t)));return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{longT?'التقديم: في المكتب. الأونلاين غير مؤكد.':t}</p>:null})()}
@@ -251,14 +235,14 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {!!ds.length&&<div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-xl bg-brand/15 text-brand"><FileText size={15}/></span><h3 className="text-sm font-extrabold text-nile dark:text-white">راجع المستندات</h3></div>
-              <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} / {ds.length}</span>
+              <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} من {ds.length}</span>
             </div>
             <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200/70 dark:divide-night-line dark:border-night-line">
               {ds.map((d,i)=>{const key=dk(cur,v,i),checked=!!docHave[key],dep=findDep(d,cur.id)
                 if(/^لم نثبت/.test(String(d)))return null
                 return <div key={key} className="flex items-center justify-between gap-2 px-3 py-2.5">
                   <button type="button" onClick={()=>{haptic(6);setDocHave(p=>({...p,[key]:!p[key]}))}} className="flex flex-1 items-center justify-between gap-2 text-right">
-                    {(()=>{const str=String(d),m=str.length>32?str.match(/^(.{10,}?)\s*([(،].*)$/):null,a=m?m[1]:str,b=m?m[2].replace(/^،\s*/,''):''
+                    {(()=>{const str=String(d),m=str.length>60?str.match(/^(.{10,}?)\s*([(،].*)$/):null,a=m?m[1]:str,b=m?m[2].replace(/^،\s*/,''):''
                       return <span className={'min-w-0 text-xs font-bold '+(checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{a}{b&&<span className="mt-0.5 block text-[12px] font-medium text-slate-500 dark:text-slate-400">{b}</span>}</span>})()}
                     {checked
                       ?<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-xs font-extrabold text-white"><CheckCircle2 size={11}/>معايا</span>
@@ -270,13 +254,13 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           </div>}
 
           {!!fs.length&&<div className="ps-12"><h3 className="mb-1.5 text-xs font-extrabold text-nile dark:text-white">سرعة الاستخراج والرسوم (جنيه)</h3><div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">{fs.map((x,i)=>{const on=(feePick[cur.id]||0)===i;return <button key={i} onClick={()=>setFeePick(p=>({...p,[cur.id]:i}))} className={'flex items-start justify-between gap-3 rounded-2xl border px-3 py-2 text-start text-xs rf-num '+(on?'border-brand bg-brand/10 font-bold text-nile dark:text-white':'border-slate-200 dark:border-night-line')}><span className="min-w-0 flex-1 break-words">{x.label}{feeTag(x)&&<span className="ms-1.5 inline-block rounded-md bg-gold/20 px-1.5 text-xs font-bold text-amber-700 dark:text-gold">{feeTag(x)}</span>}</span><span className="max-w-[45%] shrink-0 break-words text-end">{x.price}</span></button>})}</div></div>}
-          {!!st.length&&<div className="ps-12"><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{st.map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
+          {!!st.length&&<div><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{(cur.id==='id-card'?['روح السجل المدني أو مركز خدمات مصر للتصوير ومعاك المستندات.','اتأكد من الرسم وموعد الاستلام قبل ما تدفع.']:st.filter(x=>!/^حدد نوع الطلب|^راجع مستندات القناة/.test(String(x)))).map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
 
 
-          <button onClick={()=>toggleTrip(cur,v)} className={'w-full rounded-2xl px-4 py-3 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
+          <button onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           <div id="svc-places"><Places id={cur.id}/></div>
           {(()=>{
-            const SN_RE=/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/
+            const SN_RE=/مصادر إخبارية|قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/
             const isSn=t=>String(t).length>140||SN_RE.test(String(t))
             const lines=[v&&v.note,cur.note].flatMap(t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean))
             const onl=v&&v.online!==undefined?v.online:(cur.online?pickLang(cur,'online',lang):'')
@@ -287,7 +271,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             return <>
               {short&&<p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{short}</p>}
               {keep.map((line,i)=><p key={i} className="text-xs leading-5 text-slate-500 dark:text-slate-400">{line}</p>)}
-              <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">الأوراق والرسوم للحالات الشائعة، واتأكد من المكتب قبل ما تروح. رفيق مش جهة حكومية.</p>
+              <p className="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">الأوراق والرسوم للحالات الشائعة، واتأكد من المكتب. رفيق مش جهة حكومية.</p>
               <details data-testid="service-source-row" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">عن المصدر والمراجعة</summary>
                 <div className="mt-2 space-y-2 leading-5 text-slate-600 dark:text-slate-300">
                   <p className="font-bold">المصدر: {cur.source||g.sourceLabel}</p>
@@ -309,8 +293,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             {cur.link&&<a className="inline-flex shrink-0 items-center gap-1 text-emerald underline" href={cur.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
           </div>
           <div className="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="col-span-2 inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
-            <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white shadow-sm"><Camera size={14} aria-hidden="true"/>بطاقة المصلحة</button>
+            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
+            <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white"><Camera size={14} aria-hidden="true"/>بطاقة المصلحة</button>
           </div>
         </>}
       </div>

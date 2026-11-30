@@ -61,11 +61,10 @@ export default function Places({id}){
     return true
   })
 
-  return <div className="space-y-2.5 rounded-2xl bg-slate-50 p-3 dark:bg-night/50">
+  return <div className="space-y-2.5">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <h3 className="font-bold">مكاتب قريبة بشكل تقريبي</h3>
       <button onClick={locate} disabled={locBusy} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white active:scale-[0.98] transition-transform">
-        <MapPin size={14}/>{locBusy?'بنحدد موقعك...':'قارن المسافة من موقعي الآن'}
+        <MapPin size={14}/>{locBusy?'بنحدد موقعك...':'أقرب مكتب ليا'}
       </button>
     </div>
     {locErr&&<p className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{locErr}</p>}
@@ -73,7 +72,7 @@ export default function Places({id}){
       <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)} كم خط مستقيم تقريبًا)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours} · <span className="text-amber-700 dark:text-amber-200">دبوس المكتب ومواعيده محتاجين تأكيد، مش تقدير لوقت القيادة</span></p>{textEvidence(nearest.p)}</div>
       <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{placePinVerified(nearest.p)?'ابدأ المسار':'ابحث في الخريطة'}</a>
     </div>}
-    <button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?'إخفاء باقي الفروع':`عرض كل المكاتب المسجلة (${list.length})`}</button>
+    <button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?'إخفاء باقي الفروع':`كل المكاتب (${list.length})`}</button>
     {showAll&&<div className="space-y-2">
       <div className="flex flex-wrap gap-1.5">
         {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
