@@ -29,7 +29,7 @@ export function normalizeOptions(rec, v, fees) {
   if (raw) return raw.map((o, idx) => {
     const fee = Number.isFinite(Number(o.feeEgp)) && o.feeEgp !== null && o.feeEgp !== '' && o.feeState !== 'unconfirmed' ? Number(o.feeEgp) : null
     const range = Array.isArray(o.feeRangeEgp) && o.feeRangeEgp.length === 2 && o.feeState === 'estimate' ? `${o.feeRangeEgp[0]} إلى ${o.feeRangeEgp[1]} جنيه` : ''
-    return { idx, label: shortSpeedLabel(o.label), fee: range || (fee == null ? '' : `${fee} جنيه`), feeTag: o.feeState === 'estimate' ? 'تقدير' : '', duration: o.duration || durationText(o), channel: o.channel || 'unknown' }
+    return { idx, label: shortSpeedLabel(o.label), fee: range || (fee == null ? '' : `${fee} جنيه`), feeTag: o.feeState === 'estimate' ? 'تقدير' : '', duration: String(o.duration || durationText(o)).replace(/^0 إلى (\d+) (يوم|ساعة)/, 'نفس اليوم إلى $1 $2').replace('نفس اليوم إلى 1 ساعة','حتى ساعة'), channel: o.channel || 'unknown' }
   })
   return (fees || []).map((f, idx) => {
     const unconfirmed = f.state === 'unconfirmed' || /غير مؤكد/.test(String(f.price || ''))
@@ -67,6 +67,9 @@ export const researchFields = type => {
 // Hand-made mappings (parent ruling 30/11): criminal-record fees are by speed, so every purpose variant gets the speed options and keeps its own docs/steps/where.
 const MANUAL = {
   'criminal-record': { all: ['options', 'sourceNote', 'sources'] },
+  'id-lost': { byName: { 'بطاقة فاقدة': 'بدل فاقد', 'بطاقة تالفة': 'بدل تالف' } },
+  'passport-renew': { byName: { 'تجديد جواز منتهي': 'تجديد' } },
+  'death-cert': { byName: { 'نسخة جديدة من شهادة وفاة موجودة': 'طلب إلكتروني' } },
   driving: { byName: { 'تجديد رخصة': 'تجديد رخصة قيادة خاصة (10 سنوات)', 'بدل فاقد': 'بدل فاقد أو تالف رخصة قيادة خاصة', 'بدل تالف': 'بدل فاقد أو تالف رخصة قيادة خاصة' } }
 }
 export function overlayVariants(variants, research) {
@@ -83,6 +86,14 @@ export function overlayVariants(variants, research) {
       }
       const t = matchType(types, v.name, variants[id]); return t ? { ...v, ...researchFields(t) } : v
     })
+  }
+  // Services with no hand-made variants but several researched request types: one variant per type that has a cited source.
+  // Types without any source stay out. The base guide stays available through its own button.
+  const sourced = t => (Array.isArray(t.sources) && t.sources.length > 0) || (Array.isArray(t.options) && t.options.some(o => o && o.source))
+  for (const id of Object.keys(research)) {
+    if ((variants?.[id] || []).length || id === 'lost-driving-license') continue
+    const ok = (research[id] || []).filter(t => t && t.type && sourced(t))
+    if (ok.length >= 2) out[id] = ok.map((t, i) => ({ id: 'r' + (i + 1), name: t.type, ...researchFields(t) }))
   }
   return out
 }
