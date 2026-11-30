@@ -157,7 +157,7 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
   if (!data || !open) return null
 
   const modal = (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/55 p-4" onClick={dismiss} role="dialog" aria-modal="true" aria-label={data.title}>
+    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/55 sm:items-center sm:p-4" onClick={dismiss} role="dialog" aria-modal="true" aria-label={data.title}>
       <div ref={panelRef} tabIndex={-1} className="rf-dialog-panel rf-sheet-up w-full max-w-md rounded-t-[26px] bg-white px-5 pb-[calc(env(safe-area-inset-bottom,0px)+20px)] pt-3 sm:rounded-[26px] dark:bg-night-line dark:shadow-2xl dark:ring-1 dark:ring-white/10" onClick={e => e.stopPropagation()}>
         <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line dark:bg-night-line" />
         <div className="mb-4 flex items-start justify-between gap-3">
@@ -165,7 +165,7 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
             <h2 className="text-lg font-bold text-nile dark:text-white">{data.title}</h2>
             <p className="mt-1 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{data.subtitle}</p>
           </div>
-          <button type="button" onClick={dismiss} className="rf-icon-btn shrink-0" aria-label="إغلاق"><X size={18} /></button>
+          <button type="button" onClick={dismiss} className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-paper text-slate-600 dark:bg-night dark:text-slate-200" aria-label="إغلاق"><X size={18} /></button>
         </div>
         <ol className="space-y-3 text-[13px] leading-6 text-ink dark:text-slate-200">
           {data.steps.map((s, idx) => (
