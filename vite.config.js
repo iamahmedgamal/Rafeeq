@@ -14,7 +14,7 @@ const branch=process.env.VERCEL_GIT_COMMIT_REF||revision(['branch','--show-curre
 // Landing-only public site: set VITE_LANDING_ONLY=1, or let the public Cloudflare Pages project opt in through site-mode.json.
 const siteMode=JSON.parse(readFileSync(new URL('./site-mode.json',import.meta.url),'utf8'))
 const landingOnly=process.env.VITE_LANDING_ONLY==='1'||(process.env.CF_PAGES==='1'&&siteMode.publicLandingOnly===true&&String(process.env.CF_PAGES_URL||'').includes(siteMode.publicProjectHost))
-const dashboardOnly=process.env.VITE_DASHBOARD_ONLY==='1'||(process.env.CF_PAGES==='1'&&/ijimmy|rafeeq-panel/.test(process.env.CF_PAGES_URL||''))
+const dashboardOnly=process.env.VITE_DASHBOARD_ONLY==='1'||(process.env.CF_PAGES==='1'&&(siteMode.dashboardProjectHosts||[]).some(host=>String(process.env.CF_PAGES_URL||'').includes(host)))
 const PRUNE_FROM_LANDING=['manifest.json','dashboard-manifest.json','services','product-logos','brand-logos','audio','profile-starter','rank-insignia','schools','transit','cairo-metro-map-hires.png','cairo-metro-map-2024.jpg','open-data/egypt-products-open-food-facts.json']
 const landingPrune={
   name:'rafeeq-landing-prune',
