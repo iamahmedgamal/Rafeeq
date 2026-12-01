@@ -186,6 +186,8 @@ const SERVICE_PAGES = new Set([
   "e-invoice-receipt",
   "family-record",
   "gafi-company",
+  "gafi-dsid3",
+  "gafi-dsid6",
   "id-card",
   "id-lost",
   "insurance",
