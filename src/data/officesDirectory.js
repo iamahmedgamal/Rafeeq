@@ -45198,5 +45198,599 @@ export const OFFICES_DIRECTORY = [
     }
   ],
   "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487696. الهاتف الأرضي رقم عام للشركة."
+},
+{
+  "id": "office-4432",
+  "cat": "gas",
+  "group": "الإسكندرية",
+  "name": "مركز خدمة عملاء غاز مصر - سموحة",
+  "address": "4 ، القاهرة القاهرةالمباني الاسكنية - سموحة",
+  "hours": "",
+  "phone": "034278245",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNin2LPZg9mG2K%2FYsdmK2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4433",
+  "cat": "gas",
+  "group": "الإسكندرية",
+  "name": "مركز خدمة عملاء غاز مصر - المندرة",
+  "address": "432، طريق جمال عبد الناصر ، المندرة البحرية",
+  "hours": "",
+  "phone": "035530280",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNin2LPZg9mG2K%2FYsdmK2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4434",
+  "cat": "gas",
+  "group": "الإسكندرية",
+  "name": "مركز خدمة عملاء غاز مصر - رياضي",
+  "address": "جامع خدمات النادي الرياضي",
+  "hours": "",
+  "phone": "034278790",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNin2LPZg9mG2K%2FYsdmK2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4435",
+  "cat": "gas",
+  "group": "البحر الأحمر",
+  "name": "مركز خدمة عملاء غاز مصر - رأس شقير",
+  "address": "رأس شقير",
+  "hours": "",
+  "phone": "0653621855",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNio2K3YsSDYp9mE2KfYrdmF2LE%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4436",
+  "cat": "gas",
+  "group": "القليوبية",
+  "name": "مركز خدمة عملاء غاز مصر - بنها",
+  "address": "شارع رقم 12 ، الفيلات",
+  "hours": "",
+  "phone": "0133241387",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4437",
+  "cat": "gas",
+  "group": "الغربية",
+  "name": "مركز خدمة عملاء غاز مصر - المحلة",
+  "address": "عبدالمنعم فوق صيدلية د. سامية الصباغ",
+  "hours": "",
+  "phone": "0402200257",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4438",
+  "cat": "gas",
+  "group": "الدقهلية",
+  "name": "مركز خدمة عملاء غاز مصر - طلخا",
+  "address": "106 مستشفى طلخا العام - تقسيم العلمين",
+  "hours": "",
+  "phone": "05025412520",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4439",
+  "cat": "gas",
+  "group": "المنوفية",
+  "name": "مركز خدمة عملاء غاز مصر - مدينة السادات",
+  "address": "471 الكتلة الثانية",
+  "hours": "",
+  "phone": "0482604612",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4440",
+  "cat": "gas",
+  "group": "المنوفية",
+  "name": "مركز خدمة عملاء غاز مصر - شبين الكوم",
+  "address": "طريق كفرها",
+  "hours": "",
+  "phone": "04821752760482175286",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4441",
+  "cat": "gas",
+  "group": "الغربية",
+  "name": "مركز خدمة عملاء غاز مصر - طنطا",
+  "address": "17 ش حسن رضوان",
+  "hours": "",
+  "phone": "0403328475",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4442",
+  "cat": "gas",
+  "group": "الدقهلية",
+  "name": "مركز خدمة عملاء غاز مصر - المنصورة",
+  "address": "برج الهناء",
+  "hours": "",
+  "phone": "0402345502",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4443",
+  "cat": "gas",
+  "group": "الجيزة",
+  "name": "مركز خدمة عملاء غاز مصر - العجوزة",
+  "address": "7 ، شارع محمد رشدي ، أمام نادي طلعت حرب ، الكيت كات ، الجيزة",
+  "hours": "",
+  "phone": "0233465994023305770402330577100122478050101000958794",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4444",
+  "cat": "gas",
+  "group": "الجيزة",
+  "name": "مركز خدمة عملاء غاز مصر - الدقي",
+  "address": "6 ، شارع الخطيب ، الدقي ، القاهرة",
+  "hours": "",
+  "phone": "0233375724023336101802333501890122478050201000957696",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4445",
+  "cat": "gas",
+  "group": "القاهرة",
+  "name": "مركز خدمة عملاء غاز مصر - شبرا",
+  "address": "9 ، أبراج اغاخان ، شبرا ، القاهرة",
+  "hours": "",
+  "phone": "0222043994",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4446",
+  "cat": "gas",
+  "group": "الجيزة",
+  "name": "مركز خدمة عملاء غاز مصر - الهرم",
+  "address": "274 ، شارع الملك فيصل ، محطة المطبعة ، الجيزة",
+  "hours": "",
+  "phone": "023586793102358679320122478051901000891659",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4447",
+  "cat": "gas",
+  "group": "القاهرة",
+  "name": "مركز خدمة عملاء غاز مصر - المعادي",
+  "address": "1/4 ، شارع اللاسلكي ، المعادي ، القاهرة",
+  "hours": "",
+  "phone": "0225195273",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4448",
+  "cat": "gas",
+  "group": "القاهرة",
+  "name": "مركز خدمة عملاء غاز مصر - حلوان",
+  "address": "33 أ ، شارع احمد أنسي ، حلوان",
+  "hours": "",
+  "phone": "0228180272",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4449",
+  "cat": "gas",
+  "group": "القليوبية",
+  "name": "مركز خدمة عملاء غاز مصر - شبرا الخيمة",
+  "address": "15 ش ماي ، القاهرة",
+  "hours": "",
+  "phone": "0242242716",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4450",
+  "cat": "gas",
+  "group": "القاهرة",
+  "name": "مركز خدمة عملاء غاز مصر - الزيتون",
+  "address": "93 ، شارع طومانبي ، القاهرة",
+  "hours": "",
+  "phone": "0224513766",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4451",
+  "cat": "gas",
+  "group": "القاهرة",
+  "name": "مركز خدمة عملاء غاز مصر - عين شمس",
+  "address": "154 ، شارع جسر ، القاهرة",
+  "hours": "",
+  "phone": "0222987711",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4452",
+  "cat": "gas",
+  "group": "القاهرة",
+  "name": "مركز خدمة عملاء غاز مصر - المرج",
+  "address": "شعبان ابو العلا من شارع المرج برج حمادة فوق مستشفى تبارك",
+  "hours": "",
+  "phone": "0228738031",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4453",
+  "cat": "gas",
+  "group": "القليوبية",
+  "name": "مركز خدمة عملاء غاز مصر - القليوبية",
+  "address": "13 سمير الجهني من التلاتنيست",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4454",
+  "cat": "gas",
+  "group": "القليوبية",
+  "name": "مركز خدمة عملاء غاز مصر - الخصوص",
+  "address": "2 ش النماكي من ش ترعة الاسماعيلية",
+  "hours": "",
+  "phone": "0228884467",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4455",
+  "cat": "gas",
+  "group": "القليوبية",
+  "name": "مركز خدمة عملاء غاز مصر - الخانكة",
+  "address": "ش البطل احمد عبد العزيز بالقرب من عمر افندى اب البنك الاهلى",
+  "hours": "",
+  "phone": "0244547260",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4456",
+  "cat": "gas",
+  "group": "القليوبية",
+  "name": "مركز خدمة عملاء غاز مصر - العبور",
+  "address": "13 المجمع المصرفي للمنطقة الصناعية - بنك قناة السويس مدينة العبور",
+  "hours": "",
+  "phone": "010274496960121036222201210392222",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4457",
+  "cat": "gas",
+  "group": "الجيزة",
+  "name": "مركز خدمة عملاء غاز مصر - اللبيني",
+  "address": "20 ، ش العدوى من ش اللبيني الرئيسي ، المريوطية، هرم ، الجيزة",
+  "hours": "",
+  "phone": "02375648410101044410901022224457",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4458",
+  "cat": "gas",
+  "group": "الإسماعيلية",
+  "name": "مركز خدمة عملاء غاز مصر - الاسماعيلية",
+  "address": "231 شارع رقم 11 ، البلح",
+  "hours": "",
+  "phone": "0643206480",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2YbYp9ip",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4459",
+  "cat": "gas",
+  "group": "بورسعيد",
+  "name": "مركز خدمة عملاء غاز مصر - بورسعيد",
+  "address": "5 شارع سعيد درويش",
+  "hours": "",
+  "phone": "0663732581",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2YbYp9ip",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4460",
+  "cat": "gas",
+  "group": "جنوب سيناء",
+  "name": "مركز خدمة عملاء غاز مصر - ابو رديس",
+  "address": "مدينة ابو رديس",
+  "hours": "",
+  "phone": "0692440292",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KzZhtmI2Kgg2LPZitmG2KfYoQ%3D%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4461",
+  "cat": "gas",
+  "group": "أسوان",
+  "name": "مركز خدمة عملاء غاز مصر - أسوان",
+  "address": "كورنيش النيل ، أسوان خلف البنك الأهلي المصري",
+  "hours": "",
+  "phone": "0972465226",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=INis2YbZiNioINin2YTZiNin2K%2FZig%3D%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4462",
+  "cat": "gas",
+  "group": "الأقصر",
+  "name": "مركز خدمة عملاء غاز مصر - الأقصر",
+  "address": "شارع خالد بن الوليد ، فوق بنك الإسكندرية فرع خالد بن الوليد",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=INis2YbZiNioINin2YTZiNin2K%2FZig%3D%3D",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). الصفحة تنشر فاكس 2286401 (095) فقط بدون هاتف. المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4463",
+  "cat": "gas",
+  "group": "القاهرة",
+  "name": "مركز خدمة عملاء غاز مصر - ألماظة",
+  "address": "30 ، شارع المفتشين ، ألماظة ، مصر الجديدة ، القاهرة",
+  "hours": "",
+  "phone": "022290194202241781440224183014",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/Headquarters.aspx?BranchCity=Headquarters",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة المقرات الرئيسية الرسمية لشركة غاز مصر. المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4464",
+  "cat": "gas",
+  "group": "الجيزة",
+  "name": "مركز خدمة عملاء غاز مصر - الوراق",
+  "address": "امبابة ، كورنيش النيل ، الوراق ، الجيزة",
+  "hours": "",
+  "phone": "0235457540",
+  "official": true,
+  "sources": [
+    {
+      "url": "https://egyptgas.com.eg/Headquarters.aspx?BranchCity=Headquarters",
+      "kind": "official:egyptgas.com.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من صفحة المقرات الرئيسية الرسمية لشركة غاز مصر. المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
 }
 ]
