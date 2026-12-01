@@ -382,7 +382,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "PepsiCo",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "PepsiCo-Strauss control moved to Strauss Oct 2026 (intellinews); SEC 10-K exhibit 21 still lists a PepsiCo-Strauss entity. US-company rule still applies."
   },
   {
     "brand": "Starbucks",
@@ -455,7 +456,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "PepsiCo",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d9%8a%d9%85-teem/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "PepsiCo-Strauss control moved to Strauss Oct 2026 (intellinews); SEC 10-K exhibit 21 still lists a PepsiCo-Strauss entity. US-company rule still applies."
   },
   {
     "brand": "La Roche-Posay",
@@ -858,10 +860,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Kellogg's",
-    "company": "Kellogg's",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d9%88%d8%b1%d9%86-%d9%81%d9%84%d9%8a%d9%83%d8%b3-corn-flakes/",
-    "checkedAt": "2026-12-01"
+    "company": "Mars (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
+    "checkedAt": "2026-12-01",
+    "note": "Mars (US) completed the Kellanova acquisition 11 Dec 2025; Mars Wrigley Israel Ltd, Ra'anana, active, incorporated 1997. Replaces any earlier Kellanova owner note."
   },
   {
     "brand": "Philips",
@@ -937,10 +940,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Pringles",
-    "company": "Pringles",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d8%b1%d9%86%d8%ac%d9%84%d8%b2-pringles/",
-    "checkedAt": "2026-12-01"
+    "company": "Mars (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
+    "checkedAt": "2026-12-01",
+    "note": "Mars (US) completed the Kellanova acquisition 11 Dec 2025; Mars Wrigley Israel Ltd, Ra'anana, active, incorporated 1997. Replaces any earlier Kellanova owner note."
   },
   {
     "brand": "Oreo",
@@ -1428,7 +1432,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Ülker Bisküvi (Yıldız Holding, Türkiye)",
     "tier": "not-boycotted-verified",
     "source": "https://ulkerbiskuviyatirimciiliskileri.com/ulker-hakkinda/istirakler/",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-12-01",
+    "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
   },
   {
     "brand": "Halwani",
@@ -1592,14 +1597,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "McVitie's (pladis / Yıldız Holding, Türkiye)",
     "tier": "not-boycotted-verified",
     "source": "https://www.pladisglobal.com/our-brands",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-12-01",
+    "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
   },
   {
     "brand": "Haribo",
     "company": "Haribo GmbH (Germany)",
     "tier": "not-boycotted-verified",
     "source": "https://www.haribo.com/en",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-12-01",
+    "note": "Israel presence appears importer/distribution only (2009 report); unverified whether Haribo owns an Israeli entity."
   },
   {
     "brand": "Président",
@@ -2035,7 +2042,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "PepsiCo (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d9%81%d9%86-%d8%a2%d8%a8-7up/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "PepsiCo-Strauss control moved to Strauss Oct 2026 (intellinews); SEC 10-K exhibit 21 still lists a PepsiCo-Strauss entity. US-company rule still applies."
   },
   {
     "brand": "Anastasia Beverly Hills",
@@ -2197,7 +2205,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Yıldız Holding via pladis (Turkey)",
     "tier": "not-boycotted-verified",
     "source": "https://www.foodprocessing.com/workforce/people-on-the-move/news/55017401/godiva-integrated-into-pladis-names-steve-lesnard-ceo",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01",
+    "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
   },
   {
     "brand": "Ganna",
@@ -2316,7 +2325,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "PepsiCo, Inc. (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "PepsiCo-Strauss control moved to Strauss Oct 2026 (intellinews); SEC 10-K exhibit 21 still lists a PepsiCo-Strauss entity. US-company rule still applies."
   },
   {
     "brand": "Perdue",
@@ -3181,7 +3191,62 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.reckitt.com/offices/israel/",
     "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Yopolis",
+    "company": "Yopolis (GREKO)",
+    "tier": "brand-identity",
+    "source": "https://yopolis.co/pages/about",
+    "checkedAt": "2026-11-26",
+    "identityNoteAr": "موقع العلامة يصفها بأنها علامة ألبان مصرية من إنشاء GREKO.",
+    "identityNoteEn": "The brand site describes Yopolis as an Egyptian dairy brand created by GREKO."
+  },
+  {
+    "brand": "Chipita",
+    "company": "Mondelez International (US)",
+    "tier": "us-parent-rule",
+    "source": "https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-completes-acquisition-chipita-global-sa/",
+    "checkedAt": "2026-12-01",
+    "note": "Mondelez (US) completed the Chipita acquisition 3 Jan 2022; Israeli presence is a Mondelez Europe Services Israel branch (Mondelez privacy entities PDF); Mondelez International Israel Ltd is wilfully dissolved, so branch only."
+  },
+  {
+    "brand": "7Days",
+    "company": "Mondelez International (US)",
+    "tier": "us-parent-rule",
+    "source": "https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-completes-acquisition-chipita-global-sa/",
+    "checkedAt": "2026-12-01",
+    "note": "Mondelez (US) completed the Chipita acquisition 3 Jan 2022; Israeli presence is a Mondelez Europe Services Israel branch (Mondelez privacy entities PDF); Mondelez International Israel Ltd is wilfully dissolved, so branch only. 7Days is a Chipita brand."
+  },
+  {
+    "brand": "Cheez-It",
+    "company": "Mars (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
+    "checkedAt": "2026-12-01",
+    "note": "Kellanova brand; Mars (US) completed the Kellanova acquisition 11 Dec 2025; Mars Wrigley Israel Ltd, Ra'anana, active, incorporated 1997. Replaces any earlier Kellanova owner note."
+  },
+  {
+    "brand": "Special K",
+    "company": "Mars (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
+    "checkedAt": "2026-12-01",
+    "note": "Kellanova brand; Mars (US) completed the Kellanova acquisition 11 Dec 2025; Mars Wrigley Israel Ltd, Ra'anana, active, incorporated 1997. Replaces any earlier Kellanova owner note."
+  },
+  {
+    "brand": "Pop-Tarts",
+    "company": "Mars (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
+    "checkedAt": "2026-12-01",
+    "note": "Kellanova brand; Mars (US) completed the Kellanova acquisition 11 Dec 2025; Mars Wrigley Israel Ltd, Ra'anana, active, incorporated 1997. Replaces any earlier Kellanova owner note."
+  },
+  {
+    "brand": "Jacob's",
+    "company": "pladis / Yildiz Holding (Turkey)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.pladisglobal.com/about-us",
+    "checkedAt": "2026-12-01",
+    "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
   }
-,
-  ...IDENTITY_BRAND_REFERENCE
 ]
