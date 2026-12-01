@@ -4,6 +4,7 @@
 - Latest Play-flavour build handed out: code 349, version name 2.10.23, built from 86a9f18. Codes 347, 348 and 349 were delivered through Drive only and are not on Play. Older codes are described in `android-src/distributed-builds.json`.
 - The next build code is 350. Every consumed code is recorded in `android-src/distributed-builds.json`.
 - Git: main and staging/b7-delivery-20261127 move together. Pushes to main auto-deploy the web app and the API.
+- PENDING with the next app build (2026-12-01 security merge f18ddf5): deploy the tightened Firestore rules (guest quota-write caps, settings allowlist, signed-in profile lists) together with that build and make the update mandatory. Old clients (Play build 376, GitHub APK) break guest ticket creation under the new rules, so rules must not go live before the build.
 - Not device-tested: live radio on Android (diagnostic code added in 349), prayer widget exact countdown.
 - Removed from the app: the Qibla card (no live compass proven on a device).
 - Pro is bought only through Google Play Billing. No payment UI is shown to an active Pro user. Donation links (InstaPay, PayPal) are hidden in the Play flavour.

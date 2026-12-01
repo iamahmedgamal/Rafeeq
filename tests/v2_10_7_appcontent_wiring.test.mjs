@@ -46,7 +46,7 @@ test('wiring: app reads settings/appContent, admin tab exists, app content write
   assert.match(readFileSync('src/Admin.jsx', 'utf8'), /tab==='appContent'/)
   const rules = readFileSync('firestore.rules', 'utf8')
   assert.match(rules, /allow write: if !\(id in \[[^\n]*'appContent'[^\n]*\]\) && can\('settings'\)/)
-  assert.match(rules, /allow read: if id != 'cardTemplates'/)
+  assert.match(rules, /allow read: if can\('settings'\) \|\| \(id in/)
   assert.match(rules, /match \/settings\/\{id\}\/versions\/\{version\} \{[^\n]*'profileAssets'\] && can\('settings'\)/)
 })
 

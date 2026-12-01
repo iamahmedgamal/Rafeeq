@@ -14,13 +14,15 @@ const branch=process.env.VERCEL_GIT_COMMIT_REF||revision(['branch','--show-curre
 // Landing-only public site: set VITE_LANDING_ONLY=1, or let the public Cloudflare Pages project opt in through site-mode.json.
 const siteMode=JSON.parse(readFileSync(new URL('./site-mode.json',import.meta.url),'utf8'))
 const landingOnly=process.env.VITE_LANDING_ONLY==='1'||(process.env.CF_PAGES==='1'&&siteMode.publicLandingOnly===true&&String(process.env.CF_PAGES_URL||'').includes(siteMode.publicProjectHost))
-const PRUNE_FROM_LANDING=['services','product-logos','brand-logos','audio','profile-starter','rank-insignia','schools','transit','cairo-metro-map-hires.png','cairo-metro-map-2024.jpg','open-data/egypt-products-open-food-facts.json']
+const dashboardOnly=process.env.VITE_DASHBOARD_ONLY==='1'||(process.env.CF_PAGES==='1'&&(siteMode.dashboardProjectHosts||[]).some(host=>String(process.env.CF_PAGES_URL||'').includes(host)))
+const PRUNE_FROM_LANDING=['manifest.json','dashboard-manifest.json','services','product-logos','brand-logos','audio','profile-starter','rank-insignia','schools','transit','cairo-metro-map-hires.png','cairo-metro-map-2024.jpg','open-data/egypt-products-open-food-facts.json']
 const landingPrune={
   name:'rafeeq-landing-prune',
   apply:()=>landingOnly,
   closeBundle(){
     const out=join(process.cwd(),'dist')
     for(const item of PRUNE_FROM_LANDING)rmSync(join(out,item),{recursive:true,force:true})
+    writeFileSync(join(out,'_headers'),readFileSync(new URL('./config/landing.headers',import.meta.url),'utf8'))
     const map=join(out,'sitemap.xml')
     if(existsSync(map)){
       const kept=readFileSync(map,'utf8').split('\n').filter(line=>!/<loc>[^<]*\/(services|schools|transit)\//.test(line)).join('\n')
@@ -47,11 +49,22 @@ const healthFold={
 // app JSON-LD all follow the one origin in src/site/siteOrigin.js.
 const siteOrigin={
   name:'rafeeq-site-origin',
-  transformIndexHtml(html){return html.split('%SITE_ORIGIN%').join(SITE_ORIGIN)}
+  transformIndexHtml(html){
+    let out=html.split('%SITE_ORIGIN%').join(SITE_ORIGIN)
+    if(landingOnly)out=out.replace(/<link rel="manifest"[^>]*>/,'')
+    else if(dashboardOnly)out=out.replace('href="/manifest.json"','href="/dashboard-manifest.json"')
+    return out
+  }
 }
 
 export default defineConfig({
   plugins: [healthFold,react(),siteOrigin,landingPrune,{
+    name:'rafeeq-web-worker-isolation',
+    closeBundle(){
+      if(landingOnly)writeFileSync(join(process.cwd(),'dist/sw.js'),`self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('rafeeq-'))await caches.delete(key);await self.registration.unregister()})()));`)
+      else if(dashboardOnly)writeFileSync(join(process.cwd(),'dist/sw.js'),`self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('rafeeq-'))await caches.delete(key);await self.clients.claim()})()));self.addEventListener('fetch',()=>{});`)
+    }
+  },{
     name:'rafeeq-build-info',
     generateBundle(){this.emitFile({type:'asset',fileName:'build-info.json',source:JSON.stringify(webBuild)})}
   }],
