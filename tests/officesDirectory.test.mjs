@@ -22,8 +22,8 @@ test('offices directory: no single-source or pre-2024 unofficial rows', () => {
   }
 })
 
-test('offices directory: all 323 official tax districts, and service ids map to real services', () => {
-  assert.equal(R.filter(r => r.cat === 'tax').length, 323)
+test('offices directory: all official tax districts, and service ids map to real services', () => {
+  assert.equal(R.filter(r => r.cat === 'tax').length, 347)
   const ids = new Set(BUILTIN.map(s => s.id))
   for (const id of Object.keys(OFFICE_CATS_BY_SERVICE)) assert.ok(ids.has(id), id)
   assert.ok(!R.some(r => r.id === 'office-272'))
@@ -42,7 +42,7 @@ test('offices directory: every shown non-official row has two sources, both date
 
 test('offices directory 2026-12-01 batches: qadaya courts retired; new official cats present with unique renumbered ids', () => {
   assert.equal(R.filter(r => r.cat === 'courts').length, 0)
-  const counts = { police: 25, rta: 294, water: 18, notary: 537, health: 301, passport: 16 }
+  const counts = { police: 25, rta: 299, water: 94, notary: 560, health: 386, passport: 16, government: 5, insurance: 3, post: 1, school: 477 }
   for (const [cat, n] of Object.entries(counts)) {
     const rows = R.filter(r => r.cat === cat)
     assert.equal(rows.length, n, cat)
