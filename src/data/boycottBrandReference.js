@@ -867,7 +867,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Knorr",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%86%d9%88%d8%b1-knorr/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "Unilever agreed on 31 Mar 2026 to merge its foods business (Knorr, Hellmann's) into McCormick (USA), and the deal has not closed (https://www.unilever.com/news/press-and-media/press-releases/2026/unilever-announces-the-combination-of-unilever-foods-with-mccormick/ ). Expected to close by mid-2027 pending approvals (https://apnews.com/article/unilever-mccormick-merger-spices-d395e09cc4637177bcfb7cf0f8ce6202 )."
   },
   {
     "brand": "Kellogg's",
@@ -1637,6 +1638,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.gulfood.com/gulfood-2026-products/italiano",
     "checkedAt": "2026-12-01",
     "note": "Gulfood 2026 lists Italiano pasta under Savola Foods (Afia International Company). Second source: https://madeometer.com/p/69871365116ca585f959be64/Italiano-Plus-Shells-Premium-Pasta . No American or Israeli owner found."
+  },
+  {
+    "brand": "Hellmann's",
+    "company": "Unilever",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.unilever.com/news/press-and-media/press-releases/2026/unilever-announces-the-combination-of-unilever-foods-with-mccormick/",
+    "checkedAt": "2026-12-01",
+    "note": "Hellmann's follows its Unilever parent, which is on the albadeel list. Unilever agreed on 31 Mar 2026 to merge its foods business (Knorr, Hellmann's) into McCormick (USA), and the deal has not closed (https://www.unilever.com/news/press-and-media/press-releases/2026/unilever-announces-the-combination-of-unilever-foods-with-mccormick/ ). Expected to close by mid-2027 pending approvals (https://apnews.com/article/unilever-mccormick-merger-spices-d395e09cc4637177bcfb7cf0f8ce6202 )."
   },
   {
     "brand": "Nestle Extreme",
