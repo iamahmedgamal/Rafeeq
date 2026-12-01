@@ -1275,3 +1275,392 @@ export const CTA_EPAYMENT_FARES = {
   "cashNote": "الدفع كاش (بدون كارت) = تذكرة كاملة حسب تعريفة الخط، بلا تقسيم.",
   "baseFaresNote": "التعريفة الأساسية من مارس 2026 (مصطفى/مسبرو 2026-03-10): أتوبيس عادي 13 ج، أتوبيس مكيف 25 ج، ميني باص عادي 19 ج، ميني باص مكيف 25 ج"
 }
+
+export const GIZA_INTERNAL_SERVICE_SHEET = {
+  "title": "تعريفة السرفيس الداخلي بمحافظة الجيزة بعد زيادة 17% (جدول «أولًا: السرفيس الداخلي»)",
+  "effective": "2026-03-10",
+  "readAt": "2026-12-01",
+  "provenance": "صفحات مستند رسمي مصوَّرة منشورة داخل خبرين للمصري اليوم بتاريخ 10/03/2026؛ الأرقام مقروءة بالعين من الصور بعد التكبير (عمود التعريفة الجديدة). بدأ تطبيق الزيادة 11/03/2026 حسب خبر giza.gov.eg رقم 5562، والجولة السابقة كانت 17/10/2025 (خبر 5402). الجدول المنشور يغطي السرفيس الداخلي فقط (صفوف 1-47)؛ باقي الأقسام (الأقاليم) لم تُنشر في الصور.",
+  "excluded": [
+    {
+      "sheetRow": 28,
+      "from": "المنيب",
+      "to": "بولاق الدكرور",
+      "oldFare": 7.5,
+      "printedFare": 8,
+      "reason": "القيمة المطبوعة 8 أقل من نمط ×1.17 (المتوقع 8.5)؛ محجوزة لحين التحقق من مصدر ثانٍ",
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 41,
+      "from": "المنيب",
+      "to": "القصر العيني",
+      "oldFare": 7.5,
+      "printedFare": 8,
+      "reason": "القيمة المطبوعة 8 أقل من نمط ×1.17 (المتوقع 8.5)؛ محجوزة لحين التحقق من مصدر ثانٍ",
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    }
+  ],
+  "rows": [
+    {
+      "sheetRow": 1,
+      "from": "ميدان الجيزة",
+      "to": "نهاية الهرم",
+      "oldFare": 8,
+      "newFare": 9.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 2,
+      "from": "ميدان الجيزة",
+      "to": "نهاية فيصل",
+      "oldFare": 8,
+      "newFare": 9.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 3,
+      "from": "ميدان الجيزة",
+      "to": "أبو الهول",
+      "oldFare": 9,
+      "newFare": 10.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 4,
+      "from": "ميدان الجيزة",
+      "to": "التجنيد",
+      "oldFare": 9,
+      "newFare": 10.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 5,
+      "from": "ميدان الجيزة",
+      "to": "العمرانية",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 6,
+      "from": "ميدان الجيزة",
+      "to": "الكيت كات",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 7,
+      "from": "ميدان الجيزة",
+      "to": "صفط اللبن",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 8,
+      "from": "ميدان الجيزة",
+      "to": "الوراق كورنيش",
+      "oldFare": 9,
+      "newFare": 10.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 9,
+      "from": "ميدان الجيزة",
+      "to": "الوراق دائري",
+      "oldFare": 11,
+      "newFare": 13,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 10,
+      "from": "ميدان الجيزة",
+      "to": "السيدة عائشة",
+      "oldFare": 7.5,
+      "newFare": 8.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 11,
+      "from": "ميدان الجيزة",
+      "to": "دار السلام",
+      "oldFare": 8,
+      "newFare": 9.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 12,
+      "from": "ميدان الجيزة",
+      "to": "المعادي",
+      "oldFare": 13.5,
+      "newFare": 15.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 13,
+      "from": "ميدان الجيزة",
+      "to": "حلوان",
+      "oldFare": 16,
+      "newFare": 19,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 14,
+      "from": "ميدان الجيزة",
+      "to": "السيدة زينب",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 15,
+      "from": "ميدان الجيزة",
+      "to": "كفر طهرمس",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 16,
+      "from": "ميدان الجيزة",
+      "to": "مساكن فيصل",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 17,
+      "from": "ميدان الجيزة",
+      "to": "كرداسة",
+      "oldFare": 9,
+      "newFare": 10.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 18,
+      "from": "ميدان الجيزة",
+      "to": "منشأة البكاري",
+      "oldFare": 9,
+      "newFare": 10.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 19,
+      "from": "ميدان الجيزة",
+      "to": "خاتم المرسلين - ترسا",
+      "oldFare": 9,
+      "newFare": 10.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 20,
+      "from": "ميدان الجيزة",
+      "to": "خاتم المرسلين - بوابات حدائق الأهرام",
+      "oldFare": 16,
+      "newFare": 19,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 21,
+      "from": "ميدان الجيزة",
+      "to": "دائري بوابات حدائق الأهرام",
+      "oldFare": 16,
+      "newFare": 19,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 22,
+      "from": "ميدان الجيزة",
+      "to": "6 أكتوبر",
+      "oldFare": 16,
+      "newFare": 19,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4218934 (image .../2026/03/10/1671743.webp)"
+    },
+    {
+      "sheetRow": 23,
+      "from": "مترو الجامعة",
+      "to": "فيصل",
+      "oldFare": 9,
+      "newFare": 10.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 24,
+      "from": "مترو الجامعة",
+      "to": "جيزة",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 25,
+      "from": "السكة الحديد",
+      "to": "نهاية الهرم",
+      "oldFare": 9,
+      "newFare": 10.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 26,
+      "from": "الطالبية داخلي",
+      "to": "جيزة",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 27,
+      "from": "المنيب",
+      "to": "جيزة / سكة حديد",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 29,
+      "from": "المنيب",
+      "to": "رمسيس",
+      "oldFare": 10,
+      "newFare": 11.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 30,
+      "from": "المنيب",
+      "to": "هرم - فيصل دائري",
+      "oldFare": 9,
+      "newFare": 10.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 31,
+      "from": "المنيب",
+      "to": "السيدة عائشة دائري",
+      "oldFare": 7.5,
+      "newFare": 8.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 32,
+      "from": "المنيب",
+      "to": "ش ترعة الزمر",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 33,
+      "from": "المنيب",
+      "to": "مدينة السلام دائري",
+      "oldFare": 17,
+      "newFare": 20,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 34,
+      "from": "المنيب",
+      "to": "زهراء المعادي",
+      "oldFare": 13.5,
+      "newFare": 15.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 35,
+      "from": "المنيب",
+      "to": "زهراء مدينة نصر",
+      "oldFare": 15,
+      "newFare": 17.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 36,
+      "from": "المنيب",
+      "to": "التجمع دائري",
+      "oldFare": 15,
+      "newFare": 17.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 37,
+      "from": "المنيب",
+      "to": "6 أكتوبر دائري",
+      "oldFare": 16,
+      "newFare": 19,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 38,
+      "from": "المنيب",
+      "to": "معادي دائري",
+      "oldFare": 11,
+      "newFare": 13,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 39,
+      "from": "المنيب",
+      "to": "حلوان دائري",
+      "oldFare": 13,
+      "newFare": 15.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 40,
+      "from": "المنيب",
+      "to": "إمبابة",
+      "oldFare": 9,
+      "newFare": 10.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 42,
+      "from": "المنيب",
+      "to": "الرمد - البحر الأعظم",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 43,
+      "from": "الهرم",
+      "to": "رمسيس",
+      "oldFare": 13,
+      "newFare": 15,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 44,
+      "from": "فيصل",
+      "to": "إمبابة",
+      "oldFare": 10,
+      "newFare": 11.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 45,
+      "from": "نهاية فيصل",
+      "to": "التحرير",
+      "oldFare": 10,
+      "newFare": 11.5,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 46,
+      "from": "أسفل كوبري فيصل",
+      "to": "كفر طهرمس",
+      "oldFare": 7,
+      "newFare": 8,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    },
+    {
+      "sheetRow": 47,
+      "from": "أم المصريين",
+      "to": "ش الثلاثيني - عثمان محرم",
+      "oldFare": 6,
+      "newFare": 7,
+      "sourceImage": "https://www.almasryalyoum.com/news/details/4219026 (image .../2026/03/10/1671898.webp)"
+    }
+  ]
+}
