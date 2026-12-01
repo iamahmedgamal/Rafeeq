@@ -1095,11 +1095,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Clorets",
-    "company": "Clorets",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d8%aa%d8%b3-clorets/",
+    "company": "Mondelez International (USA)",
+    "tier": "us-parent-rule",
+    "source": "https://www.snackandbakery.com/articles/105586-mondelz-to-divest-developed-market-gum-business",
     "checkedAt": "2026-12-01",
-    "note": "Owner per trade press (12/05/2022, https://www.snackandbakery.com/articles/105586-mondelz-to-divest-developed-market-gum-business ): Mondelez International (USA) owns Clorets and keeps its emerging-market gum business. Second source: https://en.wikipedia.org/wiki/Clorets . Tier kept from the albadeel listing."
+    "note": "Owner per trade press (12/05/2022): Mondelez International (USA) owns Clorets and keeps its emerging-market gum business. Second source: https://en.wikipedia.org/wiki/Clorets . Also listed by albadeel: https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d8%aa%d8%b3-clorets/ . Tier set to us-parent-rule to match Oreo and Cadbury.",
   },
   {
     "brand": "Pert",
