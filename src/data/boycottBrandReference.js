@@ -1610,6 +1610,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "The Milkman is the brand of Milky's, an Egyptian family dairy company. Second source: https://www.milkys.net/Our-Story ."
   },
   {
+    "brand": "Borio",
+    "company": "Mondelez International (USA)",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/Borio",
+    "checkedAt": "2026-12-01",
+    "note": "Kraft Foods bought the Egyptian biscuit maker in 2003 (https://www.bakeryonline.com/doc/kraft-foods-buys-egyptian-biscuit-maker-0001 ). Mondelez International is the former Kraft Foods snacks business. No Mondelez brand page for Borio was found, so the current owner rests on the Wikipedia page."
+  },
+  {
+    "brand": "Italiano",
+    "company": "Savola Foods (Saudi Arabia)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.gulfood.com/gulfood-2026-products/italiano",
+    "checkedAt": "2026-12-01",
+    "note": "Gulfood 2026 lists Italiano pasta under Savola Foods (Afia International Company). Second source: https://madeometer.com/p/69871365116ca585f959be64/Italiano-Plus-Shells-Premium-Pasta . No American or Israeli owner found."
+  },
+  {
     "brand": "McVitie's",
     "company": "McVitie's (pladis / Yıldız Holding, Türkiye)",
     "tier": "not-boycotted-verified",
