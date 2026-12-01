@@ -549,3 +549,5 @@ html:has(.rs-site) { scroll-behavior: smooth; }
 /* Feature panel keeps its height when a tab has no screenshot (e.g. بدّل منتجك) */
 .rs-feature-shot { min-height: 600px; display: flex; align-items: center; justify-content: center; }
 @media (max-width: 1023px) { .rs-feature-shot { min-height: 480px; } }
+.rs-feature-shot-empty { min-height: 0; }
+.rs-feature-shot-empty::before { display: none; }

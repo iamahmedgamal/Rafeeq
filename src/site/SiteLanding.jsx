@@ -339,7 +339,7 @@ export default function SiteLanding() {
                 <ul className="rs-points">{active.state==='active'&&active.points.map(p => <li key={p}><span className="rs-check"><Check size={12} aria-hidden="true" /></span>{p}</li>)}</ul>
               </div>
             </div>
-            {showMockups && active.state==='active' && <div className="rs-feature-shot"><Phone key={active.id} src={SHOTS[active.id]} alt={active.title} className="rs-fade" eager /></div>}
+            {showMockups && active.state==='active' && <div className={'rs-feature-shot'+(SHOTS[active.id]?'':' rs-feature-shot-empty')}>{SHOTS[active.id]&&<Phone key={active.id} src={SHOTS[active.id]} alt={active.title} className="rs-fade" eager />}</div>}
           </div>
         </div>
       </section>}
