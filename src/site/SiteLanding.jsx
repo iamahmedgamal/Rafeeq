@@ -14,6 +14,8 @@ import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
 import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
 import './site.css'
 
+const SITE_PLAY_URL = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
+
 const SHOTS = {
   home: '/landing/screens/home.webp',
   services: '/landing/screens/services.webp',
@@ -26,9 +28,12 @@ const SHOTS = {
 }
 
 function Phone({ src, alt, className = '', eager = false }) {
+  // If a screenshot is missing or fails to load, the frame collapses instead of holding an empty box.
+  const [failed, setFailed] = useState(false)
+  if (!src || failed) return null
   return (
     <div className={'rs-phone ' + className}>
-      <div className="rs-phone-screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1080" height="2337" /></div>
+      <div className="rs-phone-screen"><img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1080" height="2337" onError={() => setFailed(true)} /></div>
     </div>
   )
 }
@@ -168,7 +173,7 @@ export default function SiteLanding() {
     { id: 'services', icon: Landmark, title: tx('المصالح الحكومية', 'Government services'), body: tx('أدلة للأوراق والخطوات والرسوم المتاحة، مع مصادر وتواريخ مراجعة حيث تتوفر. اتأكد من الجهة الرسمية قبل ما تروح.', 'Guides to available papers, steps and fees, with sources and review dates where available. Check with the official authority before visiting.'), points: [tx('أوراق الأحوال المدنية والمرور والشهر العقاري وغيرها', 'Civil status, traffic, notary services and more'), tx('الرسوم المتاحة بتاريخ مراجعتها، وغير المؤكدة معلّمة بوضوح', 'Available fees with review dates; unconfirmed clearly flagged'), tx('شارك المطلوب مع أي حد على واتساب', 'Share the checklist on WhatsApp')] },
     { id: 'transit', icon: Train, title: tx('المواصلات', 'Getting around'), body: tx('أروح إزاي؟ المترو والمونوريل والترددي والقطارات ومواقف المحافظات، في شاشة واحدة.', 'Metro, monorail, BRT, trains and regional hubs in one screen.'), points: [tx('محطات المترو والتحويلات وأسعار التذاكر', 'Metro stations, transfers and fares'), tx('أقرب محطة لموقعك', 'Nearest station to you'), tx('خطوط يقترحها الناس ويراجعها فريق رفيق', 'Community-suggested routes, reviewed by the team')] },
     { id: 'worship', icon: BookOpen, title: tx('الصلاة والمصحف', 'Prayer & Quran'), body: tx('مواقيت الصلاة لمحافظتك بتنبيه صوتي، وصفحات المصحف المحفوظة للقراءة أوفلاين، والأذكار والمسبحة.', 'Prayer times with audio alerts, saved Mushaf pages for offline reading, adhkar and tasbih.'), points: [tx('احفظ صفحات المصحف للقراءة من غير نت', 'Save Mushaf pages to read offline'), tx('تنبيه لكل صلاة تختار صوته', 'Per-prayer alert with your chosen sound'), tx('منظم ختمة', 'Khatma planner')] },
-    ...(HEALTH_FEATURES?[{ id: 'family', icon: Users, title: tx('بيتك وولادك', 'Family care'), body: tx('تطعيمات الأطفال ومواعيد الأدوية في مكان واحد، مع تذكيرات حسب إعدادات جهازك.', 'Vaccines and medicine schedules with reminders based on your device settings.'), points: [tx('متابعة تطعيمات كل طفل مع توضيح حدود التحقق', 'Track each child’s vaccines with verification limits shown'), tx('تذكير الأدوية بالمعاد', 'Medicine reminders on time'), tx('خزنة لصور أوراقك على موبايلك بس', 'A vault for your documents, on your phone only')] }]:[]),
+    ...(HEALTH_FEATURES?[{ id: 'family', siteOnly: true, icon: Users, title: tx('بيتك وولادك', 'Family care'), body: tx('تطعيمات الأطفال ومواعيد الأدوية في مكان واحد، مع تذكيرات حسب إعدادات جهازك.', 'Vaccines and medicine schedules with reminders based on your device settings.'), points: [tx('متابعة تطعيمات كل طفل مع توضيح حدود التحقق', 'Track each child’s vaccines with verification limits shown'), tx('تذكير الأدوية بالمعاد', 'Medicine reminders on time'), tx('خزنة لصور أوراقك على موبايلك بس', 'A vault for your documents, on your phone only')] }]:[]),
     { id:'cards', icon:Share2, title:tx('بطاقات رفيق','Rafeeq cards'), body:tx('بطاقات معلومات مختصرة بروابط جاهزة للمشاركة مع أهلك وصحابك.','Short info cards with links ready to share with family and friends.'), points:[tx('بطاقات بمحتوى من أقسام رفيق','Cards with content from Rafeeq sections'),tx('مشاركة برابط في ثوانٍ','Share by link in seconds')] },
     { id: 'products', icon: ShoppingBag, title: tx('بدّل منتجك','Products & alternatives'), body: tx('دليل للمنتجات وبدائلها بالمصادر وتواريخ المراجعة حيث تتوفر.','A directory of products and their alternatives with sources and review dates where available.'), points: [tx('بحث بالاسم أو الباركود','Search by name or barcode'),tx('بدائل محلية موثقة بالمصادر','Local alternatives documented with sources')] },
     { id: 'ai', icon: Bot, title: tx('مساعد رفيق الذكي', 'Rafeeq assistant'), body: tx('اسأل بالمصري زي ما بتتكلم: «أطلع فيش إزاي؟» أو «أقرب مترو لرمسيس؟» ويرد عليك من بيانات رفيق.', 'Ask in plain Egyptian Arabic and get answers grounded in Rafeeq’s data.'), points: [tx('بيفتكر المحادثة وتكمّل عليها', 'Remembers the conversation'), tx('يرجع لبيانات رفيق، ومش بديل للمصدر الرسمي', 'Uses Rafeeq data and does not replace official sources'), tx('مجاني بعدد أسئلة يومي', 'Free daily questions')] }
@@ -273,8 +278,12 @@ export default function SiteLanding() {
               {playStoreUrl
                 ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} size="rs-play-lg" />
                 : <DownloadLink {...download} big />}
+              {!playStoreUrl && <PlayBadge href={SITE_PLAY_URL} top={playTop} name={playName} size="rs-play-lg" />}
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
+            {HEALTH_FEATURES && <p className="rs-cta-note">{playStoreUrl
+              ? tx('قسم بيتك وولادك متاح في نسخة الموقع (APK) دلوقتي، وبيتراجع للإضافة في نسخة جوجل بلاي.', 'The family section is in the site (APK) version for now and is being reviewed for the Google Play version.')
+              : tx('نسخة جوجل بلاي لسه في المراجعة، وهتنزل من غير قسم بيتك وولادك في الأول. القسم موجود في نسخة الموقع (APK).', 'The Google Play version is still in review and ships without the family section at first. That section is in the site (APK) version.')}</p>}
             <ul className="rs-trust">
               {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('شغال من غير حساب', 'Works without an account')], [BookOpen, tx('مصحف كامل أوفلاين', 'The full Mushaf, offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
@@ -319,7 +328,7 @@ export default function SiteLanding() {
             <div>
               <div key={active.id} className="rs-fade rs-feature-card">
                 <span className="rs-feature-icon"><active.icon size={24} aria-hidden="true" /></span>
-                <h3>{active.title}</h3>
+                <h3>{active.title}{active.siteOnly && <span className="rs-site-pill">{tx('في نسخة الموقع دلوقتي', 'Site version for now')}</span>}</h3>
                 <p>{active.state==='maintenance'?(active.maintenance||tx('القسم تحت الصيانة.','This section is under maintenance.')):active.body}</p>
                 <ul className="rs-points">{active.state==='active'&&active.points.map(p => <li key={p}><span className="rs-check"><Check size={12} aria-hidden="true" /></span>{p}</li>)}</ul>
               </div>

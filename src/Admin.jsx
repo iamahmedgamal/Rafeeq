@@ -517,7 +517,7 @@ function AdminSession({s}){
     return()=>window.removeEventListener('keydown',onKey)
   },[adminVisible,mobileNavOpen,user360])
   const shell=c=><div className="rf-admin-shell rf-admin-gate min-h-screen p-4 text-slate-100" dir={lang==='ar'?'rtl':'ltr'}><div className="mx-auto w-full max-w-sm">{c}</div></div>
-  const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>setMsg(e.message))
+  const login=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{console.warn('admin sign-in failed:',e?.code||e);setMsg('مش عرفنا نكمّل الدخول، جرّب تاني')})
   if(loading)return shell(<p className="py-24 text-center text-sm text-slate-400">جاري التحميل…</p>)
   if(s.error)return shell(<RoleSourceError retry={s.retry}/>)
   if(!user||!user.email)return shell(<div className="rf-admin-gate-card rounded-[26px] p-9 text-center"><div className="rf-admin-gate-logo mx-auto"><img src="/icon.svg" alt="" className="h-20 w-20 rounded-[22px]"/></div><h1 className="mt-6 text-[22px] font-extrabold tracking-tight text-white">لوحة تحكم رفيق</h1><p className="mt-2 text-[13px] leading-6 text-slate-400">للفريق المصرّح له فقط</p>

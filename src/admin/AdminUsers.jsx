@@ -1,4 +1,5 @@
 import {sourceMessage} from './sourceStatus'
+import {dmyTime} from '../utils/dateFormat.js'
 import UserDirectory from './UserDirectory.jsx'
 import { publicUserRow } from './reportExport'
 import { catalogSearchKey } from '../utils/catalogBrowse'
@@ -11,11 +12,13 @@ import { PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate, user
 const rel = v => {
   const d = toDate(v); if (!d) return '—'
   if (d.getTime() > Date.now()) return 'تاريخ مستقبلي'
-  const h = (Date.now() - d.getTime()) / 36e5
-  if (h < 1) return 'من دقايق'
-  if (h < 24) return `من ${Math.round(h)} ساعة`
+  const mins = Math.floor((Date.now() - d.getTime()) / 6e4)
+  if (mins < 1) return 'من أقل من دقيقة'
+  if (mins < 60) return `من ${mins} ${mins === 1 ? 'دقيقة' : mins === 2 ? 'دقيقتين' : mins <= 10 ? 'دقايق' : 'دقيقة'}`
+  const h = Math.floor(mins / 60)
+  if (h < 24) return `من ${h} ساعة`
   const dd = Math.round(h / 24)
-  return dd < 60 ? `من ${dd} يوم` : d.toISOString().slice(0, 10)
+  return dd < 60 ? `من ${dd} يوم` : dmyTime(d, { time: false })
 }
 
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false }) {
