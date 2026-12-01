@@ -493,11 +493,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Danone",
-    "company": "Danone (France)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf",
+    "company": "Danone",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
     "checkedAt": "2026-12-01",
-    "note": "Weak NO. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 has one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Albadeel lists Danone as boycotted (https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/ ). If a 20% Israeli holding counts as disqualifying, this flips to boycotted."
+    "note": "Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Whether a 20% Israeli stake counts is not decided."
   },
   {
     "brand": "Netflix",
@@ -1027,19 +1027,19 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Danette",
-    "company": "Danone (France)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf",
+    "company": "Danone",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
     "checkedAt": "2026-12-01",
-    "note": "Danette is a Danone brand. Weak NO. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 has one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Albadeel lists Danone as boycotted (https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/ ). If a 20% Israeli holding counts as disqualifying, this flips to boycotted."
+    "note": "Danette is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Whether a 20% Israeli stake counts is not decided."
   },
   {
     "brand": "Activia",
-    "company": "Danone (France)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf",
+    "company": "Danone",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
     "checkedAt": "2026-12-01",
-    "note": "Activia is a Danone brand. Weak NO. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 has one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Albadeel lists Danone as boycotted (https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/ ). If a 20% Israeli holding counts as disqualifying, this flips to boycotted."
+    "note": "Activia is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Whether a 20% Israeli stake counts is not decided."
   },
   {
     "brand": "KitKat",
@@ -1630,11 +1630,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Rani",
-    "company": "Rani Refreshments / Aujan Coca-Cola Beverages (Saudi-UAE; 50% The Coca-Cola Company, USA)",
-    "tier": "us-parent-rule",
-    "source": "https://investors.coca-colacompany.com/news-events/press-releases/detail/339/correcting-and-replacing-the-coca-cola-company-completes-transaction-with-aujan-industries",
+    "company": "Rani Refreshments / Aujan Coca-Cola Beverages (Saudi-UAE; The Coca-Cola Company holds 50% of the brand entity)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/rani-%d8%b1%d8%a7%d9%86%d9%8a/",
     "checkedAt": "2026-12-01",
-    "note": "24 Sep 2012: Coca-Cola acquired 50% of the Aujan entity holding the rights to Aujan-owned brands and 49% of Aujan's bottling and distribution operations. Brand owner page: https://aujan.com/our-companies/fmgc/rani-refreshments-2/ . This is a 50/50 co-ownership of the brand entity, not a majority parent; the boycott verdict follows the American-company rule (Coca-Cola is already listed boycotted)."
+    "note": "Albadeel lists Rani as boycotted, citing Aujan and Coca-Cola. 24 Sep 2012: The Coca-Cola Company (USA) acquired 50% of the Aujan entity holding the rights to Aujan-owned brands and 49% of Aujan's bottling and distribution (https://investors.coca-colacompany.com/news-events/press-releases/detail/339/correcting-and-replacing-the-coca-cola-company-completes-transaction-with-aujan-industries ). Brand owner page: https://aujan.com/our-companies/fmgc/rani-refreshments-2/ . This is a 50/50 co-ownership of the brand entity, not a majority parent."
   },
   {
     "brand": "Isispharma",
@@ -1654,11 +1654,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Teama",
-    "company": "Best Cheese Company (Egypt), owned by Lactalis (France)",
+    "company": "Best Cheese Company (Egypt), a Lactalis (France) subsidiary",
     "tier": "not-boycotted-verified",
     "source": "https://tmtdistribution.com/en/dairy-teama.html",
     "checkedAt": "2026-12-01",
-    "note": "Weak NO. Teama is a Best Cheese Company brand; Lactalis acquired Best Cheese Company in Egypt (https://www.just-food.com/news/egypt-lactalis-makes-second-acquisition/ ). A third-party review (https://boykotmarket.com/en/brand/lactalis/ ) states Lactalis has no direct Israeli subsidiary. Open caveat: Lactalis co-owns the Lactalis-Nestle Produits Frais JV with Nestle. If a JV with a boycotted company counts, this flips to boycotted."
+    "note": "Weak NO. The distributor page says Teama is produced by Best Cheese Company, a subsidiary of Lactalis. Second source: https://cms.iuf.org/sites/cms.iuf.org/files/The%20Lactalis%20Group.pdf (lists Best Cheese among Lactalis companies in Egypt). A third-party review (https://boykotmarket.com/en/brand/lactalis/ ) states Lactalis has no direct Israeli subsidiary. Open caveat: Lactalis co-owns the Lactalis-Nestle Produits Frais JV with Nestle. If a JV with a boycotted company counts, this flips to boycotted."
   },
   {
     "brand": "California Garden",
@@ -2627,10 +2627,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Evian",
     "company": "Danone (France)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a5%d9%8a%d9%81%d9%8a%d8%a7%d9%86-evian/",
     "checkedAt": "2026-12-01",
-    "note": "Evian is a Danone brand. Weak NO. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 has one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Albadeel lists Danone as boycotted (https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/ ). If a 20% Israeli holding counts as disqualifying, this flips to boycotted."
+    "note": "Evian is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Whether a 20% Israeli stake counts is not decided."
   },
   {
     "brand": "Kiri",
@@ -2666,10 +2666,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Danone Oikos",
     "company": "Danone (France)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
     "checkedAt": "2026-12-01",
-    "note": "Danone Oikos is a Danone brand. Weak NO. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 has one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Albadeel lists Danone as boycotted (https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/ ). If a 20% Israeli holding counts as disqualifying, this flips to boycotted."
+    "note": "Oikos is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Whether a 20% Israeli stake counts is not decided."
   },
   {
     "brand": "La Vache qui rit",
