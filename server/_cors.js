@@ -5,9 +5,7 @@ const EXACT_ORIGINS = new Set([
   'https://eg.rafeeq.app',
   'https://rafeeq.app',
   'https://www.rafeeq.app',
-  'https://rafeeq-eg.vercel.app',
   'https://rafeeq-eg.pages.dev',
-  'https://rafeeq-iamahmedgamalag-1645.vercel.app',
   'capacitor://localhost',
   'ionic://localhost',
   'http://localhost',
@@ -16,7 +14,6 @@ const EXACT_ORIGINS = new Set([
 
 const PATTERN_ORIGINS = [
   /^https:\/\/[a-z0-9-]+\.rafeeq-eg\.pages\.dev$/,
-  /^https:\/\/rafeeq-[a-z0-9-]+-iamahmedgamalag-1645\.vercel\.app$/,
   /^http:\/\/localhost:\d{2,5}$/,
   /^http:\/\/127\.0\.0\.1:\d{2,5}$/
 ]

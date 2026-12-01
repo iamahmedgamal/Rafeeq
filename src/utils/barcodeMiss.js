@@ -27,7 +27,8 @@ export async function reportBarcodeMiss(code, { storage, send } = {}) {
     if (send) await send(id, code)
     else {
       const [{ doc, setDoc, serverTimestamp }, { db, ensureAuth }] = await Promise.all([import('firebase/firestore'), import('../firebase')])
-      await ensureAuth()
+      const user = await ensureAuth()
+      if (user.isAnonymous) return 'skipped'
       await setDoc(doc(db, 'barcodeMisses', id), { gtin: code, ts: serverTimestamp() })
     }
     rememberMiss(code, storage)

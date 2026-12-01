@@ -1143,7 +1143,7 @@ export default function SuperApp({theme,setTheme}){
   },[])
   useEffect(()=>{if(!ok||isNative()||!('Notification' in window)||Notification.permission!=='granted')return;enablePush(VAPID_KEY).catch(()=>{})},[ok])
   useEffect(()=>{
-    const ping=async()=>{try{const u=await ensureAuth();await setDoc(doc(db,'presence',u.uid),{tab,ts:serverTimestamp()},{merge:true})}catch{}}
+    const ping=async()=>{try{const u=await ensureAuth();if(u.isAnonymous)return;await setDoc(doc(db,'presence',u.uid),{tab,ts:serverTimestamp()},{merge:true})}catch{}}
     const visible=()=>typeof document==='undefined'||document.visibilityState!=='hidden'
     const tick=()=>{if(visible())ping()}
     tick();const iv=setInterval(tick,600000)

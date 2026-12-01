@@ -88,5 +88,5 @@ test('Play privacy page carries no health wording and matches the in-app Play po
   assert.ok(html.includes(privacyIdentity))
   for (const s of privacySectionsPlay) { assert.ok(html.includes(s.title)); for (const p of s.paragraphs) assert.ok(text.includes(p), p.slice(0, 40)) }
   const vc = fs.readFileSync('vercel.json', 'utf8')
-  assert.ok(vc.includes('"/privacy-play"') && vc.includes('privacy-play\\\\.html'))
+  assert.equal(JSON.parse(vc).redirects[0].destination, 'https://rafeeq-eg.pages.dev/:path*')
 })
