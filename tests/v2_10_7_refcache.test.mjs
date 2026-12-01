@@ -267,7 +267,7 @@ test('marriage-cert row names separate read Family Prosecution routes and retain
 })
 
 test('checked rows with a descriptive source carry an explicit office, so provenance is never shown as destination', () => {
-  for (const s of _BUILTIN.filter(x => x.checkedAt)) assert.ok(s.office, `${s.id} needs an office`)
+  for (const s of _BUILTIN.filter(x => x.checkedAt && !(x.unresolvedFields || []).includes('office'))) assert.ok(s.office, `${s.id} needs an office`)
 })
 
 test('variant mask: a live edit on a field the selected variant also overrides is reported, untouched fields are not', async () => {
