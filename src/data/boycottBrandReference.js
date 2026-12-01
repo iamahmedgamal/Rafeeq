@@ -110,23 +110,26 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Dettol",
     "company": "Reckitt Benckiser",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.reckitt.com/offices/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon (reckitt.com)"
   },
   {
     "brand": "Harpic",
     "company": "Reckitt Benckiser",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.reckitt.com/offices/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon [sale in Egypt unverified]"
   },
   {
     "brand": "Vanish",
     "company": "Reckitt Benckiser",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.reckitt.com/offices/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon (reckitt.com)"
   },
   {
     "brand": "Finish",
@@ -166,9 +169,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Downy",
     "company": "Procter & Gamble",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%af%d8%a7%d9%88%d9%86%d9%8a-downy/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Chevron",
@@ -390,23 +394,26 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Ariel",
     "company": "Procter & Gamble",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Tide",
     "company": "Procter & Gamble",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%aa%d8%a7%d9%8a%d8%af-tide/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Omo",
     "company": "Unilever",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a3%d9%88%d9%85%d9%88-omo/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Sunlight",
@@ -453,16 +460,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "La Roche-Posay",
     "company": "L'Oréal",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/la-roche-posay-%d9%84%d8%a7-%d8%b1%d9%88%d8%b4-%d8%a8%d9%88%d8%b2%d9%8a%d9%87/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "Johnson & Johnson",
     "company": "Johnson & Johnson",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%ac%d9%88%d9%86%d8%b3%d9%88%d9%86-johnson/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-01",
+    "note": "Kenvue Israel site"
   },
   {
     "brand": "Unilever",
@@ -509,9 +518,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "L'Oréal",
     "company": "L'Oréal",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/lancome-paris-%d9%84%d8%a7%d9%86%d9%83%d9%88%d9%85-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com); albadeel page lists the brand with no reason text"
   },
   {
     "brand": "Marlboro",
@@ -537,9 +547,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Head & Shoulders",
     "company": "Procter & Gamble",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%87%d9%8a%d8%af-%d8%a2%d9%86%d8%af-%d8%b4%d9%88%d9%84%d8%af%d8%b1%d8%b2-head-shoulders/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "V7",
@@ -656,9 +667,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Pantene",
     "company": "Procter & Gamble",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d8%a7%d9%86%d8%aa%d9%8a%d9%86-pantene/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Caltex",
@@ -712,9 +724,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Pampers",
     "company": "Pampers",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d8%a7%d9%85%d8%a8%d8%b1%d8%b2-pampers/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Union Air",
@@ -740,37 +753,42 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Lux",
     "company": "Lux",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%b4%d8%a7%d9%85%d8%a8%d9%88-%d9%84%d9%88%d9%83%d8%b3-lux/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Axe",
     "company": "Axe",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a2%d9%83%d8%b3-axe/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Rexona",
     "company": "Rexona",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%b1%d9%8a%d9%83%d8%b3%d9%88%d9%86%d8%a7-rexona/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Sunsilk",
     "company": "Sunsilk",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%b5%d8%a7%d9%86%d8%b3%d9%8a%d9%84%d9%83-sunsilk/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Dove",
     "company": "Dove",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d8%af%d9%88%d9%81-dove/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Lipton",
@@ -789,9 +807,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Comfort",
     "company": "Comfort",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d9%88%d9%85%d9%81%d9%88%d8%b1%d8%aa-comfort/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Spotify",
@@ -817,16 +836,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Vaseline",
     "company": "Vaseline",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%81%d8%a7%d8%b2%d9%84%d9%8a%d9%86-vaseline/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Lifebuoy",
     "company": "Lifebuoy",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d9%84%d8%a7%d9%8a%d9%81-%d8%a8%d9%88%d9%8a-lifebuoy/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Knorr",
@@ -866,16 +887,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Olay",
     "company": "Olay",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d8%b1%d9%8a%d9%85-%d8%a3%d9%88%d9%84%d9%8a%d9%87-olay/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Braun",
     "company": "Braun",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d8%b1%d8%a7%d9%88%d9%86-braun/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Maggi",
@@ -978,9 +1001,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Signal",
     "company": "Signal",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%b3%d9%8a%d8%ac%d9%86%d8%a7%d9%84-signal/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Mirinda",
@@ -1041,9 +1065,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Clear",
     "company": "Clear",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d9%84%d9%8a%d8%b1-clear/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Trident",
@@ -1064,7 +1089,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "شركة هاي ريدج براندز الأمريكية",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b1%d8%aa-%d8%a8%d9%84%d8%a7%d8%b3-pert-plus/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "US company, no Israeli ops found"
   },
   {
     "brand": "Aquafina",
@@ -1090,9 +1116,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Persil",
     "company": "Persil",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d8%b1%d8%b3%d9%8a%d9%84-persil/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/510494321",
+    "checkedAt": "2026-12-01",
+    "note": "Henkel Soad Ltd, Netanya, registered Israeli company (israel.com registry listing)"
   },
   {
     "brand": "Johnson's",
@@ -1209,16 +1236,17 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Raid",
     "company": "Raid (SC Johnson, US)",
-    "tier": "us-parent-rule",
-    "source": "https://scjohnson.com/en/our-brands",
-    "checkedAt": "2026-11-27"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/513650507",
+    "checkedAt": "2026-12-01",
+    "note": "S.C. Johnson Israel Ltd, Kiryat Ono, registered 2005 [sale in Egypt unverified]"
   },
   {
     "brand": "Mr. Muscle",
     "company": "Mr. Muscle (SC Johnson, US)",
-    "tier": "us-parent-rule",
-    "source": "https://scjohnson.com/en/our-brands",
-    "checkedAt": "2026-11-27"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/513650507",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Listerine",
@@ -1618,58 +1646,66 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Always",
     "company": "Procter & Gamble (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a7%d9%88%d9%84%d9%88%d9%8a%d8%b2-always/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Fairy",
     "company": "Procter & Gamble (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%8a-fairy/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Gillette",
     "company": "Procter & Gamble (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%ac%d9%8a%d9%84%d8%aa-gillette/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Oral-B",
     "company": "Procter & Gamble (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a3%d9%88%d8%b1%d8%a7%d9%84-%d8%a8%d9%8a-oral-b/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Crest",
     "company": "Procter & Gamble (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d8%b1%d8%b3%d8%aa-crest/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Old Spice",
     "company": "Procter & Gamble (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a3%d9%88%d9%84%d8%af-%d8%b3%d8%a8%d8%a7%d9%8a%d8%b3-old-spice/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Herbal Essences",
     "company": "Procter & Gamble (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%87%d9%8a%d8%b1%d8%a8%d8%a7%d9%84-%d8%a5%d8%b3%d9%86%d8%b3%d8%b2-herbal-essences/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Venus Gillette",
     "company": "Procter & Gamble (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/venus-gillette-%d8%ac%d9%8a%d9%84%d9%8a%d8%aa-%d9%81%d9%8a%d9%86%d9%88%d8%b3/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "Perrier",
@@ -1751,9 +1787,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Cerelac",
     "company": "Nestlé",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%b3%d9%8a%d8%b1%d9%8a%d9%84%d8%a7%d9%83-cerelac/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.nestle.com/media/news/osem-new-bamba-peanut-snack-factory",
+    "checkedAt": "2026-12-01",
+    "note": "Nestle press release: since 2016 Nestle is the sole shareholder of Osem (Israel); also https://en.wikipedia.org/wiki/Osem_(company)"
   },
   {
     "brand": "Nesquik",
@@ -1872,7 +1909,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Fine Hygienic Holding (Nuqul Group, Jordan/UAE)",
     "tier": "not-boycotted-verified",
     "source": "https://finehh.com/about/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01",
+    "note": "No Israeli subsidiary or American parent found; a 2015 Standard Chartered PE minority stake (sc.com press release) is a financial investor, not ownership. Egypt production confirmed by zawya interview. \"No\" rests on absence of evidence. [weak: verdict rests on absence of evidence]"
   },
   {
     "brand": "Hugo Boss",
@@ -1891,23 +1929,26 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Nivea",
     "company": "Beiersdorf AG (Germany)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%D9%86%D9%8A%D9%81%D9%8A%D8%A7-nivea/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html",
+    "checkedAt": "2026-12-01",
+    "note": "Beiersdorf annual report 2025 names Alpa-BDF Ltd (Israeli JV) as a consolidated subsidiary with non-controlling interests. 60% stake per openintel.uk; the exact % is not stated in the excerpt I read."
   },
   {
     "brand": "Clorox",
     "company": "The Clorox Company (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d9%83%d8%b3-clorox/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "No Israeli subsidiary found; boycotted by Ahmed's American-company rule only"
   },
   {
     "brand": "Pril",
     "company": "Henkel AG (Germany)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d8%b1%d9%8a%d9%84-pril/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/510494321",
+    "checkedAt": "2026-12-01",
+    "note": "Henkel Soad Ltd, Netanya, registered Israeli company (israel.com registry listing)"
   },
   {
     "brand": "Milka",
@@ -1962,16 +2003,17 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "AJAX",
     "company": "Colgate-Palmolive (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166525000008/exhibit2112312024.htm",
     "checkedAt": "2026-12-01"
   },
   {
     "brand": "Colgate",
     "company": "Colgate-Palmolive (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166525000008/exhibit2112312024.htm",
+    "checkedAt": "2026-12-01",
+    "note": "Colgate-Palmolive Israel Ltd listed in 10-K subsidiaries"
   },
   {
     "brand": "Cheetos crunchy",
@@ -1983,9 +2025,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Close Up",
     "company": "Unilever (Closeup, Unilever Mashreq in Egypt) (UK)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b3-%d8%a7%d8%a8-close-up/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "7UP, Pepsi",
@@ -2095,9 +2138,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Lenor",
     "company": "Procter & Gamble (United States)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d8%a7%d9%85%d8%a8%d8%b1%d8%b2-pampers/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel since 2001"
   },
   {
     "brand": "LU",
@@ -2340,9 +2384,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Sensodyne",
     "company": "Haleon plc (UK)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%b3%d9%86%d8%b3%d9%88%d8%af%d8%a7%d9%8a%d9%86-sensodyne/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.haleon.com/who-we-are/where-we-operate",
+    "checkedAt": "2026-12-01",
+    "note": "Haleon Israel office, Petach Tikva (haleon.com)"
   },
   {
     "brand": "Simple Truth",
@@ -2368,9 +2413,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Strepsils",
     "company": "Reckitt (UK/NL) (UK)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.reckitt.com/offices/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon [sale in Egypt unverified]"
   },
   {
     "brand": "Sunquick",
@@ -2508,23 +2554,26 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Maybelline",
     "company": "L'Oréal (France)",
-    "source": "https://albadeel.org/maybelline-%d9%85%d9%8a%d8%a8%d9%8a%d9%84%d9%8a%d9%86/",
-    "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-12-01"
+    "source": "https://www.loreal.com/en/israel/",
+    "tier": "israeli-registered-subsidiary",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "Cerave",
     "company": "L'Oréal (France)",
-    "source": "https://albadeel.org/cerave-%d8%b3%d9%8a%d8%b1%d8%a7%d9%81%d9%8a/",
-    "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-12-01"
+    "source": "https://www.loreal.com/en/israel/",
+    "tier": "israeli-registered-subsidiary",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "Garnier",
     "company": "L'Oréal (France)",
-    "source": "https://albadeel.org/loreal-%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d9%84%d9%88%d8%b1%d9%8a%d8%a7%d9%84/",
-    "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-12-01"
+    "source": "https://www.loreal.com/en/israel/",
+    "tier": "israeli-registered-subsidiary",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "Danone Oikos",
@@ -2619,24 +2668,27 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "بونكس Bonux",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d9%88%d9%86%d9%83%d8%b3-bonux/",
-    "checkedAt": "2026-12-01"
+    "company": "Procter & Gamble",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel operating since 2001 (P&G careers page)"
   },
   {
     "brand": "اكسترا X.TRA",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%85%d8%b3%d8%ad%d9%88%d9%82-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7-x-tra/",
-    "checkedAt": "2026-12-01"
+    "company": "Henkel",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/510494321",
+    "checkedAt": "2026-12-01",
+    "note": "Henkel Soad Ltd, Netanya, registered Israeli company (israel.com registry listing)"
   },
   {
     "brand": "جونسون Johnson",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d8%ac%d9%88%d9%86%d8%b3%d9%88%d9%86-johnson/",
-    "checkedAt": "2026-12-01"
+    "company": "Kenvue / Johnson & Johnson",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-01",
+    "note": "Kenvue Israel site"
   },
   {
     "brand": "لوكس Lux",
@@ -2647,31 +2699,35 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "إلسيڤ ELSEVE",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a5%d9%84%d8%b3%d9%8a%da%a4-elseve/",
-    "checkedAt": "2026-12-01"
+    "company": "L'Oreal",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "الفيف ELVIVE",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a7%d9%84%d9%81%d9%8a%d9%81-elvive/",
-    "checkedAt": "2026-12-01"
+    "company": "L'Oreal",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "فير أند لفلي Fair & Lovely",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%81%d9%8a%d8%b1-%d8%a3%d9%86%d8%af-%d9%84%d9%81%d9%84%d9%8a-fair-lovely/",
-    "checkedAt": "2026-12-01"
+    "company": "Unilever",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "فا Fa",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%81%d8%a7-fa/",
-    "checkedAt": "2026-12-01"
+    "company": "Henkel",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/510494321",
+    "checkedAt": "2026-12-01",
+    "note": "Henkel Soad Ltd, Netanya, registered Israeli company (israel.com registry listing)"
   },
   {
     "brand": "نانا nana",
@@ -2731,17 +2787,19 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "جف Jif",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%ac%d9%81-jif/",
-    "checkedAt": "2026-12-01"
+    "company": "Unilever",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "سيف Cif",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%b3%d9%8a%d9%81-cif/",
-    "checkedAt": "2026-12-01"
+    "company": "Unilever",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "rani راني",
@@ -2759,10 +2817,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "vichy فيتشي",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/vichy-%d9%81%d9%8a%d8%aa%d8%b4%d9%8a/",
-    "checkedAt": "2026-12-01"
+    "company": "L'Oreal",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "شاني shani",
@@ -2780,10 +2839,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Speed Stick سبيد ستيك",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/speed-stick-%d8%b3%d8%a8%d9%8a%d8%af-%d8%b3%d8%aa%d9%8a%d9%83/",
-    "checkedAt": "2026-12-01"
+    "company": "Colgate-Palmolive",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166525000008/exhibit2112312024.htm",
+    "checkedAt": "2026-12-01",
+    "note": "Colgate-Palmolive Israel Ltd listed in 10-K subsidiaries"
   },
   {
     "brand": "أروى arwa",
@@ -2794,10 +2854,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Stayfree ستاي فري",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/stayfree-%d8%b3%d8%aa%d8%a7%d9%8a-%d9%81%d8%b1%d9%8a/",
-    "checkedAt": "2026-12-01"
+    "company": "Edgewell (US) / Kenvue ex-US",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvuebrands.com/il/carefree",
+    "checkedAt": "2026-12-01",
+    "note": "Ex-US Carefree is sold by Kenvue Israel; Egypt owner unconfirmed, boycotted either way"
   },
   {
     "brand": "كاليفورنيا جاردن California Garden",
@@ -2843,45 +2904,51 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Victoria’s Secret فيكتوريا سيكريت",
-    "company": "",
+    "company": "Victoria's Secret & Co (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/victorias-secret-%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1%d9%8a%d8%a7-%d8%b3%d9%8a%d9%83%d8%b1%d9%8a%d8%aa/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "US company; no Israeli subsidiary checked"
   },
   {
     "brand": "Bath & Body Works باث اند بادي ووركس",
-    "company": "",
+    "company": "Bath & Body Works Inc (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/bath-body-works-%d8%a8%d8%a7%d8%ab-%d8%a7%d9%86%d8%af-%d8%a8%d8%a7%d8%af%d9%8a-%d9%88%d9%88%d8%b1%d9%83%d8%b3/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "US company; no Israeli subsidiary checked"
   },
   {
     "brand": "NYX نيكس",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/nyx-%d9%86%d9%8a%d9%83%d8%b3/",
-    "checkedAt": "2026-12-01"
+    "company": "L'Oreal",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "kerastase Paris كريستاس باريس",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/kerastase-paris-%d9%83%d8%b1%d9%8a%d8%b3%d8%aa%d8%a7%d8%b3-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3/",
-    "checkedAt": "2026-12-01"
+    "company": "L'Oreal",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "Giorgio Armani چورچيو أرماني",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/giorgio-armani-%da%86%d9%88%d8%b1%da%86%d9%8a%d9%88-%d8%a3%d8%b1%d9%85%d8%a7%d9%86%d9%8a/",
-    "checkedAt": "2026-12-01"
+    "company": "L'Oreal",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "lancome paris لانكوم باريس",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/lancome-paris-%d9%84%d8%a7%d9%86%d9%83%d9%88%d9%85-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3/",
-    "checkedAt": "2026-12-01"
+    "company": "L'Oreal",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "Raffaello رافايلو",
@@ -2969,16 +3036,150 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "تريسيمي Tresemme",
-    "company": "",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%aa%d8%b1%d9%8a%d8%b3%d9%8a%d9%85%d9%8a-tresemme/",
-    "checkedAt": "2026-12-01"
+    "company": "Unilever",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Hayat",
     "company": "الحياة للتصنيع والتنمية (مصر)",
     "tier": "not-boycotted-verified",
     "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d9%8a%d8%a7%d8%a9-hayat/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "كريم نيفيا Nivea cream",
+    "company": "Beiersdorf",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html",
+    "checkedAt": "2026-12-01",
+    "note": "Beiersdorf annual report 2025 names Alpa-BDF Ltd (Israeli JV) as a consolidated subsidiary with non-controlling interests. 60% stake per openintel.uk; the exact % is not stated in the excerpt I read."
+  },
+  {
+    "brand": "Neutrogena نيتروچينا",
+    "company": "Kenvue",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-01",
+    "note": "Kenvue Israel site"
+  },
+  {
+    "brand": "Clean & Clear كلين اند كلير",
+    "company": "Kenvue",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-01",
+    "note": "Kenvue Israel site"
+  },
+  {
+    "brand": "Carefree كيرفري",
+    "company": "Edgewell (US) / Kenvue ex-US",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvuebrands.com/il/carefree",
+    "checkedAt": "2026-12-01",
+    "note": "Ex-US Carefree is sold by Kenvue Israel; Egypt owner unconfirmed, boycotted either way"
+  },
+  {
+    "brand": "Kotex كوتكس",
+    "company": "Kimberly-Clark",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.sec.gov/Archives/edgar/data/55785/000005578525000013/kmb10k2024exhibit21.htm",
+    "checkedAt": "2026-12-01",
+    "note": "Kimberly-Clark Israel Ltd listed in 10-K subsidiaries"
+  },
+  {
+    "brand": "Windex",
+    "company": "SC Johnson & Son (US)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/513650507",
+    "checkedAt": "2026-12-01",
+    "note": "S.C. Johnson Israel Ltd, Kiryat Ono, registered 2005 [sale in Egypt unverified]"
+  },
+  {
+    "brand": "Glade",
+    "company": "SC Johnson & Son (US)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/513650507",
+    "checkedAt": "2026-12-01",
+    "note": "S.C. Johnson Israel Ltd, Kiryat Ono, registered 2005 [sale in Egypt unverified]"
+  },
+  {
+    "brand": "Pledge",
+    "company": "SC Johnson & Son (US)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/513650507",
+    "checkedAt": "2026-12-01",
+    "note": "S.C. Johnson Israel Ltd, Kiryat Ono, registered 2005 [sale in Egypt unverified]"
+  },
+  {
+    "brand": "Scrubbing Bubbles",
+    "company": "SC Johnson & Son (US)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/513650507",
+    "checkedAt": "2026-12-01",
+    "note": "S.C. Johnson Israel Ltd, Kiryat Ono, registered 2005 [sale in Egypt unverified]"
+  },
+  {
+    "brand": "Ziploc",
+    "company": "SC Johnson & Son (US)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/513650507",
+    "checkedAt": "2026-12-01",
+    "note": "S.C. Johnson Israel Ltd, Kiryat Ono, registered 2005 [sale in Egypt unverified]"
+  },
+  {
+    "brand": "Veet",
+    "company": "Reckitt",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.reckitt.com/offices/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon [sale in Egypt unverified]"
+  },
+  {
+    "brand": "Flash",
+    "company": "Procter & Gamble",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "Flash owner in Egypt not stated on the retail page I read"
+  },
+  {
+    "brand": "Mr Proper",
+    "company": "Procter & Gamble",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "P&G Israel since 2001"
+  },
+  {
+    "brand": "Ace",
+    "company": "Procter & Gamble",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.pgcareers.com/global/en/locations/israel",
+    "checkedAt": "2026-12-01",
+    "note": "Ace is a P&G brand in some markets; confirm Egypt SKU before showing"
+  },
+  {
+    "brand": "Domestos",
+    "company": "Unilever",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Lysol",
+    "company": "Reckitt",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.reckitt.com/offices/israel/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Air Wick",
+    "company": "Reckitt",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.reckitt.com/offices/israel/",
     "checkedAt": "2026-12-01"
   }
 ,

@@ -114,12 +114,12 @@ test('sourced green brands from the 2026-11-27 batch show not-boycotted with a s
   }
 })
 
-test('Dettol and Vanish are boycotted per albadeel (Ahmed 2026-11-27)', async () => {
+test('Dettol and Vanish are boycotted (verdict Ahmed 2026-11-27, re-sourced to Reckitt Israel 2026-12-01)', async () => {
   const { findBrandReference, brandCardPresentation } = await import('../src/utils/brandPresentation.js')
   for (const name of ['Dettol', 'Vanish']) {
     const row = findBrandReference(name)
-    assert.equal(row.tier, 'albadeel-boycott-list', name)
-    assert.match(row.source, /^https:\/\/albadeel\.org\//)
+    assert.equal(row.tier, 'israeli-registered-subsidiary', name)
+    assert.match(row.source, /^https:\/\//)
     assert.equal(brandCardPresentation(row).tone, 'boycott', name)
   }
 })
