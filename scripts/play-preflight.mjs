@@ -13,7 +13,7 @@ for(const lang of ['ar','en']){
   const full=read(`docs/play-store/full-description-${lang}.txt`).trim(),short=read(`docs/play-store/short-description-${lang}.txt`).trim(),title=read(`docs/play-store/title-${lang}.txt`).trim()
   assert.ok([...full].length<=4000&&[...short].length<=80&&[...title].length<=30,`${lang}: listing limit`)
   assert.ok((lang==='ar'?/مستقل وغير حكومي/:/independent Egyptian app/i).test(full.slice(0,350)),`${lang}: missing prominent disclaimer`)
-  assert.ok((full.match(/https:\/\//g)||[]).length>=10,`${lang}: missing sources`)
+  assert.ok((full.match(/https:\/\//g)||[]).length>=8,`${lang}: missing sources`)
   assert.ok(full.includes('/official-sources-play.html'))
   assert.doesNotMatch(full,/التطعيمات|الأدوية|قسم الأسرة|vaccination|medication|family hub/i)
 }

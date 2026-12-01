@@ -21,7 +21,7 @@ export const LEGACY_NOTIFICATION_CHANNELS=[
 ]
 
 export const MUEZZINS=[
-  {id:'cairo_abdulbasit',label:'نغمة تنبيه الصلاة',url:'/audio/adhan_cairo.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan2.mp3',raw:'adhan_cairo',notes:[440,466.16,587.33,554.37,440]}
+  {id:'cairo_abdulbasit',label:'صوت تنبيه الصلاة',url:'/audio/adhan_cairo.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan2.mp3',raw:'adhan_cairo',notes:[440,466.16,587.33,554.37,440]}
 ]
 
 export const PRAYER_VOICES={
