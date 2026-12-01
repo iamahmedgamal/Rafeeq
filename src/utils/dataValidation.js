@@ -115,9 +115,10 @@ export function validateServicesDataset(builtin = [], emergency = []) {
     else seenIds.add(svc.id)
 
     if (!svc?.name) errors.push(`Service "${svc?.id}" missing name`)
-    if ((!Array.isArray(svc?.steps) || svc.steps.length === 0) && !(svc?.unresolvedFields || []).includes('steps')) errors.push(`Service "${svc?.id}" missing steps`)
-    if ((!Array.isArray(svc?.docs) || svc.docs.length === 0) && !(svc?.unresolvedFields || []).includes('docs')) errors.push(`Service "${svc?.id}" missing docs`)
-    if (!svc?.source) warnings.push(`Service "${svc?.id}" missing provenance source`)
+    const unresolved = Array.isArray(svc?.unresolvedFields) ? svc.unresolvedFields : []
+    if ((!Array.isArray(svc?.steps) || svc.steps.length === 0) && !unresolved.includes('steps')) errors.push(`Service "${svc?.id}" missing steps`)
+    if ((!Array.isArray(svc?.docs) || svc.docs.length === 0) && !unresolved.includes('docs')) errors.push(`Service "${svc?.id}" missing docs`)
+    if (!svc?.source) (unresolved.length ? errors : warnings).push(`Service "${svc?.id}" missing provenance source`)
     if (!svc?.verifiedAt && !svc?.checkedAt && !svc?.legacyVerifiedAt && svc?.unverified !== true) warnings.push(`Service "${svc?.id}" missing verifiedAt`)
     if (svc?.link && !isValidHttpUrl(svc.link)) errors.push(`Invalid link for service "${svc?.id}": ${svc.link}`)
   }

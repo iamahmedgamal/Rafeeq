@@ -119,7 +119,9 @@ test('Dettol and Vanish are boycotted (verdict Ahmed 2026-11-27, re-sourced to R
   for (const name of ['Dettol', 'Vanish']) {
     const row = findBrandReference(name)
     assert.equal(row.tier, 'israeli-registered-subsidiary', name)
-    assert.match(row.source, /^https:\/\//)
+    const src = new URL(row.source)
+    assert.equal(src.hostname, 'www.reckitt.com', name)
+    assert.equal(src.pathname, '/offices/israel/', name)
     assert.equal(brandCardPresentation(row).tone, 'boycott', name)
   }
 })
