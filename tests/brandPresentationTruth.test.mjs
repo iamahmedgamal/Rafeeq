@@ -41,7 +41,7 @@ test('old press and no source never become a current boycott or no-boycott verdi
   assert.equal(findBrandReference('unknown testing company'),null)
   const press = PRESS_ONLY
   assert.equal(brandPresentation(press).checkedAt,press.checkedAt)
-  assert.equal(brandPresentation(findBrandReference('Intel')).checkedAt,'2026-11-22')
+  assert.equal(brandPresentation(findBrandReference('Intel')).checkedAt,findBrandReference('Intel').checkedAt)
 })
 test('logos exist locally, retain provenance and do not imply all artwork is CC0', () => {
   assert.equal(Object.keys(BRAND_LOGOS).length,130)

@@ -8,6 +8,6 @@ for(const [a,b] of [['privacy.html','privacy-play.html'],['delete-account.html',
 const files=fs.readdirSync(p('assets')).filter(f=>f.endsWith('.js'))
 assert.ok(files.length>0,'Missing web assets')
 assert.ok(!files.some(f=>/^(Family|Admin|admin)[-_.]/.test(f)),'Play contains family or admin chunks')
-const sentinels=['قراءاتي','بطاقة طوارئ QR','rfq_fam_meds','rfq_fam_members','rfq_fam_growth','rfq_fam_labs','rfq_fam_fevers','rfq_fam_vitals','generateFamilyHealthCardPng','rafeeq-medications','تذكير دواء']
+const sentinels=['قراءاتي','بطاقة طوارئ QR','rfq_med_grace_end','rfq_fam_meds','rfq_fam_members','rfq_fam_growth','rfq_fam_labs','rfq_fam_fevers','rfq_fam_vitals','generateFamilyHealthCardPng','rafeeq-medications','تذكير دواء']
 for(const f of files){const text=fs.readFileSync(p('assets/'+f),'utf8');for(const s of sentinels)assert.ok(!text.includes(s),`Play health sentinel ${s} in ${f}`)}
 console.log(`Play web package check OK: ${files.length} JavaScript assets`)

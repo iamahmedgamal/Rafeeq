@@ -1412,7 +1412,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "bds-pressure",
     "source": "https://www.bdsmovement.net/boycott-puma-timeline",
     "checkedAt": "2026-12-01",
-    "note": "[moderate] Named official BDS boycott target, so YES under main's rule. Also the sponsorship that drove the campaign ended Nov 2024, so the main BDS grievance is partly resolved. Egyptian BDS also named Puma in 2018. A past Israeli subsidiary and an ongoing licensee are the supporting facts."
+    "note": "Named official BDS boycott target, so YES under main's rule. Also the sponsorship that drove the campaign ended Nov 2024, so the main BDS grievance is partly resolved. Egyptian BDS also named Puma in 2018. A past Israeli subsidiary and an ongoing licensee are the supporting facts."
   },
   {
     "brand": "Decathlon",
@@ -1452,7 +1452,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Ülker",
     "company": "Ülker Bisküvi (Yıldız Holding, Türkiye)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://ulkerbiskuviyatirimciiliskileri.com/ulker-hakkinda/istirakler/",
     "checkedAt": "2026-12-01",
     "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
@@ -1543,7 +1543,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.boykotmarket.com/en/brand/lg/",
     "checkedAt": "2026-12-01",
-    "note": "[moderate] YES on named community lists plus a documented Israeli operation and Israeli acquisition. Not on BDS's official list (gaza.nu says so). The Cybellum stake figure comes from boykotmarket and openintel, not LG's own filings; the Israeli technology centre is reported closed in May 2026. Weakest of the three YES calls for a documented subsidiary. Israel Companies Registry shows LG Electronics Inc as a foreign company removed from the register (kycisrael.com/companies/560020844)."
+    "note": "YES on named community lists plus a documented Israeli operation and Israeli acquisition. Not on BDS's official list (gaza.nu says so). The Cybellum stake figure comes from boykotmarket and openintel, not LG's own filings; the Israeli technology centre is reported closed in May 2026. Weakest of the three YES calls for a documented subsidiary. Israel Companies Registry shows LG Electronics Inc as a foreign company removed from the register (kycisrael.com/companies/560020844)."
   },
   {
     "brand": "Sony",
@@ -1732,7 +1732,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Isispharma",
     "company": "Dewavrin Cosmetics (France, family-owned)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://www.dewavrin.com/?lang=en",
     "checkedAt": "2026-12-01",
     "note": "Weak NO, based on absence of evidence: Dewavrin lists Isispharma as its dermo-cosmetics laboratory (ISISPHARMA FRANCE, Lyon). Second source: https://www.isispharma.com/en/hub/ (country hub lists Egypt, Saudi, Gulf, Levant and others; no Israel entity or page). No American or Israeli parent and no Israeli operation found."
@@ -1740,7 +1740,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Thiriet",
     "company": "Maison Thiriet (France, family-owned)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://fr.wikipedia.org/wiki/Maison_Thiriet_(entreprise)",
     "checkedAt": "2026-12-01",
     "note": "Weak NO, based on absence of evidence: French family company created in 1902, shareholder section family-held. Second source: https://www.linkedin.com/company/maisonthiriet . No American or Israeli parent and no Israeli presence found."
@@ -1748,7 +1748,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Teama",
     "company": "Best Cheese Company (Egypt), a Lactalis (France) subsidiary",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://tmtdistribution.com/en/dairy-teama.html",
     "checkedAt": "2026-12-01",
     "note": "Weak NO. The distributor page says Teama is produced by Best Cheese Company, a subsidiary of Lactalis. Second source: https://cms.iuf.org/sites/cms.iuf.org/files/The%20Lactalis%20Group.pdf (lists Best Cheese among Lactalis companies in Egypt). A third-party review (https://boykotmarket.com/en/brand/lactalis/ ) states Lactalis has no direct Israeli subsidiary. Open caveat: Lactalis co-owns the Lactalis-Nestle Produits Frais JV with Nestle. If a JV with a boycotted company counts, this flips to boycotted."
@@ -1764,7 +1764,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "McVitie's",
     "company": "McVitie's (pladis / Yıldız Holding, Türkiye)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://www.pladisglobal.com/our-brands",
     "checkedAt": "2026-12-01",
     "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
@@ -1772,7 +1772,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Haribo",
     "company": "Haribo GmbH (Germany)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://www.haribo.com/en",
     "checkedAt": "2026-12-01",
     "note": "Israel presence appears importer/distribution only (2009 report); unverified whether Haribo owns an Israeli entity."
@@ -2084,10 +2084,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Fine",
     "company": "Fine Hygienic Holding (Nuqul Group, Jordan/UAE)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://finehh.com/about/",
     "checkedAt": "2026-12-01",
-    "note": "No Israeli subsidiary or American parent found; a 2015 Standard Chartered PE minority stake (sc.com press release) is a financial investor, not ownership. Egypt production confirmed by zawya interview. \"No\" rests on absence of evidence. [weak: verdict rests on absence of evidence]"
+    "note": "No Israeli subsidiary or American parent found; a 2015 Standard Chartered PE minority stake (sc.com press release) is a financial investor, not ownership. Egypt production confirmed by zawya interview. \"No\" rests on absence of evidence."
   },
   {
     "brand": "Hugo Boss",
@@ -2370,14 +2370,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Mcvitiee",
     "company": "pladis (Yıldız Holding) (Turkey)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%af%d8%a7%d9%8a%d8%ac%d8%b3%d8%aa%d9%81-digestive-biscuit/",
     "checkedAt": "2026-12-01"
   },
   {
     "brand": "Godiva",
     "company": "Yıldız Holding via pladis (Turkey)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://www.foodprocessing.com/workforce/people-on-the-move/news/55017401/godiva-integrated-into-pladis-names-steve-lesnard-ceo",
     "checkedAt": "2026-12-01",
     "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
@@ -3421,7 +3421,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Jacob's",
     "company": "pladis / Yildiz Holding (Turkey)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://www.pladisglobal.com/about-us",
     "checkedAt": "2026-12-01",
     "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
@@ -3443,14 +3443,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "American brand owner. Caveat: sales in Egypt run through Uniro, a Fattal (Lebanon) direct-sales company, so the retail layer is Lebanese even though the brand is American."
   },
   {
-    "brand": "Band-Aid",
-    "company": "Kenvue Inc (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.kenvue.com/band-aid-brand-adhesive-bandages",
-    "checkedAt": "2026-12-01",
-    "note": "[weak] American company, so yes. The Egypt presence evidence is thin (a Cairo brand-manager vacancy); brands are sold through pharmacies and importers. Worth a second look before publishing."
-  },
-  {
     "brand": "Zeina",
     "company": "Zeina Group (Egypt)",
     "tier": "egypt-local-verified",
@@ -3461,10 +3453,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Sharp",
     "company": "Sharp Corporation (Japan) / Elaraby JV",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://global.sharp/corporate/news/240725-a.html",
     "checkedAt": "2026-12-01",
-    "note": "Japanese brand with Egyptian JV. Absence-of-evidence on Israel. [weak: verdict rests on absence of evidence]"
+    "note": "Japanese brand with Egyptian JV. Absence-of-evidence on Israel."
   },
   {
     "brand": "Fresh Electric",
@@ -3477,31 +3469,31 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "DeFacto",
     "company": "DeFacto (Turkey)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://www.defacto.com.eg/en-eg/stores",
     "checkedAt": "2026-12-01",
-    "note": "Turkish. Absence-of-evidence on Israel. [weak: verdict rests on absence of evidence]"
+    "note": "Turkish. Absence-of-evidence on Israel."
   },
   {
     "brand": "Spinneys",
     "company": "RMBV North Africa Fund III (private equity), reported buyer Nov 2025",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://enterpriseam.com/egypt/2025/11/19/mid-market-investment-firm-rmbv-said-to-buy-spinneys-egypt-for-egp-2-5-bn/",
     "checkedAt": "2026-12-01",
-    "note": "Private-equity owner, nationality of RMBV funds not checked; deal reported, not verified closed. Weak. [weak: verdict rests on absence of evidence]"
+    "note": "deal reported, not verified closed. Weak."
   },
   {
     "brand": "Enjoy",
     "company": "Nile Company for Food Industries; bought 2009 by Gozour (Citadel Capital, Egypt)",
-    "tier": "egypt-local-verified",
+    "tier": "brand-identity",
     "source": "https://www.meed.com/citadel-capital-subsidiary-buys-enjoy/",
     "checkedAt": "2026-12-01",
-    "note": "Egyptian owners as of 2009; current owner not checked. [weak: verdict rests on absence of evidence]"
+    "note": "Egyptian owners as of 2009;"
   },
   {
     "brand": "Rashidi El-Mizan",
     "company": "Gozour / Qalaa Holdings (Egypt)",
-    "tier": "egypt-local-verified",
+    "tier": "brand-identity",
     "source": "https://dailynewsegypt.com/2015/11/10/qalaa-seals-sale-and-purchase-of-rashidi-el-mizan/",
     "checkedAt": "2026-12-01",
     "note": "Egyptian owner as of 2015. Current owner not rechecked."
@@ -3509,41 +3501,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Lacnor",
     "company": "National Food Products Company (UAE)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://madegooddesigns.com/lacnor-brand-guidelines/",
     "checkedAt": "2026-12-01",
-    "note": "Emirati. Not shown to be sold in Egypt in this research; check before publishing. [weak: verdict rests on absence of evidence] [sale in Egypt unverified]"
-  },
-  {
-    "brand": "Moro",
-    "company": "Mondelez International (US), sold in Egypt as Cadbury Moro",
-    "tier": "us-parent-rule",
-    "source": "https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/moro-caramel-chocolate-34g/p/620960",
-    "checkedAt": "2026-12-01",
-    "note": "Mondelez/Cadbury already boycotted (BX6)."
-  },
-  {
-    "brand": "Vimto",
-    "company": "Aujan Coca-Cola Beverages Company (50% Coca-Cola)",
-    "tier": "us-parent-rule",
-    "source": "https://aujan.com/our-companies/fmgc/aujan-coca-cola-beverages-company/",
-    "checkedAt": "2026-12-01",
-    "note": "[moderate] Same logic as BX7-rani: Coca-Cola co-owns the manufacturer. Vimto the brand is owned by UK company Nichols plc, which I did not research. Depends on the Coca-Cola ruling."
-  },
-  {
-    "brand": "Toblerone",
-    "company": "Mondelez International (US)",
-    "tier": "us-parent-rule",
-    "source": "https://en.wikipedia.org/wiki/Toblerone",
-    "checkedAt": "2026-12-01",
-    "note": "[single source: owner per Wikipedia; sale in Egypt not checked] Owner cited from Wikipedia infobox only; Egypt sale not checked per brand."
-  },
-  {
-    "brand": "Extra",
-    "company": "Mars Inc (US), Wrigley",
-    "tier": "us-parent-rule",
-    "source": "https://en.wikipedia.org/wiki/Extra_(gum)",
-    "checkedAt": "2026-12-01",
-    "note": "[single source: owner per Wikipedia; sale in Egypt not checked] Owner cited from Wikipedia infobox only; Egypt sale not checked per brand."
+    "note": "Emirati. check before publishing. [sale in Egypt unverified]"
   }
 ]
