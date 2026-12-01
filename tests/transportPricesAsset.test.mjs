@@ -6,7 +6,7 @@ import { routePriceValid, routePriceLabel } from '../src/utils/routePrice.js'
 const d = JSON.parse(readFileSync('src/data/transportPrices.json', 'utf8'))
 
 test('every transport price row carries startFrom with travel and fetch dates, and renders a label', () => {
-  assert.equal(d.trains.length, 10315); assert.equal(d.buses.length, 1048)
+  assert.equal(d.trains.length, 19393); assert.equal(d.buses.length, 1048)
   for (const r of [...d.trains, ...d.buses]) {
     assert.ok(routePriceValid(r), r.id)
     assert.ok(routePriceLabel(r).includes('مش سعر ثابت'), r.id)
