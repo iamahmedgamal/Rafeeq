@@ -34,6 +34,37 @@ await env.withSecurityRulesDisabled(async c => {
 const route = extra => ({ name: 'خط', description: '', origin: 'أ', destination: 'ب', stops: ['ج'], fare: '10', schedule: '', status: 'unconfirmed', version: 1, confirmCount: 0, reportCount: 0, history: [], createdBy: 'g1', createdAt: 1, updatedAt: 1, ...extra })
 const ticket = extra => ({ text: 'مشكلة', serviceId: 's1', serviceName: 'خدمة', uid: 'anon1', email: '', name: '', ip: '1.2.3.4', device: 'ua', status: 'open', lastBy: 'user', updatedAt: 1, ts: 1, ...extra })
 
+test('guest wrong-fact reports stay open with a per-account daily cap', async()=>{
+ const day=Math.floor(Date.now()/864e5)
+ await assertSucceeds(setDoc(doc(anon,'tickets','anon1_'+day),ticket()))
+ await assertFails(setDoc(doc(anon,'tickets','anon1_'+day),ticket({text:'second different text same day'})))
+ await assertFails(setDoc(doc(anon,'tickets','anon1_'+(day+1)+'_second'),ticket()))
+ await assertFails(setDoc(doc(anon,'tickets','anon1_'+day+'_support'),ticket({serviceId:'suggestion'})))
+ await assertFails(setDoc(doc(anon,'tickets','someone-else_'+day),ticket()))
+})
+
+test('quota hardening rejects anonymous presence and barcode-miss writes', async()=>{
+ await assertFails(setDoc(doc(anon,'presence','anon1'),{tab:'home',ts:1}))
+ await assertSucceeds(setDoc(doc(g1,'presence','g1'),{tab:'home',ts:1}))
+ await assertFails(setDoc(doc(anon,'barcodeMisses','anonymous-miss'),{gtin:'12345678',ts:1}))
+})
+test('public settings are allowlisted and community enumeration requires a real sign-in',async()=>{
+ await env.withSecurityRulesDisabled(async c=>{
+  await setDoc(doc(c.firestore(),'settings','pricing'),{price:1})
+  await setDoc(doc(c.firestore(),'settings','privateFixture'),{internal:true})
+  await setDoc(doc(c.firestore(),'communityProfiles','public-fixture'),{displayName:'fixture'})
+  await setDoc(doc(c.firestore(),'usernames','public-fixture'),{uid:'public-fixture'})
+ })
+ await assertSucceeds(getDoc(doc(unauth,'settings','pricing')))
+ await assertFails(getDoc(doc(unauth,'settings','privateFixture')))
+ for(const name of ['communityProfiles','usernames']){
+  await assertSucceeds(getDoc(doc(unauth,name,'public-fixture')))
+  await assertFails(getDocs(query(collection(unauth,name),limit(1))))
+  await assertFails(getDocs(query(collection(anon,name),limit(1))))
+  await assertSucceeds(getDocs(query(collection(g1,name),limit(1))))
+ }
+})
+
 test('currency coordination remains server-only for guests,members and staff', async()=>{
  const staff=googleCtx('fx-staff')
  await env.withSecurityRulesDisabled(async ctx=>{await setDoc(doc(ctx.firestore(),'internalFx','rates'),{attempts:1});await setDoc(doc(ctx.firestore(),'admins','fx-staff@gmail.com'),{role:'admin',perms:{settings:true}})})
@@ -72,14 +103,16 @@ test('automationRuns: staff can read runs but cannot fabricate execution history
 })
 test('tickets: injected staff fields rejected, normal ticket accepted', async () => {
   await assertFails(addDoc(collection(anon, 'tickets'), ticket({ priority: 'urgent', reply: 'fake' })))
-  await assertSucceeds(addDoc(collection(anon, 'tickets'), ticket()))
+  await assertFails(addDoc(collection(anon, 'tickets'), ticket()))
+  await assertSucceeds(addDoc(collection(g1, 'tickets'), ticket({ uid: 'g1' })))
   // the real app also sends device/location context — these must be accepted
-  await assertSucceeds(addDoc(collection(anon, 'tickets'), ticket({ country: 'EG', countryName: 'مصر', city: 'Giza', timezone: 'Africa/Cairo', appType: 'APK', appVersion: 'v2.4.0 (Build 240)', deviceModel: 'Android 14', screenRes: '412x915' })))
+  await assertSucceeds(addDoc(collection(g1, 'tickets'), ticket({ uid: 'g1', country: 'EG', countryName: 'مصر', city: 'Giza', timezone: 'Africa/Cairo', appType: 'APK', appVersion: 'v2.4.0 (Build 240)', deviceModel: 'Android 14', screenRes: '412x915' })))
 })
 test('events: oversized payload and foreign uid rejected', async () => {
   await assertFails(addDoc(collection(anon, 'events'), { p: 'x'.repeat(5000), ts: 1, u: 'anon1' }))
   await assertFails(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'someone-else' }))
-  await assertSucceeds(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'anon1' }))
+  await assertFails(addDoc(collection(anon, 'events'), { p: 'open', ts: 1, u: 'anon1' }))
+  await assertSucceeds(addDoc(collection(g1, 'events'), { p: 'open', ts: 1, u: 'g1' }))
 })
 test('paymentRequests: direct submissions rejected for signed-in and anonymous users', async () => {
   const base = { requestId: 'q1', uid: 'g1', email: 'g1@gmail.com', displayName: 'G', username: 'g', plan: 'شهري', days: 30, method: 'InstaPay', amount: '50 EGP', device: 'ua', status: 'pending', delivered: false, createdAt: 'x' }

@@ -19,7 +19,7 @@ if(USE_EMULATORS){
   window.__rfqDevSignIn=(email,password)=>signInWithEmailAndPassword(auth,email,password)
 }
 export const ensureAuth=async()=>{try{await auth.authStateReady?.()}catch{};return auth.currentUser||(await signInAnonymously(auth)).user}
-export const log=async p=>{try{const u=await ensureAuth();await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid})}catch{}}
+export const log=async p=>{try{const u=await ensureAuth();if(u.isAnonymous)return;await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid})}catch{}}
 
 let nativePushListeners
 let pendingNativeRegistration

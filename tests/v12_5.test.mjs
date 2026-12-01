@@ -30,7 +30,7 @@ test('V12.5 Schools.jsx includes synced directory, area/region/type filters, and
   assert.ok(sch.includes('egyptschools.info'))
   assert.ok(sch.includes('areaFilter'))
   assert.ok(rules.includes('match /schoolsCatalog/{id}'))
-  assert.ok(Array.isArray(vc.crons) && vc.crons[0].path === '/api/sync-schools')
+  assert.ok(Array.isArray(vc.crons) && vc.crons.length === 0)
 })
 
 test('V12.5 version consistency and sw.js cache bump', () => {

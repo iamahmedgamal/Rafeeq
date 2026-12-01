@@ -22,7 +22,7 @@ test('v1.5.0: Vault.jsx places all useEffect hooks before early returns', () => 
 
 test('v1.5.0: CORS allowlist permits Web & Capacitor origins and rejects arbitrary origins', () => {
   assert.equal(isAllowedOrigin('https://eg.rafeeq.app'), true)
-  assert.equal(isAllowedOrigin('https://rafeeq-eg.vercel.app'), true)
+  assert.equal(isAllowedOrigin('https://rafeeq-eg.vercel.app'), false)
   assert.equal(isAllowedOrigin('capacitor://localhost'), true)
   assert.equal(isAllowedOrigin('http://localhost'), true)
   assert.equal(isAllowedOrigin('https://localhost'), true)
