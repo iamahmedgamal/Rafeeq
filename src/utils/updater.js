@@ -3,7 +3,7 @@ import { SITE_ORIGIN } from '../site/siteOrigin.js'
 export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.49'
 // Google Play build: the store owns updates, so the in-app APK self-update path stays off.
 export const IS_PLAY_BUILD = import.meta.env?.VITE_PLAY_BUILD === '1'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 377
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 379
 export const APP_RELEASE_NOTES = "توضيح إن رفيق مستقل بقى أهدى وفي آخر الصفحة بدل أولها. زودنا مكاتب وخدمات ومعلومات رسوم جديدة مع روابط مصادرها، وحدّثنا قائمة المقاطعة، وظبطنا أسماء بعض الخيارات وتحسينات صغيرة في الشكل."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {

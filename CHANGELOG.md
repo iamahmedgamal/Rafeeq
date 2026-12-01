@@ -3,7 +3,7 @@
 - Play metadata/source compliance, medical catalogue boundary, privacy/deletion links, and release checks.
 - Targeted app, website and dashboard UX improvements; bundled government-data quality panel.
 - Data: brand list BX10-BX17 merged, UHIA contributions, income-tax brackets (new row), Alexandria electricity, NOSI offices, SMC hospitals. Independence note moved to page ends. Adhan label renamed; Pro word removed from picker labels.
-- Version floor 377; signed release and full build not verified. See docs/RELEASE_2_10_49_AR.md.
+- Version floor 379; signed release and full build not verified. See docs/RELEASE_2_10_49_AR.md.
 
 ## تغييرات main قيد التحقق — 2026-11-20
 
