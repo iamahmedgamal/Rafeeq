@@ -1,9 +1,22 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { routePriceValid, routePriceLabel } from '../src/utils/routePrice.js'
 
-const d = JSON.parse(readFileSync('src/data/transportPrices.json', 'utf8'))
+const idx = JSON.parse(readFileSync('src/data/transportPrices.index.json', 'utf8'))
+const load = (mode, list) => list.flatMap(o => JSON.parse(readFileSync(`src/data/transportPrices/${mode}/${o.file}`, 'utf8')))
+const d = { trains: load('train', idx.trains.origins), buses: load('bus', idx.buses.origins) }
+
+test('index is small, every chunk exists, row counts match, and no stray chunk files', () => {
+  assert.ok(statSync('src/data/transportPrices.index.json').size < 100000)
+  for (const [mode, list] of [['train', idx.trains.origins], ['bus', idx.buses.origins]]) {
+    const files = readdirSync(`src/data/transportPrices/${mode}`).sort()
+    assert.deepEqual(files, list.map(o => o.file).sort())
+    for (const o of list) assert.equal(JSON.parse(readFileSync(`src/data/transportPrices/${mode}/${o.file}`, 'utf8')).length, o.rows)
+  }
+  assert.equal(idx.trains.origins.reduce((a, o) => a + o.rows, 0), 19393)
+  assert.equal(idx.buses.origins.reduce((a, o) => a + o.rows, 0), 1048)
+})
 
 test('every transport price row carries startFrom with travel and fetch dates, and renders a label', () => {
   assert.equal(d.trains.length, 19393); assert.equal(d.buses.length, 1048)
@@ -36,9 +49,10 @@ test('SuperJet rows keep operator English names with Arabic only where sourced, 
   assert.ok(d.trains.some(r => !('trainTypeAr' in r)))
 })
 
-test('the asset is loaded on demand and not imported statically anywhere', () => {
+test('chunks are lazy-loaded per origin and never imported statically', () => {
   const ui = readFileSync('src/components/TransportPrices.jsx', 'utf8')
-  assert.ok(ui.includes("import('../data/transportPrices.json')"))
+  assert.ok(ui.includes("import.meta.glob('../data/transportPrices/*/*.json')"))
+  assert.ok(ui.includes('transportPrices.index.json'))
   assert.ok(!/^import .*transportPrices/m.test(ui))
   assert.ok(!/transportPrices/.test(readFileSync('src/data/transit.js', 'utf8')))
 })

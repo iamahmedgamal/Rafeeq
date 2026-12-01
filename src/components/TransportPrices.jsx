@@ -1,46 +1,87 @@
-import {useState,useMemo} from 'react'
+import {useState,useMemo,useEffect} from 'react'
 import {routePriceLabel} from '../utils/routePrice'
 
-// Dated starting prices for one day, loaded only when the section is opened. Every price shows its travel and fetch date.
+// Dated starting prices for one day. The index (a few kB) loads when the section opens; the rows for one origin
+// load only when the user picks that origin, and are cached in memory plus localStorage so a repeat or offline lookup is instant.
 const dmy=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?`${m[3]}/${m[2]}/${m[1]}`:''}
 const PAGE=30
+const chunkLoaders=import.meta.glob('../data/transportPrices/*/*.json')
+const chunkCache=new Map()
+const LS_PREFIX='rfq_tp_'
+const LS_MAX=12
+const lsKeys=()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(LS_PREFIX))}catch{return []}}
+const lsGet=(mode,file)=>{try{const v=localStorage.getItem(LS_PREFIX+mode+'/'+file);return v?JSON.parse(v):null}catch{return null}}
+const lsSet=(mode,file,rows)=>{
+  try{
+    const key=LS_PREFIX+mode+'/'+file
+    localStorage.setItem(key,JSON.stringify(rows))
+    const keys=lsKeys()
+    if(keys.length>LS_MAX){const drop=keys.slice(0,keys.length-LS_MAX);for(const k of drop)localStorage.removeItem(k)}
+  }catch{/* quota or private mode: memory cache still covers this session */}
+}
+const loadChunk=(mode,file)=>{
+  const key=mode+'/'+file
+  if(chunkCache.has(key))return chunkCache.get(key)
+  const p=(async()=>{
+    const cached=lsGet(mode,file)
+    if(cached)return cached
+    const loader=chunkLoaders[`../data/transportPrices/${key}`]
+    if(!loader)throw new Error('missing chunk '+key)
+    const mod=await loader()
+    const rows=mod.default||mod
+    lsSet(mode,file,rows)
+    return rows
+  })()
+  chunkCache.set(key,p)
+  return p
+}
 
 export default function TransportPrices({kind}){
-  const [data,setData]=useState(null)
+  const mode=kind==='train'?'train':'bus'
+  const [index,setIndex]=useState(null)
   const [err,setErr]=useState(false)
   const [from,setFrom]=useState('')
   const [to,setTo]=useState('')
+  const [rows,setRows]=useState(null)
+  const [rowsErr,setRowsErr]=useState(false)
   const [limit,setLimit]=useState(PAGE)
-  const load=e=>{if(!e.target.open||data||err)return;import('../data/transportPrices.json').then(m=>setData(m.default||m)).catch(()=>setErr(true))}
-  const all=useMemo(()=>data?(kind==='train'?data.trains:data.buses):[],[data,kind])
-  // Display name per stop: the Arabic name when the operator or official sources have one, else the operator's English name as-is (SuperJet El Tor rows).
-  const stopName=r=>[r.originAr||r.origin,r.destinationAr||r.destination]
-  const froms=useMemo(()=>[...new Set(all.map(r=>stopName(r)[0]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')),[all])
-  const tos=useMemo(()=>[...new Set(all.filter(r=>!from||stopName(r)[0]===from).map(r=>stopName(r)[1]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')),[all,from])
-  const rows=useMemo(()=>{
-    if(!from||!to)return []
-    const r=all.filter(x=>stopName(x)[0]===from&&stopName(x)[1]===to)
-    return kind==='train'?r.sort((a,b)=>String(a.departAr||'').localeCompare(String(b.departAr||''))):r.sort((a,b)=>a.startFrom-b.startFrom)
-  },[all,from,to,kind])
+  const load=e=>{if(!e.target.open||index||err)return;import('../data/transportPrices.index.json').then(m=>setIndex(m.default||m)).catch(()=>setErr(true))}
+  const origins=useMemo(()=>index?(mode==='train'?index.trains.origins:index.buses.origins):[],[index,mode])
+  const entry=useMemo(()=>origins.find(o=>o.origin===from)||null,[origins,from])
+  const tos=useMemo(()=>entry?entry.destinations:[],[entry])
+  useEffect(()=>{
+    if(!entry){setRows(null);return}
+    let alive=true
+    setRowsErr(false);setRows(null)
+    loadChunk(mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
+    return()=>{alive=false}
+  },[mode,entry])
+  const shown=useMemo(()=>{
+    if(!rows||!to)return []
+    const r=rows.filter(x=>String(x.destinationAr||x.destination||'').trim()===to)
+    return mode==='train'?r.sort((a,b)=>String(a.departAr||'').localeCompare(String(b.departAr||''))):r.sort((a,b)=>a.startFrom-b.startFrom)
+  },[rows,to,mode])
   const sel='min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-night-line dark:bg-night'
   return <details data-testid={'transport-prices-'+kind} onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
     <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{kind==='train'?'أسعار قطارات ليوم 02/12/2026 (عينة)':'أسعار أتوبيسات جو باص وسوبر جيت ليوم 02/12/2026 (عينة)'}</summary>
     {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">القائمة ما اتحمّلتش. جرّب تاني.</p>}
-    {!data&&!err&&<p role="status" className="mt-2 text-slate-500">جاري التحميل…</p>}
-    {data&&<div className="mt-2 space-y-2">
-      <p className="leading-6 text-amber-800 dark:text-amber-200">أقل سعر ظاهر لرحلات يوم <bdi>{dmy(data.meta.travelDate)}</bdi> فقط، اتقرا يوم <bdi>{dmy(data.meta.fetchedAt)}</bdi>. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?'التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.':'مش كل خطوط جو باص وسوبر جيت ولا باقي الشركات. أسماء محطات سوبر جيت من الشركة إنجليزي فقط، والعربي المعروض هو اسم المدينة.'}</p>
+    {!index&&!err&&<p role="status" className="mt-2 text-slate-500">جاري التحميل…</p>}
+    {index&&<div className="mt-2 space-y-2">
+      <p className="leading-6 text-amber-800 dark:text-amber-200">أقل سعر ظاهر لرحلات يوم <bdi>{dmy(index.meta.travelDate)}</bdi> فقط، اتقرا يوم <bdi>{dmy(index.meta.fetchedAt)}</bdi>. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?'التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.':'مش كل خطوط جو باص وسوبر جيت ولا باقي الشركات. أسماء محطات سوبر جيت من الشركة إنجليزي فقط، والعربي المعروض هو اسم المدينة.'}</p>
       <div className="grid grid-cols-2 gap-2">
-        <select aria-label="من" value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">من</option>{froms.map(x=><option key={x} value={x}>{x}</option>)}</select>
+        <select aria-label="من" value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">من</option>{origins.map(x=><option key={x.origin} value={x.origin}>{x.origin}</option>)}</select>
         <select aria-label="إلى" value={to} onChange={e=>{setTo(e.target.value);setLimit(PAGE)}} className={sel} disabled={!from}><option value="">إلى</option>{tos.map(x=><option key={x} value={x}>{x}</option>)}</select>
       </div>
-      {from&&to&&!rows.length&&<p className="text-slate-500">مفيش رحلات مقروءة للخط ده يوم العينة. ده مش معناه إن مفيش رحلات.</p>}
-      {rows.slice(0,limit).map(r=><div key={r.id} data-testid="transport-price-row" className="rounded-xl border border-slate-200 p-2 dark:border-night-line">
-        <p className="font-bold text-nile dark:text-white">{kind==='train'?<>قطار <bdi>{r.trainNumber}</bdi>{r.trainTypeAr?' · '+r.trainTypeAr:''}{r.serviceClassAr?' · '+r.serviceClassAr:''}</>:<>{r.operator} · <bdi>{r.serviceClass}</bdi></>}</p>
-        <p className="text-slate-600 dark:text-slate-300">{stopName(r)[0]}{r.originStationAr?` (${r.originStationAr})`:''} ← {stopName(r)[1]}{r.destinationStationAr?` (${r.destinationStationAr})`:''}{kind==='train'&&r.departAr&&r.arriveAr?<> · <bdi>{r.departAr}</bdi> ← <bdi>{r.arriveAr}</bdi></>:null}{r.durationMinutes?<> · <bdi>{r.durationMinutes}</bdi> دقيقة</>:null}</p>
-        {kind==='bus'&&r.origin&&(r.originAr||r.destinationAr)&&<p data-testid="superjet-station-en" dir="ltr" className="text-right text-[11px] text-slate-400 dark:text-slate-500">{r.origin} ← {r.destination}</p>}
+      {entry&&rowsErr&&<p role="alert" className="text-rose-700 dark:text-rose-300">أسعار الخط ده ما اتحمّلتش. جرّب تاني.</p>}
+      {entry&&!rows&&!rowsErr&&<p role="status" className="text-slate-500">جاري تحميل أسعار الخط…</p>}
+      {from&&to&&rows&&!shown.length&&<p className="text-slate-500">مفيش رحلات مقروءة للخط ده يوم العينة. ده مش معناه إن مفيش رحلات.</p>}
+      {shown.slice(0,limit).map(r=><div key={r.id} data-testid="transport-price-row" className="rounded-xl border border-slate-200 p-2 dark:border-night-line">
+        <p className="font-bold text-nile dark:text-white">{mode==='train'?<>قطار <bdi>{r.trainNumber}</bdi>{r.trainTypeAr?' · '+r.trainTypeAr:''}{r.serviceClassAr?' · '+r.serviceClassAr:''}</>:<>{r.operator} · <bdi>{r.serviceClass}</bdi></>}</p>
+        <p className="text-slate-600 dark:text-slate-300">{(r.originAr||r.origin)}{r.originStationAr?` (${r.originStationAr})`:''} ← {(r.destinationAr||r.destination)}{r.destinationStationAr?` (${r.destinationStationAr})`:''}{mode==='train'&&r.departAr&&r.arriveAr?<> · <bdi>{r.departAr}</bdi> ← <bdi>{r.arriveAr}</bdi></>:null}{r.durationMinutes?<> · <bdi>{r.durationMinutes}</bdi> دقيقة</>:null}</p>
+        {mode==='bus'&&r.origin&&(r.originAr||r.destinationAr)&&<p data-testid="superjet-station-en" dir="ltr" className="text-right text-[11px] text-slate-400 dark:text-slate-500">{r.origin} ← {r.destination}</p>}
         <p data-testid="route-start-price" className="font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(r)}</p>
       </div>)}
-      {rows.length>limit&&<button type="button" onClick={()=>setLimit(l=>l+PAGE)} className="min-h-11 w-full rounded-xl bg-brand/10 font-bold text-brand">اعرض أكتر ({rows.length-limit})</button>}
+      {shown.length>limit&&<button type="button" onClick={()=>setLimit(l=>l+PAGE)} className="min-h-11 w-full rounded-xl bg-brand/10 font-bold text-brand">اعرض أكتر ({shown.length-limit})</button>}
     </div>}
   </details>
 }
