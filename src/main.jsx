@@ -11,5 +11,6 @@ import './index.css'
 import {installChunkReload} from './utils/chunkReload'
 installChunkReload()
 const isCapNative=!!(typeof window!=='undefined'&&window.Capacitor?.isNativePlatform?.());
-if(!isCapNative&&'serviceWorker' in navigator&&import.meta.env.PROD)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))
+if(import.meta.env.VITE_LANDING_ONLY==='1'&&'serviceWorker' in navigator)addEventListener('load',()=>Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rafeeq-')).map(k=>caches.delete(k)))),navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>r.active?.scriptURL.endsWith('/sw.js')).map(r=>r.unregister()))) ]).catch(()=>{}))
+if(import.meta.env.VITE_LANDING_ONLY!=='1'&&!isCapNative&&'serviceWorker' in navigator&&import.meta.env.PROD)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))
 createRoot(document.getElementById('root')).render(<RafeeqRoot/>)
