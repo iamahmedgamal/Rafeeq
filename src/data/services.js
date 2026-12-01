@@ -2005,8 +2005,7 @@ export const BUILTIN=[
     "checkedFields": [
       "installment-guide-documents",
       "installment-customer-center-channel",
-      "installment-approval-and-interest-reference",
-      "bill-complaint-public-form-fields"
+      "installment-approval-and-interest-reference"
     ],
     "unresolvedFields": [
       "current-guide-edition",
@@ -2022,7 +2021,7 @@ export const BUILTIN=[
     ],
     "sourceUrl": "https://eehc.gov.eg/cMSeehc/services/all.pdf",
     "sourceTitle": "دليل خدمات الشركة القابضة: خدمة 1.3، الصفحتان 27–28؛ ونموذج شكاوى الفواتير بالوزارة",
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-01",
     "office": "مركز خدمة عملاء شركة توزيع الكهرباء التابعة للعقار للتقسيط؛ نموذج الوزارة منفصل لشكاوى الفواتير",
     "extraSources": [
       "https://www.moere.gov.eg/cmp/IncreaseBills.aspx",
@@ -2218,11 +2217,7 @@ export const BUILTIN=[
     "checkedAt": "2026-12-01",
     "checkedFields": [
       "service-scope",
-      "published-docs",
-      "application-channels",
-      "new-registration-visit",
-      "fees",
-      "timing"
+      "published-docs"
     ],
     "unresolvedFields": [
       "edition-currency",
@@ -2400,9 +2395,7 @@ export const BUILTIN=[
       "https://cso.moi.gov.eg/questions"
     ],
     "checkedFields": [
-      "published-kiosk-document-scope",
-      "published-kiosk-location-reference",
-      "first-id-online-exclusion"
+      "published-kiosk-location-reference"
     ],
     "unresolvedFields": [
       "current-kiosk-operation",
@@ -2413,7 +2406,7 @@ export const BUILTIN=[
       "delivery-time",
       "id-card-docs"
     ],
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-01",
     "office": "الموقع المحدد من قطاع الأحوال المدنية بعد التحقق من خدمته وتشغيله"
   },
   {
@@ -2458,7 +2451,7 @@ export const BUILTIN=[
       "mobile-unit-locations",
       "hours"
     ],
-    "checkedAt": "2026-11-25",
+    "checkedAt": "2026-12-01",
     "office": "الوحدة والخدمة المتاحتان في حجز بوابة المرور بعد التحقق"
   },
   {
