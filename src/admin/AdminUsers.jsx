@@ -16,9 +16,9 @@ const rel = v => {
   if (mins < 1) return 'من أقل من دقيقة'
   if (mins < 60) return `من ${mins} ${mins === 1 ? 'دقيقة' : mins === 2 ? 'دقيقتين' : mins <= 10 ? 'دقايق' : 'دقيقة'}`
   const h = Math.floor(mins / 60)
-  if (h < 24) return `من ${h} ساعة`
+  if (h < 24) return `من ${h} ${h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h <= 10 ? 'ساعات' : 'ساعة'}`
   const dd = Math.round(h / 24)
-  return dd < 60 ? `من ${dd} يوم` : dmyTime(d, { time: false })
+  return dd < 60 ? `من ${dd} ${dd === 1 ? 'يوم' : dd === 2 ? 'يومين' : dd <= 10 ? 'أيام' : 'يوم'}` : dmyTime(d, { time: false })
 }
 
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false }) {

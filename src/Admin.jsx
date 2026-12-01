@@ -369,7 +369,7 @@ function AdminSession({s}){
       if(after.tariffsSources&&Object.values(after.tariffsSources).some(source=>(source?.url||source?.verifiedAt)&&(!isValidHttpsUrl(source?.url)||!/^\d{4}-\d{2}-\d{2}$/.test(source?.verifiedAt||'')||Date.parse(source.verifiedAt)>Date.now())))throw Error('كل تعريفة موثقة محتاجة رابط HTTPS وتاريخ مراجعة صالح.')
       if(['fbUrl','igUrl','ttUrl','ytUrl','shareUrl'].some(key=>after[key]&&!isValidHttpsUrl(after[key])))throw Error('استخدم روابط HTTPS صالحة.')
       setSettingsError('');setSettingsReview({section,after,expected:settingsFieldSnapshot(settingsRaw.current,Object.keys(after))})
-    }catch(e){setMsg(e.message)}
+    }catch(e){console.warn('settings propose failed:',e?.code||e);setMsg(/[\u0600-\u06FF]/.test(e?.message||'')?e.message:'مش عرفنا نراجع الإعدادات، جرّب تاني')}
   }
   const saveAllSettings=(section='الإعدادات')=>proposeSettings(section,Object.keys(buildSettingsPayload()))
   const saveWebsiteSettings=()=>proposeSettings('الموقع',[...LANDING_COPY_KEYS,...LANDING_COPY_KEYS.map(key=>key+'En'),'landingShowMockups','landingShowPlans','landingShowFaq','landingShowSupport','fbUrl','igUrl','ttUrl','ytUrl','customFaqs','shareMessage','shareUrl','proPriceMonthly','proPriceYearly'])
@@ -377,7 +377,7 @@ function AdminSession({s}){
     if(pendingAction.current||!settingsReview||settingsError)return
     pendingAction.current=true;setSaving(true)
     try{const approved=settingsReview;await runTransaction(db,transaction=>commitSettingsPatch({transaction,ref:doc(db,'settings','app'),auditRef:doc(collection(db,'auditLog')),expected:approved.expected,after:approved.after,section:approved.section,actor:auth.currentUser?.email||'',timestamp:serverTimestamp()}));settingsRaw.current={...settingsRaw.current,...approved.after};settingsForm.current={...settingsForm.current,...approved.after};setSettingsReview(null);setMsg('اتحفظت الحقول المعدّلة بس مع التدقيق. بقية إعدادات الخادم محفوظة.');invalidateRefCache()}
-    catch(e){setSettingsError(e.message||'تعذر الحفظ. المسودة موجودة.')}
+    catch(e){console.warn('settings save failed:',e?.code||e);setSettingsError('تعذر الحفظ. المسودة موجودة.')}
     finally{pendingAction.current=false;setSaving(false)}
   }
 
@@ -493,7 +493,7 @@ function AdminSession({s}){
     setSaving(true)
     setMsg('')
     try{const out=await fn();invalidateRefCache();setMsg(out||'تم الحفظ بنجاح')}
-    catch(e){setMsg('فشل: '+e.message)}
+    catch(e){console.warn('admin op failed:',e?.code||e);setMsg('مش عرفنا نكمّل العملية، جرّب تاني')}
     finally{pendingAction.current=false;setSaving(false)}
   }
   const confirmDelete=(title,message,remove)=>setConfirmDlg({title,message,danger:true,onConfirm:()=>run(remove)})

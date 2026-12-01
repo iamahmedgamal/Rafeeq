@@ -542,3 +542,10 @@ html:has(.rs-site) { scroll-behavior: smooth; }
 /* CTA honesty line and site-version pill */
 .rs-cta-note { margin: 12px 0 0; max-width: 52ch; font-size: 12.5px; line-height: 1.9; color: var(--rs-muted); }
 .rs-site-pill { display: inline-block; margin-inline-start: 10px; vertical-align: middle; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 800; color: var(--rs-brass-2); background: rgba(217,168,78,.12); border: 1px solid rgba(217,168,78,.35); }
+
+/* Play badge as a non-link «soon» chip until the listing is public */
+.rs-play-soon { cursor: default; opacity: .78; }
+.rs-play-soon:hover { transform: none; border-color: inherit; box-shadow: none; }
+/* Feature panel keeps its height when a tab has no screenshot (e.g. بدّل منتجك) */
+.rs-feature-shot { min-height: 600px; display: flex; align-items: center; justify-content: center; }
+@media (max-width: 1023px) { .rs-feature-shot { min-height: 480px; } }

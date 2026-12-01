@@ -15,6 +15,8 @@ import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
 import './site.css'
 
 const SITE_PLAY_URL = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
+// Flip to true the day the Play listing is public; the badge then becomes a real link. While false it renders as a non-link «قريبًا على Google Play» chip.
+const SITE_PLAY_LIVE = false
 
 const SHOTS = {
   home: '/landing/screens/home.webp',
@@ -66,12 +68,14 @@ const PLAY_PATHS = [
   { d: 'M6.05 2.66l10.76 6.22-2.27 2.27L6.05 2.66z', fill: '#00F076' }
 ]
 function PlayBadge({ href, top, name, size = '' }) {
-  if (!href) return null
+  const cls = 'rs-play' + (size ? ' ' + size : '')
+  const inner = <>
+    <svg viewBox="0 0 24 24" aria-hidden="true">{PLAY_PATHS.map(p => <path key={p.fill} d={p.d} fill={p.fill} />)}</svg>
+    <span className="rs-play-text"><span className="rs-play-top">{top}</span><span className="rs-play-name">{name}</span></span>
+  </>
+  if (!href) return <span className={cls + ' rs-play-soon'}>{inner}</span>
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={'rs-play' + (size ? ' ' + size : '')}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">{PLAY_PATHS.map(p => <path key={p.fill} d={p.d} fill={p.fill} />)}</svg>
-      <span className="rs-play-text"><span className="rs-play-top">{top}</span><span className="rs-play-name">{name}</span></span>
-    </a>
+    <a href={href} target="_blank" rel="noreferrer" className={cls}>{inner}</a>
   )
 }
 
@@ -237,6 +241,9 @@ export default function SiteLanding() {
 
   const playTop = tx('احصل عليه على', 'GET IT ON')
   const playName = tx('Google Play', 'Google Play')
+  // The APK download always renders; the Play badge sits beside it - a real link once the listing is live, a «soon» chip until then.
+  const playHref = SITE_PLAY_LIVE ? (playStoreUrl || SITE_PLAY_URL) : ''
+  const playSoonTop = SITE_PLAY_LIVE ? playTop : tx('قريبًا على', 'SOON ON')
   const heroShot = SHOTS.dark || SHOTS.home
 
   return (
@@ -255,15 +262,16 @@ export default function SiteLanding() {
             {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <div className="rs-nav-side">
-            <span className="hidden sm:inline-flex">
-              {playStoreUrl ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} size="rs-play-sm" /> : <DownloadLink {...download} />}
+            <span className="hidden sm:inline-flex items-center gap-2">
+              <DownloadLink {...download} /><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-sm" />
             </span>
             <button ref={menuButton} onClick={() => setMenu(m => !m)} className="rs-icon-btn rs-mobile-menu-toggle" aria-controls="site-mobile-nav" aria-expanded={menu}>{menu ? <X size={16} /> : <ChevronDown size={16} />}<span>{tx('القائمة', 'Menu')}</span></button>
           </div>
         </div>
         <nav id="site-mobile-nav" hidden={!menu} aria-label={tx('أقسام الموقع', 'Site sections')} className="rs-mobile-nav lg:hidden">
           {links.map(([href, label]) => <a key={href} href={href} onClick={() => {setMenu(false);document.getElementById(href.slice(1))?.focus({preventScroll:true})}}>{label}</a>)}
-          {playStoreUrl ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} size="rs-play-sm" /> : <DownloadLink {...download} className="mt-2 w-full" />}
+          <DownloadLink {...download} className="mt-2 w-full" />
+          <div className="mt-2"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-sm" /></div>
         </nav>
       </header>
 
@@ -275,10 +283,8 @@ export default function SiteLanding() {
             <h1 className="rs-h1">{copy.landingTitle || <>{tx('كل مشاويرك ومصالحك', 'Every errand and service')}<br /><span className="rs-accent">{tx('في تطبيق واحد', 'in one app')}</span></>}</h1>
             <p className="rs-sub">{copy.landingSubtitle || (HEALTH_FEATURES?tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف، وتطعيمات ولادك. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf, and your kids’ vaccines. Rafeeq saves you the running around.'):tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf. Rafeeq saves you the running around.'))}</p>
             <div className="rs-cta-row">
-              {playStoreUrl
-                ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} size="rs-play-lg" />
-                : <DownloadLink {...download} big />}
-              {!playStoreUrl && <PlayBadge href={SITE_PLAY_URL} top={playTop} name={playName} size="rs-play-lg" />}
+              <DownloadLink {...download} big />
+              <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
             {HEALTH_FEATURES && <p className="rs-cta-note">{playStoreUrl
@@ -333,7 +339,7 @@ export default function SiteLanding() {
                 <ul className="rs-points">{active.state==='active'&&active.points.map(p => <li key={p}><span className="rs-check"><Check size={12} aria-hidden="true" /></span>{p}</li>)}</ul>
               </div>
             </div>
-            {showMockups && active.state==='active' && SHOTS[active.id] && <div className="rs-feature-shot"><Phone key={active.id} src={SHOTS[active.id]} alt={active.title} className="rs-fade" /></div>}
+            {showMockups && active.state==='active' && <div className="rs-feature-shot"><Phone key={active.id} src={SHOTS[active.id]} alt={active.title} className="rs-fade" eager /></div>}
           </div>
         </div>
       </section>}
@@ -367,9 +373,8 @@ export default function SiteLanding() {
               <p>{tx('كودك موجود في صفحة «حسابي». شروط احتساب نقاط الدعوة وقيمتها بتتحدد من الإعدادات الموضحة داخل التطبيق.', 'Your code is on your profile. Referral point amounts and eligibility follow the settings explained in the app.')}</p>
             </div>
             <div className="rs-cta-row">
-              {playStoreUrl
-                ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} />
-                : <DownloadLink {...download} big />}
+              <DownloadLink {...download} big />
+              <PlayBadge href={playHref} top={playSoonTop} name={playName} />
             </div>
           </div>
         </div>
@@ -407,9 +412,8 @@ export default function SiteLanding() {
           <h2 className="rs-h2">{tx('خلّي رفيق معاك في كل مشوار', 'Take Rafeeq on every errand')}</h2>
           <p className="rs-lead">{tx('مجاني، خفيف، وبيتحدث باستمرار.', 'Free, light, and constantly updated.')}</p>
           <div className="rs-cta-row" style={{ justifyContent: 'center' }}>
-            {playStoreUrl
-              ? <PlayBadge href={playStoreUrl} top={playTop} name={playName} size="rs-play-lg" />
-              : <DownloadLink {...download} big />}
+            <DownloadLink {...download} big />
+            <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
           </div>
         </div>
       </section>
