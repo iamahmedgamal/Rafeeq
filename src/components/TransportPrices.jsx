@@ -1,5 +1,6 @@
 import {useState,useMemo,useEffect} from 'react'
 import {routePriceLabel} from '../utils/routePrice'
+import IndependenceBanner from './IndependenceBanner'
 
 // Dated starting prices for one day. The index (a few kB) loads when the section opens; the rows for one origin
 // load only when the user picks that origin, and are cached in memory plus localStorage so a repeat or offline lookup is instant.
@@ -71,6 +72,11 @@ export default function TransportPrices({kind}){
     {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">القائمة ما اتحمّلتش. جرّب تاني.</p>}
     {!index&&!err&&<p role="status" className="mt-2 text-slate-500">جاري التحميل…</p>}
     {index&&<div className="mt-2 space-y-2">
+      <IndependenceBanner compact/>
+      <p data-testid="transport-price-sources" className="flex flex-wrap items-center gap-x-3 gap-y-1 leading-6 text-slate-600 dark:text-slate-300">المصدر:{kind==='train'
+        ?<a href="https://obs.enr.gov.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">حجز تذاكر السكة الحديد (ENR)</a>
+        :<><a href="https://go-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">جو باص</a><a href="https://www.superjet.com.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">سوبر جيت</a></>}
+        <span>(مواقع الشركات نفسها، مش رفيق)</span></p>
       <p className="leading-6 text-amber-800 dark:text-amber-200">أقل سعر ظاهر لرحلات يوم <bdi>{dmy(index.meta.travelDate)}</bdi> فقط، اتقرا يوم <bdi>{dmy(index.meta.fetchedAt)}</bdi>. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?'التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.':'مش كل خطوط جو باص وسوبر جيت ولا باقي الشركات. أسماء محطات سوبر جيت من الشركة إنجليزي فقط، والعربي المعروض هو اسم المدينة.'}</p>
       <div className="grid grid-cols-2 gap-2">
         <select aria-label="من" value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">من</option>{origins.map(x=><option key={x.origin} value={x.origin}>{x.origin}</option>)}</select>

@@ -40,6 +40,8 @@ import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
 import {feeEstimate,feeIsUnconfirmed,formatFeeRange,tripFeeTotals,feeShareLine} from './utils/fees'
 import {decideUpdateUi,releaseNotes,shouldShowWhatsNew} from './utils/releases'
 import OfficialSources from './components/OfficialSources'
+import IndependenceBanner from './components/IndependenceBanner'
+import {serviceOfficialLinks} from './utils/officialLinks'
 import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera} from 'lucide-react'
 import {loadRefCollection} from './utils/refCache'
 import RefStatus from './components/RefStatus'
@@ -237,6 +239,15 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             </>
           })()}
 
+      {(()=>{const ol=serviceOfficialLinks(cur),en=lang==='en',cls='inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-brand/40 bg-white px-3 py-2 text-xs font-extrabold text-brand dark:bg-night-2 dark:text-mint';return <div data-testid="service-official-links" className="space-y-2">
+        <IndependenceBanner lang={lang} compact/>
+        {(ol.authority||ol.portal||ol.other)&&<div className="flex flex-wrap gap-2">
+          {ol.authority&&<a data-testid="service-authority-link" className={cls} href={ol.authority.url} target="_blank" rel="noreferrer">{en?'Official site: ':'الموقع الرسمي: '}{ol.authority.label}<ExternalLink size={14}/></a>}
+          {ol.portal&&<a data-testid="service-portal-link" className={cls} href={ol.portal.url} target="_blank" rel="noreferrer">{ol.portal.label}<ExternalLink size={14}/></a>}
+          {ol.other&&<a data-testid="service-source-link" className={cls} href={ol.other.url} target="_blank" rel="noreferrer">{ol.other.label}<ExternalLink size={14}/></a>}
+        </div>}
+      </div>})()}
+
       <div className="empty:hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-sm leading-7">
         {!tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');const longT=t&&(String(t).length>140||/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/.test(String(t)));return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{longT?'التقديم: في المكتب. الأونلاين غير مؤكد.':t}</p>:null})()}
         {(!vs.length||v||!BUILTIN_VARIANTS[cur.id]?.length)&&<>
@@ -300,7 +311,6 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           })()}
           <div className="flex items-center justify-between gap-3 text-xs">
             <Report s={cur}/>
-            {cur.link&&<a className="inline-flex shrink-0 items-center gap-1 text-emerald underline" href={cur.link} target="_blank" rel="noreferrer">الرابط الرسمي<ExternalLink size={14}/></a>}
           </div>
           <div className="grid grid-cols-2 gap-2 pt-1">
             <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
@@ -1473,6 +1483,7 @@ export default function SuperApp({theme,setTheme}){
       </section>}
       {activePane&&<>
       {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} searchSections={HOME_CARDS.map(x=>({id:x.id,title:lang==='en'?(t('card_'+x.id+'_t')||x.t):x.t,desc:x.t+' '+x.d}))} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} onAddExpense={()=>{openPortal('expenses');setExpenseAdd(true)}} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
+      {['services','transit','schools','abroad'].includes(tab)&&<IndependenceBanner lang={lang} className="mb-3"/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang} focus={transitFocus} onConsumeFocus={()=>setTransitFocus(null)}/>}
       {HEALTH_FEATURES&&tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} lang={lang}/>}

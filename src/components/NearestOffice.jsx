@@ -50,6 +50,9 @@ export default function NearestOffice({ lang = 'ar', inline = false }) {
         <span className="min-w-0">
           <span className="block break-words font-bold">{h.name}</span>
           <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{SERVICE_NAMES[h.item.serviceId] || ''} · <span dir="ltr">{distanceLabel(h.km, lang)}</span></span>
+          {/^https:\/\//i.test(h.item.sourceUrl || h.item.url || '')
+            ? <a data-testid="nearest-office-source" href={h.item.sourceUrl || h.item.url} target="_blank" rel="noreferrer" className="block text-xs font-bold text-brand underline dark:text-mint">{en ? 'Source' : 'المصدر'}</a>
+            : <span data-testid="nearest-office-no-source" className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{en ? 'No source link for this office. Confirm before you go.' : 'مفيش رابط مصدر للمكتب ده. اتأكد قبل ما تروح.'}</span>}
         </span>
         <a href={placeMapUrl(h.item)} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13} aria-hidden="true" />{en ? 'Directions' : 'ودّيني'}</a>
       </li>)}</ul>
