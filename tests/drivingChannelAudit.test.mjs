@@ -5,7 +5,7 @@ import {VARIANTS} from '../src/data/variants.js';
 const service=id=>BUILTIN.find(row=>row.id===id);
 test('driving replacement separates online declaration and electronic-unit police memo',()=>{
  const lost=service('lost-driving-license');
- assert.equal(lost.checkedAt,'2026-11-26');
+ assert.equal(lost.checkedAt,'2026-12-01');
  assert.match(lost.sourceUrl,/traffic\.moi\.gov\.eg.*drivinglicense-replacement-of-lost/);
  assert(lost.steps.some(text=>text.startsWith('للفاقد فقط')&&text.includes('يقوم مقام مذكرة الفقد')));
  assert(!lost.office.includes('مصر الرقمية'));assert.match(lost.office,/العادية غير محسومة/);

@@ -13,9 +13,10 @@ test('priority5 corrections: online claims match the official pages, fees stay u
   assert.match(by('marital-affairs-poa').online, /حضور/)
   assert.match(by('divorce-doc-mechanized').online, /أونلاين بشروط/)
   assert.match(by('civil-case-filing-lawyer').online, /للمحامين فقط/)
-  for (const id of ['id-lost', 'vehicle-license-lost', 'marital-affairs-poa', 'divorce-doc-mechanized', 'civil-case-filing-lawyer']) {
+  const checkedAt = { 'id-lost': '2026-11-30', 'vehicle-license-lost': '2026-12-01', 'marital-affairs-poa': '2026-11-30', 'divorce-doc-mechanized': '2026-11-30', 'civil-case-filing-lawyer': '2026-11-30' }
+  for (const id of Object.keys(checkedAt)) {
     for (const f of by(id).fees) { assert.equal(f.price, 'غير مؤكد'); assert.equal(f.label, 'ماقدرناش نتأكد من الرسوم') }
-    assert.equal(by(id).checkedAt, '2026-11-30')
+    assert.equal(by(id).checkedAt, checkedAt[id])
   }
 })
 
