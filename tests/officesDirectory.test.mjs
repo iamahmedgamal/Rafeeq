@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { OFFICES_DIRECTORY as R } from '../src/data/officesDirectory.js'
+import { OFFICIAL_COURTS, OFFICIAL_RTA_OFFICES, OFFICIAL_WATER_OFFICES } from '../src/data/officialOfficePlaces.js'
 import { OFFICE_CATS_BY_SERVICE, HIDDEN_OFFICE_CATS } from '../src/utils/officeCats.js'
 import { BUILTIN } from '../src/data/services.js'
 
@@ -9,7 +10,7 @@ test('offices directory: unique ids, no coordinates, every row has a dated or of
   for (const r of R) {
     assert.ok(r.name && r.group, r.id)
     assert.ok(!('lat' in r) && !('lng' in r), r.id)
-    assert.ok(r.sources.length >= 1 && r.sources.every(s => /^https:\/\//.test(s.url)), r.id)
+    assert.ok(r.sources.length >= 1 && r.sources.every(s => /^https:\/\//.test(s.url) || /^http:\/\/(www\.giza\.gov\.eg|www\.gcsdc\.com\.eg)\//.test(s.url)), r.id) // http allowed only for the official MOJ-booklet and Cairo-sewage hosts
     assert.ok(r.official ? r.sources.some(s => /^official:/.test(s.kind)) : r.sources.length >= 2, r.id)
   }
 })
@@ -37,4 +38,27 @@ test('offices directory: every shown non-official row has two sources, both date
   assert.ok(R.filter(r => r.cat === 'civil' && !r.hidden).every(r => r.official))
   assert.equal(R.filter(r => r.cat === 'civil' && !r.hidden).length, 25)
   assert.ok(R.filter(r => r.cat === 'civil' && r.hidden).every(r => !r.hours))
+})
+
+test('offices directory 2026-12-01 batches: qadaya courts retired; new official cats present with unique renumbered ids', () => {
+  assert.equal(R.filter(r => r.cat === 'courts').length, 0)
+  const counts = { police: 25, rta: 294, water: 18, notary: 537, health: 301, passport: 16 }
+  for (const [cat, n] of Object.entries(counts)) {
+    const rows = R.filter(r => r.cat === cat)
+    assert.equal(rows.length, n, cat)
+    assert.ok(rows.every(r => r.official), cat)
+  }
+  assert.ok(R.filter(r => r.cat === 'notary').every(r => r.note && r.note.length > 0), 'notary rows keep the 2021-lag note')
+  const allIds = [...R.map(r => r.id), ...OFFICIAL_COURTS.map(r => r.id), ...OFFICIAL_RTA_OFFICES.map(r => r.id), ...OFFICIAL_WATER_OFFICES.map(r => r.id)]
+  assert.equal(new Set(allIds).size, allIds.length, 'unique ids across directory and official coordinate exports')
+  for (const [label, arr, n] of [['courts', OFFICIAL_COURTS, 356], ['rta', OFFICIAL_RTA_OFFICES, 96], ['water', OFFICIAL_WATER_OFFICES, 48]]) {
+    assert.equal(arr.length, n, label)
+    for (const r of arr) {
+      assert.ok(r.lat >= 21 && r.lat <= 32 && r.lng >= 24 && r.lng <= 37, r.id)
+      assert.ok(/^https:\/\//.test(r.sourceUrl), r.id)
+    }
+    const pins = arr.map(r => r.lat.toFixed(4) + ',' + r.lng.toFixed(4))
+    assert.equal(new Set(pins).size, pins.length, 'unique pins in ' + label)
+  }
+  assert.equal(new Set(OFFICIAL_COURTS.map(r => r.gov)).size, 27)
 })
