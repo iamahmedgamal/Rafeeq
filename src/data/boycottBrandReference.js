@@ -278,7 +278,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "The Coca-Cola Company (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%88%d9%83%d8%a7%d9%83%d9%88%d9%84%d8%a7-coca-cola/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "Applied on the American-company rule. Coca-Cola HBC Egypt (Nasr City, Cairo) bottles it locally (https://eg.coca-colahellenic.com/en/about-us ). The Coca-Cola Company is based in Atlanta (https://www.coca-colacompany.com/ )."
   },
   {
     "brand": "Burger King",
@@ -519,7 +520,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Schweppes",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b4%d9%88%d9%8a%d8%a8%d8%b3-schweppes/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "Schweppes is a Coca-Cola Company brand (US), same basis as Coca-Cola. Coca-Cola HBC Egypt (Nasr City, Cairo) bottles it locally (https://eg.coca-colahellenic.com/en/about-us ). The Coca-Cola Company is based in Atlanta (https://www.coca-colacompany.com/ )."
   },
   {
     "brand": "L'Oréal",
@@ -873,7 +875,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "us-parent-rule",
     "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
     "checkedAt": "2026-12-01",
-    "note": "Mars (US) completed the Kellanova acquisition 11 Dec 2025; Mars Wrigley Israel Ltd, Ra'anana, active, incorporated 1997. Replaces any earlier Kellanova owner note."
+    "note": "Mars (US) completed the Kellanova acquisition 11 Dec 2025; Mars Wrigley Israel Ltd, Ra'anana, active, incorporated 1997. Replaces any earlier Kellanova owner note. Egypt: Kellogg acquired Mass Food Group, Egypt's leading cereal company, in Sep 2015 (https://www.prnewswire.com/news-releases/kellogg-company-acquires-mass-food-group-egypts-leading-cereal-company-300149679.html ; https://www.bakeryandsnacks.com/Article/2015/09/29/Kellogg-looks-to-strengthen-emerging-market-foothold/ )."
   },
   {
     "brand": "Philips",
@@ -917,7 +919,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Maggi",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%85%d8%a7%d8%ac%d9%8a-maggi/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "Maggi is a Nestle brand (https://www.nestle.com/brands ), so it follows the Nestle ruling."
   },
   {
     "brand": "Doritos",
@@ -945,7 +948,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Sprite",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d8%a8%d8%b1%d8%a7%d9%8a%d8%aa-sprite/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "Sprite is a Coca-Cola Company brand (US), same basis as Coca-Cola. Coca-Cola HBC Egypt (Nasr City, Cairo) bottles it locally (https://eg.coca-colahellenic.com/en/about-us ). The Coca-Cola Company is based in Atlanta (https://www.coca-colacompany.com/ )."
   },
   {
     "brand": "Pringles",
@@ -1062,7 +1066,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Fanta",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d8%aa%d8%a7-fanta/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "Fanta is a Coca-Cola Company brand (US), same basis as Coca-Cola. Coca-Cola HBC Egypt (Nasr City, Cairo) bottles it locally (https://eg.coca-colahellenic.com/en/about-us ). The Coca-Cola Company is based in Atlanta (https://www.coca-colacompany.com/ )."
   },
   {
     "brand": "Halls",
@@ -1634,6 +1639,30 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "Gulfood 2026 lists Italiano pasta under Savola Foods (Afia International Company). Second source: https://madeometer.com/p/69871365116ca585f959be64/Italiano-Plus-Shells-Premium-Pasta . No American or Israeli owner found."
   },
   {
+    "brand": "Nestle Extreme",
+    "company": "Nestlé (Switzerland)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://spinneys-egypt.com/en/nestle-extreme-choco-brownies-cono-ice-cream-110ml",
+    "checkedAt": "2026-12-01",
+    "note": "Nestle Extreme ice cream is sold in Egyptian retail under the Nestle name and follows the Nestle ruling, same tier as the other Nestle rows."
+  },
+  {
+    "brand": "Goody",
+    "company": "Goody Co / Basamh Group (Saudi Arabia)",
+    "tier": "not-boycotted-verified",
+    "source": "https://goodyco.com/",
+    "checkedAt": "2026-12-01",
+    "note": "Goody was launched by Sheikh Ahmed Saeed Basamh in 1969 in Saudi Arabia. Second source: https://basamhgroup.com/en/our-company/goody-co (GoodyCo is part of Basamh Group). No American or Israeli owner found."
+  },
+  {
+    "brand": "Al Rabie",
+    "company": "Al Rabie Saudi Foods Company (Saudi Arabia)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.alrabie.com/en/aboutus",
+    "checkedAt": "2026-12-01",
+    "note": "Saudi closed joint stock juice maker. Second source: https://www.noon.com/egypt-en/al-rabie-orange-juice-refreshing-orange-drink-125ml-pack-of-3/ZBF3909AAD4FAB5D3AA02Z/p/ (sold in Egypt). No American or Israeli owner found."
+  },
+  {
     "brand": "Chipsy Forno",
     "company": "PepsiCo (Chipsy Egypt)",
     "tier": "albadeel-boycott-list",
@@ -2107,7 +2136,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Nestlé (Switzerland)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "Nestle Waters Egypt runs Nestle Pure Life as its own Egyptian water business (https://www.nestlewatersegypt.com/en/about-us )."
   },
   {
     "brand": "Red Bull",
@@ -2252,7 +2282,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "GEMCO Ltd (per Zawya) / US-based brand (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a3%d9%85%d9%8a%d8%b1%d9%8a%d9%83%d8%a7%d9%86-%d8%ac%d8%a7%d8%b1%d8%af%d9%86-american-garden/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "Owner is American (GEMCO, https://www.globalxport.com/company/ ; US site https://www.americangarden.us/contact-us ). Most production is in the UAE and Lebanon, so the products are made in the Gulf even though the owner is American."
   },
   {
     "brand": "Maltesers",
