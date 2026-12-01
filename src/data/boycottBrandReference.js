@@ -493,10 +493,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Danone",
-    "company": "Danone",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a5%d9%8a%d9%81%d9%8a%d8%a7%d9%86-evian/",
-    "checkedAt": "2026-12-01"
+    "company": "Danone (France)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf",
+    "checkedAt": "2026-12-01",
+    "note": "Weak NO. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 has one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Albadeel lists Danone as boycotted (https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/ ). If a 20% Israeli holding counts as disqualifying, this flips to boycotted."
   },
   {
     "brand": "Netflix",
@@ -1624,6 +1625,46 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.gulfood.com/gulfood-2026-products/italiano",
     "checkedAt": "2026-12-01",
     "note": "Gulfood 2026 lists Italiano pasta under Savola Foods (Afia International Company). Second source: https://madeometer.com/p/69871365116ca585f959be64/Italiano-Plus-Shells-Premium-Pasta . No American or Israeli owner found."
+  },
+  {
+    "brand": "Rani",
+    "company": "Rani Refreshments / Aujan Coca-Cola Beverages (Saudi-UAE; 50% The Coca-Cola Company, USA)",
+    "tier": "us-parent-rule",
+    "source": "https://investors.coca-colacompany.com/news-events/press-releases/detail/339/correcting-and-replacing-the-coca-cola-company-completes-transaction-with-aujan-industries",
+    "checkedAt": "2026-12-01",
+    "note": "24 Sep 2012: Coca-Cola acquired 50% of the Aujan entity holding the rights to Aujan-owned brands and 49% of Aujan's bottling and distribution operations. Brand owner page: https://aujan.com/our-companies/fmgc/rani-refreshments-2/ . This is a 50/50 co-ownership of the brand entity, not a majority parent; the boycott verdict follows the American-company rule (Coca-Cola is already listed boycotted)."
+  },
+  {
+    "brand": "Isispharma",
+    "company": "Dewavrin Cosmetics (France, family-owned)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.dewavrin.com/?lang=en",
+    "checkedAt": "2026-12-01",
+    "note": "Weak NO, based on absence of evidence: Dewavrin lists Isispharma as its dermo-cosmetics laboratory (ISISPHARMA FRANCE, Lyon). Second source: https://www.isispharma.com/en/hub/ (country hub lists Egypt, Saudi, Gulf, Levant and others; no Israel entity or page). No American or Israeli parent and no Israeli operation found."
+  },
+  {
+    "brand": "Thiriet",
+    "company": "Maison Thiriet (France, family-owned)",
+    "tier": "not-boycotted-verified",
+    "source": "https://fr.wikipedia.org/wiki/Maison_Thiriet_(entreprise)",
+    "checkedAt": "2026-12-01",
+    "note": "Weak NO, based on absence of evidence: French family company created in 1902, shareholder section family-held. Second source: https://www.linkedin.com/company/maisonthiriet . No American or Israeli parent and no Israeli presence found."
+  },
+  {
+    "brand": "Teama",
+    "company": "Best Cheese Company (Egypt), owned by Lactalis (France)",
+    "tier": "not-boycotted-verified",
+    "source": "https://tmtdistribution.com/en/dairy-teama.html",
+    "checkedAt": "2026-12-01",
+    "note": "Weak NO. Teama is a Best Cheese Company brand; Lactalis acquired Best Cheese Company in Egypt (https://www.just-food.com/news/egypt-lactalis-makes-second-acquisition/ ). A third-party review (https://boykotmarket.com/en/brand/lactalis/ ) states Lactalis has no direct Israeli subsidiary. Open caveat: Lactalis co-owns the Lactalis-Nestle Produits Frais JV with Nestle. If a JV with a boycotted company counts, this flips to boycotted."
+  },
+  {
+    "brand": "California Garden",
+    "company": "Americana Foods (Kuwait; brand acquired 2024)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://solutions.americanafoods.com/",
+    "checkedAt": "2026-12-01",
+    "note": "Americana's company timeline says it acquired the California Garden brand in 2024. Operating company is Americana Foods (https://akta.pro/company-profiles/0029gns/california-garden ). Americana is boycotted by the owner's 26 Nov ruling, so its brand follows. The albadeel post lists it boycotted but its stated reason (US HQ or factory) is wrong; this verdict rests on the 2024 acquisition."
   },
   {
     "brand": "McVitie's",
