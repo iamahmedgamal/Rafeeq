@@ -497,7 +497,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
     "checkedAt": "2026-12-01",
-    "note": "Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026, because of the 20% stake in Strauss Health, Israel."
+    "note": "Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026."
   },
   {
     "brand": "Netflix",
@@ -1033,7 +1033,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
     "checkedAt": "2026-12-01",
-    "note": "Danette is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026, because of the 20% stake in Strauss Health, Israel."
+    "note": "Danette is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026."
   },
   {
     "brand": "Activia",
@@ -1041,7 +1041,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
     "checkedAt": "2026-12-01",
-    "note": "Activia is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026, because of the 20% stake in Strauss Health, Israel."
+    "note": "Activia is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026."
   },
   {
     "brand": "KitKat",
@@ -2676,7 +2676,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a5%d9%8a%d9%81%d9%8a%d8%a7%d9%86-evian/",
     "checkedAt": "2026-12-01",
-    "note": "Evian is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026, because of the 20% stake in Strauss Health, Israel."
+    "note": "Evian is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026."
   },
   {
     "brand": "Kiri",
@@ -2715,7 +2715,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
     "checkedAt": "2026-12-01",
-    "note": "Oikos is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026, because of the 20% stake in Strauss Health, Israel."
+    "note": "Oikos is a Danone brand. Danone's own list of subsidiaries and equity holdings as of 31 Dec 2025 (https://www.danone.com/content/dam/corp/global/danonecom/investors/listofsubsidiaries2025.pdf ) shows one Israeli entry: Strauss Health Ltd at 20.00%, an equity holding, not a Danone-owned subsidiary. Ruled boycotted by the owner on 1 Dec 2026."
   },
   {
     "brand": "La Vache qui rit",
