@@ -23,7 +23,7 @@ const HEALTH_LIMIT_TEXT = {
   medication: p => ({ ar: `وصلت لحد تذكيرات الدواء النشطة (${p.freeMedication} في المجاني). مع رفيق برو لحد ${p.proMedication}. تقدر كمان توقف جدول انتهى.`, en: `You reached the active medication limit (${p.freeMedication} on Free). Rafeeq Pro allows up to ${p.proMedication}. You can also stop a finished schedule.` }),
 }
 const LIMIT_TEXT = { ...(HEALTH_FEATURES ? HEALTH_LIMIT_TEXT : {}),
-  document: p => ({ ar: `الباقة المجانية بتحفظ ${p.freeDocuments} مستند في الخزنة. مع رفيق برو لحد ${p.proDocuments} مستند. مستنداتك الحالية بتفضل محفوظة.`, en: `Free keeps ${p.freeDocuments} vault document. Rafeeq Pro keeps up to ${p.proDocuments}. Your saved documents stay.` })
+  document: p => ({ ar: (HEALTH_FEATURES?`الباقة المجانية بتحفظ ${p.freeDocuments} مستند في الخزنة. مع رفيق برو لحد ${p.proDocuments} مستند. مستنداتك الحالية بتفضل محفوظة.`:`الباقة المجانية بتحفظ ${p.freeDocuments} مستند في الخزنة. مع الاشتراك لحد ${p.proDocuments} مستند. مستنداتك الحالية بتفضل محفوظة.`), en: (HEALTH_FEATURES?`Free keeps ${p.freeDocuments} vault document. Rafeeq Pro keeps up to ${p.proDocuments}. Your saved documents stay.`:`Free keeps ${p.freeDocuments} vault document. A subscription keeps up to ${p.proDocuments}. Your saved documents stay.`) })
 }
 export function proLimitMessage(kind, policy, lang = 'ar', isPro = false) {
   const key = isPro && kind === 'child' ? 'member' : kind

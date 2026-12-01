@@ -260,10 +260,10 @@ export default function Expenses({ focusAdd = false }){
     </div>}
 
     <BudgetPanel lang="ar"/>
-    {isPro&&rows.length>0&&<button type="button" onClick={exportCsv} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">تصدير المصروفات كملف CSV (برو)</button>}
-    {isPro&&rows.length>0&&<button type="button" onClick={printReport} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">تقرير المصروفات الشهري PDF (برو)</button>}
+    {isPro&&rows.length>0&&<button type="button" onClick={exportCsv} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">{'تصدير المصروفات كملف CSV'+(HEALTH_FEATURES?' (برو)':'')}</button>}
+    {isPro&&rows.length>0&&<button type="button" onClick={printReport} className="rf-tap min-h-[44px] w-full rounded-2xl bg-white text-[13px] font-bold text-brand shadow-sm dark:bg-night-2">{'تقرير المصروفات الشهري PDF'+(HEALTH_FEATURES?' (برو)':'')}</button>}
     {isPro&&<DataBackupCard/>}
-    {!isPro&&rows.length>0&&<p className="px-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">تصدير CSV وتقرير PDF شهري متاحين في رفيق برو.</p>}
+    {!isPro&&rows.length>0&&<p className="px-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">{HEALTH_FEATURES?'تصدير CSV وتقرير PDF شهري متاحين في رفيق برو.':'تصدير CSV وتقرير PDF شهري متاحين للمشتركين.'}</p>}
     <p className="px-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">المصروفات محفوظة على موبايلك بس. مفيش حاجة بتترفع على النت.</p>
   </div>
 }

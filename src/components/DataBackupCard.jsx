@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { createDataBackup, restoreDataBackup } from '../utils/dataBackup'
+import { HEALTH_FEATURES } from '../utils/features.js'
 
 // Pro: encrypted backup file for Family and Expenses data. Everything stays on the device.
 export default function DataBackupCard() {
@@ -31,7 +32,7 @@ export default function DataBackupCard() {
   }
   return (
     <section className="space-y-2 rounded-2xl bg-white p-3 shadow-sm dark:bg-night-2">
-      <h3 className="text-[13px] font-extrabold text-ink dark:text-softgray">نسخة احتياطية للأسرة والمصروفات (برو)</h3>
+      <h3 className="text-[13px] font-extrabold text-ink dark:text-softgray">{HEALTH_FEATURES?'نسخة احتياطية للأسرة والمصروفات (برو)':'نسخة احتياطية للمصروفات'}</h3>
       <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">ملف مشفر بكلمة سر من اختيارك، بيتحفظ على موبايلك بس. تقدر تنقله لموبايل جديد.</p>
       <input type="password" autoComplete="off" value={pass} onChange={e => setPass(e.target.value)} placeholder="كلمة سر النسخة" className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-[13px] dark:border-night dark:bg-night" />
       <div className="flex gap-2">
