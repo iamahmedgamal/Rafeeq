@@ -511,7 +511,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%86%d8%b3%d9%83%d8%a7%d9%81%d9%8a%d9%87-nescafe/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "Ruled boycotted by the owner on 29 Nov 2026. Nescafe is a Nestle brand (https://www.nestle.com/brands/coffee )."
   },
   {
     "brand": "Schweppes",
@@ -643,7 +644,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Faragalla Group",
     "tier": "egypt-local-verified",
     "source": "https://faragalla.com/ar/about-us/",
-    "checkedAt": "2026-11-26"
+    "checkedAt": "2026-11-26",
+    "note": "Second source: https://barcodepedia.com/company/faragalla-group (Egyptian manufacturer founded 1973). Family group, no foreign parent found."
   },
   {
     "brand": "Rich Bake",
@@ -1500,14 +1502,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Regina Company for Pasta and Food Industries (Egyptian, since 1986)",
     "tier": "egypt-local-verified",
     "source": "https://pastaregina.com/corporate/about-us/",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-11-27",
+    "note": "Second source: https://enterpriseam.com/egypt/2023/03/30/kareem-abou-ghali-co-owner-of-regina-company-for-pasta-and-food-industries/ (Egyptian co-owner)."
   },
   {
     "brand": "Al Doha",
     "company": "Al Doha Foods (Egyptian, HQ Qattamya Cairo, founded 1980)",
     "tier": "egypt-local-verified",
     "source": "https://www.linkedin.com/company/al-doha",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-11-27",
+    "note": "Second source: https://www.fodlink.com/en/al-doha-foods (Egyptian rice, semolina pasta and beans since 1980)."
   },
   {
     "brand": "Beko",
@@ -1627,6 +1631,46 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.gulfood.com/gulfood-2026-products/italiano",
     "checkedAt": "2026-12-01",
     "note": "Gulfood 2026 lists Italiano pasta under Savola Foods (Afia International Company). Second source: https://madeometer.com/p/69871365116ca585f959be64/Italiano-Plus-Shells-Premium-Pasta . No American or Israeli owner found."
+  },
+  {
+    "brand": "Similac",
+    "company": "Abbott Laboratories (USA)",
+    "tier": "us-parent-rule",
+    "source": "https://gardeniapharmacies.com/en/product-brands/abbott-nutrition/",
+    "checkedAt": "2026-12-01",
+    "note": "Similac is an Abbott Nutrition brand sold in Egypt (Gardenia Pharmacies page names both). Abbott's own page puts its headquarters in Abbott Park, Illinois, USA (https://www.abbott.com/about-abbott.html ). Abbott Egypt: https://www.abbott.com.eg/ . PediaSure and Ensure are not named on these pages and are not added."
+  },
+  {
+    "brand": "Nan",
+    "company": "Nestlé",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.nestle.com/media/news/osem-new-bamba-peanut-snack-factory",
+    "checkedAt": "2026-12-01",
+    "note": "Nan is a Nestle infant formula brand (https://www.nestle.com/media/news/nan-sinergity-hmo-infant-probiotic-formula ). Nestle is the sole shareholder of Osem (Israel) since 2016, same basis as Cerelac."
+  },
+  {
+    "brand": "Afia",
+    "company": "Savola Group (Saudi Arabia)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.savola.com/en/investments/food-investments/savola-foods/afia",
+    "checkedAt": "2026-12-01",
+    "note": "Afia is a Savola cooking oil brand. Second source: https://www.ebrd.com/home/news-and-events/news/2023/ebrd-strengthens-egypts-agribusiness-sector.html (EBRD loan to Afia, edible oil manufacturer in Egypt, 2023). No American or Israeli owner found."
+  },
+  {
+    "brand": "El Maleka",
+    "company": "Savola Group (Saudi Arabia)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.savola.com/en/investments/food-investments/savola-foods/el-maleka",
+    "checkedAt": "2026-12-01",
+    "note": "Savola lists Al Maleka among its pasta brands in Egypt. Second source: https://dailynewsegypt.com/2018/02/13/el-maleka-food-industries-eyes-30-growth-exports/ (El Maleka for Food Industries, Egyptian pasta producer). No American or Israeli owner found."
+  },
+  {
+    "brand": "El Arosa",
+    "company": "Badawy Group for Food Industries (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.badawygroup.net/",
+    "checkedAt": "2026-12-01",
+    "note": "Badawy Group presents El Arosa black and green tea. Second source: https://iprop-ua.com/madrid/607051/ (El Arosa Tea international trademark). Separate from Lipton."
   },
   {
     "brand": "Rani",
@@ -2175,8 +2219,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Crystal",
     "company": "Arma Group, subsidiary of Hayel Saeed Anam (HSA) Group (Yemen (operating in Egypt))",
     "tier": "not-boycotted-verified",
-    "source": "https://linkedin.com/company/armagroupeg",
-    "checkedAt": "2026-11-30"
+    "source": "https://www.armagroupeg.com/our_brands/crystal/",
+    "checkedAt": "2026-12-01",
+    "note": "Crystal is ARMA Group's oils and ghee brand. HSA Group's Egypt operations include ARMA (https://www.hsaglobal.com/our-world/our-regions/hsa-egypt ). Yemeni-Saudi family group, no American or Israeli parent found."
   },
   {
     "brand": "Bake rollz",
@@ -2290,7 +2335,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Savola Group (Saudi joint stock company) (Saudi Arabia)",
     "tier": "not-boycotted-verified",
     "source": "https://www.savola.com/en/investments/food-investments/savola-foods/ganna",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-11-30",
+    "note": "Second source: GS1 registrant for Ganna ghee is SAVOLA EGYPT CO (https://www.buycott.com/upc/6223000263020 )."
   },
   {
     "brand": "Masreya",
