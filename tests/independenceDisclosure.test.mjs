@@ -41,3 +41,9 @@ test('banner is wired on the four public-info tabs, the service detail, transpor
   const no = read('src/components/NearestOffice.jsx')
   assert.match(no, /nearest-office-source/); assert.match(no, /nearest-office-no-source/)
 })
+
+test('tab banner is the one-line collapsed variant and the neutral labels replaced the government wording', () => {
+  assert.match(read('src/App.jsx'), /<IndependenceBanner lang=\{lang\} short className/)
+  assert.ok(!read('src/components/SectionTutorial.jsx').includes('دليل المصالح الحكومية'))
+  assert.ok(!read('src/components/NearestOffice.jsx').includes('مكتب حكومي'))
+})
