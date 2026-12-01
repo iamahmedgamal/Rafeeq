@@ -41,7 +41,7 @@ export default function NearestOffice({ lang = 'ar', inline = false }) {
   return <Wrap className={inline ? 'contents' : 'space-y-2'} data-testid="nearest-office">
     <button type="button" onClick={locate} disabled={busy}
       className={(inline ? 'inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-paper px-2 text-xs font-bold text-nile disabled:opacity-60 dark:bg-night dark:text-mint' : 'inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2.5 text-xs font-bold text-brand disabled:opacity-60 dark:border-night-line dark:bg-night-2 dark:text-mint')}>
-      <Compass size={15} aria-hidden="true" />{busy ? (en ? 'Locating you…' : 'بنحدد موقعك...') : inline ? (en ? 'Nearest office' : 'أقرب مكتب') : (en ? 'Nearest government offices to me' : 'أقرب مكتب حكومي لموقعي دلوقتي')}
+      <Compass size={15} aria-hidden="true" />{busy ? (en ? 'Locating you…' : 'بنحدد موقعك...') : inline ? (en ? 'Nearest office' : 'أقرب مكتب') : (en ? 'Nearest offices to me' : 'أقرب مكتب لموقعي دلوقتي')}
     </button>
     {result?.error && <p className={(inline ? 'w-full ' : '') + "rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"}>{result.error}</p>}
     {result?.hits && <div className={(inline ? 'w-full ' : '') + "space-y-1.5 rounded-2xl border border-emerald/30 bg-emerald/10 p-2.5"}>
@@ -50,6 +50,9 @@ export default function NearestOffice({ lang = 'ar', inline = false }) {
         <span className="min-w-0">
           <span className="block break-words font-bold">{h.name}</span>
           <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{SERVICE_NAMES[h.item.serviceId] || ''} · <span dir="ltr">{distanceLabel(h.km, lang)}</span></span>
+          {/^https:\/\//i.test(h.item.sourceUrl || h.item.url || '')
+            ? <a data-testid="nearest-office-source" href={h.item.sourceUrl || h.item.url} target="_blank" rel="noreferrer" className="block text-xs font-bold text-brand underline dark:text-mint">{en ? 'Source' : 'المصدر'}</a>
+            : <span data-testid="nearest-office-no-source" className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{en ? 'No source link for this office. Confirm before you go.' : 'مفيش رابط مصدر للمكتب ده. اتأكد قبل ما تروح.'}</span>}
         </span>
         <a href={placeMapUrl(h.item)} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13} aria-hidden="true" />{en ? 'Directions' : 'ودّيني'}</a>
       </li>)}</ul>

@@ -27,6 +27,7 @@ export VITE_ANDROID_RELEASE_VERSION="$PLAY_VERSION_NAME" VITE_ANDROID_RELEASE_BU
 
 echo "== 1/6 install"
 npm ci --no-audit --no-fund
+npm run play:preflight
 
 echo "== 2/6 web build (default flavour, same as the CI project step expects)"
 npm run build
@@ -50,6 +51,7 @@ bash "$RUNNER_TEMP/create-android.sh"
 
 echo "== 4/6 Play flavour web bundle (VITE_PLAY_BUILD=1: in-app APK self-update off)"
 VITE_PLAY_BUILD=1 npm run build
+node scripts/verify-play-web.mjs dist
 cp "$RUNNER_TEMP/android-plan.json" dist/version.json
 npx cap copy android
 

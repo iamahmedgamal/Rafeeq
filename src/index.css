@@ -659,3 +659,22 @@ button.rf-a-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -1
 html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:232 238 234;--c-line:214 223 219;--c-ink:30 43 40;--c-mint-wash:222 236 230;--rf-surface:#F0F4F2}
 html.rf-app-on[data-theme="classic"]:not(.dark) .bg-white{background-color:#F0F4F2}
 html.rf-app-on[data-theme="classic"]:not(.dark) body{color:#1E2B28}
+
+/* Release 2.10.49 — shared, accessible surface system. Keep existing component behavior. */
+.rf-home-intro { padding: 16px; border: 1px solid rgb(var(--c-line)); border-radius: 24px; background: linear-gradient(145deg, rgb(var(--c-mint-wash) / .8), rgb(var(--c-paper))); }
+.dark .rf-home-intro { border-color: rgb(var(--c-night-line)); background: linear-gradient(145deg, rgb(var(--c-brand) / .17), rgb(var(--c-night-2))); }
+html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
+.rf-home .rf-service-card { position: relative; min-width: 0; box-shadow: 0 2px 7px rgb(var(--c-nile) / .045); }
+.rf-home .rf-service-card > span:first-child { flex-shrink: 0; }
+.rf-home .rf-service-card:active { transform: scale(.985); }
+.rf-home .rf-today { border-radius: 24px; box-shadow: 0 10px 24px -14px rgb(var(--c-nile) / .6); }
+.rf-appbar { border-bottom: 1px solid rgb(var(--c-line) / .7); }
+.dark .rf-appbar { border-color: rgb(var(--c-night-line) / .75); }
+.rf-admin-page-header { padding: 20px; border-radius: 22px; background: linear-gradient(120deg,rgb(var(--c-mint-wash) / .8),rgb(var(--c-paper))); border:1px solid rgb(var(--c-line)); }
+.dark .rf-admin-page-header { background: linear-gradient(120deg,rgb(var(--c-brand) / .16),rgb(var(--c-night-2))); border-color:rgb(var(--c-night-line)); }
+.rf-admin-main .rf-a-card { box-shadow: 0 3px 16px -10px rgb(var(--c-nile) / .25); }
+.rf-admin-main table thead th { background: rgb(var(--c-paper)); color:rgb(var(--c-nile)); }
+.dark .rf-admin-main table thead th { background: rgb(var(--c-night)); color:rgb(var(--c-brand-light)); }
+@media (hover:hover) { .rf-admin-main tbody tr:hover td { background: rgb(var(--c-mint-wash) / .45); } .dark .rf-admin-main tbody tr:hover td { background: rgb(var(--c-brand) / .1); } }
+@media(max-width:380px){.rf-home-intro,.rf-admin-page-header{padding:12px}.rf-home .rf-service-card{overflow-wrap:anywhere}.rf-admin-main th,.rf-admin-main td{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.rf-home .rf-service-card,.rf-a-card,.rf-appbar{transition:none!important;animation:none!important}.rf-home .rf-service-card:active{transform:none}}

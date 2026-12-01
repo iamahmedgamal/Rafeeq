@@ -1,6 +1,5 @@
 /* Rafeeq public website — dark "Nile night" redesign.
    Self-contained: every class the landing uses is defined here. */
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
 .rs-site {
   --rs-bg: #061418;
@@ -19,7 +18,7 @@
   min-height: 100vh;
   background: var(--rs-bg);
   color: var(--rs-text);
-  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  font-family: 'Alexandria', 'Segoe UI', Tahoma, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -551,3 +550,18 @@ html:has(.rs-site) { scroll-behavior: smooth; }
 @media (max-width: 1023px) { .rs-feature-shot { min-height: 480px; } }
 .rs-feature-shot-empty { min-height: 0; }
 .rs-feature-shot-empty::before { display: none; }
+
+/* Clear edition selection and trust layer, with no remote font or new network calls. */
+.rs-inline-link { color: var(--rs-mint); text-decoration: underline; text-underline-offset: 3px; }
+.rs-channel-section { padding-block: 52px; border-block-start: 1px solid var(--rs-line); background: radial-gradient(ellipse at 85% 0%, rgba(43,174,156,.13), transparent 65%); }
+.rs-channel-heading { margin-bottom: 24px; max-width: 720px; }
+.rs-channel-heading h2 { font-size: clamp(22px, 3.4vw, 34px); line-height: 1.6; font-weight: 800; color:var(--rs-text); }
+.rs-channel-grid { display:grid; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.rs-channel-card { border: 1px solid var(--rs-line); border-radius: 26px; background: var(--rs-card); padding: clamp(18px, 4vw, 30px); display:flex; flex-direction:column; align-items:flex-start; gap:14px; min-width:0; }
+.rs-channel-full { border-color:rgba(134,220,201,.38); background:linear-gradient(135deg,rgba(43,174,156,.12),var(--rs-card)); }
+.rs-channel-kicker { color:var(--rs-mint); font-weight:700; font-size:12px; }
+.rs-channel-card h3 { font-size:clamp(17px,2.5vw,23px); line-height:1.6; font-weight:800; }
+.rs-channel-card p { color:var(--rs-muted); font-size:14px; line-height:2; margin-bottom:auto; }
+.rs-channel-foot { margin-top:14px;color:var(--rs-muted);font-size:12px;line-height:1.9; }
+@media(max-width:680px){.rs-channel-grid{grid-template-columns:1fr}.rs-channel-section{padding-block:34px}.rs-channel-card .rs-cta{width:100%}}
+@media(prefers-reduced-motion:reduce){.rs-site *, .rs-site *::before, .rs-site *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -126,4 +126,4 @@ test('product drafts accept bounded source leads and reject forged or duplicate 
 
 test('final release floor upgrades both public300 and the privately delivered301',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));assert.ok(floor.build>=302);for(const baseline of [{version:'2.10.8',build:300},{version:'2.10.9',build:301}]){const p=planAndroidRelease(floor,baseline);assert.ok(p.build>baseline.build);assert.equal(p.version,floor.version)}})
 
-test('emergency305 is an independent upgrade over immutable304',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));assert.equal(floor.version,'2.10.48');assert.equal(floor.build,305);const p=planAndroidRelease(floor,{version:'2.10.12',build:304});assert.equal(p.version,'2.10.48');assert.equal(p.build,305)})
+test('emergency377 is an independent upgrade over immutable304',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));assert.equal(floor.version,'2.10.49');assert.equal(floor.build,377);const p=planAndroidRelease(floor,{version:'2.10.12',build:304});assert.equal(p.version,'2.10.49');assert.equal(p.build,377)})

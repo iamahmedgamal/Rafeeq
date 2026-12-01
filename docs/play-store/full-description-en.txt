@@ -1,0 +1,34 @@
+Important disclaimer: Rafeeq is an independent Egyptian app. It is not affiliated with or representative of any government ministry or authority. It provides informational guidance only, does not issue official documents, and does not perform government transactions on your behalf. Check the relevant official authority before acting.
+
+Government information sources and public references:
+Digital Egypt: https://digital.gov.eg/
+Public services directory: https://psm.gov.eg/
+Ministry of Interior: https://moi.gov.eg/
+Traffic: https://traffic.moi.gov.eg/
+Civil status: https://cso.moi.gov.eg/
+Egypt services: https://www.khadamatmisr.gov.eg/
+Justice: https://moj.gov.eg/
+Foreign affairs: https://www.mfa.gov.eg/
+Social insurance: https://www.nosi.gov.eg/
+Education: https://moe.gov.eg/
+Social solidarity: https://www.moss.gov.eg/
+Tax authority: https://eta.gov.eg/
+Investment authority: https://portal.gafi.gov.eg/
+Supply: https://msit.gov.eg/
+Labor: https://www.manpower.gov.eg/
+Water services: https://dsp.hcww.com.eg/
+Cairo: https://www.cairo.gov.eg/
+Railways: https://obs.enr.gov.eg/
+Detailed bundled guide references: https://rafeeq-eg.pages.dev/official-sources-play.html
+Fees and procedures may change. A general reference does not guarantee that every detail is current.
+
+Rafeeq helps you organize everyday life in Egypt:
+• Government information guides, document checklists and indicative fees.
+• Transit, metro, trains, routes and indicative fares.
+• Prayer times, Quran and remembrance.
+• Expense and document organization and everyday tools.
+• School and product directories and community information.
+• Ask Rafeeq: an AI information assistant that may make mistakes; check official references.
+
+Some features require an internet connection or an account. Do not share sensitive information with the AI assistant.
+Support: rafeeqapp.eg@gmail.com

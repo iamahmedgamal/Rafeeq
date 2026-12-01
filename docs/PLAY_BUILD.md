@@ -34,3 +34,6 @@ Tools: Node 20, JDK 17, ImageMagick (`convert` or `magick`), ffmpeg, python3, `s
 hub, home rows, vaccine/medication reminders and copy, widget, family backup keys and Pro medication/family perks are not in the bundle.
 `scripts/play-strip-health.sh apply|restore` removes the medication widget (receiver, class, layouts) from `android/` after
 `play-sdk-bump.sh apply`; `restore` runs after `bundleRelease`. `tests/playHealthStrip.test.mjs` builds both flavours and fails on any health sentinel in the Play bundle.
+
+## 2.10.49 candidate
+Run `npm run play:preflight` before building, and `node scripts/verify-play-web.mjs dist` after a Play web build. See `docs/RELEASE_2_10_49_AR.md` and the copyable draft texts in `docs/play-store/`. No source candidate build number is proof of actual distribution.

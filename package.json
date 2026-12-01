@@ -1,7 +1,7 @@
 {
   "name": "rafeeq",
   "private": true,
-  "version": "2.10.48",
+  "version": "2.10.49",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -15,7 +15,9 @@
     "seo": "node scripts/gen-seo.mjs",
     "emulators": "firebase emulators:start --only auth,firestore --project rafeeq-22196",
     "seed": "node scripts/seed-emulator.mjs",
-    "dev:emulators": "VITE_FIREBASE_EMULATORS=1 vite"
+    "dev:emulators": "VITE_FIREBASE_EMULATORS=1 vite",
+    "play:preflight": "node scripts/play-preflight.mjs",
+    "sources:generate": "node scripts/gen-government-sources.mjs"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^7.0.0",
@@ -53,5 +55,5 @@
   "overrides": {
     "@grpc/grpc-js": "^1.14.7"
   },
-  "buildNumber": 305
+  "buildNumber": 377
 }

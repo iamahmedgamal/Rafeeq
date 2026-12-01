@@ -287,9 +287,7 @@ export default function SiteLanding() {
               <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
-            {HEALTH_FEATURES && <p className="rs-cta-note">{playStoreUrl
-              ? tx('قسم بيتك وولادك متاح في نسخة الموقع (APK) دلوقتي، وبيتراجع للإضافة في نسخة جوجل بلاي.', 'The family section is in the site (APK) version for now and is being reviewed for the Google Play version.')
-              : tx('نسخة جوجل بلاي لسه في المراجعة، وهتنزل من غير قسم بيتك وولادك في الأول. القسم موجود في نسخة الموقع (APK).', 'The Google Play version is still in review and ships without the family section at first. That section is in the site (APK) version.')}</p>}
+            <p className="rs-cta-note">{tx('رفيق دليل مستقل وغير حكومي، ولا يمثل أي جهة رسمية. راجع المصدر الحكومي قبل أي إجراء.', 'Rafeeq is an independent information guide, not a government service. Verify information with the relevant authority before acting.')} <a className="rs-inline-link" href={HEALTH_FEATURES?'/official-sources.html':'/official-sources-play.html'}>{tx('المصادر الرسمية','Official references')}</a></p>
             <ul className="rs-trust">
               {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('شغال من غير حساب', 'Works without an account')], [BookOpen, tx('مصحف كامل أوفلاين', 'The full Mushaf, offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
@@ -305,6 +303,17 @@ export default function SiteLanding() {
           </>}
         </div>
       </section>
+
+      {HEALTH_FEATURES&&<section className="rs-channel-section" aria-label={tx('اختار النسخة المناسبة','Choose your edition')}>
+        <div className="rs-wrap">
+          <div className="rs-channel-heading"><p className="rs-eyebrow">{tx('نسختان من رفيق','Two editions')}</p><h2>{tx('نفس التجربة الأساسية، اختار اللي يناسبك','The same core experience, choose your edition')}</h2></div>
+          <div className="rs-channel-grid">
+            <article className="rs-channel-card rs-channel-full"><span className="rs-channel-kicker">{tx('تحميل مباشر · APK','Direct download · APK')}</span><h3>{tx('رفيق — نسخة الموقع الكاملة','Rafeeq — full website edition')}</h3><p>{tx('الدليل الحكومي والمواصلات والصلاة والمصحف والأدوات، بالإضافة إلى قسم بيتك وولادك والتذكيرات الأسرية. تُثبت مباشرة على أندرويد.', 'Government guides, transit, prayer, Quran and tools, plus the family section and reminders. Install directly on Android.')}</p><DownloadLink {...download} big/></article>
+            <article className="rs-channel-card"><span className="rs-channel-kicker">Google Play</span><h3>{tx('رفيق — نسخة المتجر','Rafeeq — store edition')}</h3><p>{tx('الميزات اليومية الأساسية، بدون قسم الأسرة والأدوية والتطعيمات والميزات الطبية. التثبيت والتحديث عن طريق Google Play عند توفرها.', 'Core daily features, without the family, medication, vaccination and medical features. Install and update through Google Play when available.')}</p><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg"/></article>
+          </div>
+          <p className="rs-channel-foot">{tx('لا تحتاج لتنزيل النسختين؛ اختر قناة التوزيع المناسبة لك. قبل تغيير القناة تحقق من توافق التوقيع واحفظ بياناتك المحلية.', 'Choose one distribution channel. Before switching, check signing compatibility and back up local data.')}</p>
+        </div>
+      </section>}
 
       <section className="rs-stats" aria-label={tx('رفيق في لمحة', 'Rafeeq at a glance')}>
         <div className="rs-wrap rs-stats-grid">
@@ -434,8 +443,9 @@ export default function SiteLanding() {
           <div>
             <h4>{tx('الخصوصية والدعم', 'Privacy & support')}</h4>
             <ul>
-              <li><a href="/privacy.html">{tx('سياسة الخصوصية', 'Privacy policy')}</a></li>
-              <li><a href="/delete-account.html">{tx('حذف الحساب', 'Delete account')}</a></li>
+              <li><a href={HEALTH_FEATURES?"/privacy.html":"/privacy-play.html"}>{tx('سياسة الخصوصية', 'Privacy policy')}</a></li>
+              <li><a href={HEALTH_FEATURES?"/official-sources.html":"/official-sources-play.html"}>{tx('المصادر الحكومية', 'Government references')}</a></li>
+              <li><a href={HEALTH_FEATURES?"/delete-account.html":"/delete-account-play.html"}>{tx('حذف الحساب', 'Delete account')}</a></li>
               <li><a href="mailto:rafeeqapp.eg@gmail.com" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
             </ul>
             {cfg.landingShowSupport !== false && (pricing?.instapayEnabled !== false || pricing?.paypalEnabled !== false) && <div className="rs-support-block">

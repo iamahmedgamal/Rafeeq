@@ -1,3 +1,9 @@
+## 2.10.49 (source candidate, 2026-12-01)
+
+- Play metadata/source compliance, medical catalogue boundary, privacy/deletion links, and release checks.
+- Targeted app, website and dashboard UX improvements; bundled government-data quality panel.
+- Version floor 377; signed release and full build not verified. See docs/RELEASE_2_10_49_AR.md.
+
 ## تغييرات main قيد التحقق — 2026-11-20
 
 - فصل إقلاع محاكي Android عن اختبار الترقية، وإتاحة سجلات تشخيص خاصة، وربط النشر بنجاح الترقية.

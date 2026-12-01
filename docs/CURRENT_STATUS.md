@@ -1,3 +1,10 @@
+# Current source candidate — 2026-12-01
+
+- Source version: 2.10.49; proposed build floor: 377. Not signed, published or device-tested. Verify every actual Play/Drive/GitHub code before release. The prior status below is historical evidence, not the current floor.
+- See `RELEASE_2_10_49_AR.md` for changes, testing limits and Play submission checklist.
+
+---
+
 # Current status (generated 28/11/2026)
 
 - Source: package.json 2.10.48. Play and Drive builds take the version from PLAY_VERSION_NAME / PLAY_VERSION_CODE at build time.

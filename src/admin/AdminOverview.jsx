@@ -1,3 +1,4 @@
+import GovernmentQuality from './GovernmentQuality'
 import ManualPresence from './ManualPresence'
 import { dmyTime } from '../utils/dateFormat.js'
 import {requireMetricCount,latestApkDownloadCount} from './metricCounts'
@@ -134,6 +135,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         subtitle="ملخص الاستخدام والمحتاج مراجعة."
         actions={<Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
+      {allowedTabs.includes('services')&&<GovernmentQuality lang={lang}/>}
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>
         <details className="relative" data-testid="overview-tools">

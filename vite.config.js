@@ -2,7 +2,12 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, resolve } from 'node:path'
+import { prunePlayPublic } from './scripts/play-public-boundary.mjs'
+import { serviceVisible } from './src/utils/playContent.js'
+import { BUILTIN, EMERGENCY } from './src/data/services.js'
+import { VARIANTS, VARIANTS_NOTE } from './src/data/variants.js'
+import { SERVICE_RESEARCH } from './src/data/serviceResearch.js'
 import { SITE_ORIGIN } from './src/site/siteOrigin.js'
 
 const revision=command=>{try{return execFileSync('git',command,{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim()}catch{return ''}}
@@ -34,7 +39,29 @@ const webBuild={version,build,sha:/^[a-f0-9]{40}$/.test(sha)?sha:'',branch}
 
 // Play flavour: replace the HEALTH_FEATURES constant with a literal in every source file, so the minifier removes
 // health-only branches and strings in every chunk (a shared constant is not folded across chunks).
-const healthLiteral=process.env.VITE_PLAY_BUILD==='1'?'false':'true'
+const playBuild=process.env.VITE_PLAY_BUILD==='1'
+const healthLiteral=playBuild?'false':'true'
+let playOut
+const playPrune={
+  name:'rafeeq-play-public-boundary',
+  apply:'build',
+  configResolved(config){playOut=resolve(config.root,config.build.outDir)},
+  closeBundle(){if(playBuild)prunePlayPublic(playOut)}
+}
+// Omit known medical catalogue rows and their research/variants at compile time, not only from navigation.
+const visibleServiceId=id=>serviceVisible(BUILTIN.find(row=>row.id===id)||{id},false)
+const playCatalog={
+  name:'rafeeq-play-catalogue',
+  enforce:'pre',
+  transform(code,id){
+    if(!playBuild)return null
+    const filename=id.replace(/\\/g,'/').split('?')[0]
+    if(filename.endsWith('/src/data/services.js'))return {code:`export const BUILTIN=${JSON.stringify(BUILTIN.filter(row=>serviceVisible(row,false)))};export const EMERGENCY=${JSON.stringify(EMERGENCY)};`,map:null}
+    if(filename.endsWith('/src/data/variants.js'))return {code:`export const VARIANTS_NOTE=${JSON.stringify(VARIANTS_NOTE)};export const VARIANTS=${JSON.stringify(Object.fromEntries(Object.entries(VARIANTS).filter(([id])=>visibleServiceId(id)).map(([id,rows])=>[id,Array.isArray(rows)?rows.filter(row=>!row.goto||visibleServiceId(row.goto)):rows])))};`,map:null}
+    if(filename.endsWith('/src/data/serviceResearch.js'))return {code:`export const SERVICE_RESEARCH=${JSON.stringify(Object.fromEntries(Object.entries(SERVICE_RESEARCH).filter(([id])=>visibleServiceId(id))))};`,map:null}
+    return null
+  }
+}
 const healthFold={
   name:'rafeeq-health-flag',
   enforce:'pre',
@@ -51,6 +78,7 @@ const siteOrigin={
   name:'rafeeq-site-origin',
   transformIndexHtml(html){
     let out=html.split('%SITE_ORIGIN%').join(SITE_ORIGIN)
+    if(playBuild)out=out.replace('، رعاية الأسرة','').replace(' تطعيمات الأطفال,','').replaceAll('، الأسرة','')
     if(landingOnly)out=out.replace(/<link rel="manifest"[^>]*>/,'')
     else if(dashboardOnly)out=out.replace('href="/manifest.json"','href="/dashboard-manifest.json"')
     return out
@@ -58,7 +86,7 @@ const siteOrigin={
 }
 
 export default defineConfig({
-  plugins: [healthFold,react(),siteOrigin,landingPrune,{
+  plugins: [playCatalog,healthFold,react(),siteOrigin,landingPrune,playPrune,{
     name:'rafeeq-web-worker-isolation',
     closeBundle(){
       if(landingOnly)writeFileSync(join(process.cwd(),'dist/sw.js'),`self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('rafeeq-'))await caches.delete(key);await self.registration.unregister()})()));`)

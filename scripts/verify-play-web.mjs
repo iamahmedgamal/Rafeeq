@@ -1,0 +1,13 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+import { PLAY_MEDICAL_IDS } from '../src/utils/playContent.js'
+const out=process.argv[2]||'dist', p=rel=>path.join(out,rel)
+for(const rel of ['landing/screens/family.webp',...PLAY_MEDICAL_IDS.map(id=>`services/${id}`)])assert.ok(!fs.existsSync(p(rel)),`Play contains ${rel}`)
+for(const [a,b] of [['privacy.html','privacy-play.html'],['delete-account.html','delete-account-play.html'],['official-sources.html','official-sources-play.html']])assert.equal(fs.readFileSync(p(a),'utf8'),fs.readFileSync(p(b),'utf8'),`Play copy mismatch ${a}`)
+const files=fs.readdirSync(p('assets')).filter(f=>f.endsWith('.js'))
+assert.ok(files.length>0,'Missing web assets')
+assert.ok(!files.some(f=>/^(Family|Admin|admin)[-_.]/.test(f)),'Play contains family or admin chunks')
+const sentinels=['rfq_fam_meds','rfq_fam_members','rfq_fam_growth','rfq_fam_labs','rfq_fam_fevers','rfq_fam_vitals','generateFamilyHealthCardPng','rafeeq-medications','تذكير دواء']
+for(const f of files){const text=fs.readFileSync(p('assets/'+f),'utf8');for(const s of sentinels)assert.ok(!text.includes(s),`Play health sentinel ${s} in ${f}`)}
+console.log(`Play web package check OK: ${files.length} JavaScript assets`)

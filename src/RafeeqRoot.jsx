@@ -75,7 +75,7 @@ export default function RafeeqRoot() {
   }, [])
   const native = window.Capacitor?.isNativePlatform?.()
   const preview = new URLSearchParams(location.search).get('admin_preview') === '1'
-  const admin = hash === '#admin' || (PANEL && !preview)
+  const admin = !PLAY_BUILD && (hash === '#admin' || (PANEL && !preview))
   if (LANDING_ONLY) return <Landing theme={theme} setTheme={setTheme}/>
   if (!admin && !native && !preview) {
     const params=new URLSearchParams(location.search)

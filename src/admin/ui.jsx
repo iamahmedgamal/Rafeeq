@@ -7,9 +7,9 @@ export const cx = (...a) => a.filter(Boolean).join(' ')
 
 export function PageHeader({ title, subtitle, actions, equalActions = false }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div className="rf-admin-page-header mb-5 flex flex-wrap items-end justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-[22px] font-bold leading-tight text-nile dark:text-white">{title}</h1>
+        <h1 className="text-[clamp(21px,3vw,28px)] font-bold leading-snug text-nile dark:text-white">{title}</h1>
         {subtitle && <p className="mt-1 max-w-2xl text-[13px] leading-6 text-slate-500 dark:text-slate-400">{subtitle}</p>}
       </div>
       {actions && <div className={cx('flex flex-wrap items-center gap-2', equalActions && 'w-full max-sm:grid max-sm:grid-cols-2 max-sm:[&>button]:w-full max-sm:[&>button]:whitespace-normal sm:w-auto')}>{actions}</div>}

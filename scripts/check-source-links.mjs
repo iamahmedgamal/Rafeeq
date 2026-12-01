@@ -8,8 +8,11 @@ const urls = new Set()
 for (const f of fs.readdirSync(dir)) {
   if (!/\.js$/.test(f)) continue
   const txt = fs.readFileSync(path.join(dir, f), 'utf8')
-  for (const m of txt.matchAll(/(?:sourceUrl|source|link|url)\s*:\s*['"](https:\/\/[^'"\s]+)['"]/g)) urls.add(m[1])
+  for (const m of txt.matchAll(/(?:['"])?(?:sourceUrl|source|link|url)(?:['"])?\s*:\s*['"](https:\/\/[^'"\s]+)['"]/g)) urls.add(m[1])
 }
+// Include exact bundled records, including extraSources arrays, not only regex matches.
+const { BUILTIN } = await import('../src/data/services.js')
+for (const row of BUILTIN) for (const u of [row.sourceUrl, row.link, ...(row.extraSources||[])]) if(typeof u==='string'&&u.startsWith('https://'))urls.add(u)
 const list = [...urls].filter(u => !/openfoodfacts\.org/.test(u))
 const out = []
 const sleep = ms => new Promise(r => setTimeout(r, ms))

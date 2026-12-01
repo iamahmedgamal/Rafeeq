@@ -71,6 +71,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run lint
+          npm run play:preflight
           npm test
           npm audit --omit=dev --audit-level=high
       - name: Firestore rules tests (emulator)
@@ -219,6 +220,7 @@ jobs:
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
             # Play flavour: web bundle with the in-app APK self-update switched off, Play target API
             VITE_PLAY_BUILD=1 npm run build
+            node scripts/verify-play-web.mjs dist
             cp "$RUNNER_TEMP/android-plan.json" dist/version.json
             npx cap copy android
             bash scripts/play-sdk-bump.sh apply
@@ -233,6 +235,7 @@ jobs:
               -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
               -Pandroid.injected.signing.key.password="$KEY_PASS"
             cd ..
+            bash scripts/verify-aab-contents.sh android/app/build/outputs/bundle/release/app-release.aab
             # back to the direct-APK flavour for the steps below (current SDK, self-update web bundle)
             bash scripts/play-strip-installer.sh restore
             bash scripts/play-strip-health.sh restore

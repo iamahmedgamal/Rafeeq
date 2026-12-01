@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import { handleProducts, handlePublicProducts } from '../server/_products.js'
 import { handleCatalogImport } from '../server/_catalogImport.js'
 import { handlePublishedSettings } from '../server/_publishedSettings.js'
@@ -11,7 +12,7 @@ import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, 
 export const config = { maxDuration: 60 }
 
 // Collections keyed by uid that are deleted outright.
-export const UID_DOCS = ['communityProfiles', 'users', 'fcmTokens', 'presence', 'subscriptions', 'communityModeration']
+export const UID_DOCS = ['communityProfiles', 'users', 'fcmTokens', 'presence', 'subscriptions', 'communityModeration', 'pointsBalances', 'leaderboardPreferences']
 export const RATE_LIMIT_PREFIXES = ['promo_', 'family_', 'transit_', 'comm_', 'post_', 'ai_', 'payment_']
 const DELETED_NAME = 'عضو محذوف'
 
@@ -142,6 +143,10 @@ return async function handler(req, res) {
     for (const c of UID_DOCS) del(`${root}/${c}/${uid}`)
     for (const p of RATE_LIMIT_PREFIXES) del(`${root}/rateLimits/${p}${uid}`)
 
+    // Account-scoped rewards are subcollections: deleting their parent is not recursive.
+    for (const grant of await listChildren(base, headers, `rewardGrants/${uid}`, 'items', fetcher)) del(grant.name)
+    del(`${root}/rewardGrants/${uid}`)
+
     // Support tickets and their message threads
     for (const t of await runQuery(base, headers, 'tickets', 'uid', 'EQUAL', uid, false, '', fetcher)) {
       const tPath = t.name.slice(t.name.indexOf('/documents/') + 11)
@@ -168,10 +173,10 @@ return async function handler(req, res) {
     }
     // Community posts and comments: content removed, authorship anonymised (threads stay readable for others)
     for (const d of await runQuery(base, headers, 'communityPosts', 'uid', 'EQUAL', uid, false, '', fetcher)) {
-      writes.push(partialUpdateWrite(d.name, { uid: '', title: '', body: '', authorName: DELETED_NAME, authorUsername: '', authorAvatar: 'av_1', authorNameColor: '', authorCustomTag: null, status: 'deleted_by_user', updatedAt: nowIso }))
+      writes.push(partialUpdateWrite(d.name, { uid: '', title: '', body: '', authorName: DELETED_NAME, authorUsername: '', authorAvatar: 'av_1', authorFrame: '', authorGender: '', authorNameColor: '', authorCustomTag: null, authorIsPro: false, authorPoints: 0, authorVerified: false, status: 'deleted_by_user', updatedAt: nowIso }))
     }
     for (const d of await runQuery(base, headers, 'comments', 'uid', 'EQUAL', uid, true, '', fetcher)) {
-      writes.push(partialUpdateWrite(d.name, { uid: '', body: '', authorName: DELETED_NAME, authorUsername: '', authorAvatar: 'av_1', authorNameColor: '', authorCustomTag: null, status: 'deleted_by_user' }))
+      writes.push(partialUpdateWrite(d.name, { uid: '', body: '', authorName: DELETED_NAME, authorUsername: '', authorAvatar: 'av_1', authorFrame: '', authorGender: '', authorNameColor: '', authorCustomTag: null, authorIsPro: false, authorPoints: 0, authorVerified: false, status: 'deleted_by_user' }))
     }
     // Payment requests are kept for bookkeeping but stripped of personal data
     for (const d of await runQuery(base, headers, 'paymentRequests', 'uid', 'EQUAL', uid, false, '', fetcher)) {
@@ -201,7 +206,7 @@ return async function handler(req, res) {
     }
 
     // Anonymous deletion counter for the dashboard (no uid, email or name is kept)
-    writes.push({ update: { name: `${root}/accountDeletions/${uid.slice(0, 4)}_${Date.now()}`, fields: { ts: { stringValue: nowIso }, provider: { stringValue: user.email ? 'google.com' : 'anonymous' } } } })
+    writes.push({ update: { name: `${root}/accountDeletions/${randomUUID()}`, fields: { ts: { stringValue: nowIso }, provider: { stringValue: user.email ? 'google.com' : 'anonymous' } } } })
     const unique=[...new Map(writes.map(w=>[w.delete||w.update.name,w])).values()]
     if(unique.length>400)throw new Error('Deletion scope requires separate processing')
     await commitAll(base, headers, unique,fetcher)

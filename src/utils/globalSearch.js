@@ -3,6 +3,8 @@
 import { catalogSearchKey } from './catalogBrowse.js'
 import { liveSection } from './liveControl.js'
 import { pickLang } from './i18nContent.js'
+import { HEALTH_FEATURES } from './features.js'
+import { serviceVisible } from './playContent.js'
 import { BUILTIN, EMERGENCY } from '../data/services.js'
 import { PLACES_BY_SERVICE } from '../data/places.js'
 import { VARIANTS as BUILTIN_VARIANTS } from '../data/variants.js'
@@ -69,6 +71,7 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
   const records = []
 
   for (const x of BUILTIN) {
+    if (!serviceVisible(x, HEALTH_FEATURES)) continue
     records.push({
       id: 'svc:' + x.id, group: 'services', tab: 'services',
       title: pickLang(x, 'name', lang),
@@ -78,6 +81,7 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
     })
   }
   for (const [serviceId, places] of Object.entries(PLACES_BY_SERVICE)) {
+    if (!serviceVisible(BUILTIN.find(row=>row.id===serviceId)||{id:serviceId}, HEALTH_FEATURES)) continue
     for (const place of places || []) {
       records.push({
         id: 'office:' + serviceId + ':' + (place.id || place.name), group: 'offices', tab: 'services',

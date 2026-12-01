@@ -177,7 +177,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const fr=pt?.dateKey===todayKey&&pt.hijri?getFastingReminder(pt.hijri,new Date(),pt.timezone):null
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
-  const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||'إيه اللي محتاج تخلصه النهارده؟'
+  const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
   const Chev=lang==='en'?ChevronRight:ChevronLeft
 
   const todayStr=`${weekdayAr()} ${dmyTime(new Date(),{time:false})}`
@@ -185,10 +185,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
 
   return <div className="rf-home space-y-4">
     {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
-    <section className="space-y-2">
+    <section className="rf-home-intro space-y-3">
       <div className="px-0.5">
         <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{todayStr}</p>
-        <h2 className="text-[18px] font-extrabold leading-snug text-nile dark:text-white">{welcomeTitle}</h2>
+        <h2 className="text-[22px] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
+        <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك اليومية.'}</p>
       </div>
       <SearchComponent openPortal={openPortal} openService={openService} sections={searchSections} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
     </section>

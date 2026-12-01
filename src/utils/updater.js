@@ -1,10 +1,10 @@
 import { SITE_ORIGIN } from '../site/siteOrigin.js'
 
-export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.48'
+export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.49'
 // Google Play build: the store owns updates, so the in-app APK self-update path stays off.
 export const IS_PLAY_BUILD = import.meta.env?.VITE_PLAY_BUILD === '1'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 305
-export const APP_RELEASE_NOTES = "إيه الجديد في رفيق:\n- «مصروفاتك» بقت قسم لوحده في الصفحة الرئيسية، ومعاه ودجت المصاريف.\n- «بطاقة اليوم»: بطاقة جديدة كل يوم تحفظها وتبعتها لأي حد.\n- الصفحة الرئيسية مترتبة بالأولويات، وألوان أوضح في كل الثيمات.\n- ودجت الصلاة بالتاريخ الهجري وأيقونة طور القمر.\n- تجميع الأوراق الحكومية (جواز، رخصة، بطاقة، جواز زواج) وتحديث رسوم ومواقف المواصلات.\n- «بدّل منتجك»: بيانات منتجات وعلامات أكتر بمصادرها، وعلامات كتير بقت «مش مقاطعة» بمصدر، وشعارات أكتر.\n- تقدر ترتّب أقسام الصفحة الرئيسية زي ما تحب ويفضل محفوظ على موبايلك، وترجّع الترتيب الأصلي في أي وقت.\n- المدارس بفلتر المناطق، و«اسأل مجرّب» أنضف وأسهل.\n- إصلاح رسالة الراديو اللي كانت بتفضل ظاهرة."
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 377
+export const APP_RELEASE_NOTES = "تحسين عرض المصادر الحكومية وإخلاء المسؤولية، وفصل محتوى نسخة Google Play، وتحسين واجهات رفيق والموقع ولوحة الإدارة، ومراجعة خصوصية الحساب."
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
   return Number(remoteBuild) > Number(currentBuild)
