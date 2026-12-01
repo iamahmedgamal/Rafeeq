@@ -485,10 +485,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Cadbury",
-    "company": "شركة مونديليز",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/",
-    "checkedAt": "2026-12-01"
+    "company": "Mondelez International (USA)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mondelezinternational.com/our-brands/cadbury/",
+    "checkedAt": "2026-12-01",
+    "note": "Cadbury is listed as a Mondelez International brand on its own brand page. Mondelez Egypt, a Mondelez International business, is on https://www.mondelezinternational.com/egypt/ ."
   },
   {
     "brand": "Danone",
@@ -1203,10 +1204,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Hershey's",
-    "company": "The Hershey Company (US - Hershey, PA)",
+    "company": "The Hershey Company (USA - Hershey, PA)",
     "tier": "us-parent-rule",
-    "source": "https://www.thehersheycompany.com/en_us/investors.html",
-    "checkedAt": "2026-11-27"
+    "source": "https://www.sec.gov/Archives/edgar/data/47111/000162828026008586/hsy_20251231exhibit211.htm",
+    "checkedAt": "2026-12-01",
+    "note": "Hershey 10-K Exhibit 21.1 as of 31 Dec 2025 lists the subsidiaries. Hershey Israel Ltd, Tel Aviv, incorporated 2000, is on the Israeli company registry https://dbi.org.il/company/512943416 . It was not confirmed inside the exhibit text, so the registry is the Israeli source."
   },
   {
     "brand": "M&M's",
@@ -1981,10 +1983,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Cadbury Dairy Milk",
-    "company": "مملوكة لشركة Mondelez International (US)، اللي ألبديل بيدرجها",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/",
-    "checkedAt": "2026-12-01"
+    "company": "Mondelez International (USA)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mondelezinternational.com/our-brands/cadbury/",
+    "checkedAt": "2026-12-01",
+    "note": "Cadbury is listed as a Mondelez International brand on its own brand page. Mondelez Egypt, a Mondelez International business, is on https://www.mondelezinternational.com/egypt/ ."
   },
   {
     "brand": "Nestlé Pure Life",
