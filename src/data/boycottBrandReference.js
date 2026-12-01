@@ -77,7 +77,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "EVA Cosmetics (Egypt)",
     "tier": "egypt-local-verified",
     "source": "https://eva-cosmetics.com/",
-    "checkedAt": "2026-11-26"
+    "checkedAt": "2026-12-01",
+    "note": "Second source: https://www.atr-eg.net/EVA/our-history/ . Egyptian company; no foreign owner found on either page."
   },
   {
     "brand": "Fresh",
@@ -563,17 +564,19 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Spiro Spathis",
-    "company": "MYMCO Spiro Spathis",
+    "company": "Spiro Spathis Company (Egypt)",
     "tier": "egypt-local-verified",
-    "source": "https://albadeel.org/%d8%b3%d8%a8%d9%8a%d8%b1%d9%88-%d8%b3%d8%a8%d8%a7%d8%aa%d8%b3-spiro-spathis/",
-    "checkedAt": "2026-12-01"
+    "source": "https://www.spirospathis.com/about-spiro-spathis/",
+    "checkedAt": "2026-12-01",
+    "note": "Egyptian soft drink company, 1920. Second sources: https://en.wikipedia.org/wiki/Spiro_Spathis and https://enterpriseam.com/egypt/2024/09/12/spiro-spathis-plans-for-local-and-international-expansion/ . Mymco is the company name. No sub-brand is linked: the pages do not name other brands."
   },
   {
     "brand": "Juhayna",
-    "company": "Juhayna Food Industries",
+    "company": "Juhayna Food Industries (Pharon Investment 50.1%, RIMCO 10.9%, Baladna 16.3%, free float 22.7%) (Egypt)",
     "tier": "egypt-local-verified",
-    "source": "https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/",
-    "checkedAt": "2026-11-26"
+    "source": "https://www.juhayna.com/ownership-profile/",
+    "checkedAt": "2026-12-01",
+    "note": "Second source: https://www.forbesmiddleeast.com/lists/egypts-50-most-valuable-companies-2026/juhayna-food-industries/ . Baladna is Qatari. No American or Israeli holder in the listed structure."
   },
   {
     "brand": "Domty",
@@ -584,17 +587,19 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Almarai",
-    "company": "Almarai Company",
+    "company": "Almarai Company (Saudi Arabia)",
     "tier": "not-boycotted-verified",
-    "source": "https://albadeel.org/%d8%a7%d9%84%d9%85%d8%b1%d8%a7%d8%b9%d9%8a-almarai/",
-    "checkedAt": "2026-12-01"
+    "source": "https://enterpriseam.com/egypt/2023/02/23/almarai-now-owns-100-of-beyti/",
+    "checkedAt": "2026-12-01",
+    "note": "Feb 2023: Almarai bought PepsiCo's entire 48% stake in the Beyti parent for SAR 255 mn, so the past PepsiCo link is divested. Other sources: https://annualreport.almarai.com/financial-statements/notes-to-the-consolidated-financial-statements/ (Saudi joint stock company) and https://gulfbusiness.com/en/2023/saudi-arabia/saudis-almarai-completes-acquisition-of-international-dairy-and-juice-for-68m/ . No American or Israeli owner found."
   },
   {
     "brand": "Obour Land",
-    "company": "Obour Land for Food Industries",
+    "company": "Obour Land for Food Industries (Egypt)",
     "tier": "egypt-local-verified",
     "source": "https://english.mubasher.info/markets/EGX/stocks/OLFI/profile/",
-    "checkedAt": "2026-11-26"
+    "checkedAt": "2026-12-01",
+    "note": "Second source: https://adalytica.com/news/obour-land-sharif-stake-56-1-a856d8a6 (Sharif family stake 56.1%)."
   },
   {
     "brand": "Edita",
@@ -948,10 +953,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Oreo",
-    "company": "Oreo",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/",
-    "checkedAt": "2026-12-01"
+    "company": "Mondelez International (USA)",
+    "tier": "us-parent-rule",
+    "source": "https://www.mondelezinternational.com/egypt/",
+    "checkedAt": "2026-12-01",
+    "note": "Oreo is a Mondelez brand and Mondelez Egypt is a Mondelez International business."
   },
   {
     "brand": "Nestlé",
@@ -1580,10 +1586,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Heinz",
-    "company": "Heinz (The Kraft Heinz Company, US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%b5%d9%84%d8%b5%d8%a9-%d9%87%d8%a7%d9%8a%d9%86%d8%b2-heinz/",
-    "checkedAt": "2026-12-01"
+    "company": "The Kraft Heinz Company (USA)",
+    "tier": "us-parent-rule",
+    "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/exhibit211q42025.htm",
+    "checkedAt": "2026-12-01",
+    "note": "Heinz Egypt LLC is listed as a subsidiary of The Kraft Heinz Company. Second source: https://barcodepedia.com/company/heinz-egypt-trading ."
   },
   {
     "brand": "Beyti",
@@ -1591,6 +1598,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "not-boycotted-verified",
     "source": "https://sustainability.almarai.com/en/beyti.html",
     "checkedAt": "2026-11-29"
+  },
+  {
+    "brand": "The Milkman",
+    "company": "Milky's (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://milkys.net/The-milkman",
+    "checkedAt": "2026-12-01",
+    "note": "The Milkman is the brand of Milky's, an Egyptian family dairy company. Second source: https://www.milkys.net/Our-Story ."
   },
   {
     "brand": "McVitie's",
