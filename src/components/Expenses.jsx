@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { HEALTH_FEATURES } from '../utils/features.js'
 import { Plus, Settings2, Trash2, Check, Wallet, Utensils, Bus, ShoppingBag, Home, Pill, Baby, PartyPopper, Package, Pencil, Share2, Loader2 } from 'lucide-react'
 import BudgetPanel from './BudgetPanel'
 import DateInput from './ui/DateInput'

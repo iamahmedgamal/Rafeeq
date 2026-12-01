@@ -606,7 +606,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     </PfSheet>
     <PfSheet open={sheet==='edit'} onClose={closeSheet} title={en?'Edit profile':'تعديل البروفايل'}>
       <form onSubmit={saveCommunityProf} className="space-y-4">
-        <div className="flex flex-col items-center gap-1"><AvatarSvg avatarId={prevAv||shownAvatar} frameId={prevFrame||shownFrame} studioAvatar={prevAv||prevFrame?null:studioAvatar} studioFrame={prevAv||prevFrame?null:studioFrame} isPro={profIsPro||!!(prevAv||prevFrame)} size="md"/>{(prevAv||prevFrame)&&<p role="status" className="text-xs font-bold text-gold">معاينة بس. محتاج رفيق برو عشان تستخدمه. <button type="button" onClick={()=>{setPrevAv('');setPrevFrame('')}} className="underline">إلغاء المعاينة</button></p>}</div>
+        <div className="flex flex-col items-center gap-1"><AvatarSvg avatarId={prevAv||shownAvatar} frameId={prevFrame||shownFrame} studioAvatar={prevAv||prevFrame?null:studioAvatar} studioFrame={prevAv||prevFrame?null:studioFrame} isPro={profIsPro||!!(prevAv||prevFrame)} size="md"/>{(prevAv||prevFrame)&&<p role="status" className="text-xs font-bold text-gold">{IS_PLAY_BUILD?'معاينة بس. متاحة للمشتركين.':'معاينة بس. محتاج رفيق برو عشان تستخدمه.'} <button type="button" onClick={()=>{setPrevAv('');setPrevFrame('')}} className="underline">إلغاء المعاينة</button></p>}</div>
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">الاسم الظاهر للناس</span><input value={cName} onChange={e=>setCName(e.target.value)} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/></label>
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-xs text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
@@ -625,13 +625,13 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
               <div className="flex flex-wrap gap-2">
                 {kind==='background'&&<button type="button" className="rounded-lg border border-line px-2 text-xs" onClick={()=>setBackgroundId('')}>{lang==='en'?'Default':'الافتراضية'}</button>}
                 {rows.map(asset=><button type="button" key={asset.id} aria-pressed={selected===asset.id} disabled={asset.access==='pro'&&!profIsPro} onClick={()=>choose(asset.id)} className="flex max-w-32 flex-col items-center gap-1 rounded-lg border border-line p-1 text-xs disabled:opacity-50">
-                  <img src={asset.image} alt="" className={'h-10 object-cover rounded '+(kind==='background'?'w-24':'w-10')}/><span className="break-words">{asset.name}{asset.access==='pro'?' · رفيق برو':''}</span>
+                  <img src={asset.image} alt="" className={'h-10 object-cover rounded '+(kind==='background'?'w-24':'w-10')}/><span className="break-words">{asset.name}{asset.access==='pro'?(IS_PLAY_BUILD?' · للمشتركين':' · رفيق برو'):''}</span>
                 </button>)}
               </div>
             </fieldset>
           })}
         </div>}
-        {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">لون الاسم المتوهج (رفيق برو)</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
+        {profIsPro&&<div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">{'لون الاسم المتوهج'+(IS_PLAY_BUILD?'':' (رفيق برو)')}</p><div className="flex flex-wrap gap-1.5">{PRO_NAME_COLORS.map(nc=><button type="button" key={nc.id} onClick={()=>setCColor(nc.hex)} className={'rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold dark:bg-night '+(cColor===nc.hex?'ring-2 ring-brand':'')} style={nc.hex?{color:nc.hex}:undefined}>{nc.label}</button>)}</div></div>}
         {cMsg&&<p className="text-[12px] font-bold text-brand">{cMsg}</p>}
         <button type="submit" disabled={cBusy} className="w-full rounded-xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{cBusy?'جاري الحفظ...':'حفظ'}</button>
       </form>
@@ -726,12 +726,12 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     </PfSheet>
 
     <PfSheet open={sheet==='themes'} onClose={closeSheet} title={en?'Color themes':'ثيمات الألوان'}>
-      <p className="mb-3 text-[12px] text-slate-500">{profIsPro?'كل الثيمات مفتوحة لك.':'بعض الثيمات حصرية لمشتركي رفيق برو.'}</p>
+      <p className="mb-3 text-[12px] text-slate-500">{profIsPro?'كل الثيمات مفتوحة لك.':(IS_PLAY_BUILD?'بعض الثيمات حصرية للمشتركين.':'بعض الثيمات حصرية لمشتركي رفيق برو.')}</p>
       <div className="grid grid-cols-2 gap-2">
-        {APP_THEMES.map(th=>{const isThPro=th.proOnly||remoteCfg?.proThemes?.includes?.(th.id);const lk=isThPro&&!profIsPro&&!rewardGrants.some(item=>item.kind==='theme'&&item.target===th.id);return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg('هذه السمة متاحة لمشتركي رفيق برو فقط.');return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
+        {APP_THEMES.map(th=>{const isThPro=th.proOnly||remoteCfg?.proThemes?.includes?.(th.id);const lk=isThPro&&!profIsPro&&!rewardGrants.some(item=>item.kind==='theme'&&item.target===th.id);return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg(IS_PLAY_BUILD?'هذه السمة متاحة للمشتركين فقط.':'هذه السمة متاحة لمشتركي رفيق برو فقط.');return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
           <span className="h-7 w-7 shrink-0 rounded-full" style={{background:th.preview}}/>
           <span className="flex-1 truncate">{th.label}</span>
-          {lk&&<span className="rounded bg-nile px-1.5 text-xs text-brass">PRO</span>}
+          {lk&&!IS_PLAY_BUILD&&<span className="rounded bg-nile px-1.5 text-xs text-brass">PRO</span>}
           {appTheme===th.id&&<CheckCircle2 size={16} className="text-brand"/>}
         </button>})}
       </div>
