@@ -9,11 +9,19 @@ aapt="$(dirname "$signer")/aapt"
 [[ "${ANDROID_SERIAL:-}" == emulator-5554 ]]
 mkdir -p "$RUNNER_TEMP/private-upgrade-matrix"
 completed=0
+skipped=0
 while IFS='|' read -r -u 3 build run name hash; do
   dir="$RUNNER_TEMP/private-upgrade-matrix/$build";mkdir -p "$dir"
   if [[ "$run" == public ]];then
     gh release download "$name" --repo iamahmedgamal/Rafeeq-eg --pattern rafeeq.apk --output "$dir/app-release.apk"
   else
+    # Only an expired baseline (the run or its artifact answers HTTP 404) is skipped, loudly. Any other failure fails the run.
+    if probe=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" 2>&1 >/dev/null) ;then :
+    elif grep -q 'HTTP 404' <<< "$probe";then
+      echo "SKIPPED expired baseline $build"
+      printf 'SKIPPED expired baseline %s (run %s artifact no longer available, HTTP 404).\n' "$build" "$run" | tee -a "$GITHUB_STEP_SUMMARY" >> "$RUNNER_TEMP/private-upgrade-matrix/skipped.log"
+      skipped=$((skipped+1));continue
+    else echo "$probe" >&2;exit 1;fi
     gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "$name" --dir "$dir"
   fi
   apk="$dir/app-release.apk"
@@ -35,4 +43,6 @@ done 3<<'BASELINES'
 315|45394177686|Rafeeq-v2.10.14-Build-315-Signed-APK|0964a0f94eb0eccb5d137557e1d281e7af4b5ca816ea2566f79819a4a4eb0ea2
 317|45486068324|Rafeeq-PRIVATE-NONRADIO-v2.10.14-Build-317-Signed-APK|93092fee7c8b4f49273745b922d39627b422b446d0265e65a9edd01fb8f84f5d
 BASELINES
-test "$completed" -eq 5
+test "$((completed+skipped))" -eq 5
+test "$completed" -ge 1
+echo "Baselines tested: $completed, skipped expired: $skipped" | tee -a "$GITHUB_STEP_SUMMARY"
