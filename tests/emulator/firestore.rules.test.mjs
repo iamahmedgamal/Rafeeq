@@ -37,6 +37,7 @@ const ticket = extra => ({ text: 'مشكلة', serviceId: 's1', serviceName: 'خ
 test('guest wrong-fact reports stay open with a per-account daily cap', async()=>{
  const day=Math.floor(Date.now()/864e5)
  await assertSucceeds(setDoc(doc(anon,'tickets','anon1_'+day),ticket()))
+ await assertFails(setDoc(doc(anon,'tickets','anon1_'+day),ticket({text:'second different text same day'})))
  await assertFails(setDoc(doc(anon,'tickets','anon1_'+(day+1)+'_second'),ticket()))
  await assertFails(setDoc(doc(anon,'tickets','anon1_'+day+'_support'),ticket({serviceId:'suggestion'})))
  await assertFails(setDoc(doc(anon,'tickets','someone-else_'+day),ticket()))
