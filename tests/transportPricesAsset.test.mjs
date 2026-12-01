@@ -54,5 +54,9 @@ test('chunks are lazy-loaded per origin and never imported statically', () => {
   assert.ok(ui.includes("import.meta.glob('../data/transportPrices/*/*.json')"))
   assert.ok(ui.includes('transportPrices.index.json'))
   assert.ok(!/^import .*transportPrices/m.test(ui))
+  // cache key carries the snapshot stamp, a failed load is dropped from the memory cache, and localStorage stays small
+  assert.ok(ui.includes('index.meta.travelDate')&&ui.includes('index.meta.fetchedAt'))
+  assert.ok(/chunkCache\.delete\(key\)/.test(ui))
+  assert.ok(/const LS_MAX=4\b/.test(ui))
   assert.ok(!/transportPrices/.test(readFileSync('src/data/transit.js', 'utf8')))
 })

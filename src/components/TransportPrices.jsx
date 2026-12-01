@@ -8,31 +8,35 @@ const PAGE=30
 const chunkLoaders=import.meta.glob('../data/transportPrices/*/*.json')
 const chunkCache=new Map()
 const LS_PREFIX='rfq_tp_'
-const LS_MAX=12
+const LS_MAX=4
 const lsKeys=()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(LS_PREFIX))}catch{return []}}
-const lsGet=(mode,file)=>{try{const v=localStorage.getItem(LS_PREFIX+mode+'/'+file);return v?JSON.parse(v):null}catch{return null}}
-const lsSet=(mode,file,rows)=>{
+// The key carries the snapshot stamp (travel date and fetch date), so a new snapshot never reads old prices under a new date line.
+const lsKey=(ver,mode,file)=>LS_PREFIX+ver+'/'+mode+'/'+file
+const lsGet=(ver,mode,file)=>{try{const v=localStorage.getItem(lsKey(ver,mode,file));return v?JSON.parse(v):null}catch{return null}}
+const lsSet=(ver,mode,file,rows)=>{
   try{
-    const key=LS_PREFIX+mode+'/'+file
+    const key=lsKey(ver,mode,file)
+    for(const k of lsKeys())if(!k.startsWith(LS_PREFIX+ver+'/'))localStorage.removeItem(k)
     localStorage.setItem(key,JSON.stringify(rows))
-    const keys=lsKeys()
-    if(keys.length>LS_MAX){const drop=keys.slice(0,keys.length-LS_MAX);for(const k of drop)localStorage.removeItem(k)}
+    const extra=lsKeys().filter(k=>k!==key)
+    if(extra.length>=LS_MAX)for(const k of extra.slice(0,extra.length-(LS_MAX-1)))localStorage.removeItem(k)
   }catch{/* quota or private mode: memory cache still covers this session */}
 }
-const loadChunk=(mode,file)=>{
-  const key=mode+'/'+file
+const loadChunk=(ver,mode,file)=>{
+  const key=ver+'/'+mode+'/'+file
   if(chunkCache.has(key))return chunkCache.get(key)
   const p=(async()=>{
-    const cached=lsGet(mode,file)
+    const cached=lsGet(ver,mode,file)
     if(cached)return cached
-    const loader=chunkLoaders[`../data/transportPrices/${key}`]
+    const loader=chunkLoaders[`../data/transportPrices/${mode}/${file}`]
     if(!loader)throw new Error('missing chunk '+key)
     const mod=await loader()
     const rows=mod.default||mod
-    lsSet(mode,file,rows)
+    lsSet(ver,mode,file,rows)
     return rows
   })()
   chunkCache.set(key,p)
+  p.catch(()=>{if(chunkCache.get(key)===p)chunkCache.delete(key)})
   return p
 }
 
@@ -53,7 +57,7 @@ export default function TransportPrices({kind}){
     if(!entry){setRows(null);return}
     let alive=true
     setRowsErr(false);setRows(null)
-    loadChunk(mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
+    loadChunk(`${index.meta.travelDate}|${index.meta.fetchedAt}`,mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
     return()=>{alive=false}
   },[mode,entry])
   const shown=useMemo(()=>{

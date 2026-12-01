@@ -568,15 +568,15 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "egypt-local-verified",
     "source": "https://www.spirospathis.com/about-spiro-spathis/",
     "checkedAt": "2026-12-01",
-    "note": "Egyptian soft drink company, 1920. Second sources: https://en.wikipedia.org/wiki/Spiro_Spathis and https://enterpriseam.com/egypt/2024/09/12/spiro-spathis-plans-for-local-and-international-expansion/ . Mymco is the company name. No sub-brand is linked: the pages do not name other brands."
+    "note": "Egyptian soft drink company, 1920. Second sources: https://en.wikipedia.org/wiki/Spiro_Spathis and https://enterpriseam.com/egypt/2024/09/12/spiro-spathis-plans-for-local-and-international-expansion/ . No sub-brand is linked: the pages do not name other brands."
   },
   {
     "brand": "Juhayna",
-    "company": "Juhayna Food Industries (Pharon Investment 50.1%, RIMCO 10.9%, Baladna 16.3%, free float 22.7%) (Egypt)",
+    "company": "Juhayna Food Industries (Egypt)",
     "tier": "egypt-local-verified",
     "source": "https://www.juhayna.com/ownership-profile/",
     "checkedAt": "2026-12-01",
-    "note": "Second source: https://www.forbesmiddleeast.com/lists/egypts-50-most-valuable-companies-2026/juhayna-food-industries/ . Baladna is Qatari. No American or Israeli holder in the listed structure."
+    "note": "Holders per the company ownership profile: Pharon Investment 50.1%, RIMCO 10.9%, Baladna 16.3%, free float 22.7%. Second source: https://www.forbesmiddleeast.com/lists/egypts-50-most-valuable-companies-2026/juhayna-food-industries/ . Baladna is Qatari. No American or Israeli holder in the listed structure."
   },
   {
     "brand": "Domty",
@@ -955,9 +955,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Oreo",
     "company": "Mondelez International (USA)",
     "tier": "us-parent-rule",
-    "source": "https://www.mondelezinternational.com/egypt/",
+    "source": "https://www.mondelezinternational.com/our-brands/oreo/",
     "checkedAt": "2026-12-01",
-    "note": "Oreo is a Mondelez brand and Mondelez Egypt is a Mondelez International business."
+    "note": "Oreo is listed as a Mondelez International brand on its own brand page. Mondelez Egypt, a Mondelez International business, is on https://www.mondelezinternational.com/egypt/ ."
   },
   {
     "brand": "Nestlé",
