@@ -3513,5 +3513,37 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://madegooddesigns.com/lacnor-brand-guidelines/",
     "checkedAt": "2026-12-01",
     "note": "Emirati. Not shown to be sold in Egypt in this research; check before publishing. [weak: verdict rests on absence of evidence] [sale in Egypt unverified]"
+  },
+  {
+    "brand": "Moro",
+    "company": "Mondelez International (US), sold in Egypt as Cadbury Moro",
+    "tier": "us-parent-rule",
+    "source": "https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/moro-caramel-chocolate-34g/p/620960",
+    "checkedAt": "2026-12-01",
+    "note": "Mondelez/Cadbury already boycotted (BX6)."
+  },
+  {
+    "brand": "Vimto",
+    "company": "Aujan Coca-Cola Beverages Company (50% Coca-Cola)",
+    "tier": "us-parent-rule",
+    "source": "https://aujan.com/our-companies/fmgc/aujan-coca-cola-beverages-company/",
+    "checkedAt": "2026-12-01",
+    "note": "[moderate] Same logic as BX7-rani: Coca-Cola co-owns the manufacturer. Vimto the brand is owned by UK company Nichols plc, which I did not research. Depends on the Coca-Cola ruling."
+  },
+  {
+    "brand": "Toblerone",
+    "company": "Mondelez International (US)",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/Toblerone",
+    "checkedAt": "2026-12-01",
+    "note": "[single source: owner per Wikipedia; sale in Egypt not checked] Owner cited from Wikipedia infobox only; Egypt sale not checked per brand."
+  },
+  {
+    "brand": "Extra",
+    "company": "Mars Inc (US), Wrigley",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/Extra_(gum)",
+    "checkedAt": "2026-12-01",
+    "note": "[single source: owner per Wikipedia; sale in Egypt not checked] Owner cited from Wikipedia infobox only; Egypt sale not checked per brand."
   }
 ]
