@@ -247,7 +247,6 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {ol.portal&&<a data-testid="service-portal-link" className={cls} href={ol.portal.url} target="_blank" rel="noreferrer">{ol.portal.label}<ExternalLink size={14}/></a>}
           {ol.other&&<a data-testid="service-source-link" className={cls} href={ol.other.url} target="_blank" rel="noreferrer">{ol.other.label}<ExternalLink size={14}/></a>}
         </div>}
-      <IndependenceBanner lang={lang} compact/>
       </div>})()}
 
       <div className="empty:hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-sm leading-7">
