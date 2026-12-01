@@ -64,6 +64,11 @@ export const BOYCOTT_TIERS = {
     "en": "Appeared on circulated lists reported by a newspaper (2023-11-04). Older, not the campaign source",
     "kind": "press",
     "publishedAt": "2023-11-04"
+  },
+  "israeli-registered-subsidiary": {
+    "ar": "للشركة شركة مسجلة أو مصانع قائمة في إسرائيل (فرع إسرائيلي)",
+    "en": "Company has a registered subsidiary or active plants in Israel",
+    "kind": "boycott"
   }
 }
 export const BOYCOTT_BRAND_REFERENCE = [
@@ -107,28 +112,28 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Reckitt Benckiser",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/",
-    "checkedAt": "2026-11-26"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Harpic",
     "company": "Reckitt Benckiser",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Vanish",
     "company": "Reckitt Benckiser",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
-    "checkedAt": "2026-11-26"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Finish",
     "company": "Reckitt Benckiser",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Molfix",
@@ -163,7 +168,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Procter & Gamble",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%af%d8%a7%d9%88%d9%86%d9%8a-downy/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Chevron",
@@ -247,7 +252,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "SodaStream (PepsiCo)",
     "tier": "bds-priority",
     "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "RE/MAX",
@@ -261,14 +266,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "McDonald's",
     "tier": "bds-grassroots",
     "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "checkedAt": "2026-11-27"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Coca-Cola",
     "company": "The Coca-Cola Company (US)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.bdsmovement.net/news/coca-cola-quenching-israel%E2%80%99s-genocidal-soldiers%E2%80%99-thirst",
-    "checkedAt": "2026-11-29"
+    "source": "https://albadeel.org/%d9%83%d9%88%d9%83%d8%a7%d9%83%d9%88%d9%84%d8%a7-coca-cola/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Burger King",
@@ -343,93 +348,93 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "KFC",
     "company": "Yum! Brands / Americana (Egypt operator)",
-    "tier": "egypt-boycott-americana",
-    "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
-    "checkedAt": "2026-11-26"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7%d9%86%d8%a7-americana/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Krispy Kreme",
     "company": "Americana (Egypt operator)",
-    "tier": "egypt-boycott-americana",
-    "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
-    "checkedAt": "2026-11-26"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7%d9%86%d8%a7-americana/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Hardee's",
     "company": "Americana (Egypt operator)",
-    "tier": "egypt-boycott-americana",
-    "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
-    "checkedAt": "2026-11-26"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7%d9%86%d8%a7-americana/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Chipsy",
     "company": "PepsiCo (Chipsy Egypt)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b4%d9%8a%d8%a8%d8%b3%d9%8a/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Pepsi",
     "company": "PepsiCo",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Starbucks",
     "company": "Starbucks",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d8%aa%d8%a7%d8%b1%d8%a8%d9%83%d8%b3-starbucks/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Ariel",
     "company": "Procter & Gamble",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Tide",
     "company": "Procter & Gamble",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d8%a7%d9%8a%d8%af-tide/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Omo",
     "company": "Unilever",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a3%d9%88%d9%85%d9%88-omo/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Sunlight",
     "company": "Unilever (Unilever Mashreq in Egypt)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
-    "checkedAt": "2026-11-29"
+    "source": "https://albadeel.org/%d8%af%d9%88%d9%81-dove/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Adidas",
     "company": "Adidas",
-    "tier": "albadeel-boycott-list",
+    "tier": "egypt-press-documented",
     "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nike",
     "company": "Nike Inc., Beaverton OR (US)",
-    "tier": "albadeel-boycott-list",
+    "tier": "us-parent-rule",
     "source": "https://about.nike.com/en/company",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Zara",
     "company": "Inditex (Spain)",
-    "tier": "albadeel-boycott-list",
+    "tier": "bds-pressure",
     "source": "https://www.bdsmovement.net/news/boycott-zara-dressing-apartheid-and-genocide",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "H&M",
@@ -443,98 +448,98 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "PepsiCo",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d9%8a%d9%85-teem/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "La Roche-Posay",
     "company": "L'Oréal",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/la-roche-posay-%d9%84%d8%a7-%d8%b1%d9%88%d8%b4-%d8%a8%d9%88%d8%b2%d9%8a%d9%87/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Johnson & Johnson",
     "company": "Johnson & Johnson",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%ac%d9%88%d9%86%d8%b3%d9%88%d9%86-johnson/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Unilever",
     "company": "Unilever",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d8%b1%d9%8a%d8%b3%d9%8a%d9%85%d9%8a-tresemme/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Cadbury",
     "company": "شركة مونديليز",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Danone",
     "company": "Danone",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a5%d9%8a%d9%81%d9%8a%d8%a7%d9%86-evian/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Netflix",
     "company": "Netflix Inc., Los Gatos CA (US)",
-    "tier": "albadeel-boycott-list",
+    "tier": "us-parent-rule",
     "source": "https://jobs.netflix.com/locations/los-gatos",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nescafe",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%86%d8%b3%d9%83%d8%a7%d9%81%d9%8a%d9%87-nescafe/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Schweppes",
     "company": "Schweppes",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b4%d9%88%d9%8a%d8%a8%d8%b3-schweppes/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "L'Oréal",
     "company": "L'Oréal",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/lancome-paris-%d9%84%d8%a7%d9%86%d9%83%d9%88%d9%85-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Marlboro",
     "company": "Philip Morris International / Altria (US)",
-    "tier": "albadeel-boycott-list",
+    "tier": "us-parent-rule",
     "source": "https://en.wikipedia.org/wiki/Marlboro",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Glad",
     "company": "Glad Products Company, Clorox subsidiary, Oakland CA (US)",
     "tier": "albadeel-boycott-list",
-    "source": "https://en.wikipedia.org/wiki/The_Glad_Products_Company",
-    "checkedAt": "2026-11-29"
+    "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d9%83%d8%b3-clorox/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Zest",
     "company": "Sodalis USA (ex High Ridge Brands) (US)",
     "tier": "albadeel-boycott-list",
-    "source": "https://en.wikipedia.org/wiki/Zest_(brand)",
-    "checkedAt": "2026-11-29"
+    "source": "https://albadeel.org/%d8%a8%d8%b1%d8%aa-%d8%a8%d9%84%d8%a7%d8%b3-pert-plus/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Head & Shoulders",
     "company": "Procter & Gamble",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%87%d9%8a%d8%af-%d8%a2%d9%86%d8%af-%d8%b4%d9%88%d9%84%d8%af%d8%b1%d8%b2-head-shoulders/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "V7",
@@ -547,8 +552,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Spiro Spathis",
     "company": "MYMCO Spiro Spathis",
     "tier": "egypt-local-verified",
-    "source": "https://www.cairo24.com/1893135",
-    "checkedAt": "2026-11-26"
+    "source": "https://albadeel.org/%d8%b3%d8%a8%d9%8a%d8%b1%d9%88-%d8%b3%d8%a8%d8%a7%d8%aa%d8%b3-spiro-spathis/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Juhayna",
@@ -562,14 +567,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Arabian Food Industries (Domty)",
     "tier": "egypt-local-verified",
     "source": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "checkedAt": "2026-11-26"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Almarai",
     "company": "Almarai Company",
     "tier": "not-boycotted-verified",
     "source": "https://albadeel.org/%d8%a7%d9%84%d9%85%d8%b1%d8%a7%d8%b9%d9%8a-almarai/",
-    "checkedAt": "2026-11-26"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Obour Land",
@@ -637,23 +642,23 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Americana",
     "company": "Americana",
-    "tier": "egypt-boycott-americana",
-    "source": "https://www.aljazeera.net/ebusiness/2025/9/7/boycott-egypt-dominance-companies-israel",
-    "checkedAt": "2026-11-26"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7%d9%86%d8%a7-americana/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Lay's",
     "company": "شركة بيبسيكو",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%84%d9%8a%d8%b2-lays/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Pantene",
     "company": "Procter & Gamble",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%a7%d9%86%d8%aa%d9%8a%d9%86-pantene/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Caltex",
@@ -694,22 +699,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Camay",
     "company": "Unilever",
     "tier": "albadeel-boycott-list",
-    "source": "https://en.wikipedia.org/wiki/Camay",
-    "checkedAt": "2026-11-29"
+    "source": "https://albadeel.org/%d8%af%d9%88%d9%81-dove/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Twix",
     "company": "Twix",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d9%88%d9%8a%d9%83%d8%b3-twix/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Pampers",
     "company": "Pampers",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%a7%d9%85%d8%a8%d8%b1%d8%b2-pampers/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Union Air",
@@ -728,51 +733,51 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Kodak",
     "company": "Eastman Kodak Company, Rochester NY (US)",
-    "tier": "albadeel-boycott-list",
+    "tier": "us-parent-rule",
     "source": "https://investor.kodak.com/shareholder-services/investor-faqs",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Lux",
     "company": "Lux",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b4%d8%a7%d9%85%d8%a8%d9%88-%d9%84%d9%88%d9%83%d8%b3-lux/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Axe",
     "company": "Axe",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a2%d9%83%d8%b3-axe/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Rexona",
     "company": "Rexona",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b1%d9%8a%d9%83%d8%b3%d9%88%d9%86%d8%a7-rexona/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Sunsilk",
     "company": "Sunsilk",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b5%d8%a7%d9%86%d8%b3%d9%8a%d9%84%d9%83-sunsilk/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Dove",
     "company": "Dove",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d8%af%d9%88%d9%81-dove/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Lipton",
     "company": "Lipton Teas and Infusions (ex-ekaterra), owned by CVC Capital Partners since 2022-07-01; Egypt: Ekaterra Tea Egypt (formerly Unilever Mashreq)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%84%d9%8a%d8%a8%d8%aa%d9%88%d9%86-lipton/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Volvo",
@@ -786,7 +791,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Comfort",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%88%d9%85%d9%81%d9%88%d8%b1%d8%aa-comfort/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Spotify",
@@ -798,9 +803,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "IKEA",
     "company": "IKEA",
-    "tier": "albadeel-boycott-list",
+    "tier": "egypt-press-reported-list",
     "source": "https://www.cairo24.com/1896213",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Scania",
@@ -814,28 +819,28 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Vaseline",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%81%d8%a7%d8%b2%d9%84%d9%8a%d9%86-vaseline/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Lifebuoy",
     "company": "Lifebuoy",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d9%84%d8%a7%d9%8a%d9%81-%d8%a8%d9%88%d9%8a-lifebuoy/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Knorr",
     "company": "Knorr",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%86%d9%88%d8%b1-knorr/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Kellogg's",
     "company": "Kellogg's",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%88%d8%b1%d9%86-%d9%81%d9%84%d9%8a%d9%83%d8%b3-corn-flakes/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Philips",
@@ -849,252 +854,252 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Chiclets",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d8%b4%d9%83%d9%84%d8%aa%d8%b3-chiclets/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Dasani",
     "company": "Dasani",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%af%d8%b3%d8%a7%d9%86%d9%8a-dasani/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Olay",
     "company": "Olay",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d8%b1%d9%8a%d9%85-%d8%a3%d9%88%d9%84%d9%8a%d9%87-olay/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Braun",
     "company": "Braun",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b1%d8%a7%d9%88%d9%86-braun/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Maggi",
     "company": "Maggi",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%85%d8%a7%d8%ac%d9%8a-maggi/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Doritos",
     "company": "شركة بيبسيكو",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%af%d9%88%d8%b1%d9%8a%d8%aa%d9%88%d8%b3-dorito/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Cheetos",
     "company": "Cheetos",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d8%b4%d9%8a%d8%aa%d9%88%d8%b3-cheetos/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "7Up",
     "company": "شركة بيبسيكو",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d9%81%d9%86-%d8%a2%d8%a8-7up/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Sprite",
     "company": "Sprite",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d8%a8%d8%b1%d8%a7%d9%8a%d8%aa-sprite/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Pringles",
     "company": "Pringles",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b1%d9%86%d8%ac%d9%84%d8%b2-pringles/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Oreo",
     "company": "Oreo",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nestlé",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Dairy Milk",
     "company": "شركة مونديليز",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Bubbly",
     "company": "Nestlé (Aero Bubbly)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.nestle-mena.com/en/brands/food-snacks/aero",
-    "checkedAt": "2026-11-29"
+    "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Flake",
     "company": "Cadbury / Mondelez International (US)",
     "tier": "albadeel-boycott-list",
-    "source": "https://en.wikipedia.org/wiki/Flake_(chocolate_bar)",
-    "checkedAt": "2026-11-29"
+    "source": "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Mars",
     "company": "Mars",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d8%a7%d9%83%d8%b3%d9%8a-%d8%ac%d9%88%d8%a7%d9%87%d8%b1-galaxy-jewels/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Bounty",
     "company": "Bounty",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%a7%d9%88%d9%86%d8%aa%d9%8a-bounty/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Snickers",
     "company": "Snickers",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d9%86%d9%8a%d9%83%d8%b1%d8%b2-snickers/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Signal",
     "company": "Signal",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d9%8a%d8%ac%d9%86%d8%a7%d9%84-signal/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Mirinda",
     "company": "Mirinda",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%85%d9%8a%d8%b1%d9%86%d8%af%d8%a7-mirinda/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Danette",
     "company": "Danone",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.danone.com/brands/essential-dairy-and-plant-based-products/danette.html",
-    "checkedAt": "2026-11-29"
+    "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Activia",
     "company": "Danone",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.danone.com/brands/essential-dairy-and-plant-based-products/activia.html",
-    "checkedAt": "2026-11-29"
+    "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "KitKat",
     "company": "KitKat",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%8a%d8%aa-%d9%83%d8%a7%d8%aa-kitkat/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Galaxy",
     "company": "شركة مارس الأمريكية",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d9%83%d8%b3%d9%8a-%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-galaxy-chocolate/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Fanta",
     "company": "Fanta",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d8%aa%d8%a7-fanta/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Halls",
     "company": "Halls",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%87%d9%88%d9%84%d8%b2-halls/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "TUC",
     "company": "TUC",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d9%88%d9%83-tuc/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Clear",
     "company": "Clear",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%84%d9%8a%d8%b1-clear/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Trident",
     "company": "Trident",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d8%b1%d8%a7%d9%8a%d8%af%d9%86%d8%aa-trident/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Clorets",
     "company": "Clorets",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d8%aa%d8%b3-clorets/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Pert",
     "company": "شركة هاي ريدج براندز الأمريكية",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b1%d8%aa-%d8%a8%d9%84%d8%a7%d8%b3-pert-plus/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Aquafina",
     "company": "Aquafina",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a3%d9%83%d9%88%d8%a7-%d9%81%d9%8a%d9%86%d8%a7-aquafina/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Tang",
     "company": "Tang",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d8%a7%d9%86%d8%ac-tang/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Kraft",
     "company": "Kraft",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d8%b1%d8%a7%d9%81%d8%aa-kraft/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Persil",
     "company": "Persil",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b1%d8%b3%d9%8a%d9%84-persil/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Johnson's",
     "company": "شركة جونسون الأمريكية",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%ac%d9%88%d9%86%d8%b3%d9%88%d9%86-johnson/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Subway",
@@ -1155,9 +1160,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Costa Coffee",
     "company": "Costa Coffee (The Coca-Cola Company, US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.coca-colacompany.com/brands/coffee-tea/costa-coffee",
-    "checkedAt": "2026-11-27"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%83%d9%88%d9%83%d8%a7%d9%83%d9%88%d9%84%d8%a7-coca-cola/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Hershey's",
@@ -1169,37 +1174,37 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "M&M's",
     "company": "M&M's (Mars, Incorporated, US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.mars.com/our-brands/all-brands",
-    "checkedAt": "2026-11-27"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%a7%d8%b1%d8%b3-mars/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Ritz",
     "company": "Ritz (Mondelēz International, US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.mondelezinternational.com/about-us",
-    "checkedAt": "2026-11-27"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Gatorade",
     "company": "Gatorade (PepsiCo, US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.pepsico.com/brands/gatorade",
-    "checkedAt": "2026-11-27"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Häagen-Dazs",
     "company": "Häagen-Dazs (General Mills, US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.generalmills.com/our-food/brands/haagen-dazs",
-    "checkedAt": "2026-11-27"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%87%d8%a7%d8%ac%d9%86-%d8%af%d8%a7%d8%b2-haagen-dazs-ice-cream/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Huggies",
     "company": "Huggies (Kimberly-Clark, US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.kimberly-clark.com/en-us/brands",
-    "checkedAt": "2026-11-27"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/kotex-%d9%83%d9%88%d8%aa%d9%83%d8%b3/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Raid",
@@ -1218,9 +1223,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Listerine",
     "company": "Listerine (Kenvue, US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.kenvue.com/our-brands",
-    "checkedAt": "2026-11-27"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/neutrogena-%d9%86%d9%8a%d8%aa%d8%b1%d9%88%da%86%d9%8a%d9%86%d8%a7/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "MAC",
@@ -1470,16 +1475,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Samsung",
     "company": "Samsung Electronics (South Korea)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.samsung.com/eg/",
-    "checkedAt": "2026-11-27"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.checkid.co.il/company/SAMSUNG+ELECTRONICS+ISRAEL+LTD-0O3bb81-514797851",
+    "checkedAt": "2026-12-01",
+    "note": "Samsung Electronics Israel Ltd, company no. 514797851 (Israeli subsidiary)"
   },
   {
     "brand": "LG",
     "company": "LG Electronics (South Korea)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.lg.com/eg_ar/about-lg/",
-    "checkedAt": "2026-11-27"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.kycisrael.com/companies/560020844/lg-electronics-inc-/",
+    "checkedAt": "2026-12-01",
+    "note": "LG Electronics Inc. has an Israeli company record no. 560020844 and an LG Israel site"
   },
   {
     "brand": "Sony",
@@ -1519,9 +1526,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Ariston",
     "company": "Ariston Group (Italy)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.ariston.com/en-eg/",
-    "checkedAt": "2026-11-27"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.aristongroup.com/content/dam/aristoninvestors/documents/press-releases/2022-01-05%20Chromagen_Closing_ENG.pdf",
+    "checkedAt": "2026-12-01",
+    "note": "Ariston Group owns Chromagen (100%, acquired Jan 2022) with Israeli plants, still expanding 2026"
   },
   {
     "brand": "Hisense",
@@ -1540,9 +1548,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Heinz",
     "company": "Heinz (The Kraft Heinz Company, US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.thekraftheinzcompany.com/brands.html",
-    "checkedAt": "2026-11-27"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b5%d9%84%d8%b5%d8%a9-%d9%87%d8%a7%d9%8a%d9%86%d8%b2-heinz/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Beyti",
@@ -1612,217 +1620,217 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Procter & Gamble (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a7%d9%88%d9%84%d9%88%d9%8a%d8%b2-always/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Fairy",
     "company": "Procter & Gamble (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%8a-fairy/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Gillette",
     "company": "Procter & Gamble (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%ac%d9%8a%d9%84%d8%aa-gillette/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Oral-B",
     "company": "Procter & Gamble (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a3%d9%88%d8%b1%d8%a7%d9%84-%d8%a8%d9%8a-oral-b/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Crest",
     "company": "Procter & Gamble (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d8%b1%d8%b3%d8%aa-crest/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Old Spice",
     "company": "Procter & Gamble (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a3%d9%88%d9%84%d8%af-%d8%b3%d8%a8%d8%a7%d9%8a%d8%b3-old-spice/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Herbal Essences",
     "company": "Procter & Gamble (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%87%d9%8a%d8%b1%d8%a8%d8%a7%d9%84-%d8%a5%d8%b3%d9%86%d8%b3%d8%b2-herbal-essences/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Venus Gillette",
     "company": "Procter & Gamble (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/venus-gillette-%d8%ac%d9%8a%d9%84%d9%8a%d8%aa-%d9%81%d9%8a%d9%86%d9%88%d8%b3/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Perrier",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d9%8a%d8%b1%d9%8a%d8%b1-perrier/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "S.Pellegrino",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Toffo",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d9%88%d9%81%d9%88-toffo/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "POLO",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d9%88%d9%84%d9%88-polo/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Quality Street",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%88%d8%a7%d9%84%d9%8a%d8%aa%d9%8a-%d8%b3%d8%aa%d8%b1%d9%8a%d8%aa-quality-street/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Lion",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%84%d9%8a%d9%88%d9%86-lion/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Coffee mate",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%88%d9%81%d9%8a-%d9%85%d9%8a%d8%aa-coffee-mate/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Bonjorno",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d9%88%d9%86%d8%ac%d9%88%d8%b1%d9%86%d9%88-bonjorno/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Baraka",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b1%d9%83%d8%a9-baraka/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nestle Water",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Ghadeer Water",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/ghadeer-water-%d9%85%d9%8a%d8%a7%d9%87-%d8%ba%d8%af%d9%8a%d8%b1/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Cerelac",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d9%8a%d8%b1%d9%8a%d9%84%d8%a7%d9%83-cerelac/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nesquik",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%86%d8%b3%d9%83%d9%88%d9%8a%d9%83-nesquik/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nido",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%86%d9%8a%d8%af%d9%88-nido/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Fitness Toasties",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%81%d9%8a%d8%aa%d9%86%d8%b3-%d8%aa%d9%88%d8%b3%d8%aa%d9%8a%d8%b2-fitness-toasties/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Promise PE Gold",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b1%d9%88%d9%85%d9%8a%d8%b3-pe-%d8%ac%d9%88%d9%84%d8%af-promise-pe-gold/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Progress Kids",
     "company": "Nestlé",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b1%d9%88%d8%ac%d8%b1%d8%b3-%d8%a8%d8%b1%d9%88%d9%83%d9%8a%d8%af%d8%b2-progress-kids/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Mondelez",
     "company": "Mondelez International (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "The Coca-Cola Company",
     "company": "The Coca-Cola Company (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a3%d8%b1%d9%88%d9%89-arwa/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Ferrero",
     "company": "Ferrero (Italy)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Henkel",
     "company": "Henkel (Germany)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%81%d8%a7-fa/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Colgate-Palmolive",
     "company": "Colgate-Palmolive (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/speed-stick-%d8%b3%d8%a8%d9%8a%d8%af-%d8%b3%d8%aa%d9%8a%d9%83/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Procter & Gamble",
     "company": "Procter & Gamble (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/venus-gillette-%d8%ac%d9%8a%d9%84%d9%8a%d8%aa-%d9%81%d9%8a%d9%86%d9%88%d8%b3/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Aqua Delta",
@@ -1836,14 +1844,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Indomie",
     "tier": "not-boycotted-verified",
     "source": "https://albadeel.org/%d8%a5%d9%86%d8%af%d9%88%d9%85%d9%8a-indomie/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Abu Auf",
     "company": "Abu Auf",
     "tier": "not-boycotted-verified",
     "source": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Safi",
@@ -1857,7 +1865,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Reckitt Benckiser (UK/Netherlands)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Fine",
@@ -1878,56 +1886,57 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Monster Beverage Corporation (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/monster-energy-%d9%85%d9%88%d9%86%d8%b3%d8%aa%d8%b1-%d8%a7%d9%86%d8%b1%d8%ac%d9%8a/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nivea",
     "company": "Beiersdorf AG (Germany)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%D9%86%D9%8A%D9%81%D9%8A%D8%A7-nivea/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Clorox",
     "company": "The Clorox Company (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d9%83%d8%b3-clorox/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Pril",
     "company": "Henkel AG (Germany)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d8%b1%d9%8a%d9%84-pril/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Milka",
     "company": "Mondelez International (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%85%d9%8a%d9%84%d9%83%d8%a7-milka/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Cadbury Dairy Milk",
     "company": "مملوكة لشركة Mondelez International (US)، اللي ألبديل بيدرجها",
     "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a7%d9%86%d9%88%d8%a7%d8%b9-%d8%a7%d9%84%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d8%a7%d9%84%d9%85%d9%82%d8%a7%d8%b7%d8%b9%d8%a9-%d9%88%d8%a8%d8%af%d8%a7%d8%a6%d9%84%d9%87%d8%a7/",
-    "checkedAt": "2026-11-30"
+    "source": "https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nestlé Pure Life",
     "company": "Nestlé (Switzerland)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Red Bull",
     "company": "Red Bull GmbH (Austria)",
-    "tier": "not-boycotted-verified",
-    "source": "https://albadeel.org/%d8%b1%d9%8a%d8%af-%d8%a8%d9%88%d9%84-red-bull/",
-    "checkedAt": "2026-11-30"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://policies.redbull.com/policies/Wings_for_Life_World_Run/202601090844/en/affiliates.html",
+    "checkedAt": "2026-12-01",
+    "note": "Red Bull Israel Ltd., Rishon Le Zion (registered Israeli subsidiary)"
   },
   {
     "brand": "Spuds",
@@ -1948,42 +1957,42 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Ferrero (Italy)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%86%d9%88%d8%aa%d9%8a%d9%84%d8%a7-nutella/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "AJAX",
     "company": "Colgate-Palmolive (US)",
-    "tier": "us-parent-rule",
-    "source": "https://en.wikipedia.org/wiki/Ajax_(cleaning_product)",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Colgate",
     "company": "Colgate-Palmolive (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Cheetos crunchy",
     "company": "PepsiCo (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%aa%d8%b4%d9%8a%d8%aa%d9%88%d8%b3-cheetos/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Close Up",
     "company": "Unilever (Closeup, Unilever Mashreq in Egypt) (UK)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b3-%d8%a7%d8%a8-close-up/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "7UP, Pepsi",
     "company": "PepsiCo (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d9%81%d9%86-%d8%a2%d8%a8-7up/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Anastasia Beverly Hills",
@@ -1995,16 +2004,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "cadbyry",
     "company": "Mondelez International (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.mondelezinternational.com/our-brands/cadbury/",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Daim",
     "company": "Mondelez International (US)",
-    "tier": "us-parent-rule",
-    "source": "https://brandtree.org/brand/daim",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Twinkies",
@@ -2016,9 +2025,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Coco pops",
     "company": "Mars (acquired Kellanova/Kellogg's Dec 2025) (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d8%b1%d9%86%d8%ac%d9%84%d8%b2-pringles/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Abu Auf - Coffe & chocolate",
@@ -2060,14 +2069,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "GEMCO Ltd (per Zawya) / US-based brand (US)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a3%d9%85%d9%8a%d8%b1%d9%8a%d9%83%d8%a7%d9%86-%d8%ac%d8%a7%d8%b1%d8%af%d9%86-american-garden/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Maltesers",
     "company": "Mars, Incorporated (United States)",
-    "tier": "us-parent-rule",
-    "source": "https://www.whobrands.com/brands/maltesers",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%85%d8%a7%d9%84%d8%aa%d9%8a%d8%b2%d8%b1-maltesers-ice-cream/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Jolly Rancher",
@@ -2086,16 +2095,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Lenor",
     "company": "Procter & Gamble (United States)",
-    "tier": "us-parent-rule",
-    "source": "https://en.wikipedia.org/wiki/lenor",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d8%a7%d9%85%d8%a8%d8%b1%d8%b2-pampers/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "LU",
     "company": "Mondelēz International (United States)",
-    "tier": "us-parent-rule",
-    "source": "https://www.mondelezinternational.com/our-brands/lu/",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "LOL Surprise",
@@ -2116,28 +2125,28 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Nestlé (Switzerland)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/آيس-كريم-ميجا-نستله-nestle-mega-ice-cream/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Froneri",
     "company": "Froneri (JV of Nestlé and PAI Partners) (UK/Switzerland)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/آيس-كريم-outshine-ice-cream/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "London Dairy",
     "company": "IFFCO (United Arab Emirates)",
     "tier": "not-boycotted-verified",
-    "source": "https://albadeel.org/لندن-ديري-london-dairy/",
-    "checkedAt": "2026-11-30"
+    "source": "https://albadeel.org/%d9%84%d9%86%d8%af%d9%86-%d8%af%d9%8a%d8%b1%d9%8a-london-dairy/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Mcvitiee",
     "company": "pladis (Yıldız Holding) (Turkey)",
     "tier": "not-boycotted-verified",
     "source": "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%af%d8%a7%d9%8a%d8%ac%d8%b3%d8%aa%d9%81-digestive-biscuit/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Godiva",
@@ -2191,16 +2200,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Milky Way",
     "company": "Mars, Incorporated (US)",
-    "tier": "us-parent-rule",
-    "source": "https://en.wikipedia.org/wiki/Milky_Way_(chocolate_bar)",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%a7%d8%b1%d8%b3-mars/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Mondelez group",
     "company": "Mondelez International (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.mondelezinternational.com/contact-us/",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Monini",
@@ -2219,37 +2228,37 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Mountain dew",
     "company": "PepsiCo, Inc. (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.whobrands.com/brands/mountain-dew",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%a7%d9%88%d9%86%d8%aa%d9%86-%d8%af%d9%8a%d9%88-mountain-dew/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nesstle",
     "company": "Nestlé S.A. (Nestlé Breakfast Cereals via Cereal Partners Worldwide JV with General Mills) (CH)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.nestle.com/brands/cereals",
-    "checkedAt": "2026-11-30"
+    "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nestle fitness",
     "company": "Nestlé S.A. (Nestlé Breakfast Cereals via Cereal Partners Worldwide JV with General Mills) (CH)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.nestle.com/brands/cereals",
-    "checkedAt": "2026-11-30"
+    "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Ogx beauty pure and simple",
     "company": "Kenvue (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.kenvue.com/news-features/5-things-to-know-about-ogx",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/neutrogena-%d9%86%d9%8a%d8%aa%d8%b1%d9%88%da%86%d9%8a%d9%86%d8%a7/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Palette",
     "company": "Henkel AG & Co. KGaA (DE)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.schwarzkopf.de/meta/impressum.html",
-    "checkedAt": "2026-11-30"
+    "source": "https://albadeel.org/%d8%a8%d8%b1%d8%b3%d9%8a%d9%84-persil/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Palmer's",
@@ -2261,9 +2270,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "PepsiCo Inc.",
     "company": "PepsiCo, Inc. (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.whobrands.com/brands/mountain-dew",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Perdue",
@@ -2282,9 +2291,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "POWER ADE",
     "company": "The Coca-Cola Company (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.coca-colacompany.com/brands/waters-and-hydration/powerade",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%83%d9%88%d9%83%d8%a7%d9%83%d9%88%d9%84%d8%a7-coca-cola/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Prego",
@@ -2296,16 +2305,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Puritan's Pride",
     "company": "Puritan's Pride (Holbrook NY; listed under Nestlé Health Science) (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.puritan.com/catalogrequest",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Quaker",
     "company": "PepsiCo, Inc. (US)",
-    "tier": "us-parent-rule",
-    "source": "https://en.wikipedia.org/wiki/Quaker_Oats_Company",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b4%d9%88%d9%81%d8%a7%d9%86-%d9%83%d9%88%d9%8a%d9%83%d8%b1-quaker-oats/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Rodolfi",
@@ -2325,15 +2334,15 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Schwarzkopf",
     "company": "Henkel AG & Co. KGaA (DE)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.schwarzkopf.de/meta/impressum.html",
-    "checkedAt": "2026-11-30"
+    "source": "https://albadeel.org/%d8%a8%d8%b1%d8%b3%d9%8a%d9%84-persil/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Sensodyne",
     "company": "Haleon plc (UK)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b3%d9%86%d8%b3%d9%88%d8%af%d8%a7%d9%8a%d9%86-sensodyne/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Simple Truth",
@@ -2345,9 +2354,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Skittles",
     "company": "Mars, Incorporated (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.whobrands.com/brands/skittles",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b3%d9%83%d9%8a%d8%aa%d9%84%d8%b2-skittles/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Staedtler",
@@ -2360,8 +2369,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Strepsils",
     "company": "Reckitt (UK/NL) (UK)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.reckitt.com/brands/strepsils/",
-    "checkedAt": "2026-11-30"
+    "source": "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Sunquick",
@@ -2374,8 +2383,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Veet Pure",
     "company": "Reckitt (UK/NL) (UK)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.reckitt.com/news/how-veet-turned-consumer-insight-into-a-century-of-growth/",
-    "checkedAt": "2026-11-30"
+    "source": "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Vitafusion",
@@ -2408,23 +2417,23 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Wilkinson",
     "company": "Edgewell Personal Care (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.business-live.co.uk/economic-development/wilkinson-sword-turns-profit-after-31486511",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/carefree-%d9%83%d9%8a%d8%b1%d9%81%d8%b1%d9%8a/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Wilkinson Razors",
     "company": "Edgewell Personal Care (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.business-live.co.uk/economic-development/wilkinson-sword-turns-profit-after-31486511",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/carefree-%d9%83%d9%8a%d8%b1%d9%81%d8%b1%d9%8a/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Wilkinson Sword",
     "company": "Edgewell Personal Care (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.business-live.co.uk/economic-development/wilkinson-sword-turns-profit-after-31486511",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/carefree-%d9%83%d9%8a%d8%b1%d9%81%d8%b1%d9%8a/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Wonderful",
@@ -2436,107 +2445,107 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Wrigley",
     "company": "Mars, Incorporated (Wrigley) (US)",
-    "tier": "us-parent-rule",
-    "source": "https://en.wikipedia.org/wiki/Wrigley_Company",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Fayroz",
     "company": "Al Ahram Beverages (Heineken group; albadeel cites Pepsi Egypt) (Egypt/Netherlands)",
     "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/فيروز-fayrouz/",
-    "checkedAt": "2026-11-30"
+    "source": "https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%88%d8%b2-fayrouz/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Temmy's",
     "company": "Mass Food SAE, Kellanova, now Mars (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%a7%d8%b1%d8%b3-mars/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Temmy",
     "company": "Mass Food SAE, Kellanova, now Mars (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.mars.com/news-and-stories/press-releases-statements/mars-completes-acquisition-of-kellanova",
-    "checkedAt": "2026-11-30"
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%a7%d8%b1%d8%b3-mars/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Tic Tac",
     "company": "Ferrero Group (Italy). Ownership: ferrero.com/us/en/our-brands/tic-tac",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Power Crunch",
     "company": "Ferrero Group (Italy), acquired Jan 2025. Ownership: ferrero.com news",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Birell",
     "company": "Al Ahram Beverages Company (Heineken Group, Netherlands)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d9%8a%d8%b1%d9%8a%d9%84-birell/",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Evian",
     "company": "Danone (France)",
     "source": "https://albadeel.org/%d8%a5%d9%8a%d9%81%d9%8a%d8%a7%d9%86-evian/",
     "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Kiri",
     "company": "Bel Group (France)",
     "source": "https://albadeel.org/%d9%83%d9%8a%d8%b1%d9%8a-kiri/",
     "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Maybelline",
     "company": "L'Oréal (France)",
     "source": "https://albadeel.org/maybelline-%d9%85%d9%8a%d8%a8%d9%8a%d9%84%d9%8a%d9%86/",
     "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Cerave",
     "company": "L'Oréal (France)",
     "source": "https://albadeel.org/cerave-%d8%b3%d9%8a%d8%b1%d8%a7%d9%81%d9%8a/",
     "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Garnier",
     "company": "L'Oréal (France)",
     "source": "https://albadeel.org/loreal-%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d9%84%d9%88%d8%b1%d9%8a%d8%a7%d9%84/",
     "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Danone Oikos",
     "company": "Danone (France)",
     "source": "https://albadeel.org/%d8%af%d8%a7%d9%86%d9%88%d9%86-danone/",
     "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "La Vache qui rit",
     "company": "Bel Group (France)",
     "source": "https://albadeel.org/%d9%84%d8%a7%d9%81%d8%a7%d8%b4-%d9%83%d9%8a%d8%b1%d9%8a-la-vache-qui-rit/",
     "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Bel",
     "company": "Bel Group (France)",
     "source": "https://albadeel.org/%d9%84%d8%a7%d9%81%d8%a7%d8%b4-%d9%83%d9%8a%d8%b1%d9%8a-la-vache-qui-rit/",
     "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-11-30"
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Molto",
@@ -2573,5 +2582,405 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://edita.com.eg/edita-expands-ownership-of-hohos-twinkies-tiger-tail-brands-across-africa/",
     "checkedAt": "2026-11-30"
   },
+  {
+    "brand": "تروبيكانا Tropicana",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%aa%d8%b1%d9%88%d8%a8%d9%8a%d9%83%d8%a7%d9%86%d8%a7-tropicana/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "توبليرون Toblerone",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%aa%d9%88%d8%a8%d9%84%d9%8a%d8%b1%d9%88%d9%86-toblerone/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "مورو Moro",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d9%88%d8%b1%d9%88-moro/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "فلوتس Flutes",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%81%d9%84%d9%88%d8%aa%d8%b3-flutes/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "كرانشي",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%83%d8%b1%d8%a7%d9%86%d8%b4%d9%8a/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "بونكس Bonux",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d9%88%d9%86%d9%83%d8%b3-bonux/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "اكسترا X.TRA",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%b3%d8%ad%d9%88%d9%82-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7-x-tra/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "جونسون Johnson",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d9%86%d8%aa%d8%ac%d8%a7%d8%aa-%d8%ac%d9%88%d9%86%d8%b3%d9%88%d9%86-johnson/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "لوكس Lux",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d9%84%d9%88%d9%83%d8%b3-lux/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "إلسيڤ ELSEVE",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a5%d9%84%d8%b3%d9%8a%da%a4-elseve/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "الفيف ELVIVE",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a7%d9%84%d9%81%d9%8a%d9%81-elvive/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "فير أند لفلي Fair & Lovely",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%81%d9%8a%d8%b1-%d8%a3%d9%86%d8%af-%d9%84%d9%81%d9%84%d9%8a-fair-lovely/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "فا Fa",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%81%d8%a7-fa/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "نانا nana",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%86%d8%a7%d9%86%d8%a7-nana/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "ستينج Sting",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b3%d8%aa%d9%8a%d9%86%d8%ac-sting/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "فيوري Fury",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%81%d9%8a%d9%88%d8%b1%d9%8a-fury/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "أهلاوي",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%a3%d9%87%d9%84%d8%a7%d9%88%d9%8a/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "سوبر ماري Marie Super",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%b3%d9%88%d8%a8%d8%b1-%d9%85%d8%a7%d8%b1%d9%8a-marie-super/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "باريلا barilla",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d8%a7%d8%b1%d9%8a%d9%84%d8%a7-barilla/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "ليجوري Liguori",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%84%d9%8a%d8%ac%d9%88%d8%b1%d9%8a-liguori/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "لورباك lurpak",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%84%d9%88%d8%b1%d8%a8%d8%a7%d9%83-lurpak/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "جف Jif",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%ac%d9%81-jif/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "سيف Cif",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b3%d9%8a%d9%81-cif/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "rani راني",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/rani-%d8%b1%d8%a7%d9%86%d9%8a/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "فيمتو Vimto",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%81%d9%8a%d9%85%d8%aa%d9%88-vimto/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "vichy فيتشي",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/vichy-%d9%81%d9%8a%d8%aa%d8%b4%d9%8a/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "شاني shani",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b4%d8%a7%d9%86%d9%8a-shani/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "تسالي Tasali",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%aa%d8%b3%d8%a7%d9%84%d9%8a-tasali/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Speed Stick سبيد ستيك",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/speed-stick-%d8%b3%d8%a8%d9%8a%d8%af-%d8%b3%d8%aa%d9%8a%d9%83/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "أروى arwa",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a3%d8%b1%d9%88%d9%89-arwa/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Stayfree ستاي فري",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/stayfree-%d8%b3%d8%aa%d8%a7%d9%8a-%d9%81%d8%b1%d9%8a/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "كاليفورنيا جاردن California Garden",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%83%d8%a7%d9%84%d9%8a%d9%81%d9%88%d8%b1%d9%86%d9%8a%d8%a7-%d8%ac%d8%a7%d8%b1%d8%af%d9%86-california-garden/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "sport cola سبورت كولا",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/sport-cola-%d8%b3%d8%a8%d9%88%d8%b1%d8%aa-%d9%83%d9%88%d9%84%d8%a7/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "كراش Crush",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%83%d8%b1%d8%a7%d8%b4-crush/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Barbican باربيكان",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/barbican-%d8%a8%d8%a7%d8%b1%d8%a8%d9%8a%d9%83%d8%a7%d9%86/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "أمستل Amstel",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a3%d9%85%d8%b3%d8%aa%d9%84-amstel/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Tropicana Frutz تروبيكانا فروتز",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/tropicana-frutz-%d8%aa%d8%b1%d9%88%d8%a8%d9%8a%d9%83%d8%a7%d9%86%d8%a7-%d9%81%d8%b1%d9%88%d8%aa%d8%b2/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Victoria’s Secret فيكتوريا سيكريت",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/victorias-secret-%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1%d9%8a%d8%a7-%d8%b3%d9%8a%d9%83%d8%b1%d9%8a%d8%aa/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Bath & Body Works باث اند بادي ووركس",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/bath-body-works-%d8%a8%d8%a7%d8%ab-%d8%a7%d9%86%d8%af-%d8%a8%d8%a7%d8%af%d9%8a-%d9%88%d9%88%d8%b1%d9%83%d8%b3/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "NYX نيكس",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/nyx-%d9%86%d9%8a%d9%83%d8%b3/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "kerastase Paris كريستاس باريس",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/kerastase-paris-%d9%83%d8%b1%d9%8a%d8%b3%d8%aa%d8%a7%d8%b3-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Giorgio Armani چورچيو أرماني",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/giorgio-armani-%da%86%d9%88%d8%b1%da%86%d9%8a%d9%88-%d8%a3%d8%b1%d9%85%d8%a7%d9%86%d9%8a/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "lancome paris لانكوم باريس",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/lancome-paris-%d9%84%d8%a7%d9%86%d9%83%d9%88%d9%85-%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Raffaello رافايلو",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/raffaello-%d8%b1%d8%a7%d9%81%d8%a7%d9%8a%d9%84%d9%88/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Thorntons ثورنتون",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/thorntons-%d8%ab%d9%88%d8%b1%d9%86%d8%aa%d9%88%d9%86/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "كيندر Kinder Chocolate",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "سبارتن للصناعات الحديثة Spartan sml",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b4%d8%b1%d9%83%d8%a9-%d8%b3%d8%a8%d8%a7%d8%b1%d8%aa%d9%86-%d9%84%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-spartan-sml/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "تودي Today Chocolate",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d8%aa%d9%88%d8%af%d9%8a-today-chocolate/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "هاي جين HiGeen",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%87%d8%a7%d9%8a-%d8%ac%d9%8a%d9%86-higeen/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "دايجستف Digestive biscuit",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%af%d8%a7%d9%8a%d8%ac%d8%b3%d8%aa%d9%81-digestive-biscuit/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "تيفاني بريك Tiffany Break",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%aa%d9%8a%d9%81%d8%a7%d9%86%d9%8a-%d8%a8%d8%b1%d9%8a%d9%83-tiffany-break/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "بيج كولا Big Cola",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d9%8a%d8%ac-%d9%83%d9%88%d9%84%d8%a7-big-cola/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "شيبسي فوكس FOX",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b4%d9%8a%d8%a8%d8%b3%d9%8a-%d9%81%d9%88%d9%83%d8%b3-fox/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "الطاقة فولت Volt",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%b4%d8%b1%d9%88%d8%a8-%d8%a7%d9%84%d8%b7%d8%a7%d9%82%d8%a9-%d9%81%d9%88%d9%84%d8%aa-volt/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "تيم Teem",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%aa%d9%8a%d9%85-teem/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "تريسيمي Tresemme",
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%aa%d8%b1%d9%8a%d8%b3%d9%8a%d9%85%d9%8a-tresemme/",
+    "checkedAt": "2026-12-01"
+  },
+  {
+    "brand": "Hayat",
+    "company": "الحياة للتصنيع والتنمية (مصر)",
+    "tier": "not-boycotted-verified",
+    "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d9%8a%d8%a7%d8%a9-hayat/",
+    "checkedAt": "2026-12-01"
+  }
+,
   ...IDENTITY_BRAND_REFERENCE
 ]
