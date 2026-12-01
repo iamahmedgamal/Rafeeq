@@ -45792,5 +45792,257 @@ export const OFFICES_DIRECTORY = [
     }
   ],
   "note": "من صفحة المقرات الرئيسية الرسمية لشركة غاز مصر. المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+},
+{
+  "id": "office-4465",
+  "cat": "ambulance",
+  "group": "الإسكندرية",
+  "name": "مركز اسعاف مستشفى الطلبة",
+  "address": "داخل مستشفى الطلبة إسبورتيج",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+      "kind": "official:alexandria.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+},
+{
+  "id": "office-4466",
+  "cat": "ambulance",
+  "group": "الإسكندرية",
+  "name": "مركز اسعاف سيدى جابر",
+  "address": "داخل محطة قطار سيدى جابر",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+      "kind": "official:alexandria.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+},
+{
+  "id": "office-4467",
+  "cat": "ambulance",
+  "group": "الإسكندرية",
+  "name": "مركز اسعاف ابيس السريع",
+  "address": "أمام بوابة مرور أبيس طريق مصر اسكندرية الزراعي",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+      "kind": "official:alexandria.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+},
+{
+  "id": "office-4468",
+  "cat": "ambulance",
+  "group": "الإسكندرية",
+  "name": "مركز اسعاف باكوس",
+  "address": "ش محطة السوق باكوس",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+      "kind": "official:alexandria.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+},
+{
+  "id": "office-4469",
+  "cat": "ambulance",
+  "group": "الإسكندرية",
+  "name": "مركز اسعاف سموحة",
+  "address": "29 ش زكي رجب - عزبة سعد - سموحة",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+      "kind": "official:alexandria.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+},
+{
+  "id": "office-4470",
+  "cat": "ambulance",
+  "group": "الإسكندرية",
+  "name": "نقطة اسعاف الورديان",
+  "address": "ش المكى الورديان - غرب - الاسكندرية",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+      "kind": "official:alexandria.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+},
+{
+  "id": "office-4471",
+  "cat": "ambulance",
+  "group": "الإسكندرية",
+  "name": "نقطة اسعاف دار اسماعيل",
+  "address": "داخل مستشفى دار اسماعيل - غرب اسكندرية",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+      "kind": "official:alexandria.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+},
+{
+  "id": "office-4472",
+  "cat": "ambulance",
+  "group": "الإسكندرية",
+  "name": "مركز اسعاف ابيس 8",
+  "address": "داخل وحدة طب اسرة ابيس 8",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+      "kind": "official:alexandria.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+},
+{
+  "id": "office-4473",
+  "cat": "ambulance",
+  "group": "الإسكندرية",
+  "name": "مركز اسعاف الحديقة الدولية",
+  "address": "ك 10 طريق مصر اسكندرية الصحراوي",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+      "kind": "official:alexandria.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+},
+{
+  "id": "office-4474",
+  "cat": "ambulance",
+  "group": "الإسكندرية",
+  "name": "مرفق الاسعاف الرئيسى",
+  "address": "كوم الدكة أمام البوابة الرئيسية لاستاد الاسكندرية",
+  "hours": "",
+  "phone": "",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+      "kind": "official:alexandria.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+},
+{
+  "id": "office-4475",
+  "cat": "ambulance",
+  "group": "شمال سيناء",
+  "name": "المركز الرئيسي وغرفة العمليات - العريش",
+  "address": "شارع فوزي المنيسي",
+  "hours": "",
+  "phone": "3360123",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
+      "kind": "official:northsinai.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
+},
+{
+  "id": "office-4476",
+  "cat": "ambulance",
+  "group": "شمال سيناء",
+  "name": "مستشفى العريش العام (نقطة إسعاف)",
+  "address": "",
+  "hours": "",
+  "phone": "3351177",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
+      "kind": "official:northsinai.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
+},
+{
+  "id": "office-4477",
+  "cat": "ambulance",
+  "group": "شمال سيناء",
+  "name": "نقطة إسعاف الريسة",
+  "address": "",
+  "hours": "",
+  "phone": "3324809",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
+      "kind": "official:northsinai.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
+},
+{
+  "id": "office-4478",
+  "cat": "ambulance",
+  "group": "شمال سيناء",
+  "name": "نقطة إسعاف الريسة 2",
+  "address": "",
+  "hours": "",
+  "phone": "3326596",
+  "official": true,
+  "sources": [
+    {
+      "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
+      "kind": "official:northsinai.gov.eg",
+      "checkedAt": "2026-12-01"
+    }
+  ],
+  "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
 }
 ]
