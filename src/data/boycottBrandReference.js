@@ -1098,7 +1098,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Clorets",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d8%aa%d8%b3-clorets/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-01",
+    "note": "Owner per trade press (12/05/2022, https://www.snackandbakery.com/articles/105586-mondelz-to-divest-developed-market-gum-business ): Mondelez International (USA) owns Clorets and keeps its emerging-market gum business. Second source: https://en.wikipedia.org/wiki/Clorets . Tier kept from the albadeel listing."
   },
   {
     "brand": "Pert",
@@ -1633,6 +1634,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "Gulfood 2026 lists Italiano pasta under Savola Foods (Afia International Company). Second source: https://madeometer.com/p/69871365116ca585f959be64/Italiano-Plus-Shells-Premium-Pasta . No American or Israeli owner found."
   },
   {
+    "brand": "Chipsy Forno",
+    "company": "PepsiCo (Chipsy Egypt)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pepsico202510-kexhibit21.htm",
+    "checkedAt": "2026-12-01",
+    "note": "Chipsy Forno is a Chipsy product, and the Chipsy brand is on the albadeel list (kept consistent with it). PepsiCo's subsidiary list names Chipsy for Food Industries S.A.E. Second source: https://madeometer.com/p/69b00bd8ddbbade3e4cd4cea/Chipsy-Forno-Fusion-Mediterranean-Greek-Mix (Chipsy Forno product page)."
+  },
+  {
     "brand": "Similac",
     "company": "Abbott Laboratories (USA)",
     "tier": "us-parent-rule",
@@ -1747,7 +1756,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Atyab (Ismailia Investments), Egyptian, 100% owned by Agthia (Abu Dhabi)",
     "tier": "egypt-local-verified",
     "source": "https://www.agthia.com/en/media-hub/agthia-group-completes-acquisition-renowned-egyptian-processed-meat-producer",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-11-29",
+    "note": "Second source: https://www.thenationalnews.com/business/economy/2021/09/15/agthia-completes-acquisition-of-egyptian-meat-processor-atyab/ . No American or Israeli owner found."
   },
   {
     "brand": "Farm Frites",

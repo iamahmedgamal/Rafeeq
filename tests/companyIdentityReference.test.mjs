@@ -84,7 +84,7 @@ test('latest quality floor holds missing brands and unusable names without rewri
   const additions = rows.filter(row => row.evidence?.searchBackend === 'search.openfoodfacts.org (search-a-licious)')
   for (const row of additions) assert.ok(row.brand.trim())
   for (const gtin of ['06223007945332','03600531324513','08991389830581','06225000425637','06224008913146']) assert.ok(!additions.some(row => row.gtin === gtin))
-  assert.equal(rows.length, 2559)
+  assert.equal(rows.length, 2563)
   assert.equal(rows.filter(row => !row.brand).length, 830)
   const metadata = JSON.parse(fs.readFileSync(new URL('../open-data-archive/EXTRACTION_SEARCHALICIOUS_2026_11_22.json', import.meta.url)))
   assert.equal(metadata.acceptedRows, 347)
