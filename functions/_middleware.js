@@ -215,6 +215,7 @@ const SERVICE_PAGES = new Set([
   "ration-card",
   "ration-card-service",
   "real-estate-tax",
+  "income-tax",
   "skill-measure-cert",
   "smart-electricity-meter",
   "social-insurance-print",

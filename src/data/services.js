@@ -1921,6 +1921,84 @@ export const BUILTIN=[
     "office": "مأمورية الضرائب العقارية المختصة بالعقار"
   },
   {
+    "id": "income-tax",
+    "source": "مصلحة الضرائب المصرية: نص قانون ٧ لسنة ٢٠٢٤ من الجريدة الرسمية، وصفحة الأسئلة الشائعة للمرتبات",
+    "name": "ضريبة الدخل على المرتبات والدخول الشخصية: الشرائح والإعفاء",
+    "online": "احتساب الضريبة سنوي بعد تحويل المرتب الشهري لسنوي. صاحب العمل بيخصم ضريبة المرتبات شهريًا؛ ده مش إثبات لأي إجراء إلكتروني للموظف نفسه.",
+    "docs": [
+      "صفحة المصلحة بتوصف طريقة الحساب مش مستندات تقديم؛ مستندات الإقرار لأصحاب الأنشطة لم تُحسم هنا."
+    ],
+    "steps": [
+      "المرتب الشهري بيتحول لسنوي، وبيشمل كل ما يتقاضاه الموظف تحت أي مسمى، بحسب وصف المصلحة.",
+      "تتخصم الاستقطاعات: الإعفاء الشخصي ٢٠ ألف جنيه سنويًا، وحصة العامل في التأمينات الاجتماعية، واشتراكات صناديق التأمين الخاصة وأقساط التأمين الشخصي بحدود ١٥٪ من صافي الدخل أو ١٠ آلاف أيهما أقل.",
+      "تتطبق الشرائح على صافي الدخل السنوي بعد الاستقطاعات، ويتم التقريب لأقرب عشرة جنيهات أقل."
+    ],
+    "fees": [
+      {
+        "label": "صافي الدخل السنوي من أول جنيه حتى ٤٠ ألف جنيه",
+        "price": "0%",
+        "state": "current"
+      },
+      {
+        "label": "أكثر من ٤٠ ألف حتى ٥٥ ألف جنيه",
+        "price": "10%",
+        "state": "current"
+      },
+      {
+        "label": "أكثر من ٥٥ ألف حتى ٧٠ ألف جنيه",
+        "price": "15%",
+        "state": "current"
+      },
+      {
+        "label": "أكثر من ٧٠ ألف حتى ٢٠٠ ألف جنيه",
+        "price": "20%",
+        "state": "current"
+      },
+      {
+        "label": "أكثر من ٢٠٠ ألف حتى ٤٠٠ ألف جنيه",
+        "price": "22.5%",
+        "state": "current"
+      },
+      {
+        "label": "أكثر من ٤٠٠ ألف جنيه (ولحد ٦٠٠ ألف إجمالي الدخل)",
+        "price": "25%",
+        "state": "current"
+      },
+      {
+        "label": "الإعفاء الشخصي السنوي للممول",
+        "price": "20,000 جنيه",
+        "state": "current"
+      },
+      {
+        "label": "لصافي الدخل فوق مليون و٢٠٠ ألف جنيه: الضريبة ٢٥٪ على أول مليون و٢٠٠ ألف، والزيادة عليها",
+        "price": "27.5%",
+        "state": "current"
+      }
+    ],
+    "link": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
+    "note": "المصدر نص قانون ٧ لسنة ٢٠٢٤ المنشور في الجريدة الرسمية (العدد ٧ مكرر أ، ٢١ فبراير ٢٠٢٤) ومستضاف على موقع مصلحة الضرائب نفسها، فهو نص رسمي مؤرخ. اتأكدنا النهارده ١ ديسمبر ٢٠٢٦ إن تعديلات ٢٠٢٦ (قانون ١٤٩ وقانون ١٥١، جريدة ٢٨ يوليه ٢٠٢٦) ماقربتش من المادة ٨، فالشرائح دي لسه شغالة. للدخول فوق ٦٠٠ ألف فيه قاعدة سقوط شرائح (الشرائح الصغيرة بتسقط بالتدريج كل ما الدخل يزيد) لكن حدود كل مرحلة بين ٦٠٠ ألف ومليون و٢٠٠ ألف ماحسمتاش لأن ترتيب أعمدة الجدول في النص المقروء كان مش واضح؛ اللي متأكد منه إن فوق مليون و٢٠٠ ألف السعر ٢٧٫٥٪ على الزيادة و٢٥٪ على أول مليون و٢٠٠ ألف. صفحة أسئلة المصلحة عن المرتبات مؤكدة الإعفاء الشخصي ٢٠ ألف والشريحة الصفرية ٤٠ ألف لكنها بلا تاريخ.",
+    "sourceUrl": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
+    "sourceTitle": "الجريدة الرسمية: قانون ٧ لسنة ٢٠٢٤ بتعديل المادتين ٨ و١٣/١ من قانون الضريبة على الدخل",
+    "checkedAt": "2026-12-01",
+    "checkedFields": [
+      "published-brackets-law7-2024",
+      "personal-exemption-20000",
+      "2026-amendments-do-not-touch-article-8"
+    ],
+    "unresolvedFields": [
+      "bracket-collapse-boundaries-600k-to-1.2m",
+      "filing-procedure-and-documents",
+      "payroll-withholding-mechanics"
+    ],
+    "extraSources": [
+      "https://eta.gov.eg/ar/node/1382",
+      "https://eta.gov.eg/ar/content/qwanyn-aldrybt-ly-aldkhl",
+      "https://eta.gov.eg/sites/default/files/2026-08/law.no_.149.of_.2026.pdf",
+      "https://eta.gov.eg/sites/default/files/2026-08/law.no_.151.of_.2026.pdf"
+    ],
+    "office": "مصلحة الضرائب المصرية؛ ضريبة المرتبات تُخصم عند المنشأة بحسب وصف المصلحة"
+  },
+  {
     "id": "universal-health",
     "source": "الهيئة العامة للتأمين الصحي الشامل: صفحة التسجيل بالنظام؛ ومصر الرقمية لخدمة الأسرة الجديدة فقط",
     "name": "التسجيل في التأمين الصحي الشامل",
@@ -1940,13 +2018,43 @@ export const BUILTIN=[
     ],
     "fees": [
       {
-        "label": "قيمة الاشتراك والمساهمات الحالية تتوقف على الحالة، ولم تُحسم هنا",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "label": "الموظفون والعمالة المنتظمة (قانون 79 لسنة 1975): رب الأسرة يدفع من أجر الاشتراك",
+        "price": "1%",
+        "state": "undated"
+      },
+      {
+        "label": "الزوجة غير العاملة أو اللي ملهاش دخل ثابت",
+        "price": "3%",
+        "state": "undated"
+      },
+      {
+        "label": "كل معال أو ابن",
+        "price": "1%",
+        "state": "undated"
+      },
+      {
+        "label": "أصحاب الأعمال والمهن الحرة (قانون 108 لسنة 1976): من الأجر التأميني أو أجر الإقرار الضريبي أو الحد الأقصى للأجر التأميني، أيهما أكبر",
+        "price": "5%",
+        "state": "undated"
+      },
+      {
+        "label": "العمالة غير المنتظمة (قانون 112 لسنة 1975): من الأجر التأميني فقط، وبحد أقصى مجموع الأسرة 7% والخزانة العامة بتتحمل فرق التكلفة",
+        "price": "5%",
+        "state": "undated"
+      },
+      {
+        "label": "المصريون العاملون بالخارج: من الأجر التأميني أو أجر الإقرار الضريبي أو الحد الأقصى أيهما أكبر",
+        "price": "5%",
+        "state": "undated"
+      },
+      {
+        "label": "أصحاب المعاشات والأرامل والمستحقون: من قيمة المعاش الشهري",
+        "price": "2%",
+        "state": "undated"
       }
     ],
     "link": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
-    "note": "قراءة 26 نوفمبر 2026: قائمة الهيئة منشورة بلا تاريخ تحديث ظاهر، وليست ضمان اكتمال أو قبول الملف. خبر الهيئة 22 نوفمبر 2026 عن جنوب سيناء ذكر قبول إضافة حديثي الولادة ورقيًا بشهادة ميلاد ورقية وتيسيرات لفئات محددة؛ ما نعممش تفاصيله على كل محافظة. خدمة الأسرة الجديدة على مصر الرقمية مسار محدد. الاشتراكات غير المساهمات وقت العلاج، والمبالغ الحالية والقائمة الكاملة لمحافظات التطبيق لم تُحسما هنا.",
+    "note": "قراءة 26 نوفمبر 2026: قائمة الهيئة منشورة بلا تاريخ تحديث ظاهر، وليست ضمان اكتمال أو قبول الملف. خبر الهيئة 22 نوفمبر 2026 عن جنوب سيناء ذكر قبول إضافة حديثي الولادة ورقيًا بشهادة ميلاد ورقية وتيسيرات لفئات محددة؛ ما نعممش تفاصيله على كل محافظة. خدمة الأسرة الجديدة على مصر الرقمية مسار محدد. الاشتراكات غير المساهمات وقت العلاج، والمبالغ الحالية والقائمة الكاملة لمحافظات التطبيق لم تُحسما هنا. قراءة 26 نوفمبر 2026: قائمة الهيئة منشورة بلا تاريخ تحديث ظاهر، وليست ضمان اكتمال أو قبول الملف. خبر الهيئة 22 نوفمبر 2026 عن جنوب سيناء ذكر قبول إضافة حديثي الولادة ورقيًا وتيسيرات لفئات محددة؛ ما نعممش تفاصيله على كل محافظة. خدمة الأسرة الجديدة على مصر الرقمية مسار محدد. تحديث 1 ديسمبر 2026: نسب الاشتراك بقت منشورة على صفحة الهيئة الرسمية \"تفاصيل حساب الإشتراكات\" (1% للموظف و3% للزوجة غير العاملة و1% لكل معال، و5% لأصحاب الأعمال والعمالة غير المنتظمة والعاملين بالخارج، و2% من المعاش لأصحاب المعاشات)، لكن الصفحة من غير تاريخ ظاهر فالحالة undated. المبلغ بالجنيه لكل أسرة لسه بيعتمد على أجر الاشتراك وحالة الملف، والمساهمات وقت العلاج (التحملات) حاجة مختلفة ولسه غير محسومة.",
     "legacyVerifiedAt": "2026-11-16",
     "sourceUrl": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
     "sourceTitle": "الهيئة العامة للتأمين الصحي الشامل: التسجيل بالنظام (قائمة مستندات منشورة)",
@@ -1955,7 +2063,8 @@ export const BUILTIN=[
       "published-case-income-document-categories",
       "published-primary-unit-registration-route",
       "digital-new-family-route-scope",
-      "south-sinai-2026-11-22-exception-notice"
+      "south-sinai-2026-11-22-exception-notice",
+      "published-contribution-percentages-table"
     ],
     "unresolvedFields": [
       "current-document-list-effective-date",
@@ -1973,7 +2082,8 @@ export const BUILTIN=[
       "https://digital.gov.eg/categories/terms/%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A7%D8%B3%D8%B1%D8%A9-%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9",
       "https://uhia.gov.eg/",
       "https://uhia.gov.eg/%d8%a7%d9%84%d9%85%d8%af%d9%8a%d8%b1-%d8%a7%d9%84%d8%aa%d9%86%d9%81%d9%8a%d8%b0%d9%8a-%d9%84%d9%87%d9%8a%d8%a6%d8%a9-%d8%a7%d9%84%d8%aa%d8%a3%d9%85%d9%8a%d9%86-%d8%a7%d9%84%d8%b5%d8%ad%d9%8a-%d8%a7/",
-      "https://uhia.gov.eg/%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d9%87%d9%85%d8%a7%d8%aa/"
+      "https://uhia.gov.eg/%d8%a7%d9%84%d9%85%d8%b3%d8%a7%d9%87%d9%85%d8%a7%d8%aa/",
+      "https://uhia.gov.eg/%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-%D8%AD%D8%B3%D8%A7%D8%A8-%D8%A7%D9%84%D8%A5%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA/"
     ]
   },
   {
@@ -5655,9 +5765,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -5770,9 +5880,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -6736,9 +6846,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -6764,9 +6874,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -7581,9 +7691,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -7609,9 +7719,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -7667,9 +7777,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -7894,9 +8004,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -7922,9 +8032,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -8004,9 +8114,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -8032,9 +8142,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },
@@ -8089,9 +8199,9 @@ export const BUILTIN=[
     "unresolvedFields": [
       "fees",
       "steps",
-      "office"
-    ,
-      "docs"],
+      "office",
+      "docs"
+    ],
     "extraSources": [],
     "office": ""
   },

@@ -42,7 +42,7 @@ test('offices directory: every shown non-official row has two sources, both date
 
 test('offices directory 2026-12-01 batches: qadaya courts retired; new official cats present with unique renumbered ids', () => {
   assert.equal(R.filter(r => r.cat === 'courts').length, 0)
-  const counts = { police: 25, rta: 299, water: 153, notary: 560, health: 386, passport: 16, government: 5, insurance: 3, post: 1, school: 477 }
+  const counts = { police: 25, rta: 299, water: 153, notary: 560, health: 452, passport: 16, government: 5, insurance: 575, post: 1, school: 477 }
   for (const [cat, n] of Object.entries(counts)) {
     const rows = R.filter(r => r.cat === cat)
     assert.equal(rows.length, n, cat)

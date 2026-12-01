@@ -1105,7 +1105,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "us-parent-rule",
     "source": "https://www.snackandbakery.com/articles/105586-mondelz-to-divest-developed-market-gum-business",
     "checkedAt": "2026-12-01",
-    "note": "Owner per trade press (12/05/2022): Mondelez International (USA) owns Clorets and keeps its emerging-market gum business. Second source: https://en.wikipedia.org/wiki/Clorets . Also listed by albadeel: https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d8%aa%d8%b3-clorets/ . Tier set to us-parent-rule to match Oreo and Cadbury.",
+    "note": "Owner per trade press (12/05/2022): Mondelez International (USA) owns Clorets and keeps its emerging-market gum business. Second source: https://en.wikipedia.org/wiki/Clorets . Also listed by albadeel: https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d8%aa%d8%b3-clorets/ . Tier set to us-parent-rule to match Oreo and Cadbury."
   },
   {
     "brand": "Pert",
@@ -1125,9 +1125,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Tang",
     "company": "Tang",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%aa%d8%a7%d9%86%d8%ac-tang/",
-    "checkedAt": "2026-12-01"
+    "tier": "us-parent-rule",
+    "source": "https://www.mondelezinternational.com/our-brands/tang/",
+    "checkedAt": "2026-12-01",
+    "note": "Primary source now names Tang. Egypt sale of Tang itself not shown, only 'Middle East'. Mondelez Egypt does make powder drinks."
   },
   {
     "brand": "Kraft",
@@ -1408,9 +1409,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Puma",
     "company": "PUMA SE (Germany); BDS announced Puma no longer sponsors the Israel Football Association",
-    "tier": "not-boycotted-verified",
-    "source": "https://bdsmovement.net/news/puma-no-longer-sponsors-israel-football-association-new-sponsor-errea-notice",
-    "checkedAt": "2026-11-27"
+    "tier": "bds-pressure",
+    "source": "https://www.bdsmovement.net/boycott-puma-timeline",
+    "checkedAt": "2026-12-01",
+    "note": "[moderate] Named official BDS boycott target, so YES under main's rule. Also the sponsorship that drove the campaign ended Nov 2024, so the main BDS grievance is partly resolved. Egyptian BDS also named Puma in 2018. A past Israeli subsidiary and an ongoing licensee are the supporting facts."
   },
   {
     "brand": "Decathlon",
@@ -1531,17 +1533,17 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Samsung",
     "company": "Samsung Electronics (South Korea)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://en.checkid.co.il/company/SAMSUNG+ELECTRONICS+ISRAEL+LTD-0O3bb81-514797851",
+    "source": "https://www.israel.com/companies/514797851",
     "checkedAt": "2026-12-01",
-    "note": "Samsung Electronics Israel Ltd, company no. 514797851 (Israeli subsidiary)"
+    "note": "Documented active Israeli subsidiaries (two registry entries). Not one of BDS's official priority targets; BDS's own page only records the Samsung Next Tel Aviv closure (Apr 2024), a partial pullback. The sales subsidiary and the R&D centre are still active in the registry."
   },
   {
     "brand": "LG",
     "company": "LG Electronics (South Korea)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.kycisrael.com/companies/560020844/lg-electronics-inc-/",
+    "source": "https://www.boykotmarket.com/en/brand/lg/",
     "checkedAt": "2026-12-01",
-    "note": "LG Electronics Inc. has an Israeli company record no. 560020844 and an LG Israel site"
+    "note": "[moderate] YES on named community lists plus a documented Israeli operation and Israeli acquisition. Not on BDS's official list (gaza.nu says so). The Cybellum stake figure comes from boykotmarket and openintel, not LG's own filings; the Israeli technology centre is reported closed in May 2026. Weakest of the three YES calls for a documented subsidiary. Israel Companies Registry shows LG Electronics Inc as a foreign company removed from the register (kycisrael.com/companies/560020844)."
   },
   {
     "brand": "Sony",
@@ -3423,5 +3425,93 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.pladisglobal.com/about-us",
     "checkedAt": "2026-12-01",
     "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
+  },
+  {
+    "brand": "Kleenex",
+    "company": "Kimberly-Clark (US); brand licensed to the Arbex JV since Jul 2026",
+    "tier": "us-parent-rule",
+    "source": "https://www.investor.kimberly-clark.com/news-releases/news-release-details/introducing-arbex-new-global-leader-tissue-and-hygiene",
+    "checkedAt": "2026-12-01",
+    "note": "American brand owner. Note the structure: the operating business is now a Suzano-led JV, but the Kleenex trademark is still Kimberly-Clark's and only licensed to Arbex, so it stays a US brand."
+  },
+  {
+    "brand": "Tupperware",
+    "company": "Party Products LLC (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.prnewswire.com/news-releases/party-products-llc-completes-acquisition-of-global-rights-to-tupperware-brand-name-and-operations-in-core-geographies-302317822.html",
+    "checkedAt": "2026-12-01",
+    "note": "American brand owner. Caveat: sales in Egypt run through Uniro, a Fattal (Lebanon) direct-sales company, so the retail layer is Lebanese even though the brand is American."
+  },
+  {
+    "brand": "Band-Aid",
+    "company": "Kenvue Inc (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvue.com/band-aid-brand-adhesive-bandages",
+    "checkedAt": "2026-12-01",
+    "note": "[weak] American company, so yes. The Egypt presence evidence is thin (a Cairo brand-manager vacancy); brands are sold through pharmacies and importers. Worth a second look before publishing."
+  },
+  {
+    "brand": "Zeina",
+    "company": "Zeina Group (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.zeinagroup.com/",
+    "checkedAt": "2026-12-01",
+    "note": "Egyptian manufacturer."
+  },
+  {
+    "brand": "Sharp",
+    "company": "Sharp Corporation (Japan) / Elaraby JV",
+    "tier": "not-boycotted-verified",
+    "source": "https://global.sharp/corporate/news/240725-a.html",
+    "checkedAt": "2026-12-01",
+    "note": "Japanese brand with Egyptian JV. Absence-of-evidence on Israel. [weak: verdict rests on absence of evidence]"
+  },
+  {
+    "brand": "Fresh Electric",
+    "company": "Fresh Electric for Home Appliances (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://sis.gov.eg/en/media-center/news/labor-minister-inspects-fresh-electric-production-lines-oversees-youth-training-agreement-signing/",
+    "checkedAt": "2026-12-01",
+    "note": "Egyptian."
+  },
+  {
+    "brand": "DeFacto",
+    "company": "DeFacto (Turkey)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.defacto.com.eg/en-eg/stores",
+    "checkedAt": "2026-12-01",
+    "note": "Turkish. Absence-of-evidence on Israel. [weak: verdict rests on absence of evidence]"
+  },
+  {
+    "brand": "Spinneys",
+    "company": "RMBV North Africa Fund III (private equity), reported buyer Nov 2025",
+    "tier": "not-boycotted-verified",
+    "source": "https://enterpriseam.com/egypt/2025/11/19/mid-market-investment-firm-rmbv-said-to-buy-spinneys-egypt-for-egp-2-5-bn/",
+    "checkedAt": "2026-12-01",
+    "note": "Private-equity owner, nationality of RMBV funds not checked; deal reported, not verified closed. Weak. [weak: verdict rests on absence of evidence]"
+  },
+  {
+    "brand": "Enjoy",
+    "company": "Nile Company for Food Industries; bought 2009 by Gozour (Citadel Capital, Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.meed.com/citadel-capital-subsidiary-buys-enjoy/",
+    "checkedAt": "2026-12-01",
+    "note": "Egyptian owners as of 2009; current owner not checked. [weak: verdict rests on absence of evidence]"
+  },
+  {
+    "brand": "Rashidi El-Mizan",
+    "company": "Gozour / Qalaa Holdings (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://dailynewsegypt.com/2015/11/10/qalaa-seals-sale-and-purchase-of-rashidi-el-mizan/",
+    "checkedAt": "2026-12-01",
+    "note": "Egyptian owner as of 2015. Current owner not rechecked."
+  },
+  {
+    "brand": "Lacnor",
+    "company": "National Food Products Company (UAE)",
+    "tier": "not-boycotted-verified",
+    "source": "https://madegooddesigns.com/lacnor-brand-guidelines/",
+    "checkedAt": "2026-12-01",
+    "note": "Emirati. Not shown to be sold in Egypt in this research; check before publishing. [weak: verdict rests on absence of evidence] [sale in Egypt unverified]"
   }
 ]

@@ -44137,1912 +44137,13882 @@ export const OFFICES_DIRECTORY = [
     ],
     "note": "مركز خدمة من صفحات مراكز الخدمة الرسمية على موقع الشركة المصرية القابضة للكهرباء (صفحة غير مؤرخة، والتحديث الحالي غير مؤكد)؛ المحافظة غير مذكورة في المصدر، وبدون إحداثيات أو مواعيد."
   },
-{
-  "id": "office-4373",
-  "cat": "water",
-  "group": "القاهرة",
-  "name": "شركة مياه الشرب بالقاهرة",
-  "address": "42 ش رمسيس - القاهرة - امام مسجد الفتح",
-  "hours": "",
-  "phone": "257574162575782825757325",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4374",
-  "cat": "water",
-  "group": "القاهرة",
-  "name": "شركة الصرف الصحى بالقاهرة",
-  "address": "32 ش رمسيس القاهرة",
-  "hours": "",
-  "phone": "02257792930225769239",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4375",
-  "cat": "water",
-  "group": "الإسكندرية",
-  "name": "شركة مياه الشرب بالإسكندرية",
-  "address": "61 طريق الحرية، وسط البلد، قسم العطارين، الإسكندرية",
-  "hours": "",
-  "phone": "033914735",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4376",
-  "cat": "water",
-  "group": "الإسكندرية",
-  "name": "شركة الصرف الصحى بالإسكندرية",
-  "address": "أمام شارع محمد شفيق غربال – الشاطبي- الاسكندرية",
-  "hours": "",
-  "phone": "035911843035911841",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4377",
-  "cat": "water",
-  "group": "الدقهلية",
-  "name": "شركة مياه الشرب والصرف الصحى بالدقهلية",
-  "address": "المجزر- نهاية عمارات العبور - الطريق السريع",
-  "hours": "",
-  "phone": "0502219531",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4378",
-  "cat": "water",
-  "group": "الشرقية",
-  "name": "شركة مياه الشرب والصرف الصحى بالشرقية",
-  "address": "29 ش سعد زغلول – الزقازيق –خلف مديرية الإسكان",
-  "hours": "",
-  "phone": "05523025320552363792",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4379",
-  "cat": "water",
-  "group": "الغربية",
-  "name": "شركة مياه الشرب والصرف الصحى بالغربيه",
-  "address": "طنطا - اخر سور الاستاد بجوار القوي العاملة",
-  "hours": "",
-  "phone": "04034101560403410157",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4380",
-  "cat": "water",
-  "group": "كفر الشيخ",
-  "name": "شركة مياه الشرب والصرف الصحى بكفر الشيخ",
-  "address": "مدينة كفرالشيخ - ش الاستاد الرياضى - أمام مستشفى الحميات",
-  "hours": "",
-  "phone": "04732348240473221683",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4381",
-  "cat": "water",
-  "group": "دمياط",
-  "name": "شركة مياه الشرب والصرف الصحى بدمياط",
-  "address": "ميدان الدكتور على مشرفه كوبرى المعلمين سابقا",
-  "hours": "",
-  "phone": "057222468605722312310572234572",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4382",
-  "cat": "water",
-  "group": "البحيرة",
-  "name": "شركة مياه الشرب والصرف الصحى بالبحيره",
-  "address": "دمنهور، شارع الجيش المصري بجوار جزيرة البط",
-  "hours": "",
-  "phone": "04533313080453331309",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4383",
-  "cat": "water",
-  "group": "الفيوم",
-  "name": "شركة مياه الشرب والصرف الصحى بالفيوم",
-  "address": "ش النبوى المهندسين",
-  "hours": "",
-  "phone": "08463071270846303310",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4384",
-  "cat": "water",
-  "group": "بني سويف",
-  "name": "شركة مياه الشرب والصرف الصحى ببنى سويف",
-  "address": "كورنيش النيل بجوار الاستاد الرياضى",
-  "hours": "",
-  "phone": "0822156211",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4385",
-  "cat": "water",
-  "group": "المنيا",
-  "name": "شركة مياه الشرب والصرف الصحى بالمنيا",
-  "address": "ش عدنان المالكى أرض سلطان - المنيا",
-  "hours": "",
-  "phone": "08623474460862347447",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4386",
-  "cat": "water",
-  "group": "أسوان",
-  "name": "شركة مياه الشرب والصرف الصحى بأسوان",
-  "address": "محطة مياه جبل تفوق بجوار فندق سوفتيل",
-  "hours": "",
-  "phone": "0971251250",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4387",
-  "cat": "water",
-  "group": "قنا",
-  "name": "شركة مياه الشرب والصرف الصحى بقنا",
-  "address": "محطة مياه الصالحيه - الجبلاو",
-  "hours": "",
-  "phone": "09652264100965226408096522640709652264060965226405",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4388",
-  "cat": "water",
-  "group": "المنوفية",
-  "name": "شركة مياه الشرب والصرف الصحى بالمنوفية",
-  "address": "شارع محمود شاهين مبنى مدريه الاسكان والمرافق بجوار السجن العمومى لشبين الكوم - البر الشرقى - شبين الكوم",
-  "hours": "",
-  "phone": "0482176423",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4389",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "شركة مياه الشرب والصرف الصحى بالجيزة",
-  "address": "المقر المؤقت (محطة مياه إمبابه - الوراق)",
-  "hours": "",
-  "phone": "0235404917",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4390",
-  "cat": "water",
-  "group": "مطروح",
-  "name": "شركة مياه الشرب والصرف الصحى بمرسى مطروح",
-  "address": "شارع الكورنيش - بجوار الملعب الخماسى - مرسى مطروح",
-  "hours": "",
-  "phone": "04649498510464949854",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4391",
-  "cat": "water",
-  "group": "الأقصر",
-  "name": "شركة مياه الشرب والصرف الصحى بالاقصر",
-  "address": "الاقصر - شارع خالد بن الوليد - العوامية - أمام فندق سونستا",
-  "hours": "",
-  "phone": "095228240309522824030952282402",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4392",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه الشرب والصرف الصحى بأسيوط والوادي الجديد",
-  "address": "محطة مياه المرشحة الجديده نزلة عبد اللاه",
-  "hours": "",
-  "phone": "0882293471",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4393",
-  "cat": "water",
-  "group": "سوهاج",
-  "name": "شركة مياه الشرب والصرف الصحى بسوهاج",
-  "address": "سوهاج – 36 شارع التحرير – أمام نادي المعلمين",
-  "hours": "",
-  "phone": "0932301290",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4394",
-  "cat": "water",
-  "group": "البحر الأحمر",
-  "name": "شركة مياه الشرب والصرف الصحى بالبحر الأحمر",
-  "address": "الغردقة - السقالة - أبونواس - البوابة الخلفية لمحطة اليسر - بجوار مسجد اليسر",
-  "hours": "",
-  "phone": "06534445913444594065",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4395",
-  "cat": "water",
-  "group": "شمال سيناء",
-  "name": "شركة مياه الشرب والصرف الصحى لشمال وجنوب سيناء",
-  "address": "القنطرة شرق – طريق العريش (محطة مياه شمال سيناء) بجوار قسم الشرطة",
-  "hours": "",
-  "phone": "06437513170643751354",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4396",
-  "cat": "water",
-  "group": "القليوبية",
-  "name": "شركة مياه الشرب والصرف الصحى بالقليوبية",
-  "address": "موقف بنها - محطة مياه المرشحه - شارع رياح التوفيق",
-  "hours": "",
-  "phone": "013318812101331881760133188175",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4397",
-  "cat": "water",
-  "group": "الإسماعيلية",
-  "name": "شركة مياه الشرب والصرف الصحى بمدن القناه",
-  "address": "الاسماعيلية - شارع 8 – الجامعة القديمة",
-  "hours": "",
-  "phone": "0643216300",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.hcww.com.eg/subsidiaries",
-      "kind": "official:hcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
-},
-{
-  "id": "office-4398",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز الكيت كات",
-  "address": "ميدان الكيت كات بجوار بنك مصر",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4399",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "فرع الجامعة",
-  "address": "ش شارل ديجول - محطة مياه الجيزة",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4400",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز احمد عرابي",
-  "address": "الجزيرة الوسطي بشارع أحمد عرابي اما جنيدي",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4401",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز ارض اللواء",
-  "address": "ش ترعة الزمر ارض اللواء - سلم الإليزية",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4402",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز جزيرة محمد",
-  "address": "ش ترعة السواحل محطة صرف طناش",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4403",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز مزغونة",
-  "address": "قرية مزغونة - البدرشين - جيزة - طريق مصر اسيوط الغربي - محطة مياه مزغونة",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4404",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز المنيرة الغربية",
-  "address": "تقاطع ش 17 مع 31 مدينة التحرير - مدينة التحرير - امبابة",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4405",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز أوسيم",
-  "address": "شارع الجمهورية كوبري الزيدية بجوار محطة الصرف الصحي",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4406",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز برطس",
-  "address": "الطريق العمومي بعد مزلقان السكة الحديد بعد شارع النادي بجوار مسجد حاتم المرسلين",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4407",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز الواحات البحرية",
-  "address": "الباويطي بجوار محطة مياه التعمير شارع التعمير",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4408",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز وسط اطفيح",
-  "address": "",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4409",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز الحوامدية",
-  "address": "الساحة الشعبية - محطة مياه الحوامدية - مدينة الحوامدية",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4410",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز الاخصاص",
-  "address": "محطة مياه الاخصاص - قرية الاخصاص- الصف - طريق 21 مصر - اسيوط الزراعي",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4411",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز الكداية",
-  "address": "قرية الكداية - مركز أطفيح -شارع طرد النيل- محطة مياه الكداية",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4412",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز المنوات",
-  "address": "كوبري البحارة - بجوار الوحدة الصحية بالمنوات - محطة مياه المنوات",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4413",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز الشوبك",
-  "address": "قرية الشوبك الشرقي - بجوار الموقف الصف",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4414",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز صول (مقر الشركة بمحطة مياه صول)",
-  "address": "مقر الشركة يقع بمحطة مياه صول ويخدم الوحدات المحليه (اطفيح – القبابات – كفر قنديل – الكدايه- منيل السلطان – صول –البرمبل) والقرى التابعة لها",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4415",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز الرماية",
-  "address": "تقاطع شارع المحولات من شارع ترسا بجوار القياس والمعايره - الهرم",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4416",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز منشأة البكاري",
-  "address": "محطة الصرف الصحي - منشأة البكاري - كوبري نمره 4 - امام مدرسة ابن سينا",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4417",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز هضبة الاهرام",
-  "address": "شارع خزان المياه هضبه الاهرام - البوابة الرابعة - امام دار الضيافة",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4418",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز العمرانية",
-  "address": "ش مستشفي الصدر بجوار قسم شرطة العمرانية",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4419",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز بولاق الدكرور",
-  "address": "شارع عشرة خلف محطة زنين - بولاق الدكرور",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4420",
-  "cat": "water",
-  "group": "الجيزة",
-  "name": "مركز الودي",
-  "address": "قرية الودي - محطة مياه الشرب بالودي - امام الوحدة المحلية بالودي - طريقة 21 مصر اسيوط",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://www.gcww.com.eg/Call_Center.aspx",
-      "kind": "official:gcww.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
-},
-{
-  "id": "office-4421",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء أسيوط (الرئيسي)",
-  "address": "أسيوط-امتداد شارع الجيش امام مول النصر",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01278648276. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4422",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء ديروط",
-  "address": "شارع البحر الاعظم",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487781. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4423",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء أبوتيج",
-  "address": "بجوار رعاية الطفل",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487708. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4424",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء ساحل سليم",
-  "address": "شارع الجمهوريه",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487718. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4425",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء منفلوط",
-  "address": "شارع جسر ابومنديل - بجوار المعهد الأزهري",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487749. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4426",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء القوصيه",
-  "address": "امام المرور القديم",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487678. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4427",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء أبنوب",
-  "address": "شارع عثمان الغزالي بجوار المخبز الاَلي",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487737. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4428",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء مركز الفتح",
-  "address": "الناصريه أمام مركز الشرطة",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487740. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4429",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء صدفا",
-  "address": "شارع الصيانة",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487698. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4430",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء مركز البداري",
-  "address": "شارع مجلس النيابه القديم",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01284447689. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4431",
-  "cat": "water",
-  "group": "أسيوط",
-  "name": "شركة مياه أسيوط - مركز خدمة عملاء الغنايم",
-  "address": "الغنايم بحري خلف مركز الشرطة",
-  "hours": "",
-  "phone": "0882131662",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://ascww.org/services/customer-care",
-      "kind": "official:ascww.org",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487696. الهاتف الأرضي رقم عام للشركة."
-},
-{
-  "id": "office-4432",
-  "cat": "gas",
-  "group": "الإسكندرية",
-  "name": "مركز خدمة عملاء غاز مصر - سموحة",
-  "address": "4 ، القاهرة القاهرةالمباني الاسكنية - سموحة",
-  "hours": "",
-  "phone": "034278245",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNin2LPZg9mG2K%2FYsdmK2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4433",
-  "cat": "gas",
-  "group": "الإسكندرية",
-  "name": "مركز خدمة عملاء غاز مصر - المندرة",
-  "address": "432، طريق جمال عبد الناصر ، المندرة البحرية",
-  "hours": "",
-  "phone": "035530280",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNin2LPZg9mG2K%2FYsdmK2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4434",
-  "cat": "gas",
-  "group": "الإسكندرية",
-  "name": "مركز خدمة عملاء غاز مصر - رياضي",
-  "address": "جامع خدمات النادي الرياضي",
-  "hours": "",
-  "phone": "034278790",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNin2LPZg9mG2K%2FYsdmK2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4435",
-  "cat": "gas",
-  "group": "البحر الأحمر",
-  "name": "مركز خدمة عملاء غاز مصر - رأس شقير",
-  "address": "رأس شقير",
-  "hours": "",
-  "phone": "0653621855",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNio2K3YsSDYp9mE2KfYrdmF2LE%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4436",
-  "cat": "gas",
-  "group": "القليوبية",
-  "name": "مركز خدمة عملاء غاز مصر - بنها",
-  "address": "شارع رقم 12 ، الفيلات",
-  "hours": "",
-  "phone": "0133241387",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4437",
-  "cat": "gas",
-  "group": "الغربية",
-  "name": "مركز خدمة عملاء غاز مصر - المحلة",
-  "address": "عبدالمنعم فوق صيدلية د. سامية الصباغ",
-  "hours": "",
-  "phone": "0402200257",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4438",
-  "cat": "gas",
-  "group": "الدقهلية",
-  "name": "مركز خدمة عملاء غاز مصر - طلخا",
-  "address": "106 مستشفى طلخا العام - تقسيم العلمين",
-  "hours": "",
-  "phone": "05025412520",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4439",
-  "cat": "gas",
-  "group": "المنوفية",
-  "name": "مركز خدمة عملاء غاز مصر - مدينة السادات",
-  "address": "471 الكتلة الثانية",
-  "hours": "",
-  "phone": "0482604612",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4440",
-  "cat": "gas",
-  "group": "المنوفية",
-  "name": "مركز خدمة عملاء غاز مصر - شبين الكوم",
-  "address": "طريق كفرها",
-  "hours": "",
-  "phone": "04821752760482175286",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4441",
-  "cat": "gas",
-  "group": "الغربية",
-  "name": "مركز خدمة عملاء غاز مصر - طنطا",
-  "address": "17 ش حسن رضوان",
-  "hours": "",
-  "phone": "0403328475",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4442",
-  "cat": "gas",
-  "group": "الدقهلية",
-  "name": "مركز خدمة عملاء غاز مصر - المنصورة",
-  "address": "برج الهناء",
-  "hours": "",
-  "phone": "0402345502",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4443",
-  "cat": "gas",
-  "group": "الجيزة",
-  "name": "مركز خدمة عملاء غاز مصر - العجوزة",
-  "address": "7 ، شارع محمد رشدي ، أمام نادي طلعت حرب ، الكيت كات ، الجيزة",
-  "hours": "",
-  "phone": "0233465994023305770402330577100122478050101000958794",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4444",
-  "cat": "gas",
-  "group": "الجيزة",
-  "name": "مركز خدمة عملاء غاز مصر - الدقي",
-  "address": "6 ، شارع الخطيب ، الدقي ، القاهرة",
-  "hours": "",
-  "phone": "0233375724023336101802333501890122478050201000957696",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4445",
-  "cat": "gas",
-  "group": "القاهرة",
-  "name": "مركز خدمة عملاء غاز مصر - شبرا",
-  "address": "9 ، أبراج اغاخان ، شبرا ، القاهرة",
-  "hours": "",
-  "phone": "0222043994",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4446",
-  "cat": "gas",
-  "group": "الجيزة",
-  "name": "مركز خدمة عملاء غاز مصر - الهرم",
-  "address": "274 ، شارع الملك فيصل ، محطة المطبعة ، الجيزة",
-  "hours": "",
-  "phone": "023586793102358679320122478051901000891659",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4447",
-  "cat": "gas",
-  "group": "القاهرة",
-  "name": "مركز خدمة عملاء غاز مصر - المعادي",
-  "address": "1/4 ، شارع اللاسلكي ، المعادي ، القاهرة",
-  "hours": "",
-  "phone": "0225195273",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4448",
-  "cat": "gas",
-  "group": "القاهرة",
-  "name": "مركز خدمة عملاء غاز مصر - حلوان",
-  "address": "33 أ ، شارع احمد أنسي ، حلوان",
-  "hours": "",
-  "phone": "0228180272",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4449",
-  "cat": "gas",
-  "group": "القليوبية",
-  "name": "مركز خدمة عملاء غاز مصر - شبرا الخيمة",
-  "address": "15 ش ماي ، القاهرة",
-  "hours": "",
-  "phone": "0242242716",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4450",
-  "cat": "gas",
-  "group": "القاهرة",
-  "name": "مركز خدمة عملاء غاز مصر - الزيتون",
-  "address": "93 ، شارع طومانبي ، القاهرة",
-  "hours": "",
-  "phone": "0224513766",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4451",
-  "cat": "gas",
-  "group": "القاهرة",
-  "name": "مركز خدمة عملاء غاز مصر - عين شمس",
-  "address": "154 ، شارع جسر ، القاهرة",
-  "hours": "",
-  "phone": "0222987711",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4452",
-  "cat": "gas",
-  "group": "القاهرة",
-  "name": "مركز خدمة عملاء غاز مصر - المرج",
-  "address": "شعبان ابو العلا من شارع المرج برج حمادة فوق مستشفى تبارك",
-  "hours": "",
-  "phone": "0228738031",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4453",
-  "cat": "gas",
-  "group": "القليوبية",
-  "name": "مركز خدمة عملاء غاز مصر - القليوبية",
-  "address": "13 سمير الجهني من التلاتنيست",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4454",
-  "cat": "gas",
-  "group": "القليوبية",
-  "name": "مركز خدمة عملاء غاز مصر - الخصوص",
-  "address": "2 ش النماكي من ش ترعة الاسماعيلية",
-  "hours": "",
-  "phone": "0228884467",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4455",
-  "cat": "gas",
-  "group": "القليوبية",
-  "name": "مركز خدمة عملاء غاز مصر - الخانكة",
-  "address": "ش البطل احمد عبد العزيز بالقرب من عمر افندى اب البنك الاهلى",
-  "hours": "",
-  "phone": "0244547260",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4456",
-  "cat": "gas",
-  "group": "القليوبية",
-  "name": "مركز خدمة عملاء غاز مصر - العبور",
-  "address": "13 المجمع المصرفي للمنطقة الصناعية - بنك قناة السويس مدينة العبور",
-  "hours": "",
-  "phone": "010274496960121036222201210392222",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4457",
-  "cat": "gas",
-  "group": "الجيزة",
-  "name": "مركز خدمة عملاء غاز مصر - اللبيني",
-  "address": "20 ، ش العدوى من ش اللبيني الرئيسي ، المريوطية، هرم ، الجيزة",
-  "hours": "",
-  "phone": "02375648410101044410901022224457",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4458",
-  "cat": "gas",
-  "group": "الإسماعيلية",
-  "name": "مركز خدمة عملاء غاز مصر - الاسماعيلية",
-  "address": "231 شارع رقم 11 ، البلح",
-  "hours": "",
-  "phone": "0643206480",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2YbYp9ip",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4459",
-  "cat": "gas",
-  "group": "بورسعيد",
-  "name": "مركز خدمة عملاء غاز مصر - بورسعيد",
-  "address": "5 شارع سعيد درويش",
-  "hours": "",
-  "phone": "0663732581",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2YbYp9ip",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4460",
-  "cat": "gas",
-  "group": "جنوب سيناء",
-  "name": "مركز خدمة عملاء غاز مصر - ابو رديس",
-  "address": "مدينة ابو رديس",
-  "hours": "",
-  "phone": "0692440292",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KzZhtmI2Kgg2LPZitmG2KfYoQ%3D%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4461",
-  "cat": "gas",
-  "group": "أسوان",
-  "name": "مركز خدمة عملاء غاز مصر - أسوان",
-  "address": "كورنيش النيل ، أسوان خلف البنك الأهلي المصري",
-  "hours": "",
-  "phone": "0972465226",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=INis2YbZiNioINin2YTZiNin2K%2FZig%3D%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4462",
-  "cat": "gas",
-  "group": "الأقصر",
-  "name": "مركز خدمة عملاء غاز مصر - الأقصر",
-  "address": "شارع خالد بن الوليد ، فوق بنك الإسكندرية فرع خالد بن الوليد",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=INis2YbZiNioINin2YTZiNin2K%2FZig%3D%3D",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). الصفحة تنشر فاكس 2286401 (095) فقط بدون هاتف. المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4463",
-  "cat": "gas",
-  "group": "القاهرة",
-  "name": "مركز خدمة عملاء غاز مصر - ألماظة",
-  "address": "30 ، شارع المفتشين ، ألماظة ، مصر الجديدة ، القاهرة",
-  "hours": "",
-  "phone": "022290194202241781440224183014",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/Headquarters.aspx?BranchCity=Headquarters",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة المقرات الرئيسية الرسمية لشركة غاز مصر. المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4464",
-  "cat": "gas",
-  "group": "الجيزة",
-  "name": "مركز خدمة عملاء غاز مصر - الوراق",
-  "address": "امبابة ، كورنيش النيل ، الوراق ، الجيزة",
-  "hours": "",
-  "phone": "0235457540",
-  "official": true,
-  "sources": [
-    {
-      "url": "https://egyptgas.com.eg/Headquarters.aspx?BranchCity=Headquarters",
-      "kind": "official:egyptgas.com.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من صفحة المقرات الرئيسية الرسمية لشركة غاز مصر. المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
-},
-{
-  "id": "office-4465",
-  "cat": "ambulance",
-  "group": "الإسكندرية",
-  "name": "مركز اسعاف مستشفى الطلبة",
-  "address": "داخل مستشفى الطلبة إسبورتيج",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
-      "kind": "official:alexandria.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
-},
-{
-  "id": "office-4466",
-  "cat": "ambulance",
-  "group": "الإسكندرية",
-  "name": "مركز اسعاف سيدى جابر",
-  "address": "داخل محطة قطار سيدى جابر",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
-      "kind": "official:alexandria.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
-},
-{
-  "id": "office-4467",
-  "cat": "ambulance",
-  "group": "الإسكندرية",
-  "name": "مركز اسعاف ابيس السريع",
-  "address": "أمام بوابة مرور أبيس طريق مصر اسكندرية الزراعي",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
-      "kind": "official:alexandria.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
-},
-{
-  "id": "office-4468",
-  "cat": "ambulance",
-  "group": "الإسكندرية",
-  "name": "مركز اسعاف باكوس",
-  "address": "ش محطة السوق باكوس",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
-      "kind": "official:alexandria.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
-},
-{
-  "id": "office-4469",
-  "cat": "ambulance",
-  "group": "الإسكندرية",
-  "name": "مركز اسعاف سموحة",
-  "address": "29 ش زكي رجب - عزبة سعد - سموحة",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
-      "kind": "official:alexandria.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
-},
-{
-  "id": "office-4470",
-  "cat": "ambulance",
-  "group": "الإسكندرية",
-  "name": "نقطة اسعاف الورديان",
-  "address": "ش المكى الورديان - غرب - الاسكندرية",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
-      "kind": "official:alexandria.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
-},
-{
-  "id": "office-4471",
-  "cat": "ambulance",
-  "group": "الإسكندرية",
-  "name": "نقطة اسعاف دار اسماعيل",
-  "address": "داخل مستشفى دار اسماعيل - غرب اسكندرية",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
-      "kind": "official:alexandria.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
-},
-{
-  "id": "office-4472",
-  "cat": "ambulance",
-  "group": "الإسكندرية",
-  "name": "مركز اسعاف ابيس 8",
-  "address": "داخل وحدة طب اسرة ابيس 8",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
-      "kind": "official:alexandria.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
-},
-{
-  "id": "office-4473",
-  "cat": "ambulance",
-  "group": "الإسكندرية",
-  "name": "مركز اسعاف الحديقة الدولية",
-  "address": "ك 10 طريق مصر اسكندرية الصحراوي",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
-      "kind": "official:alexandria.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
-},
-{
-  "id": "office-4474",
-  "cat": "ambulance",
-  "group": "الإسكندرية",
-  "name": "مرفق الاسعاف الرئيسى",
-  "address": "كوم الدكة أمام البوابة الرئيسية لاستاد الاسكندرية",
-  "hours": "",
-  "phone": "",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
-      "kind": "official:alexandria.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
-},
-{
-  "id": "office-4475",
-  "cat": "ambulance",
-  "group": "شمال سيناء",
-  "name": "المركز الرئيسي وغرفة العمليات - العريش",
-  "address": "شارع فوزي المنيسي",
-  "hours": "",
-  "phone": "3360123",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
-      "kind": "official:northsinai.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
-},
-{
-  "id": "office-4476",
-  "cat": "ambulance",
-  "group": "شمال سيناء",
-  "name": "مستشفى العريش العام (نقطة إسعاف)",
-  "address": "",
-  "hours": "",
-  "phone": "3351177",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
-      "kind": "official:northsinai.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
-},
-{
-  "id": "office-4477",
-  "cat": "ambulance",
-  "group": "شمال سيناء",
-  "name": "نقطة إسعاف الريسة",
-  "address": "",
-  "hours": "",
-  "phone": "3324809",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
-      "kind": "official:northsinai.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
-},
-{
-  "id": "office-4478",
-  "cat": "ambulance",
-  "group": "شمال سيناء",
-  "name": "نقطة إسعاف الريسة 2",
-  "address": "",
-  "hours": "",
-  "phone": "3326596",
-  "official": true,
-  "sources": [
-    {
-      "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
-      "kind": "official:northsinai.gov.eg",
-      "checkedAt": "2026-12-01"
-    }
-  ],
-  "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
-}
+  {
+    "id": "office-4373",
+    "cat": "water",
+    "group": "القاهرة",
+    "name": "شركة مياه الشرب بالقاهرة",
+    "address": "42 ش رمسيس - القاهرة - امام مسجد الفتح",
+    "hours": "",
+    "phone": "257574162575782825757325",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4374",
+    "cat": "water",
+    "group": "القاهرة",
+    "name": "شركة الصرف الصحى بالقاهرة",
+    "address": "32 ش رمسيس القاهرة",
+    "hours": "",
+    "phone": "02257792930225769239",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4375",
+    "cat": "water",
+    "group": "الإسكندرية",
+    "name": "شركة مياه الشرب بالإسكندرية",
+    "address": "61 طريق الحرية، وسط البلد، قسم العطارين، الإسكندرية",
+    "hours": "",
+    "phone": "033914735",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4376",
+    "cat": "water",
+    "group": "الإسكندرية",
+    "name": "شركة الصرف الصحى بالإسكندرية",
+    "address": "أمام شارع محمد شفيق غربال – الشاطبي- الاسكندرية",
+    "hours": "",
+    "phone": "035911843035911841",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4377",
+    "cat": "water",
+    "group": "الدقهلية",
+    "name": "شركة مياه الشرب والصرف الصحى بالدقهلية",
+    "address": "المجزر- نهاية عمارات العبور - الطريق السريع",
+    "hours": "",
+    "phone": "0502219531",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4378",
+    "cat": "water",
+    "group": "الشرقية",
+    "name": "شركة مياه الشرب والصرف الصحى بالشرقية",
+    "address": "29 ش سعد زغلول – الزقازيق –خلف مديرية الإسكان",
+    "hours": "",
+    "phone": "05523025320552363792",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4379",
+    "cat": "water",
+    "group": "الغربية",
+    "name": "شركة مياه الشرب والصرف الصحى بالغربيه",
+    "address": "طنطا - اخر سور الاستاد بجوار القوي العاملة",
+    "hours": "",
+    "phone": "04034101560403410157",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4380",
+    "cat": "water",
+    "group": "كفر الشيخ",
+    "name": "شركة مياه الشرب والصرف الصحى بكفر الشيخ",
+    "address": "مدينة كفرالشيخ - ش الاستاد الرياضى - أمام مستشفى الحميات",
+    "hours": "",
+    "phone": "04732348240473221683",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4381",
+    "cat": "water",
+    "group": "دمياط",
+    "name": "شركة مياه الشرب والصرف الصحى بدمياط",
+    "address": "ميدان الدكتور على مشرفه كوبرى المعلمين سابقا",
+    "hours": "",
+    "phone": "057222468605722312310572234572",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4382",
+    "cat": "water",
+    "group": "البحيرة",
+    "name": "شركة مياه الشرب والصرف الصحى بالبحيره",
+    "address": "دمنهور، شارع الجيش المصري بجوار جزيرة البط",
+    "hours": "",
+    "phone": "04533313080453331309",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4383",
+    "cat": "water",
+    "group": "الفيوم",
+    "name": "شركة مياه الشرب والصرف الصحى بالفيوم",
+    "address": "ش النبوى المهندسين",
+    "hours": "",
+    "phone": "08463071270846303310",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4384",
+    "cat": "water",
+    "group": "بني سويف",
+    "name": "شركة مياه الشرب والصرف الصحى ببنى سويف",
+    "address": "كورنيش النيل بجوار الاستاد الرياضى",
+    "hours": "",
+    "phone": "0822156211",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4385",
+    "cat": "water",
+    "group": "المنيا",
+    "name": "شركة مياه الشرب والصرف الصحى بالمنيا",
+    "address": "ش عدنان المالكى أرض سلطان - المنيا",
+    "hours": "",
+    "phone": "08623474460862347447",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4386",
+    "cat": "water",
+    "group": "أسوان",
+    "name": "شركة مياه الشرب والصرف الصحى بأسوان",
+    "address": "محطة مياه جبل تفوق بجوار فندق سوفتيل",
+    "hours": "",
+    "phone": "0971251250",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4387",
+    "cat": "water",
+    "group": "قنا",
+    "name": "شركة مياه الشرب والصرف الصحى بقنا",
+    "address": "محطة مياه الصالحيه - الجبلاو",
+    "hours": "",
+    "phone": "09652264100965226408096522640709652264060965226405",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4388",
+    "cat": "water",
+    "group": "المنوفية",
+    "name": "شركة مياه الشرب والصرف الصحى بالمنوفية",
+    "address": "شارع محمود شاهين مبنى مدريه الاسكان والمرافق بجوار السجن العمومى لشبين الكوم - البر الشرقى - شبين الكوم",
+    "hours": "",
+    "phone": "0482176423",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4389",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "شركة مياه الشرب والصرف الصحى بالجيزة",
+    "address": "المقر المؤقت (محطة مياه إمبابه - الوراق)",
+    "hours": "",
+    "phone": "0235404917",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4390",
+    "cat": "water",
+    "group": "مطروح",
+    "name": "شركة مياه الشرب والصرف الصحى بمرسى مطروح",
+    "address": "شارع الكورنيش - بجوار الملعب الخماسى - مرسى مطروح",
+    "hours": "",
+    "phone": "04649498510464949854",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4391",
+    "cat": "water",
+    "group": "الأقصر",
+    "name": "شركة مياه الشرب والصرف الصحى بالاقصر",
+    "address": "الاقصر - شارع خالد بن الوليد - العوامية - أمام فندق سونستا",
+    "hours": "",
+    "phone": "095228240309522824030952282402",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4392",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه الشرب والصرف الصحى بأسيوط والوادي الجديد",
+    "address": "محطة مياه المرشحة الجديده نزلة عبد اللاه",
+    "hours": "",
+    "phone": "0882293471",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4393",
+    "cat": "water",
+    "group": "سوهاج",
+    "name": "شركة مياه الشرب والصرف الصحى بسوهاج",
+    "address": "سوهاج – 36 شارع التحرير – أمام نادي المعلمين",
+    "hours": "",
+    "phone": "0932301290",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4394",
+    "cat": "water",
+    "group": "البحر الأحمر",
+    "name": "شركة مياه الشرب والصرف الصحى بالبحر الأحمر",
+    "address": "الغردقة - السقالة - أبونواس - البوابة الخلفية لمحطة اليسر - بجوار مسجد اليسر",
+    "hours": "",
+    "phone": "06534445913444594065",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4395",
+    "cat": "water",
+    "group": "شمال سيناء",
+    "name": "شركة مياه الشرب والصرف الصحى لشمال وجنوب سيناء",
+    "address": "القنطرة شرق – طريق العريش (محطة مياه شمال سيناء) بجوار قسم الشرطة",
+    "hours": "",
+    "phone": "06437513170643751354",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4396",
+    "cat": "water",
+    "group": "القليوبية",
+    "name": "شركة مياه الشرب والصرف الصحى بالقليوبية",
+    "address": "موقف بنها - محطة مياه المرشحه - شارع رياح التوفيق",
+    "hours": "",
+    "phone": "013318812101331881760133188175",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4397",
+    "cat": "water",
+    "group": "الإسماعيلية",
+    "name": "شركة مياه الشرب والصرف الصحى بمدن القناه",
+    "address": "الاسماعيلية - شارع 8 – الجامعة القديمة",
+    "hours": "",
+    "phone": "0643216300",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.hcww.com.eg/subsidiaries",
+        "kind": "official:hcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "المقر الرئيسي للشركة التابعة من صفحة الشركات التابعة على موقع الشركة القابضة (العنوان والهاتف والإحداثيات منشورة على الخريطة الرسمية). الإحداثيات من نفس الخريطة."
+  },
+  {
+    "id": "office-4398",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز الكيت كات",
+    "address": "ميدان الكيت كات بجوار بنك مصر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4399",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "فرع الجامعة",
+    "address": "ش شارل ديجول - محطة مياه الجيزة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4400",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز احمد عرابي",
+    "address": "الجزيرة الوسطي بشارع أحمد عرابي اما جنيدي",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4401",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز ارض اللواء",
+    "address": "ش ترعة الزمر ارض اللواء - سلم الإليزية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4402",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز جزيرة محمد",
+    "address": "ش ترعة السواحل محطة صرف طناش",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4403",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز مزغونة",
+    "address": "قرية مزغونة - البدرشين - جيزة - طريق مصر اسيوط الغربي - محطة مياه مزغونة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4404",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز المنيرة الغربية",
+    "address": "تقاطع ش 17 مع 31 مدينة التحرير - مدينة التحرير - امبابة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4405",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز أوسيم",
+    "address": "شارع الجمهورية كوبري الزيدية بجوار محطة الصرف الصحي",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4406",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز برطس",
+    "address": "الطريق العمومي بعد مزلقان السكة الحديد بعد شارع النادي بجوار مسجد حاتم المرسلين",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4407",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز الواحات البحرية",
+    "address": "الباويطي بجوار محطة مياه التعمير شارع التعمير",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4408",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز وسط اطفيح",
+    "address": "",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4409",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز الحوامدية",
+    "address": "الساحة الشعبية - محطة مياه الحوامدية - مدينة الحوامدية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4410",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز الاخصاص",
+    "address": "محطة مياه الاخصاص - قرية الاخصاص- الصف - طريق 21 مصر - اسيوط الزراعي",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4411",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز الكداية",
+    "address": "قرية الكداية - مركز أطفيح -شارع طرد النيل- محطة مياه الكداية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4412",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز المنوات",
+    "address": "كوبري البحارة - بجوار الوحدة الصحية بالمنوات - محطة مياه المنوات",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4413",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز الشوبك",
+    "address": "قرية الشوبك الشرقي - بجوار الموقف الصف",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4414",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز صول (مقر الشركة بمحطة مياه صول)",
+    "address": "مقر الشركة يقع بمحطة مياه صول ويخدم الوحدات المحليه (اطفيح – القبابات – كفر قنديل – الكدايه- منيل السلطان – صول –البرمبل) والقرى التابعة لها",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4415",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز الرماية",
+    "address": "تقاطع شارع المحولات من شارع ترسا بجوار القياس والمعايره - الهرم",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4416",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز منشأة البكاري",
+    "address": "محطة الصرف الصحي - منشأة البكاري - كوبري نمره 4 - امام مدرسة ابن سينا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4417",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز هضبة الاهرام",
+    "address": "شارع خزان المياه هضبه الاهرام - البوابة الرابعة - امام دار الضيافة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4418",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز العمرانية",
+    "address": "ش مستشفي الصدر بجوار قسم شرطة العمرانية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4419",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز بولاق الدكرور",
+    "address": "شارع عشرة خلف محطة زنين - بولاق الدكرور",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4420",
+    "cat": "water",
+    "group": "الجيزة",
+    "name": "مركز الودي",
+    "address": "قرية الودي - محطة مياه الشرب بالودي - امام الوحدة المحلية بالودي - طريقة 21 مصر اسيوط",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.gcww.com.eg/Call_Center.aspx",
+        "kind": "official:gcww.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "مركز خدمة عملاء من صفحة مراكز خدمة العملاء بموقع شركة مياه الجيزة. الإحداثيات من خريطة جوجل المضمنة في صفحة المركز نفسه."
+  },
+  {
+    "id": "office-4421",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء أسيوط (الرئيسي)",
+    "address": "أسيوط-امتداد شارع الجيش امام مول النصر",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01278648276. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4422",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء ديروط",
+    "address": "شارع البحر الاعظم",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487781. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4423",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء أبوتيج",
+    "address": "بجوار رعاية الطفل",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487708. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4424",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء ساحل سليم",
+    "address": "شارع الجمهوريه",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487718. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4425",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء منفلوط",
+    "address": "شارع جسر ابومنديل - بجوار المعهد الأزهري",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487749. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4426",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء القوصيه",
+    "address": "امام المرور القديم",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487678. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4427",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء أبنوب",
+    "address": "شارع عثمان الغزالي بجوار المخبز الاَلي",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487737. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4428",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء مركز الفتح",
+    "address": "الناصريه أمام مركز الشرطة",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487740. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4429",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء صدفا",
+    "address": "شارع الصيانة",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487698. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4430",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء مركز البداري",
+    "address": "شارع مجلس النيابه القديم",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01284447689. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4431",
+    "cat": "water",
+    "group": "أسيوط",
+    "name": "شركة مياه أسيوط - مركز خدمة عملاء الغنايم",
+    "address": "الغنايم بحري خلف مركز الشرطة",
+    "hours": "",
+    "phone": "0882131662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://ascww.org/services/customer-care",
+        "kind": "official:ascww.org",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة خدمة العملاء الرسمية للشركة. رقم المركز المحمول المنشور: 01210487696. الهاتف الأرضي رقم عام للشركة."
+  },
+  {
+    "id": "office-4432",
+    "cat": "gas",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء غاز مصر - سموحة",
+    "address": "4 ، القاهرة القاهرةالمباني الاسكنية - سموحة",
+    "hours": "",
+    "phone": "034278245",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNin2LPZg9mG2K%2FYsdmK2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4433",
+    "cat": "gas",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء غاز مصر - المندرة",
+    "address": "432، طريق جمال عبد الناصر ، المندرة البحرية",
+    "hours": "",
+    "phone": "035530280",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNin2LPZg9mG2K%2FYsdmK2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4434",
+    "cat": "gas",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء غاز مصر - رياضي",
+    "address": "جامع خدمات النادي الرياضي",
+    "hours": "",
+    "phone": "034278790",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNin2LPZg9mG2K%2FYsdmK2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4435",
+    "cat": "gas",
+    "group": "البحر الأحمر",
+    "name": "مركز خدمة عملاء غاز مصر - رأس شقير",
+    "address": "رأس شقير",
+    "hours": "",
+    "phone": "0653621855",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNio2K3YsSDYp9mE2KfYrdmF2LE%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4436",
+    "cat": "gas",
+    "group": "القليوبية",
+    "name": "مركز خدمة عملاء غاز مصر - بنها",
+    "address": "شارع رقم 12 ، الفيلات",
+    "hours": "",
+    "phone": "0133241387",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4437",
+    "cat": "gas",
+    "group": "الغربية",
+    "name": "مركز خدمة عملاء غاز مصر - المحلة",
+    "address": "عبدالمنعم فوق صيدلية د. سامية الصباغ",
+    "hours": "",
+    "phone": "0402200257",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4438",
+    "cat": "gas",
+    "group": "الدقهلية",
+    "name": "مركز خدمة عملاء غاز مصر - طلخا",
+    "address": "106 مستشفى طلخا العام - تقسيم العلمين",
+    "hours": "",
+    "phone": "05025412520",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4439",
+    "cat": "gas",
+    "group": "المنوفية",
+    "name": "مركز خدمة عملاء غاز مصر - مدينة السادات",
+    "address": "471 الكتلة الثانية",
+    "hours": "",
+    "phone": "0482604612",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4440",
+    "cat": "gas",
+    "group": "المنوفية",
+    "name": "مركز خدمة عملاء غاز مصر - شبين الكوم",
+    "address": "طريق كفرها",
+    "hours": "",
+    "phone": "04821752760482175286",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4441",
+    "cat": "gas",
+    "group": "الغربية",
+    "name": "مركز خدمة عملاء غاز مصر - طنطا",
+    "address": "17 ش حسن رضوان",
+    "hours": "",
+    "phone": "0403328475",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4442",
+    "cat": "gas",
+    "group": "الدقهلية",
+    "name": "مركز خدمة عملاء غاز مصر - المنصورة",
+    "address": "برج الهناء",
+    "hours": "",
+    "phone": "0402345502",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNiv2YTYqtin",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4443",
+    "cat": "gas",
+    "group": "الجيزة",
+    "name": "مركز خدمة عملاء غاز مصر - العجوزة",
+    "address": "7 ، شارع محمد رشدي ، أمام نادي طلعت حرب ، الكيت كات ، الجيزة",
+    "hours": "",
+    "phone": "0233465994023305770402330577100122478050101000958794",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4444",
+    "cat": "gas",
+    "group": "الجيزة",
+    "name": "مركز خدمة عملاء غاز مصر - الدقي",
+    "address": "6 ، شارع الخطيب ، الدقي ، القاهرة",
+    "hours": "",
+    "phone": "0233375724023336101802333501890122478050201000957696",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4445",
+    "cat": "gas",
+    "group": "القاهرة",
+    "name": "مركز خدمة عملاء غاز مصر - شبرا",
+    "address": "9 ، أبراج اغاخان ، شبرا ، القاهرة",
+    "hours": "",
+    "phone": "0222043994",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4446",
+    "cat": "gas",
+    "group": "الجيزة",
+    "name": "مركز خدمة عملاء غاز مصر - الهرم",
+    "address": "274 ، شارع الملك فيصل ، محطة المطبعة ، الجيزة",
+    "hours": "",
+    "phone": "023586793102358679320122478051901000891659",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4447",
+    "cat": "gas",
+    "group": "القاهرة",
+    "name": "مركز خدمة عملاء غاز مصر - المعادي",
+    "address": "1/4 ، شارع اللاسلكي ، المعادي ، القاهرة",
+    "hours": "",
+    "phone": "0225195273",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4448",
+    "cat": "gas",
+    "group": "القاهرة",
+    "name": "مركز خدمة عملاء غاز مصر - حلوان",
+    "address": "33 أ ، شارع احمد أنسي ، حلوان",
+    "hours": "",
+    "phone": "0228180272",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4449",
+    "cat": "gas",
+    "group": "القليوبية",
+    "name": "مركز خدمة عملاء غاز مصر - شبرا الخيمة",
+    "address": "15 ش ماي ، القاهرة",
+    "hours": "",
+    "phone": "0242242716",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4450",
+    "cat": "gas",
+    "group": "القاهرة",
+    "name": "مركز خدمة عملاء غاز مصر - الزيتون",
+    "address": "93 ، شارع طومانبي ، القاهرة",
+    "hours": "",
+    "phone": "0224513766",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4451",
+    "cat": "gas",
+    "group": "القاهرة",
+    "name": "مركز خدمة عملاء غاز مصر - عين شمس",
+    "address": "154 ، شارع جسر ، القاهرة",
+    "hours": "",
+    "phone": "0222987711",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4452",
+    "cat": "gas",
+    "group": "القاهرة",
+    "name": "مركز خدمة عملاء غاز مصر - المرج",
+    "address": "شعبان ابو العلا من شارع المرج برج حمادة فوق مستشفى تبارك",
+    "hours": "",
+    "phone": "0228738031",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4453",
+    "cat": "gas",
+    "group": "القليوبية",
+    "name": "مركز خدمة عملاء غاز مصر - القليوبية",
+    "address": "13 سمير الجهني من التلاتنيست",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4454",
+    "cat": "gas",
+    "group": "القليوبية",
+    "name": "مركز خدمة عملاء غاز مصر - الخصوص",
+    "address": "2 ش النماكي من ش ترعة الاسماعيلية",
+    "hours": "",
+    "phone": "0228884467",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4455",
+    "cat": "gas",
+    "group": "القليوبية",
+    "name": "مركز خدمة عملاء غاز مصر - الخانكة",
+    "address": "ش البطل احمد عبد العزيز بالقرب من عمر افندى اب البنك الاهلى",
+    "hours": "",
+    "phone": "0244547260",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4456",
+    "cat": "gas",
+    "group": "القليوبية",
+    "name": "مركز خدمة عملاء غاز مصر - العبور",
+    "address": "13 المجمع المصرفي للمنطقة الصناعية - بنك قناة السويس مدينة العبور",
+    "hours": "",
+    "phone": "010274496960121036222201210392222",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4457",
+    "cat": "gas",
+    "group": "الجيزة",
+    "name": "مركز خدمة عملاء غاز مصر - اللبيني",
+    "address": "20 ، ش العدوى من ش اللبيني الرئيسي ، المريوطية، هرم ، الجيزة",
+    "hours": "",
+    "phone": "02375648410101044410901022224457",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2KfZh9ix2KnYp9mE2KzZitiy2Kk%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4458",
+    "cat": "gas",
+    "group": "الإسماعيلية",
+    "name": "مركز خدمة عملاء غاز مصر - الاسماعيلية",
+    "address": "231 شارع رقم 11 ، البلح",
+    "hours": "",
+    "phone": "0643206480",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2YbYp9ip",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4459",
+    "cat": "gas",
+    "group": "بورسعيد",
+    "name": "مركز خدمة عملاء غاز مصر - بورسعيد",
+    "address": "5 شارع سعيد درويش",
+    "hours": "",
+    "phone": "0663732581",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KfZhNmC2YbYp9ip",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4460",
+    "cat": "gas",
+    "group": "جنوب سيناء",
+    "name": "مركز خدمة عملاء غاز مصر - ابو رديس",
+    "address": "مدينة ابو رديس",
+    "hours": "",
+    "phone": "0692440292",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=2KzZhtmI2Kgg2LPZitmG2KfYoQ%3D%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4461",
+    "cat": "gas",
+    "group": "أسوان",
+    "name": "مركز خدمة عملاء غاز مصر - أسوان",
+    "address": "كورنيش النيل ، أسوان خلف البنك الأهلي المصري",
+    "hours": "",
+    "phone": "0972465226",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=INis2YbZiNioINin2YTZiNin2K%2FZig%3D%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4462",
+    "cat": "gas",
+    "group": "الأقصر",
+    "name": "مركز خدمة عملاء غاز مصر - الأقصر",
+    "address": "شارع خالد بن الوليد ، فوق بنك الإسكندرية فرع خالد بن الوليد",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/CustomerServices.aspx?BranchCity=INis2YbZiNioINin2YTZiNin2K%2FZig%3D%3D",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة مقرات خدمة العملاء الرسمية لشركة غاز مصر (egyptgas.com.eg). الصفحة تنشر فاكس 2286401 (095) فقط بدون هاتف. المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4463",
+    "cat": "gas",
+    "group": "القاهرة",
+    "name": "مركز خدمة عملاء غاز مصر - ألماظة",
+    "address": "30 ، شارع المفتشين ، ألماظة ، مصر الجديدة ، القاهرة",
+    "hours": "",
+    "phone": "022290194202241781440224183014",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/Headquarters.aspx?BranchCity=Headquarters",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة المقرات الرئيسية الرسمية لشركة غاز مصر. المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4464",
+    "cat": "gas",
+    "group": "الجيزة",
+    "name": "مركز خدمة عملاء غاز مصر - الوراق",
+    "address": "امبابة ، كورنيش النيل ، الوراق ، الجيزة",
+    "hours": "",
+    "phone": "0235457540",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://egyptgas.com.eg/Headquarters.aspx?BranchCity=Headquarters",
+        "kind": "official:egyptgas.com.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من صفحة المقرات الرئيسية الرسمية لشركة غاز مصر. المحافظة مستنتجة من اسم المدينة، مش منشورة على الصفحة."
+  },
+  {
+    "id": "office-4465",
+    "cat": "ambulance",
+    "group": "الإسكندرية",
+    "name": "مركز اسعاف مستشفى الطلبة",
+    "address": "داخل مستشفى الطلبة إسبورتيج",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+        "kind": "official:alexandria.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+  },
+  {
+    "id": "office-4466",
+    "cat": "ambulance",
+    "group": "الإسكندرية",
+    "name": "مركز اسعاف سيدى جابر",
+    "address": "داخل محطة قطار سيدى جابر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+        "kind": "official:alexandria.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+  },
+  {
+    "id": "office-4467",
+    "cat": "ambulance",
+    "group": "الإسكندرية",
+    "name": "مركز اسعاف ابيس السريع",
+    "address": "أمام بوابة مرور أبيس طريق مصر اسكندرية الزراعي",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+        "kind": "official:alexandria.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+  },
+  {
+    "id": "office-4468",
+    "cat": "ambulance",
+    "group": "الإسكندرية",
+    "name": "مركز اسعاف باكوس",
+    "address": "ش محطة السوق باكوس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+        "kind": "official:alexandria.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+  },
+  {
+    "id": "office-4469",
+    "cat": "ambulance",
+    "group": "الإسكندرية",
+    "name": "مركز اسعاف سموحة",
+    "address": "29 ش زكي رجب - عزبة سعد - سموحة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+        "kind": "official:alexandria.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+  },
+  {
+    "id": "office-4470",
+    "cat": "ambulance",
+    "group": "الإسكندرية",
+    "name": "نقطة اسعاف الورديان",
+    "address": "ش المكى الورديان - غرب - الاسكندرية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+        "kind": "official:alexandria.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+  },
+  {
+    "id": "office-4471",
+    "cat": "ambulance",
+    "group": "الإسكندرية",
+    "name": "نقطة اسعاف دار اسماعيل",
+    "address": "داخل مستشفى دار اسماعيل - غرب اسكندرية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+        "kind": "official:alexandria.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+  },
+  {
+    "id": "office-4472",
+    "cat": "ambulance",
+    "group": "الإسكندرية",
+    "name": "مركز اسعاف ابيس 8",
+    "address": "داخل وحدة طب اسرة ابيس 8",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+        "kind": "official:alexandria.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+  },
+  {
+    "id": "office-4473",
+    "cat": "ambulance",
+    "group": "الإسكندرية",
+    "name": "مركز اسعاف الحديقة الدولية",
+    "address": "ك 10 طريق مصر اسكندرية الصحراوي",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+        "kind": "official:alexandria.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+  },
+  {
+    "id": "office-4474",
+    "cat": "ambulance",
+    "group": "الإسكندرية",
+    "name": "مرفق الاسعاف الرئيسى",
+    "address": "كوم الدكة أمام البوابة الرئيسية لاستاد الاسكندرية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.alexandria.gov.eg/services/Daleel/Ambulance.aspx",
+        "kind": "official:alexandria.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من دليل الإسكندرية الرسمي على بوابة المحافظة (الاسم والعنوان فقط). الصفحة بدون تاريخ تحديث."
+  },
+  {
+    "id": "office-4475",
+    "cat": "ambulance",
+    "group": "شمال سيناء",
+    "name": "المركز الرئيسي وغرفة العمليات - العريش",
+    "address": "شارع فوزي المنيسي",
+    "hours": "",
+    "phone": "3360123",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
+        "kind": "official:northsinai.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
+  },
+  {
+    "id": "office-4476",
+    "cat": "ambulance",
+    "group": "شمال سيناء",
+    "name": "مستشفى العريش العام (نقطة إسعاف)",
+    "address": "",
+    "hours": "",
+    "phone": "3351177",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
+        "kind": "official:northsinai.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
+  },
+  {
+    "id": "office-4477",
+    "cat": "ambulance",
+    "group": "شمال سيناء",
+    "name": "نقطة إسعاف الريسة",
+    "address": "",
+    "hours": "",
+    "phone": "3324809",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
+        "kind": "official:northsinai.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
+  },
+  {
+    "id": "office-4478",
+    "cat": "ambulance",
+    "group": "شمال سيناء",
+    "name": "نقطة إسعاف الريسة 2",
+    "address": "",
+    "hours": "",
+    "phone": "3326596",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.northsinai.gov.eg/emergency%20services/ambulance/default.aspx?ID=2",
+        "kind": "official:northsinai.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بيان مرفق إسعاف شمال سيناء على بوابة المحافظة، تاريخ البيان فبراير 2025. الهاتف بدون كود المحافظة. نشر البيان عناوين لبعض النقاط فقط."
+  },
+  {
+    "id": "office-4479",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - ابوقير",
+    "address": "بجوار قسم شرطة ابو قير",
+    "hours": "",
+    "phone": "035621279",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4480",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - الجلاء",
+    "address": "عمارة 86 فيصل",
+    "hours": "",
+    "phone": "035370031",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4481",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - الفضالى خورشيد القبلية",
+    "address": "ش ابيدوس من شارع القاهرة أرض فضالي",
+    "hours": "",
+    "phone": "035308697",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4482",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - المندرة",
+    "address": "عمارة 40 مدينة فيصل",
+    "hours": "",
+    "phone": "035332148",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4483",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - خورشيد البحرية",
+    "address": "ش الزوايدة خلف نقطة شرطة خورشيد",
+    "hours": "",
+    "phone": "035181654",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4484",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - سيدى بشر",
+    "address": "ش البكباشي محمود العيسوي",
+    "hours": "",
+    "phone": "035710457 / 035718407",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4485",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - ابيس",
+    "address": "عمارة 26 تعاونيات سموحة",
+    "hours": "",
+    "phone": "034298873",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4486",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - السيوف",
+    "address": "ش اديب معقد عمارة غرناطة",
+    "hours": "",
+    "phone": "033301854",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4487",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - باكوس",
+    "address": "باكوس - ناصية ش 20 محطة السوق",
+    "hours": "",
+    "phone": "035015604",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4488",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - ساباباشا",
+    "address": "شارع صلاح يوسف - سابا باشا",
+    "hours": "",
+    "phone": "035830064",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4489",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - سموحة",
+    "address": "شارع ادمون فيرمون بجوار المركز الاوليمبي",
+    "hours": "",
+    "phone": "034261914",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4490",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - الابراهيمية",
+    "address": "شارع عبد المنعم سند الابراهيمية",
+    "hours": "",
+    "phone": "035923637",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4491",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - محرم بك",
+    "address": "محرم بك - ش محرم بك",
+    "hours": "",
+    "phone": "034948105",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4492",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - النصر",
+    "address": "داخل عماير شارع النصر",
+    "hours": "",
+    "phone": "034806453",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4493",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - وسط المدينة",
+    "address": "-9 شارع سيدي المتولي",
+    "hours": "",
+    "phone": "034966930",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4494",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - القبارى",
+    "address": "ش الامان الورديان",
+    "hours": "",
+    "phone": "034404211",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4495",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - الدخيلة",
+    "address": "طريق مطروح بجوار الحزب الوطني",
+    "hours": "",
+    "phone": "033102328",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4496",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - مرغم",
+    "address": "ك26 الطريق الصحراوي امام شركة العامرية للادوية",
+    "hours": "",
+    "phone": "034700323",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4497",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - العامرية",
+    "address": "العامرية - ش قسم العامرية",
+    "hours": "",
+    "phone": "034480831",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4498",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - البيطاش",
+    "address": "شارع البيطاش الرئيسى",
+    "hours": "",
+    "phone": "033085935",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4499",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - بيانكى",
+    "address": "شارع خليفة متفرع من شارع الحنيفة",
+    "hours": "",
+    "phone": "034142360",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4500",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - الهانوفيل",
+    "address": "طريق اسكندرية مطروح",
+    "hours": "",
+    "phone": "034382181 / 034373904",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4501",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - 6- أكتوبر",
+    "address": "قرية 6 أكتوبر ش 65",
+    "hours": "",
+    "phone": "033194336",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4502",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - الساحل الشمالى",
+    "address": "ك 21 داخل المحافظة",
+    "hours": "",
+    "phone": "033026950",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4503",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - برج العرب القديم",
+    "address": "أمام الديوان العام بمركز برج العرب",
+    "hours": "",
+    "phone": "034650360",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4504",
+    "cat": "electricity",
+    "group": "الإسكندرية",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - برج العرب الجديد",
+    "address": "برج العرب - محطة البنك",
+    "hours": "",
+    "phone": "034620342",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4505",
+    "cat": "electricity",
+    "group": "مرسى مطروح",
+    "name": "مركز خدمة عملاء شركة الإسكندرية لتوزيع الكهرباء - الحمام",
+    "address": "مساكن مدينة الحمام عمارة 18 أمام مركز الشباب الرياضي",
+    "hours": "",
+    "phone": "0346/4750563",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://aedc.gov.eg/AEDC.branches.html",
+        "kind": "official:aedc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "عنوان وتليفون من صفحة فروع شركة الإسكندرية لتوزيع الكهرباء الرسمية (صفحة غير مؤرخة)؛ بدون إحداثيات أو مواعيد."
+  },
+  {
+    "id": "office-4506",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - جنوب القاهره - قطاع حكومي",
+    "address": "السيده زينب، 329شارع بور سعيد ،السيدة زينب، عمارة شركة القاهرة للاسكان والتعمير",
+    "hours": "",
+    "phone": "02- 23938276 / 02- 23960378",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4507",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - حلوان - قطاع حكومي",
+    "address": "حلوان، 1ش محمد عبد المنعم خلف صيدناوى - حلوان",
+    "hours": "",
+    "phone": "02- 27847311",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4508",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - المنيل - قطاع حكومي",
+    "address": "مصر القديمه، 52شارع المنيل - القاهرة",
+    "hours": "",
+    "phone": "02- 23688053 / 02- 23685150",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4509",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - المعادى الجديدة - قطاع حكومي",
+    "address": "المعادي، عمارة 38– العمارات الكويتية – المرحلة الثالثة – المعادى الجديدة",
+    "hours": "",
+    "phone": "02- 27032648 / 02- 27032597",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4510",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - وسط القاهره - قطاع حكومي",
+    "address": "الازبكيه، 3 ش الألفى – القاهرة",
+    "hours": "",
+    "phone": "02- 25927818 02- 25911625",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4511",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - شمال القاهره - قطاع حكومي",
+    "address": "الازبكيه، 3 ش الألفى – القاهرة",
+    "hours": "",
+    "phone": "02- 25937942",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4512",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - شمال القاهره ثان - قطاع حكومي",
+    "address": "شبرا، 26 شارع دوليتان الخلفاوى ـ اغاخان",
+    "hours": "",
+    "phone": "02- 21960528",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4513",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - شرق القاهره - قطاع حكومي",
+    "address": "الزيتون، 7عمارات القوات المسلحة- حلمية الزيتون من جسر السويس3",
+    "hours": "",
+    "phone": "02- 26324179",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4514",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - ابن سندر - قطاع حكومي",
+    "address": "حدائق القبه، 12 ميدان ابن سندر – حمامات القبه",
+    "hours": "",
+    "phone": "02- 24511983",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4515",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - العباسيه - قطاع حكومي",
+    "address": "العباسيه، 5(أ)امتداد ش رمسيس ابراج الملتقى أمام برج مصرللسياحة ـ ميدان العباسية",
+    "hours": "",
+    "phone": "02- 24027451 / 02- 24027942",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4516",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مدينة نصر - قطاع حكومي",
+    "address": "مدينه نصر، 34ش بن قتيبة-الحي السابع مدينه نصر- خلف السجلات العسكرية",
+    "hours": "",
+    "phone": "02- 23896558 / 02- 23896560",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4517",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - السلام - قطاع حكومي",
+    "address": "الســلام، ش محمد متولى الشعراوى امام المدرسة المعمارية",
+    "hours": "",
+    "phone": "02- 26273604",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4518",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - بدر - قطاع حكومي",
+    "address": "مدينة بدر، مدينة بدر  - الكيلو  45 طريق السويس – الحى الاول – المجاورة الخامسة – خلف بنك مصر",
+    "hours": "",
+    "phone": "02- 28687007 / 02- 28687008",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4519",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - القاهرة الجديدة - قطاع حكومي",
+    "address": "القاهرة الجديدة، التجمع الخامس- الحى السكنى الثانى \n– المنطقة الثالثة – قطعة 16-3",
+    "hours": "",
+    "phone": "02- 25650202",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4520",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - العبور - قطاع حكومي",
+    "address": "العبور، الحى الترفيهى- خلف نادي العبور-  بلوك 3  –   قطعة 25030",
+    "hours": "",
+    "phone": "02-43101760 / 02- 43101761",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4521",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - بركه الحاج - قطاع حكومي",
+    "address": "المـــرج، ش الجمهورية من ش مؤسسة الزكاة خلف مسجد المتبولى - المرج",
+    "hours": "",
+    "phone": "02- 28701741",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4522",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - المركز الرئيسي للقطاع الحكومي",
+    "address": "السيده زينب، 5 ميدان لاظوغلى - القاهرة",
+    "hours": "",
+    "phone": "02- 27943345",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4523",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - المركز الرئيسى للقطاع العام والخاص",
+    "address": "الازبكيه، 3 ش الألفى - القاهرة",
+    "hours": "",
+    "phone": "02-25911692",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4524",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه شمال القاهره - قطاع عام وخاص",
+    "address": "شبرا، 2 ابراج أغا خان - برج سيارات الغلبان - كورنيش النيل - المظلات",
+    "hours": "",
+    "phone": "02-22027682 / 02-22025932",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4525",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - سراى القبة - قطاع عام وخاص",
+    "address": "الاميريه، 3 عمارات الاوقاف - ميدان السواح",
+    "hours": "",
+    "phone": "02-24535987",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4526",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات شمال القاهرة - قطاع عام وخاص",
+    "address": "الدرب الاحمر، أرض الفرنوانى عمارة الجوازات شبراالخيمة - القليوبية",
+    "hours": "",
+    "phone": "02-44456014",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4527",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الزاوية الحمراء - قطاع عام وخاص",
+    "address": "الزاويه الحمراء، 136 شارع الترعة البولاقيـة",
+    "hours": "",
+    "phone": "02-25795829",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4528",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الوايلى - قطاع عام وخاص",
+    "address": "العباسيه، 8 شارع مصر والسودان - العباسية",
+    "hours": "",
+    "phone": "02-24830168",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4529",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الظاهر - قطاع عام وخاص",
+    "address": "الظاهر، 5 شارع الفردوس  أمام مستشفى القوات الجوية",
+    "hours": "",
+    "phone": "02-24828307",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4530",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - روض الفرج - قطاع عام وخاص",
+    "address": "روض  الفرج، 1343 ش كورنيش النيل",
+    "hours": "",
+    "phone": "02-22026170",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4531",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - شبرا - قطاع عام وخاص",
+    "address": "شبرا، 61 شارع احمد بدوى من الترعة البولاقيـة",
+    "hours": "",
+    "phone": "02-22388959",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4532",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الساحل - قطاع عام وخاص",
+    "address": "الساحل، 14 ابراج اغاخان عمارة شركة النيل للاسكان",
+    "hours": "",
+    "phone": "02-22070829",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4533",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الزاوية الحمراء - قطاع عام وخاص",
+    "address": "الزاويه الحمراء، 1343 ش كورنيش النيل",
+    "hours": "",
+    "phone": "02-224310203",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4534",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات شمال القاهرة - قطاع عام وخاص",
+    "address": "الشرابيه، 48 شارع الصبان من شارع شركات البترول - الشرابية",
+    "hours": "",
+    "phone": "02-22342971",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4535",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام شمال القاهرة - قطاع عام وخاص",
+    "address": "شبرا، 14 ابراج اغاخان عمارة شركة النيل للاسكان",
+    "hours": "",
+    "phone": "02-22027682",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4536",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - شبرا الخيمة اول - قطاع عام وخاص",
+    "address": "شبرا، 14 ابراج اغاخان عمارة شركة النيل للاسكان",
+    "hours": "",
+    "phone": "02-42202268",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4537",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - شبرا الخيمة ثان - قطاع عام وخاص",
+    "address": "شبرا، شارع 15 مايو مجمع المصالح الحكومية - بهتيم",
+    "hours": "",
+    "phone": "02-48255471",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4538",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات شبراالخيمة - قطاع عام وخاص",
+    "address": "الدرب الاحمر، أرض الفرنوانى عمارةالجوازات شبراالخيمة",
+    "hours": "",
+    "phone": "02-44456015",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4539",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه جنوب القاهره - قطاع عام وخاص",
+    "address": "الازبكيه، 1 شارع 26 يوليو عمارة ماردينى",
+    "hours": "",
+    "phone": "02-25908798 / 02-25900420",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4540",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الأزبكية - قطاع عام وخاص",
+    "address": "الازبكيه، 9 أ - ميدان الخازندار  العتبة",
+    "hours": "",
+    "phone": "02-25905132",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4541",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - قصر النيل - قطاع عام وخاص",
+    "address": "قصر النيل، 5 شارع رشدى عابدين القاهرة",
+    "hours": "",
+    "phone": "02-23939093",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4542",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - بولاق ابو العلا - قطاع عام وخاص",
+    "address": "بولاق، 5 شارع رشدى عابدين القاهرة",
+    "hours": "",
+    "phone": "02-25902544",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4543",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - السيدة زينب - قطاع عام وخاص",
+    "address": "السيده زينب، 2 شارع أمين سامى عمارة العرائس بالقصر العينى",
+    "hours": "",
+    "phone": "02-27941639",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4544",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مصر القديمة - قطاع عام وخاص",
+    "address": "مصر القديمه، 2 شارع أمين سامى عمارة العرائس بالقصر العينى",
+    "hours": "",
+    "phone": "02-27959578",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4545",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - المعادى - قطاع عام وخاص",
+    "address": "المعادي، 38 شارع الجولف - عرب المعادى",
+    "hours": "",
+    "phone": "02-23580058",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4546",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الخليفة - قطاع عام وخاص",
+    "address": "الخليفه، 3 شارع مصطفى فاضل الحلمية الجديدة خلف قسم الدرب الأحمر",
+    "hours": "",
+    "phone": "02-23935239",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4547",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الزمالك - قطاع عام وخاص",
+    "address": "الزمالك، 3 شارع الالفى القاهرة",
+    "hours": "",
+    "phone": "02-25929267",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4548",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - البساتين - قطاع عام وخاص",
+    "address": "البساتين، عمارة رقم 9 الشطر العاشر المعادى الجديدة",
+    "hours": "",
+    "phone": "02-25186425",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4549",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات جنوب القاهرة - قطاع عام وخاص",
+    "address": "المعادي، عمارة نموذج 13 ب مساكن منخفضة التكاليف - المعادى الجديدة",
+    "hours": "",
+    "phone": "02-25186439",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4550",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه وسط القاهره - قطاع عام وخاص",
+    "address": "الازبكيه، 9 أ ميدان الخازندار - العتبة",
+    "hours": "",
+    "phone": "02-25912646",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4551",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام وسط القاهرة - قطاع عام وخاص",
+    "address": "الازبكيه، 9 أ ميدان الخازندار - العتبة",
+    "hours": "",
+    "phone": "02-25932058",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4552",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات وسط القاهرة - قطاع عام وخاص",
+    "address": "الازبكيه، 9 أ ميدان الخازندار - العتبة",
+    "hours": "",
+    "phone": "02-25915877",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4553",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات وسط القاهرة - قطاع عام وخاص",
+    "address": "الظاهر، 10 شارع سعد زغلول -الظاهر",
+    "hours": "",
+    "phone": "02-25885952",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4554",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - باب اللوق - قطاع عام وخاص",
+    "address": "باب اللوق، 2 شارع محمد محمود باب اللوق",
+    "hours": "",
+    "phone": "02-27942173",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4555",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الموسكى - قطاع عام وخاص",
+    "address": "الازبكيه، 9 أ ميدان الخازندار - العتبة",
+    "hours": "",
+    "phone": "02-25915665",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4556",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الدرب الأحمر - قطاع عام وخاص",
+    "address": "الحلمية الجديده، 3 شارع مصطفى فاضل -الحلمية الجديدة",
+    "hours": "",
+    "phone": "02-23908957",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4557",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الجمالية - قطاع عام وخاص",
+    "address": "الجماليه، 13-ا شارع المنصورية بالدراسة",
+    "hours": "",
+    "phone": "02-25929854",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4558",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - باب الشعرية - قطاع عام وخاص",
+    "address": "الظاهر، 10 شارع سعد زغلول -الظاهر",
+    "hours": "",
+    "phone": "02-25923661",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4559",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - عابدين - قطاع عام وخاص",
+    "address": "الازبكيه، 1 شارع 26 يوليو عمارة قوت القلوب",
+    "hours": "",
+    "phone": "02-65907948",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4560",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مصر - قطاع عام وخاص",
+    "address": "الازبكيه، 3 شارع الالفى القاهرة",
+    "hours": "",
+    "phone": "02-5921661",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4561",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه شرق القاهره - قطاع عام وخاص",
+    "address": "مصر الجديده، 16ش الشيخ على عبد الرازق بجوار مستشفى العيون - ميدان الحجاز",
+    "hours": "",
+    "phone": "02-26345836",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4562",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - النزهـــة - قطاع عام وخاص",
+    "address": "النزهه، شارع عبدالعزيزفهمى -  سانت فاتيما 29",
+    "hours": "",
+    "phone": "02-26343938",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4563",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مصر الجديــدة - قطاع عام وخاص",
+    "address": "مصر الجديده، شارع المقريزى - منشية البكرى 12",
+    "hours": "",
+    "phone": "02-22581268",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4564",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الزيـــتون - قطاع عام وخاص",
+    "address": "الزيتون، شارع بن الحكم - حلمية الزيتون 16",
+    "hours": "",
+    "phone": "02-26331842",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4565",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مدينة نصر اول - قطاع عام وخاص",
+    "address": "النزهه، عمارات العبور للقوات المسلحة النزهه 59",
+    "hours": "",
+    "phone": "02-24176618",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4566",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مدينة نصر    ثان - قطاع عام وخاص",
+    "address": "مدينه نصر، 44 ش الدكتور محمود فتحى – المنطقه التاسعه",
+    "hours": "",
+    "phone": "02-26704584",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4567",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مدينة السلام - قطاع عام وخاص",
+    "address": "الســلام، ش حى السلام –امام نادى 6 اكتوبر",
+    "hours": "",
+    "phone": "02-22817425",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4568",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام شرق - قطاع عام وخاص",
+    "address": "مصر الجديده، مساكن مصرللتعمير خلف مساكن شيراتون 19",
+    "hours": "",
+    "phone": "02-22670017",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4569",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - المـــرج - قطاع عام وخاص",
+    "address": "المـــرج، عزبه النخل- مساكن عثمان – بلوك 22",
+    "hours": "",
+    "phone": "02-44941004",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4570",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات شرق القاهرة أول - قطاع عام وخاص",
+    "address": "مصر الجديده، مساكن مصرللتعمير خلف مساكن شيراتون 19",
+    "hours": "",
+    "phone": "02-22675912",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4571",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات شرق القاهرة - قطاع عام وخاص",
+    "address": "الزيتون، شارع بن الحكم حلمية الزيتون 16",
+    "hours": "",
+    "phone": "02-26339553",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4572",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - المطــريــة - قطاع عام وخاص",
+    "address": "المطريه، شارع ترعة الجبل أمام محطةالمترو 418",
+    "hours": "",
+    "phone": "02-22506549",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4573",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - عين شمــس - قطاع عام وخاص",
+    "address": "عين شمس، شارع احمدعصمت ناصية شارع عين شمس  31",
+    "hours": "",
+    "phone": "02-24912948",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4574",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات شرق القاهرة ثان - قطاع عام وخاص",
+    "address": "عين شمس، شارع احمد عصمت ناصية شارع عين شمس  31",
+    "hours": "",
+    "phone": "02-24973492",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4575",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - منشيـة البكــرى - قطاع عام وخاص",
+    "address": "الزيتون، شارع بن الحكم ميدان حلميةالزيتون 14",
+    "hours": "",
+    "phone": "02-26328600",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4576",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - العبــور - قطاع عام وخاص",
+    "address": "العبور، ش حى السلام –امام نادى 6 اكتوبر",
+    "hours": "",
+    "phone": "22795060-02",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4577",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه حلوان - قطاع عام وخاص",
+    "address": "حلوان، شارع لطيف الغربى بجوار مدرسةام الابطال",
+    "hours": "",
+    "phone": "02-27646209",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4578",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - حلوان - قطاع عام وخاص",
+    "address": "حلوان، شارع لطيف الغربى بجوار مدرسةام الابطال",
+    "hours": "",
+    "phone": "02-25561699",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4579",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - 15 مايو - قطاع عام وخاص",
+    "address": "مايـو 15، مجاورة 3 بجوار جهاز مدينة 15 مايو",
+    "hours": "",
+    "phone": "02-25504918",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4580",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - الصــف - قطاع عام وخاص",
+    "address": "حلوان، شارع السوق القديم الصف",
+    "hours": "",
+    "phone": "02-28621549",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4581",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات حلوان - قطاع عام وخاص",
+    "address": "حلوان، شارع لطيف الغربى بجوار مدرسة ام الابطال",
+    "hours": "",
+    "phone": "02-27646208",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4582",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات حلوان - قطاع عام وخاص",
+    "address": "حلوان، شارع لطيف الغربى خلف مستشفى النصربحلوان",
+    "hours": "",
+    "phone": "02-25562745",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4583",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام حلوان - قطاع عام وخاص",
+    "address": "حلوان، شارع لطيف الغربى خلف مستشفى النصربحلوان",
+    "hours": "",
+    "phone": "02-25564420",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4584",
+    "cat": "insurance",
+    "group": "القاهره",
+    "name": "مكتب التأمينات الاجتماعية - مقر رئاسة الهيئة",
+    "address": "الازبكيه، 8 ش الألفى - القاهرة",
+    "hours": "",
+    "phone": "02-25934747 ، 02-25913215",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4585",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - برج العرب - قطاع حكومي",
+    "address": "برج العرب، المجاورة الأولى – الحى السكنى  – ش المحكمة القديمة- برج العرب الجديدة",
+    "hours": "",
+    "phone": "03-4600092",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4586",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - شرق الاسكندريه - قطاع حكومي",
+    "address": "سيدي جابر، 21 ش المشير احمد اسماعيل، عمارة برج السواحل ، سيدى جابر",
+    "hours": "",
+    "phone": "03-5241780 / 03-5240074",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4587",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - السيوف - قطاع حكومي",
+    "address": "المنتزه، 119ش جميلة ابو حريد- السيوف- الاسكندرية",
+    "hours": "",
+    "phone": "03-5013333 / 03-5067606",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4588",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - غرب الاسكندريه - قطاع حكومي",
+    "address": "المنشيه، 23 ش النصر ـ المنشية",
+    "hours": "",
+    "phone": "03-4842480 / 03-4877839",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4589",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - العجمى - قطاع حكومي",
+    "address": "الدخيله، البيطاش- خلف جراج النقل العام - العجمى",
+    "hours": "",
+    "phone": "03-3017879",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4590",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه شرق الإسكندرية - قطاع عام وخاص",
+    "address": "العطارين، 66 طريق الحرية - العطارين",
+    "hours": "",
+    "phone": "03-486865603-4862909",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4591",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات وسط - قطاع عام وخاص",
+    "address": "الدخيله، 31 شارع الجلاء فيكتوريا",
+    "hours": "",
+    "phone": "03-5250277",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4592",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - الرمل - قطاع عام وخاص",
+    "address": "الرمل، 14 شارع المصحة  - بلوكلى",
+    "hours": "",
+    "phone": "03-5244288",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4593",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - سيدى جابر - قطاع عام وخاص",
+    "address": "سيدي جابر، 18شارع اسنا - كامب شيزار",
+    "hours": "",
+    "phone": "03-5979973",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4594",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - العطارين - قطاع عام وخاص",
+    "address": "العطارين، 41شارع السلطان حسين محرم بك",
+    "hours": "",
+    "phone": "03-4801696",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4595",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - الحرية - قطاع عام وخاص",
+    "address": "الرمل، 705 طريق الحرية لوران",
+    "hours": "",
+    "phone": "03-5702665",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4596",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - المنتزه - قطاع عام وخاص",
+    "address": "المنتزه، 15 شارع ملك حفنــى فيكتوريا",
+    "hours": "",
+    "phone": "03-5381955",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4597",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - السيوف - قطاع عام وخاص",
+    "address": "المنتزه، عمارات نورالهدى  نموذج رقم 3هـ السيوف",
+    "hours": "",
+    "phone": "03-3301727",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4598",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - باب شرق - قطاع عام وخاص",
+    "address": "باب شرقي، 41 شارع السلطان حسين محرم بك",
+    "hours": "",
+    "phone": "03-4800352",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4599",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات اسكندرية - قطاع عام وخاص",
+    "address": "المنشيه، شارع السبع بنات - المنشية",
+    "hours": "",
+    "phone": "03-4839605",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4600",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام اسكندرية - قطاع عام وخاص",
+    "address": "العطارين، 31 شارع صفيةزغلول - العطارين",
+    "hours": "",
+    "phone": "03-3920746",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4601",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه غرب الإسكندرية - قطاع عام وخاص",
+    "address": "العطارين، 66 طريق الحرية - العطارين",
+    "hours": "",
+    "phone": "03-4868655",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4602",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - الجمــرك - قطاع عام وخاص",
+    "address": "الجمرك، 10شارع كنيسة دميانة من سعد زغلول - محطة الرمل - العطارين",
+    "hours": "",
+    "phone": "03-4846398",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4603",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - برج العرب - قطاع عام وخاص",
+    "address": "برج العرب، عمارة2 المجاورة9 - طريق المحكمة -برج العرب",
+    "hours": "",
+    "phone": "03-4591334",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4604",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - اللبان - قطاع عام وخاص",
+    "address": "اللبان، عمارة برج الثغر شارع صفية زغلول",
+    "hours": "",
+    "phone": "03-3925613",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4605",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - المنشية - قطاع عام وخاص",
+    "address": "المنشيه، 5ميدان التحرير - المنشية",
+    "hours": "",
+    "phone": "03-4868048",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4606",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - كـــرمــوز - قطاع عام وخاص",
+    "address": "كرموز، 10 ميدان الرصافة - كرموز",
+    "hours": "",
+    "phone": "03-4930452",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4607",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - محــرم بــك - قطاع عام وخاص",
+    "address": "محرم بك، شارع نبيل توفيق رياض  جرين سابقا",
+    "hours": "",
+    "phone": "03-4972118",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4608",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - ميناء البصل - قطاع عام وخاص",
+    "address": "مينا البصل، 16 شارع مينال متفرع من شارع الشهداء",
+    "hours": "",
+    "phone": "03-4808202",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4609",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات غرب - قطاع عام وخاص",
+    "address": "العطارين، 11شارع سيدى الخياشى كوم الدكه",
+    "hours": "",
+    "phone": "03-3925356",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4610",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - الدخيلـــة - قطاع عام وخاص",
+    "address": "الدخيله، العجمى بيطاش  - عمارة برج الامراء",
+    "hours": "",
+    "phone": "03-3088131",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4611",
+    "cat": "insurance",
+    "group": "الاسكندريه",
+    "name": "مكتب التأمينات الاجتماعية - العامـــريــة - قطاع عام وخاص",
+    "address": "العامريه / اسكندريه، شارع السوق - العامريه",
+    "hours": "",
+    "phone": "03-4482892",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4612",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - بور فؤاد - قطاع حكومي",
+    "address": "قسـم بور فؤاد، ش حسن احمد حسن بجوار مسجد حمزة  بورفؤاد - بورسعيد",
+    "hours": "",
+    "phone": "066-3410387 / 066-3410397",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4613",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - بور سعيد - قطاع حكومي",
+    "address": "الشرق، ارض السيدة نفيسة قطعة 38 امام القوى العاملة حى الضواحى",
+    "hours": "",
+    "phone": "066-3724903",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4614",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه بور سعيد - قطاع عام وخاص",
+    "address": "الشرق، شارع الجمهورية مجمع البريد-الاستثمارى",
+    "hours": "",
+    "phone": "066-3224682",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4615",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - بورسعيد ثان - قطاع عام وخاص",
+    "address": "قسـم بور فؤاد، مساكن الفيشا عمارة 5 الدور الارضى",
+    "hours": "",
+    "phone": "066-3230874",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4616",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - بور فـــؤاد - قطاع عام وخاص",
+    "address": "قسـم بور فؤاد، بورفؤاد مساكن الحزب الوطنى حى 1 الدور",
+    "hours": "",
+    "phone": "066-3400008",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4617",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - بورسعيد اول - قطاع عام وخاص",
+    "address": "الشرق، شارع الجمهورية مجمع البريد-الاستثمارى",
+    "hours": "",
+    "phone": "066-3230875",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4618",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - الميناء - قطاع عام وخاص",
+    "address": "الميناء، مؤقتبرج الغريب ش دمشق امام قسم المينا",
+    "hours": "",
+    "phone": "066-3221920",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4619",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - سيارات بورسعيد - قطاع عام وخاص",
+    "address": "الشرق، مساكن العاشر من رمضان الدور الارضى",
+    "hours": "",
+    "phone": "066-3221992",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4620",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - بورسعيد ثالث - قطاع عام وخاص",
+    "address": "الشرق، برج الغريب ش  دمشق امام قسم المناخ",
+    "hours": "",
+    "phone": "066-3240091",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4621",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات بورسعيد - قطاع عام وخاص",
+    "address": "الشرق، شارع الجمهورية مجمع البريد-الاستثمارى",
+    "hours": "",
+    "phone": "066-3225767",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4622",
+    "cat": "insurance",
+    "group": "بورسعيد",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام بورسعيد - قطاع عام وخاص",
+    "address": "الشرق، شارع الجمهورية مجمع البريد-الاستثمارى",
+    "hours": "",
+    "phone": "066-3230876",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4623",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - الاسماعيليه - قطاع حكومي",
+    "address": "مركز الاسماعيليه، حى الشيخ زايد 8 حوض شجرة العبيد امام شركة توزيع كهرباء القناة ـ الإسماعيلية",
+    "hours": "",
+    "phone": "064-3202307 / 064-3215917 / 064-3228767",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4624",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - التل الكبير - قطاع حكومي",
+    "address": "التل الكبير، التل الكبير – بجوارمركز شرطة التل الكبير و الإدارة الزراعية يسار ترعة الإسماعيلية",
+    "hours": "",
+    "phone": "064-3934216 / 064-3934217",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4625",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه الإسماعيلية - قطاع عام وخاص",
+    "address": "الاسماعيليه اول، شارع اسكندرية واسماعيل سرى",
+    "hours": "",
+    "phone": "06-43913020 / 06-43913020",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4626",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - الاسماعيلية اول - قطاع عام وخاص",
+    "address": "الاسماعيليه اول، 17 شارع الامام على - الاسماعيلية",
+    "hours": "",
+    "phone": "064-3921892",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4627",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات فايد - قطاع عام وخاص",
+    "address": "فايد، مساكن منخفضةالتكاليف عمارة3شقة2-فايد",
+    "hours": "",
+    "phone": "064-3663058",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4628",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - المستقبل - قطاع عام وخاص",
+    "address": "المستقبل، مدينة المستقبل - الاسماعيلية",
+    "hours": "",
+    "phone": "064-3492086",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4629",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الاسماعيلية - قطاع عام وخاص",
+    "address": "الاسماعيليه اول، الشيخ زايد الشارع التجارى عمارات عبدون",
+    "hours": "",
+    "phone": "064-3118457",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4630",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات   الاسماعيلية - قطاع عام وخاص",
+    "address": "الاسماعيليه اول، 17 شارع الامام على الاسماعيلية",
+    "hours": "",
+    "phone": "064-3921893",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4631",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - اسماعيلية ثان - قطاع عام وخاص",
+    "address": "الاسماعيليه تان، حي الشيخ زايد الشارع التجارى عمارات عبدون",
+    "hours": "",
+    "phone": "064-3118456",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4632",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام الآسماعيلية - قطاع عام وخاص",
+    "address": "الاسماعيليه اول، 17شارع الامام على - الاسماعيلية",
+    "hours": "",
+    "phone": "064-3921895",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4633",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - التل الكبير - قطاع عام وخاص",
+    "address": "التل الكبير، عمارات الاوقاف شارع احمدعرابى التل الكبير",
+    "hours": "",
+    "phone": "064-3961262",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4634",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - القنطرة شرق - قطاع عام وخاص",
+    "address": "القنطره شرق، القنطرة شرق بجوار الوحدة المحلية",
+    "hours": "",
+    "phone": "064-3750608",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4635",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - القنطرة غرب - قطاع عام وخاص",
+    "address": "القنطره غرب، شارع الجيش - خلف محكمة الاسرة - القنطرةغرب",
+    "hours": "",
+    "phone": "064-3561387",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4636",
+    "cat": "insurance",
+    "group": "الاسماعيليه",
+    "name": "مكتب التأمينات الاجتماعية - فايد - قطاع عام وخاص",
+    "address": "فايد، فايد بجوار مركز شرطة مدينة فايد",
+    "hours": "",
+    "phone": "064-3664014",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4637",
+    "cat": "insurance",
+    "group": "السويس",
+    "name": "مكتب التأمينات الاجتماعية - السويس - قطاع حكومي",
+    "address": "السويس، ش هدى شعراوي، مساكن الغريب،امام مديرية الطب البيطرى",
+    "hours": "",
+    "phone": "062-3191343 / 062-3191248",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4638",
+    "cat": "insurance",
+    "group": "السويس",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه السويس - قطاع عام وخاص",
+    "address": "السويس، مجمع المصالح الحكومية -السويس  1",
+    "hours": "",
+    "phone": "062-3194565",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4639",
+    "cat": "insurance",
+    "group": "السويس",
+    "name": "مكتب التأمينات الاجتماعية - السويس اول - قطاع عام وخاص",
+    "address": "السويس، مجمع المصالح الحكومية -السويس  1",
+    "hours": "",
+    "phone": "062-3331345",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4640",
+    "cat": "insurance",
+    "group": "السويس",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات السويس - قطاع عام وخاص",
+    "address": "السويس، مجمع المصالح الحكومية -السويس  1",
+    "hours": "",
+    "phone": "062-3331346",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4641",
+    "cat": "insurance",
+    "group": "السويس",
+    "name": "مكتب التأمينات الاجتماعية - سيارات السويس - قطاع عام وخاص",
+    "address": "السويس، مجمع المصالح الحكومية -السويس  1",
+    "hours": "",
+    "phone": "062-3331341",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4642",
+    "cat": "insurance",
+    "group": "السويس",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام السويس - قطاع عام وخاص",
+    "address": "السويس، عمارة 16ح الشركة العربية -الصباح",
+    "hours": "",
+    "phone": "062-3570749",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4643",
+    "cat": "insurance",
+    "group": "السويس",
+    "name": "مكتب التأمينات الاجتماعية - الأربعـــين - قطاع عام وخاص",
+    "address": "الاربعين، شارع الجيش  بالمثلث",
+    "hours": "",
+    "phone": "062-3331344",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4644",
+    "cat": "insurance",
+    "group": "السويس",
+    "name": "مكتب التأمينات الاجتماعية - فيــــصل - قطاع عام وخاص",
+    "address": "قسـم شـرطه فيصـل، فيصل - السويس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4645",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - دمياط - قطاع حكومي",
+    "address": "مدينه دمياط، ش الجلاء ،عمارة ( 68 ) الاوقاف الدور الثانى ـ \nالاعصر مساكن التعاونيات - الدور الارضى",
+    "hours": "",
+    "phone": "057-2323931 / 057-2340902",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4646",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - دمياط الجديدة - قطاع حكومي",
+    "address": "مدينه دمياط الجديده، دمياط الجديدة – المنطقة المركزية –المرحلة الثانية – قطعة 18-4",
+    "hours": "",
+    "phone": "057-2414236 / 057-2414263",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4647",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه دمياط - قطاع عام وخاص",
+    "address": "مدينه دمياط، الأعصر أمام شركة كهرباء رابع بجوار الكوبرى",
+    "hours": "",
+    "phone": "057-2322832",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4648",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - دمياط أول - قطاع عام وخاص",
+    "address": "مدينه دمياط، شارع الكورنيش  سعد زغلول عمارة الخياط",
+    "hours": "",
+    "phone": "057-2348642",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4649",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - راس  البر - قطاع عام وخاص",
+    "address": "قسـم راس  البر، ش  الفنار عزبة البرج  مركز دمياط",
+    "hours": "",
+    "phone": "057-2700787",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4650",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - كفر سعد - قطاع عام وخاص",
+    "address": "مركز كفر سعد، مدينة كفرسعد الطريق الرئيسى ملك حسن سا",
+    "hours": "",
+    "phone": "057-600769",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4651",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - فارسكور - قطاع عام وخاص",
+    "address": "مركز فارسكور، ش  الهلالى خلف مستشفى الحى - فارسكور",
+    "hours": "",
+    "phone": "057-440643",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4652",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام دمياط - قطاع عام وخاص",
+    "address": "مدينه دمياط، عمارة الاوقاف بجوار المحكمة - دمياط",
+    "hours": "",
+    "phone": "057-347858",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4653",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - الزرقا - قطاع عام وخاص",
+    "address": "الزرقا، الزرقا - خلف مركز الشرطة",
+    "hours": "",
+    "phone": "057-850813",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4654",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - دمياط الجديدة - قطاع عام وخاص",
+    "address": "مدينه دمياط الجديده، 8دمياط الجديدةالحى 2 المجاورة 2 عمارة",
+    "hours": "",
+    "phone": "057-401434",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4655",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - سيارات دمياط الجديدة - قطاع عام وخاص",
+    "address": "مدينه دمياط الجديده، دمياط الجديده",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4656",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - دمياط ثان - قطاع عام وخاص",
+    "address": "مدينه دمياط، دمياط",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4657",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات دمياط - قطاع عام وخاص",
+    "address": "مدينه دمياط، عمارة الاوقاف بجوار محكمة دمياط",
+    "hours": "",
+    "phone": "057-347857",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4658",
+    "cat": "insurance",
+    "group": "دمياط",
+    "name": "مكتب التأمينات الاجتماعية - سيارات دمياط - قطاع عام وخاص",
+    "address": "مدينه دمياط، عمارة الاوقاف شركة التأمين الأعصر دمياط",
+    "hours": "",
+    "phone": "057-324019",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4659",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - الدقهليه - قطاع حكومي",
+    "address": "المنصوره ثان، مساكن الشناوىـ ش سعد زغلولـ أمام قسم ثان",
+    "hours": "",
+    "phone": "050-2260196 / 050-2223964",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4660",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - ميت غمر - قطاع حكومي",
+    "address": "مركز ميت غمر، 3 عمارات بنك التعمير والاسكان بجوار كوبرى الصافورية",
+    "hours": "",
+    "phone": "050-6963375",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4661",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - دكرنس - قطاع حكومي",
+    "address": "مركز دكرنس، ش البحر امام كوبرى الحاج مصباح",
+    "hours": "",
+    "phone": "050-7477792",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4662",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - المنزلة - قطاع حكومي",
+    "address": "مركز المنزله، ش المرور القديم متفرع من ش الرياح خلف مدرسة الصنايع نظام الخمس سنوات",
+    "hours": "",
+    "phone": "050-3607028 / 050-3607014",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4663",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - بلقاس دقهلية - قطاع حكومي",
+    "address": "مركز بلقاس، بلقاس - خلف بنك ناصر بجوار مساكن المشروع الكهربائى",
+    "hours": "",
+    "phone": "050-2782943",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4664",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - اجا - قطاع حكومي",
+    "address": "مركز اجا، ش السكة الجديدة- أجا - الدقهلية",
+    "hours": "",
+    "phone": "050-6444890 / 050-6444889",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4665",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه الدقهلية - قطاع عام وخاص",
+    "address": "المنصوره اول، شارع  ابن لقمان - أمام كوبرى طلخا - المنصورة",
+    "hours": "",
+    "phone": "050-2243713",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4666",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - المنصورة اول - قطاع عام وخاص",
+    "address": "المنصوره اول، المنصورة شارع نعيم المحافظ بمدينة السلام رقم 3",
+    "hours": "",
+    "phone": "050-2243713",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4667",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - المنصورة ثان - قطاع عام وخاص",
+    "address": "المنصوره ثان، عمارت الأوقاف حى الدراسات - المنصورة",
+    "hours": "",
+    "phone": "050-2338611",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4668",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - اجا - قطاع عام وخاص",
+    "address": "مركز اجا، اجا شارع بورسعيد",
+    "hours": "",
+    "phone": "050-2645585",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4669",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - المطرية - قطاع عام وخاص",
+    "address": "المطريه، شارع سليمان و عبد المنعم سلام",
+    "hours": "",
+    "phone": "050-7750526",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4670",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - بلقاس - قطاع عام وخاص",
+    "address": "مركز بلقاس، بلقاس  شارع الثورة",
+    "hours": "",
+    "phone": "050-2781331",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4671",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - ميت غمر اول - قطاع عام وخاص",
+    "address": "قسم ميت غمر، ميت غمر - شارع الحرية",
+    "hours": "",
+    "phone": "050-9603970",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4672",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - دكرنس - قطاع عام وخاص",
+    "address": "مركز دكرنس، ميت مجاهد شارع عمر إبن الخطاب - دكرنس",
+    "hours": "",
+    "phone": "050-7474109",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4673",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - السنبلاوين - قطاع عام وخاص",
+    "address": "مركز السنبلاوين، السنبلاوين - حى الحوال",
+    "hours": "",
+    "phone": "050-6690740",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4674",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - شربين - قطاع عام وخاص",
+    "address": "مركز شربين، شربين شارع جمال الدين الافغانى",
+    "hours": "",
+    "phone": "050-7923875",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4675",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات المنزلة - قطاع عام وخاص",
+    "address": "مركز المنزله، المنزلة شارع بورسعيد",
+    "hours": "",
+    "phone": "050-700565",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4676",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - منية النصر - قطاع عام وخاص",
+    "address": "منيه النصر، منية النصر شارع الازهر",
+    "hours": "",
+    "phone": "050-7495624",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4677",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات ميت غمر - قطاع عام وخاص",
+    "address": "قسم ميت غمر، ميت غمر شارع قاعود",
+    "hours": "",
+    "phone": "050-6909314",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4678",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الدقهلية - قطاع عام وخاص",
+    "address": "المنصوره اول، المنصورة شارعى قناة السويس والفلكى-توريل",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4679",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام الدقهلية - قطاع عام وخاص",
+    "address": "المنصوره اول، المنصورة شارعى قناة السويس والفلكى-توريل",
+    "hours": "",
+    "phone": "050-2334201",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4680",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - ميت غمر ثان - قطاع عام وخاص",
+    "address": "قسم ميت غمر، ميت غمر -شارع الحرية",
+    "hours": "",
+    "phone": "050-6903680",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4681",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - المنزلة - قطاع عام وخاص",
+    "address": "مركز المنزله، المنزلة شارع بورسعيد",
+    "hours": "",
+    "phone": "05-0700368",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4682",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - طلخا - قطاع عام وخاص",
+    "address": "مركز طلخا، طلخا شارع تقسيم يونس",
+    "hours": "",
+    "phone": "050-2526774",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4683",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - المنصورة ثالث - قطاع عام وخاص",
+    "address": "المنصوره اول، عمارت الأوقاف حى الدراسات - المنصورة",
+    "hours": "",
+    "phone": "050-2339601",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4684",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات بلقاس - قطاع عام وخاص",
+    "address": "مركز بلقاس، بلقاس  شارع الثورة",
+    "hours": "",
+    "phone": "050-2781331",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4685",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات دكرنس - قطاع عام وخاص",
+    "address": "مركز دكرنس، ميت مجاهد شارع عمر إبن الخطاب - دكرنس",
+    "hours": "",
+    "phone": "050-7420200",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4686",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - الجمالية - قطاع عام وخاص",
+    "address": "قسـم شـرطه الجـماليه، ش الجيش",
+    "hours": "",
+    "phone": "050-7734324",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4687",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات السنبلاوين - قطاع عام وخاص",
+    "address": "مركز السنبلاوين، السنبلاوين حى الحوال",
+    "hours": "",
+    "phone": "050-6683514",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4688",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - نبروه - قطاع عام وخاص",
+    "address": "مركز نبروة، نبروه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4689",
+    "cat": "insurance",
+    "group": "الدقهليه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات شربيين - قطاع عام وخاص",
+    "address": "مركز شربين، شربين شارع جمال الدين الافغانى",
+    "hours": "",
+    "phone": "050-7923875",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4690",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - الشرقيه - قطاع حكومي",
+    "address": "قسم اول الزقازيق، ش. فاروق ، أرض المحلج ، خلف موقف بلبيس",
+    "hours": "",
+    "phone": "055-2283415 / 055-2287241",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4691",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - ابو كبير - قطاع حكومي",
+    "address": "مركز ابو كبير، أرض الخزانات – سوارس- بجوار مكتب البريد الجديد",
+    "hours": "",
+    "phone": "055-3505786",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4692",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - ههيا - قطاع حكومي",
+    "address": "مركز ههيا، حى العساكرة ، بلوك 1 ، مدخل 1 مقابل الكوبرى – عمارات مجلس المدينة",
+    "hours": "",
+    "phone": "055-2565351",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4693",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - فاقوس - قطاع حكومي",
+    "address": "مركز فاقوس، بجوار مسجد النور – ش ترعة السماعنة – فاقوس - الشرقية",
+    "hours": "",
+    "phone": "055-3986064",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4694",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه الشرقيه - قطاع عام وخاص",
+    "address": "قسم اول الزقازيق، برج المحافظة بالزقازيق",
+    "hours": "",
+    "phone": "055-2302396",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4695",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - الزقازيق اول - قطاع عام وخاص",
+    "address": "قسم اول الزقازيق، 3 شارع نعيــم بالزقازيق",
+    "hours": "",
+    "phone": "055-2303235",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4696",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - ابو حماد - قطاع عام وخاص",
+    "address": "مركز ابوحماد، شارع بورسعيد أبو حماد",
+    "hours": "",
+    "phone": "055-3400273",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4697",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - ابوكبير - قطاع عام وخاص",
+    "address": "مركز ابو كبير، أول شارع عبدالعزيزعلى - أبو كبير",
+    "hours": "",
+    "phone": "055-3500308",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4698",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - بلبيس - قطاع عام وخاص",
+    "address": "مركز بلبيس، مجمع المصالح بمجلس المدينة - بلبيس",
+    "hours": "",
+    "phone": "055-2850319",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4699",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - ديرب نجم - قطاع عام وخاص",
+    "address": "مركز ديرب نجم، مجمع المصالح بمدينة ديرب نجم",
+    "hours": "",
+    "phone": "055-3762738",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4700",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - فاقوس اول - قطاع عام وخاص",
+    "address": "مركز فاقوس، شارع أبو الحسن المنشية- فاقوس",
+    "hours": "",
+    "phone": "055-3972439",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4701",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - منيا القمح اول - قطاع عام وخاص",
+    "address": "مركز منيا القمح، شارع سعد زغلول الطريق السريع منيا القمح",
+    "hours": "",
+    "phone": "055-4660359",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4702",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - ههيا - قطاع عام وخاص",
+    "address": "مركز ههيا، شارع سعد زغلول - ههيا",
+    "hours": "",
+    "phone": "055-2564817",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4703",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - كفر صقر - قطاع عام وخاص",
+    "address": "مركز كفر صقر، مساكن مجلس المدينة بجوار الجوازات",
+    "hours": "",
+    "phone": "055-3186486",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4704",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الشرقية - قطاع عام وخاص",
+    "address": "قسم اول الزقازيق، أعلى ادارة المرور- طريق العصلوجى - الزقازيق",
+    "hours": "",
+    "phone": "055-2421505",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4705",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات الشرقية - قطاع عام وخاص",
+    "address": "قسم اول الزقازيق، 15 شارع وادى النيل الزقازيق",
+    "hours": "",
+    "phone": "055-2291877",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4706",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام الشرقية - قطاع عام وخاص",
+    "address": "قسم اول الزقازيق، شارع القومية - مساكن الاشارة أعلى التعبئة - الزقازيق",
+    "hours": "",
+    "phone": "055-2304104",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4707",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - الزقازيق ثان - قطاع عام وخاص",
+    "address": "قسم اول الزقازيق، 15 شارع وادى النيل - الزقازيق",
+    "hours": "",
+    "phone": "055-2295560",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4708",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات ديرب نجم - قطاع عام وخاص",
+    "address": "مركز ديرب نجم، مساكن المدينة بمدينة ديرب نجم",
+    "hours": "",
+    "phone": "055-3760774",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4709",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - الحسينية - قطاع عام وخاص",
+    "address": "مركز الحسينيه، شارع المحكمة بجوار مجلس المدينة",
+    "hours": "",
+    "phone": "055-2776512",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4710",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - مشتول السوق - قطاع عام وخاص",
+    "address": "مشتول السوق، شارع سيدى عز الدين - مشتول السوق",
+    "hours": "",
+    "phone": "055-2570351",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4711",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - القرين - قطاع عام وخاص",
+    "address": "مركز القرين، شارع عمربن الخطاب - القرين",
+    "hours": "",
+    "phone": "055-3440163",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4712",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - الابراهيمية - قطاع عام وخاص",
+    "address": "الابراهيميه، مساكن مجلس المدينة بجوار المحكمة",
+    "hours": "",
+    "phone": "055-2560611",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4713",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - الزقازيق ثالث - قطاع عام وخاص",
+    "address": "قسم اول الزقازيق، 3 شارع نعيــم بالزقازيق",
+    "hours": "",
+    "phone": "055-3440163",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4714",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - القنايات - قطاع عام وخاص",
+    "address": "قسم شرطه القنايات، شارع مدرسة النصر الابتدائية- ش ترعة القنايات",
+    "hours": "",
+    "phone": "055-2630338",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4715",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - اولاد صقر - قطاع عام وخاص",
+    "address": "مركز اولاد صقر، شارع مجلس المدينة بجوارالمحكمة",
+    "hours": "",
+    "phone": "055-3460137",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4716",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات فاقوس - قطاع عام وخاص",
+    "address": "مركز فاقوس، شارع أبوالحسن المنشية - فاقوس",
+    "hours": "",
+    "phone": "055-3970036",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4717",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات منيا القمح - قطاع عام وخاص",
+    "address": "مركز منيا القمح، شارع سعد زغلول الطريق السريع منيا القمح",
+    "hours": "",
+    "phone": "055-3668045",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4718",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات كفر صقر - قطاع عام وخاص",
+    "address": "مركز كفر صقر، مساكن مجلس المدينة بجوار الجوازات",
+    "hours": "",
+    "phone": "055-3189675",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4719",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات ابوكبير - قطاع عام وخاص",
+    "address": "مركز ابو كبير، مساكن الشيخ عبدالقادر-مساكن بنك الاسكان",
+    "hours": "",
+    "phone": "055-3501924",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4720",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - انشاص - قطاع عام وخاص",
+    "address": "مركز بلبيس، أنشاص الرمل مجمع الوحدة المحلية – بجوار مجلس المدينة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4721",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات ابو حماد - قطاع عام وخاص",
+    "address": "مركز ابوحماد، شارع بورسعيد - ابو حماد",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4722",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - الصالحية الجديدة - قطاع عام وخاص",
+    "address": "الصالحية الجديدة، المجاورة الثالثة - الصالحية الجديدة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4723",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - منيا القمح ثان - قطاع عام وخاص",
+    "address": "مركز منيا القمح، شارع هندسة الرى - منيا القمح",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4724",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - فاقوس ثان - قطاع عام وخاص",
+    "address": "مركز فاقوس، شارع أبو الحسن - المنشية الجديدة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4725",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الحسينية - قطاع عام وخاص",
+    "address": "مركز الحسينيه، شارع المحكمة بجوار مجلس المدينة - الحسينية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4726",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه العاشرمن رمضان - قطاع عام وخاص",
+    "address": "قسم شرطه العاشر من رمضان، الحى الاول - المرحلة الثانية - قطعة 21 بجوار مجمع الجوازات الجديد",
+    "hours": "",
+    "phone": "015-360316",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4727",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - العاشر اول - قطاع عام وخاص",
+    "address": "قسم شرطه العاشر من رمضان، مركزالحى الاول مبنى بنك التعميروالاسكان",
+    "hours": "",
+    "phone": "015-360316",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4728",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - العاشر ثان - قطاع عام وخاص",
+    "address": "قسم شرطه العاشر من رمضان، الحى الاول - المرحلة الثانية - قطعة 21 بجوار مجمع الجوازات الجديد",
+    "hours": "",
+    "phone": "015-370431",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4729",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات العاشر - قطاع عام وخاص",
+    "address": "قسم شرطه العاشر من رمضان، الحى الاول - المرحلة الثانية - قطعة 21 بجوار مجمع الجوازات الجديد",
+    "hours": "",
+    "phone": "015-373113",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4730",
+    "cat": "insurance",
+    "group": "الشرقيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات العاشر - قطاع عام وخاص",
+    "address": "قسم شرطه العاشر من رمضان، الحى الاول - المرحلة الثانية - قطعة 21 بجوار مجمع الجوازات الجديد",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4731",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - شبرا الخيمه - قطاع حكومي",
+    "address": "قسم شبرا الخيمه اول، مساكن معتوقـ امام ترعة الاسماعيلية بجوار موقف الزهور- القليوبية",
+    "hours": "",
+    "phone": "02-44475924",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4732",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - القليوبيه - قطاع حكومي",
+    "address": "بندر بنها، المنشية - بجوار سجن بنها العمومى",
+    "hours": "",
+    "phone": "013-3233457 / 013-3233458",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4733",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه القليوبيه - قطاع عام وخاص",
+    "address": "بندر بنها، بنها الجديدة- مجمع المصالح الحكومية",
+    "hours": "",
+    "phone": "013-3223431",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4734",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - بنها اول - قطاع عام وخاص",
+    "address": "بندر بنها، شارع صلاح الدين - بنها",
+    "hours": "",
+    "phone": "013-3255945",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4735",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - الخانكة - قطاع عام وخاص",
+    "address": "مركز الخانكه، شارع الجمهورية - الخانكة",
+    "hours": "",
+    "phone": "02-44699342",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4736",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - قليوب - قطاع عام وخاص",
+    "address": "مركز قليوب، شارع العاشر من رمضان بجوار المحكمة",
+    "hours": "",
+    "phone": "02-42156762",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4737",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات شبين القناطر - قطاع عام وخاص",
+    "address": "مركز شبين القناطر، المساكن الشعبية بلوك 7 شبين القناطر",
+    "hours": "",
+    "phone": "013-2272949",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4738",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - طوخ - قطاع عام وخاص",
+    "address": "مركز طوخ، شارع السنترال القديم - طوخ",
+    "hours": "",
+    "phone": "013-2460217",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4739",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات بنها - قطاع عام وخاص",
+    "address": "بندر بنها، بنها المنشية شارع الدكتوراحمدمنيب",
+    "hours": "",
+    "phone": "013-3224926",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4740",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات القليوبية - قطاع عام وخاص",
+    "address": "مركز القناطر الخيريه، ش المحلج التقسيم السياحى – القناطر الخيريه",
+    "hours": "",
+    "phone": "42189098-02",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4741",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - شبين القناطر - قطاع عام وخاص",
+    "address": "مركز شبين القناطر، طريق شبين قليوب",
+    "hours": "",
+    "phone": "013-2720481",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4742",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - القناطر الخيرية - قطاع عام وخاص",
+    "address": "مركز القناطر الخيريه، التقسيم السياحى ش  ابراهيم عبدربه",
+    "hours": "",
+    "phone": "02-42189098",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4743",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - بنها ثان - قطاع عام وخاص",
+    "address": "بندر بنها، بنها الجديدة شارع هانى كامل",
+    "hours": "",
+    "phone": "013-3224917",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4744",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - قها - قطاع عام وخاص",
+    "address": "مركز بنها، المساكن الشعبية بقها",
+    "hours": "",
+    "phone": "013-2601124",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4745",
+    "cat": "insurance",
+    "group": "القليوبيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات قليوب - قطاع عام وخاص",
+    "address": "مركز قليوب، شارع العاشر من رمضان بجوار المحكمة",
+    "hours": "",
+    "phone": "02-42159190",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4746",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - كفر الشيخ - قطاع حكومي",
+    "address": "مدينه كفر الشيخ، ش عبد الفتاح البزاوى\n بجوار هيئة الرقابة الادارية",
+    "hours": "",
+    "phone": "047-3254780 / 047-3232996 / 047-3259648",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4747",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - بيلا - قطاع حكومي",
+    "address": "مركز بيلا، 10ش الثورة خلف المركز الطبى – مركز بيلا",
+    "hours": "",
+    "phone": "047-3601436 / 047-3613436",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4748",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - فوه - قطاع حكومي",
+    "address": "مركز فوه، عمارات المشتل من ش جمال عبد الناصر بجوار حديقة العائلات",
+    "hours": "",
+    "phone": "047-2977622",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4749",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - سيدي سالم - قطاع حكومي",
+    "address": "مركز سيدي سالم، خلف شركة المياه بجوار الشباب والرياضة –مركز سيدى سالم",
+    "hours": "",
+    "phone": "047-2416254 / 047-2416253",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4750",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه كفر الشيخ - قطاع عام وخاص",
+    "address": "مدينه كفر الشيخ، ش المستشفى العام - برج الدستور",
+    "hours": "",
+    "phone": "047-3232862",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4751",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - كفر الشيخ اول - قطاع عام وخاص",
+    "address": "مدينه كفر الشيخ، كفرالشيخ شارع الجمهورية-برج الكوثر",
+    "hours": "",
+    "phone": "047-3232820",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4752",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - بيلا اول - قطاع عام وخاص",
+    "address": "مركز بيلا، بيلا -  شارع الثورة",
+    "hours": "",
+    "phone": "047-3604719",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4753",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - دسوق اول - قطاع عام وخاص",
+    "address": "مركز دسوق، دسوق - شارع الجيش",
+    "hours": "",
+    "phone": "047-2563158",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4754",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - قلين - قطاع عام وخاص",
+    "address": "مركز قلين، قلين - شارع يافا شرق المحكمة",
+    "hours": "",
+    "phone": "047-3400585",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4755",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - فوة - قطاع عام وخاص",
+    "address": "مركز فوه، فوة- شارع الفتح بجوار المحكمة",
+    "hours": "",
+    "phone": "047-2976614",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4756",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - سيارات كفر الشيخ - قطاع عام وخاص",
+    "address": "مدينه كفر الشيخ، كفرالشيخ شارع الجمهورية برج الكوثر",
+    "hours": "",
+    "phone": "047-3232825",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4757",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام كفر الشيخ - قطاع عام وخاص",
+    "address": "مدينه كفر الشيخ، كفرالشيخ شارع الجمهورية برج الكوثر",
+    "hours": "",
+    "phone": "047-3226764",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4758",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات كفر الشيخ - قطاع عام وخاص",
+    "address": "مدينه كفر الشيخ، كفرالشيخ شارع الجمهورية برج الكوثر",
+    "hours": "",
+    "phone": "047-3227819",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4759",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - سيدى سالم - قطاع عام وخاص",
+    "address": "مركز سيدي سالم، سيدى سالم بجوار شركة بيع المصنوعات",
+    "hours": "",
+    "phone": "047-2700777",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4760",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - الحامول - قطاع عام وخاص",
+    "address": "مركز الحامول، الحامول - شارع المركز الرئيسى",
+    "hours": "",
+    "phone": "047-3800443",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4761",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - مطوبس - قطاع عام وخاص",
+    "address": "مركز مطوبس، مطوبس  - أرض حمودة بجوار مسجد الهداية",
+    "hours": "",
+    "phone": "047-2710574",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4762",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - الرياض - قطاع عام وخاص",
+    "address": "مركز رياض  كفر الشيخ، الرياض  مجمع المروة ملك مجلس المدينة",
+    "hours": "",
+    "phone": "047-3860331",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4763",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - سيارات دسوق - قطاع عام وخاص",
+    "address": "قسـم دسـوق، دسوق شارع الجيش  - الكشله",
+    "hours": "",
+    "phone": "047-2564058",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4764",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - دسوق ثان - قطاع عام وخاص",
+    "address": "مركز دسوق، مشروع مدينة دسوق الجديدة تقسيم 8 - امام التأمين الصحى",
+    "hours": "",
+    "phone": "047-2563458",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4765",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - كفر الشيخ ثان - قطاع عام وخاص",
+    "address": "مدينه كفر الشيخ، برج الكوثر - شارع الجمهورية  - كفر الشيخ",
+    "hours": "",
+    "phone": "047-3252103",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4766",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - سيارات البرلس - قطاع عام وخاص",
+    "address": "مركز البرلس، مدخل مدينة بلطيم محطة البترول",
+    "hours": "",
+    "phone": "047-2518912",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4767",
+    "cat": "insurance",
+    "group": "كفر الشيخ",
+    "name": "مكتب التأمينات الاجتماعية - بلطيم - قطاع عام وخاص",
+    "address": "مركز كفر الشيخ، مدخل مدينة بلطيم محطة البترول",
+    "hours": "",
+    "phone": "047-2510712",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4768",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - السنطه - قطاع حكومي",
+    "address": "مركز السنطه، قطعة رقم 20 حوض البحيرة الشرقية –السنطة - الغربية",
+    "hours": "",
+    "phone": "040-4479863 / 040-4479765 / 040-4479764",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4769",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - الغربيه - قطاع حكومي",
+    "address": "طنطا قسـم ثان، ش سعيد من ش شوقى - امام الملجأ- \nطنطا الثانى",
+    "hours": "",
+    "phone": "040-3274577 / 040-3274588",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4770",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - زفتي - قطاع حكومي",
+    "address": "مركز زفتي، زفتى – خلف محطة محولات الكهرباء",
+    "hours": "",
+    "phone": "040-4717152 / 040-4717154",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4771",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - المحله الكبرى - قطاع حكومي",
+    "address": "قسـم المحله الكبري، منشأة مبارك عمارة 9 -  مدخل ( ب ) \nبجوار مركز شرطة المحلة",
+    "hours": "",
+    "phone": "040-2430325",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4772",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - أبشواى الملق - قطاع حكومي",
+    "address": "مركز قطور، مركز قطور داخل سور الوحدة المحلية ابشواى",
+    "hours": "",
+    "phone": "040-2662173 / 040-2665381",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4773",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - بسيون - قطاع حكومي",
+    "address": "مركز بسيون، قرانشو - مركز بسيون- خلف مكتب البريد – الغربية",
+    "hours": "",
+    "phone": "040-2701631 / 040-2701632",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4774",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - كفر الزيات - قطاع حكومي",
+    "address": "كفر الزيات، مدخل كفر الزيات بجوار مساكن الدلجمون",
+    "hours": "",
+    "phone": "040-2539703 / 040-2539704",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4775",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه الغربيه - قطاع عام وخاص",
+    "address": "طنطا قسـم اول، 1 شارع قطينى - طنطا",
+    "hours": "",
+    "phone": "040-3304231 0403314779 0403304903",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4776",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - طنطا اول - قطاع عام وخاص",
+    "address": "طنطا قسـم اول، شارع طه الحكيم - طنطا 3",
+    "hours": "",
+    "phone": "040-3332289",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4777",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - طنطا ثان - قطاع عام وخاص",
+    "address": "طنطا قسـم ثان، 1 شارع قطينى - طنطا",
+    "hours": "",
+    "phone": "040-3323217",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4778",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - المحلة الكبرى اول - قطاع عام وخاص",
+    "address": "قسم اول محله كبري، شارع محب بالمحلة الكبرى",
+    "hours": "",
+    "phone": "040-2234891",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4779",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - المحلة الكبرى ثان - قطاع عام وخاص",
+    "address": "قسـم المحله الكبري، ش الثورة امام نقابة العمال المحلة الكبرى",
+    "hours": "",
+    "phone": "040-2222563",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4780",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - سمنود - قطاع عام وخاص",
+    "address": "مركز سمنود، شارع فلسطين - سمنود",
+    "hours": "",
+    "phone": "040-2971316",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4781",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - كفر الزيات اول - قطاع عام وخاص",
+    "address": "كفر الزيات، شارع صلاح الدين - كفرالزيات",
+    "hours": "",
+    "phone": "040-2542539",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4782",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - زفتى اول - قطاع عام وخاص",
+    "address": "مركز زفتي، زفتى شارع درب المعمل",
+    "hours": "",
+    "phone": "040-5702531",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4783",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - السنطة  - قطاع عام وخاص",
+    "address": "مركز السنطه، السنطة شارع الجمهورية",
+    "hours": "",
+    "phone": "040-5470608",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4784",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - قطور - قطاع عام وخاص",
+    "address": "مركز قطور، قطـور ميدان المحطة",
+    "hours": "",
+    "phone": "040-2760857",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4785",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات طنطا - قطاع عام وخاص",
+    "address": "طنطا قسـم اول، 3 شارع الدكتور حسن كامل - طنطا",
+    "hours": "",
+    "phone": "040-3340677",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4786",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات الغربية - قطاع عام وخاص",
+    "address": "طنطا قسـم اول، شارع طه الحكيم - طنطا",
+    "hours": "",
+    "phone": "040-3316928",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4787",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام طنطا - قطاع عام وخاص",
+    "address": "طنطا قسـم اول، أول شارع الجلاء مع شارع البحر - طنطا",
+    "hours": "",
+    "phone": "040-3400151",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4788",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام المحلة الكبرى - قطاع عام وخاص",
+    "address": "قسم اول محله كبري، شارع المأمور من شارع محب بالمحلة 26",
+    "hours": "",
+    "phone": "040-2234654",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4789",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - بسيون - قطاع عام وخاص",
+    "address": "مركز بسيون، بسيون  شارع 26 يوليو",
+    "hours": "",
+    "phone": "040-2730224",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4790",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - طنطا ثالث - قطاع عام وخاص",
+    "address": "طنطا قسـم اول، 13 شارع عمرو بن العاص",
+    "hours": "",
+    "phone": "040-3307649",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4791",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات المحلة - قطاع عام وخاص",
+    "address": "قسم اول محله كبري، شارع قناة السويس  من شارع محب بالمحلة",
+    "hours": "",
+    "phone": "040-2234978",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4792",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - المحلة الكبرى ثالث - قطاع عام وخاص",
+    "address": "طنطا قسـم اول، شارع المدرسة الثانوية المحلة الكبرى",
+    "hours": "",
+    "phone": "040-2224763",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4793",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - كفر الزيات ثان - قطاع عام وخاص",
+    "address": "بندر كفرالزيات، كفر الزيات -شارع أبوالهوى",
+    "hours": "",
+    "phone": "040-2542527",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4794",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - زفتى ثان - قطاع عام وخاص",
+    "address": "مركز زفتي، شارع فلسطين -ميدان المحطة بزفتـى",
+    "hours": "",
+    "phone": "040-5701482",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4795",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات زفتى - قطاع عام وخاص",
+    "address": "مركز زفتي، زفتى شارع درب المعمل",
+    "hours": "",
+    "phone": "040-5705284",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4796",
+    "cat": "insurance",
+    "group": "الغربيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات كفر الزيات - قطاع عام وخاص",
+    "address": "بندر كفرالزيات، كفر الزيات -شارع أبوالهوى",
+    "hours": "",
+    "phone": "040-2540067",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4797",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - المنوفيه - قطاع حكومي",
+    "address": "بندر شبين الكوم، شبين الكوم ، مجمع المصالح الجديد،الدور الخامس ، مبنى الجوازات",
+    "hours": "",
+    "phone": "048-2221241 / 048-2325766",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4798",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - منوف - قطاع حكومي",
+    "address": "مركز منوف، عمارات هيئة التعاونيات، عمارة 4\"أ \" بجوار التأمين الصحى",
+    "hours": "",
+    "phone": "048-3663662",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4799",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - تلا - قطاع حكومي",
+    "address": "مركز تلا، خلف قصر الثقافة",
+    "hours": "",
+    "phone": "048-3553408",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4800",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - اشمون - قطاع حكومي",
+    "address": "بندر اشمون، 7 امتداد ش عبد المنعم رياض امام كلية التربية النوعية، اشمون",
+    "hours": "",
+    "phone": "048-3449835 / 048-3431582",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4801",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - قويسنا - قطاع حكومي",
+    "address": "مركز قويسنا، أمام الإدارة الزراعية – خلف المساكن – حوض المثلث رقم \"18\"",
+    "hours": "",
+    "phone": "048-2575661 / 048-2575633",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4802",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه المنوفيه - قطاع عام وخاص",
+    "address": "بندر شبين الكوم، 6 عمارات بشاير الخير شارع عاطف السادات - شبين الكوم",
+    "hours": "",
+    "phone": "048-2080161 048-2080274 048-2080160",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4803",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - شبين الكوم اول - قطاع عام وخاص",
+    "address": "بندر شبين الكوم، 76 ش  جمال عبدالناصر - شبين الكوم",
+    "hours": "",
+    "phone": "048-2237693",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4804",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - قويسنا اول - قطاع عام وخاص",
+    "address": "مركز قويسنا، مدينة قويسنا الطريق السريع",
+    "hours": "",
+    "phone": "048-2573838",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4805",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - منوف - قطاع عام وخاص",
+    "address": "مركز منوف، مدينة منوف شارع المحطة",
+    "hours": "",
+    "phone": "048-3661062",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4806",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - اشمون اول - قطاع عام وخاص",
+    "address": "بندر اشمون، اشمون خلف ش عبدالمنعم رياض امام المحطة",
+    "hours": "",
+    "phone": "048-3442127",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4807",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - بركة السبع - قطاع عام وخاص",
+    "address": "بركه السبع، مدينة بركةالسبع شارع عبدالمنعم رياض",
+    "hours": "",
+    "phone": "048-2994651",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4808",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - تلا - قطاع عام وخاص",
+    "address": "مركز تلا، مدينة تلا شارع مدرسة المساعى المشكورة",
+    "hours": "",
+    "phone": "048-3790983",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4809",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - الشهداء - قطاع عام وخاص",
+    "address": "مركز الشهداء، مدينة الشهداء شارع بورسعيد",
+    "hours": "",
+    "phone": "048-2750470",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4810",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات شبين الكوم - قطاع عام وخاص",
+    "address": "بندر شبين الكوم، مجمع المصالح الحكومية ش احمدعرابى شبين",
+    "hours": "",
+    "phone": "048-2223749",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4811",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام المنوفية - قطاع عام وخاص",
+    "address": "بندر شبين الكوم، 76 ش  جمال عبدالناصر - شبين الكوم",
+    "hours": "",
+    "phone": "048-2324152",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4812",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - الباجور - قطاع عام وخاص",
+    "address": "مركز الباجور، مدينة الباجور شارع بورسعيد",
+    "hours": "",
+    "phone": "048-3884231",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4813",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - مبارك الصناعية - قطاع عام وخاص",
+    "address": "مركز قويسنا، مدينة قويسنا - المنطقة الصناعية",
+    "hours": "",
+    "phone": "048-2590036",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4814",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - شبين الكوم ثان - قطاع عام وخاص",
+    "address": "بندر شبين الكوم، 76 ش  جمال عبدالناصر - شبين الكوم",
+    "hours": "",
+    "phone": "048-2223031",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4815",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الباجور - قطاع عام وخاص",
+    "address": "مركز الباجور، مدينة الباجور - شارع 23 يوليو",
+    "hours": "",
+    "phone": "048-3884297",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4816",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - سرس الليان - قطاع عام وخاص",
+    "address": "سرس  الليان، مدينة سرس الليان شارع 23 يوليو",
+    "hours": "",
+    "phone": "048-3351242",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4817",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - اشمون ثان - قطاع عام وخاص",
+    "address": "بندر اشمون، اشمون خلف ش عبدالمنعم رياض امام المحطة",
+    "hours": "",
+    "phone": "048-3442058",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4818",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات بركة السبع - قطاع عام وخاص",
+    "address": "بركه السبع، بركة السبع غرب طريق شتنتا الحجر",
+    "hours": "",
+    "phone": "048-3994970",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4819",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات اشمون - قطاع عام وخاص",
+    "address": "بندر اشمون، اشمون خلف ش عبدالمنعم رياض امام المحطة",
+    "hours": "",
+    "phone": "048-3440154",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4820",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - مدينة السادات - قطاع عام وخاص",
+    "address": "مركز مدينة السادات، مبنى مجمع الوزارات - المنطقة الأولى - مدينة السادات",
+    "hours": "",
+    "phone": "049-3600231",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4821",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات السادات - قطاع عام وخاص",
+    "address": "مركز مدينة السادات، المنطقة الأولى - 43 شارع بلال بن رباح",
+    "hours": "",
+    "phone": "048-3604866",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4822",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات منوف - قطاع عام وخاص",
+    "address": "مركز منوف، مساكن الوحدة المحلية - بجوارعمرافندى- منوف",
+    "hours": "",
+    "phone": "048-3665062",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4823",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - قويسنا ثان - قطاع عام وخاص",
+    "address": "مركز قويسنا، عزبة تيمور - قويسنا",
+    "hours": "",
+    "phone": "048-2570664",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4824",
+    "cat": "insurance",
+    "group": "المنوفيه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات شبين الكوم - قطاع عام وخاص",
+    "address": "بندر شبين الكوم، 6 عمارات بشاير الخير شارع عاطف السادات - شبين الكوم",
+    "hours": "",
+    "phone": "048-2224243",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4825",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - البحيره - قطاع حكومي",
+    "address": "بندر دمنهور، ش الجيش - خلف مديرية التضامن الإجتماعى، دمنهور",
+    "hours": "",
+    "phone": "045-3322474 / 045-3334441",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4826",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - ايتاى البارود - قطاع حكومي",
+    "address": "مركز ايتاي البارود، طريق شبراخيت امام الساحة الشعبيه-ايتاى البارود",
+    "hours": "",
+    "phone": "045-3448128 / 045-3448125",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4827",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه البحيرة - قطاع عام وخاص",
+    "address": "بندر دمنهور، ش الوحدةالعربية - عمارةالقسطاوى - دمنهور",
+    "hours": "",
+    "phone": "045-3216730",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4828",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - دمنهور اول - قطاع عام وخاص",
+    "address": "بندر دمنهور، ش الجمهورية عمارة بنك ناصر - بدمنهور",
+    "hours": "",
+    "phone": "045-3303714",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4829",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - كفر الدوار اول - قطاع عام وخاص",
+    "address": "مركز كفر الدوار، شارع 26 يوليو - كفر الدوار",
+    "hours": "",
+    "phone": "045-2211677",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4830",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - رشيد - قطاع عام وخاص",
+    "address": "مركز رشيد، ش عدلى يكن بجوار المتحف",
+    "hours": "",
+    "phone": "045-3920481",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4831",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - ايتاى البارود - قطاع عام وخاص",
+    "address": "مركز ايتاي البارود، شارع البحر عمارة أحمد مرعى الماحى - ايتاى البارود",
+    "hours": "",
+    "phone": "045-430456",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4832",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات البحيرة - قطاع عام وخاص",
+    "address": "بندر دمنهور، شارع عبدالعظيم بديوى شبرا - دمنهور",
+    "hours": "",
+    "phone": "045-3348392",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4833",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات البحيرة - قطاع عام وخاص",
+    "address": "بندر دمنهور، ش الوحدةالعربية عمارةالقسطاوى دمنهور",
+    "hours": "",
+    "phone": "045-3319544",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4834",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام البحيرة - قطاع عام وخاص",
+    "address": "بندر دمنهور، دمنهور",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4835",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - كوم حمادة اول - قطاع عام وخاص",
+    "address": "مركز كوم حماده، شارع جمال عبد الناصر - كوم حمادة",
+    "hours": "",
+    "phone": "045-3680237",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4836",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - الدلنجات - قطاع عام وخاص",
+    "address": "مركز الدلنجات، شارع الجلاء - الدلنجات",
+    "hours": "",
+    "phone": "045-600489",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4837",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - ابو حمص - قطاع عام وخاص",
+    "address": "مركز ابوحمص، شارع الزهور - أبو حمص",
+    "hours": "",
+    "phone": "045-2560416",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4838",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - شبراخيت - قطاع عام وخاص",
+    "address": "مركز شبراخيت، شارع أبوبكر الصديق - شبراخيت",
+    "hours": "",
+    "phone": "045-3800194",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4839",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - المحمودية - قطاع عام وخاص",
+    "address": "مركز المحموديه، شارع 6 أكتوبر -المحمودية",
+    "hours": "",
+    "phone": "045-2500407",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4840",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - الرحمانية - قطاع عام وخاص",
+    "address": "مركز الرحمانيه، شارع 6 أكتوبر -الرحمانية",
+    "hours": "",
+    "phone": "045-2850821",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4841",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - ادكو - قطاع عام وخاص",
+    "address": "مركز ادكو، شارع 26 يوليو - ادكو",
+    "hours": "",
+    "phone": "045-910802",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4842",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - ابو المطامير - قطاع عام وخاص",
+    "address": "مركز ابو المطامير، ش الشهيدعبدالمنعم رياض - خلف ش المركز",
+    "hours": "",
+    "phone": "045-2400330",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4843",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - دمنهور ثان - قطاع عام وخاص",
+    "address": "بندر دمنهور، ش الجمهورية عمارة بنك ناصر - بدمنهور",
+    "hours": "",
+    "phone": "045-3319544",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4844",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - كوم حمادة ثان - قطاع عام وخاص",
+    "address": "مركز كوم حماده، شارع جمال عبد الناصر - كوم حمادة",
+    "hours": "",
+    "phone": "045-3683557",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4845",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - كفر الدوار ثان - قطاع عام وخاص",
+    "address": "قسم كفر الدوار، عمارات شركة الغزل والنسيج - كفرالدوار",
+    "hours": "",
+    "phone": "045-2212158",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4846",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات كوم حمادة - قطاع عام وخاص",
+    "address": "مركز كوم حماده، شارع جمال عبد الناصر - كوم حمادة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4847",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات رشيد - قطاع عام وخاص",
+    "address": "مركز رشيد، ش عدلى يكن بجوار المتحف",
+    "hours": "",
+    "phone": "045-2925118",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4848",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - سيارات كفر الدوار - قطاع عام وخاص",
+    "address": "قسم كفر الدوار، شارع الشهيد جلال الدسوقى - كفرالدوار",
+    "hours": "",
+    "phone": "045-2211678",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4849",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - حوش عيسى - قطاع عام وخاص",
+    "address": "مركز حوش  عيسي، شارع الجمهورية - حوش عيسى",
+    "hours": "",
+    "phone": "045-2700466",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4850",
+    "cat": "insurance",
+    "group": "البحيره",
+    "name": "مكتب التأمينات الاجتماعية - وادى النطرون - قطاع عام وخاص",
+    "address": "مركز وادي النطرون، شارع المركز - مساكن الوحدة المحلية",
+    "hours": "",
+    "phone": "045-2400330",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4851",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - الصف - قطاع حكومي",
+    "address": "مركز الصف، الصف ـ ش الجمهورية-بجوار بنك مصر",
+    "hours": "",
+    "phone": "02- 38630178 / 02- 38629496 / 02- 38620221",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4852",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - منطقة 6 أكتوبر - قطاع حكومي",
+    "address": "اكتوبر 6، المحور المركزى الخدمى– قطعة رقم (24) بجوار ضرائب أكتوبر",
+    "hours": "",
+    "phone": "02- 38354540 / 02- 38356400 / 02- 38356078",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4853",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - شمال الجيزة  - قطاع حكومي",
+    "address": "مركز امبابه، 7عمارات شركة مصر للاسكان والتعمير - ش النصر - ارض الجمعية -امبابة",
+    "hours": "",
+    "phone": "02- 35403117",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4854",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - شمال الجيزة اول - قطاع حكومي",
+    "address": "قسم امبابه، 40شارع عمر طوسون ـ  الكيت كات",
+    "hours": "",
+    "phone": "02- 33055432 / 02- 33055431",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4855",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - وسط الجيزة - قطاع حكومي",
+    "address": "قسم الجيزه، 38ش الابراج بجوار محكمة الجيزة",
+    "hours": "",
+    "phone": "02- 35706391 / 02- 35706392 / 02- 35706395 / 02- 35706386",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4856",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - الواحات البحرية - قطاع حكومي",
+    "address": "الواحات البحريه، ش المستشفى المركزى العام - بجوار المعهد الازهرى الابتدائى - البويطى",
+    "hours": "",
+    "phone": "02- 38474017 / 02- 38474018",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4857",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - البدرشين - قطاع حكومي",
+    "address": "مركز البدرشين، ش عبد المنعم لبنه بجوار كهرباء البدرشين",
+    "hours": "",
+    "phone": "02- 38032638 / 02- 38032643",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4858",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - بشتيل - قطاع حكومي",
+    "address": "اوسيم، ش الثورة بجوار سنترال بشتيل والمطافى",
+    "hours": "",
+    "phone": "02- 38032638 / 02- 38032643",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4859",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - جنوب الجيزة - قطاع حكومي",
+    "address": "قسم الاهرام، 274 ش فيصل ـ المطبعة – الجيزه",
+    "hours": "",
+    "phone": "02- 35847350 / 02- 37809585",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4860",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه شمال الجيزة - قطاع عام وخاص",
+    "address": "قسم الجيزه، 6 ش الغرفة التجارية - الجيزة",
+    "hours": "",
+    "phone": "02-35725263",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4861",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - الدقى - قطاع عام وخاص",
+    "address": "الدقي، شارع التحرير - الدقى - الجيزة 62",
+    "hours": "",
+    "phone": "02-33375612",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4862",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الهرم - قطاع عام وخاص",
+    "address": "قسم الاهرام، محطة المطبعة - فيصل",
+    "hours": "",
+    "phone": "02-33837428",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4863",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات الجيزة - قطاع عام وخاص",
+    "address": "قسم الاهرام، محطة المطبعة - فيصل",
+    "hours": "",
+    "phone": "02-33837418",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4864",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام شمال الجيزة - قطاع عام وخاص",
+    "address": "قسـم العمرانيه، عمارات الاوقاف - ش الثلاثينى -العمرانية",
+    "hours": "",
+    "phone": "02-35609041",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4865",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - الهرم - قطاع عام وخاص",
+    "address": "قسم الاهرام، محطة المطبعة - فيصل",
+    "hours": "",
+    "phone": "02-33837281",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4866",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - امبابة اول - قطاع عام وخاص",
+    "address": "قسم امبابه، شارع النصر امبابة أرض  الجمعية 7",
+    "hours": "",
+    "phone": "02-35400078",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4867",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - اوسيم - قطاع عام وخاص",
+    "address": "اوسيم، مدينة أوسيم - بجوار محطة الكهرباء",
+    "hours": "",
+    "phone": "02-38703272",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4868",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - بولاق الدكرور - قطاع عام وخاص",
+    "address": "بولاق الدكرور، الاريزونا ش سويلم ناصية مسجد الانصارعشلتوت",
+    "hours": "",
+    "phone": "02-33837424",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4869",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - العجوزة - قطاع عام وخاص",
+    "address": "العجوزه، ج شارع احمدعرابى المهندسين -الجيزة90",
+    "hours": "",
+    "phone": "02-33470413",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4870",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - امبابة ثان - قطاع عام وخاص",
+    "address": "قسم امبابه، شارع النصر امبابة أرض  الجمعية 7",
+    "hours": "",
+    "phone": "35406018-02",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4871",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات امبابة - قطاع عام وخاص",
+    "address": "قسم امبابه، شارع النصر امبابة أرض  الجمعية 7",
+    "hours": "",
+    "phone": "02-35445004",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4872",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه جنوب الجيزة - قطاع عام وخاص",
+    "address": "الحوامديه، 11 ش جمال عبد الناصر- الحوامدية",
+    "hours": "",
+    "phone": "02-38116286",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4873",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - الجيزة - قطاع عام وخاص",
+    "address": "قسم الجيزه، عمارة صلاح سالم - الجيزة",
+    "hours": "",
+    "phone": "02-35722087",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4874",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - العمرانية - قطاع عام وخاص",
+    "address": "قسـم العمرانيه، ش الثلاثينى - عمارات الطالبية",
+    "hours": "",
+    "phone": "02-35648729",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4875",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - ابوالنمرس - قطاع عام وخاص",
+    "address": "ابوالنمرس، خلف شرطة مركز ابو النمرس",
+    "hours": "",
+    "phone": "02-38020701",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4876",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - الحوامدية - قطاع عام وخاص",
+    "address": "الحوامديه، 11 ش جمال عبد الناصر- الحوامدية",
+    "hours": "",
+    "phone": "02-38114972",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4877",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الحوامدية - قطاع عام وخاص",
+    "address": "الحوامديه، 11 ش جمال عبد الناصر- الحوامدية",
+    "hours": "",
+    "phone": "02-38114972",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4878",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - البدرشين - قطاع عام وخاص",
+    "address": "مركز البدرشين، شارع بورسعيد - البدرشين",
+    "hours": "",
+    "phone": "02-38020701",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4879",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - العياط - قطاع عام وخاص",
+    "address": "مركز العياط، فوق المجزر الآلى - مدينة العياط",
+    "hours": "",
+    "phone": "02-38600661",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4880",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه 6 أكتوبر - قطاع عام وخاص",
+    "address": "اكتوبر 6، مجاورة 2 - ب عمارة 51 الحى المتميز- خلف بنك مصر",
+    "hours": "",
+    "phone": "02-38358569",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4881",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - 6 اكتوبر اول - قطاع عام وخاص",
+    "address": "اكتوبر 6، مجاورة 2 - ب عمارة 51 الحى المتميز- خلف بنك مصر",
+    "hours": "",
+    "phone": "02-38354901",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4882",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - 6 اكتوبر ثان - قطاع عام وخاص",
+    "address": "اكتوبر 6، محطة أطلس - الحى المتميز - امام بنك الاسكندرية",
+    "hours": "",
+    "phone": "02-38354290",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4883",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات 6 اكتوبر - قطاع عام وخاص",
+    "address": "اكتوبر 6، الحى السادس – 6اكتوبر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4884",
+    "cat": "insurance",
+    "group": "الجيزه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات 6 أكتوبر - قطاع عام وخاص",
+    "address": "اكتوبر 6، الحى السادس – 6 اكتوبر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4885",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - بني سويف - قطاع حكومي",
+    "address": "بندر بني سويف، عبد السلام عارفـ برج الطالبية– بجوار مصنع الثلج",
+    "hours": "",
+    "phone": "082-2237681 / 082-2237598",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4886",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - الواسطى - قطاع حكومي",
+    "address": "مركز الواسطي، 51 ش سعد زغلول بجوار وحدة مرور الواسطى",
+    "hours": "",
+    "phone": "082-2511382",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4887",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - ديوان عام منطقة بنى سويف  - قطاع عام وخاص",
+    "address": "بندر بني سويف، ش عبد السلام عارف بجوار بريد بنى سويف",
+    "hours": "",
+    "phone": "082-2323514",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4888",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - بنى سويف اول  - قطاع عام وخاص",
+    "address": "بندر بني سويف، شارع المستكاوى - بنى سويف",
+    "hours": "",
+    "phone": "082-3323377",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4889",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - ناصر - قطاع عام وخاص",
+    "address": "مركز ناصر، شارع جمال عبد الناصر - ناصر",
+    "hours": "",
+    "phone": "082-820518",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4890",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - الواسطى - قطاع عام وخاص",
+    "address": "مركز الواسطي، شارع طراد النيل - الواسطي",
+    "hours": "",
+    "phone": "082-510460",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4891",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام بنى سويف - قطاع عام وخاص",
+    "address": "بندر بني سويف، شارع احمد عرابى امام نادى المعلمين",
+    "hours": "",
+    "phone": "082-321178",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4892",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - اهناسيا - قطاع عام وخاص",
+    "address": "مركز اهناسيا، شارع سمبر نصيف - أهناسيا",
+    "hours": "",
+    "phone": "082-720303",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4893",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - سمسطا - قطاع عام وخاص",
+    "address": "مركز سمسطا، حى الفالوجا - سمسطا",
+    "hours": "",
+    "phone": "082-600441",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4894",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - ببا - قطاع عام وخاص",
+    "address": "مركز ببا، شارع الابراهيمية - ببا",
+    "hours": "",
+    "phone": "082-400738",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4895",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - سيارات بنى سويف - قطاع عام وخاص",
+    "address": "بندر بني سويف، ش عبد السلام عارف بجوار بريد بنى سويف",
+    "hours": "",
+    "phone": "082-322930",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4896",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - الفشن - قطاع عام وخاص",
+    "address": "مركز الفشن، شارع مصطفى كامل - الفشن",
+    "hours": "",
+    "phone": "082-660577",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4897",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات بنى سويف  - قطاع عام وخاص",
+    "address": "بندر بني سويف، شارع احمد عرابى امام نادى المعلمين",
+    "hours": "",
+    "phone": "082-332389",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4898",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - سيارات ببا - قطاع عام وخاص",
+    "address": "مركز ببا، مساكن مجلس المدينة - ببا",
+    "hours": "",
+    "phone": "082-402202",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4899",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - بنى سويف ثان - قطاع عام وخاص",
+    "address": "بندر بني سويف، شارع المستكاوى - بنى سويف",
+    "hours": "",
+    "phone": "082-332380",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4900",
+    "cat": "insurance",
+    "group": "بني سويف",
+    "name": "مكتب التأمينات الاجتماعية - بنى سويف الجديدة - قطاع عام وخاص",
+    "address": "بنى سويف الجديدة، بنى سويف الجديدة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4901",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - الفيوم - قطاع حكومي",
+    "address": "مدينةالفيوم، عمارة شركة مصر للتأمين  - ش جمال عبد الناصر ميدان المسلة اول طريق الفيوم القاهرة",
+    "hours": "",
+    "phone": "084-2160350 / 084-2160434",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4902",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - ابشواى - قطاع حكومي",
+    "address": "مركز ابشواي، ش السوق بجوار محكمة ابشواى ـ الفيوم",
+    "hours": "",
+    "phone": "084-6723236 / 084-6723137 / 084-6723138",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4903",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - سنورس - قطاع حكومي",
+    "address": "مركز سنورس، سنورس – بجوار السجل المدنى - الفيوم",
+    "hours": "",
+    "phone": "084-2913709",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4904",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه الفيوم - قطاع عام وخاص",
+    "address": "مدينةالفيوم، ش السد العالى - مبنى الغرفة التجارية",
+    "hours": "",
+    "phone": "084-6334569",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4905",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - الفيوم اول - قطاع عام وخاص",
+    "address": "مدينةالفيوم، مجمع المصالح الحكومية بالفيوم",
+    "hours": "",
+    "phone": "084-6362583",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4906",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - سنورس - قطاع عام وخاص",
+    "address": "مركز سنورس، شارع المركز بمدينة سنورس",
+    "hours": "",
+    "phone": "084-6900417",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4907",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الفيوم - قطاع عام وخاص",
+    "address": "مدينةالفيوم، كيمان فارس  - ادارة مرور الفيوم",
+    "hours": "",
+    "phone": "084-6342942",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4908",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات الفيوم - قطاع عام وخاص",
+    "address": "مدينةالفيوم، طريق مصرالفيوم جمعية الانشاء والتعمير",
+    "hours": "",
+    "phone": "084-6331979",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4909",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام الفيوم - قطاع عام وخاص",
+    "address": "مدينةالفيوم، مساكن الجون بالفيوم",
+    "hours": "",
+    "phone": "084-6300087",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4910",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - ابشواى - قطاع عام وخاص",
+    "address": "مركز ابشواي، مدينة ابشواى - الفيوم",
+    "hours": "",
+    "phone": "084-6710530",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4911",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - اطسا - قطاع عام وخاص",
+    "address": "مركز اطسا، شارع أبو بكر الصديق مدخل مركز اطسا",
+    "hours": "",
+    "phone": "084-6410567",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4912",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - طامية - قطاع عام وخاص",
+    "address": "مركز طاميه، مجمع المصالح الحكومية بطاميـة",
+    "hours": "",
+    "phone": "084-6610401",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4913",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - الفيوم ثان - قطاع عام وخاص",
+    "address": "مدينةالفيوم، مساكن الجون بالفيوم",
+    "hours": "",
+    "phone": "084-6311430",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4914",
+    "cat": "insurance",
+    "group": "الفيوم",
+    "name": "مكتب التأمينات الاجتماعية - الفيوم ثالث - قطاع عام وخاص",
+    "address": "مدينةالفيوم، مساكن الشيخ حسن الجديدة -الفيوم",
+    "hours": "",
+    "phone": "084-6364842",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4915",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - المنيا الجديدة - قطاع حكومي",
+    "address": "مركز المنيا الجديده، الطريق الاوسط مجمع التامينات - بجوار بنك مصر- المنيا الجديدة",
+    "hours": "",
+    "phone": "086-2294483 / 086-2294482",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4916",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - ملوى - قطاع حكومي",
+    "address": "مدينه ملوي، ش الكنيسة القبطية المتفرع من ش العرفانى بجوار المعهد الدينى   ملوى",
+    "hours": "",
+    "phone": "086-2637411 / 086-2641100",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4917",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - مطاى - قطاع حكومي",
+    "address": "مركز مطاي، ش بور سعيد طريق مصر اوان الزراعى بجوار مركز شرطة مطاى",
+    "hours": "",
+    "phone": "086-3913027 / 086-3913024 / 086-3913025",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4918",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - مغاغـــــــــه - قطاع حكومي",
+    "address": "مركز مغاغه، ش الزهور -  مجمع المصالح الحكومية القبلى الدور الأول والثانى",
+    "hours": "",
+    "phone": "086-3551174",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4919",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه المنيا - قطاع عام وخاص",
+    "address": "بندر المنيا، 21 ش المديرية ناصية ش الحسينى",
+    "hours": "",
+    "phone": "086-2364088",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4920",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - المنيا اول - قطاع عام وخاص",
+    "address": "بندر المنيا، عمارات الاوقاف حى 6 اكتوبر - المنيا",
+    "hours": "",
+    "phone": "086-2363051",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4921",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - بني مزار اول - قطاع عام وخاص",
+    "address": "مركز بني مزار، شارع زين العابدين - بنى مزار",
+    "hours": "",
+    "phone": "086-2821761",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4922",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - مطاي - قطاع عام وخاص",
+    "address": "مركز مطاي، شارع الكامل - مطاى",
+    "hours": "",
+    "phone": "086-4920529",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4923",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - ابو قرقاص اول - قطاع عام وخاص",
+    "address": "مركز ابو قرقاص، 1 ش الوفا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4924",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - ملوي اول - قطاع عام وخاص",
+    "address": "مدينه ملوي، شارع بنك مصر - ملوى",
+    "hours": "",
+    "phone": "086-632892",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4925",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - دير مواس - قطاع عام وخاص",
+    "address": "مركز دير مواس، شارع عجايبى - مساكن المدينة",
+    "hours": "",
+    "phone": "086-210538",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4926",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - مغاغه اول - قطاع عام وخاص",
+    "address": "مركز مغاغه، محافظة المنيا مركز مغاغة شارع النصر",
+    "hours": "",
+    "phone": "086-550445",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4927",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - العدوه - قطاع عام وخاص",
+    "address": "مركز العدوه، عمارات مجلس المدينة ش عباس فهمى-العدوة",
+    "hours": "",
+    "phone": "086-960053",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4928",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - سمالوط اول - قطاع عام وخاص",
+    "address": "مركز سمالوط، عمارات السد العالى - سمالوط",
+    "hours": "",
+    "phone": "086-710361",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4929",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - سيارات المنيا - قطاع عام وخاص",
+    "address": "بندر المنيا، شارع الحرية - المنيا 36",
+    "hours": "",
+    "phone": "086-364106",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4930",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام المنيا - قطاع عام وخاص",
+    "address": "بندر المنيا، 3 شارع عدلى يكن - المنيا",
+    "hours": "",
+    "phone": "086-364106",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4931",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات المنيا - قطاع عام وخاص",
+    "address": "بندر المنيا، 21 شارع المديرية - المنيا",
+    "hours": "",
+    "phone": "086-364106",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4932",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - ملوي ثان - قطاع عام وخاص",
+    "address": "مدينه ملوي، شارع بنك مصر - ملوى",
+    "hours": "",
+    "phone": "086-2633302",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4933",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - المنيا ثان - قطاع عام وخاص",
+    "address": "بندر المنيا، شارع الحرية-برج الاوقاف - المنيا",
+    "hours": "",
+    "phone": "086-364106",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4934",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - سيارات ملوي - قطاع عام وخاص",
+    "address": "مدينه ملوي، ش المصرف عمارات مجلس المدينة - ملوى",
+    "hours": "",
+    "phone": "086-633526",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4935",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - سيارات بني مزار - قطاع عام وخاص",
+    "address": "مركز بني مزار، شارع عمر بن الخطاب - بنى مزار",
+    "hours": "",
+    "phone": "086-820094",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4936",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - سيارات مغاغه - قطاع عام وخاص",
+    "address": "مركز مغاغه، عمارات العبور طريق مصر اسوان - مغاغة",
+    "hours": "",
+    "phone": "086-554947",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4937",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - سيارات سمالوط - قطاع عام وخاص",
+    "address": "مركز سمالوط، سمالوط",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4938",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - سيارات ابو قرقاص - قطاع عام وخاص",
+    "address": "مركز ابو قرقاص، 1 ش الوفا",
+    "hours": "",
+    "phone": "086-2435766",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4939",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - بنى مزار ثان - قطاع عام وخاص",
+    "address": "مركز بني مزار، بنى مزار شارع عمر بن الخطاب",
+    "hours": "",
+    "phone": "086-7839013",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4940",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - مغاغة ثان - قطاع عام وخاص",
+    "address": "مركز بني مزار، بنى مزار - شارع عمر بن الخطاب",
+    "hours": "",
+    "phone": "086-7566735",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4941",
+    "cat": "insurance",
+    "group": "المنيا",
+    "name": "مكتب التأمينات الاجتماعية - سمالوط ثان - قطاع عام وخاص",
+    "address": "مركز سمالوط، سمالوط",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4942",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - اسيوط - قطاع حكومي",
+    "address": "بندر اسيوط اول، مجمع المصالح الحكومية ب الدور الثانى",
+    "hours": "",
+    "phone": "088-2344698",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4943",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - صدفا - قطاع حكومي",
+    "address": "مركز صدفا، أسيوط – صدفا – حى السماكين بجوار مسجد آل سلمان",
+    "hours": "",
+    "phone": "088-2677160 / 088-2677161",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4944",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - ساحل سليم - قطاع حكومي",
+    "address": "مركز الساحل، ش الغريب خلف مدرسة الصنايع - ساحل سليم",
+    "hours": "",
+    "phone": "088-2925202",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4945",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - منفلوط - قطاع حكومي",
+    "address": "مركز منفلوط، منفلوط – حى السلام– بجوار معهد الفتيات",
+    "hours": "",
+    "phone": "088-4711105 / 088-4711106",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4946",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - ديروط - قطاع حكومي",
+    "address": "مركز ديروط، قطعة 17 - حى حسام كيلانى بجوار المركز الطبى- ديروط - أسيوط",
+    "hours": "",
+    "phone": "088-4785992 / 088-4785985",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4947",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه أسيوط - قطاع عام وخاص",
+    "address": "بندر اسيوط اول، 13النصر تقسيم البترول",
+    "hours": "",
+    "phone": "088-2326306",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4948",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - اسيوط اول - قطاع عام وخاص",
+    "address": "بندر اسيوط اول، شارع ثابت - اسيوط",
+    "hours": "",
+    "phone": "088-2335568",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4949",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - ديروط - قطاع عام وخاص",
+    "address": "مركز ديروط، شارع الشهيد احمد عبدالباقى - ديروط",
+    "hours": "",
+    "phone": "088-4770789",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4950",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - ابو تيج - قطاع عام وخاص",
+    "address": "مركز ابوتيج، شارع محمد محمود باشا - ابوتيج",
+    "hours": "",
+    "phone": "088-2480492",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4951",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - منفلوط - قطاع عام وخاص",
+    "address": "مركز منفلوط، حى عاصى - منفلوط",
+    "hours": "",
+    "phone": "088-4700729",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4952",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - سيارات اسيوط - قطاع عام وخاص",
+    "address": "بندر اسيوط اول، تقسيم نايلة خاتون - اسيوط",
+    "hours": "",
+    "phone": "088-2348682",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4953",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات اسيوط - قطاع عام وخاص",
+    "address": "بندر اسيوط اول، شارع النصر - اسيوط",
+    "hours": "",
+    "phone": "088-2314963",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4954",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام اسيوط - قطاع عام وخاص",
+    "address": "بندر اسيوط اول، شارع النصر - اسيوط",
+    "hours": "",
+    "phone": "088-2325569",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4955",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - اسيوط ثان - قطاع عام وخاص",
+    "address": "بندر اسيوط اول، شارع فاروق كدوانى - اسيوط 24",
+    "hours": "",
+    "phone": "088-2323794",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4956",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - البدارى - قطاع عام وخاص",
+    "address": "مركز البداري، شارع الجمهورية - البدارى",
+    "hours": "",
+    "phone": "088-2600408",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4957",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - ابنوب - قطاع عام وخاص",
+    "address": "مركز ابنوب، شارع الجمهورية - ابنوب",
+    "hours": "",
+    "phone": "088-2500524",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4958",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - ساحل سليم - قطاع عام وخاص",
+    "address": "مركز الساحل، شارع 23 يوليو - ساحل سليم",
+    "hours": "",
+    "phone": "088-2630420",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4959",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - صدفـة - قطاع عام وخاص",
+    "address": "مركز صدفا، شارع الساحة الشعبية - صدفا",
+    "hours": "",
+    "phone": "088-2670301",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4960",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - الغنايم - قطاع عام وخاص",
+    "address": "مركز الغنايم، شارع بحرى البلد - الغنايم",
+    "hours": "",
+    "phone": "088-2650090",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4961",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - مركز اسيوط - قطاع عام وخاص",
+    "address": "مركز اسيوط، شارع النصر - اسيوط",
+    "hours": "",
+    "phone": "088-2310487",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4962",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - سيارات القوصية - قطاع عام وخاص",
+    "address": "مركز القوصيه، شارع المعهد الدينى - القوصية",
+    "hours": "",
+    "phone": "088-4754309",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4963",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - مكتب الفتح - قطاع عام وخاص",
+    "address": "الفتح، مساكن الفتح - اسيوط",
+    "hours": "",
+    "phone": "088-3400277",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4964",
+    "cat": "insurance",
+    "group": "اسيوط",
+    "name": "مكتب التأمينات الاجتماعية - القوصية - قطاع عام وخاص",
+    "address": "مركز القوصيه، شارع الجلاء - القوصية",
+    "hours": "",
+    "phone": "088-4750389",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4965",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - سوهاج - قطاع حكومي",
+    "address": "بندر سوهاج، امام بنك فيصل الاسلامى-  ترعة باجا - سوهاج",
+    "hours": "",
+    "phone": "093-2323786 / 093-2323891",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4966",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - طهطا - قطاع حكومي",
+    "address": "مركز طهطا، ش صلاح سالم ـ طهطا",
+    "hours": "",
+    "phone": "093-4790492",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4967",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - شرق سوهاج - قطاع حكومي",
+    "address": "مركز سوهاج، مدينة ناصر ـ عمارة الأوقاف ـ سوهاج",
+    "hours": "",
+    "phone": "093-4612175 / 093-4602158",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4968",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - جرجا - قطاع حكومي",
+    "address": "مركز جرجا، جرجا - طريق بندار – مساكن المدينه الصناعيه – بجوار عمارة8",
+    "hours": "",
+    "phone": "093-4661791 / 093-4661813",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4969",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - طمـــا - قطاع حكومي",
+    "address": "مركز طما، طما- طريق اسيوط سوهاج – بجوار مركز تدريب الادارة المحلية",
+    "hours": "",
+    "phone": "093-2783497",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4970",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه سوهاج - قطاع عام وخاص",
+    "address": "بندر سوهاج، شارع مدينةالارقم-ترعةباجا سابقا- سوهاج",
+    "hours": "",
+    "phone": "093-2317144",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4971",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - سوهاج اول - قطاع عام وخاص",
+    "address": "بندر سوهاج، شارع القفاص  - سوهاج",
+    "hours": "",
+    "phone": "093-2323258",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4972",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - جرجـــا - قطاع عام وخاص",
+    "address": "مركز جرجا، شارع مصطفى كامل - جرجا",
+    "hours": "",
+    "phone": "093-4676256",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4973",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - طهطـــا - قطاع عام وخاص",
+    "address": "مركز طهطا، شارع الترعة الطهطاوية - طهطا",
+    "hours": "",
+    "phone": "093-4770710",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4974",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - البلينا - قطاع عام وخاص",
+    "address": "مركز البلينا، شارع وابور المياه - البلينا",
+    "hours": "",
+    "phone": "093-800859",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4975",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - طمـــا - قطاع عام وخاص",
+    "address": "مركز طما، شارع رفاعة - طما",
+    "hours": "",
+    "phone": "093-4790047",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4976",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - المنشــأة - قطاع عام وخاص",
+    "address": "مركز المنشاه، شارع صلاح سالم بجوار الاسعاف - المنشأة",
+    "hours": "",
+    "phone": "093-2400524",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4977",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - سيارات طهطا - قطاع عام وخاص",
+    "address": "مركز طهطا، شارع النصر - طهطا",
+    "hours": "",
+    "phone": "093-4774164",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4978",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - الكوثر  - قطاع عام وخاص",
+    "address": "بندر سوهاج، سوهاج",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4979",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - سوهاج ثان - قطاع عام وخاص",
+    "address": "بندر سوهاج، سوهاج",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4980",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - سيارات جرجا - قطاع عام وخاص",
+    "address": "مركز جرجا، جرجا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4981",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - سيارات سوهاج - قطاع عام وخاص",
+    "address": "مركز سوهاج، طريق سوهاج اسيوط برج شركة الشرق",
+    "hours": "",
+    "phone": "093-2324001",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4982",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام سوهاج - قطاع عام وخاص",
+    "address": "بندر سوهاج، شارع مدينةالارقم-ترعةباجا سابقا- سوهاج",
+    "hours": "",
+    "phone": "093-2326449",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4983",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - المراغـــة - قطاع عام وخاص",
+    "address": "مركز المراغه، حوض  النزلة - المراغة 47",
+    "hours": "",
+    "phone": "093-2530822",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4984",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - أخمـــيم - قطاع عام وخاص",
+    "address": "مركز اخميم، شارع الجناينى الغربى - اخميم",
+    "hours": "",
+    "phone": "093-2580233",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4985",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - جهينــة - قطاع عام وخاص",
+    "address": "جهينه الغربيه، شارع الامل - حوض  الحاجر -جهينة",
+    "hours": "",
+    "phone": "093-4700429",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4986",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - ساقــلته - قطاع عام وخاص",
+    "address": "مركز ساقلته، شارع الوحدة المحلية -سقالتة",
+    "hours": "",
+    "phone": "093-2510629",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4987",
+    "cat": "insurance",
+    "group": "سوهاج",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات سوهاج - قطاع عام وخاص",
+    "address": "بندر سوهاج، شارع القفاص  - سوهاج",
+    "hours": "",
+    "phone": "093-2312733",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4988",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - قنا - قطاع حكومي",
+    "address": "بندر قنا، ش حى المصالح- أمام القومسيون الطبي- قنا",
+    "hours": "",
+    "phone": "096-5332849 / 096-5326436",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4989",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - نجع حمادى - قطاع حكومي",
+    "address": "مركز نجع حمادي، ش المحكمة بجوار البوسطه الجديدة -نجع حمادى",
+    "hours": "",
+    "phone": "096-6581756",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4990",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - قوص - قطاع حكومي",
+    "address": "مركز قوص، قوص -أمام محطة بنزين العويضات",
+    "hours": "",
+    "phone": "096-6841029",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4991",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه قنا - قطاع عام وخاص",
+    "address": "بندر قنا، شارع دندرة - قنا",
+    "hours": "",
+    "phone": "096-5333649",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4992",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات قنا - قطاع عام وخاص",
+    "address": "بندر قنا، شارع سيدى عبدالرحيم - قنا",
+    "hours": "",
+    "phone": "096-5337976",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4993",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - دشـــنا - قطاع عام وخاص",
+    "address": "مركز دشنا، شارع المركز - دشنا",
+    "hours": "",
+    "phone": "096-6740429",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4994",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - قـــــوص - قطاع عام وخاص",
+    "address": "مركز قوص، شارع ابوبكر الصديق - قوص 8",
+    "hours": "",
+    "phone": "096-6840348",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4995",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - قــــنا - قطاع عام وخاص",
+    "address": "بندر قنا، شارع سيدى عبدالرحيم - قنا",
+    "hours": "",
+    "phone": "096-5322730",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4996",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - نجـع حمادى - قطاع عام وخاص",
+    "address": "مركز نجع حمادي، شارع البوستة - نجع حمادى",
+    "hours": "",
+    "phone": "096-6580625",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4997",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - نقــادة - قطاع عام وخاص",
+    "address": "مركز نقاده، مساكن مجلس  المدينة - نقادة",
+    "hours": "",
+    "phone": "096-6600414",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4998",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - قــــفط - قطاع عام وخاص",
+    "address": "قفط، شارع وابور المياه - قفط",
+    "hours": "",
+    "phone": "096-6910408",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-4999",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - سيارات قنا - قطاع عام وخاص",
+    "address": "بندر قنا، شارع عثمان بن عفان خلف مستشفى الهلال",
+    "hours": "",
+    "phone": "096-5333735",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5000",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - أبوتــــشت - قطاع عام وخاص",
+    "address": "مركز ابو تشت، شارع مدخل المدينة - ابوتشت",
+    "hours": "",
+    "phone": "096-6710336",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5001",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام قنا - قطاع عام وخاص",
+    "address": "بندر قنا، شارع دندرة - قنا",
+    "hours": "",
+    "phone": "096-5338114",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5002",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - سيارات نجع حمادى - قطاع عام وخاص",
+    "address": "مركز نجع حمادي، طريق مصراسوان - نجع حمادى",
+    "hours": "",
+    "phone": "096-6589536",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5003",
+    "cat": "insurance",
+    "group": "قنا",
+    "name": "مكتب التأمينات الاجتماعية - فرشــــوط - قطاع عام وخاص",
+    "address": "فرشوط، شارع الجمهورية - فرشوط",
+    "hours": "",
+    "phone": "096-6510961",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5004",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - اسوان - قطاع حكومي",
+    "address": "بندر اسوان، أسوان - أمام ميدان النفق بجوار المركز الطبى العام",
+    "hours": "",
+    "phone": "097-2269223",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5005",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - ادفو - قطاع حكومي",
+    "address": "مركز ادفو، ادفو ـ ش 23 يوليو بجوار الشادر",
+    "hours": "",
+    "phone": "097-4708639 / 097-4711200",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5006",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - دراو - قطاع حكومي",
+    "address": "دراو، الكروم - بجوار مركز الشرطة الجديد",
+    "hours": "",
+    "phone": "097-4728624 / 097-4728628",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5007",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - نصر النوبة - قطاع حكومي",
+    "address": "مركز نصر، نصر النوبة - ش بنك مصر",
+    "hours": "",
+    "phone": "097-2852070 / 097-2852080",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5008",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - كوم امبو - قطاع حكومي",
+    "address": "مركز كوم امبو، كوم امبو-عزبة الواحى -بجوار مدرسة السلام الإعدادية",
+    "hours": "",
+    "phone": "097-3622103",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5009",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه أسوان - قطاع عام وخاص",
+    "address": "بندر اسوان، عمارات أطلس - مدينة اسوان 31",
+    "hours": "",
+    "phone": "097-2313494",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5010",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - اسوان أول - قطاع عام وخاص",
+    "address": "بندر اسوان، شارع عباس  فريد عمارة درويش  - اسوان",
+    "hours": "",
+    "phone": "097-2303339",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5011",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - اسوان ثان - قطاع عام وخاص",
+    "address": "بندر اسوان، شارع عباس فريد -اسوان",
+    "hours": "",
+    "phone": "097-2315023",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5012",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - ادفـــو - قطاع عام وخاص",
+    "address": "مركز ادفو، شارع ابطال التحرير عمارة كنزى - ادفو",
+    "hours": "",
+    "phone": "097-4711910",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5013",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - كــوم امـــبو - قطاع عام وخاص",
+    "address": "مركز كوم امبو، عمارات الزهور - كوم امبو",
+    "hours": "",
+    "phone": "097-3510070",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5014",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - نصـــر النوبه - قطاع عام وخاص",
+    "address": "مركز نصر، عمارات مجلس  المدينة - مركز نصرالنوبة",
+    "hours": "",
+    "phone": "097-2850014",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5015",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - سيارات اسوان - قطاع عام وخاص",
+    "address": "بندر اسوان، عمارات أطلس - مدينة اسوان 31",
+    "hours": "",
+    "phone": "097-2301685",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5016",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - مقـاولات اسوان - قطاع عام وخاص",
+    "address": "مركز اسوان، 2امتداد حىالعقاد طريق السادات شقة1و 31",
+    "hours": "",
+    "phone": "097-2308044",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5017",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام اسوان - قطاع عام وخاص",
+    "address": "بندر اسوان، عمارات أطلس - مدينة اسوان 31",
+    "hours": "",
+    "phone": "097-2308045",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5018",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - البصيلية بحرى - قطاع عام وخاص",
+    "address": "مركز اسوان، عمارات مجلس  المدينة - مدينةالبصيلية",
+    "hours": "",
+    "phone": "097-3420335",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5019",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - الرديســـية - قطاع عام وخاص",
+    "address": "مركز اسوان، عمارات مجلس  المدينة - مدينةالرديسية",
+    "hours": "",
+    "phone": "097-4520866",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5020",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - السباعية غـرب - قطاع عام وخاص",
+    "address": "مركز اسوان، عمارات مجلس  المدينة-  مدينةالسباعيه",
+    "hours": "",
+    "phone": "097-3410780",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5021",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - سيارات كوم امبـو - قطاع عام وخاص",
+    "address": "مركز كوم امبو، حى السبعين عمارة السلوارى - كوم امبو",
+    "hours": "",
+    "phone": "097-3512114",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5022",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - سيارات ادفــو - قطاع عام وخاص",
+    "address": "مركز ادفو، شارع ابطال التحرير عمارة كنزى - ادفو",
+    "hours": "",
+    "phone": "097-4711910",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5023",
+    "cat": "insurance",
+    "group": "اسوان",
+    "name": "مكتب التأمينات الاجتماعية - دراو - قطاع عام وخاص",
+    "address": "دراو، عمارات الصنيين - مدينة دراو",
+    "hours": "",
+    "phone": "097-4736436",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5024",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - الاقصر - قطاع حكومي",
+    "address": "بندر الاقصر، ش معبد الكرنك - الأقصر",
+    "hours": "",
+    "phone": "095-2381793",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5025",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - اسنا - قطاع حكومي",
+    "address": "مركز اسنا، حوض السلايمة - بجوار الضرائب العامة",
+    "hours": "",
+    "phone": "095-2602478",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5026",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - طيبه الجديدة - قطاع حكومي",
+    "address": "مركز الاقصر، ش مصطفى كامل - الحي الثالث – مدينة طيبة الجديدة",
+    "hours": "",
+    "phone": "095-2210567 / 095-2210569",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5027",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه الأقصر - قطاع عام وخاص",
+    "address": "بندر الاقصر، شارع  مصطفى كامل  - مدينة الاقصر 1",
+    "hours": "",
+    "phone": "095-2365379",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5028",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - الأقصر اول - قطاع عام وخاص",
+    "address": "بندر الاقصر، شارع  مصطفى كامل  - مدينة الاقصر 1",
+    "hours": "",
+    "phone": "095-2373872",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5029",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - الأقصر ثان - قطاع عام وخاص",
+    "address": "بندر الاقصر، شارع الأسيطه - الاقصر",
+    "hours": "",
+    "phone": "095-2372301",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5030",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الأقصر - قطاع عام وخاص",
+    "address": "بندر الاقصر، شارع  مصطفى كامل  - مدينة الاقصر 1",
+    "hours": "",
+    "phone": "095-2373872",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5031",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - قطاع عام الأقصر - قطاع عام وخاص",
+    "address": "بندر الاقصر، شارع  مصطفى كامل  - مدينة الاقصر 1",
+    "hours": "",
+    "phone": "095-2373872",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5032",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات الأقصر - قطاع عام وخاص",
+    "address": "بندر الاقصر، شارع  مصطفى كامل  - مدينة الاقصر 1",
+    "hours": "",
+    "phone": "095-2373872",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5033",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - أرمــنت - قطاع عام وخاص",
+    "address": "مركز ارمنت، شارع الجنينة - ارمنت",
+    "hours": "",
+    "phone": "095-2620343",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5034",
+    "cat": "insurance",
+    "group": "الأقصر",
+    "name": "مكتب التأمينات الاجتماعية - اسنــا - قطاع عام وخاص",
+    "address": "مركز اسنا، شارع النزهة  - اسنا",
+    "hours": "",
+    "phone": "095-2510307",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5035",
+    "cat": "insurance",
+    "group": "البحر الاحمر",
+    "name": "مكتب التأمينات الاجتماعية - البحر الاحمر - قطاع حكومي",
+    "address": "قسم اول الغردقة، ش المصالح الحكومية ـ الغردقة بجوار مكتب العمل الدهار",
+    "hours": "",
+    "phone": "065-3548602",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5036",
+    "cat": "insurance",
+    "group": "البحر الاحمر",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه البحر الأحمر - قطاع عام وخاص",
+    "address": "قسم اول الغردقة، الغردقة الدهار شارع المصالح الحكومية",
+    "hours": "",
+    "phone": "065-3546512",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5037",
+    "cat": "insurance",
+    "group": "البحر الاحمر",
+    "name": "مكتب التأمينات الاجتماعية - راس غارب - قطاع عام وخاص",
+    "address": "مركز راس  غارب، 608 شارع الاذاعة مساكن",
+    "hours": "",
+    "phone": "065-3620026",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5038",
+    "cat": "insurance",
+    "group": "البحر الاحمر",
+    "name": "مكتب التأمينات الاجتماعية - الغردقة - قطاع عام وخاص",
+    "address": "قسم اول الغردقة، الغردقة الدهار شارع المصالح الحكومية",
+    "hours": "",
+    "phone": "065-3546385",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5039",
+    "cat": "insurance",
+    "group": "البحر الاحمر",
+    "name": "مكتب التأمينات الاجتماعية - القصير - قطاع عام وخاص",
+    "address": "القصير، شارع الجمهورية بجوارشركة النيل للطرق",
+    "hours": "",
+    "phone": "065-3330027",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5040",
+    "cat": "insurance",
+    "group": "البحر الاحمر",
+    "name": "مكتب التأمينات الاجتماعية - سفاجة - قطاع عام وخاص",
+    "address": "مركز سفاجا، مجلس  المدينة الشارع الخلفى بسفاجا",
+    "hours": "",
+    "phone": "065-3251604",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5041",
+    "cat": "insurance",
+    "group": "البحر الاحمر",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الغردقة - قطاع عام وخاص",
+    "address": "قسم اول الغردقة، الغردقه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5042",
+    "cat": "insurance",
+    "group": "الوادي الجديد",
+    "name": "مكتب التأمينات الاجتماعية - الداخله - قطاع حكومي",
+    "address": "الواحات الداخله، مدينة موط- الداخلة - خلف جهاز التعمير",
+    "hours": "",
+    "phone": "092-2823112",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5043",
+    "cat": "insurance",
+    "group": "الوادي الجديد",
+    "name": "مكتب التأمينات الاجتماعية - الوادي الجديد - قطاع حكومي",
+    "address": "الواحات الخارجه، الوادي الجديد – الخارجة بجوار بنك مصر- أول طريق الداخلة",
+    "hours": "",
+    "phone": "092-7920706 / 092-7926431",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5044",
+    "cat": "insurance",
+    "group": "الوادي الجديد",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه الوادى الجديد - قطاع عام وخاص",
+    "address": "الواحات الخارجه، أول طريق الداخلة بجوار بنك مصر-الخارجة",
+    "hours": "",
+    "phone": "092-7921925",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5045",
+    "cat": "insurance",
+    "group": "الوادي الجديد",
+    "name": "مكتب التأمينات الاجتماعية - الخارجــة - قطاع عام وخاص",
+    "address": "الواحات الخارجه، أول طريق الداخلة بجوار بنك مصر-الخارجة",
+    "hours": "",
+    "phone": "092-7936278",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5046",
+    "cat": "insurance",
+    "group": "الوادي الجديد",
+    "name": "مكتب التأمينات الاجتماعية - الداخــلــة - قطاع عام وخاص",
+    "address": "الواحات الداخله، موط - الداخلة - بجوار التأمين الصحى",
+    "hours": "",
+    "phone": "092-7821306",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5047",
+    "cat": "insurance",
+    "group": "الوادي الجديد",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات الوادى الجديد - قطاع عام وخاص",
+    "address": "الواحات الخارجه، أول طريق الداخلة بجوار بنك مصر-الخارجة",
+    "hours": "",
+    "phone": "092-7936279",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5048",
+    "cat": "insurance",
+    "group": "الوادي الجديد",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الوادى الجديد - قطاع عام وخاص",
+    "address": "الواحات الخارجه، أول طريق الداخلة الهلال الاحمر م-الخارجة",
+    "hours": "",
+    "phone": "092-7936279",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5049",
+    "cat": "insurance",
+    "group": "الوادي الجديد",
+    "name": "مكتب التأمينات الاجتماعية - سيارات الداخله - قطاع عام وخاص",
+    "address": "الواحات الداخله، موط - الداخلة - بجوار التأمين الصحى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5050",
+    "cat": "insurance",
+    "group": "مطروح",
+    "name": "مكتب التأمينات الاجتماعية - مطروح - قطاع حكومي",
+    "address": "مرسي مطروح، كيلو 7 بجوار مجمع المخابز الآلية - مطروح",
+    "hours": "",
+    "phone": "046-4941054 / 046-4946414",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5051",
+    "cat": "insurance",
+    "group": "مطروح",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه مطروح - قطاع عام وخاص",
+    "address": "مرسي مطروح، شارع السوق من شارع الثانوية خلف الساحة",
+    "hours": "",
+    "phone": "046-4932965",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5052",
+    "cat": "insurance",
+    "group": "مطروح",
+    "name": "مكتب التأمينات الاجتماعية - سيارات مطروح - قطاع عام وخاص",
+    "address": "مرسي مطروح، شارع السوق من شارع الثانوية خلف الساحة",
+    "hours": "",
+    "phone": "046-4932167",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5053",
+    "cat": "insurance",
+    "group": "مطروح",
+    "name": "مكتب التأمينات الاجتماعية - الضبعة - قطاع عام وخاص",
+    "address": "مركز الضبعه، الضبعة بجوار قسم شرطة الضبعة",
+    "hours": "",
+    "phone": "046-4670871",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5054",
+    "cat": "insurance",
+    "group": "مطروح",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات مطروح - قطاع عام وخاص",
+    "address": "مرسي مطروح، شارع السوق من شارع الثانوية خلف الساحة",
+    "hours": "",
+    "phone": "046-4943394",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5055",
+    "cat": "insurance",
+    "group": "مطروح",
+    "name": "مكتب التأمينات الاجتماعية - سيوه  - قطاع عام وخاص",
+    "address": "سيوه، سيوه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5056",
+    "cat": "insurance",
+    "group": "مطروح",
+    "name": "مكتب التأمينات الاجتماعية - مطروح - قطاع عام وخاص",
+    "address": "مرسي مطروح، شارع السوق من شارع الثانوية خلف الساعة",
+    "hours": "",
+    "phone": "046-4922103",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5057",
+    "cat": "insurance",
+    "group": "سيناء الشماليه",
+    "name": "مكتب التأمينات الاجتماعية - شمال سيناء - قطاع حكومي",
+    "address": "قسم اول العريش، ش عبد القادر طه خلف الاسعاف – العريش",
+    "hours": "",
+    "phone": "068-3353545",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5058",
+    "cat": "insurance",
+    "group": "سيناء الشماليه",
+    "name": "مكتب التأمينات الاجتماعية - بئر العبد  - قطاع حكومي",
+    "address": "بئر العبد، وسط البلد امام مسجد  ال سرحان",
+    "hours": "",
+    "phone": "068-3542935 / 068-3540352",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5059",
+    "cat": "insurance",
+    "group": "سيناء الشماليه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه شمال سيناء - قطاع عام وخاص",
+    "address": "قسم ثان العريش، محافظة شمال سيناء بجوار مركز النيل  للاعلام",
+    "hours": "",
+    "phone": "068-3354093",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5060",
+    "cat": "insurance",
+    "group": "سيناء الشماليه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات شمال سيناء - قطاع عام وخاص",
+    "address": "قسم ثان العريش، شمال سيناءالعريش  خاصيةالجيش  ع الاوقاف",
+    "hours": "",
+    "phone": "068-3328963",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5061",
+    "cat": "insurance",
+    "group": "سيناء الشماليه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات العريش - قطاع عام وخاص",
+    "address": "قسم ثان العريش، محافظة شمال سيناء بجوار مركز النيل  للاعلام",
+    "hours": "",
+    "phone": "068-3328962",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5062",
+    "cat": "insurance",
+    "group": "سيناء الشماليه",
+    "name": "مكتب التأمينات الاجتماعية - العريش - قطاع عام وخاص",
+    "address": "قسم ثان العريش، محافظة شمال سيناء بجوار مركز النيل  للاعلام",
+    "hours": "",
+    "phone": "068-3361880",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5063",
+    "cat": "insurance",
+    "group": "سيناء الشماليه",
+    "name": "مكتب التأمينات الاجتماعية - الحســـنة - قطاع عام وخاص",
+    "address": "الحسنيه، 1مدينة الحسنة- مساكن مجلس المدينة عمارة",
+    "hours": "",
+    "phone": "068-3570201",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5064",
+    "cat": "insurance",
+    "group": "سيناء الشماليه",
+    "name": "مكتب التأمينات الاجتماعية - بـــئر العبد - قطاع عام وخاص",
+    "address": "بئر العبد، مدينة الشيخ زويد – حى الكوثر",
+    "hours": "",
+    "phone": "068-3540003",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5065",
+    "cat": "insurance",
+    "group": "سيناء الشماليه",
+    "name": "مكتب التأمينات الاجتماعية - رفــــح - قطاع عام وخاص",
+    "address": "رفح، مدينة رفح  - حى الامام على",
+    "hours": "",
+    "phone": "068-3300521",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5066",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - جنوب سيناء - قطاع حكومي",
+    "address": "الطور، مدينة طورسيناء - حى السلام - جنوب سيناء",
+    "hours": "",
+    "phone": "069-3770014",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5067",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - ديوان منطقه جنوب سيناء - قطاع عام وخاص",
+    "address": "الطور، المنشية الجديدة -  طور سيناء",
+    "hours": "",
+    "phone": "069-3771134",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5068",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - طور سيناء - قطاع عام وخاص",
+    "address": "الطور، المنشية الجديدة -  طور سيناء",
+    "hours": "",
+    "phone": "062-3771546",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5069",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - رأس سدر - قطاع عام وخاص",
+    "address": "راس  سدر، مدينة راس  سدر",
+    "hours": "",
+    "phone": "062-3400683",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5070",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - ابوزنيمـــة - قطاع عام وخاص",
+    "address": "ابو زنيمه، مدينة ابوزنيمة",
+    "hours": "",
+    "phone": "062-3420457",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5071",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - سانت كاتريـــن - قطاع عام وخاص",
+    "address": "سانت كاترين، مدينة سانت كاترين",
+    "hours": "",
+    "phone": "062-3470307",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5072",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - شرم الشيخ - قطاع عام وخاص",
+    "address": "شرم الشيخ، حى النور - مدينة شرم الشيخ",
+    "hours": "",
+    "phone": "062-3660336",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5073",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - ذهــــب - قطاع عام وخاص",
+    "address": "دهب، مدينة دهب",
+    "hours": "",
+    "phone": "062-3640217",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5074",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - نويبـــع - قطاع عام وخاص",
+    "address": "نويبع، مدينة نويبع",
+    "hours": "",
+    "phone": "062-3500233",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5075",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - سيارات طور سيناء - قطاع عام وخاص",
+    "address": "الطور، المنشية الجديدة - طور سيناء",
+    "hours": "",
+    "phone": "062-3774118",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5076",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - مقاولات طور سيناء - قطاع عام وخاص",
+    "address": "الطور، المنشية الجديدة - طور سيناء",
+    "hours": "",
+    "phone": "062-3776314",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5077",
+    "cat": "insurance",
+    "group": "سيناء الجنوبيه",
+    "name": "مكتب التأمينات الاجتماعية - أبورديـــس - قطاع عام وخاص",
+    "address": "ابورديس، مدينة ابورديس",
+    "hours": "",
+    "phone": "062-440059",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://www.nosi.gov.eg/ar/Services/Pages/Offices/Offices.aspx",
+        "kind": "official:nosi.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من قائمة مكاتب الهيئة القومية للتأمين الاجتماعي على موقعها الرسمي (صفحة غير مؤرخة)؛ بدون مواعيد."
+  },
+  {
+    "id": "office-5078",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى 15 مايو",
+    "address": "مجاورة 3 حى رجال الاعمال مدينة 15 مايو حلوان",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5079",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى أبو تيج التخصصى",
+    "address": "ابو يتج اسيوط",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5080",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى ابو سمبل",
+    "address": "مدينة ابوسمبل السياحية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5081",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى الباجور",
+    "address": "طريق الباجور منوف الباجور المنوفية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5082",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى البنك الاهلى",
+    "address": "الطريق الدائري – القاطمية - القاهرة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5083",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفي الخارجة التخصصى",
+    "address": "الوادي الجديد الخارجة ش النبوي المهندس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5084",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى الزيتون التخصصى",
+    "address": "شارع عمر المختار تقاطع شارع المصانع - الأميرية - القاهرة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5085",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى السلام التخصصي",
+    "address": "ش السادات أمام موقف بلبيس القديم – مدينة السلام - القاهرة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5086",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى الشيخ زايد التخصصى",
+    "address": "مدينة الشيخ زايد – 6 أكتوبر - الجيزة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5087",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفي العجمي",
+    "address": "بوابة 8 – طريق ام زغيو",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5088",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى العجوزة الخيرى",
+    "address": "176 ش النيل – العجوزة - الجيزة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5089",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى العلمين النموذجى",
+    "address": "طريق الاسكندرية - مطروح الكيلو 107 امام فندق الماسة العلمين الجديدة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5090",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى القاهرة الجديدة",
+    "address": "المحلية الرابعه التجمع الثالث",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5091",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى القاهرة الفاطمية",
+    "address": "ش الشيخ صالح الجعفري مشيخة الازهر – الدراسة - القاهرة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5092",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى القبارى",
+    "address": "1 شارع الامير لؤلؤ",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5093",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى المنصورة الدولي",
+    "address": "متفرع من ش عبد السلام عارف الدقهلية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5094",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى الهلال",
+    "address": "34 شارع رمسيس – القاهرة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5095",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى اهانسيا التخصصى",
+    "address": "اهناسيا بني سويف",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5096",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفي بئر العبد",
+    "address": "حي الغاز- بجوار كمين بئر العبد",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5097",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفي بلطيم",
+    "address": "كفر الشيخ طريق المصيف- بلطيم كفر الشيخ",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5098",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى بنى سويف التخصصى",
+    "address": "شارع كورنيش النيل بجوار المحافظه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5099",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفي بني عبيد التخصصي",
+    "address": "طريق بني عبيد الشرقية ، بني عبيد ، المنصورة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5100",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى دمياط التخصصى",
+    "address": "دمياط – كورنيش النيل – ش الحربى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5101",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى زايد ال نهيان",
+    "address": "مزلقان الدويقه - الاوتوستراد",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5102",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى شرق المدينة",
+    "address": "ش خليل حمادة متفرع من جمال عبد الناصر – ميامي - الأسكندرية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5103",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى قليوب التخصصى",
+    "address": "ميدان العاشر من رمضان",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5104",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى قها التخصصى",
+    "address": "شارع مجلس المدينه-قها -القليوبيه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5105",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى كفر شكر",
+    "address": "مدينة كفر شكر،مركز كفر شكر ،القليوبية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5106",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفي محلة مرحوم",
+    "address": "جوار سكه الوسط محله مرحوم مركز طنطا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5107",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى معهد ناصر للبحوث والعلاج",
+    "address": "كورنيش النيل أغاخان القاهرة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5108",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفي ملوي التخصصى",
+    "address": "الطريق الدائراي شارع الترعه الديروطية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5109",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى ناصر التخصصى",
+    "address": "شبرا الخيمة غرب",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5110",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى الخانكة المركزى",
+    "address": "شارع المستشفي المركزي- مدينة الخانكة- محافظة القليوبية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5111",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى الهرم",
+    "address": "104شارع الهرم - الجيزة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5112",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى دار الشفاء",
+    "address": "العباسية القاهرة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/1",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5113",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "المركز القومى للرمد بروض الفرج",
+    "address": "51 شارع عبد القادرة طه ـ ساحل روض الفرج",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5114",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "المعهد القومى لامراض الصدر",
+    "address": "2 ش طلعت حرب امبابه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5115",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز القلب والجهاز الهضمى بدمياط",
+    "address": "كورنيش النيل - الاعصر - دمياط",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5116",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز القلب والجهاز الهضمى بسوهاج",
+    "address": "كورنيش النيل – مدينة سوهاج الطبية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5117",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز القلب والقسطرة التداخلية بمرسى مطروح",
+    "address": "شارع الاسكندرية – مستشفى مطروح العام",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5118",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز الكبد بكفر الشيخ",
+    "address": "بندر كفر الشيخ – شارع الدكتور يس عبد الغفار",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5119",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز المحلة لأمراض القلب",
+    "address": "ش 6 اكتوبر خلف المستشفى العام - المحلة الكبرى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5120",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز طب الاسنان التخصصى",
+    "address": "الحى العاشر - اول شارع السلاب - مدينة نصر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5121",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز طب وجراحة العيون بكفرالشيخ",
+    "address": "كفر الشيخ / شارع الجمهورية / خلف الرقابة الادارية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5122",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز علاج وتأهيل المسنين بحلوان",
+    "address": "شارع برهان - ثابت مركز حلوان",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5123",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز كبد دماص",
+    "address": "قريه دماص – ميت غمر – الدقهليه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5124",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز كبد ههيا",
+    "address": "ش مساكن السلام - مركز ههيا- الشرقيه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5125",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى الاطفال ببنها",
+    "address": "بنها – امام التامين الصحي – بجوار استاد بنها الرياضي",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5126",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى طب وجراحة العيون بالمحلة",
+    "address": "شارع محب أمام مدرسة الشهيد خالد دبور الثانوية الزخرفية ومول الشيشينى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/2",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5127",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى جراحات اليوم الواحد بالبساتين",
+    "address": "شارع 500 المساكن الكويتتة بجوار مدرسة الهلال الاحمر التجربيية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/3",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5128",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى جراحات اليوم الواحد بالمرج",
+    "address": "35 ش مؤسسة الزكاة بالمرج",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/3",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5129",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى جراحات اليوم الواحد بسمالوط",
+    "address": "المنيا - سمالوط عرب الزينة كوبري الشريعي",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/3",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5130",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى جراحات اليوم الواحد مدينه نصر",
+    "address": "مدينة نصر الحي السادس ش الصحة أمام سكن طلاب جامعة الأزهر بجوار المجالس الطبية المتخصصة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/3",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5131",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى جراحات اليوم بالزاوية الحمراء",
+    "address": "شارع كسارات البلدية - القصيرين - الزواية الحمراء",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/3",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5132",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى جراحات رأس البر",
+    "address": "دمياط راس البر – شارع 107",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/3",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5133",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مستشفى جراحات مرسى علم",
+    "address": "مرسى علم – البحر الأحمر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/3",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5134",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز أورام ميت غمر",
+    "address": "ش الحرية - ميت غمر- الدقهلية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/4",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5135",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز اورام السلام",
+    "address": "مدينه السلام – خلف مستشفى السلام – اول طريق بلبيس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/4",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5136",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز اورام المنيا",
+    "address": "ش الحرية كورنيش النيل المنيا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/4",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5137",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز اورام دمنهور",
+    "address": "دمنهور مجمع دمنهور الثقافى ش الكورنيش",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/4",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5138",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز اورام دمياط",
+    "address": "دمياط – الأعصر – الشارع الحربى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/4",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5139",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز اورام طنطا",
+    "address": "ش الدكتور نجانى من شارع الجيش الغربية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/4",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5140",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز اورام قنا",
+    "address": "ش مصنع الغزل الكيلو 6 قنا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/4",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5141",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز اورام كفر الشيخ",
+    "address": "مزلقان السالخانه – ش. اللواء جمال حماد - الازهر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/4",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5142",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز اورام اسوان",
+    "address": "أبو الريش قبلي، قسم أسوان، أسوان",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/4",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5143",
+    "cat": "health",
+    "group": "غير محدد",
+    "name": "مركز اورام سوهاج",
+    "address": "شارع الكورنيش القبلي – مدينة العرائس – سوهاج",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://smc.gov.eg/hospitals/4",
+        "kind": "official:smc.gov.eg",
+        "checkedAt": "2026-12-01"
+      }
+    ],
+    "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  }
 ]

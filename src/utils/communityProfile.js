@@ -122,8 +122,8 @@ export const BADGE_DEFS = {
   organized: { id: 'organized', label: 'منظم', color: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200' },
   family_companion: { id: 'family_companion', label: 'رفيق الأسرة', color: 'bg-emerald/15 text-brand dark:text-mint' },
   explorer: { id: 'explorer', label: 'مستكشف', color: 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200' },
-  pro_leader: { id: 'pro_leader', label: 'قائد ملهم Pro', proOnly: true, color: 'bg-gradient-to-r from-teal-700 to-amber-600 text-white' },
-  pro_impact: { id: 'pro_impact', label: 'صانع أثر Pro', proOnly: true, color: 'bg-gradient-to-r from-emerald-700 to-teal-900 text-amber-200' }
+  pro_leader: { id: 'pro_leader', label: 'قائد ملهم', proOnly: true, color: 'bg-gradient-to-r from-teal-700 to-amber-600 text-white' },
+  pro_impact: { id: 'pro_impact', label: 'صانع أثر', proOnly: true, color: 'bg-gradient-to-r from-emerald-700 to-teal-900 text-amber-200' }
 }
 
 export const POINTS_RULES = {
@@ -184,8 +184,8 @@ export const AVATAR_FRAMES = [
   { id: 'default', label: 'كلاسيكي', ring: 'ring-1 ring-slate-200 dark:ring-night-line', proOnly: false, vipOnly: false },
   { id: 'emerald', label: 'زمردي', ring: 'ring-2 ring-brand', proOnly: false, vipOnly: false },
   { id: 'achievement', label: 'إطار الإنجاز', ring: 'ring-2 ring-[#0D9488] ring-offset-2 ring-offset-white dark:ring-offset-[#103238]', proOnly: false, vipOnly: false },
-  { id: 'gold', label: 'ذهبي Pro', ring: 'ring-2 ring-brass', proOnly: true, vipOnly: false },
-  { id: 'flame', label: 'متوهج Pro', ring: 'ring-2 ring-amber-500 rf-av-pulse', proOnly: true, vipOnly: false },
+  { id: 'gold', label: 'ذهبي', ring: 'ring-2 ring-brass', proOnly: true, vipOnly: false },
+  { id: 'flame', label: 'متوهج', ring: 'ring-2 ring-amber-500 rf-av-pulse', proOnly: true, vipOnly: false },
   { id: 'vip_royal', label: 'تاج VIP مخفي', ring: 'ring-2 ring-violet-500 rf-av-flame', proOnly: true, vipOnly: true }
 ]
 
@@ -196,8 +196,8 @@ export function getFrameById(id) {
 export const SPECIAL_EMOTES = [
   { id: 'none', label: 'بدون إيموت', icon: '', proOnly: false, vipOnly: false },
   { id: 'star', label: 'نجمة', icon: '★', proOnly: false, vipOnly: false },
-  { id: 'crown', label: 'تاج Pro', icon: '♛', proOnly: true, vipOnly: false },
-  { id: 'flame', label: 'شعلة Pro', icon: '✦', proOnly: true, vipOnly: false },
+  { id: 'crown', label: 'تاج', icon: '♛', proOnly: true, vipOnly: false },
+  { id: 'flame', label: 'شعلة', icon: '✦', proOnly: true, vipOnly: false },
   { id: 'vip_gem', label: 'جوهرة VIP (مخفي)', icon: '◆', proOnly: true, vipOnly: true },
   { id: 'vip_shield', label: 'درع المؤسس (مخفي)', icon: '⛨', proOnly: true, vipOnly: true }
 ]
