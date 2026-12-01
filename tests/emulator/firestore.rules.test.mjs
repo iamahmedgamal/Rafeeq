@@ -34,6 +34,14 @@ await env.withSecurityRulesDisabled(async c => {
 const route = extra => ({ name: 'خط', description: '', origin: 'أ', destination: 'ب', stops: ['ج'], fare: '10', schedule: '', status: 'unconfirmed', version: 1, confirmCount: 0, reportCount: 0, history: [], createdBy: 'g1', createdAt: 1, updatedAt: 1, ...extra })
 const ticket = extra => ({ text: 'مشكلة', serviceId: 's1', serviceName: 'خدمة', uid: 'anon1', email: '', name: '', ip: '1.2.3.4', device: 'ua', status: 'open', lastBy: 'user', updatedAt: 1, ts: 1, ...extra })
 
+test('guest wrong-fact reports stay open with a per-account daily cap', async()=>{
+ const day=Math.floor(Date.now()/864e5)
+ await assertSucceeds(setDoc(doc(anon,'tickets','anon1_'+day),ticket()))
+ await assertFails(setDoc(doc(anon,'tickets','anon1_'+(day+1)+'_second'),ticket()))
+ await assertFails(setDoc(doc(anon,'tickets','anon1_'+day+'_support'),ticket({serviceId:'suggestion'})))
+ await assertFails(setDoc(doc(anon,'tickets','someone-else_'+day),ticket()))
+})
+
 test('quota hardening rejects anonymous presence and barcode-miss writes', async()=>{
  await assertFails(setDoc(doc(anon,'presence','anon1'),{tab:'home',ts:1}))
  await assertSucceeds(setDoc(doc(g1,'presence','g1'),{tab:'home',ts:1}))

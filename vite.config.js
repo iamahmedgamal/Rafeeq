@@ -22,6 +22,7 @@ const landingPrune={
   closeBundle(){
     const out=join(process.cwd(),'dist')
     for(const item of PRUNE_FROM_LANDING)rmSync(join(out,item),{recursive:true,force:true})
+    writeFileSync(join(out,'_headers'),readFileSync(new URL('./config/landing.headers',import.meta.url),'utf8'))
     const map=join(out,'sitemap.xml')
     if(existsSync(map)){
       const kept=readFileSync(map,'utf8').split('\n').filter(line=>!/<loc>[^<]*\/(services|schools|transit)\//.test(line)).join('\n')

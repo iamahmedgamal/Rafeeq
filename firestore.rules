@@ -109,10 +109,16 @@ service cloud.firestore {
     match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'] && can('settings'); allow write: if false; }
 
     match /tickets/{id} {
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+      // Support conversations ('suggestion') need a real sign-in. Wrong-fact reports stay open to guests,
+      // one per account per UTC day: the client uses doc id uid_epochDay, so a second report the same day
+      // collides with the existing doc and is refused.
+      allow create: if request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['text','kind','serviceId','serviceName','uid','name','email','ip','device','status','lastBy','updatedAt','ts','country','countryName','city','timezone','appType','appVersion','deviceModel','screenRes'])
         && request.resource.data.status == 'open'
         && request.resource.data.lastBy == 'user'
+        && (signedIn()
+          || (request.resource.data.serviceId != 'suggestion'
+            && id == request.auth.uid + '_' + string(int(request.time.toMillis() / 86400000))))
         && request.resource.data.text is string && request.resource.data.text.size() < 1000
         && str(request.resource.data.get('name', ''), 80)
         && str(request.resource.data.get('email', ''), 120)

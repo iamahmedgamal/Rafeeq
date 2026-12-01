@@ -752,7 +752,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
 
 function Report({s}){
   const [open,setO]=useState(false),[t,setT]=useState(''),[st,setSt]=useState('')
-  const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}const ua=navigator.userAgent||'';const appType=isNative()?'تطبيق أندرويد (APK)':'نسخة الويب (Web / PWA)';const androidMatch=ua.match(/Android\s+([0-9.]+)(?:;\s*([^;)]+))?/i);const deviceModel=androidMatch?`Android ${androidMatch[1]}${androidMatch[2]?' · '+androidMatch[2].replace(/Build\/.*/i,'').trim():''}`:/iPhone|iPad/i.test(ua)?'آيفون iOS':/Windows/i.test(ua)?'كمبيوتر Windows':'متصفح ويب';await addDoc(collection(db,'tickets'),{text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,country,countryName,city,appType,appVersion:`v${APP_VERSION} (Build ${APP_BUILD})`,deviceModel,device:ua.slice(0,160),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()});setSt('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.');setT('');setO(false)}catch{setSt('مقدرتش أبعت، اتأكد من النت')}}
+  const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}const ua=navigator.userAgent||'';const appType=isNative()?'تطبيق أندرويد (APK)':'نسخة الويب (Web / PWA)';const androidMatch=ua.match(/Android\s+([0-9.]+)(?:;\s*([^;)]+))?/i);const deviceModel=androidMatch?`Android ${androidMatch[1]}${androidMatch[2]?' · '+androidMatch[2].replace(/Build\/.*/i,'').trim():''}`:/iPhone|iPad/i.test(ua)?'آيفون iOS':/Windows/i.test(ua)?'كمبيوتر Windows':'متصفح ويب';const payload={text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,country,countryName,city,appType,appVersion:`v${APP_VERSION} (Build ${APP_BUILD})`,deviceModel,device:ua.slice(0,160),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()}
+    if(u.isAnonymous){await setDoc(doc(db,'tickets',u.uid+'_'+Math.floor(Date.now()/864e5)),payload)}else{await addDoc(collection(db,'tickets'),payload)}
+    setSt('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.');setT('');setO(false)}catch(e){setSt(e?.code==='permission-denied'?'وصلت لحد البلاغات المتاح النهارده. تقدر تبعت بلاغ تاني بكرة، أو سجّل دخولك بحساب Google.':'مقدرناش نوصّل البلاغ دلوقتي. حاول تاني بعد شوية.')}}
   return <div>{!open&&<button className="text-xs underline" onClick={()=>{setO(true);setSt('')}}>بلّغ عن غلطة في المعلومة</button>}
     {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="إيه الغلطة اللي لاحظتها؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white" onClick={send}>إرسال</button></div>}
     {st&&<p className="text-xs">{st}</p>}</div>
@@ -822,7 +824,7 @@ function Support({tickets,listState='loading',retryTickets}){
     if(pending.current)return
     if(!f.name.trim()||!f.email.includes('@')||!f.text.trim()){setSt('اكتب الاسم والإيميل والرسالة عشان نقدر نرد عليك');return}
     pending.current=true;setBusy(true);setSt('')
-    try{const c=await ensureAuth();let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}
+    try{const c=await ensureAuth();if(c.isAnonymous){setSt('سجّل دخولك بحساب Google الأول عشان تقدر تواصل مع فريق رفيق.');pending.current=false;setBusy(false);return}let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}
       const ua=navigator.userAgent||''
       const isApk=isNative()
       const appType=isApk?'تطبيق أندرويد (APK)':'نسخة الويب (Web / PWA)'
@@ -833,7 +835,7 @@ function Support({tickets,listState='loading',retryTickets}){
       const screenRes=typeof window!=='undefined'&&window.screen?`${window.screen.width}x${window.screen.height}`:''
       const r=await addDoc(collection(db,'tickets'),{text:f.text.trim(),kind:f.kind,serviceId:'suggestion',serviceName:f.kind,uid:c.uid,name:f.name.trim(),email:f.email.trim().toLowerCase(),ip,country,countryName,city,timezone:tz,appType,appVersion:`v${APP_VERSION} (Build ${APP_BUILD})`,deviceModel,screenRes,device:ua.slice(0,160),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()})
       setF({...f,text:''});setNw(false);setSt('');setSel(r.id)
-    }catch{setSt('مقدرتش أبعت الرسالة، اتأكد من النت')}finally{pending.current=false;setBusy(false)}}
+    }catch{setSt('مقدرناش نوصّل الرسالة دلوقتي. حاول تاني بعد شوية.')}finally{pending.current=false;setBusy(false)}}
   const reply=async()=>{const text=draft.trim();if(pending.current||!text||!canReplyToTicket(cur))return
     pending.current=true;setBusy(true);setSt('')
     try{
