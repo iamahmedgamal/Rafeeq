@@ -16,7 +16,6 @@ const reasons = {
   teva: ['تذكر BDS دعم تيفا لإسرائيل واستفادتها من السوق الفلسطينية المقيدة. لا تغيّر أي دواء موصوف دون سؤال الطبيب أو الصيدلي.', 'BDS cites Teva’s support for Israel and its role in the constrained Palestinian market. Do not change prescribed medicine without a clinician or pharmacist.'],
   sodastream: ['تذكر BDS التهجير والتمييز ضد العمال الفلسطينيين ضمن أسباب حملة SodaStream.', 'BDS cites displacement and discrimination against Palestinian workers.'],
   puma: ['تذكر BDS رعاية بوما لاتحاد الكرة الإسرائيلي ضمن أسباب استهدافها بالمقاطعة؛ انتهت الرعاية في 2024.', 'BDS cites Puma’s sponsorship of the Israel Football Association as a reason for targeting it; the sponsorship ended in 2024.'],
-  zara: ['تذكر BDS استضافة وكيل زارا في إسرائيل لفعالية لسياسي يميني متطرف ضمن أسباب دعوة الضغط.', 'BDS cites an event hosted by Zara’s Israel franchisee for a far-right politician as a reason for the pressure call.'],
   remax: ['تذكر BDS تسويق وبيع عقارات في المستوطنات الإسرائيلية المقامة على أراضٍ فلسطينية محتلة.', 'BDS cites property marketing and sales in Israeli settlements in occupied Palestinian territory.'],
 }
 // Preserve the first exact identity match and current campaign precedence, but

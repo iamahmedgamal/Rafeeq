@@ -1408,7 +1408,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Puma",
-    "company": "PUMA SE (Germany); BDS announced Puma no longer sponsors the Israel Football Association",
+    "company": "Puma SE (Germany)",
     "tier": "bds-pressure",
     "source": "https://www.bdsmovement.net/boycott-puma-timeline",
     "checkedAt": "2026-12-01",

@@ -20,6 +20,8 @@ for(const lang of ['ar','en']){
 const rows=BUILTIN.filter(row=>serviceVisible(row,false))
 const missing=rows.filter(row=>!Object.values(serviceOfficialLinks(row)).some(Boolean))
 assert.deepEqual(missing.map(row=>row.id),[],'Play catalogue records without a visible source')
+const wn=[read('docs/play-store/whatsnew-ar.txt'),read('docs/play-store/whatsnew-en.txt')].join(' ')
+assert.doesNotMatch(wn,/صح|أسرة|قراءات|طوارئ|مقاطعة|health|family|reading|QR|boycott/i,'whatsnew must stay generic')
 for(const f of ['privacy-play.html','delete-account-play.html','official-sources-play.html'])assert.ok(fs.statSync('public/'+f).size>0)
 assert.ok(read('src/RafeeqRoot.jsx').includes('LANDING_ONLY || PLAY_BUILD ? null'))
 console.log(`Play source preflight OK: ${rows.length} catalogue records; listing and versions synchronized. Live validation still required.`)

@@ -1,4 +1,5 @@
 import { COMMENT_PAGE_SIZE, commentPage, commentThreads } from '../utils/communityComments.js'
+import { HEALTH_FEATURES } from '../utils/features.js'
 import { dmyTime } from '../utils/dateFormat.js'
 import { postEditAllowed } from '../utils/postEditWindow'
 import { SAVED_PAGE_SIZE, readSavedPostPage, mergeSavedPosts } from '../utils/communitySaved.js'
@@ -665,7 +666,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   const EN_ROOMS = {
     services: { label: 'Paperwork & services', desc: 'Paperwork, fees, office steps & government services' },
     transit: { label: 'Getting around', desc: 'Metro, trains, SuperJet & microbus: routes, traffic, fares & updates' },
-    family: { label: 'Home & family', desc: 'Home, family, kids, school & daily health (not medical advice)' }
+    family: { label: 'Home & family', desc: (HEALTH_FEATURES ? 'Home, family, kids, school & daily health (not medical advice)' : 'Home, family, kids & school') }
   }
   const getRoomLabel = r => (lang === 'ar' && remoteCfg?.labels?.['room_' + r.id]?.trim()) || (lang === 'en' ? (EN_ROOMS[r.id]?.label || r.label) : r.label)
   const similarExistingPosts = (newTitle.trim().length >= 4
@@ -807,7 +808,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
       {showNew && (
         <form onSubmit={submitPost} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <label className="grid gap-1 text-xs font-bold">{en?'Topic':'موضوع المشاركة'}<select value={room} onChange={e=>setRoom(e.target.value)} className="rounded-xl border border-line bg-paper p-2 dark:bg-night">{COMMUNITY_ROOMS.map(row=><option key={row.id} value={row.id}>{getRoomLabel(row)}</option>)}</select></label>
-          <p className="text-xs text-slate-600 dark:text-slate-300">{en?'Health posts are personal experiences. Keep health and identifying details private.':'مشاركات الصحة تجارب شخصية. حافظ على خصوصية البيانات الصحية وأي معلومات بتعرّف بالأشخاص.'}</p>
+          <p className="text-xs text-slate-600 dark:text-slate-300">{en?(HEALTH_FEATURES?'Health posts are personal experiences. Keep health and identifying details private.':'Keep personal and identifying details private.'):(HEALTH_FEATURES?'مشاركات الصحة تجارب شخصية. حافظ على خصوصية البيانات الصحية وأي معلومات بتعرّف بالأشخاص.':'حافظ على خصوصية بياناتك وأي معلومات بتعرّف بالأشخاص.')}</p>
           <div className="flex flex-wrap gap-1.5">
             {activeTags.map(tg => (
               <button type="button" key={tg.id} onClick={() => setNewTag(tg.id)} className={'rounded-full px-3 py-1 text-xs font-bold ' + (newTag === tg.id ? 'rf-grad-btn' : 'bg-paper dark:bg-night')}>{tg.label}</button>
@@ -872,7 +873,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                           <span className={'max-w-full break-words text-sm font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
                           {(p.isOfficialRafeeq || p.authorVerified) && <BadgeCheck size={14} className="shrink-0 fill-sky-500 text-white" aria-label="حساب موثّق" />}
-                          {!p.isOfficialRafeeq && p.authorIsPro && <span className={`rf-pro-shimmer shrink-0 whitespace-nowrap rounded-full bg-nile font-extrabold text-brass ${badgeCls}`}>PRO</span>}
+                          {HEALTH_FEATURES && !p.isOfficialRafeeq && p.authorIsPro && <span className={`rf-pro-shimmer shrink-0 whitespace-nowrap rounded-full bg-nile font-extrabold text-brass ${badgeCls}`}>PRO</span>}
                           {p.authorCustomTag?.label && (
                             <span className={`shrink-0 whitespace-nowrap rounded-full font-extrabold ${badgeCls}`} style={{ backgroundColor: p.authorCustomTag.bg || '#123F46', color: p.authorCustomTag.text || '#F4B942' }}>
                               {p.authorCustomTag.label}
@@ -968,7 +969,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 <span className={'font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
                                 {(c.isOfficialRafeeq || c.authorVerified) && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
                                 {c.authorUsername && <span className="max-w-full break-all text-xs text-slate-400" dir="ltr">@{c.authorUsername}</span>}
-                                {!c.isOfficialRafeeq && c.authorIsPro && <span className={`rf-pro-shimmer rounded-full bg-nile font-bold text-brass ${badgeCls}`}>PRO</span>}
+                                {HEALTH_FEATURES && !c.isOfficialRafeeq && c.authorIsPro && <span className={`rf-pro-shimmer rounded-full bg-nile font-bold text-brass ${badgeCls}`}>PRO</span>}
                                 {c.authorCustomTag?.label && (
                                   <span className="rounded-full px-1.5 py-0.5 text-[8px] font-bold" style={{ backgroundColor: c.authorCustomTag.bg || '#123F46', color: c.authorCustomTag.text || '#F4B942' }}>
                                     {c.authorCustomTag.label}
@@ -1108,8 +1109,8 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 <AvatarSvg avatarId={shownModal.avatarId} frameId={shownModal.frameId} studioAvatar={visibleProfileAsset(studioAssets,shownModal.avatarId,'avatar',shownModal.isPro)} studioFrame={visibleProfileAsset(studioAssets,shownModal.frameId,'frame',shownModal.isPro)} isOfficial={shownModal.isOfficial} isPro={shownModal.isPro} size="lg" />
                 <div>
                   <h3 className="flex flex-wrap items-center gap-1.5 text-sm font-bold">
-                    <span className={shownModal.isPro && shownModal.nameColor ? 'rf-glow-name' : ''} style={shownModal.isPro && shownModal.nameColor ? { color: shownModal.nameColor } : undefined}>{shownModal.displayName || 'مستخدم رفيق'}</span>
-                    {shownModal.isPro && <span className={`rf-pro-shimmer rounded bg-nile text-brass ${badgeCls}`}>PRO</span>}
+                    <span className={HEALTH_FEATURES && shownModal.isPro && shownModal.nameColor ? 'rf-glow-name' : ''} style={HEALTH_FEATURES && shownModal.isPro && shownModal.nameColor ? { color: shownModal.nameColor } : undefined}>{shownModal.displayName || 'مستخدم رفيق'}</span>
+                    {HEALTH_FEATURES && shownModal.isPro && <span className={`rf-pro-shimmer rounded bg-nile text-brass ${badgeCls}`}>PRO</span>}
                   </h3>
                   {shownModal.username && <p className="break-all text-xs text-slate-400" dir="ltr">@{shownModal.username}</p>}
                   {(() => { const tr = getTierForPoints(shownModal.points || 0); return <span className={`mt-1 inline-flex items-center gap-1.5 rounded-full font-bold ${badgeCls} ${tr.bg} ${tr.text}`}><RankInsignia rankId={tr.id} size={28}/>{tr.label} · {formatPoints(shownModal.points || 0)}</span> })()}
