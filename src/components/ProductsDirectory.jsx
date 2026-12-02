@@ -47,6 +47,8 @@ const label = {
 // The bundled directory is the source of truth. Search, browse and barcode lookups read no Firestore (free-tier limits).
 // Flip to true only to re-enable the old per-search server reads.
 const REMOTE_PRODUCTS = false
+const btnMain = 'flex w-full items-center justify-center gap-1 rounded-xl bg-brand px-4 py-2.5 text-center text-xs font-bold text-white disabled:opacity-60'
+const btnSoft = 'flex w-full items-center justify-center gap-1 rounded-xl border border-brand/40 bg-white px-4 py-2.5 text-center text-xs font-bold text-brand disabled:opacity-60 dark:border-mint/40 dark:bg-night-2 dark:text-mint'
 const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
 
 
@@ -444,13 +446,13 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       <PackageSearch size={24} className="text-brand dark:text-mint" aria-hidden="true"/>
       <h2 className="text-sm font-bold text-nile dark:text-white">{exact?(brandHit?tr('المنتج ده لسه مضافش','This product is not added yet'):tr('مفيش منتج بالباركود ده','No product with this barcode')):narrowed?tr('مفيش نتائج مطابقة','No matching products'):tr('لسه مفيش منتجات منشورة','No products published yet')}</h2>
       <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{exact?(brandHit?tr('الباركود ده من إنتاج «'+brandHit.brand+'». حكمنا على العلامة: '+brandHitVerdict.ar+'. ده حكم على العلامة مش على المنتج نفسه، وتقدر تبلّغنا عنه عشان نضيفه بمصدر.','This barcode is made by «'+brandHit.brand+'». Our verdict on the brand: '+brandHitVerdict.en+'. This is the brand verdict, not a finding on this product. You can report it so we can add it with a source.'):tr('معندناش معلومات كفاية لتحديد موقفه من المقاطعة. ده مش حكم عليه. تقدر تبلّغنا عنه عشان نراجعه بمصدر.','We do not have enough information to determine its boycott status. This is not a judgement. You can report it so we can review it with a source.')):narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>
-      {narrowed&&<button type="button" className={link} onClick={()=>{setFilters({});setSearch('')}}>{tr('امسح البحث والفلاتر','Clear search and filters')}</button>}
+      {narrowed&&<button type="button" className={btnSoft} onClick={()=>{setFilters({});setSearch('')}}>{tr('امسح البحث والفلاتر','Clear search and filters')}</button>}
       {exact&&gs1CountryHint(exact)&&<p className="text-xs text-slate-500 dark:text-slate-400">{tr('بلد تسجيل الباركود (معلومة مساعدة وليست دليل ملكية): ','Barcode prefix (registration only, not ownership): ')}{gs1CountryHint(exact)[en?'en':'ar']}</p>}
       {exact&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('اتبعت رقم الباركود بس للمراجعة، من غير أي بيانات عنك.','Only the barcode number was sent for review, with no personal data.')}</p>}
-      {exact&&<div className="flex flex-wrap gap-x-4 gap-y-1">
-      {exact&&<button type="button" className={link} disabled={miss==='busy'||miss==='sent'} onClick={async()=>{setMiss('busy');const r=await reportBarcodeMiss(exact);setMiss(r==='failed'?'failed':'sent')}}>{miss==='sent'?tr('اتبعت الباركود، شكراً','Barcode sent, thank you'):miss==='failed'?tr('ماتبعتش. جرّب تاني','Not sent. Try again'):tr('ابعت الباركود','Send the barcode')}</button>}
-      {exact&&<button type="button" className={link} disabled={watchState==='busy'||watchState==='watching'||readWatched().includes(exact)} onClick={async()=>{setWatchState('busy');setWatchState(await watchBarcode(exact))}}>{watchState==='watching'||watchState==='already'||readWatched().includes(exact)?tr('تمام، هنبلغك لما يتضاف','OK, we will tell you when it is added'):watchState==='failed'?tr('ما نفعش. جرّب تاني','Failed. Try again'):tr('ابلغني لما يتضاف','Notify me when it is added')}</button>}
-      {exact&&<button type="button" className={link} disabled={busy} onClick={openSuggest}>{tr('ضيف بيانات المنتج','Add the product details')}</button>}
+      {exact&&<div className="flex flex-col gap-2">
+      {exact&&<button type="button" className={btnSoft} disabled={miss==='busy'||miss==='sent'} onClick={async()=>{setMiss('busy');const r=await reportBarcodeMiss(exact);setMiss(r==='failed'?'failed':'sent')}}>{miss==='sent'?tr('اتبعت الباركود، شكراً','Barcode sent, thank you'):miss==='failed'?tr('ماتبعتش. جرّب تاني','Not sent. Try again'):tr('ابعت الباركود','Send the barcode')}</button>}
+      {exact&&<button type="button" className={btnSoft} disabled={watchState==='busy'||watchState==='watching'||readWatched().includes(exact)} onClick={async()=>{setWatchState('busy');setWatchState(await watchBarcode(exact))}}>{watchState==='watching'||watchState==='already'||readWatched().includes(exact)?tr('تمام، هنبلغك لما يتضاف','OK, we will tell you when it is added'):watchState==='failed'?tr('ما نفعش. جرّب تاني','Failed. Try again'):tr('ابلغني لما يتضاف','Notify me when it is added')}</button>}
+      {exact&&<button type="button" className={btnMain} disabled={busy} onClick={openSuggest}>{tr('ضيف بيانات المنتج','Add the product details')}</button>}
       </div>}
     </section>}
     <button type="button" className={action} disabled={busy} onClick={toggleSuggest}>{tr('اقترح منتج أو تصحيح', 'Suggest a product or correction')}</button>
