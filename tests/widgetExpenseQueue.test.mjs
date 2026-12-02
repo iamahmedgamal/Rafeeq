@@ -33,3 +33,12 @@ test('drain is a no-op without the plugin or with an empty queue', async () => {
   assert.equal(await drainWidgetExpenses(null, mem()), 0)
   assert.equal(await drainWidgetExpenses(plugin([]), mem()), 0)
 })
+
+test('widget quick-add chips use exactly the app expense categories (ids and labels)', async () => {
+  const { readFileSync } = await import('node:fs')
+  const { EXPENSE_CATS } = await import('../src/utils/expensesStore.js')
+  const java = readFileSync(new URL('../android-src/eg/rafeeq/app/ExpenseQuickAddActivity.java', import.meta.url), 'utf8')
+  const block = java.slice(java.indexOf('CATS = {'), java.indexOf('};', java.indexOf('CATS = {')))
+  const pairs = [...block.matchAll(/\{"([a-z]+)",\s*"([^"]+)"\}/g)].map(m => [m[1], m[2]])
+  assert.deepEqual(pairs, EXPENSE_CATS.map(c => [c.id, c.label]))
+})
