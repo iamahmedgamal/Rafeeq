@@ -40,8 +40,8 @@ public class ExpenseQuickAddActivity extends Activity {
   static final int MAX_PENDING = 200;
   static final double MAX_AMOUNT = 10000000d;
   private static final String[][] CATS = {
-    {"food", "أكل وشرب"}, {"transport", "مواصلات"}, {"shopping", "تسوق"}, {"home", "البيت"},
-    {"health", "صحة"}, {"kids", "الأولاد"}, {"fun", "خروج وترفيه"}, {"other", "أخرى"}
+    {"food", "أكل وطلبات"}, {"transit", "مواصلات"}, {"health", "صحة ودكتور"},
+    {"bills", "فواتير وبيت"}, {"schools", "مدارس وأولاد"}, {"other", "متنوعة"}
   };
 
   private String category = "other";

@@ -108,6 +108,13 @@ public class RadioWidgetProvider extends AppWidgetProvider {
       RemoteViews rv = new RemoteViews(context.getPackageName(), layoutId);
       rv.setTextViewText(WidgetUi.id(context, "wr_title"), title);
       rv.setTextViewText(WidgetUi.id(context, "wr_main"), main);
+      // The live dot, "live" label and equalizer are shown only while the stream is really playing (not when stopped, failed or loading).
+      boolean livePlaying = "playing".equals(state);
+      if (!compact) {
+        rv.setViewVisibility(WidgetUi.id(context, "wr_dot"), livePlaying ? android.view.View.VISIBLE : android.view.View.GONE);
+        rv.setViewVisibility(WidgetUi.id(context, "wr_eq"), livePlaying ? android.view.View.VISIBLE : android.view.View.INVISIBLE);
+        rv.setTextViewText(WidgetUi.id(context, "wr_sub"), livePlaying ? "بث مباشر" : "إذاعة القرآن الكريم");
+      }
       String glyph = "▶";
       if ("وقّف".equals(btn)) glyph = "■"; else if ("إلغاء".equals(btn)) glyph = "✕"; else if ("جرّب".equals(btn)) glyph = "↻"; else if ("افتح".equals(btn)) glyph = "↗";
       rv.setTextViewText(WidgetUi.id(context, "wr_btn"), glyph);
