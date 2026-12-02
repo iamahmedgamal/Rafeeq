@@ -1,0 +1,16 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+// The public landing page is what a Play reviewer opens first. Its hero line must not mention vaccines,
+// whatever the build flag says, and the landing-only build must also drop the family wording from the head.
+const landing=fs.readFileSync(new URL('../src/site/SiteLanding.jsx',import.meta.url),'utf8')
+const vite=fs.readFileSync(new URL('../vite.config.js',import.meta.url),'utf8')
+test('landing hero subtitle has no health or vaccine wording and no build-flag branch',()=>{
+  const line=landing.split('\n').find(l=>l.includes('className="rs-sub"'))
+  assert.ok(line,'hero subtitle line present')
+  assert.ok(!/HEALTH_FEATURES/.test(line),'hero subtitle must not branch on HEALTH_FEATURES')
+  assert.ok(!/تطعيم|ولادك|vaccin|medicine|دواء/i.test(line),'hero subtitle must not mention vaccines or medicine')
+})
+test('landing-only build strips family wording from the page head like the Play build',()=>{
+  assert.match(vite,/if\(playBuild\|\|landingOnly\)out=out\.replace\('، رعاية الأسرة',''\)/)
+})

@@ -281,7 +281,7 @@ export default function SiteLanding() {
           <div className="rs-hero-copy">
             <span className="rs-pill"><Sparkles size={14} aria-hidden="true" />{tx('رفيق لأندرويد','Rafeeq for Android')}</span>
             <h1 className="rs-h1">{copy.landingTitle || <>{tx('كل مشاويرك ومصالحك', 'Every errand and service')}<br /><span className="rs-accent">{tx('في تطبيق واحد', 'in one app')}</span></>}</h1>
-            <p className="rs-sub">{copy.landingSubtitle || (HEALTH_FEATURES?tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف، وتطعيمات ولادك. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf, and your kids’ vaccines. Rafeeq saves you the running around.'):tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf. Rafeeq saves you the running around.'))}</p>
+            <p className="rs-sub">{copy.landingSubtitle || tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf. Rafeeq saves you the running around.')}</p>
             <div className="rs-cta-row">
               <DownloadLink {...download} big />
               <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />

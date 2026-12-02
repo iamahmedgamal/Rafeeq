@@ -78,7 +78,7 @@ const siteOrigin={
   name:'rafeeq-site-origin',
   transformIndexHtml(html){
     let out=html.split('%SITE_ORIGIN%').join(SITE_ORIGIN)
-    if(playBuild)out=out.replace('، رعاية الأسرة','').replace(' تطعيمات الأطفال,','').replaceAll('، الأسرة','')
+    if(playBuild||landingOnly)out=out.replace('، رعاية الأسرة','').replace(' تطعيمات الأطفال,','').replaceAll('، الأسرة','')
     if(landingOnly)out=out.replace(/<link rel="manifest"[^>]*>/,'')
     else if(dashboardOnly)out=out.replace('href="/manifest.json"','href="/dashboard-manifest.json"')
     return out
