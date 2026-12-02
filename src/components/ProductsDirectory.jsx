@@ -30,7 +30,7 @@ const inferBrandFromName = name => {
 import { BrandSourceDetails, BRAND_STATUS_TONES } from './BrandReference'
 import BrandMark from './BrandMark'
 import { BRAND_POLICY_RELATIONSHIPS } from '../data/brandPolicyRelationships'
-import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference'
+import { useBrandReference } from '../utils/useBrandReference'
 import { brandCardPresentation, brandProminenceRank, findBrandReference, brandReferenceMatches } from '../utils/brandPresentation'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { isValidHttpsUrl } from '../utils/dataValidation'
@@ -105,6 +105,7 @@ function mergeWithSeed(remoteRows, term, browseKey, exact) {
 const CATEGORY_ICONS = { drinks: CupSoda, food: Wheat, restaurants: UtensilsCrossed, personal: Sparkles, cleaning: SprayCan, home: Package, other: Package }
 
 export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '', onConsumeInitialQuery }) {
+  const BOYCOTT_BRAND_REFERENCE = useBrandReference()
   const en = lang === 'en'
   const criteria=usePublishedConfig('productCriteria',productCriteria)
   const tr = (ar, english) => en ? english : ar

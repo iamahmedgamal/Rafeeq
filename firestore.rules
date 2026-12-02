@@ -102,11 +102,11 @@ service cloud.firestore {
     match /serviceVersions/{id} { allow read: if can('services'); allow write: if can('services'); }
     match /radarChanges/{id} { allow read, write: if can('services'); }
     match /settings/{id} {
-      allow read: if can('settings') || (id in ['app','pricing','entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent'] && (id != 'cardTemplates' || sectionActive('cards')));
-      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent']) && can('settings');
+      allow read: if can('settings') || (id in ['app','pricing','entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference'] && (id != 'cardTemplates' || sectionActive('cards')));
+      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference']) && can('settings');
     }
 
-    match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'] && can('settings'); allow write: if false; }
+    match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference'] && can('settings'); allow write: if false; }
 
     match /tickets/{id} {
       // Support conversations ('suggestion') need a real sign-in. Wrong-fact reports stay open to guests,

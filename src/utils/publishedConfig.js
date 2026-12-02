@@ -9,7 +9,7 @@ const subscribeConfig=createPublishedConfigSubscriptions({
 })
 
 // Content documents that change rarely: read once per ONE_SHOT_TTL_MS instead of holding a live listener (free-tier reads).
-export const ONE_SHOT_KINDS = Object.freeze(['appContent', 'siteContent', 'productCriteria'])
+export const ONE_SHOT_KINDS = Object.freeze(['appContent', 'siteContent', 'productCriteria', 'brandReference'])
 export const ONE_SHOT_TTL_MS = 6 * 3600e3
 export function oneShotFresh(kind, now = Date.now()) {
   if (!ONE_SHOT_KINDS.includes(kind)) return false

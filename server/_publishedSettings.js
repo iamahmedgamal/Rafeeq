@@ -8,10 +8,12 @@ import { randomUUID } from 'node:crypto'
 import { requireStaff } from './_auth.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 import { ENTITLEMENT_BOUNDS, entitlementPolicy } from '../src/utils/entitlements.js'
+import { normalizeBrandOverlay } from '../src/utils/brandOverlay.js'
 import { liveConfiguration } from '../src/utils/liveControl.js'
 
 export function validatePublication(kind, input) {
   if (kind==='productCriteria') { const value=productCriteria(input);return value&&{required:value.required} }
+  if (kind==='brandReference') return normalizeBrandOverlay(input)
   if (kind==='profileAssets') return profileAssets(input)
   if (kind==='cardTemplates') return cardsStudio(input)
   if (kind==='liveControl') {
@@ -30,7 +32,7 @@ export async function handlePublishedSettings(req,res) {
   const staff=await requireStaff(req,'settings')
   if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
   const {kind,value,version,baseVersion=''}=req.body||{}
-  if(!['entitlements','liveControl','cardTemplates','productCriteria','profileAssets'].includes(kind)|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+  if(!['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference'].includes(kind)|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
     return res.status(400).json({error:'طلب النشر غير صالح.'})
   }
   const account=getServiceAccount()

@@ -47,6 +47,7 @@ const AdminRewards=lazy(()=>import('./admin/AdminRewards'))
 const AdminCatalogImport=lazy(()=>import('./admin/AdminCatalogImport'))
 const AdminCoverage=lazy(()=>import('./admin/AdminCoverage'))
 const AdminLiveSettings=lazy(()=>import('./admin/AdminLiveSettings'))
+const AdminBrandReference=lazy(()=>import('./admin/AdminBrandReference'))
 const AdminSiteContent=lazy(()=>import('./admin/AdminSiteContent'))
 const AdminAppContent=lazy(()=>import('./admin/AdminAppContent'))
 const AdminDesk=lazy(()=>import('./AdminDesk'))
@@ -546,6 +547,7 @@ function AdminSession({s}){
     ['products','المنتجات','content',can(s,'catalog')||can(s,'services')],
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
     ['family','الأسرة والخزنة','content',can(s,'catalog')],
+    ['brands','قائمة المقاطعة','content',can(s,'settings')],
     ['live','التحكم المباشر','product',can(s,'settings')],
     ['releases','الإصدارات','product',can(s,'settings')],
     ['website','الموقع','product',can(s,'settings')],
@@ -1146,6 +1148,7 @@ function AdminSession({s}){
           {tab==='profileAssets'&&<AdminProfileAssets/>}
           {tab==='siteContent'&&<AdminSiteContent/>}
           {tab==='appContent'&&can(s,'settings')&&<AdminAppContent/>}
+          {tab==='brands'&&can(s,'settings')&&<AdminBrandReference/>}
           {tab==='live'&&<AdminLiveSettings key="liveControl" kind="liveControl"/>}
           {tab==='entitlements'&&<AdminLiveSettings key="entitlements" kind="entitlements"/>}
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">

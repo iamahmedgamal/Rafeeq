@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference'
+import { useBrandReference } from '../utils/useBrandReference'
 import { BRAND_LOGOS } from '../data/brandLogos'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
 import { brandPresentation, brandCardPresentation, brandProminenceRank, brandReferenceMatches } from '../utils/brandPresentation'
@@ -27,6 +27,7 @@ export function BrandSourceDetails({ row, tr }) {
 }
 
 export default function BrandReference({ tr }) {
+  const BOYCOTT_BRAND_REFERENCE = useBrandReference()
   const [term, setTerm] = useState('')
   const [expanded, setExpanded] = useState(false)
   const rows = BOYCOTT_BRAND_REFERENCE.filter(row => brandReferenceMatches(row, term)).sort((a, b) => (term.trim() ? 0 : brandProminenceRank(a.brand) - brandProminenceRank(b.brand)) || Number(Boolean(BRAND_LOGOS[canonicalBrandKey(b.brand)])) - Number(Boolean(BRAND_LOGOS[canonicalBrandKey(a.brand)])))

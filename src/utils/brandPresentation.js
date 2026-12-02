@@ -1,5 +1,6 @@
 import { BRAND_POLICY_RELATIONSHIPS } from '../data/brandPolicyRelationships.js'
 import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference.js'
+import { mergeBrandReference } from './brandOverlay.js'
 import { brandAliasesFor, canonicalBrandKey, normalizeBrandAlias } from '../data/brandAliases.js'
 
 const reasons = {
@@ -20,16 +21,30 @@ const reasons = {
 }
 // Preserve the first exact identity match and current campaign precedence, but
 // do not re-scan/normalize the entire reference catalog for each product render.
-const directByBrand = new Map(), relationshipByBrand = new Map(), campaignByBrand = new Map()
-for (const row of BOYCOTT_BRAND_REFERENCE) {
-  const key = canonicalBrandKey(row.brand)
-  if (!directByBrand.has(key)) directByBrand.set(key, row)
-  if (row.tier?.startsWith('bds-') && !campaignByBrand.has(key)) campaignByBrand.set(key, row)
+let directByBrand = new Map(), relationshipByBrand = new Map(), campaignByBrand = new Map()
+let activeRows = BOYCOTT_BRAND_REFERENCE
+function buildIndexes(rows) {
+  directByBrand = new Map(); relationshipByBrand = new Map(); campaignByBrand = new Map()
+  for (const row of rows) {
+    const key = canonicalBrandKey(row.brand)
+    if (!directByBrand.has(key)) directByBrand.set(key, row)
+    if (row.tier?.startsWith('bds-') && !campaignByBrand.has(key)) campaignByBrand.set(key, row)
+  }
+  for (const row of BRAND_POLICY_RELATIONSHIPS) {
+    const key = canonicalBrandKey(row.brand)
+    if (!relationshipByBrand.has(key)) relationshipByBrand.set(key, row)
+  }
 }
-for (const row of BRAND_POLICY_RELATIONSHIPS) {
-  const key = canonicalBrandKey(row.brand)
-  if (!relationshipByBrand.has(key)) relationshipByBrand.set(key, row)
+buildIndexes(activeRows)
+// Dashboard-published rows (settings/brandReference) are merged over the bundled list. No overlay = the bundled list exactly.
+export function setBrandOverlay(rows) {
+  const next = mergeBrandReference(BOYCOTT_BRAND_REFERENCE, rows)
+  if (next === activeRows) return false
+  activeRows = next
+  buildIndexes(activeRows)
+  return true
 }
+export const getBrandReferenceRows = () => activeRows
 export function findBrandReference(name) {
   const key = canonicalBrandKey(name)
   const direct = directByBrand.get(key) || null
