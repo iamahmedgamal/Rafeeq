@@ -1,4 +1,5 @@
 import { validAvatarImage } from '../utils/cosmetics'
+import { AnimatedGlyph, ANIMATED_SHAPES, OBJECT_MOTION } from './AnimatedGlyphs'
 import { getAvatarById, getFrameById } from '../utils/communityProfile'
 
 function ShapeGlyph({ shape, fg, accent }) {
@@ -349,7 +350,7 @@ function ShapeGlyph({ shape, fg, accent }) {
   }
 }
 
-export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md', studioAvatar, studioFrame }) {
+export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md', still = false, studioAvatar, studioFrame }) {
   if (isOfficial || avatarId === 'official' || avatarId === 'rafeeq_logo') {
     return <img src="/icon-512.png" alt="رفيق الرسمي" className="h-10 w-10 rounded-full object-cover border-2 border-brand shadow-sm shrink-0" />
   }
@@ -385,7 +386,7 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
       title={av.label}
     >
       <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
-        <ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} />
+        {ANIMATED_SHAPES.includes(av.shape)?<AnimatedGlyph shape={av.shape} fg={av.fg} accent={av.accent} still={still||!av.proOnly}/>:OBJECT_MOTION[av.shape]?<g className={`rfa ${OBJECT_MOTION[av.shape]}${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} /></g>:<ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} />}
       </svg>
     </div>
   )

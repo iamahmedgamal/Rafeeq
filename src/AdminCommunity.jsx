@@ -420,7 +420,7 @@ export default function AdminCommunity({ onInspectUser }) {
               <div key={uid} className={card + ' space-y-2 text-xs'}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <AvatarSvg avatarId={pr.avatarId} isPro={pr.isPro} size="sm" />
+                    <AvatarSvg still avatarId={pr.avatarId} isPro={pr.isPro} size="sm" />
                     <div>
                       <p className="font-bold">
                         {pr.displayName || u.name || 'مستخدم'} {pr.username && <span className="text-slate-400 font-normal" dir="ltr">@{pr.username}</span>} {pr.isPro && <span className="rounded bg-nile px-1.5 py-0.5 text-[9px] text-brass">PRO</span>}
@@ -541,7 +541,7 @@ export default function AdminCommunity({ onInspectUser }) {
               <div className="grid max-h-36 grid-cols-6 gap-1.5 overflow-y-auto p-1">
                 {AVATARS.map(a => (
                   <button key={a.id} type="button" onClick={() => setEditUser(x => ({ ...x, avatarId: a.id }))} className={'flex flex-col items-center rounded-xl p-1 ' + (editUser.avatarId === a.id ? 'ring-2 ring-brand bg-emerald/10' : '')}>
-                    <AvatarSvg avatarId={a.id} isPro={a.proOnly} size="sm" />
+                    <AvatarSvg still avatarId={a.id} isPro={a.proOnly} size="sm" />
                     {a.vipOnly && <span className="mt-0.5 rounded bg-fuchsia-700 px-1 text-[8px] font-bold text-white">VIP</span>}
                   </button>
                 ))}

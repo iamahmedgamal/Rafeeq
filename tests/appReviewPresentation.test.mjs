@@ -5,7 +5,7 @@ const read=p=>fs.readFileSync(new URL('../src/'+p,import.meta.url),'utf8')
 test('assistant entry is a floating button above the tab bar and is named اسأل رفيق',()=>{
  const s=read('components/AiAssistant.jsx')
  const entry=s.slice(s.indexOf('data-testid="assistant-floating-entry"'),s.indexOf('{visible && createPortal'))
- assert.match(entry,/fixed bottom-\[calc\(env\(safe-area-inset-bottom,0px\)\+76px\)\]/)
+ assert.match(entry,/fixed bottom-\[calc\(env\(safe-area-inset-bottom,0px\)\+84px\)\]/)
  assert.match(entry,/اسأل رفيق/)
  assert.match(entry,/rf-ai-entry/)
 })

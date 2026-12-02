@@ -187,9 +187,9 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
     <section className="rf-home-intro space-y-3">
       <div className="px-0.5">
-        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{todayStr}</p>
-        <h2 className="text-[22px] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
-        <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك اليومية.'}</p>
+        <p className="text-[11px] font-medium text-slate-500/80 dark:text-slate-400/80">{todayStr}</p>
+        <h2 className="overflow-hidden whitespace-nowrap text-[clamp(15px,5.2vw,18px)] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
+        <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك.'}</p>
       </div>
       <SearchComponent openPortal={openPortal} openService={openService} sections={searchSections} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
     </section>
@@ -206,12 +206,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             </span>
           </div>
           {np
-            ?<div className="mt-1 flex items-baseline justify-between gap-3">
-              <div className="flex items-baseline gap-2">
-                <p className="text-[21px] font-extrabold leading-none">{np.label}</p>
-                <span className="text-xs text-white/80 rf-num">{remainingAr((hrs||0)*60+mins)}</span>
+            ?<div className="mt-1 flex items-baseline justify-between gap-2">
+              <div className="flex min-w-0 flex-col items-start gap-1 min-[360px]:flex-row min-[360px]:items-baseline min-[360px]:gap-2">
+                <p className="shrink-0 whitespace-nowrap text-[19px] font-extrabold leading-none min-[360px]:text-[21px]">{np.label}</p>
+                <span className="min-w-0 whitespace-nowrap text-[11px] text-white/80 rf-num min-[360px]:text-xs">{remainingAr((hrs||0)*60+mins)}</span>
               </div>
-              <p className="text-[21px] font-extrabold leading-none rf-num whitespace-nowrap">{formatPrayerTime(np.time,lang)}</p>
+              <p className="shrink-0 text-[19px] font-extrabold leading-none rf-num whitespace-nowrap min-[360px]:text-[21px]">{formatPrayerTime(np.time,lang)}</p>
             </div>
             :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
           {np&&prayerProgress&&<div className="mt-3" role="progressbar" aria-label={`الوقت المنقضي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={prayerProgress.pct}>
@@ -240,8 +240,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       </section>}
 
       {(()=>{const cm=(cards||[]).find(c=>c.id==='community');if(!cm||editOrder||(disabledTabs||[]).includes('community')||liveSection(live,'community').state==='hidden')return null
-        return <section aria-label="اسأل مجرّب" data-testid="home-ask-banner" className="rounded-[20px] bg-gradient-to-br from-brand to-nile p-3 text-white">
-          <h2 className="text-lg font-extrabold">اسأل مجرّب</h2>
+        return <section aria-label="اسأل مجرب" data-testid="home-ask-banner" className="rounded-[20px] bg-gradient-to-br from-brand to-nile p-3 text-white">
+          <h2 className="text-lg font-extrabold">اسأل مجرب</h2>
           <button type="button" onClick={()=>openPortal('community')} className="rf-tap mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-brass px-4 py-2.5 text-sm font-extrabold text-nile"><MessageCircle size={16}/>اسأل سؤالك دلوقتي</button>
         </section>})()}
 
@@ -250,7 +250,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         {weather
           ?<span className="flex min-w-0 items-center gap-1.5 text-nile dark:text-slate-200">
             <CloudSun size={14} className="shrink-0 text-brand"/>
-            <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span> · {weather.label}</span>
+            <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span><span className="hidden min-[400px]:inline"> · {weather.label}</span></span>
           </span>
           :<span/>}
         {sectionActive('abroad')&&fx?.rates?.USD&&<button data-testid="home-fx-original" type="button" onClick={()=>openPortal('abroad',{section:'currency'})} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
@@ -267,12 +267,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<section className="rounded-2xl border border-line bg-white p-3 text-sm dark:bg-night-2">
       {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className="min-h-11 w-full text-start font-bold text-brand dark:text-mint">{lang==='en'?live.banner.textEn:live.banner.text}</button>:<p>{lang==='en'?live.banner.textEn:live.banner.text}</p>}
     </section>}
-
-    {(()=>{const rc=(Array.isArray(recent)?recent:[]).map(id=>cards.find(c=>c.id===id)).filter(c=>c&&!(disabledTabs||[]).includes(c.id)&&liveSection(live,c.id).state!=='hidden').slice(0,3)
-      return rc.length>0&&!editOrder&&<section aria-label={lang==='en'?'Last opened':'آخر ما فتحته'} className="space-y-1.5">
-        <p className="px-0.5 text-xs font-extrabold text-slate-500 dark:text-slate-400">{lang==='en'?'Last opened':'آخر ما فتحته'}</p>
-        <div className="flex flex-wrap gap-2">{rc.map(c=>{const Ic=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-tap inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-white px-3 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white"><Ic size={15} className="text-brand dark:text-mint"/>{cardTitle(c)}</button>})}</div>
-      </section>})()}
 
     <section className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">

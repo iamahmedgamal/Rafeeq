@@ -28,3 +28,14 @@ test('widget snapshot sends weather coordinates and all five prayer times to the
     assert.ok(widgets.includes(k), k)
   }
 })
+
+test('prayer widget self-sustains with zero app opens: boundary roll, midnight roll, reboot/update restore, native calendar top-up', () => {
+  assert.match(java, /Math\.min\(target\.getTimeInMillis\(\) \+ 1000, now \+ interval\)/)
+  assert.match(java, /midnight\.set\(Calendar\.SECOND, 2\)/)
+  assert.match(java, /ACTION_BOOT_COMPLETED\.equals\(action\) \|\| Intent\.ACTION_MY_PACKAGE_REPLACED/)
+  assert.match(java, /topUpCalendar\(app\)/)
+  assert.match(java, /api\.aladhan\.com\/v1\/calendar\?method=5/)
+  const wf = fs.readFileSync('.github/workflows/android-apk.yml', 'utf8')
+  assert.match(wf, /BOOT_COMPLETED" \/><action android:name="android.intent.action.MY_PACKAGE_REPLACED/)
+  assert.ok(widgets.includes('prayerLat') && fs.readFileSync('android-src/eg/rafeeq/app/WidgetBridgePlugin.java', 'utf8').includes('"prayerLat"'))
+})

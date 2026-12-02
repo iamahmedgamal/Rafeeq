@@ -242,7 +242,7 @@ const EN_UI = {
   'الموقع الرسمي': 'Official Portal',
   'متاح أونلاين': 'Online Availability',
   'ملاحظة مهمة': 'Important Note',
-  'اسأل مجرّب': 'Ask Community',
+  'اسأل مجرب': 'Ask Community',
   // Transit
   'المترو': 'Metro',
   'الميكروباصات والمواقف': 'Microbus & Hubs',
@@ -260,7 +260,7 @@ const EN_UI = {
   'تضمين الخط الرابع (الهرم — الفسطاط / تحت الإنشاء)': 'Include Metro Line 4 (Pyramids – Fustat / Under Construction)',
   'خريطة الشبكة التفاعلية (تعمل بدون إنترنت)': 'Interactive Offline Network Map',
   // Community
-  'اسأل مجرّب — مجتمع رفيق': 'Ask an Expert — Rafeeq Community',
+  'اسأل مجرب — مجتمع رفيق': 'Ask an Expert — Rafeeq Community',
   'المصالح الحكومية': 'Gov Services',
   'الشارع والمواصلات': 'Street & Transit',
   'الأهالي والتربية': 'Parents & Schools',

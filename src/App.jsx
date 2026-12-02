@@ -328,7 +328,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
         <div className="flex flex-wrap items-center gap-2">
           <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
-          {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-paper px-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>غرفة المصالح</button>}
+          {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-paper px-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>اسأل مجرب</button>}
           <NearestOffice lang={lang} inline/>
         </div>
       </div>
@@ -611,7 +611,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-xs text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
-          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv||avatarOwned(a.id)),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
+          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv||avatarOwned(a.id)),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg still avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
         </div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)}} className={'rounded-xl px-2.5 py-1.5 text-xs font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
         {studioAssets.length>0&&<div className="space-y-3">
@@ -927,7 +927,7 @@ function Inbox({msgs,onOpenMsg}){
 const TOUR_STEPS=[
   {t:'خلص ورقك ومشاويرك',d:'أوراق أكتر من 60 خدمة حكومية، أقرب مكتب على الخريطة، وطرق المترو والترددي والقطارات.'},
   {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل أوفلاين، مواقيت الصلاة، صوت مؤذن وإشعار أذان مخصص، وإذاعة القرآن بعدة سيرفرات.'},
-  {t:'اسأل مجرّب بحسابك',d:'اختار اسم مستخدم فريد (@username)، شارك تجاربك، ورد على التعليقات بالمنشن مع نقاط وبادجات.'},
+  {t:'اسأل مجرب بحسابك',d:'اختار اسم مستخدم فريد (@username)، شارك تجاربك، ورد على التعليقات بالمنشن مع نقاط وبادجات.'},
   {t:(HEALTH_FEATURES?'بيتك وولادك وحساباتك':'حساباتك ومستنداتك'),d:(HEALTH_FEATURES?'متابعة التطعيمات ونمو الطفل، حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.':'حاسبة فواتير الكهرباء والمياه، وخزنة مستنداتك المحلية.')},
   {t:'خصّص شكل تطبيقك',d:'6 ثيمات ألوان متناسقة، وضع نهاري وليلي، وقابلية تعديل ملفك وإشعاراتك في أي وقت من حسابك.'}
 ]
@@ -955,7 +955,7 @@ function Tour({onClose}){
 const CardsGallery=lazy(()=>import('./components/CardsGallery'))
 const ProductsDirectory=lazy(()=>import('./components/ProductsDirectory'))
 const HOME_CARDS=[
-  {id:'community',t:'اسأل مجرّب',d:'غرف نقاش ونقاط وبادجات',I:Users,core:false},
+  {id:'community',t:'اسأل مجرب',d:'غرف نقاش ونقاط وبادجات',I:Users,core:false},
   {id:'expenses',t:'مصروفاتك',d:'سجّل مصروفك في ثواني',I:Wallet,core:false},
   {id:'cards',t:'بطاقة اليوم',d:'بطاقة جديدة كل يوم، احفظها وابعتها',I:Share2,core:false},
   {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:ShoppingBag,core:false},
@@ -1147,7 +1147,7 @@ export default function SuperApp({theme,setTheme}){
           const intent=parseAppDeepLink(url)
           if(active&&intent)routeFromNotif(intent)
         }
-        await listen(App,'appStateChange',({isActive})=>{if(isActive)refreshUpdate().catch(()=>{})})
+        await listen(App,'appStateChange',({isActive})=>{if(isActive){refreshUpdate().catch(()=>{});syncAllWidgets().catch(()=>{})}})
         await listen(App,'appUrlOpen',routeLink)
         routeLink(await App.getLaunchUrl())
       }).catch(()=>{})

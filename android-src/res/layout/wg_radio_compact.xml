@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:layoutDirection="rtl" android:padding="10dp" android:background="@drawable/wg_bg_exp">
-<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-<TextView android:id="@+id/wr_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إذاعة القرآن" android:textColor="#8FB8B0" android:textSize="10sp" android:textStyle="bold" android:maxLines="1"/>
-<TextView android:id="@+id/wr_main" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="اضغط تشغّل" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" android:maxLines="1"/>
+<TextView android:id="@+id/wr_btn" android:layout_width="50dp" android:layout_height="50dp" android:gravity="center" android:text="▶" android:textColor="#06201B" android:textSize="22sp" android:textStyle="bold" android:background="@drawable/wg_btn_add" android:contentDescription="تشغيل أو إيقاف إذاعة القرآن"/>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="12dp">
+<TextView android:id="@+id/wr_main" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="اضغط تشغّل" android:textColor="#8FB8B0" android:textSize="11sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
+<TextView android:id="@+id/wr_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إذاعة القرآن الكريم" android:textColor="#FFFFFF" android:textSize="17sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end"/>
 </LinearLayout>
-<TextView android:id="@+id/wr_btn" android:layout_width="wrap_content" android:layout_height="36dp" android:minWidth="56dp" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" android:text="شغّل" android:textColor="#06201B" android:textSize="12sp" android:textStyle="bold" android:background="@drawable/wg_btn_add" android:contentDescription="تشغيل أو إيقاف إذاعة القرآن"/>
 </LinearLayout>

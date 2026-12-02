@@ -101,7 +101,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
     </div>:<div className="space-y-3">
       <div className="flex items-center justify-between text-xs"><span className="font-bold">استهلاك الغاز الطبيعي (م³)</span><span className="font-extrabold text-brand">{gasM3} م³</span></div>
       <input type="range" min="1" max="150" value={gasM3} onChange={e=>setGasM3(Number(e.target.value))} className="w-full accent-brand"/>
-      <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night flex items-center justify-between"><span>{gasRes.tier}</span><strong className="text-base text-brand">{gasRes.total} ج.م</strong></div>
+      <div className="rounded-2xl bg-paper p-3 text-xs dark:bg-night flex items-center justify-between"><span>{gasRes.tier}</span><div className="text-end"><div className="text-xs text-slate-500">الإجمالي التقديري</div><strong className="text-base text-brand">{gasRes.total} ج.م</strong></div></div>
     </div>}
 
         <div className="rounded-2xl border border-softgray bg-paper p-3 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300 space-y-1">

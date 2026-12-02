@@ -113,31 +113,32 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Reckitt Benckiser",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.reckitt.com/offices/israel/",
-    "checkedAt": "2026-12-01",
-    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon (reckitt.com)"
+    "checkedAt": "2026-12-02",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon, active Israeli-registered company (israel.com/companies/512790908). Sold in Egypt: https://www.dettol.com.eg/en/our-products/antisepctic-disinfectant/dettol-antiseptic-liquid-original-2l/index.html"
   },
   {
     "brand": "Harpic",
     "company": "Reckitt Benckiser",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.reckitt.com/offices/israel/",
-    "checkedAt": "2026-12-01",
-    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon [sale in Egypt unverified]"
+    "checkedAt": "2026-12-02",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon, active Israeli-registered company (israel.com/companies/512790908). Sold in Egypt: https://www.reckitt.com/brands/harpic/"
   },
   {
     "brand": "Vanish",
     "company": "Reckitt Benckiser",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.reckitt.com/offices/israel/",
-    "checkedAt": "2026-12-01",
-    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon (reckitt.com)"
+    "checkedAt": "2026-12-02",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon, active Israeli-registered company (israel.com/companies/512790908). Sold in Egypt: https://www.reckitt.com/brands/vanish/"
   },
   {
     "brand": "Finish",
     "company": "Reckitt Benckiser",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/",
-    "checkedAt": "2026-12-01"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.reckitt.com/offices/israel/",
+    "checkedAt": "2026-12-02",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon, active Israeli-registered company (israel.com/companies/512790908). Sold in Egypt: https://www.contact-us-reckitt.com/finish/finish.eg/en/"
   },
   {
     "brand": "Molfix",
@@ -2062,10 +2063,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Abu Auf",
-    "company": "Abu Auf",
+    "company": "Agthia Group (UAE) 80%, Auf family",
     "tier": "not-boycotted-verified",
-    "source": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "checkedAt": "2026-12-01"
+    "source": "https://agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group",
+    "checkedAt": "2026-12-02",
+    "note": "Agthia (Abu Dhabi) owns 80 percent of Abu Auf since 2025. No American or Israeli owner found. Second source: https://www.agbi.com/leisure-hospitality/2025/02/agthias-stake-in-egyptian-snack-group-abu-auf-rises-to-80/"
   },
   {
     "brand": "Safi",
@@ -2362,10 +2364,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "London Dairy",
-    "company": "IFFCO (United Arab Emirates)",
+    "company": "IFFCO (UAE)",
     "tier": "not-boycotted-verified",
-    "source": "https://albadeel.org/%d9%84%d9%86%d8%af%d9%86-%d8%af%d9%8a%d8%b1%d9%8a-london-dairy/",
-    "checkedAt": "2026-12-01"
+    "source": "https://iffco.com/brands/london-dairy/",
+    "checkedAt": "2026-12-02",
+    "note": "London Dairy ice cream is a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/2025-10-03/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig"
   },
   {
     "brand": "Mcvitiee",
@@ -2600,8 +2603,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Reckitt (UK/NL) (UK)",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.reckitt.com/offices/israel/",
-    "checkedAt": "2026-12-01",
-    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon [sale in Egypt unverified]"
+    "checkedAt": "2026-12-02",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon, active Israeli-registered company (israel.com/companies/512790908). Sold in Egypt: https://www.vezeeta.com/en-eg/pharmacy/strepsils-cool-16-lozenges"
   },
   {
     "brand": "Sunquick",
@@ -3367,7 +3370,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Reckitt",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.reckitt.com/offices/israel/",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-02",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon, active Israeli-registered company (israel.com/companies/512790908). Sold in Egypt: https://www.elghazawy.com/en/product/168935/Air-Wick-Air-Freshener-Freshmatic-Gadget-and-Paradise-Retreat-250ml"
   },
   {
     "brand": "Yopolis",
@@ -3505,5 +3509,37 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://madegooddesigns.com/lacnor-brand-guidelines/",
     "checkedAt": "2026-12-01",
     "note": "Emirati. check before publishing. [sale in Egypt unverified]"
+  },
+  {
+    "brand": "Durex",
+    "company": "Reckitt Benckiser",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.reckitt.com/offices/israel/",
+    "checkedAt": "2026-12-02",
+    "note": "Reckitt Benckiser (Near East) Ltd, Hod Hasharon, active Israeli-registered company (israel.com/companies/512790908). Sold in Egypt: https://www.reckitt.com/brands/durex/"
+  },
+  {
+    "brand": "Volt",
+    "company": "AJE Group (Peru)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.ajegroup.com/en/marca/volt/",
+    "checkedAt": "2026-12-02",
+    "note": "Volt is an energy drink of AJE Group from Peru. No American or Israeli owner found. Second source: https://albadeel.org/%d9%85%d8%b4%d8%b1%d9%88%d8%a8-%d8%a7%d9%84%d8%b7%d8%a7%d9%82%d8%a9-%d9%81%d9%88%d9%84%d8%aa-volt/"
+  },
+  {
+    "brand": "Tiffany",
+    "company": "IFFCO (UAE)",
+    "tier": "not-boycotted-verified",
+    "source": "https://iffco.com/brands/tiffany/",
+    "checkedAt": "2026-12-02",
+    "note": "Tiffany biscuits are a brand of IFFCO, based in the UAE. Second source: https://www.bloomberg.com/news/articles/2025-10-03/london-diary-owner-iffco-taps-rothschild-for-2-billion-debt-rejig"
+  },
+  {
+    "brand": "Fox",
+    "company": "Fox for Food Industries (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.youm7.com/story/2020/5/11/36-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87-%D8%AE%D8%B3%D8%A7%D8%A6%D8%B1-%D8%B4%D8%B1%D9%83%D8%A9-%D9%81%D9%88%D9%83%D8%B3-%D9%84%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%AD%D8%B1%D9%8A%D9%82/4768561",
+    "checkedAt": "2026-12-02",
+    "note": "Fox is an Egyptian company owned by Egyptian businessman Kamal Hagag. Second source: https://albadeel.org/%d8%b4%d9%8a%d8%a8%d8%b3%d9%8a-%d9%81%d9%88%d9%83%d8%b3-fox/"
   }
 ]

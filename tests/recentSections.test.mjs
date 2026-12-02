@@ -21,9 +21,9 @@ test('search results group by label keeping rank order', () => {
   assert.deepEqual(g.map(x => [x.label, x.items.length]), [['خدمة', 2], ['قسم', 1]])
 })
 
-test('Home shows the last-opened row and card descriptions; empty states carry one action', () => {
+test('Home shows card descriptions (the last-opened row was removed 02/12/2026); empty states carry one action', () => {
   const home = fs.readFileSync('src/components/HomeHub.jsx', 'utf8')
-  assert.ok(home.includes('آخر ما فتحته') && home.includes('cardDesc(c)'))
+  assert.ok(!home.includes('آخر ما فتحته') && home.includes('cardDesc(c)'))
   for (const [f, t] of [['Expenses', 'سجّل أول مصروف'], ['Goals', 'اكتب أول هدف'], ['Community', 'اكتب أول مشاركة'], ['CommunityTransit', 'ضيف خط']])
     assert.ok(fs.readFileSync(`src/components/${f}.jsx`, 'utf8').includes(t), f)
 })

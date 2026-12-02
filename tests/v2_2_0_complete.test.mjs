@@ -63,9 +63,10 @@ test('v2.2.0 Auto-read version & release notes from public/version.json + Dashbo
   const verJson = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
   assert.equal(APP_VERSION, verJson.version)
   assert.equal(APP_BUILD, verJson.build)
-  assert.ok(APP_RELEASE_NOTES && String(APP_RELEASE_NOTES).trim().length > 0)
+  assert.equal(typeof APP_RELEASE_NOTES, 'string') // launch build ships without release notes (Ahmed 02/12/2026)
   const notes = releaseNotes({}, {})
-  assert.ok(Array.isArray(notes) && notes.length >= 1 && notes.join('\n').trim().length > 0)
+  assert.ok(Array.isArray(notes))
+  assert.deepEqual(releaseNotes({}, {notes:'- a\n- b'}), ['a','b'])
   assert.equal(decideUpdateUi({ currentBuild: 210, remote: { build: 220 }, cfg: {} }), 'optional')
 
   const adminSrc = fs.readFileSync('src/Admin.jsx', 'utf8')

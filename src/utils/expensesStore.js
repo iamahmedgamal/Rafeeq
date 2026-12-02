@@ -209,6 +209,9 @@ export function expensesWidgetData(storage, now = new Date()) {
     expSub: s.count ? `من ${fmtDay(period.start)} · ${s.count} عملية` : `من ${fmtDay(period.start)} · لسه مفيش مصروفات`,
     expToday: `النهارده ${fmtMoney(s.today)} ج.م`,
     expPeriodEnd: period.end,
+    expPeriodStart: period.start,
+    expSpentNum: String(s.spent),
+    expTodayNum: String(s.today),
     expStartDay: String(period.startDay)
   }
 }

@@ -1,3 +1,12 @@
+## 2.10.50 (source candidate, 2026-12-02, build 380)
+
+- Avatars (10 free static, rest Pro animated) and redesigned widgets merged; Quick widget removed; prayer widget self-refreshing; expenses quick-add with pending queue. Native Java/manifest/layouts are NOT compiled or device-tested.
+- Rename «اسأل مجرّب»; «آخر ما فتحته» removed; hero title fit; «اسأل رفيق» on home and on the right.
+- Vaccine date fixes, gas wording and CNG 13 EGP row, poison center number, account-deletion write chunking.
+- Data: brand patch K, BX37/BX38 (Reckitt), products batch a.
+- Version floor 380 (site build; may diverge from Play 379).
+- Launch build ships with empty release notes (Ahmed 02/12/2026); notes start with the first post-launch update.
+
 ## 2.10.49 (source candidate, 2026-12-01)
 
 - Play metadata/source compliance, medical catalogue boundary, privacy/deletion links, and release checks.
