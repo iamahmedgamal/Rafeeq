@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
+import { INSTAPAY, PAYPAL } from '../src/config.js'
 import { PLAY_MEDICAL_IDS } from '../src/utils/playContent.js'
 const out=process.argv[2]||'dist', p=rel=>path.join(out,rel)
 for(const rel of ['landing/screens/family.webp',...PLAY_MEDICAL_IDS.map(id=>`services/${id}`)])assert.ok(!fs.existsSync(p(rel)),`Play contains ${rel}`)
@@ -11,3 +12,6 @@ assert.ok(!files.some(f=>/^(Family|Admin|admin)[-_.]/.test(f)),'Play contains fa
 const sentinels=['قراءاتي','بطاقة طوارئ QR','rfq_med_grace_end','مشاركات الصحة','daily health','الصحة اليومية','rfq_fam_meds','rfq_fam_members','rfq_fam_growth','rfq_fam_labs','rfq_fam_fevers','rfq_fam_vitals','generateFamilyHealthCardPng','rafeeq-medications','تذكير دواء']
 for(const f of files){const text=fs.readFileSync(p('assets/'+f),'utf8');for(const s of sentinels)assert.ok(!text.includes(s),`Play health sentinel ${s} in ${f}`)}
 console.log(`Play web package check OK: ${files.length} JavaScript assets`)
+// Donation sentinel (2.10.50, minimal): the constants stay bundled; no other donation link may appear in any Play asset.
+const allowedDonation=new Set([INSTAPAY,PAYPAL])
+for(const f of files){const text=fs.readFileSync(p('assets/'+f),'utf8');for(const m of text.matchAll(/https:\/\/(?:paypal\.me|ipn\.eg)\/[^"'`\s\\)]*/g))assert.ok(allowedDonation.has(m[0]),`Unexpected donation link ${m[0]} in ${f}`)}

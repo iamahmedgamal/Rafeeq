@@ -9572,7 +9572,7 @@ export const EGYPT_PRODUCTS_SEED = [
     "ownership": "علامة هاينز مملوكة لشركة كرافت هاينز الأمريكية",
     "classification": "listed",
     "campaign": "شركة أمريكية (قاعدة الشركة الأم)",
-    "reason": "علامة هاينز مملوكة لشركة كرافت هاينز الأمريكية. مصنّع العلبة نفسها غير ظاهر في أي مصدر.",
+    "reason": "علامة هاينز مملوكة لشركة كرافت هاينز الأمريكية.",
     "campaignSource": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
     "source": "https://spinneys-egypt.com/en/heinz-tuna-chunks-light-meat-in-brine-185g",
     "verifiedAt": "2026-12-02",
