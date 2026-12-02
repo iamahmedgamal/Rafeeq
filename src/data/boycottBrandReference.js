@@ -1272,15 +1272,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Raid (SC Johnson, US)",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.israel.com/companies/513650507",
-    "checkedAt": "2026-12-01",
-    "note": "S.C. Johnson Israel Ltd, Kiryat Ono, registered 2005 [sale in Egypt unverified]"
+    "checkedAt": "2026-12-03",
+    "note": "Registered Israeli subsidiary: S.C. Johnson Israel Ltd, company no. 513650507 (israel.com, checkid.co.il). Sold in Egypt (Jumia Egypt). Checked 03/12/2026."
   },
   {
     "brand": "Mr. Muscle",
     "company": "Mr. Muscle (SC Johnson, US)",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.israel.com/companies/513650507",
-    "checkedAt": "2026-12-01"
+    "checkedAt": "2026-12-03",
+    "note": "Registered Israeli subsidiary: S.C. Johnson Israel Ltd, company no. 513650507 (israel.com, checkid.co.il). Sold in Egypt (Carrefour Egypt). Checked 03/12/2026."
   },
   {
     "brand": "Listerine",
@@ -1293,15 +1294,41 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "MAC",
     "company": "MAC Cosmetics (The Estée Lauder Companies, US)",
     "tier": "us-parent-rule",
-    "source": "https://www.elcompanies.com/en/our-brands",
-    "checkedAt": "2026-11-27"
+    "source": "https://www.esteelauder.co.il/corp_info",
+    "checkedAt": "2026-12-03",
+    "note": "Estee Lauder's own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (physical MAC stores, Mall of Egypt directory). Checked 03/12/2026."
   },
   {
     "brand": "Clinique",
     "company": "Clinique (The Estée Lauder Companies, US)",
     "tier": "us-parent-rule",
-    "source": "https://www.elcompanies.com/en/our-brands",
-    "checkedAt": "2026-11-27"
+    "source": "https://www.esteelauder.co.il/corp_info",
+    "checkedAt": "2026-12-03",
+    "note": "Estee Lauder's own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (Noon Egypt, Faces Egypt). Checked 03/12/2026."
+  },
+  {
+    "brand": "Baygon",
+    "company": "SC Johnson & Son (US)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/513650507",
+    "checkedAt": "2026-12-03",
+    "note": "Registered Israeli subsidiary: S.C. Johnson Israel Ltd, company no. 513650507 (israel.com, checkid.co.il). Sold in Egypt (Carrefour Egypt). Checked 03/12/2026."
+  },
+  {
+    "brand": "Estee Lauder",
+    "company": "The Estée Lauder Companies (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.esteelauder.co.il/corp_info",
+    "checkedAt": "2026-12-03",
+    "note": "Estee Lauder's own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (Noon Egypt). Checked 03/12/2026."
+  },
+  {
+    "brand": "Bobbi Brown",
+    "company": "The Estée Lauder Companies (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.esteelauder.co.il/corp_info",
+    "checkedAt": "2026-12-03",
+    "note": "Estee Lauder's own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (Noon Egypt). Checked 03/12/2026."
   },
   {
     "brand": "Skechers",
@@ -3311,16 +3338,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "SC Johnson & Son (US)",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.israel.com/companies/513650507",
-    "checkedAt": "2026-12-01",
-    "note": "S.C. Johnson Israel Ltd, Kiryat Ono, registered 2005 [sale in Egypt unverified]"
+    "checkedAt": "2026-12-03",
+    "note": "Registered Israeli subsidiary: S.C. Johnson Israel Ltd, company no. 513650507 (israel.com, checkid.co.il). Sold in Egypt (Jumia Egypt). Checked 03/12/2026."
   },
   {
     "brand": "Pledge",
     "company": "SC Johnson & Son (US)",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.israel.com/companies/513650507",
-    "checkedAt": "2026-12-01",
-    "note": "S.C. Johnson Israel Ltd, Kiryat Ono, registered 2005 [sale in Egypt unverified]"
+    "checkedAt": "2026-12-03",
+    "note": "Registered Israeli subsidiary: S.C. Johnson Israel Ltd, company no. 513650507 (israel.com, checkid.co.il). Sold in Egypt (Jumia Egypt). Checked 03/12/2026."
   },
   {
     "brand": "Scrubbing Bubbles",
