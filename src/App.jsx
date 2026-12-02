@@ -1147,7 +1147,7 @@ export default function SuperApp({theme,setTheme}){
           const intent=parseAppDeepLink(url)
           if(active&&intent)routeFromNotif(intent)
         }
-        await listen(App,'appStateChange',({isActive})=>{if(isActive)refreshUpdate().catch(()=>{})})
+        await listen(App,'appStateChange',({isActive})=>{if(isActive){refreshUpdate().catch(()=>{});syncAllWidgets().catch(()=>{})}})
         await listen(App,'appUrlOpen',routeLink)
         routeLink(await App.getLaunchUrl())
       }).catch(()=>{})

@@ -108,8 +108,10 @@ public class RadioWidgetProvider extends AppWidgetProvider {
       RemoteViews rv = new RemoteViews(context.getPackageName(), layoutId);
       rv.setTextViewText(WidgetUi.id(context, "wr_title"), title);
       rv.setTextViewText(WidgetUi.id(context, "wr_main"), main);
-      rv.setTextViewText(WidgetUi.id(context, "wr_btn"), btn);
-      if (!compact) rv.setTextViewText(WidgetUi.id(context, "wr_sub"), sub);
+      String glyph = "▶";
+      if ("وقّف".equals(btn)) glyph = "■"; else if ("إلغاء".equals(btn)) glyph = "✕"; else if ("جرّب".equals(btn)) glyph = "↻"; else if ("افتح".equals(btn)) glyph = "↗";
+      rv.setTextViewText(WidgetUi.id(context, "wr_btn"), glyph);
+      rv.setContentDescription(WidgetUi.id(context, "wr_btn"), btn);
       PendingIntent togglePi = PendingIntent.getBroadcast(context, 9952,
         new Intent(context, RadioWidgetProvider.class).setAction(ACT_TOGGLE),
         PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
