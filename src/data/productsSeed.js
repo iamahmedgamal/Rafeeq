@@ -9538,5 +9538,49 @@ export const EGYPT_PRODUCTS_SEED = [
     "campaignSource": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%88%d9%88%d9%84%d8%b2-walls-ice-cream/",
     "alternatives": [],
     "category": "dairy"
+  },
+  {
+    "name": "أبو عوف بار بروتين موز وكاجو",
+    "nameEn": "Abu Auf Protein Bar Banana and Cashew",
+    "gtin": "06223006315358",
+    "brand": "Abu Auf",
+    "parent": "Agthia Group (UAE) 80%",
+    "origin": "مصر",
+    "manufacture": "مصر",
+    "ownership": "أغذية الإماراتية 80%",
+    "classification": "reviewed",
+    "campaign": "لا توجد في قوائم المقاطعة",
+    "reason": "أبو عوف مملوكة بنسبة 80% لمجموعة أغذية الإماراتية، ولا يوجد مالك أمريكي أو إسرائيلي.",
+    "campaignSource": "https://agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group",
+    "source": "https://www.bestwaysupermarket.com/p/6223006315358",
+    "verifiedAt": "2026-12-02",
+    "category": "سناكس",
+    "aliases": [
+      "Abu Auf",
+      "أبو عوف"
+    ],
+    "alternatives": []
+  },
+  {
+    "name": "تونة هاينز قطع في ماء مملح 185 جم",
+    "nameEn": "Heinz Tuna Chunks in Brine 185g",
+    "gtin": "08858463000066",
+    "brand": "Heinz",
+    "parent": "The Kraft Heinz Company (USA)",
+    "origin": "تايلاند (حسب الباركود)",
+    "manufacture": "غير معروف",
+    "ownership": "علامة هاينز مملوكة لشركة كرافت هاينز الأمريكية",
+    "classification": "listed",
+    "campaign": "شركة أمريكية (قاعدة الشركة الأم)",
+    "reason": "علامة هاينز مملوكة لشركة كرافت هاينز الأمريكية. مصنّع العلبة نفسها غير ظاهر في أي مصدر.",
+    "campaignSource": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
+    "source": "https://spinneys-egypt.com/en/heinz-tuna-chunks-light-meat-in-brine-185g",
+    "verifiedAt": "2026-12-02",
+    "category": "معلبات",
+    "aliases": [
+      "Heinz",
+      "هاينز"
+    ],
+    "alternatives": []
   }
 ]
