@@ -375,6 +375,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Chipsy",
+    "prefixes": ["622103100"],
     "company": "PepsiCo (Chipsy Egypt)",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%b4%d9%8a%d8%a8%d8%b3%d9%8a/",
@@ -382,6 +383,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Pepsi",
+    "prefixes": ["622300136"],
     "company": "PepsiCo",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/",
@@ -487,6 +489,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Cadbury",
+    "prefixes": ["762220173"],
     "company": "Mondelez International (USA)",
     "tier": "us-parent-rule",
     "source": "https://www.mondelezinternational.com/our-brands/cadbury/",
@@ -586,6 +589,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Domty",
+    "prefixes": ["622300075", "622301657"],
     "company": "Arabian Food Industries (Domty)",
     "tier": "egypt-local-verified",
     "source": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
@@ -623,6 +627,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Dina Farms",
+    "prefixes": ["622401143"],
     "company": "Dina Farms (Qalaa Holdings)",
     "tier": "egypt-local-verified",
     "source": "https://www.qalaaholdings.com/en/dina-farms",
@@ -790,6 +795,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Sunsilk",
+    "prefixes": ["622104821"],
     "company": "Sunsilk",
     "tier": "israeli-registered-subsidiary",
     "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
@@ -1058,6 +1064,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Galaxy",
+    "prefixes": ["622113400"],
     "company": "شركة مارس الأمريكية",
     "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d9%83%d8%b3%d9%8a-%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-galaxy-chocolate/",
@@ -1605,6 +1612,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Heinz",
+    "prefixes": ["622103300", "622103317"],
     "company": "The Kraft Heinz Company (USA)",
     "tier": "us-parent-rule",
     "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/exhibit211q42025.htm",
@@ -2788,6 +2796,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Molto",
+    "prefixes": ["622301517"],
     "company": "Edita Food Industries S.A.E. (Egypt, listed on EGX)",
     "tier": "egypt-local-verified",
     "source": "https://edita.com.eg/our-brands/molto/",

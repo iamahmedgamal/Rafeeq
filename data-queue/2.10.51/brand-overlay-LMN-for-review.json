@@ -23,7 +23,10 @@
    "tier": "egypt-local-verified",
    "source": "https://www.dinafarms.com/about",
    "checkedAt": "2026-12-02",
-   "note": "Egyptian private dairy farm company backed by Qalaa Holdings (Egypt). Ahmed ruled it not boycotted on Dec 2."
+   "note": "Egyptian private dairy farm company backed by Qalaa Holdings (Egypt). Ahmed ruled it not boycotted on Dec 2.",
+   "prefixes": [
+    "622401143"
+   ]
   },
   {
    "brand": "El Rashidi El Mizan",
@@ -77,9 +80,9 @@
    "brand": "Imtenan",
    "company": "Imtenan (Egypt), founder-owned",
    "tier": "egypt-local-verified",
-   "source": "https://www.cbinsights.com/company/imtenan/people",
+   "source": "https://imtenan.com/about",
    "checkedAt": "2026-12-02",
-   "note": "Imtenan is a family-owned Cairo business whose founder and owner is Amr Farouk Abdelshafy. No outside investor found."
+   "note": "Imtenan is a family-owned Cairo business whose founder and owner is Amr Farouk Abdelshafy. No outside investor found. Chairman named at alborsaanews.com/2016/01/21/797454 (https://www.alborsaanews.com/2016/01/21/797454)."
   }
  ]
 }
