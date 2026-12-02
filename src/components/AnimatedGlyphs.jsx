@@ -17,9 +17,9 @@ const CSS = `
 @keyframes rfa-ear{0%,30%{transform:rotate(0)}38%{transform:rotate(-12deg)}46%{transform:rotate(6deg)}54%,100%{transform:rotate(0)}}
 @keyframes rfa-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes rfa-tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
-@keyframes rfa-look{0%,15%{transform:translateX(0)}28%,45%{transform:translateX(-1.8px)}60%,78%{transform:translateX(1.8px)}90%,100%{transform:translateX(0)}}
+@keyframes rfa-look{0%,15%{transform:translateX(0)}28%,45%{transform:translateX(-2.8px)}60%,78%{transform:translateX(2.8px)}90%,100%{transform:translateX(0)}}
 @keyframes rfa-brow{0%,55%,100%{transform:translateY(0)}65%,75%{transform:translateY(-1.2px)}}
-@keyframes rfa-tilt{0%,20%,100%{transform:rotate(0)}30%,50%{transform:rotate(-9deg)}65%,85%{transform:rotate(9deg)}}
+@keyframes rfa-tilt{0%,20%,100%{transform:rotate(0)}30%,50%{transform:rotate(-13deg)}65%,85%{transform:rotate(13deg)}}
 @keyframes rfa-flap{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(0)}}
 `
 export function AnimatedGlyph({ shape, fg, accent, still = false }) {
