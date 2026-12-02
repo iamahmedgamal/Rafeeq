@@ -47,7 +47,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     try {
       java.net.URL u = new java.net.URL("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lng + "&current=temperature_2m&timezone=auto");
       c = (java.net.HttpURLConnection) u.openConnection();
-      c.setConnectTimeout(6000); c.setReadTimeout(6000);
+      c.setConnectTimeout(3000); c.setReadTimeout(3000);
       if (c.getResponseCode() != 200) return;
       java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
       StringBuilder sb = new StringBuilder(); String line;
@@ -66,6 +66,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     String lat = sp.getString("prayerLat", ""), lng = sp.getString("prayerLng", "");
     if (lat.isEmpty() || lng.isEmpty()) return;
     String zone = sp.getString("prayerTimezone", "Africa/Cairo");
+    if (zone.isEmpty()) return; // the app stores an empty timezone when it has no cached schedule; never guess GMT
     SimpleDateFormat key = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
     key.setTimeZone(TimeZone.getTimeZone(zone));
     Calendar c0 = Calendar.getInstance(TimeZone.getTimeZone(zone));
@@ -86,13 +87,16 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       JSONArray cur = new JSONArray(sp.getString("prayerCalendar", "[]"));
       for (int i = 0; i < cur.length(); i++) { JSONObject o = cur.getJSONObject(i); String k = o.optString("dateKey"); if (k.compareTo(today) >= 0) merged.put(k, o); }
     } catch (Exception ignored) {}
+    final long budgetStart = System.currentTimeMillis();
     for (int off = 0; off < 2; off++) {
+      // The receiver runs under goAsync (about 10 s): never start a second request when the first already used most of the budget.
+      if (off > 0 && System.currentTimeMillis() - budgetStart > 4000) break;
       Calendar m = (Calendar) c0.clone(); m.set(Calendar.DAY_OF_MONTH, 1); m.add(Calendar.MONTH, off);
       java.net.HttpURLConnection c = null;
       try {
         java.net.URL u = new java.net.URL("https://api.aladhan.com/v1/calendar?method=5&month=" + (m.get(Calendar.MONTH) + 1) + "&year=" + m.get(Calendar.YEAR) + "&latitude=" + lat + "&longitude=" + lng);
         c = (java.net.HttpURLConnection) u.openConnection();
-        c.setConnectTimeout(8000); c.setReadTimeout(8000);
+        c.setConnectTimeout(4000); c.setReadTimeout(4000);
         if (c.getResponseCode() != 200) continue;
         java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
         StringBuilder sb = new StringBuilder(); String line;
