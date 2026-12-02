@@ -14,10 +14,13 @@ import { INSTAPAY, PAYPAL } from '../config'
 import { redeemPromoCode, useSubscription } from '../utils/pro'
 import { proComparisonRows, proBenefits, proDataNote, shouldShowPayment } from '../utils/proCopy'
 import { InstaPayLogo, PayPalLogo } from './PayBrandLogos'
+import { IS_PLAY_BUILD } from '../utils/updater'
+import { OPEN_SUBSCRIPTION_EVENT, consumeOpenSubscription } from './ProUpsell'
 import { PLAY_STORE_URL, buyPlayPlan, isAndroidApp, loadPlayPlans, playProductIds, restorePlayPurchase } from '../utils/playBilling'
 
-// Manual InstaPay/PayPal purchase of Pro is closed. Pro is bought only through Google Play.
-const LEGACY_MANUAL_PAYMENT = false
+// Play build: Pro is bought only through Google Play Billing, nothing manual is visible.
+// Direct APK (not Play): manual InstaPay/PayPal purchase with proof review from the dashboard (Ahmed, 02/12/2026).
+const LEGACY_MANUAL_PAYMENT = !IS_PLAY_BUILD
 
 const fmtDate = iso => {
   if (!iso) return '—'
@@ -101,7 +104,13 @@ function PaymentReply({ payment, lang }) {
 
 export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEFAULTS }) {
   const { isPro, inRenewalGrace, viaFamily, tier, daysRemaining, isExpiringSoon, startsAt, expiresAt, packageName, loading } = useSubscription()
-  const [expanded, setExpanded] = useState(false)
+  const [expanded, setExpanded] = useState(() => consumeOpenSubscription())
+  const rootRef = useRef(null)
+  useEffect(() => {
+    const open = () => { if (consumeOpenSubscription()) { setExpanded(true); setTimeout(() => rootRef.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' }), 80) } }
+    window.addEventListener(OPEN_SUBSCRIPTION_EVENT, open)
+    return () => window.removeEventListener(OPEN_SUBSCRIPTION_EVENT, open)
+  }, [])
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState({ type: '', text: '' })
@@ -131,7 +140,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   const [paymentsStatus, setPaymentsStatus] = useState('')
 
   useEffect(() => {
-    if (!expanded || !showPayment || !onAndroid) return
+    if (!expanded || !showPayment || !onAndroid || !IS_PLAY_BUILD) return
     let live = true
     loadPlayPlans(playProductIds(pricing.playProducts)).then(p => { if (live) setPlayPlans(p) }).catch(() => {})
     return () => { live = false }
@@ -218,8 +227,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     }
   }
 
-  const plans = getProPlans(pricing)
-  const planDetails = plans.find(plan => plan.id === selPlan)
+  const plans = getProPlans(pricing).filter(plan => plan.id !== 'quarterly')
+  const planDetails = plans.find(plan => plan.id === selPlan) || plans[0]
   const paymentLabels = {
     activated: ['تم التفعيل', 'Activated'],
     code_sent: ['تم إرسال الكود', 'Code sent'],
@@ -351,7 +360,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   }
 
   return (
-    <div className="rounded-3xl border border-slate-200/70 bg-white shadow-sm dark:border-night-line dark:bg-night-2 overflow-hidden">
+    <div ref={rootRef} id="pro-subscription" className="rounded-3xl border border-slate-200/70 bg-white shadow-sm dark:border-night-line dark:bg-night-2 overflow-hidden">
       {/* Compact Slim Banner */}
       <button
         type="button"
@@ -398,7 +407,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
           </table>
           <p className="text-xs">{proDataNote(policy,lang)}</p>
           {inRenewalGrace&&<p className="rounded-lg bg-paper p-2 text-xs dark:bg-night">{lang==='en'?'Your temporary renewal grace ends':'مهلة التجديد المؤقتة بتنتهي'} <bdi>{dmyTime(expiresAt)}</bdi></p>}
-          {showPayment && <>
+          {showPayment && IS_PLAY_BUILD && <>
             <section className="space-y-2 rounded-2xl border border-slate-200/70 bg-paper p-3 text-xs dark:border-night-line dark:bg-night" aria-label="الاشتراك عبر جوجل بلاي">
               <p className="font-bold text-nile dark:text-white">اشترك في رفيق برو عبر جوجل بلاي</p>
               {onAndroid ? <>
@@ -431,6 +440,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
           </>}
 
           {showPayment && <>
+          {LEGACY_MANUAL_PAYMENT && !pricing.showPlans && <p role="status" className="rounded-2xl bg-paper p-3 text-xs text-slate-500 dark:bg-night dark:text-slate-400">الاشتراك مش متاح دلوقتي. جرّب تاني بعدين.</p>}
           {LEGACY_MANUAL_PAYMENT && pricing.showPlans && (pricing.instapayEnabled!==false||pricing.paypalEnabled!==false) && (
             <div className="space-y-3 rounded-2xl border border-slate-200/70 bg-paper p-3 dark:border-night-line dark:bg-night">
               <div className="grid grid-cols-2 gap-2 text-xs">
@@ -444,7 +454,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                 </button>}
               </div>
 
-              <div className="grid grid-cols-3 gap-1.5 text-center text-xs">
+              <div className="grid grid-cols-2 gap-1.5 text-center text-xs">
                 {plans.map(({ id, label, egp, usd }) => (
                   <button type="button" key={id} onClick={() => setSelPlan(id)} aria-pressed={selPlan === id} className={'rounded-xl p-2.5 transition ' + (selPlan === id ? 'border-2 border-brand bg-white shadow-sm dark:bg-night-2' : 'bg-white/60 dark:bg-night-2/60')}>
                     <p className="text-slate-500">{label}</p>

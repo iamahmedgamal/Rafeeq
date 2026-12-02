@@ -190,12 +190,11 @@ export default function SiteLanding() {
   const links = [
     active && ['#features', tx('المميزات', 'Features')],
     ['#how', tx('إزاي تبدأ', 'Get started')],
-    cfg.landingShowPlans !== false && ['#pro', tx('رفيق برو', 'Pro')],
     cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')]
   ].filter(Boolean)
 
   const FAQ = [...customFaqs,
-    [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، الأقسام الأساسية مجانية. باقة «رفيق برو» اختيارية، ومزاياها وحدود الاستخدام موضحة جوه التطبيق.', 'Core sections are free. Pro is optional; its features and usage limits are explained in the app.')],
+    [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، الأقسام الأساسية مجانية.', 'Core sections are free.')],
     [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق مبادرة مستقلة ومش تابع لأي جهة حكومية. المصادر وتواريخ المراجعة بتظهر حيث تتوفر، وفيه بيانات لسه محتاجة تحقق. اتأكد من المصدر الرسمي قبل أي إجراء.', 'Rafeeq is independent, not a government app. Sources and review dates appear where available; some data still needs verification. Check official sources before acting.')],
     [tx('أنزّله إزاي على أندرويد؟', 'How do I install it on Android?'), tx('اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت». التحديثات الجاية بتوصلك من جوه التطبيق.', 'Tap Download, open the file, allow installs from your browser if asked, then Install. Future updates arrive inside the app.')],
     [tx('بيشتغل من غير نت؟', 'Does it work offline?'), tx('صفحات المصحف المحفوظة والخزنة متاحين من غير نت. المساعد الذكي وتحديث الأسعار محتاجين نت.', 'Saved Mushaf pages and the vault work offline. The assistant and fee updates need a connection.')],
@@ -389,16 +388,6 @@ export default function SiteLanding() {
         </div>
       </section>
 
-      {cfg.landingShowPlans !== false && <section id="pro" className="rs-section rs-pro-band" tabIndex={-1} style={{ background: 'var(--rs-bg-2)' }}>
-        <div className="rs-wrap">
-          <div className="rs-pro-inner rs-reveal">
-            <span className="rs-pill"><Star size={13} aria-hidden="true" />{tx('رفيق برو', 'Rafeeq Pro')}</span>
-            <h2 className="rs-h2">{tx('مجاني للكل، وبرو يدلّعك شوية', 'Free for everyone, Pro spoils you a little')}</h2>
-            <p className="rs-lead">{tx('كل الأقسام الأساسية مجانية وهتفضل مجانية. ولو حبيت تزوّد: خزنة أكبر لأوراقك، ثيمات وألوان حصرية، اسم متوهج في المجتمع، وأسئلة أكتر للمساعد الذكي كل يوم. الأسعار والتفاصيل موضحة جوه التطبيق.', 'Every core section is free and stays free. If you want more: a bigger document vault, exclusive themes, a glowing community name, and more daily assistant questions. Prices and details are inside the app.')}</p>
-          </div>
-        </div>
-      </section>}
-
       {cfg.landingShowFaq !== false && <section id="faq" className="rs-section" tabIndex={-1}>
         <div className="rs-wrap">
           <header className="rs-sec-head rs-reveal">
@@ -437,7 +426,7 @@ export default function SiteLanding() {
           <div>
             <h4>{tx('أدلة', 'Guides')}</h4>
             <ul>
-              {[['#features', tx('المميزات', 'Features')], ['#how', tx('إزاي بيشتغل', 'How it works')], ['#faq', tx('الأسئلة الشائعة', 'FAQ')], ['#pro', tx('رفيق برو', 'Rafeeq Pro')]].map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}
+              {[['#features', tx('المميزات', 'Features')], ['#how', tx('إزاي بيشتغل', 'How it works')], ['#faq', tx('الأسئلة الشائعة', 'FAQ')]].map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}
             </ul>
           </div>
           <div>

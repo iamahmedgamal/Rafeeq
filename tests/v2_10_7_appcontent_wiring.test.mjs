@@ -47,7 +47,7 @@ test('wiring: app reads settings/appContent, admin tab exists, app content write
   const rules = readFileSync('firestore.rules', 'utf8')
   assert.match(rules, /allow write: if !\(id in \[[^\n]*'appContent'[^\n]*\]\) && can\('settings'\)/)
   assert.match(rules, /allow read: if can\('settings'\) \|\| \(id in/)
-  assert.match(rules, /match \/settings\/\{id\}\/versions\/\{version\} \{[^\n]*'profileAssets'\] && can\('settings'\)/)
+  assert.match(rules, /match \/settings\/\{id\}\/versions\/\{version\} \{[^\n]*'profileAssets'(,'brandReference')?\] && can\('settings'\)/)
 })
 
 test('admin content editors enable the verified server route while preserving readiness and direct-write denial', () => {

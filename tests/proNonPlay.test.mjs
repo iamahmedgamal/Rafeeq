@@ -1,0 +1,35 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { getProPlans, PLAN_PRICES } from '../src/utils/planPricing.js'
+const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8')
+
+test('agreed prices are the defaults and dashboard overrides win', () => {
+  assert.equal(PLAN_PRICES.monthlyEgp, 34.99)
+  assert.equal(PLAN_PRICES.yearlyEgp, 299.99)
+  const [m, , y] = getProPlans({})
+  assert.equal(m.egp, 34.99); assert.equal(y.egp, 299.99)
+  assert.equal(getProPlans({ monthlyEgp: 40 })[0].egp, 40)
+})
+test('manual purchase is a non-Play switch; Play block is Play only', () => {
+  const c = read('src/components/SubscriptionCard.jsx')
+  assert.match(c, /const LEGACY_MANUAL_PAYMENT = !IS_PLAY_BUILD/)
+  assert.match(c, /showPayment && IS_PLAY_BUILD && <>/)
+  assert.match(c, /!onAndroid \|\| !IS_PLAY_BUILD\) return/)
+  assert.ok(!c.includes('جاري تحميل الباقات من جوجل بلاي') || c.indexOf('IS_PLAY_BUILD && <>') < c.indexOf('جاري تحميل الباقات من جوجل بلاي'))
+  assert.match(c, /submit_payment_proof/)
+  assert.match(c, /plan\.id !== 'quarterly'/)
+})
+test('upsell is disabled on Play builds and wired to locked items and account banner', () => {
+  const u = read('src/components/ProUpsell.jsx')
+  assert.match(u, /PRO_UPSELL_ENABLED = !IS_PLAY_BUILD/)
+  assert.match(u, /export function ProBanner/)
+  const a = read('src/App.jsx')
+  assert.ok((a.match(/openProUpsell/g) || []).length >= 3)
+  assert.match(a, /<ProBanner\/><SubscriptionCard/)
+  assert.match(a, /<ProUpsellHost/)
+})
+test('website has no Pro section, nav link or FAQ mention', () => {
+  const s = read('src/site/SiteLanding.jsx')
+  assert.ok(!s.includes('id="pro"') && !s.includes("'#pro'") && !s.includes('رفيق برو') && !/Pro\b/.test(s.replace(/Provider|Proof/g,'')))
+})
