@@ -1,0 +1,50 @@
+prefix9	products	brands	parents	brand_in_reference	tier	has_verdict	suggest	sample_gtins
+622201430	16	juhayna	Juhayna Food Industries	Juhayna	egypt-local-verified	yes	CANDIDATE	6222014301193 6222014300905 6222014300912
+622300075	12	domty	Arab Dairy (Domty)	Domty	egypt-local-verified	yes	CANDIDATE	6223000758571 6223000758564 6223000758397
+622301143	11	abuauf	Abu Auf (Egyptian)	Abu Auf	not-boycotted-verified	yes	CANDIDATE	6223011431838 6223011431098 6223011437120
+622300631	6	abuauf	Abu Auf (Egyptian)	Abu Auf	not-boycotted-verified	yes	CANDIDATE	6223006313002 6223006319172 6223006319233
+622100704	5	fitness|nido|cerelac	Nestlé			no	conflict-brands	6221007041009 6221007042167 6221007040767
+622113400	5	galaxy	Mars	Galaxy	albadeel-boycott-list	yes	CANDIDATE	6221134004922 6221134009231 6221134001464
+622103149	4	lays|doritos	PepsiCo			no	conflict-brands	6221031490675 6221031497933 6221031492495
+622103300	4	heinz	Kraft Heinz	Heinz	us-parent-rule	yes	CANDIDATE	6221033001275 6221033002296 6221033001633
+622301657	4	domty	Arab Dairy (Domty)	Domty	egypt-local-verified	yes	CANDIDATE	6223016573274 6223016572352 6223016573632
+622300055	4	edita|molto	Edita Food Industries SAE			no	conflict-brands	6223000557341 6223000556733 6223000557525
+622133300	4	doritos|chipsy	PepsiCo			no	conflict-brands	6221333000183 6221333006550 6221333002842
+622103317	3	heinz	Kraft Heinz	Heinz	us-parent-rule	yes	CANDIDATE	6221033177239 6221033173217 6221033177338
+622300035	3	juhayna	Juhayna Food Industries	Juhayna	egypt-local-verified	yes	CANDIDATE	6223000350010 6223000352533 6223000356326
+622201431	3	juhayna	Juhayna Food Industries	Juhayna	egypt-local-verified	yes	CANDIDATE	6222014312519 6222014318016 6222014317019
+622300169	3	abuauf	Abu Auf (Egyptian)	Abu Auf	not-boycotted-verified	yes	CANDIDATE	6223001693970 6223001693932 6223001693963
+762220173	2	cadbury	Mondelez	Cadbury	us-parent-rule	yes	CANDIDATE	7622201730253 7622201730697
+622300136	2	pepsi	PepsiCo	Pepsi	albadeel-boycott-list	yes	CANDIDATE	6223001360186 6223001360063
+622201435	2	juhayna	Juhayna Food Industries	Juhayna	egypt-local-verified	yes	CANDIDATE	6222014353147 6222014351723
+622301517	2	molto	Edita Food Industries SAE	Molto	egypt-local-verified	yes	CANDIDATE	6223015170344 6223015170405
+622401143	2	dinafarms	Dina Farms	Dina Farms	egypt-local-verified	yes	CANDIDATE	6224011439107 6224011439244
+622300476	2	abuauf	Abu Auf (Egyptian)	Abu Auf	not-boycotted-verified	yes	CANDIDATE	6223004760549 6223004760945
+622104821	2	sunsilk	Unilever	Sunsilk	israeli-registered-subsidiary	yes	CANDIDATE	6221048210617 6221048210099
+622103100	2	chipsy	PepsiCo	Chipsy	albadeel-boycott-list	yes	CANDIDATE	6221031002113 6221031005152
+762221035	1	oreo	Mondelez	Oreo	us-parent-rule	yes	single-product	7622210354785
+762220170	1	oreo	Mondelez	Oreo	us-parent-rule	yes	single-product	7622201707118
+622202080	1	oreo	Mondelez	Oreo	us-parent-rule	yes	single-product	6222020807887
+762220232	1	oreo	Mondelez	Oreo	us-parent-rule	yes	single-product	7622202325397
+762220231	1	oreo	Mondelez	Oreo	us-parent-rule	yes	single-product	7622202310638
+762221029	1	cadbury	Mondelez	Cadbury	us-parent-rule	yes	single-product	7622210292711
+762220151	1	cadbury	Mondelez	Cadbury	us-parent-rule	yes	single-product	7622201510633
+762220169	1	cadbury	Mondelez	Cadbury	us-parent-rule	yes	single-product	7622201699277
+762221062	1	cadbury	Mondelez	Cadbury	us-parent-rule	yes	single-product	7622210625038
+762220150	1	cadbury	Mondelez	Cadbury	us-parent-rule	yes	single-product	7622201508524
+762221075	1	cadbury	Mondelez	Cadbury	us-parent-rule	yes	single-product	7622210757050
+762220238	1	cadbury	Mondelez	Cadbury	us-parent-rule	yes	single-product	7622202382246
+622300193	1	nestlewater	Nestlé	Nestle Water	albadeel-boycott-list	yes	single-product	6223001930501
+622100702	1	maggi	Nestlé	Maggi	albadeel-boycott-list	yes	single-product	6221007025122
+622103310	1	heinz	Kraft Heinz	Heinz	us-parent-rule	yes	single-product	6221033101289
+622103311	1	heinz	Kraft Heinz	Heinz	us-parent-rule	yes	single-product	6221033111318
+622103312	1	heinz	Kraft Heinz	Heinz	us-parent-rule	yes	single-product	6221033127319
+622201433	1	juhayna	Juhayna Food Industries	Juhayna	egypt-local-verified	yes	single-product	6222014330674
+622300049	1	edita	Edita Food Industries SAE	Edita	egypt-local-verified	yes	single-product	6223000498309
+622400043	1	dinafarms	Dina Farms	Dina Farms	egypt-local-verified	yes	single-product	6224000432201
+622400210	1	abuauf	Abu Auf (Egyptian)	Abu Auf	not-boycotted-verified	yes	single-product	6224002106513
+544900029	1	fanta	The Coca-Cola Company	Fanta	albadeel-boycott-list	yes	single-product	5449000295569
+622104832	1	rexona	Unilever	Rexona	israeli-registered-subsidiary	yes	single-product	6221048322174
+622104805	1	lifebuoy	Unilever	Lifebuoy	israeli-registered-subsidiary	yes	single-product	6221048052200
+622104803	1	dove	Unilever	Dove	israeli-registered-subsidiary	yes	single-product	6221048035951
+622115504	1	dove	Unilever	Dove	israeli-registered-subsidiary	yes	single-product	6221155048493
