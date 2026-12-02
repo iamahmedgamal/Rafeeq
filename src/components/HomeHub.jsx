@@ -187,9 +187,9 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
     <section className="rf-home-intro space-y-3">
       <div className="px-0.5">
-        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{todayStr}</p>
-        <h2 className="truncate whitespace-nowrap text-[clamp(14px,4.4vw,17px)] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
-        <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك اليومية.'}</p>
+        <p className="text-[11px] font-medium text-slate-500/80 dark:text-slate-400/80">{todayStr}</p>
+        <h2 className="overflow-hidden whitespace-nowrap text-[clamp(15px,5.2vw,18px)] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
+        <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك.'}</p>
       </div>
       <SearchComponent openPortal={openPortal} openService={openService} sections={searchSections} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
     </section>
@@ -250,7 +250,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         {weather
           ?<span className="flex min-w-0 items-center gap-1.5 text-nile dark:text-slate-200">
             <CloudSun size={14} className="shrink-0 text-brand"/>
-            <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span> · {weather.label}</span>
+            <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span><span className="hidden min-[360px]:inline"> · {weather.label}</span></span>
           </span>
           :<span/>}
         {sectionActive('abroad')&&fx?.rates?.USD&&<button data-testid="home-fx-original" type="button" onClick={()=>openPortal('abroad',{section:'currency'})} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
