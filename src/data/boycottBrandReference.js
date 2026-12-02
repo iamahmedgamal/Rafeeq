@@ -172,9 +172,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Downy",
     "company": "Procter & Gamble",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "Chevron",
@@ -401,17 +401,17 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Ariel",
     "company": "Procter & Gamble",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "Tide",
     "company": "Procter & Gamble",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "Omo",
@@ -560,9 +560,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Head & Shoulders",
     "company": "Procter & Gamble",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "V7",
@@ -688,9 +688,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Pantene",
     "company": "Procter & Gamble",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "Caltex",
@@ -919,9 +919,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Braun",
     "company": "Braun",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "Maggi",
@@ -1834,33 +1834,33 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Always",
     "company": "Procter & Gamble (US)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "Fairy",
     "company": "Procter & Gamble (US)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "Gillette",
     "company": "Procter & Gamble (US)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "Oral-B",
     "company": "Procter & Gamble (US)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "Crest",
@@ -1882,9 +1882,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Herbal Essences",
     "company": "Procter & Gamble (US)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "Venus Gillette",
@@ -2202,9 +2202,17 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Colgate",
     "company": "Colgate-Palmolive (US)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166525000008/exhibit2112312024.htm",
-    "checkedAt": "2026-12-01",
-    "note": "Colgate-Palmolive Israel Ltd listed in 10-K subsidiaries"
+    "source": "https://www.israel.com/companies/514850486",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Colgate Palmolive Israel Ltd, company no. 514850486 (israel.com, taagidim.co.il); also in Colgate-Palmolive's own SEC 10-K subsidiary exhibit. Sold in Egypt (Jumia, Carrefour Egypt, Noon Egypt). Checked 02/12/2026."
+  },
+  {
+    "brand": "Palmolive",
+    "company": "Colgate-Palmolive (US)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/514850486",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Colgate Palmolive Israel Ltd, company no. 514850486 (israel.com, taagidim.co.il); also in Colgate-Palmolive's own SEC 10-K subsidiary exhibit. Sold in Egypt (Jumia, Carrefour Egypt, Noon Egypt). Checked 02/12/2026."
   },
   {
     "brand": "Cheetos crunchy",
@@ -2871,9 +2879,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "بونكس Bonux",
     "company": "Procter & Gamble",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.pgcareers.com/global/en/locations/israel",
-    "checkedAt": "2026-12-01",
-    "note": "P&G Israel operating since 2001 (P&G careers page)"
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "اكسترا X.TRA",
