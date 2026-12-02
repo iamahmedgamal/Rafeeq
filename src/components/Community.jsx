@@ -868,7 +868,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                 <div className="space-y-1.5">
                   <div className="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
                     <button onClick={() => openUserModal(p.uid, p.authorName, p.authorAvatar, p.authorIsPro, p.isOfficialRafeeq)} className="flex min-w-0 flex-1 items-center gap-2.5 text-right">
-                      <AvatarSvg avatarId={p.authorAvatar} frameId={p.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,p.authorAvatar,'avatar',p.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,p.authorFrame,'frame',p.authorIsPro)} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
+                      <AvatarSvg still avatarId={p.authorAvatar} frameId={p.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,p.authorAvatar,'avatar',p.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,p.authorFrame,'frame',p.authorIsPro)} isOfficial={p.isOfficialRafeeq} isPro={p.authorIsPro} size="sm" />
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                           <span className={'max-w-full break-words text-sm font-extrabold hover:underline ' + (p.authorIsPro && p.authorNameColor ? 'rf-glow-name' : '')} style={p.authorIsPro && p.authorNameColor ? { color: p.authorNameColor } : undefined}>{p.authorName}</span>
@@ -965,7 +965,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                           <div className={'mr-2 rounded-2xl border-r-2 p-2.5 text-xs space-y-1 ' + (isBest ? 'border-brand bg-emerald/10' : 'border-[var(--rf-emerald)]/45 bg-[#EFF5F2] dark:bg-[#081D21]')}>
                             <div className="flex items-center justify-between gap-2">
                               <button onClick={() => openUserModal(c.uid, c.authorName, c.authorAvatar, c.authorIsPro, c.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
-                                <AvatarSvg avatarId={c.authorAvatar} frameId={c.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,c.authorAvatar,'avatar',c.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,c.authorFrame,'frame',c.authorIsPro)} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" />
+                                <AvatarSvg still avatarId={c.authorAvatar} frameId={c.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,c.authorAvatar,'avatar',c.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,c.authorFrame,'frame',c.authorIsPro)} isOfficial={c.isOfficialRafeeq} isPro={c.authorIsPro} size="sm" />
                                 <span className={'font-bold hover:underline ' + (c.authorIsPro && c.authorNameColor ? 'rf-glow-name' : '')} style={c.authorIsPro && c.authorNameColor ? { color: c.authorNameColor } : undefined}>{c.authorName}</span>
                                 {(c.isOfficialRafeeq || c.authorVerified) && <BadgeCheck size={13} className="fill-sky-500 text-white" aria-label="حساب موثّق" />}
                                 {c.authorUsername && <span className="max-w-full break-all text-xs text-slate-400" dir="ltr">@{c.authorUsername}</span>}
@@ -1017,7 +1017,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                               <div id={'rfq-cmt-' + rc.id} key={rc.id} className="mr-7 rounded-2xl border-r-2 transition-all border-amber-400/60 bg-white/80 p-2 text-xs shadow-sm dark:bg-[#0D2A2F] space-y-1">
                                 <div className="flex items-center justify-between gap-2">
                                   <button onClick={() => openUserModal(rc.uid, rc.authorName, rc.authorAvatar, rc.authorIsPro, rc.isOfficialRafeeq)} className="flex items-center gap-1.5 text-right">
-                                    <AvatarSvg avatarId={rc.authorAvatar} frameId={rc.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,rc.authorAvatar,'avatar',rc.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,rc.authorFrame,'frame',rc.authorIsPro)} isOfficial={rc.isOfficialRafeeq} isPro={rc.authorIsPro} size="sm" />
+                                    <AvatarSvg still avatarId={rc.authorAvatar} frameId={rc.authorFrame} studioAvatar={visibleProfileAsset(studioAssets,rc.authorAvatar,'avatar',rc.authorIsPro)} studioFrame={visibleProfileAsset(studioAssets,rc.authorFrame,'frame',rc.authorIsPro)} isOfficial={rc.isOfficialRafeeq} isPro={rc.authorIsPro} size="sm" />
                                     <span className={'font-bold hover:underline ' + (rc.authorIsPro && rc.authorNameColor ? 'rf-glow-name' : '')} style={rc.authorIsPro && rc.authorNameColor ? { color: rc.authorNameColor } : undefined}>{rc.authorName}</span>
                                     {(rc.isOfficialRafeeq || rc.authorVerified) && <BadgeCheck size={12} className="fill-sky-500 text-white" />}
                                     {rc.authorUsername && <span className="max-w-full break-all text-xs text-slate-400" dir="ltr">@{rc.authorUsername}</span>}

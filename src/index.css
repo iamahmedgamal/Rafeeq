@@ -678,3 +678,44 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 @media (hover:hover) { .rf-admin-main tbody tr:hover td { background: rgb(var(--c-mint-wash) / .45); } .dark .rf-admin-main tbody tr:hover td { background: rgb(var(--c-brand) / .1); } }
 @media(max-width:380px){.rf-home-intro,.rf-admin-page-header{padding:12px}.rf-home .rf-service-card{overflow-wrap:anywhere}.rf-admin-main th,.rf-admin-main td{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){.rf-home .rf-service-card,.rf-a-card,.rf-appbar{transition:none!important;animation:none!important}.rf-home .rf-service-card:active{transform:none}}
+
+/* Animated avatars (AnimatedGlyphs.jsx). Scoped by .rfa; still/reduced-motion freeze them. */
+.rfa-still *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.rfa *{animation:none!important}}
+.rfa [class^="rfa-"],.rfa [class*=" rfa-"]{transform-box:fill-box;transform-origin:50% 50%}
+.rfa .rfa-pop,.rfa .rfa-tilt,.rfa .rfa-head{transform-origin:50% 100%}
+.rfa .rfa-pop{animation:rfa-pop 3.6s ease-in-out infinite}
+.rfa .rfa-head{animation:rfa-nod 4.2s ease-in-out infinite}
+.rfa .rfa-tilt{animation:rfa-tilt 4.8s ease-in-out infinite}
+.rfa .rfa-breathe{transform-origin:50% 100%;animation:rfa-breathe 3s ease-in-out infinite}
+.rfa .rfa-ear-l{transform-origin:50% 100%;animation:rfa-ear 3.6s ease-in-out infinite}
+.rfa .rfa-ear-r{transform-origin:50% 100%;animation:rfa-ear 3.6s ease-in-out .15s infinite}
+.rfa .rfa-blink{animation:rfa-blink 4s infinite}
+.rfa .rfa-look{animation:rfa-look 4.4s ease-in-out infinite}
+.rfa .rfa-tail{transform-origin:0% 100%;animation:rfa-tail 1.6s ease-in-out infinite}
+.rfa .rfa-wing-l{transform-origin:100% 0%;animation:rfa-flap 4.8s ease-in-out infinite}
+.rfa .rfa-wing-r{transform-origin:0% 0%;animation:rfa-flap 4.8s ease-in-out infinite reverse}
+.rfa .rfa-mane{animation:rfa-mane 3.4s ease-in-out infinite}
+.rfa .rfa-pony{transform-origin:0% 0%;animation:rfa-tail 2.4s ease-in-out infinite}
+.rfa .rfa-bow{animation:rfa-wiggle 3.8s ease-in-out infinite}
+.rfa .rfa-tongue{transform-origin:50% 0%;animation:rfa-tongue 3.2s ease-in-out infinite}
+.rfa.rfa-bob{animation:rfa-bobkf 2.6s ease-in-out infinite}.rfa.rfa-sway{transform-origin:50% 100%;animation:rfa-swaykf 3.2s ease-in-out infinite}
+.rfa.rfa-flicker{animation:rfa-flick 1.8s ease-in-out infinite}.rfa.rfa-shine{animation:rfa-shinekf 3s ease-in-out infinite}
+.rfa.rfa-floaty{animation:rfa-bobkf 3.4s ease-in-out infinite}.rfa.rfa-spin{animation:rfa-spinkf 5s ease-in-out infinite}
+@keyframes rfa-pop{0%,12%{transform:translateY(7px)}22%,70%{transform:translateY(0)}82%,100%{transform:translateY(7px)}}
+@keyframes rfa-nod{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg) translateY(.6px)}65%{transform:rotate(4deg)}}
+@keyframes rfa-tilt{0%,20%,100%{transform:rotate(0)}30%,50%{transform:rotate(-13deg)}65%,85%{transform:rotate(13deg)}}
+@keyframes rfa-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.04)}}
+@keyframes rfa-ear{0%,30%,100%{transform:rotate(0)}38%{transform:rotate(-12deg)}46%{transform:rotate(6deg)}}
+@keyframes rfa-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes rfa-look{0%,15%{transform:translateX(0)}28%,45%{transform:translateX(-1.6px)}60%,78%{transform:translateX(1.6px)}90%,100%{transform:translateX(0)}}
+@keyframes rfa-tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@keyframes rfa-flap{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(0)}}
+@keyframes rfa-mane{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes rfa-wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}}
+@keyframes rfa-tongue{0%,55%,100%{transform:scaleY(0)}65%,85%{transform:scaleY(1)}}
+@keyframes rfa-bobkf{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes rfa-swaykf{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes rfa-flick{0%,100%{opacity:1}40%{opacity:.82}70%{opacity:.95}}
+@keyframes rfa-shinekf{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+@keyframes rfa-spinkf{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(25deg)}90%{transform:rotate(-15deg)}}
