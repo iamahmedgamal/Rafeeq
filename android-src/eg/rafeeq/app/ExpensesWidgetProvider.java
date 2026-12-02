@@ -86,9 +86,16 @@ public class ExpensesWidgetProvider extends AppWidgetProvider {
       int layoutId = WidgetUi.layout(context, compact ? "wg_exp_compact" : "wg_exp_card");
       if (layoutId == 0) continue;
       RemoteViews rv = new RemoteViews(context.getPackageName(), layoutId);
-      rv.setTextViewText(WidgetUi.id(context, "we_main"), main);
+      android.text.SpannableString big = new android.text.SpannableString(main);
+      int cur = main.lastIndexOf(" ج.م");
+      if (cur > 0) {
+        big.setSpan(new android.text.style.RelativeSizeSpan(0.45f), cur, main.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        big.setSpan(new android.text.style.ForegroundColorSpan(0xFF8FB8B0), cur, main.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      }
+      rv.setTextViewText(WidgetUi.id(context, "we_main"), big);
       if (!compact) {
         rv.setTextViewText(WidgetUi.id(context, "we_today"), today);
+        rv.setViewVisibility(WidgetUi.id(context, "we_today"), today.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);
         rv.setTextViewText(WidgetUi.id(context, "we_sub"), sub);
       }
       rv.setOnClickPendingIntent(WidgetUi.id(context, "widget_root"), WidgetUi.open(context, 9950, "tab=bills&sub=expenses"));
