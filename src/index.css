@@ -774,3 +774,5 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 @keyframes shinekf{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
 @keyframes spinkf{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(12deg)}90%{transform:rotate(-8deg)}}
 @keyframes chew{0%,100%{transform:translateX(-.8px)}50%{transform:translateX(.8px)}}
+/* Dashboard: dark page edge and scrollbar, no white strip at the corner. */
+:root:has(.rf-admin-shell) { color-scheme: dark; background-color: #0a1a1c; }
