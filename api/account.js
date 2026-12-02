@@ -90,14 +90,21 @@ export async function listChildren(base, headers, path, collectionId,fetcher=glo
   return documents
 }
 
+const COMMIT_CHUNK=400,MAX_DELETION_WRITES=5000
 export async function commitAll(base, headers, writes,fetcher=globalThis.fetch) {
   const fetch=fetcher
-  if(writes.length>400)throw new Error('Deletion scope requires separate processing')
+  if(writes.length>MAX_DELETION_WRITES)throw new Error('Deletion scope requires separate processing')
   if(!writes.length)return
-  const r=await fetch(`${base}:commit`,{method:'POST',headers,body:JSON.stringify({writes})})
-  if(!r.ok)throw new Error('Deletion data commit failed')
-  const result=await r.json()
-  if(!result || result.error || typeof result.commitTime!=='string' || !Number.isFinite(Date.parse(result.commitTime)) || !Array.isArray(result.writeResults) || result.writeResults.length!==writes.length || result.writeResults.some(x=>!x || typeof x!=='object' || Array.isArray(x) || x.error))throw new Error('Deletion data commit unconfirmed')
+  // Firestore allows 500 writes per commit. Heavy accounts are split into 400-write commits sent in order. Every commit is
+  // verified before the next one starts, and any failure stops here, before the sign-in account is removed. Deletes and
+  // anonymising updates are idempotent, so a retry of the deletion continues where it stopped.
+  for(let i=0;i<writes.length;i+=COMMIT_CHUNK){
+    const chunk=writes.slice(i,i+COMMIT_CHUNK)
+    const r=await fetch(`${base}:commit`,{method:'POST',headers,body:JSON.stringify({writes:chunk})})
+    if(!r.ok)throw new Error('Deletion data commit failed')
+    const result=await r.json()
+    if(!result || result.error || typeof result.commitTime!=='string' || !Number.isFinite(Date.parse(result.commitTime)) || !Array.isArray(result.writeResults) || result.writeResults.length!==chunk.length || result.writeResults.some(x=>!x || typeof x!=='object' || Array.isArray(x) || x.error))throw new Error('Deletion data commit unconfirmed')
+  }
 }
 
 export function createAccountHandler({fetcher=globalThis.fetch,serviceAccount=getServiceAccount,verifyToken=verifyUserToken,accessToken=getGoogleAccessToken}={}){
@@ -208,7 +215,6 @@ return async function handler(req, res) {
     // Anonymous deletion counter for the dashboard (no uid, email or name is kept)
     writes.push({ update: { name: `${root}/accountDeletions/${randomUUID()}`, fields: { ts: { stringValue: nowIso }, provider: { stringValue: user.email ? 'google.com' : 'anonymous' } } } })
     const unique=[...new Map(writes.map(w=>[w.delete||w.update.name,w])).values()]
-    if(unique.length>400)throw new Error('Deletion scope requires separate processing')
     await commitAll(base, headers, unique,fetcher)
 
     // Finally remove the sign-in account itself (admin API, so no "recent login" is required).
