@@ -24,3 +24,10 @@ test('landing-only build drops the family-tab routing (health words) from its se
   const kept=sw.split('\n').filter(line=>!line.includes('tab=family')).join('\n')
   for(const word of ['تطعيم','دواء','جرعة','حرارة','أسرتك','بيتك','طفل','ولادك'])assert.ok(!kept.includes(word),`landing service worker still contains ${word}`)
 })
+test('install guide page exists, is routed, linked from the landing, and carries no health wording',()=>{
+  const page=fs.readFileSync(new URL('../public/install.html',import.meta.url),'utf8')
+  assert.ok(!/تطعيم|ولادك|دواء|أدوية|الأسرة|رعاية/.test(page))
+  assert.ok(/github\.com\/iamahmedgamal\/Rafeeq-eg\/releases/.test(page))
+  assert.ok(landing.includes('href="/install.html"'))
+  assert.ok(fs.readFileSync(new URL('../functions/_middleware.js',import.meta.url),'utf8').includes('"/install"'))
+})
