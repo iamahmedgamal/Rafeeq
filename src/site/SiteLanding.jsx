@@ -446,6 +446,7 @@ export default function SiteLanding() {
               <li><a href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></li>
               <li><a href={HEALTH_FEATURES?"/privacy.html":"/privacy-play.html"}>{tx('سياسة الخصوصية', 'Privacy policy')}</a></li>
               <li><a href={HEALTH_FEATURES?"/official-sources.html":"/official-sources-play.html"}>{tx('المصادر الحكومية', 'Government references')}</a></li>
+              <li><a href="/terms.html">{tx('شروط الاستخدام', 'Terms of use')}</a></li>
               <li><a href={HEALTH_FEATURES?"/delete-account.html":"/delete-account-play.html"}>{tx('حذف الحساب', 'Delete account')}</a></li>
               <li><a href="mailto:rafeeqapp.eg@gmail.com" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
             </ul>
