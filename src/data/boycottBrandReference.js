@@ -581,6 +581,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Juhayna",
+    "prefixes": ["622201430", "622300035", "622201431", "622201435"],
     "company": "Juhayna Food Industries (Egypt)",
     "tier": "egypt-local-verified",
     "source": "https://www.juhayna.com/ownership-profile/",
@@ -2071,6 +2072,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Abu Auf",
+    "prefixes": ["622301143", "622300631", "622300169", "622300476"],
     "company": "Agthia Group (UAE) 80%, Auf family",
     "tier": "not-boycotted-verified",
     "source": "https://agthia.com/en/media-hub/agthia-group-consolidates-additional-10-stake-egyptian-healthy-snacks-and-coffee-company-abu-auf-group",
