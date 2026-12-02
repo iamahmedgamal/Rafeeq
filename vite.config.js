@@ -40,13 +40,13 @@ const webBuild={version,build,sha:/^[a-f0-9]{40}$/.test(sha)?sha:'',branch}
 // Play flavour: replace the HEALTH_FEATURES constant with a literal in every source file, so the minifier removes
 // health-only branches and strings in every chunk (a shared constant is not folded across chunks).
 const playBuild=process.env.VITE_PLAY_BUILD==='1'
-const healthLiteral=playBuild?'false':'true'
+const healthLiteral=(playBuild||landingOnly)?'false':'true'
 let playOut
 const playPrune={
   name:'rafeeq-play-public-boundary',
   apply:'build',
   configResolved(config){playOut=resolve(config.root,config.build.outDir)},
-  closeBundle(){if(playBuild)prunePlayPublic(playOut)}
+  closeBundle(){if(playBuild||landingOnly)prunePlayPublic(playOut)}
 }
 // Omit known medical catalogue rows and their research/variants at compile time, not only from navigation.
 const visibleServiceId=id=>serviceVisible(BUILTIN.find(row=>row.id===id)||{id},false)

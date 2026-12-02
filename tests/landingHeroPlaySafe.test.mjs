@@ -14,3 +14,7 @@ test('landing hero subtitle has no health or vaccine wording and no build-flag b
 test('landing-only build strips family wording from the page head like the Play build',()=>{
   assert.match(vite,/if\(playBuild\|\|landingOnly\)out=out\.replace\('، رعاية الأسرة',''\)/)
 })
+test('public landing-only build runs on the Play flag and swaps in the Play policy pages',()=>{
+  assert.match(vite,/const healthLiteral=\(playBuild\|\|landingOnly\)\?'false':'true'/)
+  assert.match(vite,/closeBundle\(\)\{if\(playBuild\|\|landingOnly\)prunePlayPublic\(playOut\)\}/)
+})
