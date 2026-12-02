@@ -21,3 +21,12 @@ test('next vaccine stage: upcoming first, missed shown as overdue and never as t
   assert.equal(nextVaccineStage(stages, born, () => false, now), null)
   assert.equal(nextVaccineStage(stages, '', () => true, now), null)
 })
+
+import fs from 'node:fs'
+test('Ask Rafeeq floating button shows on every tab including home and sits on the physical right', () => {
+  const src = fs.readFileSync('src/components/AiAssistant.jsx', 'utf8')
+  const line = src.split('\n').find(l => l.includes('assistant-floating-entry'))
+  assert.ok(line && !line.includes("tab!=='home'"))
+  const cls = src.split('\n').find(l => l.includes('rf-ai-entry'))
+  assert.ok(cls.includes(' right-3 ') && !cls.includes(' end-3 '))
+})
