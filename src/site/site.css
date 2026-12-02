@@ -148,6 +148,7 @@
 .rs-h1 .rs-accent {
   background: linear-gradient(100deg, var(--rs-brass-2), var(--rs-brass));
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  display: inline-block; padding-bottom: .22em; margin-bottom: -.22em; /* keep the two dots under final «ي» inside the clipped gradient box */
 }
 .rs-sub { margin: 20px auto 0; max-width: 560px; font-size: 16.5px; line-height: 2; color: var(--rs-muted); }
 @media (min-width: 1024px) { .rs-sub { margin-inline: 0; } }
