@@ -731,8 +731,8 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <div className="grid grid-cols-2 gap-2">
         {APP_THEMES.map(th=>{const isThPro=th.proOnly||remoteCfg?.proThemes?.includes?.(th.id);const lk=isThPro&&!profIsPro&&!rewardGrants.some(item=>item.kind==='theme'&&item.target===th.id);return <button type="button" key={th.id} aria-disabled={lk} onClick={()=>{haptic(6);if(lk){setThemeMsg(IS_PLAY_BUILD?'هذه السمة متاحة للمشتركين فقط.':'هذه السمة متاحة لمشتركي رفيق برو فقط.');openProUpsell();return}setThemeMsg('');setAppTheme(th.id)}} className={'flex items-center gap-2.5 rounded-2xl border p-3 text-start text-[12px] font-bold transition '+(appTheme===th.id?'border-brand ring-2 ring-brand/40':'border-line dark:border-night-line')+(lk?' opacity-60':'')}>
           <span className="h-7 w-7 shrink-0 rounded-full" style={{background:th.preview}}/>
-          <span className="flex-1 truncate">{th.label}</span>
-          {lk&&!IS_PLAY_BUILD&&<span className="inline-flex items-center gap-0.5 rounded bg-nile px-1.5 text-xs text-brass"><ProLockIcon size={10}/>PRO</span>}
+          <span className="flex min-w-0 flex-1 flex-col items-start gap-0.5"><span className="max-w-full leading-5">{th.label}</span>
+          {lk&&!IS_PLAY_BUILD&&<span className="inline-flex items-center gap-0.5 rounded bg-nile px-1.5 text-xs text-brass"><ProLockIcon size={10}/>PRO</span>}</span>
           {appTheme===th.id&&<CheckCircle2 size={16} className="text-brand"/>}
         </button>})}
       </div>
