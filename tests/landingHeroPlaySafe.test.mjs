@@ -18,3 +18,9 @@ test('public landing-only build runs on the Play flag and swaps in the Play poli
   assert.match(vite,/const healthLiteral=\(playBuild\|\|landingOnly\)\?'false':'true'/)
   assert.match(vite,/closeBundle\(\)\{if\(playBuild\|\|landingOnly\)prunePlayPublic\(playOut\)\}/)
 })
+test('landing-only build drops the family-tab routing (health words) from its service worker copy',()=>{
+  assert.match(vite,/line\.includes\('tab=family'\)/)
+  const sw=fs.readFileSync(new URL('../public/firebase-messaging-sw.js',import.meta.url),'utf8')
+  const kept=sw.split('\n').filter(line=>!line.includes('tab=family')).join('\n')
+  for(const word of ['تطعيم','دواء','جرعة','حرارة','أسرتك','بيتك','طفل','ولادك'])assert.ok(!kept.includes(word),`landing service worker still contains ${word}`)
+})

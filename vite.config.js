@@ -28,6 +28,9 @@ const landingPrune={
     const out=join(process.cwd(),'dist')
     for(const item of PRUNE_FROM_LANDING)rmSync(join(out,item),{recursive:true,force:true})
     writeFileSync(join(out,'_headers'),readFileSync(new URL('./config/landing.headers',import.meta.url),'utf8'))
+    // The public site has no app tabs: drop the family-tab routing (health words) from the push service worker copy.
+    const sw=join(out,'firebase-messaging-sw.js')
+    if(existsSync(sw))writeFileSync(sw,readFileSync(sw,'utf8').split('\n').filter(line=>!line.includes('tab=family')).join('\n'))
     const map=join(out,'sitemap.xml')
     if(existsSync(map)){
       const kept=readFileSync(map,'utf8').split('\n').filter(line=>!/<loc>[^<]*\/(services|schools|transit)\//.test(line)).join('\n')
