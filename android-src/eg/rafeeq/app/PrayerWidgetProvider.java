@@ -196,6 +196,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     SharedPreferences sp = context.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE);
     String gov = sp.getString("prayerGov", sp.getString("prayerSub", "القاهرة الكبرى"));
     String timezone = sp.getString("prayerTimezone", "Africa/Cairo");
+    if (timezone == null || timezone.isEmpty()) timezone = TimeZone.getDefault().getID(); // empty = no cached schedule yet; never fall back to GMT
     SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
     TimeZone prayerZone = TimeZone.getTimeZone(timezone);
     dateFormat.setTimeZone(prayerZone);

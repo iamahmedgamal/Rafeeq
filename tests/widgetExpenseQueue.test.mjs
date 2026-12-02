@@ -42,3 +42,11 @@ test('widget quick-add chips use exactly the app expense categories (ids and lab
   const pairs = [...block.matchAll(/\{"([a-z]+)",\s*"([^"]+)"\}/g)].map(m => [m[1], m[2]])
   assert.deepEqual(pairs, EXPENSE_CATS.map(c => [c.id, c.label]))
 })
+
+test('prayer widget never lets an empty stored timezone reach TimeZone (GMT fallback)', async () => {
+  const { readFileSync } = await import('node:fs')
+  const java = readFileSync(new URL('../android-src/eg/rafeeq/app/PrayerWidgetProvider.java', import.meta.url), 'utf8')
+  const reads = java.match(/getString\("prayerTimezone"[^;]*;\n[^\n]*/g) || []
+  assert.equal(reads.length, 2)
+  for (const r of reads) assert.match(r, /isEmpty\(\)/)
+})
