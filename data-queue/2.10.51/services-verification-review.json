@@ -1,0 +1,192 @@
+{
+ "purpose": "review only; not a Catalog Import file. Compare official fields with the bundled row before any overlay.",
+ "rows": [
+  {
+   "slug": "NOSI-01",
+   "existing": "dg-39be421a",
+   "official_description": "تُمكّنك هذه الخدمة من معرفة رقمك التأميني الخاص بك من مكانك.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/استعلام-عن-الرقم-التأميني",
+   "bundled_note_starts": "تُمكّنك هذه الخدمة من معرفة رقمك التأميني الخاص بك من مكانك. تسجيل الدخول",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "NOSI-02",
+   "existing": "dg-3bfb5709",
+   "official_description": "تُمكّنك هذه الخدمة من استعراض آخر مدة تأمينية لك.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/الاستعلام-عن-أخر-مدة-تأمينية",
+   "bundled_note_starts": "تُمكّنك هذه الخدمة من استعراض آخر مدة تأمينية لك. تسجيل الدخول",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "NOSI-03",
+   "existing": "dg-c322af9e",
+   "official_description": "تُمكّنك هذه الخدمة من الاستعلام عن مدد اشتراكك في التأمين الاجتماعي والأجور الخاصة بكل مدة.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/الاستعلام-عن-مدد-الاشتراك-و-الاجور-الخاصة",
+   "bundled_note_starts": "تُمكّنك هذه الخدمة من الاستعلام عن مدد اشتراكك في التأمين الاجتماعي والأجور الخاصة بكل مدة. تسجيل الدخول",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "NOSI-04",
+   "existing": "dg-f9d48f59",
+   "official_description": "تُمكّنك هذه الخدمة من الاستعلام عن الاستقطاعات الخاصة بالمؤمن عليه.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/الاستعلام-عن-الإستقطاعات-الخاصة-بالمؤمن-عليه",
+   "bundled_note_starts": "تُمكّنك هذه الخدمة من الاستعلام عن الاستقطاعات الخاصة بالمؤمن عليه تسجيل الدخول",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "NOSI-10",
+   "existing": "dg-35a1116a",
+   "official_description": "تُمكّنك هذه الخدمة من الاستعلام عن البيانات الأساسية لملف المعاش.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/استعلام-عن-البيانات-الاساسية-لملف-المعاش",
+   "bundled_note_starts": "تُمكّنك هذه الخدمة من ​​​الاستعلام عن البيانات الأساسية لملف المعاش​​. تسجيل الدخول",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "SPR-15",
+   "existing": "dg-1f1d7c59",
+   "official_description": "تمكنك هذه الخدمة من استخراج صورة رسمية من وثيقة الزواج من فروع نيابة الأسرة على مستوى محافظات الجمهورية.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/مستخرج-صورة-رسمية-من-وثيقة-زواج",
+   "bundled_note_starts": "تمكنك هذه الخدمة من إستخراج صورة رسمية مصدَّق عليها من وثيقة مراجعة الزوجة بعد الطلاق الشروط: تتيح الخدمة طلب تصديق وثيقة مراجعة عن طريق إدراج بيانات الرقم القو",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "SPR-16",
+   "existing": "dg-e9724666",
+   "official_description": "تمكنك هذه الخدمة من استخراج صورة رسمية من وثيقة زواج لغير المسلمين.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/مستخرج-صورة-رسمية-من-وثيقة-زواج-غير-مسلمين",
+   "bundled_note_starts": "تمكنك هذه الخدمة من إستخراج صورة رسمية من وثيقة زواج لغير المسلمين الشروط: تتيح الخدمة طلب وثيقة زواج غير المسلمين عن طريق إدراج بيانات الرقم القومي للزوج والزو",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "SPR-17",
+   "existing": "divorce-doc-copy",
+   "official_description": "تمكنك هذه الخدمة من استخراج صورة رسمية من وثيقة طلاق من فروع نيابة الأسرة على مستوى محافظات الجمهورية.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/مستخرج-صورة-رسمية-من-وثيقة-طلاق",
+   "bundled_note_starts": "قراءة 26 نوفمبر 2026 للصفحة العامة دون دخول. توجد صفحة مجاورة للنسخة المصدق عليها؛ لم نضفها.",
+   "bundled_docs": [
+    "لا يوجد مستندات حسب الصفحة.",
+    "تُدخل بيانات الرقم القومي للمطلق والمطلقة والبيانات الخاصة بالوثيقة."
+   ]
+  },
+  {
+   "slug": "SPR-19",
+   "existing": "dg-1f1d7c59",
+   "official_description": "تمكنك هذه الخدمة من استخراج صورة رسمية مصدق عليها من وثيقة مراجعة الزوجة بعد الطلاق.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/مستخرج-صورة-رسمية-من-وثيقة-مراجعة",
+   "bundled_note_starts": "تمكنك هذه الخدمة من إستخراج صورة رسمية مصدَّق عليها من وثيقة مراجعة الزوجة بعد الطلاق الشروط: تتيح الخدمة طلب تصديق وثيقة مراجعة عن طريق إدراج بيانات الرقم القو",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "SPR-20",
+   "existing": "dg-397f66e1",
+   "official_description": "تمكنك هذه الخدمة من استخراج صورة رسمية من وثيقة زواج مصدق عليها.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/مستخرج-صورة-رسمية-من-وثيقة-زواج-مصدق-عليها",
+   "bundled_note_starts": "تمكنك هذه الخدمة من إستخراج صورة رسمية مصدَّق عليها من وثيقة مراجعة الزوجة الشروط: تتيح الخدمة طلب تصديق وثيقة مراجعة عن طريق إدراج بيانات الرقم القومي للزوج وا",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "SPR-22",
+   "existing": "dg-da975b21",
+   "official_description": "تمكنك هذه الخدمة من استخراج صورة رسمية من وثيقة طلاق مصدق عليها.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/مستخرج-صورة-رسمية-من-وثيقة-طلاق-مصدق-عليها",
+   "bundled_note_starts": "تمكنك هذه الخدمة من إستخراج صورة رسمية من وثيقة تصادق عند مأذون شرعى مصدق عليها الشروط: تتيح الخدمة طلب تصديق وثيقة تصادق على زواج عن طريق إدراج بيانات الرقم ال",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "SPR-24",
+   "existing": "dg-397f66e1",
+   "official_description": "تمكنك هذه الخدمة من استخراج صورة رسمية مصدق عليها من وثيقة مراجعة الزوجة.",
+   "official_docs": "لا يوجد",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/categories/terms/مستخرج-صورة-رسمية-من-وثيقة-مراجعة-صورة-رسمية",
+   "bundled_note_starts": "تمكنك هذه الخدمة من إستخراج صورة رسمية مصدَّق عليها من وثيقة مراجعة الزوجة الشروط: تتيح الخدمة طلب تصديق وثيقة مراجعة عن طريق إدراج بيانات الرقم القومي للزوج وا",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "SIT-06",
+   "existing": "dg-dad3427d",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/services/SIT-06",
+   "bundled_note_starts": "تُمكّنك هذه الخدمة من تفعيل بطاقتك التموينية الشروط: مالك البطاقة فقط (رب الأسرة) المؤهل لطلب الخدمة يجب أن تكون البطاقة قد سٌلًمت للمواطن",
+   "bundled_docs": [
+    "لا يوجد"
+   ]
+  },
+  {
+   "slug": "SIT-12",
+   "existing": "dg-baf7c55c",
+   "fees": null,
+   "duration": null,
+   "source": "https://digital.gov.eg/services/SIT-12",
+   "bundled_note_starts": "تُمكّنك هذه الخدمة من الاستعلام عن صرف البطاقة التموينية. الشروط: الشروط و الأحكام.",
+   "bundled_docs": [
+    "بيانات أفراد الأسرة الذين سيتم ضمهم."
+   ]
+  },
+  {
+   "slug": "CitizenCard-01",
+   "existing": null,
+   "fees": null,
+   "duration": null,
+   "bundled_note_starts": null,
+   "bundled_docs": null
+  }
+ ]
+}
