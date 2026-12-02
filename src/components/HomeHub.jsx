@@ -207,9 +207,9 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           </div>
           {np
             ?<div className="mt-1 flex items-baseline justify-between gap-3">
-              <div className="flex items-baseline gap-2">
-                <p className="text-[21px] font-extrabold leading-none">{np.label}</p>
-                <span className="text-xs text-white/80 rf-num">{remainingAr((hrs||0)*60+mins)}</span>
+              <div className="flex min-w-0 items-baseline gap-2">
+                <p className="shrink-0 whitespace-nowrap text-[21px] font-extrabold leading-none">{np.label}</p>
+                <span className="min-w-0 whitespace-nowrap text-[11px] text-white/80 rf-num min-[360px]:text-xs">{remainingAr((hrs||0)*60+mins)}</span>
               </div>
               <p className="text-[21px] font-extrabold leading-none rf-num whitespace-nowrap">{formatPrayerTime(np.time,lang)}</p>
             </div>
