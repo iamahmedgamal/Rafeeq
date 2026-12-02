@@ -8,6 +8,7 @@ import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, mergeFamilyVaccineOverrides } from '../utils/appContent'
 import { familyHealthWorkbook, medicationsWorkbook } from '../utils/xlsx'
 import { buildFamilyItems } from '../utils/familyReminders'
+import { nextVaccineStage } from '../utils/familyDates'
 import { ENTITLEMENT_DEFAULTS, isChildMember, isPersonalMember, reminderEntitlements, selectionWithinLimit } from '../utils/entitlements'
 import { SectionSwitch } from './ui/StateViews'
 import { syncAllWidgets } from '../utils/widgets'
@@ -133,7 +134,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       end=Date.now()+policy.medicationGraceDays*86400000
       ls.set('rfq_med_grace_end',end);setLegacyGrace(end)
     }
-    const items=reminderEntitlements({items:buildFamilyItems(members,meds,fevers,showNames),members,meds,selected:freeChildren,pro:famPro,expiresAt,graceEndsAt:end,policy})
+    const items=reminderEntitlements({items:buildFamilyItems(members,meds,fevers,showNames,vaccines),members,meds,selected:freeChildren,pro:famPro,expiresAt,graceEndsAt:end,policy})
     syncGroup('fam',remOn?items:[]).then(n=>{setRemCount(n);setRemMsg(remOn?`تمت جدولة ${n} تذكير على الجهاز.`:'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})
   },[members,meds,fevers,remOn,showNames,freeChildren,famPro,expiresAt,loading,policy,legacyGrace])
   useEffect(()=>{const m=takeMissed('fam');if(m.length)setNotice(`فاتك ${m.length} تذكير والتطبيق كان مقفول. راجع الأدوية والتطعيمات.`)},[])
@@ -225,7 +226,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     const edited=members.find(m=>m.id===editId)
     if(editId&&(!canEdit(edited)||(!famPro&&!isPersonalMember(edited)&&!isChildMember({relation:mRel}))))return
     if(editId){setMembers(members.map(m=>m.id===editId?{...m,name:mName.trim(),relation:isPersonalMember(m)?m.relation:(mRel==='شخص بالغ'||mRel==='أخرى')&&mCustomRel.trim()?mCustomRel.trim():mRel,birthDate:mBirth||m.birthDate}:m));setEditId(null);setMName('');setMBirth('');setShowAddMem(false);return}
-    const item={id:'m_'+Date.now(),name:mName.trim(),relation:mRel,birthDate:mBirth||new Date().toISOString().slice(0,10),vaccines:[],vacMeta:{}}
+    const item={id:'m_'+Date.now(),name:mName.trim(),relation:mRel,birthDate:mBirth||'',vaccines:[],vacMeta:{}}
     if(famPro?members.length>=policy.proMembers:!isChildMember(item)||children.length>=policy.freeChildren){setNotice(proLimitMessage('child',policy,'ar',famPro));setLimitHit(!famPro);return}
     setMembers([...members,item]);setSelId(item.id);setMName('');setMBirth('');setShowAddMem(false)
   }
@@ -409,26 +410,15 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       {(()=>{
         const allMand=vaccines.flatMap(st=>st.mandatory).filter(v=>!v.supplement)
         const doneMand=allMand.filter(v=>(active?.vaccines||[]).includes(v.id)).length
-        let nextStage=null,daysLeft=null
-        if(active?.birthDate){
-          const b=new Date(active.birthDate)
-          if(!isNaN(b.getTime())){
-            for(const st of vaccines){
-              if(st.mandatory.filter(v=>!v.supplement).some(v=>!(active?.vaccines||[]).includes(v.id))){
-                const due=new Date(b);due.setMonth(due.getMonth()+(st.months||0))
-                const diff=Math.ceil((due.getTime()-Date.now())/86400000)
-                if(diff>=-30){nextStage=st;daysLeft=Math.max(0,diff);break}
-              }
-            }
-          }
-        }
+        const nx=nextVaccineStage(vaccines,active?.birthDate,st=>st.mandatory.filter(v=>!v.supplement).some(v=>!(active?.vaccines||[]).includes(v.id)))
+        const nextStage=nx?nx.stage:null,daysLeft=nx?nx.days:null
         return <div className="space-y-2.5">
           {nextStage&&<div className="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 p-4 text-white shadow-sm">
             <div className="flex items-center justify-between text-xs font-bold opacity-90">
               <span>موعد التطعيم الجاي · {active?.name}</span>
               <span>{nextStage.label}</span>
             </div>
-            <p className="mt-1 text-2xl font-extrabold tabular-nums">{daysLeft===0?'اليوم!':`باقي ${daysLeft} يوم`}</p>
+            <p className="mt-1 text-2xl font-extrabold tabular-nums">{nx.overdue?`متأخر ${daysLeft} يوم`:daysLeft===0?'اليوم!':`باقي ${daysLeft} يوم`}</p>
           </div>}
           <div className="flex items-center justify-between rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
             <div><span className="font-extrabold text-sm tabular-nums">{doneMand} / {allMand.length}</span> <span className="text-slate-500">تطعيمات إجبارية · {age.label}</span></div>

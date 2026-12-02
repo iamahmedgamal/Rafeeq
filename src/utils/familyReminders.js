@@ -3,10 +3,16 @@ import { HEALTH_FEATURES } from './features.js'
 import { reminderEntitlements, isPersonalMember, isChildMember } from './entitlements.js'
 import { getNotifPrefs } from './notificationPrefs.js'
 import { syncGroup } from './reminders.js'
+import { addMonthsClamped } from './familyDates.js'
+import { normalizeAppContent, mergeFamilyVaccineOverrides } from './appContent.js'
+
+// Vaccine stages with the admin's published descriptive overrides (read from the cached config), so background reminders match the screen.
+function publishedVaccineStages(){try{return mergeFamilyVaccineOverrides(FAMILY_VACCINES,normalizeAppContent(JSON.parse(localStorage.getItem('rfq_config_appContent'))).items)}catch{return FAMILY_VACCINES}}
 
 const medStartOf=m=>{const t=m.startAt?new Date(m.startAt):new Date(Number(String(m.id).replace(/\D/g,''))||Date.now());return isNaN(t.getTime())?new Date():t}
 
-export function buildFamilyItems(members,meds,fevers,showNames){
+export function buildFamilyItems(members,meds,fevers,showNames,stages){
+  const vaccineStages=Array.isArray(stages)?stages:publishedVaccineStages()
   const items=[],now=Date.now()
   meds.forEach(m=>{
     if(m.stopped)return
@@ -25,9 +31,9 @@ export function buildFamilyItems(members,meds,fevers,showNames){
     items.push({memberId:fv.memberId,key:`fev:${fv.id}`,at,title:showNames&&who?`تذكير قياس حرارة ${who}`:'تذكير قياس الحرارة',body:'حان موعد إعادة قياس الحرارة المسجل في سجل الأسرة.'})
   })
   members.forEach(mm=>{
-    FAMILY_VACCINES.forEach(st=>{
+    vaccineStages.forEach(st=>{
       if(!st.months||!st.mandatory.filter(v=>!v.supplement).some(v=>!(mm.vaccines||[]).includes(v.id)))return
-      const due=new Date(mm.birthDate);if(isNaN(due.getTime()))return;due.setMonth(due.getMonth()+st.months)
+      if(!mm.birthDate)return;const due=addMonthsClamped(new Date(mm.birthDate),st.months);if(isNaN(due.getTime()))return
       const eve=new Date(due);eve.setDate(eve.getDate()-1);eve.setHours(18,0,0,0)
       const day=new Date(due);day.setHours(9,0,0,0)
       const body=showNames?`موعد تطعيمات ${mm.name} (${st.label})`:'موعد تطعيمات الأسرة قرّب. افتح رفيق للتفاصيل.'
