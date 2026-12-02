@@ -11,7 +11,6 @@ export const WIDGET_DEFS = [
   ...(HEALTH_FEATURES ? [{ id: 'med', title: '💊 متابعة الأدوية', desc: 'يعرض أقرب دواء مسجل للأسرة أو الأطفال' }] : []),
   { id: 'expenses', title: '💸 مصروفاتك', desc: 'صرفت كام الشهر ده، وزرار تسجّل مصروف بسرعة' },
   { id: 'radio', title: 'إذاعة القرآن', desc: 'اضغط يشتغل البث واضغط تاني يوقف، من غير ما تفتح التطبيق' },
-  { id: 'quick', title: '🚌 رفيق السريع', desc: 'ملخص سريع لحالة التذكير والوصول السريع للخدمات' }
 ]
 
 // The Quran radio widget plays the same stream the worship screen plays, through RafeeqAudioService.
@@ -103,9 +102,6 @@ export function buildWidgetSnapshot() {
     dhikrMain,
     dhikrSub,
     ...(HEALTH_FEATURES ? { medTitle: '💊 متابعة الأدوية', medMain, medSub } : {}),
-    quickTitle: '🚌 رفيق السريع',
-    quickMain: 'المصالح · المواصلات · المصحف',
-    quickSub: 'اضغط للفتح السريع',
     ...safeExpenses(),
     ...radioWidgetData()
   }

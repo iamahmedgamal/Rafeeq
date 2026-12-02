@@ -18,7 +18,6 @@ public class WidgetBridgePlugin extends Plugin {
       "weatherLat","weatherLng","prayerFajr","prayerDhuhr","prayerAsr","prayerMaghrib","prayerIsha",
       "dhikrTitle","dhikrMain","dhikrSub",
       "medTitle","medMain","medSub",
-      "quickTitle","quickMain","quickSub",
       "expTitle","expMain","expSub","expToday","expPeriodEnd","expStartDay",
       "radioTitle","radioUrl","radioAlts"
     };
@@ -29,7 +28,7 @@ public class WidgetBridgePlugin extends Plugin {
     ed.apply();
     Context ctx = getContext();
     AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
-    for (Class<?> cls : new Class<?>[]{PrayerWidgetProvider.class, DhikrWidgetProvider.class, MedWidgetProvider.class, QuickWidgetProvider.class, ExpensesWidgetProvider.class, RadioWidgetProvider.class}) {
+    for (Class<?> cls : new Class<?>[]{PrayerWidgetProvider.class, DhikrWidgetProvider.class, MedWidgetProvider.class, ExpensesWidgetProvider.class, RadioWidgetProvider.class}) {
       int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, cls));
       if (ids != null && ids.length > 0) {
         Intent i = new Intent(ctx, cls).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
