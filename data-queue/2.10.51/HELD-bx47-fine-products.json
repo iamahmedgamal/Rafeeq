@@ -1,0 +1,140 @@
+{
+ "hold": "single retailer listing per barcode, no second source; not converted",
+ "rows": [
+  {
+   "id": "BX47-001",
+   "type": "product",
+   "barcode": "6223012889997",
+   "name": "فاين مناديل تواليت سمارت 8 بكر",
+   "brand": "Fine / فاين",
+   "bo": "no",
+   "owner": "Fine Hygienic Holding (Nuqul Group, Jordan)",
+   "sources": [
+    "https://hypergreentree.com/products/cleaning-paper-6223012889997",
+    "https://finehh.com/history/",
+    "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
+   ],
+   "note": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001)."
+  },
+  {
+   "id": "BX47-002",
+   "type": "product",
+   "barcode": "6294018815075",
+   "name": "فاين مناديل جيب كلاسيك",
+   "brand": "Fine / فاين",
+   "bo": "no",
+   "owner": "Fine Hygienic Holding (Nuqul Group, Jordan)",
+   "sources": [
+    "https://hypergreentree.com/products/cleaning-paper-6294018815075",
+    "https://finehh.com/history/",
+    "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
+   ],
+   "note": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001)."
+  },
+  {
+   "id": "BX47-003",
+   "type": "product",
+   "barcode": "6294018800507",
+   "name": "فاين مناديل سحب 120 منديل سليم",
+   "brand": "Fine / فاين",
+   "bo": "no",
+   "owner": "Fine Hygienic Holding (Nuqul Group, Jordan)",
+   "sources": [
+    "https://hypergreentree.com/products/cleaning-paper-6294018800507",
+    "https://finehh.com/history/",
+    "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
+   ],
+   "note": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001)."
+  },
+  {
+   "id": "BX47-004",
+   "type": "product",
+   "barcode": "6223016383026",
+   "name": "فاين مناديل سحب 500 منديل برستيج عرض 3*1",
+   "brand": "Fine / فاين",
+   "bo": "no",
+   "owner": "Fine Hygienic Holding (Nuqul Group, Jordan)",
+   "sources": [
+    "https://hypergreentree.com/products/cleaning-paper-6223016383026",
+    "https://finehh.com/history/",
+    "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
+   ],
+   "note": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001)."
+  },
+  {
+   "id": "BX47-005",
+   "type": "product",
+   "barcode": "6294018813460",
+   "name": "فاين مناديل جيب فلافي",
+   "brand": "Fine / فاين",
+   "bo": "no",
+   "owner": "Fine Hygienic Holding (Nuqul Group, Jordan)",
+   "sources": [
+    "https://hypergreentree.com/products/cleaning-paper-6294018813460",
+    "https://finehh.com/history/",
+    "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
+   ],
+   "note": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001)."
+  },
+  {
+   "id": "BX47-006",
+   "type": "product",
+   "barcode": "6294018803959",
+   "name": "فاين بيبي حفاضات مقاس 3، 58 حفاضة",
+   "brand": "Fine / فاين",
+   "bo": "no",
+   "owner": "Fine Hygienic Holding (Nuqul Group, Jordan)",
+   "sources": [
+    "https://hypergreentree.com/products/cleaning-paper-6294018803959",
+    "https://finehh.com/history/",
+    "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
+   ],
+   "note": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001)."
+  },
+  {
+   "id": "BX47-007",
+   "type": "product",
+   "barcode": "6251001269475",
+   "name": "فاين بيبي حفاضات حديثي الولادة 18",
+   "brand": "Fine / فاين",
+   "bo": "no",
+   "owner": "Fine Hygienic Holding (Nuqul Group, Jordan)",
+   "sources": [
+    "https://hypergreentree.com/products/cleaning-paper-6251001269475",
+    "https://finehh.com/history/",
+    "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
+   ],
+   "note": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001)."
+  },
+  {
+   "id": "BX47-008",
+   "type": "product",
+   "barcode": "6294018803355",
+   "name": "فاين بيبي حفاضات مقاس 3، 80 قطعة",
+   "brand": "Fine / فاين",
+   "bo": "no",
+   "owner": "Fine Hygienic Holding (Nuqul Group, Jordan)",
+   "sources": [
+    "https://hypergreentree.com/products/cleaning-paper-6294018803355",
+    "https://finehh.com/history/",
+    "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
+   ],
+   "note": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001)."
+  },
+  {
+   "id": "BX47-009",
+   "type": "product",
+   "barcode": "6294018803362",
+   "name": "فاين بيبي حفاضات مقاس 1، 60 قطعة",
+   "brand": "Fine / فاين",
+   "bo": "no",
+   "owner": "Fine Hygienic Holding (Nuqul Group, Jordan)",
+   "sources": [
+    "https://hypergreentree.com/products/cleaning-paper-6294018803362",
+    "https://finehh.com/history/",
+    "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
+   ],
+   "note": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001)."
+  }
+ ]
+}
