@@ -31,7 +31,8 @@ import { BrandSourceDetails, BRAND_STATUS_TONES } from './BrandReference'
 import BrandMark from './BrandMark'
 import { BRAND_POLICY_RELATIONSHIPS } from '../data/brandPolicyRelationships'
 import { useBrandReference } from '../utils/useBrandReference'
-import { brandCardPresentation, brandProminenceRank, findBrandReference, brandReferenceMatches } from '../utils/brandPresentation'
+import { brandCardPresentation, brandProminenceRank, findBrandReference, brandReferenceMatches, getBrandReferenceRows } from '../utils/brandPresentation'
+import { brandForBarcode } from '../utils/brandPrefix'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { dmy } from '../utils/dateFormat.js'
@@ -168,6 +169,9 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   const file = useRef(null)
   const size = 25
   const exact = codeFromScan(search)
+  const brandRows = getBrandReferenceRows()
+  const brandHit = useMemo(() => exact && !match ? brandForBarcode(exact, brandRows) : null, [exact, match, brandRows])
+  const brandHitVerdict = brandHit ? brandCardPresentation(brandHit) : null
   const term = productSearchText(search)
   const browsing=!term&&!exact
   const browseKey=browsing?productBrowseKey({...filters,classification:filters.classification?`${criteria?.version||'_'}:${filters.classification}`:''}):'[]'
@@ -435,11 +439,11 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       <p role="alert" className="text-sm">{errorText}</p>
       <button type="button" className={link} onClick={()=>setReload(value=>value+1)}>{tr('جرّب تاني','Retry')}</button>
     </div>}
-    {exact&&!pending&&!failed&&<p role="status" className="rounded-2xl bg-paper p-3 text-sm leading-6 dark:bg-night-2">{match?(()=>{const c=currentProductClassification(match,criteria);return c==='unknown'?tr('لقينا المنتج بالباركود '+exact+'، بس معندناش معلومات كفاية لتحديد موقفه من المقاطعة. ده مش حكم عليه.','Found barcode '+exact+', but we do not have enough information to determine its boycott status. This is not a judgement.'):tr('لقينا المنتج بالباركود '+exact+'. التصنيف وتاريخ المراجعة والمصدر في الكارت.','Found barcode '+exact+'. Classification, review date and source are on the card.')})():tr('الباركود '+exact+' مش في بياناتنا، فمعندناش معلومات كفاية لتحديد موقفه من المقاطعة. ده مش حكم عليه.','Barcode '+exact+' is not in our data, so we do not have enough information to determine its boycott status. This is not a judgement.')}</p>}
+    {exact&&!pending&&!failed&&match&&<p role="status" className="rounded-2xl bg-paper p-3 text-sm leading-6 dark:bg-night-2">{(()=>{const c=currentProductClassification(match,criteria);return c==='unknown'?tr('لقينا المنتج بالباركود '+exact+'، بس معندناش معلومات كفاية لتحديد موقفه من المقاطعة. ده مش حكم عليه.','Found barcode '+exact+', but we do not have enough information to determine its boycott status. This is not a judgement.'):tr('لقينا المنتج بالباركود '+exact+'. التصنيف وتاريخ المراجعة والمصدر في الكارت.','Found barcode '+exact+'. Classification, review date and source are on the card.')})()}</p>}
     {empty&&<section className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" role="status">
       <PackageSearch size={24} className="text-brand dark:text-mint" aria-hidden="true"/>
-      <h2 className="text-sm font-bold text-nile dark:text-white">{exact?tr('مفيش منتج بالباركود ده','No product with this barcode'):narrowed?tr('مفيش نتائج مطابقة','No matching products'):tr('لسه مفيش منتجات منشورة','No products published yet')}</h2>
-      <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{exact?tr('تقدر تبلّغنا عنه عشان نراجعه بمصدر.','You can report it so we can review it with a source.'):narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>
+      <h2 className="text-sm font-bold text-nile dark:text-white">{exact?(brandHit?tr('المنتج ده لسه مضافش','This product is not added yet'):tr('مفيش منتج بالباركود ده','No product with this barcode')):narrowed?tr('مفيش نتائج مطابقة','No matching products'):tr('لسه مفيش منتجات منشورة','No products published yet')}</h2>
+      <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{exact?(brandHit?tr('الباركود ده من إنتاج «'+brandHit.brand+'». حكمنا على العلامة: '+brandHitVerdict.ar+'. ده حكم على العلامة مش على المنتج نفسه، وتقدر تبلّغنا عنه عشان نضيفه بمصدر.','This barcode is made by «'+brandHit.brand+'». Our verdict on the brand: '+brandHitVerdict.en+'. This is the brand verdict, not a finding on this product. You can report it so we can add it with a source.'):tr('معندناش معلومات كفاية لتحديد موقفه من المقاطعة. ده مش حكم عليه. تقدر تبلّغنا عنه عشان نراجعه بمصدر.','We do not have enough information to determine its boycott status. This is not a judgement. You can report it so we can review it with a source.')):narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>
       {narrowed&&<button type="button" className={link} onClick={()=>{setFilters({});setSearch('')}}>{tr('امسح البحث والفلاتر','Clear search and filters')}</button>}
       {exact&&gs1CountryHint(exact)&&<p className="text-xs text-slate-500 dark:text-slate-400">{tr('بلد تسجيل الباركود (معلومة مساعدة وليست دليل ملكية): ','Barcode prefix (registration only, not ownership): ')}{gs1CountryHint(exact)[en?'en':'ar']}</p>}
       {exact&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('اتبعت رقم الباركود بس للمراجعة، من غير أي بيانات عنك.','Only the barcode number was sent for review, with no personal data.')}</p>}
