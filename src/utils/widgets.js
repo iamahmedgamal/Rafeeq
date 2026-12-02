@@ -4,6 +4,7 @@ import { ADHKAR, WORSHIP_META } from '../data/worship'
 import { getDatedPrayerState } from './worshipHelpers'
 import { expensesWidgetData } from './expensesStore'
 import { HEALTH_FEATURES } from './features'
+import { drainWidgetExpenses } from './widgetExpenseQueue'
 
 export const WIDGET_DEFS = [
   { id: 'prayer', title: '🕌 الصلاة القادمة', desc: 'يعرض اسم ووقت الصلاة القادمة والمحافظة على الشاشة الرئيسية' },
@@ -82,10 +83,12 @@ export function buildWidgetSnapshot() {
     }
   } catch {}
 
+  let prayerLat='',prayerLng=''
+  try{const sn=readCachedPrayerSchedule().snapshot;const m=String(sn?.coordTag||'').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/);if(m){prayerLat=m[1];prayerLng=m[2]}else if(sn){const c=PRAYER_CITY_COORDS[sn.city||'Cairo']||PRAYER_CITY_COORDS.Cairo;prayerLat=String(c[0]);prayerLng=String(c[1])}}catch{}
   let weatherLat='',weatherLng=''
   try{const c=PRAYER_CITY_COORDS[prayerCityPreference()||'Cairo']||PRAYER_CITY_COORDS.Cairo;weatherLat=String(c[0]);weatherLng=String(c[1])}catch{}
   return {
-    weatherLat,weatherLng,
+    weatherLat,weatherLng,prayerLat,prayerLng,
     prayerDate,
     prayerTimezone,
     prayerCalendar,
@@ -109,8 +112,10 @@ export function buildWidgetSnapshot() {
 
 export async function syncAllWidgets() {
   try {
-    const snap = buildWidgetSnapshot()
     const cap = typeof window !== 'undefined' ? window.Capacitor : null
+    // Expenses added from the widget while the app was closed move into the app's list first, so the snapshot below includes them.
+    if (cap?.isNativePlatform?.()) await drainWidgetExpenses(cap.Plugins?.WidgetBridge).catch(() => {})
+    const snap = buildWidgetSnapshot()
     if (cap?.isNativePlatform?.() && cap?.Plugins?.WidgetBridge?.sync) {
       await cap.Plugins.WidgetBridge.sync(snap)
       return { ok: true, native: true, snap }

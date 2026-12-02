@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetManager;
 import android.content.*;
 import com.getcapacitor.*;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import org.json.JSONArray;
 
 @CapacitorPlugin(name = "WidgetBridge")
 public class WidgetBridgePlugin extends Plugin {
@@ -14,11 +15,11 @@ public class WidgetBridgePlugin extends Plugin {
     SharedPreferences sp = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     SharedPreferences.Editor ed = sp.edit();
     String[] keys = {
-      "prayerTitle","prayerMain","prayerSub","prayerGov","prayerDate","prayerCalendar","prayerTimezone",
+      "prayerTitle","prayerMain","prayerSub","prayerGov","prayerDate","prayerCalendar","prayerTimezone","prayerLat","prayerLng",
       "weatherLat","weatherLng","prayerFajr","prayerDhuhr","prayerAsr","prayerMaghrib","prayerIsha",
       "dhikrTitle","dhikrMain","dhikrSub",
       "medTitle","medMain","medSub",
-      "expTitle","expMain","expSub","expToday","expPeriodEnd","expStartDay",
+      "expTitle","expMain","expSub","expToday","expPeriodEnd","expStartDay","expPeriodStart","expSpentNum","expTodayNum",
       "radioTitle","radioUrl","radioAlts"
     };
     for (String k : keys) {
@@ -35,6 +36,39 @@ public class WidgetBridgePlugin extends Plugin {
         i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids);
         ctx.sendBroadcast(i);
       }
+    }
+    call.resolve();
+  }
+
+  // Entries added from the expenses widget while the app was closed. The app saves them, then acks the ids.
+  @PluginMethod
+  public void getPendingExpenses(PluginCall call) {
+    SharedPreferences sp = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    JSObject out = new JSObject();
+    synchronized (ExpenseQuickAddActivity.LOCK) {
+      try { out.put("items", new JSArray(sp.getString(ExpenseQuickAddActivity.PENDING_KEY, "[]"))); }
+      catch (Exception e) { out.put("items", new JSArray()); }
+    }
+    call.resolve(out);
+  }
+
+  @PluginMethod
+  public void ackPendingExpenses(PluginCall call) {
+    SharedPreferences sp = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    java.util.HashSet<String> done = new java.util.HashSet<String>();
+    try {
+      JSONArray ids = call.getArray("ids");
+      if (ids != null) for (int i = 0; i < ids.length(); i++) done.add(ids.getString(i));
+    } catch (Exception ignored) {}
+    synchronized (ExpenseQuickAddActivity.LOCK) {
+      try {
+        JSONArray cur = new JSONArray(sp.getString(ExpenseQuickAddActivity.PENDING_KEY, "[]"));
+        JSONArray keep = new JSONArray();
+        for (int i = 0; i < cur.length(); i++) {
+          if (!done.contains(cur.getJSONObject(i).optString("id"))) keep.put(cur.getJSONObject(i));
+        }
+        sp.edit().putString(ExpenseQuickAddActivity.PENDING_KEY, keep.toString()).commit();
+      } catch (Exception ignored) {}
     }
     call.resolve();
   }

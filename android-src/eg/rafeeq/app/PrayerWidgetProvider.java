@@ -58,6 +58,65 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     } finally { if (c != null) c.disconnect(); }
   }
 
+
+  // The app caches this month + next month. Without any app open, top the calendar up natively from the same free
+  // Aladhan endpoint (method 5, same coordinates the app used) when fewer than 12 days are left. Tried at most every 3 hours.
+  private static void topUpCalendar(Context context) {
+    SharedPreferences sp = context.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE);
+    String lat = sp.getString("prayerLat", ""), lng = sp.getString("prayerLng", "");
+    if (lat.isEmpty() || lng.isEmpty()) return;
+    String zone = sp.getString("prayerTimezone", "Africa/Cairo");
+    SimpleDateFormat key = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+    key.setTimeZone(TimeZone.getTimeZone(zone));
+    Calendar c0 = Calendar.getInstance(TimeZone.getTimeZone(zone));
+    String today = key.format(c0.getTime());
+    Calendar lim = (Calendar) c0.clone(); lim.add(Calendar.DAY_OF_YEAR, 12);
+    String need = key.format(lim.getTime());
+    String last = "";
+    try {
+      JSONArray cur = new JSONArray(sp.getString("prayerCalendar", "[]"));
+      for (int i = 0; i < cur.length(); i++) { String k = cur.getJSONObject(i).optString("dateKey"); if (k.compareTo(last) > 0) last = k; }
+    } catch (Exception ignored) {}
+    if (last.compareTo(need) >= 0) return;
+    long tried = sp.getLong("calTryAt", 0);
+    if (System.currentTimeMillis() - tried < 3 * 60 * 60 * 1000L && System.currentTimeMillis() >= tried) return;
+    sp.edit().putLong("calTryAt", System.currentTimeMillis()).apply();
+    java.util.TreeMap<String, JSONObject> merged = new java.util.TreeMap<>();
+    try {
+      JSONArray cur = new JSONArray(sp.getString("prayerCalendar", "[]"));
+      for (int i = 0; i < cur.length(); i++) { JSONObject o = cur.getJSONObject(i); String k = o.optString("dateKey"); if (k.compareTo(today) >= 0) merged.put(k, o); }
+    } catch (Exception ignored) {}
+    for (int off = 0; off < 2; off++) {
+      Calendar m = (Calendar) c0.clone(); m.set(Calendar.DAY_OF_MONTH, 1); m.add(Calendar.MONTH, off);
+      java.net.HttpURLConnection c = null;
+      try {
+        java.net.URL u = new java.net.URL("https://api.aladhan.com/v1/calendar?method=5&month=" + (m.get(Calendar.MONTH) + 1) + "&year=" + m.get(Calendar.YEAR) + "&latitude=" + lat + "&longitude=" + lng);
+        c = (java.net.HttpURLConnection) u.openConnection();
+        c.setConnectTimeout(8000); c.setReadTimeout(8000);
+        if (c.getResponseCode() != 200) continue;
+        java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(c.getInputStream(), "UTF-8"));
+        StringBuilder sb = new StringBuilder(); String line;
+        while ((line = r.readLine()) != null && sb.length() < 400000) sb.append(line);
+        JSONArray data = new JSONObject(sb.toString()).getJSONArray("data");
+        for (int i = 0; i < data.length(); i++) {
+          JSONObject d = data.getJSONObject(i);
+          String[] g = d.getJSONObject("date").getJSONObject("gregorian").getString("date").split("-");
+          String k = g[2] + "-" + g[1] + "-" + g[0];
+          if (k.compareTo(today) < 0) continue;
+          if (!zone.equals(d.getJSONObject("meta").optString("timezone", zone))) continue;
+          JSONObject o = new JSONObject();
+          o.put("dateKey", k); o.put("timezone", zone); o.put("timings", d.getJSONObject("timings"));
+          merged.put(k, o);
+        }
+      } catch (Exception ignored) {
+      } finally { if (c != null) c.disconnect(); }
+    }
+    if (merged.isEmpty()) return;
+    JSONArray out = new JSONArray();
+    for (JSONObject o : merged.values()) out.put(o);
+    sp.edit().putString("prayerCalendar", out.toString()).apply();
+  }
+
   private static String tempLabel(SharedPreferences sp) {
     long at = sp.getLong("wxAt", 0);
     if (at <= 0 || System.currentTimeMillis() - at > WEATHER_MAX_AGE_MS) return "";
@@ -89,7 +148,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
   @Override
   public void onReceive(Context context, Intent intent) {
     String action = intent.getAction();
-    if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
+    if (Intent.ACTION_BOOT_COMPLETED.equals(action) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action) || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
         || Intent.ACTION_TIME_CHANGED.equals(action) || (AppWidgetManager.ACTION_APPWIDGET_UPDATE.equals(action)
         && !intent.hasExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS))) {
       final AppWidgetManager widgets = AppWidgetManager.getInstance(context);
@@ -99,9 +158,9 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       final Context app = context.getApplicationContext();
       new Thread(() -> {
         try {
-          long before = app.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE).getLong("wxAt", 0);
-          refreshWeather(app);
-          if (app.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE).getLong("wxAt", 0) != before) onUpdate(app, widgets, all);
+                    refreshWeather(app);
+          topUpCalendar(app);
+          onUpdate(app, widgets, all);
         } finally { pending.finish(); }
       }).start();
     } else super.onReceive(context, intent);
