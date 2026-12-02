@@ -30,3 +30,12 @@ test('Ask Rafeeq floating button shows on every tab including home and sits on t
   const cls = src.split('\n').find(l => l.includes('rf-ai-entry'))
   assert.ok(cls.includes(' right-3 ') && !cls.includes(' end-3 '))
 })
+
+test('an upcoming stage does not hide an older overdue stage', async () => {
+  const { nextVaccineStage } = await import('../src/utils/familyDates.js')
+  const now = new Date(2026, 11, 2).getTime()
+  const r = nextVaccineStage([{ months: 2, label: 'شهرين' }, { months: 12, label: '12 شهر' }], new Date(2026, 0, 1), () => true, now)
+  assert.equal(r.overdue, false)
+  assert.equal(r.missedStage.label, 'شهرين')
+  assert.ok(r.missed > 0)
+})

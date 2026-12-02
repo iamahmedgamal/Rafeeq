@@ -419,6 +419,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
               <span>{nextStage.label}</span>
             </div>
             <p className="mt-1 text-2xl font-extrabold tabular-nums">{nx.overdue?`متأخر ${daysLeft} يوم`:daysLeft===0?'اليوم!':`باقي ${daysLeft} يوم`}</p>
+            {!nx.overdue&&nx.missedStage&&<p className="mt-1 text-xs font-bold">فاتك تطعيم {nx.missedStage.label} من {nx.missed} يوم</p>}
           </div>}
           <div className="flex items-center justify-between rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
             <div><span className="font-extrabold text-sm tabular-nums">{doneMand} / {allMand.length}</span> <span className="text-slate-500">تطعيمات إجبارية · {age.label}</span></div>

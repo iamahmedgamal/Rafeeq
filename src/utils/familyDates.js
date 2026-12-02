@@ -20,8 +20,8 @@ export function nextVaccineStage(stages, birthDate, isIncomplete, now = Date.now
     if (!isIncomplete(st)) continue
     const due = addMonthsClamped(b, st.months || 0)
     const diff = Math.ceil((due.getTime() - now) / 86400000)
-    if (diff >= 0) return { stage: st, days: diff, overdue: false, missed: overdue ? overdue.days : 0 }
+    if (diff >= 0) return { stage: st, days: diff, overdue: false, missed: overdue ? overdue.days : 0, missedStage: overdue ? overdue.stage : null }
     overdue = { stage: st, days: -diff }
   }
-  return overdue ? { stage: overdue.stage, days: overdue.days, overdue: true, missed: overdue.days } : null
+  return overdue ? { stage: overdue.stage, days: overdue.days, overdue: true, missed: overdue.days, missedStage: overdue.stage } : null
 }
