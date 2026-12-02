@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { useEffect, useState } from 'react'
 import { Crown, Lock, X } from 'lucide-react'
 import { IS_PLAY_BUILD } from '../utils/updater'
@@ -46,7 +47,7 @@ export function ProUpsellHost({ policy, goToAccount }) {
     return () => { window.removeEventListener(UPSELL_EVENT, show); window.removeEventListener(OPEN_SUB_EVENT, goSub) }
   }, [goToAccount])
   if (!PRO_UPSELL_ENABLED || !open || isPro) return null
-  return <div role="dialog" aria-modal="true" aria-label="رفيق برو" className="fixed inset-0 z-[80] flex items-end justify-center bg-black/50 p-3 sm:items-center" onClick={() => setOpen(false)}>
+  return createPortal(<div role="dialog" aria-modal="true" aria-label="رفيق برو" className="fixed inset-0 z-[80] flex items-end justify-center bg-black/50 p-3 sm:items-center" onClick={() => setOpen(false)}>
     <div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-4 text-sm shadow-xl dark:bg-night-2" onClick={event => event.stopPropagation()}>
       <div className="flex items-center justify-between gap-2">
         <h2 className="inline-flex items-center gap-1.5 text-base font-extrabold text-nile dark:text-white"><Crown size={18} className="text-brass" />رفيق برو</h2>
@@ -57,7 +58,7 @@ export function ProUpsellHost({ policy, goToAccount }) {
       <button type="button" onClick={() => requestOpenSubscription()} className="rf-grad-btn w-full rounded-xl py-2.5 text-xs font-bold">شوف الباقات واشترك</button>
       <button type="button" onClick={() => setOpen(false)} className="w-full rounded-xl bg-paper py-2 text-xs font-bold text-slate-600 dark:bg-night dark:text-slate-300">مش دلوقتي</button>
     </div>
-  </div>
+  </div>, document.body)
 }
 
 // Top-of-account banner for Free users.
