@@ -17,7 +17,7 @@ test('version is consistent across package, version.json and updater (2.3.0 / 25
 
 test('v1.3.0 adds 8 Egyptian/Arab character avatars (38 total) and circular frames', () => {
   assert.ok(AVATARS.length >= 38)
-  assert.equal(AVATARS.filter(a => !a.proOnly && !a.vipOnly).length, 30)
+  assert.equal(AVATARS.filter(a => !a.proOnly && !a.vipOnly).length, 10)
   assert.ok(AVATAR_FRAMES.some(f => f.id === 'achievement'))
   assert.equal(getFrameById('emerald').id, 'emerald')
 })

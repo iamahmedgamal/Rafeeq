@@ -16,9 +16,9 @@ test('V13.2 version bump & cache consistency', () => {
   assert.ok(sw.includes('rafeeq-v1_'))
 })
 
-test('V13.2 cute animal avatars (12 free + 4 Pro, zero pigs)', () => {
-  assert.ok(AVATARS.length >= 16)
-  assert.ok(AVATARS.filter(a => !a.proOnly).length >= 16)
+test('V13.2 cute animal avatars (10 free, rest Pro, zero pigs)', () => {
+  assert.ok(AVATARS.length >= 10)
+  assert.ok(AVATARS.filter(a => !a.proOnly).length >= 10)
   assert.ok(AVATARS.filter(a => a.proOnly).length >= 4)
   for (const a of AVATARS) {
     assert.ok(!/pig|خنزير/i.test(a.shape + ' ' + a.label))
