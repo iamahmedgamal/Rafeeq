@@ -138,8 +138,8 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     <>
       {!visible&&<button type="button" data-testid="assistant-floating-entry" onClick={() => setOpen(true)} aria-label={isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}
 
-        className="rf-ai-entry fixed bottom-[calc(env(safe-area-inset-bottom,0px)+76px)] right-3 z-20 inline-flex h-11 min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full bg-nile px-3 py-0 text-[12px] font-bold text-white shadow-lg ring-2 ring-white/70 transition-opacity hover:!opacity-100 focus:!opacity-100 active:scale-95 dark:bg-brand dark:ring-night">
-        <Avatar size={24} /><span>{isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}</span>
+        className="rf-ai-entry fixed bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] right-3 z-20 inline-flex h-[52px] min-h-[44px] w-[52px] min-w-[44px] items-center justify-center rounded-full bg-nile p-0 text-[12px] font-bold text-white shadow-lg ring-2 ring-white/70 transition-opacity hover:!opacity-100 focus:!opacity-100 active:scale-95 dark:bg-brand dark:ring-night">
+        <Avatar size={34} /><span className="sr-only">{isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}</span>
       </button>}
 
       {visible && createPortal(
