@@ -679,43 +679,98 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 @media(max-width:380px){.rf-home-intro,.rf-admin-page-header{padding:12px}.rf-home .rf-service-card{overflow-wrap:anywhere}.rf-admin-main th,.rf-admin-main td{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){.rf-home .rf-service-card,.rf-a-card,.rf-appbar{transition:none!important;animation:none!important}.rf-home .rf-service-card:active{transform:none}}
 
-/* Animated avatars (AnimatedGlyphs.jsx). Scoped by .rfa; still/reduced-motion freeze them. */
+/* Animated avatars (AnimatedGlyphs.jsx). Scoped by .rfa; still/reduced-motion freeze them. Each character mixes its own head motion (rfa-m-*), eye lid and pupil path. */
 .rfa-still *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.rfa *{animation:none!important}}
-.rfa [class^="rfa-"],.rfa [class*=" rfa-"]{transform-box:fill-box;transform-origin:50% 50%}
-.rfa .rfa-pop,.rfa .rfa-tilt,.rfa .rfa-head{transform-origin:50% 100%}
-.rfa .rfa-pop{animation:rfa-pop 3.6s ease-in-out infinite}
-.rfa .rfa-head{animation:rfa-nod 4.2s ease-in-out infinite}
-.rfa .rfa-tilt{animation:rfa-tilt 4.8s ease-in-out infinite}
-.rfa .rfa-breathe{transform-origin:50% 100%;animation:rfa-breathe 3s ease-in-out infinite}
-.rfa .rfa-ear-l{transform-origin:50% 100%;animation:rfa-ear 3.6s ease-in-out infinite}
-.rfa .rfa-ear-r{transform-origin:50% 100%;animation:rfa-ear 3.6s ease-in-out .15s infinite}
-.rfa .rfa-blink{animation:rfa-blink 4s infinite}
-.rfa .rfa-look{animation:rfa-look 4.4s ease-in-out infinite}
-.rfa .rfa-tail{transform-origin:0% 100%;animation:rfa-tail 1.6s ease-in-out infinite}
-.rfa .rfa-wing-l{transform-origin:100% 0%;animation:rfa-flap 4.8s ease-in-out infinite}
-.rfa .rfa-wing-r{transform-origin:0% 0%;animation:rfa-flap 4.8s ease-in-out infinite reverse}
-.rfa .rfa-mane{animation:rfa-mane 3.4s ease-in-out infinite}
-.rfa .rfa-pony{transform-origin:0% 0%;animation:rfa-tail 2.4s ease-in-out infinite}
-.rfa .rfa-bow{animation:rfa-wiggle 3.8s ease-in-out infinite}
-.rfa .rfa-tongue{transform-origin:50% 0%;animation:rfa-tongue 3.2s ease-in-out infinite}
-.rfa.rfa-bob{animation:rfa-bobkf 2.6s ease-in-out infinite}.rfa.rfa-sway{transform-origin:50% 100%;animation:rfa-swaykf 3.2s ease-in-out infinite}
-.rfa.rfa-flicker{animation:rfa-flick 1.8s ease-in-out infinite}.rfa.rfa-shine{animation:rfa-shinekf 3s ease-in-out infinite}
-.rfa.rfa-floaty{animation:rfa-bobkf 3.4s ease-in-out infinite}.rfa.rfa-spin{animation:rfa-spinkf 5s ease-in-out infinite}
-@keyframes rfa-pop{0%,12%{transform:translateY(7px)}22%,70%{transform:translateY(0)}82%,100%{transform:translateY(7px)}}
-@keyframes rfa-nod{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg) translateY(.6px)}65%{transform:rotate(4deg)}}
-@keyframes rfa-tilt{0%,20%,100%{transform:rotate(0)}30%,50%{transform:rotate(-13deg)}65%,85%{transform:rotate(13deg)}}
-@keyframes rfa-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.04)}}
-@keyframes rfa-ear{0%,30%,100%{transform:rotate(0)}38%{transform:rotate(-12deg)}46%{transform:rotate(6deg)}}
-@keyframes rfa-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes rfa-look{0%,15%{transform:translateX(0)}28%,45%{transform:translateX(-1.6px)}60%,78%{transform:translateX(1.6px)}90%,100%{transform:translateX(0)}}
-@keyframes rfa-tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
-@keyframes rfa-flap{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(0)}}
-@keyframes rfa-mane{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@keyframes rfa-wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}}
-@keyframes rfa-tongue{0%,55%,100%{transform:scaleY(0)}65%,85%{transform:scaleY(1)}}
-@keyframes rfa-bobkf{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@keyframes rfa-swaykf{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes rfa-flick{0%,100%{opacity:1}40%{opacity:.82}70%{opacity:.95}}
-@keyframes rfa-shinekf{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
-@keyframes rfa-spinkf{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(25deg)}90%{transform:rotate(-15deg)}}
+.rfa [class*="rfa-"]{transform-box:fill-box;transform-origin:50% 50%}
+.rfa .rfa-pu{animation-duration:4.4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.rfa .rfa-p-look{animation-name:p-look}.rfa .rfa-p-up{animation-name:p-up;animation-duration:5.2s}.rfa .rfa-p-down{animation-name:p-down;animation-duration:6s}
+.rfa .rfa-p-dart{animation-name:p-dart;animation-duration:3s}.rfa .rfa-p-think{animation-name:p-think;animation-duration:5.5s}
+.rfa .rfa-lid-blink{animation:lid-blink 4s infinite}.rfa .rfa-lid-slow{animation:lid-slow 5.5s infinite}.rfa .rfa-lid-sleepy{animation:lid-sleepy 6s infinite}
+.rfa .rfa-lid-rare{animation:lid-blink 7s infinite}.rfa .rfa-lid-wink{animation:lid-wink 4.6s infinite}
+.rfa .rfa-lid-squint{animation:lid-squint 4.8s infinite}.rfa .rfa-arc{opacity:0;animation:arc-show 4.8s infinite}
+.rfa .rfa-m-pop{transform-origin:50% 100%;animation:m-pop 3.6s ease-in-out infinite}
+.rfa .rfa-m-tilt{transform-origin:50% 100%;animation:m-tilt 5s ease-in-out infinite}
+.rfa .rfa-m-roll{transform-origin:50% 100%;animation:m-roll 5s ease-in-out infinite}
+.rfa .rfa-m-swivel{transform-origin:50% 100%;animation:m-swivel 4.8s ease-in-out infinite}
+.rfa .rfa-m-nod{transform-origin:50% 100%;animation:m-nod 3.8s ease-in-out infinite}
+.rfa .rfa-m-shake{animation:m-shake 4s ease-in-out infinite}
+.rfa .rfa-m-hop{transform-origin:50% 100%;animation:m-hop 2.4s ease-in-out infinite}
+.rfa .rfa-m-droop{transform-origin:50% 100%;animation:m-droop 6s ease-in-out infinite}
+.rfa .rfa-m-snap{transform-origin:50% 100%;animation:m-snap 4.2s ease-in-out infinite}
+.rfa .rfa-m-waddle{transform-origin:50% 100%;animation:m-waddle 1.2s ease-in-out infinite}
+.rfa .rfa-m-sniff{transform-origin:50% 100%;animation:m-sniff 3.8s ease-in-out infinite}
+.rfa .rfa-m-breathe{transform-origin:50% 100%;animation:m-breathe 3.2s ease-in-out infinite}
+.rfa .rfa-m-think{transform-origin:50% 100%;animation:m-think 5.5s ease-in-out infinite}
+.rfa .rfa-m-type{transform-origin:50% 100%;animation:m-type 1.1s ease-in-out infinite}
+.rfa .rfa-m-slownod{transform-origin:50% 100%;animation:m-slownod 6s ease-in-out infinite}
+.rfa .rfa-m-sway{transform-origin:50% 100%;animation:m-sway 4.4s ease-in-out infinite}
+.rfa .rfa-m-bounce{transform-origin:50% 100%;animation:m-bounce 1.8s ease-in-out infinite}
+.rfa .rfa-m-swing{transform-origin:50% 100%;animation:m-swing 3s ease-in-out infinite}
+.rfa .rfa-breathe{transform-origin:50% 100%;animation:m-breathe 3.4s ease-in-out infinite}
+.rfa .rfa-ear-l{transform-origin:50% 100%;animation:ear 3.6s ease-in-out infinite}.rfa .rfa-ear-r{transform-origin:50% 100%;animation:ear 3.6s ease-in-out .9s infinite}
+.rfa .rfa-ear-flick{transform-origin:50% 100%;animation:ear-flick 3.2s ease-in-out infinite}
+.rfa .rfa-flop-l{transform-origin:50% 0%;animation:flop 1.6s ease-in-out infinite}.rfa .rfa-flop-r{transform-origin:50% 0%;animation:flop 1.6s ease-in-out .8s infinite reverse}
+.rfa .rfa-ear-swivel-l{animation:swivel 4s ease-in-out infinite}.rfa .rfa-ear-swivel-r{animation:swivel 4s ease-in-out 1.6s infinite reverse}
+.rfa .rfa-tail{transform-origin:0% 100%;animation:tail 1.6s ease-in-out infinite}
+.rfa .rfa-wing-l{transform-origin:100% 0%;animation:flap 4.8s ease-in-out infinite}.rfa .rfa-wing-r{transform-origin:0% 0%;animation:flap 4.8s ease-in-out infinite reverse}
+.rfa .rfa-mane{animation:mane 2.6s ease-in-out infinite}
+.rfa .rfa-pony{transform-origin:0% 0%;animation:tail 2.4s ease-in-out infinite}.rfa .rfa-hair{animation:hair 4.4s ease-in-out infinite}.rfa .rfa-curls{animation:mane 1.8s ease-in-out infinite}
+.rfa .rfa-bow{animation:wiggle 3.8s ease-in-out infinite}.rfa .rfa-cap{transform-origin:50% 100%;animation:captip 4.5s ease-in-out infinite}
+.rfa .rfa-tongue{transform-origin:50% 0%;animation:tongue 1.4s ease-in-out infinite}.rfa .rfa-nose{animation:nose 1.6s ease-in-out infinite}
+.rfa .rfa-stache{animation:stache 3.2s ease-in-out infinite}.rfa .rfa-grin{transform-origin:50% 50%;animation:grin 4.6s ease-in-out infinite}
+.rfa .rfa-chew{animation:chew 1.4s ease-in-out infinite}
+.rfa .rfa-glint{animation:glint 4s ease-in-out infinite}.rfa .rfa-mouth{animation:grin 2s ease-in-out infinite}
+.rfa.rfa-bob{animation:bobkf 2.6s ease-in-out infinite}.rfa.rfa-sway{transform-origin:50% 100%;animation:swaykf 3.2s ease-in-out infinite}
+.rfa.rfa-flicker{animation:flick 1.8s ease-in-out infinite}.rfa.rfa-shine{animation:shinekf 3s ease-in-out infinite}
+.rfa.rfa-floaty{animation:bobkf 3.4s ease-in-out infinite}.rfa.rfa-spin{animation:spinkf 5s ease-in-out infinite}.rfa.rfa-tilt{transform-origin:50% 100%;animation:m-tilt 4.8s ease-in-out infinite}
+@keyframes p-look{0%,12%,100%{transform:translateX(0)}25%,42%{transform:translateX(-.9px)}58%,76%{transform:translateX(.9px)}}
+@keyframes p-up{0%,15%,100%{transform:translate(0,0)}30%,48%{transform:translate(.4px,-.9px)}62%,80%{transform:translate(-.3px,.5px)}}
+@keyframes p-down{0%,20%,100%{transform:translate(0,0)}40%,70%{transform:translate(0,.9px)}}
+@keyframes p-dart{0%,18%{transform:translate(0,0)}22%,40%{transform:translate(.8px,-.5px)}44%,62%{transform:translate(-.8px,.3px)}66%,100%{transform:translate(0,0)}}
+@keyframes p-think{0%,15%,100%{transform:translate(0,0)}30%,60%{transform:translate(.8px,-.8px)}75%,88%{transform:translate(-.7px,-.6px)}}
+@keyframes lid-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes lid-slow{0%,70%,100%{transform:scaleY(1)}78%,84%{transform:scaleY(.12)}}
+@keyframes lid-sleepy{0%,100%{transform:scaleY(.55)}40%{transform:scaleY(.5)}55%,75%{transform:scaleY(.08)}88%{transform:scaleY(.6)}}
+@keyframes lid-wink{0%,86%,100%{transform:scaleY(1)}90%,95%{transform:scaleY(.08)}}
+@keyframes lid-squint{0%,55%,100%{opacity:1}60%,80%{opacity:0}}
+@keyframes arc-show{0%,55%,100%{opacity:0}60%,80%{opacity:1}}
+@keyframes m-pop{0%,10%{transform:translateY(8px)}22%,70%{transform:translateY(0)}82%,100%{transform:translateY(8px)}}
+@keyframes m-tilt{0%,15%,100%{transform:rotate(0)}30%,60%{transform:rotate(-9deg)}}
+@keyframes m-roll{0%,100%{transform:rotate(-6deg) translateX(-.5px)}50%{transform:rotate(6deg) translateX(.5px)}}
+@keyframes m-swivel{0%,15%,100%{transform:rotate(0) scaleX(1)}25%,40%{transform:rotate(-8deg) scaleX(.94)}55%,75%{transform:rotate(8deg) scaleX(.94)}}
+@keyframes m-nod{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateY(.8px)}50%{transform:rotate(3deg)}}
+@keyframes m-shake{0%,60%,100%{transform:translateX(0)}64%{transform:translateX(-.8px)}68%{transform:translateX(.8px)}72%{transform:translateX(-.8px)}76%{transform:translateX(.6px)}80%{transform:translateX(0)}}
+@keyframes m-hop{0%,40%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.04,.94)}22%{transform:translateY(-3px) scale(.97,1.04)}32%{transform:translateY(0) scale(1.04,.95)}}
+@keyframes m-droop{0%,100%{transform:rotate(0)}35%{transform:rotate(4deg) translateY(1px)}45%{transform:rotate(-1deg)}60%,80%{transform:rotate(5deg) translateY(1.4px)}}
+@keyframes m-snap{0%,20%,100%{transform:rotate(0)}24%,42%{transform:rotate(-14deg)}46%,70%{transform:rotate(12deg)}74%{transform:rotate(0)}}
+@keyframes m-waddle{0%,100%{transform:rotate(-6deg) translateX(-.8px)}50%{transform:rotate(6deg) translateX(.8px)}}
+@keyframes m-sniff{0%,20%,100%{transform:translateY(0) rotate(0)}30%,40%{transform:translateY(-1.2px) rotate(-5deg)}44%{transform:translateY(-.4px) rotate(-3deg)}50%,60%{transform:translateY(-1.2px) rotate(-5deg)}}
+@keyframes m-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes m-think{0%,15%,100%{transform:rotate(0)}30%,60%{transform:rotate(5deg) translateY(-.6px)}75%,85%{transform:rotate(-3deg)}}
+@keyframes m-type{0%,100%{transform:translateY(0)}30%{transform:translateY(.9px)}60%{transform:translateY(0)}80%{transform:translateY(.6px)}}
+@keyframes m-slownod{0%,100%{transform:rotate(0) translateY(0)}45%{transform:rotate(3deg) translateY(.9px)}70%{transform:rotate(0)}}
+@keyframes m-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes m-bounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-1.8px)}60%{transform:translateY(.3px)}}
+@keyframes m-swing{0%,100%{transform:rotate(-7deg) translateX(-.6px)}50%{transform:rotate(7deg) translateX(.6px)}}
+@keyframes ear{0%,30%,100%{transform:rotate(0)}38%{transform:rotate(-10deg)}46%{transform:rotate(5deg)}}
+@keyframes ear-flick{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-14deg)}66%{transform:rotate(3deg)}72%{transform:rotate(0)}}
+@keyframes flop{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+@keyframes swivel{0%,40%,100%{transform:rotate(-20deg)}55%{transform:rotate(-6deg)}70%{transform:rotate(-24deg)}}
+@keyframes tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@keyframes flap{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(0)}}
+@keyframes mane{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes hair{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}}
+@keyframes captip{0%,60%,100%{transform:rotate(0) translateY(0)}68%,80%{transform:rotate(-7deg) translateY(-.6px)}}
+@keyframes tongue{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes nose{0%,45%,100%{transform:scale(1)}52%{transform:scale(1.18)}60%{transform:scale(.95)}68%{transform:scale(1.15)}76%{transform:scale(1)}}
+@keyframes stache{0%,50%,100%{transform:scaleX(1) translateY(0)}58%{transform:scaleX(1.08) translateY(-.4px)}66%{transform:scaleX(.95)}}
+@keyframes grin{0%,60%,100%{transform:scale(1)}70%,85%{transform:scale(1.2,1.1)}}
+@keyframes glint{0%,60%,100%{opacity:0;transform:translateX(0)}70%{opacity:.9;transform:translateX(0)}85%{opacity:.9;transform:translateX(8px)}92%{opacity:0;transform:translateX(9px)}}
+@keyframes bobkf{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes swaykf{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes flick{0%,100%{opacity:1}40%{opacity:.82}70%{opacity:.95}}
+@keyframes shinekf{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+@keyframes spinkf{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(12deg)}90%{transform:rotate(-8deg)}}
+@keyframes chew{0%,100%{transform:translateX(-.8px)}50%{transform:translateX(.8px)}}

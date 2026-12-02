@@ -1,143 +1,201 @@
-// Animated avatar characters. Motion is pure CSS (classes in src/index.css, ".rfa" scope).
-// `still` freezes the frame (lists/feeds); prefers-reduced-motion freezes everything in CSS.
-const SK = { light: '#F6D2AE', tan: '#E3A978', brown: '#B97A50', dark: '#8A5A3B' }
-const Eyes = ({ y = 19, gap = 4, r = 1.5, color = '#1f2937', white = false }) => (
-  <g className="rfa-look"><g className="rfa-blink">
-    {white && <><circle cx={20 - gap} cy={y} r={r + 1.7} fill="#fff" /><circle cx={20 + gap} cy={y} r={r + 1.7} fill="#fff" /></>}
-    <circle cx={20 - gap} cy={y} r={r} fill={color} /><circle cx={20 + gap} cy={y} r={r} fill={color} />
-  </g></g>
-)
-const Smile = ({ y = 25, w = 2.6, color = '#7a3b1e' }) => <path d={`M${20 - w} ${y}c1 1.6 ${w * 1.4} 1.6 ${w * 2} 0`} stroke={color} strokeWidth="1.3" fill="none" strokeLinecap="round" />
+// Animated avatar characters. Pure CSS motion (src/index.css, ".rfa" scope), every character has its own
+// motion recipe. Pupils live inside an eye-white and can only move within it (amplitude < white - pupil),
+// so nothing leaves its shape. `still` freezes a frame; prefers-reduced-motion freezes everything.
+const SK = { light: '#F8D7B5', tan: '#E7AE80', brown: '#B97A50', dark: '#8A5A3B' }
+const INK = '#1f2937'
 
-function Human({ skin = 'tan', body = '#168B78', hair = '#1f2937', style = 'short', glasses = false, beard = false, mustache = false, scarf, bow }) {
-  const s = SK[skin] || skin
+// Eye: white + pupil + sparkle. mode picks the pupil path, lid picks blink style.
+function Eyes({ lx = 16, rx = 24, y = 19, s = 1, mode = 'stare', lid = 'blink', pupil = INK, white = '#fff', arcs = false }) {
+  const eye = (x, side) => (
+    <g key={side}>
+      <g className={`rfa-eye rfa-lid-${side === 'r' && lid === 'wink' ? 'wink' : lid === 'wink' ? 'blink' : lid}`}>
+        <ellipse cx={x} cy={y} rx={2.5 * s} ry={2.7 * s} fill={white} />
+        <g className={`rfa-pu rfa-p-${mode}`}>
+          <circle cx={x} cy={y} r={1.35 * s} fill={pupil} />
+          <circle cx={x + 0.5 * s} cy={y - 0.6 * s} r={0.45 * s} fill="#fff" />
+        </g>
+      </g>
+      {lid === 'squint' && <path className="rfa-arc" d={`M${x - 2.2 * s} ${y + 0.8 * s}q${2.2 * s} ${-3.4 * s} ${4.4 * s} 0`} stroke={pupil} strokeWidth={1.3} fill="none" strokeLinecap="round" />}
+    </g>
+  )
+  return <g>{eye(lx, 'l')}{eye(rx, 'r')}</g>
+}
+const Cheeks = ({ y = 24, dx = 7, c = '#F472B6', o = 0.35 }) => (<g opacity={o} fill={c}><ellipse cx={20 - dx} cy={y} rx="2" ry="1.2" /><ellipse cx={20 + dx} cy={y} rx="2" ry="1.2" /></g>)
+// Shaded blob: fill + soft lower shade + top-left highlight, clipped to the same shape (clip ids are geometry-only)
+function Blob({ id, fill, d, el }) {
+  const shape = (p) => el ? el(p) : <path d={d} {...p} />
   return (
     <g>
-      <path className="rfa-breathe" d="M7 40c0-8 6-11 13-11s13 3 13 11z" fill={body} />
-      {style === 'hijab' && <path className="rfa-breathe" d="M8 40c-1-9 3-14 12-14s13 5 12 14z" fill={scarf || '#7C3AED'} />}
-      <g className="rfa-head">
-        {style === 'long' && <path d="M9 20c-1-10 5-14 11-14s12 4 11 14c0 6 1 10 2 12-3 1-6 0-7-3H14c-1 3-4 4-7 3 1-2 2-6 2-12z" fill={hair} />}
-        {style === 'hijab' && <path d="M8.5 22c-1-10 4-16 11.5-16S32.5 12 31.5 22c0 5-3 9-11.5 9S8.5 27 8.5 22z" fill={scarf || '#7C3AED'} />}
-        {style === 'curly' && <g fill={hair}><circle cx="10" cy="14" r="5" /><circle cx="15" cy="9" r="5" /><circle cx="22" cy="8" r="5" /><circle cx="29" cy="12" r="5" /><circle cx="31" cy="19" r="4" /><circle cx="9" cy="20" r="4" /></g>}
-        {style === 'pony' && <path className="rfa-pony" d="M29 12c6 0 7 8 4 12-1-4-3-6-5-6z" fill={hair} />}
-        <ellipse cx="20" cy="19" rx="8.6" ry="9.2" fill={s} />
-        {style === 'hijab' && <path d="M11.5 17c0-5 3-8.5 8.5-8.5s8.5 3.5 8.5 8.5c-3-2-5.5-3-8.5-3s-5.500 1-8.5 3z" fill={scarf || '#7C3AED'} />}
-        {style === 'short' && <path d="M11 17c-1-7 4-10 9-10s10 3 9 10c-2-3-5-4.5-9-4.5S13 14 11 17z" fill={hair} />}
-        {style === 'cap' && <g><path d="M10.5 16c0-6 4-9 9.500-9s9.500 3 9.500 9z" fill={hair} /><path d="M18 15.500h14c0 2-3 3-7 3z" fill={hair} /></g>}
-        {style === 'bald' && null}
-        {style === 'long' && <path d="M11.500 17c0-5.500 3.500-8.500 8.500-8.500s8.500 3 8.500 8.500c-3-2-5.500-3.500-8.500-3.500S14.500 15 11.500 17z" fill={hair} />}
-        {style === 'curly' && <path d="M11.500 16c1-4 4-6 8.500-6s7.500 2 8.500 6c-3-1.500-5.500-2.500-8.500-2.500S14.500 14.500 11.500 16z" fill={hair} />}
-        {style === 'pony' && <path d="M11 17c-1-7 4-10 9-10s10 3 9 10c-2-3-5-4.500-9-4.500S13 14 11 17z" fill={hair} />}
-        {bow && <g className="rfa-bow"><path d="M27 10l5-3v6z M27 10l-4-3v6z" fill={bow} /><circle cx="27" cy="10" r="1.400" fill={bow} /></g>}
-        {glasses && <g fill="none" stroke="#111827" strokeWidth="1"><circle cx="16" cy="19" r="3.200" /><circle cx="24" cy="19" r="3.200" /><path d="M19.200 19h1.600" /></g>}
-        <Eyes y={19} gap={4} r={1.3} />
-        {mustache && <path d="M15.500 23.500c2-1.500 7-1.500 9 0-2 .5-7 .5-9 0z" fill={hair} />}
-        {beard && <path d="M12 22c1 7 5 9 8 9s7-2 8-9c-2 3-5 4-8 4s-6-1-8-4z" fill={hair} />}
-        <Smile y={beard ? 25.500 : 24.500} color={beard || mustache ? '#fff' : '#7a3b1e'} />
+      <clipPath id={`rfc-${id}`}>{shape({})}</clipPath>
+      {shape({ fill })}
+      <g clipPath={`url(#rfc-${id})`}>
+        <ellipse cx="20" cy="38" rx="17" ry="13" fill="#000" opacity=".11" />
+        <ellipse cx="14" cy="11" rx="7" ry="4" fill="#fff" opacity=".2" transform="rotate(-25 14 11)" />
+      </g>
+      {shape({ fill: 'none', stroke: '#000', strokeOpacity: 0.12, strokeWidth: 0.6 })}
+    </g>
+  )
+}
+const Orb = ({ id, cx, cy, rx, ry = rx, fill }) => <Blob id={id} fill={fill} el={(p) => <ellipse cx={cx} cy={cy} rx={rx} ry={ry} {...p} />} />
+const Back = () => <g><circle cx="13" cy="9" r="15" fill="#fff" opacity=".16" /><ellipse cx="20" cy="37.500" rx="11" ry="2" fill="#000" opacity=".08" /></g>
+
+const ANIMALS = {
+  // peeks up from below, ear twitch, tail swish, steady stare with slow blink
+  cat: ({ fg, accent }) => (<g><path className="rfa-tail" d="M28 35c6 0 8-5 6-9" stroke={fg} strokeWidth="2.600" fill="none" strokeLinecap="round" />
+    <g className="rfa-m-pop">
+      <polygon className="rfa-ear-l" points="10,19 11.500,8 18.500,14" fill={fg} /><polygon className="rfa-ear-r" points="30,19 28.500,8 21.500,14" fill={fg} />
+      <polygon points="12,16 12.500,11.500 16,14.500" fill={accent} /><polygon points="28,16 27.500,11.500 24,14.500" fill={accent} />
+      <Orb id="cat" cx="20" cy="22.500" rx="11" ry="10" fill={fg} />
+      <Eyes lx={15.500} rx={24.500} y={21.500} mode="stare" lid="slow" />
+      <path d="M18.700 25.200h2.600l-1.300 1.500z" fill="#F4A6B8" /><path d="M16.500 28c1.800 1.500 5.200 1.500 7 0" stroke="#fff" strokeOpacity=".8" strokeWidth="1.100" fill="none" strokeLinecap="round" />
+      <g stroke="#fff" strokeOpacity=".5" strokeWidth=".6"><path d="M9 25h4M9 27l4-.8M31 25h-4M31 27l-4-.8" /></g><Cheeks y={26.500} dx={8} /></g></g>),
+  // curious head tilt, floppy ears, panting tongue, darting eyes
+  dog: ({ fg, accent }) => (<g><g className="rfa-m-tilt">
+    <ellipse className="rfa-flop-l" cx="9.500" cy="20" rx="4" ry="7.500" fill={fg} transform="rotate(12 9.500 20)" /><ellipse className="rfa-flop-r" cx="30.500" cy="20" rx="4" ry="7.500" fill={fg} transform="rotate(-12 30.500 20)" />
+    <Orb id="dog" cx="20" cy="21.500" rx="10.500" ry="10" fill={accent} />
+    <ellipse cx="20" cy="26" rx="5.500" ry="4" fill="#fff" opacity=".85" />
+    <Eyes lx={15.500} rx={24.500} y={19.500} mode="dart" lid="blink" />
+    <ellipse cx="20" cy="23.800" rx="2.600" ry="1.800" fill={fg} />
+    <path className="rfa-tongue" d="M18.600 27.200c.2 3.600 2.800 3.600 2.800 0z" fill="#F43F5E" /><path d="M17 26.600c1.200 1.300 2.300 1.300 3 0 .7 1.300 1.800 1.300 3 0" stroke={fg} strokeWidth=".9" fill="none" strokeLinecap="round" /></g></g>),
+  // slow lazy roll, eyes gaze up and down, patches
+  panda: ({ fg }) => (<g><g className="rfa-m-roll">
+    <circle cx="11" cy="11.500" r="4.500" fill={fg} /><circle cx="29" cy="11.500" r="4.500" fill={fg} />
+    <Orb id="panda" cx="20" cy="21.500" rx="11" ry="10.500" fill="#fff" />
+    <ellipse cx="15.300" cy="20" rx="3.600" ry="4.200" fill={fg} transform="rotate(20 15.300 20)" /><ellipse cx="24.700" cy="20" rx="3.600" ry="4.200" fill={fg} transform="rotate(-20 24.700 20)" />
+    <Eyes lx={15.300} rx={24.700} y={19.800} s={0.8} mode="up" lid="blink" />
+    <ellipse cx="20" cy="25" rx="2.200" ry="1.500" fill={fg} /><path d="M17.500 27c1.500 1.400 3.500 1.400 5 0" stroke={fg} strokeWidth="1" fill="none" strokeLinecap="round" /><Cheeks y={25.500} dx={8.500} /></g></g>),
+  // head swivel with quick dart eyes, wing flaps
+  owl: ({ fg, accent }) => (<g>
+    <ellipse className="rfa-wing-l" cx="9" cy="28" rx="3.200" ry="6.500" fill={accent} /><ellipse className="rfa-wing-r" cx="31" cy="28" rx="3.200" ry="6.500" fill={accent} />
+    <Orb id="owlb" cx="20" cy="30" rx="8.500" ry="7.500" fill={fg} /><ellipse cx="20" cy="31.500" rx="5" ry="5" fill="#fff" opacity=".22" />
+    <g className="rfa-m-swivel"><polygon points="10.500,12 14.500,8 16.500,14" fill={fg} /><polygon points="29.500,12 25.500,8 23.500,14" fill={fg} />
+      <Orb id="owl" cx="20" cy="19.500" rx="11" ry="10.500" fill={fg} />
+      <circle cx="15.500" cy="19" r="4.600" fill={accent} opacity=".55" /><circle cx="24.500" cy="19" r="4.600" fill={accent} opacity=".55" />
+      <Eyes lx={15.500} rx={24.500} y={19} s={1.350} mode="look" lid="blink" />
+      <path d="M18.300 22.500h3.400L20 26z" fill="#F4B942" /></g></g>),
+  // ear flick, tail swish, sly wink
+  fox: ({ fg, accent }) => (<g>
+    <path className="rfa-tail" d="M29 33c7 2 9-5 7-10-1 5-4 7-7 7z" fill={fg} /><path d="M33.500 24.500c1.500 2 .5 4-1 5 1.500-1 2-3 1-5z" fill="#fff" />
+    <g className="rfa-m-nod"><polygon className="rfa-ear-flick" points="9,20 11.500,7.500 19,14" fill={fg} /><polygon points="31,20 28.500,7.500 21,14" fill={fg} />
+      <polygon points="12,17 12.500,11.500 16.500,14.500" fill="#3b1f10" opacity=".7" /><polygon points="28,17 27.500,11.500 23.500,14.500" fill="#3b1f10" opacity=".7" />
+      <Blob id="fox" fill={fg} d="M9.500 20.500c0-6 5-9.500 10.500-9.500s10.500 3.500 10.500 9.500c0 5.500-5 10.500-10.500 10.500S9.500 26 9.500 20.500z" />
+      <path d="M11.500 23.500c2.500 1 5 4.500 8.500 6 3.500-1.500 6-5 8.500-6-3.500-.5-6-2-8.500-4-2.500 2-5 3.500-8.500 4z" fill="#fff" />
+      <Eyes lx={15.200} rx={24.800} y={19.800} s={0.9} mode="stare" lid="wink" pupil="#3b1f10" /><circle cx="20" cy="26" r="1.500" fill="#1f2937" /></g></g>),
+  // shaking mane roar-rumble, steady regal stare
+  lion: ({ fg, accent }) => (<g><g className="rfa-m-shake">
+    <g className="rfa-mane"><circle cx="20" cy="20.500" r="15" fill={accent} /><circle cx="20" cy="20.500" r="15" fill="none" stroke="#000" strokeOpacity=".12" strokeWidth=".6" /></g>
+    <circle cx="11" cy="11.500" r="3.500" fill={fg} /><circle cx="29" cy="11.500" r="3.500" fill={fg} />
+    <Orb id="lion" cx="20" cy="21.500" rx="9.500" ry="9.500" fill={fg} />
+    <Eyes lx={16} rx={24} y={19.500} s={0.85} mode="stare" lid="blink" />
+    <path d="M18.300 23.500h3.400l-1.700 2z" fill="#7a3b1e" /><path className="rfa-mouth" d="M16.500 27.200c1.800 1.600 5.200 1.600 7 0" stroke="#7a3b1e" strokeWidth="1.100" fill="none" strokeLinecap="round" /></g></g>),
+  // hops, ear wiggle, nose twitch
+  rabbit: ({ fg, accent }) => (<g><g className="rfa-m-hop">
+    <ellipse className="rfa-ear-l" cx="14.500" cy="9.500" rx="3.200" ry="8.500" fill={fg} /><ellipse className="rfa-ear-r" cx="25.500" cy="9.500" rx="3.200" ry="8.500" fill={fg} />
+    <ellipse cx="14.500" cy="10" rx="1.500" ry="6" fill={accent} opacity=".55" /><ellipse cx="25.500" cy="10" rx="1.500" ry="6" fill={accent} opacity=".55" />
+    <Orb id="rabbit" cx="20" cy="24" rx="10.500" ry="9.500" fill={fg} />
+    <Eyes lx={15.500} rx={24.500} y={22.500} s={0.9} mode="dart" lid="blink" />
+    <path className="rfa-nose" d="M18.600 25.800h2.800l-1.400 1.600z" fill={accent} /><rect x="18.800" y="28" width="2.400" height="2.600" rx=".7" fill="#fff" stroke="#000" strokeOpacity=".15" strokeWidth=".4" /><Cheeks y={26.500} dx={8} /></g></g>),
+  // sleepy: nods off, heavy lids, ear wiggle
+  koala: ({ fg, accent }) => (<g><g className="rfa-m-droop">
+    <circle className="rfa-ear-l" cx="10" cy="14" r="5.500" fill={fg} /><circle className="rfa-ear-r" cx="30" cy="14" r="5.500" fill={fg} />
+    <circle cx="10" cy="14" r="3" fill={accent} /><circle cx="30" cy="14" r="3" fill={accent} />
+    <Orb id="koala" cx="20" cy="22" rx="10.500" ry="10" fill={fg} />
+    <Eyes lx={15.500} rx={24.500} y={20.500} s={0.8} mode="down" lid="sleepy" />
+    <ellipse cx="20" cy="25" rx="3" ry="3.600" fill="#1f2937" /><ellipse cx="19" cy="23.800" rx=".9" ry=".6" fill="#fff" opacity=".5" /></g></g>),
+  // sharp head snaps, wing flap, intense unblinking stare
+  falcon: ({ fg, accent }) => (<g>
+    <path className="rfa-wing-l" d="M10 24c-6 0-7 9-5 12 4-1 7-5 8-8z" fill={accent} /><path className="rfa-wing-r" d="M30 24c6 0 7 9 5 12-4-1-7-5-8-8z" fill={accent} />
+    <g className="rfa-m-snap"><Blob id="falcon" fill={fg} d="M9.500 22c0-7.500 4.500-11.500 10.500-11.500s10.500 4 10.500 11.500c0 5.500-4.500 9.500-10.500 9.500S9.500 27.500 9.500 22z" />
+      <path d="M11 16.500c3-4 15-4 18 0-4-1.500-6-2-9-2s-5 .5-9 2z" fill={accent} />
+      <Eyes lx={15.500} rx={24.500} y={20} s={0.9} mode="stare" lid="rare" white="#FEF3C7" pupil="#111827" />
+      <path d="M17.500 22.500h5L20 28z" fill="#F4B942" stroke="#000" strokeOpacity=".15" strokeWidth=".4" /></g></g>),
+  // waddles side to side, flippers flap
+  penguin: ({ fg, accent }) => (<g><g className="rfa-m-waddle">
+    <ellipse className="rfa-wing-l" cx="9.500" cy="27" rx="2.800" ry="6.500" fill={fg} /><ellipse className="rfa-wing-r" cx="30.500" cy="27" rx="2.800" ry="6.500" fill={fg} />
+    <Orb id="pengb" cx="20" cy="26" rx="9.500" ry="11.500" fill={fg} /><ellipse cx="20" cy="28.500" rx="6" ry="8" fill="#fff" />
+    <Orb id="peng" cx="20" cy="15" rx="8.500" ry="8" fill={fg} />
+    <ellipse cx="16.500" cy="14.500" rx="3.200" ry="3.400" fill="#fff" /><ellipse cx="23.500" cy="14.500" rx="3.200" ry="3.400" fill="#fff" />
+    <Eyes lx={16.500} rx={23.500} y={14.500} s={0.62} mode="look" lid="blink" />
+    <path d="M17.500 17.500h5L20 21z" fill={accent} /><ellipse cx="16" cy="37.500" rx="3" ry="1.200" fill={accent} /><ellipse cx="24" cy="37.500" rx="3" ry="1.200" fill={accent} /></g></g>),
+  // sniffing head lift, ear swivel
+  deer: ({ fg, accent }) => (<g><g className="rfa-m-sniff">
+    <g stroke="#92400E" strokeWidth="1.600" fill="none" strokeLinecap="round"><path d="M13.500 12.500l-3-7M13.500 12.500l-5 -.5M26.500 12.500l3-7M26.500 12.500l5-.5" /></g>
+    <ellipse className="rfa-ear-swivel-l" cx="9.500" cy="16.500" rx="4" ry="2.200" fill={fg} transform="rotate(-20 9.500 16.500)" /><ellipse className="rfa-ear-swivel-r" cx="30.500" cy="16.500" rx="4" ry="2.200" fill={fg} transform="rotate(20 30.500 16.500)" />
+    <Blob id="deer" fill={fg} d="M10.500 19c0-4.500 4-7 9.500-7s9.500 2.500 9.500 7c0 6.500-4 12-9.500 12s-9.500-5.500-9.500-12z" />
+    <circle cx="14" cy="17" r=".6" fill="#fff" opacity=".7" /><circle cx="17" cy="15" r=".5" fill="#fff" opacity=".7" /><circle cx="26" cy="17" r=".6" fill="#fff" opacity=".7" />
+    <Eyes lx={15.500} rx={24.500} y={20} s={0.88} mode="up" lid="blink" /><g className="rfa-nose"><ellipse cx="20" cy="27.500" rx="2.500" ry="1.800" fill="#1f2937" /></g></g></g>),
+  // belly-breath, happy squint, ear wiggle
+  bear: ({ fg, accent }) => (<g><g className="rfa-m-breathe">
+    <circle className="rfa-ear-l" cx="10.500" cy="12" r="4.500" fill={fg} /><circle className="rfa-ear-r" cx="29.500" cy="12" r="4.500" fill={fg} />
+    <circle cx="10.500" cy="12" r="2.200" fill={accent} opacity=".7" /><circle cx="29.500" cy="12" r="2.200" fill={accent} opacity=".7" />
+    <Orb id="bear" cx="20" cy="21.500" rx="11" ry="10.500" fill={fg} /><ellipse cx="20" cy="25.500" rx="5.500" ry="4.200" fill={accent} />
+    <Eyes lx={15} rx={25} y={19} s={0.82} mode="stare" lid="squint" /><ellipse cx="20" cy="23.500" rx="2" ry="1.400" fill="#1f2937" /><path d="M17.800 26.800c1.300 1.200 3.100 1.200 4.400 0" stroke="#1f2937" strokeWidth=".9" fill="none" strokeLinecap="round" /><Cheeks y={23} dx={9} /></g></g>),
+  // chews slowly, proud sway, long lashes blink
+  camel: ({ fg, accent }) => (<g><g className="rfa-m-sway">
+    <ellipse className="rfa-ear-l" cx="12.500" cy="10.500" rx="2.200" ry="3.800" fill={fg} transform="rotate(-20 12.500 10.500)" /><ellipse className="rfa-ear-r" cx="27.500" cy="10.500" rx="2.200" ry="3.800" fill={fg} transform="rotate(20 27.500 10.500)" />
+    <Blob id="camel" fill={fg} d="M11 17c0-4.500 4-7 9-7s9 2.500 9 7c0 3-1 5-1.500 8-.5 5-3 8-7.500 8s-7-3-7.500-8C12 22 11 20 11 17z" />
+    <path d="M14 13c2-2 10-2 12 0-3-1-9-1-12 0z" fill={accent} opacity=".7" />
+    <Eyes lx={15.500} rx={24.500} y={17.500} s={0.85} mode="look" lid="slow" />
+    <g stroke={INK} strokeWidth=".7" strokeLinecap="round"><path d="M13 15.500l-1-1M15.500 14.800l-.3-1.200M24.500 14.800l.3-1.200M27 15.500l1-1" /></g>
+    <g className="rfa-chew"><ellipse cx="20" cy="27.500" rx="5.500" ry="4.200" fill={accent} /><ellipse cx="18.200" cy="26.200" rx=".8" ry="1" fill={INK} /><ellipse cx="21.800" cy="26.200" rx=".8" ry="1" fill={INK} /><path d="M17.500 29.500c1.500 1 3.500 1 5 0" stroke={INK} strokeWidth=".9" fill="none" strokeLinecap="round" /></g></g></g>),
+}
+
+function Human({ skin = 'tan', body = '#168B78', hair = INK, style = 'short', glasses = false, beard = false, mustache = false, scarf, bow, m = 'nod', eyes = 'stare', lid = 'blink', extra }) {
+  const s = SK[skin] || skin
+  const sc = scarf || '#7C3AED'
+  const faceId = `h-${style}`
+  return (
+    <g>
+      <g className="rfa-breathe"><Blob id="hbody" fill={body} d="M6.500 40c0-8.500 6-11.500 13.500-11.500S33.500 31.500 33.500 40z" />
+        <path d="M16.500 29c1 2.500 6 2.500 7 0z" fill={s} opacity=".9" />
+        {style === 'hijab' && <Blob id="hscarf" fill={sc} d="M7.500 40c-1-9.500 3.500-14.500 12.500-14.500S33.500 30.500 32.500 40z" />}</g>
+      <g className={`rfa-m-${m}`}>
+        {style === 'long' && <g className="rfa-hair"><path d="M8.500 21c-1.500-10.500 5-15.500 11.500-15.500S33 10.500 31.500 21c0 6 .5 10 2 12.500-3.500 1-6.500-.500-7.500-4h-12c-1 3.500-4 5-7.500 4 1.500-2.500 2-6.500 2-12.500z" fill={hair} /></g>}
+        {style === 'hijab' && <g className="rfa-hair"><Blob id="hijab" fill={sc} d="M8 22.500c-1-10.500 4-17 12-17s13 6.500 12 17c0 5.500-3.500 9.500-12 9.500S8 28 8 22.500z" /></g>}
+        {style === 'curly' && <g className="rfa-curls" fill={hair}><circle cx="9.500" cy="14" r="5.200" /><circle cx="14.500" cy="8.500" r="5.200" /><circle cx="21.500" cy="7.500" r="5.200" /><circle cx="28.500" cy="11" r="5.200" /><circle cx="31" cy="18.500" r="4.200" /><circle cx="9" cy="20.500" r="4.200" /></g>}
+        {style === 'pony' && <path className="rfa-pony" d="M29 11.500c6.500-.5 8 8 4.500 13-.5-4.500-2.500-7-5-7.500z" fill={hair} />}
+        <Orb id={`hface`} cx="20" cy="19.500" rx="8.800" ry="9.400" fill={s} />
+        {style === 'hijab' && <path d="M11 17.500c0-5 3-8.800 9-8.800s9 3.800 9 8.800c-3-2-5.500-3-9-3s-6 1-9 3z" fill={sc} />}
+        {style === 'short' && <path className="rfa-hair" d="M10.500 18c-1.500-7.500 4-11 9.500-11s11 3.500 9.500 11c-2-3.500-5.500-5-9.500-5s-7.500 1.500-9.500 5z" fill={hair} />}
+        {style === 'cap' && <g className="rfa-cap"><path d="M10 17c0-6.500 4.500-10 10-10s10 3.500 10 10z" fill={hair} /><path d="M18 16.500h14.500c0 2.500-3.500 3.500-7.500 3.500z" fill={hair} /><path d="M10 17h20" stroke="#000" strokeOpacity=".15" /></g>}
+        {style === 'long' && <path d="M11 17.500c0-5.500 3.500-9 9-9s9 3.500 9 9c-3-2-5.500-3.500-9-3.500s-6 1.500-9 3.500z" fill={hair} />}
+        {style === 'curly' && <path d="M11 16.500c1-4.500 4.500-6.500 9-6.500s8 2 9 6.500c-3-1.500-5.500-2.500-9-2.500s-6 1-9 2.500z" fill={hair} />}
+        {style === 'pony' && <path className="rfa-hair" d="M10.500 18c-1.500-7.500 4-11 9.500-11s11 3.500 9.500 11c-2-3.500-5.500-5-9.500-5s-7.500 1.500-9.500 5z" fill={hair} />}
+        {bow && <g className="rfa-bow"><path d="M27 10.500l5-3.200v6.400zM27 10.500l-4.500-3.200v6.400z" fill={bow} /><circle cx="27" cy="10.500" r="1.500" fill={bow} stroke="#000" strokeOpacity=".15" strokeWidth=".4" /></g>}
+        <Eyes lx={15.800} rx={24.200} y={19.300} s={0.8} mode={eyes} lid={lid} />
+        {glasses && <g fill="none" stroke="#111827" strokeWidth="1"><circle cx="15.800" cy="19.300" r="3.800" /><circle cx="24.200" cy="19.300" r="3.800" /><path d="M19.600 19.300h.8" /><path className="rfa-glint" d="M13.500 17.500l3 3" stroke="#fff" strokeWidth="1.100" strokeLinecap="round" /></g>}
+        {mustache && <path className="rfa-stache" d="M15 23.500c2.500-1.800 7.500-1.800 10 0-2.500.8-7.500.8-10 0z" fill={hair} />}
+        {beard && <path d="M11.500 22.500c1 7.500 5 10 8.500 10s7.500-2.500 8.500-10c-2 3.500-5 4.500-8.500 4.500s-6.500-1-8.500-4.500z" fill={hair} />}
+        <path className={`rfa-smile ${extra === 'grin' ? 'rfa-grin' : ''}`} d={beard ? 'M17.500 26.200c1.500 1.200 3.500 1.200 5 0' : 'M17 24.800c1.700 1.700 4.300 1.700 6 0'} stroke={beard || mustache ? '#fff' : '#7a3b1e'} strokeWidth="1.200" fill="none" strokeLinecap="round" />
+        {style !== 'hijab' || true ? <Cheeks y={23} dx={6.500} o={0.28} /> : null}
       </g>
     </g>
   )
 }
 
-const Ear = ({ pts, fill, cls }) => <polygon className={cls} points={pts} fill={fill} />
-
-const ANIMALS = {
-  cat: ({ fg, accent }) => (<g>
-    <path className="rfa-tail" d="M29 34c5 0 7-4 5-8" stroke={fg} strokeWidth="2.4" fill="none" strokeLinecap="round" />
-    <g className="rfa-pop">
-      <Ear cls="rfa-ear-l" pts="10,18 12,9 18,14" fill={accent} /><Ear cls="rfa-ear-r" pts="30,18 28,9 22,14" fill={accent} />
-      <circle cx="20" cy="22" r="10" fill={fg} />
-      <g className="rfa-blink"><circle cx="16.5" cy="21" r="1.500" fill="#fff" /><circle cx="23.500" cy="21" r="1.500" fill="#fff" /></g>
-      <polygon points="19,24 21,24 20,25.500" fill="#F4B942" /><path d="M17.500 27c1.500 1.300 3.500 1.300 5 0" stroke="#fff" strokeWidth="1.400" fill="none" strokeLinecap="round" />
-    </g></g>),
-  dog: ({ fg, accent }) => (<g>
-    <g className="rfa-head">
-      <ellipse className="rfa-ear-l" cx="10.500" cy="21" rx="3.500" ry="7" fill={fg} /><ellipse className="rfa-ear-r" cx="29.500" cy="21" rx="3.500" ry="7" fill={fg} />
-      <circle cx="20" cy="21" r="9.500" fill={accent} />
-      <Eyes y={19.500} gap={3.500} r={1.500} color={fg} />
-      <ellipse cx="20" cy="23.500" rx="2.400" ry="1.600" fill={fg} />
-      <path className="rfa-tongue" d="M19 26.500c.5 3 2.500 3 3 0z" fill="#F43F5E" />
-    </g></g>),
-  panda: ({ fg }) => (<g><g className="rfa-head">
-    <circle cx="11.500" cy="12" r="4" fill={fg} /><circle cx="28.500" cy="12" r="4" fill={fg} />
-    <circle cx="20" cy="21.500" r="10" fill="#fff" stroke={fg} strokeWidth="1.500" />
-    <ellipse cx="15.800" cy="20" rx="3" ry="3.500" fill={fg} /><ellipse cx="24.200" cy="20" rx="3" ry="3.500" fill={fg} />
-    <g className="rfa-look"><g className="rfa-blink"><circle cx="16" cy="19.800" r="1.100" fill="#fff" /><circle cx="24" cy="19.800" r="1.100" fill="#fff" /></g></g>
-    <ellipse cx="20" cy="24.500" rx="2" ry="1.300" fill={fg} /></g></g>),
-  owl: ({ fg, accent }) => (<g>
-    <ellipse className="rfa-wing-l" cx="9" cy="28" rx="3" ry="6" fill={accent} /><ellipse className="rfa-wing-r" cx="31" cy="28" rx="3" ry="6" fill={accent} />
-    <ellipse cx="20" cy="30" rx="8" ry="7" fill={fg} />
-    <g className="rfa-tilt"><circle cx="20" cy="20" r="10.500" fill={fg} />
-      <polygon points="11,12 15,9 16,14" fill={accent} /><polygon points="29,12 25,9 24,14" fill={accent} />
-      <circle cx="15.800" cy="19" r="4" fill="#fff" /><circle cx="24.200" cy="19" r="4" fill="#fff" />
-      <g className="rfa-look"><g className="rfa-blink"><circle cx="16" cy="19" r="1.600" fill={fg} /><circle cx="24" cy="19" r="1.600" fill={fg} /></g></g>
-      <polygon points="18.500,22 21.500,22 20,25" fill="#F4B942" /></g></g>),
-  fox: ({ fg, accent }) => (<g>
-    <path className="rfa-tail" d="M30 33c6 1 8-5 6-9-1 4-4 5-6 5z" fill={fg} />
-    <g className="rfa-head"><Ear cls="rfa-ear-l" pts="9,19 12,8 18,14" fill={accent} /><Ear cls="rfa-ear-r" pts="31,19 28,8 22,14" fill={accent} />
-      <path d="M10 20c0-6 5-9 10-9s10 3 10 9c0 6-5 11-10 11s-10-5-10-11z" fill={fg} />
-      <path d="M13 24c2 3 4 5 7 5s5-2 7-5c-3 0-5-1-7-3-2 2-4 3-7 3z" fill="#fff" />
-      <Eyes y={20} gap={4.500} r={1.300} color="#1f2937" /><circle cx="20" cy="26" r="1.200" fill="#1f2937" /></g></g>),
-  lion: ({ fg, accent }) => (<g><g className="rfa-head">
-    <g className="rfa-mane"><circle cx="20" cy="20" r="14" fill={accent} /></g>
-    <circle cx="20" cy="21" r="9" fill={fg} /><circle cx="12.500" cy="12.500" r="3" fill={fg} /><circle cx="27.500" cy="12.500" r="3" fill={fg} />
-    <Eyes y={19.500} gap={3.500} r={1.400} color="#1f2937" /><ellipse cx="20" cy="24" rx="2.200" ry="1.500" fill="#7a3b1e" /><path d="M17.500 26.500c1.500 1.200 3.500 1.200 5 0" stroke="#7a3b1e" strokeWidth="1.200" fill="none" strokeLinecap="round" /></g></g>),
-  rabbit: ({ fg, accent }) => (<g><g className="rfa-head">
-    <ellipse className="rfa-ear-l" cx="14.500" cy="9" rx="3" ry="8" fill={fg} /><ellipse className="rfa-ear-r" cx="25.500" cy="9" rx="3" ry="8" fill={fg} />
-    <ellipse cx="14.500" cy="9.500" rx="1.400" ry="5.500" fill={accent} opacity=".6" /><ellipse cx="25.500" cy="9.500" rx="1.400" ry="5.500" fill={accent} opacity=".6" />
-    <circle cx="20" cy="23" r="9.500" fill={fg} /><Eyes y={22} gap={3.500} r={1.400} color="#1f2937" />
-    <ellipse cx="20" cy="25.500" rx="1.600" ry="1.200" fill={accent} /><rect x="19" y="27" width="2" height="2" rx=".5" fill="#fff" /></g></g>),
-  koala: ({ fg, accent }) => (<g><g className="rfa-head">
-    <circle className="rfa-ear-l" cx="10.500" cy="14" r="5" fill={fg} /><circle className="rfa-ear-r" cx="29.500" cy="14" r="5" fill={fg} />
-    <circle cx="10.500" cy="14" r="2.500" fill={accent} /><circle cx="29.500" cy="14" r="2.500" fill={accent} />
-    <circle cx="20" cy="22" r="10" fill={fg} /><Eyes y={20.500} gap={4} r={1.400} color="#111827" />
-    <ellipse cx="20" cy="24.500" rx="2.800" ry="3.200" fill="#1f2937" /></g></g>),
-  falcon: ({ fg, accent }) => (<g>
-    <path className="rfa-wing-l" d="M10 24c-5 0-6 8-5 11 3-1 6-4 7-7z" fill={accent} /><path className="rfa-wing-r" d="M30 24c5 0 6 8 5 11-3-1-6-4-7-7z" fill={accent} />
-    <g className="rfa-tilt"><path d="M10 22c0-7 4-11 10-11s10 4 10 11c0 5-4 9-10 9s-10-4-10-9z" fill={fg} />
-      <path d="M12 17c3-3 13-3 16 0-3-1-5-1.500-8-1.500S15 16 12 17z" fill={accent} />
-      <Eyes y={20} gap={4} r={1.300} color="#fff" /><polygon points="18,22.500 22,22.500 20,27" fill="#F4B942" /></g></g>),
-  penguin: ({ fg, accent }) => (<g>
-    <ellipse className="rfa-wing-l" cx="9.500" cy="27" rx="2.600" ry="6" fill={fg} /><ellipse className="rfa-wing-r" cx="30.500" cy="27" rx="2.600" ry="6" fill={fg} />
-    <ellipse cx="20" cy="26" rx="9" ry="11" fill={fg} /><ellipse cx="20" cy="28" rx="5.800" ry="8" fill="#fff" />
-    <g className="rfa-tilt"><circle cx="20" cy="15" r="8" fill={fg} /><circle cx="16.500" cy="14" r="2.600" fill="#fff" /><circle cx="23.500" cy="14" r="2.600" fill="#fff" />
-      <g className="rfa-look"><g className="rfa-blink"><circle cx="16.500" cy="14" r="1.100" fill={fg} /><circle cx="23.500" cy="14" r="1.100" fill={fg} /></g></g>
-      <polygon points="17.500,17 22.500,17 20,20.500" fill={accent} /></g></g>),
-  deer: ({ fg, accent }) => (<g><g className="rfa-head">
-    <g stroke="#92400E" strokeWidth="1.500" fill="none" strokeLinecap="round"><path d="M13 12l-3-6M13 12l-5-1M27 12l3-6M27 12l5-1" /></g>
-    <ellipse className="rfa-ear-l" cx="10" cy="16" rx="3.500" ry="2" fill={fg} /><ellipse className="rfa-ear-r" cx="30" cy="16" rx="3.500" ry="2" fill={fg} />
-    <path d="M11 19c0-4 4-6 9-6s9 2 9 6c0 6-4 11-9 11s-9-5-9-11z" fill={fg} /><Eyes y={20} gap={4} r={1.400} color="#1f2937" />
-    <ellipse cx="20" cy="27" rx="2.200" ry="1.600" fill="#1f2937" /></g></g>),
-  bear: ({ fg, accent }) => (<g><g className="rfa-head">
-    <circle className="rfa-ear-l" cx="11" cy="12" r="4" fill={fg} /><circle className="rfa-ear-r" cx="29" cy="12" r="4" fill={fg} />
-    <circle cx="20" cy="21.500" r="10.500" fill={fg} /><ellipse cx="20" cy="25" rx="5" ry="4" fill={accent} />
-    <Eyes y={19} gap={4} r={1.400} color="#1f2937" /><ellipse cx="20" cy="23.500" rx="1.800" ry="1.200" fill="#1f2937" /></g></g>),
-}
-
 const HUMANS = {
-  h_man: { skin: 'tan', hair: '#1f2937', style: 'short', body: '#168B78' },
-  h_man_glasses: { skin: 'light', hair: '#4b2e1f', style: 'short', glasses: true, body: '#0284C7' },
-  h_man_beard: { skin: 'brown', hair: '#1f2937', style: 'short', beard: true, body: '#9A3412' },
-  h_boy_cap: { skin: 'tan', hair: '#DC2626', style: 'cap', body: '#374151' },
-  h_tech: { skin: 'light', hair: '#111827', style: 'short', glasses: true, body: '#0D9488' },
-  h_elder: { skin: 'tan', hair: '#E5E7EB', style: 'short', mustache: true, body: '#64748B' },
-  h_elder_f: { skin: 'tan', hair: '#E5E7EB', style: 'long', body: '#7C3AED' },
-  h_girl_hair: { skin: 'light', hair: '#4b2e1f', style: 'long', body: '#E11D48' },
-  h_girl_bow: { skin: 'tan', hair: '#1f2937', style: 'pony', bow: '#EC4899', body: '#F59E0B' },
-  h_girl_curly: { skin: 'brown', hair: '#1f2937', style: 'curly', body: '#0D9488' },
-  h_girl_bob: { skin: 'light', hair: '#92400E', style: 'short', bow: '#38BDF8', body: '#6366F1' },
-  h_hijab: { skin: 'tan', style: 'hijab', scarf: '#7C3AED', body: '#312E81' },
-  h_hijab2: { skin: 'light', style: 'hijab', scarf: '#0D9488', body: '#115E59' },
+  h_man: { skin: 'tan', hair: INK, style: 'short', body: '#168B78', m: 'nod', eyes: 'stare', lid: 'wink', extra: 'grin' },
+  h_man_glasses: { skin: 'light', hair: '#4b2e1f', style: 'short', glasses: true, body: '#0284C7', m: 'tilt', eyes: 'up', lid: 'blink' },
+  h_man_beard: { skin: 'brown', hair: INK, style: 'short', beard: true, body: '#9A3412', m: 'think', eyes: 'think', lid: 'blink' },
+  h_boy_cap: { skin: 'tan', hair: '#DC2626', style: 'cap', body: '#374151', m: 'hop', eyes: 'dart', lid: 'blink', extra: 'grin' },
+  h_tech: { skin: 'light', hair: '#111827', style: 'short', glasses: true, body: '#0D9488', m: 'type', eyes: 'dart', lid: 'rare' },
+  h_elder: { skin: 'tan', hair: '#E5E7EB', style: 'short', mustache: true, body: '#64748B', m: 'slownod', eyes: 'stare', lid: 'sleepy' },
+  h_elder_f: { skin: 'tan', hair: '#E5E7EB', style: 'long', body: '#7C3AED', m: 'slownod', eyes: 'look', lid: 'squint' },
+  h_girl_hair: { skin: 'light', hair: '#4b2e1f', style: 'long', body: '#E11D48', m: 'sway', eyes: 'stare', lid: 'blink' },
+  h_girl_bow: { skin: 'tan', hair: INK, style: 'pony', bow: '#EC4899', body: '#F59E0B', m: 'tilt', eyes: 'stare', lid: 'wink', extra: 'grin' },
+  h_girl_curly: { skin: 'brown', hair: INK, style: 'curly', body: '#0D9488', m: 'bounce', eyes: 'look', lid: 'blink' },
+  h_girl_bob: { skin: 'light', hair: '#92400E', style: 'short', bow: '#38BDF8', body: '#6366F1', m: 'swing', eyes: 'up', lid: 'blink' },
+  h_hijab: { skin: 'tan', style: 'hijab', scarf: '#7C3AED', body: '#312E81', m: 'sway', eyes: 'look', lid: 'squint' },
+  h_hijab2: { skin: 'light', style: 'hijab', scarf: '#0D9488', body: '#115E59', m: 'nod', eyes: 'down', lid: 'blink' },
 }
-// object-style characters reuse the static glyph and get a whole-group motion class
 export const OBJECT_MOTION = {
   nile_felucca: 'rfa-bob', islamic_lantern: 'rfa-flicker', palm_oasis: 'rfa-sway', pharaoh_crown: 'rfa-shine',
-  lotus: 'rfa-bob', astronaut: 'rfa-floaty', compass: 'rfa-spin', engineer_helmet: 'rfa-tilt', doctor_care: 'rfa-bob', camel: 'rfa-sway'
+  lotus: 'rfa-bob', astronaut: 'rfa-floaty', compass: 'rfa-spin', engineer_helmet: 'rfa-tilt', doctor_care: 'rfa-bob'
 }
 export const ANIMATED_SHAPES = [...Object.keys(ANIMALS), ...Object.keys(HUMANS)]
 export function AnimatedGlyph({ shape, fg, accent, still = false }) {
   const cls = still ? 'rfa rfa-still' : 'rfa'
-  if (ANIMALS[shape]) return <g className={cls}>{ANIMALS[shape]({ fg, accent })}</g>
-  if (HUMANS[shape]) return <g className={cls}><Human {...HUMANS[shape]} /></g>
+  if (ANIMALS[shape]) return <g className={cls}><Back />{ANIMALS[shape]({ fg, accent })}</g>
+  if (HUMANS[shape]) return <g className={cls}><Back /><Human {...HUMANS[shape]} /></g>
   return null
 }
