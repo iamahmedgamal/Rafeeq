@@ -1,20 +1,124 @@
-[
- {
-  "name": "فاين مناديل سحب بريستيج 500 منديل",
-  "nameEn": "Fine Prestige Facial Tissues 500 Sheets",
-  "gtin": "6223016383019",
-  "brand": "Fine",
-  "parent": "Fine Hygienic Holding (Jordan), Nuqul family majority",
-  "origin": "الأردن",
-  "ownership": "عائلة نقل (الأردن) أغلبية، وأقلية مستثمرين من الخليج وسنغافورة",
-  "classification": "reviewed",
-  "campaign": "لا توجد في قوائم المقاطعة",
-  "reason": "فاين مملوكة لمجموعة فاين للورق الصحي بأغلبية عائلة نقل الأردنية، ولم يظهر مالك أمريكي أو إسرائيلي، ولا يوجد سجل مساهمين عام حالي.",
-  "campaignSource": "https://finehh.com/history/",
-  "category": "ورقيات",
-  "aliases": [
-   "Fine",
-   "فاين"
-  ]
- }
-]
+{
+ "schemaVersion": 1,
+ "rows": [
+  {
+   "name": "فاين مناديل تواليت سمارت 8 بكر",
+   "gtin": "6223012889997",
+   "brand": "Fine",
+   "parent": "Fine Hygienic Holding (Jordan), Nuqul family majority",
+   "origin": "الأردن",
+   "ownership": "عائلة نقل (الأردن) أغلبية، وأقلية مستثمرين من الخليج وسنغافورة",
+   "classification": "reviewed",
+   "campaign": "لا توجد في قوائم المقاطعة",
+   "reason": "فاين مملوكة لمجموعة فاين للورق الصحي بأغلبية عائلة نقل الأردنية، ولم يظهر مالك أمريكي أو إسرائيلي، ولا يوجد سجل مساهمين عام حالي.",
+   "campaignSource": "https://finehh.com/history/",
+   "category": "home",
+   "aliases": [
+    "Fine",
+    "فاين"
+   ]
+  },
+  {
+   "name": "فاين مناديل جيب فلافي",
+   "gtin": "6294018813460",
+   "brand": "Fine",
+   "parent": "Fine Hygienic Holding (Jordan), Nuqul family majority",
+   "origin": "الأردن",
+   "ownership": "عائلة نقل (الأردن) أغلبية، وأقلية مستثمرين من الخليج وسنغافورة",
+   "classification": "reviewed",
+   "campaign": "لا توجد في قوائم المقاطعة",
+   "reason": "فاين مملوكة لمجموعة فاين للورق الصحي بأغلبية عائلة نقل الأردنية، ولم يظهر مالك أمريكي أو إسرائيلي، ولا يوجد سجل مساهمين عام حالي.",
+   "campaignSource": "https://finehh.com/history/",
+   "category": "home",
+   "aliases": [
+    "Fine",
+    "فاين"
+   ]
+  },
+  {
+   "name": "فاين مناديل سحب 120 منديل سليم",
+   "gtin": "6294018800507",
+   "brand": "Fine",
+   "parent": "Fine Hygienic Holding (Jordan), Nuqul family majority",
+   "origin": "الأردن",
+   "ownership": "عائلة نقل (الأردن) أغلبية، وأقلية مستثمرين من الخليج وسنغافورة",
+   "classification": "reviewed",
+   "campaign": "لا توجد في قوائم المقاطعة",
+   "reason": "فاين مملوكة لمجموعة فاين للورق الصحي بأغلبية عائلة نقل الأردنية، ولم يظهر مالك أمريكي أو إسرائيلي، ولا يوجد سجل مساهمين عام حالي.",
+   "campaignSource": "https://finehh.com/history/",
+   "category": "home",
+   "aliases": [
+    "Fine",
+    "فاين"
+   ]
+  },
+  {
+   "name": "فاين بيبي حفاضات مقاس 3، 58 حفاضة",
+   "gtin": "6294018803959",
+   "brand": "Fine",
+   "parent": "Fine Hygienic Holding (Jordan), Nuqul family majority",
+   "origin": "الأردن",
+   "ownership": "عائلة نقل (الأردن) أغلبية، وأقلية مستثمرين من الخليج وسنغافورة",
+   "classification": "reviewed",
+   "campaign": "لا توجد في قوائم المقاطعة",
+   "reason": "فاين مملوكة لمجموعة فاين للورق الصحي بأغلبية عائلة نقل الأردنية، ولم يظهر مالك أمريكي أو إسرائيلي، ولا يوجد سجل مساهمين عام حالي.",
+   "campaignSource": "https://finehh.com/history/",
+   "category": "personal",
+   "aliases": [
+    "Fine",
+    "فاين"
+   ]
+  },
+  {
+   "name": "فاين بيبي حفاضات مقاس 3، 80 قطعة",
+   "gtin": "6294018803355",
+   "brand": "Fine",
+   "parent": "Fine Hygienic Holding (Jordan), Nuqul family majority",
+   "origin": "الأردن",
+   "ownership": "عائلة نقل (الأردن) أغلبية، وأقلية مستثمرين من الخليج وسنغافورة",
+   "classification": "reviewed",
+   "campaign": "لا توجد في قوائم المقاطعة",
+   "reason": "فاين مملوكة لمجموعة فاين للورق الصحي بأغلبية عائلة نقل الأردنية، ولم يظهر مالك أمريكي أو إسرائيلي، ولا يوجد سجل مساهمين عام حالي.",
+   "campaignSource": "https://finehh.com/history/",
+   "category": "personal",
+   "aliases": [
+    "Fine",
+    "فاين"
+   ]
+  },
+  {
+   "name": "فاين بيبي حفاضات مقاس 1، 60 قطعة",
+   "gtin": "6294018803362",
+   "brand": "Fine",
+   "parent": "Fine Hygienic Holding (Jordan), Nuqul family majority",
+   "origin": "الأردن",
+   "ownership": "عائلة نقل (الأردن) أغلبية، وأقلية مستثمرين من الخليج وسنغافورة",
+   "classification": "reviewed",
+   "campaign": "لا توجد في قوائم المقاطعة",
+   "reason": "فاين مملوكة لمجموعة فاين للورق الصحي بأغلبية عائلة نقل الأردنية، ولم يظهر مالك أمريكي أو إسرائيلي، ولا يوجد سجل مساهمين عام حالي.",
+   "campaignSource": "https://finehh.com/history/",
+   "category": "personal",
+   "aliases": [
+    "Fine",
+    "فاين"
+   ]
+  },
+  {
+   "name": "فاين بيبي حفاضات حديثي الولادة 18",
+   "gtin": "6251001269475",
+   "brand": "Fine",
+   "parent": "Fine Hygienic Holding (Jordan), Nuqul family majority",
+   "origin": "الأردن",
+   "ownership": "عائلة نقل (الأردن) أغلبية، وأقلية مستثمرين من الخليج وسنغافورة",
+   "classification": "reviewed",
+   "campaign": "لا توجد في قوائم المقاطعة",
+   "reason": "فاين مملوكة لمجموعة فاين للورق الصحي بأغلبية عائلة نقل الأردنية، ولم يظهر مالك أمريكي أو إسرائيلي، ولا يوجد سجل مساهمين عام حالي.",
+   "campaignSource": "https://finehh.com/history/",
+   "category": "personal",
+   "aliases": [
+    "Fine",
+    "فاين"
+   ]
+  }
+ ]
+}

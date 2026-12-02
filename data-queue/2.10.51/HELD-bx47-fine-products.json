@@ -136,5 +136,28 @@
    ],
    "note": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001)."
   }
- ]
+ ],
+ "rows_v1_note": "v1 held rows superseded by BX47 v2; 6294018815075 and 6223016383026 still single-source. 6223016383019 (batch b) moved here: only retailer URL slugs carry the barcode, page bodies not readable by my fetch.",
+ "batch_b_row": {
+  "id": "fine-6223016383019",
+  "name": "فاين مناديل سحب بريستيج 500 منديل",
+  "nameEn": "Fine Prestige Facial Tissues 500 Sheets",
+  "gtin": "6223016383019",
+  "brand": "Fine",
+  "parent": "Fine Hygienic Holding (Jordan), Nuqul family majority",
+  "origin": "الأردن",
+  "ownership": "عائلة نقل (الأردن) أغلبية، وأقلية مستثمرين من الخليج وسنغافورة",
+  "classification": "reviewed",
+  "campaign": "لا توجد في قوائم المقاطعة",
+  "reason": "فاين مملوكة لمجموعة فاين للورق الصحي بأغلبية عائلة نقل الأردنية، ولم يظهر مالك أمريكي أو إسرائيلي، ولا يوجد سجل مساهمين عام حالي.",
+  "campaignSource": "https://finehh.com/history/",
+  "source": "https://www.bestwaysupermarket.com/p/6223016383019",
+  "verifiedAt": "2026-12-02",
+  "category": "ورقيات",
+  "aliases": [
+   "Fine",
+   "فاين"
+  ],
+  "alternatives": []
+ }
 }
