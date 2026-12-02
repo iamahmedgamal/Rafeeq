@@ -678,3 +678,6 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 @media (hover:hover) { .rf-admin-main tbody tr:hover td { background: rgb(var(--c-mint-wash) / .45); } .dark .rf-admin-main tbody tr:hover td { background: rgb(var(--c-brand) / .1); } }
 @media(max-width:380px){.rf-home-intro,.rf-admin-page-header{padding:12px}.rf-home .rf-service-card{overflow-wrap:anywhere}.rf-admin-main th,.rf-admin-main td{padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){.rf-home .rf-service-card,.rf-a-card,.rf-appbar{transition:none!important;animation:none!important}.rf-home .rf-service-card:active{transform:none}}
+
+/* Dashboard: dark page edge and scrollbar, no white strip at the corner. */
+:root:has(.rf-admin-shell) { color-scheme: dark; background-color: #0a1a1c; }
