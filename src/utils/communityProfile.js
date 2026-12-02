@@ -40,7 +40,7 @@ export const PRO_NAME_COLORS = [
 export const STAFF_TAG_SUGGESTIONS = [
   { label: 'فريق رفيق', bg: '#123F46', text: '#F4B942' },
   { label: 'مؤسس رفيق', bg: '#7C2D12', text: '#FDE68A' },
-  { label: 'مشرف اسأل مجرّب', bg: '#1E3A8A', text: '#BAE6FD' },
+  { label: 'مشرف اسأل مجرب', bg: '#1E3A8A', text: '#BAE6FD' },
   { label: 'خبير معتمد', bg: '#065F46', text: '#A7F3D0' },
   { label: 'VIP داعم', bg: '#4C1D95', text: '#DDD6FE' }
 ]

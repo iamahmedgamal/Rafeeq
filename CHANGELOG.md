@@ -5,6 +5,7 @@
 - Vaccine date fixes, gas wording and CNG 13 EGP row, poison center number, account-deletion write chunking.
 - Data: brand patch K, BX37/BX38 (Reckitt), products batch a.
 - Version floor 380 (site build; may diverge from Play 379).
+- Launch build ships with empty release notes (Ahmed 02/12/2026); notes start with the first post-launch update.
 
 ## 2.10.49 (source candidate, 2026-12-01)
 

@@ -240,8 +240,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       </section>}
 
       {(()=>{const cm=(cards||[]).find(c=>c.id==='community');if(!cm||editOrder||(disabledTabs||[]).includes('community')||liveSection(live,'community').state==='hidden')return null
-        return <section aria-label="اسأل مجرّب" data-testid="home-ask-banner" className="rounded-[20px] bg-gradient-to-br from-brand to-nile p-3 text-white">
-          <h2 className="text-lg font-extrabold">اسأل مجرّب</h2>
+        return <section aria-label="اسأل مجرب" data-testid="home-ask-banner" className="rounded-[20px] bg-gradient-to-br from-brand to-nile p-3 text-white">
+          <h2 className="text-lg font-extrabold">اسأل مجرب</h2>
           <button type="button" onClick={()=>openPortal('community')} className="rf-tap mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-brass px-4 py-2.5 text-sm font-extrabold text-nile"><MessageCircle size={16}/>اسأل سؤالك دلوقتي</button>
         </section>})()}
 

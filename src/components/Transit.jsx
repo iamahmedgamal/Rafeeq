@@ -258,7 +258,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
         }} className="inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 rounded-full border border-line bg-transparent px-2 text-xs font-bold text-nile dark:border-night-line dark:text-slate-200"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة'}</button>}
         {sub!=='community'&&<button aria-label="اقترح خط مواصلات" onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 px-1 text-xs font-bold text-slate-600 dark:text-slate-300"><Plus size={12}/>اقترح خط</button>}
-        {onOpenCommunity&&<button onClick={onOpenCommunity} className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap px-1 text-xs font-bold text-slate-600 dark:text-slate-300"><MessageCircle size={12} aria-hidden="true"/> اسأل مجرّب</button>}
+        {onOpenCommunity&&<button onClick={onOpenCommunity} className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap px-1 text-xs font-bold text-slate-600 dark:text-slate-300"><MessageCircle size={12} aria-hidden="true"/> اسأل مجرب</button>}
       </div>
     </div>
 
