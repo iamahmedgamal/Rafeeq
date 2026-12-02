@@ -386,7 +386,7 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
       title={av.label}
     >
       <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
-        {ANIMATED_SHAPES.includes(av.shape)?<AnimatedGlyph shape={av.shape} fg={av.fg} accent={av.accent} still={still}/>:OBJECT_MOTION[av.shape]?<g className={`rfa ${OBJECT_MOTION[av.shape]}${still?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} /></g>:<ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} />}
+        {ANIMATED_SHAPES.includes(av.shape)?<AnimatedGlyph shape={av.shape} fg={av.fg} accent={av.accent} still={still||!av.proOnly}/>:OBJECT_MOTION[av.shape]?<g className={`rfa ${OBJECT_MOTION[av.shape]}${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} /></g>:<ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} />}
       </svg>
     </div>
   )
