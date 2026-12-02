@@ -206,12 +206,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             </span>
           </div>
           {np
-            ?<div className="mt-1 flex items-baseline justify-between gap-3">
-              <div className="flex min-w-0 items-baseline gap-2">
-                <p className="shrink-0 whitespace-nowrap text-[21px] font-extrabold leading-none">{np.label}</p>
+            ?<div className="mt-1 flex items-baseline justify-between gap-2">
+              <div className="flex min-w-0 flex-col items-start gap-1 min-[360px]:flex-row min-[360px]:items-baseline min-[360px]:gap-2">
+                <p className="shrink-0 whitespace-nowrap text-[19px] font-extrabold leading-none min-[360px]:text-[21px]">{np.label}</p>
                 <span className="min-w-0 whitespace-nowrap text-[11px] text-white/80 rf-num min-[360px]:text-xs">{remainingAr((hrs||0)*60+mins)}</span>
               </div>
-              <p className="text-[21px] font-extrabold leading-none rf-num whitespace-nowrap">{formatPrayerTime(np.time,lang)}</p>
+              <p className="shrink-0 text-[19px] font-extrabold leading-none rf-num whitespace-nowrap min-[360px]:text-[21px]">{formatPrayerTime(np.time,lang)}</p>
             </div>
             :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
           {np&&prayerProgress&&<div className="mt-3" role="progressbar" aria-label={`الوقت المنقضي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={prayerProgress.pct}>
@@ -250,7 +250,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         {weather
           ?<span className="flex min-w-0 items-center gap-1.5 text-nile dark:text-slate-200">
             <CloudSun size={14} className="shrink-0 text-brand"/>
-            <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span><span className="hidden min-[360px]:inline"> · {weather.label}</span></span>
+            <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span><span className="hidden min-[400px]:inline"> · {weather.label}</span></span>
           </span>
           :<span/>}
         {sectionActive('abroad')&&fx?.rates?.USD&&<button data-testid="home-fx-original" type="button" onClick={()=>openPortal('abroad',{section:'currency'})} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
