@@ -1,0 +1,20 @@
+OK brand-patch-2026-12-02-l: Big Babol -> not-boycotted-verified (2 sources in patch, first https one used as source)
+OK brand-patch-2026-12-02-l: Lino -> egypt-local-verified (2 sources in patch, first https one used as source)
+OK brand-patch-2026-12-02-l: Dina Farms -> egypt-local-verified (2 sources in patch, first https one used as source)
+OK brand-patch-2026-12-02-l: El Rashidi El Mizan -> not-boycotted-verified (2 sources in patch, first https one used as source)
+OK brand-patch-2026-12-02-m: Halwani -> not-boycotted-verified (2 sources in patch, first https one used as source)
+OK brand-patch-2026-12-02-m: Sunbulah -> not-boycotted-verified (2 sources in patch, first https one used as source)
+OK brand-patch-2026-12-02-m: Freymas -> not-boycotted-verified (2 sources in patch, first https one used as source)
+OK brand-patch-2026-12-02-n: Lamar -> egypt-local-verified (2 sources in patch, first https one used as source)
+OK brand-patch-2026-12-02-n: Own -> egypt-local-verified (2 sources in patch, first https one used as source)
+OK brand-patch-2026-12-02-n: Imtenan -> egypt-local-verified (2 sources in patch, first https one used as source)
+DIFF Big Babol: new
+DIFF Lino: new
+DIFF Dina Farms: replace (bundled tier egypt-local-verified)
+DIFF El Rashidi El Mizan: new
+DIFF Halwani: replace (bundled tier not-boycotted-verified)
+DIFF Sunbulah: new
+DIFF Freymas: new
+DIFF Lamar: replace (bundled tier egypt-local-verified)
+DIFF Own: new
+DIFF Imtenan: replace (bundled tier egypt-local-verified)
