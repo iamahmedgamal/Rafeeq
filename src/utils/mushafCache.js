@@ -1,10 +1,12 @@
 export const MUSHAF_CACHE_NAME = 'rafeeq-mushaf-v12_1'
 // Pinned to an exact commit of the open-license MushafDatabase repo (folder "SVG V1.01").
+// Served from our own fork (iamahmedgamal) so upstream deletion can never break downloads;
+// same commit hash, served free via jsDelivr with the raw GitHub URL as fallback.
 export const MUSHAF_CDN_REF = 'ae5786ab08597f8123575dec4e774f1eca195e0f'
 export const MUSHAF_FOLDER = 'SVG%20V1.01'
-export const MUSHAF_CDN_BASE = `https://cdn.jsdelivr.net/gh/mushafdatabase/MushafDatabase-Ligature-Based-SVG@${MUSHAF_CDN_REF}/${MUSHAF_FOLDER}`
+export const MUSHAF_CDN_BASE = `https://cdn.jsdelivr.net/gh/iamahmedgamal/MushafDatabase-Ligature-Based-SVG@${MUSHAF_CDN_REF}/${MUSHAF_FOLDER}`
 // Fallback if jsDelivr is blocked or refuses a large repo
-export const MUSHAF_RAW_BASE = `https://raw.githubusercontent.com/mushafdatabase/MushafDatabase-Ligature-Based-SVG/${MUSHAF_CDN_REF}/${MUSHAF_FOLDER}`
+export const MUSHAF_RAW_BASE = `https://raw.githubusercontent.com/iamahmedgamal/MushafDatabase-Ligature-Based-SVG/${MUSHAF_CDN_REF}/${MUSHAF_FOLDER}`
 export const MIN_SVG_BYTES = 400
 
 // Official Madinah Mushaf 604-page Juz starting pages

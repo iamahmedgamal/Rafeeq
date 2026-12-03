@@ -5,7 +5,7 @@ import RateReport from './RateReport'
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import { db, ensureAuth } from '../firebase'
 import { APP_VERSION, APP_BUILD } from '../utils/updater'
-import { fxAgeLabel, orderedRates } from '../utils/fxLabels'
+import { orderedRates } from '../utils/fxLabels'
 import { embassyDetailsFor, embassyMapAllowed } from '../utils/embassyDetails'
 import EmbassySelector from './EmbassySelector'
 import { useEffect, useState } from 'react'
@@ -71,8 +71,8 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
             <button type="button" onClick={refreshRates} disabled={ratesLoading} className="rounded-lg border border-softgray px-2 py-1 text-xs font-bold text-brand disabled:opacity-50">{ratesLoading ? 'جارٍ التحقق…' : 'تحديث'}</button>
           </div>
           <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">سعر بيع البنك المركزي للاستعلام، مش سعر تنفيذ في البنك.</p>
-          <p className="text-xs leading-5 text-slate-500">تحديث السعر: {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)} · المصدر: <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="text-brand underline">جنيه</a> · مراجعة كل ساعة</p>
-          {rates.stale && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">{fxAgeLabel(rates.effectiveAt?.[convCur] || rates.updatedAt) || 'تعذّر التحديث'}. تعذّر التحديث دلوقتي، المعروض آخر سعر محفوظ.</p>}
+          <p className="text-xs leading-5 text-slate-500">آخر تغيير في السعر: {exchangeUpdatedLabel(rates.effectiveAt?.[convCur] || rates.updatedAt)}<br />آخر فحص: {exchangeUpdatedLabel(rates.fetchedAt)} · المصدر: <a href={rates.sourceUrl} target="_blank" rel="noreferrer" className="text-brand underline">جنيه</a> · مراجعة كل ساعة</p>
+          {rates.fetchedAt && Date.now() - Date.parse(rates.fetchedAt) > 2 * 3600000 && <p role="status" className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-200">الأسعار ممكن تكون قديمة، بنحاول نحدّث. المعروض آخر سعر محفوظ.</p>}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 text-xs">
             {orderedRates(rates.rates).map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-paper px-3 py-2 dark:bg-night">

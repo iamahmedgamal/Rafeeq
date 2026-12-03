@@ -273,7 +273,7 @@ function AdminSession({s}){
   const [newTplWeekday,setNewTplWeekday]=useState('0')
   const [newTplTab,setNewTplTab]=useState('worship')
   const [socialPostTitle,setSocialPostTitle]=useState('تحديث جديد في تطبيق رفيق')
-  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، وتابع صحة أسرتك ومصحفك أوفلاين في تطبيق واحد.')
+  const [socialPostBody,setSocialPostBody]=useState('اعرف الأوراق والرسوم الرسمية، خطوط المترو والترددي، وتابع صحة أسرتك ومصحفك أوفلاين بعد أول تحميل في تطبيق واحد.')
   const [socialPostTag,setSocialPostTag]=useState('رفيق · دليلك اليومي في مصر')
 
   const buildSettingsPayload=()=>({

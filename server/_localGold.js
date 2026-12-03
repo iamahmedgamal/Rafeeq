@@ -3,16 +3,17 @@ import {fromFsDoc,getGoogleAccessToken,getServiceAccount,partialUpdateWrite,veri
 export const GOLD_FEED_URL='https://getdaleelak.com/api/v1/feed.json?asset=gold-24k,gold-21k,gold-18k,gold-pound'
 export const GOLD_REFRESH_MS=3600000
 let pending=null
-const result=(snapshot,now,stale,retryAtMs)=>({snapshot:validLocalGold(snapshot,now)?snapshot:null,stale,retryAtMs:Number.isFinite(retryAtMs)?retryAtMs:null})
+// lastSuccessMs is when OUR last successful refresh ran; UIs key staleness off it, never off the provider timestamp.
+const result=(snapshot,now,stale,retryAtMs,lastSuccessMs=null)=>({snapshot:validLocalGold(snapshot,now)?snapshot:null,stale,retryAtMs:Number.isFinite(retryAtMs)?retryAtMs:null,lastSuccessMs:Number.isFinite(lastSuccessMs)?lastSuccessMs:null})
 // CAS reserves the hourly slot durably before calling the public API, including failures.
 export async function refreshSharedGold({read,reserve,finish,upstream,now=Date.now()}) {
  const row=await read(),state=row?.state||{}
  const last=state.lastAttemptMs,retry=state.retryAtMs
  if((last!==undefined&&(!Number.isFinite(last)||last>now+300000))||(retry!==undefined&&!Number.isFinite(retry)))return result(null,now,true,null)
  const next=Math.max((last||0)+GOLD_REFRESH_MS,retry||0)
- if(now<next)return result(state.snapshot,now,!validLocalGold(state.snapshot,now)||state.lastSuccessMs!==last,next)
+ if(now<next)return result(state.snapshot,now,!validLocalGold(state.snapshot,now)||state.lastSuccessMs!==last,next,state.lastSuccessMs)
  const version=await reserve(row,{lastAttemptMs:now,retryAtMs:now+GOLD_REFRESH_MS})
- if(!version){const winner=(await read())?.state||{};return result(winner.snapshot,now,true,winner.retryAtMs)}
+ if(!version){const winner=(await read())?.state||{};return result(winner.snapshot,now,true,winner.retryAtMs,winner.lastSuccessMs)}
  let retryAtMs=now+GOLD_REFRESH_MS
  try {
   const response=await upstream()
@@ -20,8 +21,8 @@ export async function refreshSharedGold({read,reserve,finish,upstream,now=Date.n
   const snapshot=response.ok?prepareLocalGold(response.body,now):null
   if(!snapshot)throw Error('unavailable')
   if(!await finish(version,{snapshot,retryAtMs,lastSuccessMs:now}))throw Error('storage')
-  return result(snapshot,now,false,retryAtMs)
- }catch{if(retryAtMs>now+GOLD_REFRESH_MS)await finish(version,{retryAtMs}).catch(()=>false);return result(state.snapshot,now,true,retryAtMs)}
+  return result(snapshot,now,false,retryAtMs,now)
+ }catch{if(retryAtMs>now+GOLD_REFRESH_MS)await finish(version,{retryAtMs}).catch(()=>false);return result(state.snapshot,now,true,retryAtMs,state.lastSuccessMs)}
 }
 async function goldStorageDependencies() {
   const account = getServiceAccount()

@@ -20,7 +20,8 @@ export default function HolidaysCard() {
   return <div className="rounded-2xl border border-line bg-white px-3 py-1 shadow-sm dark:border-night-line dark:bg-night-2" data-testid="holidays-card">
     <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex min-h-11 w-full items-center gap-2 text-right">
       <CalendarDays size={18} aria-hidden="true" className="shrink-0 text-brand dark:text-mint" />
-      <span className="min-w-0 flex-1 truncate text-xs font-bold text-nile dark:text-white">{next.name} <span className="rf-num font-semibold text-slate-600 dark:text-slate-300">· {isoToDmy(next.date)} · {when}</span></span>
+      <span className="min-w-0 flex-1 truncate text-xs font-bold text-nile dark:text-white">{next.name}</span>
+      <span className="rf-num shrink-0 whitespace-nowrap text-xs font-semibold text-slate-600 dark:text-slate-300">· {isoToDmy(next.date)} · {when}</span>
       <ChevronDown size={16} aria-hidden="true" className={'shrink-0 text-slate-400 transition-transform ' + (open ? 'rotate-180' : '')} />
     </button>
     {open && <div className="mt-3 space-y-2 border-t border-line pt-3 dark:border-night-line">

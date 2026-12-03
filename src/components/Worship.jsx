@@ -1080,6 +1080,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
       {sub === 'quran' && (
         <div className="space-y-3">
+          {cachedCount === 0 && !dlState.busy && (
+            <div className="rounded-3xl border border-brand/25 bg-brand/5 p-4 dark:border-brand/30">
+              <p className="text-sm font-extrabold text-nile dark:text-white">المصحف كامل، أوفلاين بعد أول تحميل</p>
+              <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">حمّل الـ604 صفحة مرة واحدة (يُفضل على واي فاي) واقرأ بعدها من غير نت. لو التحميل اتقطع، دوس نفس الزرار وهيكمّل من حيث وقف — المحفوظ مش بيضيع.</p>
+              <button onClick={() => startDownload(1, 604)} className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-extrabold text-white"><Download size={14} aria-hidden="true"/> تحميل المصحف كاملاً</button>
+            </div>
+          )}
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -1105,7 +1112,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
           {showTools && <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-bold">التحميل للقراءة بدون إنترنت</span>
+              <span className="text-xs font-bold">التحميل مرة واحدة للقراءة بدون إنترنت — لو اتقطع يكمّل من حيث وقف</span>
               <span className="text-xs font-bold text-emerald">{cachedCount} / 604 صفحة محفوظة</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -1191,8 +1198,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               {prayerProg && (
                 <div>
                   <div className="flex items-center justify-between text-xs font-extrabold">
-                    <span className="whitespace-nowrap">الصلاة القادمة: {prayerProg.nextLabel}</span>
-                    <span className={'tabular-nums '+(prayerProg.minsLeft <= 15 ? 'font-bold text-amber-700 dark:text-amber-300' : '')} style={prayerProg.minsLeft <= 15 ? undefined : { color: 'rgb(var(--rf-brand-text))' }}>{remainingAr(prayerProg.minsLeft)}</span>
+                    <span className="min-w-0 truncate">الصلاة الجاية: {prayerProg.nextLabel}</span>
+                    <span className={'shrink-0 whitespace-nowrap tabular-nums '+(prayerProg.minsLeft <= 15 ? 'font-bold text-amber-700 dark:text-amber-300' : '')} style={prayerProg.minsLeft <= 15 ? undefined : { color: 'rgb(var(--rf-brand-text))' }}>{remainingAr(prayerProg.minsLeft)}</span>
                   </div>
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
                     <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? '#D9A93E' : 'rgb(var(--c-brand))' }} />

@@ -1,6 +1,8 @@
 import {useState,useEffect} from 'react'
 import MonthInput from './ui/MonthInput.jsx'
-import {ExternalLink,Info, Camera, BookText} from 'lucide-react'
+import {ExternalLink,Info, Camera, BookText, Utensils, Bus, Pill, Zap, GraduationCap, Package, Banknote} from 'lucide-react'
+// Line icons for budget categories, matching the مصروفاتك icon set (no emoji).
+const CAT_ICONS={food:Utensils,transit:Bus,health:Pill,bills:Zap,schools:GraduationCap,other:Package}
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import {EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {budgetPeriod, monthBudget, parseAmount} from '../utils/budgetTotals'
@@ -19,7 +21,8 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
   const [smartInput,setSmartInput]=useState('')
   const [voiceBusy,setVoiceBusy]=useState(false)
   const [voiceMsg,setVoiceMsg]=useState('')
-  const [monthlyLimit,setMonthlyLimit]=useState(()=>Number(localStorage.getItem('rfq_monthly_budget_limit')||12000))
+  // No default limit: the budget figures stay hidden until the user sets their own number.
+  const [monthlyLimit,setMonthlyLimit]=useState(()=>{const v=localStorage.getItem('rfq_monthly_budget_limit');return v?Number(v):null})
   const [month,setMonth]=useState(budgetPeriod)
   const [visibleEntries,setVisibleEntries]=useState(8)
   const [entryKind,setEntryKind]=useState('expense')
@@ -91,7 +94,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
         </div>
         <div className="flex items-center gap-1.5 text-xs">
           <label htmlFor="rfq-monthly-limit" className="text-slate-500">{en?'Monthly limit':'هدف الميزانية'}</label>
-          <input id="rfq-monthly-limit" type="number" min="500" step="500" value={monthlyLimit} onChange={e=>{const v=Math.max(500,Number(e.target.value)||10000);setMonthlyLimit(v);try{localStorage.setItem('rfq_monthly_budget_limit',String(v))}catch{}}} className="w-24 rounded-lg border border-line bg-paper px-2 py-1 font-extrabold text-nile dark:border-night-line dark:bg-night dark:text-mint"/>
+          <input id="rfq-monthly-limit" type="number" min="500" step="500" value={monthlyLimit??''} placeholder="—" onChange={e=>{const raw=e.target.value;if(!raw){setMonthlyLimit(null);try{localStorage.removeItem('rfq_monthly_budget_limit')}catch{}return}const v=Math.max(500,Number(raw)||10000);setMonthlyLimit(v);try{localStorage.setItem('rfq_monthly_budget_limit',String(v))}catch{}}} className="w-24 rounded-lg border border-line bg-paper px-2 py-1 font-extrabold text-nile dark:border-night-line dark:bg-night dark:text-mint"/>
         </div>
       </div>
 
@@ -120,16 +123,16 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
 
       {(()=>{
         const grandTotal=budget.spending
-        const rem=monthlyLimit-grandTotal
-        const pct=Math.min(100,Math.round((grandTotal/Math.max(1,monthlyLimit))*100))
+        const rem=monthlyLimit==null?null:monthlyLimit-grandTotal
+        const pct=monthlyLimit==null?0:Math.min(100,Math.round((grandTotal/Math.max(1,monthlyLimit))*100))
         return <div className="space-y-2 rounded-xl bg-paper p-3 dark:bg-night">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
             <span>{en?'Recorded spending':'المصروف الفعلي'} · <strong className="text-brand">{grandTotal} {en?'EGP':'ج.م'}</strong></span>
-            <span className={rem>=0?'text-emerald':'text-rose-600'}>{rem>=0?`متبقي من الميزانية: ${rem} ج.م`:`تجاوزت الميزانية بـ ${Math.abs(rem)} ج.م`}</span>
+            {rem!=null&&<span className={rem>=0?'text-emerald':'text-rose-600'}>{rem>=0?`متبقي من الميزانية: ${rem} ج.م`:`تجاوزت الميزانية بـ ${Math.abs(rem)} ج.م`}</span>}
           </div>
           <p>{en?'Recorded income':'الدخل المسجل'} · {budget.income} {en?'EGP':'ج.م'}</p>
           <label className="flex items-center gap-2"><input type="checkbox" checked={budgetAlert} onChange={event=>{setBudgetAlert(event.target.checked);localStorage.setItem('rfq_budget_alert',event.target.checked?'1':'0')}}/>{en?'Show budget warning here':'ورّيني تنبيه الميزانية هنا'}</label>
-          {budgetAlert&&pct>=80&&<p role="status" className="font-bold text-amber-800 dark:text-amber-200">{en?'Recorded spending reached 80% of the monthly limit.':'المصروف المسجل وصل لـ80٪ أو أكتر من الميزانية.'}</p>}
+          {budgetAlert&&monthlyLimit!=null&&pct>=80&&<p role="status" className="font-bold text-amber-800 dark:text-amber-200">{en?'Recorded spending reached 80% of the monthly limit.':'المصروف المسجل وصل لـ80٪ أو أكتر من الميزانية.'}</p>}
           <div className="h-2 w-full overflow-hidden rounded-full bg-white dark:bg-night-2" role="progressbar" aria-label={en?'Monthly budget usage':'المصروف من الميزانية'} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
             <div className={'h-full rounded-full transition-all '+(pct>=90?'bg-rose-600':pct>=75?'bg-amber-500':'bg-brand')} style={{width:`${pct}%`}}/>
           </div>
@@ -137,7 +140,8 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
             <div className="max-h-36 overflow-y-auto space-y-1 pt-1">
               {budget.rows.slice(0,visibleEntries).map(ex=>(
                 <div key={ex.id} className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 text-xs dark:bg-night-2">
-                  <div className="min-w-0 truncate">
+                  <div className="flex min-w-0 items-center gap-1.5 truncate">
+                    {(()=>{const Icon=ex.kind==='income'?Banknote:(CAT_ICONS[ex.category]||Package);return <Icon size={14} className="shrink-0 text-brand" aria-hidden="true"/>})()}
                     <span className="font-bold text-nile dark:text-white">{ex.note}</span>
                     <span className="mx-1 text-xs text-slate-400">· {ex.categoryLabel}</span>
                   </div>
@@ -205,11 +209,11 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
           const blob=await generateServiceSummaryCardPng({
             name:'ملخص فواتير وميزانية البيت الشهرية',
             badge:'ميزانية البيت · رفيق',
-            subtitle:`إجمالي الشهر التقديري: ${total} ج.م · الحد الشهري: ${monthlyLimit} ج.م`,
+            subtitle:`إجمالي الشهر التقديري: ${total} ج.م${monthlyLimit!=null?` · الحد الشهري: ${monthlyLimit} ج.م`:''}`,
             detailsTitle:'تفاصيل المصروفات',
             stepsTitle:'المتبقي من الميزانية',
             docs:billRows,
-            steps:[`المتبقي من ميزانية الشهر (${monthlyLimit} ج.م): ${Math.max(0,monthlyLimit-total)} ج.م`]
+            steps:monthlyLimit!=null?[`المتبقي من ميزانية الشهر (${monthlyLimit} ج.م): ${Math.max(0,monthlyLimit-total)} ج.م`]:[]
           })
           await shareOrDownloadPngBlob(blob,'rafeeq-monthly-budget.png','ملخص ميزانية وفواتير البيت — رفيق')
         }} className="rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white shadow-sm"><Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة الفواتير والميزانية (صورة)</button>

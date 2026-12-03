@@ -116,14 +116,14 @@ export function solveMetroRoute(from,to,includeLine4=false){
   return {from,to,count,minutes,fare,interchanges,steps}
 }
 
-// حاسبة الأتوبيس الترددي الدائري (BRT) — مستخلصة من شرائح تطبيق اسلك ووزارة النقل
+// حاسبة الأتوبيس الترددي الدائري (BRT) — الشرائح المؤكدة رسميًا فقط (بوابة محافظة القاهرة، صفحة BRT، وGARB عن وزارة النقل): حتى 4 محطات 5 ج، حتى 10 محطات 10 ج، حتى 14 محطة 15 ج. الشرائح الأعلى لم تتأكد من مصدر رسمي فلا يُعرض لها سعر (fare=null).
 export function solveBrtRoute(from,to){
   const list=BRT_ROUTE.stations
   const i1=list.indexOf(from),i2=list.indexOf(to)
   if(i1===-1||i2===-1||i1===i2)return null
   const steps=i1<i2?list.slice(i1,i2+1):list.slice(i2,i1+1).reverse()
   const count=steps.length
-  const fare=count<=4?5:count<=10?10:count<=14?15:count<=18?20:count<=22?25:count<=26?30:35
+  const fare=count<=4?5:count<=10?10:count<=14?15:null
   const minutes=Math.max(5,(count-1)*3)
   return {from,to,count,fare,minutes,steps}
 }
@@ -540,12 +540,10 @@ export const BRT_ROUTE = {
   fares: [
     { label: 'حتى 4 محطات', price: '5 ج' },
     { label: 'حتى 10 محطات', price: '10 ج' },
-    { label: 'حتى 14 محطة', price: '15 ج' },
-    { label: 'حتى 18 محطة', price: '20 ج' },
-    { label: 'حتى 22 محطة', price: '25 ج' },
-    { label: 'حتى 26 محطة', price: '30 ج' },
-    { label: 'حتى 30 محطة', price: '35 ج' }
+    { label: 'حتى 14 محطة', price: '15 ج' }
   ],
+  faresSource: 'بوابة محافظة القاهرة (صفحة الأتوبيس الترددي BRT) والهيئة العامة لنقل الركاب بالإسكندرية (GARB)، عن وزارة النقل',
+  faresNote: 'رحلات أكثر من 14 محطة: السعر غير مؤكد من مصدر رسمي حاليًا، فلا نعرض له رقمًا.',
   stations: [
     'الإسكندرية الزراعي', 'العقيد أحمد عبد الرحيم', 'شبرا - بنها', 'بهتيم', 'مسطرد',
     'الخصوص', 'المرج (تبادلية مترو 1)', 'القلج / محمد نجيب', 'مؤسسة الزكاة', 'الفريق إبراهيم عرابي',

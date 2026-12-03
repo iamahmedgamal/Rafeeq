@@ -56,6 +56,10 @@ test('V1.7.0 Transit enrichment from Eslek: 12 LRT stations, 22 East Monorail, 1
   const brtRes = solveBrtRoute('الإسكندرية الزراعي', 'عدلي منصور (تبادلية مترو 3 وLRT)')
   assert.ok(brtRes && brtRes.count === 12 && brtRes.fare === 15)
 
+  // Trips above the officially confirmed tiers show no price, never a press-derived one.
+  const brtFar = solveBrtRoute('الإسكندرية الزراعي', 'صن كابيتال (طريق الفيوم)')
+  assert.ok(brtFar && brtFar.count === 30 && brtFar.fare === null)
+
   const lrtRes = solveLrtOrMonorailRoute('lrt', 'عدلي منصور', 'مدينة الفنون والثقافة')
   assert.ok(lrtRes && lrtRes.count === 10 && lrtRes.fare === 20)
 

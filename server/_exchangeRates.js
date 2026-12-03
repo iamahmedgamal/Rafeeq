@@ -25,7 +25,9 @@ export function fxRefreshDecision(state, now) {
 
 function response(snapshot, stale, reason, retryAtMs, now, detail) {
   const safe = validStoredFx(snapshot, now) ? snapshot : null
-  return { snapshot: safe, stale: Boolean(stale), reason, retryAtMs: Number.isFinite(retryAtMs) ? retryAtMs : null, ...(detail ? { detail } : {}) }
+  // providerUpdatedAt is the provider's own timestamp (CBE rates can sit unchanged for days);
+  // fetchedAt is when OUR last successful refresh ran. UIs must key staleness off fetchedAt only.
+  return { snapshot: safe, stale: Boolean(stale), reason, retryAtMs: Number.isFinite(retryAtMs) ? retryAtMs : null, providerUpdatedAt: safe?.updatedAt || null, fetchedAt: safe?.fetchedAt || null, ...(detail ? { detail } : {}) }
 }
 
 // Storage CAS reserves an attempt before any provider call. Failed calls/crashes consume the slot.
@@ -52,7 +54,7 @@ export async function refreshSharedFx({ read, reserve, finish, upstream, now = D
     if (!result.ok) throw Error('upstream_' + result.status)
     const snapshot = normalizeGenehFx(result.body, now)
     if (!snapshot) throw Error('invalid')
-    const saved = await finish(reserved, { snapshot, retryAtMs })
+    const saved = await finish(reserved, { snapshot, retryAtMs, lastSuccessMs: now })
     // Do not claim durable success if the state write failed. The reserved slot still holds.
     if (!saved) return response(state.snapshot, true, 'storage', retryAtMs, now)
     return response(snapshot, false, 'refreshed', retryAtMs, now)
@@ -102,6 +104,17 @@ async function storageDependencies(key) {
       return { ok: true, status: 200, body: rows }
     }
   }
+}
+
+// Secret-guarded hourly refresh (public-repo cron workflow). Bypasses user auth by design;
+// the hourly slot gate in fxRefreshDecision still bounds upstream calls to one per hour.
+export async function refreshFxFromCron() {
+  const key = process.env.GENEH_API_KEY
+  if (!key) return { ok: false, reason: 'configuration' }
+  const deps = await storageDependencies(key)
+  const r = await refreshSharedFx({ ...deps, now: Date.now() })
+  return { ok: Boolean(r.snapshot) && !r.stale, reason: r.reason, detail: r.detail || null,
+           fetchedAt: r.snapshot?.fetchedAt || null }
 }
 
 export async function handleExchangeRates(req, res) {

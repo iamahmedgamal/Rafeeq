@@ -142,7 +142,13 @@ export default function SectionTutorial({ tab, openSignal = 0 }) {
 
   useEffect(() => {
     if (!data) { setOpen(false); return }
-    try { setOpen(localStorage.getItem(`rfq_tut_${tab}`) !== '1') } catch { setOpen(false) }
+    try {
+      const seen = localStorage.getItem(`rfq_tut_${tab}`) === '1'
+      setOpen(!seen)
+      // Mark seen on auto-open, not only on explicit dismiss: leaving the section without
+      // dismissing must not make the guide reappear on the next entry.
+      if (!seen) localStorage.setItem(`rfq_tut_${tab}`, '1')
+    } catch { setOpen(false) }
   }, [tab])
 
   useEffect(() => { if (openSignal && data) setOpen(true) }, [openSignal])

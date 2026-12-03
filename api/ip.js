@@ -1,6 +1,7 @@
 import {handlePriceSubscriptions} from '../server/_priceSubscriptions.js'
 import { handleLocalGold } from '../server/_localGold.js'
-import { handleExchangeRates } from '../server/_exchangeRates.js'
+import { handleExchangeRates, refreshFxFromCron } from '../server/_exchangeRates.js'
+import { getSharedGold } from '../server/_localGold.js'
 import { handleExchangeRates as handleLegacyExchangeRates } from '../server/_exchangeRatesLegacy.js'
 import { applyCors } from '../server/_cors.js'
 
@@ -73,6 +74,20 @@ async function handleRadio(req, res) {
 export default async function handler(req, res) {
   if (applyCors(req, res)) return
   if (req.method === 'OPTIONS') return res.status(204).end()
+  // Hourly price refresh triggered by the public-repo cron workflow. No user auth:
+  // only the CRON_SECRET bearer token works, and both refreshers keep their own hourly slot gates.
+  if (req.query?.action === 'refresh_prices_cron') {
+    res.setHeader('Cache-Control', 'no-store')
+    const secret = process.env.CRON_SECRET
+    if (req.method !== 'POST' || !secret || req.headers['authorization'] !== `Bearer ${secret}`)
+      return res.status(401).json({ error: 'auth' })
+    const [fx, gold] = await Promise.allSettled([refreshFxFromCron(), getSharedGold()])
+    return res.status(200).json({
+      fx: fx.status === 'fulfilled' ? fx.value : { ok: false, reason: 'error' },
+      gold: gold.status === 'fulfilled'
+        ? { ok: Boolean(gold.value.snapshot) && !gold.value.stale, generatedAt: gold.value.snapshot?.generatedAt || null }
+        : { ok: false, reason: 'error' } })
+  }
   if (req.query?.action === 'daily_gold_preferences') return handlePriceSubscriptions(req, res)
   if (req.query?.action === 'local_gold_v1') return handleLocalGold(req, res)
   // Versioned fixed action preserves installed300's source contract and attribution.

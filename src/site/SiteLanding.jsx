@@ -288,7 +288,7 @@ export default function SiteLanding() {
             </div>
             <p className="rs-cta-note">{tx('رفيق دليل مستقل وغير حكومي، ولا يمثل أي جهة رسمية. راجع المصدر الحكومي قبل أي إجراء.', 'Rafeeq is an independent information guide, not a government service. Verify information with the relevant authority before acting.')} <a className="rs-inline-link" href={HEALTH_FEATURES?'/official-sources.html':'/official-sources-play.html'}>{tx('المصادر الرسمية','Official references')}</a> <a className="rs-inline-link" href="/install.html">{tx('أول مرة تثبّت من برّه المتجر؟ خطوات التثبيت','Installing outside the store? Install steps')}</a></p>
             <ul className="rs-trust">
-              {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('شغال من غير حساب', 'Works without an account')], [BookOpen, tx('مصحف كامل أوفلاين', 'The full Mushaf, offline')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
+              {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('شغال من غير حساب', 'Works without an account')], [BookOpen, tx('مصحف كامل، أوفلاين بعد أول تحميل', 'The full Mushaf, offline after the first download')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
           </div>
           {showMockups && <>
@@ -318,7 +318,7 @@ export default function SiteLanding() {
         <div className="rs-wrap rs-stats-grid">
           <div className="rs-stat rs-reveal"><span className="rs-stat-num">{tx('مجاني', 'Free')}</span><span className="rs-stat-label">{tx('الأقسام الأساسية', 'The core sections')}</span></div>
           <div className="rs-stat rs-reveal"><span className="rs-stat-num">{tx('من غير حساب', 'No account')}</span><span className="rs-stat-label">{tx('تفتحه وتستخدمه على طول', 'Open it and start')}</span></div>
-          <div className="rs-stat rs-reveal"><span className="rs-stat-num">{tx('أوفلاين', 'Offline')}</span><span className="rs-stat-label">{tx('المصحف وبيانات التطبيق الأساسية', 'The Mushaf and the core app data')}</span></div>
+          <div className="rs-stat rs-reveal"><span className="rs-stat-num">{tx('أوفلاين', 'Offline')}</span><span className="rs-stat-label">{tx('المصحف بعد أول تحميل وبيانات التطبيق الأساسية', 'The Mushaf after the first download, and the core app data')}</span></div>
         </div>
       </section>
 
