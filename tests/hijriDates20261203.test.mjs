@@ -1,0 +1,47 @@
+// Named-month Hijri dates (feature ordered by Ahmed, 2026-12-03):
+//   prayers screen formats the Aladhan API's own numbers, home uses Intl
+//   Umm al-Qura, widgets already ship named months (PrayerWidgetProvider).
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+
+const fmtSrc = readFileSync(new URL('../src/utils/dateFormat.js', import.meta.url), 'utf8')
+const worSrc = readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
+const homeSrc = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
+const { hijriApiToWords, hijriWords, HIJRI_MONTHS_AR } = await import('../src/utils/dateFormat.js')
+
+test('hijriApiToWords formats the Aladhan DD-MM-YYYY string with Ahmed\'s month names', () => {
+  assert.equal(hijriApiToWords('23-06-1448'), '23 جمادى الآخرة 1448')
+  assert.equal(hijriApiToWords('01-09-1447'), '1 رمضان 1447')
+  assert.equal(hijriApiToWords('01-10-1447'), '1 شوال 1447')
+  assert.equal(hijriApiToWords('11-01-1448'), '11 محرم 1448')
+  assert.equal(hijriApiToWords('01-09-1448'), '1 رمضان 1448')
+})
+test('hijriApiToWords passes unparseable input through and never throws', () => {
+  assert.equal(hijriApiToWords(''), '')
+  assert.equal(hijriApiToWords(null), '')
+  assert.equal(hijriApiToWords('1448-06-23'), '1448-06-23')
+  assert.equal(hijriApiToWords('99-13-1448'), '99-13-1448')
+})
+test('month list matches the widget\'s approved spellings in order', () => {
+  assert.deepEqual(HIJRI_MONTHS_AR, ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'])
+})
+test('Intl Umm al-Qura words match the Aladhan API on boundary dates (verified 2026-12-03)', () => {
+  assert.equal(hijriWords(new Date(2026, 1, 18, 12)), '1 رمضان 1447')
+  assert.equal(hijriWords(new Date(2026, 2, 20, 12)), '1 شوال 1447')
+  assert.equal(hijriWords(new Date(2026, 5, 26, 12)), '11 محرم 1448')
+  assert.equal(hijriWords(new Date(2027, 1, 8, 12)), '1 رمضان 1448')
+  assert.equal(hijriWords(new Date(2026, 11, 3, 12)), '23 جمادى الآخرة 1448')
+  assert.ok(!/هـ/.test(hijriWords(new Date())), 'no era suffix in output')
+})
+test('prayers screen formats the API Hijri with named months', () => {
+  assert.match(worSrc, /hijriApiToWords\(prayerToday\.hijri\)/)
+})
+test('home header shows named Hijri on the left beside the Gregorian date', () => {
+  assert.match(homeSrc, /data-testid="home-hijri-date"/)
+  assert.match(homeSrc, /pt\?\.dateKey===todayKey&&pt\.hijri\?hijriApiToWords\(pt\.hijri\):hijriWords\(\)/)
+})
+test('conversion stays on Aladhan numbers + Intl Umm al-Qura, no new libraries', () => {
+  assert.match(fmtSrc, /islamic-umalqura/)
+  assert.doesNotMatch(fmtSrc + worSrc + homeSrc, /hijri-converter|hijrah|ummalqura\.js|moment-hijri/)
+})

@@ -48,11 +48,22 @@ export function weekdayAr(value = new Date()) {
   return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', weekday: 'long' }).format(d)
 }
 
-// Hijri date in words with Latin digits (Umm al-Qura calendar from the device, may differ by a day from the Egyptian sighting).
+// Arabic Hijri month names (1-12), the exact spellings Ahmed approved — the same list the prayer widget uses.
+export const HIJRI_MONTHS_AR = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة']
+
+// Aladhan "DD-MM-YYYY" Hijri string → «23 جمادى الآخرة 1448». Passes the input through when unparseable.
+export function hijriApiToWords(str = '') {
+  const m = /^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(String(str || '').trim())
+  if (!m) return String(str || '')
+  const name = HIJRI_MONTHS_AR[Number(m[2]) - 1]
+  return name ? `${Number(m[1])} ${name} ${m[3]}` : String(str || '')
+}
+
+// Hijri date in words with Latin digits, no era suffix (Umm al-Qura calendar from the device, may differ by a day from the Egyptian sighting).
 export function hijriWords(value = new Date()) {
   const d = value instanceof Date ? value : new Date(value)
   if (!Number.isFinite(d.getTime())) return ''
-  try { return new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric' }).format(d) } catch { return '' }
+  try { return new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric' }).format(d).replace(/\s*هـ\s*$/, '') } catch { return '' }
 }
 
 // One countdown format for home and the prayer tab: «متبقي 39 د», «متبقي 2 س و 12 د», «متبقي 3 س».
