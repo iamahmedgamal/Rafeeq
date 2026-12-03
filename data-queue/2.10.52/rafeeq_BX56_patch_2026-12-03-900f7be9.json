@@ -1,0 +1,79 @@
+{
+ "batch": "BX56",
+ "generated": "2026-12-03",
+ "scope": "Egyptian local beverage brands (all NO)",
+ "rows": [
+  {
+   "id": "BX56-001",
+   "name": "Spiro Spathis / سبيرو سباتس (soda, Egypt)",
+   "bo": "no",
+   "owner": "Spiro Spathis Company (Egyptian)",
+   "sources": [
+    "https://www.spirospathis.com/about-spiro-spathis/",
+    "https://en.wikipedia.org/wiki/Spiro_Spathis"
+   ],
+   "note": "Historic Egyptian soda brand (first soda water in Egypt per its own site), Egyptian-owned. NO."
+  },
+  {
+   "id": "BX56-002",
+   "name": "V Cola / في كولا (Egypt)",
+   "bo": "no",
+   "owner": "Vitality for Industry and Trade (Egyptian)",
+   "sources": [
+    "https://almalnews.com/2113180/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D9%81%D8%AA%D8%AA%D8%AD-%D9%85%D8%B5%D9%86%D8%B9-%D8%B4%D8%B1%D9%83%D8%A9-%DA%A4%D9%8A%D8%AA%D8%A7%D9%84%D9%8A%D8%AA%D9%8A-%D9%84%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9/",
+    "https://www.zawya.com/en/economy/north-africa/egypt-madbouly-inaugurates-factory-of-v7-owners-vitality-in-sadat-city-341519",
+    "https://capitalnewseg.com/251791/"
+   ],
+   "note": "Egyptian company Vitality owns V Cola and V7 (Al Mal: PM inaugurated its Sadat City plant; Zawya; Capital News on its EGP 4bn investment plan). NO."
+  },
+  {
+   "id": "BX56-003",
+   "name": "V7 / في سفن (vitamin sparkling drink, Egypt)",
+   "bo": "no",
+   "owner": "Vitality for Industry and Trade (Egyptian)",
+   "sources": [
+    "https://www.zawya.com/en/economy/north-africa/egypt-madbouly-inaugurates-factory-of-v7-owners-vitality-in-sadat-city-341519",
+    "https://v7-benefits.com/ar/"
+   ],
+   "note": "Same Egyptian parent as BX56-002; own brand site."
+  },
+  {
+   "id": "BX56-004",
+   "name": "Baraka water / مياه بركة (Egypt)",
+   "bo": "no",
+   "owner": "Baraka Mineral Water Co. (Egyptian)",
+   "sources": [
+    "https://yellowpages.com.eg/en/profile/baraka-mineral-water/164919",
+    "https://www.carrefouregypt.com/mafegy/ar/still-water/baraka-natural-water-600m/p/205635",
+    "https://dailynewsegypt.com/2013/05/15/health-minister-lists-18-licensed-bottled-water-companies/"
+   ],
+   "note": "Egyptian bottled-water company (Yellow Pages Egypt; on the Health Ministry licensed list; Carrefour Egypt SKU). NO."
+  },
+  {
+   "id": "BX56-005",
+   "name": "PICO juice / بيكو (Egypt)",
+   "bo": "no",
+   "owner": "PICO Modern Agriculture Company (Egyptian group)",
+   "sources": [
+    "https://www.picoagriculture.com/about/whoAreWe",
+    "https://egyptianeconomy.com/groups/pico-modern-agriculture/"
+   ],
+   "note": "Egyptian agricultural group (own site + Egyptian Economy group profile). NO."
+  },
+  {
+   "id": "BX56-006",
+   "name": "Hayat water / مياه حياة (Egypt)",
+   "bo": "no",
+   "owner": "Mansour Manufacturing & Distribution Group (Egyptian Mansour Group)",
+   "sources": [
+    "https://mmd.mansourgroup.com/manufacturing/hayat-water/",
+    "https://www.mansour-int.com/hayat.html"
+   ],
+   "note": "Hayat is a Mansour Group (Egyptian) brand per Mansour's own manufacturing page. NO."
+  }
+ ],
+ "not_ruled": [],
+ "flags": [
+  "Spiro Spathis faced foreign-contracting rumors in 2024-2025 press; no evidence of foreign ownership or any boycotted-company stake was found, so NO stands on its Egyptian ownership."
+ ]
+}

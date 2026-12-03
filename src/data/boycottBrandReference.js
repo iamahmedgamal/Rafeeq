@@ -567,10 +567,27 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "V7",
-    "company": "Benefit (V7 / V Cola)",
+    "company": "Vitality for Industry and Trade (100% Egyptian)",
     "tier": "egypt-local-verified",
     "source": "https://www.zawya.com/en/economy/north-africa/egypt-madbouly-inaugurates-factory-of-v7-owners-vitality-in-sadat-city-341519",
-    "checkedAt": "2026-11-26"
+    "checkedAt": "2026-12-03",
+    "note": "BX56: Zawya/Arab Finance (11/05/2026) — Vitality, owner of V7 and V Cola, is 100% Egyptian-owned (founded 2021, Sadat City plant). Brand site v7-benefits.com. Company corrected from 'Benefit (V7 / V Cola)' 03/12/2026."
+  },
+  {
+    "brand": "V Cola",
+    "company": "Vitality for Industry and Trade (100% Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.zawya.com/en/economy/north-africa/egypt-madbouly-inaugurates-factory-of-v7-owners-vitality-in-sadat-city-341519",
+    "checkedAt": "2026-12-03",
+    "note": "BX56-002: Vitality owns V Cola and V7; 100% Egyptian-owned, Sadat City plant inaugurated by the PM (Al Mal, Zawya). EGP 4bn investment plan to 2030 (Capital News)."
+  },
+  {
+    "brand": "PICO",
+    "company": "PICO Modern Agriculture Company (Egyptian family-owned group)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.picoagriculture.com/about/whoAreWe",
+    "checkedAt": "2026-12-03",
+    "note": "BX56-005: PICO juice. Own site: family-owned Egyptian shareholding company, founded 1974 by Dr. Kamel Tawfik Diab, Giza. Group profile: egyptianeconomy.com/groups/pico-modern-agriculture. Distinct from Beko (appliances)."
   },
   {
     "brand": "Spiro Spathis",
@@ -578,7 +595,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "egypt-local-verified",
     "source": "https://www.spirospathis.com/about-spiro-spathis/",
     "checkedAt": "2026-12-01",
-    "note": "Egyptian soft drink company, 1920. Second sources: https://en.wikipedia.org/wiki/Spiro_Spathis and https://enterpriseam.com/egypt/2024/09/12/spiro-spathis-plans-for-local-and-international-expansion/ . No sub-brand is linked: the pages do not name other brands."
+    "note": "Egyptian soft drink company, 1920. Second sources: https://en.wikipedia.org/wiki/Spiro_Spathis and https://enterpriseam.com/egypt/2024/09/12/spiro-spathis-plans-for-local-and-international-expansion/ . No sub-brand is linked: the pages do not name other brands. BX56 (03/12/2026): 2024-25 foreign-contracting rumors showed no ownership change; NO stands on Egyptian ownership."
   },
   {
     "brand": "Juhayna",
@@ -3323,10 +3340,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Hayat",
-    "company": "الحياة للتصنيع والتنمية (مصر)",
+    "company": "Hayat Water — Mansour Manufacturing & Distribution Group / الحياة للتصنيع والتنمية (مصر)",
     "tier": "not-boycotted-verified",
-    "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d8%ad%d9%8a%d8%a7%d8%a9-hayat/",
-    "checkedAt": "2026-12-01"
+    "source": "https://mmd.mansourgroup.com/manufacturing/hayat-water/",
+    "checkedAt": "2026-12-03",
+    "note": "BX56-006: Mansour Group's own page confirms Hayat water, founded by the group in 2000 (Siwa spring). Egyptian Mansour Group. Distinct from Hayat Kimya (Turkey)."
   },
   {
     "brand": "كريم نيفيا Nivea cream",
