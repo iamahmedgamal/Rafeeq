@@ -167,7 +167,9 @@ jobs:
           main_java = """package eg.rafeeq.app;
 
           import android.os.Bundle;
+          import android.webkit.WebView;
           import com.getcapacitor.BridgeActivity;
+          import com.getcapacitor.WebViewListener;
 
           public class MainActivity extends BridgeActivity {
             @Override
@@ -177,6 +179,24 @@ jobs:
               registerPlugin(WidgetBridgePlugin.class);
               registerPlugin(RafeeqSystemPlugin.class);
               super.onCreate(savedInstanceState);
+              // CI smoke hook: active only when the launch intent carries
+              // --ez rfq_smoke true (scripts/test-android-native-smoke.py).
+              // Seeds rfq_perms_done and reloads once so the first-run
+              // permissions sheet never covers the navigation smoke: its
+              // subtree is invisible to uiautomator and its modal ate every
+              // nav tap (builds after 2.10.53/388). Inert on normal launches.
+              if (getIntent().getBooleanExtra("rfq_smoke", false)) {
+                final boolean[] seeded = { false };
+                getBridge().addWebViewListener(new WebViewListener() {
+                  @Override
+                  public void onPageLoaded(WebView webView) {
+                    if (seeded[0]) return;
+                    seeded[0] = true;
+                    webView.evaluateJavascript("try{localStorage.setItem('rfq_perms_done','1')}catch(e){}", null);
+                    webView.reload();
+                  }
+                });
+              }
             }
           }
           """

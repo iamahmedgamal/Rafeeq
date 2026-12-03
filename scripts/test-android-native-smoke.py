@@ -131,7 +131,7 @@ def settle(name,marker,width,height,probes=8,retap=None):
    if re.search(r'Killing .*eg\.rafeeq\.app.*depends on provider com\.google\.android\.gms/\.fonts\.provider\.FontsProvider in dying proc',startup_log):
     provider_restarts+=1
     (out/('verified-provider-death-'+name+'.txt')).write_text(startup_log)
-    started=adb('shell','am','start','-W','-n',package+'/.MainActivity')
+    started=adb('shell','am','start','-W','-n',package+'/.MainActivity','--ez','rfq_smoke','true')
     assert 'Status: ok' in started
     time.sleep(2)
     continue
@@ -182,7 +182,7 @@ try:
  for k in ('window_animation_scale','transition_animation_scale','animator_duration_scale'):
   adb('shell','settings','put','global',k,'0')
  adb('logcat','-c')
- started=adb('shell','am','start','-W','-n',package+'/.MainActivity');(out/'cold-start.txt').write_text(started);assert 'Status: ok' in started
+ started=adb('shell','am','start','-W','-n',package+'/.MainActivity','--ez','rfq_smoke','true');(out/'cold-start.txt').write_text(started);assert 'Status: ok' in started
  cold_launched=True
  width,height=map(int,re.search(r'(\d+)x(\d+)',adb('shell','wm','size')).groups())
 
@@ -251,7 +251,7 @@ try:
   product_regression.append({'cycle':cycle,'recordsVisible':True,'androidBackHomeVerified':True,'entryWithEvidenceSeconds':entry_seconds,'backWithEvidenceSeconds':time.monotonic()-back_started})
 
  adb('shell','am','force-stop',package)
- again=adb('shell','am','start','-W','-n',package+'/.MainActivity');assert 'Status: ok' in again
+ again=adb('shell','am','start','-W','-n',package+'/.MainActivity','--ez','rfq_smoke','true');assert 'Status: ok' in again
  relaunch=settle('cold-relaunch',HOME,width,height);assert adb('shell','pidof',package)
  results.append({'tabRequested':'cold-relaunch','navigation':'force-stop and actual relaunch','processAlive':True,'hierarchyCaptured':relaunch is not None,'pageIdentityVerified':has_marker(relaunch,HOME),'requiresPixelInspection':True})
 except Exception as e:
