@@ -9,9 +9,68 @@ export const sourceRows = (rows) => rows.map(row=>{
   const urls=[...new Set([row.sourceUrl,row.link,...(Array.isArray(row.extraSources)?row.extraSources:[])].filter(u=>{try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password}catch{return false}}))]
   return {id:row.id,name:row.name,urls,hasPublicReference:!!(links.authority||links.portal)}
 })
+// Main source for each feature in the Play build, verified against the bundled code (host scan, 03/12/2026).
+const PLAY_FEATURE_SOURCES=[
+  {title:'المواصلات',links:[
+    ['https://www.nat.gov.eg/','الهيئة القومية للأنفاق'],
+    ['https://cairometro.gov.eg/','شركة مترو القاهرة'],
+    ['https://www.mobilitycairo.com/','RATP Dev Mobility Cairo (مشغل الخط الثالث)'],
+    ['https://enr.gov.eg/','الهيئة القومية لسكك حديد مصر'],['https://obs.enr.gov.eg/','حجز سكك حديد مصر'],
+    ['https://go-bus.com/','Go Bus'],['https://superjet.com.eg/','SuperJet'],['https://bluebus.com.eg/','Blue Bus'],['https://whitebusegypt.com/','White Bus (whitebusegypt.com)']],
+    note:'مواعيد وأسعار بعض الرحلات مؤكدة من الصحافة، ومصدرها مكتوب جوه سجل الرحلة في التطبيق.'},
+  {title:'المدارس',links:[
+    ['https://moe.gov.eg/','وزارة التربية والتعليم'],['https://nes.moe.gov.eg/','منصة نتيجة الثانوية العامة'],['https://ejs4students.moe.gov.eg/','منصة استعلام الطلاب'],['https://emis.gov.eg/','منصة EMIS التعليمية'],
+    ['https://egyptschools.info/','دليل المدارس egyptschools.info']],
+    note:'رابط صفحة كل مدرسة مكتوب في سجلها جوه التطبيق، وبعض المدارس ليها مواقعها الرسمية المذكورة في سجلها.'},
+  {title:'المرافق والفواتير',links:[
+    ['https://egyptera.org/','شرائح الكهرباء (egyptera.org)'],
+    ['https://www.hcww.com.eg/','الشركة القابضة لمياه الشرب والصرف'],['https://dsp.hcww.com.eg/calcBill','حاسبة فاتورة المياه'],
+    ['https://www.petroleum.gov.eg/','وزارة البترول (البوتاجاز وأسعار الطاقة)'],
+    ['https://te.eg/','المصرية للاتصالات WE (te.eg)'],
+    ['https://idsc.gov.eg/','مركز المعلومات ودعم اتخاذ القرار بمجلس الوزراء']],
+    note:'الأسعار اللي مش منشورة في صفحة رسمية مؤكدة من الصحافة، ومصدرها مكتوب مع السجل.'},
+  {title:'مواقيت الصلاة والقرآن والإذاعة',links:[
+    ['https://aladhan.com/','مواقيت الصلاة: AlAdhan (api.aladhan.com)'],
+    ['https://alquran.cloud/','نص القرآن والتفسير والصوتيات: AlQuran Cloud (api.alquran.cloud)'],
+    ['https://cdn.islamic.network/','Islamic Network (cdn.islamic.network)'],
+    ['https://everyayah.com/','التلاوات: EveryAyah (everyayah.com)'],['https://mirrors.quranicaudio.com/','QuranicAudio (mirrors.quranicaudio.com)'],
+    ['https://cdn.jsdelivr.net/','صفحات المصحف: MushafDatabase عبر jsDelivr (cdn.jsdelivr.net)'],
+    ['https://www.mp3quran.net/','إذاعة القرآن الكريم: MP3Quran (mp3quran.net) عبر RadioJar']]},
+  {title:'الطقس',links:[['https://open-meteo.com/','Open-Meteo (api.open-meteo.com)']]},
+  {title:'أسعار الصرف والذهب',links:[
+    ['https://geneh.app/','أسعار الصرف: تطبيق «جنيه» (geneh.app)، مراجعة كل ساعة'],
+    ['https://getdaleelak.com/','أسعار الذهب: «آي صاغة» عبر «دليلك» (getdaleelak.com)']],
+    note:'النسخ الأقدم من التطبيق كانت بتعرض أسعار الصرف من exchangerate.dev.'},
+  {title:'الخرائط والأماكن',links:[
+    ['https://www.openstreetmap.org/','بيانات الخرائط: OpenStreetMap (رخصة ODbL)'],
+    ['https://nominatim.openstreetmap.org/','تحديد اسم المدينة: Nominatim'],
+    ['https://router.project-osrm.org/','حساب المسافة بالسيارة: OSRM']],
+    note:'الإحداثيات التقريبية لأماكن المكاتب مكتوب مصدرها جوه سجل كل مكان.'},
+  {title:'المنتجات والحملات الشعبية',links:[
+    ['https://world.openfoodfacts.org/','بيانات المنتجات: Open Food Facts وOpen Beauty Facts وOpen Products Facts (رخصة ODbL)'],
+    ['https://albadeel.org/','دليل المقاطعة: البديل (albadeel.org)'],
+    ['https://bdsmovement.net/','حملة BDS (bdsmovement.net)'],
+    ['https://www.israel.com/','التسجيل الإسرائيلي: الموقع الرسمي (israel.com)'],
+    ['https://www.buycott.com/','Buycott (في سجلات أقدم)']],
+    note:'كل منتج بيعرض تصنيفه وتاريخ مراجعته ومصدره، ومصادر كتير منها مواقع الشركات نفسها وصحف ومقالات.'},
+  {title:'السفر والتأشيرات',links:[
+    ['https://www.mfa.gov.eg/','وزارة الخارجية المصرية (mfa.gov.eg)'],
+    ['https://www.gov.uk/','المواقع الرسمية لحكومات كل وجهة (مثال: gov.uk)'],['https://travel.state.gov/','travel.state.gov'],['https://u.ae/','u.ae'],['https://www.canada.ca/','canada.ca'],['https://www.gdrfad.gov.ae/','gdrfad.gov.ae'],
+    ['https://visa.vfsglobal.com/','منصات التأشيرة الرسمية: VFS Global'],['https://www.tlscontact.com/','TLScontact'],['https://wafid.com/','وافد (wafid.com)']],
+    note:'كل دليل سفر بيعرض مصادره وتاريخ قراءتها جوه التطبيق.'},
+  {title:'المساعد الذكي',links:[['https://ai.google.dev/','نموذج Google Gemini من جوجل']],
+    note:'المساعد ممكن يخطئ، ورده مش مرجع رسمي.'},
+  {title:'الخط',links:[['https://fonts.google.com/','خط Alexandria برخصة الخطوط المفتوحة SIL OFL 1.1']]}
+]
+const playFeatureSections=PLAY_FEATURE_SOURCES.map(s=>`<article><h2>${s.title}</h2><ul>${s.links.map(l=>{const h=hostOf(l[0]);return `<li><a href="${esc(l[0])}" rel="noopener noreferrer" target="_blank">${esc(l[1])}</a>${l[1].includes(h)?'':` <bdi dir="ltr">(${esc(h)})</bdi>`}</li>`}).join('')}</ul>${s.note?`<p>${s.note}</p>`:''}</article>`).join('\n')
 function render(play){
   const rows=sourceRows(BUILTIN.filter(row=>serviceVisible(row,!play)))
   const article=rows.map(row=>`<article><h2>${esc(row.name)}</h2>${row.urls.length?`<ul>${row.urls.map(u=>`<li><a href="${esc(u)}" rel="noopener noreferrer" target="_blank"><bdi dir="ltr">${esc(hostOf(u))}</bdi> — فتح المرجع</a></li>`).join('')}</ul>`:'<p>لا يوجد رابط مباشر في البيانات المدمجة؛ راجع الجهة المختصة.</p>'}</article>`).join('\n')
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مصادر المعلومات الحكومية | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>مصادر المعلومات الحكومية</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p><p>هذه قائمة مراجع البيانات المدمجة في نسخة ${play?'Google Play':'الموقع الكاملة'}، وليست إثباتًا لصلاحية الروابط أو حداثة الرسوم. قد تتغير الروابط والمعلومات. راجع الجهة الرسمية قبل أي إجراء. السجلات المضافة عن بعد قد تحتوي مراجع أخرى تظهر داخل التطبيق.</p><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}</main></body></html>`
+  const title=play?'مصادر المعلومات في رفيق':'مصادر المعلومات الحكومية'
+  const intro=play
+    ?'دي قائمة المصادر الرئيسية لكل ميزة في نسخة Google Play من رفيق. كل سجل جوه التطبيق بيعرض مصدره جنبه، والسجلات المضافة عن بعد بتعرض مراجعها بنفس الطريقة. القائمة مش إثبات إن الروابط شغالة أو إن الرسوم محدثة؛ الروابط والمعلومات ممكن تتغير. راجع الجهة الرسمية قبل أي إجراء.'
+    :'هذه قائمة مراجع البيانات المدمجة في نسخة الموقع الكاملة، وليست إثباتًا لصلاحية الروابط أو حداثة الرسوم. قد تتغير الروابط والمعلومات. راجع الجهة الرسمية قبل أي إجراء. السجلات المضافة عن بعد قد تحتوي مراجع أخرى تظهر داخل التطبيق.'
+  const govSection=`<h2 class="sec">المعاملات والخدمات الحكومية</h2><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p><p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`}</main></body></html>`
 }
 for(const play of [false,true])fs.writeFileSync(`public/official-sources${play?'-play':''}.html`,render(play))
