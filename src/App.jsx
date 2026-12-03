@@ -402,7 +402,7 @@ function PfSegment({value,onChange,options}){
   return <div className="flex gap-1 rounded-2xl bg-paper p-1 dark:bg-night">{options.map(([k,l,I])=><button key={k} type="button" onClick={()=>{haptic(6);onChange(k)}} aria-pressed={value===k} className={'flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2 text-[12px] font-bold transition-colors '+(value===k?'bg-white text-brand shadow-sm dark:bg-night-2 dark:text-brand-light':'text-slate-600 dark:text-slate-300')}>{I&&<I size={14}/>}{l}</button>)}</div>
 }
 
-function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",rewardGrants=[],studioAssets=[],accountTools}){
+function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,onOpenSupport,unreadSupport=0,remoteCfg={},lang="ar",rewardGrants=[],studioAssets=[],accountTools,onOpenPermissions=()=>{}}){
   const en=lang==='en'
   const [themeMsg,setThemeMsg]=useState('')
   const [testBusy,setTestBusy]=useState(false)
@@ -546,6 +546,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <NotificationHealth/>
       <div className="mt-2.5 overflow-hidden rounded-[20px] border border-line bg-white dark:border-night-line dark:bg-night-2">
         <PfRow icon={Bell} label={en?'Prayer alerts & sounds':'تنبيهات الصلاة والنغمات'} hint={`${prayersOn} من 5 صلوات · ${nprefs.adhanStyle==='silent'?'صامت':'صوتي'}`} onClick={()=>setSheet('notif')}/>
+        <PfRow icon={ShieldCheck} label={en?'App permissions':'أذونات التطبيق'} hint={en?'Location, notifications and battery':'الموقع والإشعارات والبطارية'} onClick={onOpenPermissions}/>
       </div>
     </section>
 
@@ -1195,17 +1196,18 @@ export default function SuperApp({theme,setTheme}){
   const [exitToast,setExitToast]=useState(false)
   const lastBackPressRef=useRef(0)
   const modalRef=useRef({})
-  modalRef.current={needUname,tour,permsIntro,rateOpen,popup,seenPop}
+  modalRef.current={needUname,tour,permsIntro,rateOpen,popup,seenPop,ok,themeIntro}
   const dismissNeedUname=()=>{if(needUname?.uid)ls.set('rfq_skip_uname_'+needUname.uid,'1');setNeedUname(null);setUnameErr('')}
   useEffect(()=>{if(needUname){try{history.pushState({rfqModal:'uname'},'')}catch{}}},[!!needUname])
+  useEffect(()=>{if(permsIntro&&ok&&!themeIntro){try{history.pushState({rfqModal:'perms'},'')}catch{}}},[permsIntro,ok,themeIntro])
   useEffect(()=>{
     const handleBack=(isCap=false,previousTab)=>{
       if(dismissActiveModal())return true
       const m=modalRef.current
       if(m.needUname){dismissNeedUname();return true}
       if(m.rateOpen){ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);return true}
+      if(m.permsIntro&&m.ok&&!m.themeIntro){closePermsIntro();return true}
       if(m.tour){ls.set('tour_done','1');setTour(false);return true}
-      if(m.permsIntro){closePermsIntro();return true}
       if(m.popup){const n=[...m.seenPop,m.popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n));return true}
       if(isCap){
         setTab(cur=>{
@@ -1510,7 +1512,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='inbox'&&<div className="space-y-3"><Inbox msgs={inbox} onOpenMsg={x=>{const pid=x.postId||'';const cid=x.commentId||'';if(pid){try{sessionStorage.setItem('rfq_focus_post',pid);if(cid)sessionStorage.setItem('rfq_focus_comment',cid)}catch{}window.dispatchEvent(new CustomEvent('rfq_open_post',{detail:{postId:pid,commentId:cid}}));openPortal('community')}else if(x.targetTab){openPortal(x.targetTab)}else if(String(x.from||'').startsWith('community')){openPortal('community')}}}/></div>}
       {tab==='suggest'&&<Support tickets={myTickets} listState={ticketSource.state} retryTickets={ticketSource.retry}/>}
       {tab==='ask'&&<section className="space-y-2 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2"><h1 className="text-lg font-extrabold">{section.title||(lang==='en'?'Ask Rafeeq':'اسأل رفيق')}</h1>{remoteCfg.aiEnabled===false&&<p>{lang==='en'?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}</p>}</section>}
-      <ProUpsellHost policy={policy} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile accountTools={<><ProBanner/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
+      <ProUpsellHost policy={policy} goToAccount={()=>{setTab('profile');ls.set('rfq_last_tab','profile')}}/>{tab==='profile'&&<div className="space-y-4"><Profile accountTools={<><ProBanner/><SubscriptionCard lang={lang} policy={policy}/><RewardsCenter lang={lang}/></>} studioAssets={studio?.assets} rewardGrants={rewardGrants} theme={theme} setTheme={setTheme} appTheme={appTheme} setAppTheme={setAppTheme} showPush={true} onOpenPermissions={()=>setPermsIntro(true)} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined} unreadSupport={unread} remoteCfg={remoteCfg} lang={lang}/></div>}
       </>}
     </Suspense></div></ErrorBoundary>
     </main>

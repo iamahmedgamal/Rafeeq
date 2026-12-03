@@ -26,6 +26,7 @@ import {
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, getNotificationPermissionState, requestAllNotificationPermissions, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils/nativeSystem'
+import { registerNativePushToken } from '../firebase'
 import { haptic } from '../utils/haptics'
 import { markWirdRead, saveAudioResume } from '../utils/wirdResume'
 import { apiUrl } from '../utils/apiBase'
@@ -604,7 +605,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const grantNotifications = async () => {
     if (isNativeApp() && notifPerm === 'denied') { await openNotificationSettings(); return }
     const r = await requestAllNotificationPermissions().catch(() => null)
-    setNotifPerm(r?.ok ? 'granted' : (r?.state === 'denied' ? 'denied' : ''))
+    if (r?.ok) {
+      setNotifPerm('granted')
+      // same Android permission covers server pushes: link this device right away
+      if (isNativeApp()) registerNativePushToken(false).catch(() => {})
+      return
+    }
+    // failed without a hard denial: re-read the real state so the card stays visible until it is fixed
+    setNotifPerm(await (getNotificationPermissionState().catch(() => 'denied')) || 'denied')
   }
 
   const radioUrlsRef = useRef(null)
@@ -1252,9 +1260,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </div>
             {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {prayerMethodLabel(prayers?.method)||(prayers?.locationIsGps?'الحساب المعتمدة في منطقتك':'الهيئة المصرية العامة للمساحة')}</p>
-            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {prayers.gov||'القاهرة'} ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح بالموقع'}</button></div>}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {prayers.gov||'القاهرة'} ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button></div>}
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<p data-testid="prayer-gps-fallback" className="mb-2 text-xs text-amber-700 dark:text-amber-300">صلاحية الموقع مش متاحة، فبنعرض مواقيت {prayers.gov||'القاهرة'}. <button type="button" onClick={useMyLocation} className="font-bold text-brand underline">استخدم موقعي الحالي</button></p>}
-            {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح بالإشعارات'}</button></div>}
+            {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button></div>}
             {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}
             {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}
             {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت ما اتحدثتش. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}

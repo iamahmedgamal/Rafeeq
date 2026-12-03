@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8')
 const app = read('../src/App.jsx')
@@ -8,18 +10,30 @@ const first = read('../src/components/FirstRunPermissions.jsx')
 const worship = read('../src/components/Worship.jsx')
 const loc = read('../src/utils/location.js')
 
+function* walk(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name)
+    if (e.isDirectory()) { if (e.name !== 'node_modules') yield* walk(p) }
+    else if (/\.(jsx?|xml|java|kt|gradle)$/.test(e.name)) yield p
+  }
+}
+
 test('first-open permissions screen shows once, is skippable, and sets the once-forever flag', () => {
   assert.ok(app.includes("localStorage.getItem('rfq_perms_done')!=='1'"))
   assert.ok(app.includes("localStorage.setItem('rfq_perms_done','1')"))
   assert.ok(app.includes('<FirstRunPermissions onClose={closePermsIntro}/>'))
-  assert.ok(app.includes('if(m.permsIntro){closePermsIntro();return true}'))
   assert.ok(first.includes('تخطي'))
 })
 
-test('battery exemption is a settings deep link only, never the direct system dialog (Play policy)', () => {
+test('battery exemption is a settings deep link only; the direct-dialog intent and manifest permission exist nowhere (Play policy)', () => {
   assert.ok(first.includes('openAppSettings'))
-  for (const f of ['../src/components/FirstRunPermissions.jsx', '../src/App.jsx']) {
-    assert.ok(!read(f).includes('REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'), f)
+  const root = fileURLToPath(new URL('..', import.meta.url))
+  for (const dir of ['src', 'android-src']) {
+    for (const f of walk(path.join(root, dir))) {
+      const text = fs.readFileSync(f, 'utf8')
+      assert.ok(!text.includes('REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'), f)
+      assert.ok(!text.includes('android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'), f)
+    }
   }
 })
 
@@ -30,6 +44,32 @@ test('deny-state cards on the prayers screen re-request or deep-link to app sett
   assert.ok(worship.includes("notifPerm === 'denied') { await openNotificationSettings(); return }"))
   // the silent not-asked-yet fallback with «استخدم موقعي الحالي» stays for everyone else
   assert.ok(worship.includes("locPerm!=='denied'"))
+})
+
+test('the profile can reopen the same rows at any time — the overlay copy must not lie', () => {
+  assert.ok(app.includes("label={en?'App permissions':'أذونات التطبيق'}"))
+  assert.ok(app.includes('onOpenPermissions={()=>setPermsIntro(true)}'))
+  assert.ok(app.includes('onOpenPermissions=()=>{}'))
+})
+
+test('back closes the overlay only while it is actually visible, and before the tour', () => {
+  assert.ok(app.includes('modalRef.current={needUname,tour,permsIntro,rateOpen,popup,seenPop,ok,themeIntro}'))
+  assert.ok(app.includes('if(m.permsIntro&&m.ok&&!m.themeIntro){closePermsIntro();return true}'))
+  assert.ok(app.indexOf('if(m.permsIntro&&m.ok&&!m.themeIntro)') < app.indexOf('if(m.tour)'))
+})
+
+test('notification settings path is taken only on hard denial; success links the push token; failures keep the card', () => {
+  assert.ok(first.includes("native && notif === 'denied'"))
+  assert.ok(worship.includes("notifPerm === 'denied') { await openNotificationSettings(); return }"))
+  assert.ok(first.includes('registerNativePushToken(false)'))
+  assert.ok(worship.includes('registerNativePushToken(false)'))
+  assert.ok(worship.includes('getNotificationPermissionState().catch(() => \'denied\')'))
+})
+
+test('overlay stays usable on small screens and large font scales', () => {
+  assert.ok(first.includes('max-h-[85vh]'))
+  assert.ok(first.includes('overflow-y-auto'))
+  assert.ok(first.includes('aria-modal="true"'))
 })
 
 test('getLocationPermissionState only reads state and never prompts', () => {
