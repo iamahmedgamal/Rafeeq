@@ -1205,11 +1205,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Persil",
-    "company": "Persil",
+    "company": "Henkel AG & Co. KGaA (Germany)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.israel.com/companies/510494321",
-    "checkedAt": "2026-12-01",
-    "note": "Henkel Soad Ltd, Netanya, registered Israeli company (israel.com registry listing)"
+    "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-002: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Boycotted parent flips the brand. YES."
   },
   {
     "brand": "Johnson's",
@@ -2160,10 +2160,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Henkel",
-    "company": "Henkel (Germany)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%81%d8%a7-fa/",
-    "checkedAt": "2026-12-01"
+    "company": "Henkel AG & Co. KGaA (Germany)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-001: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). YES."
   },
   {
     "brand": "Colgate-Palmolive",
@@ -2256,11 +2257,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Pril",
-    "company": "Henkel AG (Germany)",
+    "company": "Henkel AG & Co. KGaA (Germany)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.israel.com/companies/510494321",
-    "checkedAt": "2026-12-01",
-    "note": "Henkel Soad Ltd, Netanya, registered Israeli company (israel.com registry listing)"
+    "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-003: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Boycotted parent flips the brand. YES."
   },
   {
     "brand": "Milka",
@@ -2627,10 +2628,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Palette",
-    "company": "Henkel AG & Co. KGaA (DE)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d8%b1%d8%b3%d9%8a%d9%84-persil/",
-    "checkedAt": "2026-12-01"
+    "company": "Henkel AG & Co. KGaA (Germany)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-006: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Boycotted parent flips the brand. YES."
   },
   {
     "brand": "Palmer's",
@@ -2705,10 +2707,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Schwarzkopf",
-    "company": "Henkel AG & Co. KGaA (DE)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a8%d8%b1%d8%b3%d9%8a%d9%84-persil/",
-    "checkedAt": "2026-12-01"
+    "company": "Henkel AG & Co. KGaA (Germany)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-007: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Boycotted parent flips the brand. YES."
   },
   {
     "brand": "Sensodyne",
@@ -3011,11 +3014,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "اكسترا X.TRA",
-    "company": "Henkel",
+    "company": "Henkel AG & Co. KGaA (Germany)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.israel.com/companies/510494321",
-    "checkedAt": "2026-12-01",
-    "note": "Henkel Soad Ltd, Netanya, registered Israeli company (israel.com registry listing)"
+    "source": "https://www.henkel.com/our-businesses/xtra-49516",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-005: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Henkel's own X-tra brand page plus Egyptian retail presence; boycotted parent flips the brand. YES."
   },
   {
     "brand": "جونسون Johnson",
@@ -3058,11 +3061,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "فا Fa",
-    "company": "Henkel",
+    "company": "Henkel AG & Co. KGaA (Germany)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.israel.com/companies/510494321",
-    "checkedAt": "2026-12-01",
-    "note": "Henkel Soad Ltd, Netanya, registered Israeli company (israel.com registry listing)"
+    "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-004: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Boycotted parent flips the brand. YES."
   },
   {
     "brand": "نانا nana",
@@ -3799,5 +3802,37 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.abdelmaboud.com/",
     "checkedAt": "2026-12-03",
     "note": "BX63-004: Historic Cairo coffee brand (80+ years) with its own store (abdelmaboud.com; Al-Yemeni Cafe Abdelmaboud). Egyptian-owned, NO."
+  },
+  {
+    "brand": "Gliss",
+    "company": "Henkel AG & Co. KGaA (Germany)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-008: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Gliss (Schwarzkopf) has Egyptian retail presence (amazon.eg listings); boycotted parent flips the brand. YES."
+  },
+  {
+    "brand": "Pattex",
+    "company": "Henkel AG & Co. KGaA (Germany)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-009: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Pattex has Egyptian retail presence (amazon.eg listings); boycotted parent flips the brand. YES."
+  },
+  {
+    "brand": "Loctite",
+    "company": "Henkel AG & Co. KGaA (Germany)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-010: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Loctite has Egyptian retail presence (amazon.eg listings); boycotted parent flips the brand. YES."
+  },
+  {
+    "brand": "Labello",
+    "company": "Beiersdorf AG (Germany)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html",
+    "checkedAt": "2026-12-03",
+    "note": "BX65-011: Beiersdorf brand sold in Egypt (amazon.eg listings); in Israel via the Alpa-BDF joint venture — Beiersdorf Annual Report 2025 note 25 names Alpa-BDF Ltd as a consolidated subsidiary with non-controlling interests, Beiersdorf's global-presence page lists Israel/Alpa-BDF Ltd (Herzliya), and JV partner Alpa's own page lists NIVEA and Labello as its JV brands. YES."
   }
 ]

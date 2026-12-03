@@ -5,6 +5,7 @@ export const BRAND_ALIASES = {
   'montana': ['مونتانا'], 'el gawhara': ['الجوهرة'],
   'kiri': ['كيري'], 'la vache qui rit': ['البقرة الضاحكة', 'the laughing cow', 'laughing cow'], 'shaheen coffee': ['بن شاهين'], 'abdel maboud': ['بن عبد المعبود', 'عبد المعبود', 'عبدالمعبود'],
   'bel': ['بيل'],
+  'pril': ['بريل'], 'palette': ['باليت'], 'schwarzkopf': ['شوارزكوف', 'شفارزكوبف'], 'gliss': ['جليس'], 'pattex': ['باتكس'], 'loctite': ['لوكتايت'], 'labello': ['لابيلو'],
   'eva': ['إيفا', 'ايفا'],
   'zeina': ['زينة', 'مناديل زينة'],
   'sanita': ['سانيتا'],
