@@ -645,8 +645,38 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Tiger",
     "company": "Egypt Foods Group",
     "tier": "egypt-local-verified",
-    "source": "https://www.cairo24.com/1896213",
-    "checkedAt": "2026-11-26"
+    "source": "https://egyptfoodsgroup.com/our-brands/",
+    "checkedAt": "2026-12-03",
+    "note": "Earlier press source: https://www.cairo24.com/1896213"
+  },
+  {
+    "brand": "Jaguar",
+    "company": "Egypt Foods Group",
+    "tier": "egypt-local-verified",
+    "source": "https://egyptfoodsgroup.com/our-brands/",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "brand": "Kalbaz",
+    "company": "Egypt Foods Group",
+    "tier": "egypt-local-verified",
+    "source": "https://egyptfoodsgroup.com/about-us/",
+    "checkedAt": "2026-12-03",
+    "note": "Egypt Foods' first product (2000) per its own site."
+  },
+  {
+    "brand": "BabyJoy",
+    "company": "Unicharm Corporation (Japan; own Egyptian operations)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.unicharm.com.eg/en/company/business-field.html",
+    "checkedAt": "2026-12-03"
+  },
+  {
+    "brand": "Sofy",
+    "company": "Unicharm Corporation (Japan; own Egyptian operations)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.unicharm.com.eg/en/company/business-field.html",
+    "checkedAt": "2026-12-03"
   },
   {
     "brand": "Faragalla",
