@@ -1168,10 +1168,20 @@ export default function SuperApp({theme,setTheme}){
     const visible=()=>typeof document==='undefined'||document.visibilityState!=='hidden'
     const tick=()=>{if(visible())ping()}
     tick();const iv=setInterval(tick,600000)
-    const onInst=()=>log('install')
+    const onInst=()=>{try{if(ls.get('rfq_install_logged'))return;ls.set('rfq_install_logged',String(Date.now()))}catch{};log('install')}
     addEventListener('appinstalled',onInst)
     return()=>{clearInterval(iv);removeEventListener('appinstalled',onInst)}
   },[tab])
+  // First open on this install: fire the install event once (at-most-once per
+  // browser profile; log() itself skips anonymous users, so only signed-in
+  // installs are counted). Shares its flag with the appinstalled listener.
+  useEffect(()=>{
+    try{
+      if(ls.get('rfq_install_logged'))return
+      ls.set('rfq_install_logged',String(Date.now()))
+    }catch{}
+    log('install')
+  },[])
   useEffect(()=>{
     try{
       const v=Number(ls.get('rfq_visits_count')||0)+1;ls.set('rfq_visits_count',String(v))
