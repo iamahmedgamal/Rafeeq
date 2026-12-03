@@ -19,27 +19,6 @@ on:
         description: 'Existing successful private candidate run ID'
         type: string
         default: '45044142745'
-  pull_request:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'android-src/**'
-      - 'public/**'
-      - 'api/**'
-      - 'server/**'
-      - 'scripts/*android*'
-      - 'scripts/verify-apk-signer.sh'
-      - 'capacitor.config.json'
-      - 'google-services.json'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'vite.config.js'
-      - 'index.html'
-      - 'tailwind.config.js'
-      - 'postcss.config.js'
-      - 'firestore.rules'
-      - '.github/workflows/android-apk.yml'
 concurrency:
   group: android-release-${{ github.ref }}
   cancel-in-progress: false
@@ -47,7 +26,7 @@ permissions:
   contents: read
 jobs:
   apk:
-    if: (github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center' || (startsWith(github.ref, 'refs/heads/staging/') && inputs.publish == false)))) && inputs.smoke_only != true && !inputs.verified_run
+    if: ((github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/rafeeq-control-center' || (startsWith(github.ref, 'refs/heads/staging/') && inputs.publish == false)))) && inputs.smoke_only != true && !inputs.verified_run
     permissions:
       contents: read
       actions: read

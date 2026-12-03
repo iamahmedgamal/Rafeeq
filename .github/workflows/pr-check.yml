@@ -1,0 +1,28 @@
+# Cheap pull-request signal only: lint + unit tests.
+# The full gate (gradle APK build, signing, Firestore rules, publish) runs ONLY via
+# workflow_dispatch of android-apk.yml for a batched release or a critical fix (batch mode).
+name: Rafeeq — PR check (lint + unit tests)
+on:
+  pull_request:
+    branches: [main]
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
