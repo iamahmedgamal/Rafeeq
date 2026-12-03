@@ -1,6 +1,7 @@
 // Search aliases only: the Arabic spelling people type for a brand name that is stored in Latin letters.
 // This is transliteration for finding records. It says nothing about who owns a brand or its boycott status.
 export const BRAND_ALIASES = {
+  'wadi food': ['وادي فود'], 'isis organic': ['ايزيس', 'إيزيس'], 'covertina': ['كوفرتينا'], 'greenland': ['جرين لاند', 'جرينلاند'], 'labanita': ['لبنيتا'],
   'eva': ['إيفا', 'ايفا'],
   'zeina': ['زينة', 'مناديل زينة'],
   'sanita': ['سانيتا'],

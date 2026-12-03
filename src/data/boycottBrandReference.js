@@ -3731,5 +3731,45 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
     "checkedAt": "2026-12-03",
     "note": "BX60-004: YES under either ownership reading: the Egyptian market is served under Unilever (Unilever Israel subsidiary), and where St. Ives moved with Elida Beauty (NA/EU, sale completed June 2024 per unilever.com + yellowwoodpartners.com releases) the new owner is Yellow Wood Partners, a US firm (us-parent rule). Sold at Noon and Jumia Egypt."
+  },
+  {
+    "brand": "Wadi Food",
+    "company": "Wadi Food Industries (Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.wadi-food.com/ar/about",
+    "checkedAt": "2026-12-03",
+    "note": "BX61-001: Egyptian olive-oil producer; own about and product pages (wadi-food.com/ar/products/olive-oil). Egyptian-owned, NO."
+  },
+  {
+    "brand": "Isis Organic",
+    "company": "Isis Company, SEKEM Group (Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://sekem.com/en/economy/sekem-companies/",
+    "checkedAt": "2026-12-03",
+    "note": "BX61-002: SEKEM lists Isis among its companies (sekem.com economy page, Arabic company page too); isisorganic.com confirms the Egyptian organic brand. NO."
+  },
+  {
+    "brand": "Covertina",
+    "company": "Covertina Company (Egyptian, since 1963)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.covertina.com/aboutus",
+    "checkedAt": "2026-12-03",
+    "note": "BX61-003: Egyptian chocolate maker since 1963; own about page plus Wikipedia (كوفر تينا) and Rosa El Youssef profile. NO."
+  },
+  {
+    "brand": "Greenland",
+    "company": "Greenland (100% Lactalis-Halawa since 2019; Groupe Lactalis, France)",
+    "tier": "not-boycotted-verified",
+    "source": "https://enterpriseam.com/egypt/2019/01/23/lactalis-halawa-acquires-100-of-egyptian-cheesemaker-greenland/",
+    "checkedAt": "2026-12-03",
+    "note": "BX61-004: Lactalis (French) owns Greenland outright (Enterprise + just-food, 2019). Lactalis has no Israeli subsidiary; its only Israel link found is kosher export shipments (import-grade, ruled not boycotted). NO."
+  },
+  {
+    "brand": "Labanita",
+    "company": "Mansour for Food Industries (Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://buymassry.com/mansour/labanita-triangle-processed-cheese-by-mansour/",
+    "checkedAt": "2026-12-03",
+    "note": "BX61-005: Egyptian dairy brand; retailer listing names Mansour as producer and the Pillars Egypt dairy-market research (pillars-eg.com PDF, 2020) covers Labanita among Egyptian players. No official brand page found; evidence is retailer + market research. NO."
   }
 ]
