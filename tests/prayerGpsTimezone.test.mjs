@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {fetchPrayerCalendar,prayerInstant} from '../src/utils/prayerCalendar.js'
+import {fetchPrayerCalendar,prayerInstant,prayerMethodLabel} from '../src/utils/prayerCalendar.js'
 import {getDatedPrayerState} from '../src/utils/worshipHelpers.js'
 const response=(year,month,timezone)=>({data:Array.from({length:new Date(Date.UTC(year,month,0)).getUTCDate()},(_,i)=>({meta:{timezone},date:{gregorian:{date:`${String(i+1).padStart(2,'0')}-${String(month).padStart(2,'0')}-${year}`}},timings:{Fajr:'05:00',Dhuhr:'12:00',Asr:'15:00',Maghrib:'18:00',Isha:'20:00'}}))})
 const coords={latitude:40.7,longitude:-74}
@@ -25,5 +25,35 @@ test('schedule discards pre-fix GPS cache and selects provider-local today, then
  const real=globalThis.fetch;let n=0
  globalThis.fetch=async u=>{n++;if(String(u).includes('nominatim'))return Response.json({address:{city:'مدينة تجريبية'}});const q=new URL(u).searchParams;return Response.json(response(+q.get('year'),+q.get('month'),'America/New_York'))}
  try{const now=new Date('2026-11-26T02:00:00Z'),out=await loadPrayerSchedule(loc,now);assert.equal(out.snapshot.dateKey,'2026-11-25');assert.equal(out.snapshot.timezone,'America/New_York');assert.equal(out.snapshot.timezoneVersion,2);savePrayerSchedule(out);const count=n;const cached=await loadPrayerSchedule(loc,now);assert.equal(cached.snapshot.dateKey,'2026-11-25');assert.equal(n,count)}finally{globalThis.fetch=real;delete globalThis.localStorage}
+})
+test('GPS omits the method so the provider picks the local one; manual Egypt pins method 5',async()=>{
+ const real=globalThis.fetch;const seen=[]
+ const day=(timezone,method)=>({meta:{timezone,method},date:{gregorian:{date:'03-12-2026'}},timings:{Fajr:'05:00',Dhuhr:'12:00',Asr:'15:00',Maghrib:'18:00',Isha:'20:00'}})
+ globalThis.fetch=async u=>{const q=new URL(u).searchParams;const egypt=Number(q.get('longitude'))<40;seen.push({method:q.get('method')});return Response.json({data:[day(egypt?'Africa/Cairo':'Asia/Riyadh',egypt?{id:5,name:'Egyptian General Authority of Survey'}:{id:4,name:'Umm Al-Qura University, Makkah'})]})}
+ try{
+  const gps=await fetchPrayerCalendar({latitude:24.7136,longitude:46.6753},new Date('2026-12-03T12:00:00Z'))
+  assert.ok(seen.every(r=>r.method===null));assert.equal(gps[0].timezone,'Asia/Riyadh');assert.deepEqual(gps[0].method,{id:4,name:'Umm Al-Qura University, Makkah'})
+  seen.length=0
+  const cairo=await fetchPrayerCalendar({city:'Cairo'},new Date('2026-12-03T12:00:00Z'))
+  assert.ok(seen.length&&seen.every(r=>r.method==='5'));assert.equal(cairo[0].method.id,5)
+ }finally{globalThis.fetch=real}
+})
+test('provider method id maps to an Arabic label and unknown ids stay empty',()=>{
+ assert.equal(prayerMethodLabel({id:4}),'أم القرى بمكة المكرمة')
+ assert.equal(prayerMethodLabel({id:5}),'الهيئة المصرية العامة للمساحة')
+ assert.equal(prayerMethodLabel({id:99}),'')
+ assert.equal(prayerMethodLabel(null),'')
+})
+test('loadPrayerSchedule carries the provider method into the GPS snapshot',async()=>{
+ const {loadPrayerSchedule,prayerLocation}=await import('../src/utils/prayerSchedule.js')
+ const m=new Map;globalThis.localStorage={getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,String(v))}
+ const real=globalThis.fetch
+ const day={meta:{timezone:'Asia/Riyadh',method:{id:4,name:'Umm Al-Qura University, Makkah'}},date:{gregorian:{date:'03-12-2026'}},timings:{Fajr:'05:00',Dhuhr:'12:00',Asr:'15:00',Maghrib:'18:00',Isha:'20:00'}}
+ globalThis.fetch=async u=>String(u).includes('nominatim')?Response.json({address:{city:'الرياض'}}):Response.json({data:[day]})
+ try{
+  const loc=prayerLocation('',{ok:true,lat:24.7136,lng:46.6753})
+  const out=await loadPrayerSchedule(loc,new Date('2026-12-03T12:00:00Z'))
+  assert.equal(out.snapshot.method.id,4);assert.equal(out.snapshot.timezone,'Asia/Riyadh');assert.equal(out.snapshot.gov,'الرياض')
+ }finally{globalThis.fetch=real;delete globalThis.localStorage}
 })
 test('fasting weekday uses prayer location rather than device calendar day',async()=>{const{getFastingReminder}=await import('../src/utils/worshipHelpers.js');assert.equal(getFastingReminder('',new Date('2026-11-26T02:00:00Z'),'America/New_York').title,'غداً الخميس');assert.equal(getFastingReminder('',new Date('2026-11-26T02:00:00Z'),'Africa/Cairo').title,'صيام الخميس')})

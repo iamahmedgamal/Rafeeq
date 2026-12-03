@@ -86,7 +86,12 @@ export function buildWidgetSnapshot() {
   let prayerLat='',prayerLng=''
   try{const sn=readCachedPrayerSchedule().snapshot;const m=String(sn?.coordTag||'').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/);if(m){prayerLat=m[1];prayerLng=m[2]}else if(sn){const c=PRAYER_CITY_COORDS[sn.city||'Cairo']||PRAYER_CITY_COORDS.Cairo;prayerLat=String(c[0]);prayerLng=String(c[1])}}catch{}
   let weatherLat='',weatherLng=''
-  try{const c=PRAYER_CITY_COORDS[prayerCityPreference()||'Cairo']||PRAYER_CITY_COORDS.Cairo;weatherLat=String(c[0]);weatherLng=String(c[1])}catch{}
+  try{
+    const gps=readCachedPrayerSchedule().snapshot
+    const m=gps?.locationIsGps&&String(gps?.coordTag||'').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/)
+    if(m){weatherLat=m[1];weatherLng=m[2]}
+    else{const c=PRAYER_CITY_COORDS[prayerCityPreference()||'Cairo']||PRAYER_CITY_COORDS.Cairo;weatherLat=String(c[0]);weatherLng=String(c[1])}
+  }catch{}
   return {
     weatherLat,weatherLng,prayerLat,prayerLng,
     prayerDate,

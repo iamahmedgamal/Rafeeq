@@ -3,7 +3,7 @@ import { PRAYER_CITIES } from '../utils/prayerCities'
 import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
-import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
+import { formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
 import { loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { syncAllWidgets } from '../utils/widgets'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
@@ -176,6 +176,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   const [city, setCity] = useState(prayerCityPreference)
   const [prayerResume,setPrayerResume]=useState(0)
+  const [gpsEnableError,setGpsEnableError]=useState('')
   const [prayerError,setPrayerError]=useState(false)
   const [prayers, setPrayers] = useState(() => readCachedPrayerSchedule().snapshot)
   const [prayerCalendar, setPrayerCalendar] = useState(() => readCachedPrayerSchedule().calendar)
@@ -568,6 +569,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     }).catch(()=>{if(!cancelled)setPrayerError(true)}).finally(()=>{if(!cancelled)setLoadingPrayers(false)})
     return ()=>{cancelled=true}
   }, [sub, city, prayerDateKey, prayerResume])
+
+  // Explicit tap: allowed to prompt for the location permission, unlike the silent background read.
+  const useMyLocation = async () => {
+    setGpsEnableError('')
+    const res = await getCurrentCoords()
+    if (res?.ok) setPrayerResume(n => n + 1)
+    else setGpsEnableError(res?.error || 'تعذر تحديد موقعك حالياً.')
+  }
 
   const radioUrlsRef = useRef(null)
   const radioOverride = remoteCfg?.radioStreamOverride
@@ -1206,7 +1215,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </select>
             </div>
             {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
-            <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة الهيئة المصرية العامة للمساحة</p>
+            <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {prayerMethodLabel(prayers?.method)||(prayers?.locationIsGps?'الحساب المعتمدة في منطقتك':'الهيئة المصرية العامة للمساحة')}</p>
+            {city===''&&prayers&&!prayers.locationIsGps&&<p data-testid="prayer-gps-fallback" className="mb-2 text-xs text-amber-700 dark:text-amber-300">صلاحية الموقع مش متاحة، فبنعرض مواقيت {prayers.gov||'القاهرة'}. <button type="button" onClick={useMyLocation} className="font-bold text-brand underline">استخدم موقعي الحالي</button></p>}
+            {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}
             {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}
             {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت ما اتحدثتش. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
@@ -1225,10 +1236,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             )}
             <details data-testid="prayer-travel-note" className="mt-3 rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
               <summary className="cursor-pointer font-bold text-nile dark:text-white">الصلاة في السفر</summary>
-              <p>المواقيت دي محسوبة على: {prayers?.gov||(city?PRAYER_CITIES.find(([v])=>v===city)?.[1]:'')||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):'توقيت مصر'}. لو مسافر، غيّر المدينة من القايمة فوق.</p>
+              <p>المواقيت دي محسوبة على: {prayers?.gov||(city?PRAYER_CITIES.find(([v])=>v===city)?.[1]:'')||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):'توقيت مصر'}. لو مسافر برة مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.</p>
               <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
             </details>
-            <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة الهيئة المصرية العامة للمساحة. قارن المواقيت بأذان مسجدك المحلي.</p></details>
+            <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة {prayerMethodLabel(prayers?.method)||(prayers?.locationIsGps?'الحساب المعتمدة في منطقتك':'الهيئة المصرية العامة للمساحة')}. قارن المواقيت بأذان مسجدك المحلي.</p></details>
           </div>
           {fasting && (
             <div className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">

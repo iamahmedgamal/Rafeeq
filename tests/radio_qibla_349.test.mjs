@@ -40,7 +40,8 @@ test('notification sheet has quiet-hours pickers and a DND settings button', () 
 
 test('prayer screen shows the visible method line, not a verified claim', () => {
   const src = fs.readFileSync('src/components/Worship.jsx', 'utf8')
-  assert.match(src, /prayer-method-line[\s\S]{0,200}حسب طريقة الهيئة المصرية العامة للمساحة/)
+  assert.match(src, /prayer-method-line[\s\S]{0,200}حسب طريقة \{prayerMethodLabel\(prayers\?\.method\)/)
+  assert.match(src, /prayer-method-line[\s\S]{0,300}الهيئة المصرية العامة للمساحة/)
   assert.doesNotMatch(src, /تم التحقق من المواقيت/)
 })
 

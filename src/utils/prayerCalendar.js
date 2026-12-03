@@ -43,7 +43,11 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' 
   const months = [new Date(Date.UTC(year, month-1, 1)), new Date(Date.UTC(year, month, 1))]
   const hasCoords = Number.isFinite(latitude) && Number.isFinite(longitude)
   const fetchMonth = async month => {
-    const query = new URLSearchParams({ method:'5', month:String(month.getUTCMonth()+1), year:String(month.getUTCFullYear()) })
+    const query = new URLSearchParams({ month:String(month.getUTCMonth()+1), year:String(month.getUTCFullYear()) })
+    // Manual Egyptian cities always use the Egyptian Survey Authority method. GPS mode omits
+    // the method so AlAdhan applies the calculation method of the country the person is in
+    // (verified 03/12/2026: Cairo coords -> method 5, Riyadh coords -> method 4 Umm Al-Qura).
+    if (!byGps) query.set('method','5')
     if (hasCoords) { query.set('latitude', String(latitude)); query.set('longitude', String(longitude)) }
     else { query.set('city',city); query.set('country','Egypt') }
     const response = await fetch(`https://api.aladhan.com/v1/${hasCoords?'calendar':'calendarByCity'}?${query}`, { signal })
@@ -55,7 +59,9 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' 
       const [d,m,y] = String(day.date?.gregorian?.date || '').split('-')
       const timezone = day.meta?.timezone || (!byGps ? 'Africa/Cairo' : '')
       try { if (!timezone) throw new Error('missing'); new Intl.DateTimeFormat('en', {timeZone:timezone}).format(now) } catch { throw new Error('Invalid prayer calendar timezone') }
-      return { dateKey:`${y}-${m}-${d}`, timezone, timings:day.timings, hijri:day.date?.hijri?.date || '', date:day.date?.readable || '' }
+      const methodId = Number(day.meta?.method?.id)
+      const method = Number.isFinite(methodId) ? { id: methodId, name: String(day.meta?.method?.name || '') } : null
+      return { dateKey:`${y}-${m}-${d}`, timezone, timings:day.timings, hijri:day.date?.hijri?.date || '', date:day.date?.readable || '', method }
     }).filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day.dateKey))
   }
   const days = (await Promise.all(months.map(fetchMonth))).flat()
@@ -74,6 +80,20 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' 
   return days
 }
 
+
+// Arabic labels for AlAdhan calculation methods, shown in the method line of the prayers screen.
+export const PRAYER_METHODS_AR = {
+  0:'الشيعة الإثنا عشرية', 1:'جامعة كراتشي', 2:'الجمعية الإسلامية لأمريكا الشمالية (ISNA)',
+  3:'رابطة العالم الإسلامي', 4:'أم القرى بمكة المكرمة', 5:'الهيئة المصرية العامة للمساحة',
+  7:'جامعة طهران', 8:'منطقة الخليج', 9:'الكويت', 10:'قطر', 11:'سنغافورة', 12:'فرنسا',
+  13:'تركيا', 14:'روسيا', 15:'لجنة الرؤية الشرعية', 16:'دبي', 17:'ماليزيا', 18:'تونس',
+  19:'الجزائر', 20:'إندونيسيا'
+}
+
+export function prayerMethodLabel(method) {
+  const id = Number(method?.id)
+  return Number.isFinite(id) && PRAYER_METHODS_AR[id] ? PRAYER_METHODS_AR[id] : ''
+}
 
 export function formatPrayerTime(value, lang = 'ar') {
   const match = String(value || '').match(/^(\d{1,2}):(\d{2})/)
