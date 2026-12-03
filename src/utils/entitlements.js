@@ -10,15 +10,12 @@ export const ENTITLEMENT_BOUNDS = Object.freeze({
   proNoticeLeadDays:[0,30], proNoticeFinalDays:[0,14], proNoticeAtExpiry:[0,1], proNoticeFollowUpDays:[0,30]
 })
 
-// Config documents published before 2.10.53 carry the old key names; read them as fallback.
-const LEGACY_KEYS = Object.freeze({ freeReminders: 'freeMedication', proReminders: 'proMedication', reminderGraceDays: 'medicationGraceDays' })
-
 export function entitlementPolicy(value) {
   if (value?.schemaVersion !== 1) return { ...ENTITLEMENT_DEFAULTS }
   return {
     schemaVersion: 1,
     ...Object.fromEntries(Object.entries(ENTITLEMENT_BOUNDS).map(([key, [min, max]]) => {
-      const number = value[key] ?? value[LEGACY_KEYS[key]]
+      const number = value[key]
       return [key, Number.isInteger(number) && number >= min && number <= max ? number : ENTITLEMENT_DEFAULTS[key]]
     }))
   }
