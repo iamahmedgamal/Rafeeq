@@ -49,6 +49,8 @@ export const registerNativePushToken=async(requestIfNeeded=false)=>{
         if(!event?.value||!uid||current?.uid!==uid||!nativeRegistrationAllowed)return
         try {
           await setDoc(doc(db,'fcmTokens',uid),{token:event.value,email:(current.email||'').toLowerCase(),platform:'android',device:navigator.userAgent.slice(0,120),ts:serverTimestamp()},{merge:true})
+          // new-version notices: topic subscription happens only here, after a granted registration
+          try{const{subscribeUpdatesTopic}=await import('./utils/nativeSystem.js');await subscribeUpdatesTopic()}catch{}
           if(auth.currentUser?.uid===uid&&nativeRegistrationAllowed){
             nativeBinding={uid,token:event.value}
             request?.finish({ok:true,state:'fcm-native',msg:'تم تفعيل إشعارات الأندرويد وربط جهازك بنجاح'})
@@ -59,6 +61,7 @@ export const registerNativePushToken=async(requestIfNeeded=false)=>{
     ]).catch(error=>{nativePushListeners=null;throw error})
     await nativePushListeners
     await PushNotifications.createChannel({id:'rafeeq_push',name:'رسائل رفيق',description:'ردود الدعم والمجتمع والتنبيهات المهمة',importance:4,visibility:1,vibration:true,lights:true}).catch(()=>{})
+    await PushNotifications.createChannel({id:'rafeeq_updates',name:'تحديثات رفيق',description:'تنبيه عند نزول نسخة جديدة من التطبيق',importance:3,visibility:1,vibration:false,lights:false}).catch(()=>{})
     if(!nativeRegistrationAllowed||auth.currentUser?.uid!==user.uid)return {ok:false,state:'session-changed'}
     if(pendingNativeRegistration?.uid===user.uid)return pendingNativeRegistration.promise
     pendingNativeRegistration?.finish({ok:false,state:'session-changed'})

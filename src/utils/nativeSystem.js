@@ -17,6 +17,9 @@ export const openExactAlarmSettings = () => safe(() => RafeeqSystem.openExactAla
 export const openAppSettings = () => safe(() => RafeeqSystem.openAppSettings().then(() => true), false)
 export const showNativeNow = (title, body) => safe(() => RafeeqSystem.showNow({ title, body }).then(() => true), false)
 
+/** Subscribe this install to the "updates" FCM topic (new-version pushes). Resolves true/false, never throws. */
+export const subscribeUpdatesTopic = () => safe(async () => !!(await RafeeqSystem.subscribeUpdatesTopic())?.ok, false)
+
 // Chinese-OEM skins kill scheduled alarms unless the app is allowed to run in the background.
 export const AGGRESSIVE_OEMS = ['xiaomi', 'redmi', 'poco', 'oppo', 'realme', 'vivo', 'huawei', 'honor', 'oneplus', 'infinix', 'tecno', 'itel', 'transsion']
 export const isAggressiveOem = m => AGGRESSIVE_OEMS.some(x => String(m || '').toLowerCase().includes(x))

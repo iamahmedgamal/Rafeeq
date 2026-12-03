@@ -45,6 +45,16 @@ import com.getcapacitor.annotation.PermissionCallback;
 )
 public class RafeeqSystemPlugin extends Plugin {
 
+  /** Subscribes this install to the "updates" FCM topic (new-version notices). The web layer calls this only after push registration succeeded, so it always follows a granted notification permission. */
+  @PluginMethod
+  public void subscribeUpdatesTopic(final PluginCall call) {
+    final JSObject r = new JSObject();
+    try {
+      com.google.firebase.messaging.FirebaseMessaging.getInstance().subscribeToTopic("updates")
+        .addOnCompleteListener(task -> { try { r.put("ok", task.isSuccessful()); } catch (Exception e) { r.put("ok", false); } call.resolve(r); });
+    } catch (Exception e) { r.put("ok", false); call.resolve(r); }
+  }
+
   /** Play install referrer string (e.g. "ref=AB12CD") or "" when absent. Read once by the web layer, nothing else is read. */
   @PluginMethod
   public void getInstallReferrer(final PluginCall call) {

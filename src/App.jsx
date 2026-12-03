@@ -68,7 +68,7 @@ import SubscriptionCard from './components/SubscriptionCard'
 import {ProBanner,ProLockIcon,ProUpsellHost,openProUpsell} from './components/ProUpsell'
 import {useSubscription} from './utils/pro'
 import {filterMessagesForUser,getOrInitFirstSeenMs,toMillis} from './utils/inboxFilter'
-import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion} from './utils/updater'
+import {APP_BUILD,APP_VERSION,IS_PLAY_BUILD,applyOtaOrStoreUpdate,checkForAppUpdate,downloadAndInstallApk,installedAppVersion,openUpdateInBrowser} from './utils/updater'
 import {WIDGET_DEFS,buildWidgetSnapshot,syncAllWidgets} from './utils/widgets'
 const BillCalculator=lazy(()=>import('./components/BillCalculator'))
 const Expenses=lazy(()=>import('./components/Expenses'))
@@ -1094,6 +1094,8 @@ export default function SuperApp({theme,setTheme}){
   useEffect(()=>{
     const routeFromNotif=(extra,title='',body='')=>{
       const txt=`${title} ${body}`
+      // update pushes carry the Play listing; only play.google.com links open externally
+      if(extra?.openUrl&&/^https:\/\/play\.google\.com\//.test(String(extra.openUrl))){openUpdateInBrowser(String(extra.openUrl));return}
       if(extra?.billsSub==='expenses'||extra?.targetTab==='expenses'){setExpenseAdd(!!extra.expenseAdd);setTab('expenses');ls.set('rfq_last_tab','expenses');return}
       if(extra?.worshipIntent){
         queueWorshipIntent(extra.worshipIntent)
