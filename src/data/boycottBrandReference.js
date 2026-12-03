@@ -2924,10 +2924,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Bel",
-    "company": "Bel Group (France)",
-    "source": "https://albadeel.org/%d9%84%d8%a7%d9%81%d8%a7%d8%b4-%d9%83%d9%8a%d8%b1%d9%8a-la-vache-qui-rit/",
-    "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-12-01"
+    "company": "Groupe Bel SA (France, family-owned)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.groupe-bel.com/en/newsroom/press-releases/bel-reinforces-its-industrial-position-in-egypt/",
+    "checkedAt": "2026-12-03",
+    "note": "BX64-001: Upgrades the 2026-12-01 albadeel-boycott-list row. The list's stated basis on its Kiri page is French nationality (\"French products; France is among the biggest supporters of the Zionist entity\"), not Israeli operations, a subsidiary, or a stake by Bel. Bel's own disclosures (international-presence page: 51 subsidiaries incl. Egypt production and distribution entities, no Israeli entity; January 2026 Egypt press release) and a wider search found no Israeli subsidiary or boycotted-company stake (Israeli \"Bel\" hits are Bel Fuse, electronics, unrelated). French nationality alone does not flip a company under the standing rules. Corroborating inconsistency: the same page recommends Greenland as an Egyptian alternative, and Greenland is 100% Lactalis (French) since 2019. NO."
   },
   {
     "brand": "Molto",
