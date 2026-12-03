@@ -65,7 +65,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
         setVoiceBusy(false)
         if(transcript){setSmartInput(transcript);addSmartExpense(transcript)}
       }
-      rec.onerror=()=>{setVoiceBusy(false);setVoiceMsg('تعذر التقاط الصوت — جرّب مرة تانية أو اكتب المبلغ.')}
+      rec.onerror=e=>{setVoiceBusy(false);setVoiceMsg('تعذر التقاط الصوت'+(e&&e.error?' ('+e.error+')':'')+' — جرّب مرة تانية أو اكتب المبلغ.')}
       rec.onend=()=>setVoiceBusy(false)
       rec.start()
     }catch{
