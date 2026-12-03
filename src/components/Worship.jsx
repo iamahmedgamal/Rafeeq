@@ -1,4 +1,4 @@
-import { remainingAr } from '../utils/dateFormat'
+import { hijriApiToWords, remainingAr } from '../utils/dateFormat'
 import { PRAYER_CITIES } from '../utils/prayerCities'
 import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
@@ -611,8 +611,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if (isNativeApp()) registerNativePushToken(false).catch(() => {})
       return
     }
-    // failed without a hard denial: re-read the real state so the card stays visible until it is fixed
-    setNotifPerm(await (getNotificationPermissionState().catch(() => 'denied')) || 'denied')
+    // failed without a hard denial: re-read the real state; the card stays unless the system says granted
+    const np = await getNotificationPermissionState().catch(() => 'denied')
+    setNotifPerm(np === 'granted' ? 'granted' : 'denied')
   }
 
   const radioUrlsRef = useRef(null)
@@ -1269,7 +1270,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
             {prayerToday?.timings && (
               <div className="space-y-2">
-                {prayerToday.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{prayerToday.hijri} · {/^\d{4}-\d{2}-\d{2}$/.test(prayerToday.dateKey||'')?new Date(prayerToday.dateKey+'T12:00:00Z').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):prayerToday.date}</p>}
+                {prayerToday.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{hijriApiToWords(prayerToday.hijri)} · {/^\d{4}-\d{2}-\d{2}$/.test(prayerToday.dateKey||'')?new Date(prayerToday.dateKey+'T12:00:00Z').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):prayerToday.date}</p>}
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {prayerNames.map(([k, label]) => (
                     <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>

@@ -35,6 +35,13 @@ test('battery exemption is a settings deep link only; the direct-dialog intent a
       assert.ok(!text.includes('android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'), f)
     }
   }
+  // the repo holds no AndroidManifest.xml: CI assembles it (android-apk.yml +
+  // scripts/direct-apk-permissions.sh), so the manifest side of this guard is
+  // the files that generate it
+  for (const f of ['scripts/direct-apk-permissions.sh', '.github/workflows/android-apk.yml']) {
+    const text = fs.readFileSync(path.join(root, f), 'utf8')
+    assert.ok(!text.includes('REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'), f)
+  }
 })
 
 test('deny-state cards on the prayers screen re-request or deep-link to app settings', () => {
@@ -64,6 +71,7 @@ test('notification settings path is taken only on hard denial; success links the
   assert.ok(first.includes('registerNativePushToken(false)'))
   assert.ok(worship.includes('registerNativePushToken(false)'))
   assert.ok(worship.includes('getNotificationPermissionState().catch(() => \'denied\')'))
+  assert.ok(worship.includes("setNotifPerm(np === 'granted' ? 'granted' : 'denied')"))
 })
 
 test('overlay stays usable on small screens and large font scales', () => {
