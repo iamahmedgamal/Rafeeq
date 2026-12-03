@@ -58688,14 +58688,15 @@ export const OFFICES_DIRECTORY = [
     "name": "مستشفى مجدى سليمان",
     "address": "75ش سوريا - المهندسين- العجوزه – العجوزة",
     "hours": "",
-    "phone": "",
+    "phone": "33468271",
     "official": true,
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=19",
         "kind": "official:giza.gov.eg",
         "checkedAt": "2026-12-03"
-      }
+       },
+        { "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/Private%20Hospitals.aspx?ID=", "kind": "official:giza.gov.eg", "checkedAt": "2026-12-03"}
     ],
     "note": "مستشفى مدرج في جدول المستشفيات الخاصة بمحافظة الجيزة، مصدر البيان مديرية الشئون الصحية بالجيزة. الاسم والعنوان والمنطقة كما نُشرت. لا ينشر الجدول رقم هاتف أو إحداثيات رقمية. (batch39؛ أُعيد ترقيم المعرف من office-2840 لتعارض النطاق مع سجلات التوثيق.)"
   },
@@ -59210,14 +59211,15 @@ export const OFFICES_DIRECTORY = [
     "name": "مستشفى المروة",
     "address": "3ش السودان - الدقي – الدقي",
     "hours": "",
-    "phone": "",
+    "phone": "33494327",
     "official": true,
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=19",
         "kind": "official:giza.gov.eg",
         "checkedAt": "2026-12-03"
-      }
+       },
+        { "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/Private%20Hospitals.aspx?ID=", "kind": "official:giza.gov.eg", "checkedAt": "2026-12-03"}
     ],
     "note": "مستشفى مدرج في جدول المستشفيات الخاصة بمحافظة الجيزة، مصدر البيان مديرية الشئون الصحية بالجيزة. الاسم والعنوان والمنطقة كما نُشرت. لا ينشر الجدول رقم هاتف أو إحداثيات رقمية. (batch39؛ أُعيد ترقيم المعرف من office-2869 لتعارض النطاق مع سجلات التوثيق.)"
   },
@@ -59228,14 +59230,15 @@ export const OFFICES_DIRECTORY = [
     "name": "مستشفى مصر الدولى",
     "address": "12 ش السرايا -ميدان فيني -  الدقى – الدقي",
     "hours": "",
-    "phone": "",
+    "phone": "33613228",
     "official": true,
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=19",
         "kind": "official:giza.gov.eg",
         "checkedAt": "2026-12-03"
-      }
+       },
+        { "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/Private%20Hospitals.aspx?ID=", "kind": "official:giza.gov.eg", "checkedAt": "2026-12-03"}
     ],
     "note": "مستشفى مدرج في جدول المستشفيات الخاصة بمحافظة الجيزة، مصدر البيان مديرية الشئون الصحية بالجيزة. الاسم والعنوان والمنطقة كما نُشرت. لا ينشر الجدول رقم هاتف أو إحداثيات رقمية. (batch39؛ أُعيد ترقيم المعرف من office-2870 لتعارض النطاق مع سجلات التوثيق.)"
   },
