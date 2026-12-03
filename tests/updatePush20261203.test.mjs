@@ -1,7 +1,8 @@
 // New-version server push (FCM topic «updates», feature approved by Ahmed 2026-12-03):
 //   app side subscribes only after a granted registration, creates its own
-//   channel, and opens only the Play listing on tap. The sender workflow lives
-//   in the public releases repo and reads the approved store whatsnew file.
+//   channel, and guards external deep links. The sender workflow runs as the
+//   last publish step with fixed approved strings (Ahmed, 2026-12-03) and no
+//   Play link: the tap opens the app, where the in-app updater takes over.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -40,14 +41,14 @@ test('sign-out still tears down everything (unregister removes the topic)', () =
   assert.match(fb, /PushNotifications\.unregister\(\)/)
 })
 
-test('sender script can never send unapproved copy', () => {
+test('sender carries only Ahmed-approved fixed strings and no Play link', () => {
   const sc = readFileSync(new URL('../scripts/notify-update-push.mjs', import.meta.url), 'utf8')
-  assert.match(sc, /const PENDING_COPY = true/)
-  assert.match(sc, /PENDING_COPY \|\| !TITLE_TEMPLATE/)
-  assert.match(sc, /process\.exit\(0\)/)
+  assert.match(sc, /const TITLE = 'رفيق اتحدّث 🎉'/)
+  assert.match(sc, /const BODY = 'في تحديث جديد لرفيق. افتح التطبيق وحدّث دلوقتي'/)
+  assert.doesNotMatch(sc, /PENDING_COPY|TITLE_TEMPLATE|whatsnew/)
+  assert.doesNotMatch(sc, /PLAY_URL|openUrl|play\.google\.com/)
   assert.match(sc, /topic: TOPIC/)
   assert.match(sc, /channel_id: 'rafeeq_updates'/)
-  assert.match(sc, /openUrl: PLAY_URL/)
   assert.match(sc, /rafeeq-22196/)
 })
 test('publish job sends the push only after the public APK is verified live', () => {
@@ -55,5 +56,5 @@ test('publish job sends the push only after the public APK is verified live', ()
   const job = wf.slice(wf.indexOf('publish:'))
   assert.ok(job.indexOf('publish-android-release.sh') < job.indexOf('notify-update-push.mjs'), 'push step after the verified publish')
   assert.match(job, /FCM_SERVICE_ACCOUNT_JSON: \$\{\{ secrets\.FCM_SERVICE_ACCOUNT_JSON \}\}/)
-  assert.match(job, /docs\/play-store\/whatsnew-ar\.txt/)
+  assert.doesNotMatch(job, /whatsnew-ar\.txt/)
 })

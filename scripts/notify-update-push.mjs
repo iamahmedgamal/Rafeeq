@@ -3,32 +3,24 @@
 // becomes officially public (runs as the last step of the publish job).
 // Free tier only. No user data is read: the topic fan-out happens inside FCM.
 //
-// Copy: the body is the approved store whatsnew file, wrapped in the title/body
-// templates below. Those templates ship ONLY after Ahmed approves the exact
-// strings (standing wording rule); until then PENDING_COPY keeps the step a
-// loud no-op so a release never sends unapproved text.
+// Copy: fixed strings approved by Ahmed (voice, 2026-12-03, relayed via main):
+// the same title/body go out with every release, no per-release variables.
+// The notification targets the regular GitHub-APK installs and tells users to
+// open the app and update through the in-app updater — it does NOT link to
+// Google Play and carries no external deep link; the FCM tap opens the app
+// itself, where the in-app updater banner takes over.
 import { readFileSync } from 'node:fs'
 import { createSign } from 'node:crypto'
 
-const PENDING_COPY = true // flip to false only with Ahmed's approved strings, quoted in the commit
-const TITLE_TEMPLATE = '' // e.g. «رفيق اتحدّث 🎉» — pending Ahmed's approval
-const BODY_TEMPLATE = w => `النسخة الجديدة نزلت: ${w} حدّث التطبيق من جوجل بلاي.` // pending Ahmed's approval
-const PLAY_URL = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
+// Approved by Ahmed 2026-12-03, exact strings, fixed for every release:
+const TITLE = 'رفيق اتحدّث 🎉'
+const BODY = 'في تحديث جديد لرفيق. افتح التطبيق وحدّث دلوقتي'
 const PROJECT = 'rafeeq-22196'
 const TOPIC = 'updates'
 
-const [planPath, whatsnewPath] = process.argv.slice(2)
+const [planPath] = process.argv.slice(2)
 const plan = JSON.parse(readFileSync(planPath, 'utf8'))
-const whatsnew = readFileSync(whatsnewPath, 'utf8').trim()
 
-if (PENDING_COPY || !TITLE_TEMPLATE) {
-  console.log('::warning::Update push skipped: push copy is not approved yet (PENDING_COPY).')
-  process.exit(0)
-}
-if (!whatsnew) {
-  console.log('::warning::Update push skipped: empty whatsnew file.')
-  process.exit(0)
-}
 const saRaw = process.env.FCM_SERVICE_ACCOUNT_JSON || ''
 if (!saRaw) {
   console.log('::warning::Update push skipped: FCM_SERVICE_ACCOUNT_JSON secret is not set.')
@@ -55,9 +47,9 @@ const { access_token } = await tokenRes.json()
 const message = {
   message: {
     topic: TOPIC,
-    notification: { title: TITLE_TEMPLATE, body: BODY_TEMPLATE(whatsnew) },
+    notification: { title: TITLE, body: BODY },
     android: { notification: { channel_id: 'rafeeq_updates' } },
-    data: { openUrl: PLAY_URL, version: String(plan.version), build: String(plan.build) },
+    data: { version: String(plan.version), build: String(plan.build) },
   },
 }
 const sendRes = await fetch(`https://fcm.googleapis.com/v1/projects/${PROJECT}/messages:send`, {
