@@ -3,7 +3,7 @@ import { SITE_ORIGIN } from '../site/siteOrigin.js'
 export const APP_VERSION = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.version || '2.10.53'
 // Google Play build: the store owns updates, so the in-app APK self-update path stays off.
 export const IS_PLAY_BUILD = import.meta.env?.VITE_PLAY_BUILD === '1'
-export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 385
+export const APP_BUILD = import.meta.env?.VITE_RAFEEQ_WEB_BUILD?.build || 388
 export const APP_RELEASE_NOTES = ""
 
 export function isNewerBuild(remoteBuild, currentBuild = APP_BUILD) {
