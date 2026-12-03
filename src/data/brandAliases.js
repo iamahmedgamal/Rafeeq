@@ -3,6 +3,7 @@
 export const BRAND_ALIASES = {
   'wadi food': ['وادي فود'], 'isis organic': ['ايزيس', 'إيزيس'], 'covertina': ['كوفرتينا'], 'greenland': ['جرين لاند', 'جرينلاند'],
   'montana': ['مونتانا'], 'el gawhara': ['الجوهرة'],
+  'kiri': ['كيري'], 'la vache qui rit': ['البقرة الضاحكة', 'the laughing cow', 'laughing cow'], 'shaheen coffee': ['بن شاهين'], 'abdel maboud': ['بن عبد المعبود', 'عبد المعبود', 'عبدالمعبود'],
   'eva': ['إيفا', 'ايفا'],
   'zeina': ['زينة', 'مناديل زينة'],
   'sanita': ['سانيتا'],

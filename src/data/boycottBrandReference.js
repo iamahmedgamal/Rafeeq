@@ -2876,10 +2876,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Kiri",
-    "company": "Bel Group (France)",
-    "source": "https://albadeel.org/%d9%83%d9%8a%d8%b1%d9%8a-kiri/",
-    "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-12-01"
+    "company": "Groupe Bel (France), Bel Egypt (own 10th of Ramadan plant)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.groupe-bel.com/en/newsroom/press-releases/bel-reinforces-its-industrial-position-in-egypt/",
+    "checkedAt": "2026-12-03",
+    "note": "BX63-001: Upgrades the 2026-12-01 albadeel-boycott-list row. Bel's own press release (January 2026) documents Bel Egypt's 10th of Ramadan plant producing Kiri; Bel's international-presence page lists no Israeli entity and none was found (Israeli \"Bel\" hits are Bel Fuse, electronics, unrelated). French parent, NO."
   },
   {
     "brand": "Maybelline",
@@ -2915,10 +2916,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "La Vache qui rit",
-    "company": "Bel Group (France)",
-    "source": "https://albadeel.org/%d9%84%d8%a7%d9%81%d8%a7%d8%b4-%d9%83%d9%8a%d8%b1%d9%8a-la-vache-qui-rit/",
-    "tier": "albadeel-boycott-list",
-    "checkedAt": "2026-12-01"
+    "company": "Groupe Bel (France), Bel Egypt (own 10th of Ramadan plant)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.groupe-bel.com/en/newsroom/press-releases/bel-reinforces-its-industrial-position-in-egypt/",
+    "checkedAt": "2026-12-03",
+    "note": "BX63-002: Upgrades the 2026-12-01 albadeel-boycott-list row. Same Bel basis as Kiri (BX63-001): the press release names The Laughing Cow among the six brands produced at 10th of Ramadan; no Israeli subsidiary found. French parent, NO."
   },
   {
     "brand": "Bel",
@@ -3781,5 +3783,20 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "checkedAt": "2026-12-03",
     "note": "BX62-003: Oils and snacks; Food Today coverage of El Gawhara chips production plus Egyptian export-portal company listing (expoegypt.gov.eg, http only). Egyptian-owned, NO."
   },
-
+  {
+    "brand": "Shaheen Coffee",
+    "company": "Shaheen Coffee (Egyptian family, est. 1937)",
+    "tier": "egypt-local-verified",
+    "source": "https://shaheencoffee.com/ar/pages/about",
+    "checkedAt": "2026-12-03",
+    "note": "BX63-003: Egyptian coffee roaster/retailer; own about page (founded 1937, third-generation family) and branch pages. Egyptian-owned, NO."
+  },
+  {
+    "brand": "Abdel Maboud",
+    "company": "Abdelmaboud Elmalek Elsaleh Coffee (Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.abdelmaboud.com/",
+    "checkedAt": "2026-12-03",
+    "note": "BX63-004: Historic Cairo coffee brand (80+ years) with its own store (abdelmaboud.com; Al-Yemeni Cafe Abdelmaboud). Egyptian-owned, NO."
+  }
 ]
