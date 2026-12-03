@@ -76,9 +76,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "EVA",
     "company": "EVA Cosmetics (Egypt)",
     "tier": "egypt-local-verified",
-    "source": "https://eva-cosmetics.com/",
-    "checkedAt": "2026-12-01",
-    "note": "Second source: https://www.atr-eg.net/EVA/our-history/ . Egyptian company; no foreign owner found on either page."
+    "source": "https://eva-cosmetics.com/ar/%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%8A-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9/",
+    "checkedAt": "2026-12-03",
+    "note": "BX60-001: Egyptian cosmetics company (own board page + Egyptian export portal expoegypt.gov.eg listing + Al Borsa factory-expansion coverage). Egyptian-owned, NO."
   },
   {
     "brand": "Fresh",
@@ -3590,11 +3590,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Zeina",
-    "company": "Zeina Group (Egypt)",
+    "company": "Zeina Group (Egyptian)",
     "tier": "egypt-local-verified",
-    "source": "https://www.zeinagroup.com/",
-    "checkedAt": "2026-12-01",
-    "note": "Egyptian manufacturer."
+    "source": "https://zeinagroup.com/",
+    "checkedAt": "2026-12-03",
+    "note": "BX60-002: Egyptian tissue manufacturer; own site plus Tissue World Magazine operations interview. NO."
   },
   {
     "brand": "Sharp",
@@ -3715,5 +3715,21 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://himalayawellness.in/pages/our-story",
     "checkedAt": "2026-12-03",
     "note": "BX59-002: Indian herbal-care company (own story page); widely sold in Egypt (Noon Egypt, Chefaa pharmacy). Not American/Israeli, no Israeli operations found."
+  },
+  {
+    "brand": "Sanita",
+    "company": "Sanita for Consumer Products (Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://sanita-egypt.com/ar/",
+    "checkedAt": "2026-12-03",
+    "note": "BX60-003: Own Egyptian site plus Made in Egypt platform factory listing. Egyptian-owned, NO."
+  },
+  {
+    "brand": "St. Ives",
+    "company": "Unilever (MEA) / Elida Beauty, Yellow Wood Partners (US, NA+EU since Jun 2024)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-03",
+    "note": "BX60-004: YES under either ownership reading: the Egyptian market is served under Unilever (Unilever Israel subsidiary), and where St. Ives moved with Elida Beauty (NA/EU, sale completed June 2024 per unilever.com + yellowwoodpartners.com releases) the new owner is Yellow Wood Partners, a US firm (us-parent rule). Sold at Noon and Jumia Egypt."
   }
 ]

@@ -2,6 +2,8 @@
 // This is transliteration for finding records. It says nothing about who owns a brand or its boycott status.
 export const BRAND_ALIASES = {
   'eva': ['إيفا', 'ايفا'],
+  'zeina': ['زينة', 'مناديل زينة'],
+  'sanita': ['سانيتا'],
   'fresh': ['فريش'],
   'kiriazi': ['كريازي'],
   'tornado': ['تورنيدو', 'تورنادو'],
