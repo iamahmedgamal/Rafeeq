@@ -7,7 +7,7 @@ import { formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/pray
 import { loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { syncAllWidgets } from '../utils/widgets'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
-import { getCoordsIfAllowed, getCurrentCoords } from '../utils/location'
+import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera } from 'lucide-react'
@@ -24,7 +24,8 @@ import {
   surahForPage
 } from '../utils/mushafCache'
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
-import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
+import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, getNotificationPermissionState, requestAllNotificationPermissions, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
+import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils/nativeSystem'
 import { haptic } from '../utils/haptics'
 import { markWirdRead, saveAudioResume } from '../utils/wirdResume'
 import { apiUrl } from '../utils/apiBase'
@@ -177,6 +178,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [city, setCity] = useState(prayerCityPreference)
   const [prayerResume,setPrayerResume]=useState(0)
   const [gpsEnableError,setGpsEnableError]=useState('')
+  const [locPerm,setLocPerm]=useState('')
+  const [notifPerm,setNotifPerm]=useState('')
   const [prayerError,setPrayerError]=useState(false)
   const [prayers, setPrayers] = useState(() => readCachedPrayerSchedule().snapshot)
   const [prayerCalendar, setPrayerCalendar] = useState(() => readCachedPrayerSchedule().calendar)
@@ -570,12 +573,38 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     return ()=>{cancelled=true}
   }, [sub, city, prayerDateKey, prayerResume])
 
+  // Deny-state awareness for the prayers screen: re-read both permission states on open and on
+  // returning from Android settings, so the grant cards below flip themselves without a reload.
+  useEffect(() => {
+    if (sub !== 'prayers') return
+    let live = true
+    const read = () => {
+      getLocationPermissionState().then(s => { if (live) setLocPerm(s) }).catch(() => {})
+      getNotificationPermissionState().then(s => { if (live) setNotifPerm(s) }).catch(() => {})
+    }
+    read()
+    const onVis = () => { if (document.visibilityState !== 'hidden') read() }
+    window.addEventListener('focus', onVis)
+    document.addEventListener('visibilitychange', onVis)
+    return () => { live = false; window.removeEventListener('focus', onVis); document.removeEventListener('visibilitychange', onVis) }
+  }, [sub, prayerResume])
+
   // Explicit tap: allowed to prompt for the location permission, unlike the silent background read.
   const useMyLocation = async () => {
     setGpsEnableError('')
     const res = await getCurrentCoords()
     if (res?.ok) setPrayerResume(n => n + 1)
     else setGpsEnableError(res?.error || 'تعذر تحديد موقعك حالياً.')
+  }
+  // Denied on Android: the system dialog never comes back, so the only path is the app's settings page.
+  const grantLocation = async () => {
+    if (isNativeApp() && locPerm === 'denied') { await openAppSettings(); return }
+    useMyLocation()
+  }
+  const grantNotifications = async () => {
+    if (isNativeApp() && notifPerm === 'denied') { await openNotificationSettings(); return }
+    const r = await requestAllNotificationPermissions().catch(() => null)
+    setNotifPerm(r?.ok ? 'granted' : (r?.state === 'denied' ? 'denied' : ''))
   }
 
   const radioUrlsRef = useRef(null)
@@ -1223,7 +1252,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </div>
             {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {prayerMethodLabel(prayers?.method)||(prayers?.locationIsGps?'الحساب المعتمدة في منطقتك':'الهيئة المصرية العامة للمساحة')}</p>
-            {city===''&&prayers&&!prayers.locationIsGps&&<p data-testid="prayer-gps-fallback" className="mb-2 text-xs text-amber-700 dark:text-amber-300">صلاحية الموقع مش متاحة، فبنعرض مواقيت {prayers.gov||'القاهرة'}. <button type="button" onClick={useMyLocation} className="font-bold text-brand underline">استخدم موقعي الحالي</button></p>}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<p data-testid="prayer-gps-denied" className="mb-2 text-xs leading-5 text-amber-700 dark:text-amber-300">صلاحية الموقع مقفولة، فبنعرض مواقيت {prayers.gov||'القاهرة'} ومش متظبطة على مكانك. <button type="button" onClick={grantLocation} className="font-bold text-brand underline">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح بالموقع'}</button></p>}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<p data-testid="prayer-gps-fallback" className="mb-2 text-xs text-amber-700 dark:text-amber-300">صلاحية الموقع مش متاحة، فبنعرض مواقيت {prayers.gov||'القاهرة'}. <button type="button" onClick={useMyLocation} className="font-bold text-brand underline">استخدم موقعي الحالي</button></p>}
+            {notifPerm==='denied'&&<p data-testid="prayer-notif-denied" className="mb-2 text-xs leading-5 text-amber-700 dark:text-amber-300">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك. <button type="button" onClick={grantNotifications} className="font-bold text-brand underline">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح بالإشعارات'}</button></p>}
             {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}
             {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}
             {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت ما اتحدثتش. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}

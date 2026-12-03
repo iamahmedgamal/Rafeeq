@@ -79,6 +79,7 @@ import {ensurePermission,isNative,syncGroup} from './utils/reminders'
 import {getCurrentCoords} from './utils/location'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
+import FirstRunPermissions from './components/FirstRunPermissions'
 import {useAppLang} from './utils/i18n'
 import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,getAdvicePolicy,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
 import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnReferral,ownReferral} from './utils/referralLink'
@@ -1011,6 +1012,9 @@ export default function SuperApp({theme,setTheme}){
   const [ok,setOk]=useState(ls.get('disclaimer')==='1')
   const [onbStep,setOnbStep]=useState(0)
   const [tour,setTour]=useState(false)
+  // First-open permissions ask: once-forever flag, skippable, re-settable any time from the profile
+  const [permsIntro,setPermsIntro]=useState(()=>{try{return localStorage.getItem('rfq_perms_done')!=='1'}catch{return false}})
+  const closePermsIntro=()=>{try{localStorage.setItem('rfq_perms_done','1')}catch{}setPermsIntro(false)}
   const [notice,setNotice]=useState('')
   useEffect(()=>{
     if(entitlementLoading)return
@@ -1191,7 +1195,7 @@ export default function SuperApp({theme,setTheme}){
   const [exitToast,setExitToast]=useState(false)
   const lastBackPressRef=useRef(0)
   const modalRef=useRef({})
-  modalRef.current={needUname,tour,rateOpen,popup,seenPop}
+  modalRef.current={needUname,tour,permsIntro,rateOpen,popup,seenPop}
   const dismissNeedUname=()=>{if(needUname?.uid)ls.set('rfq_skip_uname_'+needUname.uid,'1');setNeedUname(null);setUnameErr('')}
   useEffect(()=>{if(needUname){try{history.pushState({rfqModal:'uname'},'')}catch{}}},[!!needUname])
   useEffect(()=>{
@@ -1201,6 +1205,7 @@ export default function SuperApp({theme,setTheme}){
       if(m.needUname){dismissNeedUname();return true}
       if(m.rateOpen){ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);return true}
       if(m.tour){ls.set('tour_done','1');setTour(false);return true}
+      if(m.permsIntro){closePermsIntro();return true}
       if(m.popup){const n=[...m.seenPop,m.popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n));return true}
       if(isCap){
         setTab(cur=>{
@@ -1449,6 +1454,7 @@ export default function SuperApp({theme,setTheme}){
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
+    {ok&&!themeIntro&&permsIntro&&<FirstRunPermissions onClose={closePermsIntro}/>}
     <div ref={feedbackRef} tabIndex={-1}>
     {feedbackVisible&&<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-navy/60 p-4 backdrop-blur-sm">
       <div role="dialog" aria-modal="true" aria-labelledby="feedback-dialog-title" tabIndex={-1} className={"rf-sheet-up w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>

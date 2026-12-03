@@ -38,6 +38,25 @@ export function getUserCoordinates(onSuccess, onError) {
   })
 }
 
+// Current location-permission state without prompting: 'granted' | 'denied' | 'prompt' | 'unknown'.
+// 'denied' means Android will not show its dialog again — callers deep-link to app settings instead.
+export async function getLocationPermissionState() {
+  try {
+    if (isNative()) {
+      const { Geolocation } = await import('@capacitor/geolocation')
+      const p = await Geolocation.checkPermissions()
+      if (p.location === 'granted' || p.coarseLocation === 'granted') return 'granted'
+      if (p.location === 'denied' && p.coarseLocation === 'denied') return 'denied'
+      return 'prompt'
+    }
+    if (typeof navigator !== 'undefined' && navigator.permissions?.query) {
+      const s = await navigator.permissions.query({ name: 'geolocation' })
+      return s.state === 'granted' ? 'granted' : s.state === 'denied' ? 'denied' : 'prompt'
+    }
+  } catch {}
+  return 'unknown'
+}
+
 // Location only when the person already allowed it — never pops a permission dialog.
 // Used for background conveniences (home weather, prayer times) at app start.
 export async function getCoordsIfAllowed() {
