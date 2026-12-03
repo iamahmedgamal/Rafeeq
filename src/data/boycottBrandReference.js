@@ -474,11 +474,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Johnson & Johnson",
-    "company": "Johnson & Johnson",
+    "company": "Kenvue Inc. (US consumer health, separated from Johnson & Johnson Aug 2023)",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.kenvuebrands.com/il",
-    "checkedAt": "2026-12-01",
-    "note": "Kenvue Israel site"
+    "checkedAt": "2026-12-03",
+    "note": "Kenvue Israel site. BX57: legacy Johnson & Johnson pack branding on consumer products maps to the Kenvue parent post-2023."
   },
   {
     "brand": "Unilever",
@@ -1212,10 +1212,43 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Johnson's",
-    "company": "شركة جونسون الأمريكية",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%ac%d9%88%d9%86%d8%b3%d9%88%d9%86-johnson/",
-    "checkedAt": "2026-12-01"
+    "company": "Kenvue Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-03",
+    "note": "BX57-002: Kenvue (J&J consumer-health separation finalized Aug 2023, J&J investor release) is the US parent; Kenvue runs its own Israel site listing Johnson's Baby (johnsonsbaby.co.il). Johnson's Baby SKUs at Carrefour Egypt. Moved from albadeel-boycott-list to us-parent-rule 03/12/2026."
+  },
+  {
+    "brand": "Neutrogena",
+    "company": "Kenvue Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-03",
+    "note": "BX57-003: Kenvue US parent (J&J spin-off Aug 2023); Kenvue Israel site lists Neutrogena (neutrogena.co.il). Neutrogena store at Noon Egypt."
+  },
+  {
+    "brand": "Clean & Clear",
+    "company": "Kenvue Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-03",
+    "note": "BX57-004: Kenvue US parent (J&J spin-off Aug 2023); Kenvue Israel site corroborates own operations. Clean & Clear brand page at Carrefour Egypt."
+  },
+  {
+    "brand": "Aveeno",
+    "company": "Kenvue Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-03",
+    "note": "BX57-005: Kenvue US parent (J&J spin-off Aug 2023; Kenvue's own release names Aveeno a Kenvue brand); Kenvue Israel site corroborates own operations. Sold at Tdawi Egypt pharmacy."
+  },
+  {
+    "brand": "Carefree",
+    "company": "Kenvue Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-03",
+    "note": "BX57-006: Kenvue US parent (J&J spin-off Aug 2023); Kenvue Israel site lists Carefree. Sold at Bloom Pharmacy Egypt."
   },
   {
     "brand": "Subway",
@@ -1341,10 +1374,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Listerine",
-    "company": "Listerine (Kenvue, US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/neutrogena-%d9%86%d9%8a%d8%aa%d8%b1%d9%88%da%86%d9%8a%d9%86%d8%a7/",
-    "checkedAt": "2026-12-01"
+    "company": "Kenvue Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-03",
+    "note": "BX57-001: Kenvue US parent (J&J spin-off Aug 2023); Kenvue Israel site lists Listerine (listerine.co.il). Sold at Jumia and Carrefour Egypt. Moved from albadeel-boycott-list to us-parent-rule 03/12/2026."
   },
   {
     "brand": "MAC",
