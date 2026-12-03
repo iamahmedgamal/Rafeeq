@@ -39,6 +39,7 @@ test('dmyTime prints dd/mm/yyyy in Cairo time and ignores empty values', async (
 test('weekdayAr and hijriWords give words with Latin digits', async () => {
   const { weekdayAr, hijriWords } = await import('../src/utils/dateFormat.js')
   assert.equal(weekdayAr('2026-11-30T10:00:00Z'), 'الاثنين')
-  assert.match(hijriWords('2026-11-30T10:00:00Z'), /^\d{1,2} .+ \d{4} هـ$/)
+  assert.match(hijriWords('2026-11-30T10:00:00Z'), /^\d{1,2} .+ \d{4}$/)
+  assert.ok(!hijriWords('2026-11-30T10:00:00Z').includes('هـ'), 'no era suffix (approved Hijri format)')
   assert.equal(hijriWords('bad'), '')
 })
