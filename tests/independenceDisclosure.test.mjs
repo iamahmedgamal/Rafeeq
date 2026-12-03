@@ -29,7 +29,7 @@ test('every service row has at least one visible link, and only .gov.eg hosts ar
     if (l.other) assert.ok(!/gov\.eg$/.test(hostOf(l.other.url)), s.id)
   }
   const nonGov = BUILTIN.filter(s => { const l = serviceOfficialLinks(s); return l.other })
-  assert.deepEqual(nonGov.map(s => s.id).sort(), ['marriage-health-cert', 'water-meter-install'])
+  assert.deepEqual(nonGov.map(s => s.id).sort(), ['electricity-tariff', 'marriage-health-cert', 'water-meter-install'])
 })
 
 test('banner is wired on the four public-info tabs, the service detail, transport prices and nearest office keeps source or says none', () => {
