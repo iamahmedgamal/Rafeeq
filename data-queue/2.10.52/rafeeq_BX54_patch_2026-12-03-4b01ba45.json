@@ -1,0 +1,75 @@
+{
+ "batch": "BX54",
+ "generated": "2026-12-03",
+ "scope": "Dairy (Almarai, Beyti, Puck) and household (3M, Clorox) brands sold in Egypt",
+ "rows": [
+  {
+   "id": "BX54-001",
+   "name": "Almarai / المراعي (Egypt)",
+   "bo": "no",
+   "owner": "Almarai Company (Saudi, Tadawul-listed)",
+   "sources": [
+    "https://www.almarai.com/en/corporate/media-center/almarai-news/almarai-beyti-production-lines",
+    "https://www.carrefouregypt.com/mafegy/en/c/03111"
+   ],
+   "note": "Saudi dairy company investing directly in Egypt (own release: EGP 1bn cheese line via Beyti). Not American/Israeli, no Israeli operations found. NO."
+  },
+  {
+   "id": "BX54-002",
+   "name": "Beyti / بيتي (dairy, juice, Egypt)",
+   "bo": "no",
+   "owner": "Beyti (100% Almarai since Feb 2023)",
+   "sources": [
+    "https://enterpriseam.com/egypt/2023/02/23/almarai-now-owns-100-of-beyti/",
+    "https://waya.media/almarai-saudis-dairy-producer-buys-pepsicos-48-stake-in-beyti/",
+    "https://beyti.eg/corporate/about-beyti/"
+   ],
+   "note": "Almarai bought out PepsiCo's 48% in Feb 2023 (Enterprise + WAYA), so the boycotted-company stake is gone; current owner is Saudi Almarai. NO. Noted because older records may still show PepsiCo."
+  },
+  {
+   "id": "BX54-003",
+   "name": "Puck / بوك (Arla, Egypt)",
+   "bo": "no",
+   "owner": "Arla Foods amba (Danish cooperative)",
+   "sources": [
+    "https://mea.arla.com/ar/brands/puck/",
+    "https://arlapro.com/ar/product-catalogue/puck-thick-cream-250ml/"
+   ],
+   "note": "Danish cooperative, MEA brand site confirms Puck range for the region. Arla's Israel presence is distributor-only (Strauss/Gold Frost), ruled not boycotted under the importer-only rule. NO."
+  },
+  {
+   "id": "BX54-004",
+   "name": "Scotch-Brite / 3M (Egypt)",
+   "bo": "yes",
+   "owner": "3M Company (US)",
+   "sources": [
+    "https://www.israel.com/companies/512112368",
+    "https://www.3misrael.co.il/3M/en_IL/company-v2-il/",
+    "https://www.jumia.com.eg/scotch-brite-purpose-cleaning-cloth-9-pcs-free-bag-18507606.html"
+   ],
+   "note": "3M Israel Ltd, registered Israeli company no. 512112368, plus 3M's own Israeli site. Scotch-Brite sold at Jumia Egypt. YES."
+  },
+  {
+   "id": "BX54-005",
+   "name": "Clorox / كلوركس (Egypt)",
+   "bo": "yes",
+   "owner": "The Clorox Company (US), Egypt via Clorox-HCPC JV",
+   "sources": [
+    "https://cloroxegypt.com/en/",
+    "https://www.carrefouregypt.com/mafegy/ar/bleach/clorox-bleach-1-89l/p/4676",
+    "https://www.carrefouregypt.com/mafegy/ar/multi-purpose-cleaner/clorox-mpc-clean-up-1l/p/95910",
+    "https://www.thecloroxcompany.com/our-global-footprint/"
+   ],
+   "note": "US parent rule (same basis as the reference's Heinz/Mondelez rows); Clorox's own Egypt site and Carrefour Egypt SKUs confirm local presence. YES."
+  }
+ ],
+ "not_ruled": [
+  {
+   "name": "President / Lactalis (Egypt)",
+   "reason": "No Israeli subsidiary found for Lactalis this pass, but Egyptian presence/ownership structure (which Lactalis entity sells in Egypt) not pinned to a primary source; boycott-blog coverage is not sufficient evidence either way."
+  }
+ ],
+ "flags": [
+  "Beyti note matters for legacy data: any record showing Beyti as PepsiCo-staked is stale post-Feb-2023, same failure mode as the Bisco Misr correction."
+ ]
+}

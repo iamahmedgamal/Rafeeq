@@ -601,8 +601,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Almarai Company (Saudi Arabia)",
     "tier": "not-boycotted-verified",
     "source": "https://enterpriseam.com/egypt/2023/02/23/almarai-now-owns-100-of-beyti/",
-    "checkedAt": "2026-12-01",
-    "note": "Feb 2023: Almarai bought PepsiCo's entire 48% stake in the Beyti parent for SAR 255 mn, so the past PepsiCo link is divested. Other sources: https://annualreport.almarai.com/financial-statements/notes-to-the-consolidated-financial-statements/ (Saudi joint stock company) and https://gulfbusiness.com/en/2023/saudi-arabia/saudis-almarai-completes-acquisition-of-international-dairy-and-juice-for-68m/ . No American or Israeli owner found."
+    "checkedAt": "2026-12-03",
+    "note": "Feb 2023: Almarai bought PepsiCo's entire 48% stake in the Beyti parent for SAR 255 mn, so the past PepsiCo link is divested. Other sources: https://annualreport.almarai.com/financial-statements/notes-to-the-consolidated-financial-statements/ (Saudi joint stock company) and https://gulfbusiness.com/en/2023/saudi-arabia/saudis-almarai-completes-acquisition-of-international-dairy-and-juice-for-68m/ . Own Egypt investment release (EGP 1bn cheese line via Beyti, read 03/12/2026): https://www.almarai.com/en/corporate/media-center/almarai-news/almarai-beyti-production-lines . No American or Israeli owner found."
+  },
+  {
+    "brand": "Puck",
+    "company": "Arla Foods amba (Danish cooperative)",
+    "tier": "not-boycotted-verified",
+    "source": "https://mea.arla.com/ar/brands/puck/",
+    "checkedAt": "2026-12-03",
+    "note": "Arla's own MEA brand page (read 03/12/2026). Arla's Israel presence is distributor-only (Strauss/Gold Frost), ruled not boycotted under the importer-only rule. No American or Israeli owner."
   },
   {
     "brand": "Obour Land",
@@ -1554,16 +1562,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "3M",
     "company": "3M Company (US - St. Paul, MN)",
-    "tier": "us-parent-rule",
-    "source": "https://www.3megypt.com.eg/3M/en_EG/company-mea/our-brands/",
-    "checkedAt": "2026-11-27"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.3misrael.co.il/3M/en_IL/company-v2-il/",
+    "checkedAt": "2026-12-03",
+    "note": "3M's own Israeli site (read 03/12/2026). Registry: 3M Israel Ltd, active private company no. 512112368, Ra'anana, incorporated 1995 (https://www.israel.com/companies/512112368). Egypt presence: https://www.3megypt.com.eg/3M/en_EG/company-mea/our-brands/ ."
   },
   {
     "brand": "Scotch-Brite",
     "company": "Scotch-Brite (3M brand, US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.3megypt.com.eg/3M/en_EG/p/c/b/scotch-brite/",
-    "checkedAt": "2026-11-27"
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.3misrael.co.il/3M/en_IL/company-v2-il/",
+    "checkedAt": "2026-12-03",
+    "note": "Scotch-Brite is a 3M brand (https://www.3megypt.com.eg/3M/en_EG/p/c/b/scotch-brite/). 3M Israel Ltd, active private company no. 512112368, Ra'anana (https://www.israel.com/companies/512112368). Sold in Egypt (Jumia Egypt SKUs)."
   },
   {
     "brand": "Carrier",
@@ -1680,10 +1690,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Beyti",
-    "company": "Beyti (International Dairy and Juice - IDJ; 100% Almarai, Saudi Arabia, since 2023)",
+    "company": "Beyti (International Dairy and Juice - IDJ; 100% Almarai, Saudi Arabia, since Feb 2023)",
     "tier": "not-boycotted-verified",
     "source": "https://sustainability.almarai.com/en/beyti.html",
-    "checkedAt": "2026-11-29"
+    "checkedAt": "2026-12-03",
+    "note": "Corroborated 03/12/2026 (BX54): own about page says 'Today, Beyti, an Almarai subsidiary' (https://beyti.eg/corporate/about-beyti/); Almarai bought PepsiCo's entire 48% of IDJ in Feb 2023 for SAR 255 mn (https://enterpriseam.com/egypt/2023/02/23/almarai-now-owns-100-of-beyti/ , https://waya.media/almarai-saudis-dairy-producer-buys-pepsicos-48-stake-in-beyti/ ). Any record showing a PepsiCo stake is stale post-Feb-2023."
   },
   {
     "brand": "The Milkman",
@@ -2183,11 +2194,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Clorox",
-    "company": "The Clorox Company (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d9%83%d8%b3-clorox/",
-    "checkedAt": "2026-12-01",
-    "note": "No Israeli subsidiary found; boycotted by Ahmed's American-company rule only"
+    "company": "The Clorox Company (US), Egypt via Clorox-HCPC JV",
+    "tier": "us-parent-rule",
+    "source": "https://cloroxegypt.com/en/",
+    "checkedAt": "2026-12-03",
+    "note": "Own Egypt site (read 03/12/2026); global footprint https://www.thecloroxcompany.com/our-global-footprint/ ; Carrefour Egypt SKUs confirm local sale. No Israeli subsidiary found; US-parent rule (same basis as Heinz/Mondelez rows). Also on albadeel: https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d9%83%d8%b3-clorox/ ."
   },
   {
     "brand": "Pril",
