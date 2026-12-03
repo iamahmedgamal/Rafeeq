@@ -39,3 +39,21 @@ test('tap opens only a play.google.com listing, nothing else external', () => {
 test('sign-out still tears down everything (unregister removes the topic)', () => {
   assert.match(fb, /PushNotifications\.unregister\(\)/)
 })
+
+test('sender script can never send unapproved copy', () => {
+  const sc = readFileSync(new URL('../scripts/notify-update-push.mjs', import.meta.url), 'utf8')
+  assert.match(sc, /const PENDING_COPY = true/)
+  assert.match(sc, /PENDING_COPY \|\| !TITLE_TEMPLATE/)
+  assert.match(sc, /process\.exit\(0\)/)
+  assert.match(sc, /topic: TOPIC/)
+  assert.match(sc, /channel_id: 'rafeeq_updates'/)
+  assert.match(sc, /openUrl: PLAY_URL/)
+  assert.match(sc, /rafeeq-22196/)
+})
+test('publish job sends the push only after the public APK is verified live', () => {
+  const wf = readFileSync(new URL('../.github/workflows/android-apk.yml', import.meta.url), 'utf8')
+  const job = wf.slice(wf.indexOf('publish:'))
+  assert.ok(job.indexOf('publish-android-release.sh') < job.indexOf('notify-update-push.mjs'), 'push step after the verified publish')
+  assert.match(job, /FCM_SERVICE_ACCOUNT_JSON: \$\{\{ secrets\.FCM_SERVICE_ACCOUNT_JSON \}\}/)
+  assert.match(job, /docs\/play-store\/whatsnew-ar\.txt/)
+})

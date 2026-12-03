@@ -525,3 +525,8 @@ jobs:
           GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT }}
         run: |
           bash scripts/publish-android-release.sh "$RUNNER_TEMP/rafeeq-official/app-release.apk" "$RUNNER_TEMP/rafeeq-official/android-plan.json"
+      - name: Notify installs about the new version (FCM topic updates)
+        if: success()
+        env:
+          FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/notify-update-push.mjs "$RUNNER_TEMP/rafeeq-official/android-plan.json" docs/play-store/whatsnew-ar.txt
