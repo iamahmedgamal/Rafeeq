@@ -44,6 +44,11 @@ test('battery exemption is a settings deep link only; the direct-dialog intent a
   }
 })
 
+test('web deny cards guide through the address-bar lock and the tap re-checks the state', () => {
+  assert.equal(worship.match(/علامة القفل/g)?.length, 2)
+  assert.ok(worship.includes('اسمح من إعدادات المتصفح'))
+})
+
 test('deny-state cards on the prayers screen re-request or deep-link to app settings', () => {
   assert.ok(worship.includes('data-testid="prayer-gps-denied"'))
   assert.ok(worship.includes('data-testid="prayer-notif-denied"'))
@@ -56,7 +61,7 @@ test('deny-state cards on the prayers screen re-request or deep-link to app sett
 test('the profile can reopen the same rows at any time — the overlay copy must not lie', () => {
   assert.ok(app.includes("label={en?'App permissions':'أذونات التطبيق'}"))
   assert.ok(app.includes('onOpenPermissions={()=>setPermsIntro(true)}'))
-  assert.ok(app.includes('onOpenPermissions=()=>{}'))
+  assert.ok(app.includes('onClick={onOpenPermissions}/>'))
 })
 
 test('back closes the overlay only while it is actually visible, and before the tour', () => {
