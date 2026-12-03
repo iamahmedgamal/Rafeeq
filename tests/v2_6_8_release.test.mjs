@@ -91,7 +91,9 @@ test('widgets select dated tables and medication storage matches the Family page
 
 test('production Android publication never silently substitutes a debug APK', () => {
   const workflow=read('.github/workflows/android-apk.yml')
-  assert.match(workflow, /\n  push:\n\s+branches: \[main\]/)
+  // Batch mode (2026-12-03): no push trigger — pushing to main must never rebuild
+  // an inspected candidate; release builds are workflow_dispatch only.
+  assert.doesNotMatch(workflow, /\n  push:\n/)
   assert.match(workflow, /- name: Test signed Android upgrade on emulator/)
   assert.match(workflow, /\n  publish:\n\s+if: github\.ref == 'refs\/heads\/main' && github\.event_name == 'workflow_dispatch' && inputs\.publish == true && inputs\.verified_run != ''/)
   assert.match(workflow, /verify-release-evidence\.mjs run/)

@@ -1,6 +1,6 @@
 # Cheap pull-request signal only: lint + unit tests.
-# The full gate (gradle APK build, signing, Firestore rules, publish) runs ONLY via
-# workflow_dispatch of android-apk.yml for a batched release or a critical fix (batch mode).
+# The full release gate runs ONLY via workflow_dispatch of android-apk.yml
+# for a batched release or a critical fix (batch mode).
 name: Rafeeq — PR check (lint + unit tests)
 on:
   pull_request:

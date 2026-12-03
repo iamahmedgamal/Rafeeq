@@ -13,12 +13,22 @@ test('isolated staging candidate permits only explicit nonpublishing manual buil
  assert.equal(allows('workflow_dispatch','refs/tags/staging/android-candidate',false),false)
  assert.equal(allows('workflow_dispatch','refs/heads/staging-pretender',false),false)
 })
-test('main and codex manual builds and pull-request checks remain; main push does not rebuild inspected candidates',()=>{
+test('batch mode: manual builds for main and codex only; no pull-request or push builds; cheap PR gate lives in pr-check.yml',()=>{
  assert.equal(allows('workflow_dispatch','refs/heads/main',true),true)
  assert.equal(allows('workflow_dispatch','refs/heads/main',false),true)
  assert.equal(allows('workflow_dispatch','refs/heads/codex/rafeeq-control-center',false),true)
  assert.equal(allows('push','refs/heads/main',undefined),false)
- assert.equal(allows('pull_request','refs/pull/1/merge',undefined),true)
+ assert.equal(allows('pull_request','refs/pull/1/merge',undefined),false)
+ // Batch mode (2026-12-03): the release workflow fires on workflow_dispatch only.
+ // A full APK build on every PR was the main avoidable CI spend; pull requests now
+ // get lint + unit tests only via pr-check.yml, never gradle/signing/emulator work.
+ assert.doesNotMatch(workflow,/^  pull_request:/m)
+ assert.doesNotMatch(workflow,/^  push:/m)
+ const prCheck=fs.readFileSync(new URL('../.github/workflows/pr-check.yml',import.meta.url),'utf8')
+ assert.match(prCheck,/^  pull_request:/m)
+ assert.match(prCheck,/npm run lint/)
+ assert.match(prCheck,/npm test/)
+ assert.doesNotMatch(prCheck,/gradle|assembleRelease|emulator|signing/i)
 })
 test('candidate branch remains hosting-disabled and cannot enter public APK publication steps',()=>{
  const vercel=JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8'))
