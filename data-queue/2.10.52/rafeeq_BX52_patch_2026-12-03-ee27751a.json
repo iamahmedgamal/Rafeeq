@@ -1,0 +1,95 @@
+{
+ "batch": "BX52",
+ "generated": "2026-12-03",
+ "scope": "Egyptian snack/food companies (NO) and Kellogg's/Bisco Misr (YES) in Egypt",
+ "rows": [
+  {
+   "id": "BX52-001",
+   "name": "Tiger / تايجر (chips, Egypt)",
+   "bo": "no",
+   "owner": "Egypt Foods Group (Egyptian, est. 1999; chairman Hisham Kamal per Food Today)",
+   "sources": [
+    "https://egyptfoodsgroup.com/about-us/",
+    "https://egyptfoodsgroup.com/our-brands/",
+    "https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%AE%D8%A7%D8%B5-%D9%85%D9%86%D9%87%D8%A7-%D8%AA%D8%A7%D9%8A%D8%AC%D8%B1-%D9%88-%D8%AC%D8%A7%D8%AC%D9%88%D8%A7%D8%B1-%D9%87%D8%B4%D8%A7%D9%85-%D9%83%D9%85%D8%A7%D9%84-25-%D9%85%D9%86%D8%AA%D8%AC%D8%A7-%D9%84%D9%80-%D8%A5%D9%8A%D8%AC%D9%8A%D8%A8%D8%AA-%D9%81%D9%88%D8%AF%D8%B2-%D8%A8%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82-23387"
+   ],
+   "note": "Egyptian snacks manufacturer since 1999 (own site); Food Today names chairman Hisham Kamal and lists Tiger and Jaguar among its 25 products. Egyptian-owned, NO."
+  },
+  {
+   "id": "BX52-002",
+   "name": "Jaguar / جاجوار (snacks, Egypt)",
+   "bo": "no",
+   "owner": "Egypt Foods Group",
+   "sources": [
+    "https://egyptfoodsgroup.com/our-brands/",
+    "https://egyptfoodsgroup.com/about-us/"
+   ],
+   "note": "Same Egyptian parent as BX52-001."
+  },
+  {
+   "id": "BX52-003",
+   "name": "Kalbaz / كلبز (corn snack, Egypt)",
+   "bo": "no",
+   "owner": "Egypt Foods Group",
+   "sources": [
+    "https://egyptfoodsgroup.com/about-us/",
+    "https://egyptfoodsgroup.com/our-brands/"
+   ],
+   "note": "Egypt Foods' first product (2000) per its own site. Same Egyptian parent as BX52-001."
+  },
+  {
+   "id": "BX52-004",
+   "name": "Halwani Bros / حلواني إخوان (halawa, jam, Egypt)",
+   "bo": "no",
+   "owner": "Halwani Bros Co. (Saudi-listed; Egyptian subsidiary Halwani Bros Egypt)",
+   "sources": [
+    "https://www.halwani.com/halwani-egypt/",
+    "https://www.halwani.com/products-egypt/",
+    "https://madeinegypt.com/ar-supplier/halwani-brothers-egypt-369"
+   ],
+   "note": "Saudi-listed food company with Egyptian operations (own site + MadeInEgypt supplier page). Same pattern as Savola (BX42): no boycotted holder, NO."
+  },
+  {
+   "id": "BX52-005",
+   "name": "BabyJoy / Sofy (Unicharm, Egypt)",
+   "bo": "no",
+   "owner": "Unicharm Corporation (Japan)",
+   "sources": [
+    "https://www.unicharm.com.eg/en/company/business-field.html",
+    "https://www.sofy-africa.com/en/company/affiliate.html",
+    "https://www.jumia.com.eg/babyjoy/"
+   ],
+   "note": "Japanese parent with its own Egyptian operations (unicharm.com.eg). No Israeli subsidiary or boycotted-company stake found; 2025 Africa JV is with Toyota Tsusho (Japanese). NO."
+  },
+  {
+   "id": "BX52-006",
+   "name": "Kellogg's (cereals, Egypt)",
+   "bo": "yes",
+   "owner": "Kellogg Company / Kellanova (US)",
+   "sources": [
+    "https://www.carrefouregypt.com/mafegy/en/corn-flakes/kellogg-s-corn-falkes-plain-500g/p/19321",
+    "https://www.prnewswire.com/news-releases/kellogg-company-completes-acquisition-of-majority-stake-in-bisco-misr-300021126.html",
+    "https://en.globes.co.il/en/article-754126"
+   ],
+   "note": "US parent rule (same basis as Heinz/Mondelez in the reference data). Also bought majority of Egypt's Bisco Misr (2015). Its past Israel presence was a local franchise (Globes), which alone would be distributor-grade; verdict rests on the US-parent rule."
+  },
+  {
+   "id": "BX52-007",
+   "name": "Bisco Misr / بسكو مصر (biscuits, Egypt)",
+   "bo": "yes",
+   "owner": "Bisco Misr (majority-owned by Kellogg Company since 2015)",
+   "sources": [
+    "https://www.prnewswire.com/news-releases/kellogg-company-completes-acquisition-of-majority-stake-in-bisco-misr-300021126.html",
+    "https://www.reuters.com/article/biscomisr-ma-kellogg/egypts-bisco-misr-shareholders-agree-to-sell-125-mln-worth-of-shares-to-kellogg-bidding-ends-idUSL6N0UQ0MJ20150111/",
+    "https://www.carrefouregypt.com/mafegy/en/c/13764",
+    "https://www.carrefouregypt.com/mafegy/ar/assorted-biscuits/bisco-misr-max-tea-biscuits-9p-12/p/337101"
+   ],
+   "note": "Egyptian biscuit maker majority-acquired by Kellogg (PRNewswire completion release + Reuters). Boycotted parent makes the brand boycotted. Widely sold at Carrefour Egypt."
+  }
+ ],
+ "not_ruled": [],
+ "flags": [
+  "General Mills checked and excluded: it sold its Israeli JV stake to Bodan Holdings in May 2022 (own announcement), so fully divested past presence; Egyptian retail presence also thin. Not rowed either way.",
+  "Reuters URL for Bisco Misr is the canonical 2015 deal story; if the exact slug 404s, the PRNewswire completion release is the primary source."
+ ]
+}

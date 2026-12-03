@@ -1,0 +1,26 @@
+{
+ "batch": "BX53",
+ "generated": "2026-12-03",
+ "scope": "Correction: withdraws BX52-007 (Bisco Misr YES, based on superseded 2015 Kellogg sources) and re-issues Bisco Misr as NO under HSA/Arma ownership",
+ "rows": [
+  {
+   "id": "BX53-001",
+   "name": "Bisco Misr / بسكو مصر (biscuits, Egypt)",
+   "bo": "no",
+   "owner": "Arma Group (Hayel Saeed Anam Group, Yemen/UAE) since 2025",
+   "sources": [
+    "https://www.hsaglobal.com/news/arma-group-announces-promising-investments-in-the-egyptian-economy-and-starts-operations-at-bisco-misr",
+    "https://www.armagroupeg.com/agreement-to-sell-kellanovas-shares-in-the-egyptian-food-company-bisco-misr-to-hsa-group/",
+    "https://dailynewsegypt.com/2024/09/10/hsa-group-acquires-majority-stake-in-egyptian-biscuit-maker-bisco-misr-from-kellanova/",
+    "https://enterpriseam.com/egypt/2024/09/11/kellanova-to-sell-its-entire-stake-in-bisco-misr-to-uae-based-hsa-group/",
+    "https://hashemlaw.com/zh-advises-hsa-group-on-acquisition-of-kellanovas-shares-in-bisco-misr/"
+   ],
+   "note": "Supersedes BX52-007. Kellanova sold its ENTIRE Bisco Misr stake to HSA Group via Arma Group: agreement 10 Sep 2024 (Arma's own announcement, counsel Zaki Hashem, Daily News Egypt, Enterprise), completion confirmed by HSA's own announcement that Arma started operations at Bisco Misr (23 Jun 2025). HSA (Hayel Saeed Anam Group) is a Yemeni/UAE family conglomerate with no Israeli operations or boycotted-company stake found. This matches Ahmed's 29/11/2026 ruling. My BX52-007 relied on 2015 Kellogg acquisition coverage and is withdrawn."
+  }
+ ],
+ "not_ruled": [],
+ "flags": [
+  "Withdrawal: BX52-007 (Bisco Misr YES) is superseded by BX53-001 (NO). The 2015 PRNewswire/Reuters Kellogg sources are stale post-2025.",
+  "Verified independently against the new owner's own channels (hsaglobal.com, armagroupeg.com) plus three independent press/legal sources; the sale completed, it is not just an announced agreement."
+ ]
+}
