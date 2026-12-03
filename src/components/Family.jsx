@@ -130,8 +130,8 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   useEffect(()=>{
     if(loading)return
     let end=legacyGrace
-    if(!famPro&&!expiresAt&&!end&&meds.filter(m=>!m.stopped&&(m.ongoing||m.taken<m.total)).length>policy.freeMedication){
-      end=Date.now()+policy.medicationGraceDays*86400000
+    if(!famPro&&!expiresAt&&!end&&meds.filter(m=>!m.stopped&&(m.ongoing||m.taken<m.total)).length>policy.freeReminders){
+      end=Date.now()+policy.reminderGraceDays*86400000
       ls.set('rfq_med_grace_end',end);setLegacyGrace(end)
     }
     const items=reminderEntitlements({items:buildFamilyItems(members,meds,fevers,showNames,vaccines),members,meds,selected:freeChildren,pro:famPro,expiresAt,graceEndsAt:end,policy})
@@ -149,7 +149,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     const next=policy.freeChildren===1?[id]:[...freeChildren.filter(item=>item!==id),id].slice(-policy.freeChildren)
     ls.set('rfq_free_children',next);setFreeChildren(next)
   }
-  const paidDeadline=expiresAt?Date.parse(expiresAt)+policy.medicationGraceDays*86400000:legacyGrace
+  const paidDeadline=expiresAt?Date.parse(expiresAt)+policy.reminderGraceDays*86400000:legacyGrace
   // Android app: the WebView does not run blob downloads, so use the native saveFile (Downloads/Rafeeq). Web: normal download.
   const saveFileOut=async(bytes,filename,mime)=>{
     const sys=window.Capacitor?.isNativePlatform?.()?window.Capacitor?.Plugins?.RafeeqSystem:null
@@ -234,7 +234,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   const addMed=(e)=>{
     e.preventDefault();if(locked||!medName.trim()||!medDose.trim())return
     const activeMedication=meds.filter(m=>!m.stopped&&(m.ongoing||m.taken<m.total))
-    if(activeMedication.length>=(famPro?policy.proMedication:policy.freeMedication)){setNotice(proLimitMessage('medication',policy,'ar',famPro));setLimitHit(!famPro);return}
+    if(activeMedication.length>=(famPro?policy.proReminders:policy.freeReminders)){setNotice(proLimitMessage('medication',policy,'ar',famPro));setLimitHit(!famPro);return}
     let schedule;try{schedule=manualMedicationSchedule({hours:medHrs,days:medDays,ongoing:medOngoing,startAt:medStart})}catch(error){setNotice(error.message);return}
     const {hrs,days,total,startAt}=schedule
     haptic(10)

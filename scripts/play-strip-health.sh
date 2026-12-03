@@ -34,10 +34,12 @@ assert t2 != t and 'MedWidgetProvider' not in t2, 'MedWidgetProvider receiver no
 open(m, 'w', encoding='utf8').write(t2)
 j = open(b, encoding='utf8').read()
 j2 = j.replace('MedWidgetProvider.class, ', '')
+j2 = re.sub(r'\n\s*"medTitle","medMain","medSub",', '', j2)
 assert j2 != j and 'MedWidgetProvider' not in j2, 'bridge still references MedWidgetProvider'
+assert 'medTitle' not in j2 and 'medMain' not in j2 and 'medSub' not in j2, 'bridge still carries med keys'
 open(b, 'w', encoding='utf8').write(j2)
 PY
-    if grep -rIl "MedWidgetProvider\|widget_med_info\|wg_med_" android/app/src 2>/dev/null; then
+    if grep -rIl "MedWidgetProvider\|widget_med_info\|wg_med_\|medTitle\|medMain\|medSub" android/app/src 2>/dev/null; then
       echo "ERROR: medication widget references remain" >&2; exit 1
     fi
     echo "play-strip-health: medication widget removed"

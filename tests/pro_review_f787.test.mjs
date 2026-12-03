@@ -26,7 +26,7 @@ test('vault benefit line uses the live policy value, not a hardcoded 40', () => 
 })
 
 test('data note: the 7-day transition claim only exists with medication features', () => {
-  const note = proDataNote({ medicationGraceDays: 7 })
+  const note = proDataNote({ reminderGraceDays: 7 })
   assert.ok(note.includes('بياناتك بتفضل محفوظة'))
   assert.equal(note.includes('انتقالية'), HEALTH_FEATURES)
   if (HEALTH_FEATURES) assert.ok(note.includes('جداول الأدوية'))

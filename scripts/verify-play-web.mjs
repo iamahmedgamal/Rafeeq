@@ -5,6 +5,10 @@ import { INSTAPAY, PAYPAL } from '../src/config.js'
 import { PLAY_MEDICAL_IDS } from '../src/utils/playContent.js'
 const out=process.argv[2]||'dist', p=rel=>path.join(out,rel)
 for(const rel of ['landing/screens/family.webp',...PLAY_MEDICAL_IDS.map(id=>`services/${id}`)])assert.ok(!fs.existsSync(p(rel)),`Play contains ${rel}`)
+const svcIndex=fs.readFileSync(p('services/index.html'),'utf8')
+for(const id of PLAY_MEDICAL_IDS)assert.ok(!svcIndex.includes(id),`Play services/index.html still names ${id}`)
+const swText=fs.readFileSync(p('firebase-messaging-sw.js'),'utf8')
+assert.ok(!swText.includes('tab=family')&&!/دواء|جرعة|تطعيم|بيتك/.test(swText),'Play firebase-messaging-sw.js keeps medical/family routing')
 for(const [a,b] of [['privacy.html','privacy-play.html'],['delete-account.html','delete-account-play.html'],['official-sources.html','official-sources-play.html']])assert.equal(fs.readFileSync(p(a),'utf8'),fs.readFileSync(p(b),'utf8'),`Play copy mismatch ${a}`)
 const files=fs.readdirSync(p('assets')).filter(f=>f.endsWith('.js'))
 assert.ok(files.length>0,'Missing web assets')

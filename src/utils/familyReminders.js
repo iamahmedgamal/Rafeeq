@@ -52,8 +52,8 @@ export function loadLocalFamilySchedule(access, policy) {
   if(!members.length&&!meds.length)return Promise.resolve(0)
   const fevers=read('rfq_fam_fevers',[])
   let graceEndsAt=read('rfq_med_grace_end',0)
-  if(!access.isPro&&!access.expiresAt&&!graceEndsAt&&meds.filter(row=>!row.stopped&&(row.ongoing||row.taken<row.total)).length>policy.freeMedication){
-    graceEndsAt=Date.now()+policy.medicationGraceDays*86400000
+  if(!access.isPro&&!access.expiresAt&&!graceEndsAt&&meds.filter(row=>!row.stopped&&(row.ongoing||row.taken<row.total)).length>policy.freeReminders){
+    graceEndsAt=Date.now()+policy.reminderGraceDays*86400000
     try{localStorage.setItem('rfq_med_grace_end',JSON.stringify(graceEndsAt))}catch{}
   }
   const items=buildFamilyItems(members,meds,fevers,read('rfq_rem_names',true))
@@ -85,8 +85,8 @@ export function hasAffectedSchedules(policy={}) {
   const children=others.filter(isChildMember)
   if(others.length>children.length||children.length>(policy.freeChildren??1))return true
   const active=meds.filter(m=>!m.stopped&&(m.ongoing||Number(m.taken||0)<Number(m.total)))
-  return active.length>(policy.freeMedication??2)
+  return active.length>(policy.freeReminders??2)
 }
 
 // Independent of the prayer/general notification toggle: only the opt-in switch controls the extra notice.
-export const syncProExpiryNotices=(expiresAt,policy)=>syncGroup('pro',proExpiryReminders(expiresAt,policy.medicationGraceDays,policy,{affected:hasAffectedSchedules(policy),optIn:getNotifPrefs().renewalReminders===true}))
+export const syncProExpiryNotices=(expiresAt,policy)=>syncGroup('pro',proExpiryReminders(expiresAt,policy.reminderGraceDays,policy,{affected:hasAffectedSchedules(policy),optIn:getNotifPrefs().renewalReminders===true}))

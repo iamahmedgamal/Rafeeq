@@ -7,7 +7,7 @@ export function proComparisonRows(policy, lang = 'ar') {
     ...(HEALTH_FEATURES ? [{ id: 'members', label: en ? 'Family profiles' : 'ملفات الأسرة', free: en ? `${policy.freeChildren} child` : `${policy.freeChildren} طفل`, pro: en ? `up to ${policy.proMembers} people` : `لحد ${policy.proMembers} فرد` }] : []),
     { id: 'documents', label: en ? 'Vault documents' : 'مستندات الخزنة', free: String(policy.freeDocuments), pro: en ? `up to ${policy.proDocuments}` : `لحد ${policy.proDocuments}` },
     ...(HEALTH_FEATURES ? [
-      { id: 'meds', label: en ? 'Active medication reminders' : 'تذكيرات الدواء النشطة', free: String(policy.freeMedication), pro: en ? `up to ${policy.proMedication}` : `لحد ${policy.proMedication}` },
+      { id: 'meds', label: en ? 'Active medication reminders' : 'تذكيرات الدواء النشطة', free: String(policy.freeReminders), pro: en ? `up to ${policy.proReminders}` : `لحد ${policy.proReminders}` },
       { id: 'share', label: en ? 'Family sharing with a partner' : 'مشاركة الأسرة مع شريكك', free: '-', pro: en ? 'Included' : 'متاحة' }
     ] : []),
     { id: 'ai', label: en ? 'Daily questions to Rafeeq assistant' : 'أسئلة مساعد رفيق اليومية', free: en ? 'Daily limit' : 'حد يومي', pro: en ? 'Higher daily limit' : 'حد يومي أعلى' },
@@ -20,7 +20,7 @@ export function proComparisonRows(policy, lang = 'ar') {
 const HEALTH_LIMIT_TEXT = {
   child: p => ({ ar: `وصلت لحد ملفات الأسرة المجانية (${p.freeChildren} طفل). مع رفيق برو تضيف لحد ${p.proMembers} فرد. بياناتك الحالية بتفضل محفوظة.`, en: `You reached the free family limit (${p.freeChildren} child). Rafeeq Pro adds up to ${p.proMembers} people. Your saved data stays.` }),
   member: p => ({ ar: `وصلت لحد ملفات الأسرة في باقتك (${p.proMembers} فرد).`, en: `You reached the family limit of your plan (${p.proMembers} people).` }),
-  medication: p => ({ ar: `وصلت لحد تذكيرات الدواء النشطة (${p.freeMedication} في المجاني). مع رفيق برو لحد ${p.proMedication}. تقدر كمان توقف جدول انتهى.`, en: `You reached the active medication limit (${p.freeMedication} on Free). Rafeeq Pro allows up to ${p.proMedication}. You can also stop a finished schedule.` }),
+  medication: p => ({ ar: `وصلت لحد تذكيرات الدواء النشطة (${p.freeReminders} في المجاني). مع رفيق برو لحد ${p.proReminders}. تقدر كمان توقف جدول انتهى.`, en: `You reached the active medication limit (${p.freeReminders} on Free). Rafeeq Pro allows up to ${p.proReminders}. You can also stop a finished schedule.` }),
 }
 const LIMIT_TEXT = { ...(HEALTH_FEATURES ? HEALTH_LIMIT_TEXT : {}),
   document: p => ({ ar: (HEALTH_FEATURES?`الباقة المجانية بتحفظ ${p.freeDocuments} مستند في الخزنة. مع رفيق برو لحد ${p.proDocuments} مستند. مستنداتك الحالية بتفضل محفوظة.`:`الباقة المجانية بتحفظ ${p.freeDocuments} مستند في الخزنة. مع الاشتراك لحد ${p.proDocuments} مستند. مستنداتك الحالية بتفضل محفوظة.`), en: (HEALTH_FEATURES?`Free keeps ${p.freeDocuments} vault document. Rafeeq Pro keeps up to ${p.proDocuments}. Your saved documents stay.`:`Free keeps ${p.freeDocuments} vault document. A subscription keeps up to ${p.proDocuments}. Your saved documents stay.`) })
@@ -54,6 +54,6 @@ export function proDataNote(policy = {}, lang = 'ar') {
   const en = lang === 'en'
   if (!HEALTH_FEATURES) return en ? 'Your saved data stays saved after expiry.' : 'بياناتك بتفضل محفوظة بعد انتهاء الاشتراك.'
   return en
-    ? `Data stays saved after expiry. Extra medication schedules have a ${policy.medicationGraceDays}-day transition.`
-    : `بياناتك بتفضل محفوظة بعد انتهاء الاشتراك. جداول الأدوية الإضافية ليها فترة انتقالية ${policy.medicationGraceDays} أيام.`
+    ? `Data stays saved after expiry. Extra medication schedules have a ${policy.reminderGraceDays}-day transition.`
+    : `بياناتك بتفضل محفوظة بعد انتهاء الاشتراك. جداول الأدوية الإضافية ليها فترة انتقالية ${policy.reminderGraceDays} أيام.`
 }
