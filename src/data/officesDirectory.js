@@ -58014,5 +58014,509 @@ export const OFFICES_DIRECTORY = [
       }
     ],
     "note": "من بوابة المجمعات الطبية (smc.gov.eg) التابعة لوزارة الصحة، صفحة غير مؤرخة (حقوق 2021)؛ المحافظة غير مذكورة كحقل، والعنوان كما نُشر، بدون تليفون أو مواعيد."
+  },
+  {
+    "id": "office-5144",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة مدينة العمال",
+    "address": "بلوك 22 م ش سعد زغلول – مدينة العمال – شمال الجيزة",
+    "hours": "",
+    "phone": "33118311",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2803 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5145",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة المنيرة ثان",
+    "address": "بلوك 10 – ش المطار",
+    "hours": "",
+    "phone": "37102281",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2804 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5146",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة إمبابة ثان",
+    "address": "ش جلال القاضى – ترعة السواحل – بلوك 13",
+    "hours": "",
+    "phone": "33142247",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2805 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5147",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة أرض اللواء",
+    "address": "أرض اللواء – العجوزة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2806 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5148",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة العجوزة",
+    "address": "مبنى حى وسط الجيزة – العجوزة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2807 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5149",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة المهندسين",
+    "address": "5ش موسى جلال – فوق نقطة المهندسين",
+    "hours": "",
+    "phone": "33455091",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2808 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5150",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مركز طبى الزهراء( مكتب صحة )",
+    "address": "ش المؤتمر – الزهراء – العمرانية – العمرانية",
+    "hours": "",
+    "phone": "35615979",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2809 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5151",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة جيزة ثالث",
+    "address": "424 ش الأهرام – نصر الدين",
+    "hours": "",
+    "phone": "35685312",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2810 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5152",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة الهرم / 1",
+    "address": "3 ش عزالدين عمر – اسباتس",
+    "hours": "",
+    "phone": "33866068",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2811 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5153",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة جيزة / 2",
+    "address": "ش الصناديلى – الساحة الشعبية – جنوب الجيزة",
+    "hours": "",
+    "phone": "35713749",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2812 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5154",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة جيزة / 4",
+    "address": "ش السوق التجارى – ساقية مكى",
+    "hours": "",
+    "phone": "35731009",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2813 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5155",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة الهرم / 2",
+    "address": "ش عبدالحميد كعبيش – بجوار مدرسة كعبيش الابتدائية – الهرم",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2814 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5156",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة مدينة النور",
+    "address": "ش آل حمد ياسين متفرع من ش الصفاوالمروة الطوابق",
+    "hours": "",
+    "phone": "33871251",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2815 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5157",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة الدقى",
+    "address": "23ش الشربينى من سليمان جوهر - الدقى – الدقى",
+    "hours": "",
+    "phone": "33377809",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2816 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5158",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة بولاق الدكرور",
+    "address": "2 ش محمد بخيت – ترعة الزمر – بولاق الدكرور",
+    "hours": "",
+    "phone": "33274275",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2817 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5159",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة أبو قتادة",
+    "address": "ابو قتادة – بولاق",
+    "hours": "",
+    "phone": "33306242",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2818 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5160",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة أطفيح",
+    "address": "أطفيح – جيزة – اطفيح",
+    "hours": "",
+    "phone": "38410704",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2819 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5161",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة الصف",
+    "address": "الصف – الصف",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2820 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5162",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة البدرشين",
+    "address": "البدرشين – البدرشين",
+    "hours": "",
+    "phone": "38021186",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2821 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5163",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة 6-أكتوبر أول",
+    "address": "6-أكتوبر – السادس من اكتوبر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2822 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5164",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة 6-أكتوبر ثانى",
+    "address": "6-أكتوبر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2823 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5165",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة الشيخ زايد",
+    "address": "الشيخ زايد – الشيخ زايد",
+    "hours": "",
+    "phone": "38953741",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2824 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5166",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة الواحات",
+    "address": "الواحات – الواحات البحرية",
+    "hours": "",
+    "phone": "38471373",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2825 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5167",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة الحوامدية",
+    "address": "الحوامدية – الحوامدية",
+    "hours": "",
+    "phone": "38124819",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2826 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5168",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة العياط",
+    "address": "العياط – شمال العياط",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2827 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5169",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة الحرانية",
+    "address": "الحرانية – مركز الجيزة ( ابو النمرس )",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2828 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5170",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة البراجيل",
+    "address": "البراجيل – اوسيم",
+    "hours": "",
+    "phone": "37083989",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2829 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5171",
+    "cat": "health",
+    "group": "الجيزة",
+    "name": "مكتب صحة أوسيم",
+    "address": "أوسيم",
+    "hours": "",
+    "phone": "38711430",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=23",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "note": "مكتب صحة أو مركز صحة مدرج في جدول مديرية الشئون الصحية بمحافظة الجيزة. الحقول مقتبسة من الجدول الرسمي؛ لا ينشر المصدر إحداثيات رقمية. (batch38؛ أُعيد ترقيم المعرف من office-2830 لتعارض النطاق مع سجلات التوثيق.)"
   }
 ]
