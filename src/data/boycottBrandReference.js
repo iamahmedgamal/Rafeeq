@@ -1911,10 +1911,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Président",
-    "company": "Président (Lactalis, France)",
+    "company": "Groupe Lactalis (France), Lactalis Egypt",
     "tier": "not-boycotted-verified",
-    "source": "https://www.lactalis.com/en",
-    "checkedAt": "2026-11-27"
+    "source": "https://www.carrefouregypt.com/mafegy/en/c/04080",
+    "checkedAt": "2026-12-03",
+    "note": "BX62-001: Closes the BX54 held item. Egypt retail presence now evidenced (Carrefour Egypt brand category + SKUs); owner is Lactalis (French), whose Egypt footprint includes the Greenland acquisition, and no Israeli subsidiary was found (BX61 flag: only kosher export shipments, import-grade). NO. (Upgrades the 2026-11-27 row, which had only the Lactalis corporate page.)"
   },
   {
     "brand": "Hero",
@@ -3764,5 +3765,28 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "checkedAt": "2026-12-03",
     "note": "BX61-004: Lactalis (French) owns Greenland outright (Enterprise + just-food, 2019). Lactalis has no Israeli subsidiary; its only Israel link found is kosher export shipments (import-grade, ruled not boycotted). NO."
   },
-
+  {
+    "brand": "Montana",
+    "company": "Maamoun Group (Egyptian family group)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.montanaeg.com/ar/about",
+    "checkedAt": "2026-12-03",
+    "note": "BX62-002: Montana frozen foods; own about page (family frozen-food maker since 1985) and the Maamoun Group brand page (maamoungrp.com/montana.html). Egyptian-owned, NO."
+  },
+  {
+    "brand": "El Gawhara",
+    "company": "El Gawhara for Food Industries (Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%B9%D8%A7%D8%AF%D9%84-%D8%B3%D9%84%D8%A7%D9%85%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D9%86%D8%AF%D9%88%D8%A9-food-today-%D8%A7%D9%84%D8%AC%D9%88%D9%87%D8%B1%D8%A9-%D8%AA%D9%86%D8%AA%D8%AC-6-%D8%A3%D8%B7%D9%86%D8%A7%D9%86-%D8%B4%D9%8A%D8%A8%D8%B3-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9-20573",
+    "checkedAt": "2026-12-03",
+    "note": "BX62-003: Oils and snacks; Food Today coverage of El Gawhara chips production plus Egyptian export-portal company listing (expoegypt.gov.eg, http only). Egyptian-owned, NO."
+  },
+  {
+    "brand": "Watania Poultry",
+    "company": "Watania Poultry Co. (Egyptian, EGX-tracked)",
+    "tier": "egypt-local-verified",
+    "source": "https://almalnews.com/348913/%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D8%B5%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%82%D9%8A%D8%A9-%D9%84%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%AA%D8%A8%D9%84%D8%BA-45/",
+    "checkedAt": "2026-12-03",
+    "note": "BX62-004: Egyptian poultry company; Al Mal and Alam Al Business coverage of its EGX IPO and market share. Egyptian, NO. Distinct from Saudi Arabia's Al Watania Poultry (alwatania.sa) — do not merge the records."
+  }
 ]
