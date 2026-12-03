@@ -544,10 +544,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Glad",
-    "company": "Glad Products Company, Clorox subsidiary, Oakland CA (US)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%83%d9%84%d9%88%d8%b1%d9%83%d8%b3-clorox/",
-    "checkedAt": "2026-12-01"
+    "company": "Glad Products Company (Clorox/P&G joint venture; Clorox Company majority), Oakland CA (US)",
+    "tier": "us-parent-rule",
+    "source": "https://investors.thecloroxcompany.com/news/news-details/2004/Clorox-and-Procter--Gamble-Announce-Increased-PG-Investment-in-Glad-Products-Joint-Venture/default.aspx",
+    "checkedAt": "2026-12-03",
+    "note": "BX55: Glad Products is the Clorox/P&G JV (Clorox investor release, Dec 2004; Clorox owns the majority, P&G up to 20%). Clorox is YES under us-parent-rule (BX54-005) and P&G is YES via its registered Israeli subsidiary (BX50-003). Sold at Jumia Egypt (jumia.com.eg/ar/glad). Moved from albadeel-boycott-list to us-parent-rule 03/12/2026."
   },
   {
     "brand": "Zest",
