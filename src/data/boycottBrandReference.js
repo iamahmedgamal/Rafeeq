@@ -3764,12 +3764,5 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "checkedAt": "2026-12-03",
     "note": "BX61-004: Lactalis (French) owns Greenland outright (Enterprise + just-food, 2019). Lactalis has no Israeli subsidiary; its only Israel link found is kosher export shipments (import-grade, ruled not boycotted). NO."
   },
-  {
-    "brand": "Labanita",
-    "company": "Mansour for Food Industries (Egyptian)",
-    "tier": "egypt-local-verified",
-    "source": "https://buymassry.com/mansour/labanita-triangle-processed-cheese-by-mansour/",
-    "checkedAt": "2026-12-03",
-    "note": "BX61-005: Egyptian dairy brand; retailer listing names Mansour as producer and the Pillars Egypt dairy-market research (pillars-eg.com PDF, 2020) covers Labanita among Egyptian players. No official brand page found; evidence is retailer + market research. NO."
-  }
+
 ]
