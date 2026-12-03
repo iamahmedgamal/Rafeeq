@@ -32,7 +32,7 @@ dump_fail_streak=0
 accessibility_disabled=False
 dump_budget_remaining=180.0
 diagnostic_warnings=[]
-provider_restart_used=False
+provider_restarts=0
 
 def adb(*args,check=True,timeout=35):
  return subprocess.run(['adb',*args],capture_output=True,check=check,timeout=timeout).stdout.decode('utf-8',errors='replace').strip()
@@ -114,25 +114,31 @@ def dismiss_known(root):
 def has_marker(root,marker):
  return root is not None and any(n.get('class')=='android.widget.TextView' and text(n)==marker for n in root.iter('node'))
 
-def settle(name,marker,width,height,probes=8):
+def settle(name,marker,width,height,probes=8,retap=None):
  """Probe cheaply (XML only) until the requested page's title marker is present,
-    then take the real capture. Never labels a screen without its identity."""
- global provider_restart_used
+    then take the real capture. Never labels a screen without its identity.
+    A GMS fonts-provider death can kill the app on ANY page and leaves the
+    accessibility tree stale after the relaunch, so recovery is allowed on
+    every page (bounded) and the caller's tap is re-issued on misses."""
+ global provider_restarts
  for i in range(probes):
   root=capture(name+'-probe-'+str(i))
   if accessibility_disabled:
    capture(name+'-requested-unverified',with_tree=False);return None
   if dismiss_known(root):time.sleep(.5);continue
-  if name=='home' and not provider_restart_used and not adb('shell','pidof',package,check=False):
+  if provider_restarts<2 and not adb('shell','pidof',package,check=False):
    startup_log=adb('logcat','-d','-v','brief')
    if re.search(r'Killing .*eg\.rafeeq\.app.*depends on provider com\.google\.android\.gms/\.fonts\.provider\.FontsProvider in dying proc',startup_log):
-    provider_restart_used=True
-    (out/'verified-provider-death.txt').write_text(startup_log)
+    provider_restarts+=1
+    (out/('verified-provider-death-'+name+'.txt')).write_text(startup_log)
     started=adb('shell','am','start','-W','-n',package+'/.MainActivity')
     assert 'Status: ok' in started
+    time.sleep(2)
     continue
   if has_marker(root,marker):
    return capture(name)
+  if retap is not None and root is not None:
+   retap(root)
   time.sleep(1)
  raise RuntimeError('page identity not confirmed for '+name+' (marker '+marker+')')
 
@@ -188,17 +194,21 @@ try:
  results.append({'tabRequested':'home','navigation':'actual app UI','processAlive':bool(adb('shell','pidof',package)),'hierarchyCaptured':root is not None,'pageIdentityVerified':has_marker(root,HOME),'requiresPixelInspection':True})
 
  # services: keep genuine home-card coverage (card bounds sit fully above the nav bar)
+ def tap_services(cur):
+  card=find_card(cur,'خلّص ورقك')
+  if card is not None:
+   tap_node(card,clamp_top=nav_top_of(cur))
+  else:
+   tap_nav(cur,'ورقك',width,height)
  card=find_card(root,'خلّص ورقك')
- if card is not None:
-  tap_node(card,clamp_top=nav_top_of(root));how='actual home card tap'
- else:
-  tap_nav(root,'ورقك',width,height);how='bottom navigation (home card bounds unavailable)'
- root=settle('services','خلّص ورقك',width,height);record('services',how,root,'خلّص ورقك')
+ how='actual home card tap' if card is not None else 'bottom navigation (home card bounds unavailable)'
+ tap_services(root)
+ root=settle('services','خلّص ورقك',width,height,retap=tap_services);record('services',how,root,'خلّص ورقك')
 
  # transit, family, worship: direct bottom-nav taps (unobscured fixed targets)
  for tab,nav,marker in [('transit','مواصلات','أروح إزاي؟'),('family','بيتك','بيتك وولادك'),('worship','صلاتك','صلاتك ومصحفك')]:
   tap_nav(root,nav,width,height)
-  root=settle(tab,marker,width,height);record(tab,'bottom navigation tap',root,marker)
+  root=settle(tab,marker,width,height,retap=lambda cur,nav=nav: tap_nav(cur,nav,width,height));record(tab,'bottom navigation tap',root,marker)
 
  # bills: no nav slot; find the home card, scrolling if needed, tap above the nav bar
  tap_nav(root,'الرئيسية',width,height)
