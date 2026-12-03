@@ -80,6 +80,13 @@ jobs:
           if [[ -f "$RUNNER_TEMP/android-plan.json" ]]; then
             cp "$RUNNER_TEMP/android-plan.json" dist/version.json
           fi
+      - name: Upload production web bundle
+        uses: actions/upload-artifact@v5
+        with:
+          name: Rafeeq-v${{ steps.plan.outputs.version }}-Build-${{ steps.plan.outputs.build }}-Web-Bundle
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
       - name: Create Android project
         if: github.event_name != 'pull_request'
         run: |
