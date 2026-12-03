@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:layoutDirection="rtl" android:padding="14dp" android:background="@drawable/wg_bg_exp">
-<TextView android:id="@+id/wr_btn" android:layout_width="68dp" android:layout_height="68dp" android:gravity="center" android:text="▶" android:textColor="#06201B" android:textSize="30sp" android:textStyle="bold" android:background="@drawable/wg_btn_add" android:contentDescription="تشغيل أو إيقاف إذاعة القرآن"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:layoutDirection="rtl" android:padding="12dp" android:background="@drawable/wg_bg_exp">
+<TextView android:id="@+id/wr_btn" android:layout_width="56dp" android:layout_height="56dp" android:gravity="center" android:text="▶" android:textColor="#06201B" android:textSize="30sp" android:textStyle="bold" android:background="@drawable/wg_btn_add" android:contentDescription="تشغيل أو إيقاف إذاعة القرآن"/>
 <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="14dp">
 <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
 <ImageView android:id="@+id/wr_dot" android:layout_width="8dp" android:layout_height="8dp" android:src="@drawable/wg_dot_live" android:importantForAccessibility="no"/>
 <TextView android:id="@+id/wr_sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="بث مباشر" android:textColor="#8FB8B0" android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:layout_marginStart="6dp"/>
 </LinearLayout>
-<TextView android:id="@+id/wr_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إذاعة القرآن الكريم" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" android:maxLines="1" android:layout_marginTop="2dp"/>
+<TextView android:id="@+id/wr_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="إذاعة القرآن الكريم" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:layout_marginTop="2dp"/>
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="4dp">
 <ImageView android:id="@+id/wr_eq" android:layout_width="40dp" android:layout_height="22dp" android:src="@drawable/wg_eq" android:importantForAccessibility="no"/>
-<TextView android:id="@+id/wr_main" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="اضغط تشغّل الإذاعة" android:textColor="#5FD3B6" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:layout_marginStart="8dp"/>
+<TextView android:id="@+id/wr_main" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="اضغط تشغّل الإذاعة" android:textColor="#5FD3B6" android:textSize="13sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" android:layout_marginStart="8dp"/>
 </LinearLayout>
 </LinearLayout>
 </LinearLayout>

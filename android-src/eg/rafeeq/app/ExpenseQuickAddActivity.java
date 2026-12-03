@@ -18,7 +18,6 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -116,27 +115,35 @@ public class ExpenseQuickAddActivity extends Activity {
     nlp.topMargin = dp(8);
     panel.addView(noteField, nlp);
 
-    HorizontalScrollView scroll = new HorizontalScrollView(this);
-    scroll.setHorizontalScrollBarEnabled(false);
-    LinearLayout row = new LinearLayout(this);
-    row.setOrientation(LinearLayout.HORIZONTAL);
-    scroll.addView(row);
+    // Two static rows of four so no chip is ever cut mid-label at the panel edge.
+    LinearLayout rows = new LinearLayout(this);
+    rows.setOrientation(LinearLayout.VERTICAL);
+    LinearLayout row = null;
     for (int i = 0; i < CATS.length; i++) {
+      if (i % 4 == 0) {
+        row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        if (i > 0) rlp.topMargin = dp(6);
+        rows.addView(row, rlp);
+      }
       final String id = CATS[i][0];
       TextView chip = new TextView(this);
       chip.setText(CATS[i][1]);
-      chip.setTextSize(13);
-      chip.setPadding(dp(12), dp(7), dp(12), dp(7));
+      chip.setTextSize(12);
+      chip.setGravity(Gravity.CENTER);
+      chip.setSingleLine(true);
+      chip.setPadding(dp(4), dp(7), dp(4), dp(7));
       chip.setTag(id);
       chip.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { category = id; paintChips(); } });
-      LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-      clp.leftMargin = dp(6);
+      LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+      if (i % 4 > 0) clp.leftMargin = dp(6);
       row.addView(chip, clp);
       chips.add(chip);
     }
     LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     slp.topMargin = dp(10);
-    panel.addView(scroll, slp);
+    panel.addView(rows, slp);
     paintChips();
 
     LinearLayout buttons = new LinearLayout(this);
