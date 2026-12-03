@@ -714,10 +714,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Rich Bake",
-    "company": "Modern Bakeries (Rich Bake)",
+    "company": "Modern Bakeries Co. (Egyptian)",
     "tier": "egypt-local-verified",
-    "source": "https://busenq.com/bread-beyond-borders/",
-    "checkedAt": "2026-11-26"
+    "source": "https://richbake.com/ar/%d9%86%d8%a8%d8%b0%d8%a9-%d8%b9%d9%86%d9%80%d9%80%d9%80%d8%a7/",
+    "checkedAt": "2026-12-03",
+    "note": "BX58-001: first-party about page names Modern Bakeries, the Egyptian industrial bakery; SIAL Paris exhibitor listing corroborates. Egyptian-owned. (Earlier row cited busenq.com, 26/11/2026.)"
   },
   {
     "brand": "Panda",
@@ -1578,10 +1579,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Ülker",
     "company": "Ülker Bisküvi (Yıldız Holding, Türkiye)",
-    "tier": "brand-identity",
-    "source": "https://ulkerbiskuviyatirimciiliskileri.com/ulker-hakkinda/istirakler/",
-    "checkedAt": "2026-12-01",
-    "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
+    "tier": "not-boycotted-verified",
+    "source": "https://www.yildizholding.com.tr/en/corporate/about-us",
+    "checkedAt": "2026-12-03",
+    "note": "BX59-003: Turkish Yıldız Holding brand — holding about page + Ülker's own Biskrem brand page (ulker.com.tr/en/brands/biskrem); Biskrem sold at Spinneys Egypt, Ülker at Amazon.eg. Turkish-owned, no US/Israeli link. Upgraded from brand-identity (01/12/2026, evidence then weak)."
   },
   {
     "brand": "Halwani",
@@ -3682,5 +3683,37 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.youm7.com/story/2020/5/11/36-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87-%D8%AE%D8%B3%D8%A7%D8%A6%D8%B1-%D8%B4%D8%B1%D9%83%D8%A9-%D9%81%D9%88%D9%83%D8%B3-%D9%84%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%AD%D8%B1%D9%8A%D9%82/4768561",
     "checkedAt": "2026-12-02",
     "note": "Fox is an Egyptian company owned by Egyptian businessman Kamal Hagag. Second source: https://albadeel.org/%d8%b4%d9%8a%d8%a8%d8%b3%d9%8a-%d9%81%d9%88%d9%83%d8%b3-fox/"
+  },
+  {
+    "brand": "Aseel",
+    "company": "IFFCO (UAE, Allana family group), IFFCO Egypt operations",
+    "tier": "not-boycotted-verified",
+    "source": "https://iffco.com/international-operations/egypt/",
+    "checkedAt": "2026-12-03",
+    "note": "BX58-002: IFFCO's own site documents its Egypt operations and its brand portfolio (Aseel ghee/oils among them, iffco.com/ar/brands/). UAE family-owned group, not American/Israeli, no Israeli operations found. (aseeleg.com is an unrelated honey brand.)"
+  },
+  {
+    "brand": "Sunbula Pasta",
+    "company": "El Sonbola for Trade / Ihab Mostafa Abdel Aaty & Partners (Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.madeinegyptgate.com/factories/%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%B3%D9%86%D8%A8%D9%84%D8%A9/",
+    "checkedAt": "2026-12-03",
+    "note": "BX58-003: Made in Egypt platform lists the Sunbula pasta factory; the Egyptian export portal (expoegypt.gov.eg) names the owning partnership. Egyptian-owned. Distinct from the Saudi Sunbulah Group — separate reference, not merged."
+  },
+  {
+    "brand": "Dabur",
+    "company": "Dabur India Ltd (Indian, Burman family)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.zawya.com/en/projects/industry/dabur-egypt-plans-to-open-first-phase-of-new-50000-sqm-factory-in-q1-2023-436159",
+    "checkedAt": "2026-12-03",
+    "note": "BX59-001: Indian FMCG with its own Egyptian factory (Zawya project report; Daily News Egypt 29/08/2016; Al Mal). Vatika is Dabur's hair-care brand. Not American/Israeli, no Israeli operations found."
+  },
+  {
+    "brand": "Himalaya",
+    "company": "Himalaya Wellness Company (Indian, privately held)",
+    "tier": "not-boycotted-verified",
+    "source": "https://himalayawellness.in/pages/our-story",
+    "checkedAt": "2026-12-03",
+    "note": "BX59-002: Indian herbal-care company (own story page); widely sold in Egypt (Noon Egypt, Chefaa pharmacy). Not American/Israeli, no Israeli operations found."
   }
 ]
