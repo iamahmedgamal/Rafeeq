@@ -3783,10 +3783,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Watania Poultry",
-    "company": "Watania Poultry Co. (Egyptian, EGX-tracked)",
+    "company": "Watania Poultry Co. (Egyptian)",
     "tier": "egypt-local-verified",
     "source": "https://almalnews.com/348913/%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D8%B5%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%82%D9%8A%D8%A9-%D9%84%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%AA%D8%A8%D9%84%D8%BA-45/",
     "checkedAt": "2026-12-03",
-    "note": "BX62-004: Egyptian poultry company; Al Mal and Alam Al Business coverage of its EGX IPO and market share. Egyptian, NO. Distinct from Saudi Arabia's Al Watania Poultry (alwatania.sa) — do not merge the records."
+    "note": "BX62-004: Egyptian poultry company; Al Mal and Alam Al Business coverage of its EGX IPO (Hermes managing) and market share; no EGX issuer page verified, so no listing claim. Egyptian, NO. Distinct from Saudi Arabia's Al Watania Poultry (alwatania.sa) and Jordan's National Poultry Co. (nationalpoultry.com, Amman, ASE) — do not merge the records."
   }
 ]
