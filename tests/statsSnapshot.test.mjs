@@ -84,7 +84,9 @@ test('snapshot writes one summary document with all keys', async () => {
   await h.handlers.handleStatsSnapshot({ headers: { authorization: 'Bearer ' + SECRET } }, r)
   assert.equal(r.code, 200); assert.equal(r.body.ok, true)
   const stored = decodeSummary(h.doc())
-  assert.deepEqual([stored.usersTotal, stored.usersGoogle, stored.usersAnonymous, stored.installs, stored.eventsTotal, stored.landingVisits], [4, 1, 1, 7, 100, 11])
+  assert.deepEqual([stored.usersTotal, stored.usersGoogle, stored.usersAnonymous, stored.installs, stored.eventsTotal], [4, 1, 1, 7, 100])
+  // landing_visit is no longer counted (visit logging stopped 04/12); the stored key is left untouched
+  assert.equal(stored.landingVisits ?? null, null)
   assert.equal(h.calls.filter(c => c.startsWith('PATCH')).length, 1)
 })
 

@@ -145,7 +145,8 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
         truncated = Boolean(listed.truncated)
         Object.assign(values, summarizeLaunchAccounts(listed.users))
       } catch { /* account counts keep their previous values */ }
-      const eventQueries = { installs: 'install', eventsTotal: '', landingVisits: 'landing_visit' }
+      // landing_visit logging stopped on 04/12 (download clicks replaced it), so it is no longer counted. The stored landingVisits key keeps its last value.
+      const eventQueries = { installs: 'install', eventsTotal: '' }
       for (const [key, p] of Object.entries(eventQueries)) {
         if (quota) break
         try { values[key] = await readAggregateCount(ctx.base, ctx.headers, eventCountQuery(p), fetcher) } catch (error) { if (error.status === 429) quota = true }

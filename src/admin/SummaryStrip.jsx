@@ -11,10 +11,10 @@ export default function SummaryStrip({ summary, state, onRefresh }) {
       </p></Card>)
   }
   const stale = isStale(summary), s = summary
-  const items = [['كل المستخدمين', s.usersTotal], ['سجّلوا بحساب Google', s.usersGoogle], ['زوار بدون حساب', s.usersAnonymous], ['التثبيتات', s.installs], ['الأحداث', s.eventsTotal], ['زيارات الموقع', s.landingVisits]]
+  const items = [['كل المستخدمين', s.usersTotal], ['سجّلوا بحساب Google', s.usersGoogle], ['زوار بدون حساب', s.usersAnonymous], ['التثبيتات', s.installs], ['الأحداث', s.eventsTotal]]
   return (
     <Card className="mb-4">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-6">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         {items.map(([label, v]) => (
           <div key={label}><p className="text-xs text-slate-500 dark:text-slate-400">{label}</p><p className="rf-num text-xl font-bold">{fmt(v)}</p></div>))}
       </div>
