@@ -12825,11 +12825,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Zaza',
-    company: 'Alporsaideya for Food Industries (Egypt)',
-    tier: 'egypt-local-verified',
+    company: 'Alporsaideya for Food Industries (البورسعيدية للصناعات الغذائية), South Port Said industrial zone, Egypt; part of Suleiman Group',
+    tier: 'not-boycotted-verified',
     source: 'https://portsfi.com/zaza-edible-sunflower-oil/',
-    checkedAt: '2026-12-04',
-    note: 'NO. Egyptian. Zaza is an oil brand of Alporsaideya for Food Industries, an Egyptian company that refines and packages vegetable oils and lists Zaza among its own products. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Zaza Sunflower Oil - 700ml" at EGP 73.99, read live 04/12/2026.',
+    checkedAt: '2026-12-05',
+    note: 'NO. Corrects BX303-001, which called Zaza a Carrefour house label. That was wrong: Alporsaideya for Food Industries makes Zaza as its own brand, with corn, sunflower and mixed oils on its site, and the company\'s about page says it is an Egyptian joint-stock company in Suleiman Group, established in Port Said with a packing plant and then a refinery. An Egyptian factory directory also lists Zaza among the company\'s brands alongside Marcello, Al Narjis and Al Ezza. The confusion came from Zaza appearing inside Carrefour Egypt\'s own \'Carrefour Products\' category: Alporsaideya does private-label and contract packing for retailers, so a store\'s own category page is not proof of who owns the brand. Verdict unchanged at NO, owner now right. Price re-read on the Carrefour page just before writing: Zaza corn oil 2.2 litres EGP 229.99. Other sources: https://portsfi.com/ar/about/, https://egyptfactories.com/factories/fac-0058694/, https://www.carrefouregypt.com/mafegy/en/corn-oil/zaza-corn-oil-2-2l/p/660419.',
     tierSource: 'transcript'
   },
   {
@@ -12929,6 +12929,15 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://www.carrefouregypt.com/mafegy/en/c/carrefour-products-offer',
     checkedAt: '2026-12-04',
     note: 'NO. Gold Sesame tahina is listed in Carrefour Egypt\'s own \'Carrefour Products\' category, which is where the store groups its house labels, and it is sold and shipped by Carrefour. Majid Al Futtaim\'s help centre defines Carrefour Brands as exclusive private-label products operated by its retail business. No Israeli owner, plant or stake turned up. Egyptian shelf: Gold Sesame tahina 700g EGP 142.99, read on the Carrefour product page just before writing. Other sources: https://www.carrefouregypt.com/mafegy/en/helpcenter/topics/233?articleId=4563, https://www.carrefouruae.com/mafuae/en/helpcenter/topics/211?articleId=4187, https://www.carrefouregypt.com/mafegy/en/tahini/gold-sesame-tahina-700g/p/606688.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Kellogg\'s Noodles',
+    company: 'Kellanova (Kellogg), through the Kellogg Tolaram joint venture with Tolaram Group',
+    tier: 'owner-ruling',
+    source: 'https://newsroom.kellanova.com/2025-6-3A-Decade-of-Impact-How-Our-Partnership-with-Tolaram-Fuels-Strategic-Growth-in-Africa',
+    checkedAt: '2026-12-04',
+    note: 'YES. This is Kellogg\'s own brand, so it follows the owner\'s ruling on Kellogg/Kellanova. Kellanova\'s own newsroom says the Kellogg Tolaram joint venture launched Kellogg\'s Noodles in Egypt, South Africa and Saudi Arabia and runs a factory in Egypt, and Tolaram\'s site says the same. The Egyptian press names the company Kellogg\'s Tolaram Egypt. A joint-venture partner (Tolaram) does not change the brand owner. I did not find the venture\'s exact ownership split, so the row rests on the brand being Kellogg\'s, not on a percentage. Price read on the Carrefour page just before writing: Kellogg\'s Noodles vegetable, 5 packs of 70g, EGP 32.99. Other sources: https://www.tolaram.com/our-businesses/, https://en.amwalalghad.com/kellogg-noodles-investments-exceed-40-mln-in-egypt/, https://www.carrefouregypt.com/mafegy/en/packet-noodles/kelloggs-noodles-vegetable65gm-5/p/595186. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   }
 ]
