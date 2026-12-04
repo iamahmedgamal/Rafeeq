@@ -12846,5 +12846,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-04',
     note: 'NO. Austrian. Pfanner\'s own site says the company is 100% family-owned since 1856 and makes its juices and iced teas in Austria. Austrian ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists "Pfanner Red Grape Nectar - 330 ml" at EGP 45.99, read live 04/12/2026.',
     tierSource: 'transcript'
+  },
+  {
+    brand: 'Rehana',
+    company: 'Haboba Family Company (Egypt, 1997), trading as Rehana - 100% Egyptian capital per its own about page',
+    tier: 'egypt-local-verified',
+    source: 'https://www.rehanaproducts.com/en/home',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Rehana\'s own about page says the company was established in 1997 with 100 percent Egyptian funding under the name Haboba Family Company; it sells rice, sugar, flour, pulses, spices, oils and vinegar for the Egyptian market. No Israeli operation or boycotted stake found. New brand, no earlier row in the file. Carrefour Egypt lists "Rehana Egyptian White Rice - 1 Kg" at EGP 44.99, read live 04/12/2026.',
+    tierSource: 'transcript'
   }
 ]
