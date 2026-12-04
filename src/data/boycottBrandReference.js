@@ -706,7 +706,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/',
     checkedAt: '2026-12-04',
-    note: 'NO. Egyptian. Juhayna Food Industries trades on the Egyptian exchange as JUFO and is one of Egypt\'s largest dairy and juice makers. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    note: 'NO. Egyptian. Juhayna Food Industries trades on the Egyptian exchange as JUFO and is one of Egypt\'s largest dairy and juice makers. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Juhayna Full Cream Milk - 1 Liter" at EGP 53.50, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -2188,7 +2188,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://aujan.com/our-companies/fmgc/rani-refreshments-2/',
     checkedAt: '2026-12-04',
-    note: 'YES. Substantive stake in the brand owner. Aujan\'s own page says Rani Refreshments is the trademark owner of Rani and Barbican, and that Rani Refreshments and the bottler were set up in 2012 as a partnership between The Coca-Cola Company and Aujan. Coca-Cola\'s own 2012 release says it acquired 50 percent of the Aujan entity that holds the rights to Aujan-owned brands, and 49 percent of the bottling operations. Aujan\'s 2015 release calls Rani Refreshments a US$1 billion joint venture with Coca-Cola. A 50 percent stake in the brand owner is substantive, not a passive holding, so the brand flips under the owner\'s criteria. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    note: 'YES. Substantive stake in the brand owner. Aujan\'s own page says Rani Refreshments is the trademark owner of Rani and Barbican, and that Rani Refreshments and the bottler were set up in 2012 as a partnership between The Coca-Cola Company and Aujan. Coca-Cola\'s own 2012 release says it acquired 50 percent of the Aujan entity that holds the rights to Aujan-owned brands, and 49 percent of the bottling operations. Aujan\'s 2015 release calls Rani Refreshments a US$1 billion joint venture with Coca-Cola. A 50 percent stake in the brand owner is substantive, not a passive holding, so the brand flips under the owner\'s criteria. Carrefour Egypt lists "Rani Mango Juice - 235 ml" at EGP 17.99, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -2211,11 +2211,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Teama',
-    company: 'Best Cheese Company (Egypt), a Lactalis (France) subsidiary',
+    company: 'Best Cheese Company for Dairy Products (Egyptian operating company, Obour City), a subsidiary of Lactalis (France)',
     tier: 'not-boycotted-verified',
     source: 'https://tmtdistribution.com/en/dairy-teama.html',
-    checkedAt: '2026-12-01',
-    note: 'Weak NO. The distributor page says Teama is produced by Best Cheese Company, a subsidiary of Lactalis. Second source: https://cms.iuf.org/sites/cms.iuf.org/files/The%20Lactalis%20Group.pdf (lists Best Cheese among Lactalis companies in Egypt). A third-party review (https://boykotmarket.com/en/brand/lactalis/ ) states Lactalis has no direct Israeli subsidiary. Open caveat: Lactalis co-owns the Lactalis-Nestle Produits Frais JV with Nestle. If a JV with a boycotted company counts, this flips to boycotted.',
+    checkedAt: '2026-12-04',
+    note: 'NO. Corrects BX292-004, which named Arab Co. for Food Industries as owner; that name came from a business directory listing only. A distributor page says Teama is produced by Best Cheese Company for Dairy Products, a subsidiary of Lactalis, headquartered in Egypt, and an Egyptian company database lists the Teama triangle cheese under Best Cheese Company as a Lactalis Group licensed product. The owner is Lactalis (France), operating through its Egyptian subsidiary. French ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Teama Milk Triangle Cheese - 8 Pieces" at EGP 45.99 (was EGP 57.50), read live 04/12/2026. Other sources: https://atlasdatabase-net.atlasdatabase.com/company/8547/best-cheese-for-dairy-products, https://www.just-food.com/news/egypt-lactalis-makes-second-acquisition/.',
     tierSource: 'transcript'
   },
   {
@@ -2605,7 +2605,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://finehh.com/history/',
     checkedAt: '2026-12-04',
-    note: 'NO. Jordanian. Fine Hygienic Holding\'s own history page traces the company to its founder Elia Nuqul and the Nuqul Group of Jordan, and Fine is one of the tissue brands most widely sold in Egypt. Jordanian ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    note: 'NO. Jordanian. Fine Hygienic Holding\'s own history page traces the company to its founder Elia Nuqul and the Nuqul Group of Jordan, and Fine is one of the tissue brands most widely sold in Egypt. Jordanian ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists "Fine Toilet Tissue - Deluxe - 6 Rolls" at EGP 65.99, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -2830,7 +2830,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.armagroupeg.com/about/',
     checkedAt: '2026-12-04',
-    note: 'NO. Yemeni-owned, Egyptian-operated. ARMA, which owns Crystal, states on its own site that it is a subsidiary of the Hayel Saeed Anam Group of Yemen, so the owner is Yemeni rather than Egyptian even though Crystal is made and sold in Egypt. Yemeni ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    note: 'NO. Yemeni-owned, Egyptian-operated. ARMA, which owns Crystal, states on its own site that it is a subsidiary of the Hayel Saeed Anam Group of Yemen, so the owner is Yemeni rather than Egyptian even though Crystal is made and sold in Egypt. Yemeni ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists "Crystal Sunflower Oil - 1 Liter" at EGP 123.50, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -3397,7 +3397,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.belfoodservice.com/about-us/bel-at-glance/',
     checkedAt: '2026-12-04',
-    note: 'NO. French. Bel\'s own site lists The Laughing Cow among its brands and describes the Bel Group as a French family group, with its registered office in Suresnes, France. This matches the owner\'s earlier ruling that the Bel licence is not a boycott case. French ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    note: 'NO. French. Bel\'s own site lists The Laughing Cow among its brands and describes the Bel Group as a French family group, with its registered office in Suresnes, France. This matches the owner\'s earlier ruling that the Bel licence is not a boycott case. French ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists "La Vache Qui Rit Triangle Cheese - 8 Pieces" at EGP 39.99, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -4159,7 +4159,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://zeinagroup.com/',
     checkedAt: '2026-12-04',
-    note: 'NO. Egyptian. Zeina Group makes kitchen rolls, toilet paper and facial tissues and describes itself as an Egyptian and North African market leader in the tissue trade press. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    note: 'NO. Egyptian. Zeina Group makes kitchen rolls, toilet paper and facial tissues and describes itself as an Egyptian and North African market leader in the tissue trade press. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Zeina Ultra Toilet Rolls - 4-ply - 6 Rolls" at EGP 94.99 (was EGP 110.99), read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -4681,7 +4681,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://mmd.mansourgroup.com/our-brands/',
     checkedAt: '2026-12-04',
-    note: 'NO. Egyptian. Labanita is on the brand list of the Mansour Manufacturing & Distribution Group, the Egyptian industrial and distribution group, and it makes yoghurt and dairy for the Egyptian market. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    note: 'NO. Egyptian. Labanita is on the brand list of the Mansour Manufacturing & Distribution Group, the Egyptian industrial and distribution group, and it makes yoghurt and dairy for the Egyptian market. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Labanita Natural Yogurt - 105 gram - 6 Count" at EGP 46.99 (was EGP 54.50), read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -12529,7 +12529,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://rootsegy.com/pages/about',
     checkedAt: '2026-12-04',
-    note: 'NO. Egyptian. Roots states on its own site that it was founded in Egypt, and it sells juices, coffee, herbs and spices under its own name for the Egyptian market. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    note: 'NO. Egyptian. Roots states on its own site that it was founded in Egypt, and it sells juices, coffee, herbs and spices under its own name for the Egyptian market. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Roots Guava Juice - 1 Liter" at EGP 35.99, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -12835,7 +12835,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://portsfi.com/zaza-edible-sunflower-oil/',
     checkedAt: '2026-12-04',
-    note: 'NO. Egyptian. Zaza is an oil brand of Alporsaideya for Food Industries, an Egyptian company that refines and packages vegetable oils and lists Zaza among its own products. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    note: 'NO. Egyptian. Zaza is an oil brand of Alporsaideya for Food Industries, an Egyptian company that refines and packages vegetable oils and lists Zaza among its own products. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Zaza Sunflower Oil - 700ml" at EGP 73.99, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -12844,7 +12844,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.pfanner.com/en/about-us/',
     checkedAt: '2026-12-04',
-    note: 'NO. Austrian. Pfanner\'s own site says the company is 100% family-owned since 1856 and makes its juices and iced teas in Austria. Austrian ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    note: 'NO. Austrian. Pfanner\'s own site says the company is 100% family-owned since 1856 and makes its juices and iced teas in Austria. Austrian ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists "Pfanner Red Grape Nectar - 330 ml" at EGP 45.99, read live 04/12/2026.',
     tierSource: 'transcript'
   }
 ]
