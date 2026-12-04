@@ -1,13 +1,11 @@
-// Search aliases only: the Arabic spelling people type for a brand name that is stored in Latin letters.
-// This is transliteration for finding records. It says nothing about who owns a brand or its boycott status.
 export const BRAND_ALIASES = {
   'wadi food': ['وادي فود'], 'isis organic': ['ايزيس', 'إيزيس'], 'covertina': ['كوفرتينا'], 'greenland': ['جرين لاند', 'جرينلاند'],
   'montana': ['مونتانا'], 'el gawhara': ['الجوهرة'],
-  'kiri': ['كيري'], 'la vache qui rit': ['البقرة الضاحكة', 'the laughing cow', 'laughing cow'], 'shaheen coffee': ['بن شاهين'], 'abdel maboud': ['بن عبد المعبود', 'عبد المعبود', 'عبدالمعبود'],
+  'kiri': ['كيري'], 'la vache qui rit': ['البقرة الضاحكة', 'the laughing cow', 'laughing cow'], 'shaheen coffee': ['بن شاهين'], 'abdel maboud': ['بن عبد المعبود', 'عبد المعبود', 'عبدالمعبود', 'Abdel Maboud coffee'],
   'bel': ['بيل'],
   'pril': ['بريل'], 'palette': ['باليت'], 'schwarzkopf': ['شوارزكوف', 'شفارزكوبف'], 'gliss': ['جليس'], 'pattex': ['باتكس'], 'loctite': ['لوكتايت'], 'labello': ['لابيلو'],
   'eva': ['إيفا', 'ايفا'],
-  'zeina': ['زينة', 'مناديل زينة'],
+  'zeina': ['زينة', 'مناديل زينة', 'Zeina tissue'],
   'sanita': ['سانيتا'],
   'fresh': ['فريش'],
   'kiriazi': ['كريازي'],
@@ -26,8 +24,8 @@ export const BRAND_ALIASES = {
   'bisco misr': ['بسكو مصر'], 'spiro spathis': ['سبيرو سباتس', 'سبيرو سباتيس'],
   'corona chocolate': ['كورونا للشوكولاتة', 'كورونا شوكولاتة'],
   'juhayna': ['جهينة'], 'coca cola': ['كوكاكولا', 'كوكا كولا'], 'pepsi': ['بيبسي'],
-  'nestle': ['نستله', 'نسلة'], 'nescafe': ['نسكافيه'], 'almarai': ['المراعي'],
-  'fayroz': ['fayrouz', 'فيروز'], 'edita': ['freska', 'إيديتا', 'ايديتا', 'مولتو', 'تودو', 'هوهوز', 'بيك رولز', 'بيك ستيكس', 'مورو'], 'lays': ['ليز'], 'chipsy': ['شيبسي'], 'cadbury': ['كادبوري'],
+  'nestle': ['نستله', 'نسلة', 'Nestle Water'], 'nescafe': ['نسكافيه'], 'almarai': ['المراعي'],
+  'fayroz': ['fayrouz', 'فيروز'], 'edita': ['freska', 'إيديتا', 'ايديتا', 'مولتو', 'تودو', 'هوهوز', 'بيك رولز', 'بيك ستيكس', 'مورو', 'Edita Food Industries'], 'lays': ['ليز'], 'chipsy': ['شيبسي'], 'cadbury': ['كادبوري'],
   'heinz': ['هاينز'], 'sunsilk': ['صن سيلك', 'صنسيلك'], 'fanta': ['فانتا'], 'sprite': ['سبرايت'],
   'oreo': ['أوريو', 'اوريو'], 'galaxy': ['جالاكسي'], 'kitkat': ['كيت كات'], 'doritos': ['دوريتوس'],
   'red bull': ['ريد بول'], 'carrefour': ['كارفور'], 'danone': ['دانون'], 'dina farms': ['دينا فارمز'],
@@ -55,7 +53,7 @@ export const BRAND_ALIASES = {
   'breadfast': ['بريدفاست'],
   'farm frites': ['فارم فريتس'],
   'yopolis': ['يوبوليس'],
-  'hero': ['هيرو'],
+  'hero': ['هيرو', 'Hero Baby'],
   'imtenan': ['امتنان'],
   'atyab': ['أطياب', 'اطياب'],
   'indomie': ['اندومي', 'إندومي'],
@@ -149,7 +147,7 @@ export const BRAND_ALIASES = {
   'mastercard': ['ماستركارد', 'ماستر كارد'],
   'always': ['أولويز', 'اولويز'],
   'fairy': ['فيري'],
-  'gillette': ['جيليت', 'جيلت'],
+  'gillette': ['جيليت', 'جيلت', 'Gillette Venus'],
   'oral-b': ['أورال-بي', 'أورال بي'],
   'crest': ['كرست'],
   'old spice': ['أولد سبايس'],
@@ -171,7 +169,7 @@ export const BRAND_ALIASES = {
   'fitness toasties': ['فيتنس'],
   'promise pe gold': ['بروميس جولد'],
   'progress kids': ['بروجرس كيدز'],
-  'mondelez': ['مونديليز'],
+  'mondelez': ['مونديليز', 'Mondelez group'],
   'the coca-cola company': ['كوكا كولا'],
   'ferrero': ['فيريرو'],
   'henkel': ['هنكل'],
@@ -184,6 +182,11 @@ export const BRAND_ALIASES = {
   'kraft heinz': ['كرافت هاينز'],
   'johnson & johnson': ['جونسون آند جونسون'],
   'reckitt': ['ريكيت بنكيزر', 'ريكيت'],
+  'fine': ['Fine / فاين'],
+  'monster': ['Monster Energy'],
+  'wilkinson': ['Wilkinson Razors'],
+  'temmy\'s': ['Temmy'],
+  'bath & body works': ['Bath & Body Works باث اند بادي ووركس']
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 export const normalizeBrandAlias = aliasKey
