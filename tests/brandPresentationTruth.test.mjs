@@ -78,7 +78,7 @@ test('verified family policy propagates only exact researched ownership chains',
  const {currentProductClassification}=await import('../src/utils/products.js')
  for(const name of ['Sprite','Fanta']){
   const r=findBrandReference(name)
-  assert.equal(r.tier,'albadeel-boycott-list') // Coca-Cola parent row, albadeel
+  assert.equal(r.tier,'us-parent-rule') // Coca-Cola parent row, US parent rule
   assert.equal(brandCardPresentation(r).tone,'boycott')
  }
  for(const name of ['PepsiCo','Pepsi','Chipsy','Lay’s']){

@@ -4,8 +4,8 @@ import { IDENTITY_BRAND_REFERENCE } from './companyIdentityReference.js'
 // A brand missing here means we do not have enough information, not that it is safe. Ethical Consumer carry-over is excluded (not re-verified).
 export const BOYCOTT_TIERS = {
   "owner-ruling": {
-    "ar": "مقاطعة بحكم المالك (حكم أحمد) - النتيجة زي أي صف مبني على دليل",
-    "en": "Boycotted under the owner's ruling (Ahmed's decision); renders the same as an evidence-based row",
+    "ar": "مقاطعة وفق التصنيف المعتمد",
+    "en": "Boycotted under the adopted classification",
     "kind": "boycott"
   },
   "us-parent-rule": {
@@ -1194,7 +1194,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Sprite',
     company: 'The Coca-Cola Company (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.coca-cola.com/eg/en',
     checkedAt: '2026-12-04',
     note: 'YES. Sprite is a Coca-Cola brand and Coca-Cola is ruled by name; the brand follows the parent.',
@@ -1333,7 +1333,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Fanta',
     company: 'The Coca-Cola Company (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.coca-cola.com/eg/en',
     checkedAt: '2026-12-04',
     note: 'YES. Fanta is a Coca-Cola brand and Coca-Cola is ruled by name; the brand follows the parent.',
