@@ -3,6 +3,7 @@ import { Card, Empty } from './ui'
 import { dmyTime } from '../utils/dateFormat.js'
 import { toDate } from './analytics'
 import { LAUNCH_LABEL, sinceLaunch } from './launchCutoff.js'
+import { isDownloadClick } from './eventKinds.js'
 
 // Known event kinds written by the app. Anything else is shown with its raw code, never guessed.
 const KINDS = {
@@ -22,7 +23,7 @@ export default function ActivityTimeline({ events, state, max = 50 }) {
       {rows === null ? <Empty title={state || 'مش متاح حاليًا'} /> : !rows.length ? <Empty title="مفيش أحداث لسه من الإطلاق" /> : (
         <ul className="divide-y divide-line dark:divide-night-line" data-testid="activity-timeline">
           {rows.map(({ e, d }, i) => {
-            const [label, Icon] = KINDS[e.p] || [null, Activity]
+            const [label, Icon] = KINDS[isDownloadClick(e.p) ? 'landing_download' : e.p] || [null, Activity]
             return (
               <li key={i} className="flex items-center gap-3 py-2.5 text-xs">
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-brand dark:bg-night dark:text-mint"><Icon size={14} aria-hidden="true" /></span>
