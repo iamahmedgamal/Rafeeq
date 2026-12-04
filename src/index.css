@@ -780,12 +780,13 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 /* Admin dark restyle (concept approved by Ahmed, Dec 3 19:36 preview, "نفذ"): deep navy,
    glass cards, 20px corners, cyan/violet glow. Style only: no data, layout or logic changes.
    Scoped to the dark admin shell so the public site and the app are untouched. */
-.dark .rf-admin-shell {
+html.dark .rf-admin-shell.rf-admin-shell, .rf-admin-shell.dark.rf-admin-shell {
   background:
     radial-gradient(ellipse 60% 40% at 0% 0%, rgb(34 211 238 / .10), transparent 70%),
     radial-gradient(ellipse 55% 45% at 100% 8%, rgb(139 92 246 / .10), transparent 70%),
-    #070B14;
+    #070B14 !important;
 }
+html.dark:has(.rf-admin-shell) { background-color: #070B14; }
 .dark .rf-admin-shell .rf-a-card,
 .dark .rf-admin-shell .rf-admin-card {
   background: rgb(255 255 255 / .04) !important;
