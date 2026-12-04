@@ -5,6 +5,7 @@ import { dmyTime } from '../utils/dateFormat.js'
 import {requireMetricCount,apkDownloadsSince} from './metricCounts'
 import {LAUNCH_CUTOFF_MS,LAUNCH_DOWNLOAD_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
 import {overviewFamily} from './overviewFamilies'
+import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,largeSampleLabel,canRefresh,afterRefresh,waitText} from './refreshPolicy.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
@@ -41,6 +42,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const [downloads,setDownloads]=useState({state:'not_requested',value:null})
   const [androidRelease,setAndroidRelease]=useState(null)
   const [eventStatus,setEventStatus]=useState('not_requested')
+  const [eventsStale,setEventsStale]=useState(false)
+  const [gateNote,setGateNote]=useState('')
+  const gate=useRef({}),quotaSeen=useRef(false)
+  const guard=key=>{const g=canRefresh(gate.current[key]);if(!g.ok){setGateNote(g.reason==='quota'?`وصلنا لحد الاستخدام. المحاولة الجاية ${waitText(g.waitMs)}. المعروض آخر بيانات محفوظة.`:`استنى ${waitText(g.waitMs)} قبل التحديث تاني.`);return false}setGateNote('');return true}
+  const note=(key,outcome)=>{gate.current[key]=afterRefresh(gate.current[key],outcome)}
   const days=Number(range),users=d.users||[]
   const loadFamily=async id=>{
     const family=overviewFamily(id)
@@ -51,9 +57,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     try{
       if(family.sources.length){await onRefresh(family.sources);result={state:'settled',value:null}}
       else if(id==='events'){
-        setEvents(undefined);setEventStatus('loading')
-        result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(1000)));return snapshot.docs.map(row=>row.data())})
-        if(mounted.current){setEvents(result.value);setEventStatus(result.state)}
+        if(!Array.isArray(events))setEvents(undefined);setEventStatus('loading')
+        result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(EVENTS_SAMPLE_LARGE)));return snapshot.docs.map(row=>row.data())})
+        note('events',result.value?'ok':result.state==='quota'?'quota':'error')
+        if(mounted.current){if(result.value){setEvents(result.value);setEventsStale(false)}else if(Array.isArray(events))setEventsStale(true);else setEvents(result.value);setEventStatus(result.state)}
       }else if(id==='auth'){
         setAuthStats(null);setAuthErr('')
         result=await readAdminSource(async()=>{const value=await adminApi('/api/account',{action:'auth_stats'},10000);if(!value.ok)throw value;if(!validAuthMetricSummary(value))throw {code:'invalid-response'};return value})
@@ -76,26 +83,28 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         result={state:'settled',value:null}
       }
     }catch{result={state:'error',value:null}}
-    finally{locks.current.delete(id);if(mounted.current)setFamilyStates(old=>({...old,[id]:{state:result?.state||'error',asOf:Date.now()}}))}
+    finally{if(result?.state==='quota')quotaSeen.current=true;locks.current.delete(id);if(mounted.current)setFamilyStates(old=>({...old,[id]:{state:result?.state||'error',asOf:Date.now()}}))}
   }
 
   const AUTO_FAMILIES=['users','profilesPayments','ai','counts','queues','release']
   const autoLoadStarted=useRef(false)
   const autoBusy=useRef(false)
-  const [eventsCap,setEventsCap]=useState(1000)
+  const [eventsCap,setEventsCap]=useState(EVENTS_SAMPLE_LIGHT)
   const runAutoLoad=async()=>{
-    if(autoBusy.current)return
-    autoBusy.current=true
+    if(autoBusy.current||!guard('overview'))return
+    autoBusy.current=true;quotaSeen.current=false
     try{
       for(const id of AUTO_FAMILIES){try{await loadFamily(id)}catch{}}
+      if(quotaSeen.current){note('overview','quota');setGateNote(`وصلنا لحد الاستخدام. توقفت القراءة وهنعيد المحاولة ${waitText(30*60e3)}. المعروض آخر بيانات محفوظة.`);if(Array.isArray(events))setEventsStale(true);return}
       const cacheKey='rfq_overview_events_v1'
       let cached=null
       try{const raw=sessionStorage.getItem(cacheKey);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.events)&&Date.now()-parsed.at<5*60*1000)cached=parsed}}catch{}
-      if(cached){if(mounted.current){setEvents(cached.events);setEventStatus('settled');setEventsCap(300)}return}
+      if(cached){if(mounted.current){setEvents(cached.events);setEventStatus('settled');setEventsStale(false);setEventsCap(EVENTS_SAMPLE_LIGHT)}note('overview','ok');return}
       setEventStatus('loading')
-      const light=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(300)));return snapshot.docs.map(row=>row.data())})
+      const light=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(EVENTS_SAMPLE_LIGHT)));return snapshot.docs.map(row=>row.data())})
       if(light.value)try{sessionStorage.setItem(cacheKey,JSON.stringify({at:Date.now(),events:light.value}))}catch{}
-      if(mounted.current){setEvents(light.value);setEventStatus(light.state);setEventsCap(300)}
+      note('overview',light.value?'ok':light.state==='quota'?'quota':'error')
+      if(mounted.current){if(light.value){setEvents(light.value);setEventsStale(false);setEventsCap(EVENTS_SAMPLE_LIGHT)}else if(Array.isArray(events))setEventsStale(true);else setEvents(light.value);setEventStatus(light.state)}
     }finally{autoBusy.current=false}
   }
   // No auto-load on mount: the overview reads Firestore only when someone presses تحديث.
@@ -144,13 +153,14 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <details className="relative" data-testid="overview-tools">
           <summary className="cursor-pointer select-none rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line">أدوات</summary>
           <div className="absolute z-20 mt-1 flex w-64 flex-col gap-2 rounded-xl border border-line bg-white p-3 shadow-lg dark:border-night-line dark:bg-night-2" style={{insetInlineStart:0}}>
-        <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{await loadFamily('events');if(mounted.current)setEventsCap(5000)}}>عينة أحداث أكبر (5000)</Button>
+        <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{if(!guard('events'))return;await loadFamily('events');if(mounted.current&&gate.current.events?.quotaAt===0)setEventsCap(EVENTS_SAMPLE_LARGE)}}>{largeSampleLabel()}</Button>
         {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>طرق الدخول من Auth</Button>}
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={async()=>{if(!window.confirm('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)'))return;try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?('اتفحص '+r.scanned+' · يتيم '+r.orphans+' · اتمسح '+r.removed+(r.more?' · فيه كمان، شغّلها تاني':'')):(r.error||'تعذر التنظيف'))}catch(e){window.alert(e?.message||'تعذر التنظيف')}}}>تنظيف إشعارات البوستات المحذوفة</Button>
           </div>
         </details>
         {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{dmyTime(new Date(lastRefresh))}</time></span>}
       </div>
+      {(gateNote||eventsStale)&&<p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{gateNote}{eventsStale&&' بيانات الأحداث قديمة (من آخر قراءة ناجحة).'}</p>}
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-line px-3 py-1.5 text-xs text-slate-600 dark:border-night-line dark:text-slate-300">
         <b>آخر Android منشور</b>
         {androidRelease?<>
