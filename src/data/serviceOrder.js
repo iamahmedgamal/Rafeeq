@@ -7,8 +7,8 @@ export const SERVICE_CATEGORIES = [
   { key: 'traffic', label: 'رخص ومرور ومركبات', order: 3, ids: ["driving", "driving-renew", "lost-driving-license", "traffic-fines", "car-license-renewal", "vehicle-inspection-renew", "vehicle-first-license", "vehicle-license-lost", "vehicle-ownership-transfer", "vehicle-data-certificate", "cairo-giza-traffic-units"] },
   { key: 'legal', label: 'توثيق وأوراق قضائية وتجنيد', order: 4, ids: ["criminal-record", "notary", "legal-aid-notary", "car-poa", "marital-affairs-poa", "military-cert", "work-stub"] },
   { key: 'social', label: 'دعم وصحة وتأمين صحي', order: 5, ids: ["ration-card", "ration-card-service", "takaful", "integrated-card", "state-treatment", "universal-health", "marriage-health-cert", "poison-centers"] },
-  { key: 'insurance-tax', label: 'تأمينات وضرائب وأعمال', order: 6, ids: ["insurance", "social-insurance-print", "tax-card", "tax-card-extract", "e-invoice-receipt", "commercial-reg", "gafi-company", "real-estate-tax"] },
-  { key: 'utilities', label: 'مرافق (كهرباء ومياه)', order: 7, ids: ["smart-electricity-meter", "power-bill-installment", "water-meter-install"] },
+  { key: 'insurance-tax', label: 'تأمينات وضرائب وأعمال', order: 6, ids: ["insurance", "social-insurance-print", "social-insurance-limits", "tax-card", "tax-card-extract", "e-invoice-receipt", "commercial-reg", "gafi-company", "real-estate-tax"] },
+  { key: 'utilities', label: 'مرافق (كهرباء ومياه)', order: 7, ids: ["smart-electricity-meter", "power-bill-installment", "water-tariff", "water-meter-install"] },
 ]
 export const SERVICE_PRIORITY = {
   'id-card': 1,
@@ -66,6 +66,8 @@ export const SERVICE_PRIORITY = {
   'smart-electricity-meter': 53,
   'power-bill-installment': 54,
   'water-meter-install': 55,
+  'water-tariff': 56,
+  'social-insurance-limits': 58,
 }
 
 // Sort key: category order first, then priority inside the category. Ids the proposal does not list go last (Array sort is stable, so their catalog order is kept).
