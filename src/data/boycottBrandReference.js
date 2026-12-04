@@ -12914,15 +12914,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    brand: 'Terra',
-    company: 'Not established: Carrefour Egypt lists Terra under its own brand code (food_terra), separate from its house brand code (food_carrefour), and no producer page for the brand was found',
-    tier: 'not-boycotted-verified',
-    source: 'https://www.carrefouregypt.com/mafegy/en/green-olives/terra-green-olives-pitted-650g/p/665246',
-    checkedAt: '2026-12-05',
-    note: 'NO, on the absence of any Israeli owner, plant or stake; the owner itself is not established, so this row replaces the Carrefour house-label claim in BX303-002. Carrefour\'s own product data for Terra pitted green olives carries the brand code food_terra, while Carrefour\'s house products carry food_carrefour and an independent brand like Harvest carries food_harvest, so Terra sits outside Carrefour\'s own label but I could not find the company behind it. Egyptian shelf: Terra pitted green olives 650g EGP 119.99, read on the product page. Other sources: https://www.carrefouregypt.com/mafegy/en/olive-oil/terra-olive-oil-extra-virgin-1l/p/665242.',
-    tierSource: 'transcript'
-  },
-  {
     brand: 'Gold Sesame',
     company: 'Carrefour own-label brand of Majid Al Futtaim Retail (UAE retailer), sold in its Egyptian stores',
     tier: 'not-boycotted-verified',
@@ -12934,10 +12925,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Kellogg\'s Noodles',
     company: 'Kellanova (Kellogg), through the Kellogg Tolaram joint venture with Tolaram Group',
-    tier: 'owner-ruling',
+    tier: 'us-parent-rule',
     source: 'https://newsroom.kellanova.com/2025-6-3A-Decade-of-Impact-How-Our-Partnership-with-Tolaram-Fuels-Strategic-Growth-in-Africa',
     checkedAt: '2026-12-04',
-    note: 'YES. This is Kellogg\'s own brand, so it follows the owner\'s ruling on Kellogg/Kellanova. Kellanova\'s own newsroom says the Kellogg Tolaram joint venture launched Kellogg\'s Noodles in Egypt, South Africa and Saudi Arabia and runs a factory in Egypt, and Tolaram\'s site says the same. The Egyptian press names the company Kellogg\'s Tolaram Egypt. A joint-venture partner (Tolaram) does not change the brand owner. I did not find the venture\'s exact ownership split, so the row rests on the brand being Kellogg\'s, not on a percentage. Price read on the Carrefour page just before writing: Kellogg\'s Noodles vegetable, 5 packs of 70g, EGP 32.99. Other sources: https://www.tolaram.com/our-businesses/, https://en.amwalalghad.com/kellogg-noodles-investments-exceed-40-mln-in-egypt/, https://www.carrefouregypt.com/mafegy/en/packet-noodles/kelloggs-noodles-vegetable65gm-5/p/595186. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    note: 'YES. This is Kellogg\'s own brand, so it follows the boycott of Kellogg/Kellanova. Kellanova\'s own newsroom says the Kellogg Tolaram joint venture launched Kellogg\'s Noodles in Egypt, South Africa and Saudi Arabia and runs a factory in Egypt, and Tolaram\'s site says the same. The Egyptian press names the company Kellogg\'s Tolaram Egypt. A joint-venture partner (Tolaram) does not change the brand owner. I did not find the venture\'s exact ownership split, so the row rests on the brand being Kellogg\'s, not on a percentage. Price read on the Carrefour page just before writing: Kellogg\'s Noodles vegetable, 5 packs of 70g, EGP 32.99. Other sources: https://www.tolaram.com/our-businesses/, https://en.amwalalghad.com/kellogg-noodles-investments-exceed-40-mln-in-egypt/, https://www.carrefouregypt.com/mafegy/en/packet-noodles/kelloggs-noodles-vegetable65gm-5/p/595186. Basis: Ahmed\'s standing criterion that an American company is boycotted (27 Nov), applied to Kellogg/Kellanova; tier us-parent-rule like the Kellogg\'s row.',
     tierSource: 'transcript'
   }
 ]
