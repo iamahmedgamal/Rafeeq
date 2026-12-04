@@ -12825,11 +12825,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Zaza',
-    company: 'Alporsaideya for Food Industries (البورسعيدية للصناعات الغذائية), South Port Said industrial zone, Egypt; part of Suleiman Group',
+    company: 'Alporsaideya for Food Industries (البورسعيدية للصناعات الغذائية), South Port Said, part of Suleiman Group, which produces Zaza; Carrefour sells it as one of its own-label oils',
     tier: 'not-boycotted-verified',
     source: 'https://portsfi.com/zaza-edible-sunflower-oil/',
     checkedAt: '2026-12-05',
-    note: 'NO. Corrects BX303-001, which called Zaza a Carrefour house label. That was wrong: Alporsaideya for Food Industries makes Zaza as its own brand, with corn, sunflower and mixed oils on its site, and the company\'s about page says it is an Egyptian joint-stock company in Suleiman Group, established in Port Said with a packing plant and then a refinery. An Egyptian factory directory also lists Zaza among the company\'s brands alongside Marcello, Al Narjis and Al Ezza. The confusion came from Zaza appearing inside Carrefour Egypt\'s own \'Carrefour Products\' category: Alporsaideya does private-label and contract packing for retailers, so a store\'s own category page is not proof of who owns the brand. Verdict unchanged at NO, owner now right. Price re-read on the Carrefour page just before writing: Zaza corn oil 2.2 litres EGP 229.99. Other sources: https://portsfi.com/ar/about/, https://egyptfactories.com/factories/fac-0058694/, https://www.carrefouregypt.com/mafegy/en/corn-oil/zaza-corn-oil-2-2l/p/660419.',
+    note: 'NO. Refines BX304-001. Zaza is produced by Alporsaideya for Food Industries in Port Said, an Egyptian joint-stock company in Suleiman Group, and the company lists Zaza among its own oils alongside Marcello, Al Narjis and Al Ezza. Carrefour\'s own product data tags Zaza with its house brand code (food_carrefour), which fits the company\'s statement that it does private-label packing for retailers: the brand is sold as a Carrefour own-label oil and Alporsaideya is the producer. Either way the verdict is NO. Price re-read on the Carrefour page: corn oil 2.2 litres EGP 229.99. Other sources: https://portsfi.com/ar/about/, https://egyptfactories.com/factories/fac-0058694/, https://www.carrefouregypt.com/mafegy/en/corn-oil/zaza-corn-oil-2-2l/p/660419.',
     tierSource: 'transcript'
   },
   {
@@ -12915,11 +12915,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Terra',
-    company: 'Carrefour own-label brand of Majid Al Futtaim Retail (UAE retailer), sold in its Egyptian stores',
+    company: 'Not established: Carrefour Egypt lists Terra under its own brand code (food_terra), separate from its house brand code (food_carrefour), and no producer page for the brand was found',
     tier: 'not-boycotted-verified',
-    source: 'https://www.carrefouregypt.com/mafegy/en/c/carrefour-products-offer',
-    checkedAt: '2026-12-04',
-    note: 'NO. Terra is one of Carrefour\'s house labels on the Egyptian shelf, listed in the store\'s own \'Carrefour Products\' category with pitted green olives and other jarred goods. Majid Al Futtaim\'s help centre defines Carrefour Brands as exclusive private-label products operated by its retail business. No Israeli owner, plant or stake turned up. Egyptian shelf: Terra pitted green olives 650g EGP 119.99, read on the Carrefour product page just before writing. Other sources: https://www.carrefouregypt.com/mafegy/en/helpcenter/topics/233?articleId=4563, https://www.carrefouruae.com/mafuae/en/helpcenter/topics/211?articleId=4187, https://www.carrefouregypt.com/mafegy/en/green-olives/terra-green-olives-pitted-650g/p/665246.',
+    source: 'https://www.carrefouregypt.com/mafegy/en/green-olives/terra-green-olives-pitted-650g/p/665246',
+    checkedAt: '2026-12-05',
+    note: 'NO, on the absence of any Israeli owner, plant or stake; the owner itself is not established, so this row replaces the Carrefour house-label claim in BX303-002. Carrefour\'s own product data for Terra pitted green olives carries the brand code food_terra, while Carrefour\'s house products carry food_carrefour and an independent brand like Harvest carries food_harvest, so Terra sits outside Carrefour\'s own label but I could not find the company behind it. Egyptian shelf: Terra pitted green olives 650g EGP 119.99, read on the product page. Other sources: https://www.carrefouregypt.com/mafegy/en/olive-oil/terra-olive-oil-extra-virgin-1l/p/665242.',
     tierSource: 'transcript'
   },
   {
