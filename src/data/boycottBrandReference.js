@@ -3557,11 +3557,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'نانا nana',
-    company: '',
-    tier: 'albadeel-boycott-list',
-    source: 'https://albadeel.org/%d9%86%d8%a7%d9%86%d8%a7-nana/',
-    checkedAt: '2026-12-01',
-    tierSource: 'inferred-from-note'
+    company: 'Essity AB (Stockholm, Sweden, listed on Nasdaq Stockholm)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.nana-me.com/en-ae/about-us/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Refresh of BX104-002, same verdict, checked in full. Nana is Essity\'s feminine-care brand: the Nana site names Essity as its parent (Stockholm, Nasdaq Stockholm). Not the Saudi grocery app Nana or the Egyptian shops and textile firms of that name. Israel check, completed: I read the full text of Essity\'s 2025 annual report (16 MB PDF, about 880 KB of text) and the word Israel does not appear anywhere in it, including the group-company note. That note lists major companies only, so it is not a full legal-entity register, but the whole report names no Israeli entity or operation. Essity\'s regional legal-entity PDFs (Europe) also show none. The Israeli registry search page on israel.com did not return results for Essity (it loads dynamically), so a registry-number check could not be done and is not claimed. Conflict in sources: Boykot Market lists Essity as boycotted for supplying hygiene products into Israel through distribution; masjidalaqsa.com says there is no verified evidence of ties. Selling through a distributor is not a registered subsidiary or own operations under the criteria, so the verdict is NO and the tier is not-boycotted-verified; the community-list claim is recorded here, not used as the verdict. No price claimed.',
+    tierSource: 'transcript'
   },
   {
     brand: 'ستينج Sting',
