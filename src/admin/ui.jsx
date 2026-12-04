@@ -67,13 +67,13 @@ export function Stat({ label, value, delta, deltaLabel, foot, icon: Icon, tone =
   const down = typeof delta === 'number' && delta < 0
   const Tag = onClick ? 'button' : 'div'
   return (
-    <Tag onClick={onClick} className={cx('rf-a-card flex h-full min-h-[112px] flex-col justify-between rounded-2xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', onClick && 'transition-colors hover:border-brand/40')}>
+    <Tag onClick={onClick} className={cx('rf-a-card rf-a-stat flex h-full min-h-[112px] flex-col justify-between rounded-2xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2', onClick && 'transition-colors hover:border-brand/40')}>
       <div className="flex items-start justify-between gap-2">
         <p className="text-[13px] font-medium text-slate-500 dark:text-slate-400">{label}</p>
         {Icon && <span className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-lg', tone === 'warn' ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300' : tone === 'bad' ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300' : 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light')}><Icon size={16} /></span>}
       </div>
       <div>
-        <p className="mt-2 break-words text-[clamp(20px,6.4vw,26px)] font-bold leading-none text-nile rf-num dark:text-white" dir="ltr" style={{ textAlign: 'start' }}>{value}</p>
+        <p className="mt-2 break-words text-[clamp(20px,6.4vw,26px)] font-bold leading-none text-nile rf-num rf-a-stat-num dark:text-white" dir="ltr" style={{ textAlign: 'start' }}>{value}</p>
         {(delta !== undefined || foot) && (
           <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
             {typeof delta === 'number' && <span className={cx('font-semibold rf-num', up && 'text-emerald-700 dark:text-mint', down && 'text-rose-700 dark:text-rose-300')} dir="ltr">{up ? '▲' : down ? '▼' : '•'} {Math.abs(delta)}{deltaLabel || ''}</span>}

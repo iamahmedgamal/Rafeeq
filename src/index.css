@@ -776,3 +776,61 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 @keyframes chew{0%,100%{transform:translateX(-.8px)}50%{transform:translateX(.8px)}}
 /* Dashboard: dark page edge and scrollbar, no white strip at the corner. */
 :root:has(.rf-admin-shell) { color-scheme: dark; background-color: #0a1a1c; }
+
+/* Admin dark restyle (concept approved by Ahmed, Dec 3 19:36 preview, "نفذ"): deep navy,
+   glass cards, 20px corners, cyan/violet glow. Style only: no data, layout or logic changes.
+   Scoped to the dark admin shell so the public site and the app are untouched. */
+.dark .rf-admin-shell {
+  background:
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgb(34 211 238 / .10), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 8%, rgb(139 92 246 / .10), transparent 70%),
+    #070B14;
+}
+.dark .rf-admin-shell .rf-a-card,
+.dark .rf-admin-shell .rf-admin-card {
+  background: rgb(255 255 255 / .04) !important;
+  border: 1px solid rgb(255 255 255 / .08) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / .8) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.dark .rf-admin-shell button.rf-a-card:hover,
+.dark .rf-admin-shell .rf-a-card:hover {
+  border-color: rgb(34 211 238 / .35) !important;
+  box-shadow: 0 0 0 1px rgb(34 211 238 / .18), 0 14px 34px -16px rgb(34 211 238 / .25) !important;
+}
+.dark .rf-admin-shell .rf-a-card > header { border-color: rgb(255 255 255 / .07) !important; }
+.dark .rf-admin-shell .rf-admin-header {
+  background: rgb(10 16 30 / .72);
+  border-color: rgb(255 255 255 / .08);
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.dark .rf-admin-shell .rf-admin-sidebar {
+  background: linear-gradient(165deg, #0B1324, #070B14) !important;
+  border-color: rgb(255 255 255 / .08) !important;
+  border-radius: 20px;
+}
+.dark .rf-admin-shell .rf-admin-sidebar button[aria-current="page"],
+.dark .rf-admin-shell .rf-admin-sidebar button[data-active="true"] {
+  background: linear-gradient(135deg, #22D3EE, #8B5CF6) !important;
+  color: #04101f !important;
+}
+/* KPI tiles: gradient number and a thin accent bar at the bottom, as in the concept. */
+.dark .rf-admin-shell .rf-a-stat { position: relative; overflow: hidden; }
+.dark .rf-admin-shell .rf-a-stat::after {
+  content: ''; position: absolute; inset-inline: 16px; bottom: 10px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, #22D3EE, #8B5CF6, #D946EF); opacity: .85;
+}
+.dark .rf-admin-shell .rf-a-stat { padding-bottom: 26px; }
+.dark .rf-admin-shell .rf-a-stat .rf-a-stat-num bdi {
+  display: inline-block;
+  background: linear-gradient(90deg, #67E8F9, #C4B5FD);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+@media (forced-colors: active) {
+  .dark .rf-admin-shell .rf-a-stat .rf-a-stat-num bdi { -webkit-text-fill-color: currentColor; color: CanvasText; background: none; }
+}
