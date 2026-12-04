@@ -61563,5 +61563,209 @@ export const OFFICES_DIRECTORY = [
       }
     ],
     "note": "مستشفى مدرج في جدول المستشفيات الخاصة بمحافظة الجيزة، مصدر البيان مديرية الشئون الصحية بالجيزة. الاسم والعنوان والمنطقة كما نُشرت. لا ينشر الجدول رقم هاتف أو إحداثيات رقمية. (batch39؛ أُعيد ترقيم المعرف من office-2999 لتعارض النطاق مع سجلات التوثيق.)"
+  },
+  {
+    "id": "office-5341",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "مديرية الزراعة بالشرقية",
+    "address": "ش مجمع المصالح - حى ثان الزقازيق",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/Agriculture/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5342",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "مديرية المساحة بالشرقية",
+    "address": "",
+    "hours": "",
+    "phone": "0552304194",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/Area/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5343",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "مديرية التربية والتعليم بالشرقية",
+    "address": "شارع الصوامع بجوار مدرسة الزقازيق الثانوية العسكرية - الزقازيق",
+    "hours": "",
+    "phone": "055-2303185",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/Education/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5344",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "المديرية المالية بالشرقية",
+    "address": "شارع مجمع المصالح الحكومية خلف مبنى المحافظة",
+    "hours": "",
+    "phone": "0552345631 / 0552302259",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/Financial/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5345",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "مديرية الإسكان بالشرقية",
+    "address": "29 ش سعد زغلول - الزقازيق",
+    "hours": "",
+    "phone": "055-2303068",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/Housing/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5346",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "مديرية التنظيم والإدارة بالشرقية",
+    "address": "خلف مبنى الرقابة الإدارية الجديد",
+    "hours": "",
+    "phone": "0552323027",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/Organization/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5347",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "مديرية التضامن الاجتماعي بالشرقية",
+    "address": "قرية شيبه بجوار مكتب بريد شيبه",
+    "hours": "",
+    "phone": "2196658 / 2196030",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/Social/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5348",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "مديرية التموين والتجارة الداخلية بالشرقية",
+    "address": "حى الصيادين - مدينة الزقازيق",
+    "hours": "",
+    "phone": "0552303181",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/Supply/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5349",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "الإدارة المركزية للموارد المائية والري بالشرقية",
+    "address": "قسم ثان الزقازيق",
+    "hours": "",
+    "phone": "0552314238",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/Water%20Resources/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5350",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "مديرية القوى العاملة بالشرقية",
+    "address": "الزقازيق - برج البريد ش طلعت حرب",
+    "hours": "",
+    "phone": "055-2349924",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/manpower/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5351",
+    "cat": "directorate",
+    "group": "الشرقية",
+    "name": "مديرية الطب البيطري بالشرقية",
+    "address": "ش. اللواء عبد العزيز علي - الزقازيق",
+    "hours": "",
+    "phone": "2303984 / 2307698",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sharkia.gov.eg/modiriat/vet/default.aspx",
+        "kind": "official:www.sharkia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-5352",
+    "cat": "directorate",
+    "group": "سوهاج",
+    "name": "مديرية التربية والتعليم بسوهاج",
+    "address": "سوهاج - شارع كورنيش النيل الغربي بسوهاج",
+    "hours": "",
+    "phone": "093-2328405",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.sohag.gov.eg/gov2/mod/edu/default.aspx",
+        "kind": "official:www.sohag.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة سوهاج على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
   }
 ]
