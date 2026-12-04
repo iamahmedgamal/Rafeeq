@@ -702,12 +702,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Juhayna',
-    prefixes: ['622201430','622300035','622201431','622201435'],
-    company: 'Juhayna Food Industries (Egypt): Pharon Investment 50.1%, RIMCO 10.9%, Baladna (Qatar) 16.3%, free float 22.7%',
+    company: 'Juhayna Food Industries (Egypt, listed on the Egyptian exchange as JUFO)',
     tier: 'egypt-local-verified',
-    source: 'https://www.juhayna.com/ownership-profile/',
-    checkedAt: '2026-12-02',
-    note: 'Egyptian, founded by Safwan Thabet; no boycotted-company holder in the table. Other sources: https://www.forbesmiddleeast.com/lists/egypts-50-most-valuable-companies-2026/juhayna-food-industries/.',
+    source: 'https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Juhayna Food Industries trades on the Egyptian exchange as JUFO and is one of Egypt\'s largest dairy and juice makers. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
     tierSource: 'transcript'
   },
   {
@@ -722,11 +721,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Almarai',
-    company: 'Almarai Company (Saudi, Tadawul-listed)',
+    company: 'Almarai Company (Saudi Arabia, listed on Tadawul)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.almarai.com/en/corporate/media-center/almarai-news/almarai-beyti-production-lines',
-    checkedAt: '2026-12-03',
-    note: 'Saudi dairy company investing directly in Egypt (own release: EGP 1bn cheese line via Beyti). Not American/Israeli, no Israeli operations found. NO. Other sources: https://www.carrefouregypt.com/mafegy/en/c/03111.',
+    source: 'https://www.almarai.com/en/contact-us/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Saudi. Almarai\'s own contact page gives a Riyadh address and a Saudi phone number, and it is a Saudi-listed dairy. Saudi ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Its feta and cheddar feta are on the Carrefour white-cheese shelf; the product pages printed no price, so no price is claimed.',
     tierSource: 'transcript'
   },
   {
@@ -740,11 +739,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Obour Land',
-    company: 'Obour Land for Food Industries (EGX: OLFI) - 56.2% Sherif\'s Family per own IR page; EGX-listed Egyptian company',
+    company: 'Obour Land for Food Industries (Egypt)',
     tier: 'egypt-local-verified',
-    source: 'https://ir.obourland.com/en/shareholding-structure',
+    source: 'https://www.obourland.com/',
     checkedAt: '2026-12-04',
-    note: 'NO. Egyptian-owned: the company\'s own IR shareholding page (read live) shows 56.2% Sherif\'s Family; own site describes Obourland as Egypt\'s leading dairy manufacturer. No boycotted-company stake in the disclosed structure. Other sources: https://www.obourland.com/.',
+    note: 'NO. Egyptian. Obour Land\'s own site describes it as Egypt\'s leading dairy manufacturer, locally producing for the Egyptian market. Egyptian ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists "Obour Land Gold Soft White Natural Cheese - 500 gm" at EGP 108.99, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -767,12 +766,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Dina Farms',
-    prefixes: ['622401143'],
-    company: 'Qalaa Holdings (Egypt) via ICDP; Qalaa holders: Citadel Capital Partners 23.5%, Olayan Financing 9.1%, EIIC 5.5%, Dubai Holding 3.8%',
+    company: 'Dina Farms (Egypt), a Qalaa Holdings company',
     tier: 'egypt-local-verified',
-    source: 'https://www.qalaaholdings.com/en/dina-farms',
-    checkedAt: '2026-12-02',
-    note: 'Egyptian-owned; Qalaa top holders are management, Saudi and UAE entities. Olayan: see note in flags. Other sources: https://ir.qalaaholdings.com/en/share-and-corporate-information.',
+    source: 'https://www.dinafarms.com/about',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Dina Farms describes itself as one of the largest integrated private dairy farms in Egypt, and its parent Qalaa Holdings is an Egyptian investment company that lists it as a subsidiary. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Dina Farms Cheddar Spread Cheese - 500 gram" at EGP 179.99, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -847,11 +845,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Panda',
-    company: 'Arab Dairy Products Co. (EGX: ADPC): Gadwa/Jadwa Industrial Development 36.7% (33.4% per Mubasher), Baraka for Trade and Investment 12.2%, El Hessn Consulting 8.8%',
+    company: 'Arab Dairy Products Co. (Egypt)',
     tier: 'egypt-local-verified',
-    source: 'https://www.arabdairy.com/webfiles/annual_shareholders_report/BR2024_1_Eng.pdf',
-    checkedAt: '2026-12-02',
-    note: 'Egyptian listed company since 1985; 5%+ holders per FY2024 board report are Egyptian-registered; no boycotted operating company named. Ultimate owners of the three holders not identified. Other sources: https://hpfirm.law/en/post/3193/principal-shareholder-in-arab-dairy-panda-denies-exit-negotiations-from-the/, https://arabdairy.com/investors.html.',
+    source: 'https://www.arabdairy.com/panda-brand.html',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Panda is the main brand of Arab Dairy Products Co., whose own site presents it as Panda Cheese Egypt and lists white, feta and processed cheese for the Egyptian market. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Panda Spread Processed Cheese With Cream - 500 gm" at EGP 224.99, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -1935,11 +1933,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Regina',
-    company: 'Regina Company for Pasta Industries (Egypt) - Egyptian manufacturer, head office Sheraton Heliopolis, Cairo, per the company\'s own site',
+    company: 'Regina Company for Pasta and Food Industries (Egypt, since 1986)',
     tier: 'egypt-local-verified',
-    source: 'https://pastaregina.com/corporate/',
+    source: 'https://pastaregina.com/corporate/about-us/our-heritage/',
     checkedAt: '2026-12-04',
-    note: 'NO. Egyptian-owned: the company\'s own corporate page (read via live search excerpt: \'A Leading Pasta Manufacturer in the MENA Region, since 1986\') and its own contact page (head office, Sheraton Heliopolis, Cairo; hotline 19574). Egyptian company with no boycotted-company tie found. Other sources: https://pastaregina.com/contact-us/.',
+    note: 'NO. Egyptian. Regina Company for Pasta and Food Industries has made pasta in Egypt since 1986 and its own site describes it as a leading MENA pasta manufacturer with its own semolina milling in Egypt. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Regina Spaghetti Pasta - 400gm" at EGP 26.99 (was EGP 29.99), read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -2060,11 +2058,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Beyti',
-    company: 'Almarai (Saudi Arabia) - Beyti\'s own about page: \'Today, Beyti, an Almarai subsidiary\'',
+    company: 'Almarai (Saudi Arabia); Beyti is its Egyptian subsidiary',
     tier: 'not-boycotted-verified',
-    source: 'https://www.beyti.eg/corporate/about-beyti/',
+    source: 'https://beyti.eg/corporate/about-beyti/',
     checkedAt: '2026-12-04',
-    note: 'Basis upgrade only (verdict stays NO, as rowed in BX54-002). Beyti\'s own about page (read live) states \'Today, Beyti, an Almarai subsidiary\'; Enterprise (Feb 2023) reports Almarai bought PepsiCo\'s entire 48% stake for SAR 255 mn, taking 100%. Historical PepsiCo JV ownership (2009 press release) is superseded - stale-ownership check done. Saudi ownership is not boycotted under the criteria. Other sources: https://enterpriseam.com/egypt/2023/02/23/almarai-now-owns-100-of-beyti/.',
+    note: 'NO. Saudi-owned, Egyptian-operated. Beyti\'s own corporate page calls it an Almarai subsidiary, and Almarai bought PepsiCo\'s remaining 48% stake in the parent in 2023, so the brand is now fully Saudi-owned. Saudi ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists "Beyti Full Cream Milk - 900 ml" at EGP 50.99, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -2087,11 +2085,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Italiano',
-    company: 'Savola Foods (Saudi Arabia)',
+    company: 'Savola Foods / Afia International (Saudi Arabia)',
     tier: 'not-boycotted-verified',
     source: 'https://www.gulfood.com/gulfood-2026-products/italiano',
-    checkedAt: '2026-12-01',
-    note: 'Gulfood 2026 lists Italiano pasta under Savola Foods (Afia International Company). Second source: https://madeometer.com/p/69871365116ca585f959be64/Italiano-Plus-Shells-Premium-Pasta . No American or Israeli owner found.',
+    checkedAt: '2026-12-04',
+    note: 'NO. Saudi-owned, Egyptian-made. Italiano looks Italian on the shelf, but the brand belongs to Savola Foods / Afia International, the Saudi group, and is manufactured in Egypt. Saudi ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists "Italiano Spaghetti Pasta - 400 gm" at EGP 23.50 (was EGP 26.99), read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -2177,20 +2175,20 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'El Arosa',
-    company: 'Badawy Group for Food Industries (Egypt)',
+    company: 'Badawy Group for Food Industries (Egypt) - El Arosa tea brand',
     tier: 'egypt-local-verified',
     source: 'https://www.badawygroup.net/',
-    checkedAt: '2026-12-01',
-    note: 'Badawy Group presents El Arosa black and green tea. Second source: https://iprop-ua.com/madrid/607051/ (El Arosa Tea international trademark). Separate from Lipton.',
-    tierSource: 'inferred-from-note'
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. The brand\'s own site describes El Arosa as the leading tea brand for Egyptian consumers and lists an Egyptian hotline and Cairo phone numbers; that site serves http only (its https certificate fails), so the parent group\'s https page is cited as the row source and the brand site is kept in this note. Badawy Group for Food Industries presents El Arosa tea. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. El Arosa black tea 250g is on the Carrefour loose-tea shelf; the price was not read live today, so none is claimed. Other sources: http://elarosatea.com/about/, http://elarosatea.com/contact-us/, https://iprop-ua.com/madrid/607051/.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Rani',
-    company: 'Rani Refreshments (brand owner, 50% Coca-Cola Company) / Aujan Coca-Cola Beverages (49% Coca-Cola)',
-    tier: 'albadeel-boycott-list',
-    source: 'https://investors.coca-colacompany.com/news-events/press-releases/detail/339/correcting-and-replacing-the-coca-cola-company-completes-transaction-with-aujan-industries',
+    company: 'Rani Refreshments (Aujan Group, Saudi Arabia, joint venture with The Coca-Cola Company)',
+    tier: 'us-parent-rule',
+    source: 'https://aujan.com/our-companies/fmgc/rani-refreshments-2/',
     checkedAt: '2026-12-04',
-    note: 'CORRECTED TO YES. This availability row carried a stale NO that contradicted the file\'s own ruling. Coca-Cola\'s release of September 2012 records it taking 50 percent of the Aujan entity that holds the brand rights and 49 percent of the bottling company, so a boycotted company holds a substantive stake in the brand owner. Consistent with BX45-001, BX48-001 and BX209-001. Availability stands: Carrefour Egypt lists Rani Float Pineapple 235 ml at EGP 14.50 to 16.99. Other sources: https://aujan.com/our-companies/fmgc/rani-refreshments-2/, https://www.carrefouregypt.com/mafegy/en/c/FEGY1520000.',
+    note: 'YES. Substantive stake in the brand owner. Aujan\'s own page says Rani Refreshments is the trademark owner of Rani and Barbican, and that Rani Refreshments and the bottler were set up in 2012 as a partnership between The Coca-Cola Company and Aujan. Coca-Cola\'s own 2012 release says it acquired 50 percent of the Aujan entity that holds the rights to Aujan-owned brands, and 49 percent of the bottling operations. Aujan\'s 2015 release calls Rani Refreshments a US$1 billion joint venture with Coca-Cola. A 50 percent stake in the brand owner is substantive, not a passive holding, so the brand flips under the owner\'s criteria. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
     tierSource: 'transcript'
   },
   {
@@ -2222,11 +2220,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'California Garden',
-    company: 'Americana Foods / Americana Group (UAE/Kuwait)',
-    tier: 'albadeel-boycott-list',
-    source: 'https://solutions.americanafoods.com/catalogue/product/california-garden-fancy-tuna-in-sunflower-oil-185g/',
+    company: 'Americana Foods / Americana Solutions (Americana Group, Kuwait-origin, Dubai-based)',
+    tier: 'egypt-boycott-americana',
+    source: 'https://solutions.americanafoods.com/company-history/2024/',
     checkedAt: '2026-12-04',
-    note: 'NO. California Garden is an Americana Foods brand (official Americana catalogue page). Americana Group is Gulf-owned (Adeptio/Al Kharafi). Not boycotted. Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/California-Garden-Chunks-Tuna-vegetable/dp/B07Z2Z5QDP.',
+    note: 'YES. Boycotted owner. California Garden was acquired in 2024 by Americana Solutions, which sits under Americana Foods, the Kuwait-origin Americana group the owner ruled boycotted, so the brand follows the group rather than its American-sounding name. Carrefour Egypt lists "California Garden Egyptian Foul - 400 gram" at EGP 30.99, read live 04/12/2026.',
     tierSource: 'transcript'
   },
   {
@@ -2249,11 +2247,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Président',
-    company: 'Lactalis Group (France, Besnier family-owned) - President is a Lactalis brand per the group\'s own site',
+    company: 'Lactalis (France)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.amazon.eg/-/en/President-Cheddar-Cheese-Spread-Grams/dp/B0DR33T725',
+    source: 'https://www.lactalis.com/',
     checkedAt: '2026-12-04',
-    note: 'NO. Lactalis\' own site (read live) lists President among its major international brands; Lactalis is the French Besnier-family group (lactalis.com/en/our-history). French family ownership is not boycotted under the criteria; no Israeli tie found. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/President-cheese-Creamy-triangle-Pcs/dp/B0DR676J5V, https://www.lactalis.com/en/.',
+    note: 'NO. French. Lactalis describes President as its historic and emblematic brand, sold in France and internationally. French ownership is not a boycott condition and no Israeli operation or boycotted stake was found. President processed cheese 8 triangles is on the Carrefour shelf but the page printed no price, so none is claimed.',
     tierSource: 'transcript'
   },
   {
@@ -2603,11 +2601,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Fine',
-    company: 'Fine Hygienic Holding (Nuqul Group, Jordan)',
-    tier: 'brand-identity',
+    company: 'Fine Hygienic Holding (Jordan; founded by Elia Nuqul, Nuqul Group)',
+    tier: 'not-boycotted-verified',
     source: 'https://finehh.com/history/',
-    checkedAt: '2026-12-02',
-    note: 'Fine Hygienic Holding, owned by Jordan\'s Nuqul family (Nuqul Brothers, est. 1952); minority stake sold 2015 to investors led by Affirma Capital (ex-Standard Chartered PE, Singapore), which sought to exit in 2022. No Israeli subsidiary or boycotted-company stake found on finehh.com, Forbes ME or Reuters; absence of evidence, not a negative proof. Egypt plants and investment: alborsaanews.com 2023/2025, masrawy 2019. Other sources: https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/, https://www.eyeofriyadh.com/ar/directory/details/5181_fine-hygienic-holding, https://www.reuters.com/markets/deals/affirma-capital-seeks-sell-stake-jordans-fine-hygienic-holding-sources-2022-11-23/, https://www.alborsaanews.com/2025/11/30/1932573, https://pitchbook.com/profiles/company/107325-28. Barcode confirmed on two independent listings (each page contains the barcode); verdict inherited from Fine brand row BX46-001. Other sources: https://www.dumyah.com/en/baby-and-maternity/diapering/disposable-diapers/swim-diapers/fine-baby-diapers-size-1-new-born-2-5-kg-double-lock-eco-pack-18-diapers, https://adamonline.com/en/product/400254-fine-babygreen-no-1-travel-new-born-18pcs, https://finehh.com/history/, https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/.',
+    checkedAt: '2026-12-04',
+    note: 'NO. Jordanian. Fine Hygienic Holding\'s own history page traces the company to its founder Elia Nuqul and the Nuqul Group of Jordan, and Fine is one of the tissue brands most widely sold in Egypt. Jordanian ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
     tierSource: 'transcript'
   },
   {
@@ -2828,11 +2826,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Crystal',
-    company: 'Arma Group, subsidiary of Hayel Saeed Anam (HSA) Group (Yemen (operating in Egypt))',
+    company: 'ARMA Group (Egypt), a subsidiary of the Hayel Saeed Anam Group, HSA (Yemen)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.armagroupeg.com/our_brands/crystal/',
-    checkedAt: '2026-12-01',
-    note: 'Crystal is ARMA Group\'s oils and ghee brand. HSA Group\'s Egypt operations include ARMA (https://www.hsaglobal.com/our-world/our-regions/hsa-egypt ). Yemeni-Saudi family group, no American or Israeli parent found.',
+    source: 'https://www.armagroupeg.com/about/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Yemeni-owned, Egyptian-operated. ARMA, which owns Crystal, states on its own site that it is a subsidiary of the Hayel Saeed Anam Group of Yemen, so the owner is Yemeni rather than Egyptian even though Crystal is made and sold in Egypt. Yemeni ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
     tierSource: 'transcript'
   },
   {
@@ -2854,11 +2852,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'American Garden',
-    company: 'GEMCO Ltd (per Zawya) / US-based brand (US)',
-    tier: 'albadeel-boycott-list',
-    source: 'https://albadeel.org/%d8%a3%d9%85%d9%8a%d8%b1%d9%8a%d9%83%d8%a7%d9%86-%d8%ac%d8%a7%d8%b1%d8%af%d9%86-american-garden/',
-    checkedAt: '2026-12-01',
-    note: 'Owner is American (GEMCO, https://www.globalxport.com/company/ ; US site https://www.americangarden.us/contact-us ). Most production is in the UAE and Lebanon, so the products are made in the Gulf even though the owner is American.',
+    company: 'GEMCO, Global Export Marketing Co. (New York, USA)',
+    tier: 'us-parent-rule',
+    source: 'https://www.globalxport.com/company/',
+    checkedAt: '2026-12-04',
+    note: 'YES. American parent. American Garden is GEMCO\'s own brand, and GEMCO\'s company page gives its address as 25 West 31st Street, New York, and says it started in New York and launched American Garden itself. A US-owned brand falls under the American-company rule regardless of how local the packaging looks. Widely stocked in Egypt (whole peeled tomatoes 400g on the Carrefour shelf); no price read, so none is claimed.',
     tierSource: 'transcript'
   },
   {
@@ -3350,11 +3348,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Kiri',
-    company: 'Bel Group (France, family-owned) - Kiri is a Bel brand per the group\'s own brand page',
-    tier: 'albadeel-boycott-list',
-    source: 'https://www.amazon.eg/-/en/Kiri-Cheese-Portion-Special-216g/dp/B098TD5BKR',
+    company: 'Bel Group (France)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.belfoodservice.com/about-us/bel-at-glance/',
     checkedAt: '2026-12-04',
-    note: 'NO. Bel Group\'s own Kiri brand page (groupe-bel.com, read live) confirms Kiri is a Bel brand. Bel Group is a French family-owned company (not boycotted; the Israeli \'Bel\' = Bel Fuse is a different company). No Israeli tie found. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Kiri-Easy-Spread-Creamy-Cheese/dp/B07NF8RTXW, https://www.groupe-bel.com/en/our-brands/kiri/.',
+    note: 'NO. French. Kiri is listed among Bel\'s own brands on the group\'s site, which describes Bel as a French family group with its registered office in Suresnes. Same owner as La Vache Qui Rit, matching the earlier ruling on the Bel licence. French ownership is not a boycott condition; no Israeli operation or boycotted stake found. Kiri 8 triangles is on the Carrefour shelf but the page printed no price, so none is claimed.',
     tierSource: 'transcript'
   },
   {
@@ -3395,11 +3393,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'La Vache qui rit',
-    company: 'Groupe Bel (France)',
-    tier: 'albadeel-boycott-list',
-    source: 'https://www.groupe-bel.com/en/newsroom/press-releases/bel-reinforces-its-industrial-position-in-egypt/',
-    checkedAt: '2026-12-03',
-    note: 'Same Bel basis as BX63-001; brand produced by Bel Egypt per the Made in Egypt factory listing (also cited in BX63-001). Other sources: https://www.groupe-bel.com/en/our-journey/international-presence/.',
+    company: 'Bel Group (France)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.belfoodservice.com/about-us/bel-at-glance/',
+    checkedAt: '2026-12-04',
+    note: 'NO. French. Bel\'s own site lists The Laughing Cow among its brands and describes the Bel Group as a French family group, with its registered office in Suresnes, France. This matches the owner\'s earlier ruling that the Bel licence is not a boycott case. French ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
     tierSource: 'transcript'
   },
   {
@@ -4157,12 +4155,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Zeina',
-    company: 'Zeina Group (Egyptian)',
+    company: 'Zeina Group (Egypt)',
     tier: 'egypt-local-verified',
     source: 'https://zeinagroup.com/',
-    checkedAt: '2026-12-03',
-    note: 'BX60-002: Egyptian tissue manufacturer; own site plus Tissue World Magazine operations interview. NO. Own site plus Tissue World Magazine operations interview positioning Zeina Group as an Egyptian tissue manufacturer. NO. Other sources: https://www.tissueworldmagazine.com/departments/operations-report/our-vision-is-to-become-the-undisputed-market-leader-in-egypt-and-north-africa/.',
-    tierSource: 'inferred-from-note'
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Zeina Group makes kitchen rolls, toilet paper and facial tissues and describes itself as an Egyptian and North African market leader in the tissue trade press. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Sharp',
@@ -4355,12 +4353,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Montana',
-    company: 'Maamoun Group (Egyptian family group)',
+    company: 'The United Company for Food Industry (Egypt, family-owned since 1985)',
     tier: 'egypt-local-verified',
-    source: 'https://www.montanaeg.com/ar/about',
-    checkedAt: '2026-12-03',
-    note: 'Montana\'s own about page (family frozen-food maker since 1985) and the Maamoun Group\'s brand page. Egyptian-owned, NO. Other sources: https://www.maamoungrp.com/montana.html.',
-    tierSource: 'inferred-from-note'
+    source: 'https://www.montanaeg.com/en/about',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Montana is the brand of The United Company for Food Industry, a family-owned Egyptian frozen vegetable and fruit maker working since 1985, per its own site. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Montana Frozen Spinach - 400 gram" at EGP 17.99, read live 04/12/2026.',
+    tierSource: 'transcript'
   },
   {
     brand: 'El Gawhara',
@@ -4607,12 +4605,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Barbican',
-    company: 'Rani Refreshments (brand owner, 50% Coca-Cola Company)',
-    tier: 'albadeel-boycott-list',
-    source: 'https://investors.coca-colacompany.com/news-events/press-releases/detail/339/correcting-and-replacing-the-coca-cola-company-completes-transaction-with-aujan-industries',
+    company: 'Rani Refreshments (Aujan Group, Saudi Arabia, joint venture with The Coca-Cola Company)',
+    tier: 'us-parent-rule',
+    source: 'https://aujan.com/our-companies/fmgc/rani-refreshments-2/',
     checkedAt: '2026-12-04',
-    note: 'CORRECTED TO YES. Same error as BX238-004: an availability row restated a stale NO. Barbican is an Aujan/Rani Refreshments brand and Coca-Cola holds 50 percent of the brand-rights entity, so the stake rule gives YES. Matches BX48-001. Availability stands: Carrefour Egypt lists Barbican pomegranate 330 ml at EGP 28 to 57.99. Other sources: https://aujan.com/media-centre-2/press-releases/barbican-craft-malt-series-launch/, https://www.carrefouregypt.com/mafegy/ar/c/01040.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Substantive stake in the brand owner. Aujan\'s own page says Rani Refreshments is the trademark owner of Rani and Barbican, and that Rani Refreshments and the bottler were set up in 2012 as a partnership between The Coca-Cola Company and Aujan. Coca-Cola\'s own 2012 release says it acquired 50 percent of the Aujan entity that holds the rights to Aujan-owned brands, and 49 percent of the bottling operations. Aujan\'s 2015 release calls Rani Refreshments a US$1 billion joint venture with Coca-Cola. A 50 percent stake in the brand owner is substantive, not a passive holding, so the brand flips under the owner\'s criteria. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Vimto',
@@ -4679,12 +4677,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Labanita',
-    company: 'Mansour for Food Industries (Egyptian)',
+    company: 'Mansour Manufacturing & Distribution Group (Egypt)',
     tier: 'egypt-local-verified',
-    source: 'https://buymassry.com/mansour/labanita-triangle-processed-cheese-by-mansour/',
-    checkedAt: '2026-12-03',
-    note: 'Egyptian dairy brand; retailer listing names Mansour as producer and the Pillars Egypt dairy-market research covers Labanita among Egyptian players. NO. Other sources: https://pillars-eg.com/wp-content/uploads/2020/05/Research_Dairy_Market_Egypt-1.pdf.',
-    tierSource: 'inferred-from-note'
+    source: 'https://mmd.mansourgroup.com/our-brands/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Labanita is on the brand list of the Mansour Manufacturing & Distribution Group, the Egyptian industrial and distribution group, and it makes yoghurt and dairy for the Egyptian market. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Watania Poultry',
@@ -5813,12 +5811,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Ahmad Tea',
-    company: 'Ahmad Tea Ltd (UK)',
+    company: 'Ahmad Tea Limited (UK, family company)',
     tier: 'not-boycotted-verified',
-    source: 'https://www.ahmadtea.com/',
+    source: 'https://www.ahmadtea.com/our-story/',
     checkedAt: '2026-12-04',
-    note: 'NO. Ahmad Tea is a UK tea company (London) - no Israeli subsidiary, no own operations, no BDS listing. Registry search read live: tea companies found were Israeli ones (Wissotzky 511901464, Adanim Tea), not Ahmad Tea entities.',
-    tierSource: 'inferred-from-note'
+    note: 'NO. British. Ahmad Tea is a family-owned UK tea company, registered at Companies House as Ahmad Tea Limited, company number 02019274. British ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists "Ahmad Tea English Breakfast - 250Gm" at EGP 214.99, read live 04/12/2026.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Aptamil',
@@ -12527,12 +12525,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Roots',
-    company: 'Roots (Egypt)',
+    company: 'Roots Group (Egypt)',
     tier: 'egypt-local-verified',
     source: 'https://rootsegy.com/pages/about',
     checkedAt: '2026-12-04',
-    note: 'NO. Egyptian. Roots\' own about page says it was founded in Egypt, and its site sells oats, coffee, herbs, juice and biscuits under its own name. Egyptian ownership is not a boycott condition. Egyptian shelves: Roots Original Oat Biscuits 12-pack EGP 55.99 at Carrefour; the brand\'s own site prices Oat Biscuits Original at EGP 60. Other sources: https://www.carrefouregypt.com/mafegy/en/c/FEGY1710400.',
-    tierSource: 'inferred-from-note'
+    note: 'NO. Egyptian. Roots states on its own site that it was founded in Egypt, and it sells juices, coffee, herbs and spices under its own name for the Egyptian market. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Bakey\'s',
@@ -12758,5 +12756,95 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-04',
     note: 'NO. Egyptian-linked. Don Lopez\'s own site says its mother company supplies the Egyptian and Middle Eastern market with its oats, flour, rice, pickles and spreads. The site does not print a legal company name, so this rests on the company describing an Egyptian parent; no Israeli operation or boycotted stake found. Egyptian shelves: Don Lopez Chocolate Spread with Hazelnut 350g EGP 149.99 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/chocolate-spread/don-lopez-chocolate-spread350g/p/626983.',
     tierSource: 'inferred-from-note'
+  },
+  {
+    brand: 'Katilo',
+    company: 'Abd El-Moneim Katilo & Sons (Egypt, family business since 1910)',
+    tier: 'egypt-local-verified',
+    source: 'https://madeinegypt.imc-egypt.org/company/25',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Katilo is Abd El-Moneim Katilo & Sons, an Egyptian family dairy that has made Domiaty cheese since 1910 in Damietta, and it appears on the Egyptian government\'s Made in Egypt company register. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Katilo Low Salt White Cheese - 500 gram" at EGP 249.50, read live 04/12/2026.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Harvest',
+    company: 'Harvest Foods (Egypt, private shareholding company founded 1998)',
+    tier: 'egypt-local-verified',
+    source: 'https://buymassry.com/harvest-foods-en/tomato-paste-by-harvest-foods/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Harvest Foods is an Egyptian private shareholding company founded in 1998 and based in Cairo, making tomato paste and other foods for the Egyptian market. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Harvest Tomato Paste - 800 gram" at EGP 63.99 (was EGP 78.99), read live 04/12/2026.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Pinar',
+    company: 'Pinar Sut, Yasar Holding (Turkey, Izmir)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.yasar.com.tr/en/companies-and-sector-activities/detail/Pinar-Sut/115/187/0',
+    checkedAt: '2026-12-04',
+    note: 'NO. Turkish. Pinar Sut was founded in Izmir in 1973 and is part of Yasar Holding, both stated on their own sites. Turkish ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Its cheddar spread 500g is on the Carrefour soft-cheese shelf; the product page printed no price, so no price is claimed.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Orouba',
+    company: 'Orouba Coffee (Egypt, since 1945)',
+    tier: 'egypt-local-verified',
+    source: 'https://oroubacoffee.com/ar/about/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Orouba\'s own site says the business started in 1945 with its main branch in Dokki, Cairo, and it is an Egyptian coffee roaster and retailer. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Orouba Light Plain Coffee - 200gm" at EGP 187.99, read live 04/12/2026.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Shaheen',
+    company: 'Shaheen Coffee (Egypt, founded 1937)',
+    tier: 'egypt-local-verified',
+    source: 'https://shaheencoffee.com/ar/pages/about',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Shaheen Coffee was founded in 1937 and its own site lists branches in Giza (Dokki, Agriculture Ministry Street) with an Egyptian hotline. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Shaheen Special Medium Plain Turkish Coffee - 200 gram" at EGP 221.50, read live 04/12/2026.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Cofftea',
+    company: 'Cofftea Trading Co. Ltd (Khartoum, Sudan)',
+    tier: 'not-boycotted-verified',
+    source: 'https://cofftea.net/en/contact-us/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Sudanese. Cofftea Trading Co. Ltd gives its head office as Khartoum Bahri, Sudan, with a separate agency in Mombasa, Kenya, on its own contact page. Sudanese ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists "Cofftea Kharaz Black Tea - 250 gm" at EGP 72.99, read live 04/12/2026.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Mario',
+    company: 'Mansour Manufacturing & Distribution Group (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://mmd.mansourgroup.com/our-brands/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Mario canned tuna appears on the brand list of the Mansour Manufacturing & Distribution Group, an Egyptian industrial and distribution group. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Mario Easy Open Tuna Chunks - 140 Gram" at EGP 49.99, read live 04/12/2026.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Green House',
+    company: 'UEFFI, Upper Egypt for Food Industries (Egypt, founded 2009 by the National Bank of Egypt and Banque Misr)',
+    tier: 'egypt-local-verified',
+    source: 'https://ueffi.com/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Green House is the own brand of UEFFI, Upper Egypt for Food Industries, an Egyptian shareholding company founded in 2009 by the National Bank of Egypt and Banque Misr with its plant in Beni Sweif. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists "Green House Frozen Mixed Vegetables - 400 gram" at EGP 29.99, read live 04/12/2026.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Zaza',
+    company: 'Alporsaideya for Food Industries (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://portsfi.com/zaza-edible-sunflower-oil/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Zaza is an oil brand of Alporsaideya for Food Industries, an Egyptian company that refines and packages vegetable oils and lists Zaza among its own products. Egyptian ownership is not a boycott condition; no Israeli operation or boycotted stake found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Pfanner',
+    company: 'Hermann Pfanner Getranke (Austria, family-owned since 1856)',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.pfanner.com/en/about-us/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Austrian. Pfanner\'s own site says the company is 100% family-owned since 1856 and makes its juices and iced teas in Austria. Austrian ownership is not a boycott condition and no Israeli operation or boycotted stake was found. Carrefour Egypt lists it on the shelf; the price was not read live today, so none is claimed here.',
+    tierSource: 'transcript'
   }
 ]

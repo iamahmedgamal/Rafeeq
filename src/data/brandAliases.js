@@ -1,4 +1,5 @@
 export const BRAND_ALIASES = {
+  'katilo': ['قتيلو'], 'harvest': ['هارفيست'], 'pinar': ['بينار'], 'orouba': ['بن العروبة', 'العروبة'], 'cofftea': ['كوفتي', 'شاي كوفتي'], 'mario': ['ماريو', 'تونة ماريو'], 'green house': ['جرين هاوس'], 'zaza': ['زازا', 'زيت زازا'], 'pfanner': ['بفانر'], 'rani': ['راني', 'عصير راني'], 'barbican': ['باربيكان', 'مالت باربيكان'],
   'wadi food': ['وادي فود'], 'isis organic': ['ايزيس', 'إيزيس'], 'covertina': ['كوفرتينا'], 'greenland': ['جرين لاند', 'جرينلاند'],
   'montana': ['مونتانا'], 'el gawhara': ['الجوهرة'],
   'kiri': ['كيري'], 'la vache qui rit': ['البقرة الضاحكة', 'the laughing cow', 'laughing cow'], 'shaheen coffee': ['بن شاهين'], 'abdel maboud': ['بن عبد المعبود', 'عبد المعبود', 'عبدالمعبود', 'Abdel Maboud coffee'],
