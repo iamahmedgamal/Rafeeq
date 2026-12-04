@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { ENR_SAMPLE_FARES, ENR_SAMPLE_FARES_SOURCED } from '../src/data/enrSampleFares.js'
-import { METRO_STATIONS, METRO_STATIONS_SOURCED } from '../src/data/transit.js'
+import { METRO_STATIONS, METRO_STATIONS_SOURCED, GIZA_INTERNAL_SERVICE_SHEET, GIZA_INTERNAL_SERVICE_SHEET_SOURCED } from '../src/data/transit.js'
 import { VISA_GUIDES, VISA_GUIDES_SOURCED } from '../src/data/visaGuides.js'
 
 test('ENR sample fares carry a projected dataset-level source and dates', () => {
@@ -28,6 +28,16 @@ test('visa guides carry the dataset-level abroad source and date', () => {
   assert.equal(VISA_GUIDES_SOURCED.length, VISA_GUIDES.length)
   for (const row of VISA_GUIDES_SOURCED) {
     assert.ok(row.datasetSource && row.datasetSource.length > 10)
+    assert.match(row.datasetCheckedAt, /^\d{4}-\d{2}-\d{2}$/)
+    assert.ok(!('checkedAt' in row), 'the date must stay labelled dataset-level')
+  }
+})
+
+test('Giza service-sheet rows keep their image source and a dataset-level date', () => {
+  assert.equal(GIZA_INTERNAL_SERVICE_SHEET_SOURCED.rows.length, GIZA_INTERNAL_SERVICE_SHEET.rows.length)
+  for (const row of GIZA_INTERNAL_SERVICE_SHEET_SOURCED.rows) {
+    assert.equal(row.source, row.sourceImage)
+    assert.match(row.source, /^https:\/\//)
     assert.match(row.datasetCheckedAt, /^\d{4}-\d{2}-\d{2}$/)
     assert.ok(!('checkedAt' in row), 'the date must stay labelled dataset-level')
   }
