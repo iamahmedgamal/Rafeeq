@@ -10,7 +10,7 @@ test('offices directory: unique ids, no coordinates, every row has a dated or of
   for (const r of R) {
     assert.ok(r.name && r.group, r.id)
     assert.ok(!('lat' in r) && !('lng' in r), r.id)
-    assert.ok(r.sources.length >= 1 && r.sources.every(s => /^https:\/\//.test(s.url) || /^http:\/\/(www\.giza\.gov\.eg|www\.gcsdc\.com\.eg|www\.alexandria\.gov\.eg|www\.northsinai\.gov\.eg)\//.test(s.url)), r.id) // http allowed only for official governorate/MOJ-booklet/sewage hosts that serve no https
+    assert.ok(r.sources.length >= 1 && r.sources.every(s => /^https:\/\//.test(s.url) || /^http:\/\/(www\.giza\.gov\.eg|www\.gcsdc\.com\.eg|www\.alexandria\.gov\.eg|www\.northsinai\.gov\.eg|www\.sharkia\.gov\.eg|www\.sohag\.gov\.eg)\//.test(s.url)), r.id) // http allowed only for official governorate/MOJ-booklet/sewage hosts that serve no https
     assert.ok(r.official ? r.sources.some(s => /^official:/.test(s.kind)) : r.sources.length >= 2, r.id)
   }
 })
