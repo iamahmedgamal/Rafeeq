@@ -68,7 +68,7 @@ test('website: real screenshots, no invented reviews, share card and structured 
     assert.ok(site.includes(`/landing/screens/${n}.webp`), n)
     assert.ok(fs.existsSync(`public/landing/screens/${n}.webp`), n + ' file')
   }
-  assert.ok(site.includes('landing_download') && site.includes('landing_visit'))
+  assert.ok(site.includes('landing_download') && !site.includes('landing_visit'))
   const html = read('index.html')
   assert.ok(html.includes('og.jpg') && html.includes('summary_large_image') && html.includes('"@type":"MobileApplication"'))
   assert.ok(fs.existsSync('public/og.jpg'))
