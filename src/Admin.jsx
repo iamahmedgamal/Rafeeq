@@ -404,11 +404,11 @@ function AdminSession({s}){
       installs:()=>cnt(query(col('events'),where('p','==','install'),where('ts','>=',LAUNCH_CUTOFF_DATE))),
       usersTotal:canReadUsers?()=>cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))):null,
       staff:role==='owner'||role==='superadmin'?()=>rows(col('admins'),x=>({...x.data(),email:x.id})):null,
-      users:canReadUsers?async()=>(await rows(query(col('users'),orderBy('lastSeen','desc'),limit(1000)),x=>({...x.data(),uid:x.id}))).filter(u=>sinceLaunch(u.firstSeen)):null,
+      users:canReadUsers?async()=>(await rows(query(col('users'),orderBy('lastSeen','desc'),limit(400)),x=>({...x.data(),uid:x.id}))).filter(u=>sinceLaunch(u.firstSeen)):null,
       events:()=>rows(query(col('events'),where('ts','>=',LAUNCH_CUTOFF_DATE),orderBy('ts','desc'),limit(200)),x=>x.data()),
       redemptions:can(s,'settings')?()=>rows(query(col('promoRedemptions'),limit(100)),x=>x.data()):null,
       payments:canReadPayments?()=>rows(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)),x=>({id:x.id,...x.data()})):null,
-      profiles:()=>rows(query(col('communityProfiles'),limit(1000)),x=>({uid:x.id,...x.data()})),
+      profiles:()=>rows(query(col('communityProfiles'),limit(300)),x=>({uid:x.id,...x.data()})),
       ai:canReadAi?()=>rows(query(col('aiUsageLogs'),orderBy('ts','desc'),limit(100)),x=>x.data()):null,
       tokens:can(s,'outbound')?()=>cnt(col('fcmTokens')):null
     }

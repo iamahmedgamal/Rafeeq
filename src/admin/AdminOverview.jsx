@@ -52,7 +52,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       if(family.sources.length){await onRefresh(family.sources);result={state:'settled',value:null}}
       else if(id==='events'){
         setEvents(undefined);setEventStatus('loading')
-        result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(5000)));return snapshot.docs.map(row=>row.data())})
+        result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(1000)));return snapshot.docs.map(row=>row.data())})
         if(mounted.current){setEvents(result.value);setEventStatus(result.state)}
       }else if(id==='auth'){
         setAuthStats(null);setAuthErr('')
@@ -88,17 +88,18 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     autoBusy.current=true
     try{
       for(const id of AUTO_FAMILIES){try{await loadFamily(id)}catch{}}
+      const cacheKey='rfq_overview_events_v1'
+      let cached=null
+      try{const raw=sessionStorage.getItem(cacheKey);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.events)&&Date.now()-parsed.at<5*60*1000)cached=parsed}}catch{}
+      if(cached){if(mounted.current){setEvents(cached.events);setEventStatus('settled');setEventsCap(300)}return}
       setEventStatus('loading')
-      const light=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(1000)));return snapshot.docs.map(row=>row.data())})
-      if(mounted.current){setEvents(light.value);setEventStatus(light.state);setEventsCap(1000)}
+      const light=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(300)));return snapshot.docs.map(row=>row.data())})
+      if(light.value)try{sessionStorage.setItem(cacheKey,JSON.stringify({at:Date.now(),events:light.value}))}catch{}
+      if(mounted.current){setEvents(light.value);setEventStatus(light.state);setEventsCap(300)}
     }finally{autoBusy.current=false}
   }
-  useEffect(()=>{
-    if(autoLoadStarted.current||sourceBusy)return
-    autoLoadStarted.current=true
-    void runAutoLoad()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  },[sourceBusy])
+  // No auto-load on mount: the overview reads Firestore only when someone presses تحديث.
+  // Opening the dashboard must not spend reads, and neither must switching back to this tab.
 
   const act = useMemo(() => activeUsers(users, metricNow), [users, metricNow])
   const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
