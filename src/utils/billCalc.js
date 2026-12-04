@@ -54,6 +54,25 @@ export function calcElectricityBill(kwhInput,slabs=DEFAULT_ELECTRICITY_SLABS){
   }
 }
 
+// العداد الكودي: تعريفة أبريل 2026 فيها بند منفصل بسعر موحد 274 قرشًا للكيلووات (2.74 جنيه)، بدون شرائح.
+// المصدر: egyptera.org/ar/TarrifApril2026.aspx (قراءة 05/12/2026). رسوم خدمة العملاء للعداد الكودي مش منشورة، فمش محسوبة.
+export const KODI_METER_RATE=2.74
+
+export function calcKodiMeterBill(kwhInput,rate=KODI_METER_RATE){
+  const kwh=Math.max(0,Number(kwhInput)||0)
+  const unitRate=Number(rate)||KODI_METER_RATE
+  const energyCost=Number((kwh*unitRate).toFixed(2))
+  return{
+    kwh,
+    rate:unitRate,
+    flat:true,
+    slabLabel:'سعر موحد للعداد الكودي',
+    energyCost,
+    customerFee:null,
+    total:energyCost
+  }
+}
+
 export function calcWaterBill(m3Input,withSewage=true,slabs=DEFAULT_WATER_SLABS){
   const m3=Math.max(0,Number(m3Input)||0)
   if(m3===0)return{m3:0,slabIndex:0,slabLabel:slabs[0].label,waterCost:0,sewageCost:0,serviceFee:0,total:0}

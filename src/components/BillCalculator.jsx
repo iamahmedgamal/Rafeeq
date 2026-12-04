@@ -3,7 +3,7 @@ import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/
 import {useState,useEffect} from 'react'
 import {UTILITY_RATES} from '../data/utilityRates'
 import {Zap,Droplets,Flame,ExternalLink,Info} from 'lucide-react'
-import {calcElectricityBill,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS,EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
+import {calcElectricityBill,calcKodiMeterBill,KODI_METER_RATE,calcWaterBill,calcGasBill,DEFAULT_ELECTRICITY_SLABS,DEFAULT_WATER_SLABS,EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {haptic} from '../utils/haptics'
 import {budgetPeriod, monthBudget, parseAmount} from '../utils/budgetTotals'
 
@@ -19,8 +19,10 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
   const elecSlabs=Array.isArray(remoteCfg.electricitySlabs)&&remoteCfg.electricitySlabs.length===7?remoteCfg.electricitySlabs:DEFAULT_ELECTRICITY_SLABS
   const waterSlabs=Array.isArray(remoteCfg.waterSlabs)&&remoteCfg.waterSlabs.length===4?remoteCfg.waterSlabs:DEFAULT_WATER_SLABS
   const tariff=remoteCfg.tariffsSources?.[mode]
+  const kodiRate=Number(remoteCfg.kodiMeterRate)>0?Number(remoteCfg.kodiMeterRate):KODI_METER_RATE
+  const isKodi=meterType==='kodi'
 
-  const elecRes=calcElectricityBill(kwh,elecSlabs)
+  const elecRes=isKodi?calcKodiMeterBill(kwh,kodiRate):calcElectricityBill(kwh,elecSlabs)
   const waterRes=calcWaterBill(m3,sewage,waterSlabs)
   const gasRes=calcGasBill(gasM3)
 
@@ -48,7 +50,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
     </div>
 
     {mode==='elec'?<div className="space-y-3">
-      <div className="flex flex-wrap gap-1.5 text-xs">{[['regular','منزلي عادي / كودي'],['prepaid','مسبق الدفع (كارت)'],['old','عداد قديم']].map(([k,l])=><button key={k} type="button" onClick={()=>setMeterType(k)} className={'rounded-xl px-2.5 py-1 font-bold '+(meterType===k?'bg-nile text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
+      <div className="flex flex-wrap gap-1.5 text-xs">{[['regular','منزلي عادي'],['kodi','عداد كودي'],['prepaid','مسبق الدفع (كارت)'],['old','عداد قديم']].map(([k,l])=><button key={k} type="button" onClick={()=>setMeterType(k)} className={'rounded-xl px-2.5 py-1 font-bold '+(meterType===k?'bg-nile text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
       <div>
         <div className="flex items-center justify-between text-xs font-bold mb-1.5">
           <span>الاستهلاك الشهري (كيلووات/ساعة)</span>
@@ -57,15 +59,19 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
         <input type="range" min="0" max="1200" step="10" value={kwh} onChange={e=>setKwh(Number(e.target.value))} className="w-full accent-brand"/>
         <div className="flex items-center gap-2 mt-2">
           <input type="number" min="0" max="5000" value={kwh} onChange={e=>setKwh(Math.max(0,Number(e.target.value)||0))} className="w-28 rounded-xl border border-softgray bg-paper px-3 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night"/>
-          <span className="rounded-xl bg-mint-wash px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{elecRes.slabLabel}</span>
+          <span className="rounded-xl bg-mint-wash px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{isKodi?`سعر موحد ${kodiRate} جنيه/ك.و.س`:elecRes.slabLabel}</span>
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 rounded-2xl bg-paper p-3 text-center dark:bg-night">
+      {isKodi?<div className="grid grid-cols-2 gap-2 rounded-2xl bg-paper p-3 text-center dark:bg-night">
+        <div><div className="text-xs text-slate-500">قيمة الاستهلاك (سعر موحد بدون شرائح)</div><div className="text-sm font-extrabold">{elecRes.energyCost} ج.م</div></div>
+        <div><div className="text-xs text-slate-500">الإجمالي التقديري</div><div className="text-base font-extrabold text-brand">{elecRes.total} ج.م</div></div>
+      </div>:<div className="grid grid-cols-3 gap-2 rounded-2xl bg-paper p-3 text-center dark:bg-night">
         <div><div className="text-xs text-slate-500">قيمة الاستهلاك</div><div className="text-sm font-extrabold">{elecRes.energyCost} ج.م</div></div>
         <div><div className="text-xs text-slate-500">خدمة العملاء (رسوم ثابتة للشريحة)</div><div className="text-sm font-extrabold">{elecRes.customerFee} ج.م</div></div>
         <div><div className="text-xs text-slate-500">الإجمالي التقديري</div><div className="text-base font-extrabold text-brand">{elecRes.total} ج.م</div></div>
-      </div>
+      </div>}
+      {isKodi?<p className="rounded-2xl bg-mint-wash p-3 text-xs text-nile dark:bg-brand/20 dark:text-mint">العداد الكودي بيتحاسب بسعر موحد 2.74 جنيه للكيلووات من غير شرائح، ومفيش رسوم خدمة عملاء منشورة للعداد الكودي فمش محسوبة هنا. ولو معاك شهادة موافقة على توصيل المرافق، شركات التوزيع بتحاسب العداد الكودي بنظام الشرائح لحد ما يتحول لعداد قانوني (بيان الشركة القابضة لكهرباء مصر 6 سبتمبر 2026)، فاسأل شركة التوزيع عن حالتك.</p>:null}
 
       <a href="https://egyptera.org/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline">
         <ExternalLink size={12}/>جهاز تنظيم مرفق الكهرباء وحماية المستهلك
