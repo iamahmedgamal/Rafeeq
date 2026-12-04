@@ -57,10 +57,16 @@ async function goldStorageDependencies() {
   }
 }
 
-export async function getSharedGold(){
- if(!pending)pending=goldStorageDependencies().then(deps=>refreshSharedGold(deps)).finally(()=>{pending=null})
+// Short in-memory reuse: the shared snapshot refreshes hourly, so repeat requests within ten minutes on the same
+// isolate need no Firestore read. Only a fresh, non-stale snapshot is reused; errors are never cached.
+let goldMemory=null
+export const GOLD_MEMORY_MS=600000
+export async function getSharedGold(now=Date.now){
+ if(goldMemory&&now()<goldMemory.until)return goldMemory.value
+ if(!pending)pending=goldStorageDependencies().then(deps=>refreshSharedGold(deps)).then(value=>{if(value?.snapshot&&!value.stale)goldMemory={value,until:now()+GOLD_MEMORY_MS};return value}).finally(()=>{pending=null})
  return pending
 }
+export function resetGoldMemory(){goldMemory=null}
 
 export async function handleLocalGold(req,res){
  res.setHeader('Cache-Control','private, no-store')

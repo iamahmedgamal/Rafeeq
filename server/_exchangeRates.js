@@ -132,7 +132,7 @@ export async function handleExchangeRates(req, res) {
     if (!pending) pending = (async () => {
       const deps = await storageDependencies(key)
       const result = await refreshSharedFx({ ...deps, now })
-      if (result.snapshot) memory = { result, until: now + Math.min(60000, Math.max(1000, (result.retryAtMs || now + 60000) - now)) }
+      if (result.snapshot) memory = { result, until: now + Math.min(600000, Math.max(1000, (result.retryAtMs || now + 60000) - now)) }
       return result
     })().finally(() => { pending = null })
     const result = await pending
