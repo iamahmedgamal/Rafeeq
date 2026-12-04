@@ -76710,5 +76710,1535 @@ export const OFFICES_DIRECTORY = [
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: الساحل."
+  },
+  {
+    "id": "office-6232",
+    "cat": "electricity",
+    "group": "الإسماعيلية",
+    "name": "الشيخ زايد",
+    "address": "المرحلة الخامسة - بجوار علي خليل",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%B2%D8%A7%D9%8A%D8%AF/?ContntID=1896&subContntID=3684",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6233",
+    "cat": "electricity",
+    "group": "الإسماعيلية",
+    "name": "القنطرة شرق",
+    "address": "المدينة الجديدة بالقنطرة شرق بجوار بنك مصر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D9%86%D8%B7%D8%B1%D8%A9-%D8%B4%D8%B1%D9%82/?ContntID=1896&subContntID=3687",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6234",
+    "cat": "electricity",
+    "group": "الإسماعيلية",
+    "name": "شرق البحيرات",
+    "address": "التقدم - شرق البحيرات",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A8%D8%AD%D9%8A%D8%B1%D8%A7%D8%AA/?ContntID=1896&subContntID=3688",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6235",
+    "cat": "electricity",
+    "group": "الإسماعيلية",
+    "name": "فايد",
+    "address": "فايد - الشارع الجديد - منطقة المصالح الحكومية - بجوار المستشفى المركزي",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%81%D8%A7%D9%8A%D8%AF/?ContntID=1896&subContntID=3690",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6236",
+    "cat": "electricity",
+    "group": "الإسماعيلية",
+    "name": "المستقبل",
+    "address": "مدينة المستقبل - بجوار بنك مصر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84/?ContntID=1896&subContntID=3691",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6237",
+    "cat": "electricity",
+    "group": "الإسماعيلية",
+    "name": "الملاك",
+    "address": "وادي الملاك - بجوار نقطة الشرطة العسكرية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D9%84%D8%A7%D9%83/?ContntID=1896&subContntID=3695",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6238",
+    "cat": "electricity",
+    "group": "جنوب سيناء",
+    "name": "راس سدر",
+    "address": "\"طريق الكورنيش بجوار فندق مصر سينا للسياحه\"",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B1%D8%A7%D8%B3-%D8%B3%D8%AF%D8%B1/?ContntID=1896&subContntID=3696",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6239",
+    "cat": "electricity",
+    "group": "جنوب سيناء",
+    "name": "الطور",
+    "address": "\"منطقة اللوكس خلف بنك مصر\"",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B7%D9%88%D8%B1/?ContntID=1896&subContntID=3698",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6240",
+    "cat": "electricity",
+    "group": "جنوب سيناء",
+    "name": "\"شرم الشيخ\"",
+    "address": "شارع حديقة الحيوان خلف بنزينة وطنية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D8%B1%D9%85-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE/?ContntID=1896&subContntID=3699",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6241",
+    "cat": "electricity",
+    "group": "جنوب سيناء",
+    "name": "دهب",
+    "address": "\"شارع السلام بجوار محطة الأرصاد\"",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%AF%D9%87%D8%A8/?ContntID=1896&subContntID=3700",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6242",
+    "cat": "electricity",
+    "group": "جنوب سيناء",
+    "name": "طابا",
+    "address": "خلف محطة شرق الدلتا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B7%D8%A7%D8%A8%D8%A7/?ContntID=1896&subContntID=3702",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6243",
+    "cat": "electricity",
+    "group": "جنوب سيناء",
+    "name": "\"سانت كاترين\"",
+    "address": "\"بجوار قسم شرطة سانت كاترين\"",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B3%D8%A7%D9%86%D8%AA-%D9%83%D8%A7%D8%AA%D8%B1%D9%8A%D9%86/?ContntID=1896&subContntID=3703",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6244",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "غرب منيا القمح",
+    "address": "ش.ماهر اباظه بجوار الجوازات وخلف البنك الاهلى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%BA%D8%B1%D8%A8-%D9%85%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D9%82%D9%85%D8%AD/?ContntID=1896&subContntID=3712",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6245",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "انشاص الرمل",
+    "address": "هندسة انشاص بقرية انشاص الرمل",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%86%D8%B4%D8%A7%D8%B5-%D8%A7%D9%84%D8%B1%D9%85%D9%84/?ContntID=1896&subContntID=3741",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6246",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "بلبيس",
+    "address": "مدينة بلبيس امام مكتب بريد بلبيس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A8%D9%84%D8%A8%D9%8A%D8%B3/?ContntID=1896&subContntID=3742",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6247",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "ديرب نجم",
+    "address": "طريق ديرب نجم الابراهيمية بجوار الكنيسة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%AF%D9%8A%D8%B1%D8%A8-%D9%86%D8%AC%D9%85/?ContntID=1896&subContntID=3744",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6248",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "شرق الزقازيق",
+    "address": "الزقازيق- ش الشهيد طيار احمد فؤاد بكر بالحسينية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82/?ContntID=1896&subContntID=3746",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6249",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "وسط الزقازيق",
+    "address": "\"الزقازيق ميدان الصاغة\"",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%88%D8%B3%D8%B7-%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82/?ContntID=1896&subContntID=3747",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6250",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "ابوكبير",
+    "address": "ابوكبير ارض سوق الشركه سوارس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D8%A8%D9%88%D9%83%D8%A8%D9%8A%D8%B1/?ContntID=1896&subContntID=3677",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الشرقيه). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6251",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "غرب الزقازيق",
+    "address": "الزقازيق - القوميه - بجوار المصريه بلازا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%BA%D8%B1%D8%A8-%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82/?ContntID=1896&subContntID=3748",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6252",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "الجامعة",
+    "address": "الزقازيق-تقسيم المعلمين بجوار مدرسه السيده الثانويه خديجه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9/?ContntID=1896&subContntID=3749",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6253",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "قرى الزقازيق",
+    "address": "الزقازيق- ميدان الزراعة - بجوار موقف الاتوبيس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%82%D8%B1%D9%89-%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82/?ContntID=1896&subContntID=3750",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6254",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "القنايات",
+    "address": "\"مدينة القنايات بجوار المعهد الدينى\"",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D9%86%D8%A7%D9%8A%D8%A7%D8%AA/?ContntID=1896&subContntID=3751",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6255",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "صان الحجر",
+    "address": "صان الحجر حى الهويس خلف مسجد الهويس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B5%D8%A7%D9%86-%D8%A7%D9%84%D8%AD%D8%AC%D8%B1/?ContntID=1896&subContntID=3678",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الشرقيه). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6256",
+    "cat": "electricity",
+    "group": "السويس",
+    "name": "الجناين",
+    "address": "الجناين بجوار قريه العمدة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D9%8A%D9%86/?ContntID=1896&subContntID=3758",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع السويس). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6257",
+    "cat": "electricity",
+    "group": "السويس",
+    "name": "الخليج",
+    "address": "الاتكة امام ميناء الصيد",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC/?ContntID=1896&subContntID=3759",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع السويس). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6258",
+    "cat": "electricity",
+    "group": "بورسعيد",
+    "name": "بورسعيد",
+    "address": "شارع صفيه زغلول (أوجينا-حى العرب)",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF/?ContntID=1896&subContntID=3760",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بورسعيد). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6259",
+    "cat": "electricity",
+    "group": "بورسعيد",
+    "name": "المناخ",
+    "address": "مساكن اللنش - حى المناخ",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%AE/?ContntID=1896&subContntID=3762",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بورسعيد). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6260",
+    "cat": "electricity",
+    "group": "بورسعيد",
+    "name": "الزهور",
+    "address": "أول مساكن عثمان بن عفان بجوار محطة الصرف الصحى - حى الزهور",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B2%D9%87%D9%88%D8%B1/?ContntID=1896&subContntID=3763",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بورسعيد). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6261",
+    "cat": "electricity",
+    "group": "بورسعيد",
+    "name": "الضواحى",
+    "address": "منطقة الأمل الجديد (زرزارة) - حى الضواحى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B6%D9%88%D8%A7%D8%AD%D9%89/?ContntID=1896&subContntID=3764",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بورسعيد). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6262",
+    "cat": "electricity",
+    "group": "بورسعيد",
+    "name": "الجنوب",
+    "address": "بحر البقر - حى جنوب بورسعيد",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AC%D9%86%D9%88%D8%A8/?ContntID=1896&subContntID=3765",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بورسعيد). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6263",
+    "cat": "electricity",
+    "group": "البحر الأحمر",
+    "name": "راس غارب",
+    "address": "راس غارب بجوار سوق الجملة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B1%D8%A7%D8%B3-%D8%BA%D8%A7%D8%B1%D8%A8/?ContntID=1896&subContntID=3766",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6264",
+    "cat": "electricity",
+    "group": "البحر الأحمر",
+    "name": "شمال الغردقة",
+    "address": "الغردقة خلف قسم تاني حفر الباطن",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%BA%D8%B1%D8%AF%D9%82%D8%A9/?ContntID=1896&subContntID=3767",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6265",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "السويس",
+    "address": "السويس الخور",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3/?ContntID=1896&subContntID=3755",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6266",
+    "cat": "electricity",
+    "group": "السويس",
+    "name": "الاربعين",
+    "address": "الاربعين بجوار حي الاربعين",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%A7%D8%B1%D8%A8%D8%B9%D9%8A%D9%86/?ContntID=1896&subContntID=3756",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع السويس). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6267",
+    "cat": "electricity",
+    "group": "السويس",
+    "name": "فيصل",
+    "address": "فيصل الحرفيين",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%81%D9%8A%D8%B5%D9%84/?ContntID=1896&subContntID=3757",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع السويس). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6268",
+    "cat": "electricity",
+    "group": "البحر الأحمر",
+    "name": "الميناء 1",
+    "address": "الغردقة شارع السنترال السياحي",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D9%8A%D9%86%D8%A7%D8%A1-1/?ContntID=1896&subContntID=3769",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6269",
+    "cat": "electricity",
+    "group": "البحر الأحمر",
+    "name": "الكوثر",
+    "address": "الكوثر بجوار صيدلية العزبي",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%83%D9%88%D8%AB%D8%B1/?ContntID=1896&subContntID=3770",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6270",
+    "cat": "electricity",
+    "group": "البحر الأحمر",
+    "name": "سفاجا",
+    "address": "سفاجا بجوار بنك التنمية الزراعية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B3%D9%81%D8%A7%D8%AC%D8%A7/?ContntID=1896&subContntID=3771",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6271",
+    "cat": "electricity",
+    "group": "الشرقية",
+    "name": "اولاد صقر",
+    "address": "اولاد صقر خلف المحكمه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%88%D9%84%D8%A7%D8%AF-%D8%B5%D9%82%D8%B1/?ContntID=1896&subContntID=3681",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الشرقيه). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6272",
+    "cat": "electricity",
+    "group": "البحر الأحمر",
+    "name": "القصير",
+    "address": "شارع الزراعة بالقصير",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D8%B1/?ContntID=1896&subContntID=3777",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6273",
+    "cat": "electricity",
+    "group": "الإسماعيلية",
+    "name": "اسماعيلية اول",
+    "address": "وابور النور - المحطة الجديدة - اسماعيلية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9-%D8%A7%D9%88%D9%84/?ContntID=1896&subContntID=3682",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6274",
+    "cat": "electricity",
+    "group": "جنوب سيناء",
+    "name": "ابورديس",
+    "address": "\"المنطقة الصناعية بجوار مكتب مكافحة المخدرات\"",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D8%A8%D9%88%D8%B1%D8%AF%D9%8A%D8%B3/?ContntID=1896&subContntID=3697",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6275",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة المنيا شرق",
+    "address": "ش طه حسين بجوار شرطه الكهرباء-مدينه المنيا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D9%8A%D8%A7-%D8%B4%D8%B1%D9%82/?ContntID=1897&subContntID=1905",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6276",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة مطاى",
+    "address": "طريق مصر اسوان بجوار جامع ابو بكر - مطاى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B7%D8%A7%D9%89/?ContntID=1897&subContntID=3860",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6277",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة بنى مزار",
+    "address": "شارع الجمهوريه بجوار السنترال - م بنى مزار",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A8%D9%86%D9%89-%D9%85%D8%B2%D8%A7%D8%B1/?ContntID=1897&subContntID=3861",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6278",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة العدوه",
+    "address": "امام مستشفى العدوه بجوار السنترال -العدوه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D8%B9%D8%AF%D9%88%D9%87/?ContntID=1897&subContntID=3862",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6279",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة مغاغه",
+    "address": "طريق مصر اسوان خلف محطه المياه - مغاغه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%BA%D8%A7%D8%BA%D9%87/?ContntID=1897&subContntID=3863",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6280",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة مدينة اسيوط شرق",
+    "address": "أسيوط - شرق محطة السكة الحديد",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D8%B3%D9%8A%D9%88%D8%B7-%D8%B4%D8%B1%D9%82/?ContntID=1897&subContntID=3864",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6281",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة مدينة اسيوط غرب",
+    "address": "الأربعين بجوار مستشفى الإيمان",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D8%B3%D9%8A%D9%88%D8%B7-%D8%BA%D8%B1%D8%A8/?ContntID=1897&subContntID=3865",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6282",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة صدفا",
+    "address": "شارع أبوالعباس - صدفا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B5%D8%AF%D9%81%D8%A7/?ContntID=1897&subContntID=3867",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6283",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة ساحل سليم",
+    "address": "شارع الجمهورية خلف مجلس المدينة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B3%D8%A7%D8%AD%D9%84-%D8%B3%D9%84%D9%8A%D9%85/?ContntID=1897&subContntID=3868",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6284",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة البدارى",
+    "address": "شارع السيما خلف مركز شرطة البدارى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D8%B1%D9%89/?ContntID=1897&subContntID=3869",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6285",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة الغنائم",
+    "address": "الغنايم - أسيوط",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D8%BA%D9%86%D8%A7%D8%A6%D9%85/?ContntID=1897&subContntID=3870",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6286",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة ديرمواس",
+    "address": "20ش صلاح عبد الحكيم - ديرمواس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%AF%D9%8A%D8%B1%D9%85%D9%88%D8%A7%D8%B3/?ContntID=1897&subContntID=1907",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6287",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة مركز شمال",
+    "address": "منقباد - طريق أسيوط القاهرة الزراعى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D8%B4%D9%85%D8%A7%D9%84/?ContntID=1897&subContntID=3871",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6288",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة مركز جنوب",
+    "address": "الأربعين بجوار مستشفى الإيمان",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D8%AC%D9%86%D9%88%D8%A8/?ContntID=1897&subContntID=3872",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6289",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة ابو تيج",
+    "address": "شارع الجلاء - أبو تيج",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D8%A8%D9%88-%D8%AA%D9%8A%D8%AC/?ContntID=1897&subContntID=3873",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6290",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة ديروط",
+    "address": "شارع بور سعيد بجوار محطة المياه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%AF%D9%8A%D8%B1%D9%88%D8%B7/?ContntID=1897&subContntID=3874",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6291",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة القوصيه",
+    "address": "شارع المستشفى أمام مستشفى القوصية المركزى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%82%D9%88%D8%B5%D9%8A%D9%87/?ContntID=1897&subContntID=3875",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6292",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة ابنوب قطاع اسيوط شمال شارع بور سعيد بجوار مدرسة أبنوب الصناعية",
+    "address": "",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D8%A8%D9%86%D9%88%D8%A8/?ContntID=1897&subContntID=3876",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: name field on the centre page: هندسة ابنوب قطاع اسيوط شمال شارع بور سعيد بجوار مدرسة أبنوب الصناعية). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6293",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة الفتح",
+    "address": "مركز الفتح أول كوبرى بنى مر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%AA%D8%AD/?ContntID=1897&subContntID=3877",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6294",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة اسيوط الجديده",
+    "address": "أسيوط الجديدة -",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D8%B3%D9%8A%D9%88%D8%B7-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D9%87/?ContntID=1897&subContntID=3878",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6295",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة منفلوط قرى",
+    "address": "شارع الجوفار بجوار النادى الرياضى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D9%86%D9%81%D9%84%D9%88%D8%B7-%D9%82%D8%B1%D9%89/?ContntID=1897&subContntID=3901",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6296",
+    "cat": "electricity",
+    "group": "أسيوط",
+    "name": "هندسة منفلوط مدينه",
+    "address": "شارع الجوفار بجوار النادى الرياضى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D9%86%D9%81%D9%84%D9%88%D8%B7-%D9%85%D8%AF%D9%8A%D9%86%D9%87/?ContntID=1897&subContntID=3879",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6297",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة مدينه ملوى",
+    "address": "ش ابو النور خلف حديقه مبارك مدينه ملوى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D9%87-%D9%85%D9%84%D9%88%D9%89/?ContntID=1897&subContntID=3853",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6298",
+    "cat": "electricity",
+    "group": "الفيوم",
+    "name": "هندسة مدينه الفيوم",
+    "address": "مساكن السد العالى - خلف المدينة الصناعية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D9%87-%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85/?ContntID=1897&subContntID=3880",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6299",
+    "cat": "electricity",
+    "group": "الفيوم",
+    "name": "هندسة سنورس",
+    "address": "مدخل مدينة سنورس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B3%D9%86%D9%88%D8%B1%D8%B3/?ContntID=1897&subContntID=3881",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6300",
+    "cat": "electricity",
+    "group": "الفيوم",
+    "name": "مقر مدينه ابشواى",
+    "address": "أبشواى - شارع الجمهورية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%85%D9%82%D8%B1-%D9%85%D8%AF%D9%8A%D9%86%D9%87-%D8%A7%D8%A8%D8%B4%D9%88%D8%A7%D9%89/?ContntID=1897&subContntID=3882",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6301",
+    "cat": "electricity",
+    "group": "الفيوم",
+    "name": "هندسة طاميه",
+    "address": "مدينة طامية - شارع 23 يوليو",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B7%D8%A7%D9%85%D9%8A%D9%87/?ContntID=1897&subContntID=3883",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6302",
+    "cat": "electricity",
+    "group": "الفيوم",
+    "name": "هندسة مركز الفيوم",
+    "address": "الحلافى - بجوار الصالة الرياضية",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85/?ContntID=1897&subContntID=3884",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6303",
+    "cat": "electricity",
+    "group": "الفيوم",
+    "name": "هندسة اطسا",
+    "address": "اطسا - شارع عمر بن الخطاب",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D8%B7%D8%B3%D8%A7/?ContntID=1897&subContntID=3885",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6304",
+    "cat": "electricity",
+    "group": "الفيوم",
+    "name": "هندسة الفيوم الجديده",
+    "address": "مدينه الفيوم الجديده",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D9%87/?ContntID=1897&subContntID=3886",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6305",
+    "cat": "electricity",
+    "group": "بني سويف",
+    "name": "هندسة مدينه بنى سويف",
+    "address": "مدينه بنى سويف - ميدان المديريه",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D9%87-%D8%A8%D9%86%D9%89-%D8%B3%D9%88%D9%8A%D9%81/?ContntID=1897&subContntID=3887",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6306",
+    "cat": "electricity",
+    "group": "بني سويف",
+    "name": "هندسة الواسطى",
+    "address": "خلف مجلس المدينه مدينه الوسطى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%A7%D8%B3%D8%B7%D9%89/?ContntID=1897&subContntID=3888",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6307",
+    "cat": "electricity",
+    "group": "بني سويف",
+    "name": "هندسة ببا",
+    "address": "شارع الابراهيميه خلف مركز الشباب - ببا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A8%D8%A8%D8%A7/?ContntID=1897&subContntID=3889",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6308",
+    "cat": "electricity",
+    "group": "بني سويف",
+    "name": "هندسة ناصر",
+    "address": "الطريق السريع بجوار بنزينه / هشام - مدينه ناصر",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%86%D8%A7%D8%B5%D8%B1/?ContntID=1897&subContntID=3890",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6309",
+    "cat": "electricity",
+    "group": "بني سويف",
+    "name": "هندسة الفشن",
+    "address": "شارع الجبالة - مدينه الفشن",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%B4%D9%86/?ContntID=1897&subContntID=3891",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6310",
+    "cat": "electricity",
+    "group": "بني سويف",
+    "name": "هندسة سمسطا",
+    "address": "شارع الجلاء - سمسطا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B3%D9%85%D8%B3%D8%B7%D8%A7/?ContntID=1897&subContntID=3892",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6311",
+    "cat": "electricity",
+    "group": "بني سويف",
+    "name": "هندسة بنى سويف الجديده",
+    "address": "مدينه بنى سويف الجديده -",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A8%D9%86%D9%89-%D8%B3%D9%88%D9%8A%D9%81-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D9%87/?ContntID=1897&subContntID=3893",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6312",
+    "cat": "electricity",
+    "group": "بني سويف",
+    "name": "هندسة مركز بنى سويف",
+    "address": "شارع عبد السلام عارف امام مدرسه سان مارك",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D8%A8%D9%86%D9%89-%D8%B3%D9%88%D9%8A%D9%81/?ContntID=1897&subContntID=3895",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6313",
+    "cat": "electricity",
+    "group": "الوادي الجديد",
+    "name": "هندسة الوادى أ",
+    "address": "بجوار التريبه والتعليم - مدينه الخارجه ش صلاح سالم",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%A7%D8%AF%D9%89-%D8%A3/?ContntID=1897&subContntID=3896",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: الوادي الجديد). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6314",
+    "cat": "electricity",
+    "group": "الوادي الجديد",
+    "name": "هندسة الوادى ب",
+    "address": "امام قصر الثقافه الداخله حى بين الجناين",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%A7%D8%AF%D9%89-%D8%A8/?ContntID=1897&subContntID=3897",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: الوادي الجديد). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6315",
+    "cat": "electricity",
+    "group": "الوادي الجديد",
+    "name": "هندسة الفرافره",
+    "address": "بجوار محطه توليد الفرافره - مدينه الفرافره",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D9%81%D8%B1%D9%87/?ContntID=1897&subContntID=3898",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: الوادي الجديد). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6316",
+    "cat": "electricity",
+    "group": "الوادي الجديد",
+    "name": "هندسة باريس",
+    "address": "مركز الخارجه قريه باريس",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3/?ContntID=1897&subContntID=3899",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: الوادي الجديد). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6317",
+    "cat": "electricity",
+    "group": "الوادي الجديد",
+    "name": "هندسة بلاط",
+    "address": "مركز الداخله قريه بلاط",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A8%D9%84%D8%A7%D8%B7/?ContntID=1897&subContntID=3900",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: الوادي الجديد). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6318",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة المنيا غرب",
+    "address": "ش بين الشوانى طريق مصر اسوان الزراعى مدينه المنيا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D9%8A%D8%A7-%D8%BA%D8%B1%D8%A8/?ContntID=1897&subContntID=3856",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6319",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة المنيا الجديده",
+    "address": "الحى السادس مدينه المنيا الجديده",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D9%87/?ContntID=1897&subContntID=3857",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6320",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة مركز ملوى",
+    "address": "اخر ش المجيدى - ملوى",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D9%85%D9%84%D9%88%D9%89/?ContntID=1897&subContntID=3858",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6321",
+    "cat": "electricity",
+    "group": "المنيا",
+    "name": "هندسة سمالوط",
+    "address": "طريق مصر اسوان بجوار مركز الشرطه - سمالوط",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B3%D9%85%D8%A7%D9%84%D9%88%D8%B7/?ContntID=1897&subContntID=3859",
+        "kind": "official:eehc.gov.eg"
+      }
+    ],
+    "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
   }
 ]
