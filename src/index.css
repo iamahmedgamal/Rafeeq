@@ -835,3 +835,16 @@ html.dark:has(.rf-admin-shell) { background-color: #070B14; }
 @media (forced-colors: active) {
   .dark .rf-admin-shell .rf-a-stat .rf-a-stat-num bdi { -webkit-text-fill-color: currentColor; color: CanvasText; background: none; }
 }
+/* Top bar, title banner and table heads follow the navy concept instead of the old teal. */
+html.dark .rf-admin-shell header.sticky {
+  background: rgb(10 16 30 / .78) !important;
+  border-color: rgb(255 255 255 / .08) !important;
+}
+html.dark .rf-admin-shell .rf-admin-page-header {
+  background:
+    linear-gradient(120deg, rgb(34 211 238 / .10), rgb(139 92 246 / .08)),
+    rgb(255 255 255 / .03) !important;
+  border-color: rgb(255 255 255 / .08) !important;
+  border-radius: 20px;
+}
+html.dark .rf-admin-shell .rf-admin-main table thead th { background: rgb(10 16 30); }
