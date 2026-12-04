@@ -128,6 +128,10 @@ export function solveBrtRoute(from,to){
   return {from,to,count,fare,minutes,steps}
 }
 
+// Per-station provenance projected from TRANSIT_SOURCES.metro. The source and the month are
+// dataset-level (one read for the whole station list), not a separate read per station.
+export const METRO_STATIONS_SOURCED = METRO_STATIONS.map(s => ({ ...s, source: TRANSIT_SOURCES.metro.source, datasetCheckedAt: TRANSIT_SOURCES.metro.verifiedAt }))
+
 export const LRT_AND_MONORAIL=[
   {
     id:'lrt',name:'القطار الكهربائي الخفيف (قطار العاصمة LRT — عدلي منصور / العاشر / العاصمة الإدارية)',
