@@ -237,3 +237,7 @@ export const ENR_SAMPLE_FARES=[
   ['القاهرة','أسيوط','1092','22:40','Special',[['PRIMUM',410]]],
   ['القاهرة','أسيوط','1008','23:15','Third Good Air',[['GA 2',90]]]
 ]
+
+// Per-row provenance projected from ENR_SAMPLE. source, datasetReadOn and tripDate are
+// dataset-level fields (one portal read for the whole sample), not a separate read per fare.
+export const ENR_SAMPLE_FARES_SOURCED = ENR_SAMPLE_FARES.map(([from, to, trainNo, departure, portalTrainType, classes]) => ({ from, to, trainNo, departure, portalTrainType, classes, source: ENR_SAMPLE.source, datasetReadOn: ENR_SAMPLE.observedOn, tripDate: ENR_SAMPLE.tripDate }))

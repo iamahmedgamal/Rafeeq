@@ -1,5 +1,6 @@
 // Production reference content preserved; stable internal center IDs added for existing-record editing.
 import { NEW_VISA_RECORDS, VISA_SUPPLEMENTS } from './visaGuidesNov30.js'
+import { ABROAD_META } from './abroad.js'
 const BASE_VISA_GUIDES = [
   {
     "id": "sa",
@@ -2961,3 +2962,7 @@ const BASE_VISA_GUIDES = [
   }
 ];
 export const VISA_GUIDES = [...BASE_VISA_GUIDES.map(g => (VISA_SUPPLEMENTS[g.id] ? { ...g, supplement: VISA_SUPPLEMENTS[g.id] } : g)), ...NEW_VISA_RECORDS]
+
+// Dataset-level provenance for the visa guides: the source line and the checked date come from
+// ABROAD_META and apply to the whole set, not to each country row separately.
+export const VISA_GUIDES_SOURCED = VISA_GUIDES.map(g => ({ ...g, datasetSource: ABROAD_META.source, datasetCheckedAt: ABROAD_META.verifiedAt }))
