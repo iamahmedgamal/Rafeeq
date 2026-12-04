@@ -1681,3 +1681,9 @@ export const GIZA_INTERNAL_SERVICE_SHEET = {
     }
   ]
 }
+
+// Per-row provenance for the Giza service sheet: each row already carries the press-hosted
+// image of the official document in sourceImage; the checked date is dataset-level (one read
+// of the sheet on readAt), so it is labelled datasetCheckedAt and is not a per-row re-check.
+// This is press-hosted imagery of an official document, not a primary official page.
+export const GIZA_INTERNAL_SERVICE_SHEET_SOURCED = { ...GIZA_INTERNAL_SERVICE_SHEET, rows: GIZA_INTERNAL_SERVICE_SHEET.rows.map(r => ({ ...r, source: r.sourceImage, datasetCheckedAt: GIZA_INTERNAL_SERVICE_SHEET.readAt })) }
