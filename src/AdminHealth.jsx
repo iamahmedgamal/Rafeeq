@@ -57,6 +57,13 @@ export default function AdminHealth(){
   }
   useEffect(()=>{loadLog();checkAgedPayments();return()=>{logRevision.current++}},[])
   const visibleLog=log.filter(row=>!logSearch.trim()||[row.action,row.detail,row.by,row.actor,row.id].some(value=>String(value||'').toLocaleLowerCase().includes(logSearch.trim().toLocaleLowerCase())))
+  const exportLogCsv=()=>{
+    const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}
+    const head=['الوقت','المنفّذ','الإجراء','التفاصيل','المعرّف']
+    const lines=visibleLog.map(r=>[Number.isFinite(r.date?.getTime())?r.date.toISOString():'',r.by||r.actor||'',r.action||'',r.detail||'',r.id])
+    const csv='\uFEFF'+[head,...lines].map(row=>row.map(cell).join(',')).join('\n')
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='audit-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+  }
   const run=async()=>{
     setBusy(true);const out=[]
     try{
@@ -106,7 +113,7 @@ export default function AdminHealth(){
       {showSvcDates&&<div className="space-y-2 pt-1"><p className="text-xs text-slate-500 dark:text-slate-400">تاريخ فحص بعض الحقول مش تأكيد إن كل الأوراق والرسوم سارية. تواريخ المراجع القديمة مش فحص جديد.</p>
       {rows.map(r=><div key={r.id} data-service-review={r.id} className="rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:gap-4"><span className="min-w-0">{r.name}</span><div className={'text-start sm:max-w-[65%] sm:text-end '+(r.state==='stale'?'font-bold text-red-600':'font-bold text-amber-700 dark:text-amber-300')}><p>{r.label}</p><p className="mt-1 text-xs font-normal">{r.dateLabel}</p>{r.date&&<p className="text-xs font-normal"><bdi className="whitespace-nowrap">{r.date}</bdi></p>}<p className="text-xs font-normal">حقول مفحوصة: {r.checkedFields.length} · حقول غير محسومة: {r.unresolvedFields.length}</p></div></div><details className="mt-2 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer py-2">نطاق المراجعة والحقول غير المحسومة</summary>{r.unverified&&<p>السجل ما زال مصنفاً بحاجة للتحقق.</p>}<p className="break-words py-1">مفحوص: {r.checkedFields.length?r.checkedFields.map(reviewFieldLabel).join('، '):'لا يوجد فحص حقول مؤهل'}</p><p className="break-words py-1">غير محسوم: {r.unresolvedFields.length?r.unresolvedFields.map(reviewFieldLabel).join('، '):'لا توجد قائمة مسجلة؛ ده مش إثبات إن كل الحقول مفحوصة.'}</p>{r.sourceUrl&&<a href={r.sourceUrl} target="_blank" rel="noreferrer" className="inline-block py-2 text-brand underline">مصدر فحص الحقول</a>}</details></div>)}</div>}
     </div>
-    <Card title="سجل العمليات الإدارية" actions={<Button onClick={()=>loadLog(false)} disabled={logState==='loading'}>تحديث السجل</Button>}>
+    <Card title="سجل العمليات الإدارية" actions={<div className="flex gap-2"><Button onClick={exportLogCsv} disabled={!visibleLog.length}>تصدير CSV (المعروض)</Button><Button onClick={()=>loadLog(false)} disabled={logState==='loading'}>تحديث السجل</Button></div>}>
       {logState==='loading'&&<p role="status" className="text-sm">جاري تحميل السجل…</p>}
       {logError&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{logError}<button type="button" disabled={logState==='loading'} onClick={()=>loadLog(logRetry.current.append,logRetry.current.scope)} className="ms-2 underline">إعادة محاولة السجل</button></p>}
       <label className="block text-xs font-bold">نطاق العمليات<select aria-label="نطاق العمليات" value={logScope} disabled={logState==='loading'} onChange={e=>loadLog(false,e.target.value)} className="mt-1 w-full rounded-xl border border-line bg-white p-2 dark:bg-night"><option value="dated">السجلات المؤرخة</option><option value="all">كل العمليات بالهوية، يشمل بدون تاريخ</option></select></label>

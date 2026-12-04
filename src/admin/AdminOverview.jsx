@@ -1,4 +1,5 @@
 import GovernmentQuality from './GovernmentQuality'
+import ActivityTimeline from './ActivityTimeline'
 import ManualPresence from './ManualPresence'
 import { dmyTime } from '../utils/dateFormat.js'
 import {requireMetricCount,apkDownloadsSince} from './metricCounts'
@@ -206,6 +207,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من نظام الدخول غير متاحة: {authErr}</p>}
         </Card>
       </div>
+
+      <div className="mt-4"><ActivityTimeline events={events===undefined?null:events} state={sourceMessage(eventStatus)} /></div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Card title="المنصة" subtitle="من عينة المستخدمين المحمّلة فقط">{d.usersLoaded ? <BarList items={platforms} total={users.length} scaleToTotal /> : <Empty title={status('users')} />}</Card>
