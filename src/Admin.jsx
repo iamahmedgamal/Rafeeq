@@ -10,6 +10,7 @@ import {captureDirectMessage,directMessageReview,writeDirectMessage,deliverDirec
 import {profilePatch} from './admin/userProfilePatch'
 import {USER_POST_PAGE,userPostPage,mergeUserPosts} from './admin/userPostPages'
 const AdminStaff=lazy(()=>import('./admin/AdminStaff'))
+const HomeSummary=lazy(()=>import('./admin/HomeSummary'))
 import {changedSettings,settingsFieldSnapshot,commitSettingsPatch} from './admin/settingsPatch'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import RoleSourceError from './components/ui/RoleSourceError'
@@ -868,6 +869,7 @@ function AdminSession({s}){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {tab==='home'&&<div className="space-y-4">
+            <HomeSummary/>
             <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">

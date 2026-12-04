@@ -7,6 +7,8 @@ import { useMemo, useState } from 'react'
 import { Download, Search } from 'lucide-react'
 import { Badge, Button, Card, DataTable, PageHeader, Segmented, Stat, fmtNum, inputCls } from './ui'
 import { useMetricClock } from './useMetricClock'
+import SummaryStrip from './SummaryStrip.jsx'
+import { useAdminSummary } from './useAdminSummary.js'
 import { PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate, userActivitySegment } from './analytics'
 
 const rel = v => {
@@ -24,7 +26,8 @@ const rel = v => {
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false }) {
   const metricNow = useMetricClock()
   const [q, setQ] = useState('')
-  const [prov, setProv] = useState('all')
+  const [prov, setProv] = useState('google.com')
+  const { summary, state: summaryState, reload: reloadSummary } = useAdminSummary()
   const [seg, setSeg] = useState('all')
   const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
   const rows = useMemo(() => (d.users || []).map(u => {
@@ -60,6 +63,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
 
   if (!d.usersLoaded) return <div>
     <PageHeader title="المستخدمون" actions={<Button onClick={reload} disabled={loading}>تحديث البيانات</Button>} />
+    <SummaryStrip summary={summary} state={summaryState} onRefresh={reloadSummary} />
     {isOwner&&<details className="mt-4 rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer font-bold">أدوات متقدمة</summary><UserDirectory onOpen={openUser360}/></details>}<Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{sourceMessage(d.sources?.users)||'سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.'}</p>}</Card>
   </div>
 
@@ -67,6 +71,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     <div>
       <PageHeader title="المستخدمون" subtitle="كل المستخدمين المسجلين. اضغط على أي صف لعرض ملفه."
         actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','المنصة','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
+      <div className="mt-4"><SummaryStrip summary={summary} state={summaryState} onRefresh={reloadSummary} /></div>
       <Card className="mt-4" pad={false}>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
           <div className="relative w-full flex-1 basis-56">
@@ -74,8 +79,8 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
             <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو البريد أو معرّف المستخدم" className={inputCls + ' ps-9'} />
           </div>
           <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-auto min-w-[170px]')} aria-label="طريقة التسجيل">
-            <option value="all">كل طرق التسجيل</option>
-            {Object.entries(PROVIDER_LABELS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+            <option value="google.com">حسابات Google (الافتراضي)</option><option value="all">كل طرق التسجيل</option>
+            {Object.entries(PROVIDER_LABELS).filter(([k]) => k !== 'google.com').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
           </select>
           <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
         </div>
