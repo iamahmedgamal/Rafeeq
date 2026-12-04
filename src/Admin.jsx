@@ -1,3 +1,4 @@
+import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO,sinceLaunch} from './admin/launchCutoff.js'
 import {requireMetricCount} from './admin/metricCounts'
 import { readAdminApp } from './admin/adminApps'
 import { dmyTime } from './utils/dateFormat.js'
@@ -399,12 +400,12 @@ function AdminSession({s}){
     const canReadAi=can(s,'ai')||can(s,'settings')
     const availableSources={
       settings:async()=>{const snapshot=await getDocFromServer(doc(db,'settings','app'));return snapshot.data()??null},
-      eventsTotal:()=>cnt(col('events')),
-      installs:()=>cnt(query(col('events'),where('p','==','install'))),
-      usersTotal:canReadUsers?()=>cnt(col('users')):null,
+      eventsTotal:()=>cnt(query(col('events'),where('ts','>=',LAUNCH_CUTOFF_DATE))),
+      installs:()=>cnt(query(col('events'),where('p','==','install'),where('ts','>=',LAUNCH_CUTOFF_DATE))),
+      usersTotal:canReadUsers?()=>cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))):null,
       staff:role==='owner'||role==='superadmin'?()=>rows(col('admins'),x=>({...x.data(),email:x.id})):null,
-      users:canReadUsers?()=>rows(query(col('users'),orderBy('lastSeen','desc'),limit(1000)),x=>({...x.data(),uid:x.id})):null,
-      events:()=>rows(query(col('events'),orderBy('ts','desc'),limit(200)),x=>x.data()),
+      users:canReadUsers?async()=>(await rows(query(col('users'),orderBy('lastSeen','desc'),limit(1000)),x=>({...x.data(),uid:x.id}))).filter(u=>sinceLaunch(u.firstSeen)):null,
+      events:()=>rows(query(col('events'),where('ts','>=',LAUNCH_CUTOFF_DATE),orderBy('ts','desc'),limit(200)),x=>x.data()),
       redemptions:can(s,'settings')?()=>rows(query(col('promoRedemptions'),limit(100)),x=>x.data()):null,
       payments:canReadPayments?()=>rows(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)),x=>({id:x.id,...x.data()})):null,
       profiles:()=>rows(query(col('communityProfiles'),limit(1000)),x=>({uid:x.id,...x.data()})),

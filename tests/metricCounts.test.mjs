@@ -1,6 +1,6 @@
 import test from'node:test'
 import assert from'node:assert/strict'
-import{requireMetricCount,latestApkDownloadCount}from'../src/admin/metricCounts.js'
+import{requireMetricCount,latestApkDownloadCount,apkDownloadsSince}from'../src/admin/metricCounts.js'
 import{readAdminSource}from'../src/admin/sourceStatus.js'
 test('provider counters preserve confirmed zero and reject missing, negative, fractional and unsafe counts',async()=>{
  for(const value of[0,1,Number.MAX_SAFE_INTEGER])assert.equal(requireMetricCount(value),value)
@@ -22,4 +22,20 @@ test('all server aggregate entry points use the strict counter boundary',async()
   assert.ok(calls.length,file)
   for(const call of calls)assert.equal(text.slice(call.index-19,call.index),'requireMetricCount(',file)
  }
+})
+
+{
+ const rel=(at,n)=>({published_at:at,assets:[{name:'rafeeq.apk',download_count:n}]})
+ const cut=Date.parse('2026-12-02T19:43:00Z')
+ assert.equal(apkDownloadsSince([rel('2026-12-03T19:32:54Z',12),rel('2026-12-03T10:30:41Z',26),rel('2026-12-02T17:11:06Z',22),rel('2026-12-02T00:16:31Z',17)],cut),38)
+ assert.equal(apkDownloadsSince([],cut),0)
+ assert.throws(()=>apkDownloadsSince(null,cut))
+ assert.throws(()=>apkDownloadsSince([{published_at:'x',assets:[]}],cut))
+}
+test('the APK download counter is called with the launch cutoff, not with all-time downloads',async()=>{
+ const{readFile}=await import('node:fs/promises')
+ const text=await readFile(new URL('../src/admin/AdminOverview.jsx',import.meta.url),'utf8')
+ const calls=[...text.matchAll(/apkDownloadsSince\((?:[^()]|\([^()]*\))*\)/g)].map(m=>m[0])
+ assert.ok(calls.length)
+ for(const call of calls)assert.match(call,/,\s*LAUNCH_CUTOFF_MS\)$/,call)
 })

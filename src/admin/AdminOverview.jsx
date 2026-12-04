@@ -1,7 +1,8 @@
 import GovernmentQuality from './GovernmentQuality'
 import ManualPresence from './ManualPresence'
 import { dmyTime } from '../utils/dateFormat.js'
-import {requireMetricCount,latestApkDownloadCount} from './metricCounts'
+import {requireMetricCount,apkDownloadsSince} from './metricCounts'
+import {LAUNCH_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
 import {overviewFamily} from './overviewFamilies'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
@@ -50,7 +51,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       if(family.sources.length){await onRefresh(family.sources);result={state:'settled',value:null}}
       else if(id==='events'){
         setEvents(undefined);setEventStatus('loading')
-        result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Date.now()-90*DAY)),orderBy('ts','desc'),limit(5000)));return snapshot.docs.map(row=>row.data())})
+        result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(5000)));return snapshot.docs.map(row=>row.data())})
         if(mounted.current){setEvents(result.value);setEventStatus(result.state)}
       }else if(id==='auth'){
         setAuthStats(null);setAuthErr('')
@@ -68,7 +69,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         setAndroidRelease(null);setDownloads({state:'loading',value:null})
         const [releaseResult,downloadResult]=await Promise.all([
           readAdminSource(async()=>{const response=await fetch(apiUrl('/api/account?action=android_release'));if(!response.ok)throw {status:response.status};const value=await response.json();if(!validAndroidRelease(value))throw {code:'invalid-response'};return value}),
-          readAdminSource(async()=>{const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases/latest');if(!response.ok)throw {status:response.status};return latestApkDownloadCount(await response.json())})
+          readAdminSource(async()=>{const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100');if(!response.ok)throw {status:response.status};return apkDownloadsSince(await response.json(),LAUNCH_CUTOFF_MS)})
         ])
         if(mounted.current){setAndroidRelease(releaseResult.value);setDownloads(downloadResult)}
         result={state:'settled',value:null}
@@ -87,7 +88,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     try{
       for(const id of AUTO_FAMILIES){try{await loadFamily(id)}catch{}}
       setEventStatus('loading')
-      const light=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Date.now()-90*DAY)),orderBy('ts','desc'),limit(1000)));return snapshot.docs.map(row=>row.data())})
+      const light=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(1000)));return snapshot.docs.map(row=>row.data())})
       if(mounted.current){setEvents(light.value);setEventStatus(light.state);setEventsCap(1000)}
     }finally{autoBusy.current=false}
   }
@@ -173,17 +174,17 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         </Card>}
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="سجلات المستخدمين" value={fmtNum(total)} icon={Users} foot={status('users') || 'السجلات المحفوظة في التطبيق'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
+        <Stat label={`سجلات المستخدمين ${LAUNCH_LABEL}`} value={fmtNum(total)} icon={Users} foot={status('users') || 'السجلات المحفوظة في التطبيق'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="نشطين آخر 30 يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?'آخر ظهور مسجل من عينة المستخدمين، مش اتصال حي':status('users')} />
         <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
-        <Stat label="تنزيلات أحدث APK" value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'من إصدارات GitHub'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
       </div>
       <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">مؤشرات تانية</summary>
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?(familyStates.queues?.state==='loading'?'loading':'not_requested'):'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
         <Stat label="زوار بدون حساب" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?'حسب السجل المحفوظ في عينة التطبيق، حتى 1000 سجل':status('users')} />
-        <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'سجلات ربط الإشعارات، مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
+        <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'كل سجلات الربط، مش مفلترة بالإطلاق. مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
         <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
         </div>
       </details>
@@ -212,10 +213,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
           <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
             { label: `زيارات الموقع ضمن أحدث ${eventsCap} حدث / 90 يوم`, value: Array.isArray(events)?countSince(events.filter(e=>e.p==='landing_visit'),e=>e.ts,90*DAY,metricNow):null },
-            { label: 'أحداث تثبيت مسجلة داخل التطبيق', value: d.st?.installs },
-            { label: 'سجلات المستخدمين المحفوظة', value: total },
+            { label: `أحداث تثبيت مسجلة ${LAUNCH_LABEL}`, value: d.st?.installs },
+            { label: `سجلات المستخدمين ${LAUNCH_LABEL}`, value: total },
             { label: 'الطريقة المسجلة Google', value: googleAccountsCount },
-            { label: 'سجلات ربط إشعارات، مش وصول مؤكد', value: d.tokensCount },
+            { label: 'سجلات ربط إشعارات (الكل، مش مفلترة بالإطلاق)', value: d.tokensCount },
             { label: 'علامة Pro ضمن عينة الملفات', value: d.profilesLoaded?proUsersCount:null }
           ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{fmtNum(item.value)}</dd></div>)}</dl>
         </Card>
