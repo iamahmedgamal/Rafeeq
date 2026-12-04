@@ -21,8 +21,9 @@ test('owner-ruling renders exactly like an evidence-based boycott row', () => {
   assert.equal(card.tone, presentation.tone)
   assert.equal(card.ar, presentation.ar)
   assert.equal(card.en, presentation.en)
-  assert.match(presentation.reason.join(' '), /حكم المالك/)
-  assert.match(presentation.reason.join(' '), /Owner ruling/)
+  const reason = presentation.reason.join(' ')
+  assert.match(reason, /التصنيف المعتمد/)
+  assert.doesNotMatch(reason, /حكم المالك|أحمد|Ahmed|owner ruling/i)
 })
 
 test('every owner-ruling row records the ruling as its basis', () => {
