@@ -8,7 +8,7 @@ export const SERVICE_CATEGORIES = [
   { key: 'legal', label: 'توثيق وأوراق قضائية وتجنيد', order: 4, ids: ["criminal-record", "notary", "legal-aid-notary", "car-poa", "marital-affairs-poa", "military-cert", "work-stub"] },
   { key: 'social', label: 'دعم وصحة وتأمين صحي', order: 5, ids: ["ration-card", "ration-card-service", "takaful", "integrated-card", "state-treatment", "universal-health", "marriage-health-cert", "poison-centers"] },
   { key: 'insurance-tax', label: 'تأمينات وضرائب وأعمال', order: 6, ids: ["insurance", "social-insurance-print", "social-insurance-limits", "tax-card", "tax-card-extract", "e-invoice-receipt", "commercial-reg", "gafi-company", "real-estate-tax"] },
-  { key: 'utilities', label: 'مرافق (كهرباء ومياه)', order: 7, ids: ["smart-electricity-meter", "power-bill-installment", "water-tariff", "water-meter-install"] },
+  { key: 'utilities', label: 'مرافق (كهرباء ومياه)', order: 7, ids: ["smart-electricity-meter", "power-bill-installment", "electricity-tariff", "water-tariff", "water-meter-install"] },
 ]
 export const SERVICE_PRIORITY = {
   'id-card': 1,
@@ -65,8 +65,9 @@ export const SERVICE_PRIORITY = {
   'real-estate-tax': 52,
   'smart-electricity-meter': 53,
   'power-bill-installment': 54,
-  'water-meter-install': 55,
+  'electricity-tariff': 55,
   'water-tariff': 56,
+  'water-meter-install': 57,
   'social-insurance-limits': 58,
 }
 
