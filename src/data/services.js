@@ -678,6 +678,7 @@ export const BUILTIN=[
     ],
     "unresolvedFields": [
       "first-issue-procedure",
+      "current-tariff",
       "live-availability",
       "delivery-date",
       "paper-route-current-availability",
