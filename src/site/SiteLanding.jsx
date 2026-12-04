@@ -195,7 +195,7 @@ export default function SiteLanding() {
 
   const FAQ = [...customFaqs,
     [tx('رفيق مجاني؟', 'Is Rafeeq free?'), tx('أيوه، الأقسام الأساسية مجانية.', 'Core sections are free.')],
-    [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق مبادرة مستقلة ومش تابع لأي جهة حكومية. المصادر وتواريخ المراجعة بتظهر حيث تتوفر، وفيه بيانات لسه محتاجة تحقق. اتأكد من المصدر الرسمي قبل أي إجراء.', 'Rafeeq is independent, not a government app. Sources and review dates appear where available; some data still needs verification. Check official sources before acting.')],
+    [tx('هل رفيق تطبيق حكومي؟', 'Is Rafeeq a government app?'), tx('لأ. رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. المصادر وتواريخ المراجعة بتظهر حيث تتوفر، وفيه بيانات لسه محتاجة تحقق. اتأكد من المصدر الرسمي قبل أي إجراء.', 'Rafeeq is independent, not a government app. Sources and review dates appear where available; some data still needs verification. Check official sources before acting.')],
     [tx('أنزّله إزاي على أندرويد؟', 'How do I install it on Android?'), tx('اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت». التحديثات الجاية بتوصلك من جوه التطبيق.', 'Tap Download, open the file, allow installs from your browser if asked, then Install. Future updates arrive inside the app.')],
     [tx('بيشتغل من غير نت؟', 'Does it work offline?'), tx('صفحات المصحف المحفوظة والخزنة متاحين من غير نت. المساعد الذكي وتحديث الأسعار محتاجين نت.', 'Saved Mushaf pages and the vault work offline. The assistant and fee updates need a connection.')],
     [tx('بياناتي في أمان؟', 'Is my data safe?'), tx('صور الخزنة بتتحفظ على جهازك ومش بتترفع. محادثات المساعد بتتحفظ، فمتكتبش فيها بيانات حساسة. تقدر تحذف حسابك من التطبيق؛ سجلات المعاملات والتدقيق ليها استثناءات موضحة في سياسة الخصوصية.', 'Vault images stay on your device. Assistant chats are stored, so do not enter sensitive data. Account deletion is available in the app; transaction and audit-record exceptions are explained in the privacy policy.')],
@@ -421,7 +421,7 @@ export default function SiteLanding() {
         <div className="rs-wrap rs-footer-grid">
           <div>
             <div className="rs-logo"><img src="/icon.svg" width="38" height="38" alt="" /><span>{tx('رفيق', 'Rafeeq')}</span></div>
-            <p>{tx('رفيق مبادرة مستقلة وغير رسمية، ومش بيمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.', 'Rafeeq is an independent, unofficial initiative and does not represent any government body. Always verify with official sources.')}</p>
+            <p>{tx('رفيق تطبيق مصري مستقل وغير رسمي، ومش بيمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.', 'Rafeeq is an independent, unofficial initiative and does not represent any government body. Always verify with official sources.')}</p>
           </div>
           <div>
             <h4>{tx('أدلة', 'Guides')}</h4>

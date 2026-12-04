@@ -1,4 +1,4 @@
-export const privacyIdentity="رفيق مبادرة مستقلة وليست جهة حكومية. التطبيق: رفيق (Rafeeq)."
+export const privacyIdentity="رفيق تطبيق مصري مستقل وليس جهة حكومية. التطبيق: رفيق (Rafeeq)."
 import { HEALTH_FEATURES } from './utils/features.js'
 const privacySectionsFull=[
   {

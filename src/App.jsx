@@ -307,7 +307,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-source" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">فيه حقول اتعدّلت يدويًا ولسه ما اتأكدتش: {(Array.isArray(cur.contentEdit.fields)?cur.contentEdit.fields:[]).map(k=>({name:'اسم الخدمة',online:'طريقة التقديم',docs:'الأوراق',steps:'الخطوات',fees:'الرسوم',link:'الرابط',note:'الملاحظة',source:'المصدر'}[k]||k)).join('، ')}. مصدر الإدخال: {cur.contentEdit.source}. تاريخ التسجيل: <bdi dir="ltr">{String(cur.contentEdit.recordedAt||'').slice(0,10)}</bdi>. ده مش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم تحت يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
             {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر: <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
             {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من فريق رفيق. المصدر: <a href={v.contentSource.url} target="_blank" rel="noreferrer" className="underline">{v.contentSource.url}</a> (تاريخ {v.contentSource.date})</p>}
-                  <p className="text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق مبادرة مستقلة ومش تابعة لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
+                  <p className="text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
                 </div>
               </details>
             </>
@@ -743,7 +743,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
 
     <PfSheet open={sheet==='sources'} onClose={closeSheet} title={en?'Information sources':'مصادر المعلومات'}>
       <div className="space-y-4 text-xs leading-7 text-slate-600 dark:text-slate-300">
-        <p>رفيق مبادرة مستقلة، لا يمثل جهة حكومية أو بنكًا. دي مصادر قسم الأسعار، وباقي الأقسام تعرض المراجع الخاصة بها عند الحاجة.</p>
+        <p>رفيق تطبيق مصري مستقل، لا يمثل جهة حكومية أو بنكًا. دي مصادر قسم الأسعار، وباقي الأقسام تعرض المراجع الخاصة بها عند الحاجة.</p>
         <div><h3 className="font-bold">أسعار العملات</h3><p>جنيه: أسعار البنك المركزي وأسعار البنوك المعروضة. المصدر ووقت التحديث يظهران بجوار البيانات، والأسعار استرشادية.</p><a className="underline text-brand" href="https://geneh.app/en/rates" target="_blank" rel="noreferrer">جنيه، أسعار العملات</a></div>
         <div><h3 className="font-bold">أسعار الدهب المحلي</h3><p>دليلك، بنقل سعر بيع آي صاغة للمشتري لعيارات18 و21 و24 والجنيه الدهب. ليس متوسط السوق ولا أفضل سعر مضمون. السعر لا يشمل المصنعية والدمغة، وقد يختلف عند التاجر. لا نستبدله بسعر عالمي محوّل.</p><a className="underline text-brand" href="https://getdaleelak.com/ar/api" target="_blank" rel="noreferrer">دليلك، بيانات الأسعار</a></div>
         <p>وقت التحديث هو وقت بيانات المصدر، مش وقت فتحك للتطبيق. السعر للمعلومة فقط، وليس توصية بالشراء أو البيع. اتأكد من البنك أو التاجر قبل أي معاملة.</p>
@@ -1331,7 +1331,7 @@ export default function SuperApp({theme,setTheme}){
     const slides=[
       {t:'خلص ورقك ومشاويرك',d:'أوراق ورسوم عشرات المصالح الحكومية، أقرب مكتب، وخطوط المترو والترددي.'},
       {t:(HEALTH_FEATURES?'بيتك وأسرتك بأمان':'مستنداتك بأمان'),d:(HEALTH_FEATURES?'تطعيمات وأدوية الأولاد، وخزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.':'خزنة مستندات محفوظة محلياً على جهازك لخصوصيتك.')},
-      {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، أوفلاين بعد أول تحميل، مواقيت الصلاة والأذان، وإذاعة القرآن. رفيق مبادرة مستقلة ولا يمثل جهة رسمية.'}
+      {t:'صلاتك ومصحفك أوفلاين',d:'مصحف كامل، أوفلاين بعد أول تحميل، مواقيت الصلاة والأذان، وإذاعة القرآن. رفيق تطبيق مصري مستقل ولا يمثل جهة رسمية.'}
     ]
     const curSlide=slides[onbStep]||slides[0]
     return <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center p-6 text-right" dir="rtl">
