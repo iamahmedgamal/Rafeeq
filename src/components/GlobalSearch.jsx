@@ -35,14 +35,15 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
   const listRef = useRef(null)
 
   // The 831-school directory stays out of the main bundle: load it on first focus, then merge its records.
+  // One shared request: a blur before it finishes no longer drops the result, and a failed load can be retried on the next focus.
+  const mounted = useRef(true)
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
   useEffect(() => {
     if (!focused || egyptRequested.current) return
     egyptRequested.current = true
-    let active = true
     loadEgyptSchoolsInfo()
-      .then(rows => { if (active) setEgyptSchools(buildEgyptSchoolSearchRecords(rows)) })
-      .catch(() => { if (active) setEgyptSchools([]) })
-    return () => { active = false }
+      .then(rows => { if (mounted.current) setEgyptSchools(buildEgyptSchoolSearchRecords(rows)) })
+      .catch(() => { egyptRequested.current = false })
   }, [focused])
 
   const index = useMemo(() => buildGlobalSearchIndex({ lang, sections, live }), [lang, sections, live])
@@ -109,7 +110,7 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
     </div>}
     {searching && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
       <p role="status" className={results.length ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
-        {results.length ? (en ? `${results.length} results in ${groups.length} groups` : `${results.length} نتيجة في ${groups.length} أقسام`) : egyptSchools === null ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : t('noResults')}</p>
+        {results.length ? (en ? `${results.length} results in ${groups.length} groups` : `${results.length} نتيجة في ${groups.length} أقسام`) : egyptSchools === null && egyptRequested.current ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : t('noResults')}</p>
       {!!results.length && <div id="rfq-search-list" role="listbox" ref={listRef} aria-label={en ? 'Search results' : 'نتائج البحث'} className="max-h-[60vh] overflow-y-auto overscroll-contain">
         {groups.map(g => {
           const Icon = GROUP_ICONS[g.group] || Search

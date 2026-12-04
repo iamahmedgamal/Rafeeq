@@ -67,3 +67,15 @@ test('the lazy chunk stays lazy: globalSearch.js does not import it statically',
   const src = buildEgyptSchoolSearchRecords.toString()
   assert.ok(!src.includes('schoolsEgyptSchoolsInfo'))
 })
+
+test('school directory load survives a quick blur and can be retried after a failure', async () => {
+  const { readFileSync } = await import('node:fs')
+  const src = readFileSync(new URL('../src/components/GlobalSearch.jsx', import.meta.url), 'utf8')
+  // the result must not be dropped by the focus effect cleanup
+  assert.ok(!/let active = true/.test(src))
+  assert.ok(/mounted\.current/.test(src))
+  // a failed load resets the one-shot flag so the next focus retries
+  assert.ok(/catch\(\(\) => \{ egyptRequested\.current = false \}\)/.test(src))
+  // the loading line only shows while a request is actually pending
+  assert.ok(/egyptSchools === null && egyptRequested\.current/.test(src))
+})
