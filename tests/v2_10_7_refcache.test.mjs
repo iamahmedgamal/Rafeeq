@@ -348,3 +348,26 @@ test('invalidation fences an old pending read while a newer read owns the cache'
  finish(snapOf([{id:'old'}]));assert.equal(await old,null)
  assert.equal(C.readRefCache('services').docs[0].id,'new')
 })
+
+test('empty read keeps the last good copy and pauses re-reading; no copy means null', async () => {
+  reset()
+  let now = 1000
+  let reads = 0
+  const nowFn = () => now
+  await C.loadRefCollection('services', { fetcher: async () => snapOf([{ id: 'a' }]), now: nowFn })
+  now += 25 * 3600e3 // stale
+  const empty = async () => { reads++; return snapOf([]) }
+  const first = await C.loadRefCollection('services', { fetcher: empty, now: nowFn })
+  assert.deepEqual(first.map(d => d.id), ['a'])
+  assert.equal(C.readRefCache('services', now)?.docs.length, 1)
+  await C.loadRefCollection('services', { fetcher: empty, now: nowFn })
+  assert.equal(reads, 1) // paused inside the backoff window
+  reset()
+  assert.equal(await C.loadRefCollection('transitData', { fetcher: async () => snapOf([]), now: nowFn }), null)
+})
+
+test('the default Firestore read is bounded by the cache document cap', async () => {
+  const { readFileSync } = await import('node:fs')
+  const src = readFileSync(new URL('../src/utils/refCache.js', import.meta.url), 'utf8')
+  assert.ok(/query\(collection\(db, name\), limit\(MAX_DOCS\)\)/.test(src))
+})

@@ -14,6 +14,7 @@ export const REF_READ_TIMEOUT_MS = 12000
 const generations = new Map()
 const inflight = new Map()
 const failedAt = new Map()
+const emptyAt = new Map()
 const forcedAt = new Map()
 const listeners = new Set()
 const lastError = new Map()
@@ -58,12 +59,13 @@ function writeRefCache(name, docs, now) {
 
 export function invalidateRefCache(name) {
   const s = store()
-  for (const n of name ? [name] : REF_CACHE_COLLECTIONS) { generations.set(n,(generations.get(n)||0)+1);inflight.delete(n);failedAt.delete(n); lastError.delete(n); forcedAt.delete(n); if (s) try { s.removeItem(PREFIX + n) } catch {} }
+  for (const n of name ? [name] : REF_CACHE_COLLECTIONS) { generations.set(n,(generations.get(n)||0)+1);inflight.delete(n);failedAt.delete(n);emptyAt.delete(n); lastError.delete(n); forcedAt.delete(n); if (s) try { s.removeItem(PREFIX + n) } catch {} }
 }
 
 async function defaultFetch(name) {
-  const [{ collection, getDocs }, { db }] = await Promise.all([import('firebase/firestore'), import('../firebase')])
-  return getDocs(collection(db, name))
+  const [{ collection, getDocs, limit, query }, { db }] = await Promise.all([import('firebase/firestore'), import('../firebase')])
+  // Bounded read: never pull more than the cache itself would accept.
+  return getDocs(query(collection(db, name), limit(MAX_DOCS)))
 }
 
 // Returns docs [{id,...data}] or null (caller keeps its built-in data). Never throws.
@@ -73,6 +75,8 @@ export async function loadRefCollection(name, { fetcher, now = () => Date.now(),
   if (cached?.fresh && !force) return cached.docs
   const lastFail = failedAt.get(name)
   if (lastFail && now() - lastFail < REF_BACKOFF_MS) return cached ? cached.docs : null
+  const lastEmpty = emptyAt.get(name)
+  if (lastEmpty && cached && now() - lastEmpty < REF_BACKOFF_MS && !force) return cached.docs
   if (inflight.has(name)) return inflight.get(name)
   const generation=generations.get(name)||0
   const current=()=>generation===(generations.get(name)||0)
@@ -82,9 +86,11 @@ export async function loadRefCollection(name, { fetcher, now = () => Date.now(),
       const snap = await Promise.race([Promise.resolve().then(()=>fetcher ? fetcher(name) : defaultFetch(name)),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Reference read timeout')),timeoutMs)})])
       if(!current())return null
       const docs = plain(snap.docs.map(d => ({ ...d.data(), id: d.id })))
-      if (snap.empty) { failedAt.delete(name);lastError.delete(name);const s=store();if(s)s.removeItem(PREFIX+name);return null }   // empty = no overrides; built-ins apply
+      // An empty read keeps the last good copy (a transient empty result must not wipe it) and pauses re-reading for the backoff window.
+      // With no cached copy, empty = no overrides and the built-ins apply.
+      if (snap.empty) { failedAt.delete(name);lastError.delete(name); if (cached) { emptyAt.set(name, now()); return cached.docs } return null }
       if (!validateRefDocs(docs)) { failedAt.set(name, now()); return cached ? cached.docs : null }
-      failedAt.delete(name); lastError.delete(name); writeRefCache(name, docs, now()); return docs
+      failedAt.delete(name); lastError.delete(name); emptyAt.delete(name); writeRefCache(name, docs, now()); return docs
     } catch {
       if(!current())return null
       failedAt.set(name, now()); lastError.set(name, 1); return cached ? cached.docs : null
@@ -104,4 +110,4 @@ export async function refreshRefCollection(name, opts = {}) {
   return { ok: !failedAt.has(name), docs }
 }
 
-export function __resetRefCacheForTests() { inflight.clear(); generations.clear(); failedAt.clear(); forcedAt.clear(); lastError.clear(); listeners.clear() }
+export function __resetRefCacheForTests() { inflight.clear(); generations.clear(); failedAt.clear(); emptyAt.clear(); forcedAt.clear(); lastError.clear(); listeners.clear() }
