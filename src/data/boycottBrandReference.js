@@ -3,6 +3,11 @@ import { IDENTITY_BRAND_REFERENCE } from './companyIdentityReference.js'
 // Brand-level reference, kept apart from product identity rows. Each row: who names the brand, their link and the date we checked it.
 // A brand missing here means we do not have enough information, not that it is safe. Ethical Consumer carry-over is excluded (not re-verified).
 export const BOYCOTT_TIERS = {
+  "owner-ruling": {
+    "ar": "مقاطعة بحكم المالك (حكم أحمد) - النتيجة زي أي صف مبني على دليل",
+    "en": "Boycotted under the owner's ruling (Ahmed's decision); renders the same as an evidence-based row",
+    "kind": "boycott"
+  },
   "us-parent-rule": {
     "ar": "شركة أمريكية أو مملوكة لشركة أمريكية ، مقاطعة وفق قاعدة التصنيف المعتمدة (الأمريكي أو الإسرائيلي = مقاطعة)",
     "en": "American company or owned by an American parent, boycotted under the adopted classification rule",
@@ -321,7 +326,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Coca-Cola',
     company: 'The Coca-Cola Company (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.coca-cola.com/eg/en',
     checkedAt: '2026-12-04',
     note: 'YES. Coca-Cola is ruled boycotted by name (Ahmed\'s standing ruling) and is an American company.',
@@ -416,7 +421,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'KFC',
     company: 'Americana Group franchise (Yum! Brands US brand)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://egypt.kfc.me/',
     checkedAt: '2026-12-04',
     note: 'YES. KFC in Egypt is run by Americana Group, which Ahmed ruled boycotted (26/11), and KFC itself was on his boycott list (26/11 20:18). US brand + Americana franchisee - YES.',
@@ -442,7 +447,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Chipsy',
     prefixes: ['622103100'],
     company: 'PepsiCo (US - Chipsy is PepsiCo Egypt\'s chips brand; basis: PepsiCo\'s own 10-K, BX89)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Chipsy-Salt-Vinegar-Chips-45-56/dp/B0DX2HG69P',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent: Chipsy is PepsiCo Egypt\'s potato-chips brand (made by Chipsy for Food Industries, PepsiCo\'s Egyptian snacks arm); PepsiCo is boycotted (US incorporation/HQ per its own 10-K cover, read live in BX89). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm.',
@@ -496,19 +501,19 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Sunlight',
     company: 'Unilever (UK/Netherlands)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-04',
-    note: 'YES. Sunlight is a Unilever brand; Unilever is boycotted by name - parent flips. Sold in Egypt (Carrefour Egypt dishwashing category). Other sources: https://www.carrefouregypt.com/mafegy/en/c/NFEGY2302045.',
+    note: 'YES. Sunlight is a Unilever brand; Unilever is boycotted by name - parent flips. Sold in Egypt (Carrefour Egypt dishwashing category). Other sources: https://www.carrefouregypt.com/mafegy/en/c/NFEGY2302045. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
     brand: 'Adidas',
     company: 'adidas AG (Germany)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.adidas.com.eg/en',
     checkedAt: '2026-12-04',
-    note: 'YES. Boycotted by Ahmed directly (Nov 29, 01:21). Official Egypt site adidas.com.eg.',
+    note: 'YES. Boycotted by Ahmed directly (Nov 29, 01:21). Official Egypt site adidas.com.eg. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
@@ -532,16 +537,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'H&M',
     company: 'Hennes & Mauritz AB (Sweden)',
-    tier: 'egypt-press-documented',
+    tier: 'owner-ruling',
     source: 'https://eg.hm.com/en/',
     checkedAt: '2026-12-04',
-    note: 'YES. Boycotted by Ahmed directly (Nov 29, 01:21: \'H&M\' named boycotted). Official Egypt store eg.hm.com.',
+    note: 'YES. Boycotted by Ahmed directly (Nov 29, 01:21: \'H&M\' named boycotted). Official Egypt store eg.hm.com. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
     brand: 'PepsiCo',
     company: 'PepsiCo Inc (US - North Carolina inc., Purchase NY, per its own 10-K cover)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm',
     checkedAt: '2026-12-04',
     note: 'Basis upgrade only (verdict stays YES). Official-grade source: PepsiCo\'s own SEC 10-K cover (FY2025, period ended Dec 27 2025), read live - incorporated in North Carolina; principal executive offices Purchase, New York. YES under Ahmed\'s nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). This hardens the basis that Quaker (BX86) and other PepsiCo parent-flip rows inherit.',
@@ -577,7 +582,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Cadbury',
     prefixes: ['762220173'],
     company: 'Mondelez International (USA)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.mondelezinternational.com/our-brands/cadbury/',
     checkedAt: '2026-12-01',
     note: 'Cadbury is listed as a Mondelez International brand on its own brand page. Mondelez Egypt, a Mondelez International business, is on https://www.mondelezinternational.com/egypt/ .',
@@ -586,16 +591,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Danone',
     company: 'Danone SA (France)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-04',
-    note: 'YES. Danone is boycotted by name under the criteria; already applied to Aptamil/Bebelac in BX132. This rows the parent explicitly.',
+    note: 'YES. Danone is boycotted by name under the criteria; already applied to Aptamil/Bebelac in BX132. This rows the parent explicitly. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
     brand: 'Netflix',
     company: 'Netflix Inc (USA)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.netflix.com/eg/',
     checkedAt: '2026-12-04',
     note: 'YES, availability restored with a page and a price. netflix.com/eg, read live 4 December 2026, shows the Egyptian sign-up page with "Starts at $8.99. Cancel anytime." Netflix prices Egypt in US dollars. Corrects BX142-001 only on the availability sentence, verdict unchanged.',
@@ -622,7 +627,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'L\'Oréal',
     company: 'L\'Oreal SA (registered Israeli subsidiary)',
-    tier: 'albadeel-boycott-list',
+    tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520041757',
     checkedAt: '2026-12-04',
     note: 'YES. Registered Israeli subsidiary: L\'Oreal Israel Ltd (520041757, read live). Boycotted parent; L\'Oreal Egypt is an official subsidiary operation. Other sources: https://www.loreal.com/en/egypt/.',
@@ -640,7 +645,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Glad',
     company: 'Clorox Company (USA)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.jumia.com.eg/ar/glad/',
     checkedAt: '2026-12-04',
     note: 'YES, availability verified, correcting BX241-008. Retailer: Jumia Egypt, Arabic page. The Glad category page, re-read 4 December 2026, lists items at 74.99 and 162.00 Egyptian pounds. Buyable in Egypt. Earlier "listing only" was the scan bug.',
@@ -649,10 +654,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Zest',
     company: 'Unilever (not Sodalis)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.zest.com.mx/about.html',
     checkedAt: '2026-12-04',
-    note: 'YES, and the ownership in the row was wrong. Zest is Unilever, not Sodalis USA: the brand-s own Mexican site is titled Unilever Zest and names Unilever, and Reuters reported P and G selling its Camay and Zest soap brands to Unilever. So Zest follows the Unilever ruling and is YES, not on a Sodalis attribution. Nothing found anywhere tying Zest to Sodalis, so that attribution should be dropped rather than replaced with a guess. Other sources: https://www.reuters.com/article/business/p-g-to-sell-soap-brands-camay-and-zest-to-unilever-idUSKBN0K01OM/.',
+    note: 'YES, and the ownership in the row was wrong. Zest is Unilever, not Sodalis USA: the brand-s own Mexican site is titled Unilever Zest and names Unilever, and Reuters reported P and G selling its Camay and Zest soap brands to Unilever. So Zest follows the Unilever ruling and is YES, not on a Sodalis attribution. Nothing found anywhere tying Zest to Sodalis, so that attribution should be dropped rather than replaced with a guess. Other sources: https://www.reuters.com/article/business/p-g-to-sell-soap-brands-camay-and-zest-to-unilever-idUSKBN0K01OM/. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
@@ -864,7 +869,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Lay\'s',
     company: 'PepsiCo (US - boycotted; basis: PepsiCo\'s own 10-K, BX89)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Lays-Stax-Potato-Crisps-95370646/dp/B09BDM2HCZ',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent: Lay\'s is a PepsiCo (Frito-Lay) brand; PepsiCo is boycotted (own 10-K cover, BX89). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm.',
@@ -1055,10 +1060,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'IKEA',
     company: 'IKEA / Ingka Group (Netherlands/Sweden)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.ikea.com/eg/en/',
     checkedAt: '2026-12-04',
-    note: 'YES. Boycotted by Ahmed directly (Nov 29, 01:21). Official Egypt site ikea.com/eg.',
+    note: 'YES. Boycotted by Ahmed directly (Nov 29, 01:21). Official Egypt site ikea.com/eg. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
@@ -1108,7 +1113,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Philips',
     company: 'Koninklijke Philips N.V. (Netherlands)',
-    tier: 'albadeel-boycott-list',
+    tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/512695560',
     checkedAt: '2026-12-03',
     note: 'Koninklijke Philips has active registered Israeli subsidiaries, incl. Philips Medical Systems Technologies Ltd (reg. 512695560, active, incorporated 1998), and operates philips.com.eg for Egypt. Israeli-subsidiary rule gives YES; boycotted parent flips the brand. Other sources: https://www.philips.com.eg/en/.',
@@ -1117,7 +1122,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Chiclets',
     company: 'Mondelez International (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.mondelezinternational.com/our-brands',
     checkedAt: '2026-12-04',
     note: 'YES. Chiclets is a Mondelez brand; Mondelez is American and boycotted - parent flips the brand. Retails in Egypt (Carrefour Egypt). Other sources: https://www.carrefouregypt.com/mafegy/en/chewing-gum/chiclets-gum-mint-new-10p/p/412513.',
@@ -1126,7 +1131,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Dasani',
     company: 'Coca-Cola Co (US - boycotted, parent evidence on file)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Dasani-Dasani-1-5L-12-Plastic-Bottles/dp/B017BOH3QQ',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent (Coca-Cola, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Dasani-Water-Bottle-Package-Pieces/dp/B08YXTHTN4.',
@@ -1162,7 +1167,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Doritos',
     company: 'PepsiCo (US - boycotted; basis: PepsiCo\'s own 10-K, BX89)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/Doritos/s?k=Doritos',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent: Doritos is a PepsiCo (Frito-Lay) brand; PepsiCo is boycotted (own 10-K cover, BX89). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm.',
@@ -1171,7 +1176,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Cheetos',
     company: 'PepsiCo (US - boycotted; basis: PepsiCo\'s own 10-K, BX89)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Cheetos-Crunchy-Flamin-Cheese-Flavoured/dp/B0764JSNVL',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent: Cheetos is a PepsiCo (Frito-Lay) brand; PepsiCo is boycotted (own 10-K cover, BX89). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm.',
@@ -1198,7 +1203,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Pringles',
     company: 'Kellanova (US - incorporated in Delaware, HQ 412 N. Wells Street, Chicago, Illinois, per its own 10-K cover)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/55067/000162828025007118/k-20241228.htm',
     checkedAt: '2026-12-04',
     note: 'YES under Ahmed\'s nationality criterion (voice notes Nov 27 01:07-01:09: an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة»). CORRECTS my BX67 framing, which wrongly called the basis unsupported: US nationality alone boycotts under his rules, no Israeli-ops evidence needed. Official source read live: the company\'s own SEC 10-K cover page. UPGRADE the existing albadeel-sourced row\'s evidence in place (verdict stays YES); if no row exists, treat as ADD (retail presence in Egypt is established for these brands). Kellanova 10-K cover (FY2024): incorporated in Delaware; principal executive offices Chicago, Illinois.',
@@ -1207,7 +1212,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Oreo',
     company: 'Mondelez International, Inc. (US - incorporated in Virginia, HQ 905 West Fulton Market, Chicago, Illinois, per its own 10-K cover)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm',
     checkedAt: '2026-12-04',
     note: 'YES under Ahmed\'s nationality criterion (voice notes Nov 27 01:07-01:09: an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة»). CORRECTS my BX67 framing, which wrongly called the basis unsupported: US nationality alone boycotts under his rules, no Israeli-ops evidence needed. Official source read live: the company\'s own SEC 10-K cover page. UPGRADE the existing albadeel-sourced row\'s evidence in place (verdict stays YES); if no row exists, treat as ADD (retail presence in Egypt is established for these brands). Mondelez 10-K cover (FY2025): incorporated in Virginia; principal executive offices Chicago, Illinois.',
@@ -1240,7 +1245,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Flake',
     company: 'Cadbury / Mondelez International (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/',
     checkedAt: '2026-12-01',
     tierSource: 'transcript'
@@ -1265,7 +1270,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Snickers',
     company: 'Mars, Incorporated (US, private)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.israel.com/companies/512478041',
     checkedAt: '2026-12-04',
     note: 'CORRECTS the registry number cited in the original patch: it wrongly listed israel.com/companies/513432419, which is \'Mars Pacific International Trade Ltd\' (Nof HaGalil, 2003) - not linkable to Mars, Inc. Verified live today: the Mars confectionery entity is Mars Wrigley Israel Ltd, reg. 512478041, active, Ra\'anana, incorporated 1997. Mars Wrigley Israel Ltd is Mars\'s registered Israeli confectionery subsidiary; mars.com\'s brands page lists the brand. Israeli-subsidiary rule gives YES; boycotted parent flips the brand. Other sources: https://www.mars.com/about/brands.',
@@ -1283,7 +1288,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Mirinda',
     company: 'PepsiCo (US - boycotted; basis: PepsiCo\'s own 10-K, BX89)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Mirinda-Orange-Soft-Drink-Bottle/dp/B07MM4SQ2Y',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent: Mirinda is a PepsiCo brand; PepsiCo is boycotted (US incorporation/HQ per its own 10-K cover, read live in BX89). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm.',
@@ -1301,10 +1306,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Activia',
     company: 'Danone SA',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-04',
-    note: 'YES. Activia is a Danone brand; Danone is boycotted by name - parent flips. Retails in Egypt (Carrefour Egypt). Other sources: https://www.carrefouregypt.com/mafegy/en/full-fat-yogurt/activia-yogurt-plain-85g-6pc/p/665782.',
+    note: 'YES. Activia is a Danone brand; Danone is boycotted by name - parent flips. Retails in Egypt (Carrefour Egypt). Other sources: https://www.carrefouregypt.com/mafegy/en/full-fat-yogurt/activia-yogurt-plain-85g-6pc/p/665782. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
@@ -1337,7 +1342,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Halls',
     company: 'Mondelez International, Inc. (US - incorporated in Virginia, HQ 905 West Fulton Market, Chicago, Illinois, per its own 10-K cover)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm',
     checkedAt: '2026-12-04',
     note: 'YES under Ahmed\'s nationality criterion (voice notes Nov 27 01:07-01:09: an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة»). CORRECTS my BX67 framing, which wrongly called the basis unsupported: US nationality alone boycotts under his rules, no Israeli-ops evidence needed. Official source read live: the company\'s own SEC 10-K cover page. UPGRADE the existing albadeel-sourced row\'s evidence in place (verdict stays YES); if no row exists, treat as ADD (retail presence in Egypt is established for these brands). Mondelez 10-K cover (FY2025): incorporated in Virginia; principal executive offices Chicago, Illinois.',
@@ -1391,7 +1396,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Aquafina',
     company: 'PepsiCo Inc (US - boycotted, 10-K basis upgraded in BX89)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Aquafina-Drinking-Water-Recyclable-330Ml/dp/B088D294TP',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent (PepsiCo, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Aquafina-Natural-Water-Bottles-Liter/dp/B087CNNXH3.',
@@ -1537,7 +1542,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Costa Coffee',
     company: 'Costa Coffee (The Coca-Cola Company, US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d9%83%d9%88%d9%83%d8%a7%d9%83%d9%88%d9%84%d8%a7-coca-cola/',
     checkedAt: '2026-12-01',
     tierSource: 'inferred-from-note'
@@ -1563,7 +1568,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Ritz',
     company: 'Ritz (Mondelēz International, US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/',
     checkedAt: '2026-12-01',
     tierSource: 'inferred-from-note'
@@ -1571,7 +1576,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Gatorade',
     company: 'Gatorade (PepsiCo, US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/',
     checkedAt: '2026-12-01',
     tierSource: 'inferred-from-note'
@@ -1579,7 +1584,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Häagen-Dazs',
     company: 'General Mills (US) brand, made by Froneri - boycotted on both counts',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.generalmills.com/our-food/brands/haagen-dazs',
     checkedAt: '2026-12-04',
     note: ', closing the hold. General Mills\' own brands page carries Haagen-Dazs (read live today) and General Mills is American, boycotted under Ahmed\'s nationality criterion; separately the brand is made by Froneri, the Nestle joint venture, and Nestle is boycotted by name with a stake in Froneri (Nestle\'s own release, read live today). Boycotted twice over. Egyptian retail: Carrefour Egypt runs a Haagen-Dazs ice-cream section and lists individual 100g tubs (read live today); no per-item price was printed on the page I opened, so this row makes no price claim. Other sources: https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri, https://www.carrefouregypt.com/mafegy/en/c/13439.',
@@ -1588,7 +1593,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Huggies',
     company: 'Kimberly-Clark (USA)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Huggies-Extra-Care-Newborn-Diapers/dp/B07SDWCZBH',
     checkedAt: '2026-12-04',
     note: 'YES, availability still not verified after re-check. The Huggies Extra Care newborn page on amazon.eg, re-read 4 December 2026, still reads "Currently unavailable". Listing only, real absence.',
@@ -1615,7 +1620,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Listerine',
     company: 'Kenvue (USA)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.jumia.com.eg/listerine/',
     checkedAt: '2026-12-04',
     note: 'YES, availability verified. Retailer: Jumia Egypt. The Listerine category page, read live 4 December 2026, lists items at EGP 143, 147 and 153. Buyable in Egypt.',
@@ -1624,7 +1629,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'MAC',
     company: 'MAC Cosmetics (The Estée Lauder Companies, US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.esteelauder.co.il/corp_info',
     checkedAt: '2026-12-03',
     note: 'Estee Lauder\'s own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (physical MAC stores, Mall of Egypt directory). Checked 03/12/2026.',
@@ -2149,11 +2154,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Nan',
     company: 'Nestle (NAN is Nestle\'s formula brand)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Nestle-NAN-Optipro-Follow-Formula/dp/B08ZSJZ8M8',
     checkedAt: '2026-12-04',
-    note: 'YES. Boycotted parent: Nestle (NAN is Nestle\'s formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Boycotted parent: Nestle (NAN is Nestle\'s formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Afia',
@@ -2311,7 +2316,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Fairy',
     company: 'Procter & Gamble (US - Fairy is a P&G brand; P&G boycotted with registered Israeli entity)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Dishwashing-Supplies-FAIRY-Home-Care-Cleaning/s?rh=n%3A21858053031%2Cp_89%3AFAIRY',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent: Fairy is a long-established P&G brand; P&G is boycotted (P&G Israel M.D.O., Israeli companies registry entity 513109249, read live in an earlier session). Egyptian retail on amazon.eg.',
@@ -2374,10 +2379,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Perrier',
     company: 'Nestle (Switzerland)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water',
     checkedAt: '2026-12-04',
-    note: 'YES. Perrier sits in Nestle\'s waters and premium beverages portfolio, on Nestle\'s own page; Nestle parent is already rowed YES.',
+    note: 'YES. Perrier sits in Nestle\'s waters and premium beverages portfolio, on Nestle\'s own page; Nestle parent is already rowed YES. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
@@ -2424,19 +2429,19 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Coffee mate',
     company: 'Nestle (Switzerland)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/coffee',
     checkedAt: '2026-12-04',
-    note: 'YES. Coffee-mate is a Nestle coffee brand listed on Nestle\'s own coffee-brand page; Nestle is already rowed YES (Nescafe, KitKat, Cerelac, Pure Life), so the brand follows the parent.',
+    note: 'YES. Coffee-mate is a Nestle coffee brand listed on Nestle\'s own coffee-brand page; Nestle is already rowed YES (Nescafe, KitKat, Cerelac, Pure Life), so the brand follows the parent. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
     brand: 'Bonjorno',
     company: 'Nestle SA (boycotted) - Nestle\'s own press release: acquired Caravan Marketing Company SAE, owner of the Bonjorno brand (2017); inaugurated Bonjorno coffee factory in Egypt (2019)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.nestle.com/media/news/nestle-signs-agreement-egyptian-instant-coffee-company-caravan',
     checkedAt: '2026-12-04',
-    note: 'YES. Boycotted parent flips the brand: Nestle\'s own press releases (read live) state Nestle acquired Caravan Marketing Company SAE, \'owner of the Bonjorno brand\' (Jan 2017) and inaugurated the Bonjorno coffee factory in Egypt (Jan 2019, EGP 250m investment). Nestle is boycotted under the criteria. Other sources: https://www.nestle.com/media/news/nestle-inaugurates-bonjorno-coffee-factory-egypt.',
+    note: 'YES. Boycotted parent flips the brand: Nestle\'s own press releases (read live) state Nestle acquired Caravan Marketing Company SAE, \'owner of the Bonjorno brand\' (Jan 2017) and inaugurated the Bonjorno coffee factory in Egypt (Jan 2019, EGP 250m investment). Nestle is boycotted under the criteria. Other sources: https://www.nestle.com/media/news/nestle-inaugurates-bonjorno-coffee-factory-egypt. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
@@ -2509,7 +2514,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Mondelez',
     company: 'Mondelez International (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/',
     checkedAt: '2026-12-01',
     tierSource: 'transcript'
@@ -2517,7 +2522,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'The Coca-Cola Company',
     company: 'The Coca-Cola Company (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a3%d8%b1%d9%88%d9%89-arwa/',
     checkedAt: '2026-12-01',
     tierSource: 'transcript'
@@ -2533,7 +2538,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Henkel',
     company: 'Henkel AG & Co. KGaA (Germany)',
-    tier: 'albadeel-boycott-list',
+    tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-03',
     note: '(verdict unchanged: YES). Evidence replaced with official-grade sources: Henkel\'s own 2025 information-on-shares lists \'Henkel Soad Ltd., Natanya, Israel, 100.00%\' - a wholly-owned registered Israeli subsidiary - plus the israel.com registry page (510494321). Supersedes the albadeel.org German-nationality rationale, which was the right verdict on a weak basis. Boycotted parent flips the brand. Other sources: https://www.israel.com/companies/510494321.',
@@ -2542,7 +2547,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Colgate-Palmolive',
     company: 'Colgate-Palmolive (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/speed-stick-%d8%b3%d8%a8%d9%8a%d8%af-%d8%b3%d8%aa%d9%8a%d9%83/',
     checkedAt: '2026-12-01',
     tierSource: 'transcript'
@@ -2550,7 +2555,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Procter & Gamble',
     company: 'Procter & Gamble (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/venus-gillette-%d8%ac%d9%8a%d9%84%d9%8a%d8%aa-%d9%81%d9%8a%d9%86%d9%88%d8%b3/',
     checkedAt: '2026-12-01',
     tierSource: 'transcript'
@@ -2611,10 +2616,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Hugo Boss',
     company: 'Hugo Boss AG (Germany)',
-    tier: 'community-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.hugoboss.com/eg/en/home',
     checkedAt: '2026-12-04',
-    note: 'YES. Boycotted by Ahmed directly (Nov 29 11:52: \'كل دول مقاطعة\'). Official Egypt site hugoboss.com/eg.',
+    note: 'YES. Boycotted by Ahmed directly (Nov 29 11:52: \'كل دول مقاطعة\'). Official Egypt site hugoboss.com/eg. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
@@ -2638,7 +2643,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Clorox',
     company: 'Clorox Company (USA)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.carrefouregypt.com/mafegy/ar/bleach/clorox-bleach-1-89l/p/4676',
     checkedAt: '2026-12-04',
     note: 'YES, availability verified. Retailer: Carrefour Egypt. Clorox bleach 1.89 litre product page, read live 4 December 2026, shows EGP 56. Buyable in Egypt.',
@@ -2665,7 +2670,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Cadbury Dairy Milk',
     company: 'Mondelez International, Inc. (US - incorporated in Virginia, HQ 905 West Fulton Market, Chicago, Illinois, per its own 10-K cover)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm',
     checkedAt: '2026-12-04',
     note: 'YES under Ahmed\'s nationality criterion (voice notes Nov 27 01:07-01:09: an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة»). CORRECTS my BX67 framing, which wrongly called the basis unsupported: US nationality alone boycotts under his rules, no Israeli-ops evidence needed. Official source read live: the company\'s own SEC 10-K cover page. UPGRADE the existing albadeel-sourced row\'s evidence in place (verdict stays YES); if no row exists, treat as ADD (retail presence in Egypt is established for these brands). Mondelez 10-K cover (FY2025): incorporated in Virginia; principal executive offices Chicago, Illinois.',
@@ -2683,7 +2688,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Red Bull',
     company: 'Red Bull GmbH (Austria) - registered Israeli subsidiary Red Bull (Israel) Ltd (513975508)',
-    tier: 'albadeel-boycott-list',
+    tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Red-Bull-Energy-Drink-250ml/dp/B0013G3I7W',
     checkedAt: '2026-12-04',
     note: 'YES. Registered Israeli subsidiary: Red Bull (Israel) Ltd, company number 513975508, entity page read live on the Israeli companies registry. Registered Israeli subsidiary = boycotted under the criteria. Egyptian retail on amazon.eg. Other sources: https://www.israel.com/companies/513975508.',
@@ -2708,11 +2713,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Nutella',
     company: 'Ferrero Group (Italy)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-04',
-    note: 'YES. Nutella is a Ferrero brand and Ahmed ruled Ferrero boycotted (Nov 29); the brand follows the parent.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Nutella is a Ferrero brand and Ahmed ruled Ferrero boycotted (Nov 29); the brand follows the parent. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'AJAX',
@@ -2744,7 +2749,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Cheetos crunchy',
     company: 'PepsiCo (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%aa%d8%b4%d9%8a%d8%aa%d9%88%d8%b3-cheetos/',
     checkedAt: '2026-12-01',
     tierSource: 'inferred-from-note'
@@ -2761,7 +2766,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: '7UP, Pepsi',
     company: 'PepsiCo (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%b3%d9%81%d9%86-%d8%a2%d8%a8-7up/',
     checkedAt: '2026-12-01',
     note: 'PepsiCo-Strauss control moved to Strauss Oct 2026 (intellinews); SEC 10-K exhibit 21 still lists a PepsiCo-Strauss entity. US-company rule still applies.',
@@ -2778,7 +2783,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'cadbyry',
     company: 'Mondelez International (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/',
     checkedAt: '2026-12-01',
     tierSource: 'transcript'
@@ -2786,7 +2791,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Daim',
     company: 'Mondelez International (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/',
     checkedAt: '2026-12-01',
     tierSource: 'inferred-from-note'
@@ -2803,7 +2808,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Coco pops',
     company: 'Mars (acquired Kellanova/Kellogg\'s Dec 2025) (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a8%d8%b1%d9%86%d8%ac%d9%84%d8%b2-pringles/',
     checkedAt: '2026-12-01',
     tierSource: 'transcript'
@@ -2896,7 +2901,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'LU',
     company: 'Mondelēz International (United States)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/',
     checkedAt: '2026-12-01',
     tierSource: 'inferred-from-note'
@@ -3000,30 +3005,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-11-30',
     tierSource: 'inferred-from-note'
   },
-  {
-    brand: 'Migros',
-    company: 'Federation of Migros Cooperatives (CH)',
-    tier: 'not-boycotted-verified',
-    source: 'https://corporate.migros.ch/en/about-us',
-    checkedAt: '2026-11-30',
-    tierSource: 'transcript'
-  },
+
   {
     brand: 'Milky Way',
     company: 'Mars, Incorporated (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d9%85%d8%a7%d8%b1%d8%b3-mars/',
     checkedAt: '2026-12-01',
     tierSource: 'transcript'
   },
-  {
-    brand: 'Monini',
-    company: 'Monini S.p.A. (family-owned) (IT)',
-    tier: 'not-boycotted-verified',
-    source: 'https://www.monini.com/wp-content/uploads/2025/06/Monini_Brochure-2021_ENG_es_low.pdf',
-    checkedAt: '2026-11-30',
-    tierSource: 'transcript'
-  },
+
   {
     brand: 'Morrisons',
     company: 'Clayton, Dubilier & Rice (CD&R) (US (owner) / UK)',
@@ -3035,7 +3026,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Mountain dew',
     company: 'PepsiCo (US) - Mountain Dew is a PepsiCo brand',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.pepsico.com/brands/mountain-dew',
     checkedAt: '2026-12-04',
     note: 'PepsiCo\'s own brands page carries Mountain Dew (read live today); PepsiCo is boycotted under Ahmed\'s ruling of 26/11 (PepsiCo incl. Lipton), so the brand follows the parent. No registration number is cited for PepsiCo - the basis is the by-name ruling, not an Israeli registration. Egyptian retail: noon Egypt lists \'Mountain Dew Double Kick Citrus-Flavored Soft Drink 355ml\' at EGP 23.84 (read live today). Other sources: https://www.noon.com/egypt-en/search/?q=mountain+dew. Price read on https://www.noon.com/egypt-en/search/?q=mountain+dew today; that page is the brand\'s own Jumia shelf and is the page the integrator should re-read.',
@@ -3060,7 +3051,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Ogx beauty pure and simple',
     company: 'Kenvue (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/neutrogena-%d9%86%d9%8a%d8%aa%d8%b1%d9%88%da%86%d9%8a%d9%86%d8%a7/',
     checkedAt: '2026-12-01',
     tierSource: 'transcript'
@@ -3068,7 +3059,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Palette',
     company: 'Henkel AG & Co. KGaA (Germany)',
-    tier: 'albadeel-boycott-list',
+    tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-03',
     note: '(verdict unchanged: YES). Evidence replaced with official-grade sources: Henkel\'s own 2025 information-on-shares lists \'Henkel Soad Ltd., Natanya, Israel, 100.00%\' - a wholly-owned registered Israeli subsidiary - plus the israel.com registry page (510494321). Supersedes the albadeel.org German-nationality rationale, which was the right verdict on a weak basis. Boycotted parent flips the brand. Other sources: https://www.israel.com/companies/510494321.',
@@ -3085,7 +3076,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'PepsiCo Inc.',
     company: 'PepsiCo, Inc. (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/',
     checkedAt: '2026-12-01',
     note: 'PepsiCo-Strauss control moved to Strauss Oct 2026 (intellinews); SEC 10-K exhibit 21 still lists a PepsiCo-Strauss entity. US-company rule still applies.',
@@ -3128,7 +3119,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Puritan\'s Pride',
     company: 'Puritan\'s Pride (Holbrook NY; listed under Nestlé Health Science) (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/',
     checkedAt: '2026-12-01',
     tierSource: 'inferred-from-note'
@@ -3136,7 +3127,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Quaker',
     company: 'PepsiCo Inc (US - boycotted, parent evidence on file from earlier batches)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Quaker-Quick-Cooking-White-Oats/dp/B07M8BK5ZP',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent (PepsiCo, established with primary source in earlier batches) flips the brand. Quaker is a PepsiCo brand. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Quaker-Whole-Oats-1-kilogram/dp/B08BPY8XGS.',
@@ -3161,7 +3152,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Schwarzkopf',
     company: 'Henkel AG & Co. KGaA (Germany)',
-    tier: 'albadeel-boycott-list',
+    tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf',
     checkedAt: '2026-12-03',
     note: '(verdict unchanged: YES). Evidence replaced with official-grade sources: Henkel\'s own 2025 information-on-shares lists \'Henkel Soad Ltd., Natanya, Israel, 100.00%\' - a wholly-owned registered Israeli subsidiary - plus the israel.com registry page (510494321). Supersedes the albadeel.org German-nationality rationale, which was the right verdict on a weak basis. Boycotted parent flips the brand. Other sources: https://www.israel.com/companies/510494321.',
@@ -3263,7 +3254,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Wilkinson',
     company: 'Edgewell Personal Care (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/carefree-%d9%83%d9%8a%d8%b1%d9%81%d8%b1%d9%8a/',
     checkedAt: '2026-12-01',
     tierSource: 'transcript'
@@ -3271,7 +3262,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Wilkinson Sword',
     company: 'Edgewell Personal Care Co (US - Missouri inc., Shelton CT, per its own 10-K cover)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Wilkinson-Sword-Intuition-Sensitive-Razor/dp/B01N5NK5DF',
     checkedAt: '2026-12-04',
     note: 'YES under Ahmed\'s nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company\'s own SEC 10-K cover, read live. Edgewell 10-K cover (FY2026, period ended Sep 30 2026): incorporated in Missouri; principal executive offices Shelton, Connecticut. Boycotted parent flips the brand (also covers Schick). Other sources: https://www.amazon.eg/-/en/Wilkinson-Sword-Intuition-Womens-Refills/dp/B01MZ8R4J0, https://www.sec.gov/Archives/edgar/data/1096752/000162828026073923/epc-20260930.htm.',
@@ -3288,7 +3279,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Wrigley',
     company: 'Mars, Incorporated (Wrigley) (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/',
     checkedAt: '2026-12-01',
     tierSource: 'inferred-from-note'
@@ -3305,7 +3296,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Temmy\'s',
     company: 'Kellanova (US) via Mass Food Group, acquired 2015',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.prnewswire.com/news-releases/kellogg-company-acquires-mass-food-group-egypts-leading-cereal-company-300149679.html',
     checkedAt: '2026-12-04',
     note: 'YES. Temmy\'s is the brand of Mass Food Group, the Cairo cereal maker Kellogg Company bought outright in September 2015 for about 50 million dollars - Kellogg\'s own release names Temmy\'s cereals and NutriFit bars as Mass Food\'s brands and quotes the founding El Bahay family on the sale. Kellogg/Kellanova is boycotted in this file, so the Egyptian-looking cereal is YES. Mass Food\'s own about page still presents the company as the 1996 Egyptian pioneer of extruded cereals and does not mention the sale, which is exactly why the acquisition release matters. No divestment of Mass Food turned up in a search. Egyptian shelves: Temmy\'s Corn Flakes 225g EGP 61.99, 425g EGP 108.99, 850g EGP 204.99, Choco Pillow 400g EGP 154.99, Choco Scoops 300g EGP 92.99 at Carrefour. Other sources: https://buymassry.com/temmys/about-us/, https://www.carrefouregypt.com/mafegy/en/c/FEGY1720000.',
@@ -3314,11 +3305,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Tic Tac',
     company: 'Ferrero Group (Italy)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-04',
-    note: 'YES. Tic Tac is a Ferrero brand; Ferrero is ruled boycotted (Nov 29), so the brand follows the parent.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Tic Tac is a Ferrero brand; Ferrero is ruled boycotted (Nov 29), so the brand follows the parent. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Power Crunch',
@@ -3340,10 +3331,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Evian',
     company: 'Danone (France)',
-    tier: 'not-boycotted-verified',
+    tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-04',
-    note: 'YES. Evian is Danone\'s water brand and Danone is ruled boycotted (Ahmed, Dec 1) - the brand follows the parent.',
+    note: 'YES. Evian is Danone\'s water brand and Danone is ruled boycotted (Ahmed, Dec 1) - the brand follows the parent. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
     tierSource: 'transcript'
   },
   {
@@ -3764,7 +3755,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Victoria’s Secret فيكتوريا سيكريت',
     company: 'Victoria\'s Secret & Co (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://albadeel.org/victorias-secret-%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1%d9%8a%d8%a7-%d8%b3%d9%8a%d9%83%d8%b1%d9%8a%d8%aa/',
     checkedAt: '2026-12-01',
     note: 'US company; no Israeli subsidiary checked',
@@ -3809,10 +3800,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Raffaello رافايلو',
     company: '',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://albadeel.org/raffaello-%d8%b1%d8%a7%d9%81%d8%a7%d9%8a%d9%84%d9%88/',
-    checkedAt: '2026-12-01',
-    tierSource: 'inferred-from-note'
+    checkedAt: '2026-12-04',
+    note: ' Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Thorntons ثورنتون',
@@ -4093,7 +4085,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: '7Days',
     company: 'Mondelez International (US) via Chipita Global S.A.',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-completes-acquisition-chipita-global-sa/',
     checkedAt: '2026-12-04',
     note: 'YES. 7 Days is Chipita\'s croissant brand, and Mondelez International completed its acquisition of Chipita Global on 3 January 2022 per Mondelez\'s own investor release, so the brand sits with a boycotted parent. Sold in Egypt: not on the Carrefour or Jumia shelves I checked, but an Egyptian grocery site lists 7 Days croissant vanilla at EGP 79.50, and it also reaches Egypt through import listings, so availability is real but thin - the note is the honest picture rather than a shelf claim. Other sources: https://www.confectioneryproduction.com/news/38162/mondelez-completes-deal-for-greek-snacks-business-chipita-global/, https://tamwenatelzekrayat.com/products/7-days-croussant-vanilla.',
@@ -4552,20 +4544,20 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Kérastase',
     company: 'L\'Oreal SA (France) - Kerastase is in L\'Oreal\'s Professional Products Division',
-    tier: 'israeli-registered-subsidiary',
+    tier: 'owner-ruling',
     source: 'https://www.loreal.com/en/professional-products-division/kerastase/',
     checkedAt: '2026-12-04',
-    note: '(verdict unchanged: YES). Upgrades BX239-005 Kerastase, which was YES with availability unverified - the availability half is now filled. L\'Oreal\'s own brand page for Kerastase (read live today); parent boycotted via L\'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia\'s Kerastase storefront lists \'Discipline Masque Oleo-Relax 200ml\' at EGP 2,492.00 and \'Genesis Bain Hydra-Fortifiant 250ml\' at EGP 2,075.00 (read live today). Other sources: https://www.jumia.com.eg/kerastase/. Price read on https://www.jumia.com.eg/kerastase/ today; that page is the brand\'s own Jumia shelf and is the page the integrator should re-read.',
-    tierSource: 'inferred-from-note'
+    note: '(verdict unchanged: YES). Upgrades BX239-005 Kerastase, which was YES with availability unverified - the availability half is now filled. L\'Oreal\'s own brand page for Kerastase (read live today); parent boycotted via L\'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia\'s Kerastase storefront lists \'Discipline Masque Oleo-Relax 200ml\' at EGP 2,492.00 and \'Genesis Bain Hydra-Fortifiant 250ml\' at EGP 2,075.00 (read live today). Other sources: https://www.jumia.com.eg/kerastase/. Price read on https://www.jumia.com.eg/kerastase/ today; that page is the brand\'s own Jumia shelf and is the page the integrator should re-read. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Lancôme',
     company: 'L Oreal (France)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.mallofegypt.com/en/stores/lancme',
     checkedAt: '2026-12-04',
-    note: 'YES, availability not verified. Source is a Mall of Egypt store listing with no price; noon Egypt returns Lancome perfumes but the product titles do not name the brand, so I did not treat them as verified. Needs a retailer page with the brand named and a price.',
-    tierSource: 'inferred-from-note'
+    note: 'YES, availability not verified. Source is a Mall of Egypt store listing with no price; noon Egypt returns Lancome perfumes but the product titles do not name the brand, so I did not treat them as verified. Needs a retailer page with the brand named and a price. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Yves Saint Laurent Beauty',
@@ -4813,11 +4805,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Purina',
     company: 'Nestle SA (Switzerland) - ruled boycotted by name',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Cat-Supplies-Purina-Pet/s?rh=n%3A21860180031%2Cp_89%3APurina',
     checkedAt: '2026-12-04',
-    note: 'Purina is Nestle Purina PetCare (purina.com, a Nestle site); Nestle is ruled boycotted by name under the standing rulings, so its brands flip YES. Retailed in Egypt. Not on albadeel.org\'s boycott list. Other sources: https://www.amazon.eg/-/en/Purina-Friskies-Chicken-Vegetables-1-7kg/dp/B08WJL2V5L, https://www.purina.com/.',
-    tierSource: 'inferred-from-note'
+    note: 'Purina is Nestle Purina PetCare (purina.com, a Nestle site); Nestle is ruled boycotted by name under the standing rulings, so its brands flip YES. Retailed in Egypt. Not on albadeel.org\'s boycott list. Other sources: https://www.amazon.eg/-/en/Purina-Friskies-Chicken-Vegetables-1-7kg/dp/B08WJL2V5L, https://www.purina.com/. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Voltaren',
@@ -5272,7 +5264,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'DAC',
     company: 'Henkel (boycotted - own 2025 shares PDF: Henkel Soad Ltd., Natanya, 100%; BX65)',
-    tier: 'albadeel-boycott-list',
+    tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Dac-Disinfectant-Rose-4-5-Liters/dp/B07Q7YNLL5',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent (Henkel, established in BX65 with its own 2025 Information on Shares PDF) flips the brand: Dac is Henkel\'s disinfectant brand (Henkel\'s own brand pages, read live). NOTE: DAC is NOT an Egyptian brand - it is Henkel\'s. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Disinfectant-Lavender-Cleaner-liters-bacteria/dp/B07SJNY1JM, https://www.henkel.com/our-businesses/dac-27274, https://www.henkel-gcc.com/ar/brands-and-businesses/dac-656342.',
@@ -5506,7 +5498,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Wella',
     company: 'Coty (US - Wella is Coty\'s professional hair brand; Coty boycotted per its own 10-K cover)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/WELLA-KOLESTON-Color-Creme-Brown/dp/B07N7CV6HC',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent: Wella is a Coty brand; Coty is boycotted (US incorporation per its own 10-K cover, read live in BX79). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm.',
@@ -5821,29 +5813,29 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Aptamil',
     company: 'Danone (Aptamil is Danone\'s formula brand)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Aptamil-APTAMIL-1-400GM/dp/B09KLYV9C4',
     checkedAt: '2026-12-04',
-    note: 'YES. Boycotted parent: Danone (Aptamil is Danone\'s formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Boycotted parent: Danone (Aptamil is Danone\'s formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Bebelac',
     company: 'Danone (Bebelac is Danone\'s formula brand)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Bebelac-BEBELAC-1-400GM/dp/B0BBBN3NGG',
     checkedAt: '2026-12-04',
-    note: 'YES. Boycotted parent: Danone (Bebelac is Danone\'s formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Boycotted parent: Danone (Bebelac is Danone\'s formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'S-26',
     company: 'Nestle (S-26 is a Nestle/Wyeth formula brand)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/S26-Infant-Formula-0-6-months/dp/B0968YT6GK',
     checkedAt: '2026-12-04',
-    note: 'YES. Boycotted parent: Nestle (S-26 is a Nestle/Wyeth formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Boycotted parent: Nestle (S-26 is a Nestle/Wyeth formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Somat',
@@ -5857,7 +5849,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Clairol',
     company: 'Coty (US - Clairol is a Coty brand; Coty boycotted per its own 10-K cover)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Clairol-Permanent-Blonde-Color-Count/dp/B078Y219FC',
     checkedAt: '2026-12-04',
     note: 'YES. Boycotted parent: Clairol is a Coty brand; Coty is boycotted (US incorporation per its own 10-K cover, read live in BX79). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm.',
@@ -5875,7 +5867,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Schick',
     company: 'Edgewell Personal Care (US - Schick is Edgewell\'s razor brand; Edgewell boycotted per its own 10-K cover)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Schick-Hydro-Silk-Sensitive-Moisturizing/dp/B08FP82QS5',
     checkedAt: '2026-12-04',
     note: 'YES. US nationality: Schick is an Edgewell Personal Care brand; Edgewell is boycotted (US incorporation per its own 10-K cover, read live in BX79; same parent as Wilkinson Sword, rowed). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/1096752/000109675226000018/epc-20260930.htm.',
@@ -6253,11 +6245,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Temu',
     company: 'PDD Holdings',
-    tier: 'not-boycotted-verified',
+    tier: 'owner-ruling',
     source: 'https://www.temu.com/about-temu.html',
     checkedAt: '2026-12-04',
-    note: 'NO. Owned by PDD Holdings (temu.com/about). Israeli registry search \'Temu\' read live: all candidates are name-collisions (Tema Projects 512593450, Temcom 513861617, Tema Ad. 516454907).',
-    tierSource: 'inferred-from-note'
+    note: 'NO. Owned by PDD Holdings (temu.com/about). Israeli registry search \'Temu\' read live: all candidates are name-collisions (Tema Projects 512593450, Temcom 513861617, Tema Ad. 516454907). Owner ruling 04/12/2026 (Ahmed) supersedes the earlier NO: the brand is boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'AliExpress',
@@ -6955,11 +6947,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Flagyl',
     company: 'Sanofi SA',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.israel.com/companies/512645052',
     checkedAt: '2026-12-04',
-    note: 'YES. Flagyl is a Sanofi brand; boycotted parent (512645052) flips the brand. Widely sold in Egypt. Other sources: https://elsaeedpharmacyeg.com/product/telfast-120-mg-20tab.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Flagyl is a Sanofi brand; boycotted parent (512645052) flips the brand. Widely sold in Egypt. Other sources: https://elsaeedpharmacyeg.com/product/telfast-120-mg-20tab. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Sandoz',
@@ -7414,7 +7406,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Orbit',
     company: 'Mars Wrigley (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.mars.com/our-brands/mars-snacking',
     checkedAt: '2026-12-04',
     note: 'YES. Orbit is a Mars Wrigley brand (mars.com own brands page); Mars Wrigley is boycotted (512478041) - parent flips the brand. Sold in Egypt.',
@@ -7468,11 +7460,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Nutrilon',
     company: 'Danone SA (Nutricia)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-04',
-    note: 'YES. Nutrilon is Danone\'s Nutricia formula brand; boycotted parent flips. Formula range sold in Egypt. Other sources: https://www.amazon.eg/-/en/Nutrini-Drink-Powder-Vanilla-Flavour/dp/B08D9N9491.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Nutrilon is Danone\'s Nutricia formula brand; boycotted parent flips. Formula range sold in Egypt. Other sources: https://www.amazon.eg/-/en/Nutrini-Drink-Powder-Vanilla-Flavour/dp/B08D9N9491. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Jif',
@@ -8350,11 +8342,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Pepsodent',
     company: 'Unilever (UK/Netherlands)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-04',
-    note: 'YES. Pepsodent is a Unilever brand; Unilever is boycotted by name - parent flips. Sold in Egypt (Carrefour Egypt oral-care category). Other sources: https://www.carrefouregypt.com/mafegy/en/c/NFEGY2010000.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Pepsodent is a Unilever brand; Unilever is boycotted by name - parent flips. Sold in Egypt (Carrefour Egypt oral-care category). Other sources: https://www.carrefouregypt.com/mafegy/en/c/NFEGY2010000. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Sting',
@@ -8377,11 +8369,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Mega ice cream',
     company: 'Nestle (Switzerland)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.talabat.com/ar/egypt/talabat-mart/product/%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%8A%D8%AC%D8%A7-%D8%A2%D9%8A%D8%B3-%D9%83%D8%B1%D9%8A%D9%85-%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9-%D8%B9%D9%84%D9%89-%D8%B9%D8%B5%D8%A7%D8%8C-95-%D9%85%D9%84/s/900297',
     checkedAt: '2026-12-04',
-    note: 'YES. Mega ice cream is sold in Egypt as a Nestle product (Talabat Egypt lists \'Nestle Mega ice cream\' chocolate and vanilla sticks); Nestle is already boycotted - parent flips the brand. Resolves the earlier secondary-source park.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Mega ice cream is sold in Egypt as a Nestle product (Talabat Egypt lists \'Nestle Mega ice cream\' chocolate and vanilla sticks); Nestle is already boycotted - parent flips the brand. Resolves the earlier secondary-source park. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Google Pixel',
@@ -9376,38 +9368,38 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Softlan',
     company: 'Henkel AG & Co. KGaA (Germany)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://theeurostore24.com/softlan-fabric-softener',
     checkedAt: '2026-12-04',
-    note: 'YES. Softlan is a Henkel fabric-softener brand, and Henkel is already rowed YES as a parent - brand follows the parent.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Softlan is a Henkel fabric-softener brand, and Henkel is already rowed YES as a parent - brand follows the parent. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Bref',
     company: 'Henkel AG & Co. KGaA (Germany)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.henkel.com/our-businesses/bref-27602',
     checkedAt: '2026-12-04',
-    note: 'YES. Bref is Henkel\'s toilet-care brand on Henkel\'s own brand page; Henkel parent is already rowed YES, so the brand follows it.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Bref is Henkel\'s toilet-care brand on Henkel\'s own brand page; Henkel parent is already rowed YES, so the brand follows it. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'tesa',
     company: 'tesa SE / Beiersdorf AG (Germany)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.beiersdorf.com/brands/tesa',
     checkedAt: '2026-12-04',
-    note: 'YES. tesa is Beiersdorf\'s adhesives business; Beiersdorf brands (Nivea, Eucerin, Hansaplast) are already rowed YES, so tesa follows the same parent.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. tesa is Beiersdorf\'s adhesives business; Beiersdorf brands (Nivea, Eucerin, Hansaplast) are already rowed YES, so tesa follows the same parent. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Domex',
     company: 'Unilever (UK/Netherlands)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.hul.co.in/brands/home-care/domex/',
     checkedAt: '2026-12-04',
-    note: 'YES. Domex is Unilever\'s toilet cleaner (sold as Domestos in many markets); Unilever is boycotted by name, so the brand is YES. Other sources: https://www.unilever.com/brands/home-care/domestos/.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Domex is Unilever\'s toilet cleaner (sold as Domestos in many markets); Unilever is boycotted by name, so the brand is YES. Other sources: https://www.unilever.com/brands/home-care/domestos/. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Scott',
@@ -9466,11 +9458,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Simple',
     company: 'Unilever (UK/Netherlands)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.unilever.co.uk/brands/beauty-wellbeing/simple/',
     checkedAt: '2026-12-04',
-    note: 'YES. Simple is a Unilever skincare brand on Unilever\'s own brand page; Unilever is boycotted by name, so the brand follows.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Simple is a Unilever skincare brand on Unilever\'s own brand page; Unilever is boycotted by name, so the brand follows. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Carex',
@@ -9547,20 +9539,20 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Ferrero Rocher',
     company: 'Ferrero Group (Italy)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.ferrero.com/',
     checkedAt: '2026-12-04',
-    note: 'YES. Ahmed ruled Ferrero boycotted directly (Nov 29, 11:52, «كل دول مقاطعة»), overriding the earlier community-level grading. Ruled by the owner, not by nationality. Other sources: https://www.ferrero.com/int/en/our-brands.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Ahmed ruled Ferrero boycotted directly (Nov 29, 11:52, «كل دول مقاطعة»), overriding the earlier community-level grading. Ruled by the owner, not by nationality. Other sources: https://www.ferrero.com/int/en/our-brands. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Kinder',
     company: 'Ferrero Group (Italy)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-04',
-    note: 'YES. Kinder is Ferrero\'s children\'s chocolate line; Ferrero is ruled boycotted (Nov 29), so the line follows the parent.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Kinder is Ferrero\'s children\'s chocolate line; Ferrero is ruled boycotted (Nov 29), so the line follows the parent. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Bourjois',
@@ -10033,11 +10025,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Nescafe Dolce Gusto',
     company: 'Nestle (Switzerland)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/coffee',
     checkedAt: '2026-12-04',
-    note: 'YES. Dolce Gusto is Nestle\'s capsule coffee system, on Nestle\'s own coffee-brand page; Nestle parent is already rowed YES.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Dolce Gusto is Nestle\'s capsule coffee system, on Nestle\'s own coffee-brand page; Nestle parent is already rowed YES. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Goodyear',
@@ -10384,7 +10376,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Minute Maid',
     company: 'The Coca-Cola Company (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.coca-cola.com/eg/en/brands',
     checkedAt: '2026-12-04',
     note: 'YES. Minute Maid is a Coca-Cola juice brand, and Coca-Cola is ruled boycotted by name - the brand follows the parent.',
@@ -10393,7 +10385,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Pulpy',
     company: 'The Coca-Cola Company (US) / Coca-Cola HBC bottler',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://am.coca-colahellenic.com/en/our-24-7-portfolio/brands-a-z/Pulpy',
     checkedAt: '2026-12-04',
     note: 'YES. Pulpy is a Coca-Cola juice brand (listed in the Coca-Cola HBC portfolio, which includes Egypt) - Coca-Cola is ruled boycotted by name. Other sources: https://www.coca-cola.com/eg/en/brands.',
@@ -10402,11 +10394,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'San Pellegrino',
     company: 'Nestle (Switzerland)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water',
     checkedAt: '2026-12-04',
-    note: 'YES. San Pellegrino is part of Nestle\'s premium water portfolio; Nestle parent is already rowed YES.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. San Pellegrino is part of Nestle\'s premium water portfolio; Nestle parent is already rowed YES. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'The Cheesecake Factory',
@@ -10627,11 +10619,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Tissot',
     company: 'Tissot / Swatch Group (Switzerland)',
-    tier: 'not-boycotted-verified',
+    tier: 'owner-ruling',
     source: 'https://www.tissotwatches.com/',
     checkedAt: '2026-12-04',
-    note: 'NO. Tissot is a Swatch Group brand (Switzerland), and Swatch is already rowed NO - no Israeli subsidiary, no own operations, no BDS listing. Registry collision rejected: Tisot Ltd 514947530.',
-    tierSource: 'inferred-from-note'
+    note: 'NO. Tissot is a Swatch Group brand (Switzerland), and Swatch is already rowed NO - no Israeli subsidiary, no own operations, no BDS listing. Registry collision rejected: Tisot Ltd 514947530. Owner ruling 04/12/2026 (Ahmed) supersedes the earlier NO: the brand is boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Daniel Wellington',
@@ -10645,11 +10637,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Omega',
     company: 'Omega SA / Swatch Group (Switzerland)',
-    tier: 'not-boycotted-verified',
+    tier: 'owner-ruling',
     source: 'https://www.omegawatches.com/',
     checkedAt: '2026-12-04',
-    note: 'NO. Omega is a Swatch Group brand (Switzerland), same parent as Swatch which is already rowed NO. Registry collisions rejected: JRN Watches 513605709, Orlando Watches 516193067, אומגה מיסבים 510781891.',
-    tierSource: 'inferred-from-note'
+    note: 'NO. Omega is a Swatch Group brand (Switzerland), same parent as Swatch which is already rowed NO. Registry collisions rejected: JRN Watches 513605709, Orlando Watches 516193067, אומגה מיסבים 510781891. Owner ruling 04/12/2026 (Ahmed) supersedes the earlier NO: the brand is boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Pandora',
@@ -11644,11 +11636,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Kinder Bueno',
     company: 'Ferrero Group (Italy) - ruled boycotted by Ahmed (29/11)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/kinder-bueno12-5g/p/688897',
     checkedAt: '2026-12-04',
-    note: '(verdict unchanged: YES). Adds an Egyptian supermarket price to the Kinder row already in the file (BX248): Carrefour Egypt lists \'Kinder Bueno Chocolate 12.5g\' at EGP 27.99 (read live today). Ferrero is boycotted by Ahmed\'s own ruling of 29/11, so the basis is unchanged.',
-    tierSource: 'inferred-from-note'
+    note: '(verdict unchanged: YES). Adds an Egyptian supermarket price to the Kinder row already in the file (BX248): Carrefour Egypt lists \'Kinder Bueno Chocolate 12.5g\' at EGP 27.99 (read live today). Ferrero is boycotted by Ahmed\'s own ruling of 29/11, so the basis is unchanged. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'UNO',
@@ -11689,11 +11681,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Kinder Country',
     company: 'Ferrero (Italy/Luxembourg)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/kinder-chocolate-w-cereal-23-5g-20/p/480718',
     checkedAt: '2026-12-04',
-    note: 'YES. New row, a Ferrero line not previously rowed by name. Ahmed ruled Ferrero boycotted on 29 November, all its countries and brands. On an Egyptian shelf: the Kinder Country 23.5 g 20-pack page on Carrefour Egypt, read live 4 December 2026, shows EGP 596.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. New row, a Ferrero line not previously rowed by name. Ahmed ruled Ferrero boycotted on 29 November, all its countries and brands. On an Egyptian shelf: the Kinder Country 23.5 g 20-pack page on Carrefour Egypt, read live 4 December 2026, shows EGP 596. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Gillette Mach3',
@@ -11725,11 +11717,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Kinder Joy',
     company: 'Ferrero (Italy/Luxembourg)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.carrefouregypt.com/mafegy/en/kids-chocolates/kinder-joy-choco-for-boys-20g/p/419556',
     checkedAt: '2026-12-04',
-    note: 'YES. New row, a Ferrero line not previously rowed by name. Ahmed ruled Ferrero boycotted on 29 November, all its countries and brands. On an Egyptian shelf: the Kinder Joy 20 g page on Carrefour Egypt, read live 4 December 2026, shows EGP 54, with a 16-pack also listed.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. New row, a Ferrero line not previously rowed by name. Ahmed ruled Ferrero boycotted on 29 November, all its countries and brands. On an Egyptian shelf: the Kinder Joy 20 g page on Carrefour Egypt, read live 4 December 2026, shows EGP 54, with a 16-pack also listed. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Monopoly',
@@ -11779,20 +11771,20 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Peptamen',
     company: 'Nestle SA (Switzerland) - Peptamen is a Nestle Health Science brand',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.nestlehealthscience.com/brands/peptamen',
     checkedAt: '2026-12-04',
-    note: 'Nestle Health Science\'s own global site carries Peptamen as a brand (nestlehealthscience.com/brands/peptamen, read live today). Nestle is boycotted by name under the criteria (Nescafe, KitKat, Cerelac and other Nestle rows already YES), so the brand follows the parent. Egyptian retail: Jumia\'s official Nestle storefront lists \'NESTLE Peptamen Junior Milk Powder 400g - Specialized Nutritional Formula for Children\' at EGP 1,850.00 (read live today). Other sources: https://www.jumia.com.eg/nestle/.',
-    tierSource: 'inferred-from-note'
+    note: 'Nestle Health Science\'s own global site carries Peptamen as a brand (nestlehealthscience.com/brands/peptamen, read live today). Nestle is boycotted by name under the criteria (Nescafe, KitKat, Cerelac and other Nestle rows already YES), so the brand follows the parent. Egyptian retail: Jumia\'s official Nestle storefront lists \'NESTLE Peptamen Junior Milk Powder 400g - Specialized Nutritional Formula for Children\' at EGP 1,850.00 (read live today). Other sources: https://www.jumia.com.eg/nestle/. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Felix',
     company: 'Nestle SA (Switzerland) - Felix is a Purina (Nestle Purina PetCare) brand',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.purina.eu/brands/felix',
     checkedAt: '2026-12-04',
-    note: 'Purina\'s own brand page for Felix (purina.eu/brands/felix, read live today) sits inside Nestle Purina PetCare, and Purina is already rowed YES at BX68-004 under the Nestle by-name ruling; the line follows the parent. Egyptian retail: Jumia\'s official Nestle storefront lists \'NESTLE Purina Felix Cat Food With Chicken Pouch 85g Pack of 26\' at EGP 1,600.00 and the kitten variant at EGP 1,610.00 (read live today). Other sources: https://www.jumia.com.eg/nestle/.',
-    tierSource: 'inferred-from-note'
+    note: 'Purina\'s own brand page for Felix (purina.eu/brands/felix, read live today) sits inside Nestle Purina PetCare, and Purina is already rowed YES at BX68-004 under the Nestle by-name ruling; the line follows the parent. Egyptian retail: Jumia\'s official Nestle storefront lists \'NESTLE Purina Felix Cat Food With Chicken Pouch 85g Pack of 26\' at EGP 1,600.00 and the kitten variant at EGP 1,610.00 (read live today). Other sources: https://www.jumia.com.eg/nestle/. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Colgate Total',
@@ -12283,11 +12275,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: '5 Minutes',
     company: 'Froneri (Nestle/R&R ice-cream joint venture) - Nestle holds a stake, so the parent-stake rule applies',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri',
     checkedAt: '2026-12-04',
-    note: 'on the parent-stake basis. Nestle\'s own release (read live today) states Nestle and R&R set up Froneri as a joint venture combining their ice-cream activities, and Nestle is boycotted by name; under the criteria any stake held by a boycotted company makes the product boycotted, controlling or not. Egyptian retail: Carrefour Egypt lists \'5 Minutes Chocolate Ice Cream 200g\' at EGP 50.75 with \'Origin - Egypt\' (read live today), and noon Egypt lists the 75g packs at EGP 26.84. GAP STATED PLAINLY: I could not find a page that names Froneri as the maker - Froneri Egypt\'s own site renders its brand list only as images, and neither retailer page names a manufacturer. The stake basis rests on Nestle\'s release; the maker attribution is not independently sourced. Other sources: https://www.carrefouregypt.com/mafegy/en/jellies/5minutes-ice-cream-chocolate-200g/p/336728, https://www.noon.com/egypt-en/search/?q=5%20minutes%20ice%20cream.',
-    tierSource: 'inferred-from-note'
+    note: 'on the parent-stake basis. Nestle\'s own release (read live today) states Nestle and R&R set up Froneri as a joint venture combining their ice-cream activities, and Nestle is boycotted by name; under the criteria any stake held by a boycotted company makes the product boycotted, controlling or not. Egyptian retail: Carrefour Egypt lists \'5 Minutes Chocolate Ice Cream 200g\' at EGP 50.75 with \'Origin - Egypt\' (read live today), and noon Egypt lists the 75g packs at EGP 26.84. GAP STATED PLAINLY: I could not find a page that names Froneri as the maker - Froneri Egypt\'s own site renders its brand list only as images, and neither retailer page names a manufacturer. The stake basis rests on Nestle\'s release; the maker attribution is not independently sourced. Other sources: https://www.carrefouregypt.com/mafegy/en/jellies/5minutes-ice-cream-chocolate-200g/p/336728, https://www.noon.com/egypt-en/search/?q=5%20minutes%20ice%20cream. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Funday',
@@ -12355,7 +12347,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Oreo ice cream',
     company: 'Mondelez International (US) brand, made under licence by Froneri (Nestle joint venture)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri',
     checkedAt: '2026-12-04',
     note: 'Verdict unchanged (YES, Mondelez brand made by Froneri with Nestle\'s stake). Aliases added for name search.',
@@ -12364,7 +12356,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Cadbury Dairy Milk ice cream',
     company: 'Mondelez International (US) brand, made under licence by Froneri (Nestle joint venture)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri',
     checkedAt: '2026-12-04',
     note: 'Verdict unchanged (YES, same basis). Aliases added for name search.',
@@ -12373,20 +12365,20 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Nescafe Gold',
     company: 'Nestle SA (Switzerland) - Nescafe Gold is a Nescafe line',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.nescafe.com/coffees/range/gold',
     checkedAt: '2026-12-04',
-    note: 'Nescafe\'s own site carries the Gold Range as a line (nescafe.com/coffees/range/gold, read live today). Nestle is boycotted by name under the criteria, so the line follows the parent. Egyptian retail: Carrefour Egypt lists \'Nescafe Gold Instant Coffee 95g\' at EGP 265.99, with 47.5g and sachet packs also on the shelf (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/premium-coffee/nescafe-gold-instant-coffee-95g/p/592162.',
-    tierSource: 'inferred-from-note'
+    note: 'Nescafe\'s own site carries the Gold Range as a line (nescafe.com/coffees/range/gold, read live today). Nestle is boycotted by name under the criteria, so the line follows the parent. Egyptian retail: Carrefour Egypt lists \'Nescafe Gold Instant Coffee 95g\' at EGP 265.99, with 47.5g and sachet packs also on the shelf (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/premium-coffee/nescafe-gold-instant-coffee-95g/p/592162. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Maggi Chicken Stock',
     company: 'Nestle SA (Switzerland) - Maggi is a Nestle brand',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.maggiarabia.com/en/maggi%E2%80%99s-stock-range/',
     checkedAt: '2026-12-04',
-    note: 'Maggi Arabia\'s own stock-range page carries the stock cube range (read live today). Nestle is boycotted by name, so Maggi lines follow the parent (Maggi already rowed YES at BX120-003). Egyptian retail: Carrefour Egypt lists \'Maggi Chicken Stock 108g - 12 cubes\' at EGP 18.99 (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/chicken-cubes/maggi-chicken-bouillon-12cubes-108g/p/491231.',
-    tierSource: 'inferred-from-note'
+    note: 'Maggi Arabia\'s own stock-range page carries the stock cube range (read live today). Nestle is boycotted by name, so Maggi lines follow the parent (Maggi already rowed YES at BX120-003). Egyptian retail: Carrefour Egypt lists \'Maggi Chicken Stock 108g - 12 cubes\' at EGP 18.99 (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/chicken-cubes/maggi-chicken-bouillon-12cubes-108g/p/491231. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Lipton Yellow Label',
@@ -12499,7 +12491,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'belVita',
     company: 'Mondelez International (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.mondelezinternational.com/our-brands/belvita/',
     checkedAt: '2026-12-04',
     note: 'YES. belVita is a Mondelez International brand - Mondelez\'s own brand page carries it, introduced 1998, and the encyclopedia entry gives Mondelez as current owner. Mondelez is boycotted in this file (same parent as Oreo), so belVita is YES. No Egyptian shelf price captured in this pass, so nothing here claims availability. Other sources: https://en.wikipedia.org/wiki/Belvita.',
@@ -12571,7 +12563,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Betty Crocker',
     company: 'General Mills (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.generalmills.com/our-food/brands/betty-crocker',
     checkedAt: '2026-12-04',
     note: 'YES. Betty Crocker is a General Mills brand - General Mills\' own brands page carries it, in the kitchen since 1921 - and General Mills is a US company, boycotted in this file (same parent as Bugles and Old El Paso). Egyptian shelves: Betty Crocker Super Moist Chocolate Fudge Cake Mix 360g EGP 137.00 at Carrefour, with Strawberry and Dark Chocolate mixes also listed. Other sources: https://www.carrefouregypt.com/mafegy/en/ready-mixes/betty-crockecakemixchocofudge-360g/p/406991.',
@@ -12616,43 +12608,43 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Duplo',
     company: 'Ferrero (Italy) - Kinder line',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-04',
-    note: 'YES. Duplo is a Kinder line - Carrefour\'s Kinder brand page carries it as Duplo Hazelnut Chocolate - and Kinder is a Ferrero brand per Ferrero\'s own brands page. Ferrero is boycotted per Ahmed\'s 29 November ruling, so the line is YES. Egyptian shelves: Duplo Hazelnut 26g EGP 37.20 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/duplo-choco-haznt-26g/p/19481.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Duplo is a Kinder line - Carrefour\'s Kinder brand page carries it as Duplo Hazelnut Chocolate - and Kinder is a Ferrero brand per Ferrero\'s own brands page. Ferrero is boycotted per Ahmed\'s 29 November ruling, so the line is YES. Egyptian shelves: Duplo Hazelnut 26g EGP 37.20 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/duplo-choco-haznt-26g/p/19481. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Kinder Happy Hippo',
     company: 'Ferrero (Italy) - Kinder line',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-04',
-    note: 'YES. Kinder Happy Hippo sits on Carrefour\'s Kinder brand page and Kinder is a Ferrero brand per Ferrero\'s own brands page; Ferrero is boycotted, so YES. Egyptian shelves: Happy Hippo Cacao wafer 20.7g EGP 26.99 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/c/50773.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Kinder Happy Hippo sits on Carrefour\'s Kinder brand page and Kinder is a Ferrero brand per Ferrero\'s own brands page; Ferrero is boycotted, so YES. Egyptian shelves: Happy Hippo Cacao wafer 20.7g EGP 26.99 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/c/50773. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Kinder Tronky',
     company: 'Ferrero (Italy) - Kinder line',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-04',
-    note: 'YES. Kinder Tronky is on Carrefour\'s Kinder brand page, Kinder belongs to Ferrero, and Ferrero is boycotted, so YES. Egyptian shelves: Tronky cocoa wafer 18g EGP 24.99 at Carrefour, also sold in 24-piece packs. Other sources: https://www.carrefouregypt.com/mafegy/en/c/50773.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Kinder Tronky is on Carrefour\'s Kinder brand page, Kinder belongs to Ferrero, and Ferrero is boycotted, so YES. Egyptian shelves: Tronky cocoa wafer 18g EGP 24.99 at Carrefour, also sold in 24-piece packs. Other sources: https://www.carrefouregypt.com/mafegy/en/c/50773. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Kinder Schoko Bons',
     company: 'Ferrero (Italy) - Kinder line',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-04',
-    note: 'YES. Kinder Schoko Bons is on Carrefour\'s Kinder brand page and Kinder belongs to Ferrero, which is boycotted, so YES. Egyptian shelves: Schoko Bons 125g EGP 187.99 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/c/50773.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Kinder Schoko Bons is on Carrefour\'s Kinder brand page and Kinder belongs to Ferrero, which is boycotted, so YES. Egyptian shelves: Schoko Bons 125g EGP 187.99 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/c/50773. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Kellogg\'s Corn Flakes',
     company: 'Kellanova (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.kelloggs.com/me/en/who-we-are/about-kellogg-menat-and-sa.html',
     checkedAt: '2026-12-04',
     note: 'YES. A Kellogg\'s line under a boycotted parent - Kellogg\'s MENAT site covers the region and the file already rows the Kellogg\'s brand YES. Egyptian shelves: Kellogg\'s Plain Corn Flakes 500g EGP 247.99 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/c/FEGY1720000.',
@@ -12661,11 +12653,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Nesquik Cereal',
     company: 'Nestle (Switzerland)',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/allbrands/nesquik',
     checkedAt: '2026-12-04',
-    note: 'YES. The cereal line of Nesquik, a Nestle brand already rowed YES in the file. Egyptian shelves: Nesquik Cereal chocolate 330g EGP 123.99 and Nesquik cereal bar 25g EGP 21.50 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/c/FEGY1720000.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. The cereal line of Nesquik, a Nestle brand already rowed YES in the file. Egyptian shelves: Nesquik Cereal chocolate 330g EGP 123.99 and Nesquik cereal bar 25g EGP 21.50 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/c/FEGY1720000. Owner ruling 04/12/2026 (Ahmed): boycotted through its owner; tier set to owner-ruling and it renders as boycott like any evidence-based row.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Barilla',
@@ -12697,7 +12689,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Temmy\'s NutriFit',
     company: 'Kellanova (US) via Mass Food Group',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.prnewswire.com/news-releases/kellogg-company-acquires-mass-food-group-egypts-leading-cereal-company-300149679.html',
     checkedAt: '2026-12-04',
     note: 'YES. Kellogg\'s acquisition release of September 2015 names both Temmy\'s cereals and NutriFit cereal bars as Mass Food Group\'s brands, so the bar line carries the same boycotted parent as Temmy\'s. Egyptian shelves: Temmy\'s NutriFit Strawberry Flakes bar 35g EGP 19.00 at Carrefour, with hazelnut and 12-count packs also listed. Other sources: https://www.carrefouregypt.com/mafegy/en/cereal-bars/temmy-s-nutrifit-strawberry-bar-35g/p/508519.',
@@ -12706,7 +12698,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Kellogg\'s Coco Pops',
     company: 'Kellanova (US)',
-    tier: 'albadeel-boycott-list',
+    tier: 'us-parent-rule',
     source: 'https://www.kelloggs.com/me/en/who-we-are/about-kellogg-menat-and-sa.html',
     checkedAt: '2026-12-04',
     note: 'YES. A Kellogg\'s line under a boycotted parent, sold in Egypt as Choco Pops. Egyptian shelves: Kellogg\'s Choco Pops 330g listed at Carrefour; the page I opened did not print a price, so nothing here claims one. Other sources: https://www.carrefouregypt.com/mafegy/en/corn-flakes/kellogs-coco-pops-330g/p/19326.',
