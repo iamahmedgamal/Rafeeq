@@ -74976,5 +74976,447 @@ export const OFFICES_DIRECTORY = [
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6130",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية الشباب والرياضة بالقليوبية",
+    "address": "استاد بنها الرياضة شارع فريد ندا",
+    "hours": "",
+    "phone": "3224796 / 3232902",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=2",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0133232705 - بريد Shabab@qaliobia.gov.eg."
+  },
+  {
+    "id": "office-6131",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية الطب البيطري بالقليوبيه",
+    "address": "بنها ش ترعة الناصريين - عزبة الزراعة- حى الزهور",
+    "hours": "",
+    "phone": "0133254241",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=4",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0133265513 - بريد Vete@qaliobia.gov.eg."
+  },
+  {
+    "id": "office-6132",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية الزراعة بالقليوبيه",
+    "address": "عزبة الزراعه بنها",
+    "hours": "",
+    "phone": "3261186 / 3255780",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=5",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3255834 - بريد Agri@qaliobia.gov.eg."
+  },
+  {
+    "id": "office-6133",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية التضامن الاجتماعي بالقليوبيه",
+    "address": "ش/كورنيش النيل بنها",
+    "hours": "",
+    "phone": "3245457 / 3245458",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=6",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3245461 - بريد Social@qaliobia.gov.eg."
+  },
+  {
+    "id": "office-6134",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية التنظيم والادارة",
+    "address": "الفلل - خلف ديوان عام المحافظه بنها",
+    "hours": "",
+    "phone": "0133235846 / 0133235847",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=8",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) بريد Tanzeem@qaliobia.gov.eg."
+  },
+  {
+    "id": "office-6135",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية التربية والتعليم بالقليوبيه",
+    "address": "بنها شارع سعد زغلول امام محطة القطار",
+    "hours": "",
+    "phone": "3257602",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=9",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3257725 - بريد Edu@qaliobia.gov.eg."
+  },
+  {
+    "id": "office-6136",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديريه الاسكان بالقليوبيه",
+    "address": "شارع مسجد الإخلاص متفرع من شارع فريد ندا – بنها الجديدة",
+    "hours": "",
+    "phone": "3225290 / 3222684",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=10",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0133225774 - بريد eskan@qaliobia.gov.eg."
+  },
+  {
+    "id": "office-6137",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية التموين بالقليوبية",
+    "address": "ش/ صلاح الدين بنها",
+    "hours": "",
+    "phone": "3168201 / 3168198",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=11",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0133168199 - بريد Tamween@qaliobia.gov.eg."
+  },
+  {
+    "id": "office-6138",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية القوى العاملة والهجرة بالقليوبية",
+    "address": "بنها – كورنيش النيل – مبنى مجمع المصالح الحكومية – خلف ديوان عام المحافظه",
+    "hours": "",
+    "phone": "3224543 / 3224543 / 3225594 / 3222520",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=12",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0133225919 - بريد Power@qaliobia.gov.eg."
+  },
+  {
+    "id": "office-6139",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية الصحة والسكان بالقليوبيه",
+    "address": "امام كليه الهندسه شارع الاستاد بنها",
+    "hours": "",
+    "phone": "3227451 / 3234983 / 3230743 / 3232130",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=13",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3225663 - بريد Health@qaliobia.gov.eg."
+  },
+  {
+    "id": "office-6140",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية الأوقاف بالقليوبية",
+    "address": "شارع كورنيش النيل عمارات الاوقاف –امام نادى المعلمين",
+    "hours": "",
+    "phone": "0133257930",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=15",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0133257682."
+  },
+  {
+    "id": "office-6141",
+    "cat": "directorate",
+    "group": "القليوبية",
+    "name": "مديرية الطرق بالقليوبية",
+    "address": "بنها- اتريب ش فريد ندا بجوار مديرية الامن",
+    "hours": "",
+    "phone": "3227841",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.qaliobia.gov.eg/SitePages/ctzDirectoratesDetails.aspx?ID=17",
+        "kind": "official:www.qaliobia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة القليوبية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0133183623."
+  },
+  {
+    "id": "office-6142",
+    "cat": "directorate",
+    "group": "الأقصر",
+    "name": "مديرية التربية والتعليم بالأقصر",
+    "address": "الأقصر – العوامية (مدرسة الأقصر المهنية الإعدادية)",
+    "hours": "",
+    "phone": "0952278056",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.luxor.gov.eg/kayanat/modyrya/education/default.aspx",
+        "kind": "official:www.luxor.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الأقصر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0952279257."
+  },
+  {
+    "id": "office-6143",
+    "cat": "directorate",
+    "group": "الأقصر",
+    "name": "مديرية القوى العاملة والهجرة بالأقصر",
+    "address": "شارع النزهة - شرق السكة الحديد - الأقصر",
+    "hours": "",
+    "phone": "0952372287",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://luxor.gov.eg/kayanat/modyrya/alqua/default.aspx",
+        "kind": "official:luxor.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الأقصر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0952372287."
+  },
+  {
+    "id": "office-6144",
+    "cat": "directorate",
+    "group": "الأقصر",
+    "name": "مديرية الزراعة بالأقصر",
+    "address": "الأقصر - شارع خالد بن الوليد",
+    "hours": "",
+    "phone": "0952372237",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.luxor.gov.eg/kayanat/modyrya/agriculture/default.aspx",
+        "kind": "official:www.luxor.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة الأقصر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0952382358."
+  },
+  {
+    "id": "office-6145",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية التربية والتعليم بالمنيا",
+    "address": "ش المديرية من شارع طه حسين، أرض سلطان، المنيا",
+    "hours": "",
+    "phone": "086-2363399",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.minia.gov.eg/gov-buildings/moderates/Education%20Directorate.aspx",
+        "kind": "official:www.minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0862364861."
+  },
+  {
+    "id": "office-6146",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية الصحة والسكان بالمنيا",
+    "address": "ميدان صيدناوي، وسط البلد، المنيا",
+    "hours": "",
+    "phone": "086-2326236",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://minia.gov.eg/gov-buildings/moderates/Directorate%20of%20Health.aspx",
+        "kind": "official:minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0862364061."
+  },
+  {
+    "id": "office-6147",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية الطب البيطري",
+    "address": "الطريق السربع بجوار مديرية الزراعة",
+    "hours": "",
+    "phone": "0862363677",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.minia.gov.eg/gov-buildings/moderates/Veterinary%20Directorate.aspx",
+        "kind": "official:www.minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch015؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6148",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية الزراعة",
+    "address": "الطريق السربع طريق مصر أسوان الزراعي",
+    "hours": "",
+    "phone": "086-2330997",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.minia.gov.eg/gov-buildings/moderates/Department%20of%20Agriculture.aspx",
+        "kind": "official:www.minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch015؛ صفحة رسمية غير مؤرخة.) فاكس 0862363055."
+  },
+  {
+    "id": "office-6149",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية التنظيم والادارة",
+    "address": "ش العاشر من رمضان نهاية ش كورنيش النيل - المنيا",
+    "hours": "",
+    "phone": "086-2157145",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.minia.gov.eg/gov-buildings/moderates/Directorate%20Details.aspx",
+        "kind": "official:www.minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch015؛ صفحة رسمية غير مؤرخة.) فاكس 0862157145."
+  },
+  {
+    "id": "office-6150",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية الشئون الإجتماعية",
+    "address": "مدينة المنيا الجديدة - الحى الأول - خلف جهاز مدينة المنيا الجديدة",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.minia.gov.eg/gov-buildings/moderates/Social%20Solidarity%20Directorate.aspx",
+        "kind": "official:www.minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch015؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6151",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية القوى العاملة والهجرة",
+    "address": "الحبشي-المنيا بجوار مدرسة ناصف الاسلامية المنيا",
+    "hours": "",
+    "phone": "086-2364070",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.minia.gov.eg/gov-buildings/moderates/Manpower%20Directorate.aspx",
+        "kind": "official:www.minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch015؛ صفحة رسمية غير مؤرخة.) فاكس 086-264359."
+  },
+  {
+    "id": "office-6152",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية الشباب والرياضة",
+    "address": "طريق مصر اسوان الزراعي - تقسيم شلبي بجوار جامعة المنيا",
+    "hours": "",
+    "phone": "",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.minia.gov.eg/gov-buildings/moderates/Sports%20Directorate.aspx",
+        "kind": "official:www.minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch015؛ صفحة رسمية غير مؤرخة.)"
+  },
+  {
+    "id": "office-6153",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية التموين والتجارة",
+    "address": "ش عثمان - الدور 6, وسط البلد, المنيا داخل مجمع المصالح الحكومية",
+    "hours": "",
+    "phone": "086-2320924",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.minia.gov.eg/gov-buildings/moderates/Directorate%20of%20Supply%20and%20Trade.aspx",
+        "kind": "official:www.minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch015؛ صفحة رسمية غير مؤرخة.) فاكس 086234460."
+  },
+  {
+    "id": "office-6154",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية الطرق والنقل",
+    "address": "ميدان الساعة ش الجيش، وسط البلد المنيا",
+    "hours": "",
+    "phone": "0862364145",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.minia.gov.eg/gov-buildings/moderates/Roads%20and%20Bridges%20Directorate.aspx",
+        "kind": "official:www.minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch015؛ صفحة رسمية غير مؤرخة.) فاكس 086-2363323."
+  },
+  {
+    "id": "office-6155",
+    "cat": "directorate",
+    "group": "المنيا",
+    "name": "مديرية الثقافة",
+    "address": "1 ش ميدان ناصر، ارض سلطان، المنيا",
+    "hours": "",
+    "phone": "086-2347813",
+    "official": true,
+    "sources": [
+      {
+        "url": "http://www.minia.gov.eg/gov-buildings/moderates/Directorate%20of%20Culture.aspx",
+        "kind": "official:www.minia.gov.eg"
+      }
+    ],
+    "note": "مديرية تابعة لمحافظة المنيا على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch015؛ صفحة رسمية غير مؤرخة.)"
   }
 ]
