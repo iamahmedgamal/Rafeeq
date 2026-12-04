@@ -37,5 +37,5 @@ test('the APK download counter is called with the launch cutoff, not with all-ti
  const text=await readFile(new URL('../src/admin/AdminOverview.jsx',import.meta.url),'utf8')
  const calls=[...text.matchAll(/apkDownloadsSince\((?:[^()]|\([^()]*\))*\)/g)].map(m=>m[0])
  assert.ok(calls.length)
- for(const call of calls)assert.match(call,/,\s*LAUNCH_CUTOFF_MS\)$/,call)
+ for(const call of calls)assert.match(call,/,\s*LAUNCH_DOWNLOAD_CUTOFF_MS\)$/,call)
 })

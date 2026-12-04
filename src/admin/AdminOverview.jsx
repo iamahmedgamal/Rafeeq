@@ -2,7 +2,7 @@ import GovernmentQuality from './GovernmentQuality'
 import ManualPresence from './ManualPresence'
 import { dmyTime } from '../utils/dateFormat.js'
 import {requireMetricCount,apkDownloadsSince} from './metricCounts'
-import {LAUNCH_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
+import {LAUNCH_CUTOFF_MS,LAUNCH_DOWNLOAD_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
 import {overviewFamily} from './overviewFamilies'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
@@ -69,7 +69,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         setAndroidRelease(null);setDownloads({state:'loading',value:null})
         const [releaseResult,downloadResult]=await Promise.all([
           readAdminSource(async()=>{const response=await fetch(apiUrl('/api/account?action=android_release'));if(!response.ok)throw {status:response.status};const value=await response.json();if(!validAndroidRelease(value))throw {code:'invalid-response'};return value}),
-          readAdminSource(async()=>{const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100');if(!response.ok)throw {status:response.status};return apkDownloadsSince(await response.json(),LAUNCH_CUTOFF_MS)})
+          readAdminSource(async()=>{const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100');if(!response.ok)throw {status:response.status};return apkDownloadsSince(await response.json(),LAUNCH_DOWNLOAD_CUTOFF_MS)})
         ])
         if(mounted.current){setAndroidRelease(releaseResult.value);setDownloads(downloadResult)}
         result={state:'settled',value:null}
