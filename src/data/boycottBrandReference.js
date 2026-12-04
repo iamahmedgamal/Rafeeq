@@ -859,11 +859,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Americana',
-    company: 'Americana Group (Gulf-owned: Adeptio / PIF stake)',
-    tier: 'albadeel-boycott-list',
+    company: 'Americana Group (Kuwait-origin, Dubai-based; Americana Foods)',
+    tier: 'egypt-boycott-americana',
     source: 'https://www.americanafoods.com/our-history/',
     checkedAt: '2026-12-04',
-    note: 'NO. Americana Foods is part of Americana Group, Gulf-owned (own history page; official PIF press release on its stake). Not boycotted. Other sources: https://www.pif.gov.sa/en/news-and-insights/press-releases/2016/pif-to-acquire-stake-in-americana-group/.',
+    note: 'YES. Corrects BX158-005, which marked the Americana brand not boycotted. The owner ruled Americana boycotted on 26 November, and this run already applies that ruling to California Garden (BX287-001), KFC (BX188-001) and Lion (BX269-002), so the frozen-food row was stale. This row covers Americana\'s canned foul line on the Egyptian shelf: Americana Foul Iskandarani, Fava Beans with Olive Oil, with Lemon and Cumin, with Tomato Sauce and Spicy, all 400g. Price read on the Carrefour product page just before writing: peeled fava beans with oil and tomato paste 400g, EGP 27.50. Other sources: https://www.pif.gov.sa/en/news-and-insights/press-releases/2016/pif-to-acquire-stake-in-americana-group/, https://www.carrefouregypt.com/mafegy/en/foul-medamas-broad-beans/americana-foul-w-tomato-paste-400g/p/453411.',
     tierSource: 'transcript'
   },
   {
@@ -3707,10 +3707,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'كاليفورنيا جاردن California Garden',
-    company: '',
-    tier: 'albadeel-boycott-list',
-    source: 'https://albadeel.org/%d9%83%d8%a7%d9%84%d9%8a%d9%81%d9%88%d8%b1%d9%86%d9%8a%d8%a7-%d8%ac%d8%a7%d8%b1%d8%af%d9%86-california-garden/',
-    checkedAt: '2026-12-01',
+    company: 'Americana Foods / Americana Solutions (Americana Group), acquired 2024',
+    tier: 'egypt-boycott-americana',
+    source: 'https://solutions.americanafoods.com/company-history/2024/',
+    checkedAt: '2026-12-04',
+    note: 'YES. Corrects BX156-002, which marked the tuna line not boycotted. That row was written before the Americana ruling was applied to the brand; BX287-001 already rows California Garden YES on the 2024 Americana Solutions acquisition, so this row brings the tuna line into line with it. Shelf evidence: California Garden foul, peeled foul and tuna tins at Carrefour Egypt. Other sources: https://solutions.americanafoods.com/, https://www.carrefouregypt.com/mafegy/en/foul-medamas-broad-beans/california-garden-egyptian-foul400g/p/454182.',
     tierSource: 'transcript'
   },
   {
@@ -6848,12 +6849,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Koki',
-    company: 'Americana Group (Gulf-owned)',
-    tier: 'egypt-local-verified',
+    company: 'Americana Group (Kuwait-origin, Dubai-based), Egyptian Americana brand',
+    tier: 'egypt-boycott-americana',
     source: 'https://www.koki.com.eg/',
     checkedAt: '2026-12-04',
-    note: 'NO. Koki is an Egyptian Americana brand (own site koki.com.eg); Americana Group is Gulf-owned. Not boycotted. Other sources: https://www.americanafoods.com/our-history/.',
-    tierSource: 'inferred-from-note'
+    note: 'YES. Corrects BX158-006, which marked Koki not boycotted. Koki\'s own Egyptian site and Americana\'s history page put the brand inside Americana Group, and the owner ruled Americana boycotted on 26 November, so the brand follows the group. No new price read for this row; the earlier row\'s shelf evidence stands. Other sources: https://www.americanafoods.com/our-history/.',
+    tierSource: 'transcript'
   },
   {
     brand: 'Sina Cola',
@@ -12865,6 +12866,69 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://inco.pl/en/',
     checkedAt: '2026-12-04',
     note: 'NO. Polish. Grupa INCO\'s own site presents Ludwik as Poland\'s first dishwashing liquid, on the Polish market since 1964, and lists Ludwik, Ludwik Maxx Power and Ludwik Ekologiczny as its brands. Polish ownership is not a boycott condition; no Israeli operation or boycotted stake found. No price claimed: the Carrefour page (Ludwik all-in-one dishwasher gel 750ml) printed none.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Tolido',
+    company: 'Talas Group (Syria), which owns the Tolido brand; Egyptian branch in Qalubiya',
+    tier: 'not-boycotted-verified',
+    source: 'https://tolido-group.com/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Tolido is the brand of Talas Group, founded 1993, with branches in Syria, Egypt, Jordan, Iraq and the UAE; the company\'s own catalogue and site say the Tolido brand launched in 2002. No Israeli company, plant or stake turned up in the search, so it is not boycotted on the owner\'s criteria. One thing the owner may want to know: the EU sanctioned Talas Group\'s chairman Anas Talas in January 2019 over support for the Syrian regime, which is a separate matter from the boycott and is not a reason to mark it. The Egyptian shelf lists the foul as \'Holido\' on Carrefour, which is the same Tolido can. Price read on the Carrefour page just before writing: plain foul medames 400g, EGP 19.99. Other sources: https://docplayer.ae/138910762-Tolido-products-catalogue.html, https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ%3AL%3A2019%3A018I%3AFULL, https://www.carrefouregypt.com/mafegy/en/foul-medamas-broad-beans/holido-foul-plain-400g/p/445206.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Agwad',
+    company: 'Carrefour own-label brand of Majid Al Futtaim (UAE retailer); made in Egypt by Gulf Canning Company',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.linkedin.com/posts/yahya-abobakr-618288116_agwad-carrefour-agwad-activity-7292602715858243584-8HAr',
+    checkedAt: '2026-12-04',
+    note: 'NO. Agwad is Carrefour\'s own canned range, not an independent Egyptian company: a Majid Al Futtaim private-label manager posted the launch of the 11-item Agwad canned range made exclusively for Carrefour, and the items match the Egyptian shelf (plain foul, foul with tahina, with chili, with sunflower oil, chickpeas, white beans, red kidney beans, baked beans, sweet corn, mushrooms, mixed vegetables, peas, potato in tomato sauce). Carrefour UAE\'s listings for the same cans say they are produced in Egypt by Gulf Canning Company, a co-manufacturer rather than the owner. Majid Al Futtaim is a UAE retailer with no Israeli ownership found. Price read on the Carrefour Egypt page just before writing: fava beans with chickpeas 400g, EGP 22.99. A separate meat and poultry brand also called Agwad (agwadfood.com) is a different business and is not covered by this row. Other sources: https://www.carrefouruae.com/mafuae/en/foul-medamas-broad-beans/lp-agwad-beans-w-chili-400-gm/p/2264642, https://www.carrefouregypt.com/mafegy/en/foul-medamas-broad-beans/agwad-fava-beans-w-chick-peas-400g/p/659320.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Ranvito',
+    company: 'Carrefour own-label brand of Majid Al Futtaim Retail (UAE retailer), sold in its Egyptian stores',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.carrefouregypt.com/mafegy/en/c/carrefour-products-offer',
+    checkedAt: '2026-12-04',
+    note: 'NO. Ranvito is one of Carrefour\'s own labels in Egypt, not an independent company. The brand appears in the store\'s own \'Carrefour Products\' category alongside Carrefour\'s other house labels, and Majid Al Futtaim\'s help centre defines Carrefour Brands as exclusive private-label products operated by Majid Al Futtaim Retail, which the Egyptian help page says is the full owner of its grocery business. No Israeli owner, plant or stake turned up. Egyptian shelf: Ranvito tomato paste 300g EGP 19.99 and mixed jam 340g EGP 28.99, both read on the Carrefour product pages just before writing. Other sources: https://www.carrefouregypt.com/mafegy/en/helpcenter/topics/233?articleId=4563, https://www.carrefouruae.com/mafuae/en/helpcenter/topics/211?articleId=4187, https://www.carrefouregypt.com/mafegy/en/tomato-paste/ranvito-tomato-paste-300g/p/664962, https://www.carrefouregypt.com/mafegy/en/fruity-jam/ranvito-mixed-jam-340g/p/677882.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Shiny',
+    company: 'Carrefour own-label brand of Majid Al Futtaim Retail (UAE retailer), sold in its Egyptian stores',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.carrefouregypt.com/mafegy/en/c/carrefour-products-offer',
+    checkedAt: '2026-12-04',
+    note: 'NO. Shiny is Carrefour\'s house cleaning label in Egypt: dishwashing liquid, automatic laundry powder and gel, and multi-purpose cleaner, all listed in the store\'s own \'Carrefour Products\' category and sold and shipped by Carrefour. Majid Al Futtaim\'s help centre defines Carrefour Brands as exclusive private-label products operated by its retail business. No Israeli owner, plant or stake turned up. Egyptian shelf: Shiny dishwashing liquid with lemon, 4 litres, EGP 99.99 on promotion from EGP 114.99, read on the Carrefour product page just before writing. Other sources: https://www.carrefouregypt.com/mafegy/en/helpcenter/topics/233?articleId=4563, https://www.carrefouruae.com/mafuae/en/helpcenter/topics/211?articleId=4187, https://www.carrefouregypt.com/mafegy/en/auto-dishwash-gel/shiny-dish-wash-yellow-lemon-4l/p/616957.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Darahem',
+    company: 'Carrefour own-label brand of Majid Al Futtaim Retail (UAE retailer), sold in its Egyptian stores',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.carrefouregypt.com/mafegy/en/c/carrefour-products-offer',
+    checkedAt: '2026-12-04',
+    note: 'NO. Darahem is another Carrefour house label in Egypt (tomato paste, lupins, rice), listed in the store\'s own \'Carrefour Products\' category rather than as an independent producer. Majid Al Futtaim\'s help centre defines Carrefour Brands as exclusive private-label products operated by its retail business, and the Egyptian help page says the group is the full owner of its grocery business. No Israeli owner, plant or stake turned up. Egyptian shelf: Darahem tomato paste 300g EGP 19.99, read on the Carrefour product page just before writing. Other sources: https://www.carrefouregypt.com/mafegy/en/helpcenter/topics/233?articleId=4563, https://www.carrefouruae.com/mafuae/en/helpcenter/topics/211?articleId=4187, https://www.carrefouregypt.com/mafegy/en/tomato-paste/darahem-tomato-paste-300g/p/662799.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Terra',
+    company: 'Carrefour own-label brand of Majid Al Futtaim Retail (UAE retailer), sold in its Egyptian stores',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.carrefouregypt.com/mafegy/en/c/carrefour-products-offer',
+    checkedAt: '2026-12-04',
+    note: 'NO. Terra is one of Carrefour\'s house labels on the Egyptian shelf, listed in the store\'s own \'Carrefour Products\' category with pitted green olives and other jarred goods. Majid Al Futtaim\'s help centre defines Carrefour Brands as exclusive private-label products operated by its retail business. No Israeli owner, plant or stake turned up. Egyptian shelf: Terra pitted green olives 650g EGP 119.99, read on the Carrefour product page just before writing. Other sources: https://www.carrefouregypt.com/mafegy/en/helpcenter/topics/233?articleId=4563, https://www.carrefouruae.com/mafuae/en/helpcenter/topics/211?articleId=4187, https://www.carrefouregypt.com/mafegy/en/green-olives/terra-green-olives-pitted-650g/p/665246.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Gold Sesame',
+    company: 'Carrefour own-label brand of Majid Al Futtaim Retail (UAE retailer), sold in its Egyptian stores',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.carrefouregypt.com/mafegy/en/c/carrefour-products-offer',
+    checkedAt: '2026-12-04',
+    note: 'NO. Gold Sesame tahina is listed in Carrefour Egypt\'s own \'Carrefour Products\' category, which is where the store groups its house labels, and it is sold and shipped by Carrefour. Majid Al Futtaim\'s help centre defines Carrefour Brands as exclusive private-label products operated by its retail business. No Israeli owner, plant or stake turned up. Egyptian shelf: Gold Sesame tahina 700g EGP 142.99, read on the Carrefour product page just before writing. Other sources: https://www.carrefouregypt.com/mafegy/en/helpcenter/topics/233?articleId=4563, https://www.carrefouruae.com/mafuae/en/helpcenter/topics/211?articleId=4187, https://www.carrefouregypt.com/mafegy/en/tahini/gold-sesame-tahina-700g/p/606688.',
     tierSource: 'transcript'
   }
 ]
