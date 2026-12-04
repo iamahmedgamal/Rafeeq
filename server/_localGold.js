@@ -4,7 +4,7 @@ export const GOLD_FEED_URL='https://getdaleelak.com/api/v1/feed.json?asset=gold-
 export const GOLD_REFRESH_MS=3600000
 let pending=null
 // lastSuccessMs is when OUR last successful refresh ran; UIs key staleness off it, never off the provider timestamp.
-const result=(snapshot,now,stale,retryAtMs,lastSuccessMs=null)=>({snapshot:validLocalGold(snapshot,now)?snapshot:null,stale,retryAtMs:Number.isFinite(retryAtMs)?retryAtMs:null,lastSuccessMs:Number.isFinite(lastSuccessMs)?lastSuccessMs:null})
+const result=(snapshot,now,stale,retryAtMs,lastSuccessMs=null,detail=null)=>({snapshot:validLocalGold(snapshot,now)?snapshot:null,stale,retryAtMs:Number.isFinite(retryAtMs)?retryAtMs:null,lastSuccessMs:Number.isFinite(lastSuccessMs)?lastSuccessMs:null,...(detail?{detail}:{})})
 // CAS reserves the hourly slot durably before calling the public API, including failures.
 export async function refreshSharedGold({read,reserve,finish,upstream,now=Date.now()}) {
  const row=await read(),state=row?.state||{}
@@ -22,7 +22,7 @@ export async function refreshSharedGold({read,reserve,finish,upstream,now=Date.n
   if(!snapshot)throw Error('unavailable')
   if(!await finish(version,{snapshot,retryAtMs,lastSuccessMs:now}))throw Error('storage')
   return result(snapshot,now,false,retryAtMs,now)
- }catch{if(retryAtMs>now+GOLD_REFRESH_MS)await finish(version,{retryAtMs}).catch(()=>false);return result(state.snapshot,now,true,retryAtMs,state.lastSuccessMs)}
+ }catch(error){console.error('gold_refresh_failed',String(error?.message||error).slice(0,80));if(retryAtMs>now+GOLD_REFRESH_MS)await finish(version,{retryAtMs}).catch(()=>false);const detail=String(error?.message||error).replace(/[^A-Za-z0-9_ :.-]/g,'').slice(0,40);return result(state.snapshot,now,true,retryAtMs,state.lastSuccessMs,detail)}
 }
 async function goldStorageDependencies() {
   const account = getServiceAccount()
