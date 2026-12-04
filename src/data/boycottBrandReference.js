@@ -115,11 +115,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Oxi',
-    company: 'Arma (El Arma Group, Egypt - Egyptian-owned, ruled NO in BX76)',
+    company: 'ARMA Soap and Detergents (Egypt), part of the MASMAN Group (family business from Yemen, 1938)',
     tier: 'not-boycotted-verified',
-    source: 'https://arma.com.eg/en/brands/',
+    source: 'https://www.armacorporate.com/ar/_files/ugd/323294_ce8699258f604005b6d1523669b93410.pdf',
     checkedAt: '2026-12-04',
-    note: 'NO. Egyptian-owned: Arma\'s own brands page (read live) states \'Oxi is the leading brand of retail detergents\'. Distinct from OxiClean (US, Church & Dwight). Arma ruled NO in BX76.',
+    note: 'NO. Yemeni-owned, Egyptian-operated. ARMA\'s own company profile, headed A subsidiary of, says the MASMAN Empire began as a family business in Yemen in 1938 and set up ARMA in Egypt in 1992, and it names Oxi as its brand and one of Egypt\'s top three detergent brands. Yemeni ownership is not a boycott condition and no Israeli operation or boycotted stake found. The profile\'s heading gives the parent name only as MASMAN; it is separate from the HSA Group that owns Crystal (BX290). No price claimed: the Carrefour page (Oxi 600ml) printed none.',
     tierSource: 'transcript'
   },
   {
@@ -12847,6 +12847,24 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://www.rehanaproducts.com/en/home',
     checkedAt: '2026-12-04',
     note: 'NO. Egyptian. Rehana\'s own about page says the company was established in 1997 with 100 percent Egyptian funding under the name Haboba Family Company; it sells rice, sugar, flour, pulses, spices, oils and vinegar for the Egyptian market. No Israeli operation or boycotted stake found. New brand, no earlier row in the file. Carrefour Egypt lists "Rehana Egyptian White Rice - 1 Kg" at EGP 44.99, read live 04/12/2026.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Feba',
+    company: 'ADCO, Alexandria Detergents and Chemicals Company (Egypt), part of ABCO Group',
+    tier: 'egypt-local-verified',
+    source: 'https://www.adcoegypt.com/brand.php?id=3',
+    checkedAt: '2026-12-04',
+    note: 'NO. Egyptian. Feba is one of the brands on the ADCO site, alongside Velveta, Glassy, Clorel and Diva. ADCO calls itself Alexandria Detergents and Chemicals Company, established 2002 from the ABCO United plastics and chemicals business, and its own policy document is an Egyptian one. I did not find ABCO Group\'s own ownership page, so Egyptian ownership rests on the company name, location and its own site. No Israeli operation or boycotted stake found. No price claimed: the Carrefour page (Feba 730ml) printed none.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Ludwik',
+    company: 'Grupa INCO (Poland)',
+    tier: 'not-boycotted-verified',
+    source: 'https://inco.pl/en/',
+    checkedAt: '2026-12-04',
+    note: 'NO. Polish. Grupa INCO\'s own site presents Ludwik as Poland\'s first dishwashing liquid, on the Polish market since 1964, and lists Ludwik, Ludwik Maxx Power and Ludwik Ekologiczny as its brands. Polish ownership is not a boycott condition; no Israeli operation or boycotted stake found. No price claimed: the Carrefour page (Ludwik all-in-one dishwasher gel 750ml) printed none.',
     tierSource: 'transcript'
   }
 ]
