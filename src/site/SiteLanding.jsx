@@ -6,7 +6,7 @@ import { liveConfiguration, liveSection } from '../utils/liveControl'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, ShieldCheck, Share2, ShoppingBag, Sparkles, Star, Train, Users, X } from 'lucide-react'
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
-import { db, ensureAuth } from '../firebase'
+import { auth, db } from '../firebase'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { resolveLandingSettings } from './settings'
@@ -105,6 +105,18 @@ function CountUp({ to, prefix = '' }) {
   return <span ref={ref}>{prefix}{n}</span>
 }
 
+export function logDownloadClick(version) {
+  try {
+    const v = /^\d+\.\d+\.\d+$/.test(version || '') ? version : 'unknown'
+    const key = `rfq_dl_click_${v}`
+    if (sessionStorage.getItem(key)) return
+    sessionStorage.setItem(key, '1')
+    const uid = auth.currentUser?.uid
+    if (!uid) return
+    addDoc(collection(db, 'events'), { p: `landing_download:${v}`, ts: serverTimestamp(), u: uid }).catch(() => {})
+  } catch {}
+}
+
 export default function SiteLanding() {
   const lang='ar'
   const en = lang === 'en'
@@ -142,7 +154,6 @@ export default function SiteLanding() {
     }).catch(()=>{})
     getDoc(doc(db, 'settings', 'pricing')).then(snapshot => { if (snapshot.exists()) setPricing(snapshot.data()) }).catch(() => {})
     try { getDoc(doc(db, 'settings', 'app')).then(d => { if (d.exists()) { const x = d.data(); setCfg(c => ({ ...c, ...x, apkUrl: x.apkUrl || APK_URL })) } }).catch(() => {}) } catch {}
-    try { if (!sessionStorage.getItem('rfq_visit_logged')) { sessionStorage.setItem('rfq_visit_logged', '1'); ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_visit', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } } catch {}
     return()=>controller.abort()
   }, [])
   useEffect(() => {
@@ -170,7 +181,9 @@ export default function SiteLanding() {
   const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
   const dlUrl = androidRelease?.apkUrl || APK_URL
   const dlLabel = copy.landingCta || tx('حمّل التطبيق لأندرويد', 'Download for Android')
-  const trackDl = event => { lastDownload.current = event.currentTarget; try { ensureAuth().then(u => u?.uid && addDoc(collection(db, 'events'), { p: 'landing_download', ts: serverTimestamp(), u: u.uid })).catch(() => {}) } catch {} setInstallHelp(true) }
+  // «نقرات تحميل» (download clicks, not downloads or installs): at most one per version per browser session.
+  // Fire-and-forget and only for a visitor who already has a session: no sign-in is started here, so it never delays the download and adds no reads.
+  const trackDl = event => { lastDownload.current = event.currentTarget; logDownloadClick(androidRelease?.version); setInstallHelp(true) }
   const socials = [['Facebook', 'فيسبوك', cfg.fbUrl || 'https://www.facebook.com/app.rafeeq'], ['Instagram', 'إنستجرام', cfg.igUrl || 'https://www.instagram.com/app.rafeeq'], ['TikTok', 'تيك توك', cfg.ttUrl || 'https://www.tiktok.com/@app.rafeeq'], ['Threads', 'ثريدز', cfg.threadsUrl || 'https://www.threads.com/@app.rafeeq'], ['X', 'إكس', cfg.xUrl || 'https://x.com/app_rafeeq'], ['YouTube', 'يوتيوب', cfg.ytUrl]].filter(([, , href]) => isValidHttpsUrl(href))
 
   const FEATURES = [

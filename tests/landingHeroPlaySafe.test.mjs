@@ -31,3 +31,14 @@ test('install guide page exists, is routed, linked from the landing, and carries
   assert.ok(landing.includes('href="/install.html"'))
   assert.ok(fs.readFileSync(new URL('../functions/_middleware.js',import.meta.url),'utf8').includes('"/install"'))
 })
+
+test('landing: no visit logging or sign-in on load; one download click per version per session, never blocks', async () => {
+  const { readFileSync } = await import('node:fs')
+  const src = readFileSync(new URL('../src/site/SiteLanding.jsx', import.meta.url), 'utf8')
+  assert.ok(!src.includes('landing_visit') && !src.includes('rfq_visit_logged'))
+  assert.ok(!/ensureAuth|signInAnonymously/.test(src))
+  assert.ok(/rfq_dl_click_\$\{v\}/.test(src))
+  assert.ok(/landing_download:\$\{v\}/.test(src))
+  assert.ok(/auth\.currentUser\?\.uid/.test(src))
+  assert.ok(/logDownloadClick\(androidRelease\?\.version\); setInstallHelp\(true\)/.test(src))
+})
