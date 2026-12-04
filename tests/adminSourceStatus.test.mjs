@@ -78,3 +78,11 @@ test('quota rejection stays unavailable and never becomes confirmed empty',async
  }
  assert.match(sourceMessage('quota'),/حد الاستخدام/)
 })
+
+test('a missing Firestore index reads as setup in progress, not as a failure', async () => {
+  const { sourceFailure, sourceMessage } = await import('../src/admin/sourceStatus.js')
+  const missingIndex = { code: 'failed-precondition', message: 'The query requires an index. You can create it here: https://console.firebase.google.com/project/x/firestore/indexes' }
+  assert.equal(sourceFailure(missingIndex), 'provisioning')
+  assert.equal(sourceMessage('provisioning'), 'جاري التجهيز')
+  assert.equal(sourceFailure({ code: 'failed-precondition', message: 'other precondition' }), 'configuration')
+})

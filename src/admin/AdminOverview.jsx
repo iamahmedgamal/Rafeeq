@@ -216,12 +216,12 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
           <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
             { label: `زيارات الموقع ضمن أحدث ${eventsCap} حدث / 90 يوم`, value: Array.isArray(events)?countSince(events.filter(e=>e.p==='landing_visit'),e=>e.ts,90*DAY,metricNow):null },
-            { label: `أحداث تثبيت مسجلة ${LAUNCH_LABEL}`, value: d.st?.installs },
+            { label: `أحداث تثبيت مسجلة ${LAUNCH_LABEL}`, value: d.st?.installs, text: d.st?.installs == null && sources.installs === 'provisioning' ? 'جاري التجهيز' : null },
             { label: `سجلات المستخدمين ${LAUNCH_LABEL}`, value: total },
             { label: 'الطريقة المسجلة Google', value: googleAccountsCount },
             { label: 'سجلات ربط إشعارات (الكل، مش مفلترة بالإطلاق)', value: d.tokensCount },
             { label: 'علامة Pro ضمن عينة الملفات', value: d.profilesLoaded?proUsersCount:null }
-          ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{fmtNum(item.value)}</dd></div>)}</dl>
+          ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{item.text || fmtNum(item.value)}</dd></div>)}</dl>
         </Card>
       </div>
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="about-numbers">

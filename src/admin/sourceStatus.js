@@ -5,6 +5,7 @@ const messages = {
   offline: 'الاتصال بالمصدر مش متاح',
   timeout: 'مهلة تحميل المصدر انتهت',
   configuration: 'المصدر محتاج إعداد أو فهرس',
+  provisioning: 'جاري التجهيز',
   unavailable: 'الخدمة مش متاحة على الخادم ده',
   invalid: 'المصدر رجّع بيانات غير متوقعة',
   empty: 'مفيش بيانات مسجلة',
@@ -21,6 +22,9 @@ export function sourceFailure(error) {
   const status = error?.status
   if (['resource-exhausted', 'RESOURCE_EXHAUSTED'].includes(code) || status === 429) return 'quota'
   if (['permission-denied', 'unauthenticated'].includes(code) || [401, 403].includes(status)) return 'forbidden'
+  // A missing Firestore composite index answers failed-precondition with a create-index link.
+  // That is setup in progress, not a failure: show it calmly until the index exists.
+  if (code === 'failed-precondition' && /index/i.test(String(error?.message || ''))) return 'provisioning'
   if (code === 'failed-precondition' || status === 503 && error?.configured === false) return 'configuration'
   if (code === 'deadline-exceeded' || error?.name === 'AbortError') return 'timeout'
   if (code === 'unavailable' || status === 502 || status === 503 || error instanceof TypeError) return 'offline'
