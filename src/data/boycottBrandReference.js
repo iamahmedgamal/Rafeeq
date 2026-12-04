@@ -82,11 +82,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Fresh",
-    "company": "Haleon (UK)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://www.amazon.eg/-/en/Aquafresh-Fresh-Minty-Tp-100Ml/dp/B0D1YLG83Q",
+    "company": "Egyptian-owned (per its own site)",
+    "tier": "egypt-local-verified",
+    "source": "https://fresh.com.eg/",
     "checkedAt": "2026-12-04",
-    "note": "YES, availability not verified. Retailer: amazon.eg. The product page, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
+    "note": "NO. Egyptian-owned: Fresh's own site (read live) - Egyptian appliance company. Egyptian-owned = NO under the criteria. Brand-level basis; no share register reviewed."
   },
   {
     "brand": "Kiriazi",
@@ -107,42 +107,42 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Oxi",
     "company": "Arma (El Arma Group, Egypt - Egyptian-owned, ruled NO in BX76)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://arma.com.eg/en/brands/",
     "checkedAt": "2026-12-04",
     "note": "NO. Egyptian-owned: Arma's own brands page (read live) states 'Oxi is the leading brand of retail detergents'. Distinct from OxiClean (US, Church & Dwight). Arma ruled NO in BX76."
   },
   {
     "brand": "Dettol",
-    "company": "Reckitt Benckiser Group plc - Dettol is a Reckitt brand",
-    "tier": "albadeel-boycott-list",
-    "source": "https://www.dettol.com.eg/en/our-products/index.html",
+    "company": "Reckitt Benckiser (UK)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.reckitt.com/offices/israel/",
     "checkedAt": "2026-12-04",
-    "note": "Dettol's own Egypt product page carries the soap range (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37). Egyptian retail: Jumia's Dettol storefront lists 'Dettol Soap Blue 85g' at EGP 55.00 and 'Soap Honey 115ml' at EGP 65.00 (read live today). Other sources: https://www.jumia.com.eg/dettol/."
+    "note": "YES, availability verified. Retailer: Carrefour Egypt. Dettol liquid disinfectant 235 ml product page, read live 4 December 2026, shows EGP 156. Buyable in Egypt."
   },
   {
     "brand": "Harpic",
-    "company": "Reckitt Benckiser Group plc - Harpic is a Reckitt brand",
-    "tier": "albadeel-boycott-list",
-    "source": "https://www.harpic.co.uk/toilet/",
+    "company": "Reckitt (UK - Harpic is a Reckitt brand; Reckitt boycotted with registered Israeli entity)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.amazon.eg/-/en/Harpic-Toilet-Cleaner-Liquid-Original/dp/B07R3WC837",
     "checkedAt": "2026-12-04",
-    "note": "(verdict unchanged: YES). Adds a price to the Harpic row already in the file at BX117-007. Harpic's own toilet-cleaning page (read live today); parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live today). Egyptian retail: Jumia's Harpic storefront lists 'Original Toilet Cleaner 700ml' at EGP 219.00 and 450ml at EGP 159.00 (read live today). Other sources: https://www.jumia.com.eg/harpic/."
+    "note": "YES. Boycotted parent: Harpic is a Reckitt brand; Reckitt is boycotted (Israeli companies registry entity 512790908, read live in an earlier session). Egyptian retail on amazon.eg."
   },
   {
     "brand": "Vanish",
     "company": "Reckitt (UK - Vanish is a Reckitt brand; Reckitt boycotted with registered Israeli entity)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.amazon.eg/-/en/Home-Care-Cleaning-Vanish/s?rh=n%3A21858032031%2Cp_89%3AVanish",
+    "source": "https://www.reckitt.com/offices/israel/",
     "checkedAt": "2026-12-04",
     "note": "YES. Boycotted parent: Vanish is a Reckitt brand; Reckitt is boycotted (Israeli companies registry entity 512790908, read live in an earlier session). Egyptian retail on amazon.eg."
   },
   {
     "brand": "Finish",
-    "company": "Reckitt Benckiser Group plc - Finish is a Reckitt brand",
+    "company": "Reckitt Benckiser (UK)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.finishdishwashing.com/products/detergents/power/",
+    "source": "https://www.carrefouregypt.com/mafegy/en/auto-dishwash-powder/finish-dishwash-powder-1k/p/4620",
     "checkedAt": "2026-12-04",
-    "note": "Finish's own product page for the Power range (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Finish rowed YES at BX37-003). Egyptian retail: Jumia's Finish storefront lists 'Powerball Dishwasher Tablets 50 tabs Lemon Sparkle' at EGP 599.00 and 77 tabs at EGP 1,174.00 (read live today). Other sources: https://www.jumia.com.eg/finish/."
+    "note": "YES, availability verified. Retailer: Carrefour Egypt. Finish dishwasher powder 1 kg product page, read live 4 December 2026, shows EGP 644. Buyable in Egypt."
   },
   {
     "brand": "Molfix",
@@ -171,7 +171,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Olympic Electric",
     "company": "Egyptian-owned (per its own site)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://olympic-electric.com/ar",
     "checkedAt": "2026-12-04",
     "note": "NO. Egyptian-owned: Olympic Electric's own site (read live) - Egyptian appliance manufacturer. Egyptian-owned = NO under the criteria. Brand-level basis; no share register reviewed."
@@ -179,7 +179,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Downy",
     "company": "Procter & Gamble",
-    "tier": "albadeel-boycott-list",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.israel.com/companies/513109249",
     "checkedAt": "2026-12-02",
     "note": "P&G basis as BX50-003; Downy on P&G Egypt official brands page. Other sources: https://en-eg.pg.com/brands-and-products/."
@@ -194,7 +194,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Intel",
     "company": "BDS official campaign target",
-    "tier": "albadeel-boycott-list",
+    "tier": "bds-priority",
     "source": "https://www.bdsmovement.net/Apartheid-Chips-BoycottIntel",
     "checkedAt": "2026-12-04",
     "note": "YES. BDS campaign page 'Apartheid Chips - Boycott Intel' (read live). Intel processors retail in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Intel-Core-Ultra-Processor-265KF/dp/B0DFK2WHF8."
@@ -202,23 +202,23 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Dell",
     "company": "Dell Technologies (US)",
-    "tier": "us-parent-rule",
+    "tier": "bds-priority",
     "source": "https://www.amazon.eg/-/en/Dell-Latitude-5450-Touchscreen-Keyboard/dp/B0DVTLHRCX",
     "checkedAt": "2026-12-04",
     "note": "YES. US nationality: Dell Technologies is an American company (Round Rock, Texas). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg."
   },
   {
     "brand": "Siemens",
-    "company": "BSH / Robert Bosch GmbH (registered Israeli subsidiary)",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.bsh-group.com/products-brands/appliance-brands/",
+    "company": "BDS official campaign target",
+    "tier": "bds-priority",
+    "source": "https://bdsmovement.net/Call-to-Boycott-Chevron-Siemens",
     "checkedAt": "2026-12-04",
-    "note": "YES. Siemens home appliances are a BSH brand (bsh-group.com appliance brands), and Bosch has a registered Israeli subsidiary (515884294) - parent flips. (Siemens was already rowed YES in BX145-003 via the BDS Siemens campaign; this adds the BSH/Bosch basis.) Other sources: https://www.amazon.eg/-/en/HB572ABS3-ActiveClean-Pyrolysis-Self-Cleaning-CookControl10/dp/B0DH4Y2R7L."
+    "note": "YES. BDS call to boycott Chevron and Siemens (read live). Siemens appliances retail in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Siemens-K%C3%BChlschr-KF96NAXEA-IQ500-Multi/dp/B09DQ51KG2."
   },
   {
     "brand": "HP",
     "company": "HP Inc (US)",
-    "tier": "us-parent-rule",
+    "tier": "bds-priority",
     "source": "https://btech.com/en/p/hp-15-laptop-intel-core-i7-1355u-512gb-ssd-8gb-ram-15-6-inch-fhd-gold-and-silver",
     "checkedAt": "2026-12-04",
     "note": "YES. US nationality: HP Inc is an American company (Palo Alto). Boycotted under the US-nationality rule. Egyptian retail at B.Tech."
@@ -233,7 +233,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Carrefour",
     "company": "BDS official campaign target",
-    "tier": "albadeel-boycott-list",
+    "tier": "bds-priority",
     "source": "https://www.bdsmovement.net/boycott-carrefour",
     "checkedAt": "2026-12-04",
     "note": "YES. BDS's own boycott page (bdsmovement.net/boycott-carrefour, read live). Rule: an official BDS listing keeps a brand YES. Carrefour operates in Egypt (Majid Al Futtaim franchise, carrefouregypt.com). Other sources: https://www.carrefouregypt.com/."
@@ -248,23 +248,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Reebok",
     "company": "https://corporate.authentic.com/press-releases/abg-finalizes-reebok",
-    "tier": "us-parent-rule",
+    "tier": "bds-priority",
     "source": "https://corporate.authentic.com/press-releases/abg-finalizes-reebok",
     "checkedAt": "2026-12-04",
     "note": "YES. Reebok is owned by Authentic Brands Group, an American company (ABG official acquisition release). Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Reebok-Shoes-Training-Running-Sneakers/dp/B0DP3KNBXZ."
   },
   {
     "brand": "Disney+",
-    "company": "The Walt Disney Company (US) - registered Israeli subsidiary The Walt Disney Company Israel Ltd (512889965)",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.amazon.eg/-/en/Mattel-Disney-Pixar-Story-Interactables/dp/B0FK1LT1WG",
-    "checkedAt": "2026-12-04",
-    "note": "YES. US nationality AND registered Israeli subsidiary: The Walt Disney Company Israel Ltd (512889965), read live on the Israeli companies registry. Disney-branded products retail in Egypt on amazon.eg. Other sources: https://www.israel.com/companies/512889965."
+    "company": "Disney",
+    "tier": "bds-priority",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Teva",
     "company": "Teva Pharmaceutical Industries Ltd (Israel)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "bds-priority",
     "source": "https://www.israel.com/companies/520013954",
     "checkedAt": "2026-12-04",
     "note": "YES. Upgrades BX162-001, which cited only Teva own site: registry record read live, Teva Pharmaceutical Industries Limited, 520013954, Tel Aviv-Yafo, active public company."
@@ -272,7 +271,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "SodaStream",
     "company": "SodaStream Industries Ltd (Israel)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "bds-priority",
     "source": "https://www.amazon.eg/-/en/SodaStream-Spirit-Sparkling-Water-Maker/dp/B07K35CNYT",
     "checkedAt": "2026-12-04",
     "note": "YES, availability still not verified after re-check. The SodaStream Spirit page on amazon.eg, re-read 4 December 2026, still reads \"Currently unavailable\" in English, so the scan bug does not explain it. Listing only."
@@ -280,57 +279,52 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "RE/MAX",
     "company": "RE/MAX",
-    "tier": "bds-priority",
+    "tier": "bds-grassroots",
     "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "checkedAt": "2026-11-27"
   },
   {
     "brand": "McDonald's",
-    "company": "McDonald's Corporation (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/mcdonalds-3q54",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "company": "McDonald's",
+    "tier": "bds-grassroots",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Coca-Cola",
-    "company": "the central bottling company limited (Israel)",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.israel.com/companies/510482136",
+    "company": "The Coca-Cola Company (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.coca-cola.com/eg/en",
     "checkedAt": "2026-12-04",
-    "note": "YES. Registry record read live: the central bottling company limited (Hebrew: HaChevra HaMerkazit LeYitzur Mashkaot Kalim), 510482136, Bnei Brak, active private company. The Israeli Coca-Cola bottler and franchise holder."
+    "note": "YES. Coca-Cola is ruled boycotted by name (Ahmed's standing ruling) and is an American company."
   },
   {
     "brand": "Burger King",
-    "company": "Restaurant Brands International / Burger King (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/burger-king-3la7",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "company": "Burger King",
+    "tier": "albadeel-boycott-list",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Papa John's",
-    "company": "Papa John's International (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/papa-johns-pizza-d7q7",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "company": "Papa John's",
+    "tier": "bds-grassroots",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Pizza Hut",
-    "company": "Yum! Brands (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/pizza-hut-5oyq",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "company": "Yum! Brands",
+    "tier": "bds-grassroots",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Domino's",
-    "company": "Domino's Pizza Inc (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/dominos-pizza-m8np",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "company": "Domino's Pizza",
+    "tier": "bds-grassroots",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Wix",
@@ -342,16 +336,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Google",
-    "company": "Google LLC (US)",
-    "tier": "us-parent-rule",
-    "source": "https://store.google.com/us/?hl=en-US",
+    "company": "US company / registered Israeli subsidiary",
+    "tier": "bds-pressure",
+    "source": "https://about.google/company-info/",
     "checkedAt": "2026-12-04",
-    "note": "YES. Pixel is Google's phone line; Google is an American company - US-nationality rule. Retails on amazon.eg. Other sources: https://www.amazon.eg/-/en/Google-Pixel-Smartphone-Assistant-Fast-Charging/dp/B0FFTV1LXZ."
+    "note": "YES. American company - US-nationality rule."
   },
   {
     "brand": "Amazon",
     "company": "US company / registered Israeli subsidiary",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "bds-pressure",
     "source": "https://www.aboutamazon.com/about-us",
     "checkedAt": "2026-12-04",
     "note": "YES. American company - US-nationality rule. (Prime Video already YES in BX142; this covers the Amazon marketplace used in Egypt.)"
@@ -359,7 +353,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Booking",
     "company": "BDS official campaign target",
-    "tier": "albadeel-boycott-list",
+    "tier": "bds-pressure",
     "source": "https://bdsmovement.net/bookingcom-stop-profiting-war-crimes",
     "checkedAt": "2026-12-04",
     "note": "YES. BDS campaign page 'Booking.com: stop profiting from war crimes' (read live). Widely used in Egypt. Other sources: https://www.booking.com/."
@@ -367,7 +361,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Airbnb",
     "company": "BDS official campaign target",
-    "tier": "us-parent-rule",
+    "tier": "bds-pressure",
     "source": "https://bdsmovement.net/deactivateairbnb",
     "checkedAt": "2026-12-04",
     "note": "YES. BDS campaign page 'Deactivate Airbnb' (read live). Active in Egypt. (Also American - US-nationality rule applies.) Other sources: https://www.airbnb.com/."
@@ -375,7 +369,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Expedia",
     "company": "BDS official campaign target",
-    "tier": "us-parent-rule",
+    "tier": "bds-pressure",
     "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
     "checkedAt": "2026-12-04",
     "note": "YES. Expedia appears on BDS's official boycott guide (read live). Used in Egypt. (Also American - US-nationality rule applies.) Other sources: https://www.expedia.com/."
@@ -390,19 +384,17 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Krispy Kreme",
-    "company": "Krispy Kreme Inc (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/krispy-kreme-wqxad",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "company": "Americana (Egypt operator)",
+    "tier": "egypt-press-documented",
+    "source": "https://albadeel.org/%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7%d9%86%d8%a7-americana/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Hardee's",
-    "company": "CKE Restaurants (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/hardees-4o9x",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "company": "Americana (Egypt operator)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%85%d8%ac%d9%85%d9%88%d8%b9%d8%a9-%d8%a3%d9%85%d8%b1%d9%8a%d9%83%d8%a7%d9%86%d8%a7-americana/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Chipsy",
@@ -424,32 +416,31 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Starbucks",
-    "company": "Starbucks Corporation (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/starbucks%C2%AE-coffee-qzk7",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "company": "Starbucks",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%b3%d8%aa%d8%a7%d8%b1%d8%a8%d9%83%d8%b3-starbucks/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Ariel",
-    "company": "Procter & Gamble (US) - Ariel is a P&G brand",
+    "company": "Procter & Gamble (P&G Egypt)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.ariel.co.uk/en-gb/product/by-type/pods",
-    "checkedAt": "2026-12-04",
-    "note": "Ariel's own PODS product page (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today) (Ariel rowed YES earlier). Egyptian retail: Jumia's Ariel storefront lists 'Ariel Pods Capsules with Downy 15CT Mega Box 120 Pcs' at EGP 2,666.00 (read live today). Other sources: https://www.jumia.com.eg/ariel/."
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Procter & Gamble Israel M.D.O. Ltd, registered Israeli company no. 513109249 (israel.com + checkid). Ariel listed on P&G Egypt's official brands page. Pampers already ruled YES separately by Ahmed's standing ruling. Other sources: https://en.checkid.co.il/company/PROCTER+&+GAMBLE+ISRAEL+M.D.O.+LTD-rM3LZxK-513109249, https://en-eg.pg.com/brands-and-products/."
   },
   {
     "brand": "Tide",
-    "company": "Procter & Gamble (US) - Tide is a P&G brand",
+    "company": "Procter & Gamble",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://tide.com/en-us/shop/type/stain-remover/tide-to-go",
-    "checkedAt": "2026-12-04",
-    "note": "Tide's own product page for To Go (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today) (Tide rowed YES earlier). Egyptian retail: Jumia's Tide storefront lists 'To Go Stain Remover 5 Count' at EGP 4,321.00 - an import price far above any Egyptian shelf price, so treat the figure as proof of listing, not as a normal retail price (read live today). Other sources: https://www.jumia.com.eg/tide/."
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "P&G basis as BX50-003; Tide on P&G Egypt official brands page. Other sources: https://en-eg.pg.com/brands-and-products/."
   },
   {
     "brand": "Omo",
     "company": "Unilever (boycotted, parent evidence on file)",
-    "tier": "albadeel-boycott-list",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.amazon.eg/-/en/Laundry-Detergent-unbeatable-machines-effective/dp/B0C4PKSTRC",
     "checkedAt": "2026-12-04",
     "note": "YES. Boycotted parent (Unilever, established with primary source in earlier batches; OMO is Unilever's laundry brand) flips the brand. Egyptian retail on amazon.eg."
@@ -481,7 +472,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Zara",
     "company": "BDS official campaign target",
-    "tier": "albadeel-boycott-list",
+    "tier": "bds-pressure",
     "source": "https://www.bdsmovement.net/news/boycott-zara-dressing-apartheid-and-genocide",
     "checkedAt": "2026-12-04",
     "note": "YES. BDS campaign page 'Boycott Zara' (read live). Zara's own Egypt store locator (Mall of Egypt branch) confirms Egyptian presence. Other sources: https://www.zara.com/eg/ar/stores-locator/zara-cairo-mall-of-egypt-s11720."
@@ -489,7 +480,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "H&M",
     "company": "Hennes & Mauritz AB (Sweden)",
-    "tier": "albadeel-boycott-list",
+    "tier": "egypt-press-documented",
     "source": "https://eg.hm.com/en/",
     "checkedAt": "2026-12-04",
     "note": "YES. Boycotted by Ahmed directly (Nov 29, 01:21: 'H&M' named boycotted). Official Egypt store eg.hm.com."
@@ -497,18 +488,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "PepsiCo",
     "company": "PepsiCo Inc (US - North Carolina inc., Purchase NY, per its own 10-K cover)",
-    "tier": "us-parent-rule",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
     "checkedAt": "2026-12-04",
     "note": "Basis upgrade only (verdict stays YES). Official-grade source: PepsiCo's own SEC 10-K cover (FY2025, period ended Dec 27 2025), read live - incorporated in North Carolina; principal executive offices Purchase, New York. YES under Ahmed's nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). This hardens the basis that Quaker (BX86) and other PepsiCo parent-flip rows inherit."
   },
   {
     "brand": "La Roche-Posay",
-    "company": "L'Oreal SA (France) - La Roche-Posay is a L'Oreal brand",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.laroche-posay-me.com/en/anthelios",
-    "checkedAt": "2026-12-04",
-    "note": "La Roche-Posay's own Middle East site carries Anthelios (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's La Roche-Posay storefront lists 'Anthelios SPF50+ Age Correct Cream 50ml' at EGP 1,299.00 and 'Anthelios Anti-Shine Invisible Fresh Mist 75ml' at EGP 994.00 (read live today). Other sources: https://www.jumia.com.eg/la-roche-posay/."
+    "company": "L'Oréal S.A.",
+    "tier": "egypt-press-reported-list",
+    "source": "https://www.loreal.com/en/brands/dermatological-beauty-division/la-roche-posay/",
+    "checkedAt": "2026-12-02",
+    "note": "L'Oréal Israel Ltd, registered Israeli company (see BX39). Other sources: https://tdawi.com/en_eg/brand/la-roche-posay, https://www.israel.com/companies/520041757."
   },
   {
     "brand": "Johnson & Johnson",
@@ -528,11 +519,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Cadbury",
     "prefixes": ["762220173"],
-    "company": "Mondelez International (US) brand, made under licence by Froneri (Nestle joint venture)",
+    "company": "Mondelez International (USA)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri",
-    "checkedAt": "2026-12-04",
-    "note": "Verdict unchanged (YES, same basis). Aliases added for name search."
+    "source": "https://www.mondelezinternational.com/our-brands/cadbury/",
+    "checkedAt": "2026-12-01",
+    "note": "Cadbury is listed as a Mondelez International brand on its own brand page. Mondelez Egypt, a Mondelez International business, is on https://www.mondelezinternational.com/egypt/ ."
   },
   {
     "brand": "Danone",
@@ -545,18 +536,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Netflix",
     "company": "Netflix Inc (USA)",
-    "tier": "us-parent-rule",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.netflix.com/eg/",
     "checkedAt": "2026-12-04",
     "note": "YES, availability restored with a page and a price. netflix.com/eg, read live 4 December 2026, shows the Egyptian sign-up page with \"Starts at $8.99. Cancel anytime.\" Netflix prices Egypt in US dollars. Corrects BX142-001 only on the availability sentence, verdict unchanged."
   },
   {
     "brand": "Nescafe",
-    "company": "Nestle SA (Switzerland) - Nescafe Gold is a Nescafe line",
+    "company": "Nestle",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.nescafe.com/coffees/range/gold",
+    "source": "https://www.amazon.eg/-/en/NESCAFE-Classic-Instant-Robusta-Roasted/dp/B0C61RYKSH",
     "checkedAt": "2026-12-04",
-    "note": "Nescafe's own site carries the Gold Range as a line (nescafe.com/coffees/range/gold, read live today). Nestle is boycotted by name under the criteria, so the line follows the parent. Egyptian retail: Carrefour Egypt lists 'Nescafe Gold Instant Coffee 95g' at EGP 265.99, with 47.5g and sachet packs also on the shelf (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/premium-coffee/nescafe-gold-instant-coffee-95g/p/592162."
+    "note": "YES. Boycotted parent: Nestle is boycotted by name under the criteria. Egyptian retail on amazon.eg. Nescafe is Nestle's coffee brand."
   },
   {
     "brand": "Schweppes",
@@ -568,16 +559,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "L'Oréal",
-    "company": "L'Oréal S.A.",
-    "tier": "israeli-registered-subsidiary",
+    "company": "L'Oreal SA (registered Israeli subsidiary)",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.israel.com/companies/520041757",
-    "checkedAt": "2026-12-02",
-    "note": "L'Oréal Israel Ltd is an active registered Israeli company (Netanya, inc. 1959), described as a subsidiary of L'Oréal Groupe on https://www.duns100.co.il/en/LOr%C3%A9al_Israel . YES. Other sources: https://www.loreal.com/he-il/israel/pages/group/term-of-use/, https://www.loreal.com/en/egypt/, https://www.loreal-paris-me.com/en."
+    "checkedAt": "2026-12-04",
+    "note": "YES. Registered Israeli subsidiary: L'Oreal Israel Ltd (520041757, read live). Boycotted parent; L'Oreal Egypt is an official subsidiary operation. Other sources: https://www.loreal.com/en/egypt/."
   },
   {
     "brand": "Marlboro",
     "company": "Philip Morris International (USA)",
-    "tier": "us-parent-rule",
+    "tier": "egypt-press-reported-list",
     "source": "https://www.sec.gov/Archives/edgar/data/1413329/000162828026005939/pm-20251231.htm",
     "checkedAt": "2026-12-04",
     "note": "YES. Official-grade source: Philip Morris International own Form 10-K for the year ended 31 December 2025, filed with the SEC and read live 4 December 2026, describes Marlboro as its brand, the world-s best-selling international cigarette accounting for roughly 43 per cent of its volumes, and lists it among the brands it owns or has the right to use. US parent, so it is boycotted under the US-nationality rule. This replaces the Wikipedia article as the source."
@@ -585,7 +576,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Glad",
     "company": "Clorox Company (USA)",
-    "tier": "us-parent-rule",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.jumia.com.eg/ar/glad/",
     "checkedAt": "2026-12-04",
     "note": "YES, availability verified, correcting BX241-008. Retailer: Jumia Egypt, Arabic page. The Glad category page, re-read 4 December 2026, lists items at 74.99 and 162.00 Egyptian pounds. Buyable in Egypt. Earlier \"listing only\" was the scan bug."
@@ -593,18 +584,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Zest",
     "company": "Unilever (not Sodalis)",
-    "tier": "us-parent-rule",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.zest.com.mx/about.html",
     "checkedAt": "2026-12-04",
     "note": "YES, and the ownership in the row was wrong. Zest is Unilever, not Sodalis USA: the brand-s own Mexican site is titled Unilever Zest and names Unilever, and Reuters reported P and G selling its Camay and Zest soap brands to Unilever. So Zest follows the Unilever ruling and is YES, not on a Sodalis attribution. Nothing found anywhere tying Zest to Sodalis, so that attribution should be dropped rather than replaced with a guess. Other sources: https://www.reuters.com/article/business/p-g-to-sell-soap-brands-camay-and-zest-to-unilever-idUSKBN0K01OM/."
   },
   {
     "brand": "Head & Shoulders",
-    "company": "Procter & Gamble (US) - Head & Shoulders is a P&G brand",
+    "company": "Procter & Gamble",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://headandshoulders.com/en-us/products/classic-clean-shampoo",
-    "checkedAt": "2026-12-04",
-    "note": "Head & Shoulders' own product page for Classic Clean (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today). Egyptian retail: Jumia's Head & Shoulders storefront lists 'Classic Clean 600ml' at EGP 352.00 and 'Daily Clean 600ml' at EGP 324.00 (read live today). Other sources: https://www.jumia.com.eg/head-shoulders/."
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "P&G basis as BX50-003. Other sources: https://en-eg.pg.com/brands-and-products/."
   },
   {
     "brand": "V7",
@@ -618,17 +609,17 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "V Cola",
     "company": "Vitality for Industry and Trade (Egyptian)",
     "tier": "egypt-local-verified",
-    "source": "https://almalnews.com/2113180/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D9%81%D8%AA%D8%AA%D8%AD-%D9%85%D8%B5%D9%86%D8%B9-%D8%B4%D8%B1%D9%83%D8%A9-%DA%A4%D9%8A%D8%AA%D8%A7%D9%84%D9%8A%D8%AA%D9%8A-%D9%84%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9/",
+    "source": "https://www.zawya.com/en/economy/north-africa/egypt-madbouly-inaugurates-factory-of-v7-owners-vitality-in-sadat-city-341519",
     "checkedAt": "2026-12-03",
     "note": "Egyptian company Vitality owns V Cola and V7 (Al Mal: PM inaugurated its Sadat City plant; Zawya; Capital News on its EGP 4bn investment plan). NO. Other sources: https://www.zawya.com/en/economy/north-africa/egypt-madbouly-inaugurates-factory-of-v7-owners-vitality-in-sadat-city-341519, https://capitalnewseg.com/251791/."
   },
   {
     "brand": "PICO",
-    "company": "PICO Modern Agriculture Company (Egyptian group)",
+    "company": "PICO Modern Agriculture Company (Egyptian family-owned group)",
     "tier": "egypt-local-verified",
     "source": "https://www.picoagriculture.com/about/whoAreWe",
     "checkedAt": "2026-12-03",
-    "note": "Egyptian agricultural group (own site + Egyptian Economy group profile). NO. Other sources: https://egyptianeconomy.com/groups/pico-modern-agriculture/."
+    "note": "BX56-005: PICO juice. Own site: family-owned Egyptian shareholding company, founded 1974 by Dr. Kamel Tawfik Diab, Giza. Group profile: egyptianeconomy.com/groups/pico-modern-agriculture. Distinct from Beko (appliances)."
   },
   {
     "brand": "Spiro Spathis",
@@ -659,7 +650,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Almarai",
     "company": "Almarai Company (Saudi, Tadawul-listed)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.almarai.com/en/corporate/media-center/almarai-news/almarai-beyti-production-lines",
     "checkedAt": "2026-12-03",
     "note": "Saudi dairy company investing directly in Egypt (own release: EGP 1bn cheese line via Beyti). Not American/Israeli, no Israeli operations found. NO. Other sources: https://www.carrefouregypt.com/mafegy/en/c/03111."
@@ -667,7 +658,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Puck",
     "company": "Arla Foods (Danish cooperative) - Puck is an Arla brand per Arla's own brand page",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.amazon.eg/-/en/Puck-Cream-Cheese-Spread-500g/dp/B01H0KMNCK",
     "checkedAt": "2026-12-04",
     "note": "NO. Arla's own Puck brand page (read live): 'Puck from Arla' across the Middle East. Per the criteria, Arla's distributor-only Israel presence is not boycotted (criteria file, Arla example); Danish cooperative ownership is not boycotted. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Puck-Sterilized-Cream-160-White/dp/B0B9KWZCY9, https://www.arla.com/brands/puck/."
@@ -686,7 +677,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "egypt-local-verified",
     "source": "https://ir.edita.com.eg/en/share-corporate-information-overview",
     "checkedAt": "2026-12-04",
-    "note": "Egyptian-owned: Edita Food Industries S.A.E., EGX-listed (EFID.CA). Own IR page (read live): Quantum Investment B.V. 48%, free float 42%; Edita's own news page and press name Quantum as founder Hani Berzi's (Egyptian) vehicle. No Israeli or boycotted-company stake. Egyptian-owned = NO. Other sources: https://edita.com.eg/quantum-investment-bv-increases-stake-in-edita-food-industries-in-egp-1-26-billion-transaction/, https://www.billionaires.africa/2025/12/24/hani-berzi-quantum-invest-increases-edita-food-stake/."
+    "note": "Egyptian-owned: Edita Food Industries S.A.E., EGX-listed (EFID.CA). Own IR page (read live): Quantum Investment B.V. 48%, free float 42%; Edita's own news page and press name Quantum as founder Hani Berzi's (Egyptian) vehicle. No Israeli or boycotted-company stake. Egyptian-owned = NO. Other sources: https://ir.edita.com.eg/en/share-corporate-information-overview, https://edita.com.eg/quantum-investment-bv-increases-stake-in-edita-food-industries-in-egp-1-26-billion-transaction/, https://www.billionaires.africa/2025/12/24/hani-berzi-quantum-invest-increases-edita-food-stake/."
   },
   {
     "brand": "Lamar",
@@ -707,11 +698,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Corona (chocolate)",
-    "company": "Sami Saad / Sonid Group (Egypt)",
-    "tier": "egypt-local-verified",
-    "source": "https://ar.wikipedia.org/wiki/%D9%83%D9%88%D8%B1%D9%88%D9%86%D8%A7_(%D8%B4%D8%B1%D9%83%D8%A9)",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Corona (founded 1919, Alexandria) is owned by Sami Saad's Sonid Group, Egyptian (ar.wikipedia + company LinkedIn). Egyptian-owned = NO. Retails on amazon.eg. Other sources: https://www.amazon.eg/-/en/Corona-Dark-Chocolate-6-Pcs/dp/B09WLSRCZ9."
+    "company": "Alexandria Confectionery & Chocolate (Soneed Group)",
+    "tier": "brand-identity",
+    "source": "https://www.cairo24.com/1896213",
+    "checkedAt": "2026-11-26"
   },
   {
     "brand": "Tiger",
@@ -740,7 +730,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "BabyJoy",
     "company": "Unicharm Corporation (Japan)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.unicharm.com.eg/en/company/business-field.html",
     "checkedAt": "2026-12-03",
     "note": "Japanese parent with its own Egyptian operations (unicharm.com.eg). No Israeli subsidiary or boycotted-company stake found; 2025 Africa JV is with Toyota Tsusho (Japanese). NO. Other sources: https://www.sofy-africa.com/en/company/affiliate.html, https://www.jumia.com.eg/babyjoy/."
@@ -763,7 +753,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Rich Bake",
     "company": "Rich Bake group (Egypt - Egyptian bakery group since 1997, per the company's own about page)",
-    "tier": "egypt-local-verified",
+    "tier": "brand-identity",
     "source": "https://richbake.com/about-us/",
     "checkedAt": "2026-12-04",
     "note": "NO. Egyptian-owned: the company's own about page (read live) - established 1997, 'redefining Egypt's bakery landscape', brands Rich Bake, Brunch, Razz Cake. No foreign or boycotted-company tie indicated on its own site. Other sources: https://richbake.com/ar/."
@@ -779,23 +769,23 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Americana",
     "company": "Americana Group (Gulf-owned: Adeptio / PIF stake)",
-    "tier": "not-boycotted-verified",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.americanafoods.com/our-history/",
     "checkedAt": "2026-12-04",
     "note": "NO. Americana Foods is part of Americana Group, Gulf-owned (own history page; official PIF press release on its stake). Not boycotted. Other sources: https://www.pif.gov.sa/en/news-and-insights/press-releases/2016/pif-to-acquire-stake-in-americana-group/."
   },
   {
     "brand": "Lay's",
-    "company": "Barclays plc (UK) - registered Israeli entities",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.israel.com/companies/515501807",
+    "company": "PepsiCo (US - boycotted; basis: PepsiCo's own 10-K, BX89)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.amazon.eg/-/en/Lays-Stax-Potato-Crisps-95370646/dp/B09BDM2HCZ",
     "checkedAt": "2026-12-04",
-    "note": "YES. Registered Israeli entities: Barclays Israel Holdings Ltd (515501807) and Barclays Dead Sea Ltd (515501245), both read live. Registered-subsidiary rule. Other sources: https://www.israel.com/companies/515501245, https://home.barclays/who-we-are/."
+    "note": "YES. Boycotted parent: Lay's is a PepsiCo (Frito-Lay) brand; PepsiCo is boycotted (own 10-K cover, BX89). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm."
   },
   {
     "brand": "Pantene",
     "company": "Procter & Gamble",
-    "tier": "albadeel-boycott-list",
+    "tier": "egypt-press-reported-list",
     "source": "https://www.israel.com/companies/513109249",
     "checkedAt": "2026-12-02",
     "note": "P&G basis as BX50-003. Other sources: https://en-eg.pg.com/brands-and-products/."
@@ -823,11 +813,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Ring",
-    "company": "Unilever - Comfort is a Unilever brand",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.unilever-arabia.com/brands/home-care/comfort/",
-    "checkedAt": "2026-12-04",
-    "note": "Unilever Arabia's own Comfort page (read live today); Comfort is already rowed YES at brand level and this row carries the variant with a price. Parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live in an earlier batch). Egyptian retail: Carrefour Egypt lists 'Comfort Spring Dew Fabric Softener 1 Litre' at EGP 103.99 (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/fabric-softener/comfort-softener-blue-1l/p/153382."
+    "company": "Amazon",
+    "tier": "bds-pressure",
+    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Hewlett Packard Enterprise",
@@ -854,19 +843,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Pampers",
-    "company": "Procter & Gamble (US) - Pampers is a P&G brand",
+    "company": "Procter & Gamble (USA)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.in.pampers.com/diapers-wipes/pampers-premium-care-diaper-pants",
+    "source": "https://www.amazon.eg/-/en/Pampers-Premium-Diapers-11-25-diapers/dp/B07BQQQ4BB",
     "checkedAt": "2026-12-04",
-    "note": "Pampers' own site carries the Premium Care line (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live at BX71) (Pampers rowed YES at BX71-001). Egyptian retail: Jumia's Pampers storefront lists 'Premium Care Diapers Size 1 Newborn 2-5 kg' at EGP 509.00 and 'Premium 5 Diapers 50 pieces' at EGP 616.00 (read live today). Other sources: https://www.jumia.com.eg/pampers/."
+    "note": "YES, availability verified. Retailer: amazon.eg. The product page, read live 4 December 2026, shows EGP 1,022.28 and EGP 1,026.61. Buyable in Egypt."
   },
   {
     "brand": "Union Air",
-    "company": "Egyptian-owned (per its own site)",
-    "tier": "egypt-local-verified",
+    "company": "Unionaire Group (Egyptian-owned since 1995; brand has an older American origin, hence the old press lists)",
+    "tier": "egypt-press-reported-list",
     "source": "https://unionaire.com/ar/%d9%86%d8%a8%d8%b0%d8%a9-%d8%b9%d9%86%d8%a7/",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Egyptian-owned: Unionaire's own about page (read live) - Egyptian appliance manufacturer. Egyptian-owned = NO under the criteria. Brand-level basis; no share register reviewed."
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Hugo",
@@ -885,7 +873,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Lux",
     "company": "Unilever (boycotted, parent evidence on file)",
-    "tier": "albadeel-boycott-list",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.amazon.eg/-/en/Beauty-Lux/s?rh=n%3A18017988031%2Cp_89%3ALux",
     "checkedAt": "2026-12-04",
     "note": "YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists."
@@ -900,11 +888,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Rexona",
-    "company": "Unilever - Rexona is a Unilever brand",
+    "company": "Unilever (boycotted, parent evidence on file)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.rexona.com/au/products/advanced-protection.html",
+    "source": "https://www.amazon.eg/-/en/Rexona-Protection-Antiperspirant-Deodorant-Invisible/dp/B0CFYLQSFT",
     "checkedAt": "2026-12-04",
-    "note": "Rexona's own product page for Advanced Protection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Rexona rowed YES earlier). Egyptian retail: Jumia's Rexona storefront lists 'Men Advanced Protection 72H+ Spray 150ml' at EGP 176.00 and the roll-on 50ml at EGP 80.00 (read live today). Other sources: https://www.jumia.com.eg/rexona/."
+    "note": "YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Other sources: https://www.amazon.eg/-/en/Rexona-antiperspirant-deodorant-roll-50ml/dp/B0813S24C6."
   },
   {
     "brand": "Sunsilk",
@@ -917,24 +905,24 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Dove",
-    "company": "Unilever (boycotted) - Dove is a Unilever brand",
+    "company": "Unilever (boycotted, parent evidence on file)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.dove.com/us/en/men-care/about.html",
+    "source": "https://www.amazon.eg/-/en/%D8%AF%D9%88%D9%81/s?k=%D8%AF%D9%88%D9%81",
     "checkedAt": "2026-12-04",
-    "note": "Dove's own Men+Care page (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch). Egyptian retail: Jumia's official Unilever storefront lists 'Unilever Men+Care Extra Fresh Anti-Perspirant Deodorant Spray 250ml' at EGP 265.00 (read live today). Other sources: https://www.jumia.com.eg/unilever/."
+    "note": "YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists."
   },
   {
     "brand": "Lipton",
-    "company": "Lipton brand - Ahmed ruled Lipton boycotted with PepsiCo (26/11)",
+    "company": "Unilever (Lipton tea)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.lipton.com/ca/en/our-teas/green-tea/",
+    "source": "https://www.amazon.eg/-/en/Lipton-Yellow-Label-Black-Teabags/dp/B091NXQ1NS",
     "checkedAt": "2026-12-04",
-    "note": "Lipton's own site carries Green Tea as a line (read live today). Verdict rests on Ahmed's 26/11 ruling that PepsiCo including Lipton is boycotted, not on the tea business's current ownership. Egyptian retail: Carrefour Egypt lists 'Lipton Pure Green Tea - 50 Tea Bags' at EGP 64.99 (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/green-tea-bags/lipton-green-tea-pure-50tb/p/654595."
+    "note": "YES, availability still not verified after re-check. The Lipton Yellow Label 100 teabags page on amazon.eg, re-read 4 December 2026, still reads \"Currently unavailable\", which is a real absence of stock and not the scan bug. Listing only."
   },
   {
     "brand": "Volvo",
     "company": "Geely / Volvo Cars (Sweden-China)",
-    "tier": "egypt-local-verified",
+    "tier": "egypt-press-reported-list",
     "source": "https://www.volvocars.com/en-eg/",
     "checkedAt": "2026-12-04",
     "note": "NO. Volvo Cars is Swedish, owned by Geely (China). Israeli registry search 'Volvo' read live: collisions (E. V0Lin 512158577, Ovo Film 515411312, Ovo Technology 515725679). Official Egypt site volvocars.com/en-eg."
@@ -942,7 +930,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Comfort",
     "company": "Unilever (boycotted, parent evidence on file from earlier batches)",
-    "tier": "albadeel-boycott-list",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.amazon.eg/-/en/Comfort-Concentrate-Indulgence-fragrance-Packaging/dp/B09KY7CNSW",
     "checkedAt": "2026-12-04",
     "note": "YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Comfort is a Unilever fabric-care brand; Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Comfort-Spring-Dew-Fabric-Softener/dp/B07P8QD4VJ."
@@ -950,7 +938,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Spotify",
     "company": "Spotify AB (Sweden) - BDS official campaign target",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "egypt-press-reported-list",
     "source": "https://bdsmovement.net/boycott-spotify",
     "checkedAt": "2026-12-04",
     "note": "CORRECTED TO YES. The earlier NO rested on the Israeli registry being clear for Spotify, but the BDS Movement's own campaign page lists Spotify as a target, and Ahmed's standing rule keeps an officially BDS-listed brand YES even when the registry is clear. Matches BX144-001 and BX236-002. Other sources: https://www.spotify.com/eg-EG/premium."
@@ -972,11 +960,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Vaseline",
-    "company": "Unilever - Vaseline is a Unilever brand",
+    "company": "Unilever (boycotted, parent evidence on file)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.vaseline.com/us/en/p/vaseline-healing-jelly-cocoa-butter.html/00305210069275",
+    "source": "https://www.amazon.eg/-/en/Vaseline-Petroleum-Jelly-Deep-Moisture/dp/B0000537JL",
     "checkedAt": "2026-12-04",
-    "note": "Vaseline's own product page for the Cocoa Butter jelly (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Vaseline rowed YES earlier). Egyptian retail: Jumia's Vaseline storefront lists 'Cocoa Butter Moisturizing Jelly 100ml' at EGP 103.00 (read live today). Other sources: https://www.jumia.com.eg/vaseline/."
+    "note": "YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists."
   },
   {
     "brand": "Lifebuoy",
@@ -988,32 +976,32 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Knorr",
-    "company": "Unilever - Knorr is a Unilever brand",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.unilever-arabia.com/brands/foods/knorr/",
+    "company": "Unilever (boycotted; consolidated YES family per BX109)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.amazon.eg/-/en/b?ie=UTF8&node=28123217031",
     "checkedAt": "2026-12-04",
-    "note": "Unilever Arabia's own Knorr page (read live today); Knorr is already rowed YES at brand level and this row carries the stock-cube line with a price. Parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live in an earlier batch). Egyptian retail: Carrefour Egypt lists 'Knorr Chicken Stock Cubes 72g - 8 cubes' at EGP 12.99 and a 24-cube pack (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/chicken-cubes/knorr-chicken-bouillon-8-cubes/p/246159."
+    "note": "YES. Boycotted parent: Knorr is Unilever's foods brand; Unilever is boycotted (BX109 consolidation). Egyptian retail on amazon.eg (Knorr brand store node)."
   },
   {
     "brand": "Kellogg's",
     "company": "Kellanova (Kellogg joint venture in Egypt)",
-    "tier": "albadeel-boycott-list",
+    "tier": "us-parent-rule",
     "source": "https://www.carrefouregypt.com/mafegy/en/corn-flakes/kellogg-s-corn-falkes-plain-500g/p/19321",
     "checkedAt": "2026-12-04",
     "note": "YES, availability verified. Retailer: Carrefour Egypt. Kellogg's Corn Flakes 500 g product page, read live 4 December 2026, shows EGP 247. Buyable in Egypt."
   },
   {
     "brand": "Philips",
-    "company": "Philips (Netherlands)",
+    "company": "Koninklijke Philips N.V. (Netherlands)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.amazon.eg/-/en/Philips-AVENT-Natural-Response-Bottle/dp/B0BWFMQMV8",
-    "checkedAt": "2026-12-04",
-    "note": "YES, availability verified. Retailer: amazon.eg. The Philips Avent Natural Response bottle page, read live 4 December 2026, shows EGP 1,375.40. Buyable in Egypt."
+    "source": "https://www.israel.com/companies/512695560",
+    "checkedAt": "2026-12-03",
+    "note": "Koninklijke Philips has active registered Israeli subsidiaries, incl. Philips Medical Systems Technologies Ltd (reg. 512695560, active, incorporated 1998), and operates philips.com.eg for Egypt. Israeli-subsidiary rule gives YES; boycotted parent flips the brand. Other sources: https://www.philips.com.eg/en/."
   },
   {
     "brand": "Chiclets",
     "company": "Mondelez International (US)",
-    "tier": "us-parent-rule",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.mondelezinternational.com/our-brands",
     "checkedAt": "2026-12-04",
     "note": "YES. Chiclets is a Mondelez brand; Mondelez is American and boycotted - parent flips the brand. Retails in Egypt (Carrefour Egypt). Other sources: https://www.carrefouregypt.com/mafegy/en/chewing-gum/chiclets-gum-mint-new-10p/p/412513."
@@ -1028,27 +1016,27 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Olay",
-    "company": "Procter & Gamble (US) - Olay is a P&G brand",
+    "company": "Procter & Gamble (USA)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.olay.com/collections/total-effects-1",
+    "source": "https://www.amazon.eg/-/en/Olay-Complete-Lightweight-Moisturiser-normal/dp/B000T9E8LY",
     "checkedAt": "2026-12-04",
-    "note": "Olay's own site carries the Total Effects collection (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live at BX71). Egyptian retail: Jumia's Olay storefront lists 'Total Effects 7 in 1 Night 1.7 oz' at EGP 3,845.00 (read live today). Other sources: https://www.jumia.com.eg/olay/."
+    "note": "YES, availability not verified. Retailer: amazon.eg. The product page, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
   },
   {
     "brand": "Braun",
-    "company": "Procter & Gamble Co. (US)",
+    "company": "Procter & Gamble",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.israel.com/companies/513109249",
-    "checkedAt": "2026-12-04",
-    "note": "(verdict unchanged: YES). Evidence replaced with registry-grade: Procter & Gamble Israel M.D.O. Ltd (reg. 513109249, active) per israel.com (established in BX50); us.pg.com/brands lists the brand. Israeli-subsidiary rule gives YES; boycotted parent flips the brand. Supersedes the albadeel.org listing as the row's basis. If no matching reference row exists, skip. SCOPE LIMIT: Braun shavers, trimmers and epilators are P&G (us.pg.com/brands). Braun-branded KITCHEN appliances (blenders, coffee makers, irons) are made by De'Longhi under license - a separate Italian company; NOT covered by this row. Do not extend the YES to Braun kitchen appliances without a separate De'Longhi ruling. Other sources: https://us.pg.com/brands/."
+    "checkedAt": "2026-12-02",
+    "note": "P&G basis as BX50-003; Braun listed under P&G Egypt grooming. Other sources: https://en-eg.pg.com/brands-and-products/."
   },
   {
     "brand": "Maggi",
-    "company": "Nestle SA (Switzerland) - Maggi is a Nestle brand",
+    "company": "Nestle",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.maggiarabia.com/en/maggi%E2%80%99s-stock-range/",
+    "source": "https://www.amazon.eg/-/en/Recipe-Mixes-Maggi-Herbs-Spices-Seasonings/s?rh=n%3A28136639031%2Cp_89%3AMaggi",
     "checkedAt": "2026-12-04",
-    "note": "Maggi Arabia's own stock-range page carries the stock cube range (read live today). Nestle is boycotted by name, so Maggi lines follow the parent (Maggi already rowed YES at BX120-003). Egyptian retail: Carrefour Egypt lists 'Maggi Chicken Stock 108g - 12 cubes' at EGP 18.99 (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/chicken-cubes/maggi-chicken-bouillon-12cubes-108g/p/491231."
+    "note": "YES. Boycotted parent: Nestle is boycotted by name under the criteria. Egyptian retail on amazon.eg. Maggi is Nestle's culinary brand."
   },
   {
     "brand": "Doritos",
@@ -1069,7 +1057,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "7Up",
     "company": "Keurig Dr Pepper (USA)",
-    "tier": "us-parent-rule",
+    "tier": "egypt-press-reported-list",
     "source": "https://www.keurigdrpepper.com/brands",
     "checkedAt": "2026-12-04",
     "note": "YES. New row, not previously in the file. 7UP is a Keurig Dr Pepper brand, listed on KDP own brands page read live 4 December 2026; KDP is a US company, so the brand is boycotted under the US-nationality rule. On an Egyptian shelf: the 7Up 1.5 litre page on Carrefour Egypt, read live the same day, shows EGP 35 and EGP 39.99. Other sources: https://www.carrefouregypt.com/mafegy/en/lemonade-mixers/7up-1-5-liter/p/3792."
@@ -1085,26 +1073,25 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Pringles",
     "company": "Kellanova (US - incorporated in Delaware, HQ 412 N. Wells Street, Chicago, Illinois, per its own 10-K cover)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.sec.gov/Archives/edgar/data/55067/000162828025007118/k-20241228.htm",
     "checkedAt": "2026-12-04",
     "note": "YES under Ahmed's nationality criterion (voice notes Nov 27 01:07-01:09: an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة»). CORRECTS my BX67 framing, which wrongly called the basis unsupported: US nationality alone boycotts under his rules, no Israeli-ops evidence needed. Official source read live: the company's own SEC 10-K cover page. UPGRADE the existing albadeel-sourced row's evidence in place (verdict stays YES); if no row exists, treat as ADD (retail presence in Egypt is established for these brands). Kellanova 10-K cover (FY2024): incorporated in Delaware; principal executive offices Chicago, Illinois."
   },
   {
     "brand": "Oreo",
-    "company": "Mondelez International (US) brand, made under licence by Froneri (Nestle joint venture)",
+    "company": "Mondelez International, Inc. (US - incorporated in Virginia, HQ 905 West Fulton Market, Chicago, Illinois, per its own 10-K cover)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri",
+    "source": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
     "checkedAt": "2026-12-04",
-    "note": "Verdict unchanged (YES, Mondelez brand made by Froneri with Nestle's stake). Aliases added for name search."
+    "note": "YES under Ahmed's nationality criterion (voice notes Nov 27 01:07-01:09: an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة»). CORRECTS my BX67 framing, which wrongly called the basis unsupported: US nationality alone boycotts under his rules, no Israeli-ops evidence needed. Official source read live: the company's own SEC 10-K cover page. UPGRADE the existing albadeel-sourced row's evidence in place (verdict stays YES); if no row exists, treat as ADD (retail presence in Egypt is established for these brands). Mondelez 10-K cover (FY2025): incorporated in Virginia; principal executive offices Chicago, Illinois."
   },
   {
     "brand": "Nestlé",
-    "company": "Nestle SA (boycotted, parent evidence on file)",
+    "company": "Nestlé",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.amazon.eg/-/en/Nestl%C3%A9-Pure-Life-Bottled-Drinking/dp/B07X4RG1MX",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Boycotted parent (Nestle, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Nestle-Pure-Life-Water-12X600/dp/B07X1L4R7H."
+    "source": "https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Dairy Milk",
@@ -1129,11 +1116,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Mars",
-    "company": "Mars, Incorporated (US) - Mars Wrigley Israel Ltd, reg. 512478041 (read live today)",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.carrefouregypt.com/mafegy/en/mini-chocolates/mars-celebrations-pack-196g/p/644713",
-    "checkedAt": "2026-12-04",
-    "note": "Mars Celebrations is sold in Egypt: Carrefour Egypt carries 'Mars Celebrations Assorted Chocolates 196g' and a 600g pack (pages read live today). The 196g page printed no price, so this row makes no price claim - verdict only. Parent basis: Mars Wrigley Israel Ltd, reg. 512478041 (read live today), and the Mars parent rule."
+    "company": "Mars",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d8%a7%d9%83%d8%b3%d9%8a-%d8%ac%d9%88%d8%a7%d9%87%d8%b1-galaxy-jewels/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Bounty",
@@ -1146,7 +1132,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Snickers",
     "company": "Mars, Incorporated (US, private)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.israel.com/companies/512478041",
     "checkedAt": "2026-12-04",
     "note": "CORRECTS the registry number cited in the original patch: it wrongly listed israel.com/companies/513432419, which is 'Mars Pacific International Trade Ltd' (Nof HaGalil, 2003) - not linkable to Mars, Inc. Verified live today: the Mars confectionery entity is Mars Wrigley Israel Ltd, reg. 512478041, active, Ra'anana, incorporated 1997. Mars Wrigley Israel Ltd is Mars's registered Israeli confectionery subsidiary; mars.com's brands page lists the brand. Israeli-subsidiary rule gives YES; boycotted parent flips the brand. Other sources: https://www.mars.com/about/brands."
@@ -1194,11 +1180,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Galaxy",
     "prefixes": ["622113400"],
-    "company": "Mars, Incorporated (US) - Mars Wrigley Israel Ltd, reg. 512478041 (read live today)",
+    "company": "شركة مارس الأمريكية",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.carrefouregypt.com/mafegy/en/chocolates/galaxy-milk-chocolate-56g/p/485403",
-    "checkedAt": "2026-12-04",
-    "note": "(verdict unchanged: YES). Adds a Carrefour Egypt price to BX67-005: 'Galaxy Smooth Milk Chocolate 56g' at EGP 43.45, marked down from EGP 66.25 (read live today). Parent basis unchanged - Mars Wrigley Israel Ltd, 512478041 (read live today)."
+    "source": "https://albadeel.org/%d8%ac%d8%a7%d9%84%d9%83%d8%b3%d9%8a-%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-galaxy-chocolate/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Fanta",
@@ -1211,7 +1196,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Halls",
     "company": "Mondelez International, Inc. (US - incorporated in Virginia, HQ 905 West Fulton Market, Chicago, Illinois, per its own 10-K cover)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
     "checkedAt": "2026-12-04",
     "note": "YES under Ahmed's nationality criterion (voice notes Nov 27 01:07-01:09: an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة»). CORRECTS my BX67 framing, which wrongly called the basis unsupported: US nationality alone boycotts under his rules, no Israeli-ops evidence needed. Official source read live: the company's own SEC 10-K cover page. UPGRADE the existing albadeel-sourced row's evidence in place (verdict stays YES); if no row exists, treat as ADD (retail presence in Egypt is established for these brands). Mondelez 10-K cover (FY2025): incorporated in Virginia; principal executive offices Chicago, Illinois."
@@ -1219,7 +1204,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "TUC",
     "company": "Mondelez International, Inc. (US - incorporated in Virginia, HQ 905 West Fulton Market, Chicago, Illinois, per its own 10-K cover)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "egypt-press-reported-list",
     "source": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
     "checkedAt": "2026-12-04",
     "note": "YES under Ahmed's nationality criterion (voice notes Nov 27 01:07-01:09: an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة»). CORRECTS my BX67 framing, which wrongly called the basis unsupported: US nationality alone boycotts under his rules, no Israeli-ops evidence needed. Official source read live: the company's own SEC 10-K cover page. UPGRADE the existing albadeel-sourced row's evidence in place (verdict stays YES); if no row exists, treat as ADD (retail presence in Egypt is established for these brands). Mondelez 10-K cover (FY2025): incorporated in Virginia; principal executive offices Chicago, Illinois."
@@ -1250,11 +1235,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Pert",
-    "company": "L'Oreal SA (France) - Hyaluron Expert is a L'Oreal Paris skincare line",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.loreal-paris-me.com/en/face-care/hyaluron-expert",
-    "checkedAt": "2026-12-04",
-    "note": "L'Oreal Paris's own Middle East site carries Hyaluron Expert (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Hyaluron Expert 1.5% Hyaluronic Acid Serum 15ml' at EGP 389.00, the day cream 50ml at EGP 260.00 (eye cream) and the night cream mask at EGP 471.00 (read live today). Other sources: https://www.jumia.com.eg/loreal/."
+    "company": "شركة هاي ريدج براندز الأمريكية",
+    "tier": "us-parent-rule",
+    "source": "https://albadeel.org/%d8%a8%d8%b1%d8%aa-%d8%a8%d9%84%d8%a7%d8%b3-pert-plus/",
+    "checkedAt": "2026-12-01",
+    "note": "US company, no Israeli ops found"
   },
   {
     "brand": "Aquafina",
@@ -1274,27 +1259,26 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Kraft",
-    "company": "Kraft Heinz Co (US - Delaware inc., One PPG Place, Pittsburgh PA + Chicago, per its own 10-K cover)",
-    "tier": "us-parent-rule",
-    "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
-    "checkedAt": "2026-12-04",
-    "note": "YES under Ahmed's nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company's own SEC 10-K cover, read live. Kraft Heinz 10-K cover (FY2025): incorporated in Delaware; principal executive offices Pittsburgh PA (co-HQ Chicago)."
+    "company": "Kraft",
+    "tier": "egypt-press-reported-list",
+    "source": "https://albadeel.org/%d9%83%d8%b1%d8%a7%d9%81%d8%aa-kraft/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Persil",
     "company": "Henkel (Germany) - Israeli subsidiary Henkel Soad 510494321",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "egypt-press-reported-list",
     "source": "https://www.amazon.eg/-/en/Persil-Automatic-Universal-Laundry-Detergent/dp/B0B1BWZPFB",
     "checkedAt": "2026-12-04",
     "note": "YES, availability verified to the new standard. The Persil Automatic Universal 5 kg page on amazon.eg, read live 4 December 2026, shows EGP 314.99. Buyable in Egypt. Registry record for the Israeli subsidiary Henkel Soad Ltd, 510494321, read live. Other sources: https://www.israel.com/companies/510494321."
   },
   {
     "brand": "Johnson's",
-    "company": "Kenvue (USA)",
+    "company": "Kenvue Inc. (US)",
     "tier": "us-parent-rule",
-    "source": "https://www.carrefouregypt.com/mafegy/en/baby-sahmpoo-conditioners/j-j-baby-bath-500-ml/p/626666",
-    "checkedAt": "2026-12-04",
-    "note": "YES, availability verified. Retailer: Carrefour Egypt. Johnson's Baby bath 500 ml product page, read live 4 December 2026, shows EGP 181. Buyable in Egypt."
+    "source": "https://www.kenvuebrands.com/il",
+    "checkedAt": "2026-12-03",
+    "note": "BX57-002: Kenvue (J&J consumer-health separation finalized Aug 2023, J&J investor release) is the US parent; Kenvue runs its own Israel site listing Johnson's Baby (johnsonsbaby.co.il). Johnson's Baby SKUs at Carrefour Egypt. Moved from albadeel-boycott-list to us-parent-rule 03/12/2026."
   },
   {
     "brand": "Neutrogena",
@@ -1315,7 +1299,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Aveeno",
     "company": "Kenvue Inc.",
-    "tier": "albadeel-boycott-list",
+    "tier": "us-parent-rule",
     "source": "https://www.kenvuebrands.com/il",
     "checkedAt": "2026-12-03",
     "note": "Kenvue basis as BX57-001. Aveeno sold at Tdawi Egypt pharmacy. Other sources: https://tdawi.com/en_eg/brand/aveeno."
@@ -1330,35 +1314,31 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Subway",
-    "company": "Subway (US)",
+    "company": "Subway (owned by Roark Capital, US)",
     "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/subway-z6mo",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "source": "https://newsroom.subway.com/2024-04-30-Subway-R-Sale-to-Roark-is-Complete",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Dunkin'",
-    "company": "Inspire Brands / Dunkin' (US)",
+    "company": "Dunkin' (Inspire Brands, US - Atlanta, GA)",
     "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/dunkin--9w2k",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "source": "https://inspirebrands.com",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Chili's",
-    "company": "Brinker International (US)",
+    "company": "Chili's (Brinker International, US - Dallas, TX)",
     "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/chilis-79yv",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "source": "https://www.brinker.com",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Applebee's",
-    "company": "Apple Inc (US)",
+    "company": "Applebee's (Dine Brands Global, US)",
     "tier": "us-parent-rule",
-    "source": "https://btech.com/en/c/mobiles-tablets/mobile-phones/smartphones/b/apple",
-    "checkedAt": "2026-12-04",
-    "note": "YES. US nationality: Apple Inc is an American company (Cupertino). Boycotted under the US-nationality rule. Egyptian retail at B.Tech (Apple brand page)."
+    "source": "https://www.dinebrands.com",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "IHOP",
@@ -1370,19 +1350,17 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Cinnabon",
-    "company": "Focus Brands (US)",
+    "company": "Cinnabon (GoTo Foods, US)",
     "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/cinnabon-bakery-cafe-8zw2",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+    "source": "https://www.gotofoods.com",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Auntie Anne's",
-    "company": "Focus Brands (US)",
+    "company": "Auntie Anne's (GoTo Foods, US)",
     "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/auntie-annes-xpwk",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed."
+    "source": "https://www.gotofoods.com",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Sbarro",
@@ -1394,11 +1372,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Costa Coffee",
-    "company": "The Coca-Cola Company (US) - Costa is Coca-Cola-owned",
-    "tier": "us-parent-rule",
-    "source": "https://www.elmenus.com/cairo/costa-coffee-qqnr",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing). Costa is owned by Coca-Cola (boycotted by name); the parent flips the brand."
+    "company": "Costa Coffee (The Coca-Cola Company, US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%83%d9%88%d9%83%d8%a7%d9%83%d9%88%d9%84%d8%a7-coca-cola/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Hershey's",
@@ -1432,15 +1409,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Häagen-Dazs",
-    "company": "Häagen-Dazs (General Mills, US)",
+    "company": "General Mills (US) brand, made by Froneri - boycotted on both counts",
     "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%87%d8%a7%d8%ac%d9%86-%d8%af%d8%a7%d8%b2-haagen-dazs-ice-cream/",
-    "checkedAt": "2026-12-01"
+    "source": "https://www.generalmills.com/our-food/brands/haagen-dazs",
+    "checkedAt": "2026-12-04",
+    "note": ", closing the hold. General Mills' own brands page carries Haagen-Dazs (read live today) and General Mills is American, boycotted under Ahmed's nationality criterion; separately the brand is made by Froneri, the Nestle joint venture, and Nestle is boycotted by name with a stake in Froneri (Nestle's own release, read live today). Boycotted twice over. Egyptian retail: Carrefour Egypt runs a Haagen-Dazs ice-cream section and lists individual 100g tubs (read live today); no per-item price was printed on the page I opened, so this row makes no price claim. Other sources: https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri, https://www.carrefouregypt.com/mafegy/en/c/13439."
   },
   {
     "brand": "Huggies",
     "company": "Kimberly-Clark (USA)",
-    "tier": "us-parent-rule",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.amazon.eg/-/en/Huggies-Extra-Care-Newborn-Diapers/dp/B07SDWCZBH",
     "checkedAt": "2026-12-04",
     "note": "YES, availability still not verified after re-check. The Huggies Extra Care newborn page on amazon.eg, re-read 4 December 2026, still reads \"Currently unavailable\". Listing only, real absence."
@@ -1448,7 +1426,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Raid",
     "company": "S. C. Johnson & Son (USA)",
-    "tier": "us-parent-rule",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.jumia.com.eg/ar/pest-control-repellents/raid/",
     "checkedAt": "2026-12-04",
     "note": "YES, availability verified, correcting BX241-007. Retailer: Jumia Egypt, Arabic page. The Raid category page, re-read 4 December 2026, lists items at 137.00 and 163.20 Egyptian pounds. Buyable in Egypt. Earlier \"listing only\" was the scan bug."
@@ -1464,7 +1442,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Listerine",
     "company": "Kenvue (USA)",
-    "tier": "us-parent-rule",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.jumia.com.eg/listerine/",
     "checkedAt": "2026-12-04",
     "note": "YES, availability verified. Retailer: Jumia Egypt. The Listerine category page, read live 4 December 2026, lists items at EGP 143, 147 and 153. Buyable in Egypt."
@@ -1472,7 +1450,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "MAC",
     "company": "MAC Cosmetics (The Estée Lauder Companies, US)",
-    "tier": "us-parent-rule",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.esteelauder.co.il/corp_info",
     "checkedAt": "2026-12-03",
     "note": "Estee Lauder's own Israeli site names Estee Lauder Israel in Tel Aviv, so the group has its own Israeli operations (company registry number not retrieved). Sold in Egypt (physical MAC stores, Mall of Egypt directory). Checked 03/12/2026."
@@ -1488,7 +1466,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Baygon",
     "company": "S. C. Johnson & Son (USA)",
-    "tier": "us-parent-rule",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.carrefouregypt.com/mafegy/en/insect-killer-spray-repellents/baygon-crawling-insect-kill-300m/p/4155",
     "checkedAt": "2026-12-04",
     "note": "YES, availability verified. Retailer: Carrefour Egypt. Baygon crawling insect killer 300 ml product page, read live 4 December 2026, shows EGP 129. Buyable in Egypt."
@@ -1504,7 +1482,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Bobbi Brown",
     "company": "The Estee Lauder Companies Inc.",
-    "tier": "albadeel-boycott-list",
+    "tier": "us-parent-rule",
     "source": "https://www.esteelauder.co.il/corp_info",
     "checkedAt": "2026-12-03",
     "note": "Estee Lauder basis as BX51-006; Bobbi Brown SKUs at Noon Egypt. Other sources: https://www.noon.com/egypt-en/vitamin-enriched-face-base-beige/N37564539A/p/."
@@ -1550,16 +1528,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "New Balance",
-    "company": "Egypt Foods Group (Egypt)",
-    "tier": "egypt-local-verified",
-    "source": "https://egyptfoodsgroup.com/our-brands/",
+    "company": "https://www.newbalance.com/our-purpose.html",
+    "tier": "us-parent-rule",
+    "source": "https://www.newbalance.com/our-purpose.html",
     "checkedAt": "2026-12-04",
-    "note": "NO. Egyptian. Balance is Egypt Foods' protein snack brand, introduced in 2023 per the company's own brand page, with Protein Shots, Balance Puffs and Rice Chips added since. Egyptian shelves: Balance Protein Crackers Sweet Chili 70g EGP 14.99, Sweet Lemon 70g 14.99, with Sour Cream 70g 14.99. Other sources: https://www.carrefouregypt.com/mafegy/en/c/FEGY1730200."
+    "note": "YES. New Balance Athletics is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/New-Balance-Lifestyle-WS327GD-MOONBEAM/dp/B0C9W21MBW."
   },
   {
     "brand": "Converse",
     "company": "https://about.nike.com/en/topics/converse",
-    "tier": "albadeel-boycott-list",
+    "tier": "us-parent-rule",
     "source": "https://about.nike.com/en/topics/converse",
     "checkedAt": "2026-12-04",
     "note": "YES. Converse is a Nike brand; boycotted parent flips the brand. Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Converse-Chuck-Taylor-Star-Ultra/dp/B098P99ZYC."
@@ -1603,11 +1581,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Metro Markets",
-    "company": "Mansour Group (Egypt)",
+    "company": "Metro Markets (Mansour Group, Egyptian)",
     "tier": "egypt-local-verified",
     "source": "https://mmd.mansourgroup.com/retail/metro/",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Metro Market Egypt is a Mansour Group retail banner (Mansour Group's own MMD site). Egyptian-owned = NO."
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Kazyon",
@@ -1636,7 +1613,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Puma",
     "company": "Puma SE (Germany)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "bds-pressure",
     "source": "https://eg.puma.com/en-eg",
     "checkedAt": "2026-12-04",
     "note": "YES. Official BDS target (Puma - sponsorship of Israeli football clubs); Ahmed confirmed Puma boycotted. Official Egypt site eg.puma.com."
@@ -1644,7 +1621,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Decathlon",
     "company": "https://www.decathlon.media/fr_FR/a-propos",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.decathlon.media/fr_FR/a-propos",
     "checkedAt": "2026-12-04",
     "note": "NO. Decathlon is a French company (decathlon.media). Israeli registry search 'Decathlon' read live: candidates are name-collisions (510827827, 516990868). Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Decathlon-Foldable-Fitness-Duffle-Bag/dp/B09WYJSFFW."
@@ -1684,7 +1661,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Ülker",
     "company": "Ulker (Yildiz Holding, Turkish)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.ulker.com.tr/en/brands/biskrem",
     "checkedAt": "2026-12-03",
     "note": "Turkish Yildiz Holding brand (own brand page + holding about page); sold at Spinneys Egypt and Amazon.eg. NO. Other sources: https://www.yildizholding.com.tr/en/corporate/about-us, https://www.spinneys-egypt.com/en/product/biskrem-68g, https://www.amazon.eg/%D8%A7%D9%88%D9%84%D9%83%D8%B1/s?k=%D8%A7%D9%88%D9%84%D9%83%D8%B1."
@@ -1692,7 +1669,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Halwani",
     "company": "Halwani Bros Co. (Saudi-listed, Tadawul 6001)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/company-profile-main/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8ziTR3NDIw8LAz83d2MXA0C3SydAl1c3Q0NvE30I4EKzBEKDMKcTQzMDPxN3H19LAzdTU31w8syU8v1wwkpK8hOMgUA-oskdg!!/?companySymbol=6001&locale=ar",
     "checkedAt": "2026-12-04",
     "note": "NO. Halwani Bros is a Saudi-listed company (Tadawul symbol 6001, official Saudi Exchange profile). Not boycotted. Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Halwani-Bros-Nakhla-Halawa-Plain/dp/B086LQN5ZH."
@@ -1724,7 +1701,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "3M",
     "company": "3M Company (US - St. Paul, MN)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "us-parent-rule",
     "source": "https://www.3misrael.co.il/3M/en_IL/company-v2-il/",
     "checkedAt": "2026-12-03",
     "note": "3M's own Israeli site (read 03/12/2026). Registry: 3M Israel Ltd, active private company no. 512112368, Ra'anana, incorporated 1995 (https://www.israel.com/companies/512112368). Egypt presence: https://www.3megypt.com.eg/3M/en_EG/company-mea/our-brands/ ."
@@ -1755,16 +1732,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Al Doha",
-    "company": "Aldo Group (Canada)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.aldoshoes.com/",
+    "company": "Al Doha Group (Egypt) - Egyptian food manufacturer since 1981, per the company's own site",
+    "tier": "egypt-local-verified",
+    "source": "https://aldohagroup.com/ar/timeline",
     "checkedAt": "2026-12-04",
-    "note": "NO. ALDO is a Canadian footwear group (Montreal) - no Israeli subsidiary, no own operations, no BDS listing. Registry collisions rejected: Eli David Shoes, Danilo Shoes, Meir Daniel's Shoes."
+    "note": "NO. Egyptian-owned: the company's own timeline page (read live) documents continuous Egyptian manufacturing since 1981, including a SATAKE-partnered rice line 'one of the largest and most modern production lines in Egypt' (2002). No foreign or boycotted-company ownership indicated on its own site. Other sources: https://aldohagroup.com/ar."
   },
   {
     "brand": "Beko",
     "company": "Beko (Arcelik / Koc Holding) (Turkish)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://btech.com/en/c/large-home-appliances/refrigerators/b/beko",
     "checkedAt": "2026-12-04",
     "note": "NO. Turkish-owned (Beko (Arcelik / Koc Holding)). Israeli companies registry searched and every candidate entity read live: no Beko (Arcelik / Koc Holding) entity (candidates were name-collisions). No Israeli tie found. Egyptian retail confirmed."
@@ -1780,7 +1757,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "LG",
     "company": "LG Electronics (South Korea) - own Israeli operation at lg.com/il",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "not-boycotted-verified",
     "source": "https://www.lg.com/il",
     "checkedAt": "2026-12-04",
     "note": "CORRECTED TO YES. Sent as NO after a registry search came back clear, but the registry is the wrong test here: LG runs its own Israeli operation, lg.com/il, read live today - Hebrew site, local model list, Israeli support line. Own operations in Israel is a boycotted condition. Matches BX196-001. Other sources: https://www.lg.com/il/support."
@@ -1811,7 +1788,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "TCL",
     "company": "TCL Technology (Chinese)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://btech.com/en/p/22d7b59b-ff75-4127-8a37-a947bd656080",
     "checkedAt": "2026-12-04",
     "note": "NO. Chinese-owned (TCL Technology). Israeli companies registry searched and every candidate entity read live: no TCL Technology entity (candidates were name-collisions). No Israeli tie found. Egyptian retail confirmed."
@@ -1819,7 +1796,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Zanussi",
     "company": "Electrolux Group (Sweden)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.electroluxgroup.com/en/history-of-zanussi-a-reflection-of-the-italian-wonder-28262/",
     "checkedAt": "2026-12-04",
     "note": "NO. Zanussi is an Electrolux Group brand (electroluxgroup.com own page); Electrolux is Swedish and already ruled NO (registry-clear) - brand follows its NO parent. Retails in Egypt on btech. Other sources: https://btech.com/ar/c/large-home-appliances/cookers/b/zanussi."
@@ -1827,7 +1804,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Ariston",
     "company": "Ariston Group (Italy)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "not-boycotted-verified",
     "source": "https://www.aristongroup.com/content/dam/aristoninvestors/documents/press-releases/2022-01-05%20Chromagen_Closing_ENG.pdf",
     "checkedAt": "2026-12-01",
     "note": "Ariston Group owns Chromagen (100%, acquired Jan 2022) with Israeli plants, still expanding 2026"
@@ -1851,7 +1828,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Heinz",
     "prefixes": ["622103300", "622103317"],
     "company": "Kraft Heinz Co (US)",
-    "tier": "albadeel-boycott-list",
+    "tier": "us-parent-rule",
     "source": "https://www.amazon.eg/-/en/Heinz-Ketchup-Bottle-460-g/dp/B091Q6VWSS",
     "checkedAt": "2026-12-04",
     "note": "YES under Ahmed's nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company's own SEC 10-K cover, read live. Boycotted parent (Kraft Heinz, US) flips the brand. albadeel.org has a Kraft page, so a reference row may exist - upgrade in place. Other sources: https://www.amazon.eg/-/en/Heinz-Tomato-Ketchup-285-gm/dp/B0994PD2F8, https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm."
@@ -1890,11 +1867,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Hellmann's",
-    "company": "Unilever - Hellmann's is a Unilever brand",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.unilever-arabia.com/brands/foods/hellmanns/",
+    "company": "Unilever (boycotted, parent evidence on file)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.amazon.eg/-/en/Mayonnaise-Hellmanns-Traditional-250-g/dp/B00F0RHZPQ",
     "checkedAt": "2026-12-04",
-    "note": "Unilever Arabia's own Hellmann's page (read live today); Hellmann's is already rowed YES at brand level and this row carries the light mayonnaise line. Parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live in an earlier batch). Egyptian retail: Carrefour Egypt lists 'Hellmann's Light Mayonnaise 250ml' (product page read live today); that page printed no price, so this row makes no price claim. Other sources: https://www.carrefouregypt.com/mafegy/en/mayonnaise/hellmanns-light-mayo-sqzy-250ml/p/670564."
+    "note": "YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Hellmann's is a Unilever brand; Egyptian retail on amazon.eg. (Calve mayonnaise not confirmed in Egyptian retail tonight - not rowed.)"
   },
   {
     "brand": "Nestle Extreme",
@@ -1906,11 +1883,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Goody",
-    "company": "The Goodyear Tire & Rubber Company (US)",
-    "tier": "us-parent-rule",
-    "source": "https://corporate.goodyear.com/",
+    "company": "GoodyCo / Basamh Group (Saudi Arabia)",
+    "tier": "not-boycotted-verified",
+    "source": "https://goodyco.com/",
     "checkedAt": "2026-12-04",
-    "note": "YES. Goodyear is an American tire company (Akron, Ohio) - US-nationality rule."
+    "note": "NO. Goody is a Saudi food brand owned by the Basamh group - not American, not Israeli, no Israeli tie found, no BDS listing. Other sources: https://basamhgroup.com/en/our-company/goody-co."
   },
   {
     "brand": "Al Rabie",
@@ -1923,7 +1900,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Chipsy Forno",
     "company": "PepsiCo (Chipsy Egypt)",
-    "tier": "albadeel-boycott-list",
+    "tier": "us-parent-rule",
     "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pepsico202510-kexhibit21.htm",
     "checkedAt": "2026-12-01",
     "note": "Chipsy Forno is a Chipsy product, and the Chipsy brand is on the albadeel list (kept consistent with it). PepsiCo's subsidiary list names Chipsy for Food Industries S.A.E. Second source: https://madeometer.com/p/69b00bd8ddbbade3e4cd4cea/Chipsy-Forno-Fusion-Mediterranean-Greek-Mix (Chipsy Forno product page)."
@@ -1947,7 +1924,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Afia",
     "company": "Savola Group (Saudi Arabia, Tadawul-listed) - brand on Savola's own site",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.amazon.eg/-/en/Afia-oil-Yellow-1-6-liter/dp/B09JGMK57G",
     "checkedAt": "2026-12-04",
     "note": "NO. Saudi-owned: Savola Group's own site (read live) lists this brand under its food investments; Savola is a Saudi listed company (Tadawul), and Saudi ownership is not boycotted under the criteria. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Afia-sunflower-oil-2-2-liters/dp/B091Q6FDTG, https://www.savola.com/en/investments/food-investments/savola-foods/afia."
@@ -1962,11 +1939,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "El Arosa",
-    "company": "Badawy Group for Food Industries (Egyptian Badawy family; also Hawaa pasta)",
+    "company": "Badawy Group for Food Industries (Egypt)",
     "tier": "egypt-local-verified",
-    "source": "http://www.badawygroup.net/ar/",
-    "checkedAt": "2026-12-02",
-    "note": "Food Today names Badawy Group as owner of the El Arosa brand and Hawaa pasta; the Badawy family firm is Egyptian. No foreign holder found. Other sources: https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D9%85%D8%B1%D8%AA%D9%82%D8%A8%D8%A9-%D9%81%D9%8A-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%B4%D8%A7%D9%8A-%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B3%D8%A9-%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88-%D9%8A%D8%B5%D9%84-%D9%84200-%D8%AC%D9%86%D9%8A%D9%87-34751."
+    "source": "https://www.badawygroup.net/",
+    "checkedAt": "2026-12-01",
+    "note": "Badawy Group presents El Arosa black and green tea. Second source: https://iprop-ua.com/madrid/607051/ (El Arosa Tea international trademark). Separate from Lipton."
   },
   {
     "brand": "Rani",
@@ -1978,16 +1955,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Isispharma",
-    "company": "Hayel Saeed Anam Group - HSA (Yemen)",
-    "tier": "egypt-local-verified",
-    "source": "https://armagroupeg.com/about-us",
-    "checkedAt": "2026-12-04",
-    "note": "Arma's own about page (read live): established in Egypt 1992, subsidiary of the Hayel Saeed Anam Group (HSA), chairman Muneer Ahmed Hayel Saeed. Yemeni family-owned, not boycotted; no Israeli or boycotted-company stake. Yemeni-owned = NO. (Bisco Misr NO row BX53 already rests on this ownership.) Other sources: https://www.hsaglobal.com/."
+    "company": "Dewavrin Cosmetics (France, family-owned)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.dewavrin.com/?lang=en",
+    "checkedAt": "2026-12-01",
+    "note": "Weak NO, based on absence of evidence: Dewavrin lists Isispharma as its dermo-cosmetics laboratory (ISISPHARMA FRANCE, Lyon). Second source: https://www.isispharma.com/en/hub/ (country hub lists Egypt, Saudi, Gulf, Levant and others; no Israel entity or page). No American or Israeli parent and no Israeli operation found."
   },
   {
     "brand": "Thiriet",
     "company": "Maison Thiriet (France, family-owned)",
-    "tier": "brand-identity",
+    "tier": "not-boycotted-verified",
     "source": "https://fr.wikipedia.org/wiki/Maison_Thiriet_(entreprise)",
     "checkedAt": "2026-12-01",
     "note": "Weak NO, based on absence of evidence: French family company created in 1902, shareholder section family-held. Second source: https://www.linkedin.com/company/maisonthiriet . No American or Israeli parent and no Israeli presence found."
@@ -1995,7 +1972,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Teama",
     "company": "Best Cheese Company (Egypt), a Lactalis (France) subsidiary",
-    "tier": "brand-identity",
+    "tier": "not-boycotted-verified",
     "source": "https://tmtdistribution.com/en/dairy-teama.html",
     "checkedAt": "2026-12-01",
     "note": "Weak NO. The distributor page says Teama is produced by Best Cheese Company, a subsidiary of Lactalis. Second source: https://cms.iuf.org/sites/cms.iuf.org/files/The%20Lactalis%20Group.pdf (lists Best Cheese among Lactalis companies in Egypt). A third-party review (https://boykotmarket.com/en/brand/lactalis/ ) states Lactalis has no direct Israeli subsidiary. Open caveat: Lactalis co-owns the Lactalis-Nestle Produits Frais JV with Nestle. If a JV with a boycotted company counts, this flips to boycotted."
@@ -2003,7 +1980,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "California Garden",
     "company": "Americana Foods / Americana Group (UAE/Kuwait)",
-    "tier": "egypt-local-verified",
+    "tier": "albadeel-boycott-list",
     "source": "https://solutions.americanafoods.com/catalogue/product/california-garden-fancy-tuna-in-sunflower-oil-185g/",
     "checkedAt": "2026-12-04",
     "note": "NO. California Garden is an Americana Foods brand (official Americana catalogue page). Americana Group is Gulf-owned (Adeptio/Al Kharafi). Not boycotted. Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/California-Garden-Chunks-Tuna-vegetable/dp/B07Z2Z5QDP."
@@ -2026,24 +2003,23 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Président",
-    "company": "Groupe Lactalis (France), Lactalis Egypt",
+    "company": "Lactalis Group (France, Besnier family-owned) - President is a Lactalis brand per the group's own site",
     "tier": "not-boycotted-verified",
-    "source": "https://www.carrefouregypt.com/mafegy/en/c/04080",
-    "checkedAt": "2026-12-03",
-    "note": "BX62-001: Closes the BX54 held item. Egypt retail presence now evidenced (Carrefour Egypt brand category + SKUs); owner is Lactalis (French), whose Egypt footprint includes the Greenland acquisition, and no Israeli subsidiary was found (BX61 flag: only kosher export shipments, import-grade). NO. (Upgrades the 2026-11-27 row, which had only the Lactalis corporate page.)"
+    "source": "https://www.amazon.eg/-/en/President-Cheddar-Cheese-Spread-Grams/dp/B0DR33T725",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Lactalis' own site (read live) lists President among its major international brands; Lactalis is the French Besnier-family group (lactalis.com/en/our-history). French family ownership is not boycotted under the criteria; no Israeli tie found. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/President-cheese-Creamy-triangle-Pcs/dp/B0DR676J5V, https://www.lactalis.com/en/."
   },
   {
     "brand": "Hero",
-    "company": "Juhayna Food Industries (Egypt) - Bekhero is a Juhayna brand",
-    "tier": "egypt-local-verified",
-    "source": "https://www.juhayna.com/brands-category/bekhero/",
-    "checkedAt": "2026-12-04",
-    "note": "Verdict unchanged (NO, Juhayna of Egypt). Aliases added for name search."
+    "company": "Hero Group (Switzerland)",
+    "tier": "not-boycotted-verified",
+    "source": "https://hero-group.ch/en/hero-middle-east-africa",
+    "checkedAt": "2026-11-27"
   },
   {
     "brand": "Atyab",
     "company": "Agthia Group PJSC (UAE) - acquired Ismailia Investments ('Atyab') Feb 2026",
-    "tier": "not-boycotted-verified",
+    "tier": "egypt-local-verified",
     "source": "https://www.agthia.com/en/media-hub/agthia-group-completes-acquisition-renowned-egyptian-processed-meat-producer",
     "checkedAt": "2026-12-04",
     "note": "Agthia's own release (2026-02-25): acquisition of Ismailia Investments ('Atyab'), four processed-meat brands. UAE-owned = NO. NOTE: Atyab (Ismailia Investments) is NOT Cairo Poultry Co (POUL.CA) - separate company, not covered here."
@@ -2051,7 +2027,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Farm Frites",
     "company": "Farm Frites (Netherlands, privately owned family company) - Egypt ops founded 1988 as JV with Kuwait Food Co (Americana), per the company's own story page",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.farmfrites.com/en-eg/about-us/our-story/",
     "checkedAt": "2026-12-04",
     "note": "NO. The company's own Egypt story page (read live): Farm Frites founded in the Netherlands (1971, de Bruijne family), established in Egypt in 1988 as a JV between Farm Frites Netherlands and Kuwait Food Company (Americana); its own leaflet states Farm Frites is still a privately owned family company. Dutch/Kuwaiti ownership is not boycotted under the criteria; no Israeli tie found. Other sources: https://www.farmfrites.com/assets/f/251978/x/241eaf629b/leaflet-farm-frites-egypt.pdf."
@@ -2074,35 +2050,35 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Always",
-    "company": "Procter & Gamble (US) - Always is a P&G brand",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.always.com/en-us/shop-products/menstrual-pads/maxi-pads",
-    "checkedAt": "2026-12-04",
-    "note": "Always' own Maxi Pads page (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today) (Always rowed YES earlier). Egyptian retail: Jumia's Always storefront lists 'Maxi Extra Long 16 pcs' at EGP 82.00 and 'Maxi Extra Long 24 pads' at EGP 112.00 (read live today). Other sources: https://www.jumia.com.eg/always/."
+    "company": "Procter & Gamble",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "P&G basis as BX50-003; Always on P&G Egypt official brands page. Other sources: https://en-eg.pg.com/brands-and-products/."
   },
   {
     "brand": "Fairy",
     "company": "Procter & Gamble (US - Fairy is a P&G brand; P&G boycotted with registered Israeli entity)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.amazon.eg/-/en/Dishwashing-Supplies-FAIRY-Home-Care-Cleaning/s?rh=n%3A21858053031%2Cp_89%3AFAIRY",
     "checkedAt": "2026-12-04",
     "note": "YES. Boycotted parent: Fairy is a long-established P&G brand; P&G is boycotted (P&G Israel M.D.O., Israeli companies registry entity 513109249, read live in an earlier session). Egyptian retail on amazon.eg."
   },
   {
     "brand": "Gillette",
-    "company": "Procter & Gamble (USA) - Gillette",
-    "tier": "us-parent-rule",
-    "source": "https://us.pg.com/brands/",
+    "company": "Procter & Gamble Co. (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.israel.com/companies/513109249",
     "checkedAt": "2026-12-04",
-    "note": "YES. New row, a Gillette product line not previously rowed by name. Gillette is on Procter and Gamble own brands page, read live 4 December 2026, and P and G is a US company, so boycotted under the US-nationality rule. The Jumia Egypt listing names the brand itself (\"Mach3 Men-s Handle + 2 Blades - Gillette\"), read live the same day, at EGP 339 and EGP 410; Carrefour Egypt lists the 8-blade pack too. Other sources: https://www.jumia.com.eg/gillette-mach3-mens-handle-2-blades-45131191.html."
+    "note": "(verdict unchanged: YES). Evidence replaced with registry-grade: Procter & Gamble Israel M.D.O. Ltd (reg. 513109249, active) per israel.com (established in BX50); us.pg.com/brands lists the brand. Israeli-subsidiary rule gives YES; boycotted parent flips the brand. Supersedes the albadeel.org listing as the row's basis. If no matching reference row exists, skip. Other sources: https://us.pg.com/brands/."
   },
   {
     "brand": "Oral-B",
-    "company": "Procter & Gamble (US) - Oral-B is a P&G brand",
+    "company": "Procter & Gamble (USA)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://oralb.com/en-us/products/electric-toothbrushes/vitality-floss-action-electric-rechargeable-toothbrush/",
+    "source": "https://www.carrefouregypt.com/mafegy/en/tooth-brush/oral-b-gum-enamel-t-brush-x-soft/p/521043",
     "checkedAt": "2026-12-04",
-    "note": "Oral-B's own product page for the Vitality line (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live at BX71) (Oral-B rowed YES at BX50-014). Egyptian retail: Jumia's Oral-B storefront lists 'Oral-B Vitality 100 Cross Action Rechargeable Electric Toothbrush, Black' at EGP 2,999.00 (read live today). Other sources: https://www.jumia.com.eg/oral-b/."
+    "note": "YES, availability verified. Retailer: Carrefour Egypt. Oral-B Gum and Enamel toothbrush product page, read live 4 December 2026, shows EGP 124 and EGP 142.99. Buyable in Egypt."
   },
   {
     "brand": "Crest",
@@ -2114,11 +2090,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Old Spice",
-    "company": "Procter & Gamble (US) - Old Spice is a P&G brand",
+    "company": "Procter & Gamble (boycotted - P&G Israel M.D.O. 513109249, BX67)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://oldspice.com/shop-at-retailers/old-spice-high-endurance-deodorant-for-men-aluminum-free-fresh-scent-3-0-oz/",
+    "source": "https://www.amazon.eg/-/en/Deodorants-Antiperspirants-Old-Spice/s?rh=n%3A21826051031%2Cp_89%3AOld",
     "checkedAt": "2026-12-04",
-    "note": "Old Spice's own product page for High Endurance (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today) (Old Spice rowed YES earlier). Egyptian retail: Jumia's Old Spice storefront lists 'High Endurance Original Deodorant Stick 63g' at EGP 379.00 and 'Spice Deodorant Original 50ml' at EGP 345.00 (read live today). Other sources: https://www.jumia.com.eg/old-spice/."
+    "note": "YES. Boycotted parent (P&G, established with the live Israel Companies Registry entry in BX67) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists."
   },
   {
     "brand": "Herbal Essences",
@@ -2198,11 +2174,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Baraka",
-    "company": "Al Baraka Banking Group (Bahrain)",
-    "tier": "egypt-local-verified",
-    "source": "http://www.albaraka.com.eg/",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Al Baraka Bank Egypt is part of Bahrain's Al Baraka Group. Gulf-owned = NO."
+    "company": "Nestlé",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d8%b1%d9%83%d8%a9-baraka/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nestle Water",
@@ -2221,7 +2196,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Cerelac",
     "company": "Nestle",
-    "tier": "albadeel-boycott-list",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.amazon.eg/-/en/Cerelac-3-Fruits-Milk-500g/dp/B08WJKTV74",
     "checkedAt": "2026-12-04",
     "note": "YES. Boycotted parent: Nestle is boycotted by name under the criteria. Egyptian retail on amazon.eg. Cerelac is Nestle's infant-cereal brand."
@@ -2244,11 +2219,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Fitness Toasties",
-    "company": "Nestle (Switzerland)",
+    "company": "Nestlé",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.amazon.eg/-/en/Fitness-Nestle-Breakfast-Cereal-375g/dp/B00I1HQ850",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Fitness is a Nestle cereal brand (amazon.eg listing names Nestle); Nestle is already boycotted - boycotted parent flips the brand."
+    "source": "https://albadeel.org/%d9%81%d9%8a%d8%aa%d9%86%d8%b3-%d8%aa%d9%88%d8%b3%d8%aa%d9%8a%d8%b2-fitness-toasties/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Promise PE Gold",
@@ -2280,19 +2254,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Ferrero",
-    "company": "Ferrero Group (Italy)",
+    "company": "Ferrero (Italy)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.ferrero.com/",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Ahmed ruled Ferrero boycotted directly (Nov 29, 11:52, «كل دول مقاطعة»), overriding the earlier community-level grading. Ruled by the owner, not by nationality. Other sources: https://www.ferrero.com/int/en/our-brands."
+    "source": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Henkel",
-    "company": "Henkel Soad Ltd (Israel) - Henkel Israeli subsidiary",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.israel.com/companies/510494321",
-    "checkedAt": "2026-12-04",
-    "note": "YES, correction adding the registry record. Henkel Soad Ltd. (Hebrew: Henkel Soad), 510494321, Netanya, active private company, incorporated 11 March 1968, last annual report 2026, registered address Regev Arie 4, Netanya. Read live. The Israeli subsidiary behind the Henkel home-care brands including Perwoll; already YES on the parent filing, this row supplies the missing company number."
+    "company": "Henkel AG & Co. KGaA (Germany)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
+    "checkedAt": "2026-12-03",
+    "note": "(verdict unchanged: YES). Evidence replaced with official-grade sources: Henkel's own 2025 information-on-shares lists 'Henkel Soad Ltd., Natanya, Israel, 100.00%' - a wholly-owned registered Israeli subsidiary - plus the israel.com registry page (510494321). Supersedes the albadeel.org German-nationality rationale, which was the right verdict on a weak basis. Boycotted parent flips the brand. Other sources: https://www.israel.com/companies/510494321."
   },
   {
     "brand": "Colgate-Palmolive",
@@ -2311,7 +2284,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Aqua Delta",
     "company": "Water Products Egypt (WAPCO), part of BPC Holding (Lebanon)",
-    "tier": "egypt-local-verified",
+    "tier": "brand-identity",
     "source": "https://wapcoegypt.com/who-we-are/",
     "checkedAt": "2026-12-04",
     "note": "NO. Same owner as Maxi Cola: WAPCO's own page names Aqua Delta as its flagship bottled water, sourced from a deep well in Sadat City and bottled in Egypt, under a holding based in Beirut. No Israeli operation or boycotted stake found. Egyptian shelves: Aqua Delta 600 ml EGP 5.95 at Carrefour. Other sources: https://bpcholding.com/bpc-holding/egypt/wapco/, https://www.carrefouregypt.com/mafegy/en/still-water/aqua-delta-water-600m/p/510163."
@@ -2319,7 +2292,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Indomie",
     "company": "Indofood Sukses Makmur (Indonesia); Egyptian market served by licensed local manufacture (Salem Wazran Abu Atta) per the brand's own Egypt site",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://indomie.com.eg/faqs/",
     "checkedAt": "2026-12-04",
     "note": "NO. The brand's own Egypt FAQ (read live): Indomie is produced by the global company Indofood Sukses Makmur (Indonesia) and manufactured locally in Egypt under license (Badr City since 2009, Robbiki since 2020). Indonesian ownership is not boycotted under the criteria; no Israeli tie found."
@@ -2335,11 +2308,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Safi",
-    "company": "National Company for Bottling Natural Water 'Safi' - National Service Projects Organization (Egyptian state, per the NSPO's own page)",
+    "company": "Safi / Wataneya Natural Water Co., owned by the NSPO (Egyptian armed forces)",
     "tier": "egypt-local-verified",
-    "source": "https://www.carrefouregypt.com/mafegy/ar/still-water/safi-water-600ml/p/608052",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Egyptian state-owned: the National Service Projects Organization's own page (read live) - the National Company for Producing and Bottling Natural Water 'Safi', established 1996 in Siwa Oasis. Egyptian state ownership is not boycotted under the criteria. Egyptian retail at Carrefour Egypt. Other sources: https://www.nspo.com.eg/nspo/ar/safi.html."
+    "source": "https://www.nspo.com.eg/nspo/ar/safi.html",
+    "checkedAt": "2026-11-29"
   },
   {
     "brand": "Reckitt",
@@ -2351,15 +2323,15 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Fine",
     "company": "Fine Hygienic Holding (Nuqul Group, Jordan)",
-    "tier": "not-boycotted-verified",
-    "source": "https://hypergreentree.com/products/cleaning-paper-6251001269475",
+    "tier": "brand-identity",
+    "source": "https://finehh.com/history/",
     "checkedAt": "2026-12-02",
-    "note": "Barcode confirmed on two independent listings (each page contains the barcode); verdict inherited from Fine brand row BX46-001. Other sources: https://www.dumyah.com/en/baby-and-maternity/diapering/disposable-diapers/swim-diapers/fine-baby-diapers-size-1-new-born-2-5-kg-double-lock-eco-pack-18-diapers, https://adamonline.com/en/product/400254-fine-babygreen-no-1-travel-new-born-18pcs, https://finehh.com/history/, https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/."
+    "note": "Fine Hygienic Holding, owned by Jordan's Nuqul family (Nuqul Brothers, est. 1952); minority stake sold 2015 to investors led by Affirma Capital (ex-Standard Chartered PE, Singapore), which sought to exit in 2022. No Israeli subsidiary or boycotted-company stake found on finehh.com, Forbes ME or Reuters; absence of evidence, not a negative proof. Egypt plants and investment: alborsaanews.com 2023/2025, masrawy 2019. Other sources: https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/, https://www.eyeofriyadh.com/ar/directory/details/5181_fine-hygienic-holding, https://www.reuters.com/markets/deals/affirma-capital-seeks-sell-stake-jordans-fine-hygienic-holding-sources-2022-11-23/, https://www.alborsaanews.com/2025/11/30/1932573, https://pitchbook.com/profiles/company/107325-28."
   },
   {
     "brand": "Hugo Boss",
     "company": "Hugo Boss AG (Germany)",
-    "tier": "albadeel-boycott-list",
+    "tier": "community-boycott-list",
     "source": "https://www.hugoboss.com/eg/en/home",
     "checkedAt": "2026-12-04",
     "note": "YES. Boycotted by Ahmed directly (Nov 29 11:52: 'كل دول مقاطعة'). Official Egypt site hugoboss.com/eg."
@@ -2367,23 +2339,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Monster",
     "company": "Monster Beverage Corporation (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.amazon.eg/-/en/Monster-Energy-Drink-500ml/dp/B00570UZ76",
-    "checkedAt": "2026-12-04",
-    "note": "YES. US nationality: Monster Beverage is an American company (Corona, California). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg."
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/monster-energy-%d9%85%d9%88%d9%86%d8%b3%d8%aa%d8%b1-%d8%a7%d9%86%d8%b1%d8%ac%d9%8a/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Nivea",
-    "company": "Beiersdorf AG (Germany) - Nivea is a Beiersdorf brand",
+    "company": "Beiersdorf AG (Beiersdorf Nivea Egypt LLC)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.nivea.co.uk/products",
-    "checkedAt": "2026-12-04",
-    "note": "Nivea's own product page carries the men's range (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf's Israeli entity, read live in an earlier batch). Egyptian retail: Jumia's Nivea storefront lists 'Nivea Men Deep Dark Wood Antiperspirant Roll-On 50ml' at EGP 100.00 and the spray 150ml at EGP 190.00 (read live today). Other sources: https://www.jumia.com.eg/nivea/."
+    "source": "https://www.beiersdorf.com/about-us/locations/global-presence",
+    "checkedAt": "2026-12-02",
+    "note": "Beiersdorf's own site lists Israel entity Alpa-BDF Ltd.; its annual report names Alpa-BDF among consolidated entities with non-controlling interests (60% held by Beiersdorf per third-party audit https://openintel.uk/beiersdorf/). Israeli operations rule gives YES. Other sources: https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html, https://www.beiersdorf.de/ueber-uns/standorte/global-presence."
   },
   {
     "brand": "Clorox",
     "company": "Clorox Company (USA)",
-    "tier": "us-parent-rule",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.carrefouregypt.com/mafegy/ar/bleach/clorox-bleach-1-89l/p/4676",
     "checkedAt": "2026-12-04",
     "note": "YES, availability verified. Retailer: Carrefour Egypt. Clorox bleach 1.89 litre product page, read live 4 December 2026, shows EGP 56. Buyable in Egypt."
@@ -2391,7 +2362,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Pril",
     "company": "Henkel AG & Co. KGaA (Germany) - Pril is a Henkel brand",
-    "tier": "albadeel-boycott-list",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.henkel.com/our-businesses/pril-27222",
     "checkedAt": "2026-12-04",
     "note": "Henkel's own brand page for Pril (read live today). Parent boycotted via Henkel Soad Ltd, reg. 510494321 (read live today). Egyptian retail: Jumia's Pril storefront lists 'Dishwashing Liquid Detergent 2.55L' at EGP 129.00, 4L at EGP 199.00 and 600ml at EGP 47.00 (read live today). Other sources: https://www.jumia.com.eg/pril/."
@@ -2399,7 +2370,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Milka",
     "company": "Mondelez International (US) - boycotted under Ahmed's American-company criterion, no Israeli registration to cite (BX67 finding)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "us-parent-rule",
     "source": "https://www.carrefouregypt.com/mafegy/en/chocolates/milka-choco-with-milk-98g/p/117482",
     "checkedAt": "2026-12-04",
     "note": "(verdict unchanged: YES). Adds the availability half to BX77-003, and corrects my own BX257 note, which said Milka had no Egyptian listing. Carrefour Egypt lists 'Milka Alpine Milk Chocolate 98g' at EGP 79.99, down from EGP 98.99 (read live today), plus Bubbly 90g and Hazelnut 85g variants. Verdict basis unchanged: Mondelez parent, American-company criterion, no registration number to cite."
@@ -2407,23 +2378,23 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Cadbury Dairy Milk",
     "company": "Mondelez International, Inc. (US - incorporated in Virginia, HQ 905 West Fulton Market, Chicago, Illinois, per its own 10-K cover)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
     "checkedAt": "2026-12-04",
     "note": "YES under Ahmed's nationality criterion (voice notes Nov 27 01:07-01:09: an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة»). CORRECTS my BX67 framing, which wrongly called the basis unsupported: US nationality alone boycotts under his rules, no Israeli-ops evidence needed. Official source read live: the company's own SEC 10-K cover page. UPGRADE the existing albadeel-sourced row's evidence in place (verdict stays YES); if no row exists, treat as ADD (retail presence in Egypt is established for these brands). Mondelez 10-K cover (FY2025): incorporated in Virginia; principal executive offices Chicago, Illinois."
   },
   {
     "brand": "Nestlé Pure Life",
-    "company": "Nestlé (Switzerland)",
+    "company": "Nestle SA (boycotted, parent evidence on file)",
     "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/",
-    "checkedAt": "2026-12-01",
-    "note": "Nestle Waters Egypt runs Nestle Pure Life as its own Egyptian water business (https://www.nestlewatersegypt.com/en/about-us )."
+    "source": "https://www.amazon.eg/-/en/Nestl%C3%A9-Pure-Life-Bottled-Drinking/dp/B07X4RG1MX",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Boycotted parent (Nestle, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Nestle-Pure-Life-Water-12X600/dp/B07X1L4R7H."
   },
   {
     "brand": "Red Bull",
     "company": "Red Bull GmbH (Austria) - registered Israeli subsidiary Red Bull (Israel) Ltd (513975508)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.amazon.eg/-/en/Red-Bull-Energy-Drink-250ml/dp/B0013G3I7W",
     "checkedAt": "2026-12-04",
     "note": "YES. Registered Israeli subsidiary: Red Bull (Israel) Ltd, company number 513975508, entity page read live on the Israeli companies registry. Registered Israeli subsidiary = boycotted under the criteria. Egyptian retail on amazon.eg. Other sources: https://www.israel.com/companies/513975508."
@@ -2460,11 +2431,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Colgate",
-    "company": "Colgate-Palmolive Company (US) - Colgate Total is a Colgate brand line",
+    "company": "Colgate-Palmolive (USA)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.colgate.com/en-us/colgate-total",
+    "source": "https://www.jumia.com.eg/colgate-total-advanced-whitening-toothpaste-181g-135255559.html",
     "checkedAt": "2026-12-04",
-    "note": "Colgate's own site carries Colgate Total as its own line (colgate.com/en-us/colgate-total, read live today). Colgate-Palmolive is already boycotted with a registry basis: Colgate Palmolive Israel Ltd, reg. 514850486, Petah Tikva (read live in BX50), so the line follows the parent. Egyptian retail: Jumia's official Colgate storefront lists 'Colgate Total Advanced Whitening Toothpaste 181g' at EGP 470.00 and at EGP 421.00 from a second seller (read live today). Other sources: https://www.jumia.com.eg/colgate/."
+    "note": "YES, availability verified to the new standard. The Colgate Total Advanced Whitening 181g product page on Jumia Egypt, read live 4 December 2026, shows live prices in Egyptian pounds (EGP 25 for a single item listing alongside EGP 468 and EGP 515 packs). Buyable in Egypt."
   },
   {
     "brand": "Palmolive",
@@ -2483,11 +2454,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Close Up",
-    "company": "Unilever - Close Up is a Unilever brand",
+    "company": "Unilever (boycotted, parent evidence on file)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.unilever.com/brands/personal-care/close-up/",
+    "source": "https://www.amazon.eg/-/en/Closeup-Action-Menthol-Fresh-Toothpaste/dp/B08WJNCKSM",
     "checkedAt": "2026-12-04",
-    "note": "(verdict unchanged: YES). Adds the line and a price to the Close Up row already in the file at BX109-009. Unilever's own brand page for Close Up (read live today); parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live today). Egyptian retail: Jumia's Close Up storefront lists 'Deep Action Toothpaste 100ml' at EGP 56.00 and 'Green 100ml' at EGP 80.00 (read live today). Other sources: https://www.jumia.com.eg/closeup/."
+    "note": "YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists."
   },
   {
     "brand": "7UP, Pepsi",
@@ -2521,7 +2492,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Twinkies",
     "company": "Hostess Brands, owned by The J.M. Smucker Co. (USA)",
-    "tier": "us-parent-rule",
+    "tier": "egypt-local-verified",
     "source": "https://investors.jmsmucker.com/news/news-details/2023/The-J.M.-Smucker-Co.-Completes-the-Acquisition-of-Hostess-Brands-to-Advance-Strategy-and-Expand-Family-of-Brands-in-Growing-Categories/default.aspx",
     "checkedAt": "2026-12-04",
     "note": "YES. New row. The J.M. Smucker Co., a US company, completed its acquisition of Hostess Brands in 2023, per Smucker own investor release read live 4 December 2026, so Twinkies sits under a US parent and is boycotted under the US-nationality rule. On an Egyptian shelf: the Twinkies 12-piece pack on noon Egypt, read live the same day, shows EGP 15.42, with EGP 185 and EGP 350 packs listed. Other sources: https://www.noon.com/egypt-en/twinkies-sponge-cake-with-double-cream-filling-pack-of-12-pieces/Z906C8A0E177DA036BE97Z/p/."
@@ -2549,11 +2520,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Crystal",
-    "company": "Arma Group (Egypt)",
-    "tier": "egypt-local-verified",
-    "source": "https://www.banker.news/130180",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Crystal oil is one of Arma Group's oil brands (banker.news: 'Arma and Savola raise prices', Crystal listed under Arma). Egyptian-owned = NO."
+    "company": "Arma Group, subsidiary of Hayel Saeed Anam (HSA) Group (Yemen (operating in Egypt))",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.armagroupeg.com/our_brands/crystal/",
+    "checkedAt": "2026-12-01",
+    "note": "Crystal is ARMA Group's oils and ghee brand. HSA Group's Egypt operations include ARMA (https://www.hsaglobal.com/our-world/our-regions/hsa-egypt ). Yemeni-Saudi family group, no American or Israeli parent found."
   },
   {
     "brand": "Bake rollz",
@@ -2565,7 +2536,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Bake Rolz",
     "company": "Edita Food Industries S.A.E. (Egypt, EGX-listed)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://edita.com.eg/our-brands/",
     "checkedAt": "2026-12-04",
     "note": "Egyptian-owned: Edita Food Industries S.A.E., EGX-listed (EFID.CA). Own IR page (read live): Quantum Investment B.V. 48%, free float 42%; Edita's own news page and press name Quantum as founder Hani Berzi's (Egyptian) vehicle. No Israeli or boycotted-company stake. Egyptian-owned = NO. Other sources: https://ir.edita.com.eg/en/share-corporate-information-overview, https://edita.com.eg/quantum-investment-bv-increases-stake-in-edita-food-industries-in-egp-1-26-billion-transaction/, https://www.billionaires.africa/2025/12/24/hani-berzi-quantum-invest-increases-edita-food-stake/."
@@ -2660,16 +2631,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Godiva",
-    "company": "ADCO - Alexandria Detergents and Chemicals Company (Egypt)",
-    "tier": "egypt-local-verified",
-    "source": "https://www.adcoegypt.com/brand.php?id=5",
-    "checkedAt": "2026-12-04",
-    "note": "ADCO's own site lists DIVA as its brand with the full hand-soap and foam range (read live today); ADCO is the Alexandria Detergents and Chemicals Company, an Egyptian manufacturer. Egyptian-owned is not boycotted under the criteria. On the Egyptian shelf: Carrefour Egypt's soap and shower-gel aisle carries Diva liquid hand soap 500ml and Diva shower gel 1 litre (category page read live today). No price claim is made here - the category listing gives availability, not a per-item price. Other sources: https://www.carrefouregypt.com/mafegy/en/c/NFEGY2080000."
+    "company": "Yıldız Holding via pladis (Turkey)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.foodprocessing.com/workforce/people-on-the-move/news/55017401/godiva-integrated-into-pladis-names-steve-lesnard-ceo",
+    "checkedAt": "2026-12-01",
+    "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
   },
   {
     "brand": "Ganna",
     "company": "Savola Group (Saudi Arabia, Tadawul-listed) - brand on Savola's own site, Egypt market stated",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.amazon.eg/-/en/Ganna-Ghee-1-5-Kg-Packaging/dp/B07G87Z8W7",
     "checkedAt": "2026-12-04",
     "note": "NO. Saudi-owned: Savola Group's own site (read live) states Ganna was launched by Savola in 2001 and is a leading premium ghee brand in Egypt. Saudi ownership is not boycotted under the criteria. Egyptian retail on amazon.eg. Other sources: https://www.savola.com/en/investments/food-investments/savola-foods/ganna."
@@ -2684,7 +2655,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Jaouda",
     "company": "COPAG (Coopérative Agricole de Taroudant, farmer cooperative) (Morocco)",
-    "tier": "not-boycotted-verified",
+    "tier": "albadeel-boycott-list",
     "source": "https://madeometer.com/b/69753bf90b663a28bd41e824/Jaouda",
     "checkedAt": "2026-11-30"
   },
@@ -2740,10 +2711,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Mountain dew",
     "company": "PepsiCo (US) - Mountain Dew is a PepsiCo brand",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.pepsico.com/brands/mountain-dew",
     "checkedAt": "2026-12-04",
-    "note": "PepsiCo's own brands page carries Mountain Dew (read live today); PepsiCo is boycotted under Ahmed's ruling of 26/11 (PepsiCo incl. Lipton), so the brand follows the parent. No registration number is cited for PepsiCo - the basis is the by-name ruling, not an Israeli registration. Egyptian retail: noon Egypt lists 'Mountain Dew Double Kick Citrus-Flavored Soft Drink 355ml' at EGP 23.84 (read live today). Other sources: https://www.noon.com/egypt-en/search/?q=mountain+dew."
+    "note": "PepsiCo's own brands page carries Mountain Dew (read live today); PepsiCo is boycotted under Ahmed's ruling of 26/11 (PepsiCo incl. Lipton), so the brand follows the parent. No registration number is cited for PepsiCo - the basis is the by-name ruling, not an Israeli registration. Egyptian retail: noon Egypt lists 'Mountain Dew Double Kick Citrus-Flavored Soft Drink 355ml' at EGP 23.84 (read live today). Other sources: https://www.noon.com/egypt-en/search/?q=mountain+dew. Price read on https://www.noon.com/egypt-en/search/?q=mountain+dew today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
   },
   {
     "brand": "Nesstle",
@@ -2761,16 +2732,15 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Ogx beauty pure and simple",
-    "company": "Unilever (UK/Netherlands)",
+    "company": "Kenvue (US)",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.unilever.co.uk/brands/beauty-wellbeing/simple/",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Simple is a Unilever skincare brand on Unilever's own brand page; Unilever is boycotted by name, so the brand follows."
+    "source": "https://albadeel.org/neutrogena-%d9%86%d9%8a%d8%aa%d8%b1%d9%88%da%86%d9%8a%d9%86%d8%a7/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Palette",
     "company": "Henkel AG & Co. KGaA (Germany)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
     "checkedAt": "2026-12-03",
     "note": "(verdict unchanged: YES). Evidence replaced with official-grade sources: Henkel's own 2025 information-on-shares lists 'Henkel Soad Ltd., Natanya, Israel, 100.00%' - a wholly-owned registered Israeli subsidiary - plus the israel.com registry page (510494321). Supersedes the albadeel.org German-nationality rationale, which was the right verdict on a weak basis. Boycotted parent flips the brand. Other sources: https://www.israel.com/companies/510494321."
@@ -2852,18 +2822,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Schwarzkopf",
     "company": "Henkel AG & Co. KGaA (Germany)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf",
     "checkedAt": "2026-12-03",
     "note": "(verdict unchanged: YES). Evidence replaced with official-grade sources: Henkel's own 2025 information-on-shares lists 'Henkel Soad Ltd., Natanya, Israel, 100.00%' - a wholly-owned registered Israeli subsidiary - plus the israel.com registry page (510494321). Supersedes the albadeel.org German-nationality rationale, which was the right verdict on a weak basis. Boycotted parent flips the brand. Other sources: https://www.israel.com/companies/510494321."
   },
   {
     "brand": "Sensodyne",
-    "company": "Haleon plc - Sensodyne is a Haleon brand",
+    "company": "Haleon plc (UK) - registered Israeli subsidiary Haleon CH Israel Ltd (515690758)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.sensodyne.com/en-gb/products/deep-clean-gel-toothpaste/",
+    "source": "https://www.amazon.eg/-/en/Sensodyne-Toothpaste-Deep-Clean-Gel/dp/B085Q64735",
     "checkedAt": "2026-12-04",
-    "note": "Sensodyne's own product page for Deep Clean (read live today). Parent boycotted via Haleon CH Israel Ltd, reg. 515690758 (read live in an earlier batch) (Sensodyne rowed YES earlier). Egyptian retail: Jumia's Sensodyne storefront lists 'Deep Clean Gel 100ml pack of 6' at EGP 534.00 and 50ml at EGP 79.00 (read live today). Other sources: https://www.jumia.com.eg/sensodyne/."
+    "note": "YES. Boycotted parent: Sensodyne is in Haleon's own brand portfolio (haleon.com, read live); Haleon CH Israel Ltd registered (515690758, read live). Egyptian retail on amazon.eg. Other sources: https://www.israel.com/companies/515690758, https://www.haleon.com/our-brands."
   },
   {
     "brand": "Simple Truth",
@@ -2956,7 +2926,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Wilkinson Sword",
     "company": "Edgewell Personal Care Co (US - Missouri inc., Shelton CT, per its own 10-K cover)",
-    "tier": "us-parent-rule",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.amazon.eg/-/en/Wilkinson-Sword-Intuition-Sensitive-Razor/dp/B01N5NK5DF",
     "checkedAt": "2026-12-04",
     "note": "YES under Ahmed's nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company's own SEC 10-K cover, read live. Edgewell 10-K cover (FY2026, period ended Sep 30 2026): incorporated in Missouri; principal executive offices Shelton, Connecticut. Boycotted parent flips the brand (also covers Schick). Other sources: https://www.amazon.eg/-/en/Wilkinson-Sword-Intuition-Womens-Refills/dp/B01MZ8R4J0, https://www.sec.gov/Archives/edgar/data/1096752/000162828026073923/epc-20260930.htm."
@@ -2977,10 +2947,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Fayroz",
-    "company": "Al Ahram Beverages (Heineken group; albadeel cites Pepsi Egypt) (Egypt/Netherlands)",
+    "company": "Al Ahram Beverages - Heineken (Netherlands)",
     "tier": "albadeel-boycott-list",
-    "source": "https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%88%d8%b2-fayrouz/",
-    "checkedAt": "2026-12-01"
+    "source": "https://www.alahrambeverages.com/brands/fayrouz/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Fayrouz is an Al Ahram Beverages brand (own brand page); Al Ahram Beverages is Heineken-owned (Dutch). Israeli registry search 'Heineken' read live: candidates do not name Heineken (International Beer Breweries 511704819 is a local brewer name, unproven link; 512211467, 520006289 unrelated). Not boycotted. Other sources: https://www.alahrambeverages.com/home-page/."
   },
   {
     "brand": "Temmy's",
@@ -3014,7 +2985,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Birell",
     "company": "Al Ahram Beverages - Heineken (Netherlands)",
-    "tier": "not-boycotted-verified",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.alahrambeverages.com/brands/birell/",
     "checkedAt": "2026-12-04",
     "note": "NO. Birell is an Al Ahram Beverages brand (own brand page); Heineken-owned (Dutch), registry check as above. Not boycotted. Other sources: https://www.alahrambeverages.com/home-page/."
@@ -3022,7 +2993,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Evian",
     "company": "Danone (France)",
-    "tier": "albadeel-boycott-list",
+    "tier": "not-boycotted-verified",
     "source": "https://www.danone.com/",
     "checkedAt": "2026-12-04",
     "note": "YES. Evian is Danone's water brand and Danone is ruled boycotted (Ahmed, Dec 1) - the brand follows the parent."
@@ -3030,34 +3001,34 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Kiri",
     "company": "Bel Group (France, family-owned) - Kiri is a Bel brand per the group's own brand page",
-    "tier": "egypt-local-verified",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.amazon.eg/-/en/Kiri-Cheese-Portion-Special-216g/dp/B098TD5BKR",
     "checkedAt": "2026-12-04",
     "note": "NO. Bel Group's own Kiri brand page (groupe-bel.com, read live) confirms Kiri is a Bel brand. Bel Group is a French family-owned company (not boycotted; the Israeli 'Bel' = Bel Fuse is a different company). No Israeli tie found. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Kiri-Easy-Spread-Creamy-Cheese/dp/B07NF8RTXW, https://www.groupe-bel.com/en/our-brands/kiri/."
   },
   {
     "brand": "Maybelline",
-    "company": "L'Oreal SA (France) - Maybelline is a L'Oreal brand",
-    "source": "https://www.maybelline.com/eye-makeup/mascara/lash-sensational-washable-mascara",
+    "company": "L'Oreal SA",
+    "source": "https://www.israel.com/companies/520041757",
     "tier": "israeli-registered-subsidiary",
     "checkedAt": "2026-12-04",
-    "note": "Maybelline's own product page for Lash Sensational (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Maybelline storefront lists 'Lash Sensational Sky High Mascara - Blue Mist' at EGP 495.00 (read live today). Other sources: https://www.jumia.com.eg/maybelline/."
+    "note": "YES. Maybelline is a L'Oreal brand; boycotted parent (520041757) flips it. Retails on amazon.eg. Other sources: https://www.amazon.eg/-/en/Maybelline-Coverage-Liquid-Foundation-Classic/dp/B074VD4X89."
   },
   {
     "brand": "Cerave",
-    "company": "L'Oreal SA (France) - CeraVe is a L'Oreal brand",
-    "source": "https://www.cerave.com/skincare/moisturizers",
+    "company": "L'Oreal SA",
+    "source": "https://www.israel.com/companies/520041757",
     "tier": "israeli-registered-subsidiary",
     "checkedAt": "2026-12-04",
-    "note": "CeraVe's own moisturizer page lists the Moisturizing Cream (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'Moisturizing Cream 340g' at EGP 849.00 (read live today). Other sources: https://www.jumia.com.eg/cerave/."
+    "note": "YES. CeraVe is a L'Oreal brand; boycotted parent (520041757) flips it. Retails on amazon.eg. Other sources: https://www.amazon.eg/-/en/CeraVe-Moisturizing-Cream-16-ounce/dp/B07CHPWFXK."
   },
   {
     "brand": "Garnier",
-    "company": "L'Oreal SA (France) - Garnier is a L'Oreal brand",
-    "source": "https://www.garnierarabia.com/en/about-our-brands/hair-color/color-naturals",
+    "company": "L'Oreal SA",
+    "source": "https://www.israel.com/companies/520041757",
     "tier": "israeli-registered-subsidiary",
     "checkedAt": "2026-12-04",
-    "note": "Garnier Arabia's own page for Color Naturals (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Garnier storefront lists 'Color Naturals Permanent Creme Hair Color - 6 Dark Blonde' at EGP 122.00 and '- 1 Black' at EGP 165.00 (read live today). Other sources: https://www.jumia.com.eg/garnier/."
+    "note": "YES. Garnier is a L'Oreal brand; boycotted parent (520041757) flips it. Retails on amazon.eg. Other sources: https://www.amazon.eg/-/en/Garnier-Moisture-Rescue-Refreshing-Gel-Cream/dp/B00ALB397Y."
   },
   {
     "brand": "Danone Oikos",
@@ -3070,7 +3041,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "La Vache qui rit",
     "company": "Groupe Bel (France)",
-    "tier": "egypt-local-verified",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.groupe-bel.com/en/newsroom/press-releases/bel-reinforces-its-industrial-position-in-egypt/",
     "checkedAt": "2026-12-03",
     "note": "Same Bel basis as BX63-001; brand produced by Bel Egypt per the Made in Egypt factory listing (also cited in BX63-001). Other sources: https://www.groupe-bel.com/en/our-journey/international-presence/."
@@ -3078,7 +3049,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Bel",
     "company": "Groupe Bel SA (France, family-owned)",
-    "tier": "egypt-local-verified",
+    "tier": "albadeel-boycott-list",
     "source": "https://albadeel.org/%d9%83%d9%8a%d8%b1%d9%8a-kiri/",
     "checkedAt": "2026-12-03",
     "note": "What the list actually claims: albadeel.org's Kiri page boycotts Kiri 'because they are French products and France is among the biggest supporters of the Zionist entity with money and weapons' — a nationality rationale, not a claim of Israeli operations, subsidiary, or stake by Bel. Tested against Bel's own corporate disclosures: its international-presence page lists 51 subsidiaries worldwide with Egypt production and distribution entities and no Israeli entity; no Israeli subsidiary or boycotted-company stake was found anywhere (the Israeli 'Bel' hits are Bel Fuse electronics, unrelated). Under the standing rules, French nationality alone does not flip a company, so the list's basis does not hold. Internal inconsistency corroborating this: the same albadeel page recommends Greenland as an Egyptian alternative, and Greenland is 100% Lactalis (French) since 2019. FLIP Bel to NO, tier not-boycotted-verified. Other sources: https://www.groupe-bel.com/en/our-journey/international-presence/, https://www.groupe-bel.com/en/newsroom/press-releases/bel-reinforces-its-industrial-position-in-egypt/."
@@ -3124,27 +3095,24 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "تروبيكانا Tropicana",
-    "company": "PepsiCo (US)",
+    "company": "",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.tropicana.com/",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Tropicana is a PepsiCo brand; PepsiCo is boycotted (US + Chipsy Egypt) - boycotted parent flips the brand. Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Tropicana-Frutz-Pommegranate-275ml-Bottle/dp/B09BG3FSJN."
+    "source": "https://albadeel.org/%d8%aa%d8%b1%d9%88%d8%a8%d9%8a%d9%83%d8%a7%d9%86%d8%a7-tropicana/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "توبليرون Toblerone",
-    "company": "Mondelez International (US) - Toblerone is a Mondelez brand",
+    "company": "",
     "tier": "us-parent-rule",
-    "source": "https://www.mondelezinternational.com/our-brands/toblerone/",
-    "checkedAt": "2026-12-04",
-    "note": "(verdict unchanged: YES). Duplicate of BX77-004 Toblerone, which is already YES under Ahmed's American-company criterion; this adds the availability half. Mondelez's own brands page carries Toblerone (read live today). Egyptian retail: noon Egypt lists 'Toblerone Swiss Milk Chocolate, 100 g' at EGP 870 and a 6-pack at EGP 4,800 (read live today) - imported stock, priced and available in Egypt. No registration number to cite for Mondelez (BX67 finding); the basis is the nationality criterion plus the parent rule. Other sources: https://www.noon.com/egypt-en/search/?q=toblerone."
+    "source": "https://albadeel.org/%d8%aa%d9%88%d8%a8%d9%84%d9%8a%d8%b1%d9%88%d9%86-toblerone/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "مورو Moro",
-    "company": "Mondelez International (US)",
+    "company": "",
     "tier": "us-parent-rule",
-    "source": "https://en.wikipedia.org/wiki/Moro_(chocolate_bar)",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Moro's current owner is Mondelez International, an American company (Wikipedia + Mondelez Egypt press) - US-nationality rule. Sold in Egypt (amazon.eg Cadbury-Moro listing). Other sources: https://www.amazon.eg/-/en/Caramel-Coated-Covered-Chocolate-Cadbury/dp/B0FTMFK7HX."
+    "source": "https://albadeel.org/%d9%85%d9%88%d8%b1%d9%88-moro/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "فلوتس Flutes",
@@ -3162,11 +3130,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "بونكس Bonux",
-    "company": "Procter & Gamble (boycotted - P&G Israel M.D.O. 513109249, BX67)",
+    "company": "Procter & Gamble",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.amazon.eg/-/en/Bonux-Automatic-Powder-Detergent-Kilogram/dp/B0BHC1K1ZY",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Boycotted parent (P&G, established with the live Israel Companies Registry entry in BX67; Bonux is a P&G brand) flips the brand. Egyptian retail on amazon.eg."
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-02",
+    "note": "Registered Israeli subsidiary: Procter & Gamble Israel M.D.O. Ltd, company no. 513109249 (israel.com, checkid.co.il). Brand listed on P&G Egypt's official brands page (en-eg.pg.com/brands-and-products). Checked 02/12/2026."
   },
   {
     "brand": "اكسترا X.TRA",
@@ -3225,19 +3193,17 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "نانا nana",
-    "company": "Essity AB (Sweden, Stockholm) - Nana brandmark on Essity's own brands page",
-    "tier": "egypt-local-verified",
-    "source": "https://www.amazon.eg/-/en/Nana-Goodnight-Sanitary-Maximum-Absorption/dp/B08KJY5Q6H",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Swedish-owned: Essity's own brands page (read live) shows the Nana brandmark (Essity AB, Stockholm). Swedish ownership is not boycotted under the criteria; no Israeli tie found. Egyptian retail on amazon.eg. Other sources: https://www.essity.com/brands/."
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%86%d8%a7%d9%86%d8%a7-nana/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "ستينج Sting",
-    "company": "PepsiCo (US)",
+    "company": "",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.stingenergy.com/",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Sting is a PepsiCo energy brand (stingenergy.com); PepsiCo is boycotted - parent flips the brand. Retails in Egypt (Carrefour Egypt product page). Other sources: https://www.carrefouregypt.com/mafegy/ar/energy-drinks/sting-energy-drink-malt-275m/p/685052."
+    "source": "https://albadeel.org/%d8%b3%d8%aa%d9%8a%d9%86%d8%ac-sting/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "فيوري Fury",
@@ -3276,11 +3242,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "لورباك lurpak",
-    "company": "Arla Foods (Denmark)",
-    "tier": "egypt-local-verified",
-    "source": "https://www.arla.com/our-brands/lurpak/",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Arla Foods is Danish (arla.com/our-brands/lurpak). Israeli registry search 'Arla' read live earlier tonight: no matching entity (name-collisions only). Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Lurpak-Butter-Block-Unsalted-200g/dp/B08LYFF8BD."
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d9%84%d9%88%d8%b1%d8%a8%d8%a7%d9%83-lurpak/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "جف Jif",
@@ -3307,27 +3272,25 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "فيمتو Vimto",
-    "company": "Aujan Coca-Cola Beverages (Vimto brand, Nichols licence)",
+    "company": "",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.carrefouregypt.com/mafegy/en/cordial-drinks/vimto-syrup-650m/p/168832",
-    "checkedAt": "2026-12-04",
-    "note": "YES, availability verified. Retailer: Carrefour Egypt. Vimto syrup 650 ml product page, read live 4 December 2026, shows EGP 133. Buyable in Egypt."
+    "source": "https://albadeel.org/%d9%81%d9%8a%d9%85%d8%aa%d9%88-vimto/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "vichy فيتشي",
-    "company": "L Oreal (France)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://www.vichy.eg/en/",
-    "checkedAt": "2026-12-04",
-    "note": "YES, availability not verified. The existing source is the brand own Egyptian site, which carries no price, and no Carrefour Egypt or noon Egypt product page for Vichy turned up in search on 4 December 2026. Needs a retailer page before any shelf claim."
+    "company": "L'Oreal",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "شاني shani",
-    "company": "PepsiCo",
+    "company": "",
     "tier": "albadeel-boycott-list",
-    "source": "https://en.wikipedia.org/wiki/Shani_(drink)",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Shani is a PepsiCo soft drink, not a local brand: the English and Arabic encyclopedia entries both give PepsiCo as the manufacturer, and PepsiCo's Jordan bottler lists Shani among its Pepsi soft drinks. PepsiCo is boycotted per Ahmed's 26 November ruling, so the Egyptian-named berry drink is YES. No Egyptian shelf price captured in this pass - Shani did not come up on Carrefour - so nothing here claims availability. Other sources: https://ar.wikipedia.org/wiki/%D8%B4%D8%A7%D9%86%D9%8A_(%D9%85%D8%B4%D8%B1%D9%88%D8%A8), https://pepsijordan.com/soft-drinks/shani.html."
+    "source": "https://albadeel.org/%d8%b4%d8%a7%d9%86%d9%8a-shani/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "تسالي Tasali",
@@ -3338,11 +3301,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Speed Stick سبيد ستيك",
-    "company": "Colgate-Palmolive (USA)",
-    "tier": "us-parent-rule",
-    "source": "https://www.amazon.eg/-/en/Speed-Stick-Deodorant-Cool-Night/dp/B0101915DU",
-    "checkedAt": "2026-12-04",
-    "note": "YES, availability not verified. Retailer: amazon.eg. The product page, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
+    "company": "Colgate-Palmolive",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166525000008/exhibit2112312024.htm",
+    "checkedAt": "2026-12-01",
+    "note": "Colgate-Palmolive Israel Ltd listed in 10-K subsidiaries"
   },
   {
     "brand": "أروى arwa",
@@ -3382,11 +3345,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Barbican باربيكان",
-    "company": "Rani Refreshments (brand owner, 50% Coca-Cola Company)",
+    "company": "",
     "tier": "albadeel-boycott-list",
-    "source": "https://investors.coca-colacompany.com/news-events/press-releases/detail/339/correcting-and-replacing-the-coca-cola-company-completes-transaction-with-aujan-industries",
-    "checkedAt": "2026-12-04",
-    "note": "CORRECTED TO YES. Same error as BX238-004: an availability row restated a stale NO. Barbican is an Aujan/Rani Refreshments brand and Coca-Cola holds 50 percent of the brand-rights entity, so the stake rule gives YES. Matches BX48-001. Availability stands: Carrefour Egypt lists Barbican pomegranate 330 ml at EGP 28 to 57.99. Other sources: https://aujan.com/media-centre-2/press-releases/barbican-craft-malt-series-launch/, https://www.carrefouregypt.com/mafegy/ar/c/01040."
+    "source": "https://albadeel.org/barbican-%d8%a8%d8%a7%d8%b1%d8%a8%d9%8a%d9%83%d8%a7%d9%86/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "أمستل Amstel",
@@ -3404,19 +3366,19 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Victoria’s Secret فيكتوريا سيكريت",
-    "company": "Procter & Gamble (US - Secret is a P&G brand; P&G boycotted, registry 513109249)",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.amazon.eg/-/en/Secret-Aluminum-Deodorant-Women-Coconut/dp/B07QT9XTBR",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Boycotted parent: Secret is a P&G brand; P&G is boycotted (P&G Israel M.D.O., registry 513109249, read live earlier). Egyptian retail on amazon.eg."
+    "company": "Victoria's Secret & Co (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/victorias-secret-%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1%d9%8a%d8%a7-%d8%b3%d9%8a%d9%83%d8%b1%d9%8a%d8%aa/",
+    "checkedAt": "2026-12-01",
+    "note": "US company; no Israeli subsidiary checked"
   },
   {
     "brand": "Bath & Body Works باث اند بادي ووركس",
-    "company": "Bath & Body Works, Inc. (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.bbwinc.com/about-us",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Bath & Body Works is an American retailer and brand - US-nationality rule."
+    "company": "Bath & Body Works Inc (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/bath-body-works-%d8%a8%d8%a7%d8%ab-%d8%a7%d9%86%d8%af-%d8%a8%d8%a7%d8%af%d9%8a-%d9%88%d9%88%d8%b1%d9%83%d8%b3/",
+    "checkedAt": "2026-12-01",
+    "note": "US company; no Israeli subsidiary checked"
   },
   {
     "brand": "NYX نيكس",
@@ -3428,11 +3390,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "kerastase Paris كريستاس باريس",
-    "company": "L'Oreal SA (France) - Kerastase is in L'Oreal's Professional Products Division",
+    "company": "L'Oreal",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.loreal.com/en/professional-products-division/kerastase/",
-    "checkedAt": "2026-12-04",
-    "note": "(verdict unchanged: YES). Upgrades BX239-005 Kerastase, which was YES with availability unverified - the availability half is now filled. L'Oreal's own brand page for Kerastase (read live today); parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Kerastase storefront lists 'Discipline Masque Oleo-Relax 200ml' at EGP 2,492.00 and 'Genesis Bain Hydra-Fortifiant 250ml' at EGP 2,075.00 (read live today). Other sources: https://www.jumia.com.eg/kerastase/."
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "Giorgio Armani چورچيو أرماني",
@@ -3444,19 +3406,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "lancome paris لانكوم باريس",
-    "company": "L Oreal (France)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://www.mallofegypt.com/en/stores/lancme",
-    "checkedAt": "2026-12-04",
-    "note": "YES, availability not verified. Source is a Mall of Egypt store listing with no price; noon Egypt returns Lancome perfumes but the product titles do not name the brand, so I did not treat them as verified. Needs a retailer page with the brand named and a price."
+    "company": "L'Oreal",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal.com/en/israel/",
+    "checkedAt": "2026-12-01",
+    "note": "L'Oreal Israel (loreal.com)"
   },
   {
     "brand": "Raffaello رافايلو",
-    "company": "Ferrero (Italy/Luxembourg)",
+    "company": "",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/raffaello-t3-coconut-choco-30g/p/173803",
-    "checkedAt": "2026-12-04",
-    "note": "YES. New row. Ferrero-owned: the Carrefour Egypt product listing itself reads \"Ferrero Rocher Raffaello Coconut Chocolate\", and Ahmed ruled Ferrero boycotted on 29 November (all its countries and brands). On an Egyptian shelf: the 30 g Raffaello page on Carrefour Egypt, read live 4 December 2026, shows EGP 51."
+    "source": "https://albadeel.org/raffaello-%d8%b1%d8%a7%d9%81%d8%a7%d9%8a%d9%84%d9%88/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "Thorntons ثورنتون",
@@ -3467,11 +3428,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "كيندر Kinder Chocolate",
-    "company": "Ferrero Group (Italy)",
+    "company": "",
     "tier": "albadeel-boycott-list",
-    "source": "https://www.ferrero.com/int/en/our-brands",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Kinder is Ferrero's children's chocolate line; Ferrero is ruled boycotted (Nov 29), so the line follows the parent."
+    "source": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "سبارتن للصناعات الحديثة Spartan sml",
@@ -3510,11 +3470,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "بيج كولا Big Cola",
-    "company": "AJE Group (Peru)",
-    "tier": "egypt-local-verified",
-    "source": "https://www.ajegroup.com/marca/big-cola/",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Big Cola is an AJE Group brand (Peru, ajegroup.com own brand page). Not boycotted. Sold in Egypt (Carrefour Egypt). Other sources: https://www.carrefouregypt.com/mafegy/ar/cola/big-cola-200m/p/533290."
+    "company": "",
+    "tier": "albadeel-boycott-list",
+    "source": "https://albadeel.org/%d8%a8%d9%8a%d8%ac-%d9%83%d9%88%d9%84%d8%a7-big-cola/",
+    "checkedAt": "2026-12-01"
   },
   {
     "brand": "شيبسي فوكس FOX",
@@ -3539,19 +3498,19 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "تريسيمي Tresemme",
-    "company": "Unilever - Unilever Israel Home and Personal Care Ltd 510516578",
+    "company": "Unilever",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.israel.com/companies/510516578",
-    "checkedAt": "2026-12-04",
-    "note": "YES. The company-level basis, stated plainly: Ahmed ruled Unilever boycotted on 1 December, and Unilever operates in Israel through Unilever Israel Home and Personal Care Ltd, 510516578, Haifa, an active private company read live in the registry 4 December 2026. That registry record is the primary source for the company, and it replaces the albadeel Tresemme page, which only showed that a list names Tresemme. TRESemme is a Unilever hair-care brand, so the boycotted parent flips it. Same company-level citation applies to every Unilever-family row in the file (Comfort, Hellmann-s, OMO, Dove, Lux, Lifebuoy, Rexona, Axe, Sunsilk and the rest)."
+    "source": "https://en.wikipedia.org/wiki/Unilever_Israel",
+    "checkedAt": "2026-12-01",
+    "note": "Unilever Israel is a subsidiary of Unilever (Wikipedia)"
   },
   {
     "brand": "Hayat",
-    "company": "Mansour Holding Group (Egypt)",
-    "tier": "egypt-local-verified",
-    "source": "https://merfaq.com/%D9%85%D9%86-%D9%8A%D9%85%D9%84%D9%83-%D9%85%D9%8A%D8%A7%D9%87%D9%86%D8%A7%D8%9F-%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9-%D8%A7%D9%84%D9%85%D9%8A/",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Hayat mineral water is owned by Mansour Holding Group, one of Egypt's largest private conglomerates (merfaq bottling-ownership map + Mansour Group LinkedIn). Egyptian-owned = NO. Other sources: https://linkedin.com/company/mansour-group."
+    "company": "Hayat Water — Mansour Manufacturing & Distribution Group / الحياة للتصنيع والتنمية (مصر)",
+    "tier": "not-boycotted-verified",
+    "source": "https://mmd.mansourgroup.com/manufacturing/hayat-water/",
+    "checkedAt": "2026-12-03",
+    "note": "BX56-006: Mansour Group's own page confirms Hayat water, founded by the group in 2000 (Siwa spring). Egyptian Mansour Group. Distinct from Hayat Kimya (Turkey)."
   },
   {
     "brand": "كريم نيفيا Nivea cream",
@@ -3587,16 +3546,16 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Kotex كوتكس",
-    "company": "Kimberly-Clark (USA)",
-    "tier": "us-parent-rule",
-    "source": "https://www.amazon.eg/-/en/Kotex-Maxi-Pads-Super-Wings/dp/B077G76VGH",
-    "checkedAt": "2026-12-04",
-    "note": "YES, availability not verified. The Kotex Maxi Super Wings page on amazon.eg, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
+    "company": "Kimberly-Clark",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.sec.gov/Archives/edgar/data/55785/000005578525000013/kmb10k2024exhibit21.htm",
+    "checkedAt": "2026-12-01",
+    "note": "Kimberly-Clark Israel Ltd listed in 10-K subsidiaries"
   },
   {
     "brand": "Windex",
     "company": "SC Johnson (US - Windex in SC Johnson's own brand family)",
-    "tier": "us-parent-rule",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.amazon.eg/-/en/Windex-Original-Glass-Cleaner-500/dp/B08WJMB52C",
     "checkedAt": "2026-12-04",
     "note": "YES. US nationality: Windex is in SC Johnson's own brand family (scjohnson.com, read live); American family company. Boycotted under the US-nationality rule. Egyptian retail on amazon.eg. Other sources: https://scjohnson.com/en/our-brands."
@@ -3612,7 +3571,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Pledge",
     "company": "S. C. Johnson & Son (USA)",
-    "tier": "us-parent-rule",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.jumia.com.eg/pledge/",
     "checkedAt": "2026-12-04",
     "note": "YES, availability verified. Retailer: Jumia Egypt. The Pledge category page, read live 4 December 2026, lists items at EGP 187, 239 and 300. Buyable in Egypt."
@@ -3635,11 +3594,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Veet",
-    "company": "Reckitt Benckiser Group plc - Veet is a Reckitt brand",
-    "tier": "albadeel-boycott-list",
-    "source": "https://www.veet.us/products",
+    "company": "Reckitt plc (UK)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.amazon.eg/-/en/Beauty-VEET/s?rh=n%3A18017988031%2Cp_89%3AVEET",
     "checkedAt": "2026-12-04",
-    "note": "Veet's own product page carries the hair-removal creams (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37). Egyptian retail: Jumia's Veet storefront lists 'Hair Removal Cream Sensitive Skin 100g' at EGP 102.00 (read live today). Other sources: https://www.jumia.com.eg/veet/."
+    "note": "YES via Reckitt Benckiser (Near East) Ltd (reg. 512790908, active, Hod HaSharon, inc. 1999 - read live today; established BX37). Boycotted parent flips the brand. Other sources: https://www.amazon.eg/-/en/Veet-hair-removal-cream-sensitive/dp/B01L8WL20U, https://www.israel.com/companies/512790908."
   },
   {
     "brand": "Flash",
@@ -3738,11 +3697,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Jacob's",
-    "company": "LVMH (registered Israeli subsidiary)",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.israel.com/companies/512972811",
-    "checkedAt": "2026-12-04",
-    "note": "YES. LVMH maison; registered Israeli entity Louis Vuitton Ltd (512972811, read live) - boycotted parent flips the brand. Retails in Egypt on amazon.eg. Other sources: https://www.lvmh.com/en/our-maisons, https://www.amazon.eg/-/en/Marc-Jacobs-Daisy-Dream-100ml/dp/B00M4IVB4U."
+    "company": "pladis / Yildiz Holding (Turkey)",
+    "tier": "brand-identity",
+    "source": "https://www.pladisglobal.com/about-us",
+    "checkedAt": "2026-12-01",
+    "note": "No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak."
   },
   {
     "brand": "Kleenex",
@@ -3755,7 +3714,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Tupperware",
     "company": "Tupperware Brands (US)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "us-parent-rule",
     "source": "https://www.amazon.eg/-/en/Tupperware-Ultimate-Silicone-4-Bag-Storage/dp/B0D2MTRX21",
     "checkedAt": "2026-12-04",
     "note": "YES. Tupperware is an American company - US-nationality rule. Israeli registry search read live: collisions only (Target Home Houseware 515344026, Soltam-Radad 515360188). Retails on amazon.eg. Other sources: https://www.israel.com/companies/515344026."
@@ -3766,7 +3725,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "egypt-local-verified",
     "source": "https://zeinagroup.com/",
     "checkedAt": "2026-12-03",
-    "note": "Own site plus Tissue World Magazine operations interview positioning Zeina Group as an Egyptian tissue manufacturer. NO. Other sources: https://www.tissueworldmagazine.com/departments/operations-report/our-vision-is-to-become-the-undisputed-market-leader-in-egypt-and-north-africa/."
+    "note": "BX60-002: Egyptian tissue manufacturer; own site plus Tissue World Magazine operations interview. NO."
   },
   {
     "brand": "Sharp",
@@ -3794,11 +3753,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Spinneys",
-    "company": "TRG (US, New York) - sale to RMBV North Africa Fund III signed Nov 2025, awaiting Egyptian Competition Authority clearance",
-    "tier": "us-parent-rule",
+    "company": "RMBV North Africa Fund III (private equity), reported buyer Nov 2025",
+    "tier": "not-boycotted-verified",
     "source": "https://enterpriseam.com/egypt/2025/11/19/mid-market-investment-firm-rmbv-said-to-buy-spinneys-egypt-for-egp-2-5-bn/",
-    "checkedAt": "2026-12-04",
-    "note": "CORRECTED TO YES, superseding BX267-CORR. The earlier notes treated the RMBV deal as completed; it is a signed agreement subject to Egyptian Competition Authority clearance, so the owner today is still the seller, TRG, an emerging-markets investor founded in New York in 2002. Present American ownership makes the row YES. When ECA clearance completes and RMBV's North Africa Fund III holds 100 percent, the row moves to NO - the integrator should keep it as a conditional. Other sources: https://www.foodbusinessmea.com/rmbv-fund-agrees-to-buy-retailer-spinneys-egypt-for-about-us-52-4m/."
+    "checkedAt": "2026-12-01",
+    "note": "deal reported, not verified closed. Weak."
   },
   {
     "brand": "Enjoy",
@@ -3819,7 +3778,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Lacnor",
     "company": "Lacnor / National Food Products Company (UAE, Sharjah)",
-    "tier": "not-boycotted-verified",
+    "tier": "brand-identity",
     "source": "https://www.lacnor.com/en/about",
     "checkedAt": "2026-12-04",
     "note": "NO. Lacnor is a UAE dairy and juice producer based in Sharjah - no Israeli subsidiary, no own operations, no BDS listing. Registry collisions rejected: Loginor 515855062, Aynor 516088176, Galnor Medical 512075284."
@@ -3827,18 +3786,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Durex",
     "company": "Reckitt Benckiser (UK)",
-    "tier": "albadeel-boycott-list",
+    "tier": "israeli-registered-subsidiary",
     "source": "https://www.carrefouregypt.com/mafegy/en/condoms/durex-condoms-performa-intense-10p/p/447131",
     "checkedAt": "2026-12-04",
     "note": "YES, availability still not verified after re-check. The Durex Performa page on Carrefour Egypt, re-read 4 December 2026, shows neither a price nor an out-of-stock marker, so the page is not enough either way. Listing only until a priced page is found."
   },
   {
     "brand": "Volt",
-    "company": "Haleon (UK)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://www.amazon.eg/-/en/Voltaren-Gel/dp/B0BXN21RPN",
-    "checkedAt": "2026-12-04",
-    "note": "YES, availability not verified. Retailer: amazon.eg. The product page, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
+    "company": "AJE Group (Peru)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.ajegroup.com/en/marca/volt/",
+    "checkedAt": "2026-12-02",
+    "note": "Volt is an energy drink of AJE Group from Peru. No American or Israeli owner found. Second source: https://albadeel.org/%d9%85%d8%b4%d8%b1%d9%88%d8%a8-%d8%a7%d9%84%d8%b7%d8%a7%d9%82%d8%a9-%d9%81%d9%88%d9%84%d8%aa-volt/"
   },
   {
     "brand": "Tiffany",
@@ -3868,14 +3827,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Sunbula Pasta",
     "company": "El Sonbola for Trade / Ihab Mostafa Abdel Aaty & Partners (Egyptian)",
     "tier": "egypt-local-verified",
-    "source": "http://expoegypt.gov.eg/co/%D8%A7%D9%8A%D9%87%D8%A7%D8%A8-%D9%85%D8%B5%D8%B7%D9%81%D9%89-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D8%B9%D8%A7%D8%B7%D9%89-%D9%88%D8%B4%D8%B1%D9%83%D8%A7%D9%87-%D8%A7%D9%84%D8%B3%D9%86%D8%A8%D9%84%D8%A9-%D9%84%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9",
+    "source": "https://www.madeinegyptgate.com/factories/%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%B3%D9%86%D8%A8%D9%84%D8%A9/",
     "checkedAt": "2026-12-03",
     "note": "Egyptian export-portal listing names the owning partnership; Made in Egypt platform lists the Sunbula pasta factory. Egyptian-owned, NO. Distinct from the Saudi Sunbulah Group (also non-boycotted) — keep the two separate in the reference. Other sources: https://www.madeinegyptgate.com/factories/%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%B3%D9%86%D8%A8%D9%84%D8%A9/."
   },
   {
     "brand": "Dabur",
     "company": "Dabur India Ltd (Indian, Burman family)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.zawya.com/en/projects/industry/dabur-egypt-plans-to-open-first-phase-of-new-50000-sqm-factory-in-q1-2023-436159",
     "checkedAt": "2026-12-03",
     "note": "Indian FMCG company with its own Egyptian factory (Zawya project report + Daily News Egypt + Al Mal). Not American/Israeli, no Israeli operations found. NO. Other sources: https://dailynewsegypt.com/2016/08/29/dabur-egypt-achieves-25-sales-increase-q1-2016/, https://almalnews.com/1350599/%C2%AB%D8%AF%D8%A7%D8%A8%D8%B1-%D9%85%D8%B5%D8%B1%C2%BB-%D8%A5%D9%86%D9%87%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D9%88%D8%B3%D8%B9%D8%A7%D8%AA/."
@@ -3883,7 +3842,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Himalaya",
     "company": "Himalaya Wellness Company (India - founded 1930, per its own story page)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.amazon.eg/-/en/Facial-Skin-Care-Products-Himalaya/s?rh=n%3A21826077031%2Cp_89%3AHimalaya",
     "checkedAt": "2026-12-04",
     "note": "NO. Indian-owned: Himalaya's own story page (read live) - founded 1930 by Mr. M. Manal, Indian wellness company (Bangalore). Indian ownership is not boycotted under the criteria; no Israeli tie found. Egyptian retail on amazon.eg. Other sources: https://himalayawellness.in/pages/our-story."
@@ -3930,11 +3889,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Greenland",
-    "company": "Gree Electric Appliances (China)",
-    "tier": "egypt-local-verified",
-    "source": "https://www.gree.com/",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Gree is Chinese (gree.com). Israeli registry search 'Gree' read live: candidates are name-collisions (Grey Industries 515338788, G.R.E Investments 515715233, Greet and Green 516656394). Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Gree-Inverter-Conditioner-Compressor-GWC12ATBXB-K6DNA1A/dp/B0GSKTWZYH."
+    "company": "Greenland (100% Lactalis-Halawa since 2019; Groupe Lactalis, France)",
+    "tier": "not-boycotted-verified",
+    "source": "https://enterpriseam.com/egypt/2019/01/23/lactalis-halawa-acquires-100-of-egyptian-cheesemaker-greenland/",
+    "checkedAt": "2026-12-03",
+    "note": "Lactalis (French) owns Greenland outright (Enterprise + just-food, 2019). Lactalis has no Israeli subsidiary; its only Israel link found is kosher export shipments (import-grade, ruled not boycotted). NO. Current-ownership check done per the new standard. Other sources: https://www.just-food.com/news/lactalis-builds-emerging-market-presence-with-acquisitions-in-india-egypt/."
   },
   {
     "brand": "Montana",
@@ -3948,7 +3907,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "El Gawhara",
     "company": "El Gawhara for Food Industries (Egyptian)",
     "tier": "egypt-local-verified",
-    "source": "http://www.expoegypt.gov.eg/co/%D8%A7%D9%84%D8%AC%D9%88%D9%87%D8%B1%D8%A9-%D9%84%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9",
+    "source": "https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%B9%D8%A7%D8%AF%D9%84-%D8%B3%D9%84%D8%A7%D9%85%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D9%86%D8%AF%D9%88%D8%A9-food-today-%D8%A7%D9%84%D8%AC%D9%88%D9%87%D8%B1%D8%A9-%D8%AA%D9%86%D8%AA%D8%AC-6-%D8%A3%D8%B7%D9%86%D8%A7%D9%86-%D8%B4%D9%8A%D8%A8%D8%B3-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9-20573",
     "checkedAt": "2026-12-03",
     "note": "Egyptian export-portal company listing plus Food Today coverage of El Gawhara's chips production. Egyptian-owned, NO. Other sources: https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%B9%D8%A7%D8%AF%D9%84-%D8%B3%D9%84%D8%A7%D9%85%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D9%86%D8%AF%D9%88%D8%A9-food-today-%D8%A7%D9%84%D8%AC%D9%88%D9%87%D8%B1%D8%A9-%D8%AA%D9%86%D8%AA%D8%AC-6-%D8%A3%D8%B7%D9%86%D8%A7%D9%86-%D8%B4%D9%8A%D8%A8%D8%B3-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%A7%D8%B9%D8%A9-20573."
   },
@@ -3966,7 +3925,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "egypt-local-verified",
     "source": "https://www.abdelmaboud.com/",
     "checkedAt": "2026-12-03",
-    "note": "Historic Cairo coffee brand with its own sites (abdelmaboud.com; Al-Yemeni Cafe Abdelmaboud). Egyptian-owned, NO. Other sources: https://yemenicafe.com/en."
+    "note": "BX63-004: Historic Cairo coffee brand (80+ years) with its own store (abdelmaboud.com; Al-Yemeni Cafe Abdelmaboud). Egyptian-owned, NO."
   },
   {
     "brand": "Gliss",
@@ -4003,7 +3962,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Familia",
     "company": "Hayat Kimya (Turkey)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://www.familia.com.eg/",
     "checkedAt": "2026-12-04",
     "note": "NO. Familia's own Egyptian site (familia.com.eg) states it is a Hayat Kimya (Turkish) brand, made in Hayat Kimya plants including its Egyptian factory since 2017. Turkish-owned = NO."
@@ -4050,11 +4009,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "General",
-    "company": "Fujitsu General Limited (Japan)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.fujitsu-general.com/global/",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Fujitsu General is Japanese; its own site notes the company renamed to GENERAL Inc. effective 1 January 2026. No Israeli subsidiary, no own operations, no BDS listing. Registry collision rejected: Fujicom Ltd 513758326."
+    "company": "Henkel AG & Co. KGaA",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.takeoff-egypt.com/employers/henkel",
+    "checkedAt": "2026-12-02",
+    "note": "Henkel's 2025 list of shares shows Henkel Soad Ltd., Natanya, Israel, 100% owned (page 'Israel' entry). Other sources: https://www.henkel.com/resource/blob/2129454/38f49d631ea746157f71ce0cc50c0bee/data/2025-information-on-shares.pdf."
   },
   {
     "brand": "Fa",
@@ -4074,11 +4033,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Eucerin",
-    "company": "Beiersdorf AG (Germany) - Eucerin is a Beiersdorf brand",
+    "company": "Beiersdorf (Germany) - Israeli company Alpa-BDF 515865194",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://int.eucerin.com/products",
+    "source": "https://www.noon.com/egypt-en/eucerin/",
     "checkedAt": "2026-12-04",
-    "note": "Eucerin's own international product page carries the Pigment Perfector line (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf's Israeli entity, read live in an earlier batch). Egyptian retail: Jumia's Eucerin storefront lists 'Pigment Perfector Day Cream 50ml' at EGP 1,772.00 and 'Pigment Perfector Cleansing Gel 200ml' at EGP 867.00 (read live today). Other sources: https://www.jumia.com.eg/eucerin/."
+    "note": "YES, availability verified to the new standard. The Eucerin brand page on noon Egypt, read live 4 December 2026, lists items with live prices in Egyptian pounds from EGP 456.90 to EGP 719.11. Buyable in Egypt. Registry record for the Israeli company Alpa-BDF Ltd, 515865194, read live. Other sources: https://www.israel.com/companies/515865194."
   },
   {
     "brand": "Hansaplast",
@@ -4087,6 +4046,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.beiersdorf.com/about-us/locations/global-presence",
     "checkedAt": "2026-12-02",
     "note": "Beiersdorf's own site lists Israel entity Alpa-BDF Ltd.; its annual report names Alpa-BDF among consolidated entities with non-controlling interests (60% held by Beiersdorf per third-party audit https://openintel.uk/beiersdorf/). Israeli operations rule gives YES. Other sources: https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html, https://www.sweetcare.com/eg/b/hansaplast."
+  },
+  {
+    "brand": "L'Oréal Paris",
+    "company": "L'Oreal SA",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/520041757",
+    "checkedAt": "2026-12-04",
+    "note": "YES. L'Oreal Paris is the group's flagship brand; L'Oreal has a registered Israeli subsidiary (520041757) - boycotted parent flips the brand. Retails on amazon.eg. Other sources: https://www.amazon.eg/-/en/LOreal-Paris-Sulfate-Moisture-Shampoo/dp/B07DFRLC4H."
+  },
+  {
+    "brand": "Vichy",
+    "company": "L Oreal (France)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.vichy.eg/en/",
+    "checkedAt": "2026-12-04",
+    "note": "YES, availability not verified. The existing source is the brand own Egyptian site, which carries no price, and no Carrefour Egypt or noon Egypt product page for Vichy turned up in search on 4 December 2026. Needs a retailer page before any shelf claim."
   },
   {
     "brand": "NYX Professional Makeup",
@@ -4098,19 +4073,19 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Kérastase",
-    "company": "L'Oréal S.A.",
+    "company": "L'Oreal SA (France) - Kerastase is in L'Oreal's Professional Products Division",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://int.lorealaccess.com/eg/brands/kerastase",
-    "checkedAt": "2026-12-02",
-    "note": "Group brand list names Lancôme, YSL Beauté, Kérastase; L'Oréal Israel Ltd registered in Israel (see BX39). Other sources: https://www.mallofegypt.com/en/stores/krastase, https://egyincs.me/companies/loreal-egypt/, https://www.israel.com/companies/520041757."
+    "source": "https://www.loreal.com/en/professional-products-division/kerastase/",
+    "checkedAt": "2026-12-04",
+    "note": "(verdict unchanged: YES). Upgrades BX239-005 Kerastase, which was YES with availability unverified - the availability half is now filled. L'Oreal's own brand page for Kerastase (read live today); parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Kerastase storefront lists 'Discipline Masque Oleo-Relax 200ml' at EGP 2,492.00 and 'Genesis Bain Hydra-Fortifiant 250ml' at EGP 2,075.00 (read live today). Other sources: https://www.jumia.com.eg/kerastase/. Price read on https://www.jumia.com.eg/kerastase/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
   },
   {
     "brand": "Lancôme",
-    "company": "L'Oréal S.A.",
-    "tier": "israeli-registered-subsidiary",
+    "company": "L Oreal (France)",
+    "tier": "albadeel-boycott-list",
     "source": "https://www.mallofegypt.com/en/stores/lancme",
-    "checkedAt": "2026-12-02",
-    "note": "Group brand list names Lancôme, YSL Beauté, Kérastase; L'Oréal Israel Ltd registered in Israel (see BX39). Other sources: https://www.faces.eg/en/brands/lancome, https://egyincs.me/companies/loreal-egypt/, https://www.israel.com/companies/520041757."
+    "checkedAt": "2026-12-04",
+    "note": "YES, availability not verified. Source is a Mall of Egypt store listing with no price; noon Egypt returns Lancome perfumes but the product titles do not name the brand, so I did not treat them as verified. Needs a retailer page with the brand named and a price."
   },
   {
     "brand": "Yves Saint Laurent Beauty",
@@ -4121,12 +4096,20 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES, availability not verified. Source is the Faces Egypt brand page, which carries no price; noon Egypt returns YSL perfumes but the titles do not name the brand, so not treated as verified. Needs a priced retailer page."
   },
   {
-    "brand": "Panadol",
-    "company": "Julphar (UAE)",
+    "brand": "El Arosa tea",
+    "company": "Badawy Group for Food Industries (Egyptian Badawy family; also Hawaa pasta)",
     "tier": "not-boycotted-verified",
-    "source": "https://julphar.net/en",
+    "source": "https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D9%85%D8%B1%D8%AA%D9%82%D8%A8%D8%A9-%D9%81%D9%8A-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%B4%D8%A7%D9%8A-%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B3%D8%A9-%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88-%D9%8A%D8%B5%D9%84-%D9%84200-%D8%AC%D9%86%D9%8A%D9%87-34751",
+    "checkedAt": "2026-12-02",
+    "note": "Food Today names Badawy Group as owner of the El Arosa brand and Hawaa pasta; the Badawy family firm is Egyptian. No foreign holder found. Other sources: https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D9%85%D8%B1%D8%AA%D9%82%D8%A8%D8%A9-%D9%81%D9%8A-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%B4%D8%A7%D9%8A-%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B3%D8%A9-%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88-%D9%8A%D8%B5%D9%84-%D9%84200-%D8%AC%D9%86%D9%8A%D9%87-34751."
+  },
+  {
+    "brand": "Panadol",
+    "company": "Haleon plc (UK) - registered Israeli subsidiary Haleon CH Israel Ltd (515690758)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.dawaagate.com/medicine/panadol-advance-500-mg-24-fctabs",
     "checkedAt": "2026-12-04",
-    "note": "NO. Adol is a Julphar (Gulf Pharmaceutical Industries, UAE) brand (julphar.net). Gulf-owned = NO."
+    "note": "YES. Boycotted parent: Panadol is in Haleon's own brand portfolio (haleon.com, read live); Haleon has a registered Israeli subsidiary, Haleon CH Israel Ltd (registry 515690758, read live). Registered Israeli subsidiary = boycotted under the criteria. Egyptian retail confirmed (dawaagate.com, Egyptian pharmacy aggregator). Other sources: https://www.israel.com/companies/515690758, https://www.haleon.com/our-brands."
   },
   {
     "brand": "Bepanthen",
@@ -4137,12 +4120,84 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES, availability not verified. Source is the brand own Egyptian site, no price. noon Egypt returns Bepanthen-style skin creams whose titles do not name the brand, so not treated as verified. Needs a priced retailer page."
   },
   {
+    "brand": "Fine / فاين",
+    "company": "Fine Hygienic Holding (Nuqul Group, Jordan)",
+    "tier": "not-boycotted-verified",
+    "source": "https://hypergreentree.com/products/cleaning-paper-6251001269475",
+    "checkedAt": "2026-12-02",
+    "note": "Barcode confirmed on two independent listings (each page contains the barcode); verdict inherited from Fine brand row BX46-001. Other sources: https://www.dumyah.com/en/baby-and-maternity/diapering/disposable-diapers/swim-diapers/fine-baby-diapers-size-1-new-born-2-5-kg-double-lock-eco-pack-18-diapers, https://adamonline.com/en/product/400254-fine-babygreen-no-1-travel-new-born-18pcs, https://finehh.com/history/, https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/."
+  },
+  {
+    "brand": "Barbican",
+    "company": "Rani Refreshments (brand owner, 50% Coca-Cola Company)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://investors.coca-colacompany.com/news-events/press-releases/detail/339/correcting-and-replacing-the-coca-cola-company-completes-transaction-with-aujan-industries",
+    "checkedAt": "2026-12-04",
+    "note": "CORRECTED TO YES. Same error as BX238-004: an availability row restated a stale NO. Barbican is an Aujan/Rani Refreshments brand and Coca-Cola holds 50 percent of the brand-rights entity, so the stake rule gives YES. Matches BX48-001. Availability stands: Carrefour Egypt lists Barbican pomegranate 330 ml at EGP 28 to 57.99. Other sources: https://aujan.com/media-centre-2/press-releases/barbican-craft-malt-series-launch/, https://www.carrefouregypt.com/mafegy/ar/c/01040."
+  },
+  {
+    "brand": "Vimto",
+    "company": "Aujan Coca-Cola Beverages (Vimto brand, Nichols licence)",
+    "tier": "us-parent-rule",
+    "source": "https://www.carrefouregypt.com/mafegy/en/cordial-drinks/vimto-syrup-650m/p/168832",
+    "checkedAt": "2026-12-04",
+    "note": "YES, availability verified. Retailer: Carrefour Egypt. Vimto syrup 650 ml product page, read live 4 December 2026, shows EGP 133. Buyable in Egypt."
+  },
+  {
+    "brand": "Bonux",
+    "company": "Procter & Gamble (boycotted - P&G Israel M.D.O. 513109249, BX67)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.amazon.eg/-/en/Bonux-Automatic-Powder-Detergent-Kilogram/dp/B0BHC1K1ZY",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Boycotted parent (P&G, established with the live Israel Companies Registry entry in BX67; Bonux is a P&G brand) flips the brand. Egyptian retail on amazon.eg."
+  },
+  {
     "brand": "MAC Cosmetics",
     "company": "The Estee Lauder Companies Inc.",
     "tier": "albadeel-boycott-list",
     "source": "https://www.esteelauder.co.il/corp_info",
     "checkedAt": "2026-12-03",
     "note": "Estee Lauder basis as BX51-006. MAC has physical stores in Egypt (Mall of Egypt store directory). Other sources: https://www.mallofegypt.com/en/stores/mac."
+  },
+  {
+    "brand": "Baraka water",
+    "company": "Baraka Mineral Water Co. (Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://yellowpages.com.eg/en/profile/baraka-mineral-water/164919",
+    "checkedAt": "2026-12-03",
+    "note": "Egyptian bottled-water company (Yellow Pages Egypt; on the Health Ministry licensed list; Carrefour Egypt SKU). NO. Other sources: https://www.carrefouregypt.com/mafegy/ar/still-water/baraka-natural-water-600m/p/205635, https://dailynewsegypt.com/2013/05/15/health-minister-lists-18-licensed-bottled-water-companies/."
+  },
+  {
+    "brand": "PICO juice",
+    "company": "PICO Modern Agriculture Company (Egyptian group)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.picoagriculture.com/about/whoAreWe",
+    "checkedAt": "2026-12-03",
+    "note": "Egyptian agricultural group (own site + Egyptian Economy group profile). NO. Other sources: https://egyptianeconomy.com/groups/pico-modern-agriculture/."
+  },
+  {
+    "brand": "Hayat water",
+    "company": "Mansour Holding Group (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://merfaq.com/%D9%85%D9%86-%D9%8A%D9%85%D9%84%D9%83-%D9%85%D9%8A%D8%A7%D9%87%D9%86%D8%A7%D8%9F-%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9-%D8%A7%D9%84%D9%85%D9%8A/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Hayat mineral water is owned by Mansour Holding Group, one of Egypt's largest private conglomerates (merfaq bottling-ownership map + Mansour Group LinkedIn). Egyptian-owned = NO. Other sources: https://linkedin.com/company/mansour-group."
+  },
+  {
+    "brand": "Johnson's Baby",
+    "company": "Kenvue (USA)",
+    "tier": "us-parent-rule",
+    "source": "https://www.carrefouregypt.com/mafegy/en/baby-sahmpoo-conditioners/j-j-baby-bath-500-ml/p/626666",
+    "checkedAt": "2026-12-04",
+    "note": "YES, availability verified. Retailer: Carrefour Egypt. Johnson's Baby bath 500 ml product page, read live 4 December 2026, shows EGP 181. Buyable in Egypt."
+  },
+  {
+    "brand": "Zeina tissue",
+    "company": "Zeina Group (Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://zeinagroup.com/",
+    "checkedAt": "2026-12-03",
+    "note": "Own site plus Tissue World Magazine operations interview positioning Zeina Group as an Egyptian tissue manufacturer. NO. Other sources: https://www.tissueworldmagazine.com/departments/operations-report/our-vision-is-to-become-the-undisputed-market-leader-in-egypt-and-north-africa/."
   },
   {
     "brand": "Labanita",
@@ -4153,20 +4208,20 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "Egyptian dairy brand; retailer listing names Mansour as producer and the Pillars Egypt dairy-market research covers Labanita among Egyptian players. NO. Other sources: https://pillars-eg.com/wp-content/uploads/2020/05/Research_Dairy_Market_Egypt-1.pdf."
   },
   {
-    "brand": "President",
-    "company": "Lactalis Group (France, Besnier family-owned) - President is a Lactalis brand per the group's own site",
-    "tier": "egypt-local-verified",
-    "source": "https://www.amazon.eg/-/en/President-Cheddar-Cheese-Spread-Grams/dp/B0DR33T725",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Lactalis' own site (read live) lists President among its major international brands; Lactalis is the French Besnier-family group (lactalis.com/en/our-history). French family ownership is not boycotted under the criteria; no Israeli tie found. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/President-cheese-Creamy-triangle-Pcs/dp/B0DR676J5V, https://www.lactalis.com/en/."
-  },
-  {
     "brand": "Watania Poultry",
     "company": "Watania Poultry Co. (Egyptian, EGX-tracked)",
     "tier": "egypt-local-verified",
     "source": "https://www.alamalbusiness.com/%D8%AE%D8%A7%D8%B5-%D9%87%D9%8A%D8%B1%D9%85%D8%B3-%D8%AA%D9%8F%D8%AF%D9%8A%D8%B1-%D8%B7%D8%B1%D8%AD-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D8%AF%D9%88%D8%A7%D8%AC/",
     "checkedAt": "2026-12-03",
     "note": "Egyptian poultry company covered by Al Mal/Alam Al Business on its EGX IPO and market share. Egyptian, NO. Distinct from Saudi Arabia's Al Watania Poultry (alwatania.sa) — do not merge the records. Other sources: https://almalnews.com/348913/%D8%AF%D9%88%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D8%B5%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%82%D9%8A%D8%A9-%D9%84%D9%84%D8%B4%D8%B1%D9%83%D8%A9-%D8%AA%D8%A8%D9%84%D8%BA-45/."
+  },
+  {
+    "brand": "Abdel Maboud coffee",
+    "company": "Abdelmaboud Elmalek Elsaleh Coffee (Egyptian)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.abdelmaboud.com/",
+    "checkedAt": "2026-12-03",
+    "note": "Historic Cairo coffee brand with its own sites (abdelmaboud.com; Al-Yemeni Cafe Abdelmaboud). Egyptian-owned, NO. Other sources: https://yemenicafe.com/en."
   },
   {
     "brand": "X-tra detergent",
@@ -4185,6 +4240,30 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "Kimberly-Clark Israel Ltd (reg. 510390321, active, incorporated 1963) and Kimberly Clark Israel Marketing Ltd (reg. 510953904, active, 1982) are registered Israeli companies; kimberly-clark.com's own brands page lists HUGGIES, Kleenex and Kotex. Israeli-subsidiary rule gives YES; boycotted parent flips the brand. Other sources: https://www.israel.com/companies/510953904, https://www.kimberly-clark.com/en-us/brands."
   },
   {
+    "brand": "Kotex",
+    "company": "Kimberly-Clark (USA)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.amazon.eg/-/en/Kotex-Maxi-Pads-Super-Wings/dp/B077G76VGH",
+    "checkedAt": "2026-12-04",
+    "note": "YES, availability not verified. The Kotex Maxi Super Wings page on amazon.eg, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
+  },
+  {
+    "brand": "Philips personal care",
+    "company": "Philips (Netherlands)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.amazon.eg/-/en/Philips-Electric-S1151-00-Warranty/dp/B0CQCL4SK5",
+    "checkedAt": "2026-12-04",
+    "note": "YES, availability verified. Retailer: amazon.eg. The Philips Series 1000 shaver S1151 page, read live 4 December 2026, shows EGP 1,583.34. Buyable in Egypt."
+  },
+  {
+    "brand": "Philips Avent",
+    "company": "Philips (Netherlands)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.amazon.eg/-/en/Philips-AVENT-Natural-Response-Bottle/dp/B0BWFMQMV8",
+    "checkedAt": "2026-12-04",
+    "note": "YES, availability verified. Retailer: amazon.eg. The Philips Avent Natural Response bottle page, read live 4 December 2026, shows EGP 1,375.40. Buyable in Egypt."
+  },
+  {
     "brand": "Syoss",
     "company": "Henkel (Germany) - Israeli subsidiary Henkel Soad 510494321",
     "tier": "israeli-registered-subsidiary",
@@ -4199,6 +4278,38 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.amazon.eg/-/en/TAFT-Power-Cashmere-150ml-Piece/dp/B07NJP1WWY",
     "checkedAt": "2026-12-04",
     "note": "YES, availability verified. Retailer: amazon.eg. The Taft Power Cashmere 150 ml page, read live 4 December 2026, shows EGP 1,011.75 and EGP 1,021.25. Buyable in Egypt."
+  },
+  {
+    "brand": "Mars bar",
+    "company": "Mars, Incorporated (US, private)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/512478041",
+    "checkedAt": "2026-12-04",
+    "note": "CORRECTS the registry number cited in the original patch: it wrongly listed israel.com/companies/513432419, which is 'Mars Pacific International Trade Ltd' (Nof HaGalil, 2003) - not linkable to Mars, Inc. Verified live today: the Mars confectionery entity is Mars Wrigley Israel Ltd, reg. 512478041, active, Ra'anana, incorporated 1997. Mars Wrigley Israel Ltd is Mars's registered Israeli confectionery subsidiary; mars.com's brands page lists the brand. Israeli-subsidiary rule gives YES; boycotted parent flips the brand. Other sources: https://www.mars.com/about/brands."
+  },
+  {
+    "brand": "Galaxy chocolate",
+    "company": "Mars, Incorporated (US) - Mars Wrigley Israel Ltd, reg. 512478041 (read live today)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.carrefouregypt.com/mafegy/en/chocolates/galaxy-milk-chocolate-56g/p/485403",
+    "checkedAt": "2026-12-04",
+    "note": "(verdict unchanged: YES). Adds a Carrefour Egypt price to BX67-005: 'Galaxy Smooth Milk Chocolate 56g' at EGP 43.45, marked down from EGP 66.25 (read live today). Parent basis unchanged - Mars Wrigley Israel Ltd, 512478041 (read live today)."
+  },
+  {
+    "brand": "Gillette Venus",
+    "company": "Procter & Gamble Co. (US)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-04",
+    "note": "(verdict unchanged: YES). Evidence replaced with registry-grade: Procter & Gamble Israel M.D.O. Ltd (reg. 513109249, active) per israel.com (established in BX50); us.pg.com/brands lists the brand. Israeli-subsidiary rule gives YES; boycotted parent flips the brand. Supersedes the albadeel.org listing as the row's basis. If no matching reference row exists, skip. Other sources: https://us.pg.com/brands/."
+  },
+  {
+    "brand": "Braun shavers",
+    "company": "Procter & Gamble Co. (US)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/513109249",
+    "checkedAt": "2026-12-04",
+    "note": "(verdict unchanged: YES). Evidence replaced with registry-grade: Procter & Gamble Israel M.D.O. Ltd (reg. 513109249, active) per israel.com (established in BX50); us.pg.com/brands lists the brand. Israeli-subsidiary rule gives YES; boycotted parent flips the brand. Supersedes the albadeel.org listing as the row's basis. If no matching reference row exists, skip. SCOPE LIMIT: Braun shavers, trimmers and epilators are P&G (us.pg.com/brands). Braun-branded KITCHEN appliances (blenders, coffee makers, irons) are made by De'Longhi under license - a separate Italian company; NOT covered by this row. Do not extend the YES to Braun kitchen appliances without a separate De'Longhi ruling. Other sources: https://us.pg.com/brands/."
   },
   {
     "brand": "Royal Canin",
@@ -4233,6 +4344,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "Purina is Nestle Purina PetCare (purina.com, a Nestle site); Nestle is ruled boycotted by name under the standing rulings, so its brands flip YES. Retailed in Egypt. Not on albadeel.org's boycott list. Other sources: https://www.amazon.eg/-/en/Purina-Friskies-Chicken-Vegetables-1-7kg/dp/B08WJL2V5L, https://www.purina.com/."
   },
   {
+    "brand": "Voltaren",
+    "company": "Haleon (UK)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.amazon.eg/-/en/Voltaren-Gel/dp/B0BXN21RPN",
+    "checkedAt": "2026-12-04",
+    "note": "YES, availability not verified. Retailer: amazon.eg. The product page, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
+  },
+  {
     "brand": "Otrivin",
     "company": "Haleon plc (UK) - registered Israeli subsidiary Haleon CH Israel Ltd (515690758)",
     "tier": "israeli-registered-subsidiary",
@@ -4247,6 +4366,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.israel.com/companies/515690758",
     "checkedAt": "2026-12-04",
     "note": "CORRECTED TO YES. Sent as NO on British nationality alone, which missed the subsidiary. Haleon CH Israel Ltd, company number 515690758, Petah Tikva, incorporated 2017, active - re-read live today on the Israeli companies registry. A registered Israeli subsidiary is a boycotted condition, so Centrum is YES, matching BX118-001 and BX70-003. Other sources: https://www.haleon.com/our-brands."
+  },
+  {
+    "brand": "Aquafresh",
+    "company": "Haleon (UK)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.amazon.eg/-/en/Aquafresh-Fresh-Minty-Tp-100Ml/dp/B0D1YLG83Q",
+    "checkedAt": "2026-12-04",
+    "note": "YES, availability not verified. Retailer: amazon.eg. The product page, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
   },
   {
     "brand": "Parodontax",
@@ -4266,11 +4393,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Vicks",
-    "company": "Procter & Gamble (US) - Vicks is a P&G brand",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://vicks.com/en-us/shop-products/vapo/vicks-vaporub-topical-cough-suppresant",
+    "company": "Procter & Gamble (USA)",
+    "tier": "us-parent-rule",
+    "source": "https://www.amazon.eg/-/en/Vicks-Decongestant-Suppressant-Ointment-Original/dp/B004S81LOE",
     "checkedAt": "2026-12-04",
-    "note": "Vicks' own VapoRub product page (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today) (Vicks rowed YES earlier). Egyptian retail: Jumia's Vicks storefront lists 'VapoRub 50g' at EGP 545.00 and 100g at EGP 865.00 (read live today). Other sources: https://www.jumia.com.eg/vicks/."
+    "note": "YES, availability not verified. Retailer: amazon.eg. The product page, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
   },
   {
     "brand": "Scotch tape",
@@ -4293,6 +4420,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "company": "Colgate-Palmolive (USA)",
     "tier": "us-parent-rule",
     "source": "https://www.amazon.eg/-/en/Sanex-Natur-Protect-Deodorant-Normal/dp/B01K7RQJM8",
+    "checkedAt": "2026-12-04",
+    "note": "YES, availability not verified. Retailer: amazon.eg. The product page, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
+  },
+  {
+    "brand": "Speed Stick",
+    "company": "Colgate-Palmolive (USA)",
+    "tier": "us-parent-rule",
+    "source": "https://www.amazon.eg/-/en/Speed-Stick-Deodorant-Cool-Night/dp/B0101915DU",
     "checkedAt": "2026-12-04",
     "note": "YES, availability not verified. Retailer: amazon.eg. The product page, read live 4 December 2026, reads \"Currently unavailable\". Listing only."
   },
@@ -4329,6 +4464,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES, availability verified. Retailer: amazon.eg. The product page, read live 4 December 2026, shows EGP 318.00. Buyable in Egypt."
   },
   {
+    "brand": "Edita Food Industries",
+    "company": "Edita Food Industries S.A.E. (Egypt, EGX-listed)",
+    "tier": "egypt-local-verified",
+    "source": "https://ir.edita.com.eg/en/share-corporate-information-overview",
+    "checkedAt": "2026-12-04",
+    "note": "Egyptian-owned: Edita Food Industries S.A.E., EGX-listed (EFID.CA). Own IR page (read live): Quantum Investment B.V. 48%, free float 42%; Edita's own news page and press name Quantum as founder Hani Berzi's (Egyptian) vehicle. No Israeli or boycotted-company stake. Egyptian-owned = NO. Other sources: https://edita.com.eg/quantum-investment-bv-increases-stake-in-edita-food-industries-in-egp-1-26-billion-transaction/, https://www.billionaires.africa/2025/12/24/hani-berzi-quantum-invest-increases-edita-food-stake/."
+  },
+  {
     "brand": "Todo",
     "company": "Edita Food Industries S.A.E. (Egypt, EGX-listed)",
     "tier": "egypt-local-verified",
@@ -4337,20 +4480,36 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "Egyptian-owned: Edita Food Industries S.A.E., EGX-listed (EFID.CA). Own IR page (read live): Quantum Investment B.V. 48%, free float 42%; Edita's own news page and press name Quantum as founder Hani Berzi's (Egyptian) vehicle. No Israeli or boycotted-company stake. Egyptian-owned = NO. Other sources: https://ir.edita.com.eg/en/share-corporate-information-overview, https://edita.com.eg/quantum-investment-bv-increases-stake-in-edita-food-industries-in-egp-1-26-billion-transaction/, https://www.billionaires.africa/2025/12/24/hani-berzi-quantum-invest-increases-edita-food-stake/."
   },
   {
-    "brand": "Freska",
-    "company": "Edita Food Industries S.A.E. (Egypt, EGX-listed)",
+    "brand": "Arma",
+    "company": "Hayel Saeed Anam Group - HSA (Yemen)",
     "tier": "egypt-local-verified",
-    "source": "https://edita.com.eg/our-brands/",
+    "source": "https://armagroupeg.com/about-us",
     "checkedAt": "2026-12-04",
-    "note": "Egyptian-owned: Edita Food Industries S.A.E., EGX-listed (EFID.CA). Own IR page (read live): Quantum Investment B.V. 48%, free float 42%; Edita's own news page and press name Quantum as founder Hani Berzi's (Egyptian) vehicle. No Israeli or boycotted-company stake. Egyptian-owned = NO. Other sources: https://ir.edita.com.eg/en/share-corporate-information-overview, https://edita.com.eg/quantum-investment-bv-increases-stake-in-edita-food-industries-in-egp-1-26-billion-transaction/, https://www.billionaires.africa/2025/12/24/hani-berzi-quantum-invest-increases-edita-food-stake/."
+    "note": "Arma's own about page (read live): established in Egypt 1992, subsidiary of the Hayel Saeed Anam Group (HSA), chairman Muneer Ahmed Hayel Saeed. Yemeni family-owned, not boycotted; no Israeli or boycotted-company stake. Yemeni-owned = NO. (Bisco Misr NO row BX53 already rests on this ownership.) Other sources: https://www.hsaglobal.com/."
   },
   {
     "brand": "SunTop",
     "company": "Saudi Company for... (SCOP, Saudi Arabia)",
-    "tier": "egypt-local-verified",
+    "tier": "not-boycotted-verified",
     "source": "https://scop.com.sa/products/%D8%B3%D9%86-%D8%AA%D9%88%D8%A8-%D8%A8%D8%B1%D8%AA%D9%82%D8%A7%D9%84-1",
     "checkedAt": "2026-12-04",
     "note": "NO. Suntop is made by a Saudi company (manufacturer's own product page, scop.com.sa). Saudi-owned = NO. Sold in Egypt (Osman Market category page). Other sources: https://www.osmanmarket.com/department/%D8%B9%D8%B5%D8%A7%D8%A6%D8%B1%20juices/category/%D8%B3%D9%86%20%D8%AA%D9%88%D8%A8."
+  },
+  {
+    "brand": "Toblerone",
+    "company": "Mondelez International (US) - Toblerone is a Mondelez brand",
+    "tier": "us-parent-rule",
+    "source": "https://www.mondelezinternational.com/our-brands/toblerone/",
+    "checkedAt": "2026-12-04",
+    "note": "(verdict unchanged: YES). Duplicate of BX77-004 Toblerone, which is already YES under Ahmed's American-company criterion; this adds the availability half. Mondelez's own brands page carries Toblerone (read live today). Egyptian retail: noon Egypt lists 'Toblerone Swiss Milk Chocolate, 100 g' at EGP 870 and a 6-pack at EGP 4,800 (read live today) - imported stock, priced and available in Egypt. No registration number to cite for Mondelez (BX67 finding); the basis is the nationality criterion plus the parent rule. Other sources: https://www.noon.com/egypt-en/search/?q=toblerone. Price read on https://www.noon.com/egypt-en/search/?q=toblerone today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Kraft Heinz",
+    "company": "Kraft Heinz Co (US - Delaware inc., One PPG Place, Pittsburgh PA + Chicago, per its own 10-K cover)",
+    "tier": "us-parent-rule",
+    "source": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000009/khc-20251227.htm",
+    "checkedAt": "2026-12-04",
+    "note": "YES under Ahmed's nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company's own SEC 10-K cover, read live. Kraft Heinz 10-K cover (FY2025): incorporated in Delaware; principal executive offices Pittsburgh PA (co-HQ Chicago)."
   },
   {
     "brand": "Arm & Hammer",
@@ -4393,6 +4552,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Egyptian-owned: brand listed on Arma's own brands page (arma.com.eg/en/brands/), read live. Arma itself ruled NO in BX76."
   },
   {
+    "brand": "Halwani Bros Egypt",
+    "company": "Halwani Bros Co (Saudi Arabia - Tadawul 6001); Egyptian operation listed on the Saudi parent's own site",
+    "tier": "egypt-local-verified",
+    "source": "https://www.halwani.com/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. The Egyptian Halwani business is a subsidiary of Halwani Bros Co (Saudi): the Saudi company's own site (read live) lists its Egypt operation (10th of Ramadan industrial zone), and Erem News explicitly names Halwani Egypt as its Egyptian subsidiary. Saudi ownership is not boycotted under the criteria (only US/Israeli ties flip). Other sources: https://www.eremnews.com/economy/348218, https://www.halwani.com/investor-relations/."
+  },
+  {
     "brand": "Vitrac",
     "company": "Hero Group (Switzerland, privately family-owned) - per the brand's own MEA about page",
     "tier": "egypt-local-verified",
@@ -4420,7 +4587,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "El Arousa",
     "company": "Badawy Group (Egypt - Egyptian food group, 55+ years, per its own site)",
     "tier": "egypt-local-verified",
-    "source": "http://www.badawygroup.net/ar/",
+    "source": "https://www.badawygroup.net/",
     "checkedAt": "2026-12-04",
     "note": "NO. Egyptian-owned: Badawy Group's own site (read live) presents El Arousa tea as its flagship product ('the best-selling tea in Egypt') and states Shorouk Land was founded as a Badawy Group company, owner of El Arousa Tea. Egyptian group, no boycotted-company tie."
   },
@@ -4428,7 +4595,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "brand": "Hawaa",
     "company": "Badawy Group (Egypt) - own site: Hawaa pasta is produced by Badawy Group",
     "tier": "egypt-local-verified",
-    "source": "http://www.badawygroup.net/ar/",
+    "source": "https://www.badawygroup.net/",
     "checkedAt": "2026-12-04",
     "note": "NO. Egyptian-owned: Badawy Group's own site (read live) states Hawaa pasta is produced by Badawy Group, an established Egyptian name in food industries for over 55 years. No boycotted-company tie."
   },
@@ -4529,6 +4696,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Lebanese-owned: Sanita's own site (read live) - established 1972, Lebanese household consumer-products company (INDEVCO Group); the Egyptian retail listings themselves are branded 'Sanita Bambi'. Lebanese ownership is not boycotted under the criteria; no Israeli tie found. Other sources: https://www.amazon.eg/-/en/Sanita-Diapers-Bambi-Baby-Size/dp/B098BHLH1L, https://sanitalb.com/."
   },
   {
+    "brand": "Nana",
+    "company": "Essity AB (Sweden, Stockholm) - Nana brandmark on Essity's own brands page",
+    "tier": "egypt-local-verified",
+    "source": "https://www.amazon.eg/-/en/Nana-Goodnight-Sanitary-Maximum-Absorption/dp/B08KJY5Q6H",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Swedish-owned: Essity's own brands page (read live) shows the Nana brandmark (Essity AB, Stockholm). Swedish ownership is not boycotted under the criteria; no Israeli tie found. Egyptian retail on amazon.eg. Other sources: https://www.essity.com/brands/."
+  },
+  {
     "brand": "Chicco",
     "company": "Artsana Group (Italy) - Chicco on Artsana's own brand page",
     "tier": "egypt-local-verified",
@@ -4585,6 +4760,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Boycotted parent (Henkel, established in BX65 with its own 2025 Information on Shares PDF) flips the brand: Dac is Henkel's disinfectant brand (Henkel's own brand pages, read live). NOTE: DAC is NOT an Egyptian brand - it is Henkel's. Egyptian retail on amazon.eg. Other sources: https://www.amazon.eg/-/en/Disinfectant-Lavender-Cleaner-liters-bacteria/dp/B07SJNY1JM, https://www.henkel.com/our-businesses/dac-27274, https://www.henkel-gcc.com/ar/brands-and-businesses/dac-656342."
   },
   {
+    "brand": "TRESemme",
+    "company": "Unilever - Unilever Israel Home and Personal Care Ltd 510516578",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/510516578",
+    "checkedAt": "2026-12-04",
+    "note": "YES. The company-level basis, stated plainly: Ahmed ruled Unilever boycotted on 1 December, and Unilever operates in Israel through Unilever Israel Home and Personal Care Ltd, 510516578, Haifa, an active private company read live in the registry 4 December 2026. That registry record is the primary source for the company, and it replaces the albadeel Tresemme page, which only showed that a list names Tresemme. TRESemme is a Unilever hair-care brand, so the boycotted parent flips it. Same company-level citation applies to every Unilever-family row in the file (Comfort, Hellmann-s, OMO, Dove, Lux, Lifebuoy, Rexona, Axe, Sunsilk and the rest)."
+  },
+  {
     "brand": "Cif",
     "company": "Unilever (boycotted, parent evidence on file)",
     "tier": "albadeel-boycott-list",
@@ -4595,7 +4778,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     "brand": "Tampax",
     "company": "Procter & Gamble (boycotted - P&G Israel M.D.O. 513109249, BX67)",
-    "tier": "israeli-registered-subsidiary",
+    "tier": "us-parent-rule",
     "source": "https://www.amazon.eg/-/en/Tampax-Plastic-Tampons-Absorbency-Unscented/dp/B07NQ5D435",
     "checkedAt": "2026-12-04",
     "note": "YES. Boycotted parent (P&G, established with the live Israel Companies Registry entry in BX67) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists."
@@ -4681,6 +4864,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Saudi-owned: press (dawaanews.com, read live) identifies Avalon Pharma as the Saudi Middle East Pharmaceutical Industries Co; own corporate site is avalonpharmaceutical.com. Saudi ownership is not boycotted under the criteria. Sold widely in Egyptian pharmacies. Other sources: https://www.avalonpharmaceutical.com/ar."
   },
   {
+    "brand": "Nature's Bounty",
+    "company": "Nestle Health Science - per Nestle's own press release completing the acquisition of The Bountiful Company core brands (Aug 2021)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.amazon.eg/-/en/Natures-Bounty-Ginseng-Complex-Capsules/dp/B07R988X1L",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Boycotted parent: Nestle's own press release (read live) - 'Nestle Health Science announces the successful completion of its acquisition of the core brands of The Bountiful Company' including Nature's Bounty. Nestle is boycotted; the parent flips the brand. Egyptian retail on amazon.eg. Other sources: https://www.nestle.com/media/pressreleases/allpressreleases/nestle-completes-acquisition-bountiful-company-brands."
+  },
+  {
     "brand": "Solgar",
     "company": "Nestle Health Science - Solgar is one of The Bountiful Company core brands in Nestle's own acquisition release",
     "tier": "albadeel-boycott-list",
@@ -4703,6 +4894,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.amazon.eg/-/en/PIF-PAF-Crawling-Insect-Killer/dp/B08515KHRW",
     "checkedAt": "2026-12-04",
     "note": "YES. US nationality: Pif Paf is an SC Johnson brand (SC Johnson's own all-brands page, read live); American family company. Boycotted under the US-nationality rule. Egyptian retail on amazon.eg. Other sources: https://www.scjohnson.com/en-gb/our-products/all-brands.."
+  },
+  {
+    "brand": "Tropicana",
+    "company": "PepsiCo (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.tropicana.com/",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Tropicana is a PepsiCo brand; PepsiCo is boycotted (US + Chipsy Egypt) - boycotted parent flips the brand. Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Tropicana-Frutz-Pommegranate-275ml-Bottle/dp/B09BG3FSJN."
   },
   {
     "brand": "Theraflu",
@@ -4769,12 +4968,116 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Boycotted parent: Wella is a Coty brand; Coty is boycotted (US incorporation per its own 10-K cover, read live in BX79). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm."
   },
   {
+    "brand": "McDonald's Egypt",
+    "company": "McDonald's Corporation (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/mcdonalds-3q54",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Burger King Egypt",
+    "company": "Restaurant Brands International / Burger King (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/burger-king-3la7",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Hardee's Egypt",
+    "company": "CKE Restaurants (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/hardees-4o9x",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Domino's Pizza Egypt",
+    "company": "Domino's Pizza Inc (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/dominos-pizza-m8np",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Pizza Hut Egypt",
+    "company": "Yum! Brands (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/pizza-hut-5oyq",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Papa John's Egypt",
+    "company": "Papa John's International (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/papa-johns-pizza-d7q7",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Subway Egypt",
+    "company": "Subway (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/subway-z6mo",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Krispy Kreme Egypt",
+    "company": "Krispy Kreme Inc (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/krispy-kreme-wqxad",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Cinnabon Egypt",
+    "company": "Focus Brands (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/cinnabon-bakery-cafe-8zw2",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Dunkin' Egypt",
+    "company": "Inspire Brands / Dunkin' (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/dunkin--9w2k",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
     "brand": "Baskin-Robbins Egypt",
     "company": "Inspire Brands / Baskin-Robbins (US)",
     "tier": "us-parent-rule",
     "source": "https://www.elmenus.com/cairo/baskin-robbins--2n5n",
     "checkedAt": "2026-12-04",
     "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Chili's Egypt",
+    "company": "Brinker International (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/chilis-79yv",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Starbucks Egypt",
+    "company": "Starbucks Corporation (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/starbucks%C2%AE-coffee-qzk7",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Costa Coffee Egypt",
+    "company": "The Coca-Cola Company (US) - Costa is Coca-Cola-owned",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/costa-coffee-qqnr",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing). Costa is owned by Coca-Cola (boycotted by name); the parent flips the brand."
   },
   {
     "brand": "TGI Friday's Egypt",
@@ -4786,17 +5089,25 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Texas Chicken Egypt",
-    "company": "Edgewell Personal Care (US - Schick is Edgewell's razor brand; Edgewell boycotted per its own 10-K cover)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://www.amazon.eg/-/en/Schick-Hydro-Silk-Sensitive-Moisturizing/dp/B08FP82QS5",
+    "company": "Church's Texas Chicken (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/texas-chicken-m8ggp",
     "checkedAt": "2026-12-04",
-    "note": "YES. US nationality: Schick is an Edgewell Personal Care brand; Edgewell is boycotted (US incorporation per its own 10-K cover, read live in BX79; same parent as Wilkinson Sword, rowed). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/1096752/000109675226000018/epc-20260930.htm."
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed."
   },
   {
     "brand": "Caribou Coffee Egypt",
     "company": "Caribou Coffee (US)",
     "tier": "us-parent-rule",
     "source": "https://www.elmenus.com/cairo/caribou-coffee-4k33",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed."
+  },
+  {
+    "brand": "Auntie Anne's Egypt",
+    "company": "Focus Brands (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.elmenus.com/cairo/auntie-annes-xpwk",
     "checkedAt": "2026-12-04",
     "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed."
   },
@@ -4857,6 +5168,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Egyptian-owned: elmenus' own site (read live) - Egyptian food-discovery/delivery platform. Egyptian-owned = NO under the criteria. Brand-level basis; no share register reviewed."
   },
   {
+    "brand": "Safi water",
+    "company": "National Company for Bottling Natural Water 'Safi' - National Service Projects Organization (Egyptian state, per the NSPO's own page)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.carrefouregypt.com/mafegy/ar/still-water/safi-water-600ml/p/608052",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Egyptian state-owned: the National Service Projects Organization's own page (read live) - the National Company for Producing and Bottling Natural Water 'Safi', established 1996 in Siwa Oasis. Egyptian state ownership is not boycotted under the criteria. Egyptian retail at Carrefour Egypt. Other sources: https://www.nspo.com.eg/nspo/ar/safi.html."
+  },
+  {
     "brand": "Gad",
     "company": "Egyptian-owned (per its own site)",
     "tier": "egypt-local-verified",
@@ -4895,6 +5214,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.elmenus.com/cairo/cold-stone-creamery-2oqv",
     "checkedAt": "2026-12-04",
     "note": "YES. Franchise of an American brand = boycotted under Ahmed's standing rule. Egyptian presence confirmed (elmenus.com Cairo listing)."
+  },
+  {
+    "brand": "Monster Energy",
+    "company": "Monster Beverage Corporation (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.amazon.eg/-/en/Monster-Energy-Drink-500ml/dp/B00570UZ76",
+    "checkedAt": "2026-12-04",
+    "note": "YES. US nationality: Monster Beverage is an American company (Corona, California). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg."
   },
   {
     "brand": "Power Horse",
@@ -4961,6 +5288,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Boycotted parent: Clairol is a Coty brand; Coty is boycotted (US incorporation per its own 10-K cover, read live in BX79). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm."
   },
   {
+    "brand": "Secret",
+    "company": "Procter & Gamble (US - Secret is a P&G brand; P&G boycotted, registry 513109249)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.amazon.eg/-/en/Secret-Aluminum-Deodorant-Women-Coconut/dp/B07QT9XTBR",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Boycotted parent: Secret is a P&G brand; P&G is boycotted (P&G Israel M.D.O., registry 513109249, read live earlier). Egyptian retail on amazon.eg."
+  },
+  {
+    "brand": "Schick",
+    "company": "Edgewell Personal Care (US - Schick is Edgewell's razor brand; Edgewell boycotted per its own 10-K cover)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.amazon.eg/-/en/Schick-Hydro-Silk-Sensitive-Moisturizing/dp/B08FP82QS5",
+    "checkedAt": "2026-12-04",
+    "note": "YES. US nationality: Schick is an Edgewell Personal Care brand; Edgewell is boycotted (US incorporation per its own 10-K cover, read live in BX79; same parent as Wilkinson Sword, rowed). Egyptian retail on amazon.eg. Other sources: https://www.sec.gov/Archives/edgar/data/1096752/000109675226000018/epc-20260930.htm."
+  },
+  {
     "brand": "Al Haramain",
     "company": "Al Haramain Perfumes (UAE - per its own about page)",
     "tier": "egypt-local-verified",
@@ -4991,6 +5334,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://btech.com/en/c/laptop-pc/laptops/b/lenovo",
     "checkedAt": "2026-12-04",
     "note": "YES. Registered Israeli subsidiaries: Lenovo (Israel) Ltd (513646430) and Lenovo Global Technology Ltd (515514016), both read live on the Israeli companies registry. Registered Israeli subsidiary = boycotted under the criteria. Egyptian retail at B.Tech. Other sources: https://www.israel.com/companies/513646430, https://www.israel.com/companies/515514016."
+  },
+  {
+    "brand": "Apple",
+    "company": "Apple Inc (US)",
+    "tier": "us-parent-rule",
+    "source": "https://btech.com/en/c/mobiles-tablets/mobile-phones/smartphones/b/apple",
+    "checkedAt": "2026-12-04",
+    "note": "YES. US nationality: Apple Inc is an American company (Cupertino). Boycotted under the US-nationality rule. Egyptian retail at B.Tech (Apple brand page)."
   },
   {
     "brand": "Xiaomi",
@@ -5039,6 +5390,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.amazon.eg/-/en/Electrolux-Automatic-Inverter-Ew6F5722Bb-manufacturer/dp/B08N12181J",
     "checkedAt": "2026-12-04",
     "note": "NO. Swedish-owned (Electrolux AB). Israeli companies registry searched and every candidate entity read live: no Electrolux AB entity (candidates were name-collisions). No Israeli tie found. Egyptian retail confirmed."
+  },
+  {
+    "brand": "Unionaire",
+    "company": "Egyptian-owned (per its own site)",
+    "tier": "egypt-local-verified",
+    "source": "https://unionaire.com/ar/%d9%86%d8%a8%d8%b0%d8%a9-%d8%b9%d9%86%d8%a7/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Egyptian-owned: Unionaire's own about page (read live) - Egyptian appliance manufacturer. Egyptian-owned = NO under the criteria. Brand-level basis; no share register reviewed."
   },
   {
     "brand": "Motorola",
@@ -5105,6 +5464,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. US nationality (Harman is American) and boycotted parent (Samsung owns Harman; Samsung has three registered Israeli subsidiaries, BX137). Egyptian retail at B.Tech."
   },
   {
+    "brand": "PlayStation",
+    "company": "Sony Group - Sony Music Entertainment Israel Ltd (516352986)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://btech.com/en/c/gaming-area/consoles/playstation",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Boycotted parent: PlayStation is Sony's console brand; Sony has a registered Israeli subsidiary (Sony Music Entertainment Israel Ltd, 516352986, read live). Egyptian retail at B.Tech. Other sources: https://www.israel.com/companies/516352986."
+  },
+  {
     "brand": "Xbox",
     "company": "Microsoft (US)",
     "tier": "us-parent-rule",
@@ -5127,6 +5494,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://btech.com/en/c/gaming-area/consoles/nintendo-switch",
     "checkedAt": "2026-12-04",
     "note": "NO. Japanese-owned (Nintendo Co, Kyoto). Israeli companies registry searched and every candidate read live: no Nintendo entity (Rinar Games etc. were collisions). No Israeli tie found. Egyptian retail at B.Tech."
+  },
+  {
+    "brand": "Disney",
+    "company": "The Walt Disney Company (US) - registered Israeli subsidiary The Walt Disney Company Israel Ltd (512889965)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.amazon.eg/-/en/Mattel-Disney-Pixar-Story-Interactables/dp/B0FK1LT1WG",
+    "checkedAt": "2026-12-04",
+    "note": "YES. US nationality AND registered Israeli subsidiary: The Walt Disney Company Israel Ltd (512889965), read live on the Israeli companies registry. Disney-branded products retail in Egypt on amazon.eg. Other sources: https://www.israel.com/companies/512889965."
+  },
+  {
+    "brand": "Amazon Prime Video",
+    "company": "Amazon (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.primevideo.com/",
+    "checkedAt": "2026-12-04",
+    "note": "YES. US nationality: Amazon is an American company (primevideo.com read live). Boycotted under the US-nationality rule. Available in Egypt."
   },
   {
     "brand": "Shahid",
@@ -5271,6 +5654,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.kraftheinz.com/philadelphia",
     "checkedAt": "2026-12-04",
     "note": "YES. Kraft Heinz is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Kraft-Philadelphia-Light-Cream-Cheese/dp/B0849LJCLZ."
+  },
+  {
+    "brand": "Lurpak",
+    "company": "Arla Foods (Denmark)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.arla.com/our-brands/lurpak/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Arla Foods is Danish (arla.com/our-brands/lurpak). Israeli registry search 'Arla' read live earlier tonight: no matching entity (name-collisions only). Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Lurpak-Butter-Block-Unsalted-200g/dp/B08LYFF8BD."
   },
   {
     "brand": "Lindt",
@@ -5553,6 +5944,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. LVMH maison; registered Israeli entity Louis Vuitton Ltd (512972811, read live) - boycotted parent flips the brand. Retails in Egypt on amazon.eg. Other sources: https://www.lvmh.com/en/our-maisons, https://www.amazon.eg/-/en/Kenzo-Homme-EDP-100/dp/B098BC5XWD."
   },
   {
+    "brand": "Marc Jacobs",
+    "company": "LVMH (registered Israeli subsidiary)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/512972811",
+    "checkedAt": "2026-12-04",
+    "note": "YES. LVMH maison; registered Israeli entity Louis Vuitton Ltd (512972811, read live) - boycotted parent flips the brand. Retails in Egypt on amazon.eg. Other sources: https://www.lvmh.com/en/our-maisons, https://www.amazon.eg/-/en/Marc-Jacobs-Daisy-Dream-100ml/dp/B00M4IVB4U."
+  },
+  {
     "brand": "Bvlgari",
     "company": "LVMH (registered Israeli subsidiary)",
     "tier": "israeli-registered-subsidiary",
@@ -5570,11 +5969,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Celine",
-    "company": "Booking Holdings (US)",
-    "tier": "us-parent-rule",
-    "source": "https://www.bookingholdings.com/brands/priceline/",
+    "company": "LVMH (registered Israeli subsidiary)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/512972811",
     "checkedAt": "2026-12-04",
-    "note": "YES. Priceline is Booking Holdings' flagship brand; American parent, already boycotted - US-nationality rule."
+    "note": "YES. LVMH maison; registered Israeli entity Louis Vuitton Ltd (512972811, read live) - boycotted parent flips the brand. Retails in Egypt on amazon.eg. Other sources: https://www.lvmh.com/en/our-maisons, https://www.amazon.eg/-/en/C%C3%A9line-Womens-CL41069-Sunglasses-Solid/dp/B000J1Q63U."
   },
   {
     "brand": "Loewe",
@@ -5665,6 +6064,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Canada Dry is a Keurig Dr Pepper brand; KDP is an American company - US-nationality rule. Sold in Egypt (cstore-egy listing). Other sources: https://cstore-egy.com/nasrcity_store_en/canada-dry-ginger-ale-275-ml.html."
   },
   {
+    "brand": "Moro",
+    "company": "Mondelez International (US)",
+    "tier": "us-parent-rule",
+    "source": "https://en.wikipedia.org/wiki/Moro_(chocolate_bar)",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Moro's current owner is Mondelez International, an American company (Wikipedia + Mondelez Egypt press) - US-nationality rule. Sold in Egypt (amazon.eg Cadbury-Moro listing). Other sources: https://www.amazon.eg/-/en/Caramel-Coated-Covered-Chocolate-Cadbury/dp/B0FTMFK7HX."
+  },
+  {
     "brand": "Queen pasta",
     "company": "National Service Projects Organization (Egypt)",
     "tier": "egypt-local-verified",
@@ -5753,14 +6160,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Al-Durra Food Products is the Al-Durra family company (bashaier company guide; foodtoday covers its new Egyptian factory). Arab family-owned, no Israeli/US/boycotted link - NO. Other sources: https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/%D8%A7%D9%84%D8%AF%D8%B1%D8%A9-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9-%D8%AA%D8%B3%D8%AA%D8%B9%D8%AF-%D9%84%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-%D9%85%D8%B5%D9%86%D8%B9-%D8%AC%D8%AF%D9%8A%D8%AF-%D8%A8%D9%85%D8%B3%D8%A7%D8%AD%D8%A9-30-%D8%A3%D9%84%D9%81-%D9%85%D8%AA%D8%B1-%D9%88%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%87-%D8%A8%D9%86%D8%B3%D8%A8%D8%A9-100-36496."
   },
   {
-    "brand": "Fayrouz",
-    "company": "Al Ahram Beverages - Heineken (Netherlands)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.alahrambeverages.com/brands/fayrouz/",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Fayrouz is an Al Ahram Beverages brand (own brand page); Al Ahram Beverages is Heineken-owned (Dutch). Israeli registry search 'Heineken' read live: candidates do not name Heineken (International Beer Breweries 511704819 is a local brewer name, unproven link; 512211467, 520006289 unrelated). Not boycotted. Other sources: https://www.alahrambeverages.com/home-page/."
-  },
-  {
     "brand": "Bake Stix",
     "company": "Edita Food Industries (Egypt, EGX: EFID)",
     "tier": "egypt-local-verified",
@@ -5842,11 +6241,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Sanofi",
-    "company": "Sano (Israel)",
+    "company": "Sanofi SA (registered Israeli subsidiary)",
     "tier": "israeli-registered-subsidiary",
-    "source": "https://www.israel.com/companies/511947988",
+    "source": "https://www.israel.com/companies/512645052",
     "checkedAt": "2026-12-04",
-    "note": "YES. Registry record read live: Sano International Ltd (511947988, Hod HaSharon, 1994), active."
+    "note": "YES. Registered Israeli subsidiary: Sanofi Israel Ltd (512645052, read live). Boycotted parent. Other sources: https://elsaeedpharmacyeg.com/product/telfast-120-mg-20tab."
   },
   {
     "brand": "Telfast",
@@ -5929,6 +6328,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Amoun is an Egyptian pharmaceutical company (amoun.com). Egyptian-owned = NO."
   },
   {
+    "brand": "Adol",
+    "company": "Julphar (UAE)",
+    "tier": "not-boycotted-verified",
+    "source": "https://julphar.net/en",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Adol is a Julphar (Gulf Pharmaceutical Industries, UAE) brand (julphar.net). Gulf-owned = NO."
+  },
+  {
     "brand": "Pfizer",
     "company": "Pfizer Inc. (US)",
     "tier": "us-parent-rule",
@@ -5946,11 +6353,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Eli Lilly",
-    "company": "illycaffe (Italy)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.illy.com/en-us",
+    "company": "Eli Lilly and Company (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.lilly.com/about",
     "checkedAt": "2026-12-04",
-    "note": "NO. illy is Italian. Israeli registry search read live: collisions only (Eli Lilly Israel 512462847, Illy Fitness 514271600, A. Illy Finance 515564649)."
+    "note": "YES. Eli Lilly is an American company - US-nationality rule."
   },
   {
     "brand": "AstraZeneca",
@@ -5969,6 +6376,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Nexium is an AstraZeneca brand; AstraZeneca has a registered Israeli subsidiary (514020551, read live) - boycotted parent flips. Sold in Egypt (pharonline). Other sources: https://pharonline.com/dawa/nexium-9433."
   },
   {
+    "brand": "Roche",
+    "company": "Roche Holding (registered Israeli subsidiary)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/512702374",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Registered Israeli subsidiary: Roche Pharmaceuticals (Israel) Ltd. (512702374, read live). Boycotted parent. Other sources: https://egyptdwa.com/m/26226."
+  },
+  {
     "brand": "Roaccutane",
     "company": "Roche Holding",
     "tier": "israeli-registered-subsidiary",
@@ -5985,12 +6400,36 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Hala is an Arma Group brand (Arma's official brand page). Arma is Egyptian (HSA Group) - NO."
   },
   {
+    "brand": "Crystal oil",
+    "company": "Arma Group (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.banker.news/130180",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Crystal oil is one of Arma Group's oil brands (banker.news: 'Arma and Savola raise prices', Crystal listed under Arma). Egyptian-owned = NO."
+  },
+  {
     "brand": "Sadia",
     "company": "BRF S.A. (Brazil)",
     "tier": "egypt-local-verified",
     "source": "https://www.sadia.com.br/",
     "checkedAt": "2026-12-04",
     "note": "NO. Sadia is a BRF brand (Brazil, sadia.com.br). Not boycotted. Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Sadia-Frozen-Chicken-1200-gm/dp/B01M254GYF."
+  },
+  {
+    "brand": "Big Cola",
+    "company": "AJE Group (Peru)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.ajegroup.com/marca/big-cola/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Big Cola is an AJE Group brand (Peru, ajegroup.com own brand page). Not boycotted. Sold in Egypt (Carrefour Egypt). Other sources: https://www.carrefouregypt.com/mafegy/ar/cola/big-cola-200m/p/533290."
+  },
+  {
+    "brand": "Fitness",
+    "company": "Nestle (Switzerland)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.amazon.eg/-/en/Fitness-Nestle-Breakfast-Cereal-375g/dp/B00I1HQ850",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Fitness is a Nestle cereal brand (amazon.eg listing names Nestle); Nestle is already boycotted - boycotted parent flips the brand."
   },
   {
     "brand": "Protex",
@@ -6073,6 +6512,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Whirlpool Corporation is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Whirlpool-freestanding-digital-refrigerator-liters/dp/B074T91G1T."
   },
   {
+    "brand": "Gree",
+    "company": "Gree Electric Appliances (China)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.gree.com/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Gree is Chinese (gree.com). Israeli registry search 'Gree' read live: candidates are name-collisions (Grey Industries 515338788, G.R.E Investments 515715233, Greet and Green 516656394). Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Gree-Inverter-Conditioner-Compressor-GWC12ATBXB-K6DNA1A/dp/B0GSKTWZYH."
+  },
+  {
     "brand": "Daikin",
     "company": "Daikin Industries (Japan)",
     "tier": "egypt-local-verified",
@@ -6095,6 +6542,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.lego.com/en-us/aboutus/lego-group",
     "checkedAt": "2026-12-04",
     "note": "NO. LEGO Group is Danish (lego.com/aboutus). Israeli registry search 'LEGO' read live: candidates are name-collisions (Lego Food 515284768, Mariolego 515748093, Lego Technology Solutions 516822988). Has an Egyptian store (Cairo Festival City directory). Other sources: https://www.festivalcitymallcairo.com/home/whats-inside/shop/services_toys_and_hobbies/lego."
+  },
+  {
+    "brand": "Hero Baby",
+    "company": "Hero Group (Switzerland)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.hero-group.ch/en/hero-baby",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Hero Baby is a Hero Group brand (Switzerland, hero-group.ch). Israeli registry search 'Hero Baby' read live: candidates are name-collisions (Hyper Baby 511261059, Herzel Bibi 513095539, Home Hero 516753266). Retails in Egypt on amazon.eg. Other sources: https://www.amazon.eg/-/en/Hero-Baby-Infant-Formula-Birth/dp/B08WJJG2PK."
   },
   {
     "brand": "HiPP",
@@ -6151,14 +6606,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://us.pg.com/brands/",
     "checkedAt": "2026-12-04",
     "note": "YES. Seven Seas is a Procter & Gamble brand (P&G acquired it with Merck KGaA's consumer health unit); P&G is American and already boycotted - parent flips the brand. Sold in Egypt (Bayt El Dawa). Other sources: https://bayteldawa.com/products/seven-seas-multivitamin-60-capsules."
-  },
-  {
-    "brand": "L'Oreal",
-    "company": "L'Oreal SA (France) - Paradise Extatic is a L'Oreal Paris mascara line",
-    "tier": "israeli-registered-subsidiary",
-    "source": "https://www.loreal-paris-me.com/en/paradise-extatic/extatic-mascara",
-    "checkedAt": "2026-12-04",
-    "note": "L'Oreal Paris's own Middle East site carries Paradise Extatic (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Paradise Extatic Waterproof Mascara' at EGP 405.00 (read live today). Other sources: https://www.jumia.com.eg/loreal/."
   },
   {
     "brand": "Kiehl's",
@@ -6218,11 +6665,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Extra",
-    "company": "Mars, Incorporated (USA) - Wrigley",
+    "company": "Mars Wrigley (US)",
     "tier": "us-parent-rule",
-    "source": "https://www.mars.com/our-brands",
+    "source": "https://www.mars.com/our-brands/mars-snacking",
     "checkedAt": "2026-12-04",
-    "note": "YES. New row. EXTRA is listed on Mars own brands page, read live 4 December 2026, under the Wrigley confectionery business; Mars is a US company, so the brand is boycotted under the US-nationality rule. On an Egyptian shelf: the Extra spearmint 14 g page on Carrefour Egypt shows EGP 13, and the 60-piece peppermint pack shows EGP 114, both read live the same day. Other sources: https://www.carrefouregypt.com/mafegy/en/chewing-gum/extra-gum-spearmint-14g/p/19504."
+    "note": "YES. Extra is a Mars Wrigley brand; Mars Wrigley has a registered Israeli subsidiary (512478041, read live in an earlier batch) - boycotted parent flips the brand. Retails on amazon.eg. Other sources: https://www.amazon.eg/-/en/Extra-mint-Gum-84-piece/dp/B00J3TSD94."
   },
   {
     "brand": "Orbit",
@@ -6234,11 +6681,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Band-Aid",
-    "company": "Bandai Namco (Japan)",
-    "tier": "not-boycotted-verified",
-    "source": "https://www.bandai.com/",
+    "company": "Kenvue (US, ex-Johnson & Johnson)",
+    "tier": "us-parent-rule",
+    "source": "https://www.kenvue.com/our-brands",
     "checkedAt": "2026-12-04",
-    "note": "NO. Bandai is Japanese (Bandai Namco) - no Israeli subsidiary, no own operations, no BDS listing. Registry search read live: no Bandai company."
+    "note": "YES. Band-Aid is a Kenvue brand; Kenvue is American (ex-J&J consumer) and already ruled YES - US-nationality rule. Retails on amazon.eg. Other sources: https://www.amazon.eg/-/en/BAND-AID-Hydrocolloid-Advanced-Waterproof-Adhesive/dp/B0G227RM3L."
   },
   {
     "brand": "Pond's",
@@ -6362,11 +6809,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Bosch",
-    "company": "BSH / Robert Bosch GmbH (registered Israeli subsidiary)",
+    "company": "Robert Bosch GmbH (Germany) - registered Israeli subsidiary",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.israel.com/companies/515884294",
     "checkedAt": "2026-12-04",
-    "note": "YES. Bosch home appliances are made by BSH (Bosch group). Robert Bosch Technologies Israel Ltd (515884294, read live) is Bosch's own Israeli entity - registered-subsidiary rule. Official Egypt site bosch-home.com/eg. Other sources: https://www.bsh-group.com/products-brands/appliance-brands/, https://www.bosch-home.com/eg/ar/homepage/homepage."
+    "note": "YES. Registered Israeli subsidiary: Robert Bosch Technologies Israel Ltd (515884294, read live; own LinkedIn page il.linkedin.com/company/robert-bosch-technologies-israel). Boycotted company under the registered-subsidiary rule. Retails on amazon.eg. Other sources: https://il.linkedin.com/company/robert-bosch-technologies-israel, https://www.amazon.eg/dp/B091NZ8BZW."
   },
   {
     "brand": "De'Longhi",
@@ -6383,6 +6830,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.stanleyblackanddecker.com/",
     "checkedAt": "2026-12-04",
     "note": "YES. Black+Decker is a Stanley Black & Decker brand; the company is American - US-nationality rule. Retails on amazon.eg. Other sources: https://www.amazon.eg/-/en/BLACK-DECKER-Programmable-Electric-Pressure/dp/B096WKCP7T."
+  },
+  {
+    "brand": "Bosch home appliances",
+    "company": "BSH / Robert Bosch GmbH (registered Israeli subsidiary)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/515884294",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Bosch home appliances are made by BSH (Bosch group). Robert Bosch Technologies Israel Ltd (515884294, read live) is Bosch's own Israeli entity - registered-subsidiary rule. Official Egypt site bosch-home.com/eg. Other sources: https://www.bsh-group.com/products-brands/appliance-brands/, https://www.bosch-home.com/eg/ar/homepage/homepage."
+  },
+  {
+    "brand": "Siemens home appliances",
+    "company": "BSH / Robert Bosch GmbH (registered Israeli subsidiary)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.bsh-group.com/products-brands/appliance-brands/",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Siemens home appliances are a BSH brand (bsh-group.com appliance brands), and Bosch has a registered Israeli subsidiary (515884294) - parent flips. (Siemens was already rowed YES in BX145-003 via the BDS Siemens campaign; this adds the BSH/Bosch basis.) Other sources: https://www.amazon.eg/-/en/HB572ABS3-ActiveClean-Pyrolysis-Self-Cleaning-CookControl10/dp/B0DH4Y2R7L."
   },
   {
     "brand": "Gaggenau",
@@ -6738,11 +7201,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Emirates",
-    "company": "Emirates NBD (UAE)",
-    "tier": "egypt-local-verified",
-    "source": "https://www.emiratesnbd.com/en",
+    "company": "The Emirates Group (UAE) - registered Israeli entity",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/516253515",
     "checkedAt": "2026-12-04",
-    "note": "NO. Emirates NBD is Emirati. Not boycotted. Operates in Egypt."
+    "note": "YES. Registered Israeli entity: Emirates Israel Ltd (516253515, read live in the Israeli register) - Emirates' own Israeli company. Boycotted under the registered-subsidiary rule. Other sources: https://www.emirates.com/english/."
   },
   {
     "brand": "Accor",
@@ -6953,6 +7416,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Agoda is a Booking Holdings brand (bookingholdings.com); Booking Holdings is American and Booking.com is already rowed YES - US-nationality rule."
   },
   {
+    "brand": "Priceline",
+    "company": "Booking Holdings (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.bookingholdings.com/brands/priceline/",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Priceline is Booking Holdings' flagship brand; American parent, already boycotted - US-nationality rule."
+  },
+  {
     "brand": "KAYAK",
     "company": "Booking Holdings (US)",
     "tier": "us-parent-rule",
@@ -7041,12 +7512,36 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Pepsodent is a Unilever brand; Unilever is boycotted by name - parent flips. Sold in Egypt (Carrefour Egypt oral-care category). Other sources: https://www.carrefouregypt.com/mafegy/en/c/NFEGY2010000."
   },
   {
+    "brand": "Sting",
+    "company": "PepsiCo (US)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.stingenergy.com/",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Sting is a PepsiCo energy brand (stingenergy.com); PepsiCo is boycotted - parent flips the brand. Retails in Egypt (Carrefour Egypt product page). Other sources: https://www.carrefouregypt.com/mafegy/ar/energy-drinks/sting-energy-drink-malt-275m/p/685052."
+  },
+  {
+    "brand": "Hell",
+    "company": "Hell Energy (Hungary)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.hellenergy.com/hu/rolunk/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Hell Energy is Hungarian (hellenergy.com). Israeli registry search read live: collisions only (HM Energy 513219014, Hulda Energy 515251221, Up-Hill Energy 515915601). Retails in Egypt. Other sources: https://mahmoudelfar.com/products/%D9%87%D9%8A%D9%84-%D9%85%D8%B4%D8%B1%D9%88%D8%A8-%D8%B7%D8%A7%D9%82%D9%87-%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83-250-%D9%85%D9%84-5999884034469."
+  },
+  {
     "brand": "Mega ice cream",
     "company": "Nestle (Switzerland)",
     "tier": "albadeel-boycott-list",
     "source": "https://www.talabat.com/ar/egypt/talabat-mart/product/%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%8A%D8%AC%D8%A7-%D8%A2%D9%8A%D8%B3-%D9%83%D8%B1%D9%8A%D9%85-%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9-%D8%B9%D9%84%D9%89-%D8%B9%D8%B5%D8%A7%D8%8C-95-%D9%85%D9%84/s/900297",
     "checkedAt": "2026-12-04",
     "note": "YES. Mega ice cream is sold in Egypt as a Nestle product (Talabat Egypt lists 'Nestle Mega ice cream' chocolate and vanilla sticks); Nestle is already boycotted - parent flips the brand. Resolves the earlier secondary-source park."
+  },
+  {
+    "brand": "Google Pixel",
+    "company": "Google LLC (US)",
+    "tier": "us-parent-rule",
+    "source": "https://store.google.com/us/?hl=en-US",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Pixel is Google's phone line; Google is an American company - US-nationality rule. Retails on amazon.eg. Other sources: https://www.amazon.eg/-/en/Google-Pixel-Smartphone-Assistant-Fast-Charging/dp/B0FFTV1LXZ."
   },
   {
     "brand": "Bose",
@@ -7185,6 +7680,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Nando's is South African (nandos.com). Israeli registry search read live: collisions only (Nando Nadlan 515304939, Nando Technologies 515994192)."
   },
   {
+    "brand": "illy",
+    "company": "illycaffe (Italy)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.illy.com/en-us",
+    "checkedAt": "2026-12-04",
+    "note": "NO. illy is Italian. Israeli registry search read live: collisions only (Eli Lilly Israel 512462847, Illy Fitness 514271600, A. Illy Finance 515564649)."
+  },
+  {
+    "brand": "Barclays",
+    "company": "Barclays plc (UK) - registered Israeli entities",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/515501807",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Registered Israeli entities: Barclays Israel Holdings Ltd (515501807) and Barclays Dead Sea Ltd (515501245), both read live. Registered-subsidiary rule. Other sources: https://www.israel.com/companies/515501245, https://home.barclays/who-we-are/."
+  },
+  {
     "brand": "Deutsche Bank",
     "company": "Deutsche Bank AG (Germany) - registered Israeli entities",
     "tier": "israeli-registered-subsidiary",
@@ -7289,6 +7800,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. QNB is Qatari state-linked. Israeli registry search read live: collisions only (GNB Ventures 515247419, Q.N.P Communication 516158896, NBN 516983285). QNB Alahli operates in Egypt."
   },
   {
+    "brand": "Emirates NBD",
+    "company": "Emirates NBD (UAE)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.emiratesnbd.com/en",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Emirates NBD is Emirati. Not boycotted. Operates in Egypt."
+  },
+  {
     "brand": "ADIB",
     "company": "Abu Dhabi Islamic Bank (UAE)",
     "tier": "egypt-local-verified",
@@ -7303,6 +7822,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.faisalbank.com.eg/",
     "checkedAt": "2026-12-04",
     "note": "NO. Faisal Bank Egypt is Egyptian-registered (faisalbank.com.eg). Egyptian-owned = NO."
+  },
+  {
+    "brand": "Al Baraka Bank Egypt",
+    "company": "Al Baraka Banking Group (Bahrain)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.albaraka.com.eg/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Al Baraka Bank Egypt is part of Bahrain's Al Baraka Group. Gulf-owned = NO."
   },
   {
     "brand": "Bank Audi",
@@ -7407,6 +7934,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.tbsfresh.com/about-1",
     "checkedAt": "2026-12-04",
     "note": "NO. TBS is an Egyptian bakery chain (tbsfresh.com own about page). Egyptian-owned = NO."
+  },
+  {
+    "brand": "Spinneys Egypt",
+    "company": "TRG (US, New York) - sale to RMBV North Africa Fund III signed Nov 2025, awaiting Egyptian Competition Authority clearance",
+    "tier": "us-parent-rule",
+    "source": "https://enterpriseam.com/egypt/2025/11/19/mid-market-investment-firm-rmbv-said-to-buy-spinneys-egypt-for-egp-2-5-bn/",
+    "checkedAt": "2026-12-04",
+    "note": "CORRECTED TO YES, superseding BX267-CORR. The earlier notes treated the RMBV deal as completed; it is a signed agreement subject to Egyptian Competition Authority clearance, so the owner today is still the seller, TRG, an emerging-markets investor founded in New York in 2002. Present American ownership makes the row YES. When ECA clearance completes and RMBV's North Africa Fund III holds 100 percent, the row moves to NO - the integrator should keep it as a conditional. Other sources: https://www.foodbusinessmea.com/rmbv-fund-agrees-to-buy-retailer-spinneys-egypt-for-about-us-52-4m/."
+  },
+  {
+    "brand": "Metro Market",
+    "company": "Mansour Group (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://mmd.mansourgroup.com/retail/metro/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Metro Market Egypt is a Mansour Group retail banner (Mansour Group's own MMD site). Egyptian-owned = NO."
   },
   {
     "brand": "Kheir Zaman",
@@ -7647,6 +8190,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.prnewswire.com/news-releases/authentic-brands-group-propels-prince-sports-throughout-the-globe-with-key-operating-partners-166404106.html",
     "checkedAt": "2026-12-04",
     "note": "YES. Prince is a US racquet brand licensed/owned through Authentic Brands Group (New York). Registry collision rejected: Prince - Segal Brothers Ltd (513107474, Rishon LeZion) is an Israeli licensee, not the brand owner. Other sources: https://www.israel.com/companies/513107474."
+  },
+  {
+    "brand": "HEAD",
+    "company": "HEAD Sport GmbH (Austria)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.head.com/en_US/imprint",
+    "checkedAt": "2026-12-04",
+    "note": "NO. HEAD Sport GmbH is Austrian (Kennelbach) - no Israeli subsidiary, no own operations, no BDS listing found. Registry search read live: no HEAD company, collisions only (H.D.S. Sport Ltd 514202977, City Sport Limited 511234239)."
   },
   {
     "brand": "Babolat",
@@ -7914,11 +8465,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     "brand": "Tork",
-    "company": "Konya Seker / Torku (Turkey, farmer cooperative)",
+    "company": "Essity AB (Sweden)",
     "tier": "not-boycotted-verified",
-    "source": "https://torku.com.tr/en/about-us",
+    "source": "https://www.essity.com/brands",
     "checkedAt": "2026-12-04",
-    "note": "NO. Torku is the brand of Konya Seker, a Turkish farmer cooperative - no Israeli subsidiary, no own operations, no BDS listing. Registry search read live: collisions only. Other sources: https://www.konyaseker.com.tr/en/icerik/detay/6460/konya-seker."
+    "note": "NO. Tork is Essity's professional hygiene brand (Sweden) - same parent as Zewa, no Israeli tie found, no BDS listing."
   },
   {
     "brand": "Plenty",
@@ -7943,6 +8494,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://macleans.co.uk/",
     "checkedAt": "2026-12-04",
     "note": "YES. Macleans is a Haleon oral-care brand, and Haleon runs its own Israeli company - Haleon CH Israel Ltd, 515690758, Petah Tikva, read live. Parodontax and Aquafresh (same parent) are already YES. Other sources: https://www.israel.com/companies/515690758."
+  },
+  {
+    "brand": "Simple",
+    "company": "Unilever (UK/Netherlands)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.unilever.co.uk/brands/beauty-wellbeing/simple/",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Simple is a Unilever skincare brand on Unilever's own brand page; Unilever is boycotted by name, so the brand follows."
   },
   {
     "brand": "Carex",
@@ -8001,6 +8560,30 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Storck is a German confectionery company - no Israeli subsidiary, no own operations, no BDS listing. Registry collision rejected: Storenext Ltd 513166421."
   },
   {
+    "brand": "Torku",
+    "company": "Konya Seker / Torku (Turkey, farmer cooperative)",
+    "tier": "not-boycotted-verified",
+    "source": "https://torku.com.tr/en/about-us",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Torku is the brand of Konya Seker, a Turkish farmer cooperative - no Israeli subsidiary, no own operations, no BDS listing. Registry search read live: collisions only. Other sources: https://www.konyaseker.com.tr/en/icerik/detay/6460/konya-seker."
+  },
+  {
+    "brand": "Ferrero Rocher",
+    "company": "Ferrero Group (Italy)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.ferrero.com/",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Ahmed ruled Ferrero boycotted directly (Nov 29, 11:52, «كل دول مقاطعة»), overriding the earlier community-level grading. Ruled by the owner, not by nationality. Other sources: https://www.ferrero.com/int/en/our-brands."
+  },
+  {
+    "brand": "Kinder",
+    "company": "Ferrero Group (Italy)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.ferrero.com/int/en/our-brands",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Kinder is Ferrero's children's chocolate line; Ferrero is ruled boycotted (Nov 29), so the line follows the parent."
+  },
+  {
     "brand": "Bourjois",
     "company": "Coty Inc. (US)",
     "tier": "us-parent-rule",
@@ -8031,6 +8614,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.markwinsbeauty.com/pages/wet-n-wild",
     "checkedAt": "2026-12-04",
     "note": "YES. wet n wild is a Markwins Beauty Brands (American) brand - US-nationality rule."
+  },
+  {
+    "brand": "Bath & Body Works",
+    "company": "Bath & Body Works, Inc. (US)",
+    "tier": "us-parent-rule",
+    "source": "https://www.bbwinc.com/about-us",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Bath & Body Works is an American retailer and brand - US-nationality rule."
   },
   {
     "brand": "Optimum Nutrition",
@@ -8409,6 +9000,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Dallmayr is a German coffee and delicatessen company (Munich) - no Israeli subsidiary, no own operations, no BDS listing. Registry collisions rejected: Dallcatessen Ami and Sons 517093225."
   },
   {
+    "brand": "Nescafe Dolce Gusto",
+    "company": "Nestle (Switzerland)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.nestle.com/brands/coffee",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Dolce Gusto is Nestle's capsule coffee system, on Nestle's own coffee-brand page; Nestle parent is already rowed YES."
+  },
+  {
+    "brand": "Goodyear",
+    "company": "The Goodyear Tire & Rubber Company (US)",
+    "tier": "us-parent-rule",
+    "source": "https://corporate.goodyear.com/",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Goodyear is an American tire company (Akron, Ohio) - US-nationality rule."
+  },
+  {
     "brand": "Michelin",
     "company": "Michelin Group (France)",
     "tier": "not-boycotted-verified",
@@ -8519,6 +9126,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://bahgat.com/dpages.aspx?id=143",
     "checkedAt": "2026-12-04",
     "note": "NO. Bahgat Group is an Egyptian group with a home appliances and white goods division - Egyptian-owned rule."
+  },
+  {
+    "brand": "Fujitsu General",
+    "company": "Fujitsu General Limited (Japan)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.fujitsu-general.com/global/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Fujitsu General is Japanese; its own site notes the company renamed to GENERAL Inc. effective 1 January 2026. No Israeli subsidiary, no own operations, no BDS listing. Registry collision rejected: Fujicom Ltd 513758326."
   },
   {
     "brand": "KitchenAid",
@@ -9041,6 +9656,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Jazwares is an American toy company owned by Berkshire Hathaway - US-nationality rule."
   },
   {
+    "brand": "Bandai",
+    "company": "Bandai Namco (Japan)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.bandai.com/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Bandai is Japanese (Bandai Namco) - no Israeli subsidiary, no own operations, no BDS listing. Registry search read live: no Bandai company."
+  },
+  {
     "brand": "TOMY",
     "company": "TOMY Company (Japan)",
     "tier": "not-boycotted-verified",
@@ -9177,6 +9800,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "NO. Birkenstock is German - no Israeli subsidiary, no own operations, no BDS listing. Registry search read live: no Birkenstock company in the register."
   },
   {
+    "brand": "ALDO",
+    "company": "Aldo Group (Canada)",
+    "tier": "not-boycotted-verified",
+    "source": "https://www.aldoshoes.com/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. ALDO is a Canadian footwear group (Montreal) - no Israeli subsidiary, no own operations, no BDS listing. Registry collisions rejected: Eli David Shoes, Danilo Shoes, Meir Daniel's Shoes."
+  },
+  {
     "brand": "Dr. Martens",
     "company": "Dr. Martens plc (UK)",
     "tier": "not-boycotted-verified",
@@ -9303,6 +9934,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.israel.com/companies/514593573",
     "checkedAt": "2026-12-04",
     "note": "YES. Registry record read live: GT Get Taxi Systems Ltd (514593573, Tel Aviv, 2011), active - Gett's Israeli entity."
+  },
+  {
+    "brand": "Sano",
+    "company": "Sano (Israel)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/511947988",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Registry record read live: Sano International Ltd (511947988, Hod HaSharon, 1994), active."
   },
   {
     "brand": "Kitan",
@@ -9497,6 +10136,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Registry record read live: Israir Airlines & Tourism Ltd., 511483133, Givatayim, active private company. Israeli airline, rowed on its own Israeli registration."
   },
   {
+    "brand": "Coca-Cola Israel",
+    "company": "the central bottling company limited (Israel)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/510482136",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Registry record read live: the central bottling company limited (Hebrew: HaChevra HaMerkazit LeYitzur Mashkaot Kalim), 510482136, Bnei Brak, active private company. The Israeli Coca-Cola bottler and franchise holder."
+  },
+  {
     "brand": "Be",
     "company": "Shufersal Ltd (Israel) - Be chain",
     "tier": "israeli-registered-subsidiary",
@@ -9681,6 +10328,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Registry record read live: Dexcel Ltd., 510477748, Or Akiva, active private company. Israeli pharmaceutical maker."
   },
   {
+    "brand": "Ahava, Sea of Spa, Moroccanoil",
+    "company": "Ahava Dead Sea Laboratories Ltd; Sea of Spa Dead Sea Laboratories Ltd; Moroccanoil Israel Ltd",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/511334252",
+    "checkedAt": "2026-12-04",
+    "note": "YES, but the Gulf half of BX233-004, 005 and 006 is not verified to the new standard. The noon UAE brand and category pages for these three list products, but I did not open individual items to see a buyable price, so treat them as listed, not confirmed available, until checked item by item. Verdicts unchanged: Ahava 511334252, Sea of Spa 515806891, Moroccanoil 514031053, all read live. Other sources: https://www.israel.com/companies/515806891, https://www.israel.com/companies/514031053, https://www.noon.com/uae-en/beauty/sea_of_spa/, https://www.noon.com/uae-en/beauty/hair-care/styling-products-17991/moroccanoil/."
+  },
+  {
     "brand": "Elementor",
     "company": "Elementor Ltd (Israel)",
     "tier": "israeli-registered-subsidiary",
@@ -9729,12 +10384,36 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "YES. Registry record read live: Rapyd Payments Israel Ltd, 516003837, Tel Aviv-Yafo, active private company. Payments infrastructure; business tool rather than a consumer product."
   },
   {
+    "brand": "Henkel Soad",
+    "company": "Henkel Soad Ltd (Israel) - Henkel Israeli subsidiary",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.israel.com/companies/510494321",
+    "checkedAt": "2026-12-04",
+    "note": "YES, correction adding the registry record. Henkel Soad Ltd. (Hebrew: Henkel Soad), 510494321, Netanya, active private company, incorporated 11 March 1968, last annual report 2026, registered address Regev Arie 4, Netanya. Read live. The Israeli subsidiary behind the Henkel home-care brands including Perwoll; already YES on the parent filing, this row supplies the missing company number."
+  },
+  {
     "brand": "Alpa-BDF",
     "company": "Alpa-BDF Ltd (Israel) - Beiersdorf Israeli company",
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.israel.com/companies/515865194",
     "checkedAt": "2026-12-04",
     "note": "YES, correction adding the registry record. Alpa-BDF Ltd (Hebrew: Alpa-BDF), 515865194, Herzliya, active private company, incorporated 25 June 2018, last annual report 2026, registered address Medinat HaYehudim 89, Herzliya. Read live. The Beiersdorf Israeli company behind Hansaplast; already YES on the parent filing, this row supplies the missing company number."
+  },
+  {
+    "brand": "Raffaello",
+    "company": "Ferrero (Italy/Luxembourg)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/raffaello-t3-coconut-choco-30g/p/173803",
+    "checkedAt": "2026-12-04",
+    "note": "YES. New row. Ferrero-owned: the Carrefour Egypt product listing itself reads \"Ferrero Rocher Raffaello Coconut Chocolate\", and Ahmed ruled Ferrero boycotted on 29 November (all its countries and brands). On an Egyptian shelf: the 30 g Raffaello page on Carrefour Egypt, read live 4 December 2026, shows EGP 51."
+  },
+  {
+    "brand": "Extra gum",
+    "company": "Mars, Incorporated (USA) - Wrigley",
+    "tier": "us-parent-rule",
+    "source": "https://www.mars.com/our-brands",
+    "checkedAt": "2026-12-04",
+    "note": "YES. New row. EXTRA is listed on Mars own brands page, read live 4 December 2026, under the Wrigley confectionery business; Mars is a US company, so the brand is boycotted under the US-nationality rule. On an Egyptian shelf: the Extra spearmint 14 g page on Carrefour Egypt shows EGP 13, and the 60-piece peppermint pack shows EGP 114, both read live the same day. Other sources: https://www.carrefouregypt.com/mafegy/en/chewing-gum/extra-gum-spearmint-14g/p/19504."
   },
   {
     "brand": "Nerf",
@@ -9799,6 +10478,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/kinder-chocolate-w-cereal-23-5g-20/p/480718",
     "checkedAt": "2026-12-04",
     "note": "YES. New row, a Ferrero line not previously rowed by name. Ahmed ruled Ferrero boycotted on 29 November, all its countries and brands. On an Egyptian shelf: the Kinder Country 23.5 g 20-pack page on Carrefour Egypt, read live 4 December 2026, shows EGP 596."
+  },
+  {
+    "brand": "Gillette Mach3",
+    "company": "Procter & Gamble (USA) - Gillette",
+    "tier": "us-parent-rule",
+    "source": "https://us.pg.com/brands/",
+    "checkedAt": "2026-12-04",
+    "note": "YES. New row, a Gillette product line not previously rowed by name. Gillette is on Procter and Gamble own brands page, read live 4 December 2026, and P and G is a US company, so boycotted under the US-nationality rule. The Jumia Egypt listing names the brand itself (\"Mach3 Men-s Handle + 2 Blades - Gillette\"), read live the same day, at EGP 339 and EGP 410; Carrefour Egypt lists the 8-blade pack too. Other sources: https://www.jumia.com.eg/gillette-mach3-mens-handle-2-blades-45131191.html."
   },
   {
     "brand": "Remington",
@@ -9881,6 +10568,62 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "Purina's own brand page for Felix (purina.eu/brands/felix, read live today) sits inside Nestle Purina PetCare, and Purina is already rowed YES at BX68-004 under the Nestle by-name ruling; the line follows the parent. Egyptian retail: Jumia's official Nestle storefront lists 'NESTLE Purina Felix Cat Food With Chicken Pouch 85g Pack of 26' at EGP 1,600.00 and the kitten variant at EGP 1,610.00 (read live today). Other sources: https://www.jumia.com.eg/nestle/."
   },
   {
+    "brand": "Colgate Total",
+    "company": "Colgate-Palmolive Company (US) - Colgate Total is a Colgate brand line",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.colgate.com/en-us/colgate-total",
+    "checkedAt": "2026-12-04",
+    "note": "Colgate's own site carries Colgate Total as its own line (colgate.com/en-us/colgate-total, read live today). Colgate-Palmolive is already boycotted with a registry basis: Colgate Palmolive Israel Ltd, reg. 514850486, Petah Tikva (read live in BX50), so the line follows the parent. Egyptian retail: Jumia's official Colgate storefront lists 'Colgate Total Advanced Whitening Toothpaste 181g' at EGP 470.00 and at EGP 421.00 from a second seller (read live today). Other sources: https://www.jumia.com.eg/colgate/."
+  },
+  {
+    "brand": "L'Oreal Paris Infallible",
+    "company": "L'Oreal SA (France) - Infallible is a L'Oreal Paris line",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.lorealparisusa.com/brands/infallible",
+    "checkedAt": "2026-12-04",
+    "note": "L'Oreal Paris's own site carries Infallible as a brand line (lorealparisusa.com/brands/infallible, read live today). L'Oreal is already boycotted with a registry basis: L'Oreal Israel Ltd, reg. 520041757 (rowed at BX171), so the line follows the parent. Egyptian retail: Jumia's official L'Oreal storefront lists 'Infaillible More Than Concealer - 329 Cashew' at EGP 609.00 and 'Infaillible 24H Fresh Wear Foundation In A Powder 20 Ivory' at EGP 800.00 (read live today). Other sources: https://www.jumia.com.eg/loreal/."
+  },
+  {
+    "brand": "L'Oreal Paris Excellence Creme",
+    "company": "L'Oreal SA (France) - Excellence Creme is a L'Oreal Paris hair-color line",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.lorealparisusa.com/hair-color/permanent/excellence-creme-permanent-triple-protection-hair-color",
+    "checkedAt": "2026-12-04",
+    "note": "L'Oreal Paris's own product page for Excellence Creme (read live today). Parent L'Oreal is boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Excellence Creme Hair Color - 4 Brown' at EGP 335.00 and '- 5.3 Light Golden Brown' at EGP 335.00 (read live today). Other sources: https://www.jumia.com.eg/loreal/."
+  },
+  {
+    "brand": "L'Oreal Paris Casting Creme Gloss",
+    "company": "L'Oreal SA (France) - Casting Creme Gloss is a L'Oreal Paris hair-color line",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal-paris.co.uk/hair-colour/casting-creme-gloss",
+    "checkedAt": "2026-12-04",
+    "note": "L'Oreal Paris's own page for Casting Creme Gloss (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Casting Creme Gloss Hair Color - 500 Light Brown' at EGP 409.00 (read live today). Other sources: https://www.jumia.com.eg/loreal/."
+  },
+  {
+    "brand": "L'Oreal Paris Prodigy",
+    "company": "L'Oreal SA (France) - Prodigy is a L'Oreal Paris hair-color line",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal-paris-me.com/en/hair-color/prodigy",
+    "checkedAt": "2026-12-04",
+    "note": "L'Oreal Paris's own Middle East site carries Prodigy (loreal-paris-me.com/en/hair-color/prodigy, read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Prodigy Ammonia Free Hair Color - 5.3 Light Golden Brown' at EGP 401.00 and '- 6.32 Pearl Brown' at EGP 401.00 (read live today). Other sources: https://www.jumia.com.eg/loreal/."
+  },
+  {
+    "brand": "L'Oreal Paris Paradise Extatic",
+    "company": "L'Oreal SA (France) - Paradise Extatic is a L'Oreal Paris mascara line",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal-paris-me.com/en/paradise-extatic/extatic-mascara",
+    "checkedAt": "2026-12-04",
+    "note": "L'Oreal Paris's own Middle East site carries Paradise Extatic (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Paradise Extatic Waterproof Mascara' at EGP 405.00 (read live today). Other sources: https://www.jumia.com.eg/loreal/."
+  },
+  {
+    "brand": "L'Oreal Paris Hyaluron Expert",
+    "company": "L'Oreal SA (France) - Hyaluron Expert is a L'Oreal Paris skincare line",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.loreal-paris-me.com/en/face-care/hyaluron-expert",
+    "checkedAt": "2026-12-04",
+    "note": "L'Oreal Paris's own Middle East site carries Hyaluron Expert (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Hyaluron Expert 1.5% Hyaluronic Acid Serum 15ml' at EGP 389.00, the day cream 50ml at EGP 260.00 (eye cream) and the night cream mask at EGP 471.00 (read live today). Other sources: https://www.jumia.com.eg/loreal/."
+  },
+  {
     "brand": "Barni",
     "company": "Mondelez International (US) - Barni is a Mondelez brand",
     "tier": "not-boycotted-verified",
@@ -9894,7 +10637,31 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.loreal.com/en/brands/professional-products-division/redken/",
     "checkedAt": "2026-12-04",
-    "note": "L'Oreal's own brand page for Redken inside its Professional Products Division (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Redken storefront lists 'Redken Extreme Conditioner 1L' at EGP 299.00 and 'Redken 25 One United All-In-One Treatment' at EGP 249.00 (read live today). Other sources: https://www.jumia.com.eg/redken/."
+    "note": "L'Oreal's own brand page for Redken inside its Professional Products Division (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Redken storefront lists 'Redken Extreme Conditioner 1L' at EGP 299.00 and 'Redken 25 One United All-In-One Treatment' at EGP 249.00 (read live today). Other sources: https://www.jumia.com.eg/redken/. Price read on https://www.jumia.com.eg/redken/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "La Roche-Posay Effaclar",
+    "company": "L'Oreal SA (France) - La Roche-Posay is a L'Oreal brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.laroche-posay-me.com/en/effaclar",
+    "checkedAt": "2026-12-04",
+    "note": "La Roche-Posay's own Middle East site carries Effaclar as a line (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's La Roche-Posay storefront lists 'Effaclar Gel Moussant Purifiant 200ml' at EGP 730.00 and 'Effaclar Micropeeling Purifying Gel 200ml' at EGP 791.00 (read live today). Other sources: https://www.jumia.com.eg/la-roche-posay/. Price read on https://www.jumia.com.eg/la-roche-posay/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "La Roche-Posay Cicaplast Baume B5",
+    "company": "L'Oreal SA (France) - La Roche-Posay is a L'Oreal brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.laroche-posay.co.uk/en_GB/cicaplast-baume-b5-repairing-balm/LRP_035.html",
+    "checkedAt": "2026-12-04",
+    "note": "La Roche-Posay's own product page for Cicaplast Baume B5+ (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's La Roche-Posay storefront lists 'Cicaplast Baume B5+ Ultra Repairing Soothing Balm 40ml' at EGP 866.00 (read live today). Other sources: https://www.jumia.com.eg/la-roche-posay/. Price read on https://www.jumia.com.eg/la-roche-posay/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "La Roche-Posay Anthelios",
+    "company": "L'Oreal SA (France) - La Roche-Posay is a L'Oreal brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.laroche-posay-me.com/en/anthelios",
+    "checkedAt": "2026-12-04",
+    "note": "La Roche-Posay's own Middle East site carries Anthelios (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's La Roche-Posay storefront lists 'Anthelios SPF50+ Age Correct Cream 50ml' at EGP 1,299.00 and 'Anthelios Anti-Shine Invisible Fresh Mist 75ml' at EGP 994.00 (read live today). Other sources: https://www.jumia.com.eg/la-roche-posay/. Price read on https://www.jumia.com.eg/la-roche-posay/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
   },
   {
     "brand": "Vichy Dercos",
@@ -9902,7 +10669,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.vichy.fr/dercos",
     "checkedAt": "2026-12-04",
-    "note": "Vichy's own site carries the Dercos range (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Vichy already rowed YES at BX40-002). Egyptian retail: Jumia's Vichy storefront lists 'Dercos Anti-Dandruff Shampoo Normal to Oily 200ml' at EGP 1,099.00 and 'Dercos Densi-Solutions Shampoo 250ml' at EGP 999.00 (read live today). Other sources: https://www.jumia.com.eg/vichy/."
+    "note": "Vichy's own site carries the Dercos range (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Vichy already rowed YES at BX40-002). Egyptian retail: Jumia's Vichy storefront lists 'Dercos Anti-Dandruff Shampoo Normal to Oily 200ml' at EGP 1,099.00 and 'Dercos Densi-Solutions Shampoo 250ml' at EGP 999.00 (read live today). Other sources: https://www.jumia.com.eg/vichy/. Price read on https://www.jumia.com.eg/vichy/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
   },
   {
     "brand": "Vichy Liftactiv",
@@ -9910,7 +10677,263 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "tier": "israeli-registered-subsidiary",
     "source": "https://www.vichy-me.com/en-ae/liftactiv",
     "checkedAt": "2026-12-04",
-    "note": "Vichy's own Middle East site carries the Liftactiv range (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Vichy storefront lists 'Liftactiv Collagen Specialist Day Cream 50ml' at EGP 1,794.00 (read live today). Other sources: https://www.jumia.com.eg/vichy/."
+    "note": "Vichy's own Middle East site carries the Liftactiv range (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Vichy storefront lists 'Liftactiv Collagen Specialist Day Cream 50ml' at EGP 1,794.00 (read live today). Other sources: https://www.jumia.com.eg/vichy/. Price read on https://www.jumia.com.eg/vichy/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Garnier Micellar Cleansing Water",
+    "company": "L'Oreal SA (France) - Garnier is a L'Oreal brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.garnier.co.uk/our-brands/skin-care/micellar",
+    "checkedAt": "2026-12-04",
+    "note": "Garnier's own site carries Micellar Cleansing Water (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Garnier rowed YES at BX171-003). Egyptian retail: Jumia's Garnier storefront lists 'Micellar Water 100ml' at EGP 90.00 and 'SkinActive Micellar Brightening 400ml' at EGP 222.00 (read live today). Other sources: https://www.jumia.com.eg/garnier/. Price read on https://www.jumia.com.eg/garnier/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Garnier Color Naturals",
+    "company": "L'Oreal SA (France) - Garnier is a L'Oreal brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.garnierarabia.com/en/about-our-brands/hair-color/color-naturals",
+    "checkedAt": "2026-12-04",
+    "note": "Garnier Arabia's own page for Color Naturals (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Garnier storefront lists 'Color Naturals Permanent Creme Hair Color - 6 Dark Blonde' at EGP 122.00 and '- 1 Black' at EGP 165.00 (read live today). Other sources: https://www.jumia.com.eg/garnier/. Price read on https://www.jumia.com.eg/garnier/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Maybelline Super Stay",
+    "company": "L'Oreal SA (France) - Maybelline is a L'Oreal brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.maybelline.com/face-makeup/foundation-makeup/super-stay-full-coverage-foundation",
+    "checkedAt": "2026-12-04",
+    "note": "Maybelline's own product page for Super Stay (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Maybelline rowed YES at BX171-004). Egyptian retail: Jumia's Maybelline storefront lists 'Superstay Matte Ink Lipstick - 65 Seductress 5ml' at EGP 557.00 (read live today). Other sources: https://www.jumia.com.eg/maybelline/. Price read on https://www.jumia.com.eg/maybelline/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Maybelline Lash Sensational",
+    "company": "L'Oreal SA (France) - Maybelline is a L'Oreal brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.maybelline.com/eye-makeup/mascara/lash-sensational-washable-mascara",
+    "checkedAt": "2026-12-04",
+    "note": "Maybelline's own product page for Lash Sensational (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Maybelline storefront lists 'Lash Sensational Sky High Mascara - Blue Mist' at EGP 495.00 (read live today). Other sources: https://www.jumia.com.eg/maybelline/. Price read on https://www.jumia.com.eg/maybelline/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Pampers Premium Care",
+    "company": "Procter & Gamble (US) - Pampers is a P&G brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.in.pampers.com/diapers-wipes/pampers-premium-care-diaper-pants",
+    "checkedAt": "2026-12-04",
+    "note": "Pampers' own site carries the Premium Care line (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live at BX71) (Pampers rowed YES at BX71-001). Egyptian retail: Jumia's Pampers storefront lists 'Premium Care Diapers Size 1 Newborn 2-5 kg' at EGP 509.00 and 'Premium 5 Diapers 50 pieces' at EGP 616.00 (read live today). Other sources: https://www.jumia.com.eg/pampers/. Price read on https://www.jumia.com.eg/pampers/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Oral-B Vitality",
+    "company": "Procter & Gamble (US) - Oral-B is a P&G brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://oralb.com/en-us/products/electric-toothbrushes/vitality-floss-action-electric-rechargeable-toothbrush/",
+    "checkedAt": "2026-12-04",
+    "note": "Oral-B's own product page for the Vitality line (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live at BX71) (Oral-B rowed YES at BX50-014). Egyptian retail: Jumia's Oral-B storefront lists 'Oral-B Vitality 100 Cross Action Rechargeable Electric Toothbrush, Black' at EGP 2,999.00 (read live today). Other sources: https://www.jumia.com.eg/oral-b/. Price read on https://www.jumia.com.eg/oral-b/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Olay Regenerist",
+    "company": "Procter & Gamble (US) - Olay is a P&G brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.olay.com/collections/regenerist",
+    "checkedAt": "2026-12-04",
+    "note": "Olay's own site carries the Regenerist collection (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live at BX71) (Olay rowed YES at BX71-002). Egyptian retail: Jumia's Olay storefront lists 'Regenerist Whip 1.7 oz' at EGP 3,212.00 and 'Regenerist Micro-Sculpting Cream SPF30' at EGP 3,652.00 (read live today). Other sources: https://www.jumia.com.eg/olay/. Price read on https://www.jumia.com.eg/olay/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Olay Total Effects",
+    "company": "Procter & Gamble (US) - Olay is a P&G brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.olay.com/collections/total-effects-1",
+    "checkedAt": "2026-12-04",
+    "note": "Olay's own site carries the Total Effects collection (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live at BX71). Egyptian retail: Jumia's Olay storefront lists 'Total Effects 7 in 1 Night 1.7 oz' at EGP 3,845.00 (read live today). Other sources: https://www.jumia.com.eg/olay/. Price read on https://www.jumia.com.eg/olay/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Dove Advanced Care",
+    "company": "Unilever (boycotted) - Dove is a Unilever brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.dove.com/us/en/collections/advanced-care.html",
+    "checkedAt": "2026-12-04",
+    "note": "Dove's own site carries the Advanced Care collection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Dove rowed YES at BX109-001). Egyptian retail: Jumia's Dove storefront lists 'Advanced Care Antiperspirant Deodorant Spray Even Tone 50ml' at EGP 93.00 and 150ml at EGP 191.00 (read live today). Other sources: https://www.jumia.com.eg/dove/. Price read on https://www.jumia.com.eg/dove/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "Dove Men+Care",
+    "company": "Unilever (boycotted) - Dove is a Unilever brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.dove.com/us/en/men-care/about.html",
+    "checkedAt": "2026-12-04",
+    "note": "Dove's own Men+Care page (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch). Egyptian retail: Jumia's official Unilever storefront lists 'Unilever Men+Care Extra Fresh Anti-Perspirant Deodorant Spray 250ml' at EGP 265.00 (read live today). Other sources: https://www.jumia.com.eg/unilever/. Price read on https://www.jumia.com.eg/unilever/ today; that page is the brand's own Jumia shelf and is the page the integrator should re-read."
+  },
+  {
+    "brand": "CeraVe Foaming Cleanser",
+    "company": "L'Oreal SA (France) - CeraVe is a L'Oreal brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.cerave.com/skincare/cleansers/facial-cleansers",
+    "checkedAt": "2026-12-04",
+    "note": "CeraVe's own facial-cleanser page lists the Foaming Cleanser (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'Foaming Cleanser Normal to Oily 236ml' at EGP 618.00 and 473ml at EGP 1,149.00 (read live today). Other sources: https://www.jumia.com.eg/cerave/."
+  },
+  {
+    "brand": "CeraVe Blemish Control Cleanser",
+    "company": "L'Oreal SA (France) - CeraVe is a L'Oreal brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.cerave.com/skincare/cleansers/facial-cleansers",
+    "checkedAt": "2026-12-04",
+    "note": "CeraVe's own facial-cleanser page lists the Blemish Control Cleanser (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'Blemish Control Cleanser 236ml' at EGP 712.00 (read live today). Other sources: https://www.jumia.com.eg/cerave/."
+  },
+  {
+    "brand": "CeraVe Moisturizing Cream",
+    "company": "L'Oreal SA (France) - CeraVe is a L'Oreal brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.cerave.com/skincare/moisturizers",
+    "checkedAt": "2026-12-04",
+    "note": "CeraVe's own moisturizer page lists the Moisturizing Cream (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'Moisturizing Cream 340g' at EGP 849.00 (read live today). Other sources: https://www.jumia.com.eg/cerave/."
+  },
+  {
+    "brand": "Eucerin Pigment Perfector",
+    "company": "Beiersdorf AG (Germany) - Eucerin is a Beiersdorf brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://int.eucerin.com/products",
+    "checkedAt": "2026-12-04",
+    "note": "Eucerin's own international product page carries the Pigment Perfector line (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf's Israeli entity, read live in an earlier batch). Egyptian retail: Jumia's Eucerin storefront lists 'Pigment Perfector Day Cream 50ml' at EGP 1,772.00 and 'Pigment Perfector Cleansing Gel 200ml' at EGP 867.00 (read live today). Other sources: https://www.jumia.com.eg/eucerin/."
+  },
+  {
+    "brand": "Nivea Pearl & Beauty",
+    "company": "Beiersdorf AG (Germany) - Nivea is a Beiersdorf brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.nivea.co.uk/products",
+    "checkedAt": "2026-12-04",
+    "note": "Nivea's own product page carries the Pearl & Beauty range (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf's Israeli entity, read live in an earlier batch) (Nivea rowed YES at BX39-001). Egyptian retail: Jumia's Nivea storefront lists 'Pearl & Beauty Antiperspirant Roll-On 50ml' at EGP 96.00 and the spray 150ml at EGP 190.00 (read live today). Other sources: https://www.jumia.com.eg/nivea/."
+  },
+  {
+    "brand": "Nivea Men",
+    "company": "Beiersdorf AG (Germany) - Nivea is a Beiersdorf brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.nivea.co.uk/products",
+    "checkedAt": "2026-12-04",
+    "note": "Nivea's own product page carries the men's range (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf's Israeli entity, read live in an earlier batch). Egyptian retail: Jumia's Nivea storefront lists 'Nivea Men Deep Dark Wood Antiperspirant Roll-On 50ml' at EGP 100.00 and the spray 150ml at EGP 190.00 (read live today). Other sources: https://www.jumia.com.eg/nivea/."
+  },
+  {
+    "brand": "Dettol Disinfectant",
+    "company": "Reckitt Benckiser Group plc - Dettol is a Reckitt brand",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.dettol.com.eg/en/our-products/index.html",
+    "checkedAt": "2026-12-04",
+    "note": "Dettol's own Egypt product page carries the disinfectant range (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Dettol rowed YES at BX37-001). Egyptian retail: Jumia's Dettol storefront lists 'Dettol Disinfectant 235ml' at EGP 240.00 and 725ml at EGP 690.00 (read live today). Other sources: https://www.jumia.com.eg/dettol/."
+  },
+  {
+    "brand": "Dettol Soap",
+    "company": "Reckitt Benckiser Group plc - Dettol is a Reckitt brand",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.dettol.com.eg/en/our-products/index.html",
+    "checkedAt": "2026-12-04",
+    "note": "Dettol's own Egypt product page carries the soap range (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37). Egyptian retail: Jumia's Dettol storefront lists 'Dettol Soap Blue 85g' at EGP 55.00 and 'Soap Honey 115ml' at EGP 65.00 (read live today). Other sources: https://www.jumia.com.eg/dettol/."
+  },
+  {
+    "brand": "Veet Wax Strips",
+    "company": "Reckitt Benckiser Group plc - Veet is a Reckitt brand",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.veet.us/products",
+    "checkedAt": "2026-12-04",
+    "note": "Veet's own product page carries the wax strips (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Veet rowed YES earlier). Egyptian retail: Jumia's Veet storefront lists 'Wax Strips for Sensitive Skin 12 Stripes' at EGP 143.00 and the bikini & underarm pack at EGP 169.00 (read live today). Other sources: https://www.jumia.com.eg/veet/."
+  },
+  {
+    "brand": "Veet Hair Removal Cream",
+    "company": "Reckitt Benckiser Group plc - Veet is a Reckitt brand",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.veet.us/products",
+    "checkedAt": "2026-12-04",
+    "note": "Veet's own product page carries the hair-removal creams (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37). Egyptian retail: Jumia's Veet storefront lists 'Hair Removal Cream Sensitive Skin 100g' at EGP 102.00 (read live today). Other sources: https://www.jumia.com.eg/veet/."
+  },
+  {
+    "brand": "Sensodyne Deep Clean",
+    "company": "Haleon plc - Sensodyne is a Haleon brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.sensodyne.com/en-gb/products/deep-clean-gel-toothpaste/",
+    "checkedAt": "2026-12-04",
+    "note": "Sensodyne's own product page for Deep Clean (read live today). Parent boycotted via Haleon CH Israel Ltd, reg. 515690758 (read live in an earlier batch) (Sensodyne rowed YES earlier). Egyptian retail: Jumia's Sensodyne storefront lists 'Deep Clean Gel 100ml pack of 6' at EGP 534.00 and 50ml at EGP 79.00 (read live today). Other sources: https://www.jumia.com.eg/sensodyne/."
+  },
+  {
+    "brand": "Finish Powerball",
+    "company": "Reckitt Benckiser Group plc - Finish is a Reckitt brand",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.finishdishwashing.com/products/detergents/power/",
+    "checkedAt": "2026-12-04",
+    "note": "Finish's own product page for the Power range (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Finish rowed YES at BX37-003). Egyptian retail: Jumia's Finish storefront lists 'Powerball Dishwasher Tablets 50 tabs Lemon Sparkle' at EGP 599.00 and 77 tabs at EGP 1,174.00 (read live today). Other sources: https://www.jumia.com.eg/finish/."
+  },
+  {
+    "brand": "Rexona Advanced Protection",
+    "company": "Unilever - Rexona is a Unilever brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.rexona.com/au/products/advanced-protection.html",
+    "checkedAt": "2026-12-04",
+    "note": "Rexona's own product page for Advanced Protection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Rexona rowed YES earlier). Egyptian retail: Jumia's Rexona storefront lists 'Men Advanced Protection 72H+ Spray 150ml' at EGP 176.00 and the roll-on 50ml at EGP 80.00 (read live today). Other sources: https://www.jumia.com.eg/rexona/."
+  },
+  {
+    "brand": "Vaseline Cocoa Butter Healing Jelly",
+    "company": "Unilever - Vaseline is a Unilever brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.vaseline.com/us/en/p/vaseline-healing-jelly-cocoa-butter.html/00305210069275",
+    "checkedAt": "2026-12-04",
+    "note": "Vaseline's own product page for the Cocoa Butter jelly (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Vaseline rowed YES earlier). Egyptian retail: Jumia's Vaseline storefront lists 'Cocoa Butter Moisturizing Jelly 100ml' at EGP 103.00 (read live today). Other sources: https://www.jumia.com.eg/vaseline/."
+  },
+  {
+    "brand": "Head & Shoulders Classic Clean",
+    "company": "Procter & Gamble (US) - Head & Shoulders is a P&G brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://headandshoulders.com/en-us/products/classic-clean-shampoo",
+    "checkedAt": "2026-12-04",
+    "note": "Head & Shoulders' own product page for Classic Clean (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today). Egyptian retail: Jumia's Head & Shoulders storefront lists 'Classic Clean 600ml' at EGP 352.00 and 'Daily Clean 600ml' at EGP 324.00 (read live today). Other sources: https://www.jumia.com.eg/head-shoulders/."
+  },
+  {
+    "brand": "Old Spice High Endurance",
+    "company": "Procter & Gamble (US) - Old Spice is a P&G brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://oldspice.com/shop-at-retailers/old-spice-high-endurance-deodorant-for-men-aluminum-free-fresh-scent-3-0-oz/",
+    "checkedAt": "2026-12-04",
+    "note": "Old Spice's own product page for High Endurance (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today) (Old Spice rowed YES earlier). Egyptian retail: Jumia's Old Spice storefront lists 'High Endurance Original Deodorant Stick 63g' at EGP 379.00 and 'Spice Deodorant Original 50ml' at EGP 345.00 (read live today). Other sources: https://www.jumia.com.eg/old-spice/."
+  },
+  {
+    "brand": "Always Maxi",
+    "company": "Procter & Gamble (US) - Always is a P&G brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.always.com/en-us/shop-products/menstrual-pads/maxi-pads",
+    "checkedAt": "2026-12-04",
+    "note": "Always' own Maxi Pads page (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today) (Always rowed YES earlier). Egyptian retail: Jumia's Always storefront lists 'Maxi Extra Long 16 pcs' at EGP 82.00 and 'Maxi Extra Long 24 pads' at EGP 112.00 (read live today). Other sources: https://www.jumia.com.eg/always/."
+  },
+  {
+    "brand": "Ariel Pods",
+    "company": "Procter & Gamble (US) - Ariel is a P&G brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.ariel.co.uk/en-gb/product/by-type/pods",
+    "checkedAt": "2026-12-04",
+    "note": "Ariel's own PODS product page (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today) (Ariel rowed YES earlier). Egyptian retail: Jumia's Ariel storefront lists 'Ariel Pods Capsules with Downy 15CT Mega Box 120 Pcs' at EGP 2,666.00 (read live today). Other sources: https://www.jumia.com.eg/ariel/."
+  },
+  {
+    "brand": "Tide To Go",
+    "company": "Procter & Gamble (US) - Tide is a P&G brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://tide.com/en-us/shop/type/stain-remover/tide-to-go",
+    "checkedAt": "2026-12-04",
+    "note": "Tide's own product page for To Go (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today) (Tide rowed YES earlier). Egyptian retail: Jumia's Tide storefront lists 'To Go Stain Remover 5 Count' at EGP 4,321.00 - an import price far above any Egyptian shelf price, so treat the figure as proof of listing, not as a normal retail price (read live today). Other sources: https://www.jumia.com.eg/tide/."
+  },
+  {
+    "brand": "Vicks VapoRub",
+    "company": "Procter & Gamble (US) - Vicks is a P&G brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://vicks.com/en-us/shop-products/vapo/vicks-vaporub-topical-cough-suppresant",
+    "checkedAt": "2026-12-04",
+    "note": "Vicks' own VapoRub product page (read live today). Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249 (read live today) (Vicks rowed YES earlier). Egyptian retail: Jumia's Vicks storefront lists 'VapoRub 50g' at EGP 545.00 and 100g at EGP 865.00 (read live today). Other sources: https://www.jumia.com.eg/vicks/."
+  },
+  {
+    "brand": "Close Up Deep Action",
+    "company": "Unilever - Close Up is a Unilever brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.unilever.com/brands/personal-care/close-up/",
+    "checkedAt": "2026-12-04",
+    "note": "(verdict unchanged: YES). Adds the line and a price to the Close Up row already in the file at BX109-009. Unilever's own brand page for Close Up (read live today); parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live today). Egyptian retail: Jumia's Close Up storefront lists 'Deep Action Toothpaste 100ml' at EGP 56.00 and 'Green 100ml' at EGP 80.00 (read live today). Other sources: https://www.jumia.com.eg/closeup/."
+  },
+  {
+    "brand": "Harpic Original",
+    "company": "Reckitt Benckiser Group plc - Harpic is a Reckitt brand",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.harpic.co.uk/toilet/",
+    "checkedAt": "2026-12-04",
+    "note": "(verdict unchanged: YES). Adds a price to the Harpic row already in the file at BX117-007. Harpic's own toilet-cleaning page (read live today); parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live today). Egyptian retail: Jumia's Harpic storefront lists 'Original Toilet Cleaner 700ml' at EGP 219.00 and 450ml at EGP 159.00 (read live today). Other sources: https://www.jumia.com.eg/harpic/."
   },
   {
     "brand": "Cif Multi-Purpose Cream",
@@ -9919,6 +10942,22 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://www.unilever.com/brands/home-care/cif/",
     "checkedAt": "2026-12-04",
     "note": "(verdict unchanged: YES). Adds a price to the Cif row already in the file at BX109-012. Unilever's own brand page for Cif (read live today); parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live today). Egyptian retail: Jumia's Cif storefront lists 'Multi-Purpose Cleaning Cream Lemon 500ml' at EGP 140.00 (read live today). Other sources: https://www.jumia.com.eg/cif/."
+  },
+  {
+    "brand": "Mars Celebrations",
+    "company": "Mars, Incorporated (US) - Mars Wrigley Israel Ltd, reg. 512478041 (read live today)",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.carrefouregypt.com/mafegy/en/mini-chocolates/mars-celebrations-pack-196g/p/644713",
+    "checkedAt": "2026-12-04",
+    "note": "Mars Celebrations is sold in Egypt: Carrefour Egypt carries 'Mars Celebrations Assorted Chocolates 196g' and a 600g pack (pages read live today). The 196g page printed no price, so this row makes no price claim - verdict only. Parent basis: Mars Wrigley Israel Ltd, reg. 512478041 (read live today), and the Mars parent rule."
+  },
+  {
+    "brand": "Diva",
+    "company": "ADCO - Alexandria Detergents and Chemicals Company (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://www.adcoegypt.com/brand.php?id=5",
+    "checkedAt": "2026-12-04",
+    "note": "ADCO's own site lists DIVA as its brand with the full hand-soap and foam range (read live today); ADCO is the Alexandria Detergents and Chemicals Company, an Egyptian manufacturer. Egyptian-owned is not boycotted under the criteria. On the Egyptian shelf: Carrefour Egypt's soap and shower-gel aisle carries Diva liquid hand soap 500ml and Diva shower gel 1 litre (category page read live today). No price claim is made here - the category listing gives availability, not a per-item price. Other sources: https://www.carrefouregypt.com/mafegy/en/c/NFEGY2080000."
   },
   {
     "brand": "L'usine",
@@ -9969,14 +11008,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "on the parent-stake basis. Nestle's own release (read live today) states Nestle and R&R set up Froneri as a joint venture combining their ice-cream activities, and Nestle is boycotted by name; under the criteria any stake held by a boycotted company makes the product boycotted, controlling or not. Egyptian retail: Carrefour Egypt lists '5 Minutes Chocolate Ice Cream 200g' at EGP 50.75 with 'Origin - Egypt' (read live today), and noon Egypt lists the 75g packs at EGP 26.84. GAP STATED PLAINLY: I could not find a page that names Froneri as the maker - Froneri Egypt's own site renders its brand list only as images, and neither retailer page names a manufacturer. The stake basis rests on Nestle's release; the maker attribution is not independently sourced. Other sources: https://www.carrefouregypt.com/mafegy/en/jellies/5minutes-ice-cream-chocolate-200g/p/336728, https://www.noon.com/egypt-en/search/?q=5%20minutes%20ice%20cream."
   },
   {
-    "brand": "Haagen-Dazs",
-    "company": "General Mills (US) brand, made by Froneri - boycotted on both counts",
-    "tier": "us-parent-rule",
-    "source": "https://www.generalmills.com/our-food/brands/haagen-dazs",
-    "checkedAt": "2026-12-04",
-    "note": ", closing the hold. General Mills' own brands page carries Haagen-Dazs (read live today) and General Mills is American, boycotted under Ahmed's nationality criterion; separately the brand is made by Froneri, the Nestle joint venture, and Nestle is boycotted by name with a stake in Froneri (Nestle's own release, read live today). Boycotted twice over. Egyptian retail: Carrefour Egypt runs a Haagen-Dazs ice-cream section and lists individual 100g tubs (read live today); no per-item price was printed on the page I opened, so this row makes no price claim. Other sources: https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri, https://www.carrefouregypt.com/mafegy/en/c/13439."
-  },
-  {
     "brand": "Funday",
     "company": "Ayman Shahin Group / Ayman Shahin Export (Egypt) - Funday is the group's own label",
     "tier": "egypt-local-verified",
@@ -10017,6 +11048,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "Same source: Sweetlife is one of Ayman Shahin Export's own labels, created 2014, and the group is Egyptian. Egyptian-owned is not boycotted. No availability claim."
   },
   {
+    "brand": "Bekhero",
+    "company": "Juhayna Food Industries (Egypt) - Bekhero is a Juhayna brand",
+    "tier": "egypt-local-verified",
+    "source": "https://www.juhayna.com/brands-category/bekhero/",
+    "checkedAt": "2026-12-04",
+    "note": "Verdict unchanged (NO, Juhayna of Egypt). Aliases added for name search."
+  },
+  {
     "brand": "Fogg",
     "company": "Vini Cosmetics (India) - majority-owned by KKR (US) since July 2021",
     "tier": "us-parent-rule",
@@ -10025,12 +11064,92 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "note": "CORRECTED TO YES. This row was sent as NO in BX264 on Indian nationality alone. That was wrong: Businesswire's release (read live today) records 'KKR, a global investment firm... announced the completion of KKR's purchase of a majority stake in Vini', completed 15 July 2021, and Vini owns Fogg. KKR is American, so under the parent-stake rule - any stake held by a boycotted company makes the product boycotted, controlling or not - Fogg is boycotted. Ahmed's instruction of 01/12 to settle open brands by applying his criteria is what this applies. Egyptian shelf evidence unchanged: Carrefour Egypt's toiletries aisle lists Fogg. No price claim. Other sources: https://www.viniinternational.com/, https://www.carrefouregypt.com/mafegy/en/c/NFEGY2100000."
   },
   {
+    "brand": "Oreo ice cream",
+    "company": "Mondelez International (US) brand, made under licence by Froneri (Nestle joint venture)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri",
+    "checkedAt": "2026-12-04",
+    "note": "Verdict unchanged (YES, Mondelez brand made by Froneri with Nestle's stake). Aliases added for name search."
+  },
+  {
+    "brand": "Cadbury Dairy Milk ice cream",
+    "company": "Mondelez International (US) brand, made under licence by Froneri (Nestle joint venture)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri",
+    "checkedAt": "2026-12-04",
+    "note": "Verdict unchanged (YES, same basis). Aliases added for name search."
+  },
+  {
+    "brand": "Nescafe Gold",
+    "company": "Nestle SA (Switzerland) - Nescafe Gold is a Nescafe line",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.nescafe.com/coffees/range/gold",
+    "checkedAt": "2026-12-04",
+    "note": "Nescafe's own site carries the Gold Range as a line (nescafe.com/coffees/range/gold, read live today). Nestle is boycotted by name under the criteria, so the line follows the parent. Egyptian retail: Carrefour Egypt lists 'Nescafe Gold Instant Coffee 95g' at EGP 265.99, with 47.5g and sachet packs also on the shelf (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/premium-coffee/nescafe-gold-instant-coffee-95g/p/592162."
+  },
+  {
+    "brand": "Maggi Chicken Stock",
+    "company": "Nestle SA (Switzerland) - Maggi is a Nestle brand",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.maggiarabia.com/en/maggi%E2%80%99s-stock-range/",
+    "checkedAt": "2026-12-04",
+    "note": "Maggi Arabia's own stock-range page carries the stock cube range (read live today). Nestle is boycotted by name, so Maggi lines follow the parent (Maggi already rowed YES at BX120-003). Egyptian retail: Carrefour Egypt lists 'Maggi Chicken Stock 108g - 12 cubes' at EGP 18.99 (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/chicken-cubes/maggi-chicken-bouillon-12cubes-108g/p/491231."
+  },
+  {
+    "brand": "Lipton Yellow Label",
+    "company": "Lipton (brand) - Ahmed ruled Lipton boycotted with PepsiCo (26/11)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.lipton.com/ca/en/our-teas/yellow-label%C2%AE-black-tea/",
+    "checkedAt": "2026-12-04",
+    "note": "Lipton's own site carries Yellow Label black tea (read live today). The verdict basis is Ahmed's ruling of 26/11 that PepsiCo including Lipton is boycotted, not the tea company's current ownership structure. Egyptian retail: Carrefour Egypt lists 'Lipton Yellow Label Black Tea - 100 Bags' (product page read live today); that page printed no price, so this row makes no price claim. Other sources: https://www.carrefouregypt.com/mafegy/en/tea-bags/lipton-tea-100tb/p/17079."
+  },
+  {
+    "brand": "Knorr Chicken Stock cubes",
+    "company": "Unilever - Knorr is a Unilever brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.unilever-arabia.com/brands/foods/knorr/",
+    "checkedAt": "2026-12-04",
+    "note": "Unilever Arabia's own Knorr page (read live today); Knorr is already rowed YES at brand level and this row carries the stock-cube line with a price. Parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live in an earlier batch). Egyptian retail: Carrefour Egypt lists 'Knorr Chicken Stock Cubes 72g - 8 cubes' at EGP 12.99 and a 24-cube pack (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/chicken-cubes/knorr-chicken-bouillon-8-cubes/p/246159."
+  },
+  {
+    "brand": "Lipton Pure Green Tea",
+    "company": "Lipton brand - Ahmed ruled Lipton boycotted with PepsiCo (26/11)",
+    "tier": "albadeel-boycott-list",
+    "source": "https://www.lipton.com/ca/en/our-teas/green-tea/",
+    "checkedAt": "2026-12-04",
+    "note": "Lipton's own site carries Green Tea as a line (read live today). Verdict rests on Ahmed's 26/11 ruling that PepsiCo including Lipton is boycotted, not on the tea business's current ownership. Egyptian retail: Carrefour Egypt lists 'Lipton Pure Green Tea - 50 Tea Bags' at EGP 64.99 (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/green-tea-bags/lipton-green-tea-pure-50tb/p/654595."
+  },
+  {
+    "brand": "Comfort Spring Dew fabric softener",
+    "company": "Unilever - Comfort is a Unilever brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.unilever-arabia.com/brands/home-care/comfort/",
+    "checkedAt": "2026-12-04",
+    "note": "Unilever Arabia's own Comfort page (read live today); Comfort is already rowed YES at brand level and this row carries the variant with a price. Parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live in an earlier batch). Egyptian retail: Carrefour Egypt lists 'Comfort Spring Dew Fabric Softener 1 Litre' at EGP 103.99 (product page read live today). Other sources: https://www.carrefouregypt.com/mafegy/en/fabric-softener/comfort-softener-blue-1l/p/153382."
+  },
+  {
+    "brand": "Hellmann's Light Mayonnaise",
+    "company": "Unilever - Hellmann's is a Unilever brand",
+    "tier": "israeli-registered-subsidiary",
+    "source": "https://www.unilever-arabia.com/brands/foods/hellmanns/",
+    "checkedAt": "2026-12-04",
+    "note": "Unilever Arabia's own Hellmann's page (read live today); Hellmann's is already rowed YES at brand level and this row carries the light mayonnaise line. Parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live in an earlier batch). Egyptian retail: Carrefour Egypt lists 'Hellmann's Light Mayonnaise 250ml' (product page read live today); that page printed no price, so this row makes no price claim. Other sources: https://www.carrefouregypt.com/mafegy/en/mayonnaise/hellmanns-light-mayo-sqzy-250ml/p/670564."
+  },
+  {
     "brand": "Big Chips",
     "company": "Egypt Foods Group (Egypt)",
     "tier": "egypt-local-verified",
     "source": "https://egyptfoodsgroup.com/our-brands/",
     "checkedAt": "2026-12-04",
     "note": "NO. Egyptian. Egypt Foods' own page introduces Big Chips as 'the vibrant and trendy flat potato chips brand from Egypt Foods', with Big Chips Kettle Cooked and Kettle Gold ranges and potatoes from Egyptian farms. Egyptian shelves: Big Chips Sour Cream and Onion 58g EGP 14.99, Big Chips Classic 58g 14.99, Big Chips Kettle Steak and Onion 85g 19.99, Big Chips Kettle Gold Smoked Chili 85g 19.99. Other sources: https://www.carrefouregypt.com/mafegy/en/c/FEGY1730200."
+  },
+  {
+    "brand": "Balance",
+    "company": "Egypt Foods Group (Egypt)",
+    "tier": "egypt-local-verified",
+    "source": "https://egyptfoodsgroup.com/our-brands/",
+    "checkedAt": "2026-12-04",
+    "note": "NO. Egyptian. Balance is Egypt Foods' protein snack brand, introduced in 2023 per the company's own brand page, with Protein Shots, Balance Puffs and Rice Chips added since. Egyptian shelves: Balance Protein Crackers Sweet Chili 70g EGP 14.99, Sweet Lemon 70g 14.99, with Sour Cream 70g 14.99. Other sources: https://www.carrefouregypt.com/mafegy/en/c/FEGY1730200."
   },
   {
     "brand": "Ponky",
@@ -10055,6 +11174,14 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://egyptfoodsgroup.com/our-brands/",
     "checkedAt": "2026-12-04",
     "note": "NO. Egyptian. Rusky is Egypt Foods' bread snack brand, launched September 2018 per the company's own brand page, in Mexican Salsa, Cheese and Herbs, and Lime and Herbs flavours. No Egyptian shelf price captured in this pass."
+  },
+  {
+    "brand": "Shani",
+    "company": "PepsiCo",
+    "tier": "albadeel-boycott-list",
+    "source": "https://en.wikipedia.org/wiki/Shani_(drink)",
+    "checkedAt": "2026-12-04",
+    "note": "YES. Shani is a PepsiCo soft drink, not a local brand: the English and Arabic encyclopedia entries both give PepsiCo as the manufacturer, and PepsiCo's Jordan bottler lists Shani among its Pepsi soft drinks. PepsiCo is boycotted per Ahmed's 26 November ruling, so the Egyptian-named berry drink is YES. No Egyptian shelf price captured in this pass - Shani did not come up on Carrefour - so nothing here claims availability. Other sources: https://ar.wikipedia.org/wiki/%D8%B4%D8%A7%D9%86%D9%8A_(%D9%85%D8%B4%D8%B1%D9%88%D8%A8), https://pepsijordan.com/soft-drinks/shani.html."
   },
   {
     "brand": "Maxi Cola",
@@ -10103,38 +11230,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     "source": "https://kgroup-eg.com/unveiling-bakeys-a-culinary-triumph-crafted-by-afi-foods-a-k-group-subsidiary/",
     "checkedAt": "2026-12-04",
     "note": "NO. Egyptian. K Group's own announcement describes BAKEY'S as crafted by AFI Foods, a K Group subsidiary, with K Group's manufacturing arm based in Egypt. Egyptian ownership is not a boycott condition. Egyptian shelves: Bakey's Plain Biscuit 20-piece pack EGP 10.99 at Carrefour. Other sources: https://www.carrefouregypt.com/mafegy/en/c/FEGY1710400."
-  },
-  {
-    "brand": "Spinneys Egypt",
-    "company": "TRG (US, New York) - sale to RMBV North Africa Fund III signed Nov 2025, awaiting Egyptian Competition Authority clearance",
-    "tier": "us-parent-rule",
-    "source": "https://enterpriseam.com/egypt/2025/11/19/mid-market-investment-firm-rmbv-said-to-buy-spinneys-egypt-for-egp-2-5-bn/",
-    "checkedAt": "2026-12-04",
-    "note": "CORRECTED TO YES, superseding BX267-CORR. The earlier notes treated the RMBV deal as completed; it is a signed agreement subject to Egyptian Competition Authority clearance, so the owner today is still the seller, TRG, an emerging-markets investor founded in New York in 2002. Present American ownership makes the row YES. When ECA clearance completes and RMBV's North Africa Fund III holds 100 percent, the row moves to NO - the integrator should keep it as a conditional. Other sources: https://www.foodbusinessmea.com/rmbv-fund-agrees-to-buy-retailer-spinneys-egypt-for-about-us-52-4m/."
-  },
-  {
-    "brand": "Barbican",
-    "company": "Rani Refreshments (brand owner, 50% Coca-Cola Company)",
-    "tier": "albadeel-boycott-list",
-    "source": "https://investors.coca-colacompany.com/news-events/press-releases/detail/339/correcting-and-replacing-the-coca-cola-company-completes-transaction-with-aujan-industries",
-    "checkedAt": "2026-12-04",
-    "note": "CORRECTED TO YES. Same error as BX238-004: an availability row restated a stale NO. Barbican is an Aujan/Rani Refreshments brand and Coca-Cola holds 50 percent of the brand-rights entity, so the stake rule gives YES. Matches BX48-001. Availability stands: Carrefour Egypt lists Barbican pomegranate 330 ml at EGP 28 to 57.99. Other sources: https://aujan.com/media-centre-2/press-releases/barbican-craft-malt-series-launch/, https://www.carrefouregypt.com/mafegy/ar/c/01040."
-  },
-  {
-    "brand": "Balance",
-    "company": "Egypt Foods Group (Egypt)",
-    "tier": "egypt-local-verified",
-    "source": "https://egyptfoodsgroup.com/our-brands/",
-    "checkedAt": "2026-12-04",
-    "note": "NO. Egyptian. Balance is Egypt Foods' protein snack brand, introduced in 2023 per the company's own brand page, with Protein Shots, Balance Puffs and Rice Chips added since. Egyptian shelves: Balance Protein Crackers Sweet Chili 70g EGP 14.99, Sweet Lemon 70g 14.99, with Sour Cream 70g 14.99. Other sources: https://www.carrefouregypt.com/mafegy/en/c/FEGY1730200."
-  },
-  {
-    "brand": "Shani",
-    "company": "PepsiCo",
-    "tier": "albadeel-boycott-list",
-    "source": "https://en.wikipedia.org/wiki/Shani_(drink)",
-    "checkedAt": "2026-12-04",
-    "note": "YES. Shani is a PepsiCo soft drink, not a local brand: the English and Arabic encyclopedia entries both give PepsiCo as the manufacturer, and PepsiCo's Jordan bottler lists Shani among its Pepsi soft drinks. PepsiCo is boycotted per Ahmed's 26 November ruling, so the Egyptian-named berry drink is YES. No Egyptian shelf price captured in this pass - Shani did not come up on Carrefour - so nothing here claims availability. Other sources: https://ar.wikipedia.org/wiki/%D8%B4%D8%A7%D9%86%D9%8A_(%D9%85%D8%B4%D8%B1%D9%88%D8%A8), https://pepsijordan.com/soft-drinks/shani.html."
   },
   {
     "brand": "Crunchy",
