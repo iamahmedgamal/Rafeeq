@@ -34,8 +34,12 @@ test('candidate branch remains hosting-disabled and cannot enter public APK publ
  const vercel=JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8'))
  assert.equal(vercel.git.deploymentEnabled['staging/*'],false)
  const publicSteps=workflow.split('\n').filter(line=>line.includes('if:')&&line.includes('inputs.publish')&&!line.includes('codex/rafeeq-control-center')&&!line.includes('inputs.smoke_only == true'))
- assert.ok(publicSteps.length>=2)
+ assert.ok(publicSteps.length>=1)
  for(const line of publicSteps)assert.ok(line.includes("github.ref == 'refs/heads/main'"))
+ const aabStep=workflow.slice(workflow.indexOf('- name: Build Play Store AAB'),workflow.indexOf('- name: Enable self-update permission'))
+ const aabIf=aabStep.split('\n').find(line=>line.trim().startsWith('if:'))
+ assert.ok(aabIf&&!aabIf.includes('inputs.publish'))
+ assert.ok(aabIf.includes("github.ref == 'refs/heads/main'"))
 })
 
 test('native smoke-only path is confined to private staging and cannot publish',()=>{
