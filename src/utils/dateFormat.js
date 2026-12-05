@@ -1,6 +1,12 @@
 // Egyptian date order everywhere: day / month / year, whatever the phone language is.
 const ISO_DATE = /(?<![\d-])(\d{4})-(\d{2})-(\d{2})(?![\dT])/g
 
+// The phone's own zone, used when a caller does not pass one. This used to be Cairo, which put
+// everyone outside Egypt on Egypt's date.
+function defaultZone() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch { return '' }
+}
+
 export function dmy(value) {
   if (value === null || value === undefined) return value
   if (typeof value !== 'string') return value
@@ -37,8 +43,8 @@ function displayZone(timeZone) {
   try { new Intl.DateTimeFormat('en', { timeZone }).format(0); return timeZone } catch { return undefined }
 }
 
-// Display a specific moment as dd/mm/yyyy (Cairo time unless the caller passes timeZone), optionally followed by the time.
-export function dmyTime(value, { time = true, year = true, timeZone = 'Africa/Cairo' } = {}) {
+// Display a specific moment as dd/mm/yyyy in the caller's zone (the phone's zone when none is passed), optionally followed by the time.
+export function dmyTime(value, { time = true, year = true, timeZone = defaultZone() } = {}) {
   if (value === null || value === undefined || value === '') return ''
   const d = value instanceof Date ? value : new Date(value)
   if (!Number.isFinite(d.getTime())) return ''
@@ -50,8 +56,8 @@ export function dmyTime(value, { time = true, year = true, timeZone = 'Africa/Ca
   return `${date} ${d.toLocaleTimeString('ar-EG-u-nu-latn', { ...stamp, hour: 'numeric', minute: '2-digit' })}`
 }
 
-// Weekday name in Arabic for a moment, in the caller's zone (Cairo unless passed).
-export function weekdayAr(value = new Date(), timeZone = 'Africa/Cairo') {
+// Weekday name in Arabic for a moment, in the caller's zone (the phone's zone unless passed).
+export function weekdayAr(value = new Date(), timeZone = defaultZone()) {
   const d = value instanceof Date ? value : new Date(value)
   if (!Number.isFinite(d.getTime())) return ''
   const zone = displayZone(timeZone)
@@ -69,9 +75,9 @@ export function hijriApiToWords(str = '') {
   return name ? `${Number(m[1])} ${name} ${m[3]}` : String(str || '')
 }
 
-// Hijri date in words with Latin digits, no era suffix, in the caller's zone (Cairo unless passed; the
+// Hijri date in words with Latin digits, no era suffix, in the caller's zone (the phone's zone unless passed; the
 // Umm al-Qura calendar from the device may differ by a day from the Egyptian sighting).
-export function hijriWords(value = new Date(), timeZone = 'Africa/Cairo') {
+export function hijriWords(value = new Date(), timeZone = defaultZone()) {
   const d = value instanceof Date ? value : new Date(value)
   if (!Number.isFinite(d.getTime())) return ''
   const zone = displayZone(timeZone)

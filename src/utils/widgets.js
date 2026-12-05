@@ -31,8 +31,8 @@ function safeExpenses() {
 export function buildWidgetSnapshot() {
   let prayerMain = 'مواقيت الصلاة'
   let prayerSub = 'افتح رفيق للتحديث'
-  let prayerGov = 'القاهرة الكبرى'
-  let prayerDate = '', prayerTimezone = 'Africa/Cairo', prayerCalendar = '[]'
+  let prayerGov = ''
+  let prayerDate = '', prayerTimezone = '', prayerCalendar = '[]'
   let prayerFajr = '', prayerDhuhr = '', prayerAsr = '', prayerMaghrib = '', prayerIsha = ''
   try {
     const {snapshot:cached,calendar:days}=readCachedPrayerSchedule()

@@ -28,19 +28,19 @@ test('no native date input is left in src (it follows the phone locale)', () => 
   assert.deepEqual(hits, [])
 })
 
-test('dmyTime prints dd/mm/yyyy in Cairo time and ignores empty values', async () => {
+test('dmyTime prints dd/mm/yyyy in the zone passed, and ignores empty values', async () => {
   const { dmyTime } = await import('../src/utils/dateFormat.js')
-  assert.equal(dmyTime('2026-11-14T10:00:00Z', { time: false }), '14/11/2026')
-  assert.equal(dmyTime('2026-11-14T22:30:00Z', { time: false }), '15/11/2026')
+  assert.equal(dmyTime('2026-11-14T10:00:00Z', { time: false, timeZone: 'Africa/Cairo' }), '14/11/2026')
+  assert.equal(dmyTime('2026-11-14T22:30:00Z', { time: false, timeZone: 'Africa/Cairo' }), '15/11/2026')
   assert.equal(dmyTime(null), '')
   assert.equal(dmyTime('not a date'), '')
 })
 
 test('weekdayAr and hijriWords give words with Latin digits', async () => {
   const { weekdayAr, hijriWords } = await import('../src/utils/dateFormat.js')
-  assert.equal(weekdayAr('2026-11-30T10:00:00Z'), 'الاثنين')
-  assert.match(hijriWords('2026-11-30T10:00:00Z'), /^\d{1,2} .+ \d{4}$/)
-  assert.ok(!hijriWords('2026-11-30T10:00:00Z').includes('هـ'), 'no era suffix (approved Hijri format)')
+  assert.equal(weekdayAr('2026-11-30T10:00:00Z', 'Africa/Cairo'), 'الاثنين')
+  assert.match(hijriWords('2026-11-30T10:00:00Z', 'Africa/Cairo'), /^\d{1,2} .+ \d{4}$/)
+  assert.ok(!hijriWords('2026-11-30T10:00:00Z', 'Africa/Cairo').includes('هـ'), 'no era suffix (approved Hijri format)')
   assert.equal(hijriWords('bad'), '')
 })
 
@@ -48,7 +48,7 @@ test('date helpers follow the zone the caller passes instead of always Cairo', a
   const { dmyTime, weekdayAr, hijriWords } = await import('../src/utils/dateFormat.js')
   // 22:30 UTC on 14/11 is already the 15th in Cairo but still the evening of the 14th in New York.
   const at = '2026-11-14T22:30:00Z'
-  assert.equal(dmyTime(at, { time: false }), '15/11/2026')
+  assert.equal(dmyTime(at, { time: false, timeZone: 'Africa/Cairo' }), '15/11/2026')
   assert.equal(dmyTime(at, { time: false, timeZone: 'America/New_York' }), '14/11/2026')
   assert.equal(dmyTime(at, { time: false, timeZone: 'Asia/Riyadh' }), '15/11/2026')
   assert.equal(weekdayAr(at, 'America/New_York'), 'السبت')
@@ -62,5 +62,8 @@ test('an unknown zone falls back to the phone zone, never silently to Cairo', as
   const at = '2026-11-14T22:30:00Z'
   assert.match(dmyTime(at, { time: false, timeZone: 'Not/AZone' }), /^\d{2}\/\d{2}\/\d{4}$/)
   assert.equal(dmyTime(at, { time: false, timeZone: '' }), dmyTime(at, { time: false, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }))
+  // no zone at all is the phone's zone, not Cairo's
+  assert.equal(dmyTime(at, { time: false }), dmyTime(at, { time: false, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }))
+  assert.equal(weekdayAr(at), weekdayAr(at, Intl.DateTimeFormat().resolvedOptions().timeZone))
   assert.ok(weekdayAr(at, 'Not/AZone'))
 })
