@@ -82,12 +82,13 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' 
 
 
 // Arabic labels for AlAdhan calculation methods, shown in the method line of the prayers screen.
+// Method ids and names checked against api.aladhan.com/v1/methods on 05/12/2026: 0-5, 7-23 (no 6), plus 99 custom.
 export const PRAYER_METHODS_AR = {
   0:'الشيعة الإثنا عشرية', 1:'جامعة كراتشي', 2:'الجمعية الإسلامية لأمريكا الشمالية (ISNA)',
   3:'رابطة العالم الإسلامي', 4:'أم القرى بمكة المكرمة', 5:'الهيئة المصرية العامة للمساحة',
   7:'جامعة طهران', 8:'منطقة الخليج', 9:'الكويت', 10:'قطر', 11:'سنغافورة', 12:'فرنسا',
   13:'تركيا', 14:'روسيا', 15:'لجنة الرؤية الشرعية', 16:'دبي', 17:'ماليزيا', 18:'تونس',
-  19:'الجزائر', 20:'إندونيسيا'
+  19:'الجزائر', 20:'إندونيسيا', 21:'المغرب', 22:'البرتغال (لشبونة)', 23:'الأردن (وزارة الأوقاف)'
 }
 
 export function prayerMethodLabel(method) {

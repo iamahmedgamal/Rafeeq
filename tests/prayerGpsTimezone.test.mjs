@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
 import {fetchPrayerCalendar,prayerInstant,prayerMethodLabel} from '../src/utils/prayerCalendar.js'
 import {getDatedPrayerState} from '../src/utils/worshipHelpers.js'
 const response=(year,month,timezone)=>({data:Array.from({length:new Date(Date.UTC(year,month,0)).getUTCDate()},(_,i)=>({meta:{timezone},date:{gregorian:{date:`${String(i+1).padStart(2,'0')}-${String(month).padStart(2,'0')}-${year}`}},timings:{Fajr:'05:00',Dhuhr:'12:00',Asr:'15:00',Maghrib:'18:00',Isha:'20:00'}}))})
@@ -57,3 +58,23 @@ test('loadPrayerSchedule carries the provider method into the GPS snapshot',asyn
  }finally{globalThis.fetch=real;delete globalThis.localStorage}
 })
 test('fasting weekday uses prayer location rather than device calendar day',async()=>{const{getFastingReminder}=await import('../src/utils/worshipHelpers.js');assert.equal(getFastingReminder('',new Date('2026-11-26T02:00:00Z'),'America/New_York').title,'غداً الخميس');assert.equal(getFastingReminder('',new Date('2026-11-26T02:00:00Z'),'Africa/Cairo').title,'صيام الخميس')})
+
+test('provider methods 21-23 (Morocco, Portugal, Jordan) have Arabic labels',()=>{
+ assert.equal(prayerMethodLabel({id:21}),'المغرب')
+ assert.equal(prayerMethodLabel({id:22}),'البرتغال (لشبونة)')
+ assert.equal(prayerMethodLabel({id:23}),'الأردن (وزارة الأوقاف)')
+})
+
+test('adhkar counters roll over on the prayer location day, not Cairo midnight',()=>{
+ const src=fs.readFileSync('src/components/Worship.jsx','utf8')
+ assert.match(src,/const adhkarDay = \(\) => localDateKey\(new Date\(\), prayers\?\.timezone\)/)
+ assert.ok(!src.includes("toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })"))
+})
+
+test('every adhkar reminder deep link opens a category that exists',async()=>{
+ const {ADHKAR_CATS}=await import('../src/data/worship.js')
+ const src=fs.readFileSync('src/utils/notificationPrefs.js','utf8')
+ const cats=[...src.matchAll(/worshipIntent:\{sub:'adhkar',cat:'([^']+)'\}/g)].map(m=>m[1])
+ assert.ok(cats.length>0)
+ for(const c of cats) assert.ok(ADHKAR_CATS.includes(c),c)
+})
