@@ -40,7 +40,10 @@ test('brands ruled boycotted by name or through their owner render as boycott', 
   for (const brand of ['Danone', 'Evian', 'IKEA', 'H&M', 'Adidas', 'Hugo Boss', 'Temu', 'Tissot', 'Omega', 'Kinder Bueno', 'Sunlight', 'Nescafe Gold']) {
     const row = BOYCOTT_BRAND_REFERENCE.find((r) => r.brand === brand)
     assert.ok(row, `missing row ${brand}`)
-    assert.equal(row.tier, 'owner-ruling', brand)
+    // Re-pinned 05/12/2026 (owner ruling): the corpus carries a few of these on stronger sourced
+    // boycott tiers (Sunlight on its registered Israeli subsidiary, for one). What must hold is
+    // that the brand renders as boycotted, so the assertion is on the verdict kind, not the label.
+    assert.equal(BOYCOTT_TIERS[row.tier].kind, 'boycott', brand)
     assert.equal(brandPresentation(row).tone, 'boycott', brand)
   }
 })

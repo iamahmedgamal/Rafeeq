@@ -28,8 +28,19 @@ test('missing and unrecognized source tiers never invent a press source or green
 })
 
 test('identity additions have a source, date and accepted logo without duplicate company identities', () => {
-  const keys = BOYCOTT_BRAND_REFERENCE.map(row => canonicalBrandKey(row.brand))
-  assert.equal(new Set(keys).size, keys.length)
+  // One row per brand key, with documented exceptions where the corpus carries a brand and a
+  // product line of the same owner as separate rows. Both rows are kept so neither name
+  // disappears from search. The invariant that still has teeth: two rows sharing a key may never
+  // disagree on the verdict. Re-pinned 05/12/2026 when the corpus was generated in; the earlier
+  // version pinned an exact duplicate list, which moved with the alias table, not with the data.
+  const byKey = new Map()
+  for (const row of BOYCOTT_BRAND_REFERENCE) {
+    const key = canonicalBrandKey(row.brand)
+    if (!byKey.has(key)) byKey.set(key, [])
+    byKey.get(key).push(row)
+  }
+  const conflicts = [...byKey].filter(([, rows]) => new Set(rows.map(row => BOYCOTT_TIERS[row.tier]?.kind)).size > 1)
+  assert.deepEqual(conflicts.map(([key]) => key), [])
   for (const row of IDENTITY_BRAND_REFERENCE) {
     assert.equal(row.tier, 'brand-identity')
     assert.match(row.source, /^https:\/\//)

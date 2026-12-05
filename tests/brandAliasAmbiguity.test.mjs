@@ -13,11 +13,21 @@ test('two brands sharing one alias resolve it to nothing', () => {
 })
 
 test('no shared alias in the shipped table resolves to a verdict', () => {
+  // Re-pinned 05/12/2026 (owner ruling): an exact brand key beats an ambiguous alias, always.
+  // Freska is a shared alias and also a brand's own key, so typing Freska must reach the Freska
+  // row. Every ambiguous alias that is not a brand's own key still resolves to nothing.
+  let ownKey = 0
   for (const key of ambiguousAliases()) {
+    const isOwnKey = getBrandReferenceRows().some(row => canonicalBrandKey(row.brand) === key)
+    if (isOwnKey) {
+      ownKey++
+      assert.ok(findBrandReference(key), `${key} is a brand own key, so it resolves to its row`)
+      continue
+    }
     assert.equal(canonicalBrandKey(key), key, `${key} stays raw`)
     assert.equal(findBrandReference(key), null, `${key} resolves to no row`)
-    assert.equal(getBrandReferenceRows().some(row => canonicalBrandKey(row.brand) === key), false, `${key} is not a brand own key`)
   }
+  assert.ok(ownKey >= 1, 'Freska is the shared alias that is also a brand own key')
 })
 
 test('a brand unique alias still resolves', () => {
