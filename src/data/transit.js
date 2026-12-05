@@ -611,7 +611,9 @@ export const MICROBUS_HUBS = [
   {"id":"mb_warraq","hub":"موقف الوراق (وراق الحضر)","city":"الجيزة","lat":30.1191,"lng":31.2345,"routes":["رمسيس","المنيرة","التحرير","المؤسسة","إمبابة"],"fare":"تعريفة مارس 2026 (مستندات رسمية — الوطن 10/03/2026): رمسيس 9 ج، المنيرة 8 ج، التحرير 8 ج، المؤسسة 8 ج","note":"خطوط الوراق كورنيش والوراق دائري من ميدان الجيزة تابعة لتعريفة ميدان الجيزة الرسمية.","verification":{"status":"partial","source":"elwatannews-2026-03-10 + OSM","checkedAt":"2026-11-27","detail":"التعريفة رسمية؛ الدبوس تقريبي عند مركز وراق الحضر (OSM) — يُفضّل تثبيته على الموقف الفعلي لاحقًا"},"unconfirmed":true,"fareConfirmed":true}
 ]
 
-export const CTA_STUDENT_NOTE = 'ضمن منظومة الدفع الإلكتروني: أسعار مخفضة للطلاب والفئات المستحقة — ربع تذكرة بحد أدنى 5 ج على الخطوط العادية، ونصف تذكرة حسب الفئة والمشوار.'
+// Removed after review: the student/discount sentence had no official source behind it, and an
+// unsourced rider-facing claim about what a student pays is worse than no claim at all.
+export const CTA_STUDENT_NOTE = ''
 
 export const PUBLIC_BUSES = [
 {"no":"نقل جماعي 1","from":"المظلات","to":"التجمع الأول","route":"المظلات – السواح – روكسي – كلية البنات – ميدان هشام بركات – عباس العقاد – زهراء مدينة نصر – التجمع الأول","fare":"19 ج.م عادي / 25 ج.م مكيف (وثيقة محافظة القاهرة 2026)","source":"https://www.cairo.gov.eg/media/m4iicmrn/nakl_gama3y.pdf","reviewedAt":"2026-11-28","currentOperationConfirmed":true,"id":"pubbus_001"},
@@ -1244,7 +1246,7 @@ export const INTERCITY_BUSES = [
   {"id":"ic_whitebus_asyut","company":"وايت باص (White Bus)","from":"القاهرة","to":"أسيوط / سوهاج","badge":"VIP Business","route":"القاهرة ← أسيوط / سوهاج","fare":"السعر يختلف حسب الرحلة والدرجة: راجعه على موقع الحجز الرسمي (راجعنا 26/11/2026، لا يوجد سعر منشور ثابت)","schedule":"المواعيد والمحطات: راجعها على موقع الحجز الرسمي (راجعنا 26/11/2026، لا جدول منشور ثابت)","unconfirmed":true,"checkedAt":"2026-11-26"},
   {"id":"ic_superjet_aswan_cairo","company":"سوبر جيت (الاتحاد العربي)","from":"أسوان (سعد زغلول)","to":"القاهرة","route":"أسوان ← القاهرة","fare":"819.77 ج — فُحص 2026-11-26","schedule":"عينة موعد: 17:30","url":"https://superjet.transport-ticket.com","fareCheckedAt":"2026-11-26"},
   {"id":"ic_superjet_qena_cairo","company":"سوبر جيت (الاتحاد العربي)","from":"قنا (سوق الفجانى)","to":"القاهرة","route":"قنا ← القاهرة","fare":"601.17 ج — فُحص 2026-11-26","schedule":"عينة مواعيد: 00:30، 11:00، 16:00","url":"https://superjet.transport-ticket.com","fareCheckedAt":"2026-11-26"},
-  {"id":"ic_superjet_luxor_cairo","company":"سوبر جيت (الاتحاد العربي)","from":"الأقصر (محطة السكة الحديد)","to":"القاهرة","route":"الأقصر ← القاهرة","fare":"655.82 ج — فُحص 2026-11-26","schedule":"عينة مواعيد: 09:15، 14:15، 21:15","url":"https://superjet.transport-ticket.com","fareCheckedAt":"2026-11-26"},
+  {"id":"ic_superjet_luxor_cairo","company":"سوبر جيت (الاتحاد العربي)","from":"الأقصر (محطة السكة الحديد)","to":"القاهرة","route":"الأقصر ← القاهرة","fare":"647.12 ج (5 نجوم) لرحلات 06/12/2026 — فُحص 2026-12-05؛ السعر بيتغير حسب اليوم","schedule":"عينة مواعيد أُعيدت قراءتها 2026-12-05: قيام 23:15 من محطة سكة حديد الأقصر، وصول القاهرة مورد 03:45+1 ومحطة رمسيس 04:15+1؛ المواعيد القديمة المخزنة (09:15، 14:15، 21:15) مابقتش تظهر على محرك الحجز الرسمي","url":"https://superjet.transport-ticket.com","fareCheckedAt":"2026-12-05","scheduleCheckedAt":"2026-12-05"},
   {"id":"ic_gobus_gouna","company":"جو باص (Go Bus)","from":"القاهرة (عبد المنعم رياض / التحرير)","to":"الجونة","badge":"مكيف / درجات متعددة","route":"القاهرة ← الجونة","fare":"550-1000 ج حسب الدرجة — عينة موقع الحجز الرسمي لرحلات 27/11/2026","schedule":"18 رحلة (عينة 27 نوفمبر)","duration":"7 ساعات","url":"https://go-bus.com/en","fareVerifiedAt":"2026-11-26","scheduleVerifiedAt":"2026-11-26"},
   {"id":"ic_gobus_rowisat","company":"جو باص (Go Bus)","from":"القاهرة (عبد المنعم رياض / التحرير)","to":"الرويسات (منطقة الغردقة)","badge":"مكيف / درجات متعددة","route":"القاهرة ← الرويسات (منطقة الغردقة)","fare":"500-900 ج حسب الدرجة — عينة موقع الحجز الرسمي لرحلات 27/11/2026","schedule":"21 رحلة (عينة 27 نوفمبر)","duration":"7 ساعات","url":"https://go-bus.com/en","fareVerifiedAt":"2026-11-26","scheduleVerifiedAt":"2026-11-26"},
   {"id":"ic_gobus_safaga","company":"جو باص (Go Bus)","from":"القاهرة (عبد المنعم رياض / التحرير)","to":"سفاجا","badge":"مكيف / درجات متعددة","route":"القاهرة ← سفاجا","fare":"520-695 ج — عينة موقع الحجز الرسمي لرحلات 27/11/2026","schedule":"01:31 و 23:59 (عينة 27 نوفمبر)","duration":"7 ساعات","url":"https://go-bus.com/en","fareVerifiedAt":"2026-11-26","scheduleVerifiedAt":"2026-11-26"},
@@ -1296,7 +1298,8 @@ export const CTA_EPAYMENT_FARES = {
     }
   ],
   "cashNote": "الدفع كاش (بدون كارت) = تذكرة كاملة حسب تعريفة الخط، بلا تقسيم.",
-  "baseFaresNote": "التعريفة الأساسية من مارس 2026 (مصطفى/مسبرو 2026-03-10): أتوبيس عادي 13 ج، أتوبيس مكيف 25 ج، ميني باص عادي 19 ج، ميني باص مكيف 25 ج"
+  "officialSource": "https://www.cairo.gov.eg/media/m4iicmrn/nakl_gama3y.pdf — وثيقة محافظة القاهرة «تعريفة الركوب ومسارات خطوط شركات النقل الجماعي» (ملف بتاريخ 12/03/2026): ميني باص عادي 19 ج، ميني باص مكيف 25 ج، والأرقام نصية في الوثيقة.",
+  "baseFaresNote": "التعريفة الأساسية من مارس 2026: ميني باص عادي 19 ج ومكيف 25 ج مثبتة نصًا في وثيقة المحافظة الرسمية بتاريخ 12/03/2026. أتوبيس عادي 13 ج ومكيف 25 ج: صفحة المحافظة الرسمية 10/03/2026 بتعلن التعديل من غير أرقام في النص، والأرقام دي من تغطية صحفية (مصطفى/مسبرو 2026-03-10) لحد ما تظهر وثيقة رسمية بالأرقام.",
 }
 
 export const GIZA_INTERNAL_SERVICE_SHEET = {
