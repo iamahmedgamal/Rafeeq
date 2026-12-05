@@ -36,6 +36,8 @@ test('prayer widget self-sustains with zero app opens: boundary roll, midnight r
   assert.match(java, /topUpCalendar\(app\)/)
   assert.match(java, /api\.aladhan\.com\/v1\/calendar\?month=/)
   assert.ok(!/calendar\?method=5/.test(java), 'widget top-up must not pin the Egyptian method for everyone')
+  // The widget must hand the provider the coordinates it is asking about, so the country's method can be chosen.
+  assert.match(java, /calendar\?month=.*&latitude=" \+ lat \+ "&longitude=" \+ lng/)
   const wf = fs.readFileSync('.github/workflows/android-apk.yml', 'utf8')
   assert.match(wf, /BOOT_COMPLETED" \/><action android:name="android.intent.action.MY_PACKAGE_REPLACED/)
   assert.ok(widgets.includes('prayerLat') && fs.readFileSync('android-src/eg/rafeeq/app/WidgetBridgePlugin.java', 'utf8').includes('"prayerLat"'))
