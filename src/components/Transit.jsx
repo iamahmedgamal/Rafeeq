@@ -305,7 +305,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
 
       <div className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2 space-y-2">
         <button type="button" onClick={()=>setMetroMapSlide(v=>!v)} className="flex w-full items-center justify-between gap-2 text-right">
-          <span className="text-xs font-extrabold text-nile dark:text-mint"><MapIcon size={14} className="ml-1 inline" aria-hidden="true"/> خريطة مترو القاهرة الرسمية</span>
+          <span className="text-xs font-extrabold text-nile dark:text-mint"><MapIcon size={14} className="ml-1 inline" aria-hidden="true"/> خريطة مترو القاهرة</span>
           <span className="rounded-xl bg-brand/10 px-3 py-1 text-xs font-bold text-brand">{metroMapSlide?'إخفاء الخريطة ▲':'عرض الخريطة ▼'}</span>
         </button>
         {metroMapSlide&&<div className="space-y-2 pt-1">
