@@ -134,17 +134,29 @@ export async function handleCatalogImport(req,res){
   try{
     const root=`projects/${sa.project_id}/databases/(default)/documents`,base='https://firestore.googleapis.com/v1/'+root
     const token=await getGoogleAccessToken(sa,['https://www.googleapis.com/auth/datastore'])
-    const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
+    let headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
+    // A warm instance caches its access token for ~50 minutes. If Firestore refuses that token the whole
+    // instance fails until it recycles, which is what a burst of identical 503s looked like: drop the
+    // cached token and retry once with a fresh one before giving up.
+    const refresh=async()=>{
+      const fresh=await getGoogleAccessToken(sa,['https://www.googleapis.com/auth/datastore'],true)
+      headers={Authorization:'Bearer '+fresh,'Content-Type':'application/json'}
+    }
+    const refused=status=>status===401||status===403
     const read=async path=>{
       stage='read'
-      const result=await fetch(base+'/'+path,{headers})
+      let result=await fetch(base+'/'+path,{headers})
+      if(refused(result.status)){await refresh();result=await fetch(base+'/'+path,{headers})}
       if(result.status===404)return null
       if(!result.ok)throw new Error('Firestore read HTTP '+result.status)
       return result.json()
     }
     const commit=async writes=>{
       stage='commit'
-      return (await fetch(base+':commit',{headers,method:'POST',body:JSON.stringify({writes})})).ok
+      const body=JSON.stringify({writes})
+      let result=await fetch(base+':commit',{headers,method:'POST',body})
+      if(refused(result.status)){await refresh();result=await fetch(base+':commit',{headers,method:'POST',body})}
+      return result.ok
     }
     const c=CATALOG_TYPES[kind].collection
     const now=new Date().toISOString()

@@ -23,8 +23,11 @@ export function getServiceAccount() {
 
 // Access tokens are cached per scope set for ~50 minutes (they live 60) to avoid one OAuth round-trip per request.
 const tokenCache = new Map()
-export async function getGoogleAccessToken(sa, scopes = ['https://www.googleapis.com/auth/datastore', 'https://www.googleapis.com/auth/firebase.messaging']) {
+export async function getGoogleAccessToken(sa, scopes = ['https://www.googleapis.com/auth/datastore', 'https://www.googleapis.com/auth/firebase.messaging'], force = false) {
   const key = `${sa.client_email}|${scopes.join(' ')}`
+  // force drops a cached token a caller was just refused with, so the retry gets a fresh one instead of
+  // the same rejected string for the remaining ~50 minutes of its life.
+  if (force) tokenCache.delete(key)
   const hit = tokenCache.get(key)
   if (hit && hit.exp > Date.now()) return hit.token
   const now = Math.floor(Date.now() / 1000)
