@@ -1,5 +1,6 @@
 {
  "meta": {
+  "dateScope": "This file holds two sets with different dates. Buses: travel date 2026-12-07, read 2026-12-05. Trains: travel date 2026-12-02, read 2026-11-30. The scalar travelDate and fetchedAt in this meta are the BUS values only, kept because the app reads one date. The 19,393 train rows are dated 2026-12-02 and must never be labelled with 2026-12-07. Per-set dates are in `sets`.",
   "travelDate": "2026-12-07",
   "fetchedAt": "2026-12-05",
   "note": "startFrom is the lowest price seen for that route and class on the travel date, in EGP, excluding extra services (a starting price, not a fixed fare). Fares across other dates were not checked.",
@@ -34,7 +35,11 @@
    }
   },
   "dateNote": "تاريخان في ملف واحد: الأتوبيسات 2026-12-07 (قراءة 2026-12-05) والقطارات 2026-12-02 (قراءة 2026-11-30). travelDate وfetchedAt في أعلى meta هما تاريخ الأتوبيسات لأن التطبيق يقرأ تاريخًا واحدًا، ولكل قسم تاريخه في sets. Dates per set: buses 2026-12-07 read 2026-12-05, trains 2026-12-02 read 2026-11-30. The top-level travelDate is the bus date; the trains section carries its own.",
-  "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)"
+  "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)",
+  "travelDateBuses": "2026-12-07",
+  "fetchedAtBuses": "2026-12-05",
+  "travelDateTrains": "2026-12-02",
+  "fetchedAtTrains": "2026-11-30"
  },
  "trains": {
   "total": 19393,
