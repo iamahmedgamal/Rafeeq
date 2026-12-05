@@ -33,7 +33,6 @@ export function buildWidgetSnapshot() {
   let prayerSub = 'افتح رفيق للتحديث'
   let prayerGov = ''
   let prayerDate = '', prayerTimezone = '', prayerCalendar = '[]'
-  let prayerSchool = '0'
   let prayerFajr = '', prayerDhuhr = '', prayerAsr = '', prayerMaghrib = '', prayerIsha = ''
   try {
     const {snapshot:cached,calendar:days}=readCachedPrayerSchedule()
@@ -42,7 +41,6 @@ export function buildWidgetSnapshot() {
     prayerDate = parsed?.dateKey || ''
     prayerTimezone = cached?.timezone || (Array.isArray(days) ? (days.find(d => d?.timezone)?.timezone || '') : '')
     prayerGov = cached?.gov || 'افتح رفيق لتحديث الموقع'
-    prayerSchool = String(Number(cached?.school || 0))
     if (parsed?.timings) {
       prayerFajr = String(parsed.timings.Fajr || '')
       prayerDhuhr = String(parsed.timings.Dhuhr || '')
@@ -98,7 +96,6 @@ export function buildWidgetSnapshot() {
     weatherLat,weatherLng,prayerLat,prayerLng,
     prayerDate,
     prayerTimezone,
-    prayerSchool,
     prayerCalendar,
     prayerTitle: '🕌 الصلاة القادمة',
     prayerMain,

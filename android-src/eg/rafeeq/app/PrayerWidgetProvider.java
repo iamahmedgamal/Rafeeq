@@ -65,9 +65,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     SharedPreferences sp = context.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE);
     String lat = sp.getString("prayerLat", ""), lng = sp.getString("prayerLng", "");
     if (lat.isEmpty() || lng.isEmpty()) return;
-    String zone = sp.getString("prayerTimezone", "");
+    String zone = sp.getString("prayerTimezone", "Africa/Cairo");
     if (zone.isEmpty()) return; // the app stores an empty timezone when it has no cached schedule; never guess GMT
-    String school = sp.getString("prayerSchool", "0");
     SimpleDateFormat key = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
     key.setTimeZone(TimeZone.getTimeZone(zone));
     Calendar c0 = Calendar.getInstance(TimeZone.getTimeZone(zone));
@@ -95,8 +94,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       Calendar m = (Calendar) c0.clone(); m.set(Calendar.DAY_OF_MONTH, 1); m.add(Calendar.MONTH, off);
       java.net.HttpURLConnection c = null;
       try {
-        // No method parameter: AlAdhan picks the calculation method of the country the coordinates are in, the same way the app's own GPS schedule does. school=1 only when the person chose the Hanafi Asr.
-        java.net.URL u = new java.net.URL("https://api.aladhan.com/v1/calendar?month=" + (m.get(Calendar.MONTH) + 1) + "&year=" + m.get(Calendar.YEAR) + "&latitude=" + lat + "&longitude=" + lng + ("1".equals(school) ? "&school=1" : ""));
+        // No method parameter: AlAdhan picks the calculation method of the country the coordinates are in, the same way the app's own GPS schedule does.
+        java.net.URL u = new java.net.URL("https://api.aladhan.com/v1/calendar?month=" + (m.get(Calendar.MONTH) + 1) + "&year=" + m.get(Calendar.YEAR) + "&latitude=" + lat + "&longitude=" + lng);
         c = (java.net.HttpURLConnection) u.openConnection();
         c.setConnectTimeout(4000); c.setReadTimeout(4000);
         if (c.getResponseCode() != 200) continue;

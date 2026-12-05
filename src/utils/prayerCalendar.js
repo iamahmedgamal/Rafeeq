@@ -40,7 +40,7 @@ export function upcomingPrayerDays(days, now = new Date()) {
   }).sort((a,b)=>a.dateKey.localeCompare(b.dateKey)).slice(0,7)
 }
 
-export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo', school = 0 }, now = new Date(), signal) {
+export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' }, now = new Date(), signal) {
   const byGps = Number.isFinite(latitude) && Number.isFinite(longitude)
   if (!byGps && PRAYER_CITY_COORDS[city]) {
     ;[latitude, longitude] = PRAYER_CITY_COORDS[city]
@@ -54,8 +54,6 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo',
     // the method so AlAdhan applies the calculation method of the country the person is in
     // (verified 03/12/2026: Cairo coords -> method 5, Riyadh coords -> method 4 Umm Al-Qura).
     if (!byGps) query.set('method','5')
-    // 1 = Hanafi Asr. Left out for jumhur so the provider's own default applies.
-    if (Number(school) === 1) query.set('school','1')
     if (hasCoords) { query.set('latitude', String(latitude)); query.set('longitude', String(longitude)) }
     else { query.set('city',city); query.set('country','Egypt') }
     const response = await fetch(`https://api.aladhan.com/v1/${hasCoords?'calendar':'calendarByCity'}?${query}`, { signal })
