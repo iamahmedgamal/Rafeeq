@@ -1262,9 +1262,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Google',
     company: 'Google LLC / Alphabet Inc. (US)',
     tier: 'bds-pressure',
-    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
+    source: 'https://about.google/company-info/',
     checkedAt: '2026-12-05',
-    note: 'Tier restored to bds-pressure 2026-12-05 (owner ruling): the earlier pass had flattened this row to us-parent-rule, which claimed a US-nationality verdict where the evidence is a pressure campaign. The Nimbus caveat is kept: the campaign is about the Project Nimbus cloud contract, not about Google ownership.',
+    note: 'The repo copy had bo=no with tier=bds-pressure and a basis line claiming \'bds-priority as the row has shipped\', so the tier, the basis and the verdict each said something different. Corrected at the source: BDS\'s own guide puts Google in the pressure section, and an American company is YES by the US-nationality rule. Tier moved from us-parent-rule to bds-pressure in the same correction so the corpus and the app\'s tier agree; verdict was already YES in the corpus (BX392) and is unchanged.',
     tierSource: 'transcript'
   },
   {
