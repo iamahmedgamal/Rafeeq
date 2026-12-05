@@ -195,11 +195,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // Adhkar & Tasbeeh state
   const [dhikrCat, setDhikrCat] = useState(ADHKAR_CATS[0])
   const [dhikrQ, setDhikrQ] = useState('')
-  const cairoDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
-  const [dhikrCounts, setDhikrCounts] = useState(() => { const s = ls.get('rfq_dhikr_counts'); return s && s.day === cairoDay() && s.counts ? s.counts : {} })
+  // Adhkar counters roll over at midnight where the person is, not at Cairo midnight.
+  const adhkarDay = () => localDateKey(new Date(), prayers?.timezone)
+  const [dhikrCounts, setDhikrCounts] = useState(() => { const s = ls.get('rfq_dhikr_counts'); return s && s.day === adhkarDay() && s.counts ? s.counts : {} })
   const [tasbeeh, setTasbeeh] = useState(() => ls.get('rfq_tasbeeh_count') || 0)
   const [tasbeehTarget, setTasbeehTarget] = useState(() => Number(ls.get('rfq_tasbeeh_target')) || 33)
-  useEffect(() => { ls.set('rfq_dhikr_counts', { day: cairoDay(), counts: dhikrCounts }) }, [dhikrCounts])
+  useEffect(() => { ls.set('rfq_dhikr_counts', { day: adhkarDay(), counts: dhikrCounts }) }, [dhikrCounts])
   useEffect(() => { ls.set('rfq_tasbeeh_target', tasbeehTarget) }, [tasbeehTarget])
 
   // Radio state

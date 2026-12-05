@@ -94,7 +94,8 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       Calendar m = (Calendar) c0.clone(); m.set(Calendar.DAY_OF_MONTH, 1); m.add(Calendar.MONTH, off);
       java.net.HttpURLConnection c = null;
       try {
-        java.net.URL u = new java.net.URL("https://api.aladhan.com/v1/calendar?method=5&month=" + (m.get(Calendar.MONTH) + 1) + "&year=" + m.get(Calendar.YEAR) + "&latitude=" + lat + "&longitude=" + lng);
+        // No method parameter: AlAdhan picks the calculation method of the country the coordinates are in, the same way the app's own GPS schedule does.
+        java.net.URL u = new java.net.URL("https://api.aladhan.com/v1/calendar?month=" + (m.get(Calendar.MONTH) + 1) + "&year=" + m.get(Calendar.YEAR) + "&latitude=" + lat + "&longitude=" + lng);
         c = (java.net.HttpURLConnection) u.openConnection();
         c.setConnectTimeout(4000); c.setReadTimeout(4000);
         if (c.getResponseCode() != 200) continue;
