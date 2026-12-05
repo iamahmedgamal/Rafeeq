@@ -15,7 +15,7 @@ export const WORSHIP_META = {
   ],
   // mp3quran.net public API: used to look up the current Cairo station URL
   radioApi: 'https://www.mp3quran.net/api/v3/radios?language=ar',
-  source: 'مجمع الملك فهد لطباعة المصحف الشريف (عبر AlQuran Cloud & EveryAyah) · الهيئة المصرية العامة للمساحة (عبر AlAdhan) · حصن المسلم',
+  source: 'مجمع الملك فهد لطباعة المصحف الشريف (عبر AlQuran Cloud & EveryAyah) · الهيئة المصرية العامة للمساحة (عبر AlAdhan) · حصن المسلم · التاريخ الهجري حسب تقويم مزوّد المواقيت (AlAdhan)',
   verifiedAt: '2026-11-17'
 }
 
@@ -128,6 +128,9 @@ export const ADHKAR_CATS = [
   'الرقية والأدعية النبوية'
 ]
 
+// Adhkar policy (decided 05/12/2026): sahih material only. A dhikr graded da'if is left out rather than shown
+// with its grading, so nobody has to weigh a chain while using the app as worship. Worked example:
+// «اللهم إني أصبحت أشهدك» (Abu Dawud 5069) is da'if per al-Albani, so it is not in the set.
 export const ADHKAR = [
   // أذكار الصباح
   { id: 'm_kursi', cat: 'أذكار الصباح', count: 1, ref: 'آية الكرسي — البقرة: 255', text: 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.' },
