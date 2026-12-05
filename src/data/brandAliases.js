@@ -35,7 +35,7 @@ export const BRAND_ALIASES = {
   'bisco misr': ['بسكو مصر'], 'spiro spathis': ['سبيرو سباتس', 'سبيرو سباتيس'],
   'corona chocolate': ['كورونا للشوكولاتة', 'كورونا شوكولاتة'],
   'juhayna': ['جهينة'], 'coca cola': ['كوكاكولا', 'كوكا كولا'], 'pepsi': ['بيبسي'],
-  'nestle': ['نستله', 'نسلة', 'Nestle Water'], 'nescafe': ['نسكافيه'], 'almarai': ['المراعي'],
+  'nestle': ['نستله', 'نسلة'], 'nescafe': ['نسكافيه'], 'almarai': ['المراعي'],
   'fayroz': ['fayrouz', 'فيروز'], 'edita': ['freska', 'إيديتا', 'ايديتا', 'مولتو', 'تودو', 'هوهوز', 'بيك رولز', 'بيك ستيكس', 'مورو', 'Edita Food Industries'], 'lays': ['ليز'], 'chipsy': ['شيبسي'], 'cadbury': ['كادبوري'],
   'heinz': ['هاينز'], 'sunsilk': ['صن سيلك', 'صنسيلك'], 'fanta': ['فانتا'], 'sprite': ['سبرايت'],
   'oreo': ['أوريو', 'اوريو'], 'galaxy': ['جالاكسي'], 'kitkat': ['كيت كات'], 'doritos': ['دوريتوس'],
@@ -181,7 +181,7 @@ export const BRAND_ALIASES = {
   'promise pe gold': ['بروميس جولد'],
   'progress kids': ['بروجرس كيدز'],
   'mondelez': ['مونديليز', 'Mondelez group'],
-  'the coca-cola company': ['كوكا كولا'],
+  'the coca-cola company': [],
   'ferrero': ['فيريرو'],
   'henkel': ['هنكل'],
   'colgate-palmolive': ['كولجيت بالموليف'],
@@ -203,21 +203,35 @@ const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, '
 export const normalizeBrandAlias = aliasKey
 // Build once. Classification runs for whole catalog pages; rescanning and normalizing
 // every alias inside every reference comparison blocks the UI thread on entry.
-const canonicalByAlias = new Map()
-const aliasesByCanonical = new Map()
-for (const [name, aliases] of Object.entries(BRAND_ALIASES)) {
-  const canonical = aliasKey(name)
-  if (!aliasesByCanonical.has(canonical)) aliasesByCanonical.set(canonical, [name, ...aliases])
-  for (const value of [name, ...aliases]) {
-    const key = aliasKey(value)
-    if (!canonicalByAlias.has(key)) canonicalByAlias.set(key, canonical)
+// Built once from the shipped table. An alias more than one brand claims is not evidence for either one:
+// resolving it to whichever brand happens to appear first in the table is an inference, so it resolves to
+// nothing instead and the product shows no verdict, which is the rule the app already applies to any brand
+// it cannot place. The set is built from the shipped table, never from a corpus file.
+export function buildAliasIndex(entries) {
+  const canonicalByAlias = new Map(), aliasesByCanonical = new Map(), owners = new Map()
+  for (const [name, aliases] of Object.entries(entries)) {
+    const canonical = aliasKey(name)
+    if (!aliasesByCanonical.has(canonical)) aliasesByCanonical.set(canonical, [name, ...aliases])
+    for (const value of [name, ...aliases]) {
+      const key = aliasKey(value)
+      if (!canonicalByAlias.has(key)) canonicalByAlias.set(key, canonical)
+      if (!owners.has(key)) owners.set(key, new Set())
+      owners.get(key).add(canonical)
+    }
   }
+  const ambiguous = new Set([...owners].filter(([, claimants]) => claimants.size > 1).map(([key]) => key))
+  const resolve = value => {
+    const key = aliasKey(value)
+    return ambiguous.has(key) ? key : (canonicalByAlias.get(key) || key)
+  }
+  return { canonicalByAlias, aliasesByCanonical, ambiguous, resolve }
 }
+const aliasIndex = buildAliasIndex(BRAND_ALIASES)
+export const ambiguousAliases = () => [...aliasIndex.ambiguous]
 export function canonicalBrandKey(value) {
-  const key = aliasKey(value)
-  return canonicalByAlias.get(key) || key
+  return aliasIndex.resolve(value)
 }
 export function brandAliasesFor(searchText) {
-  return [...(aliasesByCanonical.get(canonicalBrandKey(searchText)) || [])]
+  return [...(aliasIndex.aliasesByCanonical.get(canonicalBrandKey(searchText)) || [])]
 }
 

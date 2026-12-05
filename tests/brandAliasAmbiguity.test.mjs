@@ -1,0 +1,35 @@
+// An alias two brands both claim is not evidence for either. It must resolve to nothing so the product
+// shows no verdict, instead of resolving to whichever brand happens to come first in the table.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { buildAliasIndex, canonicalBrandKey, ambiguousAliases } from '../src/data/brandAliases.js'
+import { findBrandReference, brandReferenceMatches, getBrandReferenceRows } from '../src/utils/brandPresentation.js'
+
+test('two brands sharing one alias resolve it to nothing', () => {
+  const index = buildAliasIndex({ Alpha: ['مشترك', 'الفا'], Beta: ['مشترك', 'بيتا'] })
+  assert.equal(index.resolve('مشترك'), 'مشترك', 'the shared alias stays raw, so it matches no row')
+  assert.equal(index.resolve('الفا'), 'alpha', 'a unique alias still resolves to its brand')
+  assert.equal(index.resolve('بيتا'), 'beta')
+})
+
+test('no shared alias in the shipped table resolves to a verdict', () => {
+  for (const key of ambiguousAliases()) {
+    assert.equal(canonicalBrandKey(key), key, `${key} stays raw`)
+    assert.equal(findBrandReference(key), null, `${key} resolves to no row`)
+    assert.equal(getBrandReferenceRows().some(row => canonicalBrandKey(row.brand) === key), false, `${key} is not a brand own key`)
+  }
+})
+
+test('a brand unique alias still resolves', () => {
+  const dettol = findBrandReference('ديتول')
+  assert.ok(dettol, 'ديتول resolves')
+  assert.equal(canonicalBrandKey(dettol.brand), 'dettol')
+  const juhayna = findBrandReference('جهينة')
+  assert.ok(juhayna, 'جهينة resolves')
+  assert.equal(canonicalBrandKey(juhayna.brand), 'juhayna')
+})
+
+test('the search filter is untouched: a query still lists the rows that contain it', () => {
+  const rows = getBrandReferenceRows().filter(row => brandReferenceMatches(row, 'كوكاكولا'))
+  assert.ok(rows.length >= 1, 'the search list still shows the options')
+})
