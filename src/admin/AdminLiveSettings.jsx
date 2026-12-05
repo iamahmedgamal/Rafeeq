@@ -30,7 +30,8 @@ export default function AdminLiveSettings({ kind }) {
   const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
   const [loading,setLoading]=useState(true),[historyState,setHistoryState]=useState('loading'),[baseline,setBaseline]=useState(()=>draftOf(kind,null)),[review,setReview]=useState(null),[reviewError,setReviewError]=useState('')
   const signature=JSON.stringify(draft),dirty=signature!==JSON.stringify(baseline),previewCurrent=preview===signature
-  useAdminDraftProtection(dirty,busy||loading)
+  // A read in progress never holds a person on the screen. Only a save in progress does.
+  useAdminDraftProtection(dirty,busy)
   const abandon=()=>!busy&&!loading&&(!dirty||window.confirm('فيه مسودة إعدادات غير منشورة. تستبدلها بالنسخة من الخادم؟'))
   const refresh=async()=>{
     const request=++epoch.current

@@ -29,7 +29,8 @@ export default function AdminCardsStudio(){
   const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false),[historyState,setHistoryState]=useState('idle')
   const cardDirty=JSON.stringify(draft)!==JSON.stringify(templates.find(row=>row.id===editing)||empty)
   const dirty=cardDirty||JSON.stringify(daily)!==JSON.stringify(dailyBase)
-  useAdminDraftProtection(dirty,busy||loading)
+  // A read in progress never holds a person on the screen. Only a save in progress does.
+  useAdminDraftProtection(dirty,busy)
   const abandon=(all=false)=>!busy&&!loading&&(!(all?dirty:cardDirty)||window.confirm('فيه مسودة غير محفوظة. تسيب التغييرات دي؟'))
   const choose=row=>{if(abandon()){setDraft(row||empty);setEditing(row?.id||'');setPreview(null)}}
   const refresh=async()=>{
