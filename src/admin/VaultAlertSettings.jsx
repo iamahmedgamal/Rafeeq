@@ -9,7 +9,8 @@ export default function VaultAlertSettings(){
  const[baseline,setBaseline]=useState(null),[value,setValue]=useState(''),[state,setState]=useState('loading'),[review,setReview]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState('')
  const lock=useRef(false),epoch=useRef(0)
  const initial=baseline?.vaultAlertDays?.join(',')||'',dirty=baseline!==null&&value!==initial
- useAdminDraftProtection(dirty||!!review,busy||state==='loading')
+ // A read in progress never holds a person on the screen. Only a save in progress does.
+ useAdminDraftProtection(dirty||!!review,busy)
  const load=async()=>{if(lock.current||review||dirty&&!window.confirm('فيه أيام غير محفوظة. تتجاهل المسودة وتقرأ من الخادم؟'))return;lock.current=true;const request=++epoch.current;setState('loading');setError('');try{const snap=await getDocFromServer(doc(db,'settings','app')),current=vaultDaysSnapshot(snap.exists()?snap.data():{});if(current.vaultAlertDays!==undefined&&(!Array.isArray(current.vaultAlertDays)||current.vaultAlertDays.some(day=>!Number.isSafeInteger(day)||day<0)))throw Error('بيانات الخادم غير مدعومة. الحفظ مقفول بدل فقدها.');if(request!==epoch.current)return;setBaseline(current);setValue(current.vaultAlertDays?.join(',')||'');setState('ready')}catch(e){setState('error');setError(e.message||'تعذر قراءة إعدادات الخزنة.')}finally{lock.current=false}}
  useEffect(()=>{load();return()=>{epoch.current++}},[])
  const propose=()=>{try{setReview({expected:baseline,after:parseVaultDays(value)});setError('')}catch(e){setError(e.message)}}
