@@ -4,7 +4,8 @@
  "app": {
   "name": "Rafeeq",
   "version": "2.10.54",
-  "build": 391
+  "build": 391,
+  "nameAr": "رفيق"
  },
  "note": "One entry per class of shipped asset. build.py renders this into the licences page, the Markdown and the About line. Edit this file, never the output.",
  "licences": [

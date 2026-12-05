@@ -12,9 +12,10 @@ import { fileURLToPath } from 'node:url'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..')
-const dataPath = path.join(root, 'src', 'data', 'licences.json')
+const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i >= 0 ? process.argv[i + 1] : dflt }
+const dataPath = path.resolve(root, arg('--data', 'src/data/licences.json'))
 const outDir = path.join(here, 'out')
-const pagePath = path.join(root, 'public', 'licences', 'index.html')
+const pagePath = path.resolve(root, arg('--out', 'public/licences/index.html'))
 const check = process.argv.includes('--check')
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -27,7 +28,7 @@ function renderHtml(data) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>التراخيص والنسب — رفيق</title>
+<title>التراخيص والنسب — ${esc(data.app.nameAr || data.app.name)}</title>
 <style>
 :root{--ink:#123F46;--mint:#BDE5D9;--paper:#F7F8F4;--line:#E2E6E4}
 *{box-sizing:border-box}
@@ -56,7 +57,7 @@ pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-rad
 <body>
 <div class="wrap">
 <h1>التراخيص والنسب</h1>
-<p class="lead">كل ما يستخدمه رفيق من أعمال الآخرين، وترخيصه، ونسبه.<span class="en">Everything third-party in Rafeeq, its licence and its credit.</span></p>`)
+<p class="lead">كل ما يستخدمه ${esc(data.app.nameAr || data.app.name)} من أعمال الآخرين، وترخيصه، ونسبه.<span class="en">Everything third-party in ${esc(data.app.name)}, its licence and its credit.</span></p>`)
   for (const e of data.entries) {
     let badge
     if (e.licence) {
@@ -96,7 +97,7 @@ ${files}
 <p class="en">${esc(s.title.en)}</p>
 <p class="credit">${esc(s.text.ar)}<span class="en">${esc(s.text.en)}</span></p>
 </div>`)
-  p.push(`<p class="foot">رفيق ${esc(data.app.version)} (build ${esc(data.app.build)}) · تم التوليد في ${esc(data.generated)} من licences.json</p>
+  p.push(`<p class="foot">${esc(data.app.nameAr || data.app.name)} ${esc(data.app.version)} (build ${esc(data.app.build)}) · تم التوليد في ${esc(data.generated)} من licences.json</p>
 </div>
 </body>
 </html>
