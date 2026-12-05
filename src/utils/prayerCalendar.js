@@ -16,7 +16,7 @@ export function deviceTimeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch { return '' }
 }
 
-export function prayerInstant(dateKey, time, timezone = 'Africa/Cairo') {
+export function prayerInstant(dateKey, time, timezone = deviceTimeZone()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return null
   const match = String(time || '').match(/^(\d{2}):(\d{2})/)
   if (!match || +match[1] > 23 || +match[2] > 59) return null

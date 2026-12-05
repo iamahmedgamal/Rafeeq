@@ -2,7 +2,6 @@ import { deviceTimeZone, fetchPrayerCalendar, localDateKey } from './prayerCalen
 import { resolveDeviceCity } from './freeApis.js'
 import { prayerCityLabel } from './prayerCities.js'
 
-export const PRAYER_TIMEZONE = 'Africa/Cairo'
 const snapshotKey = 'rafeeq_prayer_times'
 const calendarKey = 'rfq_prayer_calendar'
 const asrSchoolKey = 'rafeeq_prayer_asr_school'
