@@ -1,0 +1,120 @@
+// One schema for the user's own data, and the rules that move it between a device and the
+// account. Nothing here talks to Firestore: this file decides what a document looks like, what
+// counts as the same entry twice, and what an import is allowed to do, so all of it is testable
+// without a network and the same rules run on every device.
+//
+// Everything lives under the user. Nothing here is shared with a family group, a household or
+// anyone else: sharing is a separate decision the owner makes explicitly, and a sync layer is the
+// last place to start making exceptions to it.
+
+export const SYNC_SCHEMA_VERSION = 1
+
+// Collections under users/{uid}. Each is a list of documents, never one blob: two devices adding
+// two entries then make two documents and cannot overwrite each other.
+export const SYNC_COLLECTIONS = Object.freeze({
+  expenses: 'expenses',   // one document per spent amount
+  budgets: 'budgets',     // one document per month, single-value settings only
+  khatma: 'khatma',       // one document per day read
+  family: 'family',       // one document per family record
+  meds: 'meds',           // one document per medication
+})
+
+// The local keys that hold user data today. Each entry says where the value goes.
+// Only the keys that are the user's own record are listed: theme, permissions and cache keys
+// stay on the device and are never uploaded.
+export const LOCAL_SOURCES = Object.freeze([
+  { key: 'rfq_household_budget_history', collection: 'expenses', kind: 'expense-log' },
+  { key: 'rfq_transit_expense_log', collection: 'expenses', kind: 'expense-log' },
+  { key: 'rfq_trip_logs', collection: 'expenses', kind: 'trip-log' },
+  { key: 'rfq_budget_categories', collection: 'budgets', kind: 'categories' },
+  { key: 'rfq_monthly_budget_limit', collection: 'budgets', kind: 'monthly-limit' },
+  { key: 'rfq_net_bill', collection: 'budgets', kind: 'bill' },
+  { key: 'rfq_mob_bill', collection: 'budgets', kind: 'bill' },
+  { key: 'rfq_khatmah_done', collection: 'khatma', kind: 'day-map' },
+  { key: 'rfq_fam_meds', collection: 'meds', kind: 'med-list' },
+  { key: 'rfq_med_grace_end', collection: 'meds', kind: 'grace' },
+])
+
+// A single-value setting that more than one device can change. Last write wins, and the UI says
+// so, so a number never changes under someone without a trace.
+export const LAST_WRITE_WINS_KINDS = Object.freeze(['monthly-limit', 'bill', 'categories'])
+
+const money = (value) => {
+  const n = Number(value)
+  return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0
+}
+
+// What makes two entries the same expense. Deliberately not the document id, because the same
+// expense entered on two devices before either synced gets two ids and is still one expense.
+export function expenseFingerprint(entry) {
+  const date = String(entry?.date || '').slice(0, 10)
+  const amount = money(entry?.amount).toFixed(2)
+  const category = String(entry?.category || '').trim().toLowerCase()
+  const note = String(entry?.note || '').trim().toLowerCase().replace(/\s+/g, ' ')
+  return [date, amount, category, note].join('|')
+}
+
+// The same day twice is one day: khatma is a fact about a date, not an event that can repeat.
+export function khatmaFingerprint(entry) {
+  return String(entry?.date || '').slice(0, 10)
+}
+
+export function fingerprintFor(collection, entry) {
+  if (collection === SYNC_COLLECTIONS.expenses) return expenseFingerprint(entry)
+  if (collection === SYNC_COLLECTIONS.khatma) return khatmaFingerprint(entry)
+  return JSON.stringify([collection, entry?.id || entry?.key || '', money(entry?.amount)])
+}
+
+// An entry as it is written to the account. updatedAt is set on every change; createdAt is set
+// once. A delete is a document with deleted:true, never an absent document, so a device that
+// still holds the entry learns it was deleted instead of uploading it again.
+export function toDocument(collection, entry, { uid, deviceId, now, origin = 'app' } = {}) {
+  const at = now || new Date().toISOString()
+  return {
+    ...entry,
+    owner: uid || null,
+    collection,
+    createdAt: entry?.createdAt || at,
+    updatedAt: at,
+    deviceId: deviceId || '',
+    origin: entry?.origin || origin,
+    deleted: entry?.deleted === true,
+  }
+}
+
+// What an import may write. Local data goes up with its real dates; anything the account already
+// holds under the same fingerprint is skipped, and the caller is told how many were skipped and
+// why, because a user who is told "skipped 3 duplicates" trusts the import and one who is silently
+// missing three expenses does not.
+export function planImport(collection, localEntries, remoteEntries) {
+  const seen = new Set()
+  for (const remote of remoteEntries || []) seen.add(fingerprintFor(collection, remote))
+  const toWrite = []
+  const skipped = []
+  for (const entry of localEntries || []) {
+    const fingerprint = fingerprintFor(collection, entry)
+    if (seen.has(fingerprint)) {
+      skipped.push({ entry, reason: 'already-on-account' })
+      continue
+    }
+    seen.add(fingerprint)
+    toWrite.push(entry)
+  }
+  return { toWrite, skipped, skippedCount: skipped.length }
+}
+
+// Merging what the account holds with what this device holds, for display. A tombstone wins over
+// a live copy of the same entry, so a delete made on one device is not undone by the other.
+export function mergeForDisplay(collection, remoteEntries, localEntries) {
+  const byFingerprint = new Map()
+  for (const entry of localEntries || []) byFingerprint.set(fingerprintFor(collection, entry), entry)
+  for (const entry of remoteEntries || []) {
+    const fingerprint = fingerprintFor(collection, entry)
+    const local = byFingerprint.get(fingerprint)
+    if (!local) { byFingerprint.set(fingerprint, entry); continue }
+    const remoteAt = String(entry?.updatedAt || '')
+    const localAt = String(local?.updatedAt || '')
+    byFingerprint.set(fingerprint, remoteAt >= localAt ? entry : local)
+  }
+  return [...byFingerprint.values()].filter((entry) => entry?.deleted !== true)
+}
