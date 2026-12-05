@@ -187,6 +187,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [prayerMigrationError,setPrayerMigrationError]=useState(false)
   const [prayerClock, setPrayerClock] = useState(() => new Date())
   const prayerDateKey = localDateKey(prayerClock, prayers?.timezone || deviceTimeZone())
+  // One source of truth for "which method is this": the provider's own method for the person's place,
+  // named when we know it. The Egyptian authority is only right for a manually chosen Egyptian city.
+  const methodPhrase = prayerMethodLabel(prayers?.method) || (prayers?.locationIsGps ? 'الحساب المعتمدة في منطقتك' : 'الهيئة المصرية العامة للمساحة')
   const [loadingPrayers, setLoadingPrayers] = useState(false)
   const [prayerLog, setPrayerLog] = useState(() => { const p = ls.get('rfq_prayer_log'); return p && typeof p === 'object' && !Array.isArray(p) ? p : {} })
 
@@ -1261,7 +1264,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </select>
             </div>
             {prayers?.gov&&!(city===''&&!prayers?.locationIsGps)&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
-            <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {prayerMethodLabel(prayers?.method)||(prayers?.locationIsGps?'الحساب المعتمدة في منطقتك':'الهيئة المصرية العامة للمساحة')}</p>
+            <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {methodPhrase}</p>
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {prayers.gov||'القاهرة'} ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<div role="alert" data-testid="prayer-gps-fallback" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><p className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مش متاحة، فبنعرض مواقيت {prayers.gov||'القاهرة'}.</p><button type="button" onClick={useMyLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">استخدم موقعي الحالي</button></div>}
             {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.</p>}</div>}
@@ -1287,7 +1290,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <p>المواقيت دي محسوبة على: {prayers?.gov||(city?PRAYER_CITIES.find(([v])=>v===city)?.[1]:'')||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):deviceTimeZone()}. لو انت مش في مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.</p>
               <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
             </details>
-            <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة {prayerMethodLabel(prayers?.method)||(prayers?.locationIsGps?'الحساب المعتمدة في منطقتك':'الهيئة المصرية العامة للمساحة')}. قارن المواقيت بأذان مسجدك المحلي.</p><p className="mt-2" data-testid="prayer-single-method">كل المواقيت الخمسة محسوبة بطريقة واحدة للبلد اللي انت فيه، والعصر مش محسوب بطريقة مختلفة عن الفجر والظهر والمغرب والعشاء.</p></details>
+            <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة {methodPhrase}. قارن المواقيت بأذان مسجدك المحلي.</p><p className="mt-2" data-testid="prayer-single-method">كل المواقيت الخمسة محسوبة بطريقة واحدة للبلد اللي انت فيه، والعصر مش محسوب بطريقة مختلفة عن الفجر والظهر والمغرب والعشاء.</p></details>
           </div>
           {fasting && (
             <div className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">
