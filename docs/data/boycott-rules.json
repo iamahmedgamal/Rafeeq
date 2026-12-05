@@ -1,6 +1,6 @@
 {
  "file": "rafeeq_corpus_rules",
- "version": "1.6",
+ "version": "1.7",
  "dated": "2026-12-05",
  "project": "Rafeeq brand verdict corpus",
  "rules": [
@@ -19,8 +19,9 @@
   {
    "id": "R-03",
    "name": "any-stake-test",
-   "text": "Any ownership share held by a boycotted company makes the product boycotted, controlling or not. Where the stake sits decides the row.",
-   "evidence": "Unilever retained 19.85% of The Magnum Ice Cream Company, so Miko and Magnum are YES (BX324); Coca-Cola holds 50% of the Rani brand owner."
+   "text": "Any ownership share held by a boycotted company makes the product boycotted, controlling or not. Where the stake sits decides the row. A majority financial owner counts exactly like a strategic one: an American fund holding the majority of a brand's owner flips the brand, whether or not the fund runs the business.",
+   "evidence": "Unilever retained 19.85% of The Magnum Ice Cream Company, so Miko and Magnum are YES (BX324); Coca-Cola holds 50% of the Rani brand owner.",
+   "precedent": "Subway Egypt (BX329-005) has carried Roark Capital, an American fund, in its US parent line since it was written; Betadine (BX416-001) follows the same reading, with TPG holding the majority of iNova."
   },
   {
    "id": "R-04",
@@ -165,6 +166,11 @@
    "version": "1.6",
    "date": "2026-12-05",
    "change": "R-16 narrowed to lists treated as sources of record; a consumer-site list does not flip a row (Ahmed's ruling on Indomie)."
+  },
+  {
+   "version": "1.7",
+   "date": "2026-12-05",
+   "change": "R-03 extended to financial owners: a majority fund owner counts like a strategic owner, per the Subway/Roark precedent and the Betadine row."
   }
  ]
 }

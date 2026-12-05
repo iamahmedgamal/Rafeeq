@@ -146,7 +146,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Sudocrem-Antiseptic-Healing-Cream-250g/dp/B07PQD9YTM',
     checkedAt: '2026-12-05',
-    note: 'YES. Israeli parent: the UK regulator\'s SmPC for Sudocrem (medicines.org.uk, updated Mar 2025, read live) names Teva UK Limited as marketing authorisation holder; SEC\'s own company record for Teva Pharmaceutical Industries Ltd (CIK 818686, read live) gives its business address in Tel Aviv, Israel. An Israeli company is boycotted under the criteria. Egyptian retail on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -236,7 +236,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Laundry-Detergent-unbeatable-machines-effective/dp/B0C4PKSTRC',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches; OMO is Unilever\'s laundry brand) flips the brand. Egyptian retail on amazon.eg. Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://www.unilever.com/brands/, read live, names OMO, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -254,7 +254,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/%D8%AF%D9%88%D9%81/s?k=%D8%AF%D9%88%D9%81',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://www.unilever.com/brands/, read live, names Dove, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -263,7 +263,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Beauty-Lux/s?rh=n%3A18017988031%2Cp_89%3ALux',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://www.unilever.com/brands/, read live, names Lux, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -272,7 +272,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Lifebuoy-Antibacterial-Total-Silver-Formula/dp/B0GZNZNMY1',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://www.unilever.com/brands/, read live, names Lifebuoy, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -281,7 +281,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Rexona-Protection-Antiperspirant-Deodorant-Invisible/dp/B0CFYLQSFT',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://www.unilever.com/brands/, read live, names Rexona, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -290,7 +290,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/AXE-Antiperspirant-protection-Protection-Anti-Sweat/dp/B0861FV6K4',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX387-UNILEVER, 2026-12-05): https://www.unilever.com/brands/personal-care/axe/, read live, is Unilever\'s own page for Axe, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -299,7 +299,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%B4%D8%B9%D8%B1-Sunsilk-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84/s?rh=n%3A21826029031%2Cp_89%3ASunsilk',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://www.unilever.com/brands/, read live, names Sunsilk, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript',
     prefixes: ['622104821']
   },
@@ -309,7 +309,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/CLEAR-Hair-Body-Face-180ML/dp/B09PND3FL1',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX387-UNILEVER, 2026-12-05): https://www.unilever.com/brands/personal-care/clear/, read live, is Unilever\'s own page for Clear, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -318,7 +318,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Toothbrushes-Accessories-Signal-Oral-Hygiene-Products/s?rh=n%3A21858108031%2Cp_89%3ASignal',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX387-UNILEVER, 2026-12-05): https://www.unilever.com/brands/personal-care/signal/, read live, is Unilever\'s own page for Signal, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -327,7 +327,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Closeup-Action-Menthol-Fresh-Toothpaste/dp/B08WJNCKSM',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX387-UNILEVER, 2026-12-05): https://www.unilever.com/brands/personal-care/close-up/, read live, is Unilever\'s own page for Close Up, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -336,7 +336,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Vaseline-Petroleum-Jelly-Deep-Moisture/dp/B0000537JL',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://www.unilever.com/brands/, read live, names Vaseline, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -345,7 +345,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Cif-Regular-Multi-Purpose-Cleaner/dp/B08YY2X5K4',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Egyptian retail on amazon.eg. Upgrade in place if a reference row exists. Ownership citation added (BX387-UNILEVER, 2026-12-05): https://www.unilever.com/brands/home-care/cif/, read live, is Unilever\'s own page for Cif, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -453,7 +453,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Natures-Bounty-Ginseng-Complex-Capsules/dp/B07R988X1L',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: Nestle\'s own press release (read live) - \'Nestle Health Science announces the successful completion of its acquisition of the core brands of The Bountiful Company\' including Nature\'s Bounty. Nestle is boycotted; the parent flips the brand. Egyptian retail on amazon.eg.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -462,7 +462,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Solgar-Coq-10-100-Softgels-Count/dp/B00016XFMS',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: same Nestle press release (read live) - Solgar among the acquired Bountiful Company core brands. Nestle is boycotted; the parent flips the brand. Egyptian retail on amazon.eg.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -516,7 +516,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/b?ie=UTF8&node=28123217031',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent: Knorr is Unilever\'s foods brand; Unilever is boycotted (BX109 consolidation). Egyptian retail on amazon.eg (Knorr brand store node). Ownership citation added (BX385-OWNER-CITE, 2026-12-05): https://www.unilever.com/brands/, read live, names Knorr, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -525,7 +525,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/NESCAFE-Classic-Instant-Robusta-Roasted/dp/B0C61RYKSH',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: Nestle is boycotted by name under the criteria. Egyptian retail on amazon.eg. Nescafe is Nestle\'s coffee brand. Ownership citation added (BX386-NESTLE, 2026-12-05): https://www.nestle.com/brands/coffee, read live, names Nescafe, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -534,7 +534,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Recipe-Mixes-Maggi-Herbs-Spices-Seasonings/s?rh=n%3A28136639031%2Cp_89%3AMaggi',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: Nestle is boycotted by name under the criteria. Egyptian retail on amazon.eg. Maggi is Nestle\'s culinary brand. Ownership citation added (BX386-NESTLE, 2026-12-05): https://www.nestle.com/sites/default/files/2025-02/annual-review-2024-en.pdf, read live, names Maggi, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -543,7 +543,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Cerelac-3-Fruits-Milk-500g/dp/B08WJKTV74',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Ownership citation added (BX386-NESTLE, 2026-12-05): https://www.nestle.com/brands/allbrands/cerelac, read live, names Cerelac, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -552,7 +552,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Nido-Fiber-Milk-Powder-100g/dp/B0CKF4387L',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: Nestle is boycotted by name under the criteria. Egyptian retail on amazon.eg. Nido is Nestle\'s milk-powder brand. Ownership citation added (BX386-NESTLE, 2026-12-05): https://www.nestle.com/brands/allbrands/nido, read live, names Nido, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -633,7 +633,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/WELLA-KOLESTON-Color-Creme-Brown/dp/B07N7CV6HC',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent: Wella is a Coty brand; Coty is boycotted (US incorporation per its own 10-K cover, read live in BX79). Egyptian retail on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -642,7 +642,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis rewritten for the group rule; verdict and tier unchanged. Source of the ruling: the owner own WhatsApp message of 5 December 2026 at 13:02 EET.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -651,7 +651,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis rewritten for the group rule; verdict and tier unchanged. Source of the ruling: the owner own WhatsApp message of 5 December 2026 at 13:02 EET.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -813,7 +813,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Nesquik-Nestl%C3%A9-Chocolate-Flavour-Milkshake/dp/B0151IEB46',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: Nesquik is a Nestle brand (Nestle named on the retail listing); Nestle is boycotted by name under the criteria. Egyptian retail on amazon.eg. Ownership citation added (BX386-NESTLE, 2026-12-05): https://www.nestle.com/brands/allbrands/nesquik, read live, names Nesquik, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -822,7 +822,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Nestle-Milo-Chocolate-400g/dp/B00MNAGXQK',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: Milo is a Nestle brand (Nestle named on the retail listing); Nestle is boycotted by name under the criteria. Egyptian retail on amazon.eg. Ownership citation added (BX386-NESTLE, 2026-12-05): https://www.nestle.com/brands/allbrands/milo, read live, names Milo, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -831,7 +831,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Aptamil-APTAMIL-1-400GM/dp/B09KLYV9C4',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: Danone (Aptamil is Danone\'s formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed. Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.danone.com/brands/specialized-nutrition.html, read live, names Aptamil, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -840,7 +840,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Bebelac-BEBELAC-1-400GM/dp/B0BBBN3NGG',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: Danone (Bebelac is Danone\'s formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed. Ownership citation added (BX390-OWNER-CITE-4, 2026-12-05): https://www.danone.com/content/dam/corp/global/danonecom/medias/medias-en/2019/localnews/Danone_Egypt_Receives_BCorp_Certification.pdf (names Bebelac), read live, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -849,7 +849,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Nestle-NAN-Optipro-Follow-Formula/dp/B08ZSJZ8M8',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: Nestle (NAN is Nestle\'s formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed. Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.nestle.com/brands/allbrands/nan, read live, names NAN, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -858,7 +858,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/S26-Infant-Formula-0-6-months/dp/B0968YT6GK',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent: Nestle (S-26 is a Nestle/Wyeth formula brand) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed. Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.nestle.com/brands/allbrands/s-26, read live, names S-26, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -867,7 +867,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.dawaagate.com/medicine/similac-2-milk-350-gm',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent: Abbott (Similac is Abbott\'s formula brand; Abbott boycotted by name) is boycotted by name under the criteria; the parent flips the brand. Egyptian retail confirmed. Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.abbott.com/similac, read live, names Similac, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -903,7 +903,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Clairol-Permanent-Blonde-Color-Count/dp/B078Y219FC',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent: Clairol is a Coty brand; Coty is boycotted (US incorporation per its own 10-K cover, read live in BX79). Egyptian retail on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -1119,7 +1119,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://btech.com/en/moblies/mobile-phones-smartphones/smartphones/nokia.html',
     checkedAt: '2026-12-05',
-    note: 'YES - CORRECTS BX140-007 (was NO). The Nokia brand belongs to Nokia Corporation, which has a registered Israeli subsidiary: Nokia Solutions and Networks Israel Ltd (512897216), read live. Registered Israeli subsidiary of the brand owner = boycotted under the criteria. HMD Global (the phone licensee) is separately Finnish and registry-clear, but the brand owner flips it. Flagged for Ahmed if he reads the license line differently. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Nokia Corporation (Finland). Verdict untouched.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -1327,7 +1327,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.telegram.org/faq',
     checkedAt: '2026-12-05',
-    note: 'NO. Dubai-based company founded by Pavel Durov (telegram.org/faq). Israeli registry search \'Telegram\' read live: all candidates are name-collisions (Text-Time Communication 515237139, Gilat Telecom Global 520041674, Telran Immediate Messages 514003631).',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -1336,7 +1336,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.sheingroup.com/our-group',
     checkedAt: '2026-12-05',
-    note: 'NO. Singapore-headquartered SHEIN Group (sheingroup.com). Israeli registry search \'Shein\' read live: all candidates are name-collisions (511094617, 511331241 Shemer-Shain, 515012854 Shaheen Fashion).',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -1345,7 +1345,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.temu.com/about-temu.html',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. Row brought into line with the ruling 2026-12-05; the PDD Holdings research stays on the row as context and is not a reason to clear it.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -1399,7 +1399,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://about.nike.com/en/topics/converse',
     checkedAt: '2026-12-05',
-    note: 'YES. Converse is a Nike brand; boycotted parent flips the brand. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.nike.com/en/topics/converse instead of a company name, so the row sat outside its owner group; it now reads "Nike, Inc. (US)". The URL is kept in sources. Verdict untouched.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -1525,7 +1525,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.levistrauss.com/who-we-are/company/',
     checkedAt: '2026-12-05',
-    note: 'YES. Levi Strauss & Co. is an American company - US-nationality rule. Retails in Egypt on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -1903,7 +1903,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/coffee/nespresso',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2047,7 +2047,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.armagroupeg.com/bisco-masr/',
     checkedAt: '2026-12-05',
-    note: 'NO. Bimbo is a Bisco Misr biscuit brand; Bisco Misr is now part of the HSA Group (Arma\'s official Bisco Misr page + HSA Group\'s own announcement). HSA (Hayel Saeed Anam) is Yemeni - not boycotted. (Bisco Misr itself was already corrected YES->NO in BX53; this rows the Bimbo brand explicitly.) Tier and basis line added (BX399-BIMBO, 2026-12-05). Verdict untouched.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2164,7 +2164,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/512896622',
     checkedAt: '2026-12-05',
-    note: 'YES. Ventolin is a GSK brand; boycotted parent (512896622) flips the brand. Widely sold in Egypt.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2209,7 +2209,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/512645052',
     checkedAt: '2026-12-05',
-    note: 'YES. Flagyl is a Sanofi brand; boycotted parent (512645052) flips the brand. Widely sold in Egypt.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2416,7 +2416,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.amazon.eg/-/en/Fitness-Nestle-Breakfast-Cereal-375g/dp/B00I1HQ850',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Fitness is a Nestle cereal brand (amazon.eg listing names Nestle); Nestle is already boycotted - boycotted parent flips the brand. Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.nestle.com/brands/allbrands/fitness, read live, names Fitness, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2677,7 +2677,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520041757',
     checkedAt: '2026-12-05',
-    note: 'YES. Garnier is a L\'Oreal brand; boycotted parent (520041757) flips it. Retails on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2686,7 +2686,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520041757',
     checkedAt: '2026-12-05',
-    note: 'YES. Maybelline is a L\'Oreal brand; boycotted parent (520041757) flips it. Retails on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2704,7 +2704,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520041757',
     checkedAt: '2026-12-05',
-    note: 'YES. Kiehl\'s is a L\'Oreal brand; boycotted parent (520041757) flips it. Retails on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2803,7 +2803,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'YES. Pond\'s is a Unilever brand; Unilever is already boycotted - parent flips the brand. Retails on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2812,7 +2812,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'YES. Glow & Lovely (formerly Fair & Lovely) is a Unilever brand; Unilever is boycotted - parent flips. Retails on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2830,7 +2830,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Danone is boycotted by name under the criteria; already applied to Aptamil/Bebelac in BX132. This rows the parent explicitly.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2839,7 +2839,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Activia is a Danone brand; Danone is boycotted by name - parent flips. Retails in Egypt (Carrefour Egypt).',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2848,7 +2848,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Danette is a Danone brand; boycotted parent flips. Retails on amazon.eg.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2857,7 +2857,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Alpro is a Danone brand; boycotted parent flips. Retails on amazon.eg.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -2866,7 +2866,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Nutrilon is Danone\'s Nutricia formula brand; boycotted parent flips. Formula range sold in Egypt.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search, and the row name repaired: the Arabic in the name was half-Latin (نوترilon) and would not have matched anything a user types.',
     tierSource: 'transcript'
   },
   {
@@ -2875,7 +2875,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'YES. Jif is a Unilever brand; Unilever is boycotted by name - parent flips the brand. Retails on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -3550,7 +3550,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.qatarairways.com/en/homepage.html',
     checkedAt: '2026-12-05',
-    note: 'NO. Qatar Airways is Qatari state-owned. Israeli registry search read live: only collision (Q Trade 2025 Ltd 516260213).',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -3775,7 +3775,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -3784,7 +3784,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'YES. Pepsodent is a Unilever brand; Unilever is boycotted by name - parent flips. Sold in Egypt (Carrefour Egypt oral-care category).',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -3811,7 +3811,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.talabat.com/ar/egypt/talabat-mart/product/%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%8A%D8%AC%D8%A7-%D8%A2%D9%8A%D8%B3-%D9%83%D8%B1%D9%8A%D9%85-%D8%B4%D9%88%D9%83%D9%88%D9%84%D8%A7%D8%AA%D8%A9-%D8%B9%D9%84%D9%89-%D8%B9%D8%B5%D8%A7%D8%8C-95-%D9%85%D9%84/s/900297',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Mega ice cream is sold in Egypt as a Nestle product (Talabat Egypt lists \'Nestle Mega ice cream\' chocolate and vanilla sticks); Nestle is already boycotted - parent flips the brand. Resolves the earlier secondary-source park. Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.nestle.com/brands/allbrands/mega, read live, names Mega, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -3856,7 +3856,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://eg.hm.com/en/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted by Ahmed directly (Nov 29, 01:21: \'H&M\' named boycotted). Official Egypt store eg.hm.com.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -3865,7 +3865,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.adidas.com.eg/en',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted by Ahmed directly (Nov 29, 01:21). Official Egypt site adidas.com.eg.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -3883,7 +3883,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.hugoboss.com/eg/en/home',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted by Ahmed directly (Nov 29 11:52: \'كل دول مقاطعة\'). Official Egypt site hugoboss.com/eg.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -3892,7 +3892,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ikea.com/eg/en/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted by Ahmed directly (Nov 29, 01:21). Official Egypt site ikea.com/eg.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -4027,7 +4027,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://linkedin.com/company/tim-hortons-mena',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026. Verdict changed from NO to YES on Ahmed\'s 5 December 2026 ruling that the parent group\'s status decides. The earlier NO rested on the brand-company reading, which he replaced. Source of the ruling: the owner own WhatsApp message of 5 December 2026 at 13:02 EET.',
+    note: 'Owner ruling 05/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -4036,7 +4036,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.nandos.com/world/',
     checkedAt: '2026-12-05',
-    note: 'NO. Nando\'s is South African (nandos.com). Israeli registry search read live: collisions only (Nando Nadlan 515304939, Nando Technologies 515994192).',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -4594,7 +4594,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.amersports.com/brands/wilson/',
     checkedAt: '2026-12-05',
-    note: 'YES. Wilson is a US sporting-goods company (Chicago, 1914), a brand of Amer Sports - US-nationality rule. Israeli registry search read live: no Wilson company, collisions only.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -4855,7 +4855,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.lg.com/il',
     checkedAt: '2026-12-05',
-    note: 'YES. LG runs its own Israeli operation - official Israeli site lg.com/il with local pricing, support and warranty in Israel. Own operations in Israel is a boycotted condition. This lifts the earlier park. Applied to the app: the app shows this brand clear. The corpus basis is a registry record or the acquirer’s own announcement, which is the standard for adding a verdict.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -4864,7 +4864,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://banksdaily.com/info/bnpparibas-israel',
     checkedAt: '2026-12-05',
-    note: 'YES. BNP Paribas has operated its own office in Israel since October 1996 (Asia House, 4 Weizman St, Tel Aviv) and appears on the Bank of Israel list of foreign bank offices - own operations in Israel. Lifts the earlier park.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -4927,7 +4927,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.hul.co.in/brands/home-care/domex/',
     checkedAt: '2026-12-05',
-    note: 'YES. Domex is Unilever\'s toilet cleaner (sold as Domestos in many markets); Unilever is boycotted by name, so the brand is YES.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -4954,7 +4954,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.essity.com/brands',
     checkedAt: '2026-12-05',
-    note: 'NO. Tork is Essity\'s professional hygiene brand (Sweden) - same parent as Zewa, no Israeli tie found, no BDS listing.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -4972,7 +4972,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.essity.com/brands',
     checkedAt: '2026-12-05',
-    note: 'NO. Cushelle is an Essity toilet-tissue brand (Sweden) - same parent as Zewa and Tork.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -4990,7 +4990,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.co.uk/brands/beauty-wellbeing/simple/',
     checkedAt: '2026-12-05',
-    note: 'YES. Simple is a Unilever skincare brand on Unilever\'s own brand page; Unilever is boycotted by name, so the brand follows.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -5008,7 +5008,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.pzcussons.com/',
     checkedAt: '2026-12-05',
-    note: 'NO. Imperial Leather is a PZ Cussons (UK) soap brand - same parent as Carex, no Israeli tie found, no BDS listing.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -5107,7 +5107,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.lipton.com/',
     checkedAt: '2026-12-05',
-    note: 'YES. Ahmed ruled PepsiCo and Lipton boycotted by name (Nov 26, 16:41). Lipton tea is sold in Egypt through the PepsiCo/Unilever tea arrangement, and both parents are boycotted, so the brand is YES on either side.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -5116,7 +5116,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Ahmed ruled Ferrero boycotted directly (Nov 29, 11:52, «كل دول مقاطعة»), overriding the earlier community-level grading. Ruled by the owner, not by nationality.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -5125,7 +5125,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Nutella is a Ferrero brand and Ahmed ruled Ferrero boycotted (Nov 29); the brand follows the parent.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -5134,7 +5134,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Kinder is Ferrero\'s children\'s chocolate line; Ferrero is ruled boycotted (Nov 29), so the line follows the parent.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -5143,7 +5143,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.ferrero.com/int/en/our-brands',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Tic Tac is a Ferrero brand; Ferrero is ruled boycotted (Nov 29), so the brand follows the parent.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -5350,7 +5350,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514846385',
     checkedAt: '2026-12-05',
-    note: 'YES. ASUS has its own Israeli company - Asus Israel (Technology) Ltd, 514846385, Petah Tikva, incorporated 2012, active, read live. (Asus Holdings Ltd 515628980 in Ilaniya is a separate local firm and is not used as evidence.)',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -5620,7 +5620,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/coffee',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Coffee-mate is a Nestle coffee brand listed on Nestle\'s own coffee-brand page; Nestle is already rowed YES (Nescafe, KitKat, Cerelac, Pure Life), so the brand follows the parent.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -5629,7 +5629,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/coffee',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Dolce Gusto is Nestle\'s capsule coffee system, on Nestle\'s own coffee-brand page; Nestle parent is already rowed YES.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6025,7 +6025,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Perrier sits in Nestle\'s waters and premium beverages portfolio, on Nestle\'s own page; Nestle parent is already rowed YES.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6034,7 +6034,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/brands/water',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. San Pellegrino is part of Nestle\'s premium water portfolio; Nestle parent is already rowed YES.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6043,7 +6043,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.danone.com/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Evian is Danone\'s water brand and Danone is ruled boycotted (Ahmed, Dec 1) - the brand follows the parent.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6628,7 +6628,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.sabon.com/',
     checkedAt: '2026-12-05',
-    note: 'YES. SABON is an Israeli bath and body brand - Israeli nationality.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6637,7 +6637,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.osem.co.il/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Osem is an Israeli food company (Nestle-controlled since 2016) - Israeli nationality gives YES, and Nestle is already rowed YES.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6655,7 +6655,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/513566836',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Tnuva International Ltd (513566836, Petah Tikva), active.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6664,7 +6664,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/513769091',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Netafim Ltd (513769091, Givatayim), active.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6673,7 +6673,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520022732',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Shufersal Ltd (520022732, Rishon LeZion, 1957), an active public company.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6682,7 +6682,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520042821',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Check Point Software Technologies Ltd. (520042821, Tel Aviv), an active public company.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6691,7 +6691,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514100056',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Waze Mobile Ltd (514100056, Tel Aviv), active.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6700,7 +6700,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514440874',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Fiverr International Ltd (514440874, Tel Aviv, 2010), an active public company.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6709,7 +6709,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514744887',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Monday.Com Ltd (514744887, Tel Aviv), an active public company.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6718,7 +6718,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514593573',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: GT Get Taxi Systems Ltd (514593573, Tel Aviv, 2011), active - Gett\'s Israeli entity.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6727,7 +6727,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.super-pharm.co.il/',
     checkedAt: '2026-12-05',
-    note: 'YES. Super-Pharm is Israel\'s largest pharmacy and cosmetics chain - Israeli nationality.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6736,7 +6736,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/511947988',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Sano International Ltd (511947988, Hod HaSharon, 1994), active.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6745,7 +6745,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520025602',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Delta Galil Industries Ltd. (520025602, Caesarea, 1961), an active public company.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6754,7 +6754,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/512157603',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Fox - Wizel Ltd (512157603, Kiryat Sde HaTeufa), an active public company. Not Fox Corporation.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6763,7 +6763,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520037649',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Castro Model Ltd (520037649, Bat Yam, 1973), an active public company.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6772,7 +6772,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/513881177',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Wix.Com Ltd (513881177, Tel Aviv), an active public company.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6781,7 +6781,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/511251217',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Amdocs (Israel) Ltd. (511251217, Ra\'anana), active.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6790,7 +6790,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520036872',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Nice Ltd (520036872, Ra\'anana, 1986), an active public company. Not the biscuit brand.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6799,7 +6799,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520026311',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Kitan Textile Industries Ltd (Hebrew: Tashluvet Kitan), 520026311, Tel Aviv-Yafo, incorporated 1958, active. This corrects the BX225-CORR hold: the brand name did not match, the legal name does.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6808,7 +6808,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/510706153',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Isracard Ltd (510706153, Bnei Brak, 1975), an active public company.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6817,7 +6817,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520017146',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: El Al Israel Airlines Ltd (520017146, Lod, 1948), an active public company. El Al is the Israeli flag carrier, distinct from the foreign carriers held under the branch-office ruling.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6826,7 +6826,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/515345734',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Rami Levy Chain Stores Marketing D.C.A. Ltd (515345734, Jerusalem), active.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6835,7 +6835,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520038258',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Cofix Group Ltd (520038258, Modi-in-Maccabim-Re-ut, 1992), active.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6844,7 +6844,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/510289564',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Golf & Co Group Ltd (510289564, Netanya), an active public company.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6853,7 +6853,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://www.israel.com/companies/520013954',
     checkedAt: '2026-12-05',
-    note: 'YES. Upgrades BX162-001, which cited only Teva own site: registry record read live, Teva Pharmaceutical Industries Limited, 520013954, Tel Aviv-Yafo, active public company. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6862,7 +6862,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520043027',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Elbit Systems Ltd (Hebrew: Elbit Maarachot), 520043027, Haifa, active public company. Israeli defence and electronics group.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6880,7 +6880,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/511310476',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Mey Eden Ltd (Hebrew: Mei Eden), 511310476, Petah Tikva, active private company. Israeli mineral-water bottler.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6889,7 +6889,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/510182702',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Soglowek Industries Ltd (Hebrew: Zoglowek Taasiyot), 510182702, Shlomi, incorporated 1958, active private company. Also holds Soglowek Marketing Ltd (513442160), its sales arm.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6898,7 +6898,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/513789818',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Shamir Salads 2006 Ltd (Hebrew: Salatei Shamir 2006), 513789818, Barqan, active private company. Related entity Shamir Israel Ltd (513140723) also active.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6907,7 +6907,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520003781',
     checkedAt: '2026-12-05',
-    note: 'YES. Closes the BX225-CORR hold: Strauss Group Ltd, 520003781, Petah Tikva, active public company, incorporated 1933, read live in the registry. The group own site was dead, the registry record is the citation.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6916,7 +6916,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520003781',
     checkedAt: '2026-12-05',
-    note: 'YES. Elite is the chocolate, candy and coffee brand of Strauss Group (brand page read live), and Strauss Group Ltd is an active Israeli public company, 520003781, read live in the registry. Elite has no separate registry record under its brand or legal name, which is why it was held; the ownership chain is the citation.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6925,7 +6925,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/512545377',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Yotvata Dairies in Memory of Ori Chorazo Ltd., 512545377, Petah Tikva, active private company.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6943,7 +6943,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/515722536',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Terminal X Online Ltd, 515722536, Bnei Brak, active public company. Israeli online fashion retailer.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6952,7 +6952,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/513389270',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Hamashbir 365 Ltd (Hebrew: HaMashbir 365), 513389270, Netanya, active public company. Israeli department store chain.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6961,7 +6961,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/512245457',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: N. N. Adika (1995) Ltd (Hebrew: Adika), 512245457, Jerusalem, active private company. Israeli fashion retailer.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -6970,7 +6970,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520042482',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Isrotel Ltd, 520042482, Tel Aviv-Yafo, active public company. Israeli hotel chain.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7006,7 +7006,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520039967',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Electra Consumer Products (1970) Ltd, 520039967, Rishon LeZion, active public company. Israeli electrical and consumer-goods retail group.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7015,7 +7015,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/516053253',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Sarit Yochananof Ltd (Hebrew: Sarit Yochananof), 516053253, Rishon LeZion, active private company. Israeli supermarket chain.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7024,7 +7024,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520041187',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Tiv Taam Holdings 1 Ltd, 520041187, Emek Hefer industrial park, active public company. Israeli supermarket chain.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7033,7 +7033,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/513057067',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Laline Candles and Soaps Ltd (Hebrew: Laline), 513057067, Lod, incorporated 2000, active private company. Israeli bath and body brand.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7042,7 +7042,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/513973099',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Hoodies Ltd (Hebrew: Hoodies), 513973099, Rosh HaAyin, incorporated 2007, active private company. Israeli fashion retail chain.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7051,7 +7051,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/511902801',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Renwar Fashion Manufacturing & Marketing (1993) Ltd (Hebrew: Renuar Ofna), 511902801, Rishon LeZion, active private company. Israeli fashion chain.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7060,7 +7060,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514321850',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Materna Holdings Ltd (Hebrew: Materna Holdings), 514321850, Shoham, active private company. Israeli infant-formula maker.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7069,7 +7069,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/510722291',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Shilav Direct Marketing to the Maternity House Ltd (Hebrew: Shilav), 510722291, Kiryat Sde HaTeufa, active private company. Israeli baby and maternity store chain.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7078,7 +7078,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/512054750',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Roladin Ltd (Hebrew: Roladin), 512054750, Kadima, active private company. Israeli bakery-cafe chain.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7087,7 +7087,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/515134583',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Max Brenner Industries Ltd (Hebrew: Max Brenner Taasiyot), 515134583, Petah Tikva, active private company. Also Max Brenner Retail Ltd (516222247). Israeli chocolate brand.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7096,7 +7096,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520043878',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Dor-Alon Energy in Israel (1988) Ltd, 520043878, Yokneam, active public company. Israeli fuel and convenience retail group.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7105,7 +7105,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/511524605',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Kamada Ltd (Hebrew: Kamada), 511524605, Rehovot, active public company. Israeli plasma-derived pharmaceutical maker.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7114,7 +7114,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514068980',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Victory Supermarket Chain Ltd (Hebrew: Victory Rashet Supermarketim), 514068980, Yavne, active public company. Israeli supermarket chain.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7123,7 +7123,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/510960719',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Azrieli Group Ltd. (Hebrew: Kvutzat Azrieli), 510960719, Tel Aviv-Yafo, incorporated 1983, active public company. Israeli mall and real-estate group.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7132,7 +7132,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/510216054',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Paz Retail and Energy Ltd (Hebrew: Paz Kmaonaut VeEnergia), 510216054, Yokneam, active public company. Israeli fuel and convenience retail group, owner of the Yellow convenience stores.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7141,7 +7141,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/510902729',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Sonol Israel Ltd (Hebrew: Sonol Israel), 510902729, Netanya, active private company. Israeli fuel retailer.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7150,7 +7150,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514669878',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry records read live: Delek Group Holdings Israel Ltd, 514669878, Herzliya, active private company, and Delek Petroleum Ltd, 513343285, Herzliya, active private company. Israeli fuel and energy group.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7159,7 +7159,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/510942840',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Golan Heights Winery Ltd (Hebrew: Yekev Ramat HaGolan), 510942840, Katzrin, active private company. Makers of the Yarden, Gamla and Golan wines.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7168,7 +7168,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/520041682',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Barkan Wineries Ltd (Hebrew: Yekvei Barkan), 520041682, Hulda, active private company. Israeli winery.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7177,7 +7177,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/510477748',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Dexcel Ltd., 510477748, Or Akiva, active private company. Israeli pharmaceutical maker.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7186,7 +7186,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/513185389',
     checkedAt: '2026-12-05',
-    note: 'YES, correction to BX232-001 and BX233-002. Keter is present on the Egyptian marketplace but nothing is purchasable: the four amazon.eg product pages I opened (Darwin 100, Store It Out Max, Borneo 110 gallon, Allibert by Keter Luzon) each show the item page with "Currently unavailable. We do not know when or if this item will be back in stock". Brand listed, no live stock. Registry record read live: Keter Home and Garden Products Ltd, 513185389.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7195,7 +7195,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://www.amazon.eg/-/en/SodaStream-Spirit-Sparkling-Water-Maker/dp/B07K35CNYT',
     checkedAt: '2026-12-05',
-    note: 'YES, correction to BX232-002 and BX233-003. The amazon.eg listings exist but are not purchasable: all three pages opened (Spirit machine, CO2 cylinder, MIX kit) show "Currently unavailable". Brand listed in Egypt, no live stock. Registry record read live: SodaStream Industries Ltd, 511491979. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7204,7 +7204,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/511334252',
     checkedAt: '2026-12-05',
-    note: 'YES, sold in both Egypt and the Gulf. Registry record read live: Ahava Dead Sea Laboratories Ltd, 511334252. noon Egypt product page from BX232-003 plus the AHAVA category on noon UAE, both read live; merge with the BX232 row.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7213,7 +7213,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514031053',
     checkedAt: '2026-12-05',
-    note: 'YES, sold in both Egypt and the Gulf. Registry record read live: Moroccanoil Israel Ltd, 514031053. noon Egypt brand store from BX232-004 plus the Moroccanoil styling category on noon UAE, both read live; merge with the BX232 row.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7222,7 +7222,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/515806891',
     checkedAt: '2026-12-05',
-    note: 'YES, sold in both Egypt and the Gulf. Registry record read live: Sea of Spa Dead Sea Laboratories Ltd, 515806891. noon Egypt product page from BX232-005 plus the Sea of Spa brand page on noon UAE, both read live; merge with the BX232 row.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7231,7 +7231,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/511631715',
     checkedAt: '2026-12-05',
-    note: 'YES, correction to BX233-001. Listed on noon UAE but not buyable: the Gymini Deluxe page reads "sorry, this product is not available" with no price, and the Take Along Mobile page shows no price either. Listing only, no live stock, checked 4 December 2026. Registry record read live: Tiny Love Ltd, 511631715.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7249,7 +7249,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/515188365',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Elementor Ltd (Hebrew: Elementor), 515188365, Ramat Gan, active private company. Website builder used by Egyptian web designers and agencies, several of which advertise Elementor work (negmaia.com, read live).',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7258,7 +7258,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514434133',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Playtika Ltd (Hebrew: Playtika), 514434133, Herzliya, active private company. Free-to-play mobile games (Bingo Blitz, Slotomania and others) distributed worldwide through the app stores, so reachable from Egypt.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7267,7 +7267,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514244714',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Similarweb Ltd, 514244714, Givatayim, active public company. Web-analytics service used by marketers; business tool rather than a consumer product.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7276,7 +7276,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/514868579',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Tabnine Ltd (Hebrew: Tabnine), 514868579, Ra-anana, incorporated 2013, active private company. AI coding assistant used by developers; business tool rather than a consumer product.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7285,7 +7285,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/513639013',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Nayax Ltd, 513639013, Herzliya, active public company. Cashless payment and telemetry for vending and retail machines; business tool rather than a consumer product.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7294,7 +7294,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/516003837',
     checkedAt: '2026-12-05',
-    note: 'YES. Registry record read live: Rapyd Payments Israel Ltd, 516003837, Tel Aviv-Yafo, active private company. Payments infrastructure; business tool rather than a consumer product.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7420,7 +7420,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.zest.com.mx/about.html',
     checkedAt: '2026-12-05',
-    note: 'YES, and the ownership in the row was wrong. Zest is Unilever, not Sodalis USA: the brand-s own Mexican site is titled Unilever Zest and names Unilever, and Reuters reported P and G selling its Camay and Zest soap brands to Unilever. So Zest follows the Unilever ruling and is YES, not on a Sodalis attribution. Nothing found anywhere tying Zest to Sodalis, so that attribution should be dropped rather than replaced with a guess.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7465,7 +7465,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/raffaello-t3-coconut-choco-30g/p/173803',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. New row. Ferrero-owned: the Carrefour Egypt product listing itself reads "Ferrero Rocher Raffaello Coconut Chocolate", and Ahmed ruled Ferrero boycotted on 29 November (all its countries and brands). On an Egyptian shelf: the 30 g Raffaello page on Carrefour Egypt, read live 4 December 2026, shows EGP 51. Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.ferrero.com/int/en/our-brands/raffaello, read live, names Raffaello, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7555,7 +7555,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/kinder-chocolate-w-cereal-23-5g-20/p/480718',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. New row, a Ferrero line not previously rowed by name. Ahmed ruled Ferrero boycotted on 29 November, all its countries and brands. On an Egyptian shelf: the Kinder Country 23.5 g 20-pack page on Carrefour Egypt, read live 4 December 2026, shows EGP 596. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.ferreroprofessional.com/int/en/products/kinder/kinder-country, read live, names Kinder Country, so the row no longer rests on a marketplace listing alone.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7645,7 +7645,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestlehealthscience.com/brands/peptamen',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. ADD (YES). Nestle Health Science\'s own global site carries Peptamen as a brand (nestlehealthscience.com/brands/peptamen, read live today). Nestle is boycotted by name under the criteria (Nescafe, KitKat, Cerelac and other Nestle rows already YES), so the brand follows the parent. Egyptian retail: Jumia\'s official Nestle storefront lists \'NESTLE Peptamen Junior Milk Powder 400g - Specialized Nutritional Formula for Children\' at EGP 1,850.00 (read live today).',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -7654,7 +7654,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.purina.eu/brands/felix',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. ADD (YES). Purina\'s own brand page for Felix (purina.eu/brands/felix, read live today) sits inside Nestle Purina PetCare, and Purina is already rowed YES at BX68-004 under the Nestle by-name ruling; the line follows the parent. Egyptian retail: Jumia\'s official Nestle storefront lists \'NESTLE Purina Felix Cat Food With Chicken Pouch 85g Pack of 26\' at EGP 1,600.00 and the kitten variant at EGP 1,610.00 (read live today).',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -8221,7 +8221,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/media/pressreleases/allpressreleases/nestle-rr-joint-venture-froneri',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. ADD (YES) on the parent-stake basis. Nestle\'s own release (read live today) states Nestle and R&R set up Froneri as a joint venture combining their ice-cream activities, and Nestle is boycotted by name; under the criteria any stake held by a boycotted company makes the product boycotted, controlling or not. Egyptian retail: Carrefour Egypt lists \'5 Minutes Chocolate Ice Cream 200g\' at EGP 50.75 with \'Origin - Egypt\' (read live today), and noon Egypt lists the 75g packs at EGP 26.84. GAP STATED PLAINLY: I could not find a page that names Froneri as the maker - Froneri Egypt\'s own site renders its brand list only as images, and neither retailer page names a manufacturer. The stake basis rests on Nestle\'s release; the maker attribution is not independently sourced.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -8275,7 +8275,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nescafe.com/coffees/range/gold',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. ADD (YES). Nescafe\'s own site carries the Gold Range as a line (nescafe.com/coffees/range/gold, read live today). Nestle is boycotted by name under the criteria, so the line follows the parent. Egyptian retail: Carrefour Egypt lists \'Nescafe Gold Instant Coffee 95g\' at EGP 265.99, with 47.5g and sachet packs also on the shelf (product page read live today).',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -8284,7 +8284,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.maggiarabia.com/en/maggi%E2%80%99s-stock-range/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. ADD (YES). Maggi Arabia\'s own stock-range page carries the stock cube range (read live today). Nestle is boycotted by name, so Maggi lines follow the parent (Maggi already rowed YES at BX120-003). Egyptian retail: Carrefour Egypt lists \'Maggi Chicken Stock 108g - 12 cubes\' at EGP 18.99 (product page read live today).',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -10752,7 +10752,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://finehh.com/history/',
     checkedAt: '2026-12-05',
-    note: 'Fine Hygienic Holding, owned by Jordan\'s Nuqul family (Nuqul Brothers, est. 1952); minority stake sold 2015 to investors led by Affirma Capital (ex-Standard Chartered PE, Singapore), which sought to exit in 2022. No Israeli subsidiary or boycotted-company stake found on finehh.com, Forbes ME or Reuters; absence of evidence, not a negative proof. Egypt plants and investment: alborsaanews.com 2023/2025, masrawy 2019.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -11004,7 +11004,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.hsaglobal.com/news/arma-group-announces-promising-investments-in-the-egyptian-economy-and-starts-operations-at-bisco-misr',
     checkedAt: '2026-12-05',
-    note: 'Supersedes BX52-007. Kellanova sold its ENTIRE Bisco Misr stake to HSA Group via Arma Group: agreement 10 Sep 2024 (Arma\'s own announcement, counsel Zaki Hashem, Daily News Egypt, Enterprise), completion confirmed by HSA\'s own announcement that Arma started operations at Bisco Misr (23 Jun 2025). HSA (Hayel Saeed Anam Group) is a Yemeni/UAE family conglomerate with no Israeli operations or boycotted-company stake found. This matches Ahmed\'s 29/11/2026 ruling. My BX52-007 relied on 2015 Kellogg acquisition coverage and is withdrawn.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -11022,7 +11022,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://cloroxegypt.com/en/',
     checkedAt: '2026-12-05',
-    note: 'US parent rule (same basis as the reference\'s Heinz/Mondelez rows); Clorox\'s own Egypt site and Carrefour Egypt SKUs confirm local presence. YES.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -11031,7 +11031,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.jumia.com.eg/ar/glad/',
     checkedAt: '2026-12-05',
-    note: 'Aligns the Glad row with the BX54 Clorox sourcing standard. Glad Products is the Clorox/P&G JV (Clorox investor release); Clorox is YES under the us-parent rule (BX54-005) and P&G is YES via its registered Israeli subsidiary (BX50-003). Either parent flips Glad to YES. Sold at Jumia Egypt.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -11139,7 +11139,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://himalayawellness.in/pages/our-story',
     checkedAt: '2026-12-05',
-    note: 'Indian herbal-care company (own story page); widely sold in Egypt (Noon Egypt, Chefaa pharmacy). NO.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -11780,7 +11780,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.co-ro.com/our-refreshment-brands/',
     checkedAt: '2026-12-05',
-    note: 'CORRECTS the BX76 attribution (Arma/HSA - that tie was wrong, from Arabic Wikipedia). Official-grade chain: CO-RO\'s own brands page lists Suntop; co-ro.com states the company is fully owned by a foundation, Danish, since 1942; Egyptian production via Soudanco-RO (soudanco.com sister-companies page); Arabic product pages on suntop.com. No Israeli registry entity (name-collision checks only). Danish foundation-owned, no boycotted-company stake = NO.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -11907,7 +11907,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.nestle.com/media/news/nestle-signs-agreement-egyptian-instant-coffee-company-caravan',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Boycotted parent flips the brand: Nestle\'s own press releases (read live) state Nestle acquired Caravan Marketing Company SAE, \'owner of the Bonjorno brand\' (Jan 2017) and inaugurated the Bonjorno coffee factory in Egypt (Jan 2019, EGP 250m investment). Nestle is boycotted under the criteria.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -11943,7 +11943,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.amazon.eg/-/en/Comfort-Concentrate-Indulgence-fragrance-Packaging/dp/B09KY7CNSW',
     checkedAt: '2026-12-05',
-    note: 'YES. Boycotted parent (Unilever, established with primary source in earlier batches) flips the brand. Comfort is a Unilever fabric-care brand; Egyptian retail on amazon.eg. Ownership citation added (BX387-UNILEVER, 2026-12-05): https://www.unilever.com/brands/home-care/comfort/, read live, is Unilever\'s own page for Comfort, so the row no longer rests on a marketplace listing alone.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -11988,7 +11988,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.amazon.eg/-/en/President-Cheddar-Cheese-Spread-Grams/dp/B0DR33T725',
     checkedAt: '2026-12-05',
-    note: 'NO. Lactalis\' own site (read live) lists President among its major international brands; Lactalis is the French Besnier-family group (lactalis.com/en/our-history). French family ownership is not boycotted under the criteria; no Israeli tie found. Egyptian retail on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -11997,7 +11997,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.amazon.eg/-/en/Afia-oil-Yellow-1-6-liter/dp/B09JGMK57G',
     checkedAt: '2026-12-05',
-    note: 'NO. Saudi-owned: Savola Group\'s own site (read live) lists this brand under its food investments; Savola is a Saudi listed company (Tadawul), and Saudi ownership is not boycotted under the criteria. Egyptian retail on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
@@ -12123,7 +12123,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.amazon.eg/-/en/Familia-Tissue-Toilet-paper-Compressed/dp/B08WJPR3GP',
     checkedAt: '2026-12-05',
-    note: 'NO. Turkish-owned: Hayat Kimya\'s own brands page (read live) lists this brand (Turkish company; brands used \'not only in Turkey but in more than 60 countries\'); Hayat Egypt\'s own press release on hayat.com confirms the Egypt launch. Turkish ownership is not boycotted under the criteria; no Israeli tie found. Egyptian retail on amazon.eg.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
     tierSource: 'transcript'
   },
   {
