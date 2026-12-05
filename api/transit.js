@@ -1,5 +1,5 @@
 import { requireStaff } from '../server/_auth.js'
-import { moderateTransitRoute, reviewTransitFare } from '../server/_transitModeration.js'
+import { applyTransitReport, dismissTransitReport, moderateTransitRoute, reviewTransitFare } from '../server/_transitModeration.js'
 import { applyCors } from '../server/_cors.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
 
-  const { action, routeId, reason, note = '', status, proposed = '', evidence = '', clear = false, expected } = req.body || {}
+  const { action, routeId, reportId, reason, note = '', status, proposed = '', evidence = '', clear = false, expected } = req.body || {}
   if (!isSafeId(routeId)) return res.status(400).json({ error: 'معرّف الخط مطلوب' })
   const path = `projects/${sa.project_id}/databases/(default)/documents`
   const base = `https://firestore.googleapis.com/v1/${path}`
@@ -51,6 +51,30 @@ export default async function handler(req, res) {
       const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
       const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
       const result = await reviewTransitFare({ base, path, headers, routeId, evidence, clear: clear === true, staff, expected })
+      if (result.error) return res.status(result.status).json({ error: result.error })
+      return res.status(200).json({ ok: true })
+    } catch (error) { return serverError(res, error) }
+  }
+
+  if (action === 'apply_report') {
+    const staff = await requireStaff(req, 'catalog')
+    if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+    try {
+      const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+      const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      const result = await applyTransitReport({ base, path, headers, routeId, reportId, evidence, staff, expected })
+      if (result.error) return res.status(result.status).json({ error: result.error })
+      return res.status(200).json({ ok: true, field: result.field, value: result.value })
+    } catch (error) { return serverError(res, error) }
+  }
+
+  if (action === 'dismiss_report') {
+    const staff = await requireStaff(req, 'catalog')
+    if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+    try {
+      const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+      const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      const result = await dismissTransitReport({ base, path, headers, reportId, note, staff })
       if (result.error) return res.status(result.status).json({ error: result.error })
       return res.status(200).json({ ok: true })
     } catch (error) { return serverError(res, error) }
@@ -189,3 +213,4 @@ export default async function handler(req, res) {
     return serverError(res, e)
   }
 }
+

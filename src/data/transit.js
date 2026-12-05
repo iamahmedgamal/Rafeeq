@@ -1275,17 +1275,23 @@ export const METRO_STATION_COORDS = Object.fromEntries((METRO_STATIONS || []).ma
 export const CTA_EPAYMENT_FARES = {
   "system": "منظومة الدفع المسبق (كروت طوالي) — تقسيم التذكرة حسب عدد محطات الركوب، بدأت 15/07/2026",
   "source": "مصراوي 2026-07-19 https://www.masrawy.com/news/news_egypt/details/2026/7/19/3019974/",
+  "officialNote": "محافظة القاهرة أعلنت إطلاق منظومة التحصيل الإلكتروني المسبق رسميًا 17/01/2026 (المرحلة الأولى 300 أتوبيس وتكتمل 1800 بنهاية 2027)، وتحتسب قيمة الرحلة حسب عدد المحطات بكروت مسبقة الدفع: https://www.cairo.gov.eg/ar/news/2026/c1e415f2fb964a33816cf31268b2e20b — البيان الرسمي يثبت المنظومة وطريقة التسعير، ومفيهوش جدول فئات التذاكر.",
+  "tiersSource": "فئات 13/8/5 للعادي و25/18 للمكيف منشورة في تغطية صحفية (مصراوي 2026-07-19) فقط؛ مفيش جدول رسمي منشور بالفئات على بوابة محافظة القاهرة حتى 05/12/2026، فالفئات نفسها مش موثقة رسميًا.",
+  "unconfirmed": true,
+  "unconfirmedNote": "السعر غير مؤكد: فئات التذاكر منشورة في تغطية صحفية فقط، ومفيش جدول رسمي منشور — راجع هيئة النقل العام قبل الاعتماد.",
   "tiers": [
     {
       "type": "عادي",
-      "full": "13 ج",
-      "half": "8 ج",
-      "quarter": "5 ج"
+      "confirmed": false,
+      "full": "13 ج (غير مؤكد)",
+      "half": "8 ج (غير مؤكد)",
+      "quarter": "5 ج (غير مؤكد)"
     },
     {
       "type": "مكيف",
-      "full": "25 ج",
-      "half": "18 ج",
+      "confirmed": false,
+      "full": "25 ج (غير مؤكد)",
+      "half": "18 ج (غير مؤكد)",
       "quarter": null
     }
   ],
@@ -1687,3 +1693,4 @@ export const GIZA_INTERNAL_SERVICE_SHEET = {
 // of the sheet on readAt), so it is labelled datasetCheckedAt and is not a per-row re-check.
 // This is press-hosted imagery of an official document, not a primary official page.
 export const GIZA_INTERNAL_SERVICE_SHEET_SOURCED = { ...GIZA_INTERNAL_SERVICE_SHEET, rows: GIZA_INTERNAL_SERVICE_SHEET.rows.map(r => ({ ...r, source: r.sourceImage, datasetCheckedAt: GIZA_INTERNAL_SERVICE_SHEET.readAt })) }
+

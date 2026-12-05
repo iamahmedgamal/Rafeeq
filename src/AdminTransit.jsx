@@ -9,7 +9,7 @@ import { Button, PageHeader } from './admin/ui'
 import { useEffect, useState,useRef } from 'react'
 import { collection, getDocsFromServer, limit, orderBy, query,startAfter } from 'firebase/firestore'
 import { db } from './firebase'
-import { ROUTE_STATUSES } from './utils/transitModeration'
+import { ROUTE_STATUSES, REPORT_REASONS, REPORT_STATUSES, canApplyReport, fareEvidenceValid, proposalValue } from './utils/transitModeration'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 
@@ -23,6 +23,7 @@ export default function AdminTransit() {
   const [proposal,setProposal]=useState(null),[reviewError,setReviewError]=useState('')
   const reviewLock=useRef(false),readLocks=useRef({}),readEpoch=useRef({}),mounted=useRef(true)
   const [pages,setPages]=useState({routes:{state:'idle'},reports:{state:'idle'}}),[routeSearch,setRouteSearch]=useState(''),[reportSearch,setReportSearch]=useState('')
+  const [reportEvidence,setReportEvidence]=useState({}),[reportDecision,setReportDecision]=useState(null),[reportError,setReportError]=useState('')
 
   const loadPage=async(key,append=false)=>{
     if(readLocks.current[key])return
@@ -40,7 +41,7 @@ export default function AdminTransit() {
   }
   const load=async()=>{setLoadState('loading');await Promise.all([loadPage('routes'),loadPage('reports')]);if(mounted.current)setLoadState('ready')}
   useEffect(()=>{mounted.current=true;load();return()=>{mounted.current=false;readEpoch.current.routes++;readEpoch.current.reports++}},[]) // eslint-disable-line react-hooks/exhaustive-deps
-  useAdminDraftProtection(!!proposal,!!reviewing)
+  useAdminDraftProtection(!!proposal||!!reportDecision,!!reviewing)
 
   const reviewFare = async (route, clear) => {
     if(reviewLock.current)return;reviewLock.current=true
@@ -66,6 +67,27 @@ export default function AdminTransit() {
       setProposal(null);await load()
     } catch(error) { setReviewError(error.message||'تعذر تحديث حالة الخط.') }
     finally { setReviewing('');reviewLock.current=false }
+  }
+
+
+  const decideReport = async (decision) => {
+    if(reviewLock.current)return;reviewLock.current=true
+    setReviewing(decision.report.id);setReportError('');setReviewMsg('')
+    try{
+      const route=routes.find(row=>row.id===decision.report.routeId)
+      const result=await adminApi('/api/transit',{
+        action:decision.kind==='apply'?'apply_report':'dismiss_report',
+        routeId:decision.report.routeId,
+        reportId:decision.report.id,
+        evidence:decision.kind==='apply'?(reportEvidence[decision.report.id]||''):'',
+        note:decision.note||'',
+        expected:route?transitReviewBinding(route):null
+      })
+      if(!result.ok)throw new Error(result.error)
+      setReviewMsg(decision.kind==='apply'?'اتطبق التصحيح بعد المراجعة، والبلاغ اتقفل.':'اترفض البلاغ من غير تغيير بيانات الخط.')
+      setReportDecision(null);await load()
+    }catch(error){setReportError(error.message||'تعذر حفظ قرار البلاغ.')}
+    finally{setReviewing('');reviewLock.current=false}
   }
 
   const shownRoutes=routes.filter(row=>[row.id,row.name,row.origin,row.destination,row.status].some(v=>catalogSearchKey(v).includes(catalogSearchKey(routeSearch))))
@@ -115,6 +137,7 @@ export default function AdminTransit() {
         {pages.routes.more&&<Button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={()=>loadPage('routes',true)}>تحميل 50 اقتراح آخر</Button>}
       </div>
 
+      <ConfirmModal open={!!reportDecision} title={reportDecision?.kind==='apply'?'تطبيق تصحيح من بلاغ: '+(reportDecision?.report.routeName||''):'رفض بلاغ: '+(reportDecision?.report.routeName||'')} message={reportDecision?`البلاغ: ${reportDecision.report.id}. ${REPORT_REASONS.find(x=>x.id===reportDecision.report.reason)?.label||reportDecision.report.reason}. ${reportDecision.kind==='apply'?'هيظهر للمستخدمين بعد الحفظ: '+(reportDecision.field==='fare'?`أجرة «${reportDecision.value}» مع مراجعة مصدرها «${reportEvidence[reportDecision.report.id]||''}»`:`محطات «${(reportDecision.value||[]).join(' · ')}»`)+'. أي تغيير في بيانات الخط من حد تاني هيوقف القرار.':'الخط مش هيتغير، والبلاغ هيتقفل كمرفوض.'}`:''} confirmDisabled={!!reviewing||!!reportError} cancelDisabled={!!reviewing} error={reportError} onCancel={()=>{if(!reviewing)setReportDecision(null)}} onConfirm={()=>decideReport(reportDecision)}/>
       <div className={card + ' space-y-2'}>
         <h3 className="text-sm font-bold">بلاغات الخطوط ({reports.length} محمّل)</h3>
         <p className="text-xs">ترتيب ثابت بالهوية. 40 سجل في الدفعة، البحث في المحمّل فقط، مش عدد البلاغات الكلي.</p>
@@ -123,15 +146,37 @@ export default function AdminTransit() {
         {pages.reports.state==='error'&&<p role="alert">قراءة بلاغات الخطوط فشلت. القائمة المحفوظة ممكن تكون قديمة.</p>}
         <Button disabled={!!reviewing||pages.reports.state==='loading'} onClick={()=>loadPage('reports')}>تحديث البلاغات</Button>
         {pages.reports.state==='ready'&&!shownReports.length&&<p>مفيش بلاغات مطابقة في السجلات المحمّلة.</p>}
-        {shownReports.map(p => (
-          <div key={p.id} className="rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-xs">
-            <p className="font-bold">{p.routeName} · {p.reason}</p>
+        {shownReports.map(p => {
+          const route=routes.find(row=>row.id===p.routeId)
+          const check=canApplyReport(p,route)
+          const st=REPORT_STATUSES[p.status||'open']||REPORT_STATUSES.open
+          const reasonLabel=REPORT_REASONS.find(x=>x.id===p.reason)?.label||p.reason
+          const proposed=proposalValue(p.reason,p.proposed)
+          return (
+          <div key={p.id} className="space-y-1.5 rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-xs">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-bold">{p.routeName} · {reasonLabel}</span>
+              <span className="font-bold">{st.label}</span>
+            </div>
             {p.proposed && <p className="font-semibold">المقترح: {p.proposed}</p>}
             {p.note && <p className="text-slate-600">{p.note}</p>}
+            <p className="text-slate-500 dark:text-slate-400">الخط: {p.routeId}{route?` · المعروض الآن: ${route.fare||'بدون أجرة'}${route.status?` · ${ROUTE_STATUSES[route.status]?.label||route.status}`:''}`:' · مش محمّل في القائمة'}</p>
+            {p.resolution?.by && <p className="text-slate-500 dark:text-slate-400">قرار: {p.resolution.by} · {String(p.resolution.at||'').slice(0,10)}</p>}
+            {(p.status||'open')==='open' && <>
+              {check.ok && check.field==='fare' && <input aria-label="مصدر مراجعة الأجرة المقترحة" className="w-full rounded-lg border border-slate-300 bg-white px-2 py-1 dark:border-night-line dark:bg-night-2" placeholder="مصدر مراجعة الأجرة وتاريخه (10 أحرف على الأقل)" value={reportEvidence[p.id] || ''} onChange={e => setReportEvidence({ ...reportEvidence, [p.id]: e.target.value })} />}
+              {!check.ok && <p className="text-slate-500 dark:text-slate-400">مينفعش يتطبق: {check.reason}</p>}
+              {check.ok && <p className="text-slate-600">هيتغيّر: {check.field==='fare'?`الأجرة من «${route?.fare||'بدون'}» إلى «${check.value}»`:`المحطات من «${(route?.stops||[]).join(' · ')||'بدون'}» إلى «${check.value.join(' · ')}»`}</p>}
+              <div className="flex flex-wrap gap-1.5">
+                <button disabled={!!reviewing||!check.ok||pages.reports.state!=='ready'||(check.field==='fare'&&!fareEvidenceValid(reportEvidence[p.id]))} onClick={() => { setReportError(''); setReportDecision({ report: p, kind: 'apply', field: check.field, value: proposed }) }} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تطبيق التصحيح بعد المراجعة</button>
+                <button disabled={!!reviewing||pages.reports.state!=='ready'} onClick={() => { setReportError(''); setReportDecision({ report: p, kind: 'dismiss', note: '' }) }} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض البلاغ</button>
+              </div>
+            </>}
           </div>
-        ))}
+          )
+        })}
         {pages.reports.more&&<Button disabled={!!reviewing||pages.reports.state!=='ready'} onClick={()=>loadPage('reports',true)}>تحميل 40 بلاغ آخر</Button>}
       </div>
     </div>
   )
 }
+
