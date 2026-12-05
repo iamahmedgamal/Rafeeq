@@ -1,0 +1,365 @@
+{
+ "schema": "rafeeq-licences/1",
+ "generated": "2026-12-05",
+ "app": {
+  "name": "Rafeeq",
+  "version": "2.10.54",
+  "build": 391
+ },
+ "note": "One entry per class of shipped asset. build.py renders this into the licences page, the Markdown and the About line. Edit this file, never the output.",
+ "licences": [
+  {
+   "id": "OFL-1.1",
+   "name": "SIL Open Font License 1.1",
+   "url": "https://openfontlicense.org/",
+   "text": "texts/OFL-1.1.txt"
+  },
+  {
+   "id": "ISC",
+   "name": "ISC License",
+   "url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+   "text": "texts/ISC.txt"
+  },
+  {
+   "id": "MIT",
+   "name": "MIT License",
+   "url": "https://github.com/feathericons/feather/blob/main/LICENSE",
+   "text": "texts/MIT.txt"
+  },
+  {
+   "id": "CC0-1.0",
+   "name": "Creative Commons Zero 1.0",
+   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "text": "texts/CC0-1.0.txt"
+  },
+  {
+   "id": "CC-BY-4.0",
+   "name": "Creative Commons Attribution 4.0",
+   "url": "https://creativecommons.org/licenses/by/4.0/",
+   "text": "texts/CC-BY-4.0.txt"
+  },
+  {
+   "id": "CC-BY-SA-3.0",
+   "name": "Creative Commons Attribution-ShareAlike 3.0",
+   "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "text": "texts/CC-BY-SA-3.0.txt"
+  },
+  {
+   "id": "CC-BY-SA-4.0",
+   "name": "Creative Commons Attribution-ShareAlike 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "text": "texts/CC-BY-SA-4.0.txt"
+  }
+ ],
+ "statement": {
+  "id": "trademark",
+  "title": {
+   "ar": "العلامات التجارية",
+   "en": "Trademarks"
+  },
+  "text": {
+   "ar": "الصور والشعارات التجارية في رفيق مملوكة لأصحابها، وتُعرض هنا للتعريف بالشركة أو المنتج فقط، في دليل المقاطعة والبدائل. لا تدّعي رفيق أي ملكية لها ولا أي ترخيص من أصحابها، ولا يعني عرضها أنهم يوافقون على التطبيق أو على ما يقوله عنه.",
+   "en": "The brand logos and marks in Rafeeq belong to their owners. They appear only to identify the company or product they belong to, in the boycott and alternatives guide. Rafeeq claims no ownership of them and holds no licence from their owners, and showing them does not mean the owners endorse the app or anything it says."
+  }
+ },
+ "entries": [
+  {
+   "id": "alexandria",
+   "title": {
+    "ar": "خط الإسكندرية",
+    "en": "Alexandria typeface"
+   },
+   "licence": "OFL-1.1",
+   "attributionRequired": true,
+   "credit": {
+    "ar": "خط الإسكندرية، حقوق النشر 2022 لمؤلفي مشروع الإسكندرية، بترخيص SIL Open Font License 1.1.",
+    "en": "Alexandria, Copyright 2022 The Alexandria Project Authors, under the SIL Open Font License 1.1."
+   },
+   "source": "https://fonts.google.com/specimen/Alexandria",
+   "assets": [
+    "assets/public/assets/alexandria-arabic-400-normal-D5pDyOgi.woff",
+    "assets/public/assets/alexandria-arabic-400-normal-DeffmtNo.woff2",
+    "assets/public/assets/alexandria-arabic-500-normal-BNWkkXRX.woff",
+    "assets/public/assets/alexandria-arabic-500-normal-Dphr8v-Z.woff2",
+    "assets/public/assets/alexandria-arabic-600-normal-CG1onHtq.woff2",
+    "assets/public/assets/alexandria-arabic-600-normal-Cuiz3iHe.woff",
+    "assets/public/assets/alexandria-arabic-700-normal-D0In6rsA.woff2",
+    "assets/public/assets/alexandria-arabic-700-normal-DzvlhbG_.woff",
+    "assets/public/assets/alexandria-latin-400-normal-B5n5wvSf.woff2",
+    "assets/public/assets/alexandria-latin-400-normal-MkoPfOyj.woff",
+    "assets/public/assets/alexandria-latin-700-normal-9QjHO7f_.woff2",
+    "assets/public/assets/alexandria-latin-700-normal-BBRdbUeB.woff"
+   ]
+  },
+  {
+   "id": "lucide",
+   "title": {
+    "ar": "أيقونات Lucide",
+    "en": "Lucide icons"
+   },
+   "licence": "ISC",
+   "alsoLicences": [
+    "MIT"
+   ],
+   "attributionRequired": true,
+   "credit": {
+    "ar": "أيقونات Lucide، حقوق النشر لمؤلفي Lucide، بترخيص ISC، والجزء المشتق من Feather بترخيص MIT لحقوق Cole Bemis.",
+    "en": "Lucide icons, Copyright Lucide Icons and Contributors, ISC License; the Feather-derived subset, Copyright Cole Bemis, MIT License."
+   },
+   "source": "https://lucide.dev/",
+   "assets": [
+    "bundled inside assets/public/assets/*.js as inline SVG, lucide-react 0.383.0"
+   ]
+  },
+  {
+   "id": "simple-icons",
+   "title": {
+    "ar": "أيقونات العلامات من Simple Icons",
+    "en": "Brand icons from Simple Icons"
+   },
+   "licence": "CC0-1.0",
+   "attributionRequired": false,
+   "credit": {
+    "ar": "أيقونات العلامات مأخوذة من Simple Icons، وهي تحت CC0 1.0. أسماء العلامات وشعاراتها تظل ملكًا لأصحابها.",
+    "en": "Brand icons taken from Simple Icons, released under CC0 1.0. Brand names and logos remain the property of their owners."
+   },
+   "source": "https://simpleicons.org/",
+   "assets": [
+    "assets/public/brand-logos/adidas.svg",
+    "assets/public/brand-logos/airbnb.svg",
+    "assets/public/brand-logos/bookingdotcom.svg",
+    "assets/public/brand-logos/burgerking.svg",
+    "assets/public/brand-logos/carrefour.svg",
+    "assets/public/brand-logos/cocacola.svg",
+    "assets/public/brand-logos/dell.svg",
+    "assets/public/brand-logos/expedia.svg",
+    "assets/public/brand-logos/google.svg",
+    "assets/public/brand-logos/handm.svg",
+    "assets/public/brand-logos/hp.svg",
+    "assets/public/brand-logos/ikea.svg",
+    "assets/public/brand-logos/intel.svg",
+    "assets/public/brand-logos/kfc.svg",
+    "assets/public/brand-logos/kodak.svg",
+    "assets/public/brand-logos/mcdonalds.svg",
+    "assets/public/brand-logos/netflix.svg",
+    "assets/public/brand-logos/nike.svg",
+    "assets/public/brand-logos/reebok.svg",
+    "assets/public/brand-logos/ring.svg",
+    "assets/public/brand-logos/scania.svg",
+    "assets/public/brand-logos/siemens.svg",
+    "assets/public/brand-logos/spotify.svg",
+    "assets/public/brand-logos/starbucks.svg",
+    "assets/public/brand-logos/tide.svg",
+    "assets/public/brand-logos/unilever.svg",
+    "assets/public/brand-logos/volvo.svg",
+    "assets/public/brand-logos/wix.svg",
+    "assets/public/brand-logos/zara.svg"
+   ]
+  },
+  {
+   "id": "commons-doritos",
+   "title": {
+    "ar": "شعار دوريتوس",
+    "en": "Doritos logo"
+   },
+   "licence": "CC-BY-4.0",
+   "attributionRequired": true,
+   "credit": {
+    "ar": "شعار دوريتوس من ويكيميديا كومنز، ملف Logo Doritos.png، بترخيص CC BY 4.0.",
+    "en": "Doritos logo from Wikimedia Commons, File:Logo Doritos.png, CC BY 4.0."
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Logo_Doritos.png",
+   "assets": [
+    "assets/public/brand-logos/commons-doritos.webp"
+   ]
+  },
+  {
+   "id": "commons-dove",
+   "title": {
+    "ar": "شعار دوف",
+    "en": "Dove logo"
+   },
+   "licence": "CC-BY-SA-3.0",
+   "attributionRequired": true,
+   "credit": {
+    "ar": "شعار دوف من ويكيميديا كومنز، ملف Dove-logo-2012.png، تصوير FSFE، بترخيص CC BY-SA 3.0.",
+    "en": "Dove logo from Wikimedia Commons, File:Dove-logo-2012.png, by FSFE, CC BY-SA 3.0."
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Dove-logo-2012.png",
+   "assets": [
+    "assets/public/brand-logos/commons-dove.webp"
+   ]
+  },
+  {
+   "id": "commons-persil",
+   "title": {
+    "ar": "شعار بيرسيل",
+    "en": "Persil logo"
+   },
+   "licence": "CC-BY-SA-4.0",
+   "attributionRequired": true,
+   "credit": {
+    "ar": "شعار بيرسيل من ويكيميديا كومنز، ملف Persil Logo.svg، تصوير Frau Herzog، بترخيص CC BY-SA 4.0.",
+    "en": "Persil logo from Wikimedia Commons, File:Persil Logo.svg, by Frau Herzog, CC BY-SA 4.0."
+   },
+   "source": "https://commons.wikimedia.org/wiki/File:Persil_Logo.svg",
+   "assets": [
+    "assets/public/brand-logos/commons-persil.svg"
+   ]
+  },
+  {
+   "id": "commons-public-domain",
+   "title": {
+    "ar": "شعارات من ويكيميديا كومنز تحت الملكية العامة",
+    "en": "Wikimedia Commons logos in the public domain"
+   },
+   "licence": null,
+   "attributionRequired": false,
+   "credit": {
+    "ar": "شعارات مأخوذة من ويكيميديا كومنز ومصنّفة ملكية عامة. لا تحتاج نسبة، والعلامات التجارية تظل لأصحابها.",
+    "en": "Logos taken from Wikimedia Commons and marked public domain. No attribution needed; trademarks stay with their owners."
+   },
+   "source": "https://commons.wikimedia.org/",
+   "assets": [
+    "assets/public/brand-logos/commons-7up.svg",
+    "assets/public/brand-logos/commons-activia.webp",
+    "assets/public/brand-logos/commons-aquafina.svg",
+    "assets/public/brand-logos/commons-axa.svg",
+    "assets/public/brand-logos/commons-braun.svg",
+    "assets/public/brand-logos/commons-caltex.webp",
+    "assets/public/brand-logos/commons-cheetos.svg",
+    "assets/public/brand-logos/commons-chevron.svg",
+    "assets/public/brand-logos/commons-dasani.svg",
+    "assets/public/brand-logos/commons-disneyplus.svg",
+    "assets/public/brand-logos/commons-fanta.svg",
+    "assets/public/brand-logos/commons-galaxy.webp",
+    "assets/public/brand-logos/commons-hewlettpackardenterprise.svg",
+    "assets/public/brand-logos/commons-hugo.svg",
+    "assets/public/brand-logos/commons-kelloggs.svg",
+    "assets/public/brand-logos/commons-knorr.svg",
+    "assets/public/brand-logos/commons-kraft.svg",
+    "assets/public/brand-logos/commons-lipton.svg",
+    "assets/public/brand-logos/commons-lux.webp",
+    "assets/public/brand-logos/commons-maggi.svg",
+    "assets/public/brand-logos/commons-marlboro.svg",
+    "assets/public/brand-logos/commons-mars.svg",
+    "assets/public/brand-logos/commons-marvel.svg",
+    "assets/public/brand-logos/commons-microsoft.svg",
+    "assets/public/brand-logos/commons-mirinda.svg",
+    "assets/public/brand-logos/commons-oreo.svg",
+    "assets/public/brand-logos/commons-philips.svg",
+    "assets/public/brand-logos/commons-pizzahut.svg",
+    "assets/public/brand-logos/commons-pringles.webp",
+    "assets/public/brand-logos/commons-rexona.svg",
+    "assets/public/brand-logos/commons-snickers.svg",
+    "assets/public/brand-logos/commons-sprite.svg",
+    "assets/public/brand-logos/commons-sunsilk.webp",
+    "assets/public/brand-logos/commons-texaco.svg",
+    "assets/public/brand-logos/commons-trident.webp",
+    "assets/public/brand-logos/commons-twix.svg",
+    "assets/public/brand-logos/commons-vaseline.svg"
+   ]
+  },
+  {
+   "id": "brand-marks",
+   "title": {
+    "ar": "شعارات الشركات والمنتجات",
+    "en": "Company and product marks"
+   },
+   "licence": null,
+   "attributionRequired": false,
+   "statement": "trademark",
+   "credit": {
+    "ar": "شعارات مملوكة لأصحابها، تُعرض للتعريف فقط.",
+    "en": "Marks owned by their owners, shown for identification only."
+   },
+   "source": "brand sites and brand media libraries, recorded per file in FIRST_PARTY_SOURCES.json and COMPANY_IDENTITY_SOURCES.json",
+   "assets": [
+    "assets/public/brand-logos/firstparty-amazon.svg",
+    "assets/public/brand-logos/firstparty-ariel.png",
+    "assets/public/brand-logos/firstparty-cadbury.svg",
+    "assets/public/brand-logos/firstparty-danone.png",
+    "assets/public/brand-logos/firstparty-dominos.svg",
+    "assets/public/brand-logos/firstparty-glad.png",
+    "assets/public/brand-logos/firstparty-hardees.svg",
+    "assets/public/brand-logos/firstparty-headshoulders.svg",
+    "assets/public/brand-logos/firstparty-johnsonjohnson.svg",
+    "assets/public/brand-logos/firstparty-krispykreme.svg",
+    "assets/public/brand-logos/firstparty-larocheposay.png",
+    "assets/public/brand-logos/firstparty-lays.svg",
+    "assets/public/brand-logos/firstparty-loreal.svg",
+    "assets/public/brand-logos/firstparty-nescafe.png",
+    "assets/public/brand-logos/firstparty-omo.png",
+    "assets/public/brand-logos/firstparty-pantene.svg",
+    "assets/public/brand-logos/firstparty-papajohns.png",
+    "assets/public/brand-logos/firstparty-pepsi.png",
+    "assets/public/brand-logos/firstparty-pepsico.png",
+    "assets/public/brand-logos/firstparty-remax.svg",
+    "assets/public/brand-logos/firstparty-schweppes.svg",
+    "assets/public/brand-logos/firstparty-sodastream.png",
+    "assets/public/brand-logos/firstparty-sunlight.jpg",
+    "assets/public/brand-logos/firstparty-teva.svg",
+    "assets/public/brand-logos/company-abuauf.webp",
+    "assets/public/brand-logos/company-beyti.webp",
+    "assets/public/brand-logos/company-bisco-misr.webp",
+    "assets/public/brand-logos/company-corona-chocolate.webp",
+    "assets/public/brand-logos/company-domty.webp",
+    "assets/public/brand-logos/company-edita.webp",
+    "assets/public/brand-logos/company-juhayna.webp",
+    "assets/public/brand-logos/company-lamar.webp",
+    "assets/public/brand-logos/company-obourland.webp",
+    "assets/public/brand-logos/company-richbake.webp",
+    "assets/public/brand-logos/company-spiro-spathis.webp",
+    "assets/public/brand-logos/company-v7.webp",
+    "assets/public/brand-logos/batch2-axe.png",
+    "assets/public/brand-logos/batch2-comfort.png",
+    "assets/public/brand-logos/batch2-dettol.png",
+    "assets/public/brand-logos/batch2-dina-farms.png",
+    "assets/public/brand-logos/batch2-eva.png",
+    "assets/public/brand-logos/batch2-faragalla.png",
+    "assets/public/brand-logos/batch2-finish.png",
+    "assets/public/brand-logos/batch2-fresh.png",
+    "assets/public/brand-logos/batch2-harpic.png",
+    "assets/public/brand-logos/batch2-heinz.png",
+    "assets/public/brand-logos/batch2-kiriazi.png",
+    "assets/public/brand-logos/batch2-kitkat.png",
+    "assets/public/brand-logos/batch2-lifebuoy.png",
+    "assets/public/brand-logos/batch2-molfix.png",
+    "assets/public/brand-logos/batch2-molped.png",
+    "assets/public/brand-logos/batch2-olay.png",
+    "assets/public/brand-logos/batch2-olympic-electric.png",
+    "assets/public/brand-logos/batch2-oxi.png",
+    "assets/public/brand-logos/batch2-pampers.png",
+    "assets/public/brand-logos/batch2-panda.png",
+    "assets/public/brand-logos/batch2-papia.png",
+    "assets/public/brand-logos/batch2-signal.png",
+    "assets/public/brand-logos/batch2-tiger.png",
+    "assets/public/brand-logos/batch2-tornado.png",
+    "assets/public/brand-logos/batch2-vanish.png"
+   ]
+  },
+  {
+   "id": "instapay",
+   "title": {
+    "ar": "شعار إنستاباي",
+    "en": "InstaPay mark"
+   },
+   "licence": null,
+   "attributionRequired": false,
+   "statement": "trademark",
+   "credit": {
+    "ar": "شعار إنستاباي مملوك لشركة إنستاباي، يُعرض للتعريف بطريقة الدفع فقط.",
+    "en": "The InstaPay mark belongs to InstaPay and is shown only to identify the payment method."
+   },
+   "source": "instapay.com",
+   "assets": [
+    "assets/public/instapay-logo.png"
+   ]
+  }
+ ],
+ "about": {
+  "ar": "يستخدم رفيق أعمالًا لآخرين تحت تراخيص مفتوحة: خط الإسكندرية (OFL 1.1)، وأيقونات Lucide (ISC وMIT)، وأيقونات Simple Icons (CC0)، وثلاثة شعارات من ويكيميديا كومنز (CC BY وCC BY-SA)، وشعارات شركات تُعرض للتعريف فقط. التفاصيل الكاملة والنصوص في صفحة التراخيص.",
+  "en": "Rafeeq uses third-party work under open licences: the Alexandria typeface (OFL 1.1), Lucide icons (ISC and MIT), Simple Icons (CC0), three logos from Wikimedia Commons (CC BY and CC BY-SA), and company marks shown for identification only. Full details and licence texts are on the licences page.",
+  "page": "/licences"
+ }
+}
