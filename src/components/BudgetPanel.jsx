@@ -52,7 +52,27 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
     setVoiceMsg(`تم تسجيل ${parsed.amount} ج.م في (${parsed.categoryLabel}) ✓`)
   }
 
-  const startVoiceExpense=()=>{
+  const startVoiceExpense=async()=>{
+    // The APK's WebView has no SpeechRecognition at all, so on a native build ask the system
+    // recogniser through the RafeeqSystem bridge and take the transcript back from it. Only text
+    // comes back; it goes to the same local parser below, and nothing is stored or uploaded.
+    const sys=window.Capacitor?.isNativePlatform?.()?window.Capacitor?.Plugins?.RafeeqSystem:null
+    if(sys?.startVoiceRecognition){
+      setVoiceBusy(true)
+      setVoiceMsg('اتكلم دلوقتي (مثال: دفعت 200 جنيه سوبرماركت)...')
+      try{
+        const res=await sys.startVoiceRecognition({lang:'ar-EG'})
+        setVoiceBusy(false)
+        const transcript=String(res?.text||'').trim()
+        if(transcript){setSmartInput(transcript);addSmartExpense(transcript)}
+        else setVoiceMsg(res?.reason==='permission_denied'?'التطبيق محتاج إذن الميكروفون عشان الإملاء الصوتي — فعّله من إعدادات التطبيق.':'تعذر التقاط الصوت — جرّب مرة تانية أو اكتب المبلغ.')
+        return
+      }catch{
+        setVoiceBusy(false)
+        setVoiceMsg('تعذر التقاط الصوت — جرّب مرة تانية أو اكتب المبلغ.')
+        return
+      }
+    }
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition
     if(!SR){setVoiceMsg('متصفحك الحالي لا يدعم الإملاء الصوتي المباشر — اكتب الجملة أو الصق رسالة البنك في المربع.');return}
     try{

@@ -264,6 +264,70 @@ public class RafeeqSystemPlugin extends Plugin {
     call.resolve(r);
   }
 
+  /**
+   * Voice dictation for the expense box. Android's System WebView does not expose the web
+   * SpeechRecognition API, so the APK asks the system recogniser instead and gets text back.
+   * Only the transcript leaves this method: no audio is written to disk, kept in memory or sent
+   * anywhere by the app. The Play flavour ships without RECORD_AUDIO and never shows the button,
+   * so a call there resolves permission_denied.
+   */
+  @PluginMethod
+  public void startVoiceRecognition(final PluginCall call) {
+    final JSObject r = new JSObject();
+    r.put("ok", false);
+    r.put("text", "");
+    if (getActivity() == null) { r.put("reason", "no_activity"); call.resolve(r); return; }
+    if (ContextCompat.checkSelfPermission(getContext(), Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+      r.put("reason", "permission_denied"); call.resolve(r); return;
+    }
+    if (!android.speech.SpeechRecognizer.isRecognitionAvailable(getContext())) {
+      r.put("reason", "unavailable"); call.resolve(r); return;
+    }
+    final String lang = call.getString("lang", "ar-EG");
+    final boolean[] done = { false };
+    final android.speech.SpeechRecognizer[] holder = new android.speech.SpeechRecognizer[1];
+    getActivity().runOnUiThread(() -> {
+      try {
+        android.speech.SpeechRecognizer recognizer = android.speech.SpeechRecognizer.createSpeechRecognizer(getContext());
+        holder[0] = recognizer;
+        recognizer.setRecognitionListener(new android.speech.RecognitionListener() {
+          @Override public void onResults(android.os.Bundle results) {
+            java.util.ArrayList<String> list = results == null ? null : results.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION);
+            String text = (list != null && !list.isEmpty()) ? list.get(0) : "";
+            settleVoice(call, r, holder, done, text != null && !text.isEmpty(), text, text != null && !text.isEmpty() ? null : "no_speech");
+          }
+          @Override public void onError(int error) { settleVoice(call, r, holder, done, false, "", "error_" + error); }
+          @Override public void onReadyForSpeech(android.os.Bundle params) { }
+          @Override public void onBeginningOfSpeech() { }
+          @Override public void onRmsChanged(float rmsdB) { }
+          @Override public void onBufferReceived(byte[] buffer) { }
+          @Override public void onEndOfSpeech() { }
+          @Override public void onPartialResults(android.os.Bundle partialResults) { }
+          @Override public void onEvent(int eventType, android.os.Bundle params) { }
+        });
+        Intent intent = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, lang);
+        intent.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang);
+        intent.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 1);
+        recognizer.startListening(intent);
+      } catch (Exception e) {
+        settleVoice(call, r, holder, done, false, "", "start_failed");
+      }
+    });
+  }
+
+  /** Resolves the voice call exactly once and releases the recogniser. */
+  private void settleVoice(PluginCall call, JSObject r, android.speech.SpeechRecognizer[] holder, boolean[] done, boolean ok, String text, String reason) {
+    if (done[0]) return;
+    done[0] = true;
+    try { if (holder[0] != null) holder[0].destroy(); } catch (Exception ignored) { }
+    r.put("ok", ok);
+    r.put("text", text == null ? "" : text);
+    if (!ok && reason != null) r.put("reason", reason);
+    call.resolve(r);
+  }
+
   private void start(PluginCall call, Intent i) {
     try {
       i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
