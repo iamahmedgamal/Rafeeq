@@ -40,6 +40,13 @@ Same engine family as Blue Bus, same URL shape plus `marketingCarrierCode=SUJT&r
 ## Golden Horse (goldenhorse-eg.com)
 The domain has served another company's site (go-bus.com) in the browser on three configurations. No data is taken from a mismatched page. Retry occasionally; nothing else to try until it serves its own site.
 
+## Checking what is live (intercityData)
+The published intercity rows are a Firestore collection, `intercityData`, read by the app through `loadRefCollection` (`src/utils/refCache.js`); the editor is `src/admin/AdminTransitRecords.jsx`, which loads 100 records per batch.
+
+**Never check it with the app's public client key.** That key lives in `google-services.json` and the quota behind it is the live app's, on the user's own account. On 5 Dec 2026 a single `runQuery` against `intercityData` spent it: the next call and every one after, including a control query on `transitData`, came back 429 RESOURCE_EXHAUSTED. One probe was enough to make the route useless for the night, and a check must not cost the app its reads.
+
+Use the authenticated dashboard session in the cloud browser instead, once per check. If the dashboard cannot show the raw rows with their ids, then the check needs a server-side read with proper credentials and is left for the user to enable; say that rather than reaching for the public key again.
+
 ## Per-cycle checklist
 1. Pull every pair in scope for the next day's travel.
 2. Validate each page against the route before recording.
