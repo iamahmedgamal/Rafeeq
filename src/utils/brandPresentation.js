@@ -77,7 +77,12 @@ export function brandPresentation(row) {
   if (row.tier === 'egypt-local-verified') return { ar: 'مش مقاطعة', en: 'Not boycotted', tone: 'clear', checkedAt, reason: ['الشركة مصرية حسب مصدر المراجعة، وهي مش على قائمة BDS ولا في تقارير المقاطعة اللي بنعتمد عليها.', 'The company is Egyptian per the cited source, and it is not on the BDS guide or the boycott reports we rely on.'] }
   if (row.tier === 'not-boycotted-verified') return { ar: 'مش مقاطعة', en: 'Not boycotted', tone: 'clear', checkedAt, reason: ['مصدر الشركة بيوضح مين المالك، والمالك مش أمريكي ولا إسرائيلي ومالوش ارتباط بالاحتلال، والعلامة مش على قائمة BDS ولا في تقارير المقاطعة اللي بنعتمد عليها.', 'The cited company source shows the owner, who is not American or Israeli and has no known occupation link, and the brand is not on the BDS guide or the boycott reports we rely on.'] }
   if (row.tier === 'brand-identity') return { ar: 'لا توجد في قوائم المقاطعة', en: 'Not on boycott lists', tone: 'unknown', checkedAt, reason: ['المصدر هنا للتعريف بالشركة أو العلامة فقط، وليس دليلاً على المقاطعة أو عدمها. معندناش هنا مصدر حملة مراجع يكفي لحكم مؤكد.', 'This source identifies the company or brand only. It is not evidence for a boycott or no-boycott verdict. We do not have enough reviewed campaign evidence here for a confirmed status.'] }
-  if (!row.tier?.startsWith('egypt-press-')) return { ...brandPresentation(null), checkedAt }
+  // A row that exists but carries no tier the app can read is unfinished, not cleared. It must never borrow
+  // the "not on boycott lists" wording: a shopper reads those words as a no-boycott verdict.
+  if (!row.tier?.startsWith('egypt-press-')) return {
+    ar: 'محتاج مراجعة', en: 'Needs review', tone: 'unknown', needsReview: true, checkedAt,
+    reason: ['عندنا سجل للعلامة دي، بس التصنيف لسه ما اتحددش. ده مش حكم بعدم المقاطعة.', 'We hold a record for this brand but its tier is not set. That is not a no-boycott verdict.'],
+  }
   return { ar: 'لا توجد في قوائم المقاطعة', en: 'Not on boycott lists', tone: 'unknown', checkedAt, reason: ['العلامة مذكورة في تقرير صحفي أقدم، وليس لدينا هنا مصدر حملة حالي مراجع يكفي لحكم مؤكد. الذكر الصحفي وحده مش حكم بالمقاطعة أو عدمها.', 'This is an older press mention. We do not have a reviewed current campaign source here for a confirmed verdict. A press mention alone is not a boycott or no-boycott verdict.'] }
 }
 
@@ -88,6 +93,7 @@ export function brandCardPresentation(row) {
   if (detail.tone === 'clear') return detail
   if (detail.tone === 'boycott') return { ...detail, ar: 'مقاطعة', en: 'Boycott' }
   if (detail.tone === 'pressure') return { ...detail, tone: 'boycott', sourceTone: 'pressure', policyApplied: true, ar: 'مقاطعة', en: 'Boycott' }
+  if (detail.needsReview) return detail
   return { ...detail, ar: 'لا توجد في قوائم المقاطعة', en: 'Not on boycott lists' }
 }
 
