@@ -188,8 +188,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // Home dates follow the prayer location; with no cached schedule they follow the phone's own zone, never Cairo.
   const homeZone=pt?.timezone||(typeof Intl!=='undefined'?Intl.DateTimeFormat().resolvedOptions().timeZone:'')
   const todayStr=`${weekdayAr(new Date(),homeZone)} ${dmyTime(new Date(),{time:false,timeZone:homeZone})}`
-  // Same calendar source as the prayers screen when the cache is fresh; Intl Umm al-Qura otherwise (verified identical).
-  const hijriToday=pt?.dateKey===todayKey&&pt.hijri?hijriApiToWords(pt.hijri):hijriWords(new Date(),homeZone)
+  // One Hijri calendar everywhere: the date AlAdhan returns with the cached timings, so the header and the
+  // prayer card can never disagree and the date survives offline. The device's Umm al-Qura calendar is the
+  // first-run case only, before any schedule has ever loaded.
+  const todayHijri=calendar?.find?.(d=>d?.dateKey===todayKey)?.hijri||(pt?.dateKey===todayKey?pt?.hijri:'')
+  const hijriToday=todayHijri?hijriApiToWords(todayHijri):hijriWords(new Date(),homeZone)
   const align=lang==='en'?'text-left':'text-right'
 
   return <div className="rf-home space-y-4">
