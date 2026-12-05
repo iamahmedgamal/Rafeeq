@@ -110,6 +110,7 @@ export default function Places({id}){
           <button onClick={()=>setSheet(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700" aria-label="إغلاق"><X size={16}/></button>
         </div>
         {sheet.address&&<p className="text-xs">العنوان: {sheet.address}</p>}
+        {sheet.coordinateNote&&<p data-testid="place-coordinate-note" className="text-xs leading-5 text-amber-800 dark:text-amber-200">{sheet.coordinateNote}</p>}
         <p className="text-xs text-slate-600 dark:text-slate-300">المواعيد الواردة في الدليل، مش حالة تشغيل حية: {sheet.hours}</p><p className="text-xs text-amber-800 dark:text-amber-200">{placePinVerified(sheet)?'دبوس الإحداثيات له مصدر وتاريخ مستقلان. باقي الحقول مش مؤكدة تلقائيًا.':'الإحداثيات تقريبية وغير مؤكدة. البحث بالاسم والعنوان، مش توجيه مباشر للدبوس.'}</p>
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
           <div><CatalogEvidence record={sheet}/>{textEvidence(sheet)}</div>
