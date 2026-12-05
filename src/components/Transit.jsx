@@ -310,6 +310,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </button>
         {metroMapSlide&&<div className="space-y-2 pt-1">
           <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="block w-full overflow-hidden rounded-2xl border border-line dark:border-night-line">
+            {/* Provenance: this map image is user-supplied, not from the Cairo Metro authority. */}
             <img src="/cairo-metro-map-2024.jpg" alt="خريطة مترو القاهرة" className="w-full max-h-64 object-cover object-top"/>
           </button>
           <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="w-full rounded-xl bg-paper py-1.5 text-xs font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة <Search size={12} className="inline-block" aria-hidden="true"/></button>
