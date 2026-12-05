@@ -12,6 +12,7 @@ import { CATALOG_TYPES } from '../src/utils/catalogImport.js'
 import { PUBLIC_BUSES } from '../src/data/transit.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { normalizeProduct, productBrowseKeys, productSearchKeys } from '../src/utils/products.js'
+import { BUILTIN } from '../src/data/services.js'
 
 const listFields=new Set(['docs','steps','stops','stopTimes'])
 const text=(value,max)=>typeof value==='string'&&value.trim()&&value.length<=max?value.trim():null
@@ -97,6 +98,18 @@ export function compareCatalogRow(row,before,kind){
   return Object.entries(row).every(([key,value])=>kind==='services'&&key==='fees'&&Array.isArray(before.fees)?equal(before.fees.map(fee=>({label:fee.label,price:String(fee.price)})),value.map(fee=>({label:fee.label,price:String(fee.price)}))):equal(before[key],value))?'same':'changed'
 }
 
+// A patch that touches only fees still has to clear the whole merged row, so a bundled row's own
+// http link can fail a row the patch never sent. Name the field and where it came from instead of
+// leaving the reviewer to infer it from a bare HTTPS message.
+export function catalogRowFailure(kind,id,value,current,error){
+  const message=String(error&&error.message||'').trim()||'تعذر فحص الصف.'
+  if(kind!=='services'||Object.hasOwn(value||{},'link'))return message
+  const saved=current||{},bundled=BUILTIN.find(row=>row.id===id)||{}
+  const link=saved.link||bundled.link
+  if(!link||isValidHttpsUrl(link))return message
+  return message+' الحقل link مش في التعديل، وهو جاي من '+(saved.link?'التعديل السحابي المحفوظ':'الصف المدمج')+' ('+id+'): '+link
+}
+
 export function planCatalogRollback(batchId,batch,reads) {
   const writes=[]
   for(const [index,row] of batch.entries.entries()){
@@ -143,19 +156,47 @@ export async function handleCatalogImport(req,res){
       headers={Authorization:'Bearer '+fresh,'Content-Type':'application/json'}
     }
     const refused=status=>status===401||status===403
+    const wait=ms=>new Promise(done=>setTimeout(done,ms))
+    // A 429 here is the project's Firestore quota, not a bad row. Retrying at once spends another read
+    // and comes back 429 again, so wait between attempts and keep the refusal named as quota.
+    const send=async(path,init)=>{
+      let result=await fetch(base+path,init)
+      if(refused(result.status)){await refresh();result=await fetch(base+path,init)}
+      for(const delay of [500,1500]){
+        if(result.status!==429)break
+        await wait(delay)
+        result=await fetch(base+path,init)
+      }
+      if(result.status===429){const error=new Error('Firestore read HTTP 429');error.quota=true;throw error}
+      return result
+    }
     const read=async path=>{
       stage='read'
-      let result=await fetch(base+'/'+path,{headers})
-      if(refused(result.status)){await refresh();result=await fetch(base+'/'+path,{headers})}
+      const result=await send(path,{headers})
       if(result.status===404)return null
       if(!result.ok)throw new Error('Firestore read HTTP '+result.status)
       return result.json()
     }
+    // A preview used to spend one document read per row, so a 44-row file made 44 round trips before
+    // anything was validated. Read the whole batch's before-state in one request instead.
+    const readMany=async paths=>{
+      stage='read'
+      const docs=new Map()
+      for(let offset=0;offset<paths.length;offset+=250){
+        const chunk=paths.slice(offset,offset+250)
+        const result=await send(':batchGet',{headers,method:'POST',body:JSON.stringify({documents:chunk.map(path=>base+'/'+path)})})
+        if(!result.ok)throw new Error('Firestore batch read HTTP '+result.status)
+        for(const item of await result.json()){
+          const name=(item.found&&item.found.name)||item.missing||''
+          if(!name.startsWith(base+'/'))continue
+          docs.set(name.slice(base.length+1),item.found?{name:item.found.name,updateTime:item.found.updateTime,fields:item.found.fields||{}}:null)
+        }
+      }
+      return paths.map(path=>{if(!docs.has(path))throw new Error('Firestore batch read رد ناقص');return docs.get(path)})
+    }
     const commit=async writes=>{
       stage='commit'
-      const body=JSON.stringify({writes})
-      let result=await fetch(base+':commit',{headers,method:'POST',body})
-      if(refused(result.status)){await refresh();result=await fetch(base+':commit',{headers,method:'POST',body})}
+      const result=await send(':commit',{headers,method:'POST',body:JSON.stringify({writes})})
       return result.ok
     }
     const c=CATALOG_TYPES[kind].collection
@@ -170,15 +211,23 @@ export async function handleCatalogImport(req,res){
         ids.add(row.id)
         return {index,...row}
       })
+      const pending=checked.filter(row=>!row.status)
+      const reads=await readMany(pending.map(row=>c+'/'+row.id))
+      const saved=new Map(pending.map((row,index)=>[row.id,reads[index]]))
       const result=await Promise.all(checked.map(async row=>{
         if(row.status)return row
-        const before=await read(c+'/'+row.id)
+        const before=saved.get(row.id)
         const fields=before?fromFsDoc(before):null
-        const bundledPrevious=kind==='transit'&&row.value.targetNo?PUBLIC_BUSES.find(item=>item.no===row.value.targetNo):undefined
-        const status=bundledPrevious?.sourceDocumentDate>row.value.sourceDocumentDate?'older':compareCatalogRow(row.value,fields,kind)
-        const value=['new','changed'].includes(status)?kind==='services'?catalogServiceValue(row.id,row.value,fields,now):kind==='schools'?catalogSchoolValue(row.id,row.value,fields):kind==='intercity'?catalogIntercityValue(row.value,fields):kind==='transit'&&row.value.type==='train'?catalogTrainValue(row.value,fields):kind==='guides'?catalogGuideValue(row.value,fields):kind==='transit'&&row.value.type==='bus'?catalogBusValue(row.value,fields):row.value:row.value
-        const previous=Object.fromEntries([...Object.keys(value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
-        return {...row,value,status,previous,...(bundledPrevious?{bundledPrevious}:{}),revision:before?.updateTime||''}
+        try{
+          const bundledPrevious=kind==='transit'&&row.value.targetNo?PUBLIC_BUSES.find(item=>item.no===row.value.targetNo):undefined
+          const status=bundledPrevious?.sourceDocumentDate>row.value.sourceDocumentDate?'older':compareCatalogRow(row.value,fields,kind)
+          const value=['new','changed'].includes(status)?kind==='services'?catalogServiceValue(row.id,row.value,fields,now):kind==='schools'?catalogSchoolValue(row.id,row.value,fields):kind==='intercity'?catalogIntercityValue(row.value,fields):kind==='transit'&&row.value.type==='train'?catalogTrainValue(row.value,fields):kind==='guides'?catalogGuideValue(row.value,fields):kind==='transit'&&row.value.type==='bus'?catalogBusValue(row.value,fields):row.value:row.value
+          const previous=Object.fromEntries([...Object.keys(value),'catalogBatch','updatedAt'].filter(key=>fields&&Object.hasOwn(fields,key)).map(key=>[key,fields[key]]))
+          return {...row,value,status,previous,...(bundledPrevious?{bundledPrevious}:{}),revision:before?.updateTime||''}
+        }catch(e){
+          // One row that cannot be checked must not take the whole batch down with a bare 503.
+          return {index:row.index,id:row.id,status:'invalid',error:catalogRowFailure(kind,row.id,row.value,fields,e)}
+        }
       }))
       const entries=result.filter(row=>['new','changed'].includes(row.status))
       const id=randomUUID()
@@ -213,5 +262,9 @@ export async function handleCatalogImport(req,res){
       return await commit(writes)?res.status(200).json({ok:true,count:batch.entries.length}):fail(409,'التراجع ما اتأكدش. حدّث البيانات.')
     }
     return fail(400,'العملية غير معروفة.')
-  }catch(e){return fail(503,'تعذر حفظ أو تحميل دفعة الدليل. ['+stage+(e&&e.message?': '+String(e.message).slice(0,120):'')+']')}
+  }catch(e){
+    // A quota refusal is not a bad batch: name it so nobody reads it as a row or code problem.
+    if(e&&e.quota)return fail(429,'قراءات فايرستور وصلت لحد الحصة (429). مفيش حاجة اتحفظت. استنى شوية وجرب تاني، أو قسّم الملف لدفعات أصغر.')
+    return fail(503,'تعذر حفظ أو تحميل دفعة الدليل. ['+stage+(e&&e.message?': '+String(e.message).slice(0,120):'')+']')
+  }
 }

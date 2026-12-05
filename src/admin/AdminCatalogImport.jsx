@@ -120,6 +120,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
       <div className="space-y-2">
         {draft.records.map(row=><details key={row.index} className="rounded-xl border border-line p-2 dark:border-night-line">
           <summary className="cursor-pointer text-sm">{row.index+1}. {row.value?.name||row.value?.no||row.value?.q||row.value?.route||row.id||'صف'} · {states[row.status]}</summary>
+          {row.error&&<p role="alert" className="mt-2 text-xs leading-5 text-red-700 dark:text-red-300">{row.error}</p>}
           {['new','changed'].includes(row.status)&&<label className="mt-2 flex gap-2 text-xs"><input disabled={busy} type="checkbox" checked={draft.selected.includes(row.id)} onChange={e=>setDrafts(items=>items.map((item,i)=>i===index?{...item,selected:e.target.checked?[...item.selected,row.id]:item.selected.filter(id=>id!==row.id)}:item))}/> اعتماد الصف ده</label>}
           {row.bundledPrevious&&<p className="mt-2 text-xs leading-5 text-slate-500">ده تصحيح لخط مدمج موجود، مش خط إضافي. «جديد» معناها مفيش تعديل بعيد محفوظ للهوية دي. الأجرة القديمة مش اعتماد سعر حالي.</p>}
           {row.bundledPrevious?.sourceDocumentDate&&<p className="mt-1 text-xs text-slate-500">تاريخ وثيقة المسار المدمج: <bdi dir="ltr" className="whitespace-nowrap">{dmy(row.bundledPrevious.sourceDocumentDate)}</bdi></p>}
