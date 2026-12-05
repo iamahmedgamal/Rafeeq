@@ -16,6 +16,13 @@ export function decideUpdateUi({ currentBuild, remote, cfg = {}, dismissedBuild 
   return 'optional'
 }
 
+// The build the user was already offered (accepted or dismissed). A strictly newer build clears it,
+// so the same version is never offered twice and the next real release is.
+export function settleOfferedBuild(stored, remoteBuild) {
+  const s = Number(stored || 0), r = Number(remoteBuild || 0)
+  return r > s ? 0 : s
+}
+
 // "What's new" shows once per build, only after an actual update (not on a fresh install).
 export function shouldShowWhatsNew({ currentBuild, lastSeenBuild, cfg = {} }) {
   if (cfg.showWhatsNew === false) return false
