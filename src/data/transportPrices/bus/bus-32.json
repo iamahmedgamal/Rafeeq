@@ -1,25 +1,5 @@
 [
  {
-  "id": "gobus-10-36-Super Go D-2026-12-07",
-  "operator": "Go Bus",
-  "origin": "Safaga",
-  "destination": "Assiut ElMoalemin",
-  "originAr": "سفاجا",
-  "destinationAr": "اسيوط المعلمين",
-  "stopsAr": [
-   "سفاجا",
-   "اسيوط المعلمين"
-  ],
-  "serviceClass": "Super Go D",
-  "durationMinutes": 360,
-  "priceTravelDate": "2026-12-07",
-  "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=36&tripDate=07%2F12%2F2026",
-  "startFrom": 350,
-  "earliestDeparture": "14:02",
-  "departureCount": 1
- },
- {
   "id": "gobus-10-146-GoMini-2026-12-07",
   "operator": "Go Bus",
   "origin": "Safaga",
@@ -40,43 +20,23 @@
   "departureCount": 6
  },
  {
-  "id": "gobus-10-57-Super Go D-2026-12-07",
+  "id": "gobus-10-23-Super Go D-2026-12-07",
   "operator": "Go Bus",
   "origin": "Safaga",
-  "destination": "Luxor",
+  "destination": "Marsa Allam",
   "originAr": "سفاجا",
-  "destinationAr": "الاقصر",
+  "destinationAr": "مرسى علم",
   "stopsAr": [
    "سفاجا",
-   "الاقصر"
+   "مرسى علم"
   ],
   "serviceClass": "Super Go D",
   "durationMinutes": 360,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=57&tripDate=07%2F12%2F2026",
-  "startFrom": 350,
-  "earliestDeparture": "09:05",
-  "departureCount": 4
- },
- {
-  "id": "gobus-10-87-Elite Business Class M-2026-12-07",
-  "operator": "Go Bus",
-  "origin": "Safaga",
-  "destination": "El-Tagamou El-Khames",
-  "originAr": "سفاجا",
-  "destinationAr": "التجمع الخامس",
-  "stopsAr": [
-   "سفاجا",
-   "التجمع الخامس"
-  ],
-  "serviceClass": "Elite Business Class M",
-  "durationMinutes": 420,
-  "priceTravelDate": "2026-12-07",
-  "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=87&tripDate=07%2F12%2F2026",
-  "startFrom": 695,
-  "earliestDeparture": "19:15",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=23&tripDate=07%2F12%2F2026",
+  "startFrom": 260,
+  "earliestDeparture": "07:59",
   "departureCount": 1
  },
  {
@@ -100,64 +60,24 @@
   "departureCount": 1
  },
  {
-  "id": "gobus-10-8-Super Go D-2026-12-07",
+  "id": "gobus-10-27-Elite Business Class M-2026-12-07",
   "operator": "Go Bus",
   "origin": "Safaga",
-  "destination": "Tahrir",
+  "destination": "NasrCity Station",
   "originAr": "سفاجا",
-  "destinationAr": "عبد المنعم رياض",
+  "destinationAr": "محطة مدينه نصر",
   "stopsAr": [
    "سفاجا",
-   "عبد المنعم رياض"
-  ],
-  "serviceClass": "Super Go D",
-  "durationMinutes": 420,
-  "priceTravelDate": "2026-12-07",
-  "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=8&tripDate=07%2F12%2F2026",
-  "startFrom": 520,
-  "earliestDeparture": "16:30",
-  "departureCount": 1
- },
- {
-  "id": "gobus-10-8-Elite Business Class M-2026-12-07",
-  "operator": "Go Bus",
-  "origin": "Safaga",
-  "destination": "Tahrir",
-  "originAr": "سفاجا",
-  "destinationAr": "عبد المنعم رياض",
-  "stopsAr": [
-   "سفاجا",
-   "عبد المنعم رياض"
+   "محطة مدينه نصر"
   ],
   "serviceClass": "Elite Business Class M",
   "durationMinutes": 420,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=8&tripDate=07%2F12%2F2026",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=27&tripDate=07%2F12%2F2026",
   "startFrom": 695,
   "earliestDeparture": "19:15",
   "departureCount": 1
- },
- {
-  "id": "gobus-10-63-Super Go D-2026-12-07",
-  "operator": "Go Bus",
-  "origin": "Safaga",
-  "destination": "Qena",
-  "originAr": "سفاجا",
-  "destinationAr": "قنا",
-  "stopsAr": [
-   "سفاجا",
-   "قنا"
-  ],
-  "serviceClass": "Super Go D",
-  "durationMinutes": 360,
-  "priceTravelDate": "2026-12-07",
-  "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=63&tripDate=07%2F12%2F2026",
-  "startFrom": 300,
-  "earliestDeparture": "09:05",
-  "departureCount": 4
  },
  {
   "id": "gobus-10-27-Super Go D-2026-12-07",
@@ -180,43 +100,142 @@
   "departureCount": 1
  },
  {
-  "id": "gobus-10-27-Elite Business Class M-2026-12-07",
+  "id": "gobus-10-36-Super Go D-2026-12-07",
   "operator": "Go Bus",
   "origin": "Safaga",
-  "destination": "NasrCity Station",
+  "destination": "Assiut ElMoalemin",
   "originAr": "سفاجا",
-  "destinationAr": "محطة مدينه نصر",
+  "destinationAr": "اسيوط المعلمين",
   "stopsAr": [
    "سفاجا",
-   "محطة مدينه نصر"
-  ],
-  "serviceClass": "Elite Business Class M",
-  "durationMinutes": 420,
-  "priceTravelDate": "2026-12-07",
-  "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=27&tripDate=07%2F12%2F2026",
-  "startFrom": 695,
-  "earliestDeparture": "19:15",
-  "departureCount": 1
- },
- {
-  "id": "gobus-10-23-Super Go D-2026-12-07",
-  "operator": "Go Bus",
-  "origin": "Safaga",
-  "destination": "Marsa Allam",
-  "originAr": "سفاجا",
-  "destinationAr": "مرسى علم",
-  "stopsAr": [
-   "سفاجا",
-   "مرسى علم"
+   "اسيوط المعلمين"
   ],
   "serviceClass": "Super Go D",
   "durationMinutes": 360,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=23&tripDate=07%2F12%2F2026",
-  "startFrom": 260,
-  "earliestDeparture": "07:59",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=36&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "14:02",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-10-57-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Safaga",
+  "destination": "Luxor",
+  "originAr": "سفاجا",
+  "destinationAr": "الاقصر",
+  "stopsAr": [
+   "سفاجا",
+   "الاقصر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=57&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "09:05",
+  "departureCount": 4
+ },
+ {
+  "id": "gobus-10-63-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Safaga",
+  "destination": "Qena",
+  "originAr": "سفاجا",
+  "destinationAr": "قنا",
+  "stopsAr": [
+   "سفاجا",
+   "قنا"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=63&tripDate=07%2F12%2F2026",
+  "startFrom": 300,
+  "earliestDeparture": "09:05",
+  "departureCount": 4
+ },
+ {
+  "id": "gobus-10-8-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Safaga",
+  "destination": "Tahrir",
+  "originAr": "سفاجا",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "سفاجا",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 695,
+  "earliestDeparture": "19:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-10-8-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Safaga",
+  "destination": "Tahrir",
+  "originAr": "سفاجا",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "سفاجا",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 520,
+  "earliestDeparture": "16:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-10-87-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Safaga",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "سفاجا",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "سفاجا",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 695,
+  "earliestDeparture": "19:15",
+  "departureCount": 1
+ },
+ {
+  "id": "superjet-EGSAFSAH-EGALEALE-5stars-2026-12-07",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "Safaga Hamza Ibn Abd El-Mottalib",
+  "destination": "Alexandria Moharam Bek",
+  "originAr": "سفاجا",
+  "destinationAr": "الإسكندرية",
+  "stopsAr": [
+   "سفاجا",
+   "الإسكندرية"
+  ],
+  "serviceClass": "5stars",
+  "durationMinutes": 540,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSAF&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGALE&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "startFrom": 754.98,
   "departureCount": 1
  }
 ]

@@ -178,5 +178,138 @@
   "startFrom": 320,
   "earliestDeparture": "05:45",
   "departureCount": 2
+ },
+ {
+  "id": "superjet-EGEMYMIB-EGCAIKAO-5stars-2026-12-07",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "Minya",
+  "destination": "Cairo Mourad",
+  "originAr": "المنيا",
+  "destinationAr": "القاهرة",
+  "stopsAr": [
+   "المنيا",
+   "القاهرة"
+  ],
+  "serviceClass": "5stars",
+  "durationMinutes": 165,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "startFrom": 323.56,
+  "departureCount": 10
+ },
+ {
+  "id": "superjet-EGEMYMIB-EGCAIRAM-5stars-2026-12-07",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "Minya",
+  "destination": "Cairo Ramses Square",
+  "originAr": "المنيا",
+  "destinationAr": "القاهرة",
+  "stopsAr": [
+   "المنيا",
+   "القاهرة"
+  ],
+  "serviceClass": "5stars",
+  "durationMinutes": 195,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "startFrom": 323.56,
+  "departureCount": 10
+ },
+ {
+  "id": "superjet-EGEMYMIM-EGCAIKAO-5stars-2026-12-07",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "Minya Mallawi Al-Arfani St",
+  "destination": "Cairo Mourad",
+  "originAr": "المنيا",
+  "destinationAr": "القاهرة",
+  "stopsAr": [
+   "المنيا",
+   "القاهرة"
+  ],
+  "serviceClass": "5stars",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "startFrom": 269.63,
+  "departureCount": 10
+ },
+ {
+  "id": "superjet-EGEMYMIM-EGCAIRAM-5stars-2026-12-07",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "Minya Mallawi Al-Arfani St",
+  "destination": "Cairo Ramses Square",
+  "originAr": "المنيا",
+  "destinationAr": "القاهرة",
+  "stopsAr": [
+   "المنيا",
+   "القاهرة"
+  ],
+  "serviceClass": "5stars",
+  "durationMinutes": 270,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "startFrom": 269.63,
+  "departureCount": 10
+ },
+ {
+  "id": "superjet-EGEMYMIS-EGCAIRAM-5stars-2026-12-07",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "Minya Samalut",
+  "destination": "Cairo Ramses Square",
+  "originAr": "المنيا",
+  "destinationAr": "القاهرة",
+  "stopsAr": [
+   "المنيا",
+   "القاهرة"
+  ],
+  "serviceClass": "5stars",
+  "durationMinutes": 165,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "startFrom": 269.63,
+  "departureCount": 10
+ },
+ {
+  "id": "superjet-EGEMYMIU-EGCAIKAO-5stars-2026-12-07",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "Minya Abu Qurqas",
+  "destination": "Cairo Mourad",
+  "originAr": "المنيا",
+  "destinationAr": "القاهرة",
+  "stopsAr": [
+   "المنيا",
+   "القاهرة"
+  ],
+  "serviceClass": "5stars",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "startFrom": 269.63,
+  "departureCount": 10
+ },
+ {
+  "id": "superjet-EGEMYMIU-EGCAIRAM-5stars-2026-12-07",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "Minya Abu Qurqas",
+  "destination": "Cairo Ramses Square",
+  "originAr": "المنيا",
+  "destinationAr": "القاهرة",
+  "stopsAr": [
+   "المنيا",
+   "القاهرة"
+  ],
+  "serviceClass": "5stars",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "startFrom": 269.63,
+  "departureCount": 10
  }
 ]

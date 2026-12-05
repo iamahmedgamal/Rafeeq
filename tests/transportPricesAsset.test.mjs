@@ -15,11 +15,11 @@ test('index is small, every chunk exists, row counts match, and no stray chunk f
     for (const o of list) assert.equal(JSON.parse(readFileSync(`src/data/transportPrices/${mode}/${o.file}`, 'utf8')).length, o.rows)
   }
   assert.equal(idx.trains.origins.reduce((a, o) => a + o.rows, 0), 19393)
-  assert.equal(idx.buses.origins.reduce((a, o) => a + o.rows, 0), 1062)
+  assert.equal(idx.buses.origins.reduce((a, o) => a + o.rows, 0), 1093)
 })
 
 test('every transport price row carries startFrom with travel and fetch dates, and renders a label', () => {
-  assert.equal(d.trains.length, 19393); assert.equal(d.buses.length, 1062)
+  assert.equal(d.trains.length, 19393); assert.equal(d.buses.length, 1093)
   for (const r of [...d.trains, ...d.buses]) {
     assert.ok(routePriceValid(r), r.id)
     assert.ok(routePriceLabel(r).includes('مش سعر ثابت'), r.id)
@@ -29,7 +29,7 @@ test('every transport price row carries startFrom with travel and fetch dates, a
 
 test('SuperJet rows keep operator English names with Arabic only where sourced, never guessed', () => {
   const sj = d.buses.filter(r => r.id.startsWith('superjet-'))
-  assert.equal(sj.length, 52)
+  assert.equal(sj.length, 83)
   assert.ok(d.buses.every(r => (r.id.startsWith('gobus-') && r.originAr && r.destinationAr) || r.id.startsWith('superjet-')))
   // Arabic city names present on all rows except the El Tor side, which stays English-only by design
   for (const r of sj) {
