@@ -4,12 +4,14 @@ import { db } from '../firebase'
 import { adminApi } from './api'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import { Button, Card, PageHeader, inputCls } from './ui'
-import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../data/boycottBrandReference'
+import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference'
+import { brandCardPresentation } from '../utils/brandPresentation'
 import { canonicalBrandKey } from '../data/brandAliases'
 import { BRAND_OVERLAY_MAX_ROWS, brandOverlayDiff, normalizeBrandOverlay, parseBrandRows } from '../utils/brandOverlay'
 
 const statusLabel = { new: 'جديد', replace: 'بيستبدل صف موجود', same: 'من غير تغيير' }
-const tierWord = tier => BOYCOTT_TIERS[tier]?.kind === 'boycott' ? 'مقاطعة' : BOYCOTT_TIERS[tier]?.kind === 'clear' ? 'مش مقاطعة' : 'غير محدد'
+// Same word the app shows on the card face, so the review list cannot disagree with what users see.
+const verdictWord = row => brandCardPresentation(row || null).ar
 
 export default function AdminBrandReference() {
   const [published, setPublished] = useState([]), [version, setVersion] = useState(null)
@@ -57,15 +59,15 @@ export default function AdminBrandReference() {
       <textarea className={inputCls + ' mt-2 min-h-40 font-mono text-xs'} dir="ltr" value={text} onChange={e => { setText(e.target.value); setParsed(null) }} placeholder='[{"brand":"…","company":"…","tier":"israeli-registered-subsidiary","source":"https://…","checkedAt":"2026-12-02","note":"…"}]' />
       <div className="mt-2 flex gap-2"><Button disabled={!text.trim()||busy} onClick={preview}>معاينة</Button><Button variant="primary" disabled={!canPropose} onClick={propose}>مراجعة ونشر</Button></div>
       {parsed?.errors.length > 0 && <ul role="alert" className="mt-3 list-disc space-y-1 pr-5 text-sm text-rose-800">{parsed.errors.map(error => <li key={error}>{error}</li>)}</ul>}
-      {diff.length > 0 && <table className="mt-3 w-full text-start text-xs" aria-label="معاينة"><thead><tr><th>العلامة</th><th>الشركة</th><th>الحكم</th><th>الحالة</th></tr></thead><tbody>{diff.map(({ row, before, status }) => <tr key={row.brand}><td>{row.brand}</td><td>{row.company}</td><td>{tierWord(row.tier)}{before && before.tier !== row.tier ? ` (كان: ${tierWord(before.tier)})` : ''}</td><td>{statusLabel[status]}</td></tr>)}</tbody></table>}
+      {diff.length > 0 && <table className="mt-3 w-full text-start text-xs" aria-label="معاينة"><thead><tr><th>العلامة</th><th>الشركة</th><th>الحكم</th><th>الحالة</th></tr></thead><tbody>{diff.map(({ row, before, status }) => <tr key={row.brand}><td>{row.brand}</td><td>{row.company}</td><td>{verdictWord(row)}{before && before.tier !== row.tier ? ` (كان: ${verdictWord(before)})` : ''}</td><td>{statusLabel[status]}</td></tr>)}</tbody></table>}
       {message && <p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>
     <Card title={`الصفوف المنشورة من الداشبورد (${published.length})`}>
       {loading && <p role="status">جاري التحميل…</p>}
       {!loading && !published.length && <p className="text-sm">مفيش صفوف منشورة. القائمة المدمجة في التطبيق هي المعتمدة.</p>}
-      {published.map(row => { const key = canonicalBrandKey(row.brand), off = removed.includes(key); return <label key={key} className="flex items-center gap-2 py-1 text-sm"><input type="checkbox" checked={off} onChange={e => setRemoved(old => e.target.checked ? [...old, key] : old.filter(k => k !== key))} /><span className={off ? 'line-through' : ''}>{row.brand} · {tierWord(row.tier)} · {row.checkedAt}</span>{off && <span className="text-xs">هيتشال عند النشر</span>}</label> })}
+      {published.map(row => { const key = canonicalBrandKey(row.brand), off = removed.includes(key); return <label key={key} className="flex items-center gap-2 py-1 text-sm"><input type="checkbox" checked={off} onChange={e => setRemoved(old => e.target.checked ? [...old, key] : old.filter(k => k !== key))} /><span className={off ? 'line-through' : ''}>{row.brand} · {verdictWord(row)} · {row.checkedAt}</span>{off && <span className="text-xs">هيتشال عند النشر</span>}</label> })}
     </Card>
     <ConfirmModal open={!!review} title="مراجعة نشر قائمة المقاطعة" confirmText="تأكيد النشر" confirmDisabled={busy || !!reviewError} cancelDisabled={busy} error={reviewError} onCancel={() => { if (!busy) setReview(null) }} onConfirm={publish}
-      message={<span className="block max-h-[50dvh] space-y-1 overflow-y-auto break-words"><span className="block">عدد الصفوف بعد النشر: {review?.value.rows.length}</span>{(review?.value.rows || []).map(row => <span key={row.brand} className="block text-xs">{row.brand} · {tierWord(row.tier)}</span>)}</span>} />
+      message={<span className="block max-h-[50dvh] space-y-1 overflow-y-auto break-words"><span className="block">عدد الصفوف بعد النشر: {review?.value.rows.length}</span>{(review?.value.rows || []).map(row => <span key={row.brand} className="block text-xs">{row.brand} · {verdictWord(row)}</span>)}</span>} />
   </div>
 }
