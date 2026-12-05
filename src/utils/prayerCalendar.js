@@ -10,7 +10,13 @@ export function localDateKey(now = new Date(), timezone) {
   return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`
 }
 
-export function prayerInstant(dateKey, time, timezone = 'Africa/Cairo') {
+// The phone's own zone. Used wherever a missing prayer timezone used to fall back to
+// Cairo, so an unknown zone shows the person's real zone instead of Egypt's.
+export function deviceTimeZone() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch { return '' }
+}
+
+export function prayerInstant(dateKey, time, timezone = deviceTimeZone()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return null
   const match = String(time || '').match(/^(\d{2}):(\d{2})/)
   if (!match || +match[1] > 23 || +match[2] > 59) return null

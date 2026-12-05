@@ -39,7 +39,10 @@ test('prayers screen formats the API Hijri with named months', () => {
 })
 test('home header shows named Hijri on the left beside the Gregorian date', () => {
   assert.match(homeSrc, /data-testid="home-hijri-date"/)
-  assert.match(homeSrc, /pt\?\.dateKey===todayKey&&pt\.hijri\?hijriApiToWords\(pt\.hijri\):hijriWords\(new Date\(\),homeZone\)/)
+  // One calendar: the cached AlAdhan date for today first, the snapshot second, the device only before anything loaded.
+  assert.match(homeSrc, /const todayHijri=calendar\?\.find\?\.\(d=>d\?\.dateKey===todayKey\)\?\.hijri\|\|\(pt\?\.dateKey===todayKey\?pt\?\.hijri:''\)/)
+  assert.match(homeSrc, /const hijriToday=todayHijri\?hijriApiToWords\(todayHijri\):hijriWords\(new Date\(\),homeZone\)/)
+  assert.doesNotMatch(homeSrc, /pt\?\.dateKey===todayKey&&pt\.hijri\?hijriApiToWords/)
 })
 test('home header dates follow the prayer location, not Cairo', () => {
   assert.match(homeSrc, /const homeZone=pt\?\.timezone\|\|/)

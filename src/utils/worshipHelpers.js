@@ -1,4 +1,4 @@
-import { localDateKey, prayerInstant } from './prayerCalendar.js'
+import { deviceTimeZone, localDateKey, prayerInstant } from './prayerCalendar.js'
 
 const KAABA={lat:21.4225,lng:39.8262}
 
@@ -111,7 +111,7 @@ export function getPrayerIntervalProgress(timings, now = new Date(), tomorrowTim
 
 export function getDatedPrayerState(snapshot, calendar, now = new Date()) {
   const days = new Map()
-  const timezone = snapshot?.timezone || calendar?.find?.(day => day?.timezone)?.timezone || 'Africa/Cairo'
+  const timezone = snapshot?.timezone || calendar?.find?.(day => day?.timezone)?.timezone || deviceTimeZone()
   const todayKey = localDateKey(now, timezone)
   const date = Date.parse(`${todayKey}T00:00:00Z`)
   const nearbyKeys = [-1, 0, 1].map(offset => new Date(date + offset * 86400000).toISOString().slice(0, 10))

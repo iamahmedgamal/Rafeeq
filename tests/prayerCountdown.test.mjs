@@ -36,6 +36,6 @@ test('Egypt prayer times display as localized clock values and drop provider tim
   assert.equal(formatPrayerTime('04:55 (EET)'), '04:55 ص')
   assert.equal(formatPrayerTime('18:18 (EEST)'), '06:18 م')
   assert.equal(formatPrayerTime('00:03','en'), '12:03 AM')
-  assert.equal(prayerInstant('2026-11-20','04:55 (EET)').toISOString(), '2026-11-20T02:55:00.000Z')
-  assert.equal(prayerInstant('2026-07-20','04:55 (EEST)').toISOString(), '2026-07-20T01:55:00.000Z')
+  assert.equal(prayerInstant('2026-11-20','04:55 (EET)','Africa/Cairo').toISOString(), '2026-11-20T02:55:00.000Z')
+  assert.equal(prayerInstant('2026-07-20','04:55 (EEST)','Africa/Cairo').toISOString(), '2026-07-20T01:55:00.000Z')
 })
