@@ -23,4 +23,17 @@ for(const route of routes){
   assert.match(await response.text(),/رفيق|Rafeeq/i,route)
   console.log('OK',route)
 }
-console.log(`Verified production ${metadata.sha} · v${metadata.version} · build ${metadata.build}`)
+// The static manifest is the release floor (pinned by tests/liveBeta.test.mjs); the API is what
+// the app actually updates against. Only the API proves the Functions bundle landed, so check it
+// here rather than trusting the static file.
+const apiBase = process.env.SMOKE_API_BASE || 'https://rafeeq-eg.pages.dev'
+const apiResponse = await fetch(new URL('/api/account?action=android_release', apiBase), { cache: 'no-store', signal: AbortSignal.timeout(15000) })
+assert.ok(apiResponse.ok, `/api/account: HTTP ${apiResponse.status} (Functions bundle missing?)`)
+assert.match(apiResponse.headers.get('content-type') || '', /application\/json/, '/api/account: not JSON, the Functions bundle did not land')
+const release = await apiResponse.json()
+assert.match(release.version || '', /^\d+\.\d+\.\d+$/, 'API release version')
+assert.ok(Number.isInteger(release.build), 'API release build')
+assert.match(release.apkSha256 || '', /^[a-f0-9]{64}$/, 'API release apkSha256')
+assert.ok(release.build >= metadata.build, `API build ${release.build} is behind the static floor ${metadata.build}`)
+console.log(`OK /api/account → v${release.version} build ${release.build}`)
+console.log(`Verified production ${metadata.sha} · v${metadata.version} · build ${metadata.build} · API v${release.version} build ${release.build}`)
