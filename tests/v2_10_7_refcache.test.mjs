@@ -295,7 +295,12 @@ test('vitamin A is a labelled supplement, never at 9 months, and legacy v_va1 / 
   const { FAMILY_VACCINES } = await import('../src/data/family.js')
   const st = m => FAMILY_VACCINES.find(x => x.months === m)
   const all = FAMILY_VACCINES.flatMap(s => [...s.mandatory, ...s.optional])
-  assert.ok(!st(9).mandatory.some(v => /فيتامين/.test(v.name)))
+  // 05/12/2026 ruling (parent, on Ahmed's rule that complete official data beats a green suite): this used to assert
+  // NO vitamin A at 9 months, which pinned a gap in our data. Two official directorate texts carry the 9-month capsule:
+  // Cairo health directorate page (update date 2024) http://cairo.gov.eg/ar/Pages/DirectorateActivity.aspx?ActCode=20
+  // and Sharqia health services page (undated) http://www.sharkia.gov.eg/services/Health_services/Vaccinations.aspx
+  // Do not flip this back without a newer official text that removes it.
+  assert.ok(st(9).mandatory.some(v => v.id === 'v_va9' && v.supplement === true && /مش تطعيم/.test(v.name)))
   assert.ok(!all.some(v => v.id === 'v_va1'))
   for (const [m, id] of [[6, 'v_va6'], [12, 'v_va12'], [18, 'v_va18']]) assert.ok(st(m).mandatory.some(v => v.id === id && /مش تطعيم/.test(v.name)))
   assert.ok(!all.some(v => /الحمى الشوكية نمط B|Hib/.test(v.name)))
