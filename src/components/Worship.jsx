@@ -4,7 +4,7 @@ import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
-import { loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
+import { loadPrayerSchedule, readCachedPrayerSchedule, prayerAsrSchool, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule, setPrayerAsrSchool } from '../utils/prayerSchedule'
 import { syncAllWidgets } from '../utils/widgets'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
@@ -186,6 +186,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [prayerCalendar, setPrayerCalendar] = useState(() => readCachedPrayerSchedule().calendar)
   const [prayerMigrationError,setPrayerMigrationError]=useState(false)
   const [prayerClock, setPrayerClock] = useState(() => new Date())
+  const [asrSchool, setAsrSchool] = useState(() => prayerAsrSchool())
   const prayerDateKey = localDateKey(prayerClock, prayers?.timezone || 'Africa/Cairo')
   const [loadingPrayers, setLoadingPrayers] = useState(false)
   const [prayerLog, setPrayerLog] = useState(() => { const p = ls.get('rfq_prayer_log'); return p && typeof p === 'object' && !Array.isArray(p) ? p : {} })
@@ -573,7 +574,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       }
     }).catch(()=>{if(!cancelled)setPrayerError(true)}).finally(()=>{if(!cancelled)setLoadingPrayers(false)})
     return ()=>{cancelled=true}
-  }, [sub, city, prayerDateKey, prayerResume])
+  }, [sub, city, asrSchool, prayerDateKey, prayerResume])
 
   // Deny-state awareness for the prayers screen: re-read both permission states on open and on
   // returning from Android settings, so the grant cards below flip themselves without a reload.
@@ -1262,6 +1263,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </div>
             {prayers?.gov&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {prayerMethodLabel(prayers?.method)||(prayers?.locationIsGps?'الحساب المعتمدة في منطقتك':'الهيئة المصرية العامة للمساحة')}</p>
+            <div className="mb-2 flex flex-wrap items-center gap-1.5 text-xs" data-testid="prayer-asr-school">
+              <span className="text-slate-500 dark:text-slate-400">حساب العصر:</span>
+              {[[0, 'الجمهور'], [1, 'الحنفي']].map(([v, label]) => (
+                <button key={v} type="button" onClick={() => { if (asrSchool === v) return; haptic(6); setPrayerAsrSchool(v); setAsrSchool(v); setPrayerResume(n => n + 1) }} className={'rounded-lg px-2.5 py-1 font-bold ' + (asrSchool === v ? 'bg-brand text-white' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-300')}>{label}</button>
+              ))}
+            </div>
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {prayers.gov||'القاهرة'} ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<p data-testid="prayer-gps-fallback" className="mb-2 text-xs text-amber-700 dark:text-amber-300">صلاحية الموقع مش متاحة، فبنعرض مواقيت {prayers.gov||'القاهرة'}. <button type="button" onClick={useMyLocation} className="font-bold text-brand underline">استخدم موقعي الحالي</button></p>}
             {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.</p>}</div>}

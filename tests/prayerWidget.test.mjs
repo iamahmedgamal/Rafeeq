@@ -49,3 +49,10 @@ test('widget snapshot never invents a Cairo zone or Cairo weather for an unknown
   assert.ok(!/PRAYER_CITY_COORDS\.Cairo/.test(widgets), 'no hardcoded Cairo coordinate fallback')
   assert.match(widgets, /const c=PRAYER_CITY_COORDS\[prayerCityPreference\(\)\];if\(c\)/)
 })
+
+test('the widget top-up follows the chosen Asr school', () => {
+  assert.ok(widgets.includes('prayerSchool'), 'snapshot carries the school')
+  assert.match(fs.readFileSync('android-src/eg/rafeeq/app/WidgetBridgePlugin.java', 'utf8'), /"prayerSchool"/)
+  assert.match(java, /String school = sp\.getString\("prayerSchool", "0"\)/)
+  assert.match(java, /"1"\.equals\(school\) \? "&school=1" : ""/)
+})
