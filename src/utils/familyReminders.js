@@ -3,7 +3,7 @@ import { HEALTH_FEATURES } from './features.js'
 import { reminderEntitlements, isPersonalMember, isChildMember } from './entitlements.js'
 import { getNotifPrefs } from './notificationPrefs.js'
 import { syncGroup } from './reminders.js'
-import { addMonthsClamped } from './familyDates.js'
+import { addMonthsClamped, isVerifiedVaccine } from './familyDates.js'
 import { normalizeAppContent, mergeFamilyVaccineOverrides } from './appContent.js'
 
 // Vaccine stages with the admin's published descriptive overrides (read from the cached config), so background reminders match the screen.
@@ -32,7 +32,7 @@ export function buildFamilyItems(members,meds,fevers,showNames,stages){
   })
   members.forEach(mm=>{
     vaccineStages.forEach(st=>{
-      if(!st.months||!st.mandatory.filter(v=>!v.supplement).some(v=>!(mm.vaccines||[]).includes(v.id)))return
+      if(!st.months||!st.mandatory.filter(v=>!v.supplement&&isVerifiedVaccine(v)).some(v=>!(mm.vaccines||[]).includes(v.id)))return
       if(!mm.birthDate)return;const due=addMonthsClamped(new Date(mm.birthDate),st.months);if(isNaN(due.getTime()))return
       const eve=new Date(due);eve.setDate(eve.getDate()-1);eve.setHours(18,0,0,0)
       const day=new Date(due);day.setHours(9,0,0,0)

@@ -25,3 +25,7 @@ export function nextVaccineStage(stages, birthDate, isIncomplete, now = Date.now
   }
   return overdue ? { stage: overdue.stage, days: overdue.days, overdue: true, missed: overdue.days, missedStage: overdue.stage } : null
 }
+
+// A row the source audit has not confirmed against an official schedule must never
+// read as a Ministry of Health requirement, drive a due count or schedule a reminder.
+export const isVerifiedVaccine = v => v.verified !== false

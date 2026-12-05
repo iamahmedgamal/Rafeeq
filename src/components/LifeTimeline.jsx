@@ -1,4 +1,5 @@
 import { vaultTransaction, VAULT_DOCUMENTS } from '../utils/vaultStorage'
+import { isVerifiedVaccine } from '../utils/familyDates'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Pill, Sparkles, Syringe, Train, X, Mic, Lock } from 'lucide-react'
@@ -105,7 +106,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
       const child = children[0]
       const doneArr = Array.isArray(child.vaccines) ? child.vaccines : []
       for (const st of FAMILY_VACCINES) {
-        const pending = (st.mandatory || []).filter(v => !v.supplement).find(v => !doneArr.includes(v.id))
+        const pending = (st.mandatory || []).filter(v => !v.supplement && isVerifiedVaccine(v)).find(v => !doneArr.includes(v.id))
         if (pending) {
           list.push({
             id: 'vac-next-' + child.id,

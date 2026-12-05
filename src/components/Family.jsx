@@ -8,7 +8,7 @@ import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, mergeFamilyVaccineOverrides } from '../utils/appContent'
 import { familyHealthWorkbook, medicationsWorkbook } from '../utils/xlsx'
 import { buildFamilyItems } from '../utils/familyReminders'
-import { nextVaccineStage } from '../utils/familyDates'
+import { nextVaccineStage, isVerifiedVaccine } from '../utils/familyDates'
 import { ENTITLEMENT_DEFAULTS, isChildMember, isPersonalMember, reminderEntitlements, selectionWithinLimit } from '../utils/entitlements'
 import { SectionSwitch } from './ui/StateViews'
 import { syncAllWidgets } from '../utils/widgets'
@@ -177,7 +177,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   }
 
   useEffect(()=>{if(isAdultMem(active)&&tab==='vaccines')setTab('meds')},[active?.id,active?.relation])
-  const dueVaccines=isAdultMem(active)?0:vaccines.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.filter(i=>!i.supplement).some(i=>!(active?.vaccines||[]).includes(i.id))).length
+  const dueVaccines=isAdultMem(active)?0:vaccines.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.filter(i=>!i.supplement&&isVerifiedVaccine(i)).some(i=>!(active?.vaccines||[]).includes(i.id))).length
   const age=calcAge(active?.birthDate)
 
   // Autocomplete lists from user's own history (Jojo feature)
@@ -206,7 +206,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   }
 
   const [confirmPast,setConfirmPast]=useState(false)
-  const pastItems=()=>{const out=[];vaccines.forEach(st=>{if(st.months<=age.months)st.mandatory.forEach(v=>{if(!v.supplement&&!(active?.vaccines||[]).includes(v.id))out.push({...v,label:st.label})})});return out}
+  const pastItems=()=>{const out=[];vaccines.forEach(st=>{if(st.months<=age.months)st.mandatory.forEach(v=>{if(!v.supplement&&isVerifiedVaccine(v)&&!(active?.vaccines||[]).includes(v.id))out.push({...v,label:st.label})})});return out}
   const tickPastVaccines=()=>{
     if(locked)return
     setConfirmPast(false)
@@ -408,9 +408,9 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     {/* 1. Vaccines */}
     {tab==='vaccines'&&<div className="space-y-3">
       {(()=>{
-        const allMand=vaccines.flatMap(st=>st.mandatory).filter(v=>!v.supplement)
+        const allMand=vaccines.flatMap(st=>st.mandatory).filter(v=>!v.supplement&&isVerifiedVaccine(v))
         const doneMand=allMand.filter(v=>(active?.vaccines||[]).includes(v.id)).length
-        const nx=nextVaccineStage(vaccines,active?.birthDate,st=>st.mandatory.filter(v=>!v.supplement).some(v=>!(active?.vaccines||[]).includes(v.id)))
+        const nx=nextVaccineStage(vaccines,active?.birthDate,st=>st.mandatory.filter(v=>!v.supplement&&isVerifiedVaccine(v)).some(v=>!(active?.vaccines||[]).includes(v.id)))
         const nextStage=nx?nx.stage:null,daysLeft=nx?nx.days:null
         return <div className="space-y-2.5">
           {nextStage&&<div className="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 p-4 text-white shadow-sm">
@@ -450,21 +450,38 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         </div>
         <div className="space-y-2">
           <p className="rounded-xl border border-coral/30 bg-coral/10 p-2.5 text-xs leading-5 text-ink dark:text-softgray">تنبيه طبي: الجداول هنا استرشادية، ومواعيد الأدوية تتبع ما تسجله أنت أو يحدده الطبيب المختص. تطعيمات وزارة الصحة إجبارية ومجانية بمكاتب الصحة.</p>
-          {vacFilter!=='optional'&&<><p className="inline-block rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">إجباري · جدول وزارة الصحة</p>
-          {st.mandatory.map(v=>{
-            const ok=(active?.vaccines||[]).includes(v.id)
-            const vMeta=active?.vacMeta?.[v.id]||{}
-            return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
-              <label className="flex items-start gap-2.5 cursor-pointer">
-                <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
-                <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p>{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.supplement&&<p className="text-amber-700 dark:text-amber-300">مكمّل مش تطعيم، ومش داخل في «تحديد السابقة».</p>}</div>
-              </label>
-              {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
-                <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
-                <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / مكتب الصحة / رقم التشغيلة" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2"/>
-              </div>}
-            </div>
-          })}</>}
+          {vacFilter!=='optional'&&(()=>{
+            const mand=st.mandatory.filter(v=>!v.supplement&&isVerifiedVaccine(v))
+            const unv=st.mandatory.filter(v=>!v.supplement&&!isVerifiedVaccine(v))
+            const sup=st.mandatory.filter(v=>v.supplement)
+            const row=v=>{
+              const ok=(active?.vaccines||[]).includes(v.id)
+              const vMeta=active?.vacMeta?.[v.id]||{}
+              return <div key={v.id} className={'rounded-2xl p-2.5 text-xs border space-y-1.5 '+(ok?'bg-emerald/10 border-emerald/40':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
+                <label className="flex items-start gap-2.5 cursor-pointer">
+                  <input type="checkbox" checked={ok} onChange={()=>toggleVac(v.id)} className="mt-0.5 accent-brand"/>
+                  <div><p className="font-bold">{v.name}</p><p className="text-slate-500">{v.method}</p>{v.contentSource&&<p className="text-xs"><a href={v.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر النص المعدّل</a> · <bdi dir="ltr">{v.contentSource.date}</bdi></p>}{v.supplement&&<p className="text-amber-700 dark:text-amber-300">مكمّل مش تطعيم، ومش داخل في «تحديد السابقة».</p>}</div>
+                </label>
+                {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
+                  <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
+                  <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / مكتب الصحة / رقم التشغيلة" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2"/>
+                </div>}
+              </div>
+            }
+            return <>
+              <p className="inline-block rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">إجباري · جدول وزارة الصحة</p>
+              {mand.map(v=>row(v))}
+              {!!unv.length&&<>
+                <p className="mt-1 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-500/20 dark:text-amber-200">لسه مش متحقق من مصدر رسمي</p>
+                <p className="text-xs leading-5 text-slate-500">البنود دي توقيتها أو جرعتها مش متأكدة من مصدر رسمي، ومش محسوبة على إنها جدول وزارة الصحة ولا داخلة في عدد المستحق. اسأل مكتب الصحة أو الطبيب.</p>
+                {unv.map(v=>row(v))}
+              </>}
+              {!!sup.length&&<>
+                <p className="mt-1 inline-block rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">مكمّلات — مش تطعيمات</p>
+                {sup.map(v=>row(v))}
+              </>}
+            </>
+          })()}
           {vacFilter!=='mandatory'&&!!st.optional.length&&<>
             <p className="mt-1 inline-block rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">اختياري</p>
             <p className="text-xs leading-5 text-slate-500">راجع «المصدر الطبي والحدود» لكل بند: فيه معلومات رسمية تخص منتجات بعينها، لكن مش جدول اختياري موحّد لكل الأطفال. عنوان العمر للترتيب فقط، مش توصية. التوفر والسعر مش متحققين، والقرار حسب المنتج وسجل الطفل والطبيب.</p>
