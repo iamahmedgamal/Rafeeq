@@ -1,5 +1,5 @@
 {
- "schema": "rafeeq-licences/1",
+ "schema": "rafeeq-licences/2",
  "generated": "2026-12-05",
  "app": {
   "name": "Reader (working name)",
@@ -7,43 +7,13 @@
   "build": null,
   "nameAr": "التطبيق"
  },
- "note": "Same schema and same generator as the Rafeeq page. Render with: node licences/build.mjs --data src/data/licences.reader.json --out public/licences/index.html",
+ "note": "One entry per class of shipped asset. Each entry says what applies to it in its `licence` field: either an id from the `licences` list below, or a status when no licence applies (`trademark` for marks we hold no licence to and show only to identify the company or product, `public-domain` for works that are out of copyright). A blank field is not allowed. build.mjs renders this into the licences page, the Markdown and the About line, and refuses to build when an entry names no licence and no status, names an id that is not declared, or when a declared licence is used by no entry. Edit this file, never the output.",
  "licences": [
   {
-   "id": "OFL-1.1",
-   "name": "SIL Open Font License 1.1",
-   "url": "https://openfontlicense.org/",
-   "text": "texts/OFL-1.1.txt"
-  },
-  {
-   "id": "ISC",
-   "name": "ISC License",
-   "url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
-   "text": "texts/ISC.txt"
-  },
-  {
-   "id": "MIT",
-   "name": "MIT License",
-   "url": "https://github.com/feathericons/feather/blob/main/LICENSE",
-   "text": "texts/MIT.txt"
-  },
-  {
-   "id": "CC0-1.0",
-   "name": "Creative Commons Zero 1.0",
-   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "text": "texts/CC0-1.0.txt"
-  },
-  {
-   "id": "CC-BY-4.0",
-   "name": "Creative Commons Attribution 4.0",
-   "url": "https://creativecommons.org/licenses/by/4.0/",
-   "text": "texts/CC-BY-4.0.txt"
-  },
-  {
-   "id": "CC-BY-SA-3.0",
-   "name": "Creative Commons Attribution-ShareAlike 3.0",
-   "url": "https://creativecommons.org/licenses/by-sa/3.0/",
-   "text": "texts/CC-BY-SA-3.0.txt"
+   "id": "OFL-1.1-Liberation",
+   "name": "SIL Open Font License 1.1 — Liberation, Reserved Font Name",
+   "url": "https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE",
+   "text": "texts/OFL-1.1-Liberation.txt"
   },
   {
    "id": "CC-BY-SA-4.0",
@@ -82,7 +52,9 @@
     "ar": "نماذج قراءة النصوص (OCR)",
     "en": "OCR models"
    },
-   "licence": "Apache-2.0",
+   "licence": {
+    "id": "Apache-2.0"
+   },
    "attributionRequired": true,
    "credit": {
     "ar": "نماذج Tesseract من مستودع tesseract-ocr/tessdata_fast الرسمي، بترخيص Apache 2.0، دون تعديل.",
@@ -101,7 +73,9 @@
     "ar": "خط Liberation",
     "en": "Liberation font"
    },
-   "licence": "OFL-1.1",
+   "licence": {
+    "id": "OFL-1.1-Liberation"
+   },
    "attributionRequired": true,
    "credit": {
     "ar": "خط Liberation، حقوق النشر 2010 Google Corporation مع الاسم المحفوظ Liberation، بترخيص SIL Open Font License 1.1. يأتي مع مكتبة PDFBox للأندرويد.",
@@ -119,7 +93,9 @@
     "ar": "قائمة الكلمات العربية",
     "en": "Arabic word list"
    },
-   "licence": "CC-BY-SA-4.0",
+   "licence": {
+    "id": "CC-BY-SA-4.0"
+   },
    "attributionRequired": true,
    "credit": {
     "ar": "قائمة الكلمات العربية: FrequencyWords ar_50k للمطوّر Hermit Dave، مشتقة من OpenSubtitles، مختصرة إلى أعلى 40,000 كلمة، بترخيص CC BY-SA 4.0.",

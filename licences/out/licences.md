@@ -1,6 +1,6 @@
 # Licences and credits — Rafeeq 2.10.54 (build 391)
 
-Generated from src/data/licences.json. Do not edit by hand.
+Generated from licences.json. Do not edit by hand.
 
 ## خط الإسكندرية / Alexandria typeface
 Licence: SIL Open Font License 1.1
@@ -90,7 +90,7 @@ Persil logo from Wikimedia Commons, File:Persil Logo.svg, by Frau Herzog, CC BY-
 - `assets/public/brand-logos/commons-persil.svg`
 
 ## شعارات من ويكيميديا كومنز تحت الملكية العامة / Wikimedia Commons logos in the public domain
-Licence: public domain, no attribution required.
+Licence: none. Public domain, no attribution required.
 
 Logos taken from Wikimedia Commons and marked public domain. No attribution needed; trademarks stay with their owners.
 
@@ -134,7 +134,7 @@ Logos taken from Wikimedia Commons and marked public domain. No attribution need
 - `assets/public/brand-logos/commons-vaseline.svg`
 
 ## شعارات الشركات والمنتجات / Company and product marks
-Licence: none. Trademark, shown for identification. See the trademark statement.
+Licence: none. Trademark, shown only to identify the company or product. See the trademark statement.
 
 Marks owned by their owners, shown for identification only.
 
@@ -202,7 +202,7 @@ Marks owned by their owners, shown for identification only.
 - `assets/public/brand-logos/batch2-vanish.png`
 
 ## شعار إنستاباي / InstaPay mark
-Licence: none. Trademark, shown for identification. See the trademark statement.
+Licence: none. Trademark, shown only to identify the company or product. See the trademark statement.
 
 The InstaPay mark belongs to InstaPay and is shown only to identify the payment method.
 

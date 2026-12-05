@@ -1,10 +1,13 @@
-// Renders the licences page from licences.json. No dependencies, no framework.
+// Renders the licences page from a licences JSON file. No dependencies, no framework.
 //
-//   node licences/build.mjs          write public/licences/index.html and licences/out/*
-//   node licences/build.mjs --check  fail if the committed page is out of date
+//   node licences/build.mjs                                  Rafeeq: src/data/licences.json -> public/licences/index.html
+//   node licences/build.mjs --check                          fail if the committed page is out of date
+//   node licences/build.mjs --data src/data/licences.reader.json --out public/reader-licences/index.html
 //
 // The JSON is the single source: the page, the Markdown and the About strings all
-// come from it, so the page cannot drift from the assets it describes.
+// come from it, so the page cannot drift from the assets it describes. The data is
+// validated before anything is written: every entry must name a licence or a status,
+// and every declared licence must be used by an entry.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -18,7 +21,59 @@ const outDir = path.join(here, 'out')
 const pagePath = path.resolve(root, arg('--out', 'public/licences/index.html'))
 const check = process.argv.includes('--check')
 
+const STATUSES = ['trademark', 'public-domain']
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+
+function validate(data, where) {
+  const problems = []
+  const ids = (data.licences || []).map((l) => l.id)
+  const dup = ids.filter((x, i) => ids.indexOf(x) !== i)
+  if (dup.length) problems.push(`duplicate licence id(s): ${[...new Set(dup)].join(', ')}`)
+  for (const l of data.licences || []) {
+    for (const f of ['id', 'name', 'url', 'text']) if (!l[f]) problems.push(`licence ${l.id || '(no id)'}: missing ${f}`)
+  }
+  const used = new Set()
+  for (const e of data.entries || []) {
+    const tag = e.id || '(entry with no id)'
+    const L = e.licence
+    if (!L || typeof L !== 'object' || Array.isArray(L)) { problems.push(`${tag}: no licence field — say what applies, an id or a status`); continue }
+    const hasId = typeof L.id === 'string' && L.id.length > 0
+    const hasStatus = typeof L.status === 'string' && L.status.length > 0
+    if (hasId === hasStatus) problems.push(`${tag}: licence must name exactly one of id or status`)
+    if (hasStatus && !STATUSES.includes(L.status)) problems.push(`${tag}: unknown status "${L.status}" (known: ${STATUSES.join(', ')})`)
+    if (hasId) {
+      if (!ids.includes(L.id)) problems.push(`${tag}: licence id "${L.id}" is not declared in licences[]`)
+      used.add(L.id)
+      for (const x of L.also || []) {
+        if (!ids.includes(x)) problems.push(`${tag}: also "${x}" is not declared in licences[]`)
+        if (x === L.id) problems.push(`${tag}: also repeats its own id "${x}"`)
+        used.add(x)
+      }
+    }
+    if (typeof e.attributionRequired !== 'boolean') problems.push(`${tag}: attributionRequired must be true or false`)
+    if (!Array.isArray(e.assets) || e.assets.length === 0) problems.push(`${tag}: no assets listed`)
+    for (const f of ['ar', 'en']) {
+      if (!e.title || !e.title[f]) problems.push(`${tag}: title.${f} missing`)
+      if (!e.credit || !e.credit[f]) problems.push(`${tag}: credit.${f} missing`)
+    }
+  }
+  for (const id of ids) if (!used.has(id)) problems.push(`licence "${id}" is declared but no entry uses it`)
+  if (problems.length) {
+    console.error(`licences data is inconsistent (${where}):`)
+    for (const p of problems) console.error('  - ' + p)
+    process.exit(1)
+  }
+}
+
+function badges(e, lic) {
+  const L = e.licence
+  if (L.status === 'trademark') return `<a class="lic none" href="#trademark">علامة تجارية · trademark, no licence</a>`
+  if (L.status === 'public-domain') return `<span class="lic none">ملكية عامة · public domain</span>`
+  let b = `<a class="lic" href="#${esc(L.id)}">${esc(lic[L.id].name)}</a>`
+  for (const x of L.also || []) b += ` <a class="lic" href="#${esc(x)}">${esc(lic[x].name)}</a>`
+  return b
+}
 
 function renderHtml(data) {
   const lic = Object.fromEntries(data.licences.map((l) => [l.id, l]))
@@ -59,15 +114,6 @@ pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-rad
 <h1>التراخيص والنسب</h1>
 <p class="lead">كل ما يستخدمه ${esc(data.app.nameAr || data.app.name)} من أعمال الآخرين، وترخيصه، ونسبه.<span class="en">Everything third-party in ${esc(data.app.name)}, its licence and its credit.</span></p>`)
   for (const e of data.entries) {
-    let badge
-    if (e.licence) {
-      badge = `<a class="lic" href="#${esc(e.licence)}">${esc(lic[e.licence].name)}</a>`
-      for (const x of e.alsoLicences || []) badge += ` <a class="lic" href="#${esc(x)}">${esc(lic[x].name)}</a>`
-    } else if (e.statement) {
-      badge = `<a class="lic none" href="#${esc(e.statement)}">علامة تجارية · trademark, no licence</a>`
-    } else {
-      badge = '<span class="lic none">ملكية عامة · public domain</span>'
-    }
     let files = ''
     if (e.assets.length) {
       const items = e.assets.map((a) => `<li>${esc(a)}</li>`).join('')
@@ -76,7 +122,7 @@ pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-rad
     p.push(`<div class="card" id="${esc(e.id)}">
 <h2>${esc(e.title.ar)}</h2>
 <p class="en">${esc(e.title.en)}</p>
-${badge}
+${badges(e, lic)}
 <p class="credit">${esc(e.credit.ar)}<span class="en">${esc(e.credit.en)}</span></p>
 ${files}
 </div>`)
@@ -91,13 +137,15 @@ ${files}
 <details><summary>النص الكامل · full text</summary><pre>${esc(body)}</pre></details>
 </div>`)
   }
-  const s = data.statement
-  p.push(`<div class="card" id="trademark">
+  if (data.statement) {
+    const s = data.statement
+    p.push(`<div class="card" id="${esc(s.id || 'trademark')}">
 <h2>${esc(s.title.ar)}</h2>
 <p class="en">${esc(s.title.en)}</p>
 <p class="credit">${esc(s.text.ar)}<span class="en">${esc(s.text.en)}</span></p>
 </div>`)
-  p.push(`<p class="foot">${esc(data.app.nameAr || data.app.name)} ${esc(data.app.version)} (build ${esc(data.app.build)}) · تم التوليد في ${esc(data.generated)} من licences.json</p>
+  }
+  p.push(`<p class="foot">${esc(data.app.nameAr || data.app.name)} ${esc(data.app.version)} (build ${esc(data.app.build)}) · تم التوليد في ${esc(data.generated)} من ${esc(path.basename(dataPath))}</p>
 </div>
 </body>
 </html>
@@ -107,12 +155,13 @@ ${files}
 
 function renderMd(data) {
   const lic = Object.fromEntries(data.licences.map((l) => [l.id, l]))
-  const out = [`# Licences and credits — Rafeeq ${data.app.version} (build ${data.app.build})`, '', 'Generated from src/data/licences.json. Do not edit by hand.', '']
+  const out = [`# Licences and credits — ${data.app.name} ${data.app.version} (build ${data.app.build})`, '', `Generated from ${path.basename(dataPath)}. Do not edit by hand.`, '']
   for (const e of data.entries) {
     out.push(`## ${e.title.ar} / ${e.title.en}`)
-    if (e.licence) out.push('Licence: ' + [lic[e.licence].name, ...(e.alsoLicences || []).map((x) => lic[x].name)].join(' + '))
-    else if (e.statement) out.push('Licence: none. Trademark, shown for identification. See the trademark statement.')
-    else out.push('Licence: public domain, no attribution required.')
+    const L = e.licence
+    if (L.id) out.push('Licence: ' + [lic[L.id].name, ...(L.also || []).map((x) => lic[x].name)].join(' + '))
+    else if (L.status === 'trademark') out.push('Licence: none. Trademark, shown only to identify the company or product. See the trademark statement.')
+    else out.push('Licence: none. Public domain, no attribution required.')
     out.push('', e.credit.en, '')
     if (e.assets.length) {
       out.push(`${e.assets.length} file(s):`)
@@ -122,21 +171,22 @@ function renderMd(data) {
   }
   out.push('## Licence texts', '')
   for (const l of data.licences) out.push(`- ${l.name} — ${l.url} — \`${l.text}\``)
-  out.push('', '## Trademarks', '', data.statement.text.en, '')
+  if (data.statement) out.push('', '## Trademarks', '', data.statement.text.en, '')
   return out.join('\n')
 }
 
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'))
+validate(data, path.relative(root, dataPath))
 const html = renderHtml(data)
 const md = renderMd(data)
 
 if (check) {
   const cur = fs.existsSync(pagePath) ? fs.readFileSync(pagePath, 'utf8') : ''
   if (cur !== html) {
-    console.error('LICENCES PAGE OUT OF DATE: run `node licences/build.mjs` and commit public/licences/index.html')
+    console.error('LICENCES PAGE OUT OF DATE: run `node licences/build.mjs` and commit ' + path.relative(root, pagePath))
     process.exit(1)
   }
-  console.log('licences page up to date (' + data.entries.length + ' entries)')
+  console.log(`licences page up to date (${data.entries.length} entries, ${data.licences.length} licences, all used)`)
 } else {
   fs.mkdirSync(path.dirname(pagePath), { recursive: true })
   fs.writeFileSync(pagePath, html)
@@ -144,6 +194,6 @@ if (check) {
   fs.writeFileSync(path.join(outDir, 'licences.md'), md)
   fs.writeFileSync(path.join(outDir, 'about.json'), JSON.stringify(data.about, null, 1))
   const n = data.entries.reduce((a, e) => a + e.assets.length, 0)
-  console.log(`entries ${data.entries.length}, files listed ${n}, licences ${data.licences.length}`)
+  console.log(`entries ${data.entries.length}, files listed ${n}, licences ${data.licences.length} (all used)`)
   console.log('wrote ' + path.relative(root, pagePath))
 }

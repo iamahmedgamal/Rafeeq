@@ -1,5 +1,5 @@
 {
- "schema": "rafeeq-licences/1",
+ "schema": "rafeeq-licences/2",
  "generated": "2026-12-05",
  "app": {
   "name": "Rafeeq",
@@ -7,7 +7,7 @@
   "build": 391,
   "nameAr": "رفيق"
  },
- "note": "One entry per class of shipped asset. build.py renders this into the licences page, the Markdown and the About line. Edit this file, never the output.",
+ "note": "One entry per class of shipped asset. Each entry says what applies to it in its `licence` field: either an id from the `licences` list below, or a status when no licence applies (`trademark` for marks we hold no licence to and show only to identify the company or product, `public-domain` for works that are out of copyright). A blank field is not allowed. build.mjs renders this into the licences page, the Markdown and the About line, and refuses to build when an entry names no licence and no status, names an id that is not declared, or when a declared licence is used by no entry. Edit this file, never the output.",
  "licences": [
   {
    "id": "OFL-1.1",
@@ -70,7 +70,9 @@
     "ar": "خط الإسكندرية",
     "en": "Alexandria typeface"
    },
-   "licence": "OFL-1.1",
+   "licence": {
+    "id": "OFL-1.1"
+   },
    "attributionRequired": true,
    "credit": {
     "ar": "خط الإسكندرية، حقوق النشر 2022 لمؤلفي مشروع الإسكندرية، بترخيص SIL Open Font License 1.1.",
@@ -98,10 +100,12 @@
     "ar": "أيقونات Lucide",
     "en": "Lucide icons"
    },
-   "licence": "ISC",
-   "alsoLicences": [
-    "MIT"
-   ],
+   "licence": {
+    "id": "ISC",
+    "also": [
+     "MIT"
+    ]
+   },
    "attributionRequired": true,
    "credit": {
     "ar": "أيقونات Lucide، حقوق النشر لمؤلفي Lucide، بترخيص ISC، والجزء المشتق من Feather بترخيص MIT لحقوق Cole Bemis.",
@@ -118,7 +122,9 @@
     "ar": "أيقونات العلامات من Simple Icons",
     "en": "Brand icons from Simple Icons"
    },
-   "licence": "CC0-1.0",
+   "licence": {
+    "id": "CC0-1.0"
+   },
    "attributionRequired": false,
    "credit": {
     "ar": "أيقونات العلامات مأخوذة من Simple Icons، وهي تحت CC0 1.0. أسماء العلامات وشعاراتها تظل ملكًا لأصحابها.",
@@ -163,7 +169,9 @@
     "ar": "شعار دوريتوس",
     "en": "Doritos logo"
    },
-   "licence": "CC-BY-4.0",
+   "licence": {
+    "id": "CC-BY-4.0"
+   },
    "attributionRequired": true,
    "credit": {
     "ar": "شعار دوريتوس من ويكيميديا كومنز، ملف Logo Doritos.png، بترخيص CC BY 4.0.",
@@ -180,7 +188,9 @@
     "ar": "شعار دوف",
     "en": "Dove logo"
    },
-   "licence": "CC-BY-SA-3.0",
+   "licence": {
+    "id": "CC-BY-SA-3.0"
+   },
    "attributionRequired": true,
    "credit": {
     "ar": "شعار دوف من ويكيميديا كومنز، ملف Dove-logo-2012.png، تصوير FSFE، بترخيص CC BY-SA 3.0.",
@@ -197,7 +207,9 @@
     "ar": "شعار بيرسيل",
     "en": "Persil logo"
    },
-   "licence": "CC-BY-SA-4.0",
+   "licence": {
+    "id": "CC-BY-SA-4.0"
+   },
    "attributionRequired": true,
    "credit": {
     "ar": "شعار بيرسيل من ويكيميديا كومنز، ملف Persil Logo.svg، تصوير Frau Herzog، بترخيص CC BY-SA 4.0.",
@@ -214,7 +226,9 @@
     "ar": "شعارات من ويكيميديا كومنز تحت الملكية العامة",
     "en": "Wikimedia Commons logos in the public domain"
    },
-   "licence": null,
+   "licence": {
+    "status": "public-domain"
+   },
    "attributionRequired": false,
    "credit": {
     "ar": "شعارات مأخوذة من ويكيميديا كومنز ومصنّفة ملكية عامة. لا تحتاج نسبة، والعلامات التجارية تظل لأصحابها.",
@@ -267,9 +281,10 @@
     "ar": "شعارات الشركات والمنتجات",
     "en": "Company and product marks"
    },
-   "licence": null,
+   "licence": {
+    "status": "trademark"
+   },
    "attributionRequired": false,
-   "statement": "trademark",
    "credit": {
     "ar": "شعارات مملوكة لأصحابها، تُعرض للتعريف فقط.",
     "en": "Marks owned by their owners, shown for identification only."
@@ -345,9 +360,10 @@
     "ar": "شعار إنستاباي",
     "en": "InstaPay mark"
    },
-   "licence": null,
+   "licence": {
+    "status": "trademark"
+   },
    "attributionRequired": false,
-   "statement": "trademark",
    "credit": {
     "ar": "شعار إنستاباي مملوك لشركة إنستاباي، يُعرض للتعريف بطريقة الدفع فقط.",
     "en": "The InstaPay mark belongs to InstaPay and is shown only to identify the payment method."
