@@ -70,3 +70,31 @@ test('device-only settings are never uploaded', () => {
     assert.ok(!uploaded.has(key), `${key} stays on the device`)
   }
 })
+
+test('the migration reads the device keys it knows and leaves the device-only ones behind', async () => {
+  const { planMigration } = await import('../src/utils/userSync.js')
+  const store = new Map([
+    ['rfq_khatmah_done', JSON.stringify({ '2026-12-04': true, '2026-12-05': true })],
+    ['rfq_monthly_budget_limit', '5000'],
+    ['rfq_household_budget_history', JSON.stringify([{ date: '2026-11-30', amount: 120, category: 'بيت', note: '' }])],
+    ['rfq_app_theme', 'dark'],
+    ['rfq_perms_done', '1'],
+  ])
+  const storage = { getItem: (key) => (store.has(key) ? store.get(key) : null) }
+  const plan = planMigration(storage)
+  assert.equal(plan.plans.khatma.toWrite.length, 2, 'two days read')
+  assert.equal(plan.plans.expenses.toWrite.length, 1)
+  assert.equal(plan.plans.budgets.toWrite.length, 1, 'the monthly limit')
+  assert.ok(!plan.uploadedKeys.includes('rfq_app_theme'))
+  assert.ok(!plan.uploadedKeys.includes('rfq_perms_done'))
+  assert.equal(plan.toWriteCount, 4)
+})
+
+test('a migration that meets an account already holding the same entries writes nothing', async () => {
+  const { planMigration } = await import('../src/utils/userSync.js')
+  const store = new Map([['rfq_khatmah_done', JSON.stringify({ '2026-12-05': true })]])
+  const storage = { getItem: (key) => (store.has(key) ? store.get(key) : null) }
+  const plan = planMigration(storage, { khatma: [{ date: '2026-12-05' }] })
+  assert.equal(plan.toWriteCount, 0)
+  assert.equal(plan.skippedCount, 1)
+})

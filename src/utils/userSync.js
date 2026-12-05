@@ -118,3 +118,63 @@ export function mergeForDisplay(collection, remoteEntries, localEntries) {
   }
   return [...byFingerprint.values()].filter((entry) => entry?.deleted !== true)
 }
+
+// Reading what is on this device today. The storage object is passed in so this runs in a test
+// without a browser, and the value shapes are read tolerantly because they grew one feature at a
+// time: an array is a list of entries, an object keyed by date is one entry per day, and a bare
+// number or string is one single-value entry.
+const parse = (raw) => {
+  if (raw == null) return undefined
+  if (typeof raw !== 'string') return raw
+  try { return JSON.parse(raw) } catch { return raw }
+}
+
+const isDateKeyedMap = (value) => value && typeof value === 'object' && !Array.isArray(value)
+  && Object.keys(value).length > 0 && Object.keys(value).every((key) => /^\d{4}-\d{2}-\d{2}$/.test(key))
+
+function entriesFor(source, value) {
+  if (value == null) return []
+  if (source.kind === 'day-map' || isDateKeyedMap(value)) {
+    return Object.entries(value).filter(([, done]) => done).map(([date]) => ({ date }))
+  }
+  if (Array.isArray(value)) {
+    return value.map((entry) => (entry && typeof entry === 'object' ? { ...entry } : { value: entry }))
+  }
+  if (typeof value === 'object') return [{ key: source.kind, value }]
+  return [{ key: source.kind, amount: typeof value === 'number' ? value : undefined, value }]
+}
+
+// What would be uploaded if this device signed in right now. Nothing is written here: this is the
+// plan the caller acts on, and the count of what stays on the device is part of the answer so the
+// boundary is visible rather than implied.
+export function collectLocalEntries(storage) {
+  const byCollection = {}
+  const uploadedKeys = []
+  for (const source of LOCAL_SOURCES) {
+    const raw = storage?.getItem ? storage.getItem(source.key) : undefined
+    if (raw == null) continue
+    const entries = entriesFor(source, parse(raw))
+    if (!entries.length) continue
+    byCollection[source.collection] = byCollection[source.collection] || []
+    for (const entry of entries) byCollection[source.collection].push({ ...entry, sourceKey: source.key })
+    uploadedKeys.push(source.key)
+  }
+  return { byCollection, uploadedKeys }
+}
+
+// The whole first-sign-in plan: what goes up per collection, and what is deliberately left behind.
+export function planMigration(storage, remoteByCollection = {}) {
+  const { byCollection, uploadedKeys } = collectLocalEntries(storage)
+  const plans = {}
+  let toWriteCount = 0
+  let skippedCount = 0
+  for (const [collection, entries] of Object.entries(byCollection)) {
+    const plan = planImport(collection, entries, remoteByCollection[collection] || [])
+    plans[collection] = plan
+    toWriteCount += plan.toWrite.length
+    skippedCount += plan.skippedCount
+  }
+  const uploaded = new Set(uploadedKeys)
+  const deviceOnlyKeys = LOCAL_SOURCES.filter((source) => !uploaded.has(source.key)).map((source) => source.key)
+  return { plans, toWriteCount, skippedCount, uploadedKeys, deviceOnlyKeys }
+}
