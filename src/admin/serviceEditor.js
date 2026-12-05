@@ -3,7 +3,10 @@ import { isValidHttpsUrl } from '../utils/dataValidation.js'
 export const EMPTY_SERVICE_FORM={name:'',online:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
 export const validServiceEditorRow=row=>!row||typeof row==='object'&&!Array.isArray(row)&&['docs','steps','fees'].every(key=>row[key]===undefined||Array.isArray(row[key])&&(key==='fees'?row[key].every(f=>f&&typeof f==='object'&&typeof f.label==='string'&&['string','number'].includes(typeof f.price)):row[key].every(v=>typeof v==='string')))&&(row.documentKeys===undefined||Array.isArray(row.documentKeys)&&row.documentKeys.every(k=>typeof k==='string'))&&['name','online','link','source','note'].every(key=>row[key]===undefined||typeof row[key]==='string')
 export const serviceForm=row=>Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,key==='fees'?(row?.fees||[]).map(f=>`${f.label}:${f.price}`).join('\n'):['docs','steps'].includes(key)?(row?.[key]||[]).join('\n'):key==='source'?row?.contentEdit?.source||row?.source||'':row?.[key]||'']))
-export const sameService=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+// Firestore returns map fields in a different order from one read to the next (a plain read and a transaction read
+// of the same unchanged doc differ), so compare with sorted keys. Arrays keep their order.
+const stable=value=>JSON.stringify(value,(_key,item)=>item&&typeof item==='object'&&!Array.isArray(item)?Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])):item)
+export const sameService=(a,b)=>stable(a)===stable(b)
 export function serviceDraft(form,baseline=null,now=new Date().toISOString()){
  if(!validServiceEditorRow(baseline))throw Error('السجل القديم فيه بيانات غير مدعومة. الحفظ مقفول بدل فقدها.')
  const value=Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,String(form[key]??'').trim()]))
