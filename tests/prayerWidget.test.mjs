@@ -40,3 +40,10 @@ test('prayer widget self-sustains with zero app opens: boundary roll, midnight r
   assert.match(wf, /BOOT_COMPLETED" \/><action android:name="android.intent.action.MY_PACKAGE_REPLACED/)
   assert.ok(widgets.includes('prayerLat') && fs.readFileSync('android-src/eg/rafeeq/app/WidgetBridgePlugin.java', 'utf8').includes('"prayerLat"'))
 })
+
+test('widget snapshot never invents a Cairo zone or Cairo weather for an unknown place', () => {
+  assert.ok(!/prayerTimezone = cached\?timezone:''/.test(widgets), 'no empty zone while the calendar already knows one')
+  assert.match(widgets, /prayerTimezone = cached\?\.timezone \|\| \(Array\.isArray\(days\)/)
+  assert.ok(!/PRAYER_CITY_COORDS\.Cairo/.test(widgets), 'no hardcoded Cairo coordinate fallback')
+  assert.match(widgets, /const c=PRAYER_CITY_COORDS\[prayerCityPreference\(\)\];if\(c\)/)
+})

@@ -43,3 +43,24 @@ test('weekdayAr and hijriWords give words with Latin digits', async () => {
   assert.ok(!hijriWords('2026-11-30T10:00:00Z').includes('هـ'), 'no era suffix (approved Hijri format)')
   assert.equal(hijriWords('bad'), '')
 })
+
+test('date helpers follow the zone the caller passes instead of always Cairo', async () => {
+  const { dmyTime, weekdayAr, hijriWords } = await import('../src/utils/dateFormat.js')
+  // 22:30 UTC on 14/11 is already the 15th in Cairo but still the evening of the 14th in New York.
+  const at = '2026-11-14T22:30:00Z'
+  assert.equal(dmyTime(at, { time: false }), '15/11/2026')
+  assert.equal(dmyTime(at, { time: false, timeZone: 'America/New_York' }), '14/11/2026')
+  assert.equal(dmyTime(at, { time: false, timeZone: 'Asia/Riyadh' }), '15/11/2026')
+  assert.equal(weekdayAr(at, 'America/New_York'), 'السبت')
+  assert.equal(weekdayAr(at, 'Asia/Riyadh'), 'الأحد')
+  assert.equal(hijriWords(at, 'America/New_York'), '4 جمادى الآخرة 1448')
+  assert.equal(hijriWords(at, 'Africa/Cairo'), '5 جمادى الآخرة 1448')
+})
+
+test('an unknown zone falls back to the phone zone, never silently to Cairo', async () => {
+  const { dmyTime, weekdayAr } = await import('../src/utils/dateFormat.js')
+  const at = '2026-11-14T22:30:00Z'
+  assert.match(dmyTime(at, { time: false, timeZone: 'Not/AZone' }), /^\d{2}\/\d{2}\/\d{4}$/)
+  assert.equal(dmyTime(at, { time: false, timeZone: '' }), dmyTime(at, { time: false, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone }))
+  assert.ok(weekdayAr(at, 'Not/AZone'))
+})
