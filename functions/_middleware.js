@@ -16,6 +16,7 @@ const PAGE_ROUTES = new Set([
   "/official-sources",
   "/official-sources-play",
   "/install",
+  "/licences",
   "/terms",
 ]);
 
