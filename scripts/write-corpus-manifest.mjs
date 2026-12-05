@@ -20,7 +20,13 @@ for (const r of live) {
 }
 // Rows carry no block id; the corpus names its last merged block at the top level. Both are recorded
 // so a correction can be compared against the block it landed in.
-const blocks = [...new Set([data.batch, ...rows.map(r => r.block || r.batch)].filter(Boolean).map(String))].sort()
+// The corpus's own top-level batch label drifts from the rows it contains (it said BX418 while rows
+// from BX420 onward were already inside), so it is recorded only as an unverified header field. The
+// provenance keys that matter are the corpus sha256, its commit and cut_at. The highest block number
+// present in the row ids is derived from the rows themselves and cannot drift.
+const rowBlockNumbers = rows.map(r => Number(String(r.id || '').match(/^BX(\d+)/)?.[1] || 0)).filter(Boolean)
+const highestRowBlock = rowBlockNumbers.length ? 'BX' + Math.max(...rowBlockNumbers) : null
+const blocks = [...new Set([highestRowBlock, ...rows.map(r => r.block || r.batch)].filter(Boolean).map(String))].sort()
 const git = args => { try { return execFileSync('git', args, { encoding: 'utf8' }).trim() } catch { return '' } }
 const cairo = new Date(Date.now() + 2 * 3600 * 1000).toISOString().replace('Z', '+02:00')
 
@@ -34,7 +40,8 @@ const manifest = {
   rows_total: rows.length,
   rows_live: live.length,
   verdicts,
-  corpus_batch: data.batch || null,
+  corpus_header_batch: data.batch || null, // unverified: the corpus's own field, known to drift
+  highest_row_block: highestRowBlock,
   not_ruled: Array.isArray(data.not_ruled) ? data.not_ruled.length : 0,
   blocks_included: blocks,
 }
