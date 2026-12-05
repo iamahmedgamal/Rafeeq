@@ -547,7 +547,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {allBuses.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase())).map(b=>(
-            <div key={b.no} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
+            <div key={b.id||`${b.no}|${b.from}|${b.to}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-lg bg-nile px-2 py-0.5 text-xs font-extrabold text-brass" dir="ltr">{b.no}</span>
                 <span className="text-xs font-bold text-brand">{b.type||'نقل جماعي'} · {!String(b.fare ?? '').trim() ? 'السعر غير منشور' : b.fareVerifiedAt ? b.fare : 'الأجرة غير موثقة حالياً'}</span>
