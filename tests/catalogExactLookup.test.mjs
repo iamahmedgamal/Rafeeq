@@ -16,7 +16,7 @@ test('collection editor lifetime and list-loading fences remain explicit',async(
  const {readFileSync}=await import('node:fs');const transit=readFileSync(new URL('../src/admin/AdminTransitRecords.jsx',import.meta.url),'utf8'),schools=readFileSync(new URL('../src/admin/AdminSchools.jsx',import.meta.url),'utf8')
  assert.match(transit,/<TransitCollectionEditor key=\{props.collectionName\}/)
  for(const source of [transit,schools])assert.match(source,/<CatalogExactLookup[^>]+disabled=\{historyReview\|\|busy\|\|state==='loading'/)
- const parent=readFileSync(new URL('../src/AdminTransit.jsx',import.meta.url),'utf8');assert.match(parent,/<AdminTransitRecords canEdit collectionName="transitData"/);assert.match(parent,/<AdminTransitRecords canEdit collectionName="intercityData"/)
+ const parent=readFileSync(new URL('../src/AdminTransit.jsx',import.meta.url),'utf8');assert.match(parent,/<AdminTransitRecords[^>]*\bcanEdit\b[^>]*collectionName="transitData"/);assert.match(parent,/<AdminTransitRecords[^>]*\bcanEdit\b[^>]*collectionName="intercityData"/)
 })
 test('family exact lookup permits supported QA only without coercing legacy fields',async()=>{
  const {catalogLookupEditable:e}=await import('../src/admin/catalogIdentity.js')

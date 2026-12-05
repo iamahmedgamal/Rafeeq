@@ -52,7 +52,10 @@ test('electricity-tariff note carries the published flat price and the certifica
   assert.ok(row.unresolvedFields.includes('november-2026-kodi-reduction'))
   assert.ok(row.unresolvedFields.includes('august-2026-increase'))
   assert.equal(row.checkedAt,'2026-12-05')
-  assert.ok(row.extraSources.includes('https://egyptera.org/ar/TarrifApril2026.aspx'))
+  assert.ok(row.extraSources.includes('https://egyptera.org/ar/TarrifArchive.aspx'))
+  // The April tariff page was retired by the authority and now 404s (checked 05/12/2026); the archive
+  // page is the live one. Keep the dead URL out so a copy-paste cannot bring it back.
+  assert.ok(!row.extraSources.includes('https://egyptera.org/ar/TarrifApril2026.aspx'))
   assert.ok(row.extraSources.includes('https://egyptera.org/ar/FAQ.aspx'))
 })
 
