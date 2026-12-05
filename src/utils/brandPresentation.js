@@ -1,5 +1,5 @@
 import { BRAND_POLICY_RELATIONSHIPS } from '../data/brandPolicyRelationships.js'
-import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference.js'
+import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../data/boycottBrandReference.js'
 import { mergeBrandReference } from './brandOverlay.js'
 import { brandAliasesFor, canonicalBrandKey, normalizeBrandAlias } from '../data/brandAliases.js'
 
@@ -23,10 +23,34 @@ const reasons = {
 // do not re-scan/normalize the entire reference catalog for each product render.
 let directByBrand = new Map(), relationshipByBrand = new Map(), campaignByBrand = new Map()
 let activeRows = BOYCOTT_BRAND_REFERENCE
+// A brand resolves on its exact key or not at all. Two rows that answer to the same string with
+// different verdicts are not evidence for either one, so that string resolves to nothing and the
+// product shows the unknown state. Picking one would put a confident wrong label on a shopper's screen.
+const verdictKind = row => {
+  const kind = BOYCOTT_TIERS[row.tier]?.kind
+  return kind === 'clear' ? 'clear' : (kind === 'boycott' || kind === 'primary') ? 'boycott' : 'unknown'
+}
+// Every string a row answers to: its brand, each side of a slash or pipe in it, and its published aliases.
+const rowClaimKeys = row => {
+  const keys = new Set()
+  const add = value => { const key = normalizeBrandAlias(value); if (key) keys.add(key) }
+  add(row.brand)
+  for (const part of String(row.brand || '').split(/[\/|]/)) if (part.trim().length >= 3) add(part)
+  for (const alias of brandAliasesFor(row.brand)) add(alias)
+  return keys
+}
+let ambiguousClaimKeys = new Set()
 function buildIndexes(rows) {
   directByBrand = new Map(); relationshipByBrand = new Map(); campaignByBrand = new Map()
+  const claims = new Map()
+  for (const row of rows) for (const key of rowClaimKeys(row)) {
+    if (!claims.has(key)) claims.set(key, new Set())
+    claims.get(key).add(verdictKind(row))
+  }
+  ambiguousClaimKeys = new Set([...claims].filter(([, kinds]) => kinds.size > 1).map(([key]) => key))
   for (const row of rows) {
     const key = canonicalBrandKey(row.brand)
+    if (ambiguousClaimKeys.has(normalizeBrandAlias(row.brand))) continue
     if (!directByBrand.has(key)) directByBrand.set(key, row)
     if (row.tier?.startsWith('bds-') && !campaignByBrand.has(key)) campaignByBrand.set(key, row)
   }
@@ -46,6 +70,8 @@ export function setBrandOverlay(rows) {
 }
 export const getBrandReferenceRows = () => activeRows
 export function findBrandReference(name) {
+  // A string two rows claim with different verdicts resolves to nothing, whichever way it is spelled.
+  if (ambiguousClaimKeys.has(normalizeBrandAlias(name)) || ambiguousClaimKeys.has(normalizeBrandAlias(canonicalBrandKey(name)))) return null
   const key = canonicalBrandKey(name)
   const direct = directByBrand.get(key) || null
   if (direct?.tier?.startsWith('bds-')) return direct
