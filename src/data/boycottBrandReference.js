@@ -222,15 +222,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    brand: 'Vatika',
-    company: 'Dabur (India) - Vatika products on Dabur\'s own brand pages',
-    tier: 'not-boycotted-verified',
-    source: 'https://www.amazon.eg/-/en/stores/VATIKA/page/4AF8E010-7658-43C1-AE64-DBBF9892C24F',
-    checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
-    tierSource: 'transcript'
-  },
-  {
     brand: 'OMO',
     company: 'Unilever (boycotted, parent evidence on file)',
     tier: 'israeli-registered-subsidiary',
@@ -1015,15 +1006,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    brand: 'Fresh',
-    company: 'Egyptian-owned (per its own site)',
-    tier: 'egypt-local-verified',
-    source: 'https://fresh.com.eg/',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
-  },
-  {
     brand: 'Tornado',
     company: 'Egyptian-owned (per its own site)',
     tier: 'egypt-local-verified',
@@ -1282,7 +1264,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://en.wikipedia.org/wiki/X_Corp.',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX391-X-CORP, 2026-12-05): https://about.x.com/en, read in a browser (the fetcher returns only a script shell), is X Corp\'s own company site and its footer reads "(c) 2026 X Corp.", so the row no longer rests on a Wikipedia article. The owner string still reads "US company / registered Israeli subsidiary", which names no company; that placeholder is left for a separate decision across all 56 rows that carry it. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names X Corp (US). Verdict untouched.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX391-X-CORP, 2026-12-05): https://about.x.com/en, read in a browser (the fetcher returns only a script shell), is X Corp\'s own company site and its footer reads "(c) 2026 X Corp.", so the row no longer rests on a Wikipedia article. The owner string still reads "US company / registered Israeli subsidiary", which names no company; that placeholder is left for a separate decision across all 56 rows that carry it. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names X Corp (US). Verdict untouched. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -2384,15 +2366,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    brand: 'Crystal oil',
-    company: 'Arma Group (Egypt)',
-    tier: 'egypt-local-verified',
-    source: 'https://www.banker.news/130180',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
-  },
-  {
     brand: 'Sadia',
     company: 'BRF S.A. (Brazil)',
     tier: 'not-boycotted-verified',
@@ -2767,7 +2740,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.mars.com/our-brands/mars-snacking',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Duplicate row BX247-002 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -2893,7 +2866,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.amazon.eg/-/en/Duck-Toilet-Liquid-Rimblock-Cleaner/dp/B015ZKLFHG',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.scjohnson.com/en/brands no longer returns readable text; replaced with https://ised-isde.canada.ca/cipo/trademark-search/0706390, https://www.lenzstaehelin.com/news-and-insights/browse-deals-and-cases/dealscases-detail/sc-johnson-acquired-duck-global-licensing-ag/, re-read live and checked that it names the brand. Basis corrected (BX382-SWAP2, 2026-12-05): the 2008 acquisition is marked in the line as the adviser\'s account rather than SC Johnson\'s own announcement, which is what it is.',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.scjohnson.com/en/brands no longer returns readable text; replaced with https://ised-isde.canada.ca/cipo/trademark-search/0706390, https://www.lenzstaehelin.com/news-and-insights/browse-deals-and-cases/dealscases-detail/sc-johnson-acquired-duck-global-licensing-ag/, re-read live and checked that it names the brand. Basis corrected (BX382-SWAP2, 2026-12-05): the 2008 acquisition is marked in the line as the adviser\'s account rather than SC Johnson\'s own announcement, which is what it is. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -2974,7 +2947,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/515884294',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Robert Bosch GmbH (Germany). Verdict untouched.',
+    note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Robert Bosch GmbH (Germany). Verdict untouched. Duplicate row BX178-001 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -2993,15 +2966,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://www.stanleyblackanddecker.com/',
     checkedAt: '2026-12-05',
     note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Black+Decker is a Stanley Black & Decker brand; the company is American - US-nationality rule. Retails on amazon.eg.',
-    tierSource: 'transcript'
-  },
-  {
-    brand: 'Bosch home appliances',
-    company: 'BSH Hausgeräte GmbH (Germany, Bosch group)',
-    tier: 'israeli-registered-subsidiary',
-    source: 'https://www.israel.com/companies/513102178',
-    checkedAt: '2026-12-05',
-    note: 'BX375-CITE, 2026-12-05: added the appliance business\'s own Israeli company (BSH Home Appliances Ltd, 513102178) beside the group entity the row already cited, and the line now says which record is which. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names BSH Hausgeräte GmbH (Germany, Bosch group). Verdict untouched.',
     tierSource: 'transcript'
   },
   {
@@ -3811,7 +3775,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://store.google.com/us/?hl=en-US',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Pixel is Google\'s phone line; Google is an American company - US-nationality rule. Retails on amazon.eg. Arabic alias added (جوجل): Arabic alias already carried by the same brand row BX146-004 - https://about.google/company-info/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Google (row BX146-004): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Pixel is Google\'s phone line; Google is an American company - US-nationality rule. Retails on amazon.eg. Arabic alias added (جوجل): Arabic alias already carried by the same brand row BX146-004 - https://about.google/company-info/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -5300,15 +5264,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    brand: 'Eva Cosmetics',
-    company: 'Eva Cosmetics (Egypt)',
-    tier: 'egypt-local-verified',
-    source: 'https://eva-cosmetics.com/',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
-  },
-  {
     brand: 'Kiko Milano',
     company: 'Kiko S.p.A. (Italy)',
     tier: 'israeli-registered-subsidiary',
@@ -5746,7 +5701,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://fresh.com.eg/ar/about',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Duplicate row BX139-001 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -7226,15 +7181,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    brand: 'Ahava, Sea of Spa, Moroccanoil',
-    company: 'Ahava Dead Sea Laboratories Ltd; Sea of Spa Dead Sea Laboratories Ltd; Moroccanoil Israel Ltd',
-    tier: 'israeli-registered-subsidiary',
-    source: 'https://www.israel.com/companies/511334252',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
-    tierSource: 'transcript'
-  },
-  {
     brand: 'Elementor',
     company: 'Elementor Ltd (Israel)',
     tier: 'israeli-registered-subsidiary',
@@ -7478,15 +7424,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    brand: 'Extra gum',
-    company: 'Mars, Incorporated (USA) - Wrigley',
-    tier: 'us-parent-rule',
-    source: 'https://www.mars.com/our-brands',
-    checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
-    tierSource: 'transcript'
-  },
-  {
     brand: 'Nerf',
     company: 'Hasbro (USA)',
     tier: 'us-parent-rule',
@@ -7555,7 +7492,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://us.pg.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Gillette (Egypt) (row BX67-007): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7825,7 +7762,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.maybelline.com/eye-makeup/mascara/lash-sensational-washable-mascara',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Maybelline (row BX171-004): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7834,7 +7771,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.in.pampers.com/diapers-wipes/pampers-premium-care-diaper-pants',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Pampers (Egypt) (row BX71-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7843,7 +7780,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://oralb.com/en-us/products/electric-toothbrushes/vitality-floss-action-electric-rechargeable-toothbrush/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Oral-B (Egypt) (row BX50-014): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7852,7 +7789,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.olay.com/collections/regenerist',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Olay (Egypt) (row BX71-002): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7861,7 +7798,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.olay.com/collections/total-effects-1',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Olay (Egypt) (row BX71-002): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7870,7 +7807,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.dove.com/us/en/collections/advanced-care.html',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Dove\'s own site carries the Advanced Care collection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Dove rowed YES at BX109-001). Egyptian reta ... (basis continues in the row\'s own note) Arabic alias added (دوف): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled دوف - https://ar.wikipedia.org/wiki/%D8%AF%D9%88%D9%81 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dove (row BX109-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Dove\'s own site carries the Advanced Care collection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Dove rowed YES at BX109-001). Egyptian reta ... (basis continues in the row\'s own note) Arabic alias added (دوف): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled دوف - https://ar.wikipedia.org/wiki/%D8%AF%D9%88%D9%81 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7879,7 +7816,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.dove.com/us/en/men-care/about.html',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dove (row BX109-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7888,7 +7825,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.cerave.com/skincare/cleansers/facial-cleansers',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe\'s own facial-cleanser page lists the Foaming Cleanser (read live today). Parent boycotted via L\'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia\'s CeraVe storefront lists \'F ... (basis continues in the row\'s own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of CeraVe (row BX171-005): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe\'s own facial-cleanser page lists the Foaming Cleanser (read live today). Parent boycotted via L\'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia\'s CeraVe storefront lists \'F ... (basis continues in the row\'s own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7897,7 +7834,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.cerave.com/skincare/cleansers/facial-cleansers',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe\'s own facial-cleanser page lists the Blemish Control Cleanser (read live today). Parent boycotted via L\'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia\'s CeraVe storefront ... (basis continues in the row\'s own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of CeraVe (row BX171-005): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe\'s own facial-cleanser page lists the Blemish Control Cleanser (read live today). Parent boycotted via L\'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia\'s CeraVe storefront ... (basis continues in the row\'s own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7906,7 +7843,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.cerave.com/skincare/moisturizers',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe\'s own moisturizer page lists the Moisturizing Cream (read live today). Parent boycotted via L\'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia\'s CeraVe storefront lists \'Moi ... (basis continues in the row\'s own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of CeraVe (row BX171-005): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe\'s own moisturizer page lists the Moisturizing Cream (read live today). Parent boycotted via L\'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia\'s CeraVe storefront lists \'Moi ... (basis continues in the row\'s own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7915,7 +7852,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://int.eucerin.com/products',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Eucerin (Egypt) (row BX69-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7924,7 +7861,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.nivea.co.uk/products',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Nivea\'s own product page carries the Pearl & Beauty range (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf\'s Israeli entity, read live in an earlier batch) (Nivea rowed YES at B ... (basis continues in the row\'s own note) Arabic alias added (نيفيا): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled نيفيا - https://ar.wikipedia.org/wiki/%D9%86%D9%8A%D9%81%D9%8A%D8%A7 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Nivea (Egypt) (row BX39-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Nivea\'s own product page carries the Pearl & Beauty range (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf\'s Israeli entity, read live in an earlier batch) (Nivea rowed YES at B ... (basis continues in the row\'s own note) Arabic alias added (نيفيا): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled نيفيا - https://ar.wikipedia.org/wiki/%D9%86%D9%8A%D9%81%D9%8A%D8%A7 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7933,7 +7870,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.nivea.co.uk/products',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Nivea (Egypt) (row BX39-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7942,7 +7879,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.dettol.com.eg/en/our-products/index.html',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dettol (Egypt) (row BX37-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7951,7 +7888,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.dettol.com.eg/en/our-products/index.html',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dettol (Egypt) (row BX37-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7960,7 +7897,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.veet.us/products',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Veet\'s own product page carries the wax strips (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Veet rowed YES earlier). Egyptian retail: Jumia\'s V ... (basis continues in the row\'s own note) Arabic alias added (فيت): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled فيت (مزيل شعر) - https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D8%AA_%28%D9%85%D8%B2%D9%8A%D9%84_%D8%B4%D8%B9%D8%B1%29 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Veet (Egypt) (row BX74-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Veet\'s own product page carries the wax strips (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Veet rowed YES earlier). Egyptian retail: Jumia\'s V ... (basis continues in the row\'s own note) Arabic alias added (فيت): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled فيت (مزيل شعر) - https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D8%AA_%28%D9%85%D8%B2%D9%8A%D9%84_%D8%B4%D8%B9%D8%B1%29 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7969,7 +7906,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.veet.us/products',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Veet (Egypt) (row BX74-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7987,7 +7924,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.finishdishwashing.com/products/detergents/power/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Finish (Egypt) (row BX37-003): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -7996,7 +7933,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.rexona.com/au/products/advanced-protection.html',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Rexona\'s own product page for Advanced Protection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Rexona rowed YES earlier). Egyptian retail: Ju ... (basis continues in the row\'s own note) Arabic alias added (ريكسونا): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled ريكسونا - https://ar.wikipedia.org/wiki/%D8%B1%D9%8A%D9%83%D8%B3%D9%88%D9%86%D8%A7 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Rexona (row BX109-004): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Rexona\'s own product page for Advanced Protection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Rexona rowed YES earlier). Egyptian retail: Ju ... (basis continues in the row\'s own note) Arabic alias added (ريكسونا): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled ريكسونا - https://ar.wikipedia.org/wiki/%D8%B1%D9%8A%D9%83%D8%B3%D9%88%D9%86%D8%A7 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8005,7 +7942,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.vaseline.com/us/en/p/vaseline-healing-jelly-cocoa-butter.html/00305210069275',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Vaseline\'s own product page for the Cocoa Butter jelly (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Vaseline rowed YES earlier). Egyptian ret ... (basis continues in the row\'s own note) Arabic alias added (فازلين): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled فازلين - https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D8%B2%D9%84%D9%8A%D9%86 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Vaseline (row BX109-010): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Vaseline\'s own product page for the Cocoa Butter jelly (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Vaseline rowed YES earlier). Egyptian ret ... (basis continues in the row\'s own note) Arabic alias added (فازلين): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled فازلين - https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D8%B2%D9%84%D9%8A%D9%86 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8014,7 +7951,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://headandshoulders.com/en-us/products/classic-clean-shampoo',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Head & Shoulders (Egypt) (row BX50-010): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8023,7 +7960,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://oldspice.com/shop-at-retailers/old-spice-high-endurance-deodorant-for-men-aluminum-free-fresh-scent-3-0-oz/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Old Spice (deodorant, Egypt) (row BX110-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8032,7 +7969,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.always.com/en-us/shop-products/menstrual-pads/maxi-pads',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Always (Egypt) (row BX50-007): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8041,7 +7978,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.ariel.co.uk/en-gb/product/by-type/pods',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Ariel (Egypt) (row BX50-003): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8050,7 +7987,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://tide.com/en-us/shop/type/stain-remover/tide-to-go',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Tide (Egypt) (row BX50-004): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8059,7 +7996,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://vicks.com/en-us/shop-products/vapo/vicks-vaporub-topical-cough-suppresant',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Vicks (Egypt) (row BX71-005): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8086,7 +8023,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.harpic.co.uk/toilet/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: UPGRADE (verdict unchanged: YES). Adds a price to the Harpic row already in the file at BX117-007. Harpic\'s own toilet-cleaning page (read live today); parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 5127909 ... (basis continues in the row\'s own note) Arabic alias added (هاربيك): Arabic rendering read from the Arabic Wikipedia article titled هاربيك - https://ar.wikipedia.org/wiki/%D9%87%D8%A7%D8%B1%D8%A8%D9%8A%D9%83 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Harpic (Egypt) (row BX37-002): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: UPGRADE (verdict unchanged: YES). Adds a price to the Harpic row already in the file at BX117-007. Harpic\'s own toilet-cleaning page (read live today); parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 5127909 ... (basis continues in the row\'s own note) Arabic alias added (هاربيك): Arabic rendering read from the Arabic Wikipedia article titled هاربيك - https://ar.wikipedia.org/wiki/%D9%87%D8%A7%D8%B1%D8%A8%D9%8A%D9%83 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8095,7 +8032,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever.com/brands/home-care/cif/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Cif (row BX109-012): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8149,7 +8086,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.carrefouregypt.com/mafegy/en/mini-chocolates/mars-celebrations-pack-196g/p/644713',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8275,7 +8212,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.maggiarabia.com/en/maggi%E2%80%99s-stock-range/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Alias narrowed so the bare brand alias ماجي points at the Maggi brand row alone. Marked as a product of Maggi (row BX120-003): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Owner ruling 04/12/2026. Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Alias narrowed so the bare brand alias ماجي points at the Maggi brand row alone.',
     tierSource: 'transcript'
   },
   {
@@ -8284,7 +8221,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.lipton.com/ca/en/our-teas/yellow-label%C2%AE-black-tea/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Lipton (row BX200-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8293,7 +8230,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever-arabia.com/brands/foods/knorr/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Knorr (row BX119-007): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8311,7 +8248,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever-arabia.com/brands/home-care/comfort/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Unilever Arabia\'s own Comfort page (read live today); Comfort is already rowed YES at brand level and this row carries the variant with a price. Parent boycotted via Unilever Israel Home and Personal Care Ltd, ... (basis continues in the row\'s own note) Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Comfort (row BX87-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Unilever Arabia\'s own Comfort page (read live today); Comfort is already rowed YES at brand level and this row carries the variant with a price. Parent boycotted via Unilever Israel Home and Personal Care Ltd, ... (basis continues in the row\'s own note) Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8320,7 +8257,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.unilever-arabia.com/brands/foods/hellmanns/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Hellmann\'s (row BX323-002): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -8769,9 +8706,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'El Arosa',
     company: 'El Arosa Tea (Egypt)',
     tier: 'egypt-local-verified',
-    source: 'http://elarosatea.com/about/',
+    source: 'https://elarosatea.com/about/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Source recorded over plain http 2026-12-05: elarosatea.com does not serve https (the TLS connection fails), while http://elarosatea.com/about/ returns 200, so the plain-http URL is the only reachable first-party source for this row.',
+    note: 'About page moved to https (read live over TLS). The contact page was dropped rather than kept over plain http: its TLS handshake fails, and the about page plus the Carrefour Egypt listing carry what the row needs. Duplicate row BX94-004 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -8798,7 +8735,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://shaheencoffee.com/ar/pages/about',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Duplicate row BX63-003 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -8870,7 +8807,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.armagroupeg.com/about/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Duplicate row BX163-004 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -8879,7 +8816,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://zeinagroup.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Duplicate row BX60-002 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -8996,7 +8933,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-boycott-americana',
     source: 'https://www.americanafoods.com/our-history/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Americana (row BX312-004): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -9770,7 +9707,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-completes-acquisition-chipita-global-sa/',
     checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Flip of BX199-008, which was NO on a Wikipedia line alone. Bake Rolls is a Chipita brand, and Mondelez International completed its acquisition of Chipita Global S.A. on 3 January 2022; Mondelez\'s own release names the acquired brand portfolio and Romanian trade coverage records Bake Rolls among the brands now in Mondelez\'s portfolio. Mondelez is boycotted by Ahmed\'s ruling, so the parent flips the brand.',
+    note: 'Owner ruling 04/12/2026. YES. Flip of BX199-008, which was NO on a Wikipedia line alone. Bake Rolls is a Chipita brand, and Mondelez International completed its acquisition of Chipita Global S.A. on 3 January 2022; Mondelez\'s own release names the acquired brand portfolio and Romanian trade coverage records Bake Rolls among the brands now in Mondelez\'s portfolio. Mondelez is boycotted by Ahmed\'s ruling, so the parent flips the brand. Name clash handled on 5 December 2026: Edita\'s Egyptian Bake Rolz (BX75-005) is a different brand with a different owner and holds the bare Arabic بيك رولز, so this row is found by its Latin name and by بيك رولز تشيبس. A user typing the bare Arabic reaches the Egyptian product, which is the one on Egyptian shelves.',
     tierSource: 'transcript'
   },
   {
@@ -9887,7 +9824,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/63908/000006390824000123/R20.htm',
     checkedAt: '2026-12-05',
-    note: 'YES, and the reason is now stronger than the franchise rule. McDonald\'s Corporation bought its Israeli franchisee: its SEC subsequent-events note records the completion of the Alonyal Limited acquisition on 2 July 2024, covering 228 restaurants in Israel, now consolidated as company-owned and operated rather than franchised. Reuters, AP, BBC and CNBC reported the deal in April 2024. In Egypt the brand runs through Manfoods-McDonald\'s Egypt, the Mansour Group franchisee that has held the licence since 1994. So the row rests on two independent facts: a US parent and McDonald\'s own Israeli operations.',
+    note: 'YES, and the reason is now stronger than the franchise rule. McDonald\'s Corporation bought its Israeli franchisee: its SEC subsequent-events note records the completion of the Alonyal Limited acquisition on 2 July 2024, covering 228 restaurants in Israel, now consolidated as company-owned and operated rather than franchised. Reuters, AP, BBC and CNBC reported the deal in April 2024. In Egypt the brand runs through Manfoods-McDonald\'s Egypt, the Mansour Group franchisee that has held the licence since 1994. So the row rests on two independent facts: a US parent and McDonald\'s own Israeli operations. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -10071,15 +10008,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    brand: 'Friskies',
-    company: 'Nestlé (Societe des Produits Nestle S.A.) - US registration 2412558',
-    tier: 'owner-ruling',
-    source: 'https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=FRISKIES&offices=EG',
-    checkedAt: '2026-12-04',
-    note: 'Owner ruling 04/12/2026. YES. Owner proof is the USPTO record read on the page today: FRISKIES, registration 2412558, goods \'pet food\', owner Societe des Produits Nestle S.A. The word search alone threw up a company called Friskie Fries and several Purina marks, which is why the record was read by registration rather than by name. Egyptian shelf: Carrefour Egypt lists Purina Friskies cat food in 300g, 1.7kg and two 85g pouch flavours. Nestlé is a ruled parent, so the brand is boycotted. Egyptian jurisdiction check, read today in TMview filtered to Egypt: no rows found for FRISKIES. The Egyptian register carries no filing under that name, so the owner evidence is the US registration plus the Egyptian shelf page, and the product itself is branded Purina Friskies on the Carrefour listing.',
-    tierSource: 'transcript'
-  },
-  {
     brand: 'Luna',
     company: 'Luna Co. for Perfumes & Cosmetics (Luna PAC), Luna Group, Egyptian, Amin family',
     tier: 'egypt-local-verified',
@@ -10166,7 +10094,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.juhayna.com/media-center/rabea-tea-joins-the-family-of-tiba-company-for-trade-and-distribution/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -10458,15 +10386,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    brand: 'NYX',
-    company: 'L\'Oreal SA (France)',
-    tier: 'israeli-registered-subsidiary',
-    source: 'https://www.loreal-finance.com/site/URD24/app/en/uploads/2074/Document/loreal-urd-2024-en.82fc3.pdf',
-    checkedAt: '2026-12-05',
-    note: 'New brand row (BX379-FILINGS, 2026-12-05): ownership comes from L\'Oreal\'s Universal Registration Document, which lists NYX among its brands; the boycott reason is L\'Oreal\'s own registered Israeli company, 520041757, read live on the Israeli register. L\'Oreal is French, so the row does not rest on nationality.',
-    tierSource: 'transcript'
-  },
-  {
     brand: 'Urban Decay',
     company: 'L\'Oreal SA (France)',
     tier: 'israeli-registered-subsidiary',
@@ -10616,7 +10535,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.loreal-finance.com/eng/news-release/loreal-signs-agreement-acquire-nyx-cosmetics',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: L\'Oréal Israel Ltd, registered Israeli company (see BX39). Arabic alias added (نيكس): Arabic product name read on an Egyptian retail or brand page (NYX) - https://tdawi.com/ar_eg/brand/nyx-professional-makeup',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: L\'Oréal Israel Ltd, registered Israeli company (see BX39). Arabic alias added (نيكس): Arabic product name read on an Egyptian retail or brand page (NYX) - https://tdawi.com/ar_eg/brand/nyx-professional-makeup Duplicate row BX379-006 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -10688,15 +10607,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Arab Dairy Products Co. (EGX: ADPC): Gadwa/Jadwa Industrial Development 36.7% (33.4% per Mubasher), Baraka for Trade and Investment 12.2%, El Hessn Consulting 8.8%',
     tier: 'egypt-local-verified',
     source: 'https://www.arabdairy.com/webfiles/annual_shareholders_report/BR2024_1_Eng.pdf',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
-    tierSource: 'transcript'
-  },
-  {
-    brand: 'El Arosa tea',
-    company: 'Badawy Group for Food Industries (Egyptian Badawy family; also Hawaa pasta)',
-    tier: 'egypt-local-verified',
-    source: 'http://www.badawygroup.net/ar/',
     checkedAt: '2026-12-05',
     note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
     tierSource: 'transcript'
@@ -10842,7 +10752,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.israel.com/companies/513109249',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Duplicate row BX67-009 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -10923,7 +10833,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.esteelauder.co.il/corp_info',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -11004,7 +10914,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.israel.com/companies/512112368',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -11058,7 +10968,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.picoagriculture.com/about/whoAreWe',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Tier label corrected to egypt-local-verified: the basis says Egyptian ownership, which is what that string means.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Tier label corrected to egypt-local-verified: the basis says Egyptian ownership, which is what that string means. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording.',
     tierSource: 'transcript'
   },
   {
@@ -11121,7 +11031,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.zawya.com/en/projects/industry/dabur-egypt-plans-to-open-first-phase-of-new-50000-sqm-factory-in-q1-2023-436159',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Duplicate row BX107-002 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -11148,7 +11058,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://eva-cosmetics.com/ar/%D8%AA%D8%B9%D8%B1%D9%81-%D8%B9%D9%84%D9%8A-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    note: 'Source moved to https after the same page was read live over TLS on 5 December 2026. Duplicate row BX201-020 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -11210,15 +11120,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Watania Poultry Co. (Egyptian, EGX-tracked)',
     tier: 'not-boycotted-verified',
     source: 'https://www.alamalbusiness.com/%D8%AE%D8%A7%D8%B5-%D9%87%D9%8A%D8%B1%D9%85%D8%B3-%D8%AA%D9%8F%D8%AF%D9%8A%D8%B1-%D8%B7%D8%B1%D8%AD-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D9%84%D9%84%D8%AF%D9%88%D8%A7%D8%AC/',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
-  },
-  {
-    brand: 'Shaheen Coffee',
-    company: 'Shaheen Coffee (Egyptian)',
-    tier: 'egypt-local-verified',
-    source: 'https://shaheencoffee.com/ar/pages/about',
     checkedAt: '2026-12-05',
     note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
     tierSource: 'transcript'
@@ -11355,16 +11256,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.israel.com/companies/512695560',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Duplicate row BX66-006 retired into this one and its sources merged (5 December 2026). Marked as a brand row on 5 December 2026, so its product rows can point at it.',
-    tierSource: 'transcript'
-  },
-  {
-    brand: 'Philips personal care',
-    company: 'Koninklijke Philips N.V. (Netherlands)',
-    tier: 'israeli-registered-subsidiary',
-    source: 'https://dbi.org.il/company/512817339',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Duplicate row BX66-006 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -11431,21 +11323,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    brand: 'Braun shavers/grooming',
-    company: 'Procter & Gamble Co. (US)',
-    tier: 'israeli-registered-subsidiary',
-    source: 'https://www.israel.com/companies/513109249',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
-    tierSource: 'transcript'
-  },
-  {
     brand: 'Purina',
     company: 'Nestle SA (Switzerland) - ruled boycotted by name',
     tier: 'albadeel-boycott-list',
     source: 'https://www.amazon.eg/-/en/Cat-Supplies-Purina-Pet/s?rh=n%3A21860180031%2Cp_89%3APurina',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Purina is Nestle Purina PetCare (purina.com, a Nestle site); Nestle is ruled boycotted by name under the standing rulings, so its brands flip YES. Retailed in Egypt. Not on albadeel.org\'s boycott list. Arabic alias added (فريسكيز): Arabic rendering read from the Arabic Wikipedia article titled فريسكيز - https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%8A%D8%B3%D9%83%D9%8A%D8%B2',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Purina is Nestle Purina PetCare (purina.com, a Nestle site); Nestle is ruled boycotted by name under the standing rulings, so its brands flip YES. Retailed in Egypt. Not on albadeel.org\'s boycott list. Arabic alias added (فريسكيز): Arabic rendering read from the Arabic Wikipedia article titled فريسكيز - https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%8A%D8%B3%D9%83%D9%8A%D8%B2 Duplicate row BX335-004 retired into this one and its sources merged (5 December 2026).',
     tierSource: 'transcript'
   },
   {
@@ -12043,15 +11926,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://www.amazon.eg/-/en/Dasani-Dasani-1-5L-12-Plastic-Bottles/dp/B017BOH3QQ',
     checkedAt: '2026-12-05',
     note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
-    tierSource: 'transcript'
-  },
-  {
-    brand: 'El Arousa',
-    company: 'Badawy Group (Egypt - Egyptian food group, 55+ years, per its own site)',
-    tier: 'egypt-local-verified',
-    source: 'https://www.badawygroup.net/ar/',
-    checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript'
   },
   {

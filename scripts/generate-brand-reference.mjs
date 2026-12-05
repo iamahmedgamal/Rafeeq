@@ -184,6 +184,7 @@ for (const r of all) {
     // the key would silently drop it and the app would stop treating those products as listed.
     relationship: r.relationship || prev.relationship,
     aliases: Array.isArray(r.aliases) ? r.aliases : [],
+    latinLookup: Array.isArray(r.latinLookup) ? r.latinLookup : [],
   }
   liveRows.push(next)
   live.set(key, next)
@@ -279,6 +280,23 @@ for (const [name, values] of Object.entries(BRAND_ALIASES)) table.set(name, [...
 const claimedBy = new Map()
 for (const [key, values] of table) for (const value of values) claimedBy.set(normalizeBrandAlias(value), normalizeBrandAlias(key))
 
+// A latinLookup name that is still a key in the shipped table but has no live row any more (its row was
+// retired into this one) hands its aliases to the survivor, so the old key stops pointing at nothing.
+for (const row of liveRows) {
+  const survivor = normalizeBrandAlias(row.brand)
+  for (const name of row.latinLookup || []) {
+    const old = normalizeBrandAlias(name)
+    if (!old || old === survivor || !table.has(old) || live.has(old)) continue
+    const moved = table.get(old)
+    table.delete(old)
+    if (!table.has(survivor)) table.set(survivor, [])
+    for (const value of moved) {
+      if (!table.get(survivor).some((v) => normalizeBrandAlias(v) === normalizeBrandAlias(value))) table.get(survivor).push(value)
+      claimedBy.set(normalizeBrandAlias(value), survivor)
+    }
+  }
+}
+
 let latinAliasesSkipped = 0
 let aliasesAdded = 0
 let aliasesKept = 0
@@ -287,11 +305,14 @@ const refused = []
 for (const row of liveRows) {
   const key = normalizeBrandAlias(row.brand)
   if (!key) continue
-  for (const raw of row.aliases) {
+  // latinLookup is the one explicit way to keep a Latin lookup name: when a duplicate row is retired into a
+  // survivor with a longer name (Fresh into Fresh Electric), the name people type must still resolve.
+  const latinLookup = new Set((Array.isArray(row.latinLookup) ? row.latinLookup : []).map((v) => String(v || '').trim()))
+  for (const raw of [...row.aliases, ...latinLookup]) {
     const alias = String(raw || '').trim()
     if (!alias) continue
-    // The alias table is the app's Arabic search: only Arabic-script aliases are added.
-    if (!/[\u0600-\u06ff]/.test(alias)) { latinAliasesSkipped++; continue }
+    // The alias table is the app's Arabic search: only Arabic-script aliases are added, plus latinLookup names.
+    if (!/[\u0600-\u06ff]/.test(alias) && !latinLookup.has(alias)) { latinAliasesSkipped++; continue }
     const aliasKey = normalizeBrandAlias(alias)
     if (!aliasKey) continue
     const owner = claimedBy.get(aliasKey)

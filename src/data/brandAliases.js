@@ -41,7 +41,6 @@ export const BRAND_ALIASES = {
   'eva': ['إيفا', 'ايفا'],
   'zeina': ['زينة', 'مناديل زينة', 'Zeina tissue'],
   'sanita': ['سانيتا'],
-  'fresh': ['فريش'],
   'kiriazi': ['كريازي'],
   'tornado': ['تورنيدو', 'تورنادو'],
   'oxi': ['أوكسي', 'اوكسي'],
@@ -407,7 +406,7 @@ export const BRAND_ALIASES = {
   'instagram': ['إنستجرام'],
   'whatsapp': ['واتساب'],
   'youtube': ['يوتيوب'],
-  'x': ['إكس', 'تويتر'],
+  'x': ['إكس', 'تويتر', 'إكس تويتر'],
   'snapchat': ['سناب شات'],
   'linkedin': ['لينكد إن'],
   'tiktok': ['تيك توك'],
@@ -1386,6 +1385,12 @@ export const BRAND_ALIASES = {
   'maggichickenstock': ['شوربة ماجي', 'ماجي شوربة دجاج'],
   'liptonyellowlabel': ['ليبتون يلو ليبل'],
   'comfortspringdewfabricsoftener': ['كومفورت سبرينج ديو'],
+  'toiletduck': ['داك تواليت'],
+  'freshelectric': ['Fresh', 'فريش'],
+  'marscelebrations': ['مارس سليبريشنز'],
+  'bakerolls': ['بيك رولز تشيبس'],
+  'maccosmetics': ['ماك كوزمتيكس'],
+  'picojuice': ['بيكو عصير'],
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 export const normalizeBrandAlias = aliasKey
