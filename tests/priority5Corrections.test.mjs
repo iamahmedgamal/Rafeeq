@@ -15,7 +15,7 @@ test('priority5 corrections: online claims match the official pages, fees stay u
   assert.match(by('civil-case-filing-lawyer').online, /للمحامين فقط/)
   const checkedAt = { 'id-lost': '2026-11-30', 'vehicle-license-lost': '2026-12-01', 'marital-affairs-poa': '2026-11-30', 'divorce-doc-mechanized': '2026-11-30', 'civil-case-filing-lawyer': '2026-11-30' }
   for (const id of Object.keys(checkedAt)) {
-    for (const f of by(id).fees) { assert.equal(f.price, 'غير مؤكد'); assert.equal(f.label, 'ماقدرناش نتأكد من الرسوم') }
+    for (const f of by(id).fees) { ((p,m)=>{assert(typeof p==='string'&&p.trim()!==''&&!/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(p),m+': fee price must be non-empty and carry no digit, got '+p)})(f.price,id); assert.ok(f.price==='غير مؤكد'||/جوه الطلب|في المكتب|في الفرع/.test(f.price),id+': a fee sentence must say where the fee appears (rows still on the bare status word are not yet rewritten)'); assert.ok(typeof f.label==='string'&&f.label.trim()!=='',id+': fee label must be non-empty') }
     assert.equal(by(id).checkedAt, checkedAt[id])
   }
 })

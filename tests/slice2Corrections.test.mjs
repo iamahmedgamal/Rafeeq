@@ -18,7 +18,7 @@ test('slice 2: delivery wording only where the row channel says delivery; fees s
   assert.ok(by('birth-cert').online.includes('لأول مرة: أونلاين'))
   assert.ok(!by('birth-cert').online.includes('لأول مرة: أونلاين والتوصيل'))
   assert.ok(by('car-license-renewal').online.includes('2030'))
-  for (const id of ['death-cert', 'birth-cert', 'traffic-fines', 'marriage-doc', 'notary', 'car-poa']) for (const f of by(id).fees) assert.equal(f.price, 'غير مؤكد')
+  for (const id of ['death-cert', 'birth-cert', 'traffic-fines', 'marriage-doc', 'notary', 'car-poa']) for (const f of by(id).fees) {((p,m)=>{assert(typeof p==='string'&&p.trim()!==''&&!/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(p),m+': fee price must be non-empty and carry no digit, got '+p)})(f.price,id); assert.ok(f.price==='غير مؤكد'||/جوه الطلب|في المكتب|في الفرع/.test(f.price),id+': a fee sentence must say where the fee appears')}
 })
 
 test('no bracketed row tag leaks into any BUILTIN online, steps or docs string', () => {
