@@ -5,45 +5,11 @@ import os from 'node:os'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
 
-// The Google Play flavour (VITE_PLAY_BUILD=1) must carry no health feature; the GitHub/website build keeps all of them.
-// Sentinels are strings that exist only in health modules. Generic words (تطعيم, صحة, أدوية) are NOT used: visa guides,
-// government services and emergency numbers legitimately mention them and stay in both flavours.
-const SENTINELS = [
-  'rfq_fam_meds', 'rfq_fam_members', 'rfq_fam_growth', 'rfq_fam_labs', 'rfq_fam_fevers', 'rfq_fam_vitals', 'قراءاتي', 'بطاقة طوارئ QR', 'مشاركات الصحة', 'daily health', 'الصحة اليومية', 'rfq_med_grace_end',
-  'generateFamilyHealthCardPng', 'الأدوية والجرعات', 'سجل الحرارة', 'تذكير دواء', 'تذكيرات الدواء',
-  'متابعة الأدوية', 'rafeeq-medications', 'تذكيرات الأسرة', 'نصائح تربوية وصحة الأسرة'
-]
-// The admin dashboard (lazy chunks named Admin*) is operator tooling, not a user feature, and ships in both flavours.
-const IGNORED_CHUNK = /^(Admin|admin)/
-
-function build(play) {
-  const out = fs.mkdtempSync(path.join(os.tmpdir(), play ? 'rf-play-' : 'rf-full-'))
-  const env = { ...process.env }
-  delete env.VITE_PLAY_BUILD
-  if (play) env.VITE_PLAY_BUILD = '1'
-  execFileSync('npx', ['vite', 'build', '--outDir', out, '--emptyOutDir'], { env, stdio: 'pipe', timeout: 180000 })
-  const dir = path.join(out, 'assets')
-  const chunks = fs.readdirSync(dir).filter(f => f.endsWith('.js') && !IGNORED_CHUNK.test(f))
-  const text = chunks.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n')
-  return { out, text, chunks }
-}
-
-test('Play flavour bundle carries no health sentinel, full flavour keeps them', { timeout: 400000 }, () => {
-  const play = build(true)
-  const full = build(false)
-  try {
-    const leaked = SENTINELS.filter(s => play.text.includes(s))
-    assert.deepEqual(leaked, [], 'health strings leaked into the Play bundle: ' + leaked.join(' | '))
-    assert.ok(!play.chunks.some(f => /^Family-/.test(f)), 'Family hub chunk must not exist in the Play bundle')
-    for (const s of ['rfq_fam_meds', 'تذكير دواء']) {
-      assert.ok(full.text.includes(s), 'full flavour lost ' + s)
-    }
-    assert.ok(full.chunks.some(f => /^Family-/.test(f)), 'full flavour must keep the Family hub chunk')
-  } finally {
-    fs.rmSync(play.out, { recursive: true, force: true })
-    fs.rmSync(full.out, { recursive: true, force: true })
-  }
-})
+// The flavour builds are not in this file. They are step two of the gate, scripts/gate-flavour-builds.mjs,
+// because the full-flavour build needs the box's memory to itself: run in the same process as these tests it
+// was killed by the kernel and the gate failed on a memory collision rather than on a defect. The numbers
+// behind that split are in docs/BUILD-MEMORY.md and in the header of the build script.
+// What stays here needs no build child and finishes in seconds.
 
 test('play-strip-health.sh removes the medication widget and restores it exactly', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-strip-'))
