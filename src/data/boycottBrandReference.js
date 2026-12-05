@@ -10739,11 +10739,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Rani',
-    company: 'Rani Refreshments (brand owner, 50% Coca-Cola Company) / Aujan Coca-Cola Beverages Company (49% Coca-Cola)',
+    company: 'Rani Refreshments, Aujan Group Holding with The Coca-Cola Company',
     tier: 'us-parent-rule',
-    source: 'https://investors.coca-colacompany.com/news-events/press-releases/detail/339/correcting-and-replacing-the-coca-cola-company-completes-transaction-with-aujan-industries',
+    source: 'https://aujan.com/our-companies/fmgc/aujan-coca-cola-beverages-company/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    note: 'Parent line corrected to Rani Refreshments, Aujan with The Coca-Cola Company after both lanes checked it against Coca-Cola and Aujan material on 5 December 2026. The brand rights sit with Rani Refreshments (Coca-Cola 50%) and the bottler Aujan Coca-Cola Beverages is 49% Coca-Cola, per Coca-Cola\'s SEC correspondence of 13 April 2018; the PepsiCo parent that a third-party ownership aggregator states is wrong and must not be reinstated from that source. Verdict and tier unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10766,11 +10766,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Barbican',
-    company: 'Rani Refreshments (brand owner, 50% Coca-Cola Company) / Aujan Coca-Cola Beverages Company (49% Coca-Cola)',
+    company: 'Rani Refreshments, Aujan Group Holding with The Coca-Cola Company',
     tier: 'us-parent-rule',
-    source: 'https://www.carrefouregypt.com/mafegy/ar/c/01040',
+    source: 'https://aujan.com/our-companies/fmgc/aujan-coca-cola-beverages-company/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    note: 'Parent line corrected to Rani Refreshments, Aujan with The Coca-Cola Company after both lanes checked it against Coca-Cola and Aujan material on 5 December 2026. The brand rights sit with Rani Refreshments (Coca-Cola 50%) and the bottler Aujan Coca-Cola Beverages is 49% Coca-Cola, per Coca-Cola\'s SEC correspondence of 13 April 2018; the PepsiCo parent that a third-party ownership aggregator states is wrong and must not be reinstated from that source. Verdict and tier unchanged.',
     tierSource: 'transcript'
   },
   {
