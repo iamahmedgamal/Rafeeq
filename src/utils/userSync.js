@@ -7,6 +7,8 @@
 // anyone else: sharing is a separate decision the owner makes explicitly, and a sync layer is the
 // last place to start making exceptions to it.
 
+import { HEALTH_FEATURES } from './features.js'
+
 export const SYNC_SCHEMA_VERSION = 1
 
 // Collections under users/{uid}. Each is a list of documents, never one blob: two devices adding
@@ -42,7 +44,9 @@ export const LOCAL_SOURCES = Object.freeze([
   // khatma: which days were read, and how long the plan is
   { key: 'rfq_khatmah_done', collection: 'khatma', kind: 'day-map' },
   { key: 'rfq_khatmah_days', collection: 'khatma', kind: 'khatma-plan' },
-  // family: the members and their health records
+  // family: the members and their health records. Health keys exist only in the build that
+  // has health features; the Play bundle must not carry these identifiers at all.
+  ...(HEALTH_FEATURES ? [
   { key: 'rfq_fam_members', collection: 'family', kind: 'member-list' },
   { key: 'rfq_fam_growth', collection: 'family', kind: 'record-list' },
   { key: 'rfq_fam_labs', collection: 'family', kind: 'record-list' },
@@ -52,6 +56,7 @@ export const LOCAL_SOURCES = Object.freeze([
   // meds: the medication list and the grace period of each dose
   { key: 'rfq_fam_meds', collection: 'meds', kind: 'med-list' },
   { key: 'rfq_med_grace_end', collection: 'meds', kind: 'grace' },
+  ] : []),
 ])
 
 // A single-value setting that more than one device can change. Last write wins, and the UI says

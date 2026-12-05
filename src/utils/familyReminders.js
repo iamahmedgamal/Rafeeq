@@ -51,8 +51,8 @@ export function loadLocalFamilySchedule(access, policy) {
   const meds=read('rfq_fam_meds',[])
   if(!members.length&&!meds.length)return Promise.resolve(0)
   const fevers=read('rfq_fam_fevers',[])
-  let graceEndsAt=read('rfq_med_grace_end',0)
-  if(!access.isPro&&!access.expiresAt&&!graceEndsAt&&meds.filter(row=>!row.stopped&&(row.ongoing||row.taken<row.total)).length>policy.freeReminders){
+  let graceEndsAt=HEALTH_FEATURES?read('rfq_med_grace_end',0):0
+  if(HEALTH_FEATURES&&!access.isPro&&!access.expiresAt&&!graceEndsAt&&meds.filter(row=>!row.stopped&&(row.ongoing||row.taken<row.total)).length>policy.freeReminders){
     graceEndsAt=Date.now()+policy.reminderGraceDays*86400000
     try{localStorage.setItem('rfq_med_grace_end',JSON.stringify(graceEndsAt))}catch{}
   }
