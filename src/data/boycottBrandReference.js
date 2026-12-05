@@ -2052,11 +2052,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Hayat water',
-    company: 'Mansour Holding Group (Egypt)',
+    company: 'Mansour Group (Mansour Manufacturing & Distribution), Egypt',
     tier: 'egypt-local-verified',
-    source: 'https://merfaq.com/%D9%85%D9%86-%D9%8A%D9%85%D9%84%D9%83-%D9%85%D9%8A%D8%A7%D9%87%D9%86%D8%A7%D8%9F-%D8%AE%D8%B1%D9%8A%D8%B7%D8%A9-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9-%D8%A7%D9%84%D9%85%D9%8A/',
+    source: 'https://mmd.mansourgroup.com/manufacturing/hayat-water/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    note: 'Owner source replaced: the group\'s own portfolio page now carries the ownership, instead of a third-party bottling map. Verdict and tier unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10009,11 +10009,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Cold Stone Creamery Egypt',
-    company: 'Kahala Brands (US)',
+    company: 'MTY Food Group (Canada), through its Kahala Brands subsidiary (US)',
     tier: 'us-parent-rule',
-    source: 'https://www.kahalamgmt.com/brands/',
+    source: 'https://www.prnewswire.com/news-releases/mty-completes-the-acquisition-of-kahala-brands-ltd-588307062.html',
     checkedAt: '2026-12-05',
-    note: 'YES. Re-sourced from BX129-005, which rested on an elmenus listing. Cold Stone Creamery is a Kahala Brands brand (Kahala\'s own brand list), a US company. Egyptian outlets are franchisee-run, which is context rather than ownership.',
+    note: 'Parent line updated: the owner is MTY Food Group since the 2016 merger, which the Kahala brand list alone did not show. Verdict and tier unchanged, and the basis now says which rule carries it.',
     tierSource: 'transcript'
   },
   {
@@ -11696,9 +11696,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Domty',
     company: 'Arabian Food Industries S.A.E. (Domty), EGX-listed (DOMT.CA), El-Damaty family (Egypt)',
     tier: 'egypt-local-verified',
-    source: 'https://domty.org/investor-section/board-of-directors/',
+    source: 'https://domty.org/ar/financial-report/',
     checkedAt: '2026-12-05',
-    note: 'Re-tiered from the placeholder \'unmapped\'. Verdict unchanged (NO). The Arla bid is not a sale under R-04, and the row stays Egyptian-owned. Arabic alias added (دومتي): Arabic product name read on an Egyptian retail or brand page (Domty) - https://domty.org/ar/',
+    note: 'Source added: Domty\'s own investor page, which lists its EGX filings. Verdict, tier and owner unchanged; the Arla bid is still not a completed sale.',
     tierSource: 'transcript',
     prefixes: ['622300075','622301657']
   },
