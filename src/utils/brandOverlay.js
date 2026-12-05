@@ -6,7 +6,7 @@ import { canonicalBrandKey } from '../data/brandAliases.js'
 // (by canonical key) REPLACES the bundled row. Nothing here can delete a bundled row.
 export const BRAND_OVERLAY_MAX_ROWS = 400
 const ROW_KEYS = ['brand', 'company', 'tier', 'source', 'checkedAt', 'note', 'prefixes']
-const CLEAR_TIERS = ['egypt-local-verified', 'not-boycotted-verified']
+export const CLEAR_TIERS = ['egypt-local-verified', 'not-boycotted-verified']
 const text = (value, max) => typeof value === 'string' && value.trim() && value.trim().length <= max && !/[<>\u0000-\u001f]/.test(value) ? value.trim() : ''
 const day = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + 'T00:00:00Z')) && new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value
 export const brandOverlayTiers = () => Object.keys(BOYCOTT_TIERS)
