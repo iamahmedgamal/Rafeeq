@@ -101,7 +101,7 @@ export const BRAND_ALIASES = {
   'clinique': ['كلينيك'],
   'skechers': ['سكيتشرز', 'سكيتشيرز'],
   'levi\'s': ['ليفايز'],
-  'tommy hilfiger': ['تومي هيلفيقر', 'تومي هيلفيجر', 'تومي'],
+  'tommy hilfiger': ['تومي هيلفيقر', 'تومي هيلفيجر', 'تومي هيلفيغر', 'Tommy Hilfiger'],
   'american eagle': ['أمريكان إيجل', 'امريكان ايجل'],
   'crocs': ['كروكس', 'كروك'],
   'new balance': ['نيو بالانس', 'نيو بلانس'],
