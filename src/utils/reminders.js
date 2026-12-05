@@ -15,16 +15,16 @@ function getFamilyChannelId() {
   try {
     const p = JSON.parse(localStorage.getItem('rfq_notif_prefs') || '{}')
     const r = JSON.parse(localStorage.getItem('rfq_remote_audio_cfg') || '{}')
-    const t = p?.appTone || r?.defaultAppTone || 'tone1'
+    const t = p?.appTone || r?.defaultAppTone || 'default'
     const sfx = p?.vibration === false ? '_novib' : ''
     if (t === 'default') return 'rafeeq_family_default_v2' + sfx
     // tones 2-5 were pruned on Dec 2 2026 and their channels are deleted on next launch, so a device
     // that still has one saved falls back to the phone's default tone instead of a channel that no
     // longer exists (Android drops a notification posted to a deleted channel).
     if (t === 'tone2' || t === 'tone3' || t === 'tone4' || t === 'tone5') return 'rafeeq_family_default_v2' + sfx
-    if (t === 'tone6') return 'rafeeq_family_tone_6_v7' + sfx
-    return 'rafeeq_family_tone_1_v7' + sfx
-  } catch { return 'rafeeq_family_tone_1_v7' }
+    // tones 1 and 6 were removed on 05/12/2026: any saved tone falls back to the phone's default sound
+    return 'rafeeq_family_default_v2' + sfx
+  } catch { return 'rafeeq_family_default_v2' }
 }
 
 async function ensureFamilyChannels(p) {

@@ -33,31 +33,31 @@ const prefs=await load('src/utils/notificationPrefs.js')
 globalThis.__APP_TONES=prefs.APP_TONES
 const reminders=await load('src/utils/reminders.js')
 const reset=()=>{store.clear();calls.channels=[];calls.scheduled=[];calls.cancelled=[];denied=false;failOnce=false}
-test('the two shipped app tones create matching sound channels, a pruned tone falls back to the phone default, and both vibration variants are scheduled by real reminder flow',async()=>{
+test('the default app tone creates a sound-less channel, removed tones fall back to the phone default, and both vibration variants are scheduled by real reminder flow',async()=>{
  // Ahmed pruned tones 2-5 on Dec 2 2026, so only tone1 and tone6 still carry a sound file.
  reset()
- for(const id of ['tone1','tone6'])for(const vibration of [true,false]){
+ for(const id of ['default'])for(const vibration of [true,false]){
   store.set('rfq_notif_prefs',JSON.stringify({appTone:id,vibration}))
   const n=await reminders.syncGroup('fam',[{key:'controlled',title:'Local fixture',body:'Local fixture',at:new Date(Date.now()+60000)}])
   assert.equal(n,1);const notification=calls.scheduled.at(-1).notifications[0],expected=prefs.appToneChannelFor(id,vibration)
   assert.equal(notification.channelId,expected.id)
-  const ch=calls.channels.find(c=>c.id===expected.id);assert.ok(ch);assert.equal(ch.sound,prefs.APP_TONES.find(t=>t.id===id).raw);assert.equal(ch.vibration,vibration)
+  const ch=calls.channels.find(c=>c.id===expected.id);assert.ok(ch);assert.ok(!ch.sound);assert.equal(ch.vibration,vibration)
  }
- assert.equal(calls.scheduled.length,4)
+ assert.equal(calls.scheduled.length,2)
  // a device that still has a pruned tone saved must land on a channel that exists, not on the deleted one
- for(const pruned of ['tone2','tone5']){
+ for(const pruned of ['tone1','tone2','tone5','tone6']){
   store.set('rfq_notif_prefs',JSON.stringify({appTone:pruned,vibration:true}))
   await reminders.syncGroup('fam',[{key:'controlled',title:'Local fixture',body:'Local fixture',at:new Date(Date.now()+60000)}])
   assert.equal(calls.scheduled.at(-1).notifications[0].channelId,'rafeeq_family_default_v2')
   assert.equal(calls.channels.some(c=>c.id==='rafeeq_family_tone_'+pruned.slice(4)+'_v7'),false)
  }
 })
-test('native prayer test queues matching raw sound and checks pending result; family test follows selected sixth tone',async()=>{
+test('native prayer test queues matching raw sound and checks pending result; family test uses the phone default sound',async()=>{
  reset();store.set('rfq_notif_prefs',JSON.stringify({appTone:'tone6',vibration:false,adhanStyle:'voice'}))
  const result=await prefs.scheduleTestNotification();assert.equal(result.ok,true)
  const prayer=calls.scheduled.at(-1).notifications[0];assert.equal(prayer.channelId,'rafeeq_prayer_voice_fajr_v6_novib');assert.equal(prayer.sound,'prayer_fajr');assert.equal(prayer.schedule.allowWhileIdle,true)
- await reminders.testReminder();const family=calls.scheduled.at(-1).notifications[0];assert.equal(family.channelId,'rafeeq_family_tone_6_v7_novib')
- assert.ok(calls.channels.some(c=>c.id===family.channelId&&c.sound==='rafeeq_tone_6'))
+ await reminders.testReminder();const family=calls.scheduled.at(-1).notifications[0];assert.equal(family.channelId,'rafeeq_family_default_v2_novib')
+ assert.ok(calls.channels.some(c=>c.id===family.channelId&&!c.sound))
 })
 test('denied native permission schedules nothing and exact scheduling rejection falls back to an inexact schedule',async()=>{
  reset();denied=true;assert.equal((await prefs.scheduleTestNotification()).ok,false);assert.equal(calls.scheduled.length,0)

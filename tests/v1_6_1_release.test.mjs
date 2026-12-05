@@ -58,8 +58,10 @@ test('Mushaf cache and Adhan scheduling/audio configuration remain present and u
   assert.match(mushaf, /MUSHAF_CACHE_NAME/)
   assert.match(prefs, /export async function scheduleWorshipNotifications/)
   assert.match(prefs, /adhanChannelFor/)
-  assert.match(prefs, /streamUrl/)
+  assert.doesNotMatch(prefs, /streamUrl|islamcan/i) // adhan stream removed 05/12/2026
+  // Ahmed, 05/12/2026: no adhan ships. The three files are gone and the five prayer alert voices stay.
   for (const file of ['public/audio/adhan_cairo.mp3','public/audio/adhan_makkah.mp3','public/audio/adhan_husary.mp3']) {
-    assert.ok(fs.statSync(path.join(root, file)).size > 1000, file + ' exists')
+    assert.ok(!fs.existsSync(path.join(root, file)), file + ' is removed')
   }
+  for (const k of ['fajr','dhuhr','asr','maghrib','isha']) assert.ok(fs.statSync(path.join(root, `public/audio/prayer_${k}.mp3`)).size > 1000, k)
 })

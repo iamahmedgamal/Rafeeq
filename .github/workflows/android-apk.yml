@@ -114,14 +114,8 @@ jobs:
             done
           done
           mkdir -p $R/raw
-          # every selectable prayer sound is shipped (Android plays the sound of the chosen channel)
-          for f in public/audio/adhan_*.mp3; do
-            base=$(basename "$f" .mp3)
-            cp "$f" "$R/raw/${base}.mp3"
-            ffmpeg -y -i "$f" -t 11 -af "afade=t=out:st=9:d=2" "$R/raw/${base}_takbir.mp3" >/dev/null 2>&1 || cp "$f" "$R/raw/${base}_takbir.mp3"
-          done
-          if [ -f public/audio/adhan_cairo.mp3 ]; then cp public/audio/adhan_cairo.mp3 $R/raw/adhan.mp3; fi
-          for f in public/audio/prayer_*.mp3 public/audio/rafeeq_*.mp3; do
+          # only the five prayer alert voices ship (no adhan, no custom tones: Ahmed, 05/12/2026)
+          for f in public/audio/prayer_*.mp3; do
             [ -f "$f" ] && cp "$f" "$R/raw/$(basename "$f")"
           done
           # Firebase config (needed for Google sign-in on Android)

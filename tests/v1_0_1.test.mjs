@@ -24,10 +24,11 @@ test('v1.0.1 Worship defines todayPrayers and togglePrayerDone', () => {
   const w = read('src/components/Worship.jsx')
   assert.ok(w.includes('const todayPrayers') && w.includes('const togglePrayerDone'))
 })
-test('v1.0.1 APK workflow puts adhan.mp3 inside the android res/raw folder', () => {
+test('v1.0.1 APK workflow copies only the prayer voices into the android res/raw folder (no adhan.mp3)', () => {
   const y = existsSync(new URL('../.github/workflows/android-apk.yml', import.meta.url)) ? read('.github/workflows/android-apk.yml') : read('.github/workflows/main.yml')
   assert.ok(!y.includes('mkdir -p /raw'))
-  assert.ok(y.includes('$R/raw/adhan.mp3'))
+  assert.ok(!y.includes('adhan.mp3') && !y.includes('adhan_') && !y.includes('rafeeq_*.mp3'))
+  assert.ok(y.includes('prayer_*.mp3') && y.includes('$R/raw/'))
 })
 test('v1.0.1 places.js has a single ration-card key that keeps the supply dataset', () => {
   const t = read('src/data/places.js')

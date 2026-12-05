@@ -180,7 +180,7 @@ function AdminSession({s}){
   const [proPriceMonthly,setProPriceMonthly]=useState('39')
   const [proPriceYearly,setProPriceYearly]=useState('299')
   const [defaultPrayerStyle,setDefaultPrayerStyle]=useState('voice')
-  const [defaultAppTone,setDefaultAppTone]=useState('tone1')
+  const [defaultAppTone,setDefaultAppTone]=useState('default')
   const [advEnabled,setAdvEnabled]=useState(true)
   const [advMax,setAdvMax]=useState(3)
   const [updNoticeOn,setUpdNoticeOn]=useState(true)

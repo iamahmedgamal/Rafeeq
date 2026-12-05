@@ -22,12 +22,13 @@ export const LEGACY_NOTIFICATION_CHANNELS=[
   'rafeeq_family_tone_2_v7', 'rafeeq_family_tone_2_v7_novib',
   'rafeeq_family_tone_3_v7', 'rafeeq_family_tone_3_v7_novib',
   'rafeeq_family_tone_4_v7', 'rafeeq_family_tone_4_v7_novib',
-  'rafeeq_family_tone_5_v7', 'rafeeq_family_tone_5_v7_novib'
+  'rafeeq_family_tone_5_v7', 'rafeeq_family_tone_5_v7_novib',
+  // tones 1 and 6 removed 05/12/2026 (no custom tones ship; the phone's default sound is the default)
+  'rafeeq_family_tone_1_v7', 'rafeeq_family_tone_1_v7_novib',
+  'rafeeq_family_tone_6_v7', 'rafeeq_family_tone_6_v7_novib'
 ]
 
-export const MUEZZINS=[
-  {id:'cairo_abdulbasit',label:'صوت تنبيه الصلاة',url:'/audio/adhan_cairo.mp3',streamUrl:'https://www.islamcan.com/audio/adhan/azan2.mp3',raw:'adhan_cairo',notes:[440,466.16,587.33,554.37,440]}
-]
+export const MUEZZINS=[]  // no adhan ships (Ahmed, 05/12/2026): prayer alerts use PRAYER_VOICES only
 
 export const PRAYER_VOICES={
   Fajr:{label:'الفجر',url:'/audio/prayer_fajr.mp3',raw:'prayer_fajr.mp3',channelId:'rafeeq_prayer_voice_fajr_v6'},
@@ -38,8 +39,6 @@ export const PRAYER_VOICES={
 }
 
 export const APP_TONES=[
-  {id:'tone1',label:'نغمة رفيق (رسالة)',url:'/audio/rafeeq_tone_1.mp3',raw:'rafeeq_tone_1.mp3',channelId:'rafeeq_family_tone_1_v7'},
-  {id:'tone6',label:'نغمة دافئة',url:'/audio/rafeeq_tone_6.mp3',raw:'rafeeq_tone_6.mp3',channelId:'rafeeq_family_tone_6_v7'},
   {id:'default',label:'النغمة الافتراضية للموبايل',url:'',raw:'',channelId:'rafeeq_family_default_v2'}
 ]
 
@@ -99,7 +98,7 @@ export function adhanChannelFor(muezzinId,style='voice',prayerKey='Fajr',vib=tru
 }
 
 /** Channel for general/family app notifications; respects default system tone. */
-export function appToneChannelFor(toneId='tone1',vib=true){
+export function appToneChannelFor(toneId='default',vib=true){
   const t=APP_TONES.find(x=>x.id===toneId)||APP_TONES.find(x=>x.id==='default')||APP_TONES[0]
   if(!t||t.id==='default'||!t.raw)return {id:withVibSuffix('rafeeq_family_default_v2',vib),sound:undefined}
   return {id:withVibSuffix(t.channelId,vib),sound:t.raw}
@@ -134,7 +133,7 @@ export const DEFAULT_NOTIF_PREFS={
   prayers:{Fajr:'adhan',Dhuhr:'adhan',Asr:'adhan',Maghrib:'adhan',Isha:'adhan'},
   adhanStyle:'voice',
   muezzin:'cairo_abdulbasit',
-  appTone:'tone1',
+  appTone:'default',
   vibration:true,
   fasting:true,
   family:true,
@@ -190,7 +189,7 @@ function adviceDefaultsFromPolicy(){
 export function getNotifPrefs(){
   const remote=getRemoteAudioConfig()
   const defStyle=remote.defaultPrayerStyle==='silent'?'silent':'voice'
-  const defTone=APP_TONES.some(t=>t.id===remote.defaultAppTone)?remote.defaultAppTone:'tone1'
+  const defTone=APP_TONES.some(t=>t.id===remote.defaultAppTone)?remote.defaultAppTone:'default'
   try{
     const raw=localStorage.getItem(KEY)
     if(!raw)return {...DEFAULT_NOTIF_PREFS,...adviceDefaultsFromPolicy(),adhanStyle:defStyle,appTone:defTone}
@@ -261,7 +260,7 @@ export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='voic
   if(style==='silent')return {ok:false,reason:'silent'}
   const remote=getRemoteAudioConfig()
   const pv=PRAYER_VOICES[prayerKey]||PRAYER_VOICES.Fajr
-  const candidates=[remote?.prayerAudioOverrides?.[prayerKey],pv.url,'/audio/adhan_cairo.mp3'].filter(Boolean)
+  const candidates=[remote?.prayerAudioOverrides?.[prayerKey],pv.url].filter(Boolean)
   for(const src of candidates){
     try{
       const audio=new Audio(src)
@@ -280,11 +279,11 @@ export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='voic
   return {ok:false,reason:'play_error'}
 }
 
-export async function previewRafeeqChime(toneId='tone1'){
+export async function previewRafeeqChime(toneId='default'){
   stopAdhanPreview()
   const remote=getRemoteAudioConfig()
   const t=APP_TONES.find(x=>x.id===toneId)||APP_TONES[0]
-  const src=remote?.toneOverrides?.[t.id]||t.url||'/audio/rafeeq_tone_1.mp3'
+  const src=remote?.toneOverrides?.[t.id]||t.url||''
   try{
     const a=new Audio(src)
     previewAudio=a
@@ -528,7 +527,7 @@ export async function scheduleSmartNotifications(customTemplates=null){
     }
     const list=templates||DEFAULT_SMART_TEMPLATES
     const vib=prefs.vibration!==false
-    const soundCh=appToneChannelFor(prefs.appTone||'tone1',vib)
+    const soundCh=appToneChannelFor(prefs.appTone||'default',vib)
     const silentCh={id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
     const notifs=[]
     const active=!getAdvicePolicy().enabled?[]:pickAdviceTemplates(list.slice(0,35).filter(t=>t&&t.enabled!==false&&(prefs[t.cat||'smartGeneral']||'off')!=='off'))
