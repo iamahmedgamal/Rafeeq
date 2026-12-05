@@ -3,7 +3,9 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const source=fs.readFileSync(new URL('../src/admin/AdminCardsStudio.jsx',import.meta.url),'utf8')
 test('cards studio protects dirty navigation and locks all draft controls during loading or commit review',()=>{
- assert.match(source,/useAdminDraftProtection\(dirty,busy\|\|loading\)/)
+ // 05/12/2026: re-pinned to the draft-guard fix (parent ruling 19:53). A read in progress no longer counts as
+ // busy; only a save does. The old literal asserted the defect.
+ assert.match(source,/useAdminDraftProtection\(dirty,busy\)/)
  assert.match(source,/<fieldset disabled=\{busy\|\|loading\|\|!!review\}/)
  assert.match(source,/if\(abandon\(true\)\)/)
  assert.match(source,/const choose=row=>\{if\(abandon\(\)\)/)

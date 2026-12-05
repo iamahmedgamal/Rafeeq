@@ -67,7 +67,16 @@ export const BRAND_ALIASES = {
   'nescafe': ['نسكافيه'],
   'almarai': ['المراعي'],
   'fayroz': ['fayrouz', 'فيروز'],
-  'edita': ['freska', 'إيديتا', 'ايديتا', 'مولتو', 'تودو', 'هوهوز', 'بيك رولز', 'بيك ستيكس', 'مورو', 'Edita Food Industries'],
+  // 05/12/2026: an alias is another spelling of the same brand, nothing else. Edita's product names and
+  // Moro used to sit here, so every one of them resolved to whichever Edita row came first - a query for
+  // «مورو» answered NO while Moro is Mondelez and the corpus says YES. Each product name is its own key now.
+  'edita': ['إيديتا', 'ايديتا', 'Edita Food Industries'],
+  'bake rolz': ['بيك رولز'],
+  'bake stix': ['بيك ستيكس'],
+  'molto': ['مولتو'],
+  'todo': ['تودو'],
+  'hohos': ['هوهوز'],
+  'moro': ['مورو'],
   'lays': ['ليز'],
   'chipsy': ['شيبسي'],
   'cadbury': ['كادبوري'],

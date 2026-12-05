@@ -25,7 +25,8 @@ function TransitCollectionEditor({canEdit,collectionName,label,bundled}){
  const isBus=isHub&&(editing?.data?.type==='bus'||editing?.createType==='bus')
  const editFields=isHub?(isTrain?TRAIN_EDIT_FIELDS:isBus?(editing?.createType?NEW_BUS_FIELDS:BUS_EDIT_FIELDS):(editing?.createType?NEW_HUB_FIELDS:HUB_EDIT_FIELDS)):INTERCITY_EDIT_FIELDS, makeForm=row=>isHub?(row?.type==='train'?trainForm(row):row?.type==='bus'?busForm(row):hubForm(row)):intercityForm(row), makeDraft=isHub?(isTrain?trainDraft:isBus?busDraft:hubDraft):intercityDraft
  const dirty=!!editing&&JSON.stringify(form)!==JSON.stringify(makeForm(editing.data))
- useAdminDraftProtection(dirty||historyReview,busy||state==='loading')
+ // A read in progress never holds a person on the screen. Only a save in progress does.
+ useAdminDraftProtection(dirty||historyReview,busy)
  const abandon=()=>!lock.current&&!busy&&state!=='loading'&&(!dirty||window.confirm('فيه مسودة رحلة غير محفوظة. تتجاهلها؟'))
  const edit=(row,createType)=>{if(review||!abandon()||row&&!catalogLookupEditable(row.data,collectionName))return;const next=row||{id:doc(collection(db,collectionName)).id,data:null,...(createType?{createType}:{})};setEditing(next);setForm(createType?{hub:'',city:'',no:'',routes:'',route:'',note:'',sourceUrl:'',sourceDate:''}:makeForm(next.data));setError('')}
  const propose=()=>{try{setReview({row:editing,after:editing.createType?independentTransitDraft(form,editing.createType):makeDraft(form,editing.data)});setError('')}catch(e){setError(e.message)}}

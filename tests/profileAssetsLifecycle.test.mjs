@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const source=fs.readFileSync(new URL('../src/admin/AdminProfileAssets.jsx',import.meta.url),'utf8')
 test('profile asset editing has dirty-navigation protection and all-controls operation lock',()=>{
- assert.match(source,/useAdminDraftProtection\(dirty,busy\|\|loading\)/)
+ // 05/12/2026: re-pinned to the draft-guard fix (parent ruling 19:53); the old literal asserted the defect.
+ assert.match(source,/useAdminDraftProtection\(dirty,busy\)/)
  assert.match(source,/<fieldset disabled=\{busy\|\|loading\|\|!!review\}/)
  assert.match(source,/if\(!file\|\|lock.current\|\|busy\|\|loading\|\|review\)return/)
  assert.match(source,/image\?\.close\(\);lock.current=false/)
