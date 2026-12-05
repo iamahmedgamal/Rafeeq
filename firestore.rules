@@ -168,6 +168,25 @@ service cloud.firestore {
         && str(request.resource.data.get('device', ''), 160)
         && str(request.resource.data.get('lastIp', ''), 64);
       allow read: if can('outbound') || can('tickets') || (authed() && request.auth.uid == uid);
+
+      // The user's own records: expenses, budgets, khatma, family, meds. One document per entry,
+      // readable and writable only by the signed-in owner, so nothing here is ever shared with a
+      // household or a family group.
+      // A delete is a tombstone: the client may update a document to deleted:true and may never
+      // remove one, so a second device that still holds the entry learns it was deleted instead of
+      // uploading it again. Anonymous sessions are refused (signedIn, not authed) because data
+      // written under an anonymous uid is stranded once the real sign-in happens.
+      match /{syncCollection}/{docId} {
+        allow read: if signedIn() && request.auth.uid == uid;
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && syncCollection in ['expenses','budgets','khatma','family','meds']
+          && request.resource.data.owner == uid
+          && request.resource.data.collection == syncCollection
+          && request.resource.data.deleted is bool
+          && str(request.resource.data.updatedAt, 40)
+          && request.resource.data.keys().size() <= 40;
+        allow delete: if false;
+      }
     }
     match /auditLog/{id} {
       allow create: if isStaff() && request.resource.data.by == email();
