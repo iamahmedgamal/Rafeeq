@@ -68,7 +68,7 @@ export default function TransportPrices({kind}){
   },[rows,to,mode])
   const sel='min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-night-line dark:bg-night'
   return <details data-testid={'transport-prices-'+kind} onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
-    <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{kind==='train'?'أسعار قطارات ليوم 02/12/2026 (عينة)':'أسعار أتوبيسات جو باص وسوبر جيت ليوم 02/12/2026 (عينة)'}</summary>
+    <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{kind==='train'?'أسعار قطارات':'أسعار أتوبيسات جو باص وسوبر جيت'}{index?` ليوم ${dmy(index.meta.travelDate)} (عينة)`:' (عينة)'}</summary>
     {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">القائمة ما اتحمّلتش. جرّب تاني.</p>}
     {!index&&!err&&<p role="status" className="mt-2 text-slate-500">جاري التحميل…</p>}
     {index&&<div className="mt-2 space-y-2">
