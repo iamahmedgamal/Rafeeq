@@ -35,6 +35,7 @@ import { pendingAdminSources, readAdminSource, sourceHasData } from './admin/sou
 import { useModal } from './utils/useModal'
 import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import { apiUrl } from './utils/apiBase'
+import { validAndroidRelease } from './admin/releaseMetrics'
 import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
 import {addDoc,collection,deleteDoc,doc,documentId,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,startAfter,Timestamp,where} from 'firebase/firestore'
@@ -653,7 +654,7 @@ function AdminSession({s}){
   const curNav=NAV.find(n=>n[0]===selectedTab)||NAV[0]
   const tab=curNav[0]
   const [pubRelease,setPubRelease]=useState(null)
-  useEffect(()=>{if(tab!=='set')return;let live=true;fetch(apiUrl('/api/account?action=android_release')).then(r=>r.ok?r.json():null).then(v=>{if(live&&v&&v.version&&v.build)setPubRelease({version:v.version,build:v.build})}).catch(()=>{});return()=>{live=false}},[tab])
+  useEffect(()=>{if(tab!=='set')return;let live=true;fetch(apiUrl('/api/account?action=android_release')).then(r=>r.ok?r.json():null).then(v=>{if(live&&validAndroidRelease(v))setPubRelease({version:v.version,build:v.build})}).catch(()=>{});return()=>{live=false}},[tab])
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
   const go=k=>{
     if(!NAV.some(([key])=>key===k))return
@@ -883,8 +884,7 @@ function AdminSession({s}){
         <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>go('home')}>
           <Suspense fallback={<div role="status" className="rounded-2xl border border-line bg-white p-8 text-center text-sm dark:border-night-line dark:bg-night-2">جاري تحميل القسم…</div>}>
           {tab==='home'&&<div className="space-y-4">
-            <HomeSummary/>
-            <AdminOverview allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
+            <AdminOverview summary={<Suspense fallback={null}><HomeSummary/></Suspense>} allowedTabs={NAV.map(([key])=>key)} d={d} canReadAuthStats={can(s,'analytics')||can(s,'settings')} proUsersCount={proUsersCount} totalEgp={totalEgp} totalUsd={totalUsd} aiStats={aiStats} setTab={go} sourceBusy={staticLoading} onRefresh={sources=>loadStatic(false,sources)} lang={lang}/>
             <div className={card}>
               <button type="button" onClick={()=>setOpenSet(o=>({...o,dashTools:!o.dashTools}))} className="flex w-full items-center justify-between text-sm font-extrabold text-nile dark:text-mint">
                 <span>تصدير البيانات وإدارة الإحصائيات</span>

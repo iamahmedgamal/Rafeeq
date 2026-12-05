@@ -15,7 +15,7 @@ export const LAUNCH_CUTOFF_ISO = '2026-12-02T19:43:00.000Z'
 export const LAUNCH_CUTOFF_MS = Date.parse(LAUNCH_CUTOFF_ISO)
 export const SUMMARY_PATH = 'internalStats/summary'
 export const MIN_RUN_GAP_MS = 30 * 60 * 1000
-export const KEYS = ['usersTotal', 'usersGoogle', 'usersAnonymous', 'installs', 'eventsTotal', 'landingVisits']
+export const KEYS = ['usersTotal', 'usersGoogle', 'usersAnonymous', 'installs', 'eventsTotal', 'landingVisits', 'usersAllTime']
 
 export function secretMatches(header, secret) {
   if (!secret || typeof secret !== 'string' || secret.length < 24) return false
@@ -144,6 +144,8 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
         const listed = await listAccounts(sa.project_id, authToken, fetcher)
         truncated = Boolean(listed.truncated)
         Object.assign(values, summarizeLaunchAccounts(listed.users))
+        // All accounts since the beginning. Only when the list is complete, otherwise the number would be a floor presented as a total.
+        if (!truncated) values.usersAllTime = listed.users.length
       } catch { /* account counts keep their previous values */ }
       // landing_visit logging stopped on 04/12 (download clicks replaced it), so it is no longer counted. The stored landingVisits key keeps its last value.
       const eventQueries = { installs: 'install', eventsTotal: '' }

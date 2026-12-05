@@ -10,7 +10,7 @@ import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,largeSampleLabel,canRefresh,afte
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
-import { Activity, AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sparkles, UserPlus, Users, Wifi } from 'lucide-react'
+import { AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sparkles, UserPlus, Users, Wifi } from 'lucide-react'
 import { BarList, Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
 import { LineChart } from './LineChart'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
@@ -31,7 +31,7 @@ const QUEUES = [
   { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة' }
 ]
 
-export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, totalEgp, totalUsd, aiStats, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
+export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, totalEgp, totalUsd, aiStats, setTab, onRefresh, sourceBusy=false, lang = 'ar', summary = null }) {
   const metricNow = useMetricClock()
   const [range, setRange] = useState('launch')
   const [chartView, setChartView] = useState('first')
@@ -153,6 +153,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const status = key => sourceMessage(sources[key] || 'not_requested')
   const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في سجلات المسجلين من الإطلاق' : status('users')
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
+  const releaseNotLoaded = !familyStates.release || familyStates.release.state === 'loading'
+  const queueUnloaded = visibleQueue.length > 0 && visibleQueue.every(item => queueCounts[item.tab]?.value == null && !['error','quota','forbidden','offline','timeout','configuration','unavailable','invalid'].includes(queueCounts[item.tab]?.state))
   const lastRefresh = Math.max(0, ...Object.values(familyStates).map(row => row?.asOf || 0)) || null
 
   return (
@@ -160,8 +162,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <PageHeader
         title="نظرة عامة"
         subtitle="ملخص الاستخدام والمحتاج مراجعة."
-        actions={<Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
+      <div className="mb-3"><Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} /></div>
+      {summary}
       {allowedTabs.includes('services')&&<GovernmentQuality lang={lang}/>}
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>
@@ -183,28 +186,31 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{dmyTime(new Date(androidRelease.publishedAt))}</time>}
           <a className="underline" href={androidRelease.apkUrl}>تحميل APK</a>
           {androidRelease.workflowRunId&&<a className="underline" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
-        </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}
+        </>:<span className="text-slate-500">{releaseNotLoaded?'لم يُحمَّل بعد. اضغط تحديث.':'بيانات النشر المتحقق منها مش متاحة حاليًا.'}</span>}
       </div>
       <div className="mb-4">
         {visibleQueue.length > 0 && <Card title="محتاج انتباهك" pad={false}>
-          <ul className="divide-y divide-line dark:divide-night-line">
+          {queueUnloaded ? <div className="flex items-center justify-between gap-3 px-5 py-4">
+            <span className="text-[13px] font-semibold text-slate-600 dark:text-slate-300">لم تُحمَّل البيانات</span>
+            <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.queues?.state==='loading'} onClick={runAutoLoad}>تحميل البيانات</Button>
+          </div> : <ul className="divide-y divide-line dark:divide-night-line">
             {visibleQueue.map(item => {
               const count = queueCounts[item.tab]
               return <li key={item.tab}>
                 <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-start hover:bg-paper dark:hover:bg-night">
                   <span className="min-w-0 text-[13px] font-semibold text-nile dark:text-white">{item.label}</span>
-                  <span className="text-end text-xs font-bold text-brand dark:text-mint">{count?.value == null ? sourceMessage(count?.state || (familyStates.queues?.state==='loading'?'loading':'not_requested')) : fmtNum(count.value)}</span>
+                  <span className="text-end text-xs font-bold text-brand dark:text-mint">{count?.value == null ? (count?.state && count.state !== 'not_requested' ? sourceMessage(count.state) : 'لم يُحمَّل') : fmtNum(count.value)}</span>
                 </button>
               </li>
             })}
-          </ul>
+          </ul>}
         </Card>}
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Stat label={`سجلات المستخدمين ${LAUNCH_LABEL}`} value={fmtNum(total)} icon={Users} foot={status('users') || 'سجلات مستخدمين محفوظة في التطبيق، مش حسابات دخول. حذف السجل مش بيمسح الحساب.'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
-        <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
+        <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
         <Stat label="كل سجلات المستخدمين" value={fmtNum(uc?.all)} icon={Users} foot={uc ? 'عدّ مباشر من الخادم لكل السجلات، مش حسابات دخول' : status('userCounts')} />
-        <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={fmtNum(uc?.active30)} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
+        <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={fmtNum(uc?.active30)} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
         <div className="col-span-2 lg:col-span-1"><Stat label="طوابير تحتاج إجراء" value={queueNeeds == null ? '—' : fmtNum(queueNeeds)} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueNeeds == null ? sourceMessage(familyStates.queues?.state || 'not_requested') : 'مجموع الطوابير اللي ليها عدد محمّل. صفر معناه صفر فعلاً، والشرطة معناها لسه مش متقاس'} /></div>
       </div>
       <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">مؤشرات تانية</summary>
