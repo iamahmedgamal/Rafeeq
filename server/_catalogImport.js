@@ -128,17 +128,24 @@ export async function handleCatalogImport(req,res){
   }
   const sa=getServiceAccount()
   if(!sa)return fail(503,'خدمة الاستيراد مش متاحة.')
+  // Name the stage a failure happened at: without it a 503 here cannot be told apart from a
+  // credential problem, a Firestore read refusal or a commit refusal (same reason as c102e4f on publish).
+  let stage='token'
   try{
     const root=`projects/${sa.project_id}/databases/(default)/documents`,base='https://firestore.googleapis.com/v1/'+root
     const token=await getGoogleAccessToken(sa,['https://www.googleapis.com/auth/datastore'])
     const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
     const read=async path=>{
+      stage='read'
       const result=await fetch(base+'/'+path,{headers})
       if(result.status===404)return null
-      if(!result.ok)throw new Error('Firestore read failed')
+      if(!result.ok)throw new Error('Firestore read HTTP '+result.status)
       return result.json()
     }
-    const commit=async writes=>(await fetch(base+':commit',{headers,method:'POST',body:JSON.stringify({writes})})).ok
+    const commit=async writes=>{
+      stage='commit'
+      return (await fetch(base+':commit',{headers,method:'POST',body:JSON.stringify({writes})})).ok
+    }
     const c=CATALOG_TYPES[kind].collection
     const now=new Date().toISOString()
     if(action==='catalog_preview'){
@@ -194,5 +201,5 @@ export async function handleCatalogImport(req,res){
       return await commit(writes)?res.status(200).json({ok:true,count:batch.entries.length}):fail(409,'التراجع ما اتأكدش. حدّث البيانات.')
     }
     return fail(400,'العملية غير معروفة.')
-  }catch{return fail(503,'تعذر حفظ أو تحميل دفعة الدليل.')}
+  }catch(e){return fail(503,'تعذر حفظ أو تحميل دفعة الدليل. ['+stage+(e&&e.message?': '+String(e.message).slice(0,120):'')+']')}
 }
