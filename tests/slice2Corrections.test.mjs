@@ -18,7 +18,13 @@ test('slice 2: delivery wording only where the row channel says delivery; fees s
   assert.ok(by('birth-cert').online.includes('لأول مرة: أونلاين'))
   assert.ok(!by('birth-cert').online.includes('لأول مرة: أونلاين والتوصيل'))
   assert.ok(by('car-license-renewal').online.includes('2030'))
-  for (const id of ['death-cert', 'birth-cert', 'traffic-fines', 'marriage-doc', 'notary', 'car-poa']) for (const f of by(id).fees) {((p,m)=>{assert(typeof p==='string'&&p.trim()!==''&&!/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(p),m+': fee price must be non-empty and carry no digit, got '+p)})(f.price,id); assert.ok(f.price==='غير مؤكد'||/جوه الطلب|في المكتب|في الفرع/.test(f.price),id+': a fee sentence must say where the fee appears')}
+  // all six were rewritten by the fee rebase; each must name where its fee appears (exact phrase per id)
+  const WHERE = { 'death-cert': 'جوه الطلب', 'birth-cert': 'جوه الطلب', 'traffic-fines': 'جوه الطلب', 'marriage-doc': 'جوه الطلب', 'notary': 'في المكتب', 'car-poa': 'في المكتب' }
+  for (const id of Object.keys(WHERE)) for (const f of by(id).fees) {
+    const noDigit=(p,m)=>assert(typeof p==='string'&&p.trim()!==''&&!/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(p),m+': fee price must be non-empty and carry no digit, got '+p)
+    noDigit(f.price, id)
+    assert.ok(f.price.includes(WHERE[id]), id + ': price must name ' + WHERE[id] + ', got ' + f.price)
+  }
 })
 
 test('no bracketed row tag leaks into any BUILTIN online, steps or docs string', () => {
