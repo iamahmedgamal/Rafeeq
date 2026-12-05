@@ -2284,6 +2284,7 @@ export const BUILTIN=[
       "consumption-stamp-in-monthly-bill"
     ],
     "extraSources": [
+      "https://egyptera.org/ar/TarrifApril2026.aspx",
       "https://egyptera.org/ar/TarrifArchive.aspx",
       "https://egyptera.org/ar/BillCalcApp1/billcalc1.aspx",
       "https://egyptera.org/ar/FAQ.aspx"
