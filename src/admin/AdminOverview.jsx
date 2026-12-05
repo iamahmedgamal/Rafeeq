@@ -192,7 +192,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label={`سجلات المستخدمين ${LAUNCH_LABEL}`} value={fmtNum(total)} icon={Users} foot={status('users') || 'سجلات مستخدمين محفوظة في التطبيق، مش حسابات دخول. حذف السجل مش بيمسح الحساب.'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
-        <Stat label="نشطين آخر 30 يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?'آخر ظهور مسجل من عينة المستخدمين، مش اتصال حي':status('users')} />
+        <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?'من عينة المستخدمين المحمّلة فقط، مش كل السجلات ومش اتصال حي':status('users')} />
         <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
       </div>
