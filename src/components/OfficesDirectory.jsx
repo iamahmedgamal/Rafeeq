@@ -35,7 +35,7 @@ export default function OfficesDirectory({id}){
           {r.address&&<p className="mt-1 break-words">{r.address}</p>}
           {r.hours&&<p className="mt-1">المواعيد: {r.hours}</p>}
           {r.phone&&<p className="mt-1">تليفون: <bdi dir="ltr">{r.phone}</bdi></p>}
-          <p className="mt-1 flex flex-wrap gap-x-3 text-[11px]">{r.sources.filter(s=>isValidHttpsUrl(s.url)).slice(0,2).map((s,i)=><a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="underline">المصدر {i+1}{dmy(s.checkedAt)?` (${dmy(s.checkedAt)})`:''}</a>)}</p>
+          <p className="mt-1 flex flex-wrap gap-x-3 text-[11px]">{r.sources.filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url)).slice(0,2).map((s,i)=><a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="underline">المصدر {i+1}{dmy(s.checkedAt)?` (${dmy(s.checkedAt)})`:''}</a>)}</p>
         </li>)}
       </ul>
       {shown.length>60&&<p className="text-slate-500">أول 60 نتيجة. ضيّق بالمحافظة أو الاسم.</p>}

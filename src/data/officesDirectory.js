@@ -58695,8 +58695,12 @@ export const OFFICES_DIRECTORY = [
         "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=19",
         "kind": "official:giza.gov.eg",
         "checkedAt": "2026-12-03"
-       },
-        { "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/Private%20Hospitals.aspx?ID=", "kind": "official:giza.gov.eg", "checkedAt": "2026-12-03"}
+      },
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/Private%20Hospitals.aspx?ID=",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
     ],
     "note": "مستشفى مدرج في جدول المستشفيات الخاصة بمحافظة الجيزة، مصدر البيان مديرية الشئون الصحية بالجيزة. الاسم والعنوان والمنطقة كما نُشرت. لا ينشر الجدول رقم هاتف أو إحداثيات رقمية. (batch39؛ أُعيد ترقيم المعرف من office-2840 لتعارض النطاق مع سجلات التوثيق.)"
   },
@@ -59218,8 +59222,12 @@ export const OFFICES_DIRECTORY = [
         "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=19",
         "kind": "official:giza.gov.eg",
         "checkedAt": "2026-12-03"
-       },
-        { "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/Private%20Hospitals.aspx?ID=", "kind": "official:giza.gov.eg", "checkedAt": "2026-12-03"}
+      },
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/Private%20Hospitals.aspx?ID=",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
     ],
     "note": "مستشفى مدرج في جدول المستشفيات الخاصة بمحافظة الجيزة، مصدر البيان مديرية الشئون الصحية بالجيزة. الاسم والعنوان والمنطقة كما نُشرت. لا ينشر الجدول رقم هاتف أو إحداثيات رقمية. (batch39؛ أُعيد ترقيم المعرف من office-2869 لتعارض النطاق مع سجلات التوثيق.)"
   },
@@ -59237,8 +59245,12 @@ export const OFFICES_DIRECTORY = [
         "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisImportant.aspx?ID=19",
         "kind": "official:giza.gov.eg",
         "checkedAt": "2026-12-03"
-       },
-        { "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/Private%20Hospitals.aspx?ID=", "kind": "official:giza.gov.eg", "checkedAt": "2026-12-03"}
+      },
+      {
+        "url": "http://www.giza.gov.eg/moderyat/Health%20Affairs/Private%20Hospitals.aspx?ID=",
+        "kind": "official:giza.gov.eg",
+        "checkedAt": "2026-12-03"
+      }
     ],
     "note": "مستشفى مدرج في جدول المستشفيات الخاصة بمحافظة الجيزة، مصدر البيان مديرية الشئون الصحية بالجيزة. الاسم والعنوان والمنطقة كما نُشرت. لا ينشر الجدول رقم هاتف أو إحداثيات رقمية. (batch39؛ أُعيد ترقيم المعرف من office-2870 لتعارض النطاق مع سجلات التوثيق.)"
   },
@@ -61576,7 +61588,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/Agriculture/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61593,7 +61607,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/Area/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61610,7 +61626,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/Education/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61627,7 +61645,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/Financial/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61644,7 +61664,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/Housing/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61661,7 +61683,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/Organization/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61678,7 +61702,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/Social/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61695,7 +61721,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/Supply/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61712,7 +61740,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/Water%20Resources/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61729,7 +61759,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/manpower/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61746,7 +61778,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sharkia.gov.eg/modiriat/vet/default.aspx",
-        "kind": "official:www.sharkia.gov.eg"
+        "kind": "official:www.sharkia.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الشرقية على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -61763,7 +61797,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.sohag.gov.eg/gov2/mod/edu/default.aspx",
-        "kind": "official:www.sohag.gov.eg"
+        "kind": "official:www.sohag.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة سوهاج على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch016؛ صفحة رسمية غير مؤرخة.)"
@@ -62239,7 +62275,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -62256,7 +62294,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62273,7 +62313,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62290,7 +62332,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62307,7 +62351,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62324,7 +62370,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62341,7 +62389,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62358,7 +62408,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62375,7 +62427,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62392,7 +62446,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62409,7 +62465,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62426,7 +62484,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62443,7 +62503,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62460,7 +62522,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62477,7 +62541,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62494,7 +62560,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62511,7 +62579,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62528,7 +62598,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62545,7 +62617,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62562,7 +62636,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62579,7 +62655,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62596,7 +62674,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62613,7 +62693,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62630,7 +62712,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62647,7 +62731,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62664,7 +62750,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62681,7 +62769,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62698,7 +62788,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62715,7 +62807,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62732,7 +62826,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62749,7 +62845,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62766,7 +62864,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62783,7 +62883,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62800,7 +62902,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62817,7 +62921,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62834,7 +62940,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62851,7 +62959,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -62868,7 +62978,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -62885,7 +62997,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -62902,7 +63016,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -62919,7 +63035,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -62936,7 +63054,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -62953,7 +63073,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: المرج."
@@ -62970,7 +63092,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -62987,7 +63111,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63004,7 +63130,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63021,7 +63149,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63038,7 +63168,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63055,7 +63187,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63072,7 +63206,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63089,7 +63225,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63106,7 +63244,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63123,7 +63263,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63140,7 +63282,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63157,7 +63301,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63174,7 +63320,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63191,7 +63339,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -63208,7 +63358,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63225,7 +63377,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63242,7 +63396,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63259,7 +63415,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63276,7 +63434,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63293,7 +63453,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63310,7 +63472,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63327,7 +63491,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -63344,7 +63510,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63361,7 +63529,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63378,7 +63548,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63395,7 +63567,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63412,7 +63586,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63429,7 +63605,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63446,7 +63624,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63463,7 +63643,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63480,7 +63662,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63497,7 +63681,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63514,7 +63700,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63531,7 +63719,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63548,7 +63738,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -63565,7 +63757,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63582,7 +63776,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63599,7 +63795,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63616,7 +63814,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63633,7 +63833,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63650,7 +63852,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63667,7 +63871,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63684,7 +63890,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63701,7 +63909,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63718,7 +63928,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63735,7 +63947,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63752,7 +63966,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63769,7 +63985,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63786,7 +64004,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63803,7 +64023,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63820,7 +64042,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63837,7 +64061,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63854,7 +64080,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63871,7 +64099,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63888,7 +64118,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -63905,7 +64137,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -63922,7 +64156,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -63939,7 +64175,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -63956,7 +64194,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -63973,7 +64213,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -63990,7 +64232,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -64007,7 +64251,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -64024,7 +64270,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -64041,7 +64289,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -64058,7 +64308,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -64075,7 +64327,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عين شمس سلامة و صحة مهنية."
@@ -64092,7 +64346,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحه مهنية."
@@ -64109,7 +64365,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -64126,7 +64384,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64143,7 +64403,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64160,7 +64422,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64177,7 +64441,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64194,7 +64460,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64211,7 +64479,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64228,7 +64498,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64245,7 +64517,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64262,7 +64536,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64279,7 +64555,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64296,7 +64574,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64313,7 +64593,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64330,7 +64612,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64347,7 +64631,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -64364,7 +64650,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64381,7 +64669,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -64398,7 +64688,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -64415,7 +64707,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -64432,7 +64726,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة مهنية."
@@ -64449,7 +64745,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -64466,7 +64764,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -64483,7 +64783,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -64500,7 +64802,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و سلامة مهنية."
@@ -64517,7 +64821,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -64534,7 +64840,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -64551,7 +64859,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و تشغيل."
@@ -64568,7 +64878,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -64585,7 +64897,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -64602,7 +64916,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -64619,7 +64935,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -64636,7 +64954,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -64653,7 +64973,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة ة صحة مهنية."
@@ -64670,7 +64992,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -64687,7 +65011,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -64704,7 +65030,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -64721,7 +65049,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل خارجي."
@@ -64738,7 +65068,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -64755,7 +65087,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -64772,7 +65106,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64789,7 +65125,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -64806,7 +65144,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -64823,7 +65163,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64840,7 +65182,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64857,7 +65201,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64874,7 +65220,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64891,7 +65239,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64908,7 +65258,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -64925,7 +65277,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل و علاقات."
@@ -64942,7 +65296,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش وعلاقات+ سلامة و صحه مهنية."
@@ -64959,7 +65315,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش وعلاقات+ سلامة و صحه مهنية."
@@ -64976,7 +65334,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد + سلامة و صحة مهنية."
@@ -64993,7 +65353,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد + سلامة و صحة مهنية."
@@ -65010,7 +65372,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد + سلامة و صحة مهنية."
@@ -65027,7 +65391,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد + سلامة و صحة مهنية."
@@ -65044,7 +65410,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65061,7 +65429,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -65078,7 +65448,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65095,7 +65467,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -65112,7 +65486,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -65129,7 +65505,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -65146,7 +65524,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65163,7 +65543,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65180,7 +65562,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65197,7 +65581,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65214,7 +65600,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -65231,7 +65619,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65248,7 +65638,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: السلامة و الصحة المهنية."
@@ -65265,7 +65657,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: السلامة و الصحة المهنية."
@@ -65282,7 +65676,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: السلامة و الصحة المهنية."
@@ -65299,7 +65695,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: السلامة و الصحة المهنية."
@@ -65316,7 +65714,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65333,7 +65733,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65350,7 +65752,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65367,7 +65771,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65384,7 +65790,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65401,7 +65809,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65418,7 +65828,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -65435,7 +65847,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65452,7 +65866,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65469,7 +65885,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65486,7 +65904,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -65503,7 +65923,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65520,7 +65942,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65537,7 +65961,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65554,7 +65980,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65571,7 +65999,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65588,7 +66018,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65605,7 +66037,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65622,7 +66056,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65639,7 +66075,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65656,7 +66094,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -65673,7 +66113,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -65690,7 +66132,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -65707,7 +66151,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -65724,7 +66170,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: إدارة العمالة غير المنتظمة."
@@ -65741,7 +66189,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: إدارة التخطيط و المتابعة."
@@ -65758,7 +66208,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: إدارة متابعة الأحكام."
@@ -65775,7 +66227,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: إدارة خدمة المواطنين."
@@ -65792,7 +66246,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -65809,7 +66265,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -65826,7 +66284,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -65843,7 +66303,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -65860,7 +66322,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65877,7 +66341,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65894,7 +66360,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65911,7 +66379,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -65928,7 +66398,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -65945,7 +66417,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -65962,7 +66436,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -65979,7 +66455,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -65996,7 +66474,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66013,7 +66493,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66030,7 +66512,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66047,7 +66531,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -66064,7 +66550,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -66081,7 +66569,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: توجيه فني."
@@ -66098,7 +66588,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -66115,7 +66607,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66132,7 +66626,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش + سلامة و صحة مهنية."
@@ -66149,7 +66645,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66166,7 +66664,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66183,7 +66683,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66200,7 +66702,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66217,7 +66721,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد + سلامة و صحة مهنية."
@@ -66234,7 +66740,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -66251,7 +66759,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد + سلامة و صحة مهنية."
@@ -66268,7 +66778,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -66285,7 +66797,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -66302,7 +66816,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد + سلامة و صحة مهنية."
@@ -66319,7 +66835,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -66336,7 +66854,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -66353,7 +66873,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -66370,7 +66892,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -66387,7 +66911,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66404,7 +66930,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66421,7 +66949,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66438,7 +66968,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -66455,7 +66987,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -66472,7 +67006,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -66489,7 +67025,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -66506,7 +67044,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -66523,7 +67063,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -66540,7 +67082,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -66557,7 +67101,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -66574,7 +67120,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -66591,7 +67139,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -66608,7 +67158,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66625,7 +67177,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66642,7 +67196,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66659,7 +67215,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66676,7 +67234,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66693,7 +67253,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66710,7 +67272,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66727,7 +67291,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66744,7 +67310,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66761,7 +67329,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -66778,7 +67348,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66795,7 +67367,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -66812,7 +67386,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: مكتب متعدد الانشطة."
@@ -66829,7 +67405,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66846,7 +67424,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66863,7 +67443,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -66880,7 +67462,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66897,7 +67481,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66914,7 +67500,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66931,7 +67519,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66948,7 +67538,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -66965,7 +67557,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -66982,7 +67576,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -66999,7 +67595,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -67016,7 +67614,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -67033,7 +67633,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -67050,7 +67652,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -67067,7 +67671,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -67084,7 +67690,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -67101,7 +67709,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -67118,7 +67728,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67135,7 +67747,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -67152,7 +67766,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -67169,7 +67785,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -67186,7 +67804,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67203,7 +67823,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -67220,7 +67842,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل و علاقات."
@@ -67237,7 +67861,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67254,7 +67880,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67271,7 +67899,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67288,7 +67918,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67305,7 +67937,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67322,7 +67956,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67339,7 +67975,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67356,7 +67994,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -67373,7 +68013,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67390,7 +68032,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67407,7 +68051,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67424,7 +68070,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67441,7 +68089,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67458,7 +68108,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67475,7 +68127,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -67492,7 +68146,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -67509,7 +68165,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -67526,7 +68184,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -67543,7 +68203,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -67560,7 +68222,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -67577,7 +68241,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67594,7 +68260,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67611,7 +68279,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67628,7 +68298,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67645,7 +68317,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67662,7 +68336,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67679,7 +68355,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67696,7 +68374,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67713,7 +68393,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67730,7 +68412,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67747,7 +68431,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67764,7 +68450,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -67781,7 +68469,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67798,7 +68488,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67815,7 +68507,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67832,7 +68526,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67849,7 +68545,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67866,7 +68564,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67883,7 +68583,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -67900,7 +68602,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -67917,7 +68621,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67934,7 +68640,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67951,7 +68659,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67968,7 +68678,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -67985,7 +68697,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68002,7 +68716,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68019,7 +68735,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68036,7 +68754,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68053,7 +68773,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -68070,7 +68792,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -68087,7 +68811,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -68104,7 +68830,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -68121,7 +68849,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -68138,7 +68868,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -68155,7 +68887,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -68172,7 +68906,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -68189,7 +68925,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -68206,7 +68944,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -68223,7 +68963,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -68240,7 +68982,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: عمل."
@@ -68257,7 +69001,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68274,7 +69020,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68291,7 +69039,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68308,7 +69058,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68325,7 +69077,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68342,7 +69096,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68359,7 +69115,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68376,7 +69134,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68393,7 +69153,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68410,7 +69172,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68427,7 +69191,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68444,7 +69210,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68461,7 +69229,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68478,7 +69248,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68495,7 +69267,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68512,7 +69286,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68529,7 +69305,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68546,7 +69324,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68563,7 +69343,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68580,7 +69362,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68597,7 +69381,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -68614,7 +69400,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68631,7 +69419,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68648,7 +69438,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68665,7 +69457,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68682,7 +69476,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68699,7 +69495,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68716,7 +69514,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68733,7 +69533,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68750,7 +69552,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -68767,7 +69571,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -68784,7 +69590,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -68801,7 +69609,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -68818,7 +69628,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -68835,7 +69647,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -68852,7 +69666,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -68869,7 +69685,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -68886,7 +69704,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -68903,7 +69723,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -68920,7 +69742,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -68937,7 +69761,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68954,7 +69780,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68971,7 +69799,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -68988,7 +69818,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -69005,7 +69837,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -69022,7 +69856,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -69039,7 +69875,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -69056,7 +69894,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -69073,7 +69913,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -69090,7 +69932,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: مقر المنطقة."
@@ -69107,7 +69951,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69124,7 +69970,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -69141,7 +69989,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69158,7 +70008,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69175,7 +70027,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69192,7 +70046,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69209,7 +70065,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69226,7 +70084,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69243,7 +70103,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69260,7 +70122,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69277,7 +70141,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69294,7 +70160,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69311,7 +70179,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69328,7 +70198,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -69345,7 +70217,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -69362,7 +70236,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -69379,7 +70255,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69396,7 +70274,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -69413,7 +70293,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تراخيص أجانب."
@@ -69430,7 +70312,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69447,7 +70331,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69464,7 +70350,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -69481,7 +70369,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -69498,7 +70388,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69515,7 +70407,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69532,7 +70426,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -69549,7 +70445,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -69566,7 +70464,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات عمل."
@@ -69583,7 +70483,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات عمل."
@@ -69600,7 +70502,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69617,7 +70521,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69634,7 +70540,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69651,7 +70559,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69668,7 +70578,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69685,7 +70597,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69702,7 +70616,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -69719,7 +70635,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69736,7 +70654,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -69753,7 +70673,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -69770,7 +70692,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -69787,7 +70711,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -69804,7 +70730,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -69821,7 +70749,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -69838,7 +70768,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69855,7 +70787,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69872,7 +70806,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69889,7 +70825,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69906,7 +70844,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69923,7 +70863,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69940,7 +70882,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69957,7 +70901,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69974,7 +70920,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -69991,7 +70939,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70008,7 +70958,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70025,7 +70977,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70042,7 +70996,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70059,7 +71015,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70076,7 +71034,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70093,7 +71053,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70110,7 +71072,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70127,7 +71091,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70144,7 +71110,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70161,7 +71129,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70178,7 +71148,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70195,7 +71167,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70212,7 +71186,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70229,7 +71205,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70246,7 +71224,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70263,7 +71243,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70280,7 +71262,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70297,7 +71281,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70314,7 +71300,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70331,7 +71319,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70348,7 +71338,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: رقابة وتفتيش."
@@ -70365,7 +71357,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: رقابة وتفتيش."
@@ -70382,7 +71376,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: رقابة وتفتيش."
@@ -70399,7 +71395,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: رقابة وتفتيش."
@@ -70416,7 +71414,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -70433,7 +71433,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: ذو نشاطين."
@@ -70450,7 +71452,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: ذو نشاطين."
@@ -70467,7 +71471,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70484,7 +71490,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70501,7 +71509,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -70518,7 +71528,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -70535,7 +71547,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -70552,7 +71566,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -70569,7 +71585,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -70586,7 +71604,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70603,7 +71623,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70620,7 +71642,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70637,7 +71661,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70654,7 +71680,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70671,7 +71699,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70688,7 +71718,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70705,7 +71737,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70722,7 +71756,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -70739,7 +71775,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70756,7 +71794,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70773,7 +71813,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70790,7 +71832,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -70807,7 +71851,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -70824,7 +71870,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70841,7 +71889,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70858,7 +71908,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70875,7 +71927,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70892,7 +71946,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70909,7 +71965,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70926,7 +71984,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70943,7 +72003,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70960,7 +72022,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70977,7 +72041,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -70994,7 +72060,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -71011,7 +72079,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -71028,7 +72098,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -71045,7 +72117,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -71062,7 +72136,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -71079,7 +72155,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -71096,7 +72174,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -71113,7 +72193,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -71130,7 +72212,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -71147,7 +72231,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -71164,7 +72250,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -71181,7 +72269,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -71198,7 +72288,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -71215,7 +72307,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات العمل."
@@ -71232,7 +72326,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات العمل."
@@ -71249,7 +72345,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71266,7 +72364,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71283,7 +72383,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71300,7 +72402,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71317,7 +72421,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71334,7 +72440,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71351,7 +72459,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71368,7 +72478,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71385,7 +72497,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71402,7 +72516,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71419,7 +72535,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -71436,7 +72554,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -71453,7 +72573,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -71470,7 +72592,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات و نقابات."
@@ -71487,7 +72611,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات و نقابات."
@@ -71504,7 +72630,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -71521,7 +72649,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -71538,7 +72668,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -71555,7 +72687,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -71572,7 +72706,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -71589,7 +72725,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -71606,7 +72744,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -71623,7 +72763,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات و نقابات."
@@ -71640,7 +72782,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -71657,7 +72801,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد ويشمل تشغيل مطور."
@@ -71674,7 +72820,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -71691,7 +72839,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -71708,7 +72858,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -71725,7 +72877,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -71742,7 +72896,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -71759,7 +72915,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -71776,7 +72934,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -71793,7 +72953,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -71810,7 +72972,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -71827,7 +72991,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش عمل."
@@ -71844,7 +73010,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش عمل."
@@ -71861,7 +73029,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش عمل."
@@ -71878,7 +73048,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات عمل."
@@ -71895,7 +73067,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات عمل."
@@ -71912,7 +73086,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات عمل."
@@ -71929,7 +73105,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -71946,7 +73124,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71963,7 +73143,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71980,7 +73162,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -71997,7 +73181,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72014,7 +73200,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72031,7 +73219,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72048,7 +73238,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72065,7 +73257,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72082,7 +73276,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -72099,7 +73295,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -72116,7 +73314,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -72133,7 +73333,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش و علاقات."
@@ -72150,7 +73352,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -72167,7 +73371,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -72184,7 +73390,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -72201,7 +73409,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -72218,7 +73428,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72235,7 +73447,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72252,7 +73466,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72269,7 +73485,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72286,7 +73504,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72303,7 +73523,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -72320,7 +73542,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72337,7 +73561,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -72354,7 +73580,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -72371,7 +73599,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -72388,7 +73618,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -72405,7 +73637,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -72422,7 +73656,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -72439,7 +73675,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -72456,7 +73694,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -72473,7 +73713,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72490,7 +73732,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72507,7 +73751,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72524,7 +73770,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72541,7 +73789,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72558,7 +73808,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72575,7 +73827,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72592,7 +73846,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72609,7 +73865,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72626,7 +73884,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72643,7 +73903,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة وصحة مهنية."
@@ -72660,7 +73922,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -72677,7 +73941,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -72694,7 +73960,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -72711,7 +73979,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -72728,7 +73998,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -72745,7 +74017,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -72762,7 +74036,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -72779,7 +74055,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -72796,7 +74074,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -72813,7 +74093,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -72830,7 +74112,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -72847,7 +74131,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش."
@@ -72864,7 +74150,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -72881,7 +74169,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -72898,7 +74188,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -72915,7 +74207,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -72932,7 +74226,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -72949,7 +74245,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -72966,7 +74264,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -72983,7 +74283,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -73000,7 +74302,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -73017,7 +74321,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: علاقات."
@@ -73034,7 +74340,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73051,7 +74359,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73068,7 +74378,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73085,7 +74397,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73102,7 +74416,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73119,7 +74435,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73136,7 +74454,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73153,7 +74473,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73170,7 +74492,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73187,7 +74511,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73204,7 +74530,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -73221,7 +74549,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -73238,7 +74568,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -73255,7 +74587,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -73272,7 +74606,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش عمل / علاقات / نقابات."
@@ -73289,7 +74625,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش عمل / علاقات / نقابات."
@@ -73306,7 +74644,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش عمل / علاقات / نقابات."
@@ -73323,7 +74663,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش / علاقات / نقابات."
@@ -73340,7 +74682,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -73357,7 +74701,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -73374,7 +74720,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73391,7 +74739,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73408,7 +74758,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -73425,7 +74777,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -73442,7 +74796,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: سلامة و صحة مهنية."
@@ -73459,7 +74815,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -73476,7 +74834,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -73493,7 +74853,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الانشطة."
@@ -73510,7 +74872,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73527,7 +74891,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73544,7 +74910,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73561,7 +74929,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73578,7 +74948,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73595,7 +74967,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73612,7 +74986,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73629,7 +75005,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73646,7 +75024,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73663,7 +75043,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73680,7 +75062,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73697,7 +75081,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش وعلاقات عمل."
@@ -73714,7 +75100,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش وعلاقات عمل."
@@ -73731,7 +75119,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تفتيش وعلاقات عمل."
@@ -73748,7 +75138,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73765,7 +75157,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -73782,7 +75176,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -73799,7 +75195,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -73816,7 +75214,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -73833,7 +75233,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -73850,7 +75252,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: متعدد الأنشطة."
@@ -73867,7 +75271,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: السلامة والصحة المهنية."
@@ -73884,7 +75290,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73901,7 +75309,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73918,7 +75328,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.) النشاط: تشغيل."
@@ -73935,7 +75347,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73952,7 +75366,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch011؛ صفحة رسمية غير مؤرخة.)"
@@ -73969,7 +75385,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مركز تدريب تابع لوزارة القوى العاملة، من دليلها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch012؛ صفحة رسمية غير مؤرخة.) المهن: أجهزة منزلية/ لحام/تبريد وتكييف/إلكترونيات / ميكانيكا سيارات/معمل حاسب آلي / لغات/ تفصيل وخياطة / صيانة المحمول و الدش."
@@ -73986,7 +75404,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مركز تدريب تابع لوزارة القوى العاملة، من دليلها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch012؛ صفحة رسمية غير مؤرخة.) المهن: تشغيل ماكينات / لف مواتير / سباكة صحية / معمل لغات / أجهزة منزلية / كهرباء توصيلات/ تفصيل وخياطة.."
@@ -74003,7 +75423,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مركز تدريب تابع لوزارة القوى العاملة، من دليلها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch012؛ صفحة رسمية غير مؤرخة.) المهن: كهرباء سيارات / خراطة معادن / راديو وتليفزيون / تبريد وتكييف /لحام/ خياطة وتفصيل/ أجهزة منزلية.."
@@ -74020,7 +75442,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مركز تدريب تابع لوزارة القوى العاملة، من دليلها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch012؛ صفحة رسمية غير مؤرخة.) المهن: خياطة وتفصيل/ ألوميتال / أجهزة منزلية."
@@ -74037,7 +75461,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مكتب تمثيل عمالي بالخارج، من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch013؛ صفحة رسمية غير مؤرخة.) بريد laborofficeuae@gmail.com."
@@ -74054,7 +75480,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مكتب تمثيل عمالي بالخارج، من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch013؛ صفحة رسمية غير مؤرخة.) بريد qateroffice@Yahoo.com."
@@ -74071,7 +75499,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مكتب تمثيل عمالي بالخارج، من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch013؛ صفحة رسمية غير مؤرخة.) بريد Lebanonoffice2020@gmail.com."
@@ -74088,7 +75518,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مكتب تمثيل عمالي بالخارج، من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch013؛ صفحة رسمية غير مؤرخة.) بريد italiaufficio5@gmail.com‏."
@@ -74105,7 +75537,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مكتب تمثيل عمالي بالخارج، من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch013؛ صفحة رسمية غير مؤرخة.) بريد L.Iaq@manpower.gov.eg."
@@ -74122,7 +75556,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.labour.gov.eg/ar/%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%85%D8%B9%D9%86%D8%A7/",
-        "kind": "official:www.labour.gov.eg"
+        "kind": "official:www.labour.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة المذكورة مفيهاش قائمة مكاتب (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مكتب تمثيل عمالي بالخارج، من دليل وزارة القوى العاملة الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch013؛ صفحة رسمية غير مؤرخة.) بريد jordanoffice@yahoo.com."
@@ -74190,7 +75626,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=27&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3351434/068."
@@ -74207,7 +75646,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=28&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3351027/068."
@@ -74224,7 +75666,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=29&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3320787/068 - بريد dep_of_agriculture@yahoo.com."
@@ -74241,7 +75686,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=30&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 03324467/068 - بريد northsina@gmail.com."
@@ -74258,7 +75706,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=31&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3360792/068."
@@ -74275,7 +75726,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=32&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3360042/068."
@@ -74292,7 +75746,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=33&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3321026/068."
@@ -74309,7 +75766,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=34&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3321113/068."
@@ -74326,7 +75786,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=35&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3326378/068."
@@ -74343,7 +75806,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=36&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 355627/068."
@@ -74360,7 +75826,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=37&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3322752/068."
@@ -74377,7 +75846,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=39&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3354447/068."
@@ -74394,7 +75866,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=40&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3355668/068."
@@ -74411,7 +75886,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=41&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3362929/068."
@@ -74428,7 +75906,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=42&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس اسم مدير المديرية."
@@ -74445,7 +75926,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.northsinai.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=44&RootFolder=*",
-        "kind": "official:www.northsinai.gov.eg"
+        "kind": "official:www.northsinai.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة شمال سيناء على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 3368318/068."
@@ -74462,7 +75946,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=18",
-        "kind": "official:www.giza.gov.eg"
+        "kind": "official:www.giza.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الجيزة على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 33753628."
@@ -74479,7 +75966,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=19",
-        "kind": "official:www.giza.gov.eg"
+        "kind": "official:www.giza.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الجيزة على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 35724183."
@@ -74496,7 +75986,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=20",
-        "kind": "official:www.giza.gov.eg"
+        "kind": "official:www.giza.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الجيزة على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0235725786."
@@ -74513,7 +76006,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=21",
-        "kind": "official:www.giza.gov.eg"
+        "kind": "official:www.giza.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الجيزة على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0235851635."
@@ -74530,7 +76026,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=22",
-        "kind": "official:www.giza.gov.eg"
+        "kind": "official:www.giza.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الجيزة على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 35720821."
@@ -74547,7 +76046,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=23",
-        "kind": "official:www.giza.gov.eg"
+        "kind": "official:www.giza.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الجيزة على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 35828957."
@@ -74564,7 +76066,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=24",
-        "kind": "official:www.giza.gov.eg"
+        "kind": "official:www.giza.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الجيزة على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 33470924."
@@ -74581,7 +76086,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=25",
-        "kind": "official:www.giza.gov.eg"
+        "kind": "official:www.giza.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الجيزة على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 37741666."
@@ -74598,7 +76106,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=26",
-        "kind": "official:www.giza.gov.eg"
+        "kind": "official:www.giza.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الجيزة على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 35722618 / 37604106."
@@ -74615,7 +76126,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.giza.gov.eg/moderyat/Lists/List/DispForm.aspx?ID=34",
-        "kind": "official:www.giza.gov.eg"
+        "kind": "official:www.giza.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الجيزة على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 35725515 - بريد gizaedu@gizaedu.org."
@@ -74700,7 +76214,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/11",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) بريد gov_q@moe.gov.eg."
@@ -74717,7 +76233,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/12",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 065-3546099 - بريد redsea_agri@hotmail.com."
@@ -74734,7 +76252,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/14",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0653555892 - بريد health-hurghada@gmail.com."
@@ -74751,7 +76271,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/15",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 065346509 - بريد Tadamonhur@gmail.com."
@@ -74768,7 +76290,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/16",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -74785,7 +76309,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/17",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -74802,7 +76328,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/18",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -74819,7 +76347,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/19",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -74836,7 +76366,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/21",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) بريد adm123da@gmail.com."
@@ -74853,7 +76385,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/22",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -74870,7 +76404,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/24",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -74887,7 +76423,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/25",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -74904,7 +76442,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/26",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -74921,7 +76461,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/27",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -74938,7 +76480,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/28",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -74955,7 +76499,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://www.redsea.gov.eg/directorateDetails/30",
-        "kind": "official:www.redsea.gov.eg"
+        "kind": "official:www.redsea.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة البحر الأحمر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.)"
@@ -75176,7 +76722,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.luxor.gov.eg/kayanat/modyrya/education/default.aspx",
-        "kind": "official:www.luxor.gov.eg"
+        "kind": "official:www.luxor.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الأقصر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0952279257."
@@ -75193,7 +76741,10 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://luxor.gov.eg/kayanat/modyrya/alqua/default.aspx",
-        "kind": "official:luxor.gov.eg"
+        "kind": "official:luxor.gov.eg",
+        "checkedAt": "2026-12-05",
+        "linkShown": false,
+        "linkNote": "اللينك بيشتغل من جوه مصر بس (فحص تقريبي من خارج مصر يوم 2026-12-05: مفيش رد). التاريخ محفوظ."
       }
     ],
     "note": "مديرية تابعة لمحافظة الأقصر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0952372287."
@@ -75210,7 +76761,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "http://www.luxor.gov.eg/kayanat/modyrya/agriculture/default.aspx",
-        "kind": "official:www.luxor.gov.eg"
+        "kind": "official:www.luxor.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مديرية تابعة لمحافظة الأقصر على بوابتها الرسمية. الصفحة غير مؤرخة ولا تحمل تاريخ نشر، والبيانات منقولة كما نُشرت. (batch014؛ صفحة رسمية غير مؤرخة.) فاكس 0952382358."
@@ -75414,7 +76967,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://aedc.gov.eg/AEDC.branches.html",
-        "kind": "official:aedc.gov.eg"
+        "kind": "official:aedc.gov.eg",
+        "linkShown": false,
+        "linkNote": "شهادة أمان الموقع غير صالحة للدومين، فاللينك اتشال (2026-12-05). مش قديم، بس مش بيفتح بأمان."
       }
     ],
     "note": "مركز خدمة عملاء تابع لشركة الإسكندرية لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch004؛ صفحة رسمية غير مؤرخة.)"
@@ -75431,7 +76986,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://aedc.gov.eg/AEDC.branches.html",
-        "kind": "official:aedc.gov.eg"
+        "kind": "official:aedc.gov.eg",
+        "linkShown": false,
+        "linkNote": "شهادة أمان الموقع غير صالحة للدومين، فاللينك اتشال (2026-12-05). مش قديم، بس مش بيفتح بأمان."
       }
     ],
     "note": "مركز خدمة عملاء تابع لشركة الإسكندرية لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch004؛ صفحة رسمية غير مؤرخة.)"
@@ -75448,7 +77005,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://aedc.gov.eg/AEDC.branches.html",
-        "kind": "official:aedc.gov.eg"
+        "kind": "official:aedc.gov.eg",
+        "linkShown": false,
+        "linkNote": "شهادة أمان الموقع غير صالحة للدومين، فاللينك اتشال (2026-12-05). مش قديم، بس مش بيفتح بأمان."
       }
     ],
     "note": "مركز خدمة عملاء تابع لشركة الإسكندرية لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch004؛ صفحة رسمية غير مؤرخة.)"
@@ -75465,7 +77024,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://aedc.gov.eg/AEDC.branches.html",
-        "kind": "official:aedc.gov.eg"
+        "kind": "official:aedc.gov.eg",
+        "linkShown": false,
+        "linkNote": "شهادة أمان الموقع غير صالحة للدومين، فاللينك اتشال (2026-12-05). مش قديم، بس مش بيفتح بأمان."
       }
     ],
     "note": "مركز خدمة عملاء تابع لشركة الإسكندرية لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch004؛ صفحة رسمية غير مؤرخة.)"
@@ -75482,7 +77043,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://aedc.gov.eg/AEDC.branches.html",
-        "kind": "official:aedc.gov.eg"
+        "kind": "official:aedc.gov.eg",
+        "linkShown": false,
+        "linkNote": "شهادة أمان الموقع غير صالحة للدومين، فاللينك اتشال (2026-12-05). مش قديم، بس مش بيفتح بأمان."
       }
     ],
     "note": "مركز خدمة عملاء تابع لشركة الإسكندرية لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch004؛ صفحة رسمية غير مؤرخة.)"
@@ -75499,7 +77062,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://aedc.gov.eg/AEDC.branches.html",
-        "kind": "official:aedc.gov.eg"
+        "kind": "official:aedc.gov.eg",
+        "linkShown": false,
+        "linkNote": "شهادة أمان الموقع غير صالحة للدومين، فاللينك اتشال (2026-12-05). مش قديم، بس مش بيفتح بأمان."
       }
     ],
     "note": "مركز خدمة عملاء تابع لشركة الإسكندرية لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch004؛ صفحة رسمية غير مؤرخة.)"
@@ -75516,7 +77081,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A-1/?ContntID=1876&subContntID=1882",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية جنوب."
@@ -75533,7 +77099,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AF%D9%82%D9%8A/?ContntID=1876&subContntID=3610",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية دقى."
@@ -75550,7 +77117,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A-2/?ContntID=1876&subContntID=1878",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية جنوب."
@@ -75567,7 +77135,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%83%D8%B1%D8%AF%D8%A7%D8%B3%D8%A9/?ContntID=1876&subContntID=3614",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الجيزة."
@@ -75584,7 +77153,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%83%D9%81%D8%B1-%D8%AD%D9%83%D9%8A%D9%85/?ContntID=1876&subContntID=3616",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الجيزة."
@@ -75601,7 +77171,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A3%D9%88%D8%B3%D9%8A%D9%85-1/?ContntID=1876&subContntID=3619",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الجيزة."
@@ -75618,7 +77189,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A3%D9%88%D8%B3%D9%8A%D9%85-2/?ContntID=1876&subContntID=3620",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الجيزة."
@@ -75635,7 +77207,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%85%D9%86%D8%B4%D8%A3%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B7%D8%B1/?ContntID=1876&subContntID=3623",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الجيزة."
@@ -75652,7 +77225,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/?ContntID=1876&subContntID=3632",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الهرم."
@@ -75669,7 +77243,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-1/?ContntID=1876&subContntID=3633",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الهرم."
@@ -75686,7 +77261,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-2/?ContntID=1876&subContntID=3634",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الهرم."
@@ -75703,7 +77279,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B7%D8%A7%D9%84%D8%A8%D9%8A%D8%A9-1/?ContntID=1876&subContntID=3636",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الهرم."
@@ -75720,7 +77297,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B7%D8%A7%D9%84%D8%A8%D9%8A%D8%A9-2/?ContntID=1876&subContntID=3637",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الهرم."
@@ -75737,7 +77315,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%86%D8%B5%D8%B1-%D8%A7%D9%84%D8%AF%D9%8A%D9%86/?ContntID=1876&subContntID=3638",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية الهرم."
@@ -75754,7 +77333,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D9%84%D8%B9%D8%A9/?ContntID=1876&subContntID=3647",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية وسط."
@@ -75771,7 +77351,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D9%84%D9%8A%D8%A9/?ContntID=1876&subContntID=3648",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية وسط."
@@ -75788,7 +77369,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85/?ContntID=1876&subContntID=3652",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية وسط."
@@ -75805,7 +77387,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A8%D8%B3%D8%A7%D8%AA%D9%8A%D9%86-1/?ContntID=1876&subContntID=3654",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية وسط."
@@ -75822,7 +77405,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A8%D8%B3%D8%A7%D8%AA%D9%8A%D9%86-2/?ContntID=1876&subContntID=3655",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية وسط."
@@ -75839,7 +77423,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B5%D9%81/?ContntID=1876&subContntID=1886",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية جنوب."
@@ -75856,7 +77441,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/01-%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D9%86%D9%88%D8%A8-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A8%D9%88%D9%84%D8%A7%D9%82-1/?ContntID=1876&subContntID=1883",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة جنوب القاهرة لتوزيع الكهرباء. القطاع: قطاع الشئون التجارية دقي."
@@ -75873,7 +77459,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B2%D8%A7%D9%88%D9%8A%D8%A9/?ContntID=1877&subContntID=2005",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -75890,7 +77477,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A8%D9%8A%D8%A9/?ContntID=1877&subContntID=2006",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -75907,7 +77495,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B1%D9%88%D8%B6-%D8%A7%D9%84%D9%81%D8%B1%D8%AC/?ContntID=1877&subContntID=2007",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -75924,7 +77513,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D8%A8%D8%B1%D8%A7-%D8%A7%D9%84%D8%AE%D9%8A%D9%85%D8%A9/?ContntID=1877&subContntID=2009",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -75941,7 +77531,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A8%D9%8A%D8%AC%D8%A7%D9%85/?ContntID=1877&subContntID=2010",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -75958,7 +77549,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A8%D9%87%D8%AA%D9%8A%D9%85/?ContntID=1877&subContntID=2011",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -75975,7 +77567,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%85%D8%B3%D8%B7%D8%B1%D8%AF/?ContntID=1877&subContntID=2012",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -75992,7 +77585,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%85%D9%86%D8%B4%D9%8A%D8%A9-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%85%D9%86%D8%B9%D9%85-%D8%B1%D9%8A%D8%A7%D8%B6/?ContntID=1877&subContntID=2013",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -76009,7 +77603,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%85%D9%86%D8%B4%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%A9/?ContntID=1877&subContntID=2014",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -76026,7 +77621,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D8%B1%D9%88%D9%82-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D9%86%D8%B5%D8%B1/?ContntID=1877&subContntID=1997",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مدينة نصر."
@@ -76043,7 +77639,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%B7%D8%B1/?ContntID=1877&subContntID=2015",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -76060,7 +77657,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/?ContntID=1877&subContntID=2016",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مصر الجديدة."
@@ -76077,7 +77675,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%86%D8%B2%D9%87%D8%A9/?ContntID=1877&subContntID=2017",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مصر الجديدة."
@@ -76094,7 +77693,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85/?ContntID=1877&subContntID=2018",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مصر الجديدة."
@@ -76111,7 +77711,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%86%D9%87%D8%B6%D8%A9/?ContntID=1877&subContntID=2019",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مصر الجديدة."
@@ -76128,7 +77729,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1/?ContntID=1877&subContntID=2020",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مصر الجديدة."
@@ -76145,7 +77747,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D8%AD%D9%85%D8%AF-%D8%B9%D8%B1%D8%A7%D8%A8%D9%8A/?ContntID=1877&subContntID=2021",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء."
@@ -76162,7 +77765,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86/?ContntID=1877&subContntID=2022",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76179,7 +77783,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B2%D9%87%D8%B1%D8%A7%D8%A1-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D9%86%D8%B5%D8%B1/?ContntID=1877&subContntID=1998",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مدينة نصر."
@@ -76196,7 +77801,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B9%D9%8A%D9%86-%D8%B4%D9%85%D8%B3/?ContntID=1877&subContntID=2023",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76213,7 +77819,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D8%B7%D8%B1%D9%8A%D8%A9/?ContntID=1877&subContntID=2024",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76230,7 +77837,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AD%D8%AF%D8%A7%D8%A6%D9%82/?ContntID=1877&subContntID=2025",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76247,7 +77855,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%A7%D9%85%D9%8A%D8%B1%D9%8A%D8%A9/?ContntID=1877&subContntID=2026",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76264,7 +77873,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D8%B1%D8%AC/?ContntID=1877&subContntID=2027",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76281,7 +77891,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B9%D8%B2%D8%A8%D8%A9-%D8%A7%D9%84%D9%86%D8%AE%D9%84/?ContntID=1877&subContntID=2028",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76298,7 +77909,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%82%D8%A8%D8%A7%D8%A1/?ContntID=1877&subContntID=2029",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76315,7 +77927,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5/?ContntID=1877&subContntID=2030",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76332,7 +77945,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AE%D8%A7%D9%86%D9%83%D8%A9/?ContntID=1877&subContntID=2031",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76349,7 +77963,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%82%D8%B1%D9%8A-%D8%A7%D9%84%D8%AE%D8%A7%D9%86%D9%83%D8%A9/?ContntID=1877&subContntID=2032",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76366,7 +77981,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%8A%D8%A9/?ContntID=1877&subContntID=1999",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مدينة نصر."
@@ -76383,7 +77999,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D9%84%D8%AC/?ContntID=1877&subContntID=2033",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع الحلمية."
@@ -76400,7 +78017,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3/?ContntID=1877&subContntID=2001",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مدينة نصر."
@@ -76417,7 +78035,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%A3%D9%88%D9%84/?ContntID=1877&subContntID=2002",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مدينة نصر."
@@ -76434,7 +78053,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8/?ContntID=1877&subContntID=2003",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مدينة نصر."
@@ -76451,7 +78071,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D8%A8%D8%B1%D8%A7-%D9%85%D8%B5%D8%B1/?ContntID=1877&subContntID=2004",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع شبرا مصر."
@@ -76468,7 +78089,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D9%86%D8%B5%D8%B1/?ContntID=1877&subContntID=1890",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مدينة نصر."
@@ -76485,7 +78107,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/02-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A%D8%A9/?ContntID=1877&subContntID=2008",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة شمال القاهرة لتوزيع الكهرباء. القطاع: قطاع مدينة نصر."
@@ -76502,7 +78125,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%85%D8%B1%D8%BA%D9%85/?ContntID=1892&subContntID=2605",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: غرب."
@@ -76519,7 +78143,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AF%D8%AE%D9%8A%D9%84%D8%A9/?ContntID=1892&subContntID=2606",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: غرب."
@@ -76536,7 +78161,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D8%A8%D8%A7%D8%B1%D9%89/?ContntID=1892&subContntID=2607",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: غرب."
@@ -76553,7 +78179,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B3%D9%85%D9%88%D8%AD%D8%A9/?ContntID=1892&subContntID=2609",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: وسط."
@@ -76570,7 +78197,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%86%D8%B5%D8%B1/?ContntID=1892&subContntID=2610",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: وسط."
@@ -76587,7 +78215,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%88%D8%B3%D8%B7-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9/?ContntID=1892&subContntID=2611",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: وسط."
@@ -76604,7 +78233,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%87%D8%A7%D9%86%D9%88%D9%81%D9%8A%D9%84/?ContntID=1892&subContntID=1910",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: الساحل."
@@ -76621,7 +78251,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A3%D8%A8%D9%8A%D8%B3/?ContntID=1892&subContntID=2615",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: شرق."
@@ -76638,7 +78269,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B3%D9%8A%D8%AF%D9%89-%D8%A8%D8%B4%D8%B1/?ContntID=1892&subContntID=2617",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: المنتزة."
@@ -76655,7 +78287,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A3%D8%A8%D9%88-%D9%82%D9%8A%D8%B1/?ContntID=1892&subContntID=2618",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: المنتزة."
@@ -76672,7 +78305,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%AE%D9%88%D8%B1%D8%B4%D9%8A%D8%AF-%D8%A7%D9%84%D9%82%D8%A8%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1/?ContntID=1892&subContntID=2622",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: المنتزة."
@@ -76689,7 +78324,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/03-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A8%D9%8A%D8%A7%D9%86%D9%83%D9%89/?ContntID=1892&subContntID=2603",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch002؛ صفحة رسمية غير مؤرخة.) الشركة: شركة الإسكندرية لتوزيع الكهرباء. القطاع: الساحل."
@@ -76706,7 +78342,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B4%D9%8A%D8%AE-%D8%B2%D8%A7%D9%8A%D8%AF/?ContntID=1896&subContntID=3684",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76723,7 +78360,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D9%86%D8%B7%D8%B1%D8%A9-%D8%B4%D8%B1%D9%82/?ContntID=1896&subContntID=3687",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76740,7 +78378,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A8%D8%AD%D9%8A%D8%B1%D8%A7%D8%AA/?ContntID=1896&subContntID=3688",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76757,7 +78396,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%81%D8%A7%D9%8A%D8%AF/?ContntID=1896&subContntID=3690",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76774,7 +78414,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84/?ContntID=1896&subContntID=3691",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76791,7 +78432,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D9%84%D8%A7%D9%83/?ContntID=1896&subContntID=3695",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76808,7 +78450,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B1%D8%A7%D8%B3-%D8%B3%D8%AF%D8%B1/?ContntID=1896&subContntID=3696",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76825,7 +78468,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B7%D9%88%D8%B1/?ContntID=1896&subContntID=3698",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76842,7 +78486,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D8%B1%D9%85-%D8%A7%D9%84%D8%B4%D9%8A%D8%AE/?ContntID=1896&subContntID=3699",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76859,7 +78505,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%AF%D9%87%D8%A8/?ContntID=1896&subContntID=3700",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76876,7 +78524,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B7%D8%A7%D8%A8%D8%A7/?ContntID=1896&subContntID=3702",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76893,7 +78542,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B3%D8%A7%D9%86%D8%AA-%D9%83%D8%A7%D8%AA%D8%B1%D9%8A%D9%86/?ContntID=1896&subContntID=3703",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76910,7 +78561,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%BA%D8%B1%D8%A8-%D9%85%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D9%82%D9%85%D8%AD/?ContntID=1896&subContntID=3712",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76927,7 +78579,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%86%D8%B4%D8%A7%D8%B5-%D8%A7%D9%84%D8%B1%D9%85%D9%84/?ContntID=1896&subContntID=3741",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76944,7 +78597,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A8%D9%84%D8%A8%D9%8A%D8%B3/?ContntID=1896&subContntID=3742",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76961,7 +78615,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%AF%D9%8A%D8%B1%D8%A8-%D9%86%D8%AC%D9%85/?ContntID=1896&subContntID=3744",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76978,7 +78633,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82/?ContntID=1896&subContntID=3746",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -76995,7 +78651,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%88%D8%B3%D8%B7-%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82/?ContntID=1896&subContntID=3747",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77012,7 +78669,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D8%A8%D9%88%D9%83%D8%A8%D9%8A%D8%B1/?ContntID=1896&subContntID=3677",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الشرقيه). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77029,7 +78687,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%BA%D8%B1%D8%A8-%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82/?ContntID=1896&subContntID=3748",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77046,7 +78705,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A9/?ContntID=1896&subContntID=3749",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77063,7 +78723,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%82%D8%B1%D9%89-%D8%A7%D9%84%D8%B2%D9%82%D8%A7%D8%B2%D9%8A%D9%82/?ContntID=1896&subContntID=3750",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77080,7 +78741,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D9%86%D8%A7%D9%8A%D8%A7%D8%AA/?ContntID=1896&subContntID=3751",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77097,7 +78759,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B5%D8%A7%D9%86-%D8%A7%D9%84%D8%AD%D8%AC%D8%B1/?ContntID=1896&subContntID=3678",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الشرقيه). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77114,7 +78777,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D9%8A%D9%86/?ContntID=1896&subContntID=3758",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع السويس). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77131,7 +78795,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC/?ContntID=1896&subContntID=3759",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع السويس). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77148,7 +78813,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF/?ContntID=1896&subContntID=3760",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بورسعيد). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77165,7 +78831,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%AE/?ContntID=1896&subContntID=3762",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بورسعيد). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77182,7 +78849,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B2%D9%87%D9%88%D8%B1/?ContntID=1896&subContntID=3763",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بورسعيد). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77199,7 +78867,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B6%D9%88%D8%A7%D8%AD%D9%89/?ContntID=1896&subContntID=3764",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بورسعيد). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77216,7 +78885,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%AC%D9%86%D9%88%D8%A8/?ContntID=1896&subContntID=3765",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بورسعيد). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77233,7 +78903,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B1%D8%A7%D8%B3-%D8%BA%D8%A7%D8%B1%D8%A8/?ContntID=1896&subContntID=3766",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77250,7 +78921,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%BA%D8%B1%D8%AF%D9%82%D8%A9/?ContntID=1896&subContntID=3767",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77267,7 +78939,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3/?ContntID=1896&subContntID=3755",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع وسط الشرقية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77284,7 +78957,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D8%A7%D8%B1%D8%A8%D8%B9%D9%8A%D9%86/?ContntID=1896&subContntID=3756",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع السويس). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77301,7 +78975,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%81%D9%8A%D8%B5%D9%84/?ContntID=1896&subContntID=3757",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع السويس). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77318,7 +78993,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%85%D9%8A%D9%86%D8%A7%D8%A1-1/?ContntID=1896&subContntID=3769",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77335,7 +79011,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%83%D9%88%D8%AB%D8%B1/?ContntID=1896&subContntID=3770",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77352,7 +79029,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%B3%D9%81%D8%A7%D8%AC%D8%A7/?ContntID=1896&subContntID=3771",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77369,7 +79047,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%88%D9%84%D8%A7%D8%AF-%D8%B5%D9%82%D8%B1/?ContntID=1896&subContntID=3681",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الشرقيه). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77386,7 +79065,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D8%B1/?ContntID=1896&subContntID=3777",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع البحر الاحمر). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77403,7 +79083,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9-%D8%A7%D9%88%D9%84/?ContntID=1896&subContntID=3682",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع شمال الاسماعيلية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77420,7 +79101,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/07-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%82%D9%86%D8%A7%D8%A9-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D8%A7%D8%A8%D9%88%D8%B1%D8%AF%D9%8A%D8%B3/?ContntID=1896&subContntID=3697",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع جنوب سيناء). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77437,7 +79119,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D9%8A%D8%A7-%D8%B4%D8%B1%D9%82/?ContntID=1897&subContntID=1905",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77454,7 +79137,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B7%D8%A7%D9%89/?ContntID=1897&subContntID=3860",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77471,7 +79155,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A8%D9%86%D9%89-%D9%85%D8%B2%D8%A7%D8%B1/?ContntID=1897&subContntID=3861",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77488,7 +79173,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D8%B9%D8%AF%D9%88%D9%87/?ContntID=1897&subContntID=3862",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77505,7 +79191,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%BA%D8%A7%D8%BA%D9%87/?ContntID=1897&subContntID=3863",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77522,7 +79209,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D8%B3%D9%8A%D9%88%D8%B7-%D8%B4%D8%B1%D9%82/?ContntID=1897&subContntID=3864",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77539,7 +79227,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D8%B3%D9%8A%D9%88%D8%B7-%D8%BA%D8%B1%D8%A8/?ContntID=1897&subContntID=3865",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77556,7 +79245,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B5%D8%AF%D9%81%D8%A7/?ContntID=1897&subContntID=3867",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77573,7 +79263,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B3%D8%A7%D8%AD%D9%84-%D8%B3%D9%84%D9%8A%D9%85/?ContntID=1897&subContntID=3868",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77590,7 +79281,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D8%A8%D8%AF%D8%A7%D8%B1%D9%89/?ContntID=1897&subContntID=3869",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77607,7 +79299,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D8%BA%D9%86%D8%A7%D8%A6%D9%85/?ContntID=1897&subContntID=3870",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77624,7 +79317,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%AF%D9%8A%D8%B1%D9%85%D9%88%D8%A7%D8%B3/?ContntID=1897&subContntID=1907",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77641,7 +79335,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D8%B4%D9%85%D8%A7%D9%84/?ContntID=1897&subContntID=3871",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77658,7 +79353,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D8%AC%D9%86%D9%88%D8%A8/?ContntID=1897&subContntID=3872",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77675,7 +79371,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D8%A8%D9%88-%D8%AA%D9%8A%D8%AC/?ContntID=1897&subContntID=3873",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77692,7 +79389,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%AF%D9%8A%D8%B1%D9%88%D8%B7/?ContntID=1897&subContntID=3874",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77709,7 +79407,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%82%D9%88%D8%B5%D9%8A%D9%87/?ContntID=1897&subContntID=3875",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77726,7 +79425,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D8%A8%D9%86%D9%88%D8%A8/?ContntID=1897&subContntID=3876",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: name field on the centre page: هندسة ابنوب قطاع اسيوط شمال شارع بور سعيد بجوار مدرسة أبنوب الصناعية). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77743,7 +79444,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%AA%D8%AD/?ContntID=1897&subContntID=3877",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77760,7 +79462,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D8%B3%D9%8A%D9%88%D8%B7-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D9%87/?ContntID=1897&subContntID=3878",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77777,7 +79480,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D9%86%D9%81%D9%84%D9%88%D8%B7-%D9%82%D8%B1%D9%89/?ContntID=1897&subContntID=3901",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77794,7 +79498,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D9%86%D9%81%D9%84%D9%88%D8%B7-%D9%85%D8%AF%D9%8A%D9%86%D9%87/?ContntID=1897&subContntID=3879",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع اسيوط شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77811,7 +79516,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D9%87-%D9%85%D9%84%D9%88%D9%89/?ContntID=1897&subContntID=3853",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77828,7 +79534,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D9%87-%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85/?ContntID=1897&subContntID=3880",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77845,7 +79552,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B3%D9%86%D9%88%D8%B1%D8%B3/?ContntID=1897&subContntID=3881",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77862,7 +79570,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%85%D9%82%D8%B1-%D9%85%D8%AF%D9%8A%D9%86%D9%87-%D8%A7%D8%A8%D8%B4%D9%88%D8%A7%D9%89/?ContntID=1897&subContntID=3882",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77879,7 +79588,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B7%D8%A7%D9%85%D9%8A%D9%87/?ContntID=1897&subContntID=3883",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77896,7 +79606,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85/?ContntID=1897&subContntID=3884",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77913,7 +79624,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D8%B7%D8%B3%D8%A7/?ContntID=1897&subContntID=3885",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77930,7 +79642,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D9%87/?ContntID=1897&subContntID=3886",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع الفيوم). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77947,7 +79660,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%AF%D9%8A%D9%86%D9%87-%D8%A8%D9%86%D9%89-%D8%B3%D9%88%D9%8A%D9%81/?ContntID=1897&subContntID=3887",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77964,7 +79678,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%A7%D8%B3%D8%B7%D9%89/?ContntID=1897&subContntID=3888",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77981,7 +79696,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A8%D8%A8%D8%A7/?ContntID=1897&subContntID=3889",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -77998,7 +79714,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%86%D8%A7%D8%B5%D8%B1/?ContntID=1897&subContntID=3890",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78015,7 +79732,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%B4%D9%86/?ContntID=1897&subContntID=3891",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78032,7 +79750,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B3%D9%85%D8%B3%D8%B7%D8%A7/?ContntID=1897&subContntID=3892",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78049,7 +79768,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A8%D9%86%D9%89-%D8%B3%D9%88%D9%8A%D9%81-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D9%87/?ContntID=1897&subContntID=3893",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78066,7 +79786,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D8%A8%D9%86%D9%89-%D8%B3%D9%88%D9%8A%D9%81/?ContntID=1897&subContntID=3895",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع بنى سويف). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78083,7 +79804,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%A7%D8%AF%D9%89-%D8%A3/?ContntID=1897&subContntID=3896",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: الوادي الجديد). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78100,7 +79822,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%A7%D8%AF%D9%89-%D8%A8/?ContntID=1897&subContntID=3897",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: الوادي الجديد). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78117,7 +79840,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D9%81%D8%B1%D9%87/?ContntID=1897&subContntID=3898",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: الوادي الجديد). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78134,7 +79858,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A8%D8%A7%D8%B1%D9%8A%D8%B3/?ContntID=1897&subContntID=3899",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: الوادي الجديد). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78151,7 +79876,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A8%D9%84%D8%A7%D8%B7/?ContntID=1897&subContntID=3900",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: الوادي الجديد). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78168,7 +79894,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D9%8A%D8%A7-%D8%BA%D8%B1%D8%A8/?ContntID=1897&subContntID=3856",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78185,7 +79912,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D9%87/?ContntID=1897&subContntID=3857",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78202,7 +79930,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D9%85%D8%B1%D9%83%D8%B2-%D9%85%D9%84%D9%88%D9%89/?ContntID=1897&subContntID=3858",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا جنوب). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78219,7 +79948,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://eehc.gov.eg/CMSEehc/%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9/08-%D8%B4%D8%B1%D9%83%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%88%D8%B3%D8%B7%D9%89-%D9%84%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1/%D9%87%D9%86%D8%AF%D8%B3%D8%A9-%D8%B3%D9%85%D8%A7%D9%84%D9%88%D8%B7/?ContntID=1897&subContntID=3859",
-        "kind": "official:eehc.gov.eg"
+        "kind": "official:eehc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مركز خدمة تابع للشركة القابضة لكهرباء مصر وشركاتها، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. المحافظة مأخوذة من نص الصفحة نفسها (source text on the centre page, field: قطاع المنيا شمال). (batch002؛ صفحة رسمية غير مؤرخة.)"
@@ -78457,7 +80187,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 2174033. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78474,7 +80205,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 2594989. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78491,7 +80223,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78508,7 +80242,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 2700445. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78525,7 +80260,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 2961992. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78542,7 +80278,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 048-2671116. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78559,7 +80296,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78576,7 +80314,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 3620430. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78593,7 +80332,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 3550019. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78610,7 +80350,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 3750113. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78627,7 +80368,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78644,7 +80386,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78661,7 +80404,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78678,7 +80422,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78695,7 +80440,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78712,7 +80458,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 2370561. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78729,7 +80476,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78746,7 +80494,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "قطاع تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 046-4932762. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78763,7 +80513,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 046-4800596. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78780,7 +80531,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78797,7 +80549,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 046-4601249. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78814,7 +80567,9 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "linkShown": false,
+        "linkNote": "الصفحة بتفتح لكن مفيهاش اسم المكتب ده (فحص 2026-12-05)، فاللينك اتشال والبيانات زي ما هي."
       }
     ],
     "note": "قطاع تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 046-4932762. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78831,7 +80586,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. فاكس: 046-4106479. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78848,7 +80604,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78865,7 +80622,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78882,7 +80640,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78899,7 +80658,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
@@ -78916,7 +80676,8 @@ export const OFFICES_DIRECTORY = [
     "sources": [
       {
         "url": "https://bedc.gov.eg/%d8%b9%d9%86-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/%d9%81%d8%b1%d9%88%d8%b9-%d8%a7%d9%84%d8%b4%d8%b1%d9%83%d8%a9/",
-        "kind": "official:bedc.gov.eg"
+        "kind": "official:bedc.gov.eg",
+        "checkedAt": "2026-12-05"
       }
     ],
     "note": "مكتب هندسة تابع لشركة البحيرة لتوزيع الكهرباء، من موقعها الرسمي. الصفحة غير مؤرخة، والبيانات منقولة كما نُشرت. (batch001؛ صفحة رسمية غير مؤرخة.)"
