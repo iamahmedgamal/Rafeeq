@@ -11,7 +11,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
 import { db } from '../firebase'
 import { Activity, AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sparkles, UserPlus, Users, Wifi } from 'lucide-react'
-import { BarList, Button, Card, ColumnChart, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
+import { BarList, Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
+import { LineChart } from './LineChart'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
 import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
@@ -32,7 +33,7 @@ const QUEUES = [
 
 export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, totalEgp, totalUsd, aiStats, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
   const metricNow = useMetricClock()
-  const [range, setRange] = useState('30')
+  const [range, setRange] = useState('launch')
   const [events, setEvents] = useState(null)
   const [authStats, setAuthStats] = useState(null)
   const [authErr, setAuthErr] = useState('')
@@ -48,7 +49,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const gate=useRef({}),quotaSeen=useRef(false)
   const guard=key=>{const g=canRefresh(gate.current[key]);if(!g.ok){setGateNote(g.reason==='quota'?`وصلنا لحد الاستخدام. المحاولة الجاية ${waitText(g.waitMs)}. المعروض آخر بيانات محفوظة.`:`استنى ${waitText(g.waitMs)} قبل التحديث تاني.`);return false}setGateNote('');return true}
   const note=(key,outcome)=>{gate.current[key]=afterRefresh(gate.current[key],outcome)}
-  const days=Number(range),users=d.users||[]
+  // Default window starts at the launch cutoff: pre-launch days are zero because nothing existed
+  // yet, and padding the chart with them says "no activity" where the truth is "not launched".
+  const days=range==='launch'?Math.max(1,Math.ceil((metricNow-LAUNCH_CUTOFF_MS)/DAY)+1):Number(range),users=d.users||[]
+  const rangeLabel=range==='launch'?'من الإطلاق':`آخر ${days} يوم`
   const loadFamily=async id=>{
     const family=overviewFamily(id)
     if(!family||locks.current.size>0||sourceBusy)return
@@ -146,7 +150,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <PageHeader
         title="نظرة عامة"
         subtitle="ملخص الاستخدام والمحتاج مراجعة."
-        actions={<Segmented value={range} onChange={setRange} options={[['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
+        actions={<Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
       {allowedTabs.includes('services')&&<GovernmentQuality lang={lang}/>}
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
@@ -187,7 +191,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         </Card>}
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label={`سجلات المستخدمين ${LAUNCH_LABEL}`} value={fmtNum(total)} icon={Users} foot={status('users') || 'السجلات المحفوظة في التطبيق'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
+        <Stat label={`سجلات المستخدمين ${LAUNCH_LABEL}`} value={fmtNum(total)} icon={Users} foot={status('users') || 'سجلات مستخدمين محفوظة في التطبيق، مش حسابات دخول. حذف السجل مش بيمسح الحساب.'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="نشطين آخر 30 يوم" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?'آخر ظهور مسجل من عينة المستخدمين، مش اتصال حي':status('users')} />
         <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
@@ -204,14 +208,14 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <ManualPresence />
       <div className="mt-4 grid grid-cols-1 gap-4">
-        <Card title="أول ظهور في السجلات يومياً" subtitle={`آخر ${days} يوم بتوقيت القاهرة من سجلات التطبيق المحمّلة، مش تاريخ إنشاء الحساب`}>
-          {d.usersLoaded?<ColumnChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />}
+        <Card title="أول ظهور في السجلات يومياً" subtitle={`${rangeLabel} بتوقيت القاهرة من سجلات التطبيق المحمّلة، مش تاريخ إنشاء الحساب`}>
+          {d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />}
         </Card>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث استخدام مسجلة، مش أشخاص فريدين · آخر ${days} يوم بتوقيت القاهرة من أحدث ${eventsCap} حدث`}>
-          {events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<ColumnChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />}
+        <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث استخدام مسجلة، مش أشخاص فريدين · ${rangeLabel} بتوقيت القاهرة من أحدث ${eventsCap} حدث`}>
+          {events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />}
         </Card>
         <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل في عينة التطبيق، مش كل الطرق المرتبطة'}>
           {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} scaleToTotal /> : <Empty title={status('users')} />}
