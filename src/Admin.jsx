@@ -37,7 +37,7 @@ import { generateSocialPostCardPng, shareOrDownloadPngBlob } from './utils/famil
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useRef,useState} from 'react'
 import {GoogleAuthProvider,onAuthStateChanged,signInWithPopup,signOut} from 'firebase/auth'
-import {addDoc,collection,deleteDoc,doc,documentId,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,startAfter,where} from 'firebase/firestore'
+import {addDoc,collection,deleteDoc,doc,documentId,getCountFromServer,getDoc,getDocFromServer,getDocs,getDocsFromServer,limit,onSnapshot,orderBy,query,runTransaction,serverTimestamp,setDoc,startAfter,Timestamp,where} from 'firebase/firestore'
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {invalidateRefCache} from './utils/refCache'
@@ -405,7 +405,23 @@ function AdminSession({s}){
       installs:()=>cnt(query(col('events'),where('p','==','install'),where('ts','>=',LAUNCH_CUTOFF_DATE))),
       usersTotal:canReadUsers?()=>cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))):null,
       staff:role==='owner'||role==='superadmin'?()=>rows(col('admins'),x=>({...x.data(),email:x.id})):null,
-      users:canReadUsers?async()=>(await rows(query(col('users'),orderBy('lastSeen','desc'),limit(400)),x=>({...x.data(),uid:x.id}))).filter(u=>sinceLaunch(u.firstSeen)):null,
+      // Every record registered since launch is read directly (no top-400 sample), so figures computed from
+      // it (active in 30 days, platform, guests) are exact. Cap 1000 (SOURCE_LIMITS.users): the page says so if hit.
+      users:canReadUsers?async()=>(await rows(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO),orderBy('firstSeen','desc'),limit(1000)),x=>({...x.data(),uid:x.id}))).filter(u=>sinceLaunch(u.firstSeen)):null,
+      // Exact whole-collection numbers by server-side count aggregation (about 1 read per 1000 entries).
+      // TYPES MATTER: users.firstSeen is an ISO STRING but users.lastSeen is a Firestore TIMESTAMP. A string filter on
+      // lastSeen returns a silent 0, so lastSeen is filtered with Timestamp only. Launch AND active-30 together would
+      // need a composite index, deliberately not added: that number is read from the since-launch documents instead.
+      // Per-version counts: Firestore has no group-by, so the 100 most recently active records only NAME the versions
+      // to count (they never supply a number); each named version is then counted on the server. Versions seen in
+      // none of those 100 land in "other" = records with a version minus the counted ones.
+      userCounts:canReadUsers?async()=>{
+        const since30=Timestamp.fromMillis(Date.now()-30*86400000)
+        const [all,active30,withVer,seed]=await Promise.all([cnt(col('users')),cnt(query(col('users'),where('lastSeen','>=',since30))),cnt(query(col('users'),where('appVersion','>=',''))),rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)])
+        const names=[...new Set(seed.filter(v=>typeof v==='string'&&v))].slice(0,12)
+        const counted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('appVersion','==',v)))})))
+        return {all,active30,withVer,versions:counted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n)}
+      }:null,
       events:()=>rows(query(col('events'),where('ts','>=',LAUNCH_CUTOFF_DATE),orderBy('ts','desc'),limit(200)),x=>x.data()),
       redemptions:can(s,'settings')?()=>rows(query(col('promoRedemptions'),limit(100)),x=>x.data()):null,
       payments:canReadPayments?()=>rows(query(col('paymentRequests'),orderBy('createdAt','desc'),limit(200)),x=>({id:x.id,...x.data()})):null,
@@ -423,7 +439,7 @@ function AdminSession({s}){
     const result=Object.fromEntries(await Promise.all(Object.entries(sources).map(async ([key,read])=>[key,await readAdminSource(read)])))
     if(revision!==loadRevision.current){activeLoad.current=false;return}
     const previous=dataSnapshot.current,retained=(key,value)=>result[key]||{state:previous.sources?.[key]||'not_requested',value}
-    const settings=retained('settings',settingsRaw.current),eventsTotal=retained('eventsTotal',previous.st?.events),installs=retained('installs',previous.st?.installs),usersTotal=retained('usersTotal',previous.st?.usersTotal),staff=retained('staff',previous.staff),users=retained('users',previous.users),events=retained('events',previous.events),redemptions=retained('redemptions',previous.redemptions),payments=retained('payments',previous.payReqs),profiles=retained('profiles',previous.cProfs),ai=retained('ai',null),tokens=retained('tokens',previous.tokensCount)
+    const settings=retained('settings',settingsRaw.current),eventsTotal=retained('eventsTotal',previous.st?.events),installs=retained('installs',previous.st?.installs),usersTotal=retained('usersTotal',previous.st?.usersTotal),staff=retained('staff',previous.staff),users=retained('users',previous.users),events=retained('events',previous.events),redemptions=retained('redemptions',previous.redemptions),payments=retained('payments',previous.payReqs),profiles=retained('profiles',previous.cProfs),ai=retained('ai',null),tokens=retained('tokens',previous.tokensCount),userCounts=retained('userCounts',previous.st?.userCounts)
     const apd=settings.value||{}
     const apkUrl=apd.apkUrl||'',appNotice=apd.notice||''
     if(Object.hasOwn(result,'settings')&&sourceHasData(settings.state)){
@@ -436,7 +452,7 @@ function AdminSession({s}){
     if(Object.hasOwn(result,'ai'))setAiStats(summarizeAiUsage(ai.value))
     const prev=dataSnapshot.current
     const nextData={...prev,
-      st:{events:eventsTotal.value,installs:installs.value,usersTotal:usersTotal.value},
+      st:{events:eventsTotal.value,installs:installs.value,usersTotal:usersTotal.value,userCounts:userCounts.value},
       staff:staff.value||[],users:users.value||[],events:events.value||[],redemptions:redemptions.value||[],
       payReqs:payments.value||[],cProfs:profiles.value||[],apk:sourceHasData(settings.state)?apkUrl:prev.apk,
       notice:sourceHasData(settings.state)?appNotice:prev.notice,tokensCount:tokens.value,

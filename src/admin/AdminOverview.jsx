@@ -124,15 +124,23 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     return breakdown(users, providerOf, PROVIDER_LABELS)
   }, [authStats, users])
   const platforms = useMemo(() => breakdown(users, u => u.platform, PLATFORM_LABELS), [users])
-  const versions = useMemo(() => breakdown(users.filter(u => u.appVersion), u => 'v' + u.appVersion).slice(0, 6), [users])
+  const uc = d.st?.userCounts
+  const usersCapped = users.length >= 1000
+  // Per-version split is counted on the server per version (see userCounts in Admin.jsx): top six, then "other" = records with a version minus those six.
+  const versions = useMemo(() => {
+    if (!uc) return []
+    const top = uc.versions.slice(0, 6).map(r => ({ label: 'v' + r.v, value: r.n }))
+    const rest = uc.withVer - top.reduce((a, r) => a + r.value, 0)
+    return rest > 0 ? [...top, { label: 'غير ذلك', value: rest }] : top
+  }, [uc])
   const total = d.st?.usersTotal
   const outdated = useMemo(() => {
     const cur = String(androidRelease?.version || '').split('.').map(n => parseInt(n, 10))
     if (cur.length < 2 || cur.some(Number.isNaN)) return null
     const older = v => { const p = String(v).split('.').map(n => parseInt(n, 10)); for (let i = 0; i < cur.length; i++) { const x = Number.isNaN(p[i]) ? 0 : (p[i] || 0); if (x !== cur[i]) return x < cur[i] }; return false }
-    const withVer = users.filter(u => u.appVersion)
-    return { old: withVer.filter(u => older(u.appVersion)).length, of: withVer.length }
-  }, [users, androidRelease])
+    if (!uc) return null
+    return { old: uc.versions.filter(r => older(r.v)).reduce((a, r) => a + r.n, 0), of: uc.versions.reduce((a, r) => a + r.n, 0) }
+  }, [uc, androidRelease])
   const sampleCount = provider => d.usersLoaded ? users.filter(u => providerOf(u) === provider).length : null
   const providerCount = provider => authStats?.byProvider ? authStats.byProvider[provider] ?? 0 : sampleCount(provider)
   const googleAccountsCount = providerCount('google.com')
@@ -143,7 +151,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const queueNeeds = (() => { const vals = queue.map(item => queueCounts[item.tab]?.value).filter(v => typeof v === 'number'); return vals.length ? vals.reduce((a, b) => a + b, 0) : null })()
   const sources = d.sources || {}
   const status = key => sourceMessage(sources[key] || 'not_requested')
-  const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في عينة التطبيق، حتى 1000 سجل' : status('users')
+  const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في سجلات المسجلين من الإطلاق' : status('users')
   const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
   const lastRefresh = Math.max(0, ...Object.values(familyStates).map(row => row?.asOf || 0)) || null
 
@@ -192,10 +200,12 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           </ul>
         </Card>}
       </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Stat label={`سجلات المستخدمين ${LAUNCH_LABEL}`} value={fmtNum(total)} icon={Users} foot={status('users') || 'سجلات مستخدمين محفوظة في التطبيق، مش حسابات دخول. حذف السجل مش بيمسح الحساب.'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
-        <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?'من عينة المستخدمين المحمّلة فقط، مش كل السجلات ومش اتصال حي':status('users')} />
-        <Stat label="طوابير تحتاج إجراء" value={queueNeeds == null ? '—' : fmtNum(queueNeeds)} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueNeeds == null ? sourceMessage(familyStates.queues?.state || 'not_requested') : 'مجموع الطوابير اللي ليها عدد محمّل. صفر معناه صفر فعلاً، والشرطة معناها لسه مش متقاس'} />
+        <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
+        <Stat label="كل سجلات المستخدمين" value={fmtNum(uc?.all)} icon={Users} foot={uc ? 'عدّ مباشر من الخادم لكل السجلات، مش حسابات دخول' : status('userCounts')} />
+        <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={fmtNum(uc?.active30)} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
+        <div className="col-span-2 lg:col-span-1"><Stat label="طوابير تحتاج إجراء" value={queueNeeds == null ? '—' : fmtNum(queueNeeds)} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueNeeds == null ? sourceMessage(familyStates.queues?.state || 'not_requested') : 'مجموع الطوابير اللي ليها عدد محمّل. صفر معناه صفر فعلاً، والشرطة معناها لسه مش متقاس'} /></div>
       </div>
       <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">مؤشرات تانية</summary>
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -203,7 +213,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?(familyStates.queues?.state==='loading'?'loading':'not_requested'):'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
-        <Stat label="زوار بدون حساب" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?'حسب السجل المحفوظ في عينة التطبيق، حتى 1000 سجل':status('users')} />
+        <Stat label="زوار بدون حساب" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'من سجلات المسجلين من الإطلاق، كلها مقروءة'):status('users')} />
         <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'كل سجلات الربط، مش مفلترة بالإطلاق. مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
         <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
         </div>
@@ -221,7 +231,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل في عينة التطبيق، مش كل الطرق المرتبطة'}>
+        <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل للمسجلين من الإطلاق، مش كل الطرق المرتبطة'}>
           {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} scaleToTotal /> : <Empty title={status('users')} />}
           {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
           {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من نظام الدخول غير متاحة: {authErr}</p>}
@@ -231,8 +241,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <div className="mt-4"><ActivityTimeline events={events===undefined?null:events} state={sourceMessage(eventStatus)} /></div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Card title="المنصة" subtitle="من عينة المستخدمين المحمّلة فقط">{d.usersLoaded ? <BarList items={platforms} total={users.length} scaleToTotal /> : <Empty title={status('users')} />}</Card>
-        <Card title="إصدارات التطبيق المستخدمة" subtitle="الإصدار المحفوظ في العينة؛ النسب من كل المستخدمين المحمّلين">{d.usersLoaded && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">على إصدار أقدم من v{androidRelease.version}: {outdated.old} من {outdated.of}</p>}{d.usersLoaded ? <BarList items={versions} total={users.length} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('users')} />}</Card>
+        <Card title="المنصة" subtitle={usersCapped ? 'المسجلين من الإطلاق، وصلنا لحد 1000 سجل' : 'كل المسجلين من الإطلاق'}>{d.usersLoaded ? <BarList items={platforms} total={users.length} scaleToTotal /> : <Empty title={status('users')} />}</Card>
+        <Card title="إصدارات التطبيق المستخدمة" subtitle="معدود على الخادم لكل إصدار، من كل السجلات. «غير ذلك» = الباقي">{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{outdated.old} من {outdated.of} على إصدار أقدم من <bdi dir="ltr">v{androidRelease.version}</bdi></p>}{uc ? <BarList items={versions} total={uc.withVer} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('userCounts')} />}</Card>
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
           <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
             { label: `نقرات تحميل من الموقع ضمن أحدث ${eventsCap} حدث / 90 يوم`, value: Array.isArray(events)?countSince(events.filter(e=>isDownloadClick(e.p)),e=>e.ts,90*DAY,metricNow):null },
@@ -254,7 +264,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line">
         <summary className="cursor-pointer font-bold">حالة مصادر الداشبورد</summary>
         <dl className="mt-2 grid gap-2 sm:grid-cols-2">
-          {Object.entries({ settings:'إعدادات التطبيق', users:'المستخدمين', usersTotal:'إجمالي المستخدمين', events:'أحدث الأحداث', eventsTotal:'إجمالي الأحداث', installs:'التثبيتات', profiles:'ملفات المجتمع', payments:'طلبات الدفع', tokens:'الإشعارات', staff:'المشرفين', guides:'دليل الأسرة', ai:'سجل المساعد' }).map(([key,label]) =>
+          {Object.entries({ settings:'إعدادات التطبيق', users:'المستخدمين', usersTotal:'إجمالي المستخدمين', userCounts:'عدّ السجلات والإصدارات', events:'أحدث الأحداث', eventsTotal:'إجمالي الأحداث', installs:'التثبيتات', profiles:'ملفات المجتمع', payments:'طلبات الدفع', tokens:'الإشعارات', staff:'المشرفين', guides:'دليل الأسرة', ai:'سجل المساعد' }).map(([key,label]) =>
             <div key={key}><dt className="font-semibold">{label}</dt><dd>{status(key) || 'اتحمّل من السيرفر'}</dd></div>
           )}
         </dl>
