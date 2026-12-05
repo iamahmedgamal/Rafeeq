@@ -1,0 +1,48 @@
+name: Apply patch
+on:
+  workflow_dispatch:
+    inputs:
+      patch:
+        description: 'Repo path of the .patch file'
+        required: true
+        type: string
+      message:
+        description: 'Commit message'
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: apply-patch
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        continue-on-error: true
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Apply, commit and push when it applies cleanly
+        id: go
+        continue-on-error: true
+        env:
+          PATCH_PATH: ${{ inputs.patch }}
+          COMMIT_MESSAGE: ${{ inputs.message }}
+        run: |
+          set -u
+          echo "patch: $PATCH_PATH"
+          if [ ! -f "$PATCH_PATH" ]; then echo "outcome=missing-file"; exit 0; fi
+          if ! git apply --check "$PATCH_PATH"; then echo "outcome=does-not-apply"; exit 0; fi
+          if ! git apply "$PATCH_PATH"; then echo "outcome=apply-error"; exit 0; fi
+          rm -f "$PATCH_PATH"
+          git add -A
+          if git diff --cached --quiet; then echo "outcome=nothing-changed"; exit 0; fi
+          git -c user.name="Rafeeq" -c user.email="rafeeq@users.noreply.github.com" commit -m "$COMMIT_MESSAGE"
+          if git push origin HEAD:main; then echo "outcome=pushed $(git rev-parse --short HEAD)"; else echo "outcome=push-refused"; exit 0; fi
+          exit 0
+      - name: Note the outcome on the run
+        if: always()
+        continue-on-error: true
+        run: echo "see the log line starting with outcome=" >> "$GITHUB_STEP_SUMMARY"
