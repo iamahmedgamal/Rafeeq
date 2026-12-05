@@ -276,8 +276,7 @@ export const BUILTIN=[
     ],
     "extraSources": [
       "https://hospitals.asu.edu.eg/ar/page/15",
-      "https://ar.medicine.cu.edu.eg/nectr/",
-      "http://www.giza.gov.eg/moderyat/Health%20Affairs/DisServices.aspx?ID=9"
+      "https://ar.medicine.cu.edu.eg/nectr/"
     ],
     "office": "الجهة المناسبة حسب توجيه الإسعاف والحالة، وليست أقرب مركز محسوبًا من موقعك"
   },
