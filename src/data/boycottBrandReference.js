@@ -1133,11 +1133,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Spotify',
-    company: 'Spotify AB (Sweden) - BDS official campaign target',
-    tier: 'bds-priority',
+    company: 'Spotify AB (Sweden), parent Spotify Technology S.A. (Luxembourg)',
+    tier: 'bds-grassroots',
     source: 'https://bdsmovement.net/boycott-spotify',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: CORRECTED TO YES. The earlier NO rested on the Israeli registry being clear for Spotify, but the BDS Movement\'s own campaign page lists Spotify as a target, and Ahmed\'s standing rule keeps an officially BDS-listed brand ... (basis continues in the row\'s own note) Sources carried over from the duplicate row retired in BX398-DUPLICATES-2 (2026-12-05). Verdict untouched.',
+    note: 'Tier corrected from bds-priority to bds-grassroots on the dated BDS statement, which describes an organic boycott BDS endorses; verdict unchanged at YES. Owner field no longer names a list.',
     tierSource: 'transcript'
   },
   {
@@ -1161,47 +1161,47 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Carrefour',
-    company: 'BDS official campaign target',
+    company: 'Carrefour S.A. (France) - Carrefour Egypt is run by Majid Al Futtaim under franchise',
     tier: 'bds-priority',
-    source: 'https://www.bdsmovement.net/boycott-carrefour',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. BDS\'s own boycott page (bdsmovement.net/boycott-carrefour, read live). Rule: an official BDS listing keeps a brand YES. Carrefour operates in Egypt (Majid Al Futtaim franchise, carrefouregypt.com).',
+    note: 'Owner field now names the company instead of a list, and the basis quotes the guide\'s own entry for the brand. Tier and verdict unchanged.',
     tierSource: 'transcript'
   },
   {
     brand: 'Zara',
-    company: 'BDS official campaign target',
-    tier: 'bds-priority',
+    company: 'Inditex, S.A. (Spain) - Zara is the group\'s flagship brand',
+    tier: 'bds-grassroots',
     source: 'https://www.bdsmovement.net/news/boycott-zara-dressing-apartheid-and-genocide',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. BDS campaign page \'Boycott Zara\' (read live). Zara\'s own Egypt store locator (Mall of Egypt branch) confirms Egyptian presence.',
+    note: 'Tier corrected from bds-priority to bds-grassroots on the dated BNC statement; verdict unchanged at YES. Owner field no longer names a list.',
     tierSource: 'transcript'
   },
   {
     brand: 'Siemens',
-    company: 'BDS official campaign target',
+    company: 'Siemens AG (Germany)',
     tier: 'bds-priority',
-    source: 'https://bdsmovement.net/Call-to-Boycott-Chevron-Siemens',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. BDS call to boycott Chevron and Siemens (read live). Siemens appliances retail in Egypt on amazon.eg.',
+    note: 'Owner field now names the company instead of a list, and the basis quotes the guide\'s own entry for the brand. Tier and verdict unchanged.',
     tierSource: 'transcript'
   },
   {
     brand: 'Intel',
-    company: 'BDS official campaign target',
+    company: 'Intel Corporation (US)',
     tier: 'bds-priority',
-    source: 'https://www.bdsmovement.net/Apartheid-Chips-BoycottIntel',
+    source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. BDS campaign page \'Apartheid Chips - Boycott Intel\' (read live). Intel processors retail in Egypt on amazon.eg.',
+    note: 'Owner field now names the company instead of a list, and the basis quotes the guide\'s own entry for the brand. Tier and verdict unchanged.',
     tierSource: 'transcript'
   },
   {
     brand: 'Caterpillar',
-    company: 'BDS official campaign target',
+    company: 'Caterpillar Inc. (US)',
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/make-an-impact',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Caterpillar is a long-standing BDS target (bdsmovement.net, read live). Egyptian presence via Mantrac (official Cat dealer, mantracgroup.com/en-eg).',
+    note: 'Tier kept at bds-priority and the basis rewritten to cite the dated BDS page that actually calls the boycott; owner field no longer names a list.',
     tierSource: 'transcript'
   },
   {
