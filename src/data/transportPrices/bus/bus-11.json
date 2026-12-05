@@ -1,1 +1,282 @@
-[{"id":"gobus-42-1-GoMini-2026-12-02","operator":"Go Bus","origin":"El Rehab, Gate 6, The Corner Mall","destination":"Go Bus Station, Nasr Road","originAr":"الرحاب، بوابة ٦،  كورنر مول","destinationAr":"محطة جوباص - طريق النصر","stopsAr":["الرحاب، بوابة ٦،  كورنر مول","محطة جوباص - طريق النصر"],"serviceClass":"GoMini","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=42&To=1&tripDate=02%2F12%2F2026","startFrom":700},{"id":"gobus-42-7-GoMini-2026-12-02","operator":"Go Bus","origin":"El Rehab, Gate 6, The Corner Mall","destination":"El Gouna Gate","originAr":"الرحاب، بوابة ٦،  كورنر مول","destinationAr":"بوابه الجونة","stopsAr":["الرحاب، بوابة ٦،  كورنر مول","بوابه الجونة"],"serviceClass":"GoMini","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=42&To=7&tripDate=02%2F12%2F2026","startFrom":700},{"id":"gobus-42-30-GoMini-2026-12-02","operator":"Go Bus","origin":"El Rehab, Gate 6, The Corner Mall","destination":"Mansoura, Army St","originAr":"الرحاب، بوابة ٦،  كورنر مول","destinationAr":"المنصورة ، شارع الجيش","stopsAr":["الرحاب، بوابة ٦،  كورنر مول","المنصورة ، شارع الجيش"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=42&To=30&tripDate=02%2F12%2F2026","startFrom":265},{"id":"gobus-42-30-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"El Rehab, Gate 6, The Corner Mall","destination":"Mansoura, Army St","originAr":"الرحاب، بوابة ٦،  كورنر مول","destinationAr":"المنصورة ، شارع الجيش","stopsAr":["الرحاب، بوابة ٦،  كورنر مول","المنصورة ، شارع الجيش"],"serviceClass":"GoMini-Tawfeer","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=42&To=30&tripDate=02%2F12%2F2026","startFrom":265},{"id":"gobus-42-40-GoMini-2026-12-02","operator":"Go Bus","origin":"El Rehab, Gate 6, The Corner Mall","destination":"El Mashraba, El Masbat St","originAr":"الرحاب، بوابة ٦،  كورنر مول","destinationAr":"المشربة - شارع المسبط","stopsAr":["الرحاب، بوابة ٦،  كورنر مول","المشربة - شارع المسبط"],"serviceClass":"GoMini","durationMinutes":600,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=42&To=40&tripDate=02%2F12%2F2026","startFrom":620},{"id":"gobus-42-64-GoMini-2026-12-02","operator":"Go Bus","origin":"El Rehab, Gate 6, The Corner Mall","destination":"Smouha","originAr":"الرحاب، بوابة ٦،  كورنر مول","destinationAr":"سيدى جابر, سموحة","stopsAr":["الرحاب، بوابة ٦،  كورنر مول","سيدى جابر, سموحة"],"serviceClass":"GoMini","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=42&To=64&tripDate=02%2F12%2F2026","startFrom":370},{"id":"gobus-42-64-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"El Rehab, Gate 6, The Corner Mall","destination":"Smouha","originAr":"الرحاب، بوابة ٦،  كورنر مول","destinationAr":"سيدى جابر, سموحة","stopsAr":["الرحاب، بوابة ٦،  كورنر مول","سيدى جابر, سموحة"],"serviceClass":"GoMini-Tawfeer","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=42&To=64&tripDate=02%2F12%2F2026","startFrom":360},{"id":"gobus-42-145-GoMini-2026-12-02","operator":"Go Bus","origin":"El Rehab, Gate 6, The Corner Mall","destination":"Miami, 45 St.","originAr":"الرحاب، بوابة ٦،  كورنر مول","destinationAr":"ميامى، ش٤٥","stopsAr":["الرحاب، بوابة ٦،  كورنر مول","ميامى، ش٤٥"],"serviceClass":"GoMini","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=42&To=145&tripDate=02%2F12%2F2026","startFrom":385},{"id":"gobus-42-378-GoMini-2026-12-02","operator":"Go Bus","origin":"El Rehab, Gate 6, The Corner Mall","destination":"Port Said, Downtown","originAr":"الرحاب، بوابة ٦،  كورنر مول","destinationAr":"بورسعيد, وسط البلد","stopsAr":["الرحاب، بوابة ٦،  كورنر مول","بورسعيد, وسط البلد"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=42&To=378&tripDate=02%2F12%2F2026","startFrom":320}]
+[
+ {
+  "id": "gobus-10099-15-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Giza",
+  "originAr": "الضبعة",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "الضبعة",
+   "الجيزة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=15&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "11:45",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-10099-635-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "الكيلو 21",
+  "originAr": "الضبعة",
+  "destinationAr": "الكيلو 21",
+  "stopsAr": [
+   "الضبعة",
+   "الكيلو 21"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=635&tripDate=07%2F12%2F2026",
+  "startFrom": 280,
+  "earliestDeparture": "14:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-10099-61-GoMiniPlus-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Almaza",
+  "originAr": "الضبعة",
+  "destinationAr": "الماظة",
+  "stopsAr": [
+   "الضبعة",
+   "الماظة"
+  ],
+  "serviceClass": "GoMiniPlus",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=61&tripDate=07%2F12%2F2026",
+  "startFrom": 490,
+  "earliestDeparture": "03:45",
+  "departureCount": 3
+ },
+ {
+  "id": "gobus-10099-61-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Almaza",
+  "originAr": "الضبعة",
+  "destinationAr": "الماظة",
+  "stopsAr": [
+   "الضبعة",
+   "الماظة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=61&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "05:15",
+  "departureCount": 8
+ },
+ {
+  "id": "gobus-10099-626-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Gesr Al Suez",
+  "originAr": "الضبعة",
+  "destinationAr": "جسر السويس",
+  "stopsAr": [
+   "الضبعة",
+   "جسر السويس"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=626&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "14:45",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-10099-64-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Sedi Gaber _ Smouha",
+  "originAr": "الضبعة",
+  "destinationAr": "سيدي جابر _ سموحة",
+  "stopsAr": [
+   "الضبعة",
+   "سيدي جابر _ سموحة"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=64&tripDate=07%2F12%2F2026",
+  "startFrom": 280,
+  "earliestDeparture": "14:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-10099-8-GoMiniPlus-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Tahrir",
+  "originAr": "الضبعة",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "الضبعة",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "GoMiniPlus",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 490,
+  "earliestDeparture": "03:45",
+  "departureCount": 3
+ },
+ {
+  "id": "gobus-10099-8-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Tahrir",
+  "originAr": "الضبعة",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "الضبعة",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "05:15",
+  "departureCount": 10
+ },
+ {
+  "id": "gobus-10099-18-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Moharam BK",
+  "originAr": "الضبعة",
+  "destinationAr": "محرم بك",
+  "stopsAr": [
+   "الضبعة",
+   "محرم بك"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=18&tripDate=07%2F12%2F2026",
+  "startFrom": 280,
+  "earliestDeparture": "14:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-10099-27-GoMiniPlus-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "NasrCity Station",
+  "originAr": "الضبعة",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "الضبعة",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "GoMiniPlus",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 490,
+  "earliestDeparture": "03:45",
+  "departureCount": 3
+ },
+ {
+  "id": "gobus-10099-27-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "NasrCity Station",
+  "originAr": "الضبعة",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "الضبعة",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "05:15",
+  "departureCount": 8
+ },
+ {
+  "id": "gobus-10099-9-GoMiniPlus-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Nady El sekka",
+  "originAr": "الضبعة",
+  "destinationAr": "مكتب نادي السكة",
+  "stopsAr": [
+   "الضبعة",
+   "مكتب نادي السكة"
+  ],
+  "serviceClass": "GoMiniPlus",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=9&tripDate=07%2F12%2F2026",
+  "startFrom": 490,
+  "earliestDeparture": "03:45",
+  "departureCount": 3
+ },
+ {
+  "id": "gobus-10099-9-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Nady El sekka",
+  "originAr": "الضبعة",
+  "destinationAr": "مكتب نادي السكة",
+  "stopsAr": [
+   "الضبعة",
+   "مكتب نادي السكة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=9&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "05:15",
+  "departureCount": 9
+ },
+ {
+  "id": "gobus-10099-145-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "الضبعة",
+  "destination": "Miamy",
+  "originAr": "الضبعة",
+  "destinationAr": "ميامى",
+  "stopsAr": [
+   "الضبعة",
+   "ميامى"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=10099&To=145&tripDate=07%2F12%2F2026",
+  "startFrom": 280,
+  "earliestDeparture": "14:15",
+  "departureCount": 1
+ }
+]

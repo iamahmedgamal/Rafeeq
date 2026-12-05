@@ -1,1 +1,302 @@
-[{"id":"gobus-378-1-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Go Bus Station, Nasr Road","originAr":"بورسعيد, وسط البلد","destinationAr":"محطة جوباص - طريق النصر","stopsAr":["بورسعيد, وسط البلد","محطة جوباص - طريق النصر"],"serviceClass":"GoMini","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=1&tripDate=02%2F12%2F2026","startFrom":750},{"id":"gobus-378-7-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"El Gouna Gate","originAr":"بورسعيد, وسط البلد","destinationAr":"بوابه الجونة","stopsAr":["بورسعيد, وسط البلد","بوابه الجونة"],"serviceClass":"GoMini","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=7&tripDate=02%2F12%2F2026","startFrom":750},{"id":"gobus-378-8-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Abdel-Moneim Reyad Squer, ( Tahrir )","originAr":"بورسعيد, وسط البلد","destinationAr":"عبد المنعم رياض ( التحرير )","stopsAr":["بورسعيد, وسط البلد","عبد المنعم رياض ( التحرير )"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=8&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-378-9-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Nasr City (Nadi El-Sekka)","originAr":"بورسعيد, وسط البلد","destinationAr":"مدينة نصر (نادي السكة)","stopsAr":["بورسعيد, وسط البلد","مدينة نصر (نادي السكة)"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=9&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-378-15-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Giza","originAr":"بورسعيد, وسط البلد","destinationAr":"الجيزة","stopsAr":["بورسعيد, وسط البلد","الجيزة"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=15&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-378-27-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Nasr City, Go Bus station","originAr":"بورسعيد, وسط البلد","destinationAr":"مدينة نصر, محطة جوباص","stopsAr":["بورسعيد, وسط البلد","مدينة نصر, محطة جوباص"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=27&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-378-40-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"El Mashraba, El Masbat St","originAr":"بورسعيد, وسط البلد","destinationAr":"المشربة - شارع المسبط","stopsAr":["بورسعيد, وسط البلد","المشربة - شارع المسبط"],"serviceClass":"GoMini","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=40&tripDate=02%2F12%2F2026","startFrom":750},{"id":"gobus-378-42-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"El Rehab, Gate 6, The Corner Mall","originAr":"بورسعيد, وسط البلد","destinationAr":"الرحاب، بوابة ٦،  كورنر مول","stopsAr":["بورسعيد, وسط البلد","الرحاب، بوابة ٦،  كورنر مول"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=42&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-378-43-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Madinaty, Gate 1","originAr":"بورسعيد, وسط البلد","destinationAr":"مدينتى، بوابة ١","stopsAr":["بورسعيد, وسط البلد","مدينتى، بوابة ١"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=43&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-378-51-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Sharm El-Sheikh Station","originAr":"بورسعيد, وسط البلد","destinationAr":"محطة شرم الشيخ","stopsAr":["بورسعيد, وسط البلد","محطة شرم الشيخ"],"serviceClass":"GoMini","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=51&tripDate=02%2F12%2F2026","startFrom":750},{"id":"gobus-378-59-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Nabq","originAr":"بورسعيد, وسط البلد","destinationAr":"نبق","stopsAr":["بورسعيد, وسط البلد","نبق"],"serviceClass":"GoMini","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=59&tripDate=02%2F12%2F2026","startFrom":750},{"id":"gobus-378-64-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Smouha","originAr":"بورسعيد, وسط البلد","destinationAr":"سيدى جابر, سموحة","stopsAr":["بورسعيد, وسط البلد","سيدى جابر, سموحة"],"serviceClass":"GoMini","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=64&tripDate=02%2F12%2F2026","startFrom":300},{"id":"gobus-378-76-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Kollali","originAr":"بورسعيد, وسط البلد","destinationAr":"القللي","stopsAr":["بورسعيد, وسط البلد","القللي"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=76&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-378-85-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Ramses Square","originAr":"بورسعيد, وسط البلد","destinationAr":"ميدان رمسيس","stopsAr":["بورسعيد, وسط البلد","ميدان رمسيس"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=85&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-378-87-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"The 5th Settlement, Air Force Hospital","originAr":"بورسعيد, وسط البلد","destinationAr":"التجمع الخامس, المستشفى الجوى - ش التسعين","stopsAr":["بورسعيد, وسط البلد","التجمع الخامس, المستشفى الجوى - ش التسعين"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=87&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-378-98-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"6th of October","originAr":"بورسعيد, وسط البلد","destinationAr":"محطة ٦ اكتوبر","stopsAr":["بورسعيد, وسط البلد","محطة ٦ اكتوبر"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=98&tripDate=02%2F12%2F2026","startFrom":270},{"id":"gobus-378-145-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Miami, 45 St.","originAr":"بورسعيد, وسط البلد","destinationAr":"ميامى، ش٤٥","stopsAr":["بورسعيد, وسط البلد","ميامى، ش٤٥"],"serviceClass":"GoMini","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=145&tripDate=02%2F12%2F2026","startFrom":300},{"id":"gobus-378-626-GoMini-2026-12-02","operator":"Go Bus","origin":"Port Said, Downtown","destination":"Gesr Al Suez","originAr":"بورسعيد, وسط البلد","destinationAr":"جسر السويس","stopsAr":["بورسعيد, وسط البلد","جسر السويس"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=378&To=626&tripDate=02%2F12%2F2026","startFrom":260}]
+[
+ {
+  "id": "gobus-47-87-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "راس سدر",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "راس سدر",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 300,
+  "earliestDeparture": "01:01",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-87-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "راس سدر",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "راس سدر",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 410,
+  "earliestDeparture": "14:50",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-15-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Giza",
+  "originAr": "راس سدر",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "راس سدر",
+   "الجيزة"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=15&tripDate=07%2F12%2F2026",
+  "startFrom": 300,
+  "earliestDeparture": "04:15",
+  "departureCount": 2
+ },
+ {
+  "id": "gobus-47-15-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Giza",
+  "originAr": "راس سدر",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "راس سدر",
+   "الجيزة"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=15&tripDate=07%2F12%2F2026",
+  "startFrom": 410,
+  "earliestDeparture": "14:50",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-3-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Royssat",
+  "originAr": "راس سدر",
+  "destinationAr": "الرويسات",
+  "stopsAr": [
+   "راس سدر",
+   "الرويسات"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=3&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "02:30",
+  "departureCount": 4
+ },
+ {
+  "id": "gobus-47-635-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "الكيلو 21",
+  "originAr": "راس سدر",
+  "destinationAr": "الكيلو 21",
+  "stopsAr": [
+   "راس سدر",
+   "الكيلو 21"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=635&tripDate=07%2F12%2F2026",
+  "startFrom": 600,
+  "earliestDeparture": "01:01",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-626-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Gesr Al Suez",
+  "originAr": "راس سدر",
+  "destinationAr": "جسر السويس",
+  "stopsAr": [
+   "راس سدر",
+   "جسر السويس"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=626&tripDate=07%2F12%2F2026",
+  "startFrom": 300,
+  "earliestDeparture": "17:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-40-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Dahab",
+  "originAr": "راس سدر",
+  "destinationAr": "دهب",
+  "stopsAr": [
+   "راس سدر",
+   "دهب"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=40&tripDate=07%2F12%2F2026",
+  "startFrom": 450,
+  "earliestDeparture": "08:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-8-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Tahrir",
+  "originAr": "راس سدر",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "راس سدر",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 300,
+  "earliestDeparture": "01:01",
+  "departureCount": 5
+ },
+ {
+  "id": "gobus-47-8-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Tahrir",
+  "originAr": "راس سدر",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "راس سدر",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 410,
+  "earliestDeparture": "14:50",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-18-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Moharam BK",
+  "originAr": "راس سدر",
+  "destinationAr": "محرم بك",
+  "stopsAr": [
+   "راس سدر",
+   "محرم بك"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=18&tripDate=07%2F12%2F2026",
+  "startFrom": 600,
+  "earliestDeparture": "01:01",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-51-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Sharm Gobus Station",
+  "originAr": "راس سدر",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "راس سدر",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=51&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "02:30",
+  "departureCount": 5
+ },
+ {
+  "id": "gobus-47-27-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "NasrCity Station",
+  "originAr": "راس سدر",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "راس سدر",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 300,
+  "earliestDeparture": "01:01",
+  "departureCount": 5
+ },
+ {
+  "id": "gobus-47-43-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Madinaty",
+  "originAr": "راس سدر",
+  "destinationAr": "مدينتي",
+  "stopsAr": [
+   "راس سدر",
+   "مدينتي"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=43&tripDate=07%2F12%2F2026",
+  "startFrom": 410,
+  "earliestDeparture": "14:50",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-47-9-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ras Sedr",
+  "destination": "Nady El sekka",
+  "originAr": "راس سدر",
+  "destinationAr": "مكتب نادي السكة",
+  "stopsAr": [
+   "راس سدر",
+   "مكتب نادي السكة"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=47&To=9&tripDate=07%2F12%2F2026",
+  "startFrom": 410,
+  "earliestDeparture": "14:50",
+  "departureCount": 1
+ }
+]

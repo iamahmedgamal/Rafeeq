@@ -1,1 +1,182 @@
-[{"id":"gobus-635-8-Super Go D-2026-12-02","operator":"Go Bus","origin":"الكيلو 21","destination":"Cairo | Tahrir","originAr":"الكيلو 21","destinationAr":"عبد المنعم رياض","stopsAr":["الكيلو 21","عبد المنعم رياض"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=635&To=8&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-635-15-Super Go D-2026-12-02","operator":"Go Bus","origin":"الكيلو 21","destination":"Giza","originAr":"الكيلو 21","destinationAr":"الجيزة","stopsAr":["الكيلو 21","الجيزة"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=635&To=15&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-635-27-Super Go D-2026-12-02","operator":"Go Bus","origin":"الكيلو 21","destination":"NasrCity Station","originAr":"الكيلو 21","destinationAr":"محطة مدينه نصر","stopsAr":["الكيلو 21","محطة مدينه نصر"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=635&To=27&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-635-36-Super Go D-2026-12-02","operator":"Go Bus","origin":"الكيلو 21","destination":"Assiut ElMoalemin","originAr":"الكيلو 21","destinationAr":"اسيوط المعلمين","stopsAr":["الكيلو 21","اسيوط المعلمين"],"serviceClass":"Super Go D","durationMinutes":600,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=635&To=36&tripDate=02%2F12%2F2026","startFrom":650},{"id":"gobus-635-40-Super Go D-2026-12-02","operator":"Go Bus","origin":"الكيلو 21","destination":"Dahab","originAr":"الكيلو 21","destinationAr":"دهب","stopsAr":["الكيلو 21","دهب"],"serviceClass":"Super Go D","durationMinutes":660,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=635&To=40&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-635-47-Super Go D-2026-12-02","operator":"Go Bus","origin":"الكيلو 21","destination":"Ras Sedr","originAr":"الكيلو 21","destinationAr":"راس سدر","stopsAr":["الكيلو 21","راس سدر"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=635&To=47&tripDate=02%2F12%2F2026","startFrom":600},{"id":"gobus-635-51-Super Go D-2026-12-02","operator":"Go Bus","origin":"الكيلو 21","destination":"Sharm Gobus Station","originAr":"الكيلو 21","destinationAr":"محطة جوباص شرم","stopsAr":["الكيلو 21","محطة جوباص شرم"],"serviceClass":"Super Go D","durationMinutes":540,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=635&To=51&tripDate=02%2F12%2F2026","startFrom":800},{"id":"gobus-635-87-Super Go D-2026-12-02","operator":"Go Bus","origin":"الكيلو 21","destination":"El-Tagamou El-Khames","originAr":"الكيلو 21","destinationAr":"التجمع الخامس","stopsAr":["الكيلو 21","التجمع الخامس"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=635&To=87&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-635-98-Super Go D-2026-12-02","operator":"Go Bus","origin":"الكيلو 21","destination":"Sixth of october","originAr":"الكيلو 21","destinationAr":"السادس من اكتوبر","stopsAr":["الكيلو 21","السادس من اكتوبر"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=635&To=98&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-635-104-Super Go D-2026-12-02","operator":"Go Bus","origin":"الكيلو 21","destination":"El-Minya GoBus","originAr":"الكيلو 21","destinationAr":"المنيا","stopsAr":["الكيلو 21","المنيا"],"serviceClass":"Super Go D","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=635&To=104&tripDate=02%2F12%2F2026","startFrom":550}]
+[
+ {
+  "id": "gobus-104-98-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Minya",
+  "destination": "Sixth of october",
+  "originAr": "المنيا",
+  "destinationAr": "السادس من اكتوبر",
+  "stopsAr": [
+   "المنيا",
+   "السادس من اكتوبر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 270,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=104&To=98&tripDate=07%2F12%2F2026",
+  "startFrom": 280,
+  "earliestDeparture": "02:00",
+  "departureCount": 3
+ },
+ {
+  "id": "gobus-104-98-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Minya",
+  "destination": "Sixth of october",
+  "originAr": "المنيا",
+  "destinationAr": "السادس من اكتوبر",
+  "stopsAr": [
+   "المنيا",
+   "السادس من اكتوبر"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 270,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=104&To=98&tripDate=07%2F12%2F2026",
+  "startFrom": 320,
+  "earliestDeparture": "05:45",
+  "departureCount": 2
+ },
+ {
+  "id": "gobus-104-635-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Minya",
+  "destination": "الكيلو 21",
+  "originAr": "المنيا",
+  "destinationAr": "الكيلو 21",
+  "stopsAr": [
+   "المنيا",
+   "الكيلو 21"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=104&To=635&tripDate=07%2F12%2F2026",
+  "startFrom": 550,
+  "earliestDeparture": "02:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-104-626-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Minya",
+  "destination": "Gesr Al Suez",
+  "originAr": "المنيا",
+  "destinationAr": "جسر السويس",
+  "stopsAr": [
+   "المنيا",
+   "جسر السويس"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 270,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=104&To=626&tripDate=07%2F12%2F2026",
+  "startFrom": 320,
+  "earliestDeparture": "05:45",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-104-8-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Minya",
+  "destination": "Tahrir",
+  "originAr": "المنيا",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "المنيا",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 270,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=104&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 280,
+  "earliestDeparture": "11:45",
+  "departureCount": 2
+ },
+ {
+  "id": "gobus-104-8-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Minya",
+  "destination": "Tahrir",
+  "originAr": "المنيا",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "المنيا",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 270,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=104&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 320,
+  "earliestDeparture": "15:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-104-18-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Minya",
+  "destination": "Moharam BK",
+  "originAr": "المنيا",
+  "destinationAr": "محرم بك",
+  "stopsAr": [
+   "المنيا",
+   "محرم بك"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=104&To=18&tripDate=07%2F12%2F2026",
+  "startFrom": 550,
+  "earliestDeparture": "02:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-104-27-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Minya",
+  "destination": "NasrCity Station",
+  "originAr": "المنيا",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "المنيا",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 270,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=104&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 280,
+  "earliestDeparture": "11:45",
+  "departureCount": 2
+ },
+ {
+  "id": "gobus-104-27-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Minya",
+  "destination": "NasrCity Station",
+  "originAr": "المنيا",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "المنيا",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 270,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=104&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 320,
+  "earliestDeparture": "05:45",
+  "departureCount": 2
+ }
+]

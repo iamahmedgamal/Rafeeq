@@ -1,1 +1,222 @@
-[{"id":"gobus-98-30-GoMini-2026-12-02","operator":"Go Bus","origin":"6th of October","destination":"Mansoura, Army St","originAr":"محطة ٦ اكتوبر","destinationAr":"المنصورة ، شارع الجيش","stopsAr":["محطة ٦ اكتوبر","المنصورة ، شارع الجيش"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=98&To=30&tripDate=02%2F12%2F2026","startFrom":265},{"id":"gobus-98-40-GoMini-2026-12-02","operator":"Go Bus","origin":"6th of October","destination":"El Mashraba, El Masbat St","originAr":"محطة ٦ اكتوبر","destinationAr":"المشربة - شارع المسبط","stopsAr":["محطة ٦ اكتوبر","المشربة - شارع المسبط"],"serviceClass":"GoMini","durationMinutes":600,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=98&To=40&tripDate=02%2F12%2F2026","startFrom":640},{"id":"gobus-98-64-GoMini-2026-12-02","operator":"Go Bus","origin":"6th of October","destination":"Smouha","originAr":"محطة ٦ اكتوبر","destinationAr":"سيدى جابر, سموحة","stopsAr":["محطة ٦ اكتوبر","سيدى جابر, سموحة"],"serviceClass":"GoMini","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=98&To=64&tripDate=02%2F12%2F2026","startFrom":350},{"id":"gobus-98-64-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"6th of October","destination":"Smouha","originAr":"محطة ٦ اكتوبر","destinationAr":"سيدى جابر, سموحة","stopsAr":["محطة ٦ اكتوبر","سيدى جابر, سموحة"],"serviceClass":"GoMini-Tawfeer","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=98&To=64&tripDate=02%2F12%2F2026","startFrom":300},{"id":"gobus-98-145-GoMini-2026-12-02","operator":"Go Bus","origin":"6th of October","destination":"Miami, 45 St.","originAr":"محطة ٦ اكتوبر","destinationAr":"ميامى، ش٤٥","stopsAr":["محطة ٦ اكتوبر","ميامى، ش٤٥"],"serviceClass":"GoMini","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=98&To=145&tripDate=02%2F12%2F2026","startFrom":285},{"id":"gobus-98-378-GoMini-2026-12-02","operator":"Go Bus","origin":"6th of October","destination":"Port Said, Downtown","originAr":"محطة ٦ اكتوبر","destinationAr":"بورسعيد, وسط البلد","stopsAr":["محطة ٦ اكتوبر","بورسعيد, وسط البلد"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=98&To=378&tripDate=02%2F12%2F2026","startFrom":330}]
+[
+ {
+  "id": "gobus-606-87-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 850,
+  "earliestDeparture": "03:35",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-606-87-Business Class DD-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "Business Class DD",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 850,
+  "earliestDeparture": "14:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-606-15-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "Giza",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "الجيزة"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=15&tripDate=07%2F12%2F2026",
+  "startFrom": 550,
+  "earliestDeparture": "10:45",
+  "departureCount": 3
+ },
+ {
+  "id": "gobus-606-26-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "Porto El Sokhna",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "بورتو السخنة",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "بورتو السخنة"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=26&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "10:45",
+  "departureCount": 2
+ },
+ {
+  "id": "gobus-606-8-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "Tahrir",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 550,
+  "earliestDeparture": "00:45",
+  "departureCount": 7
+ },
+ {
+  "id": "gobus-606-8-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "Tahrir",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 850,
+  "earliestDeparture": "03:35",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-606-8-Business Class DD-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "Tahrir",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Business Class DD",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 850,
+  "earliestDeparture": "14:00",
+  "departureCount": 2
+ },
+ {
+  "id": "gobus-606-18-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "Moharam BK",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "محرم بك",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "محرم بك"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 540,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=18&tripDate=07%2F12%2F2026",
+  "startFrom": 800,
+  "earliestDeparture": "13:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-606-27-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "NasrCity Station",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 550,
+  "earliestDeparture": "00:45",
+  "departureCount": 7
+ },
+ {
+  "id": "gobus-606-27-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "NasrCity Station",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 850,
+  "earliestDeparture": "03:35",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-606-27-Business Class DD-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "El-Ahyaa",
+  "destination": "NasrCity Station",
+  "originAr": "مكتب الأحياء",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "مكتب الأحياء",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Business Class DD",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=606&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 850,
+  "earliestDeparture": "14:00",
+  "departureCount": 2
+ }
+]

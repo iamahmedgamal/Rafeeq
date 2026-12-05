@@ -1,1 +1,102 @@
-[{"id":"gobus-197-8-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Matar Mabay","destination":"Abdel-Moneim Reyad Squer, ( Tahrir )","originAr":"متار ماباي","destinationAr":"عبد المنعم رياض ( التحرير )","stopsAr":["متار ماباي","عبد المنعم رياض ( التحرير )"],"serviceClass":"GoMini-Tawfeer","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=197&To=8&tripDate=02%2F12%2F2026","startFrom":415},{"id":"gobus-197-9-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Matar Mabay","destination":"Nasr City (Nadi El-Sekka)","originAr":"متار ماباي","destinationAr":"مدينة نصر (نادي السكة)","stopsAr":["متار ماباي","مدينة نصر (نادي السكة)"],"serviceClass":"GoMini-Tawfeer","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=197&To=9&tripDate=02%2F12%2F2026","startFrom":415},{"id":"gobus-197-15-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Matar Mabay","destination":"Giza","originAr":"متار ماباي","destinationAr":"الجيزة","stopsAr":["متار ماباي","الجيزة"],"serviceClass":"GoMini-Tawfeer","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=197&To=15&tripDate=02%2F12%2F2026","startFrom":415},{"id":"gobus-197-43-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Matar Mabay","destination":"Madinaty, Gate 1","originAr":"متار ماباي","destinationAr":"مدينتى، بوابة ١","stopsAr":["متار ماباي","مدينتى، بوابة ١"],"serviceClass":"GoMini-Tawfeer","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=197&To=43&tripDate=02%2F12%2F2026","startFrom":415},{"id":"gobus-197-87-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Matar Mabay","destination":"The 5th Settlement, Air Force Hospital","originAr":"متار ماباي","destinationAr":"التجمع الخامس, المستشفى الجوى - ش التسعين","stopsAr":["متار ماباي","التجمع الخامس, المستشفى الجوى - ش التسعين"],"serviceClass":"GoMini-Tawfeer","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=197&To=87&tripDate=02%2F12%2F2026","startFrom":415}]
+[
+ {
+  "id": "gobus-197-87-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Matarma Bay_ Ras Sedr",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "مطارما باي_ راس سدر",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "مطارما باي_ راس سدر",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=197&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 415,
+  "earliestDeparture": "14:25",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-197-15-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Matarma Bay_ Ras Sedr",
+  "destination": "Giza",
+  "originAr": "مطارما باي_ راس سدر",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "مطارما باي_ راس سدر",
+   "الجيزة"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=197&To=15&tripDate=07%2F12%2F2026",
+  "startFrom": 415,
+  "earliestDeparture": "14:25",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-197-8-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Matarma Bay_ Ras Sedr",
+  "destination": "Tahrir",
+  "originAr": "مطارما باي_ راس سدر",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "مطارما باي_ راس سدر",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=197&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 415,
+  "earliestDeparture": "14:25",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-197-43-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Matarma Bay_ Ras Sedr",
+  "destination": "Madinaty",
+  "originAr": "مطارما باي_ راس سدر",
+  "destinationAr": "مدينتي",
+  "stopsAr": [
+   "مطارما باي_ راس سدر",
+   "مدينتي"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=197&To=43&tripDate=07%2F12%2F2026",
+  "startFrom": 415,
+  "earliestDeparture": "14:25",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-197-9-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Matarma Bay_ Ras Sedr",
+  "destination": "Nady El sekka",
+  "originAr": "مطارما باي_ راس سدر",
+  "destinationAr": "مكتب نادي السكة",
+  "stopsAr": [
+   "مطارما باي_ راس سدر",
+   "مكتب نادي السكة"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=197&To=9&tripDate=07%2F12%2F2026",
+  "startFrom": 415,
+  "earliestDeparture": "14:25",
+  "departureCount": 1
+ }
+]

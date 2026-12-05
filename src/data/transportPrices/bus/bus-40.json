@@ -1,1 +1,362 @@
-[{"id":"superjet-EGSOHSEB-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag El Balyana","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":375,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSEB-EGCAIKAO-VIP-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag El Balyana","destination":"Cairo Mourad","serviceClass":"VIP","durationMinutes":300,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSEB-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag El Balyana","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":405,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSEB-EGCAIRAM-VIP-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag El Balyana","destination":"Cairo Ramses Square","serviceClass":"VIP","durationMinutes":330,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOK-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Akhmim Al Aqeed Street","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":195,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":545.13,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOK-EGCAIKAO-RoyalStars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Akhmim Al Aqeed Street","destination":"Cairo Mourad","serviceClass":"Royal Stars","durationMinutes":390,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":654.15,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOK-EGCAIKAO-VIP-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Akhmim Al Aqeed Street","destination":"Cairo Mourad","serviceClass":"VIP","durationMinutes":95,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOK-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Akhmim Al Aqeed Street","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":15,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":545.13,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOK-EGCAIRAM-RoyalStars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Akhmim Al Aqeed Street","destination":"Cairo Ramses Square","serviceClass":"Royal Stars","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":654.15,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOK-EGCAIRAM-VIP-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Akhmim Al Aqeed Street","destination":"Cairo Ramses Square","serviceClass":"VIP","durationMinutes":125,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOK-EGHRGHUN-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Akhmim Al Aqeed Street","destination":"Hurghada El-Nasr","serviceClass":"5 stars","durationMinutes":350,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGHRG&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":381.59,"originAr":"سوهاج","destinationAr":"الغردقة","stopsAr":["سوهاج","الغردقة"]},{"id":"superjet-EGSOHSOL-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Aref Rd","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":225,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":545.13,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOL-EGCAIKAO-RoyalStars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Aref Rd","destination":"Cairo Mourad","serviceClass":"Royal Stars","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":654.15,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOL-EGCAIKAO-VIP-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Aref Rd","destination":"Cairo Mourad","serviceClass":"VIP","durationMinutes":125,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOL-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Aref Rd","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":45,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":545.13,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOL-EGCAIRAM-RoyalStars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Aref Rd","destination":"Cairo Ramses Square","serviceClass":"Royal Stars","durationMinutes":450,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":654.15,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOL-EGCAIRAM-VIP-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Aref Rd","destination":"Cairo Ramses Square","serviceClass":"VIP","durationMinutes":155,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOL-EGHRGHUN-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Aref Rd","destination":"Hurghada El-Nasr","serviceClass":"5 stars","durationMinutes":380,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGHRG&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":381.59,"originAr":"سوهاج","destinationAr":"الغردقة","stopsAr":["سوهاج","الغردقة"]},{"id":"superjet-EGSOHSOM-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Minshah","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOM-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Minshah","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":390,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOP-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Pardis","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOP-EGCAIKAO-VIP-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Pardis","destination":"Cairo Mourad","serviceClass":"VIP","durationMinutes":285,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOP-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Pardis","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":390,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOP-EGCAIRAM-VIP-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Pardis","destination":"Cairo Ramses Square","serviceClass":"VIP","durationMinutes":315,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOS-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Saqultah El Horreya Street","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":545.13,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOS-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Saqultah El Horreya Street","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":545.13,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOW-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Kawlah Al Kolah","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":545.13,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOW-EGCAIKAO-RoyalStars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Kawlah Al Kolah","destination":"Cairo Mourad","serviceClass":"Royal Stars","durationMinutes":375,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":654.15,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOW-EGCAIKAO-VIP-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Kawlah Al Kolah","destination":"Cairo Mourad","serviceClass":"VIP","durationMinutes":80,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOW-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Kawlah Al Kolah","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":545.13,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOW-EGCAIRAM-RoyalStars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Kawlah Al Kolah","destination":"Cairo Ramses Square","serviceClass":"Royal Stars","durationMinutes":405,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":654.15,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOW-EGCAIRAM-VIP-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Kawlah Al Kolah","destination":"Cairo Ramses Square","serviceClass":"VIP","durationMinutes":110,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"سوهاج","destinationAr":"القاهرة","stopsAr":["سوهاج","القاهرة"]},{"id":"superjet-EGSOHSOW-EGHRGHUN-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Sohag Al Kawlah Al Kolah","destination":"Hurghada El-Nasr","serviceClass":"5 stars","durationMinutes":335,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGHRG&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":381.59,"originAr":"سوهاج","destinationAr":"الغردقة","stopsAr":["سوهاج","الغردقة"]}]
+[
+ {
+  "id": "gobus-59-87-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 750,
+  "earliestDeparture": "18:45",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-87-Aero First Class-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "Aero First Class",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 850,
+  "earliestDeparture": "15:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-15-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Giza",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "الجيزة"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=15&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "23:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-15-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Giza",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "الجيزة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=15&tripDate=07%2F12%2F2026",
+  "startFrom": 665,
+  "earliestDeparture": "06:30",
+  "departureCount": 4
+ },
+ {
+  "id": "gobus-59-76-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Kolaly",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "القللى",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "القللى"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=76&tripDate=07%2F12%2F2026",
+  "startFrom": 760,
+  "earliestDeparture": "09:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-61-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Almaza",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "الماظة",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "الماظة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=61&tripDate=07%2F12%2F2026",
+  "startFrom": 665,
+  "earliestDeparture": "01:15",
+  "departureCount": 10
+ },
+ {
+  "id": "gobus-59-378-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Port Said Downtown",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "بورسعيد وسط البلد",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "بورسعيد وسط البلد"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=378&tripDate=07%2F12%2F2026",
+  "startFrom": 700,
+  "earliestDeparture": "14:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-626-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Gesr Al Suez",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "جسر السويس",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "جسر السويس"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=626&tripDate=07%2F12%2F2026",
+  "startFrom": 760,
+  "earliestDeparture": "09:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-47-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Ras Sedr",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "راس سدر",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "راس سدر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=47&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "23:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-670-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Stoda",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "ستودا",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "ستودا"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=670&tripDate=07%2F12%2F2026",
+  "startFrom": 750,
+  "earliestDeparture": "12:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-8-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Tahrir",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "23:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-8-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Tahrir",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 665,
+  "earliestDeparture": "01:15",
+  "departureCount": 12
+ },
+ {
+  "id": "gobus-59-8-Aero First Class-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Tahrir",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Aero First Class",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 850,
+  "earliestDeparture": "15:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-27-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "NasrCity Station",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "23:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-27-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "NasrCity Station",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 750,
+  "earliestDeparture": "18:45",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-27-Aero First Class-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "NasrCity Station",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Aero First Class",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 850,
+  "earliestDeparture": "15:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-59-43-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Madinaty",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "مدينتي",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "مدينتي"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=43&tripDate=07%2F12%2F2026",
+  "startFrom": 665,
+  "earliestDeparture": "01:15",
+  "departureCount": 10
+ },
+ {
+  "id": "gobus-59-9-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Arabsat - Nabq",
+  "destination": "Nady El sekka",
+  "originAr": "عرب سات - نبق",
+  "destinationAr": "مكتب نادي السكة",
+  "stopsAr": [
+   "عرب سات - نبق",
+   "مكتب نادي السكة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=59&To=9&tripDate=07%2F12%2F2026",
+  "startFrom": 665,
+  "earliestDeparture": "01:15",
+  "departureCount": 10
+ }
+]

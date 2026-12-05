@@ -1,1 +1,142 @@
-[{"id":"gobus-1-8-Aero First Class-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Cairo | Tahrir","originAr":"الغردقة","destinationAr":"عبد المنعم رياض","stopsAr":["الغردقة","عبد المنعم رياض"],"serviceClass":"Aero First Class","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=8&tripDate=02%2F12%2F2026","startFrom":1000},{"id":"gobus-1-8-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Cairo | Tahrir","originAr":"الغردقة","destinationAr":"عبد المنعم رياض","stopsAr":["الغردقة","عبد المنعم رياض"],"serviceClass":"Business Class DD","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=8&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-8-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Cairo | Tahrir","originAr":"الغردقة","destinationAr":"عبد المنعم رياض","stopsAr":["الغردقة","عبد المنعم رياض"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=8&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-8-Royal-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Cairo | Tahrir","originAr":"الغردقة","destinationAr":"عبد المنعم رياض","stopsAr":["الغردقة","عبد المنعم رياض"],"serviceClass":"Royal","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=8&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-8-Super Go D-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Cairo | Tahrir","originAr":"الغردقة","destinationAr":"عبد المنعم رياض","stopsAr":["الغردقة","عبد المنعم رياض"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=8&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-1-15-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Giza","originAr":"الغردقة","destinationAr":"الجيزة","stopsAr":["الغردقة","الجيزة"],"serviceClass":"Business Class DD","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=15&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-15-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Giza","originAr":"الغردقة","destinationAr":"الجيزة","stopsAr":["الغردقة","الجيزة"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=15&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-15-Super Go D-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Giza","originAr":"الغردقة","destinationAr":"الجيزة","stopsAr":["الغردقة","الجيزة"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=15&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-1-18-Super Go D-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Alex - Moharam BK","originAr":"الغردقة","destinationAr":"محرم بك","stopsAr":["الغردقة","محرم بك"],"serviceClass":"Super Go D","durationMinutes":540,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=18&tripDate=02%2F12%2F2026","startFrom":800},{"id":"gobus-1-26-Super Go D-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Porto El Sokhna","originAr":"الغردقة","destinationAr":"بورتو السخنة","stopsAr":["الغردقة","بورتو السخنة"],"serviceClass":"Super Go D","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=26&tripDate=02%2F12%2F2026","startFrom":350},{"id":"gobus-1-27-Aero First Class-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"NasrCity Station","originAr":"الغردقة","destinationAr":"محطة مدينه نصر","stopsAr":["الغردقة","محطة مدينه نصر"],"serviceClass":"Aero First Class","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=27&tripDate=02%2F12%2F2026","startFrom":1000},{"id":"gobus-1-27-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"NasrCity Station","originAr":"الغردقة","destinationAr":"محطة مدينه نصر","stopsAr":["الغردقة","محطة مدينه نصر"],"serviceClass":"Business Class DD","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=27&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-27-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"NasrCity Station","originAr":"الغردقة","destinationAr":"محطة مدينه نصر","stopsAr":["الغردقة","محطة مدينه نصر"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=27&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-27-Royal-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"NasrCity Station","originAr":"الغردقة","destinationAr":"محطة مدينه نصر","stopsAr":["الغردقة","محطة مدينه نصر"],"serviceClass":"Royal","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=27&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-27-Super Go D-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"NasrCity Station","originAr":"الغردقة","destinationAr":"محطة مدينه نصر","stopsAr":["الغردقة","محطة مدينه نصر"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=27&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-1-36-Super Go D-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Assiut ElMoalemin","originAr":"الغردقة","destinationAr":"اسيوط المعلمين","stopsAr":["الغردقة","اسيوط المعلمين"],"serviceClass":"Super Go D","durationMinutes":300,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=36&tripDate=02%2F12%2F2026","startFrom":400},{"id":"gobus-1-57-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Luxor","originAr":"الغردقة","destinationAr":"الاقصر","stopsAr":["الغردقة","الاقصر"],"serviceClass":"Elite Business Class M","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=57&tripDate=02%2F12%2F2026","startFrom":600},{"id":"gobus-1-57-Super Go D-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Luxor","originAr":"الغردقة","destinationAr":"الاقصر","stopsAr":["الغردقة","الاقصر"],"serviceClass":"Super Go D","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=57&tripDate=02%2F12%2F2026","startFrom":300},{"id":"gobus-1-63-Super Go D-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Qena","originAr":"الغردقة","destinationAr":"قنا","stopsAr":["الغردقة","قنا"],"serviceClass":"Super Go D","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=63&tripDate=02%2F12%2F2026","startFrom":365},{"id":"gobus-1-87-Aero First Class-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"El-Tagamou El-Khames","originAr":"الغردقة","destinationAr":"التجمع الخامس","stopsAr":["الغردقة","التجمع الخامس"],"serviceClass":"Aero First Class","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=87&tripDate=02%2F12%2F2026","startFrom":1000},{"id":"gobus-1-87-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"El-Tagamou El-Khames","originAr":"الغردقة","destinationAr":"التجمع الخامس","stopsAr":["الغردقة","التجمع الخامس"],"serviceClass":"Business Class DD","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=87&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-87-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"El-Tagamou El-Khames","originAr":"الغردقة","destinationAr":"التجمع الخامس","stopsAr":["الغردقة","التجمع الخامس"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=87&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-87-Super Go D-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"El-Tagamou El-Khames","originAr":"الغردقة","destinationAr":"التجمع الخامس","stopsAr":["الغردقة","التجمع الخامس"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=87&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-1-98-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Sixth of october","originAr":"الغردقة","destinationAr":"السادس من اكتوبر","stopsAr":["الغردقة","السادس من اكتوبر"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=98&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-1-98-Super Go D-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Sixth of october","originAr":"الغردقة","destinationAr":"السادس من اكتوبر","stopsAr":["الغردقة","السادس من اكتوبر"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=98&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-1-670-Royal-2026-12-02","operator":"Go Bus","origin":"Hurghada","destination":"Stoda","originAr":"الغردقة","destinationAr":"ستودا","stopsAr":["الغردقة","ستودا"],"serviceClass":"Royal","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=1&To=670&tripDate=02%2F12%2F2026","startFrom":850},{"id":"superjet-EGHRGHUN-EGALEALE-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Hurghada El-Nasr","destination":"Alexandria Moharam Bek","serviceClass":"5 stars","durationMinutes":450,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGHRG&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGALE&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":708.66,"originAr":"الغردقة","destinationAr":"الإسكندرية","destinationStationAr":"محرم بك","stopsAr":["الغردقة","الإسكندرية"]},{"id":"superjet-EGHRGHUN-EGCAICIG-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Hurghada El-Nasr","destination":"Cairo Abd Al Moneim Riad","serviceClass":"5 stars","durationMinutes":345,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGHRG&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":436.1,"originAr":"الغردقة","destinationAr":"القاهرة","destinationStationAr":"عبد المنعم رياض","stopsAr":["الغردقة","القاهرة"]},{"id":"superjet-EGHRGHUN-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Hurghada El-Nasr","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGHRG&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":436.1,"originAr":"الغردقة","destinationAr":"القاهرة","stopsAr":["الغردقة","القاهرة"]},{"id":"superjet-EGHRGHUN-EGEMYMIB-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Hurghada El-Nasr","destination":"Minya","serviceClass":"5 stars","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGHRG&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGEMY&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":381.59,"originAr":"الغردقة","destinationAr":"المنيا","stopsAr":["الغردقة","المنيا"]},{"id":"superjet-EGHRGHUN-EGEMYMIM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Hurghada El-Nasr","destination":"Minya Mallawi Al-Arfani St","serviceClass":"5 stars","durationMinutes":550,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGHRG&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGEMY&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":381.59,"originAr":"الغردقة","destinationAr":"المنيا","stopsAr":["الغردقة","المنيا"]},{"id":"superjet-EGHRGHUN-EGEMYMIU-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Hurghada El-Nasr","destination":"Minya Abu Qurqas","serviceClass":"5 stars","durationMinutes":30,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGHRG&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGEMY&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":381.59,"originAr":"الغردقة","destinationAr":"المنيا","stopsAr":["الغردقة","المنيا"]},{"id":"superjet-EGHRGHUN-EGSOHSOL-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Hurghada El-Nasr","destination":"Sohag Al Aref Rd","serviceClass":"5 stars","durationMinutes":300,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGHRG&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGSOH&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":381.59,"originAr":"الغردقة","destinationAr":"سوهاج","stopsAr":["الغردقة","سوهاج"]}]
+[
+ {
+  "id": "gobus-24-87-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Al Quseir",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "القصير",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "القصير",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 480,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=24&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 715,
+  "earliestDeparture": "17:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-24-10-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Al Quseir",
+  "destination": "Safaga",
+  "originAr": "القصير",
+  "destinationAr": "سفاجا",
+  "stopsAr": [
+   "القصير",
+   "سفاجا"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=24&To=10&tripDate=07%2F12%2F2026",
+  "startFrom": 145,
+  "earliestDeparture": "14:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-24-8-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Al Quseir",
+  "destination": "Tahrir",
+  "originAr": "القصير",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "القصير",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 480,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=24&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 645,
+  "earliestDeparture": "14:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-24-8-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Al Quseir",
+  "destination": "Tahrir",
+  "originAr": "القصير",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "القصير",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 480,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=24&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 715,
+  "earliestDeparture": "17:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-24-27-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Al Quseir",
+  "destination": "NasrCity Station",
+  "originAr": "القصير",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "القصير",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 480,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=24&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 645,
+  "earliestDeparture": "14:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-24-27-Elite Business Class M-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Al Quseir",
+  "destination": "NasrCity Station",
+  "originAr": "القصير",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "القصير",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Elite Business Class M",
+  "durationMinutes": 480,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=24&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 715,
+  "earliestDeparture": "17:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-24-23-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Al Quseir",
+  "destination": "Marsa Allam",
+  "originAr": "القصير",
+  "destinationAr": "مرسى علم",
+  "stopsAr": [
+   "القصير",
+   "مرسى علم"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=24&To=23&tripDate=07%2F12%2F2026",
+  "startFrom": 170,
+  "earliestDeparture": "09:29",
+  "departureCount": 1
+ }
+]

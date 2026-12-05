@@ -1,1 +1,302 @@
-[{"id":"gobus-26-8-GoMini-2026-12-02","operator":"Go Bus","origin":"Porto Sokhna","destination":"Abdel-Moneim Reyad Squer, ( Tahrir )","originAr":"بورتو السخنه ووتر فرونت","destinationAr":"عبد المنعم رياض ( التحرير )","stopsAr":["بورتو السخنه ووتر فرونت","عبد المنعم رياض ( التحرير )"],"serviceClass":"GoMini","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=26&To=8&tripDate=02%2F12%2F2026","startFrom":375},{"id":"gobus-26-9-GoMini-2026-12-02","operator":"Go Bus","origin":"Porto Sokhna","destination":"Nasr City (Nadi El-Sekka)","originAr":"بورتو السخنه ووتر فرونت","destinationAr":"مدينة نصر (نادي السكة)","stopsAr":["بورتو السخنه ووتر فرونت","مدينة نصر (نادي السكة)"],"serviceClass":"GoMini","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=26&To=9&tripDate=02%2F12%2F2026","startFrom":375},{"id":"gobus-26-15-GoMini-2026-12-02","operator":"Go Bus","origin":"Porto Sokhna","destination":"Giza","originAr":"بورتو السخنه ووتر فرونت","destinationAr":"الجيزة","stopsAr":["بورتو السخنه ووتر فرونت","الجيزة"],"serviceClass":"GoMini","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=26&To=15&tripDate=02%2F12%2F2026","startFrom":375},{"id":"gobus-26-27-GoMini-2026-12-02","operator":"Go Bus","origin":"Porto Sokhna","destination":"Nasr City, Go Bus station","originAr":"بورتو السخنه ووتر فرونت","destinationAr":"مدينة نصر, محطة جوباص","stopsAr":["بورتو السخنه ووتر فرونت","مدينة نصر, محطة جوباص"],"serviceClass":"GoMini","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=26&To=27&tripDate=02%2F12%2F2026","startFrom":375},{"id":"gobus-26-87-GoMini-2026-12-02","operator":"Go Bus","origin":"Porto Sokhna","destination":"The 5th Settlement, Air Force Hospital","originAr":"بورتو السخنه ووتر فرونت","destinationAr":"التجمع الخامس, المستشفى الجوى - ش التسعين","stopsAr":["بورتو السخنه ووتر فرونت","التجمع الخامس, المستشفى الجوى - ش التسعين"],"serviceClass":"GoMini","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=26&To=87&tripDate=02%2F12%2F2026","startFrom":375}]
+[
+ {
+  "id": "gobus-626-36-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Assiut ElMoalemin",
+  "originAr": "جسر السويس",
+  "destinationAr": "اسيوط المعلمين",
+  "stopsAr": [
+   "جسر السويس",
+   "اسيوط المعلمين"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=36&tripDate=07%2F12%2F2026",
+  "startFrom": 320,
+  "earliestDeparture": "19:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-3-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Royssat",
+  "originAr": "جسر السويس",
+  "destinationAr": "الرويسات",
+  "stopsAr": [
+   "جسر السويس",
+   "الرويسات"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=3&tripDate=07%2F12%2F2026",
+  "startFrom": 650,
+  "earliestDeparture": "22:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-10099-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "الضبعة",
+  "originAr": "جسر السويس",
+  "destinationAr": "الضبعة",
+  "stopsAr": [
+   "جسر السويس",
+   "الضبعة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=10099&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "02:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-104-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "El-Minya",
+  "originAr": "جسر السويس",
+  "destinationAr": "المنيا",
+  "stopsAr": [
+   "جسر السويس",
+   "المنيا"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 270,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=104&tripDate=07%2F12%2F2026",
+  "startFrom": 250,
+  "earliestDeparture": "11:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-378-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Port Said Downtown",
+  "originAr": "جسر السويس",
+  "destinationAr": "بورسعيد وسط البلد",
+  "stopsAr": [
+   "جسر السويس",
+   "بورسعيد وسط البلد"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 180,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=378&tripDate=07%2F12%2F2026",
+  "startFrom": 320,
+  "earliestDeparture": "09:00",
+  "departureCount": 2
+ },
+ {
+  "id": "gobus-626-40-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Dahab",
+  "originAr": "جسر السويس",
+  "destinationAr": "دهب",
+  "stopsAr": [
+   "جسر السويس",
+   "دهب"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 600,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=40&tripDate=07%2F12%2F2026",
+  "startFrom": 680,
+  "earliestDeparture": "21:45",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-40-Business Class DD-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Dahab",
+  "originAr": "جسر السويس",
+  "destinationAr": "دهب",
+  "stopsAr": [
+   "جسر السويس",
+   "دهب"
+  ],
+  "serviceClass": "Business Class DD",
+  "durationMinutes": 600,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=40&tripDate=07%2F12%2F2026",
+  "startFrom": 950,
+  "earliestDeparture": "00:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-129-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Taba Heights",
+  "originAr": "جسر السويس",
+  "destinationAr": "طابا هايتس",
+  "stopsAr": [
+   "جسر السويس",
+   "طابا هايتس"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 660,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=129&tripDate=07%2F12%2F2026",
+  "startFrom": 755,
+  "earliestDeparture": "21:45",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-59-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Arabsat - Nabq",
+  "originAr": "جسر السويس",
+  "destinationAr": "عرب سات - نبق",
+  "stopsAr": [
+   "جسر السويس",
+   "عرب سات - نبق"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=59&tripDate=07%2F12%2F2026",
+  "startFrom": 660,
+  "earliestDeparture": "22:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-51-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Sharm Gobus Station",
+  "originAr": "جسر السويس",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "جسر السويس",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=51&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "21:45",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-51-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Sharm Gobus Station",
+  "originAr": "جسر السويس",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "جسر السويس",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=51&tripDate=07%2F12%2F2026",
+  "startFrom": 650,
+  "earliestDeparture": "22:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-51-Business Class DD-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Sharm Gobus Station",
+  "originAr": "جسر السويس",
+  "destinationAr": "محطة جوباص شرم",
+  "stopsAr": [
+   "جسر السويس",
+   "محطة جوباص شرم"
+  ],
+  "serviceClass": "Business Class DD",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=51&tripDate=07%2F12%2F2026",
+  "startFrom": 700,
+  "earliestDeparture": "00:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-68-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Marsa Matrouh",
+  "originAr": "جسر السويس",
+  "destinationAr": "مرسى مطروح",
+  "stopsAr": [
+   "جسر السويس",
+   "مرسى مطروح"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=68&tripDate=07%2F12%2F2026",
+  "startFrom": 500,
+  "earliestDeparture": "02:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-105-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Mallawy",
+  "originAr": "جسر السويس",
+  "destinationAr": "ملوي",
+  "stopsAr": [
+   "جسر السويس",
+   "ملوي"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 270,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=105&tripDate=07%2F12%2F2026",
+  "startFrom": 275,
+  "earliestDeparture": "11:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-626-106-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Gesr Al Suez",
+  "destination": "Nuweiba",
+  "originAr": "جسر السويس",
+  "destinationAr": "نويبع",
+  "stopsAr": [
+   "جسر السويس",
+   "نويبع"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 660,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=626&To=106&tripDate=07%2F12%2F2026",
+  "startFrom": 800,
+  "earliestDeparture": "21:45",
+  "departureCount": 1
+ }
+]

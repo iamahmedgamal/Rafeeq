@@ -1,1 +1,182 @@
-[{"id":"gobus-63-1-Super Go D-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Hurghada","originAr":"قنا","destinationAr":"الغردقة","stopsAr":["قنا","الغردقة"],"serviceClass":"Super Go D","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=1&tripDate=02%2F12%2F2026","startFrom":365},{"id":"gobus-63-8-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Cairo | Tahrir","originAr":"قنا","destinationAr":"عبد المنعم رياض","stopsAr":["قنا","عبد المنعم رياض"],"serviceClass":"Business Class DD","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=8&tripDate=02%2F12%2F2026","startFrom":835},{"id":"gobus-63-8-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Cairo | Tahrir","originAr":"قنا","destinationAr":"عبد المنعم رياض","stopsAr":["قنا","عبد المنعم رياض"],"serviceClass":"Elite Business Class M","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=8&tripDate=02%2F12%2F2026","startFrom":835},{"id":"gobus-63-8-Elite Business Class V-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Cairo | Tahrir","originAr":"قنا","destinationAr":"عبد المنعم رياض","stopsAr":["قنا","عبد المنعم رياض"],"serviceClass":"Elite Business Class V","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=8&tripDate=02%2F12%2F2026","startFrom":835},{"id":"gobus-63-8-Royal-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Cairo | Tahrir","originAr":"قنا","destinationAr":"عبد المنعم رياض","stopsAr":["قنا","عبد المنعم رياض"],"serviceClass":"Royal","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=8&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-63-8-Super Go D-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Cairo | Tahrir","originAr":"قنا","destinationAr":"عبد المنعم رياض","stopsAr":["قنا","عبد المنعم رياض"],"serviceClass":"Super Go D","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=8&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-63-10-Super Go D-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Safaga","originAr":"قنا","destinationAr":"سفاجا","stopsAr":["قنا","سفاجا"],"serviceClass":"Super Go D","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=10&tripDate=02%2F12%2F2026","startFrom":300},{"id":"gobus-63-15-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Giza","originAr":"قنا","destinationAr":"الجيزة","stopsAr":["قنا","الجيزة"],"serviceClass":"Business Class DD","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=15&tripDate=02%2F12%2F2026","startFrom":835},{"id":"gobus-63-15-Royal-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Giza","originAr":"قنا","destinationAr":"الجيزة","stopsAr":["قنا","الجيزة"],"serviceClass":"Royal","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=15&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-63-18-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Alex - Moharam BK","originAr":"قنا","destinationAr":"محرم بك","stopsAr":["قنا","محرم بك"],"serviceClass":"Business Class DD","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=18&tripDate=02%2F12%2F2026","startFrom":990},{"id":"gobus-63-27-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"NasrCity Station","originAr":"قنا","destinationAr":"محطة مدينه نصر","stopsAr":["قنا","محطة مدينه نصر"],"serviceClass":"Business Class DD","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=27&tripDate=02%2F12%2F2026","startFrom":835},{"id":"gobus-63-27-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"NasrCity Station","originAr":"قنا","destinationAr":"محطة مدينه نصر","stopsAr":["قنا","محطة مدينه نصر"],"serviceClass":"Elite Business Class M","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=27&tripDate=02%2F12%2F2026","startFrom":835},{"id":"gobus-63-27-Elite Business Class V-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"NasrCity Station","originAr":"قنا","destinationAr":"محطة مدينه نصر","stopsAr":["قنا","محطة مدينه نصر"],"serviceClass":"Elite Business Class V","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=27&tripDate=02%2F12%2F2026","startFrom":835},{"id":"gobus-63-27-Royal-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"NasrCity Station","originAr":"قنا","destinationAr":"محطة مدينه نصر","stopsAr":["قنا","محطة مدينه نصر"],"serviceClass":"Royal","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=27&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-63-27-Super Go D-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"NasrCity Station","originAr":"قنا","destinationAr":"محطة مدينه نصر","stopsAr":["قنا","محطة مدينه نصر"],"serviceClass":"Super Go D","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=27&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-63-98-Super Go D-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Sixth of october","originAr":"قنا","destinationAr":"السادس من اكتوبر","stopsAr":["قنا","السادس من اكتوبر"],"serviceClass":"Super Go D","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=98&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-63-626-Super Go D-2026-12-02","operator":"Go Bus","origin":"Qena","destination":"Gesr Al Suez","originAr":"قنا","destinationAr":"جسر السويس","stopsAr":["قنا","جسر السويس"],"serviceClass":"Super Go D","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=63&To=626&tripDate=02%2F12%2F2026","startFrom":550},{"id":"superjet-EGQENQEL-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Qena Al-Fagani Market","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGQEN&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"قنا","destinationAr":"القاهرة","stopsAr":["قنا","القاهرة"]},{"id":"superjet-EGQENQEL-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Qena Al-Fagani Market","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGQEN&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":599.64,"originAr":"قنا","destinationAr":"القاهرة","stopsAr":["قنا","القاهرة"]}]
+[
+ {
+  "id": "gobus-42-1-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "ElRehab",
+  "destination": "Hurghada",
+  "originAr": "مدينة الرحاب",
+  "destinationAr": "الغردقة",
+  "stopsAr": [
+   "مدينة الرحاب",
+   "الغردقة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=42&To=1&tripDate=07%2F12%2F2026",
+  "startFrom": 700,
+  "earliestDeparture": "01:55",
+  "departureCount": 5
+ },
+ {
+  "id": "gobus-42-30-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "ElRehab",
+  "destination": "Mansoura",
+  "originAr": "مدينة الرحاب",
+  "destinationAr": "المنصورة",
+  "stopsAr": [
+   "مدينة الرحاب",
+   "المنصورة"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 180,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=42&To=30&tripDate=07%2F12%2F2026",
+  "startFrom": 265,
+  "earliestDeparture": "17:45",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-42-30-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "ElRehab",
+  "destination": "Mansoura",
+  "originAr": "مدينة الرحاب",
+  "destinationAr": "المنصورة",
+  "stopsAr": [
+   "مدينة الرحاب",
+   "المنصورة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 180,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=42&To=30&tripDate=07%2F12%2F2026",
+  "startFrom": 265,
+  "earliestDeparture": "06:45",
+  "departureCount": 13
+ },
+ {
+  "id": "gobus-42-378-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "ElRehab",
+  "destination": "Port Said Downtown",
+  "originAr": "مدينة الرحاب",
+  "destinationAr": "بورسعيد وسط البلد",
+  "stopsAr": [
+   "مدينة الرحاب",
+   "بورسعيد وسط البلد"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 180,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=42&To=378&tripDate=07%2F12%2F2026",
+  "startFrom": 320,
+  "earliestDeparture": "02:40",
+  "departureCount": 13
+ },
+ {
+  "id": "gobus-42-40-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "ElRehab",
+  "destination": "Dahab",
+  "originAr": "مدينة الرحاب",
+  "destinationAr": "دهب",
+  "stopsAr": [
+   "مدينة الرحاب",
+   "دهب"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 600,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=42&To=40&tripDate=07%2F12%2F2026",
+  "startFrom": 620,
+  "earliestDeparture": "02:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-42-64-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "ElRehab",
+  "destination": "Sedi Gaber _ Smouha",
+  "originAr": "مدينة الرحاب",
+  "destinationAr": "سيدي جابر _ سموحة",
+  "stopsAr": [
+   "مدينة الرحاب",
+   "سيدي جابر _ سموحة"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=42&To=64&tripDate=07%2F12%2F2026",
+  "startFrom": 360,
+  "earliestDeparture": "18:30",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-42-64-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "ElRehab",
+  "destination": "Sedi Gaber _ Smouha",
+  "originAr": "مدينة الرحاب",
+  "destinationAr": "سيدي جابر _ سموحة",
+  "stopsAr": [
+   "مدينة الرحاب",
+   "سيدي جابر _ سموحة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=42&To=64&tripDate=07%2F12%2F2026",
+  "startFrom": 370,
+  "earliestDeparture": "06:00",
+  "departureCount": 18
+ },
+ {
+  "id": "gobus-42-7-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "ElRehab",
+  "destination": "El Gouna",
+  "originAr": "مدينة الرحاب",
+  "destinationAr": "قرية الجونة",
+  "stopsAr": [
+   "مدينة الرحاب",
+   "قرية الجونة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 420,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=42&To=7&tripDate=07%2F12%2F2026",
+  "startFrom": 700,
+  "earliestDeparture": "01:55",
+  "departureCount": 5
+ },
+ {
+  "id": "gobus-42-145-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "ElRehab",
+  "destination": "Miamy",
+  "originAr": "مدينة الرحاب",
+  "destinationAr": "ميامى",
+  "stopsAr": [
+   "مدينة الرحاب",
+   "ميامى"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=42&To=145&tripDate=07%2F12%2F2026",
+  "startFrom": 385,
+  "earliestDeparture": "06:00",
+  "departureCount": 5
+ }
+]

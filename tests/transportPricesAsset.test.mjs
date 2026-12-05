@@ -15,11 +15,11 @@ test('index is small, every chunk exists, row counts match, and no stray chunk f
     for (const o of list) assert.equal(JSON.parse(readFileSync(`src/data/transportPrices/${mode}/${o.file}`, 'utf8')).length, o.rows)
   }
   assert.equal(idx.trains.origins.reduce((a, o) => a + o.rows, 0), 19393)
-  assert.equal(idx.buses.origins.reduce((a, o) => a + o.rows, 0), 1048)
+  assert.equal(idx.buses.origins.reduce((a, o) => a + o.rows, 0), 1062)
 })
 
 test('every transport price row carries startFrom with travel and fetch dates, and renders a label', () => {
-  assert.equal(d.trains.length, 19393); assert.equal(d.buses.length, 1048)
+  assert.equal(d.trains.length, 19393); assert.equal(d.buses.length, 1062)
   for (const r of [...d.trains, ...d.buses]) {
     assert.ok(routePriceValid(r), r.id)
     assert.ok(routePriceLabel(r).includes('مش سعر ثابت'), r.id)
@@ -29,7 +29,7 @@ test('every transport price row carries startFrom with travel and fetch dates, a
 
 test('SuperJet rows keep operator English names with Arabic only where sourced, never guessed', () => {
   const sj = d.buses.filter(r => r.id.startsWith('superjet-'))
-  assert.equal(sj.length, 107)
+  assert.equal(sj.length, 52)
   assert.ok(d.buses.every(r => (r.id.startsWith('gobus-') && r.originAr && r.destinationAr) || r.id.startsWith('superjet-')))
   // Arabic city names present on all rows except the El Tor side, which stays English-only by design
   for (const r of sj) {
@@ -41,8 +41,8 @@ test('SuperJet rows keep operator English names with Arabic only where sourced, 
   }
   // station-level Arabic exists only for the 3 stations matched by name, never invented for others
   const stationAr = new Set(sj.flatMap(r => [r.originStationAr, r.destinationStationAr].filter(Boolean)))
-  assert.deepEqual([...stationAr].sort(), ['الرويسات', 'عبد المنعم رياض', 'محرم بك'])
-  assert.equal(sj.filter(r => r.originStationAr || r.destinationStationAr).length, 29)
+  assert.deepEqual([...stationAr].sort(), ['الرويسات', 'عبد المنعم رياض'])
+  assert.equal(sj.filter(r => r.originStationAr || r.destinationStationAr).length, 10)
   assert.ok(d.trains.every(r => r.originAr && r.destinationAr && r.trainNumber))
   // missing trainTypeAr stays absent, never filled with a placeholder
   assert.ok(d.trains.every(r => !('trainTypeAr' in r) || (typeof r.trainTypeAr === 'string' && r.trainTypeAr.trim().length > 1)))

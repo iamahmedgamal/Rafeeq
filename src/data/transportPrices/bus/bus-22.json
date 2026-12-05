@@ -1,1 +1,81 @@
-[{"id":"gobus-104-8-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"El-Minya GoBus","destination":"Cairo | Tahrir","originAr":"المنيا","destinationAr":"عبد المنعم رياض","stopsAr":["المنيا","عبد المنعم رياض"],"serviceClass":"Elite Business Class M","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=104&To=8&tripDate=02%2F12%2F2026","startFrom":320},{"id":"gobus-104-8-Super Go D-2026-12-02","operator":"Go Bus","origin":"El-Minya GoBus","destination":"Cairo | Tahrir","originAr":"المنيا","destinationAr":"عبد المنعم رياض","stopsAr":["المنيا","عبد المنعم رياض"],"serviceClass":"Super Go D","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=104&To=8&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-104-27-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"El-Minya GoBus","destination":"NasrCity Station","originAr":"المنيا","destinationAr":"محطة مدينه نصر","stopsAr":["المنيا","محطة مدينه نصر"],"serviceClass":"Elite Business Class M","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=104&To=27&tripDate=02%2F12%2F2026","startFrom":320},{"id":"gobus-104-27-Super Go D-2026-12-02","operator":"Go Bus","origin":"El-Minya GoBus","destination":"NasrCity Station","originAr":"المنيا","destinationAr":"محطة مدينه نصر","stopsAr":["المنيا","محطة مدينه نصر"],"serviceClass":"Super Go D","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=104&To=27&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-104-98-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"El-Minya GoBus","destination":"Sixth of october","originAr":"المنيا","destinationAr":"السادس من اكتوبر","stopsAr":["المنيا","السادس من اكتوبر"],"serviceClass":"Elite Business Class M","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=104&To=98&tripDate=02%2F12%2F2026","startFrom":320},{"id":"gobus-104-98-Super Go D-2026-12-02","operator":"Go Bus","origin":"El-Minya GoBus","destination":"Sixth of october","originAr":"المنيا","destinationAr":"السادس من اكتوبر","stopsAr":["المنيا","السادس من اكتوبر"],"serviceClass":"Super Go D","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=104&To=98&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-104-626-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"El-Minya GoBus","destination":"Gesr Al Suez","originAr":"المنيا","destinationAr":"جسر السويس","stopsAr":["المنيا","جسر السويس"],"serviceClass":"Elite Business Class M","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=104&To=626&tripDate=02%2F12%2F2026","startFrom":320},{"id":"superjet-EGEMYMIB-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Minya","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":165,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":327.08,"originAr":"المنيا","destinationAr":"القاهرة","stopsAr":["المنيا","القاهرة"]},{"id":"superjet-EGEMYMIB-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Minya","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":195,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":327.08,"originAr":"المنيا","destinationAr":"القاهرة","stopsAr":["المنيا","القاهرة"]},{"id":"superjet-EGEMYMIM-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Minya Mallawi Al-Arfani St","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":272.56,"originAr":"المنيا","destinationAr":"القاهرة","stopsAr":["المنيا","القاهرة"]},{"id":"superjet-EGEMYMIM-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Minya Mallawi Al-Arfani St","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":272.56,"originAr":"المنيا","destinationAr":"القاهرة","stopsAr":["المنيا","القاهرة"]},{"id":"superjet-EGEMYMIS-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Minya Samalut","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":165,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":272.56,"originAr":"المنيا","destinationAr":"القاهرة","stopsAr":["المنيا","القاهرة"]},{"id":"superjet-EGEMYMIU-EGCAIKAO-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Minya Abu Qurqas","destination":"Cairo Mourad","serviceClass":"5 stars","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":272.56,"originAr":"المنيا","destinationAr":"القاهرة","stopsAr":["المنيا","القاهرة"]},{"id":"superjet-EGEMYMIU-EGCAIRAM-5stars-2026-12-02","operator":"Super Jet (Arab Union for Land Transport)","origin":"Minya Abu Qurqas","destination":"Cairo Ramses Square","serviceClass":"5 stars","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGEMY&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-02&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737","startFrom":272.56,"originAr":"المنيا","destinationAr":"القاهرة","stopsAr":["المنيا","القاهرة"]}]
+[
+ {
+  "id": "gobus-78-98-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Port Said",
+  "destination": "Sixth of october",
+  "originAr": "بورسعيد",
+  "destinationAr": "السادس من اكتوبر",
+  "stopsAr": [
+   "بورسعيد",
+   "السادس من اكتوبر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 180,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=78&To=98&tripDate=07%2F12%2F2026",
+  "startFrom": 240,
+  "earliestDeparture": "07:00",
+  "departureCount": 3
+ },
+ {
+  "id": "superjet-EGPSDBPS-EGCAIRAM-5stars-2026-12-07",
+  "operator": "Super Jet (Arab Union for Land Transport)",
+  "origin": "Port Said Bus Station",
+  "destination": "Cairo Ramses Square",
+  "originAr": "بورسعيد",
+  "destinationAr": "القاهرة",
+  "stopsAr": [
+   "بورسعيد",
+   "القاهرة"
+  ],
+  "serviceClass": "5stars",
+  "durationMinutes": 240,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGPSD&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "startFrom": 269.63,
+  "departureCount": 11
+ },
+ {
+  "id": "gobus-78-8-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Port Said",
+  "destination": "Tahrir",
+  "originAr": "بورسعيد",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "بورسعيد",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 180,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=78&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 240,
+  "earliestDeparture": "07:00",
+  "departureCount": 3
+ },
+ {
+  "id": "gobus-78-27-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Port Said",
+  "destination": "NasrCity Station",
+  "originAr": "بورسعيد",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "بورسعيد",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 180,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=78&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 240,
+  "earliestDeparture": "07:00",
+  "departureCount": 3
+ }
+]

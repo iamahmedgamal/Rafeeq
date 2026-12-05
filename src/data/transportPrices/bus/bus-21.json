@@ -1,1 +1,182 @@
-[{"id":"gobus-30-9-GoMini-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"Nasr City (Nadi El-Sekka)","originAr":"المنصورة ، شارع الجيش","destinationAr":"مدينة نصر (نادي السكة)","stopsAr":["المنصورة ، شارع الجيش","مدينة نصر (نادي السكة)"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=9&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-30-9-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"Nasr City (Nadi El-Sekka)","originAr":"المنصورة ، شارع الجيش","destinationAr":"مدينة نصر (نادي السكة)","stopsAr":["المنصورة ، شارع الجيش","مدينة نصر (نادي السكة)"],"serviceClass":"GoMini-Tawfeer","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=9&tripDate=02%2F12%2F2026","startFrom":250},{"id":"gobus-30-27-GoMini-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"Nasr City, Go Bus station","originAr":"المنصورة ، شارع الجيش","destinationAr":"مدينة نصر, محطة جوباص","stopsAr":["المنصورة ، شارع الجيش","مدينة نصر, محطة جوباص"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=27&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-30-27-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"Nasr City, Go Bus station","originAr":"المنصورة ، شارع الجيش","destinationAr":"مدينة نصر, محطة جوباص","stopsAr":["المنصورة ، شارع الجيش","مدينة نصر, محطة جوباص"],"serviceClass":"GoMini-Tawfeer","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=27&tripDate=02%2F12%2F2026","startFrom":250},{"id":"gobus-30-42-GoMini-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"El Rehab, Gate 6, The Corner Mall","originAr":"المنصورة ، شارع الجيش","destinationAr":"الرحاب، بوابة ٦،  كورنر مول","stopsAr":["المنصورة ، شارع الجيش","الرحاب، بوابة ٦،  كورنر مول"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=42&tripDate=02%2F12%2F2026","startFrom":275},{"id":"gobus-30-42-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"El Rehab, Gate 6, The Corner Mall","originAr":"المنصورة ، شارع الجيش","destinationAr":"الرحاب، بوابة ٦،  كورنر مول","stopsAr":["المنصورة ، شارع الجيش","الرحاب، بوابة ٦،  كورنر مول"],"serviceClass":"GoMini-Tawfeer","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=42&tripDate=02%2F12%2F2026","startFrom":265},{"id":"gobus-30-43-GoMini-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"Madinaty, Gate 1","originAr":"المنصورة ، شارع الجيش","destinationAr":"مدينتى، بوابة ١","stopsAr":["المنصورة ، شارع الجيش","مدينتى، بوابة ١"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=43&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-30-43-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"Madinaty, Gate 1","originAr":"المنصورة ، شارع الجيش","destinationAr":"مدينتى، بوابة ١","stopsAr":["المنصورة ، شارع الجيش","مدينتى، بوابة ١"],"serviceClass":"GoMini-Tawfeer","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=43&tripDate=02%2F12%2F2026","startFrom":270},{"id":"gobus-30-64-GoMini-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"Smouha","originAr":"المنصورة ، شارع الجيش","destinationAr":"سيدى جابر, سموحة","stopsAr":["المنصورة ، شارع الجيش","سيدى جابر, سموحة"],"serviceClass":"GoMini","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=64&tripDate=02%2F12%2F2026","startFrom":300},{"id":"gobus-30-87-GoMini-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"The 5th Settlement, Air Force Hospital","originAr":"المنصورة ، شارع الجيش","destinationAr":"التجمع الخامس, المستشفى الجوى - ش التسعين","stopsAr":["المنصورة ، شارع الجيش","التجمع الخامس, المستشفى الجوى - ش التسعين"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=87&tripDate=02%2F12%2F2026","startFrom":270},{"id":"gobus-30-87-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"The 5th Settlement, Air Force Hospital","originAr":"المنصورة ، شارع الجيش","destinationAr":"التجمع الخامس, المستشفى الجوى - ش التسعين","stopsAr":["المنصورة ، شارع الجيش","التجمع الخامس, المستشفى الجوى - ش التسعين"],"serviceClass":"GoMini-Tawfeer","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=87&tripDate=02%2F12%2F2026","startFrom":260},{"id":"gobus-30-98-GoMini-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"6th of October","originAr":"المنصورة ، شارع الجيش","destinationAr":"محطة ٦ اكتوبر","stopsAr":["المنصورة ، شارع الجيش","محطة ٦ اكتوبر"],"serviceClass":"GoMini","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=98&tripDate=02%2F12%2F2026","startFrom":265},{"id":"gobus-30-145-GoMini-2026-12-02","operator":"Go Bus","origin":"Mansoura, Army St","destination":"Miami, 45 St.","originAr":"المنصورة ، شارع الجيش","destinationAr":"ميامى، ش٤٥","stopsAr":["المنصورة ، شارع الجيش","ميامى، ش٤٥"],"serviceClass":"GoMini","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=30&To=145&tripDate=02%2F12%2F2026","startFrom":300}]
+[
+ {
+  "id": "gobus-245-87-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Porto South Beach",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "بورتو ساوث بيتش",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "بورتو ساوث بيتش",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=245&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "13:25",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-245-87-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Porto South Beach",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "بورتو ساوث بيتش",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "بورتو ساوث بيتش",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=245&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 385,
+  "earliestDeparture": "12:50",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-245-15-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Porto South Beach",
+  "destination": "Giza",
+  "originAr": "بورتو ساوث بيتش",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "بورتو ساوث بيتش",
+   "الجيزة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=245&To=15&tripDate=07%2F12%2F2026",
+  "startFrom": 385,
+  "earliestDeparture": "13:35",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-245-61-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Porto South Beach",
+  "destination": "Almaza",
+  "originAr": "بورتو ساوث بيتش",
+  "destinationAr": "الماظة",
+  "stopsAr": [
+   "بورتو ساوث بيتش",
+   "الماظة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=245&To=61&tripDate=07%2F12%2F2026",
+  "startFrom": 385,
+  "earliestDeparture": "12:50",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-245-8-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Porto South Beach",
+  "destination": "Tahrir",
+  "originAr": "بورتو ساوث بيتش",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "بورتو ساوث بيتش",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=245&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "13:25",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-245-8-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Porto South Beach",
+  "destination": "Tahrir",
+  "originAr": "بورتو ساوث بيتش",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "بورتو ساوث بيتش",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=245&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 385,
+  "earliestDeparture": "13:35",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-245-27-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Porto South Beach",
+  "destination": "NasrCity Station",
+  "originAr": "بورتو ساوث بيتش",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "بورتو ساوث بيتش",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=245&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "13:25",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-245-27-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Porto South Beach",
+  "destination": "NasrCity Station",
+  "originAr": "بورتو ساوث بيتش",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "بورتو ساوث بيتش",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=245&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 385,
+  "earliestDeparture": "12:50",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-245-9-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Porto South Beach",
+  "destination": "Nady El sekka",
+  "originAr": "بورتو ساوث بيتش",
+  "destinationAr": "مكتب نادي السكة",
+  "stopsAr": [
+   "بورتو ساوث بيتش",
+   "مكتب نادي السكة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=245&To=9&tripDate=07%2F12%2F2026",
+  "startFrom": 385,
+  "earliestDeparture": "12:50",
+  "departureCount": 1
+ }
+]

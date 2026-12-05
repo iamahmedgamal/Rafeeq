@@ -1,1 +1,182 @@
-[{"id":"gobus-8-1-Aero First Class-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Hurghada","originAr":"عبد المنعم رياض","destinationAr":"الغردقة","stopsAr":["عبد المنعم رياض","الغردقة"],"serviceClass":"Aero First Class","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=1&tripDate=02%2F12%2F2026","startFrom":1000},{"id":"gobus-8-1-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Hurghada","originAr":"عبد المنعم رياض","destinationAr":"الغردقة","stopsAr":["عبد المنعم رياض","الغردقة"],"serviceClass":"Business Class DD","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=1&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-1-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Hurghada","originAr":"عبد المنعم رياض","destinationAr":"الغردقة","stopsAr":["عبد المنعم رياض","الغردقة"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=1&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-1-Royal-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Hurghada","originAr":"عبد المنعم رياض","destinationAr":"الغردقة","stopsAr":["عبد المنعم رياض","الغردقة"],"serviceClass":"Royal","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=1&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-1-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Hurghada","originAr":"عبد المنعم رياض","destinationAr":"الغردقة","stopsAr":["عبد المنعم رياض","الغردقة"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=1&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-8-3-Aero First Class-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sharm-Royssat","originAr":"عبد المنعم رياض","destinationAr":"الرويسات","stopsAr":["عبد المنعم رياض","الرويسات"],"serviceClass":"Aero First Class","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=3&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-3-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sharm-Royssat","originAr":"عبد المنعم رياض","destinationAr":"الرويسات","stopsAr":["عبد المنعم رياض","الرويسات"],"serviceClass":"Business Class DD","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=3&tripDate=02%2F12%2F2026","startFrom":700},{"id":"gobus-8-3-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sharm-Royssat","originAr":"عبد المنعم رياض","destinationAr":"الرويسات","stopsAr":["عبد المنعم رياض","الرويسات"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=3&tripDate=02%2F12%2F2026","startFrom":800},{"id":"gobus-8-3-Royal-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sharm-Royssat","originAr":"عبد المنعم رياض","destinationAr":"الرويسات","stopsAr":["عبد المنعم رياض","الرويسات"],"serviceClass":"Royal","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=3&tripDate=02%2F12%2F2026","startFrom":900},{"id":"gobus-8-3-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sharm-Royssat","originAr":"عبد المنعم رياض","destinationAr":"الرويسات","stopsAr":["عبد المنعم رياض","الرويسات"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=3&tripDate=02%2F12%2F2026","startFrom":500},{"id":"gobus-8-7-Aero First Class-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"El Gouna","originAr":"عبد المنعم رياض","destinationAr":"قرية الجونة","stopsAr":["عبد المنعم رياض","قرية الجونة"],"serviceClass":"Aero First Class","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=7&tripDate=02%2F12%2F2026","startFrom":1000},{"id":"gobus-8-7-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"El Gouna","originAr":"عبد المنعم رياض","destinationAr":"قرية الجونة","stopsAr":["عبد المنعم رياض","قرية الجونة"],"serviceClass":"Business Class DD","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=7&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-7-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"El Gouna","originAr":"عبد المنعم رياض","destinationAr":"قرية الجونة","stopsAr":["عبد المنعم رياض","قرية الجونة"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=7&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-7-Royal-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"El Gouna","originAr":"عبد المنعم رياض","destinationAr":"قرية الجونة","stopsAr":["عبد المنعم رياض","قرية الجونة"],"serviceClass":"Royal","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=7&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-7-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"El Gouna","originAr":"عبد المنعم رياض","destinationAr":"قرية الجونة","stopsAr":["عبد المنعم رياض","قرية الجونة"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=7&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-8-10-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Safaga","originAr":"عبد المنعم رياض","destinationAr":"سفاجا","stopsAr":["عبد المنعم رياض","سفاجا"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=10&tripDate=02%2F12%2F2026","startFrom":695},{"id":"gobus-8-10-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Safaga","originAr":"عبد المنعم رياض","destinationAr":"سفاجا","stopsAr":["عبد المنعم رياض","سفاجا"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=10&tripDate=02%2F12%2F2026","startFrom":520},{"id":"gobus-8-18-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Alex - Moharam BK","originAr":"عبد المنعم رياض","destinationAr":"محرم بك","stopsAr":["عبد المنعم رياض","محرم بك"],"serviceClass":"Business Class DD","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=18&tripDate=02%2F12%2F2026","startFrom":320},{"id":"gobus-8-18-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Alex - Moharam BK","originAr":"عبد المنعم رياض","destinationAr":"محرم بك","stopsAr":["عبد المنعم رياض","محرم بك"],"serviceClass":"Elite Business Class M","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=18&tripDate=02%2F12%2F2026","startFrom":350},{"id":"gobus-8-18-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Alex - Moharam BK","originAr":"عبد المنعم رياض","destinationAr":"محرم بك","stopsAr":["عبد المنعم رياض","محرم بك"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=18&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-8-21-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Makadi","originAr":"عبد المنعم رياض","destinationAr":"مكادى","stopsAr":["عبد المنعم رياض","مكادى"],"serviceClass":"Super Go D","durationMinutes":540,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=21&tripDate=02%2F12%2F2026","startFrom":600},{"id":"gobus-8-22-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sahl Hashesh","originAr":"عبد المنعم رياض","destinationAr":"سهل حشيش","stopsAr":["عبد المنعم رياض","سهل حشيش"],"serviceClass":"Super Go D","durationMinutes":540,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=22&tripDate=02%2F12%2F2026","startFrom":500},{"id":"gobus-8-23-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Marsa Allam","originAr":"عبد المنعم رياض","destinationAr":"مرسى علم","stopsAr":["عبد المنعم رياض","مرسى علم"],"serviceClass":"Elite Business Class M","durationMinutes":660,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=23&tripDate=02%2F12%2F2026","startFrom":1000},{"id":"gobus-8-23-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Marsa Allam","originAr":"عبد المنعم رياض","destinationAr":"مرسى علم","stopsAr":["عبد المنعم رياض","مرسى علم"],"serviceClass":"Super Go D","durationMinutes":660,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=23&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-24-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Al Quseir","originAr":"عبد المنعم رياض","destinationAr":"القصير","stopsAr":["عبد المنعم رياض","القصير"],"serviceClass":"Elite Business Class M","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=24&tripDate=02%2F12%2F2026","startFrom":715},{"id":"gobus-8-24-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Al Quseir","originAr":"عبد المنعم رياض","destinationAr":"القصير","stopsAr":["عبد المنعم رياض","القصير"],"serviceClass":"Super Go D","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=24&tripDate=02%2F12%2F2026","startFrom":645},{"id":"gobus-8-26-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Porto El Sokhna","originAr":"عبد المنعم رياض","destinationAr":"بورتو السخنة","stopsAr":["عبد المنعم رياض","بورتو السخنة"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=26&tripDate=02%2F12%2F2026","startFrom":350},{"id":"gobus-8-36-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Assiut ElMoalemin","originAr":"عبد المنعم رياض","destinationAr":"اسيوط المعلمين","stopsAr":["عبد المنعم رياض","اسيوط المعلمين"],"serviceClass":"Business Class DD","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=36&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-8-36-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Assiut ElMoalemin","originAr":"عبد المنعم رياض","destinationAr":"اسيوط المعلمين","stopsAr":["عبد المنعم رياض","اسيوط المعلمين"],"serviceClass":"Super Go D","durationMinutes":360,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=36&tripDate=02%2F12%2F2026","startFrom":320},{"id":"gobus-8-40-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Dahab","originAr":"عبد المنعم رياض","destinationAr":"دهب","stopsAr":["عبد المنعم رياض","دهب"],"serviceClass":"Business Class DD","durationMinutes":600,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=40&tripDate=02%2F12%2F2026","startFrom":950},{"id":"gobus-8-40-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Dahab","originAr":"عبد المنعم رياض","destinationAr":"دهب","stopsAr":["عبد المنعم رياض","دهب"],"serviceClass":"Elite Business Class M","durationMinutes":600,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=40&tripDate=02%2F12%2F2026","startFrom":1000},{"id":"gobus-8-40-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Dahab","originAr":"عبد المنعم رياض","destinationAr":"دهب","stopsAr":["عبد المنعم رياض","دهب"],"serviceClass":"Super Go D","durationMinutes":600,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=40&tripDate=02%2F12%2F2026","startFrom":680},{"id":"gobus-8-47-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Ras Sedr","originAr":"عبد المنعم رياض","destinationAr":"راس سدر","stopsAr":["عبد المنعم رياض","راس سدر"],"serviceClass":"Super Go D","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=47&tripDate=02%2F12%2F2026","startFrom":300},{"id":"gobus-8-51-Aero First Class-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sharm Gobus Station","originAr":"عبد المنعم رياض","destinationAr":"محطة جوباص شرم","stopsAr":["عبد المنعم رياض","محطة جوباص شرم"],"serviceClass":"Aero First Class","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=51&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-51-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sharm Gobus Station","originAr":"عبد المنعم رياض","destinationAr":"محطة جوباص شرم","stopsAr":["عبد المنعم رياض","محطة جوباص شرم"],"serviceClass":"Business Class DD","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=51&tripDate=02%2F12%2F2026","startFrom":700},{"id":"gobus-8-51-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sharm Gobus Station","originAr":"عبد المنعم رياض","destinationAr":"محطة جوباص شرم","stopsAr":["عبد المنعم رياض","محطة جوباص شرم"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=51&tripDate=02%2F12%2F2026","startFrom":800},{"id":"gobus-8-51-Royal-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sharm Gobus Station","originAr":"عبد المنعم رياض","destinationAr":"محطة جوباص شرم","stopsAr":["عبد المنعم رياض","محطة جوباص شرم"],"serviceClass":"Royal","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=51&tripDate=02%2F12%2F2026","startFrom":900},{"id":"gobus-8-51-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Sharm Gobus Station","originAr":"عبد المنعم رياض","destinationAr":"محطة جوباص شرم","stopsAr":["عبد المنعم رياض","محطة جوباص شرم"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=51&tripDate=02%2F12%2F2026","startFrom":500},{"id":"gobus-8-57-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Luxor","originAr":"عبد المنعم رياض","destinationAr":"الاقصر","stopsAr":["عبد المنعم رياض","الاقصر"],"serviceClass":"Business Class DD","durationMinutes":540,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=57&tripDate=02%2F12%2F2026","startFrom":1000},{"id":"gobus-8-57-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Luxor","originAr":"عبد المنعم رياض","destinationAr":"الاقصر","stopsAr":["عبد المنعم رياض","الاقصر"],"serviceClass":"Elite Business Class M","durationMinutes":540,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=57&tripDate=02%2F12%2F2026","startFrom":1000},{"id":"gobus-8-57-Elite Business Class V-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Luxor","originAr":"عبد المنعم رياض","destinationAr":"الاقصر","stopsAr":["عبد المنعم رياض","الاقصر"],"serviceClass":"Elite Business Class V","durationMinutes":540,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=57&tripDate=02%2F12%2F2026","startFrom":1000},{"id":"gobus-8-57-Royal-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Luxor","originAr":"عبد المنعم رياض","destinationAr":"الاقصر","stopsAr":["عبد المنعم رياض","الاقصر"],"serviceClass":"Royal","durationMinutes":540,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=57&tripDate=02%2F12%2F2026","startFrom":1100},{"id":"gobus-8-57-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Luxor","originAr":"عبد المنعم رياض","destinationAr":"الاقصر","stopsAr":["عبد المنعم رياض","الاقصر"],"serviceClass":"Super Go D","durationMinutes":540,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=57&tripDate=02%2F12%2F2026","startFrom":575},{"id":"gobus-8-63-Business Class DD-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Qena","originAr":"عبد المنعم رياض","destinationAr":"قنا","stopsAr":["عبد المنعم رياض","قنا"],"serviceClass":"Business Class DD","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=63&tripDate=02%2F12%2F2026","startFrom":835},{"id":"gobus-8-63-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Qena","originAr":"عبد المنعم رياض","destinationAr":"قنا","stopsAr":["عبد المنعم رياض","قنا"],"serviceClass":"Elite Business Class M","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=63&tripDate=02%2F12%2F2026","startFrom":835},{"id":"gobus-8-63-Elite Business Class V-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Qena","originAr":"عبد المنعم رياض","destinationAr":"قنا","stopsAr":["عبد المنعم رياض","قنا"],"serviceClass":"Elite Business Class V","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=63&tripDate=02%2F12%2F2026","startFrom":835},{"id":"gobus-8-63-Royal-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Qena","originAr":"عبد المنعم رياض","destinationAr":"قنا","stopsAr":["عبد المنعم رياض","قنا"],"serviceClass":"Royal","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=63&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-63-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Qena","originAr":"عبد المنعم رياض","destinationAr":"قنا","stopsAr":["عبد المنعم رياض","قنا"],"serviceClass":"Super Go D","durationMinutes":480,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=63&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-8-78-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Port Said Station","originAr":"عبد المنعم رياض","destinationAr":"بورسعيد","stopsAr":["عبد المنعم رياض","بورسعيد"],"serviceClass":"Super Go D","durationMinutes":180,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=78&tripDate=02%2F12%2F2026","startFrom":240},{"id":"gobus-8-104-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"El-Minya GoBus","originAr":"عبد المنعم رياض","destinationAr":"المنيا","stopsAr":["عبد المنعم رياض","المنيا"],"serviceClass":"Elite Business Class M","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=104&tripDate=02%2F12%2F2026","startFrom":300},{"id":"gobus-8-104-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"El-Minya GoBus","originAr":"عبد المنعم رياض","destinationAr":"المنيا","stopsAr":["عبد المنعم رياض","المنيا"],"serviceClass":"Super Go D","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=104&tripDate=02%2F12%2F2026","startFrom":250},{"id":"gobus-8-105-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Mallawy","originAr":"عبد المنعم رياض","destinationAr":"ملوي","stopsAr":["عبد المنعم رياض","ملوي"],"serviceClass":"Elite Business Class M","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=105&tripDate=02%2F12%2F2026","startFrom":320},{"id":"gobus-8-105-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Mallawy","originAr":"عبد المنعم رياض","destinationAr":"ملوي","stopsAr":["عبد المنعم رياض","ملوي"],"serviceClass":"Super Go D","durationMinutes":270,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=105&tripDate=02%2F12%2F2026","startFrom":275},{"id":"gobus-8-106-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Nuweiba","originAr":"عبد المنعم رياض","destinationAr":"نويبع","stopsAr":["عبد المنعم رياض","نويبع"],"serviceClass":"Super Go D","durationMinutes":660,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=106&tripDate=02%2F12%2F2026","startFrom":800},{"id":"gobus-8-129-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Taba Heights","originAr":"عبد المنعم رياض","destinationAr":"طابا هايتس","stopsAr":["عبد المنعم رياض","طابا هايتس"],"serviceClass":"Super Go D","durationMinutes":660,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=129&tripDate=02%2F12%2F2026","startFrom":755},{"id":"gobus-8-164-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Cancun","originAr":"عبد المنعم رياض","destinationAr":"كانكون","stopsAr":["عبد المنعم رياض","كانكون"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=164&tripDate=02%2F12%2F2026","startFrom":350},{"id":"gobus-8-188-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Grand Ocean","originAr":"عبد المنعم رياض","destinationAr":"جراند اوشن","stopsAr":["عبد المنعم رياض","جراند اوشن"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=188&tripDate=02%2F12%2F2026","startFrom":350},{"id":"gobus-8-202-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Soma Bay","originAr":"عبد المنعم رياض","destinationAr":"سوما باي","stopsAr":["عبد المنعم رياض","سوما باي"],"serviceClass":"Super Go D","durationMinutes":540,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=202&tripDate=02%2F12%2F2026","startFrom":700},{"id":"gobus-8-245-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Porto South Beach","originAr":"عبد المنعم رياض","destinationAr":"بورتو ساوث بيتش","stopsAr":["عبد المنعم رياض","بورتو ساوث بيتش"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=245&tripDate=02%2F12%2F2026","startFrom":350},{"id":"gobus-8-606-Elite Business Class M-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"El-Ahyaa","originAr":"عبد المنعم رياض","destinationAr":"مكتب الأحياء","stopsAr":["عبد المنعم رياض","مكتب الأحياء"],"serviceClass":"Elite Business Class M","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=606&tripDate=02%2F12%2F2026","startFrom":850},{"id":"gobus-8-606-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"El-Ahyaa","originAr":"عبد المنعم رياض","destinationAr":"مكتب الأحياء","stopsAr":["عبد المنعم رياض","مكتب الأحياء"],"serviceClass":"Super Go D","durationMinutes":420,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=606&tripDate=02%2F12%2F2026","startFrom":550},{"id":"gobus-8-635-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"الكيلو 21","originAr":"عبد المنعم رياض","destinationAr":"الكيلو 21","stopsAr":["عبد المنعم رياض","الكيلو 21"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=635&tripDate=02%2F12%2F2026","startFrom":280},{"id":"gobus-8-1164-Super Go D-2026-12-02","operator":"Go Bus","origin":"Cairo | Tahrir","destination":"Mountain View 1 (Dayra Camp)","originAr":"عبد المنعم رياض","destinationAr":"ماونتن فيو 1 (دايره كامب)","stopsAr":["عبد المنعم رياض","ماونتن فيو 1 (دايره كامب)"],"serviceClass":"Super Go D","durationMinutes":210,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=8&To=1164&tripDate=02%2F12%2F2026","startFrom":350}]
+[
+ {
+  "id": "gobus-1164-87-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Mountain View 1 (Dayra Camp)",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "ماونتن فيو 1 (دايره كامب)",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "ماونتن فيو 1 (دايره كامب)",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=1164&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "13:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-1164-87-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Mountain View 1 (Dayra Camp)",
+  "destination": "El-Tagamou El-Khames",
+  "originAr": "ماونتن فيو 1 (دايره كامب)",
+  "destinationAr": "التجمع الخامس",
+  "stopsAr": [
+   "ماونتن فيو 1 (دايره كامب)",
+   "التجمع الخامس"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=1164&To=87&tripDate=07%2F12%2F2026",
+  "startFrom": 405,
+  "earliestDeparture": "12:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-1164-15-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Mountain View 1 (Dayra Camp)",
+  "destination": "Giza",
+  "originAr": "ماونتن فيو 1 (دايره كامب)",
+  "destinationAr": "الجيزة",
+  "stopsAr": [
+   "ماونتن فيو 1 (دايره كامب)",
+   "الجيزة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=1164&To=15&tripDate=07%2F12%2F2026",
+  "startFrom": 405,
+  "earliestDeparture": "13:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-1164-61-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Mountain View 1 (Dayra Camp)",
+  "destination": "Almaza",
+  "originAr": "ماونتن فيو 1 (دايره كامب)",
+  "destinationAr": "الماظة",
+  "stopsAr": [
+   "ماونتن فيو 1 (دايره كامب)",
+   "الماظة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=1164&To=61&tripDate=07%2F12%2F2026",
+  "startFrom": 405,
+  "earliestDeparture": "12:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-1164-8-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Mountain View 1 (Dayra Camp)",
+  "destination": "Tahrir",
+  "originAr": "ماونتن فيو 1 (دايره كامب)",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "ماونتن فيو 1 (دايره كامب)",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=1164&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "13:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-1164-8-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Mountain View 1 (Dayra Camp)",
+  "destination": "Tahrir",
+  "originAr": "ماونتن فيو 1 (دايره كامب)",
+  "destinationAr": "عبد المنعم رياض",
+  "stopsAr": [
+   "ماونتن فيو 1 (دايره كامب)",
+   "عبد المنعم رياض"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=1164&To=8&tripDate=07%2F12%2F2026",
+  "startFrom": 405,
+  "earliestDeparture": "13:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-1164-27-Super Go D-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Mountain View 1 (Dayra Camp)",
+  "destination": "NasrCity Station",
+  "originAr": "ماونتن فيو 1 (دايره كامب)",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "ماونتن فيو 1 (دايره كامب)",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "Super Go D",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=1164&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "13:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-1164-27-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Mountain View 1 (Dayra Camp)",
+  "destination": "NasrCity Station",
+  "originAr": "ماونتن فيو 1 (دايره كامب)",
+  "destinationAr": "محطة مدينه نصر",
+  "stopsAr": [
+   "ماونتن فيو 1 (دايره كامب)",
+   "محطة مدينه نصر"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=1164&To=27&tripDate=07%2F12%2F2026",
+  "startFrom": 405,
+  "earliestDeparture": "12:15",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-1164-9-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Mountain View 1 (Dayra Camp)",
+  "destination": "Nady El sekka",
+  "originAr": "ماونتن فيو 1 (دايره كامب)",
+  "destinationAr": "مكتب نادي السكة",
+  "stopsAr": [
+   "ماونتن فيو 1 (دايره كامب)",
+   "مكتب نادي السكة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=1164&To=9&tripDate=07%2F12%2F2026",
+  "startFrom": 405,
+  "earliestDeparture": "12:15",
+  "departureCount": 1
+ }
+]

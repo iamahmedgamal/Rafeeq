@@ -1,1 +1,102 @@
-[{"id":"gobus-366-8-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Tavira","destination":"Abdel-Moneim Reyad Squer, ( Tahrir )","originAr":"تافيرا","destinationAr":"عبد المنعم رياض ( التحرير )","stopsAr":["تافيرا","عبد المنعم رياض ( التحرير )"],"serviceClass":"GoMini-Tawfeer","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=366&To=8&tripDate=02%2F12%2F2026","startFrom":430},{"id":"gobus-366-9-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Tavira","destination":"Nasr City (Nadi El-Sekka)","originAr":"تافيرا","destinationAr":"مدينة نصر (نادي السكة)","stopsAr":["تافيرا","مدينة نصر (نادي السكة)"],"serviceClass":"GoMini-Tawfeer","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=366&To=9&tripDate=02%2F12%2F2026","startFrom":430},{"id":"gobus-366-15-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Tavira","destination":"Giza","originAr":"تافيرا","destinationAr":"الجيزة","stopsAr":["تافيرا","الجيزة"],"serviceClass":"GoMini-Tawfeer","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=366&To=15&tripDate=02%2F12%2F2026","startFrom":430},{"id":"gobus-366-43-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Tavira","destination":"Madinaty, Gate 1","originAr":"تافيرا","destinationAr":"مدينتى، بوابة ١","stopsAr":["تافيرا","مدينتى، بوابة ١"],"serviceClass":"GoMini-Tawfeer","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=366&To=43&tripDate=02%2F12%2F2026","startFrom":430},{"id":"gobus-366-87-GoMini-Tawfeer-2026-12-02","operator":"Go Bus","origin":"Tavira","destination":"The 5th Settlement, Air Force Hospital","originAr":"تافيرا","destinationAr":"التجمع الخامس, المستشفى الجوى - ش التسعين","stopsAr":["تافيرا","التجمع الخامس, المستشفى الجوى - ش التسعين"],"serviceClass":"GoMini-Tawfeer","durationMinutes":240,"priceTravelDate":"2026-12-02","priceFetchedAt":"2026-11-30","sourceUrl":"https://go-bus.com/api/getTrips?From=366&To=87&tripDate=02%2F12%2F2026","startFrom":430}]
+[
+ {
+  "id": "gobus-85-146-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ramsis",
+  "destination": "Asiut - Hellaly",
+  "originAr": "رمسيس",
+  "destinationAr": "اسيوط الهلالي",
+  "stopsAr": [
+   "رمسيس",
+   "اسيوط الهلالي"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=85&To=146&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "00:15",
+  "departureCount": 7
+ },
+ {
+  "id": "gobus-85-146-GoMini-Tawfeer-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ramsis",
+  "destination": "Asiut - Hellaly",
+  "originAr": "رمسيس",
+  "destinationAr": "اسيوط الهلالي",
+  "stopsAr": [
+   "رمسيس",
+   "اسيوط الهلالي"
+  ],
+  "serviceClass": "GoMini-Tawfeer",
+  "durationMinutes": 360,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=85&To=146&tripDate=07%2F12%2F2026",
+  "startFrom": 400,
+  "earliestDeparture": "09:00",
+  "departureCount": 1
+ },
+ {
+  "id": "gobus-85-378-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ramsis",
+  "destination": "Port Said Downtown",
+  "originAr": "رمسيس",
+  "destinationAr": "بورسعيد وسط البلد",
+  "stopsAr": [
+   "رمسيس",
+   "بورسعيد وسط البلد"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 180,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=85&To=378&tripDate=07%2F12%2F2026",
+  "startFrom": 290,
+  "earliestDeparture": "09:00",
+  "departureCount": 3
+ },
+ {
+  "id": "gobus-85-64-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ramsis",
+  "destination": "Sedi Gaber _ Smouha",
+  "originAr": "رمسيس",
+  "destinationAr": "سيدي جابر _ سموحة",
+  "stopsAr": [
+   "رمسيس",
+   "سيدي جابر _ سموحة"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=85&To=64&tripDate=07%2F12%2F2026",
+  "startFrom": 350,
+  "earliestDeparture": "14:00",
+  "departureCount": 3
+ },
+ {
+  "id": "gobus-85-145-GoMini-2026-12-07",
+  "operator": "Go Bus",
+  "origin": "Ramsis",
+  "destination": "Miamy",
+  "originAr": "رمسيس",
+  "destinationAr": "ميامى",
+  "stopsAr": [
+   "رمسيس",
+   "ميامى"
+  ],
+  "serviceClass": "GoMini",
+  "durationMinutes": 210,
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-05",
+  "sourceUrl": "https://go-bus.com/api/getTrips?From=85&To=145&tripDate=07%2F12%2F2026",
+  "startFrom": 365,
+  "earliestDeparture": "14:00",
+  "departureCount": 3
+ }
+]
