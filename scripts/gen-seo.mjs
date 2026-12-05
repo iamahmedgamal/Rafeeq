@@ -1,5 +1,5 @@
 // Generates static, indexable public pages (Arabic) into public/. Run: npm run seo
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { BUILTIN } from '../src/data/services.js'
 import { verifiedGuideFees } from '../src/site/settings.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
@@ -65,11 +65,15 @@ write('/services/', page({
 }))
 urls.push('/services/')
 
+// The About credit line and its link come from src/data/licences.json, so the page
+// and the licences page cannot drift apart.
+const licencesAbout = JSON.parse(readFileSync(new URL('../src/data/licences.json', import.meta.url), 'utf8')).about
+
 const simple = [
   ['/transit/', 'دليل المواصلات في مصر', 'مترو القاهرة والقطار الكهربائي والمونوريل والأتوبيس الترددي والقطارات والسوبر جيت.', '<h1>دليل المواصلات في مصر</h1><p>تصفح أدلة المترو والقطار الكهربائي والمونوريل والأتوبيس الترددي، وقراءات قطارات مرتبطة بتاريخها داخل تطبيق رفيق. التغطية والمواعيد والأسعار مش كلها متحققة أو لحظية؛ راجع المشغل قبل السفر.</p><p class="note">مصادر وروابط المراجعة وحدود التحقق موجودة في الشاشات ذات الصلة داخل التطبيق.</p>'],
   ['/schools/', 'دليل المدارس في القاهرة والجيزة', 'ابحث عن مدارس القاهرة والجيزة وشروط التقديم والتحويل داخل تطبيق رفيق.', '<h1>دليل المدارس</h1><p>تصفح دليل المدارس وبوابات التقديم داخل تطبيق رفيق. بعض الحقول لها مصدر مستقل وبعضها لسه محتاج تأكيد، ومش كل مدرسة لها هاتف أو موقع دقيق متحقق.</p><p class="note">المصادر تشمل صفحات رسمية وأدلة مرجعية. المصدر والتاريخ وحدود كل حقل موضحين حيث تتوفر الأدلة.</p>'],
   ['/help/', 'مساعدة رفيق', 'أسئلة وإجابات عن استخدام تطبيق رفيق.', '<h1>مساعدة</h1><h2>هل التطبيق مجاني؟</h2><p>نعم، الخدمات الأساسية مجانية، وبرو اختياري وحدود مزاياه موضحة داخل التطبيق.</p><h2>هل مستندات الخزنة ترفع للإنترنت؟</h2><p>لا، صور المستندات تبقى على جهازك. التشفير مرتبط بتفعيل قفل الخزنة برقم سري؛ بعض الملفات القديمة غير المقفلة قد تكون محفوظة من غير تشفير.</p><h2>كيف أبلغ عن معلومة خاطئة؟</h2><p>من داخل التطبيق عبر «تواصل معنا».</p><p><a href="/privacy">الخصوصية</a> · <a href="/delete-account">حذف الحساب وحدوده</a></p>'],
-  ['/about/', 'عن رفيق', 'رفيق تطبيق مصري مستقل يجمع الخدمات الحكومية والمواصلات والعبادات في مكان واحد.', '<h1>عن رفيق</h1><p>رفيق تطبيق مجاني يساعدك في الخدمات الحكومية والمواصلات والمصحف. معاك في كل خطوة.</p>']
+  ['/about/', 'عن رفيق', 'رفيق تطبيق مصري مستقل يجمع الخدمات الحكومية والمواصلات والعبادات في مكان واحد.', '<h1>عن رفيق</h1><p>رفيق تطبيق مجاني يساعدك في الخدمات الحكومية والمواصلات والمصحف. معاك في كل خطوة.</p><p><a href="' + licencesAbout.page + '/">التراخيص والنسب</a></p>']
 ]
 for (const [path, title, desc, body] of simple) { write(path, page({ path, title, desc, body })); urls.push(path) }
 // Pages Play Console and users link to; they are static HTML in public/.

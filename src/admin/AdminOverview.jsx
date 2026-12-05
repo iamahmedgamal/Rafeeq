@@ -183,7 +183,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{dmyTime(new Date(androidRelease.publishedAt))}</time>}
           <a className="underline" href={androidRelease.apkUrl}>تحميل APK</a>
           {androidRelease.workflowRunId&&<a className="underline" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
-        </>:<span className="text-slate-500">بيانات النشر المتحقق مش متاحة حاليًا.</span>}
+        </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}
       </div>
       <div className="mb-4">
         {visibleQueue.length > 0 && <Card title="محتاج انتباهك" pad={false}>

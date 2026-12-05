@@ -1,6 +1,9 @@
 // Cloudflare Pages middleware: give unknown URLs a real 404 instead of a 200 SPA shell.
 // Real routes, assets, API paths and files with an extension fall through untouched.
 
+// A new page is not live until its path is in this list: the middleware runs before
+// Pages can serve an existing file, so a page that is missing here 404s even when
+// the file is deployed. tests/pagesMiddleware.test.mjs guards the service pages.
 const PAGE_ROUTES = new Set([
   "/",
   "/about",
