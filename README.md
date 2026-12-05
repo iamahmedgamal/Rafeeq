@@ -33,6 +33,8 @@ npm test              # اختبارات الوحدة واختبارات أما�
 npm run test:rules    # اختبارات قواعد Firestore على المحاكي (تحتاج Java 11+)
 ```
 
+> **PAGE_ROUTES**: أي صفحة عامة جديدة لازم تُضاف إلى `PAGE_ROUTES` في `functions/_middleware.js`، وإلا رجعت 404 على Cloudflare Pages. `tests/pagesMiddleware.test.mjs` بيفشل لو صفحة مولّدة ناقصة من القائمة.
+
 خطوات النشر والإعداد راجع `README_APK.md` و`docs/NOTIFICATION_QA.md` و`docs/RELEASE_READINESS.md`.
 
 ## النشر والأمان (Firebase & Vercel)
