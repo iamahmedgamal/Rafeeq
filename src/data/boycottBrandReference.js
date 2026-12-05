@@ -11934,7 +11934,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://indomie.com.eg/faqs/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    note: 'Verdict NO stands. Pitutur, an Indonesian outlet, reported on 27 November 2023 that the consumer site bdnaash had put Indomie and Indofood on a pro-Israel boycott list over an alleged link to Bumble and bumble (pitutur.id/food-travel/1403327980/). A list published by a consumer site is not a boycotted list for R-16, Ahmed\'s ruling of 5 December 2026, and nothing behind that claim is an Israeli entity or a boycotted stake, so the claim is recorded here rather than left unmentioned, and it does not flip the row.',
     tierSource: 'transcript'
   },
   {
@@ -12142,6 +12142,15 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://www.amazon.eg/-/en/Molped-Extra-Hygiene-Family-Pack/dp/B0BSXRRMMX',
     checkedAt: '2026-12-05',
     note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    tierSource: 'transcript'
+  },
+  {
+    brand: 'Betadine',
+    company: 'iNova Pharmaceuticals (Singapore) - TPG Inc. (USA) majority shareholder',
+    tier: 'us-parent-rule',
+    source: 'https://inovapharma.com/about/ownership/',
+    checkedAt: '2026-12-05',
+    note: 'New row, written after both the owner and the Israeli record were explained. Betadine moved from Mundipharma to iNova, which launched it in Egypt in March 2026 and lists an Egypt office in New Cairo. Sold at Egyptian pharmacies: the 120 ml solution was EGP 85 when the price page was re-read on 5 December 2026.',
     tierSource: 'transcript'
   },
   {

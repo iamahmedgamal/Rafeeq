@@ -1237,6 +1237,7 @@ export const BRAND_ALIASES = {
   'hawaa': ['مكرونة حواء'],
   'tabasco': ['تاباسكو'],
   'kdd': ['كي دي دي'],
+  'betadine': ['بيتادين', 'بيتادين مطهر'],
 }
 const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
 export const normalizeBrandAlias = aliasKey
