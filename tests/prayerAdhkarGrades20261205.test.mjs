@@ -48,7 +48,8 @@ const REMOVED = {
   e_hasbi: 'Abu Dawud 5081 — mawdu‘ per al-Albani (seven-times virtue)',
   m_ma_asbah: 'Abu Dawud 5073 — da‘if per al-Albani',
   e_ma_amsa: 'Abu Dawud 5073 — da‘if per al-Albani',
-  m_salawat: 'tenfold salawat — da‘if (Silsilah Da‘ifa 5788, al-Albani retracted his hasan)'
+  m_salawat: 'tenfold salawat — da‘if (Silsilah Da‘ifa 5788, al-Albani retracted his hasan)',
+  d_enter_home: 'Abu Dawud 5096 — da‘if per al-Albani (entering the house)'
 }
 
 test('every audited dhikr is present, and its ref names the source it was verified against', () => {
@@ -63,6 +64,20 @@ test('no da‘if or mawdu‘ narration is in the set', () => {
   for (const [id, why] of Object.entries(REMOVED)) {
     assert.equal(ADHKAR.find(entry => entry.id === id), undefined, `${id} is back in the set: ${why}`)
   }
+})
+
+test('a disputed grading is named in the row, not resolved silently', () => {
+  const kursi = ADHKAR.find(entry => entry.id === 'p_kursi')
+  assert.ok(kursi && kursi.ref.includes('ضعّفه الألباني') && kursi.ref.includes('حسّنه'), `p_kursi should name both sides: ${kursi && kursi.ref}`)
+  const market = ADHKAR.find(entry => entry.id === 'tr_market')
+  assert.ok(market && market.ref.includes('ضعّفه الألباني') && market.ref.includes('صحّحه آخرون'), `tr_market should name both sides: ${market && market.ref}`)
+})
+
+test('a dhikr whose count is not established is shown once', () => {
+  const item = ADHKAR.find(entry => entry.id === 's_qini')
+  assert.ok(item)
+  assert.equal(item.count, 1, 'al-Albani grades it sahih without the three repetitions')
+  assert.ok(item.ref.includes('دون ذكر الثلاث'), `s_qini ref should say so: ${item.ref}`)
 })
 
 test('the counts that the narrations pin down are the counts the app shows', () => {
