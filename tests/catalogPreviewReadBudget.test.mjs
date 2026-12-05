@@ -48,17 +48,18 @@ test('a preview reads its before-state in one batch request instead of one read 
   assert.equal(calls.filter(item=>item.url.startsWith(base+'/services/')).length,0,'no per-row document read')
 }))
 
-test('a bundled http link on a field the patch did not send fails only its own row and says where the field came from',()=>withEnv(async()=>{
+test('an http link the patch did not send fails only its own row and says where the field came from',()=>withEnv(async()=>{
   mockFetch(async(text,init)=>{
-    if(text.endsWith(':batchGet'))return Response.json(JSON.parse(init.body).documents.map(name=>({missing:name})))
-    throw Error('Unexpected request '+text)
+    if(!text.endsWith(':batchGet'))throw Error('Unexpected request '+text)
+    const [name]=JSON.parse(init.body).documents
+    return Response.json([{found:{name,updateTime:'2026-12-01T00:00:00Z',fields:{name:{stringValue:'تجديد رخصة القيادة الخاصة'},link:{stringValue:'http://old.example.test/license11.html'}}}}])
   })
-  const res=await call({action:'catalog_preview',kind:'services',rows:[row('تجديد رخصة القيادة',{id:'driving',fees:[{label:'رسم',price:'10'}]})]})
+  const res=await call({action:'catalog_preview',kind:'services',rows:[row('تجديد رخصة القيادة الخاصة',{id:'driving',fees:[{label:'رسم',price:'10'}]})]})
   assert.equal(res.code,200,'one unusable row must not fail the batch with a 503')
   const [record]=res.value.rows
   assert.equal(record.status,'invalid')
   assert.match(record.error,/driving/)
-  assert.match(record.error,/الصف المدمج/)
+  assert.match(record.error,/التعديل السحابي المحفوظ/)
   assert.equal(res.value.batchId,'','nothing was staged')
 }))
 
