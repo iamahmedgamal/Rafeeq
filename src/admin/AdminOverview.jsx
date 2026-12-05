@@ -34,6 +34,7 @@ const QUEUES = [
 export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, totalEgp, totalUsd, aiStats, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
   const metricNow = useMetricClock()
   const [range, setRange] = useState('launch')
+  const [chartView, setChartView] = useState('first')
   const [events, setEvents] = useState(null)
   const [authStats, setAuthStats] = useState(null)
   const [authErr, setAuthErr] = useState('')
@@ -139,6 +140,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
   const visibleQueue = queue.filter(item => { const c = queueCounts[item.tab]; return c?.value == null || c.value > 0 })
   const openTickets = queueCounts.tickets?.value
+  const queueNeeds = (() => { const vals = queue.map(item => queueCounts[item.tab]?.value).filter(v => typeof v === 'number'); return vals.length ? vals.reduce((a, b) => a + b, 0) : null })()
   const sources = d.sources || {}
   const status = key => sourceMessage(sources[key] || 'not_requested')
   const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في عينة التطبيق، حتى 1000 سجل' : status('users')
@@ -190,14 +192,15 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           </ul>
         </Card>}
       </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         <Stat label={`سجلات المستخدمين ${LAUNCH_LABEL}`} value={fmtNum(total)} icon={Users} foot={status('users') || 'سجلات مستخدمين محفوظة في التطبيق، مش حسابات دخول. حذف السجل مش بيمسح الحساب.'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?'من عينة المستخدمين المحمّلة فقط، مش كل السجلات ومش اتصال حي':status('users')} />
-        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
-        <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat label="طوابير تحتاج إجراء" value={queueNeeds == null ? '—' : fmtNum(queueNeeds)} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueNeeds == null ? sourceMessage(familyStates.queues?.state || 'not_requested') : 'مجموع الطوابير اللي ليها عدد محمّل. صفر معناه صفر فعلاً، والشرطة معناها لسه مش متقاس'} />
       </div>
       <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">مؤشرات تانية</summary>
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+        <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
         <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?(familyStates.queues?.state==='loading'?'loading':'not_requested'):'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
         <Stat label="زوار بدون حساب" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?'حسب السجل المحفوظ في عينة التطبيق، حتى 1000 سجل':status('users')} />
@@ -208,15 +211,16 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <ManualPresence />
       <div className="mt-4 grid grid-cols-1 gap-4">
-        <Card title="أول ظهور في السجلات يومياً" subtitle={`${rangeLabel} بتوقيت القاهرة من سجلات التطبيق المحمّلة، مش تاريخ إنشاء الحساب`}>
-          {d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />}
+        <Card title={chartView === 'first' ? 'أول ظهور في السجلات يومياً' : 'نشاط التطبيق يومياً'} subtitle={chartView === 'first' ? `${rangeLabel} بتوقيت القاهرة من سجلات التطبيق المحمّلة، مش تاريخ إنشاء الحساب` : `أحداث استخدام مسجلة، مش أشخاص فريدين · ${rangeLabel} بتوقيت القاهرة من أحدث ${eventsCap} حدث`}>
+          <div className="mb-3 inline-flex rounded-xl border border-line p-0.5 text-xs font-bold dark:border-night-line" role="group" aria-label="نوع الرسم">
+            <button type="button" aria-pressed={chartView === 'first'} onClick={() => setChartView('first')} className={'rounded-lg px-3 py-1.5 ' + (chartView === 'first' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>أول ظهور</button>
+            <button type="button" aria-pressed={chartView === 'events'} onClick={() => setChartView('events')} className={'rounded-lg px-3 py-1.5 ' + (chartView === 'events' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>الأحداث</button>
+          </div>
+          {chartView === 'first' ? (d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />) : (events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />)}
         </Card>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
-        <Card className="xl:col-span-2" title="نشاط التطبيق يومياً" subtitle={`أحداث استخدام مسجلة، مش أشخاص فريدين · ${rangeLabel} بتوقيت القاهرة من أحدث ${eventsCap} حدث`}>
-          {events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />}
-        </Card>
         <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل في عينة التطبيق، مش كل الطرق المرتبطة'}>
           {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} scaleToTotal /> : <Empty title={status('users')} />}
           {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}

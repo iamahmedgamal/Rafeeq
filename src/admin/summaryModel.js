@@ -14,6 +14,8 @@ export function parseSummary(payload) {
   if (!Number.isFinite(asOf)) return null
   const ok = raw.ok && typeof raw.ok === 'object' ? raw.ok : {}
   const out = { asOf }
+  const rAt = when(raw.recordsAsOf)
+  out.recordsAsOf = Number.isFinite(rAt) ? rAt : null
   for (const k of KEYS) out[k] = ok[k] === false ? null : num(raw[k])
   return out
 }

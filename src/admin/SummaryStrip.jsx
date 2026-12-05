@@ -27,7 +27,8 @@ export default function SummaryStrip({ summary, state, onRefresh }) {
         </div>
       </div>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span>آخر تحديث {ageLabel(summary)}</span>
+        <span>حسابات الدخول: آخر تحديث {ageLabel(summary)}</span>
+        {s.recordsAsOf != null && Math.abs(s.recordsAsOf - s.asOf) > 60000 && <span>سجلات التطبيق: آخر تحديث {ageLabel({ asOf: s.recordsAsOf })}</span>}
         {stale && <Badge tone="warn">قديم</Badge>}
         {onRefresh && <button type="button" className="underline" onClick={onRefresh}>إعادة قراءة الملخص</button>}
       </p>
