@@ -29,10 +29,13 @@ test('owner-ruling renders exactly like an evidence-based boycott row', () => {
 test('every owner-ruling row records the ruling as its basis', () => {
   const rows = BOYCOTT_BRAND_REFERENCE.filter((r) => r.tier === 'owner-ruling')
   assert.ok(rows.length >= 51, `expected at least 51 owner-ruling rows, found ${rows.length}`)
+  // Owner rulings can land on more than one day: the 4 December batch, then Tim Hortons on 5 December 2026.
+  // The invariant is that each row carries its own ruling date, not that every row shares one date.
   for (const row of rows) {
-    assert.equal(row.checkedAt, '2026-12-04', row.brand)
     assert.equal(row.tierSource, 'transcript', row.brand)
-    assert.match(row.note, /Owner ruling 04\/12\/2026/, row.brand)
+    const ruling = row.note.match(/Owner ruling (\d{2})\/(\d{2})\/(\d{4})/, row.brand)
+    assert.ok(ruling, `${row.brand}: note does not name the ruling date`)
+    assert.equal(row.checkedAt, `${ruling[3]}-${ruling[2]}-${ruling[1]}`, row.brand)
   }
 })
 

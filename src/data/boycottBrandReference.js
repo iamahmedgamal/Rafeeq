@@ -640,18 +640,18 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Burger King Egypt',
     company: 'Restaurant Brands International (Canada) / Burger King Corporation (US)',
     tier: 'us-parent-rule',
-    source: 'https://www.elmenus.com/cairo/burger-king-3la7',
+    source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'YES. Franchise of an American brand = boycotted under Ahmed\'s standing rule. Egyptian presence confirmed (elmenus.com Cairo listing). Owner field made consistent across the RBI rows (BX396-RBI, 2026-12-05): it read Restaurant Brands International / Burger King (US). The group is now named first and the brand company after it, the same shape on all three, because the basis applies R-15 to the brand company while the group is what the rows share. Verdict untouched. verdict_entity set (BX398-DUPLICATES-2, 2026-12-05): Burger King Corporation (US). Under R-15 the verdict follows the brand company, so the consistency check groups this row by that entity and not by the group it sits under. Verdict untouched.',
+    note: 'Basis rewritten for the group rule; verdict and tier unchanged. Source of the ruling: the owner own WhatsApp message of 5 December 2026 at 13:02 EET.',
     tierSource: 'transcript'
   },
   {
     brand: 'Popeyes Egypt',
     company: 'Restaurant Brands International (Canada) / Popeyes Louisiana Kitchen (US)',
     tier: 'us-parent-rule',
-    source: 'https://www.cairo360.com/ar/venue/%D9%85%D8%B7%D8%A7%D8%B9%D9%85/%D8%A8%D9%88%D8%A8%D8%A7%D9%8A%D8%B2-popeyes/',
+    source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'YES. Franchise of an American brand = boycotted under Ahmed\'s standing rule. Egyptian presence confirmed. Owner field made consistent across the RBI rows (BX396-RBI, 2026-12-05): it read Restaurant Brands International / Popeyes (US). The group is now named first and the brand company after it, the same shape on all three, because the basis applies R-15 to the brand company while the group is what the rows share. Verdict untouched. verdict_entity set (BX398-DUPLICATES-2, 2026-12-05): Popeyes Louisiana Kitchen (US). Under R-15 the verdict follows the brand company, so the consistency check groups this row by that entity and not by the group it sits under. Verdict untouched.',
+    note: 'Basis rewritten for the group rule; verdict and tier unchanged. Source of the ruling: the owner own WhatsApp message of 5 December 2026 at 13:02 EET.',
     tierSource: 'transcript'
   },
   {
@@ -4024,10 +4024,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     brand: 'Tim Hortons',
     company: 'Restaurant Brands International (Canada) / Tim Hortons (Canada)',
-    tier: 'not-boycotted-verified',
+    tier: 'owner-ruling',
     source: 'https://linkedin.com/company/tim-hortons-mena',
     checkedAt: '2026-12-05',
-    note: 'NO. Tim Hortons is Canadian (RBI). Israeli registry search read live: collisions only (Burgers Bar 513563494, T.I.M Pizza 516104478, Timo Italiano 516631538). Operates in Egypt (Tim Hortons MENA). Ownership citation added (BX390-OWNER-CITE-4, 2026-12-05): https://www.rbi.com/English/brands/ (names Tim Hortons), read live, so the row no longer rests on a marketplace listing alone. Owner field made consistent across the RBI rows (BX396-RBI, 2026-12-05): it read Restaurant Brands International (Canada). The group is now named first and the brand company after it, the same shape on all three, because the basis applies R-15 to the brand company while the group is what the rows share. Verdict untouched. verdict_entity set (BX398-DUPLICATES-2, 2026-12-05): Tim Hortons (Canada). Under R-15 the verdict follows the brand company, so the consistency check groups this row by that entity and not by the group it sits under. Verdict untouched.',
+    note: 'Owner ruling 05/12/2026. Verdict changed from NO to YES on Ahmed\'s 5 December 2026 ruling that the parent group\'s status decides. The earlier NO rested on the brand-company reading, which he replaced. Source of the ruling: the owner own WhatsApp message of 5 December 2026 at 13:02 EET.',
     tierSource: 'transcript'
   },
   {
