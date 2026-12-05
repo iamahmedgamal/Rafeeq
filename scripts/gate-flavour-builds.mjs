@@ -31,8 +31,14 @@ const IGNORED_CHUNK = /^(Admin|admin)/
 const FULL_HEAP_MB = 1600
 
 let failures = 0
+let killed = 0
 const ok = msg => console.log('PASS ' + msg)
 const bad = msg => { failures += 1; console.log('FAIL ' + msg) }
+// A kernel kill is this box running out of RAM, not a defect in the build. Say so where the gate output is read.
+const BOX_NOTE = 'FAILS ON THIS BOX: the build peaked at about 1.36 GB against 1982 MB of RAM with no swap, and the ' +
+  'kernel killed it. The result depends on the page cache, so it is not reproducible here and this box cannot be the ' +
+  'gate for it. Not a code defect: run step two on a runner with at least about 2 GB free. See docs/BUILD-MEMORY.md.'
+const reportBuildFailure = err => { bad(err.message); if (err.killed) { killed += 1; console.log(BOX_NOTE) } }
 
 function build({ play, heapMb }) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), play ? 'rf-play-' : 'rf-full-'))
@@ -49,7 +55,9 @@ function build({ play, heapMb }) {
   } catch (err) {
     const detail = String(err.stderr || err.message || err).trim().split('\n').slice(-4).join(' / ')
     fs.rmSync(out, { recursive: true, force: true })
-    throw new Error((play ? 'play' : 'full') + ' flavour build failed: ' + detail)
+    const wrapped = new Error((play ? 'play' : 'full') + ' flavour build failed: ' + detail)
+    wrapped.killed = err.signal === 'SIGKILL' || /Killed|SIGKILL/.test(detail)
+    throw wrapped
   }
   const seconds = Math.round((Date.now() - started) / 1000)
   const dir = path.join(out, 'assets')
@@ -69,7 +77,7 @@ try {
   if (full.chunks.some(f => /^Family-/.test(f))) ok('full flavour keeps the Family hub chunk')
   else bad('full flavour has no Family- chunk')
 } catch (err) {
-  bad(err.message)
+  reportBuildFailure(err)
 }
 
 try {
@@ -81,8 +89,11 @@ try {
   if (play.chunks.some(f => /^Family-/.test(f))) bad('Family hub chunk must not exist in the Play bundle')
   else ok('Play bundle has no Family- chunk')
 } catch (err) {
-  bad(err.message)
+  reportBuildFailure(err)
 }
 
-if (failures) { console.log('FLAVOUR BUILD GATE FAILS (' + failures + ' failed)'); process.exit(1) }
+if (failures) {
+  console.log('FLAVOUR BUILD GATE FAILS (' + failures + ' failed' + (killed ? ', including a kernel kill: see FAILS ON THIS BOX' : '') + ')')
+  process.exit(1)
+}
 console.log('FLAVOUR BUILD GATE PASS')
