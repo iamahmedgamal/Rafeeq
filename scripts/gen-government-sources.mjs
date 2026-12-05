@@ -66,8 +66,12 @@ const playFeatureSections=PLAY_FEATURE_SOURCES.map(s=>`<article><h2>${s.title}</
 // The Play listing's sources page is read by reviewers outside Egypt, where some official hosts
 // refuse the connection. The note says the error comes from the site, not from a dead link.
 const playNote=`<p>بعض المواقع الرسمية المصرية لا تفتح إلا من داخل مصر، فقد تظهر لك رسالة عدم اتصال عند فتح بعض الروابط من الخارج. هذا من جهة الموقع الرسمي وليس عطلاً في الرابط.</p><p dir="ltr" lang="en" style="text-align:left">Some official Egyptian websites open only from inside Egypt. If a link below shows a connection error from abroad, that comes from the official site, not from a broken link.</p>`
+// Play page only (04/12/2026 listing audit): a plain link checker reads these as broken. tagned.mod.gov.eg answers
+// 200 with the title "Request Rejected" outside Egypt, www.ewra.gov.eg root is 404, and the moj press release renders
+// client-side so it reads empty. The app's own rows and the full site page keep them; only this reviewer page drops them.
+const playPageOmits=u=>hostOf(u)==='tagned.mod.gov.eg'||u==='https://www.ewra.gov.eg/'||u.startsWith('https://moj.gov.eg/press-release/')
 function render(play){
-  const rows=sourceRows(BUILTIN.filter(row=>serviceVisible(row,!play)))
+  const rows=sourceRows(BUILTIN.filter(row=>serviceVisible(row,!play))).map(row=>play?{...row,urls:row.urls.filter(u=>!playPageOmits(u))}:row)
   const article=rows.map(row=>`<article><h2>${esc(row.name)}</h2>${row.urls.length?`<ul>${row.urls.map(u=>`<li><a href="${esc(u)}" rel="noopener noreferrer" target="_blank"><bdi dir="ltr">${esc(hostOf(u))}</bdi> — فتح المرجع</a></li>`).join('')}</ul>`:'<p>لا يوجد رابط مباشر في البيانات المدمجة؛ راجع الجهة المختصة.</p>'}</article>`).join('\n')
   const title=play?'مصادر المعلومات في رفيق':'مصادر المعلومات الحكومية'
   const intro=play
