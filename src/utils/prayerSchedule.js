@@ -1,4 +1,4 @@
-import { fetchPrayerCalendar, localDateKey } from './prayerCalendar.js'
+import { deviceTimeZone, fetchPrayerCalendar, localDateKey } from './prayerCalendar.js'
 import { resolveDeviceCity } from './freeApis.js'
 import { prayerCityLabel } from './prayerCities.js'
 
@@ -50,7 +50,7 @@ export function readPrayerSchedule(location) {
 
 export function loadPrayerSchedule(location, now = new Date()) {
   const cached = readPrayerSchedule(location)
-  const today = localDateKey(now, cached.snapshot?.timezone || PRAYER_TIMEZONE)
+  const today = localDateKey(now, cached.snapshot?.timezone || deviceTimeZone())
   if (cached.snapshot?.dateKey === today && cached.calendar?.some(day => day.dateKey > today)) {
     return Promise.resolve(cached)
   }
