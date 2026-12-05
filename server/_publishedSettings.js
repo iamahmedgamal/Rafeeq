@@ -37,6 +37,8 @@ export async function handlePublishedSettings(req,res) {
   }
   const account=getServiceAccount()
   if(!account)return res.status(503).json({error:'حفظ الإعدادات مش متاح حاليًا.'})
+  // Which step failed. The catch used to swallow the cause, so a 503 from any stage looked the same.
+  let stage='token'
   try{
     const root=`projects/${account.project_id}/databases/(default)/documents`
     const base='https://firestore.googleapis.com/v1/'+root
@@ -44,6 +46,7 @@ export async function handlePublishedSettings(req,res) {
     const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
     let input=value,restoreDocument=null
     if(version){
+      stage='restore'
       const published=await fetch(`${base}/settings/${kind}/versions/${version}`,{headers})
       if(!published.ok)return res.status(404).json({error:'النسخة مش موجودة.'})
       restoreDocument=await published.json()
@@ -52,13 +55,15 @@ export async function handlePublishedSettings(req,res) {
     }
     const normalized=validatePublication(kind,input)
     if(!normalized)return res.status(400).json({error:'راجع الحقول والحدود قبل النشر.'})
+    stage='read'
     const current=await fetch(`${base}/settings/${kind}`,{headers})
-    if(!current.ok&&current.status!==404)throw new Error('settings unavailable')
+    if(!current.ok&&current.status!==404)throw new Error('settings read '+current.status)
     const document=current.ok?await current.json():null
     if((document?fromFsDoc(document).version||'':'')!==baseVersion)return res.status(409).json({error:'فيه نسخة أحدث. حدّث الصفحة وراجعها قبل النشر.'})
     const id=randomUUID()
     const publishedAt=new Date().toISOString()
     const publicValue=kind==='cardTemplates'?{...normalized,templates:normalized.templates.filter(row=>row.published)}:kind==='profileAssets'?{...normalized,assets:normalized.assets.filter(row=>row.enabled)}:normalized
+    stage='commit'
     const result=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes:[
       ...(restoreDocument?[{verify:restoreDocument.name,currentDocument:{updateTime:restoreDocument.updateTime}}]:[]),
       partialUpdateWrite(`${root}/settings/${kind}`,{...publicValue,version:id,publishedAt},document?{updateTime:document.updateTime}:{exists:false}),
@@ -67,7 +72,9 @@ export async function handlePublishedSettings(req,res) {
     ]})})
     if(!result.ok)return res.status(409).json({error:'النشر ما اتأكدش. حدّث الصفحة وحاول تاني.'})
     return res.status(200).json({ok:true,version:id})
-  }catch{
-    return res.status(503).json({error:'تعذر حفظ الإعدادات.'})
+  }catch(e){
+    const stageWord={token:'الاتصال بـ Google',restore:'قراءة النسخة',read:'قراءة الإعدادات الحالية',commit:'الكتابة'}[stage]||stage
+    console.error('published_settings_failed',stage,String(e?.message||e))
+    return res.status(503).json({error:`تعذر حفظ الإعدادات. (المرحلة: ${stageWord})`,stage})
   }
 }
