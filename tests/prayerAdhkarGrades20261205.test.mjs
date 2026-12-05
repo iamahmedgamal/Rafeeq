@@ -66,11 +66,25 @@ test('no da‘if or mawdu‘ narration is in the set', () => {
   }
 })
 
+test('the morning and evening endings of the same du‘a are not swapped', () => {
+  // Tirmidhi 3391: in the morning «وإليك المصير», in the evening «وإليك النشور».
+  const morning = ADHKAR.find(entry => entry.id === 'm_bika_asbahna')
+  const evening = ADHKAR.find(entry => entry.id === 'e_bika_amsayna')
+  assert.ok(morning && evening)
+  assert.match(morning.text, /الْمَصِيرُ\.$/, `morning should end with المصير: ${morning.text.slice(-40)}`)
+  assert.match(evening.text, /النُّشُورُ\.$/, `evening should end with النشور: ${evening.text.slice(-40)}`)
+})
+
 test('a disputed grading is named in the row, not resolved silently', () => {
   const kursi = ADHKAR.find(entry => entry.id === 'p_kursi')
   assert.ok(kursi && kursi.ref.includes('ضعّفه الألباني') && kursi.ref.includes('حسّنه'), `p_kursi should name both sides: ${kursi && kursi.ref}`)
   const market = ADHKAR.find(entry => entry.id === 'tr_market')
   assert.ok(market && market.ref.includes('ضعّفه الألباني') && market.ref.includes('صحّحه آخرون'), `tr_market should name both sides: ${market && market.ref}`)
+})
+
+test('the clothing du‘a carries its number, the second half of Abu Dawud 4023', () => {
+  const item = ADHKAR.find(entry => entry.id === 'tr_dress')
+  assert.ok(item && item.ref.includes('4023'), `tr_dress should name Abu Dawud 4023: ${item && item.ref}`)
 })
 
 test('a dhikr whose count is not established is shown once', () => {
