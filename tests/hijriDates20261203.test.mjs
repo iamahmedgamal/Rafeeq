@@ -39,7 +39,13 @@ test('prayers screen formats the API Hijri with named months', () => {
 })
 test('home header shows named Hijri on the left beside the Gregorian date', () => {
   assert.match(homeSrc, /data-testid="home-hijri-date"/)
-  assert.match(homeSrc, /pt\?\.dateKey===todayKey&&pt\.hijri\?hijriApiToWords\(pt\.hijri\):hijriWords\(\)/)
+  assert.match(homeSrc, /pt\?\.dateKey===todayKey&&pt\.hijri\?hijriApiToWords\(pt\.hijri\):hijriWords\(new Date\(\),homeZone\)/)
+})
+test('home header dates follow the prayer location, not Cairo', () => {
+  assert.match(homeSrc, /const homeZone=pt\?\.timezone\|\|/)
+  assert.match(homeSrc, /weekdayAr\(new Date\(\),homeZone\)/)
+  assert.match(homeSrc, /dmyTime\(new Date\(\),\{time:false,timeZone:homeZone\}\)/)
+  assert.doesNotMatch(homeSrc, /weekdayAr\(\)|dmyTime\(new Date\(\),\{time:false\}\)|hijriWords\(\)/)
 })
 test('conversion stays on Aladhan numbers + Intl Umm al-Qura, no new libraries', () => {
   assert.match(fmtSrc, /islamic-umalqura/)

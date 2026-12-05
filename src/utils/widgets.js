@@ -37,9 +37,9 @@ export function buildWidgetSnapshot() {
   try {
     const {snapshot:cached,calendar:days}=readCachedPrayerSchedule()
     prayerCalendar = JSON.stringify(Array.isArray(days)?days:[])
-    const { today: parsed, timezone, next: nxt } = getDatedPrayerState(cached, days)
+    const { today: parsed, next: nxt } = getDatedPrayerState(cached, days)
     prayerDate = parsed?.dateKey || ''
-    prayerTimezone = cached?timezone:''
+    prayerTimezone = cached?.timezone || (Array.isArray(days) ? (days.find(d => d?.timezone)?.timezone || '') : '')
     prayerGov = cached?.gov || 'افتح رفيق لتحديث الموقع'
     if (parsed?.timings) {
       prayerFajr = String(parsed.timings.Fajr || '')
@@ -84,13 +84,13 @@ export function buildWidgetSnapshot() {
   } catch {}
 
   let prayerLat='',prayerLng=''
-  try{const sn=readCachedPrayerSchedule().snapshot;const m=String(sn?.coordTag||'').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/);if(m){prayerLat=m[1];prayerLng=m[2]}else if(sn){const c=PRAYER_CITY_COORDS[sn.city||'Cairo']||PRAYER_CITY_COORDS.Cairo;prayerLat=String(c[0]);prayerLng=String(c[1])}}catch{}
+  try{const sn=readCachedPrayerSchedule().snapshot;const m=String(sn?.coordTag||'').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/);if(m){prayerLat=m[1];prayerLng=m[2]}else if(sn){const c=PRAYER_CITY_COORDS[sn.city];if(c){prayerLat=String(c[0]);prayerLng=String(c[1])}}}catch{}
   let weatherLat='',weatherLng=''
   try{
     const gps=readCachedPrayerSchedule().snapshot
     const m=gps?.locationIsGps&&String(gps?.coordTag||'').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/)
     if(m){weatherLat=m[1];weatherLng=m[2]}
-    else{const c=PRAYER_CITY_COORDS[prayerCityPreference()||'Cairo']||PRAYER_CITY_COORDS.Cairo;weatherLat=String(c[0]);weatherLng=String(c[1])}
+    else{const c=PRAYER_CITY_COORDS[prayerCityPreference()];if(c){weatherLat=String(c[0]);weatherLng=String(c[1])}}
   }catch{}
   return {
     weatherLat,weatherLng,prayerLat,prayerLng,

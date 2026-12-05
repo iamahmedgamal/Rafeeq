@@ -57,8 +57,10 @@ export async function resolveDeviceCity(lat,lng) {
 
 export async function fetchLocalWeather(coords = null) {
   const hasCoords = coords && Number.isFinite(Number(coords.lat)) && Number.isFinite(Number(coords.lng))
-  const lat = hasCoords ? Number(coords.lat) : 30.0444
-  const lng = hasCoords ? Number(coords.lng) : 31.2357
+  // No coordinates means no known place: show no weather rather than borrowing Cairo's for the person's own location.
+  if (!hasCoords) return null
+  const lat = Number(coords.lat)
+  const lng = Number(coords.lng)
   const coordTag = `${lat.toFixed(2)},${lng.toFixed(2)}`
   const cached = readCache(WEATHER_KEY, WEATHER_TTL)
   if (cached?.fresh && cached.coordTag === coordTag && Boolean(cached.isGps) === Boolean(hasCoords)) {
@@ -76,9 +78,9 @@ export async function fetchLocalWeather(coords = null) {
     const json = await res.json()
     const temp = Math.round(json?.current?.temperature_2m ?? 0)
     const code = Number(json?.current?.weather_code ?? 0)
-    let city = hasCoords ? (coords.city || (cached?.coordTag === coordTag ? cached?.city : '')) : 'القاهرة'
-    if (hasCoords && !city) city=await resolveDeviceCity(lat,lng)
-    if (!city) city = hasCoords ? 'موقعك الحالي' : 'القاهرة'
+    let city = coords.city || (cached?.coordTag === coordTag ? cached?.city : '')
+    if (!city) city = await resolveDeviceCity(lat, lng)
+    if (!city) city = 'موقعك الحالي'
     const payload = {
       temp,
       label: wmoToArabic(code),
@@ -94,8 +96,6 @@ export async function fetchLocalWeather(coords = null) {
     return cached?.coordTag === coordTag && Boolean(cached.isGps) === Boolean(hasCoords) ? { ...cached, fromCache: true, stale: true } : null
   }
 }
-
-export const fetchCairoWeather = () => fetchLocalWeather(null)
 
 let exchangeRequest = null
 export function fetchExchangeRates(options = {}) {

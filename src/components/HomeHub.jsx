@@ -1,4 +1,4 @@
-import { prayerCityLabel } from '../utils/prayerCities'
+import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
 import { dmyTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
@@ -48,8 +48,13 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     const syncLocationData=async()=>{
       // no permission dialog on launch: use GPS only if already allowed, otherwise the saved city
       const pos=await getCoordsIfAllowed().catch(()=>({ok:false}))
-      const coords=pos?.ok&&Number.isFinite(pos.lat)&&Number.isFinite(pos.lng)?{lat:pos.lat,lng:pos.lng}:null
-      fetchLocalWeather(coords).then(w=>{if(live&&w)setWeather(w)}).catch(()=>{})
+      const savedCity=prayerCityPreference()
+      const savedCoords=PRAYER_CITY_COORDS[savedCity]
+      // GPS when it is already allowed, otherwise the governorate the person picked. With neither we show no
+      // weather at all rather than Cairo's, because that would read as the person's own location.
+      const coords=pos?.ok&&Number.isFinite(pos.lat)&&Number.isFinite(pos.lng)?{lat:pos.lat,lng:pos.lng}
+        :savedCoords?{lat:savedCoords[0],lng:savedCoords[1],city:prayerCityLabel(savedCity)}:null
+      fetchLocalWeather(coords).then(w=>{if(live)setWeather(w||null)}).catch(()=>{})
       if(!worshipActive||!live)return
       const cleared=await clearObsoleteGpsPrayerNotifications()
       if(!live)return
@@ -180,9 +185,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
   const Chev=lang==='en'?ChevronRight:ChevronLeft
 
-  const todayStr=`${weekdayAr()} ${dmyTime(new Date(),{time:false})}`
+  // Home dates follow the prayer location; with no cached schedule they follow the phone's own zone, never Cairo.
+  const homeZone=pt?.timezone||(typeof Intl!=='undefined'?Intl.DateTimeFormat().resolvedOptions().timeZone:'')
+  const todayStr=`${weekdayAr(new Date(),homeZone)} ${dmyTime(new Date(),{time:false,timeZone:homeZone})}`
   // Same calendar source as the prayers screen when the cache is fresh; Intl Umm al-Qura otherwise (verified identical).
-  const hijriToday=pt?.dateKey===todayKey&&pt.hijri?hijriApiToWords(pt.hijri):hijriWords()
+  const hijriToday=pt?.dateKey===todayKey&&pt.hijri?hijriApiToWords(pt.hijri):hijriWords(new Date(),homeZone)
   const align=lang==='en'?'text-left':'text-right'
 
   return <div className="rf-home space-y-4">

@@ -30,22 +30,32 @@ export function maskDmy(raw) {
   return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`
 }
 
-// Display a specific moment as dd/mm/yyyy (Cairo time), optionally followed by the time.
-export function dmyTime(value, { time = true, year = true } = {}) {
+// Zone the person is actually in: callers pass the prayer location's zone. An unknown or empty
+// zone falls back to the phone's own zone, never to Cairo.
+function displayZone(timeZone) {
+  if (!timeZone) return undefined
+  try { new Intl.DateTimeFormat('en', { timeZone }).format(0); return timeZone } catch { return undefined }
+}
+
+// Display a specific moment as dd/mm/yyyy (Cairo time unless the caller passes timeZone), optionally followed by the time.
+export function dmyTime(value, { time = true, year = true, timeZone = 'Africa/Cairo' } = {}) {
   if (value === null || value === undefined || value === '') return ''
   const d = value instanceof Date ? value : new Date(value)
   if (!Number.isFinite(d.getTime())) return ''
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d).map(p => [p.type, p.value]))
+  const zone = displayZone(timeZone)
+  const stamp = zone ? { timeZone: zone } : {}
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { ...stamp, day: '2-digit', month: '2-digit', year: 'numeric' }).formatToParts(d).map(p => [p.type, p.value]))
   const date = `${parts.day}/${parts.month}${year ? '/' + parts.year : ''}`
   if (!time) return date
-  return `${date} ${d.toLocaleTimeString('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit' })}`
+  return `${date} ${d.toLocaleTimeString('ar-EG-u-nu-latn', { ...stamp, hour: 'numeric', minute: '2-digit' })}`
 }
 
-// Weekday name in Arabic for a moment, Cairo time.
-export function weekdayAr(value = new Date()) {
+// Weekday name in Arabic for a moment, in the caller's zone (Cairo unless passed).
+export function weekdayAr(value = new Date(), timeZone = 'Africa/Cairo') {
   const d = value instanceof Date ? value : new Date(value)
   if (!Number.isFinite(d.getTime())) return ''
-  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone: 'Africa/Cairo', weekday: 'long' }).format(d)
+  const zone = displayZone(timeZone)
+  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { ...(zone ? { timeZone: zone } : {}), weekday: 'long' }).format(d)
 }
 
 // Arabic Hijri month names (1-12), the exact spellings Ahmed approved — the same list the prayer widget uses.
@@ -59,11 +69,13 @@ export function hijriApiToWords(str = '') {
   return name ? `${Number(m[1])} ${name} ${m[3]}` : String(str || '')
 }
 
-// Hijri date in words with Latin digits, no era suffix (Umm al-Qura calendar from the device, may differ by a day from the Egyptian sighting).
-export function hijriWords(value = new Date()) {
+// Hijri date in words with Latin digits, no era suffix, in the caller's zone (Cairo unless passed; the
+// Umm al-Qura calendar from the device may differ by a day from the Egyptian sighting).
+export function hijriWords(value = new Date(), timeZone = 'Africa/Cairo') {
   const d = value instanceof Date ? value : new Date(value)
   if (!Number.isFinite(d.getTime())) return ''
-  try { return new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric' }).format(d).replace(/\s*هـ\s*$/, '') } catch { return '' }
+  const zone = displayZone(timeZone)
+  try { return new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-latn', { ...(zone ? { timeZone: zone } : {}), day: 'numeric', month: 'long', year: 'numeric' }).format(d).replace(/\s*هـ\s*$/, '') } catch { return '' }
 }
 
 // One countdown format for home and the prayer tab: «متبقي 39 د», «متبقي 2 س و 12 د», «متبقي 3 س».
