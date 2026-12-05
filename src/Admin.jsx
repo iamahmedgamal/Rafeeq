@@ -41,7 +41,6 @@ import {addDoc,collection,deleteDoc,doc,documentId,getCountFromServer,getDoc,get
 import {auth,db} from './firebase'
 import {OWNER_EMAIL,OWNER_EMAILS} from './config'
 import {invalidateRefCache} from './utils/refCache'
-import {APP_VERSION,APP_BUILD} from './utils/updater'
 const AdminProfileAssets=lazy(()=>import('./admin/AdminProfileAssets'))
 const AdminCardsStudio=lazy(()=>import('./admin/AdminCardsStudio'))
 const AdminProducts=lazy(()=>import('./admin/AdminProducts'))
@@ -550,17 +549,14 @@ function AdminSession({s}){
   const NAV=[
     ['home','نظرة عامة','today',true],
     ['users','المستخدمون','people',can(s,'outbound')||can(s,'tickets')],
-    ['referrals','الدعوات','people',can(s,'analytics')||can(s,'settings')],
     ['staff','المشرفون والصلاحيات','people',top],
     ['community','المجتمع','community',canUseCommunityAdmin(s)],
     ['tickets',`الدعم الفني`,'community',can(s,'tickets'),openCount],
     ['msgs','الإشعارات والحملات','community',can(s,'outbound')],
-    ['ai','المساعد الذكي','community',can(s,'ai')||can(s,'settings')],
     ['services','الخدمات الحكومية','content',true],
     ['prices','أسعار الخدمات','content',can(s,'services')],
     ['radar','الرادار والبيانات','content',can(s,'services')],
     ['data','استيراد ومراجعة الدليل','content',can(s,'catalog')],
-    ['automation','المهام التلقائية','content',can(s,'services')||can(s,'settings')],
     ['transit','المواصلات','content',can(s,'catalog')],
     ['products','المنتجات','content',can(s,'catalog')||can(s,'services')],
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
@@ -656,6 +652,8 @@ function AdminSession({s}){
 
   const curNav=NAV.find(n=>n[0]===selectedTab)||NAV[0]
   const tab=curNav[0]
+  const [pubRelease,setPubRelease]=useState(null)
+  useEffect(()=>{if(tab!=='set')return;let live=true;fetch(apiUrl('/api/account?action=android_release')).then(r=>r.ok?r.json():null).then(v=>{if(live&&v&&v.version&&v.build)setPubRelease({version:v.version,build:v.build})}).catch(()=>{});return()=>{live=false}},[tab])
   const curGroup=(NAV_GROUPS.find(g=>g[0]===curNav[2])||[])[1]
   const go=k=>{
     if(!NAV.some(([key])=>key===k))return
@@ -1184,7 +1182,7 @@ function AdminSession({s}){
               <div><label className="mb-1 block text-xs font-bold">رابط تحميل الـ APK المباشر (GitHub Releases)</label><input className={inp} dir="ltr" value={apk} onChange={e=>setApk(e.target.value)} placeholder="https://github.com/.../releases/download/..."/></div>
               <div><label className="mb-1 block text-xs font-bold">رابط Google Play (عند النشر يتحول زر الموقع تلقائياً)</label><input className={inp} dir="ltr" value={playUrl} onChange={e=>setPlayUrl(e.target.value)} placeholder="https://play.google.com/store/apps/details?id=eg.rafeeq.app"/></div>
               <div><label className="mb-1 block text-xs font-bold">رسالة تنبيه عامة أعلى التطبيق (اختياري)</label><input className={inp} value={notice} onChange={e=>setNotice(e.target.value)} placeholder="اتركه فارغاً لإخفاء التنبيه"/></div>
-              <p className="text-xs font-bold text-brand">الإصدار الحالي في التطبيق: v{APP_VERSION} (Build {APP_BUILD})</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><input className={inp} dir="ltr" type="number" value={latestBuild} onChange={e=>setLatestBuild(e.target.value)} placeholder="أحدث رقم بناء OTA (مثال: 175)"/><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/></div>
+              <p className="text-xs font-bold text-brand">{pubRelease?<>آخر إصدار منشور: <bdi>v{pubRelease.version} (Build {pubRelease.build})</bdi>. بيتغير من شاشة الإصدارات.</>:'آخر إصدار منشور مش متاح حاليًا. بيتغير من شاشة الإصدارات.'}</p><input className={inp} dir="ltr" value={bundleUrl} onChange={e=>setBundleUrl(e.target.value)} placeholder="رابط حزمة التحديث الداخلي dist.zip (اختياري)"/>
               <div><label className="mb-1 block text-xs font-bold">وصف تاريخ التعريفة للنسخ القديمة</label><input className={inp} value={tariffsUpdatedAt} onChange={e=>setTariffsUpdatedAt(e.target.value)} placeholder="مثال: نوفمبر 2026"/></div>
               <div className="space-y-2 rounded-xl border border-line p-3 dark:border-night-line">
                 <h4 className="text-sm font-bold">مصادر تعريفات المرافق</h4>

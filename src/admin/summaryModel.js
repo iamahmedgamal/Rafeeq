@@ -22,8 +22,9 @@ export function ageLabel(s, now = Date.now()) {
   if (!s) return ''
   const m = Math.max(0, Math.floor((now - s.asOf) / 6e4))
   if (m < 1) return 'من أقل من دقيقة'
-  if (m < 60) return `من ${m} دقيقة`
+  const unit = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`)
+  if (m < 60) return `منذ ${unit(m, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة')}`
   const h = Math.floor(m / 60)
-  return h < 24 ? `من ${h} ساعة` : `من ${Math.floor(h / 24)} يوم`
+  return h < 24 ? `منذ ${unit(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة')}` : `منذ ${unit(Math.floor(h / 24), 'يوم', 'يومين', 'أيام', 'يوم')}`
 }
 export function readCache(text) { try { return parseSummary({ summary: JSON.parse(text) , asOf: JSON.parse(text)?.asOf }) } catch { return null } }

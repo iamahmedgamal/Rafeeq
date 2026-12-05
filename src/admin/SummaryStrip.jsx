@@ -11,7 +11,7 @@ export default function SummaryStrip({ summary, state, onRefresh }) {
       </p></Card>)
   }
   const stale = isStale(summary), s = summary
-  const items = [['كل المستخدمين', s.usersTotal], ['سجّلوا بحساب Google', s.usersGoogle], ['زوار بدون حساب', s.usersAnonymous], ['التثبيتات', s.installs], ['الأحداث', s.eventsTotal]]
+  const items = [['حسابات من الإطلاق', s.usersTotal], ['سجّلوا بحساب Google', s.usersGoogle], ['حسابات بدون مزوّد دخول', s.usersAnonymous], ['التثبيتات', s.installs], ['الأحداث', s.eventsTotal]]
   return (
     <Card className="mb-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
@@ -19,9 +19,9 @@ export default function SummaryStrip({ summary, state, onRefresh }) {
           <div key={label}><p className="text-xs text-slate-500 dark:text-slate-400">{label}</p><p className="rf-num text-xl font-bold">{fmt(v)}</p></div>))}
       </div>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span>حسابات الدخول: آخر تحديث {ageLabel(summary)}</span>
+        <span>حسابات الدخول: آخر تحديث {ageLabel(summary)}. الأرقام محفوظة، مش قراءة جديدة.</span>
         {stale && <Badge tone="warn">قديم</Badge>}
-        {onRefresh && <button type="button" className="underline" onClick={onRefresh}>إعادة قراءة الملخص</button>}
+        {onRefresh && <button type="button" className="underline" onClick={onRefresh}>إعادة قراءة الملخص المحفوظ</button>}
       </p>
     </Card>)
 }

@@ -819,22 +819,7 @@ html.dark:has(.rf-admin-shell) { background-color: #070B14; }
   background: linear-gradient(135deg, #22D3EE, #8B5CF6) !important;
   color: #04101f !important;
 }
-/* KPI tiles: gradient number and a thin accent bar at the bottom, as in the concept. */
-.dark .rf-admin-shell .rf-a-stat { position: relative; overflow: hidden; }
-.dark .rf-admin-shell .rf-a-stat::after {
-  content: ''; position: absolute; inset-inline: 16px; bottom: 10px; height: 3px; border-radius: 3px;
-  background: linear-gradient(90deg, #22D3EE, #8B5CF6, #D946EF); opacity: .85;
-}
-.dark .rf-admin-shell .rf-a-stat { padding-bottom: 26px; }
-.dark .rf-admin-shell .rf-a-stat .rf-a-stat-num bdi {
-  display: inline-block;
-  background: linear-gradient(90deg, #67E8F9, #C4B5FD);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
-}
-@media (forced-colors: active) {
-  .dark .rf-admin-shell .rf-a-stat .rf-a-stat-num bdi { -webkit-text-fill-color: currentColor; color: CanvasText; background: none; }
-}
+/* KPI tiles: plain number, no accent bar (one number vocabulary per screen). */
 /* Top bar, title banner and table heads follow the navy concept instead of the old teal. */
 html.dark .rf-admin-shell header.sticky {
   background: rgb(10 16 30 / .78) !important;
