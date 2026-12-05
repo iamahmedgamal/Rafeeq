@@ -74,7 +74,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
     try{
       const result=await adminApi('/api/account',{action:'publish_settings',kind:'productCriteria',baseVersion:criteria?.version||'',value:{required:candidateCriteria}})
       if(result.ok)await loadCriteria()
-      setMessage(result.ok?'المعايير الجديدة اتنشرت.':result.error)
+      setMessage(result.ok?(result.version?`المعايير الجديدة اتنشرت. معرّف النسخة: ${result.version}.`:'المعايير الجديدة اتنشرت.'):result.error)
     }finally{setBusy(false)}
   }
   const pageSuggestions=async(append=false)=>{

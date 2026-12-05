@@ -80,7 +80,7 @@ export default function AdminCardsStudio(){
       const result=await adminApi('/api/account',{action:'publish_settings',kind:'cardTemplates',baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore,expectedRestoreValue:approved.restoreValue}:{value:approved.value})})
       if(result.ok){
         if(!approved.onlyDaily){setDraft(empty);setEditing('');setPreview(null)}
-        setReview(null);await refresh();setMessage('تم حفظ نسخة جديدة.')
+        setReview(null);await refresh();setMessage(result.version?`تم حفظ نسخة جديدة. معرّف النسخة: ${result.version}.`:'تم حفظ نسخة جديدة.')
       }else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
     }finally{lock.current=false;setBusy(false)}
   }

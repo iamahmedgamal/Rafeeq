@@ -117,7 +117,7 @@ export default function AdminProfileAssets() {
     const approved=review
     try{
       const result=await adminApi('/api/account',{action:'publish_settings',kind:'profileAssets',baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore,expectedRestoreValue:approved.restoreValue}:{value:approved.value})})
-      if(result.ok){if(approved.type!=='starters')setDraft(empty);setReview(null);await refresh();setMessage('اتحفظ إصدار جديد.')}
+      if(result.ok){if(approved.type!=='starters')setDraft(empty);setReview(null);await refresh();setMessage(result.version?`اتحفظ إصدار جديد. معرّف النسخة: ${result.version}.`:'اتحفظ إصدار جديد.')}
       else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
     }finally{lock.current=false;setBusy(false)}
   }

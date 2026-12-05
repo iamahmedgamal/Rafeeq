@@ -71,7 +71,7 @@ export default function AdminLiveSettings({ kind }) {
     const approved=review
     try{
       const result=await adminApi('/api/account',{action:'publish_settings',kind:approved.kind,baseVersion:approved.baseVersion,...(approved.restore?{version:approved.restore,expectedRestoreValue:approved.value}:{value:approved.value})})
-      if(result.ok){try{localStorage.removeItem(draftKey)}catch{};setReview(null);setPreview(false);await refresh();setMessage('تم نشر نسخة جديدة.')}
+      if(result.ok){try{localStorage.removeItem(draftKey)}catch{};setReview(null);setPreview(false);await refresh();setMessage(result.version?`تم نشر نسخة جديدة. معرّف النسخة: ${result.version}.`:'تم نشر نسخة جديدة.')}
       else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
     }finally{lock.current=false;setBusy(false)}
   }
