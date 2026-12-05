@@ -189,7 +189,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const prayerDateKey = localDateKey(prayerClock, prayers?.timezone || deviceTimeZone())
   // One source of truth for "which method is this": the provider's own method for the person's place,
   // named when we know it. The Egyptian authority is only right for a manually chosen Egyptian city.
-  const methodPhrase = prayerMethodLabel(prayers?.method) || (prayers?.locationIsGps ? 'الحساب المعتمدة في منطقتك' : 'الهيئة المصرية العامة للمساحة')
+  const methodPhrase = prayerMethodLabel(prayers?.method) || (prayers?.locationIsGps ? 'الحساب المعتمد في منطقتك' : 'الهيئة المصرية العامة للمساحة')
   const [loadingPrayers, setLoadingPrayers] = useState(false)
   const [prayerLog, setPrayerLog] = useState(() => { const p = ls.get('rfq_prayer_log'); return p && typeof p === 'object' && !Array.isArray(p) ? p : {} })
 
