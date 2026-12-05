@@ -2,7 +2,7 @@
 export const SUMMARY_CACHE_KEY = 'rf_admin_summary_v1'
 export const SUMMARY_ENDPOINT = '/api/account'
 export const STALE_AFTER_MS = 8 * 3600e3
-const KEYS = ['usersTotal', 'usersGoogle', 'usersAnonymous', 'installs', 'eventsTotal', 'landingVisits', 'recordsTotal', 'recordsActive30', 'recordsLaunchActive30']
+const KEYS = ['usersTotal', 'usersGoogle', 'usersAnonymous', 'installs', 'eventsTotal', 'landingVisits']
 const num = v => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null)
 const when = v => (typeof v === 'number' ? v : typeof v === 'string' ? Date.parse(v) : v?.toMillis ? v.toMillis() : NaN)
 
@@ -14,8 +14,6 @@ export function parseSummary(payload) {
   if (!Number.isFinite(asOf)) return null
   const ok = raw.ok && typeof raw.ok === 'object' ? raw.ok : {}
   const out = { asOf }
-  const rAt = when(raw.recordsAsOf)
-  out.recordsAsOf = Number.isFinite(rAt) ? rAt : null
   for (const k of KEYS) out[k] = ok[k] === false ? null : num(raw[k])
   return out
 }
