@@ -172,7 +172,7 @@ export async function handleCatalogImport(req,res){
     }
     const read=async path=>{
       stage='read'
-      const result=await send(path,{headers})
+      const result=await send('/'+path,{headers})
       if(result.status===404)return null
       if(!result.ok)throw new Error('Firestore read HTTP '+result.status)
       return result.json()
@@ -184,12 +184,13 @@ export async function handleCatalogImport(req,res){
       const docs=new Map()
       for(let offset=0;offset<paths.length;offset+=250){
         const chunk=paths.slice(offset,offset+250)
-        const result=await send(':batchGet',{headers,method:'POST',body:JSON.stringify({documents:chunk.map(path=>base+'/'+path)})})
+        const result=await send(':batchGet',{headers,method:'POST',body:JSON.stringify({documents:chunk.map(path=>root+'/'+path)})})
         if(!result.ok)throw new Error('Firestore batch read HTTP '+result.status)
         for(const item of await result.json()){
           const name=(item.found&&item.found.name)||item.missing||''
-          if(!name.startsWith(base+'/'))continue
-          docs.set(name.slice(base.length+1),item.found?{name:item.found.name,updateTime:item.found.updateTime,fields:item.found.fields||{}}:null)
+          // batchGet speaks resource names (projects/.../documents/x), not URLs, in both its request and its reply
+          if(!name.startsWith(root+'/'))continue
+          docs.set(name.slice(root.length+1),item.found?{name:item.found.name,updateTime:item.found.updateTime,fields:item.found.fields||{}}:null)
         }
       }
       return paths.map(path=>{if(!docs.has(path))throw new Error('Firestore batch read رد ناقص');return docs.get(path)})
