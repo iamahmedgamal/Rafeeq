@@ -1206,29 +1206,29 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     brand: 'Booking.com',
-    company: 'BDS official campaign target',
-    tier: 'bds-priority',
+    company: 'Booking Holdings Inc. (the BDS guide names the parent as Booking Holdings (Netherlands))',
+    tier: 'bds-pressure',
     source: 'https://bdsmovement.net/bookingcom-stop-profiting-war-crimes',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. BDS campaign page \'Booking.com: stop profiting from war crimes\' (read live). Widely used in Egypt.',
+    note: 'Tier corrected from bds-priority to bds-pressure on the BDS guide\'s own classification, basis rewritten to quote the guide\'s line; verdict unchanged at YES.',
     tierSource: 'transcript'
   },
   {
     brand: 'Airbnb',
-    company: 'BDS official campaign target',
-    tier: 'bds-priority',
+    company: 'Airbnb, Inc. (US) - the BDS guide names Airbnb (US) among its pressure targets',
+    tier: 'bds-pressure',
     source: 'https://bdsmovement.net/deactivateairbnb',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. BDS campaign page \'Deactivate Airbnb\' (read live). Active in Egypt. (Also American - US-nationality rule applies.) Tier corrected from us-parent-rule to bds-priority (BX400-TIER-ALIGN, 2026-12-05): the basis cites a BDS listing, and the tier has to name the reason the row rests on. Verdict untouched.',
+    note: 'Tier corrected from bds-priority to bds-pressure on the BDS guide\'s own classification, basis rewritten to quote the guide\'s line; verdict unchanged at YES.',
     tierSource: 'transcript'
   },
   {
     brand: 'Expedia',
-    company: 'BDS official campaign target',
-    tier: 'bds-priority',
+    company: 'Expedia Group, Inc. (US) - the BDS guide names Expedia (US) among its pressure targets',
+    tier: 'bds-pressure',
     source: 'https://bdsmovement.net/Guide-to-BDS-Boycott',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Expedia appears on BDS\'s official boycott guide (read live). Used in Egypt. (Also American - US-nationality rule applies.) Tier corrected from us-parent-rule to bds-priority (BX400-TIER-ALIGN, 2026-12-05): the basis cites a BDS listing, and the tier has to name the reason the row rests on. Verdict untouched.',
+    note: 'Tier corrected from bds-priority to bds-pressure on the BDS guide\'s own classification, basis rewritten to quote the guide\'s line; verdict unchanged at YES.',
     tierSource: 'transcript'
   },
   {
