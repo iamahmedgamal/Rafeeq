@@ -48,7 +48,7 @@ export default function AdminBrandReference() {
     lock.current = true; setBusy(true)
     try {
       const result = await adminApi('/api/account', { action: 'publish_settings', kind: 'brandReference', baseVersion: review.baseVersion, value: review.value })
-      if (result.ok) { setReview(null); setParsed(null); setText(''); setRemoved([]); await load(); setMessage('تم نشر نسخة جديدة. التطبيقات بتشوفها خلال ساعات من غير تحديث.') }
+      if (result.ok) { const newVersion = result.version || ''; setReview(null); setParsed(null); setText(''); setRemoved([]); await load(); setMessage(newVersion ? `تم نشر نسخة جديدة. معرّف النسخة: ${newVersion}. التطبيقات بتشوفها خلال ساعات من غير تحديث.` : 'تم نشر نسخة جديدة. التطبيقات بتشوفها خلال ساعات من غير تحديث.') }
       else setReviewError(result.error || 'تعذر الحفظ. حدّث الصفحة وراجع قبل المحاولة.')
     } finally { lock.current = false; setBusy(false) }
   }
@@ -64,6 +64,7 @@ export default function AdminBrandReference() {
     </Card>
     <Card title={`الصفوف المنشورة من الداشبورد (${published.length})`}>
       {loading && <p role="status">جاري التحميل…</p>}
+      {!loading && version ? <p className="text-xs text-slate-600">النسخة المنشورة الحالية: <bdi dir="ltr">{version}</bdi></p> : null}
       {!loading && !published.length && <p className="text-sm">مفيش صفوف منشورة. القائمة المدمجة في التطبيق هي المعتمدة.</p>}
       {published.map(row => { const key = canonicalBrandKey(row.brand), off = removed.includes(key); return <label key={key} className="flex items-center gap-2 py-1 text-sm"><input type="checkbox" checked={off} onChange={e => setRemoved(old => e.target.checked ? [...old, key] : old.filter(k => k !== key))} /><span className={off ? 'line-through' : ''}>{row.brand} · {verdictWord(row)} · {row.checkedAt}</span>{off && <span className="text-xs">هيتشال عند النشر</span>}</label> })}
     </Card>
