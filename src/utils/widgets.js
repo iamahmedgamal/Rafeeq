@@ -31,7 +31,7 @@ function safeExpenses() {
 export function buildWidgetSnapshot() {
   let prayerMain = 'مواقيت الصلاة'
   let prayerSub = 'افتح رفيق للتحديث'
-  let prayerGov = 'القاهرة الكبرى'
+  let prayerGov = ''
   let prayerDate = '', prayerTimezone = '', prayerCalendar = '[]'
   let prayerSchool = '0'
   let prayerFajr = '', prayerDhuhr = '', prayerAsr = '', prayerMaghrib = '', prayerIsha = ''
