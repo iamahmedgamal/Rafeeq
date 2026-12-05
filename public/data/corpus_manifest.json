@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "corpus_file": "docs/data/boycott-corpus-2026-12-05.json",
+  "corpus_sha256": "40e3698d23d72527be96330cd7aa4a0da9b4983f0df36ffec176bb127e45b4e7",
+  "corpus_commit": "2026-12-05T13:49:51+02:00 2130e9d",
+  "git_head": "946fdce",
+  "cut_at": "2026-12-05T20:03:20.576+02:00",
+  "rows_total": 1654,
+  "rows_live": 1326,
+  "verdicts": {
+    "yes": 762,
+    "no": 564,
+    "other": 0
+  },
+  "corpus_batch": "BX418",
+  "not_ruled": 102,
+  "blocks_included": [
+    "BX418"
+  ]
+}
