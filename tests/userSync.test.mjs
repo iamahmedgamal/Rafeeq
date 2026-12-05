@@ -60,7 +60,7 @@ test('a document carries who owns it, when it was made and which device made it'
 })
 
 test('only the single-value settings are last-write-wins', () => {
-  for (const kind of LAST_WRITE_WINS_KINDS) assert.ok(['monthly-limit', 'bill', 'categories'].includes(kind))
+  for (const kind of LAST_WRITE_WINS_KINDS) assert.ok(['monthly-limit', 'bill', 'categories', 'expenses-settings', 'khatma-plan', 'self-role'].includes(kind))
   assert.ok(!LAST_WRITE_WINS_KINDS.includes('expense-log'))
 })
 

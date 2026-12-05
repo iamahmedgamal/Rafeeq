@@ -20,24 +20,43 @@ export const SYNC_COLLECTIONS = Object.freeze({
 })
 
 // The local keys that hold user data today. Each entry says where the value goes.
-// Only the keys that are the user's own record are listed: theme, permissions and cache keys
-// stay on the device and are never uploaded.
+//
+// The list is the same set the encrypted phone-to-phone backup already moves (dataBackup.js,
+// BACKUP_KEYS) plus the budget, transit and khatma keys that predate it: if a record is worth
+// carrying to a new phone by hand, it is worth carrying to a new phone by signing in, and anything
+// that list does not contain is not user data. Theme, permissions, notification prefs, search
+// history, caches, the vault blob and the PIN stay on the device and are never uploaded.
 export const LOCAL_SOURCES = Object.freeze([
+  // expenses: the manual log and everything that feeds the budget totals
+  { key: 'rfq_expenses_v1', collection: 'expenses', kind: 'expense-log' },
   { key: 'rfq_household_budget_history', collection: 'expenses', kind: 'expense-log' },
   { key: 'rfq_transit_expense_log', collection: 'expenses', kind: 'expense-log' },
   { key: 'rfq_trip_logs', collection: 'expenses', kind: 'trip-log' },
+  { key: 'rfq_trips', collection: 'expenses', kind: 'trip-log' },
+  // budgets: single-value settings, last write wins
+  { key: 'rfq_expenses_settings_v1', collection: 'budgets', kind: 'expenses-settings' },
   { key: 'rfq_budget_categories', collection: 'budgets', kind: 'categories' },
   { key: 'rfq_monthly_budget_limit', collection: 'budgets', kind: 'monthly-limit' },
   { key: 'rfq_net_bill', collection: 'budgets', kind: 'bill' },
   { key: 'rfq_mob_bill', collection: 'budgets', kind: 'bill' },
+  // khatma: which days were read, and how long the plan is
   { key: 'rfq_khatmah_done', collection: 'khatma', kind: 'day-map' },
+  { key: 'rfq_khatmah_days', collection: 'khatma', kind: 'khatma-plan' },
+  // family: the members and their health records
+  { key: 'rfq_fam_members', collection: 'family', kind: 'member-list' },
+  { key: 'rfq_fam_growth', collection: 'family', kind: 'record-list' },
+  { key: 'rfq_fam_labs', collection: 'family', kind: 'record-list' },
+  { key: 'rfq_fam_fevers', collection: 'family', kind: 'record-list' },
+  { key: 'rfq_fam_vitals', collection: 'family', kind: 'record-list' },
+  { key: 'rfq_fam_self_role', collection: 'family', kind: 'self-role' },
+  // meds: the medication list and the grace period of each dose
   { key: 'rfq_fam_meds', collection: 'meds', kind: 'med-list' },
   { key: 'rfq_med_grace_end', collection: 'meds', kind: 'grace' },
 ])
 
 // A single-value setting that more than one device can change. Last write wins, and the UI says
 // so, so a number never changes under someone without a trace.
-export const LAST_WRITE_WINS_KINDS = Object.freeze(['monthly-limit', 'bill', 'categories'])
+export const LAST_WRITE_WINS_KINDS = Object.freeze(['monthly-limit', 'bill', 'categories', 'expenses-settings', 'khatma-plan', 'self-role'])
 
 const money = (value) => {
   const n = Number(value)

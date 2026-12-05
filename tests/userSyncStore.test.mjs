@@ -4,7 +4,7 @@ import {
   isSyncAccount, syncDocumentId, syncCollectionPath, readUserCollection,
   writeUserEntries, tombstoneEntry, syncDeviceData, MAX_BATCH,
 } from '../src/utils/userSyncStore.js'
-import { SYNC_COLLECTIONS } from '../src/utils/userSync.js'
+import { SYNC_COLLECTIONS, LOCAL_SOURCES } from '../src/utils/userSync.js'
 
 // A stand-in for firebase/firestore that records what would have been sent. The point of the fake
 // is that the shape of every write is checked here, in node, without a network or an emulator.
@@ -139,7 +139,7 @@ test('a signed-in device with nothing local writes nothing and still reports the
   assert.equal(result.ok, true)
   assert.equal(result.written, 0)
   assert.equal(commits.length, 0)
-  assert.equal(result.deviceOnlyKeys.length, 10)
+  assert.equal(result.deviceOnlyKeys.length, LOCAL_SOURCES.length)
 })
 
 test('a read hands back documents with their ids so the same one can be updated later', async () => {
