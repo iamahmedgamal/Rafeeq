@@ -208,7 +208,7 @@ jobs:
           grep -q "class MainActivity" android/app/src/main/java/eg/rafeeq/app/MainActivity.java
           npx cap sync android
       - name: Build Play Store AAB (clean manifest without REQUEST_INSTALL_PACKAGES)
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS || secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -309,7 +309,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Upload Play Store bundle
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v5
         with:
           name: Rafeeq-v${{ steps.plan.outputs.version }}-Build-${{ steps.plan.outputs.build }}-Play-Bundle
