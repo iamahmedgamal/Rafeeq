@@ -8,7 +8,7 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString()){
  if(!validServiceEditorRow(baseline))throw Error('السجل القديم فيه بيانات غير مدعومة. الحفظ مقفول بدل فقدها.')
  const value=Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,String(form[key]??'').trim()]))
  if(!value.name||!value.source||value.name.length>300||value.source.length>600||value.note.length>2000||value.online.length>2000)throw Error('اكتب اسم الخدمة ومصدرها، وراجع طول النصوص.')
- if(value.link&&!isValidHttpsUrl(value.link))throw Error('الرابط لازم يكون HTTPS صحيحًا أو اتركه فارغًا.')
+ if(value.link&&!isValidHttpsUrl(value.link))throw Error('الرابط لازم يبقى HTTPS صح، أو سيبه فاضي.')
  const lines=text=>text.split('\n').map(v=>v.trim()).filter(Boolean)
  const docs=lines(value.docs),steps=lines(value.steps),feeLines=lines(value.fees)
  if([...docs,...steps,...feeLines].some(v=>v.length>1000)||Math.max(docs.length,steps.length,feeLines.length)>60)throw Error('كل قائمة لحد60سطر، والسطر لحد1000حرف.')

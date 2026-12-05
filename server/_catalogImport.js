@@ -107,7 +107,7 @@ export function catalogRowFailure(kind,id,value,current,error){
   const saved=current||{},bundled=BUILTIN.find(row=>row.id===id)||{}
   const link=saved.link||bundled.link
   if(!link||isValidHttpsUrl(link))return message
-  return message+' الحقل link مش في التعديل، وهو جاي من '+(saved.link?'التعديل السحابي المحفوظ':'الصف المدمج')+' ('+id+'): '+link
+  return message+' الحقل link مش في التعديل، وجاي من '+(saved.link?'التعديل السحابي المحفوظ':'الصف المدمج')+' ('+id+'): '+link
 }
 
 export function planCatalogRollback(batchId,batch,reads) {
