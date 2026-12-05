@@ -848,3 +848,25 @@ html.dark .rf-admin-shell .rf-admin-page-header {
   border-radius: 20px;
 }
 html.dark .rf-admin-shell .rf-admin-main table thead th { background: rgb(10 16 30); }
+
+/* ── Illustrated avatar frames (Dec 5 2026) ───────────────────────────────── */
+.rf-frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rf-frame-gold{filter:drop-shadow(0 0 3px rgba(244,185,66,.45))}
+.rf-frame-vip{filter:drop-shadow(0 0 4px rgba(139,92,246,.5))}
+.rf-frame-ember{animation:rf-frame-ember 2.6s ease-in-out infinite}
+@keyframes rf-frame-ember{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(-1.1px)}}
+
+/* ── Pro avatar accessories (Dec 5 2026) ──────────────────────────────────── */
+.rfa .rfa-halo{animation:rfa-halo 4.6s ease-in-out infinite}
+@keyframes rfa-halo{0%,100%{opacity:.45}50%{opacity:.95}}
+.rfa .rfa-crown{animation:rfa-crown 4.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes rfa-crown{0%,72%,100%{transform:translateY(0) rotate(0)}80%{transform:translateY(-.5px) rotate(-2deg)}88%{transform:translateY(0) rotate(1.5deg)}}
+.rfa .rfa-flower{animation:rfa-flower 3.4s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes rfa-flower{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+.rfa .rfa-headset{animation:rfa-headset 3s ease-in-out infinite}
+@keyframes rfa-headset{0%,100%{opacity:.85}50%{opacity:1}}
+.rfa .rfa-m-aura{transform-origin:50% 100%;animation:rfa-aura 4.8s ease-in-out infinite}
+@keyframes rfa-aura{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(244,185,66,0))}50%{transform:scale(1.03);filter:drop-shadow(0 0 3px rgba(244,185,66,.55))}}
+.rfa .rfa-m-glow{transform-origin:50% 100%;animation:rfa-glow 5.2s ease-in-out infinite}
+@keyframes rfa-glow{0%,100%{filter:drop-shadow(0 0 1px rgba(253,230,138,.35))}50%{filter:drop-shadow(0 0 4px rgba(253,230,138,.85))}}
+@media (prefers-reduced-motion:reduce){.rf-frame-ember,.rfa .rfa-halo,.rfa .rfa-crown,.rfa .rfa-flower,.rfa .rfa-headset,.rfa .rfa-m-aura,.rfa .rfa-m-glow{animation:none!important}}

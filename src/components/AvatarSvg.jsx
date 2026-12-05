@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { validAvatarImage } from '../utils/cosmetics'
 import { AnimatedGlyph, ANIMATED_SHAPES, OBJECT_MOTION } from './AnimatedGlyphs'
 import { getAvatarById, getFrameById } from '../utils/communityProfile'
@@ -350,7 +351,94 @@ function ShapeGlyph({ shape, fg, accent }) {
   }
 }
 
+// ── Illustrated frames (Dec 5 2026) ───────────────────────────────────────────
+// Real art instead of a bare Tailwind ring. Drawn in the avatar's own 40×40 space and allowed to
+// overflow a few units outside it, so a crown or a laurel sits on the edge instead of on the face.
+export const ART_FRAMES = new Set(['emerald', 'achievement', 'gold', 'flame', 'vip_royal'])
+
+function FrameArt({ id, uid }) {
+  if (id === 'emerald') {
+    return (
+      <svg className="rf-frame" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19.2" fill="none" stroke="#0F766E" strokeWidth="2.1" />
+        <circle cx="20" cy="20" r="17.2" fill="none" stroke="#5EEAD4" strokeOpacity=".45" strokeWidth=".7" />
+        <circle cx="20" cy="1.6" r="1.5" fill="#5EEAD4" />
+      </svg>
+    )
+  }
+  if (id === 'achievement') {
+    // free frame: indigo ring + laurel wreath + a small star
+    const leaf = (x, y, r, s) => <ellipse key={`${x}-${y}`} cx={x} cy={y} rx={1.5 * s} ry={2.6 * s} transform={`rotate(${r} ${x} ${y})`} />
+    return (
+      <svg className="rf-frame" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19.2" fill="none" stroke="#4F46E5" strokeWidth="2.4" />
+        <circle cx="20" cy="20" r="17.1" fill="none" stroke="#A5B4FC" strokeOpacity=".5" strokeWidth=".7" />
+        <g fill="#6366F1" stroke="#312E81" strokeWidth=".35">
+          {[leaf(10.4, 30.2, 38, 1), leaf(13.4, 33.6, 18, 1), leaf(17.2, 35.6, 2, .9),
+            leaf(29.6, 30.2, -38, 1), leaf(26.6, 33.6, -18, 1), leaf(22.8, 35.6, -2, .9)]}
+        </g>
+        <path d="M20 -0.6l1.5 3.3 3.6.4-2.7 2.5.8 3.5-3.2-1.8-3.2 1.8.8-3.5-2.7-2.5 3.6-.4z" fill="#6366F1" stroke="#312E81" strokeWidth=".4" />
+      </svg>
+    )
+  }
+  if (id === 'gold') {
+    return (
+      <svg className="rf-frame rf-frame-gold" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id={`g-${uid}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#FFF3C4" />
+            <stop offset=".28" stopColor="#E9B949" />
+            <stop offset=".55" stopColor="#B45309" />
+            <stop offset=".78" stopColor="#F7D774" />
+            <stop offset="1" stopColor="#C98A12" />
+          </linearGradient>
+        </defs>
+        <circle cx="20" cy="20" r="19.1" fill="none" stroke={`url(#g-${uid})`} strokeWidth="2.9" />
+        <circle cx="20" cy="20" r="17.1" fill="none" stroke="#7C4A05" strokeOpacity=".55" strokeWidth=".8" />
+        <g fill="#FFE9A8" stroke="#8A5A05" strokeWidth=".45">
+          <path d="M12.6 5.6l1.5-4.4 3 2.2 2.9-3.1 2.9 3.1 3-2.2 1.5 4.4z" />
+          <circle cx="20" cy="38.3" r="1.5" />
+          <circle cx="3.1" cy="20" r="1.3" />
+          <circle cx="36.9" cy="20" r="1.3" />
+        </g>
+      </svg>
+    )
+  }
+  if (id === 'flame') {
+    return (
+      <svg className="rf-frame rf-frame-flame" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id={`f-${uid}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#FDE047" />
+            <stop offset=".5" stopColor="#F97316" />
+            <stop offset="1" stopColor="#B91C1C" />
+          </linearGradient>
+        </defs>
+        <circle cx="20" cy="20" r="19.1" fill="none" stroke={`url(#f-${uid})`} strokeWidth="2.8" />
+        <g className="rf-frame-ember" fill="#FDBA74">
+          <circle cx="8.6" cy="6.2" r="1.1" /><circle cx="31.4" cy="6.2" r=".9" /><circle cx="20" cy="38.4" r="1" />
+        </g>
+      </svg>
+    )
+  }
+  if (id === 'vip_royal') {
+    return (
+      <svg className="rf-frame rf-frame-vip" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19.1" fill="none" stroke="#8B5CF6" strokeWidth="2.8" />
+        <circle cx="20" cy="20" r="17.1" fill="none" stroke="#DDD6FE" strokeOpacity=".55" strokeWidth=".8" />
+        <g stroke="#4C1D95" strokeWidth=".5">
+          <circle cx="20" cy="1.5" r="1.9" fill="#C4B5FD" />
+          <circle cx="2.1" cy="28.4" r="1.5" fill="#A78BFA" />
+          <circle cx="37.9" cy="28.4" r="1.5" fill="#A78BFA" />
+        </g>
+      </svg>
+    )
+  }
+  return null
+}
+
 export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = false, isPro = false, size = 'md', still = false, studioAvatar, studioFrame }) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   if (isOfficial || avatarId === 'official' || avatarId === 'rafeeq_logo') {
     return <img src="/icon-512.png" alt="رفيق الرسمي" className="h-10 w-10 rounded-full object-cover border-2 border-brand shadow-sm shrink-0" />
   }
@@ -365,29 +453,37 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
   const av = getAvatarById(avatarId)
   const fr = getFrameById(frameId)
   const animCls = av.anim === 'flame' ? 'rf-av-flame' : av.anim === 'pulse' ? 'rf-av-pulse' : av.anim === 'float' ? 'rf-av-float' : ''
+  const artFrame = av.vipOnly ? null : (ART_FRAMES.has(frameId) ? frameId : null)
   const frameCls = av.vipOnly
     ? 'ring-2 ring-fuchsia-400'
-    : frameId && frameId !== 'default'
-      ? fr.ring
-      : (isPro ? 'ring-2 ring-brass' : fr.ring)
+    : artFrame
+      ? ''
+      : frameId && frameId !== 'default'
+        ? fr.ring
+        : (isPro ? 'ring-2 ring-brass' : fr.ring)
   const source=studioAvatar?.image||(validAvatarImage(avatarId)?avatarId:null)
   if(source||studioFrame){
     return <span className={`${dim} relative inline-block shrink-0 rounded-full ${studioFrame?'':frameCls} ${studioAvatar?.motion||studioFrame?.motion?'rf-pop':''}`} style={{backgroundColor:av.bg}}>
       {source?<img src={source} alt="" className="h-full w-full rounded-full object-cover"/>:
         <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true"><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent}/></svg>}
       {studioFrame&&<img src={studioFrame.image} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-contain"/>}
+      {!studioFrame&&artFrame&&<FrameArt id={artFrame} uid={uid}/>}
     </span>
   }
 
   return (
     <div
-      className={`${dim} shrink-0 overflow-hidden rounded-full ${animCls} ${frameCls}`}
+      className={`${dim} relative shrink-0 rounded-full ${animCls} ${frameCls}`}
       style={{ backgroundColor: av.bg }}
       title={av.label}
     >
-      <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
-        {ANIMATED_SHAPES.includes(av.shape)?<AnimatedGlyph shape={av.shape} fg={av.fg} accent={av.accent} still={still||!av.proOnly}/>:OBJECT_MOTION[av.shape]?<g className={`rfa ${OBJECT_MOTION[av.shape]}${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} /></g>:<ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} />}
-      </svg>
+      <div className="h-full w-full overflow-hidden rounded-full">
+        <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true">
+          {ANIMATED_SHAPES.includes(av.shape)?<AnimatedGlyph shape={av.shape} fg={av.fg} accent={av.accent} still={still||!av.proOnly}/>:OBJECT_MOTION[av.shape]?<g className={`rfa ${OBJECT_MOTION[av.shape]}${still||!av.proOnly?' rfa-still':''}`}><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} /></g>:<ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent} />}
+        </svg>
+      </div>
+      {artFrame&&<FrameArt id={artFrame} uid={uid}/>}
     </div>
   )
 }
+

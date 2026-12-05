@@ -10,8 +10,9 @@ export const RANK_VISUALS = {
   ambassador: { label: 'سفير رفيق', min: 500 }
 }
 
-// Proposal module only, not merged. rankId must come from the app's existing
-// getTierForPoints or verified profile, never from Pro status or this renderer.
+// Illustrated rank medal. rankId must come from the app's existing getTierForPoints or a verified
+// profile, never from Pro status or this renderer. Tapping the medal names the rank on screen
+// (it also carries the name for screen readers), so the badge can stand alone anywhere.
 export default function RankInsignia({ rankId = 'new', size = 24,
   assetBase = '/rank-insignia', playToken, className = '' }) {
   const key = Object.hasOwn(RANK_VISUALS, rankId) ? rankId : 'new'
@@ -19,6 +20,7 @@ export default function RankInsignia({ rankId = 'new', size = 24,
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const host = useRef(null)
   const [visible, setVisible] = useState(false)
+  const [tip, setTip] = useState(null)
   useEffect(() => {
     const node = host.current
     if (!node) return
@@ -28,27 +30,49 @@ export default function RankInsignia({ rankId = 'new', size = 24,
     io.observe(node)
     return () => io.disconnect()
   }, [])
+  useEffect(() => {
+    if (!tip) return
+    const close = (event) => { if (!host.current?.contains(event.target)) setTip(null) }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('keydown', close)
+    window.addEventListener('scroll', close, true)
+    return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close); window.removeEventListener('scroll', close, true) }
+  }, [tip])
   return <span ref={host}
-    className={`rf-rank-insignia ${visible ? 'is-visible' : ''} ${className}`}
-    style={{ width: size, height: size }} role="img" aria-label={rank.label}>
-    <img src={`${assetBase}/rank-${key}.svg`} alt="" aria-hidden="true"
-      className="rf-rank-art" width={size} height={size}/>
-    <svg key={playToken ?? 'initial'} className="rf-rank-metal" viewBox="-8 -8 116 116"
-      aria-hidden="true" focusable="false">
-      <defs>
-        <clipPath id={`shield-${uid}`}>
-          <path d="M50 19L74 31v25c0 15-24 27-24 27S26 71 26 56V31z"/>
-        </clipPath>
-        <linearGradient id={`sheen-${uid}`}>
-          <stop stopColor="#FFF9DE" stopOpacity="0"/>
-          <stop offset=".5" stopColor="#FFF9DE" stopOpacity=".55"/>
-          <stop offset="1" stopColor="#FFF9DE" stopOpacity="0"/>
-        </linearGradient>
-      </defs>
-      <g clipPath={`url(#shield-${uid})`}>
-        <path className="rf-rank-sheen" d="M-30 10h25l35 80H5z"
-          fill={`url(#sheen-${uid})`}/>
-      </g>
-    </svg>
+    className={`rf-rank-insignia ${visible ? 'is-visible' : ''} ${tip ? 'is-open' : ''} ${className}`}
+    style={{ width: size, height: size }}>
+    <button type="button" className="rf-rank-btn" title={`${rank.label} — من ${rank.min} نقطة`}
+      aria-label={`${rank.label} — من ${rank.min} نقطة`} aria-expanded={!!tip}
+      onClick={(event) => {
+        event.stopPropagation(); event.preventDefault()
+        if (tip) { setTip(null); return }
+        const box = host.current?.getBoundingClientRect()
+        if (!box) return
+        const half = 78
+        const left = Math.min(Math.max(box.left + box.width / 2, half + 8), (window.innerWidth || 360) - half - 8)
+        setTip({ left, top: box.top - 8 })
+      }}>
+      <img src={`${assetBase}/rank-${key}.svg`} alt="" aria-hidden="true"
+        className="rf-rank-art" width={size} height={size}/>
+      <svg key={playToken ?? 'initial'} className="rf-rank-metal" viewBox="-8 -8 116 116"
+        aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id={`shield-${uid}`}>
+            <path d="M50 19L74 31v25c0 15-24 27-24 27S26 71 26 56V31z"/>
+          </clipPath>
+          <linearGradient id={`sheen-${uid}`}>
+            <stop stopColor="#FFF9DE" stopOpacity="0"/>
+            <stop offset=".5" stopColor="#FFF9DE" stopOpacity=".55"/>
+            <stop offset="1" stopColor="#FFF9DE" stopOpacity="0"/>
+          </linearGradient>
+        </defs>
+        <g clipPath={`url(#shield-${uid})`}>
+          <path className="rf-rank-sheen" d="M-30 10h25l35 80H5z"
+            fill={`url(#sheen-${uid})`}/>
+        </g>
+      </svg>
+    </button>
+    {tip && <span className="rf-rank-tip" role="status" aria-live="polite"
+      style={{ position: 'fixed', left: tip.left, top: tip.top }}>{`${rank.label} · ${rank.min}+ نقطة`}</span>}
   </span>
 }

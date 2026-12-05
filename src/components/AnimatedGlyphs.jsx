@@ -140,7 +140,7 @@ const ANIMALS = {
     <g className="rfa-chew"><ellipse cx="20" cy="27.500" rx="5.500" ry="4.200" fill={accent} /><ellipse cx="18.200" cy="26.200" rx=".8" ry="1" fill={INK} /><ellipse cx="21.800" cy="26.200" rx=".8" ry="1" fill={INK} /><path d="M17.500 29.500c1.500 1 3.500 1 5 0" stroke={INK} strokeWidth=".9" fill="none" strokeLinecap="round" /></g></g></g>),
 }
 
-function Human({ skin = 'tan', body = '#168B78', hair = INK, style = 'short', glasses = false, beard = false, mustache = false, scarf, bow, m = 'nod', eyes = 'stare', lid = 'blink', extra }) {
+function Human({ skin = 'tan', body = '#168B78', hair = INK, style = 'short', glasses = false, beard = false, mustache = false, scarf, bow, m = 'nod', eyes = 'stare', lid = 'blink', extra, crown, tiara, halo, turban, headset, bowtie, flower, robe, brooch }) {
   const s = SK[skin] || skin
   const sc = scarf || '#7C3AED'
   const faceId = `h-${style}`
@@ -148,8 +148,12 @@ function Human({ skin = 'tan', body = '#168B78', hair = INK, style = 'short', gl
     <g>
       <g className="rfa-breathe"><Blob id="hbody" fill={body} d="M6.500 40c0-8.500 6-11.500 13.500-11.500S33.500 31.500 33.500 40z" />
         <path d="M16.500 29c1 2.500 6 2.500 7 0z" fill={s} opacity=".9" />
-        {style === 'hijab' && <Blob id="hscarf" fill={sc} d="M7.500 40c-1-9.500 3.500-14.500 12.500-14.500S33.500 30.500 32.500 40z" />}</g>
+        {style === 'hijab' && <Blob id="hscarf" fill={sc} d="M7.500 40c-1-9.500 3.500-14.500 12.500-14.500S33.500 30.500 32.500 40z" />}
+        {robe && <g fill="none" stroke={robe} strokeWidth="1.3" strokeLinecap="round" strokeOpacity=".95"><path d="M15 30.4c2 2.2 8 2.2 10 0" /><path d="M20 31.6v8.4" /><path d="M14.2 33.6l2.6 2.2M25.8 33.6l-2.6 2.2" /></g>}
+        {bowtie && <g><path d="M16.4 30.6l3 1.9-3 1.9zM23.6 30.6l-3 1.9 3 1.9z" fill={bowtie} stroke="#1f2937" strokeWidth=".4" /><circle cx="20" cy="32.5" r="1.1" fill={bowtie} stroke="#1f2937" strokeWidth=".4" /></g>}
+        {brooch && <g><circle cx="20" cy="31.8" r="1.7" fill={brooch} stroke="#7C5A0F" strokeWidth=".45" /><circle cx="20" cy="31.8" r=".6" fill="#FFF7D6" /></g>}</g>
       <g className={`rfa-m-${m}`}>
+        {halo && <ellipse className="rfa-halo" cx="20" cy="9.2" rx="9.6" ry="2.7" fill="none" stroke={halo} strokeWidth="1.7" strokeOpacity=".85" />}
         {style === 'long' && <g className="rfa-hair"><path d="M8.500 21c-1.500-10.500 5-15.500 11.500-15.500S33 10.500 31.500 21c0 6 .5 10 2 12.500-3.500 1-6.500-.500-7.500-4h-12c-1 3.500-4 5-7.500 4 1.500-2.500 2-6.500 2-12.500z" fill={hair} /></g>}
         {style === 'hijab' && <g className="rfa-hair"><Blob id="hijab" fill={sc} d="M8 22.500c-1-10.500 4-17 12-17s13 6.500 12 17c0 5.500-3.500 9.500-12 9.500S8 28 8 22.500z" /></g>}
         {style === 'curly' && <g className="rfa-curls" fill={hair}><circle cx="9.500" cy="14" r="5.200" /><circle cx="14.500" cy="8.500" r="5.200" /><circle cx="21.500" cy="7.500" r="5.200" /><circle cx="28.500" cy="11" r="5.200" /><circle cx="31" cy="18.500" r="4.200" /><circle cx="9" cy="20.500" r="4.200" /></g>}
@@ -168,6 +172,11 @@ function Human({ skin = 'tan', body = '#168B78', hair = INK, style = 'short', gl
         {beard && <path d="M11.500 22.500c1 7.500 5 10 8.500 10s7.500-2.500 8.500-10c-2 3.500-5 4.500-8.500 4.500s-6.500-1-8.500-4.500z" fill={hair} />}
         <path className={`rfa-smile ${extra === 'grin' ? 'rfa-grin' : ''}`} d={beard ? 'M17.500 26.200c1.500 1.200 3.500 1.200 5 0' : 'M17 24.800c1.700 1.700 4.300 1.700 6 0'} stroke={beard || mustache ? '#fff' : '#7a3b1e'} strokeWidth="1.200" fill="none" strokeLinecap="round" />
         {style !== 'hijab' || true ? <Cheeks y={23} dx={6.500} o={0.28} /> : null}
+        {turban && <g><path d="M10.4 15.6c1.2-4.6 4.6-7.4 9.6-7.4s8.4 2.8 9.6 7.4c-3-1.6-6-2.4-9.6-2.4s-6.6.8-9.6 2.4z" fill={turban} stroke="#7C5A0F" strokeWidth=".5" /><path d="M28.6 14.6l2.6-2.2 1.2 3.6z" fill={turban} stroke="#7C5A0F" strokeWidth=".5" /></g>}
+        {crown && <g className="rfa-crown"><path d="M12.6 12.4l1.4-5.6 3.4 2.8L20 5.4l2.6 4.2 3.4-2.8 1.4 5.6z" fill={crown} stroke="#7C5A0F" strokeWidth=".6" strokeLinejoin="round" /><rect x="12.6" y="12" width="14.8" height="1.7" rx=".8" fill={crown} stroke="#7C5A0F" strokeWidth=".5" /><circle cx="20" cy="8.6" r="1" fill="#FFF7D6" /></g>}
+        {tiara && <g className="rfa-crown"><path d="M14.6 12.6l1-4 2.2 2.2L20 7.6l2.2 3.2 2.2-2.2 1 4z" fill={tiara} stroke="#7C5A0F" strokeWidth=".5" strokeLinejoin="round" /><circle cx="20" cy="10.6" r=".9" fill="#FFF7D6" /></g>}
+        {headset && <g className="rfa-headset" fill="none" stroke={headset} strokeWidth="1.3" strokeLinecap="round"><path d="M11.2 18.6c0-5.2 3.9-9.2 8.8-9.2s8.8 4 8.8 9.2" /><rect x="9.6" y="17.4" width="2.6" height="4.6" rx="1.1" fill={headset} /><path d="M25.4 21.8c1.8.4 2.6 1.6 2.4 3.2" /></g>}
+        {flower && <g className="rfa-flower"><circle cx="27.4" cy="12.2" r="1.5" fill={flower} /><circle cx="25.8" cy="11.2" r="1.3" fill={flower} /><circle cx="29" cy="11.2" r="1.3" fill={flower} /><circle cx="27.4" cy="12.2" r=".6" fill="#FFF7D6" /></g>}
       </g>
     </g>
   )
@@ -188,6 +197,20 @@ const HUMANS = {
   h_hijab: { skin: 'tan', style: 'hijab', scarf: '#7C3AED', body: '#312E81', m: 'sway', eyes: 'look', lid: 'squint' },
   h_hijab2: { skin: 'light', style: 'hijab', scarf: '#0D9488', body: '#115E59', m: 'nod', eyes: 'down', lid: 'blink' },
 }
+// Pro avatars (Dec 5 2026): their own art — royal/glow accessories and their own motion — instead of
+// the flat Egyptian set with a container animation on top.
+const PRO_HUMANS = {
+  pro_1: { skin: 'tan', hair: '#1F2937', style: 'short', body: '#0F766E', robe: '#F4B942', crown: '#F4B942', m: 'aura', eyes: 'stare', lid: 'blink', extra: 'grin' },
+  pro_2: { skin: 'light', style: 'hijab', scarf: '#1E3A8A', body: '#0B2529', halo: '#FDE68A', m: 'glow', eyes: 'up', lid: 'slow' },
+  pro_3: { skin: 'brown', hair: '#0F172A', style: 'short', glasses: true, body: '#111827', headset: '#38BDF8', robe: '#38BDF8', m: 'type', eyes: 'dart', lid: 'rare' },
+  pro_4: { skin: 'tan', hair: '#3B1D14', style: 'long', body: '#7C2D12', tiara: '#F59E0B', flower: '#FB7185', m: 'bounce', eyes: 'stare', lid: 'wink', extra: 'grin' },
+  pro_5: { skin: 'tan', hair: '#E5E7EB', style: 'short', beard: true, body: '#14532D', turban: '#F4B942', robe: '#34D399', m: 'slownod', eyes: 'stare', lid: 'sleepy' },
+  pro_6: { skin: 'tan', hair: '#E5E7EB', style: 'hijab', scarf: '#312E81', body: '#1E1B4B', brooch: '#F4B942', m: 'sway', eyes: 'look', lid: 'squint' },
+  pro_7: { skin: 'light', hair: '#111827', style: 'short', glasses: true, body: '#3B0764', bowtie: '#FDE047', robe: '#C084FC', m: 'tilt', eyes: 'up', lid: 'blink' },
+  pro_8: { skin: 'brown', style: 'hijab', scarf: '#4C0519', body: '#831843', flower: '#FDE68A', halo: '#FB7185', m: 'nod', eyes: 'down', lid: 'blink' }
+}
+Object.assign(HUMANS, PRO_HUMANS)
+
 export const OBJECT_MOTION = {
   nile_felucca: 'rfa-bob', islamic_lantern: 'rfa-flicker', palm_oasis: 'rfa-sway', pharaoh_crown: 'rfa-shine',
   lotus: 'rfa-bob', astronaut: 'rfa-floaty', compass: 'rfa-spin', engineer_helmet: 'rfa-tilt', doctor_care: 'rfa-bob'
@@ -199,3 +222,4 @@ export function AnimatedGlyph({ shape, fg, accent, still = false }) {
   if (HUMANS[shape]) return <g className={cls}><Back /><Human {...HUMANS[shape]} /></g>
   return null
 }
+

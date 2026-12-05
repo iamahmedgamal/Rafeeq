@@ -46,6 +46,7 @@ import {serviceOfficialLinks} from './utils/officialLinks'
 import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera} from 'lucide-react'
 import {loadRefCollection} from './utils/refCache'
 import {runUserDataSync} from './utils/userDataSyncRunner'
+import RankInsignia from './components/RankInsignia'
 import RefStatus from './components/RefStatus'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushToken,syncUser} from './firebase'
 import {BUILTIN,EMERGENCY} from './data/services'
@@ -516,7 +517,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         {!!(seasonalBadges.length+profileStickers.length)&&<div className="flex flex-wrap gap-2 px-4 py-2">{seasonalBadges.map(badge=><span key={badge.id} className="rounded-full bg-mint-wash px-2 py-1 text-xs font-bold text-nile">{badge.symbol} {badge.label}</span>)}{profileStickers.map(sticker=><span key={sticker.id} title={sticker.label} className="rounded-full bg-paper px-2 py-1 text-xs font-bold text-nile">{sticker.icon} {sticker.label}</span>)}</div>}
         <div className="grid grid-cols-3 divide-x divide-line border-b border-line text-center rtl:divide-x-reverse dark:divide-night-line dark:border-night-line">
           <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.points||0}</p><p className="text-xs text-slate-500">{en?'Points':'نقطة'}</p></div>
-          <div className="px-2 py-3"><p className={'mx-auto inline-block rounded-full px-2.5 py-0.5 text-[12px] font-bold '+tier.bg+' '+tier.text}>{tier.label}</p><p className="mt-1 text-xs text-slate-500">{en?'Level':'المستوى'}</p></div>
+          <div className="px-2 py-3"><span className="mx-auto flex items-center justify-center"><RankInsignia rankId={tier.id} size={30}/></span><p className="mt-1 text-xs text-slate-500">{en?'Level':'المستوى'}</p></div>
           <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.referralsCount||0}</p><p className="text-xs text-slate-500">{en?'Invites':'دعوة'}</p></div>
         </div>
         {!!cStats.badges.length&&<div className="flex flex-wrap gap-1.5 border-b border-line px-4 py-3 dark:border-night-line">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-xs font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}

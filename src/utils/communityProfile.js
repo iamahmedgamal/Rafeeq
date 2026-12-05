@@ -79,15 +79,15 @@ export const AVATARS = [
   { id: 'av_28', label: 'تاج الحضارة', gender: 'unspecified', bg: '#FEF9C3', fg: '#713F12', accent: '#D97706', shape: 'pharaoh_crown', proOnly: true },
   { id: 'av_29', label: 'طبيب العائلة', gender: 'unspecified', bg: '#CCFBF1', fg: '#115E59', accent: '#0D9488', shape: 'doctor_care', proOnly: true },
   { id: 'av_30', label: 'مهندس البناء', gender: 'unspecified', bg: '#FFEDD5', fg: '#9A3412', accent: '#EA580C', shape: 'engineer_helmet', proOnly: true },
-  // 8 Animated Pro-exclusive avatars
-  { id: 'av_pro_1', label: HEALTH_FEATURES ? 'أمير النيل (Pro)' : 'أمير النيل', gender: 'male', bg: '#123F46', fg: '#F4B942', accent: '#F59E0B', shape: 'eg_man_1', anim: 'flame', proOnly: true },
-  { id: 'av_pro_2', label: HEALTH_FEATURES ? 'رائدة النور (Pro)' : 'رائدة النور', gender: 'female', bg: '#0B2529', fg: '#F4B942', accent: '#10B981', shape: 'eg_hijab_1', anim: 'pulse', proOnly: true },
-  { id: 'av_pro_3', label: HEALTH_FEATURES ? 'مبدع رفيق (Pro)' : 'مبدع رفيق', gender: 'male', bg: '#1E293B', fg: '#38BDF8', accent: '#F4B942', shape: 'eg_tech_man', anim: 'float', proOnly: true },
-  { id: 'av_pro_4', label: HEALTH_FEATURES ? 'نجمة المجتمع (رفيق برو)' : 'نجمة المجتمع', gender: 'female', bg: '#451A03', fg: '#FDE68A', accent: '#F59E0B', shape: 'eg_woman_1', anim: 'pulse', proOnly: true },
-  { id: 'av_pro_5', label: HEALTH_FEATURES ? 'حكيم العائلة (Pro)' : 'حكيم العائلة', gender: 'male', bg: '#064E3B', fg: '#FDE68A', accent: '#34D399', shape: 'eg_elder_man', anim: 'float', proOnly: true },
-  { id: 'av_pro_6', label: HEALTH_FEATURES ? 'ست الكل (Pro)' : 'ست الكل', gender: 'female', bg: '#1E3A8A', fg: '#F4B942', accent: '#38BDF8', shape: 'eg_elder_woman', anim: 'pulse', proOnly: true },
-  { id: 'av_pro_7', label: HEALTH_FEATURES ? 'فارس الأناقة (Pro)' : 'فارس الأناقة', gender: 'male', bg: '#3B0764', fg: '#FDE047', accent: '#C084FC', shape: 'eg_man_glasses', anim: 'flame', proOnly: true },
-  { id: 'av_pro_8', label: HEALTH_FEATURES ? 'رفيقة الأسرة (Pro)' : 'رفيقة الأسرة', gender: 'female', bg: '#4C0519', fg: '#FDE68A', accent: '#FB7185', shape: 'eg_hijab_2', anim: 'float', proOnly: true },
+  // 8 Animated Pro-exclusive avatars — own art since Dec 5 2026 (royal/glow accessories, their own motion)
+  { id: 'av_pro_1', label: HEALTH_FEATURES ? 'أمير النيل (Pro)' : 'أمير النيل', gender: 'male', bg: '#0B3B36', fg: '#F4B942', accent: '#34D399', shape: 'pro_1', proOnly: true },
+  { id: 'av_pro_2', label: HEALTH_FEATURES ? 'رائدة النور (Pro)' : 'رائدة النور', gender: 'female', bg: '#1B2A4A', fg: '#FDE68A', accent: '#38BDF8', shape: 'pro_2', proOnly: true },
+  { id: 'av_pro_3', label: HEALTH_FEATURES ? 'مبدع رفيق (Pro)' : 'مبدع رفيق', gender: 'male', bg: '#101A2E', fg: '#7DD3FC', accent: '#F4B942', shape: 'pro_3', proOnly: true },
+  { id: 'av_pro_4', label: HEALTH_FEATURES ? 'نجمة المجتمع (رفيق برو)' : 'نجمة المجتمع', gender: 'female', bg: '#3B0A2A', fg: '#FBCFE8', accent: '#F59E0B', shape: 'pro_4', proOnly: true },
+  { id: 'av_pro_5', label: HEALTH_FEATURES ? 'حكيم العائلة (Pro)' : 'حكيم العائلة', gender: 'male', bg: '#122B22', fg: '#FDE68A', accent: '#34D399', shape: 'pro_5', proOnly: true },
+  { id: 'av_pro_6', label: HEALTH_FEATURES ? 'ست الكل (Pro)' : 'ست الكل', gender: 'female', bg: '#1E1B4B', fg: '#FDE68A', accent: '#A5B4FC', shape: 'pro_6', proOnly: true },
+  { id: 'av_pro_7', label: HEALTH_FEATURES ? 'فارس الأناقة (Pro)' : 'فارس الأناقة', gender: 'male', bg: '#2A1035', fg: '#FDE047', accent: '#C084FC', shape: 'pro_7', proOnly: true },
+  { id: 'av_pro_8', label: HEALTH_FEATURES ? 'رفيقة الأسرة (Pro)' : 'رفيقة الأسرة', gender: 'female', bg: '#3A1020', fg: '#FDE68A', accent: '#FB7185', shape: 'pro_8', proOnly: true },
   // Animated additions (Dec 2026): variety of Egyptian characters; one more free (av_31), the rest Pro
   { id: 'av_31', label: 'بنت بفيونكة', gender: 'female', bg: '#FEF3C7', fg: '#123F46', accent: '#EC4899', shape: 'h_girl_bow', proOnly: false },
   { id: 'av_32', label: 'شاب بدقن', gender: 'male', bg: '#FFEDD5', fg: '#123F46', accent: '#EA580C', shape: 'h_man_beard', proOnly: true },
@@ -189,7 +189,7 @@ export function suggestUsername(displayName = '', email = '', uid = '', minLen =
 export const AVATAR_FRAMES = [
   { id: 'default', label: 'كلاسيكي', ring: 'ring-1 ring-slate-200 dark:ring-night-line', proOnly: false, vipOnly: false },
   { id: 'emerald', label: 'زمردي', ring: 'ring-2 ring-brand', proOnly: false, vipOnly: false },
-  { id: 'achievement', label: 'إطار الإنجاز', ring: 'ring-2 ring-[#0D9488] ring-offset-2 ring-offset-white dark:ring-offset-[#103238]', proOnly: false, vipOnly: false },
+  { id: 'achievement', label: 'إطار الإنجاز', ring: 'ring-2 ring-[#4F46E5] ring-offset-2 ring-offset-white dark:ring-offset-[#103238]', proOnly: false, vipOnly: false },
   { id: 'gold', label: HEALTH_FEATURES ? 'ذهبي Pro' : 'ذهبي', ring: 'ring-2 ring-brass', proOnly: true, vipOnly: false },
   { id: 'flame', label: HEALTH_FEATURES ? 'متوهج Pro' : 'متوهج', ring: 'ring-2 ring-amber-500 rf-av-pulse', proOnly: true, vipOnly: false },
   { id: 'vip_royal', label: 'تاج VIP مخفي', ring: 'ring-2 ring-violet-500 rf-av-flame', proOnly: true, vipOnly: true }
@@ -224,3 +224,4 @@ export function formatPoints(n = 0) {
   const k = Math.floor(v / 100) / 10
   return (Number.isInteger(k) ? String(k) : k.toFixed(1).replace(/\.0$/, '')) + 'k'
 }
+

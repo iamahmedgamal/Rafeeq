@@ -17,7 +17,12 @@ export const LEGACY_NOTIFICATION_CHANNELS=[
   'rafeeq_prayer_voice_dhuhr_v5',
   'rafeeq_prayer_voice_asr_v5',
   'rafeeq_prayer_voice_maghrib_v5',
-  'rafeeq_prayer_voice_isha_v5'
+  'rafeeq_prayer_voice_isha_v5',
+  // tones 2-5 pruned (Ahmed, Dec 2 2026: keep 1 and 6, drop the look-alikes)
+  'rafeeq_family_tone_2_v7', 'rafeeq_family_tone_2_v7_novib',
+  'rafeeq_family_tone_3_v7', 'rafeeq_family_tone_3_v7_novib',
+  'rafeeq_family_tone_4_v7', 'rafeeq_family_tone_4_v7_novib',
+  'rafeeq_family_tone_5_v7', 'rafeeq_family_tone_5_v7_novib'
 ]
 
 export const MUEZZINS=[
@@ -34,11 +39,7 @@ export const PRAYER_VOICES={
 
 export const APP_TONES=[
   {id:'tone1',label:'نغمة رفيق (رسالة)',url:'/audio/rafeeq_tone_1.mp3',raw:'rafeeq_tone_1.mp3',channelId:'rafeeq_family_tone_1_v7'},
-  {id:'tone2',label:'نغمة خفيفة',url:'/audio/rafeeq_tone_2.mp3',raw:'rafeeq_tone_2.mp3',channelId:'rafeeq_family_tone_2_v7'},
-  {id:'tone3',label:'نغمة تنبيه',url:'/audio/rafeeq_tone_3.mp3',raw:'rafeeq_tone_3.mp3',channelId:'rafeeq_family_tone_3_v7'},
-  {id:'tone4',label:'نغمة ناعمة',url:'/audio/rafeeq_tone_4.mp3',raw:'rafeeq_tone_4.mp3',channelId:'rafeeq_family_tone_4_v7'},
-  {id:'tone5',label:'نغمة ودّية',url:'/audio/rafeeq_tone_5.mp3',raw:'rafeeq_tone_5.mp3',channelId:'rafeeq_family_tone_5_v7'},
-  {id:'tone6',label:'نغمة دافئة (جديدة)',url:'/audio/rafeeq_tone_6.mp3',raw:'rafeeq_tone_6.mp3',channelId:'rafeeq_family_tone_6_v7'},
+  {id:'tone6',label:'نغمة دافئة',url:'/audio/rafeeq_tone_6.mp3',raw:'rafeeq_tone_6.mp3',channelId:'rafeeq_family_tone_6_v7'},
   {id:'default',label:'النغمة الافتراضية للموبايل',url:'',raw:'',channelId:'rafeeq_family_default_v2'}
 ]
 
@@ -607,3 +608,4 @@ export async function notifyAppUpdate(update){
     return true
   }catch{return false}
 }
+

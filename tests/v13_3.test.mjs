@@ -41,9 +41,10 @@ test('V13.3 removes Qibla compass from Worship.jsx & adds Radio server switcher'
   assert.ok(w.includes('تبديل السيرفر'))
 })
 
-test('V13.3 Prayer voice styles, 7 App tones (default + 6 Rafeeq tones) & 5s test notification helpers', () => {
+// Re-pinned after the Dec 2 2026 tone prune: three entries now (default + tone1 + tone6).
+test('V13.3 Prayer voice styles, 3 App tones (default + 2 Rafeeq tones) & 5s test notification helpers', () => {
   assert.equal(Object.keys(PRAYER_VOICES).length, 5)
-  assert.equal(APP_TONES.length, 7)
+  assert.equal(APP_TONES.length, 3)
   assert.equal(ADHAN_STYLES.length, 2)
   assert.equal(typeof previewAdhanSound, 'function')
   assert.equal(typeof scheduleTestNotification, 'function')

@@ -24,20 +24,33 @@ const load=async path=>{
  source=source.replace(/^import .*localDateKey.*$/m,'const localDateKey=()=>{},prayerInstant=()=>{},upcomingPrayerDays=()=>[]')
  source=source.replace(/^import .*HEALTH_FEATURES.*$/m,'const HEALTH_FEATURES=true')
  source=source.replace(/^import .*LocalNotifications.*$/m,'const LocalNotifications=globalThis.__tonePlugin')
+ // reminders.js reads the tone table from notificationPrefs; a data: module cannot resolve a relative
+ // import, so hand it the already-loaded module's table instead.
+ source=source.replace(/^import \{ APP_TONES \}.*$/m,'const APP_TONES=globalThis.__APP_TONES')
  return import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))
 }
-const prefs=await load('src/utils/notificationPrefs.js'),reminders=await load('src/utils/reminders.js')
+const prefs=await load('src/utils/notificationPrefs.js')
+globalThis.__APP_TONES=prefs.APP_TONES
+const reminders=await load('src/utils/reminders.js')
 const reset=()=>{store.clear();calls.channels=[];calls.scheduled=[];calls.cancelled=[];denied=false;failOnce=false}
-test('all six native app tones create matching sound channels and both vibration variants are scheduled by real reminder flow',async()=>{
+test('the two shipped app tones create matching sound channels, a pruned tone falls back to the phone default, and both vibration variants are scheduled by real reminder flow',async()=>{
+ // Ahmed pruned tones 2-5 on Dec 2 2026, so only tone1 and tone6 still carry a sound file.
  reset()
- for(let tone=1;tone<=6;tone++)for(const vibration of [true,false]){
-  const id='tone'+tone;store.set('rfq_notif_prefs',JSON.stringify({appTone:id,vibration}))
+ for(const id of ['tone1','tone6'])for(const vibration of [true,false]){
+  store.set('rfq_notif_prefs',JSON.stringify({appTone:id,vibration}))
   const n=await reminders.syncGroup('fam',[{key:'controlled',title:'Local fixture',body:'Local fixture',at:new Date(Date.now()+60000)}])
   assert.equal(n,1);const notification=calls.scheduled.at(-1).notifications[0],expected=prefs.appToneChannelFor(id,vibration)
   assert.equal(notification.channelId,expected.id)
-  const ch=calls.channels.find(c=>c.id===expected.id);assert.ok(ch);assert.equal(ch.sound,'rafeeq_tone_'+tone);assert.equal(ch.vibration,vibration)
+  const ch=calls.channels.find(c=>c.id===expected.id);assert.ok(ch);assert.equal(ch.sound,prefs.APP_TONES.find(t=>t.id===id).raw);assert.equal(ch.vibration,vibration)
  }
- assert.equal(calls.scheduled.length,12)
+ assert.equal(calls.scheduled.length,4)
+ // a device that still has a pruned tone saved must land on a channel that exists, not on the deleted one
+ for(const pruned of ['tone2','tone5']){
+  store.set('rfq_notif_prefs',JSON.stringify({appTone:pruned,vibration:true}))
+  await reminders.syncGroup('fam',[{key:'controlled',title:'Local fixture',body:'Local fixture',at:new Date(Date.now()+60000)}])
+  assert.equal(calls.scheduled.at(-1).notifications[0].channelId,'rafeeq_family_default_v2')
+  assert.equal(calls.channels.some(c=>c.id==='rafeeq_family_tone_'+pruned.slice(4)+'_v7'),false)
+ }
 })
 test('native prayer test queues matching raw sound and checks pending result; family test follows selected sixth tone',async()=>{
  reset();store.set('rfq_notif_prefs',JSON.stringify({appTone:'tone6',vibration:false,adhanStyle:'voice'}))
