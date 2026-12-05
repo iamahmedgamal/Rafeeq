@@ -10,7 +10,8 @@ test('parse: real numbers only, ok:false and junk become null, missing time reje
 test('stale and age',()=>{
  const s=parseSummary({asOf:t,summary:{}})
  assert.equal(isStale(s,t+1000),false); assert.equal(isStale(s,t+STALE_AFTER_MS+1),true); assert.equal(isStale(null),true)
- assert.equal(ageLabel(s,t+3*3600e3),'من 3 ساعة')
+ // Decision 2026-12-05: age reads «منذ 3 ساعات» (Egyptian register, proper plural), not «من 3 ساعة».
+ assert.equal(ageLabel(s,t+3*3600e3),'منذ 3 ساعات')
 })
 test('cache roundtrip keeps its own timestamp; bad cache is null',()=>{
  const s=parseSummary({asOf:t,summary:{usersGoogle:3}})

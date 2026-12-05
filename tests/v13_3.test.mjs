@@ -118,7 +118,9 @@ test('V1.0.0 Official Launch version sync in Dashboard & subtle update check in 
   const ap = fs.readFileSync('src/App.jsx', 'utf8')
   const up = fs.readFileSync('src/utils/updater.js', 'utf8')
   assert.ok(up.includes(`|| '${REL.version}'`) && up.includes(`|| ${REL.build}`))
-  assert.ok(ad.includes('APP_VERSION') && ad.includes('APP_BUILD'))
+  // Decision 2026-12-05: General settings no longer prints the bundled fallback version. It shows the published release (android_release) so there is one source.
+  assert.equal(ad.includes('APP_VERSION') || ad.includes('APP_BUILD'), false)
+  assert.ok(ad.includes('android_release'))
   assert.ok(ap.includes('التحقق من التحديثات') && ap.includes('APP_VERSION'))
 })
 

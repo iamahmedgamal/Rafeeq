@@ -99,7 +99,10 @@ test('appearance: AMOLED true black and follow-system themes', () => {
 
 test('dashboard: new pages are registered and AI conversation reads are audited', () => {
   const admin = read('src/Admin.jsx')
-  for (const k of ["['users',", "['ai',", "['referrals',", "['releases',"]) assert.ok(admin.includes(k), k)
+  // Decision 2026-12-05: Invites (referrals), AI assistant (ai) and Automation (automation) left the sidebar. Their code and data stay, so the render blocks must still exist.
+  for (const k of ["['users',", "['releases',"]) assert.ok(admin.includes(k), k)
+  for (const k of ["['ai',", "['referrals',", "['automation',"]) assert.equal(admin.includes("    "+k), false, k+' is out of the sidebar')
+  for (const k of ["tab==='ai'", "tab==='referrals'", "tab==='automation'"]) assert.ok(admin.includes(k), k+' render block kept')
   const ai = read('api/ai.js')
   assert.ok(ai.includes("action: 'ai_conversation_read'"), 'every opened conversation is audited')
   const rules = read('firestore.rules')
