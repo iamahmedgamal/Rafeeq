@@ -39,7 +39,14 @@ const AUDITED = {
   e_subhan: ['صحيح', 'مسلم'],
   e_fitra: ['صحيح', 'أحمد'],
   e_alim_ghayb: ['حسن', 'الترمذي'],
-  e_hayyu: ['حسن', 'الترمذي']
+  e_hayyu: ['حسن', 'الترمذي'],
+  // Added 05/12/2026 from the approved block, each read off its own page that evening.
+  m_jawairiya: ['صحيح', 'مسلم'],
+  e_jawairiya: ['صحيح', 'مسلم'],
+  p_janna: ['صحيح', 'أبو داود'],
+  s_kursi: ['صحيح', 'البخاري'],
+  tr_iftar: ['صحيح', 'أبو داود'],
+  r_jibril: ['صحيح', 'مسلم']
 }
 
 // Rows taken out on 05/12/2026 and why. If one comes back, this test says so.
@@ -120,7 +127,7 @@ test('the tahlil row says a hundred times in a day, as the narration does', () =
 })
 
 test('what is narrated for both times is in both sets', () => {
-  const pairs = [['m_fitra', 'e_fitra'], ['m_alim_ghayb', 'e_alim_ghayb'], ['m_hayyu', 'e_hayyu']]
+  const pairs = [['m_alim_ghayb', 'e_alim_ghayb'], ['m_hayyu', 'e_hayyu']]
   for (const [morning, evening] of pairs) {
     const a = ADHKAR.find(entry => entry.id === morning)
     const b = ADHKAR.find(entry => entry.id === evening)
@@ -128,6 +135,18 @@ test('what is narrated for both times is in both sets', () => {
     assert.equal(b.text, a.text, `${evening} should carry the same Arabic as ${morning}`)
     assert.equal(b.count, a.count, `${evening} should carry the same count as ${morning}`)
   }
+})
+
+test('the fitra dhikr opens with the time it is said at, not with the other one', () => {
+  // Same narration, and it switches its first word with the time of day. An evening reader given
+  // «أصبحنا» repeats the morning words at night, which is worse than not having the row at all.
+  const morning = ADHKAR.find(entry => entry.id === 'm_fitra')
+  const evening = ADHKAR.find(entry => entry.id === 'e_fitra')
+  assert.ok(morning && evening)
+  assert.match(morning.text, /^أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ/, `morning should open with أصبحنا: ${morning.text.slice(0, 30)}`)
+  assert.match(evening.text, /^أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ/, `evening should open with أمسينا: ${evening.text.slice(0, 30)}`)
+  assert.ok(!evening.text.includes('أَصْبَحْنَا'), 'the evening row still carries the morning wording')
+  assert.equal(evening.text.replace(/^أَمْسَيْنَا/, ''), morning.text.replace(/^أَصْبَحْنَا/, ''), 'the rest of the wording must be identical')
 })
 
 test('the morning and evening sets each carry a hundred-times tasbih', () => {

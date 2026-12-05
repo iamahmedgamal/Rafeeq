@@ -118,8 +118,8 @@ export const SMART_NOTIF_CATEGORIES=[
 ]
 
 export const DEFAULT_SMART_TEMPLATES=[
-  {id:'adhkar_morning',cat:'smartAdhkar',enabled:true,hour:7,minute:30,weekday:0,title:'🌅 أذكار الصباح — نور وبركة ليومك',body:'ابدأ يومك بذكر الله وطمأنينة القلب (اضغط لفتح أذكار الصباح مباشرة).',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار الصباح'}},
-  {id:'adhkar_evening',cat:'smartAdhkar',enabled:true,hour:16,minute:30,weekday:0,title:'🌇 أذكار المساء — حصنك في مسائك',body:'ختام النهار بذكر الله راحة وسكينة (اضغط لفتح أذكار المساء).',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار المساء'}},
+  {id:'adhkar_morning',cat:'smartAdhkar',enabled:true,hour:7,minute:30,weekday:0,prayerAnchor:'Fajr',title:'🌅 أذكار الصباح — نور وبركة ليومك',body:'ابدأ يومك بذكر الله وطمأنينة القلب (اضغط لفتح أذكار الصباح مباشرة).',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار الصباح'}},
+  {id:'adhkar_evening',cat:'smartAdhkar',enabled:true,hour:16,minute:30,weekday:0,prayerAnchor:'Maghrib',title:'🌇 أذكار المساء — حصنك في مسائك',body:'ختام النهار بذكر الله راحة وسكينة (اضغط لفتح أذكار المساء).',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار المساء'}},
   {id:'adhkar_sleep',cat:'smartAdhkar',enabled:false,hour:22,minute:30,weekday:0,title:'🌙 أذكار قبل النوم والملك',body:'اختم يومك بأذكار النوم والوضوء قبل المنام.',targetTab:'worship',worshipIntent:{sub:'adhkar',cat:'أذكار النوم والاستيقاظ'}},
   {id:'fasting_mon',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:1,title:'🌿 تذكير بصيام غدٍ الاثنين',body:'غداً الاثنين يوم تُعرض فيه الأعمال على الله، هنيئاً للصائمين.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
   {id:'fasting_thu',cat:'smartFasting',enabled:true,hour:20,minute:30,weekday:4,title:'🌿 تذكير بصيام غدٍ الخميس',body:'غداً الخميس سنة نبوية مباركة في الصيام، نذكّرك بنيّة الصيام والسحور.',targetTab:'worship',worshipIntent:{sub:'prayers'}},
@@ -412,10 +412,15 @@ export async function scheduleWorshipNotifications(timings,calendar=[],snapshot=
   return prayerNotificationUpdate
 }
 
-const prayerNotificationIds=[9101,9102,9103,9104,9105,9106,...Array.from({length:35},(_,i)=>9200+i)]
+const prayerNotificationIds=[9101,9102,9103,9104,9105,9106,...Array.from({length:35},(_,i)=>9200+i),...Array.from({length:14},(_,i)=>9400+i)]
+// True once the morning and evening adhkar reminders were scheduled on Fajr and Maghrib. While it
+// is false the fixed-hour templates keep firing, so a device that cannot take the anchored ones
+// still gets its reminders.
+let adhkarAnchoredScheduled=false
 
 async function writeWorshipNotifications(timings,calendar,snapshot){
   const ln=getLN()
+  adhkarAnchoredScheduled=false
   if(!ln||!timings)return false
   try{
     const perm=await ln.checkPermissions()
@@ -446,6 +451,34 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
         sound:ch.sound,
         extra: { targetTab: 'worship' }
       })
+    }
+    // Morning and evening adhkar follow the two prayer times the app already computed: the morning
+    // set from Fajr and the evening set from Maghrib, so the reminder moves with the season and the
+    // city instead of sitting at 07:30 and 16:30. The fixed-hour templates remain the fallback.
+    const smartMode=prefs.smartAdhkar||'off'
+    if(smartMode!=='off'&&getAdvicePolicy().enabled){
+      let templates=DEFAULT_SMART_TEMPLATES
+      try{const cached=JSON.parse(localStorage.getItem('rfq_smart_templates')||'null');if(Array.isArray(cached)&&cached.length)templates=cached}catch{}
+      const vibAdhkar=prefs.vibration!==false
+      const adhkarCh=smartMode==='silent'?{id:withVibSuffix('rafeeq_adhan_silent_v3',vibAdhkar),sound:undefined}:appToneChannelFor(prefs.appTone||'default',vibAdhkar)
+      let anchored=0
+      for(const [dayIndex,day] of days.entries())for(const [anchor,slot] of [['Fajr',0],['Maghrib',1]]){
+        const tpl=templates.find(t=>t&&t.enabled!==false&&t.prayerAnchor===anchor)
+        if(!tpl)continue
+        const at=prayerInstant(day.dateKey,day.timings?.[anchor],day.timezone)
+        if(!at||at<=new Date())continue
+        notifs.push({
+          id:9400+dayIndex*2+slot,
+          ...ANDROID_NOTIFICATION_BRAND,channelId:adhkarCh.id,
+          title:tpl.title||'رفيق',
+          body:tpl.body||'',
+          schedule:{at,allowWhileIdle:true},
+          sound:adhkarCh.sound,
+          extra:{ targetTab:tpl.targetTab||'worship', worshipIntent:tpl.worshipIntent||null }
+        })
+        anchored++
+      }
+      adhkarAnchoredScheduled=anchored>0
     }
     // id 9106 (a nightly repeating fasting notice) is only cancelled now; Monday/Thursday reminders come from the smart templates
     if(notifs.length){
@@ -530,7 +563,7 @@ export async function scheduleSmartNotifications(customTemplates=null){
     const soundCh=appToneChannelFor(prefs.appTone||'default',vib)
     const silentCh={id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
     const notifs=[]
-    const active=!getAdvicePolicy().enabled?[]:pickAdviceTemplates(list.slice(0,35).filter(t=>t&&t.enabled!==false&&(prefs[t.cat||'smartGeneral']||'off')!=='off'))
+    const active=!getAdvicePolicy().enabled?[]:pickAdviceTemplates(list.slice(0,35).filter(t=>t&&t.enabled!==false&&(prefs[t.cat||'smartGeneral']||'off')!=='off'&&!(t.prayerAnchor&&adhkarAnchoredScheduled)))
     active.forEach((tpl,idx)=>{
       if(!tpl||tpl.enabled===false)return
       const catKey=tpl.cat||'smartGeneral'

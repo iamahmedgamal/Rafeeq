@@ -1,5 +1,6 @@
 import { hijriApiToWords, remainingAr } from '../utils/dateFormat'
-import { PRAYER_CITIES } from '../utils/prayerCities'
+import { PRAYER_CITIES, prayerCityLabel, prayerTownGov, prayerTownsFor } from '../utils/prayerCities'
+import { adhkarPeriodFor } from '../utils/adhkarPeriod'
 import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
@@ -177,6 +178,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const playingModeRef = useRef('')
 
   const [city, setCity] = useState(prayerCityPreference)
+  // A saved value is either a governorate key (the original 27) or a town key that hangs under one.
+  const cityGov = prayerTownGov(city) || city
+  const cityTowns = prayerTownsFor(cityGov)
   const [prayerResume,setPrayerResume]=useState(0)
   const [gpsEnableError,setGpsEnableError]=useState('')
   const [locPerm,setLocPerm]=useState('')
@@ -196,7 +200,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const touchXRef = useRef(null)
 
   // Adhkar & Tasbeeh state
-  const [dhikrCat, setDhikrCat] = useState(ADHKAR_CATS[0])
+  // The set that opens is the one due at the person's own Fajr and Maghrib, not a fixed hour.
+  const [dhikrCat, setDhikrCat] = useState(() => {
+    try {
+      const { snapshot } = readCachedPrayerSchedule()
+      return adhkarPeriodFor(new Date(), snapshot?.timings, snapshot?.timezone) || ADHKAR_CATS[0]
+    } catch { return ADHKAR_CATS[0] }
+  })
   const [dhikrQ, setDhikrQ] = useState('')
   // Adhkar counters roll over at midnight where the person is, not at Cairo midnight.
   const adhkarDay = () => localDateKey(new Date(), prayers?.timezone)
@@ -1252,17 +1262,31 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           )}
 
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-            <div className="mb-3 flex items-center justify-between gap-2">
+            <div className="mb-3 flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
               </div>
-              <select aria-label="مدينة مواقيت الصلاة" value={city} onChange={e => {const value=e.target.value;setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="min-w-0 max-w-[48%] shrink truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
-                <option value="">حسب موقعي</option>
-                {PRAYER_CITIES.map(([v, l]) => (
-                  <option key={v} value={v}>{l}</option>
-                ))}
-              </select>
+              <div className="flex min-w-0 max-w-[48%] shrink flex-col gap-1">
+                <label htmlFor="rfq-prayer-gov" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
+                <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={cityGov} onChange={e => {const value=e.target.value;setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                  <option value="">حسب موقعي</option>
+                  {PRAYER_CITIES.map(([v, l]) => (
+                    <option key={v} value={v}>{l}</option>
+                  ))}
+                </select>
+              </div>
             </div>
+            {cityTowns.length > 0 && (
+              <div className="mb-2 flex flex-col gap-1">
+                <label htmlFor="rfq-prayer-town" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>
+                <select id="rfq-prayer-town" aria-label="مدينة المواقيت جوه المحافظة" value={prayerTownGov(city)?city:''} onChange={e => {const value=e.target.value||cityGov;setCity(value);ls.set('rafeeq_prayer_city_mode','manual');ls.set('rafeeq_prayer_city',value)}} className="w-full truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                  <option value="">{prayerCityLabel(cityGov)}</option>
+                  {cityTowns.map(([v, l]) => (
+                    <option key={v} value={v}>{l}</option>
+                  ))}
+                </select>
+              </div>
+            )}
             {prayers?.gov&&!(city===''&&!prayers?.locationIsGps)&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov} · {prayers.timezone==='Africa/Cairo'?'توقيت مصر':prayers.timezone}</p>}
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {methodPhrase}</p>
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {prayers.gov||'القاهرة'} ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
@@ -1287,7 +1311,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             )}
             <details data-testid="prayer-travel-note" className="mt-3 rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
               <summary className="cursor-pointer font-bold text-nile dark:text-white">الصلاة في السفر</summary>
-              <p>المواقيت دي محسوبة على: {prayers?.gov||(city?PRAYER_CITIES.find(([v])=>v===city)?.[1]:'')||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):deviceTimeZone()}. لو انت مش في مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.</p>
+              <p>المواقيت دي محسوبة على: {prayers?.gov||prayerCityLabel(city)||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):deviceTimeZone()}. لو انت مش في مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.</p>
               <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
             </details>
             <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة {methodPhrase}. قارن المواقيت بأذان مسجدك المحلي.</p><p className="mt-2" data-testid="prayer-single-method">كل المواقيت الخمسة محسوبة بطريقة واحدة للبلد اللي انت فيه، والعصر مش محسوب بطريقة مختلفة عن الفجر والظهر والمغرب والعشاء.</p></details>
@@ -1373,6 +1397,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </button>
               ))}
             </div>
+            <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">كل ذكر هنا مصدره معه، ولم يُدرج إلا ما صحّ أو حَسُن.</p>
           </div>
 
           {catCompleted && (
