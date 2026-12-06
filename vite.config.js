@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { prunePlayPublic } from './scripts/play-public-boundary.mjs'
+import { webBuildStamp } from './scripts/web-build-stamp.mjs'
 import { serviceVisible } from './src/utils/playContent.js'
 import { BUILTIN, EMERGENCY } from './src/data/services.js'
 import { VARIANTS, VARIANTS_NOTE } from './src/data/variants.js'
@@ -15,7 +16,7 @@ const revision=command=>{try{return execFileSync('git',command,{encoding:'utf8',
 const defaults=JSON.parse(readFileSync(new URL('./public/version.json',import.meta.url),'utf8'))
 const version=process.env.VITE_ANDROID_RELEASE_VERSION||process.env.PLAY_VERSION_NAME||defaults.version
 const build=Number(process.env.VITE_ANDROID_RELEASE_BUILD)||Number(process.env.PLAY_VERSION_CODE)||defaults.build
-const sha=process.env.VERCEL_GIT_COMMIT_SHA||revision(['rev-parse','HEAD'])
+const sha=process.env.CF_PAGES_COMMIT_SHA||process.env.VERCEL_GIT_COMMIT_SHA||revision(['rev-parse','HEAD'])
 const branch=process.env.VERCEL_GIT_COMMIT_REF||revision(['branch','--show-current'])
 // Landing-only public site: set VITE_LANDING_ONLY=1, or let the public Cloudflare Pages project opt in through site-mode.json.
 const siteMode=JSON.parse(readFileSync(new URL('./site-mode.json',import.meta.url),'utf8'))
@@ -38,6 +39,9 @@ const landingPrune={
   }
 }
 const webBuild={version,build,sha:/^[a-f0-9]{40}$/.test(sha)?sha:'',branch}
+// The served /version.json is what a reader asks when they want to know what is running. It has to name the commit,
+// or a deploy that changes the code without changing the release answers exactly like the one before it.
+const webBuildStampPlugin=webBuildStamp({defaults,webBuild})
 
 // Play flavour: replace the HEALTH_FEATURES constant with a literal in every source file, so the minifier removes
 // health-only branches and strings in every chunk (a shared constant is not folded across chunks).
@@ -100,7 +104,7 @@ const installMeta={
 }
 
 export default defineConfig({
-  plugins: [playCatalog,healthFold,react(),siteOrigin,landingPrune,playPrune,installMeta,{
+  plugins: [playCatalog,healthFold,react(),siteOrigin,webBuildStampPlugin,landingPrune,playPrune,installMeta,{
     name:'rafeeq-web-worker-isolation',
     closeBundle(){
       if(landingOnly)writeFileSync(join(process.cwd(),'dist/sw.js'),`self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('rafeeq-'))await caches.delete(key);await self.registration.unregister()})()));`)
