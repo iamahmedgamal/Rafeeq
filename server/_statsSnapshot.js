@@ -63,10 +63,20 @@ export function userCountQuery(provider) {
 
 export async function readAggregateCount(base, headers, query, fetcher = fetch) {
   const r = await fetcher(`${base}:runAggregationQuery`, { method: 'POST', headers, body: JSON.stringify(query), signal: AbortSignal.timeout(15000) })
-  if (!r.ok) throw Object.assign(new Error('aggregate failed'), { status: r.status })
+  if (!r.ok) {
+    // The provider's own words are the cause. «aggregate failed» on its own hid which field or index Firestore refused,
+    // so the body is kept and carried into the reason the panel prints.
+    let detail = ''
+    try { detail = String(await r.text() || '').replace(/\s+/g, ' ').trim().slice(0, 200) } catch {}
+    throw Object.assign(new Error(detail || 'aggregate failed'), { status: r.status, detail })
+  }
   const payload = await r.json()
   const value = payload?.[0]?.result?.aggregateFields?.n?.integerValue
-  if (!/^\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))) throw new Error('invalid aggregate')
+  if (!/^\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))) {
+    let shape = ''
+    try { shape = JSON.stringify(payload).slice(0, 160) } catch {}
+    throw Object.assign(new Error('invalid aggregate response: ' + shape), { code: 'invalid-response' })
+  }
   return Number(value)
 }
 
@@ -193,7 +203,19 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
       // A false flag on its own leaves the screen with a bare dash. Every failed key also carries a reason, so the
       // strip can say why instead of asking the reader to guess: quota, denied, not-found or failed.
       const reason = {}
-      const whyOf = error => (error?.status === 429 ? 'quota' : error?.status === 403 ? 'denied' : error?.status === 404 ? 'not-found' : 'failed')
+      // The first token stays the class the panel already knows. Anything that is not one of the three named classes
+      // carries its cause: the HTTP status, the provider's error code and its own message, so «failed» never stands
+      // alone again.
+      const whyOf = error => {
+        const cls = error?.status === 429 ? 'quota' : error?.status === 403 ? 'denied' : error?.status === 404 ? 'not-found' : 'failed'
+        if (cls !== 'failed') return cls
+        const parts = []
+        if (error?.status) parts.push('http ' + error.status)
+        if (error?.code) parts.push(String(error.code))
+        const msg = String(error?.detail || error?.message || '').replace(/\s+/g, ' ').trim().slice(0, 140)
+        if (msg && msg !== 'aggregate failed') parts.push(msg)
+        return parts.length ? cls + ': ' + parts.join(' ') : cls
+      }
       for (const [key, query] of queries) {
         try { values[key] = await readAggregateCount(ctx.base, ctx.headers, query, fetcher); ok[key] = true }
         catch (error) { values[key] = null; ok[key] = false; reason[key] = whyOf(error) }
@@ -202,7 +224,12 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
       if (Number.isSafeInteger(values.usersTotal) && split.every(k => Number.isSafeInteger(values[k]))) {
         values.usersUnsplit = Math.max(0, values.usersTotal - split.reduce((n, k) => n + values[k], 0))
         ok.usersUnsplit = true
-      } else { values.usersUnsplit = null; ok.usersUnsplit = false }
+      } else {
+        // A null with no reason is a hole in the response, not a rendering choice: name the keys that blocked it.
+        const blockers = ['usersTotal', ...split].filter(k => !Number.isSafeInteger(values[k]))
+        values.usersUnsplit = null; ok.usersUnsplit = false
+        reason.usersUnsplit = 'blocked by ' + blockers.join(', ')
+      }
       if (!Object.values(ok).some(Boolean)) {
         // Nothing could be counted: answer with the stored summary and say it is stored, so the dashboard keeps calm
         // numbers it can label honestly instead of going blank.
