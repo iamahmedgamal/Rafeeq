@@ -129,3 +129,11 @@ export function validatePlaceRecord(p = {}) {
   const validName = typeof p.name === 'string' && p.name.trim().length >= 2
   return { valid: Boolean(validName && validLat && validLng), validName, validLat, validLng }
 }
+
+// A phone number is only as good as the page it was read from. The office sheet dials whatever is
+// stored, so the sentence that tells a user the number is unconfirmed has to read the recorded
+// source rather than being a blanket string: the day a row gains a sourced phone, the sentence
+// disappears for that row alone and every other row keeps it.
+export function placePhoneIsSourced(record) {
+  return Array.isArray(record?.placeTextSource?.fields) && record.placeTextSource.fields.includes('phone')
+}

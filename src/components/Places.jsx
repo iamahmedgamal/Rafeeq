@@ -9,6 +9,7 @@ import {getGovernorate,getPlaceStatus} from '../utils/placeStatus'
 import {haptic} from '../utils/haptics'
 import {placeMapUrl,placePinVerified,nearestPlace} from '../utils/placeDiscovery'
 import {isValidHttpsUrl} from '../utils/dataValidation'
+import {placePhoneIsSourced} from '../utils/placesSchema'
 import CatalogEvidence from './ui/CatalogEvidence'
 import {MapPin,Phone,ExternalLink,X} from 'lucide-react'
 export default function Places({id}){
@@ -119,6 +120,7 @@ export default function Places({id}){
         <div className="flex flex-wrap gap-2 pt-1">
           <a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{placePinVerified(sheet)?'ابدأ المسار':'ابحث بالاسم والعنوان'}</a>
           {sheet.phone&&<a href={'tel:'+sheet.phone} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-paper border border-softgray px-4 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line" dir="ltr"><Phone size={14}/>{sheet.phone}</a>}
+          {sheet.phone&&!placePhoneIsSourced(sheet)&&<span data-testid="place-phone-unconfirmed" className="inline-flex items-center rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">الرقم غير مؤكد، اتصل وتأكد</span>}
           {isValidHttpsUrl(sheet.url)&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>الموقع</a>}
         </div>
       </div>
