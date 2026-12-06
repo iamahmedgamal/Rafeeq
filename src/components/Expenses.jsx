@@ -4,6 +4,7 @@ import { Plus, Settings2, Trash2, Check, Wallet, Utensils, Bus, ShoppingBag, Hom
 import BudgetPanel from './BudgetPanel'
 import DateInput from './ui/DateInput'
 import { haptic } from '../utils/haptics'
+import { motion } from '../motion/motion.js'
 import { useSubscription } from '../utils/pro'
 import DataBackupCard from './DataBackupCard'
 import { expensesToCsv } from '../utils/expensesCsv'
@@ -44,6 +45,8 @@ export default function Expenses({ focusAdd = false }){
   const [shown,setShown]=useState(SHOW_STEP)
   const amountRef=useRef(null)
   const formRef=useRef(null)
+  const submitRef=useRef(null)
+  const totalRef=useRef(null)
   const todayKey=cairoDateKey()
   const period=useMemo(()=>periodFor(todayKey,startDay),[todayKey,startDay])
   const sum=useMemo(()=>summarize(rows,period,todayKey),[rows,period,todayKey])
@@ -106,6 +109,8 @@ export default function Expenses({ focusAdd = false }){
       cancelEdit()
       setSaved('edit');setTimeout(()=>setSaved(''),1600)
       haptic(10)
+      motion.done(submitRef.current, null, { haptic:false })
+      motion.roll(totalRef.current)
       return
     }
     const r=makeExpense({amount,category,note,date})
@@ -119,6 +124,8 @@ export default function Expenses({ focusAdd = false }){
     setAmount('');setNote('')
     setSaved('add');setTimeout(()=>setSaved(''),1600)
     haptic(10)
+    motion.done(submitRef.current, null, { haptic:false })
+    motion.roll(totalRef.current)
     amountRef.current?.focus()
   }
 
@@ -159,7 +166,7 @@ export default function Expenses({ focusAdd = false }){
         <button type="button" onClick={()=>setSettings(s=>!s)} aria-expanded={settings} aria-label="إعدادات بداية الشهر" className="rf-tap -m-2 flex h-11 w-11 items-center justify-center rounded-full text-white/85"><Settings2 size={19}/></button>
       </div>
       <p className="mt-1 flex flex-wrap items-baseline gap-x-2 leading-tight" data-testid="spent-total">
-        <span className="text-[28px] font-extrabold rf-num min-[360px]:text-[32px]" dir="ltr">{fmtMoney(sum.spent)}</span>
+        <span ref={totalRef} className="text-[28px] font-extrabold rf-num min-[360px]:text-[32px]" dir="ltr">{fmtMoney(sum.spent)}</span>
         <span className="text-[14px] font-bold text-white/80">ج.م</span>
       </p>
       <p className="mt-2 text-xs leading-5 text-white/75">
@@ -196,7 +203,7 @@ export default function Expenses({ focusAdd = false }){
       </div>
       <input value={note} onChange={e=>setNote(e.target.value)} maxLength={80} placeholder="ملحوظة (اختياري)" aria-label="ملحوظة" className="rf-field mt-3 w-full rounded-2xl border border-line bg-paper px-3 py-2.5 text-[13px] text-ink outline-none placeholder:text-slate-400 dark:border-night-line dark:bg-night dark:text-white"/>
       {error&&<p role="alert" className="mt-2 text-[12px] font-semibold text-red-600 dark:text-red-400">{error}</p>}
-      <button type="submit" className="rf-tap mt-3 flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-2xl bg-brand text-[14px] font-extrabold text-white">
+      <button ref={submitRef} type="submit" className="rf-tap mt-3 flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-2xl bg-brand text-[14px] font-extrabold text-white">
         {saved?<><Check size={16}/> {saved==='edit'?'اتحفظ التعديل':'اتسجّل'}</>:editingId?<><Check size={16}/> احفظ التعديل</>:<><Plus size={16}/> سجّل المصروف</>}
       </button>
       {editingId&&<button type="button" onClick={cancelEdit} className="rf-tap mt-2 min-h-[44px] w-full rounded-2xl border border-line text-[13px] font-bold text-slate-600 dark:border-night-line dark:text-slate-300">إلغاء التعديل</button>}

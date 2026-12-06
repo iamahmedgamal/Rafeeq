@@ -1,0 +1,119 @@
+/* ============================================================================
+   Rafeeq — motion system  (v1, 2026-12-06)
+   Drop-in layer: import after index.css. No dependencies, no build step.
+   Everything here is gated on prefers-reduced-motion: no-preference, so the
+   system setting wins and the app is fully static when it is on.
+   ========================================================================== */
+
+:root{
+  /* Duration scale ------------------------------------------------------- */
+  --m-fast: 110ms;    /* press-in, small state flips */
+  --m-base: 200ms;    /* the default: a control changing state */
+  --m-slow: 300ms;    /* a screen arriving */
+  --m-settle: 460ms;  /* the settle after something meaningful happened */
+  /* Easing --------------------------------------------------------------- */
+  --m-ease-in: cubic-bezier(.4,0,.7,1);      /* leaving / being pressed */
+  --m-ease-out: cubic-bezier(.16,1,.3,1);    /* arriving: fast then calm */
+  --m-ease-spring: cubic-bezier(.2,1.35,.4,1); /* settle: ~5% overshoot, never bouncy */
+}
+
+@media (prefers-reduced-motion: no-preference){
+
+  /* 1. Press weight -------------------------------------------------------
+     A tap goes down fast (110ms, ease-in) and comes back on a spring. This is
+     the difference between "the screen blinked" and "the button noticed". */
+  .rf-tap, .rf-press, .rf-service-card{
+    transition:
+      transform var(--m-settle) var(--m-ease-spring),
+      box-shadow var(--m-base) var(--m-ease-out),
+      background-color 160ms linear,
+      border-color 160ms linear,
+      color 160ms linear;
+  }
+  .rf-tap:active, .rf-press:active{
+    transform: scale(.97);
+    transition-duration: var(--m-fast);
+    transition-timing-function: var(--m-ease-in);
+  }
+  .rf-service-card:active{
+    transform: scale(.985);
+    transition-duration: var(--m-fast);
+    transition-timing-function: var(--m-ease-in);
+  }
+
+  /* 2. Arrival ------------------------------------------------------------
+     A screen comes from where the user came from. Tab order in RTL runs to
+     the left, so "forward" enters from the left edge, "back" from the right,
+     and a drill-in rises 14px. Nothing fades in place any more. */
+  .rf-page-enter{
+    animation: m-arrive-up var(--m-slow) var(--m-ease-out) both;
+  }
+  .rf-page-enter[data-m-dir="forward"]{ animation-name: m-arrive-fwd; }
+  .rf-page-enter[data-m-dir="back"]{ animation-name: m-arrive-back; }
+
+  /* the first blocks of a screen land a beat after it, never all at once */
+  .rf-page-enter > *{
+    animation: m-rise var(--m-base) var(--m-ease-out) both;
+  }
+  .rf-page-enter > *:nth-child(1){ animation-delay: 20ms; }
+  .rf-page-enter > *:nth-child(2){ animation-delay: 60ms; }
+  .rf-page-enter > *:nth-child(3){ animation-delay: 100ms; }
+  .rf-page-enter > *:nth-child(n+4){ animation-delay: 130ms; }
+
+  /* 3. Something happened -------------------------------------------------
+     One family for every "done" moment: prayer logged, wird marked, task
+     checked. A halo leaves the tile once, the icon draws itself, the tile
+     settles. No confetti, nothing loops. */
+  [data-m-done]{ animation: m-settle 520ms var(--m-ease-spring); position: relative; }
+  [data-m-done]::after{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    animation: m-halo 620ms var(--m-ease-out) forwards;
+  }
+  [data-m-done] svg path{
+    stroke-dasharray: 26; stroke-dashoffset: 26;
+    animation: m-draw 300ms 60ms var(--m-ease-out) forwards;
+  }
+  [data-m-done] svg{ animation: m-icon-pop 520ms var(--m-ease-spring); }
+  /* a counter that changed value rolls instead of swapping */
+  [data-m-roll]{ animation: m-roll 460ms var(--m-ease-out); }
+
+  /* 4. Sheets and dialogs -------------------------------------------------
+     They used to appear. Now the backdrop settles and the panel arrives. */
+  [data-m-modal]{ animation: m-backdrop var(--m-base) ease-out both; }
+  [data-m-modal] > *{ animation: m-sheet var(--m-slow) var(--m-ease-spring) both; }
+
+  /* 5. Icons with a state worth showing -----------------------------------
+     Only on change. The active tab's icon lifts 2px and pops 8%, then rests. */
+  [data-m-tab-pop] svg{ animation: m-tab-pop 340ms var(--m-ease-spring); }
+
+  /* 6. A refreshed surface -------------------------------------------------
+     One thin light sweep when data lands, instead of the row blinking. */
+  [data-m-sweep]{ position: relative; overflow: hidden; }
+  [data-m-sweep]::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background: linear-gradient(180deg, rgba(255,255,255,.10), transparent 45%);
+    animation: m-sweep 520ms var(--m-ease-out) both;
+  }
+
+  /* 7. Toast ------------------------------------------------------------- */
+  .rf-toast-down{ animation: m-toast 320ms var(--m-ease-spring) both; }
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes live outside the media query so they can be referenced by name
+   from inline styles, but they are only attached above when motion is on.
+   -------------------------------------------------------------------------- */
+@keyframes m-arrive-up   { from{ opacity:0; transform: translate3d(0,14px,0) scale(.994); } to{ opacity:1; transform:none; } }
+@keyframes m-arrive-fwd  { from{ opacity:0; transform: translate3d(-22px,0,0); }              to{ opacity:1; transform:none; } }
+@keyframes m-arrive-back { from{ opacity:0; transform: translate3d(22px,0,0); }               to{ opacity:1; transform:none; } }
+@keyframes m-rise        { from{ opacity:0; transform: translate3d(0,8px,0); }                to{ opacity:1; transform:none; } }
+@keyframes m-settle      { 0%{ transform: scale(.94); } 40%{ transform: scale(1.06); } 100%{ transform: scale(1); } }
+@keyframes m-halo        { 0%{ box-shadow: 0 0 0 0 rgba(45,212,191,.75), 0 0 0 0 rgba(244,185,66,0), inset 0 0 0 1px rgba(255,255,255,.35); } 45%{ box-shadow: 0 0 0 10px rgba(45,212,191,.28), 0 0 22px 2px rgba(45,212,191,.22), inset 0 0 0 1px rgba(255,255,255,.22); } 100%{ box-shadow: 0 0 0 22px rgba(45,212,191,0), 0 0 26px 4px rgba(45,212,191,0), inset 0 0 0 1px rgba(255,255,255,0); } }
+@keyframes m-icon-pop    { 0%{ transform: scale(.86); } 45%{ transform: scale(1.12); } 100%{ transform: scale(1); } }
+@keyframes m-draw        { to{ stroke-dashoffset: 0; } }
+@keyframes m-roll        { 0%{ opacity:0; transform: translateY(60%); } 55%{ opacity:1; } 100%{ opacity:1; transform:none; } }
+@keyframes m-backdrop    { from{ opacity:0; } to{ opacity:1; } }
+@keyframes m-sheet       { from{ opacity:0; transform: translate3d(0,18px,0) scale(.985); } to{ opacity:1; transform:none; } }
+@keyframes m-tab-pop     { 0%{ transform:none; } 42%{ transform: translateY(-2px) scale(1.08); } 100%{ transform:none; } }
+@keyframes m-sweep       { from{ opacity:1; transform: translateY(-100%); } to{ opacity:0; transform: translateY(100%); } }
+@keyframes m-toast       { from{ opacity:0; transform: translate3d(0,-18px,0); } to{ opacity:1; transform:none; } }
