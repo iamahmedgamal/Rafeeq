@@ -25,7 +25,13 @@ test('batch mode: manual builds for main and codex only; no pull-request or push
  assert.doesNotMatch(workflow,/^  pull_request:/m)
  assert.doesNotMatch(workflow,/^  push:/m)
  const prCheck=fs.readFileSync(new URL('../.github/workflows/pr-check.yml',import.meta.url),'utf8')
- assert.match(prCheck,/^  pull_request:/m)
+ // 2026-12-06: Ahmed ruled that nothing builds or runs on GitHub - the Actions allowance
+ // is his. pr-check no longer fires on pull requests; it is dispatch-only like the rest.
+ // This assertion changed from "has a pull_request trigger" to "has no automatic trigger",
+ // which is the rule now, and it is stricter rather than looser.
+ assert.doesNotMatch(prCheck,/^  pull_request:/m)
+ assert.doesNotMatch(prCheck,/^  push:/m)
+ assert.doesNotMatch(prCheck,/^  schedule:/m)
  assert.match(prCheck,/npm run lint/)
  assert.match(prCheck,/npm test/)
  assert.doesNotMatch(prCheck,/gradle|assembleRelease|emulator|signing/i)
