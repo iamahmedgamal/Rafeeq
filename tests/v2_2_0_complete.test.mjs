@@ -49,7 +49,8 @@ test('v2.2.0 Transit route suggestion renders at top of page with selection-firs
   const transitSrc = fs.readFileSync('src/components/Transit.jsx', 'utf8')
   const commTransitSrc = fs.readFileSync('src/components/CommunityTransit.jsx', 'utf8')
   const commIndex = transitSrc.indexOf('<CommunityTransit openSignal={suggestSignal}')
-  const hubsIndex = transitSrc.indexOf('fHubs.map(h=>')
+  // marker kept shape-agnostic: the hubs list is whatever maps fHubs, however its callback is written
+  const hubsIndex = transitSrc.indexOf('fHubs.map(')
   assert.ok(commIndex > 0 && commIndex < hubsIndex, 'CommunityTransit must render above the hubs list')
   assert.ok(commTransitSrc.includes('TRANSPORT_MODES'))
   assert.ok(commTransitSrc.includes('INTERCITY_COMPANIES'))

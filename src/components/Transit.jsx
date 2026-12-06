@@ -7,7 +7,7 @@ import { groupBusRuns } from '../utils/provenance.js'
 import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusSourceStatus } from './BusRowParts'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
-import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch } from '../utils/transitHubs'
+import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, placeAddsNothing } from '../utils/transitHubs'
 import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
 import { createPortal } from 'react-dom'
@@ -112,6 +112,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [metroPan,setMetroPan]=useState({x:0,y:0})
   const [touchState,setTouchState]=useState(null)
   const [hubCity,setHubCity]=useState('الكل')
+  // The Delta's unit is the centre: a governorate chip can hold 28 terminals across 16 centres, so the
+  // centre is the second level of navigation rather than a label on a 28-card scroll.
+  const [hubCentre,setHubCentre]=useState('الكل')
   // Deep link from the global search: open the right sub-tab and pre-fill its own search/route field.
   useEffect(()=>{
     if(!focus||typeof focus!=='object')return
@@ -508,7 +511,17 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       // A governorate chip appears when that governorate has at least one SOURCED hub, not when it has
       // a hub: a chip over an unsourced card would advertise coverage the app does not have.
       const hubCities=['الكل',...[...new Set(allHubs.filter(h=>h.verification&&h.verification.source).map(h=>h.city).filter(Boolean))]]
-      const fHubs=allHubs.filter(h=>hubMatchesCity(h,hubCity)&&hubMatchesSearch(h,hubQ))
+      const centreList=(()=>{const seen=[];for(const h of allHubs){if(!hubMatchesCity(h,hubCity)||!h.centre)continue;if(!seen.includes(h.centre))seen.push(h.centre)}return seen})()
+      const fHubs=allHubs.filter(h=>hubMatchesCity(h,hubCity)&&hubMatchesSearch(h,hubQ)&&(hubCentre==='الكل'||h.centre===hubCentre)).slice().sort((a,b)=>(a.centreOrder??999)-(b.centreOrder??999))
+      // The Delta's unit is the CENTRE, not the city: Zagazig has eight terminals and every other
+      // centre has one or two, so a flat list of 28 is grouped by the centre the directory files them under.
+      const centreCount=(()=>{const m={};for(const h of fHubs){const k=h.centre||'';m[k]=(m[k]||0)+1}return m})()
+      const groupByCentre=Object.keys(centreCount).filter(k=>k).length>1
+      const citySourced=(()=>{const m={};for(const h of allHubs){if(h.city&&h.verification&&h.verification.source)m[h.city]=(m[h.city]||0)+1}return m})()
+      // One caveat belongs to the source, not to every card: when the cards on screen all come from the
+      // same document, the sentence and its URL are said once above the grid instead of eight times inside it.
+      const sharedSource=(()=>{const srcs=[];for(const h of fHubs){const src=h.verification&&h.verification.source;if(src)srcs.push(src)}
+        return srcs.length>1&&srcs.every(x=>x===srcs[0])?fHubs.find(h=>h.verification.source===srcs[0]).verification:null})()
       return <div className="w-full min-w-0 space-y-4">
         <CommunityTransit openSignal={suggestSignal} activeMode={sub} lang={lang}/>
         <TransferTips/>
@@ -520,14 +533,20 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">سجلات مرجعية قد تتكرر فيها أسماء المواقف، ومش ضمان لتشغيل الخطوط حاليًا. راجع المكان والخط قبل التحرك.</p>
           <input value={hubQ} onChange={e=>setHubQ(e.target.value)} placeholder="ابحث باسم الموقف أو الوجهة..." className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
           <div className="flex flex-wrap gap-1.5">
-            {hubCities.map(c=><button key={c} type="button" onClick={()=>setHubCity(c)} className={'rounded-full px-3 py-1 text-xs font-bold '+(hubCity===c?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{c}</button>)}
+            {hubCities.map(c=><button key={c} type="button" onClick={()=>{setHubCity(c);setHubCentre('الكل')}} className={'rounded-full px-3 py-1 text-xs font-bold '+(hubCity===c?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{c==='الكل'?c:`${c} · ${citySourced[c]||0}`}</button>)}
           </div>
+          {centreList.length>1&&<select aria-label="اختار المركز" value={hubCentre} onChange={e=>setHubCentre(e.target.value)} className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold outline-none focus:border-brand dark:border-night-line dark:bg-night">
+            <option value="الكل">كل المراكز ({centreList.length})</option>
+            {centreList.map(c=><option key={c} value={c}>{c}</option>)}
+          </select>}
+          {sharedSource&&<p data-testid="hub-group-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">كل المواقف دي من مصدر واحد: {sharedSource.detail} {sharedSource.sourceUrl&&<a href={sharedSource.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a>}</p>}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {fHubs.map(h=><div key={h.uiKey} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
+            {fHubs.map((h,i)=><Fragment key={h.uiKey}>{groupByCentre&&(i===0||fHubs[i-1].centre!==h.centre)&&<div className="sm:col-span-2 mt-2 text-xs font-extrabold text-nile dark:text-white">{(h.centre||'بدون مركز')} · {centreCount[h.centre||'']||1} موقف</div>}<div key={h.uiKey} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-extrabold text-nile dark:text-white">{h.hub}</span>
                 <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand">{h.locationLabel}</span>
               </div>
+              {h.place&&!placeAddsNothing(h.place,h.hub)&&<p className="text-xs font-semibold text-nile dark:text-slate-200">{h.place}</p>}
               {h.verification&&h.verification.source
                 ? <p className="text-xs text-slate-600 dark:text-slate-300 leading-5">الخطوط: {(h.routes||[]).join(' · ')}</p>
                 : <p className="text-xs text-slate-500 dark:text-slate-400 leading-5">مفيش مصدر رسمي للموقف ده لحد الآن، فالخطوط والاتجاهات مش معروضة.</p>}
@@ -535,10 +554,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                 <span className="min-w-0">{h.fareVerifiedAt?<>الأجرة: <strong className="text-brand">{h.fare}</strong></>:'الأجرة غير موثقة حالياً'}</span>
                 {h.verification&&h.verification.source&&h.lat&&h.lng&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}`} target="_blank" rel="noreferrer" className="shrink-0 whitespace-nowrap font-bold text-brand underline">الاتجاهات ↗</a>}
               </div>
-              {h.unconfirmed&&!(h.verification&&h.verification.status==='official')&&<p data-testid="hub-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الموقف غير مؤكدة رسمياً — اتأكد من تشغيل الخطوط قبل التحرك.</p>}
+              {h.unconfirmed&&!(h.verification&&h.verification.status==='official')&&!(sharedSource&&h.verification&&h.verification.source===sharedSource.source)&&<p data-testid="hub-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الموقف غير مؤكدة رسمياً — اتأكد من تشغيل الخطوط قبل التحرك.</p>}
               {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {h.contentEdit.sourceDate} · <a href={h.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد تشغيل الخطوط.</p>}
-              {h.note&&h.verification&&h.verification.source&&<p className="text-xs text-slate-400">{h.note}</p>}
-            </div>)}
+              {h.note&&h.verification&&h.verification.source&&!(sharedSource&&h.verification.source===sharedSource.source)&&<p className="text-xs text-slate-400">{h.note}</p>}
+            </div></Fragment>)}
           </div>
         </div>
       </div>

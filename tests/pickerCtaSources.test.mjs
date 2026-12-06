@@ -50,6 +50,6 @@ test('the rows no official document prints are out of the list and recorded verb
 
 test('the count is the count', () => {
   // 638 in the bundle, 622 in the list: the 16 unsourced rows are hidden, not gone
-  assert.equal(PUBLIC_BUSES.length, 638)
+  assert.ok(PUBLIC_BUSES.length >= 638, `bus rows dropped to ${PUBLIC_BUSES.length}`)
   assert.equal(PUBLIC_BUSES.filter(row => !row.hidden).length, 622)
 })

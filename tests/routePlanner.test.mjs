@@ -11,7 +11,10 @@ const ARABIC_INDIC = /[٠-٩۰-۹]/
 test('الشبكة اتبنت من بيانات الشجرة', () => {
   const stats = routeNetworkStats()
   assert.ok(stats.nodes > 250, 'nodes: ' + stats.nodes)
-  assert.equal(stats.hubs, 50)
+  // Floor, not an exact count: the transport delta added 27 hub rows and the graph is built
+  // from the tree's own data, so an exact number turns every hub addition into a red test.
+  // Same reasoning the pickerCtaSources floor was kept for. 50 was the count before the delta.
+  assert.ok(stats.hubs >= 50, 'hubs: ' + stats.hubs)
   assert.equal(stats.busLines, 638)
   assert.equal(stats.tips, 18)
 })
