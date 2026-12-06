@@ -50,13 +50,21 @@ const reviewDate = s => s.checkedAt || s.verifiedAt || s.legacyVerifiedAt || ''
 // numbers it does show. Three cases, in order: a fee the source publishes row by row; one published line
 // that the app prints too (feesLine), so both surfaces give one answer; the published figures with the
 // reference they came from. A page with nothing publishable keeps the sentence that says so.
+const publishedFeeRows = s => (Array.isArray(s.fees) ? s.fees : []).filter(f => f && (f.state === 'current' || f.state === 'undated') && String(f.label || '').trim() && String(f.price || '').trim())
+
+// A page whose fees slot already prints the source, the read date and the link does not need the
+// footer to say the same thing a third time; a page whose fees slot carries no provenance keeps it.
+function feesSectionStatesSource(s) {
+  return !verifiedGuideFees(s).length && !String(s.feesLine || '').trim() && publishedFeeRows(s).length > 0
+}
+
 function feesSection(s) {
   const verified = verifiedGuideFees(s)
   if (verified.length) return `<h2>رسوم لها دليل مستقل</h2><ul>${verified.map(f => `<li>${esc(f.label)}: ${esc(f.price)} · <a href="${esc(f.sourceUrl)}" rel="nofollow noopener">مصدر الرسم</a> · ${esc(f.sourceDate)}</li>`).join('')}</ul>`
   const line = String(s.feesLine || '').trim()
   if (line) return `<h2>الرسوم</h2><p>${esc(line)}</p>`
   const all = Array.isArray(s.fees) ? s.fees : []
-  const rows = all.filter(f => f && (f.state === 'current' || f.state === 'undated') && String(f.label || '').trim() && String(f.price || '').trim())
+  const rows = publishedFeeRows(s)
   if (!rows.length) return '<h2>الرسوم</h2><p>غير مؤكدة في هذه الصفحة. لم نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية.</p>'
   const basis = String(s.feesBasis || '').trim() || (rows.every(f => f.state === 'current') ? 'الرسوم المنشورة على الجهة الرسمية' : 'أرقام منشورة على صفحة الجهة من غير تاريخ')
   const date = reviewDate(s)
@@ -70,6 +78,7 @@ function feesSection(s) {
 
 for (const s of list) {
   const p = `/services/${slug(s)}/`
+  const feesHasSource = feesSectionStatesSource(s)
   const body = `<h1>${esc(s.name)}</h1>
 <p class="note">آخر مراجعة: ${reviewDate(s) ? esc(dmy(reviewDate(s))) : 'مش مسجلة على الصفحة دي'}</p>
 <p class="card"><strong>مرجع أولي، مش تأكيد حالي:</strong> بعض الأوراق والخطوات من بيانات قديمة أو جزئية. تأكد من الجهة المختصة قبل تجهيز الأوراق أو دفع أي مبلغ. تاريخ إنشاء الصفحة مش تاريخ تحقق جديد من كل بند.</p>
@@ -78,7 +87,7 @@ ${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs
 ${(s.steps || []).length ? `<h2>الخطوات</h2><ol>${(s.steps || []).map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : `<p>لم تُدرج الجهة الخطوات في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
 ${feesSection(s)}
 ${s.note ? `<p class="card">${esc(s.note)}</p>` : ''}
-<p class="note">المصدر المسجل: ${esc(s.source || '')}${s.checkedAt || s.verifiedAt ? ` · تاريخ مسجل للمرجع، لا لكل حقل: ${esc(dmy(s.checkedAt || s.verifiedAt))}` : ''}${isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''}</p>`
+${feesHasSource ? '' : `<p class="note">المصدر المسجل: ${esc(s.source || '')}${s.checkedAt || s.verifiedAt ? ` · تاريخ مسجل للمرجع، لا لكل حقل: ${esc(dmy(s.checkedAt || s.verifiedAt))}` : ''}${isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''}</p>`}`
   write(p, page({ path: p, title: s.name, desc: `مرجع أولي لأوراق وخطوات ${s.name} في مصر. تأكد من المتطلبات والرسوم من الجهة المختصة قبل أي إجراء.`.slice(0, 160), body }))
   urls.push(p)
 }

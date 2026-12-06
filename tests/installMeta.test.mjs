@@ -16,6 +16,14 @@ test('install page carries placeholders instead of a typed version, size or date
   assert.doesNotMatch(bare, /ديسمبر|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر/, 'a release date is typed into public/install.html')
 })
 
+test('the steps point at the button on this page, not at a page the reader is not on', () => {
+  const steps = page.slice(page.indexOf('<h2>الخطوات</h2>'), page.indexOf('</ol>'))
+  assert.ok(steps.includes('<li>'), 'the steps section was not found')
+  assert.match(steps, /فوق/, 'no step tells the reader the download button is above the steps')
+  assert.doesNotMatch(steps, /الصفحة الرئيسية/, 'a step sends the reader to the home page for a button that is on this page')
+  assert.match(steps, /حمّل رفيق/, 'the step does not name the button that is actually on the page')
+})
+
 test('rendering names the version and the download URL that version.json publishes', () => {
   const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: RELEASE }))
   assert.ok(html.includes(`href="${version.apkUrl}"`), 'download button does not point at version.json apkUrl')

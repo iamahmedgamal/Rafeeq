@@ -28,7 +28,11 @@ test('every catalog fee is either a sane amount or explicitly variable', () => {
     const r = parseFeeRange(f.price)
     if (!r) continue
     assert.ok(r.min <= r.max, `${s.id}: ${f.price}`)
-    assert.ok(r.max < 50000, `${s.id}: suspicious fee ${f.price}`)
+    // A refundable deposit (جدية مستردة) is not a service fee and can be far larger than one. It still
+    // gets a ceiling, and it only qualifies by saying «مسترد» in its label, so an unlabelled large
+    // figure fails here exactly as before.
+    const refundable = /مسترد/.test(String(f.label || ''))
+    assert.ok(r.max < (refundable ? 5000000 : 50000), `${s.id}: suspicious fee ${f.price}`)
   }
 })
 
