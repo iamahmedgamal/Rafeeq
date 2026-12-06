@@ -601,6 +601,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       <PfRow icon={BookOpen} label={en?'Information sources':'مصادر المعلومات'} hint={en?'Prices and how to verify them':'مصادر الأسعار وطريقة التحقق'} onClick={()=>setSheet('sources')}/>
       <PfRow icon={Landmark} label={en?'Official sources':'المصادر الرسمية'} hint={en?'Official government websites':'روابط المواقع الحكومية الرسمية'} onClick={()=>setSheet('official')}/>
       <PfRow icon={ShieldCheck} label={en?'Privacy policy':'سياسة الخصوصية'} hint={en?'Local encryption & data rights':'خصوصية بياناتك وحذف الحساب'} onClick={()=>setSheet('privacy')}/>
+      <PfRow icon={FileText} label={en?'Terms of use':'شروط الاستخدام'} hint={en?'The rules for using Rafeeq':'قواعد استخدام رفيق وحقوقك'} href="/terms.html"/>
     </PfGroup>
 
     <div className="mb-5 rounded-2xl bg-paper p-3 dark:bg-night-2"><SocialLinks lang={lang}/></div>
