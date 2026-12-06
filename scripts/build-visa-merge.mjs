@@ -1,5 +1,13 @@
 // Builds src/data/visaGuidesNov30.js from the two research files (30/11/2026).
 // New countries become records in the app schema; overlap countries keep their records and get an official-figures supplement.
+// RETIRED 6/12/2026. The 30/11/2026 research inputs this script reads are gone, and
+// src/data/visaGuidesNov30.js is hand-maintained now. Running this script would
+// overwrite that file with a partial reconstruction, so it refuses to run.
+// The reasons the round trip cannot be made byte-identical are in the commit that
+// retired it (three hand-written Arabic intros, an empty rejection caveat, an
+// unreferenced Iraq source, and a news cost note against a promoted official URL).
+console.error('build-visa-merge.mjs is retired: its 30/11/2026 inputs are gone and src/data/visaGuidesNov30.js is hand-maintained. Refusing to run.')
+process.exit(1)
 import fs from 'node:fs'
 const A = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))
 const B = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'))
