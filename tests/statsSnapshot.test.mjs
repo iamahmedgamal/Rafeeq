@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createSnapshotHandlers, summarizeLaunchAccounts, mergeSummary, encodeSummary, decodeSummary, secretMatches, eventCountQuery, LAUNCH_CUTOFF_MS, MIN_RUN_GAP_MS } from '../server/_statsSnapshot.js'
+import { createSnapshotHandlers, summarizeLaunchAccounts, mergeSummary, encodeSummary, decodeSummary, secretMatches, eventCountQuery, userCountQuery, LAUNCH_CUTOFF_MS, MIN_RUN_GAP_MS } from '../server/_statsSnapshot.js'
 
 const SECRET = 'test-snapshot-secret-0123456789abcdef'
 const after = LAUNCH_CUTOFF_MS + 1000, before = LAUNCH_CUTOFF_MS - 1000
@@ -45,6 +45,30 @@ test('event count queries are launch-bound aggregations', () => {
   assert.equal(q.aggregations[0].count !== undefined, true)
   assert.equal(q.structuredQuery.from[0].collectionId, 'events')
   assert.equal(q.structuredQuery.where.compositeFilter.filters[1].fieldFilter.value.timestampValue, '2026-12-02T19:43:00.000Z')
+})
+
+// The 400 that blanked four people counts for four days: RunAggregationQuery wants `aggregations` as a sibling of
+// `structuredQuery`. Nested inside it, Firestore answers "Unknown name aggregations at 'structured_aggregation_query
+// .structured_query'" and every count is lost. Both builders are pinned here so the shape cannot drift back.
+const shapeOf = q => {
+  const body = q.structuredAggregationQuery
+  assert.deepEqual(Object.keys(body).sort(), ['aggregations', 'structuredQuery'])
+  assert.equal('aggregations' in body.structuredQuery, false)
+  assert.deepEqual(body.aggregations, [{ alias: 'n', count: {} }])
+  assert.equal(JSON.stringify(body.structuredQuery).includes('aggregations'), false)
+  return body.structuredQuery
+}
+
+test('both count builders put aggregations beside structuredQuery, never inside it', () => {
+  const events = shapeOf(eventCountQuery('install'))
+  assert.equal(events.from[0].collectionId, 'events')
+  assert.equal(shapeOf(eventCountQuery(null)).from[0].collectionId, 'events')
+  const users = shapeOf(userCountQuery('google.com'))
+  assert.equal(users.from[0].collectionId, 'users')
+  assert.deepEqual(users.where, { fieldFilter: { field: { fieldPath: 'provider' }, op: 'EQUAL', value: { stringValue: 'google.com' } } })
+  const everyone = shapeOf(userCountQuery())
+  assert.equal(everyone.from[0].collectionId, 'users')
+  assert.equal('where' in everyone, false)
 })
 
 function harness({ stored = null, failAggregate = null, quotaOnRead = false, failAll = false } = {}) {
