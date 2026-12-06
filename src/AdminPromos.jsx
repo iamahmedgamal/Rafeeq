@@ -21,6 +21,13 @@ import {promoInventoryPage,appendPromoInventory} from './admin/promoInventoryPag
 import {readPromoSource} from './admin/promoSourceRead'
 import DateInput from './components/ui/DateInput.jsx'
 import { dmy } from './utils/dateFormat.js'
+// One formatter for every date on this screen: an ISO timestamp with milliseconds next to a human date reads as the
+// database leaking into the page.
+const dayText = value => {
+  if (!value) return null
+  const d = new Date(value)
+  return Number.isFinite(d.getTime()) ? dmy(d.toISOString().slice(0, 10)) : null
+}
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
@@ -402,7 +409,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         ))}
         {paymentLoad === 'loading' && <p role="status" className="text-sm">جاري تحميل طلبات الدفع…</p>}
         {paymentLoad === 'error' && <p role="status" className="text-sm">طلبات الدفع ما اتحمّلتش. <button type="button" onClick={refreshPayments} className="font-bold underline">جرّب تاني</button></p>}
-        {paymentLoad === 'ready' && payReqs.length === 0 && <p className="text-sm">مفيش طلبات دفع في الصفحة دي.</p>}
+        {paymentLoad === 'ready' && payReqs.length === 0 && <p className="text-sm">{`مفيش طلبات دفع في تبويب ${(PAYMENT_TABS.find(([key]) => key === reqFilter) || [null, 'الكل'])[1]}.`}</p>}
         {paymentLoad === 'ready' && (cursors.length > 0 || nextCursor) && <div className="flex items-center justify-between gap-3 text-sm">
           <button type="button" disabled={!cursors.length} className="font-bold text-brand disabled:opacity-40" onClick={() => {setPaymentLoad('loading');setCursors(value => value.slice(0, -1))}}>السابق</button>
           <span>صفحة {cursors.length + 1}</span>
@@ -487,11 +494,12 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
             <div>
               <span className="font-bold" dir="ltr">{c.code}</span>
               <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
-              <p className="mt-1 font-bold">الحالة وقت العرض: {promoAvailability(c).label}</p>
-              <p className="mt-1 break-all text-slate-500 dark:text-slate-400">بداية الاستخدام: <bdi>{dmy(c.startsAt||'من غير موعد بداية')}</bdi> · آخر صلاحية: <bdi>{dmy(c.expiresAt||'من غير تاريخ انتهاء')}</bdi></p>
+              <p className="mt-1 font-bold">الحالة: {promoAvailability(c).label}</p>
+              <p className="mt-1 break-all text-slate-500 dark:text-slate-400">بداية الاستخدام: <bdi>{dayText(c.startsAt) || 'من غير موعد بداية'}</bdi> · آخر صلاحية: <bdi>{dayText(c.expiresAt) || 'من غير تاريخ انتهاء'}</bdi></p>
             </div>
             <div className="flex gap-1.5">
-              <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading' || !!c.revoked} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>
+              {/* One state, one action: a cancelled code can only be reversed, so it does not also offer pause. */}
+              {!c.revoked&&<button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>}
               <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
             </div>
           </div>
