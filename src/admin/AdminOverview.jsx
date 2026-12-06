@@ -13,6 +13,7 @@ import { db } from '../firebase'
 import { Activity, AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sparkles, UserPlus, Users, Wifi } from 'lucide-react'
 import { BarList, Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
 import { LineChart } from './LineChart'
+import { queueStateLabel, withDeadline } from './queueState'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
 import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
@@ -101,7 +102,16 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     if(autoBusy.current||!guard('overview'))return
     autoBusy.current=true;quotaSeen.current=false
     try{
-      for(const id of AUTO_FAMILIES){try{await loadFamily(id)}catch{}}
+      for(const id of AUTO_FAMILIES){
+        try{
+          const done=await withDeadline(loadFamily(id))
+          if(done&&done.timedOut&&mounted.current){
+            // The family never settled. Name it instead of leaving it as «not requested» behind a stalled sibling.
+            locks.current.delete(id)
+            setFamilyStates(old=>({...old,[id]:{state:'timeout',asOf:Date.now()}}))
+          }
+        }catch{}
+      }
       if(quotaSeen.current){note('overview','quota');setGateNote(`وصلنا لحد الاستخدام. توقفت القراءة وهنعيد المحاولة ${waitText(30*60e3)}. المعروض آخر بيانات محفوظة.`);if(Array.isArray(events))setEventsStale(true);return}
       const cacheKey='rfq_overview_events_v1'
       let cached=null
@@ -220,7 +230,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               return <li key={item.tab}>
                 <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-start hover:bg-paper dark:hover:bg-night">
                   <span className="min-w-0 text-[13px] font-semibold text-nile dark:text-white">{item.label}</span>
-                  <span className="text-end text-xs font-bold text-brand dark:text-mint">{count?.value == null ? sourceMessage(count?.state || (familyStates.queues?.state==='loading'?'loading':'not_requested')) : fmtNum(count.value)}</span>
+                  <span className="text-end text-xs font-bold text-brand dark:text-mint">{count?.value == null ? sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state)) : fmtNum(count.value)}</span>
                 </button>
               </li>
             })}
@@ -239,7 +249,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
-        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(queueCounts.tickets?.state || (allowedTabs.includes('tickets')?(familyStates.queues?.state==='loading'?'loading':'not_requested'):'forbidden'))} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
+        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(allowedTabs.includes('tickets') ? queueStateLabel(queueCounts.tickets?.state, familyStates.queues?.state) : 'forbidden')} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
         <Stat label="زوار بدون حساب" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'من سجلات المسجلين من الإطلاق، كلها مقروءة'):status('users')} />
         <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'كل سجلات الربط، مش مفلترة بالإطلاق. مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
         <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
