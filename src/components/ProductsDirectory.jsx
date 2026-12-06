@@ -8,6 +8,7 @@ import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { alternativesFor, codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
+import { mergeProductSources } from '../utils/productMerge'
 import { reportBarcodeMiss } from '../utils/barcodeMiss'
 import { watchBarcode, readWatched } from '../utils/barcodeWatch'
 import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
@@ -60,11 +61,10 @@ const seedProductsList = EGYPT_PRODUCTS_SEED.map(row => ({
 // Neutral catalogue rows (classification 'unknown', no campaign label) taken from Open Food Facts
 // (ODbL). Loaded as a separate chunk the first time the directory opens.
 const offReady = import('../data/productsOpenFoodFacts.json').then(m => {
-  const seen = new Set(seedProductsList.flatMap(r => [r.id, r.gtin]))
-  for (const row of m.default) {
-    if (seen.has(row.id)) continue
-    seedProductsList.push({ ...row, searchKeys: productSearchKeys(row), browseKeys: productBrowseKeys(row) })
-  }
+  // Identity is the barcode, not the id: see productMerge.js for why.
+  const merged = mergeProductSources(EGYPT_PRODUCTS_SEED, m.default)
+  seedProductsList.length = 0
+  for (const row of merged) seedProductsList.push({ ...row, searchKeys: productSearchKeys(row), browseKeys: productBrowseKeys(row) })
 }).catch(() => {})
 // The seed's stored browse keys carry the criteria version of their import day; the live
 // classification filter stamps the CURRENT version, so a whole-key match can come back empty

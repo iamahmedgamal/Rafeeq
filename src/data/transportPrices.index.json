@@ -1,8 +1,8 @@
 {
  "meta": {
-  "dateScope": "This file holds two sets with different dates. Buses: travel date 2026-12-07, read 2026-12-05. Trains: travel date 2026-12-02, read 2026-11-30 (10,315 rows) and 2026-12-01 (9,078 rows), so the train section prints a range and never one date. The top-level travelDate and fetchedAt scalars are gone: one scalar could only be right for one set, and the app read it as if it were the whole file date. Every section reads its own set in `sets`, including fetchedFrom and fetchedTo when a set was read across more than one day. The 19,393 train rows are dated 2026-12-02 and must never be labelled with 2026-12-07. Per-set dates are in `sets`.",
+  "dateScope": "This file holds two sets with different dates. Buses: travel date 2026-12-07, read 2026-12-05. Trains: travel date 2026-12-08, read 2026-12-06. The top-level travelDate and fetchedAt scalars are gone: one scalar could only be right for one set, and the app read it as if it were the whole file date. Every section reads its own set in `sets`, including fetchedFrom and fetchedTo when a set was read across more than one day. The 19,891 train rows are dated 2026-12-08 and must never be labelled with 2026-12-07. Per-set dates are in `sets`.",
   "note": "startFrom is the lowest price seen for that route and class on the travel date, in EGP, excluding extra services (a starting price, not a fixed fare). Fares across other dates were not checked.",
-  "trainsNote": "ENR coverage complete: 1482 of 1482 directed station pairs read for 2026-12-02. ENR is availability-shaped: only trains with seats on sale between two online-sellable stations appear, so a missing train does not prove it does not run. One row per train, pair and class. 454 rows with an ENR class that has no name were dropped. trainTypeAr is shown only where ENR publishes Arabic (15905 of 19393 rows). Per-stop times are not provided; departAr/arriveAr are the pair origin and destination. (صفوف القطارات هي قراءة 2026-12-02 ولم تُقرأ لتاريخ 2026-12-07: تعريفة ENR ليست مرتبطة بالتاريخ كما هو حال الأتوبيسات.)",
+  "trainsNote": "ENR coverage complete: 1482 of 1482 directed station pairs read for 2026-12-08 on 2026-12-06, 0 errors. ENR is availability-shaped: only trains with seats on sale between two online-sellable stations appear, so a missing train does not prove it does not run. One row per train, pair and class. trainTypeAr is shown only where ENR publishes Arabic. Per-stop times are not provided; departAr/arriveAr are the pair origin and destination. The 2026-12-02 export dropped 454 rows whose ENR class had no name; that class is PRIMUM VIP (code 1087711519230591973, created 2025-08-19) and it is now carried under the operator's own string PRI VIP, 461 rows on 8 trains. (صفوف القطارات هي قراءة 2026-12-06 لتاريخ 2026-12-08.)",
   "superjetNote": "Super Jet: 225 صفًّا لتاريخ 2026-12-07، قراءة 2026-12-05 (07:35 و13:46). أسماء المحطات إنجليزي من الشركة، والعربي اسم المدينة.",
   "noCoordinates": true,
   "noGovernorate": true,
@@ -28,23 +28,24 @@
     "note": "هذا هو نصف الملف الذي أُعيدت قراءته في هذا التصدير."
    },
    "trains": {
-    "travelDate": "2026-12-02",
-    "fetchedAt": "2026-11-30",
-    "fetchedFrom": "2026-11-30",
-    "fetchedTo": "2026-12-01",
-    "rows": 19393,
-    "note": "قطارات ENR كما هي في البيانات الحالية، لم تُقرأ في هذا التصدير. تاريخها 2026-12-02، وقراءتها على يومين: 2026-11-30 (10,315 صفًّا) و2026-12-01 (9,078 صفًّا)، لا تاريخ الأتوبيسات."
+    "travelDate": "2026-12-08",
+    "fetchedAt": "2026-12-06",
+    "fetchedFrom": "2026-12-06",
+    "fetchedTo": "2026-12-06",
+    "rows": 19891,
+    "note": "قسم القطارات أُعيدت قراءته في 2026-12-06 لتاريخ 2026-12-08: 1482 من 1482 زوجًا، والصفوف كلها قراءة واحدة في يوم واحد."
    }
   },
-  "dateNote": "تاريخان في ملف واحد: الأتوبيسات 2026-12-07 (قراءة 2026-12-05) والقطارات 2026-12-02 (قراءة 2026-11-30 و2026-12-01). لا يوجد تاريخ واحد في أعلى meta: كل قسم يقرأ تاريخه من sets. Dates per set: buses 2026-12-07 read 2026-12-05, trains 2026-12-02 read 2026-11-30 and 2026-12-01. There is no top-level date; each section carries its own in `sets`.",
+  "dateNote": "تاريخان في ملف واحد: الأتوبيسات 2026-12-07 (قراءة 2026-12-05) والقطارات 2026-12-08 (قراءة 2026-12-06). لا يوجد تاريخ واحد في أعلى meta: كل قسم يقرأ تاريخه من sets. Dates per set: buses 2026-12-07 read 2026-12-05, trains 2026-12-08 read 2026-12-06.",
   "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)",
   "travelDateBuses": "2026-12-07",
   "fetchedAtBuses": "2026-12-05",
-  "travelDateTrains": "2026-12-02",
-  "fetchedAtTrains": "2026-11-30"
+  "travelDateTrains": "2026-12-08",
+  "fetchedAtTrains": "2026-12-06",
+  "primumNote": "PRIMUM VIP: class 1087711519230591973, operator string «PRI VIP» (localization ar PRI VIP / en PRIMUM), created 2025-08-19, 461 rows on trains 2011, 996, 2010, 997, 1091, 1092, 905, 916, fares 150-700 EGP. The label is the operator's own and is not translated. HYPOTHESIS (unproven): the 454 rows dropped from the 2026-12-02 export as an unnamed ENR class are these same rows, which would make this a filter we got wrong rather than a class we never saw. Evidence: 454 dropped then against 461 now, same 8 trains, and the class carries a name in today's payload. What would settle it: the raw 2026-12-02 API payloads. Source panel line: «فئة PRI VIP (PRIMUM) من ENR، كود الدرجة 1087711519230591973، أُنشئت 2025-08-19»."
  },
  "trains": {
-  "total": 19393,
+  "total": 19891,
   "origins": [
    {
     "origin": "ابوتشت",
@@ -88,7 +89,7 @@
    {
     "origin": "ادفو",
     "file": "train-02.json",
-    "rows": 553,
+    "rows": 583,
     "destinations": [
      "ابوتشت",
      "اسنا",
@@ -127,7 +128,7 @@
    {
     "origin": "اسنا",
     "file": "train-03.json",
-    "rows": 506,
+    "rows": 535,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -166,7 +167,7 @@
    {
     "origin": "اسوان",
     "file": "train-04.json",
-    "rows": 567,
+    "rows": 604,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -205,7 +206,7 @@
    {
     "origin": "اسيوط",
     "file": "train-05.json",
-    "rows": 861,
+    "rows": 896,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -247,7 +248,7 @@
    {
     "origin": "الاسكندريه",
     "file": "train-06.json",
-    "rows": 562,
+    "rows": 567,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -292,7 +293,7 @@
    {
     "origin": "الاقصر",
     "file": "train-07.json",
-    "rows": 706,
+    "rows": 737,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -370,7 +371,7 @@
    {
     "origin": "الجيزه",
     "file": "train-09.json",
-    "rows": 883,
+    "rows": 917,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -443,7 +444,7 @@
    {
     "origin": "القاهره",
     "file": "train-11.json",
-    "rows": 1201,
+    "rows": 1237,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -548,7 +549,7 @@
    {
     "origin": "المنيا",
     "file": "train-14.json",
-    "rows": 818,
+    "rows": 849,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -713,7 +714,7 @@
    {
     "origin": "بني سويف",
     "file": "train-18.json",
-    "rows": 732,
+    "rows": 749,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -862,7 +863,7 @@
    {
     "origin": "دراو",
     "file": "train-22.json",
-    "rows": 376,
+    "rows": 391,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -964,7 +965,7 @@
    {
     "origin": "سوهاج",
     "file": "train-25.json",
-    "rows": 808,
+    "rows": 847,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -1006,7 +1007,7 @@
    {
     "origin": "سيدي جابر",
     "file": "train-26.json",
-    "rows": 558,
+    "rows": 563,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -1051,7 +1052,7 @@
    {
     "origin": "صعيد مصر",
     "file": "train-27.json",
-    "rows": 850,
+    "rows": 881,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -1135,7 +1136,7 @@
    {
     "origin": "طنطا",
     "file": "train-29.json",
-    "rows": 589,
+    "rows": 590,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -1222,7 +1223,7 @@
    {
     "origin": "قنا",
     "file": "train-31.json",
-    "rows": 706,
+    "rows": 737,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -1378,7 +1379,7 @@
    {
     "origin": "كلابشه",
     "file": "train-35.json",
-    "rows": 427,
+    "rows": 456,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -1417,7 +1418,7 @@
    {
     "origin": "كوم امبو",
     "file": "train-36.json",
-    "rows": 553,
+    "rows": 584,
     "destinations": [
      "ابوتشت",
      "ادفو",
@@ -1526,7 +1527,7 @@
    {
     "origin": "نجع حمادي",
     "file": "train-39.json",
-    "rows": 729,
+    "rows": 760,
     "destinations": [
      "ابوتشت",
      "ادفو",
