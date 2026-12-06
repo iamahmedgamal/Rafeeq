@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { entitlementPolicy, ENTITLEMENT_BOUNDS } from '../utils/entitlements'
-import { liveConfiguration, LIVE_CARD_IDS, LIVE_SECTION_IDS, LIVE_STATES } from '../utils/liveControl'
+import { liveConfiguration, LIVE_SECTION_IDS, LIVE_STATES } from '../utils/liveControl'
 import { adminApi } from './api'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
@@ -92,8 +92,9 @@ export default function AdminLiveSettings({ kind }) {
           <label className="grid gap-1 text-sm">البنر بالعربي<input className={inputCls} value={draft.banner.text||''} maxLength={180} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,text:e.target.value}}))}/></label>
           <label className="grid gap-1 text-sm">البنر بالإنجليزي<input className={inputCls} value={draft.banner.textEn||''} maxLength={180} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,textEn:e.target.value}}))}/></label>
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!draft.banner.showOnSite} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,showOnSite:e.target.checked}}))}/> اعرض البنر في الموقع كمان</label>
-          <label className="grid gap-1 text-sm">يفتح قسم<select className={inputCls} value={draft.banner.target||''} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,target:e.target.value}}))}><option value="">بدون إجراء</option>{LIVE_CARD_IDS.map(id=><option key={id} value={id}>{labels[id]}</option>)}</select></label>
+          <label className="grid gap-1 text-sm">يفتح قسم<select className={inputCls} value={draft.banner.target||''} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,target:e.target.value}}))}><option value="">بدون إجراء</option>{draft.cards.map(row=><option key={row.id} value={row.id}>{labels[row.id]}</option>)}</select></label>
         </div>
+        <p className="text-xs font-extrabold text-nile dark:text-mint">أقسام التطبيق بالترتيب ({draft.cards.length} قسم)</p>
         {draft.cards.map((row,index)=><details key={row.id} className="rounded-xl border border-line p-3 dark:border-night-line">
           <summary className="cursor-pointer font-bold">{index+1}. {labels[row.id]} {row.state ? '· '+stateLabels[row.state] : row.hidden?'· البطاقة مخفية':''}</summary>
           <div className="mt-2 flex flex-wrap items-center gap-2">
