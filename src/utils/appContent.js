@@ -191,6 +191,18 @@ export function normalizeAppContent(raw) {
   return { schemaVersion: 1, items }
 }
 
+// A document that exists but validates to nothing usable is not a publication: it is a damaged one. The config hook
+// asks this before it stores anything (see configPublication.js), because the normalized value alone cannot tell the
+// two apart - both are { items: [] } - and storing the damaged one would blank the overrides already on the device
+// until the next read window. An absent document is not damaged; an explicitly empty one is a real publication.
+export function appContentRefused(raw) {
+  if (raw === null || raw === undefined) return false
+  const { items, rejected } = validateContentDocument(raw)
+  if (items.length > 0) return false
+  return rejected > 0 || raw?.schemaVersion !== 1 || !Array.isArray(raw?.items)
+}
+normalizeAppContent.refused = appContentRefused
+
 // Applies valid `variants` overrides over the built-in VARIANTS map. Returns a new map. Never mutates `base`.
 // Existing override kinds cannot create identities. Explicit variantCreate items append separately validated custom identities.
 export function mergeVariantOverrides(base, items) {

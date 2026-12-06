@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { doc, getDoc, getDocFromServer, onSnapshot } from 'firebase/firestore'
 import { db } from '../firebase'
 import { createPublishedConfigSubscriptions } from './publishedConfigSubscriptions'
+import { keepStoredPublication } from './configPublication'
 
 const subscribeConfig=createPublishedConfigSubscriptions({
   watch:(kind,next,fail)=>onSnapshot(doc(db,'settings',kind),{includeMetadataChanges:true},next,fail),
@@ -24,12 +25,18 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
   useEffect(()=>{
     let active=true
     const deadline=withStatus?setTimeout(()=>fail(),8000):undefined
+    // Returns true only when this document replaced the stored copy. A document that arrived but validated to
+    // nothing usable keeps the copy already on the device and its timestamp, so the next launch retries instead of
+    // sleeping a full TTL on a damaged document.
     const apply=snapshot=>{
-      if(!active)return
-      const result=normalize(snapshot.exists()?snapshot.data():null)
+      if(!active)return false
+      const raw=snapshot.exists()?snapshot.data():null
+      if(keepStoredPublication(normalize,raw)){if(withStatus){clearTimeout(deadline);setStatus('invalid')}return false}
+      const result=normalize(raw)
       setValue(result)
       if(withStatus){clearTimeout(deadline);setStatus(result?'ready':'invalid')}
       try{localStorage.setItem(key,JSON.stringify(result))}catch{}
+      return true
     }
     const fail=error=>{
       if(!active||!withStatus)return
@@ -38,7 +45,7 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
     }
     if(ONE_SHOT_KINDS.includes(kind)){
       if(oneShotFresh(kind)){if(withStatus){clearTimeout(deadline);setStatus('ready')}return()=>{active=false;clearTimeout(deadline)}}
-      getDoc(doc(db,'settings',kind)).then(snapshot=>{apply(snapshot);try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}}).catch(fail)
+      getDoc(doc(db,'settings',kind)).then(snapshot=>{if(apply(snapshot))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}}).catch(fail)
       return()=>{active=false;clearTimeout(deadline)}
     }
     const unsubscribe=subscribeConfig(kind,event=>event.snapshot?apply(event.snapshot):fail(event.error))
