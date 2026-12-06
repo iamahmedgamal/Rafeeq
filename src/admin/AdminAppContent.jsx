@@ -225,7 +225,8 @@ export default function AdminAppContent() {
     </Card>
     <Card title="النسخ المحفوظة" subtitle="20 نسخة في الدفعة، حمّل الأقدم للتاريخ. المعاينة لوحدها مش بتنشر حاجة.">
       {historyError && <p role="alert" className="mb-2 text-xs">سجل النسخ مش متاح حاليًا. آخر قائمة محمّلة مش دليل على عدم وجود نسخ أحدث.</p>}
-      {!historyError && !history.length && <p className="text-sm">مفيش نسخ محفوظة لسه.</p>}
+      {loading && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">جاري تحميل النسخ المحفوظة من الخادم…</p>}
+      {!loading && !historyError && !history.length && <p className="text-sm">مفيش نسخ محفوظة لسه.</p>}
       {history.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-2 border-b py-2 text-xs"><span><bdi>{row.publishedAt}</bdi> · {row.itemCount} تعديل {row.source === 'baseline' ? '· نقطة البداية' : ''} {row.id === version ? '· الحالية' : ''}</span><Button data-version={row.id} disabled={busy || !ready || row.id === version || historyError} onClick={() => previewVersion(row)}>معاينة النسخة</Button></div>)}
     {(historyMore||historyError)&&<Button disabled={busy||historyBusy} onClick={appendHistory}>{historyBusy?'جاري تحميل النسخ…':historyError?'إعادة محاولة سجل النسخ':'تحميل 20 نسخة أقدم'}</Button>}</Card>
     <PublishReview proposal={proposal} items={items} busy={busy} ready={ready} message={message} onClose={() => { if (!busy) setProposal(null) }} onConfirm={publish}/>
