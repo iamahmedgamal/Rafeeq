@@ -2,7 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
-const admin = fs.readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
+// The section moved to src/admin/AdminAudio.jsx; the copy has to move with it.
+const admin = fs.readFileSync(new URL('../src/admin/AdminAudio.jsx', import.meta.url), 'utf8')
 const prefs = fs.readFileSync(new URL('../src/utils/notificationPrefs.js', import.meta.url), 'utf8')
 
 // APP_TONES ships only the default tone and the section filters the default out, so the box headed
