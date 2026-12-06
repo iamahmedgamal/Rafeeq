@@ -31,6 +31,7 @@ import {useSubscription} from '../utils/pro'
 import {proLimitMessage} from '../utils/proCopy'
 import ProLimitCard from './ProLimitCard'
 import {familyReportHtml} from '../utils/familyReport'
+import {mergedTemps,mergedGrowth,newFever,newGrowth} from '../utils/healthMerge'
 import { haptic } from '../utils/haptics'
 import DateInput from './ui/DateInput.jsx'
 import DateTimeInput from './ui/DateTimeInput.jsx'
@@ -190,12 +191,12 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   const printReport=()=>{
     if(!active)return
     const w=window.open('','_blank');if(!w){setNotice('المتصفح منع فتح الصفحة. اسمح بالنوافذ المنبثقة وجرّب تاني.');return}
-    w.document.write(familyReportHtml({member:active,vaccineStages:vaccines,growth}));w.document.close()
+    w.document.write(familyReportHtml({member:active,vaccineStages:vaccines,growth:mergedGrowth(growth,vitals)}));w.document.close()
   }
   const exportHealth=()=>{
     try{
       const vaccineLabels=Object.fromEntries(vaccines.flatMap(stage=>[...stage.mandatory,...stage.optional]).map(row=>[row.id,row.name]))
-      const bytes=familyHealthWorkbook({members,medications:meds,temperature:fevers,growth,labs},{vaccineLabels})
+      const bytes=familyHealthWorkbook({members,medications:meds,temperature:mergedTemps(fevers,vitals),growth:mergedGrowth(growth,vitals),labs},{vaccineLabels})
       saveFileOut(bytes,'rafeeq-family-health.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').catch(()=>setNotice('ما قدرناش نحفظ ملف Excel. جرّب تاني.'))
     }catch{setNotice('ما قدرناش نجهّز ملف Excel. جرّب تاني.')}
   }
@@ -286,20 +287,15 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     const remHrs=Number(tempRemHrs)||0
     const remindAt=remHrs>0?new Date(Date.now()+remHrs*3600000).toISOString():''
     haptic(10)
-    setFevers([{
-      id:'fv_'+Date.now(),
-      memberId:active.id,
-      temp:String(tempVal).trim(),
-      note:tempNote.trim(),
-      at:new Date().toISOString(),
-      remindAt
-    },...fevers])
+    const nf=newFever({vitals,memberId:active.id,temp:tempVal,note:tempNote.trim(),remindAt})
+    setVitals(nf.vitals);setFevers([nf.fever,...fevers])
     setTempVal('');setTempNote('')
   }
 
   const addGrowth=(e)=>{
     e.preventDefault();if(locked||(!gW&&!gH))return
-    setGrowth([{id:'gr_'+Date.now(),memberId:active.id,date:gDate,w:Number(gW)||0,h:Number(gH)||0,head:Number(gHead)||0},...growth])
+    const ng=newGrowth({vitals,memberId:active.id,date:gDate,w:gW,h:gH,head:gHead})
+    setVitals(ng.vitals);setGrowth([ng.growth,...growth])
     setGW('');setGH('');setGHead('')
   }
 
@@ -332,7 +328,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
 
   const whoRef=WHO_GROWTH.reduce((p,c)=>Math.abs(c.m-age.months)<Math.abs(p.m-age.months)?c:p)
   const mMeds=meds.filter(x=>x.memberId===active?.id)
-  const mFevers=fevers.filter(x=>x.memberId===active?.id)
+  const mFevers=mergedTemps(fevers,vitals).filter(x=>x.memberId===active?.id)
 
   // Unified Fever + Medication Dose Timeline (Jojo-inspired chronological view)
   const unifiedTimeline=[
@@ -358,7 +354,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     try{bytes=medicationsWorkbook(active,mMeds)}catch{setNotice('ما قدرناش نجهّز ملف Excel. جرّب تاني.');return}
     saveFileOut(bytes,'rafeeq-medications.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').catch(()=>setNotice('ما قدرناش نحفظ ملف Excel. جرّب تاني.'))
   }
-  const mGrowth=growth.filter(x=>x.memberId===active?.id)
+  const mGrowth=mergedGrowth(growth,vitals).filter(x=>x.memberId===active?.id)
   const mLabs=labs.filter(x=>x.memberId===active?.id)
   const allQa=[...PARENTING_QA,...remoteGuides.filter(x=>!x.type||x.type==='qa')]
   // Chips come from the data itself: an age label that is not listed still gets its own chip,
@@ -652,7 +648,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3 text-xs">
         <div className="flex items-center justify-between">
           <h3 className="flex items-center gap-1.5 font-extrabold text-sm text-nile dark:text-mint"><Clock size={15} aria-hidden="true"/> الخط الزمني الموحد للحرارة والجرعات ({unifiedTimeline.length})</h3>
-          {mFevers.length>0&&<button type="button" onClick={()=>setFevers(fevers.filter(x=>x.memberId!==active?.id))} className="shrink-0 whitespace-nowrap text-xs font-bold text-rose-600">مسح قراءات الحرارة</button>}
+          {mFevers.length>0&&<button type="button" onClick={()=>{setVitals(vitals.filter(x=>!(x.type==='temp'&&x.memberId===active?.id)));setFevers(fevers.filter(x=>x.memberId!==active?.id))}} className="shrink-0 whitespace-nowrap text-xs font-bold text-rose-600">مسح قراءات الحرارة</button>}
         </div>
         {unifiedTimeline.length? (
           <div className="space-y-2 border-r-2 border-brand/30 pr-3">
@@ -669,7 +665,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
                   <p className="mt-0.5 text-xs text-slate-400">{dmyTime(ev.at,{year:false})}</p>
                 </div>
                 {ev.kind==='fever'&&(
-                  <button type="button" onClick={()=>setFevers(fevers.filter(x=>x.id!==ev.id))} className="text-slate-400 hover:text-rose-600"><Trash2 size={14}/></button>
+                  <button type="button" onClick={()=>{if(ev.fromVitals){setVitals(vitals.filter(x=>x.id!==ev.id));setFevers(fevers.filter(x=>x.vitalId!==ev.id))}else setFevers(fevers.filter(x=>x.id!==ev.id))}} className="text-slate-400 hover:text-rose-600"><Trash2 size={14}/></button>
                 )}
               </div>
             ))}
