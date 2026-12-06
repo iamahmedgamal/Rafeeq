@@ -10,19 +10,20 @@ const boycotted = { brand: 'Intel', company: 'Intel Corporation (US)', tier: 'bd
 
 test('an untiered row says it needs review, not that it is off the lists', () => {
   const detail = brandPresentation(untiered)
-  assert.equal(detail.ar, 'محتاج مراجعة')
-  assert.equal(detail.en, 'Needs review')
+  assert.equal(detail.ar, 'مش عارف')
+  assert.equal(detail.en, 'Not ruled')
   assert.notEqual(detail.tone, 'clear')
   assert.ok(detail.reason[0].includes('مش حكم بعدم المقاطعة'))
   const card = brandCardPresentation(untiered)
-  assert.equal(card.ar, 'محتاج مراجعة')
+  assert.equal(card.ar, 'مش عارف')
   assert.notEqual(card.ar, 'لا توجد في قوائم المقاطعة')
   assert.notEqual(card.en, 'Not on boycott lists')
 })
 
 test('a tier the app does not know is treated the same way', () => {
   const detail = brandPresentation({ ...untiered, tier: 'some-tier-from-a-newer-build' })
-  assert.equal(detail.ar, 'محتاج مراجعة')
+  assert.equal(detail.ar, 'مش عارف')
+  assert.equal(detail.en, 'Not ruled')
 })
 
 test('known tiers still render their own verdict', () => {

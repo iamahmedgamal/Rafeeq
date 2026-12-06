@@ -102,11 +102,9 @@ export function brandPresentation(row) {
     const vocab = BOYCOTT_TIERS[row.tier]
     if (vocab?.ar && vocab.kind === 'unknown') return notRuledDetail(checkedAt, vocab)
     // A row that exists but carries no tier the app can read is unfinished, not cleared. It must never
-    // borrow the "not on boycott lists" wording.
-    return {
-      ar: 'محتاج مراجعة', en: 'Needs review', tone: 'unknown', needsReview: true, checkedAt,
-      reason: ['عندنا سجل للعلامة دي، بس التصنيف لسه ما اتحددش. ده مش حكم بعدم المقاطعة.', 'We hold a record for this brand but its tier is not set. That is not a no-boycott verdict.'],
-    }
+    // borrow the "not on boycott lists" wording, and it must not print its own English sentence on an
+    // Arabic screen: it uses the same ruled wording a null row uses, because it is the same answer.
+    return notRuledDetail(checkedAt)
   }
   return { ar: 'لا توجد في قوائم المقاطعة', en: 'Not on boycott lists', tone: 'unknown', checkedAt, reason: ['العلامة مذكورة في تقرير صحفي أقدم، وليس لدينا هنا مصدر حملة حالي مراجع يكفي لحكم مؤكد. الذكر الصحفي وحده مش حكم بالمقاطعة أو عدمها.', 'This is an older press mention. We do not have a reviewed current campaign source here for a confirmed verdict. A press mention alone is not a boycott or no-boycott verdict.'] }
 }
