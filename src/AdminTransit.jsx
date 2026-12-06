@@ -2,7 +2,6 @@ import {catalogSearchKey} from './utils/catalogBrowse'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {transitReviewBinding} from './utils/transitReviewBinding'
 import AdminTransitRecords from './admin/AdminTransitRecords'
-import AdminCatalogImport from './admin/AdminCatalogImport'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { adminApi } from './admin/api'
 import { Button, PageHeader } from './admin/ui'
@@ -13,7 +12,7 @@ import { ROUTE_STATUSES, REPORT_REASONS, REPORT_STATUSES, canApplyReport, fareEv
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 
-export default function AdminTransit() {
+export default function AdminTransit({go}) {
   const [routes, setRoutes] = useState([])
   const [reports, setReports] = useState([])
   const [fareEvidence, setFareEvidence] = useState({})
@@ -117,7 +116,11 @@ export default function AdminTransit() {
       {reviewMsg&&<p role="status" className="text-sm font-semibold">{reviewMsg}</p>}
       <ConfirmModal open={!!proposal} title={'مراجعة قرار الخط: '+(proposal?.route.name||proposal?.route.id||'')} message={proposal?`الهوية: ${proposal.route.id}. ${proposal.route.origin} إلى ${proposal.route.destination}. الأجرة المعروضة: ${proposal.route.fare||'غير مكتوبة'}. ${proposal.kind==='status'?'الحالة المطلوبة: '+(ROUTE_STATUSES[proposal.value]?.label||proposal.value)+(['verified','community_confirmed'].includes(proposal.value)?'. الاعتماد قد يضيف مكافأة المساهمة حسب إعدادات النقاط الحالية، ولا يوثق الأجرة.':'. القرار ده مش اعتماد أجرة ولا مكافأة جديدة.'):proposal.value?'إزالة مراجعة الأجرة فقط.':'مصدر مراجعة هذه الأجرة فقط: '+proposal.evidence}. أي تغيير في بيانات المسار المعروضة هيوقف القرار لحد التحديث.`:''} confirmDisabled={!!reviewing||!!reviewError} cancelDisabled={!!reviewing} error={reviewError} onCancel={()=>{if(!reviewing)setProposal(null)}} onConfirm={()=>proposal.kind==='status'?setStatus(proposal.route,proposal.value):reviewFare(proposal.route,proposal.value)}/>
       <ConfirmModal open={!!promoteDecision} title={'نشر الخط في البيانات المعروضة: '+(promoteDecision?.route.name||'')} message={promoteDecision?`الهوية: ${promoteDecision.route.id}. ${promoteDecision.route.origin} إلى ${promoteDecision.route.destination}. هيتعمل سجل جديد في البيانات اللي التطبيق بيقراها، وفيه مين نشر الخط وإمتى ومن أنهي اقتراح. ${promoteDecision.route.fare?'الأجرة هتتنشر بس لو عليها مراجعة أجرة منفصلة.':'مفيش أجرة على الخط، فمش هيتنشر رقم أجرة.'} لو فيه خط بنفس الرقم ونفس الطرفين في البيانات المعروضة، النشر هيتوقف ومش هيتعمل نسخة تانية. النقاط الممنوحة مش هتتلغي، وسجل الاقتراح مش هيتغيّر.`:''} confirmText="تأكيد النشر" confirmDisabled={!!reviewing||!!reviewError} cancelDisabled={!!reviewing} error={reviewError} onCancel={()=>{if(!reviewing){setPromoteDecision(null);setReviewError('')}}} onConfirm={()=>promoteRoute(promoteDecision.route)}/>
-      <AdminCatalogImport initialKind="transit" allowedKinds={['transit','intercity']}/>
+      <div className={card + ' space-y-2'}>
+        <h2 className="font-bold">استيراد بيانات المواصلات</h2>
+        <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">الاستيراد من مسار مراجعة الدليل: اختار النوع «المواصلات الداخلية» أو «السفر وسوبر جيت»، راجع الحقول والمصدر والفرق، وبعدها اعتمد الصفوف المختارة. الصفحة دي مبتكتبش في الدليل مباشرة.</p>
+        <Button onClick={()=>go('data')}>فتح استيراد ومراجعة الدليل</Button>
+      </div>
       <AdminTransitRecords canEdit bundled collectionName="transitData" label="سجلات المواصلات الداخلية"/>
       <AdminTransitRecords canEdit bundled collectionName="intercityData" label="سجلات السفر وسوبر جيت"/>
       <div className={card + ' space-y-2'}>
