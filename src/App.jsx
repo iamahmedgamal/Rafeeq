@@ -52,6 +52,7 @@ import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushTok
 import {BUILTIN,EMERGENCY} from './data/services'
 import {serviceSortKey} from './data/serviceOrder'
 import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
+import {visibleNote,stepsFor,stepsNotice} from './utils/servicePapers'
 import {normalizeAppContent,mergeVariantOverrides,mergeEmergencyOverrides} from './utils/appContent'
 import {maskedVariantFields,VARIANT_FIELD_LABELS} from './utils/variantMask'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
@@ -282,7 +283,6 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
 
       <div className="empty:hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-sm leading-7">
         {!tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');const longT=t&&(String(t).length>140||/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/.test(String(t)));return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{longT?'التقديم: في المكتب. الأونلاين غير مؤكد.':t}</p>:null})()}
-        {(!vs.length||v||!BUILTIN_VARIANTS[cur.id]?.length)&&<>
           {!!ds.length&&<div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-xl bg-brand/15 text-brand"><FileText size={15}/></span><h3 className="text-sm font-extrabold text-nile dark:text-white">راجع المستندات</h3></div>
@@ -304,7 +304,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             </div>
           </div>}
 
-          {!!st.length&&<div><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3><ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{(cur.id==='id-card'?['روح السجل المدني أو مركز خدمات مصر للتصوير ومعاك المستندات.','اتأكد من الرسم وموعد الاستلام قبل ما تدفع.']:st.filter(x=>!/^حدد نوع الطلب|^راجع مستندات القناة/.test(String(x)))).slice(0,2).map((d,i)=><li key={i}>{d}</li>)}</ol></div>}
+          {<div><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3>{st.length?<ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{stepsFor(cur,v).map((d,i)=><li key={i}>{d}</li>)}</ol>:<p data-testid="steps-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{stepsNotice(cur,v)}</p>}</div>}
+        {visibleNote(cur)&&<div data-testid="service-conditions"><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الشروط والتفاصيل من الجهة</h3><p className="rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint">{visibleNote(cur)}</p></div>}
 
 
           <div id="svc-places"><Places id={cur.id}/><OfficesDirectory id={cur.id}/></div>
@@ -312,7 +313,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           {(()=>{
             const SN_RE=/مصادر إخبارية|قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/
             const isSn=t=>String(t).length>140||SN_RE.test(String(t))
-            const lines=[v&&v.note,cur.note].flatMap(t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean))
+            const lines=[v&&v.note,visibleNote(cur)?'':cur.note].flatMap(t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean))
             const onl=v&&v.online!==undefined?v.online:(cur.online?pickLang(cur,'online',lang):'')
             const sn=[...lines.filter(isSn),...(onl&&isSn(onl)?[String(onl)]:[]),...ds.filter(d=>/^لم نثبت/.test(String(d)))],keep=lines.filter(l=>!isSn(l))
             const vname=String(v?.name||'')
@@ -348,7 +349,6 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
             <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white"><Camera size={14} aria-hidden="true"/>بطاقة المصلحة</button>
           </div>
-        </>}
       </div>
     </div>}
 

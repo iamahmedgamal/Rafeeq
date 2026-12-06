@@ -1,0 +1,33 @@
+// What a service page shows before the reader picks a request case: the documents and steps we
+// already hold, the authority's own conditions text, and - where the authority publishes no step
+// list - the honest sentence instead of an empty section. The website prints the same sentence.
+export const NO_STEPS_SENTENCE = 'لم تُدرج الجهة الخطوات في صفحتها العامة، راجع الخدمة على مصر الرقمية.'
+
+const list = value => Array.isArray(value) ? value : []
+
+// Two openers are boilerplate that repeats on every service and tells a reader nothing.
+const BOILERPLATE = /^حدد نوع الطلب|^راجع مستندات القناة/
+
+export function papersOf(service, variant) {
+  return {
+    docs: list((variant && variant.docs) || (service && service.docs)),
+    steps: list((variant && variant.steps) || (service && service.steps)),
+  }
+}
+
+// Every step the authority published, in order. No cap: a service with eighteen steps shows
+// eighteen, because two of eighteen presented as the whole list is a claim we cannot support.
+export function stepsFor(service, variant) {
+  return papersOf(service, variant).steps.filter(step => !BOILERPLATE.test(String(step)))
+}
+
+export function stepsNotice(service, variant) {
+  return stepsFor(service, variant).length ? null : NO_STEPS_SENTENCE
+}
+
+// The portal's description-and-conditions block, shown as the authority wrote it. Short notes
+// written by the team keep their place in the source panel; only a conditions block moves up.
+export function visibleNote(service) {
+  const text = String((service && service.note) || '').trim()
+  return text.includes('الشروط') ? text : null
+}
