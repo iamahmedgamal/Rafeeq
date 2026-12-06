@@ -1,5 +1,6 @@
 // The tier vocabulary, committed as a file so the generator needs no previous table.
 export const BOYCOTT_TIERS = {
+  "not-ruled": {"ar": "مش عارف", "en": "Not ruled", "kind": "unknown", "tone": "unknown"},
   "owner-ruling": {
     "ar": "مقاطعة وفق التصنيف المعتمد",
     "en": "Boycotted under the adopted classification",

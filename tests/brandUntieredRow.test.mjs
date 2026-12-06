@@ -28,5 +28,5 @@ test('a tier the app does not know is treated the same way', () => {
 test('known tiers still render their own verdict', () => {
   assert.equal(brandCardPresentation(boycotted).ar, 'مقاطعة')
   assert.equal(brandCardPresentation(cleared).ar, 'مش مقاطعة')
-  assert.equal(brandPresentation(null).ar, 'لا توجد في قوائم المقاطعة')
+  assert.equal(brandPresentation(null).ar, 'مش عارف')
 })

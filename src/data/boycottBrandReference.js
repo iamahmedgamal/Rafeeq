@@ -3,6 +3,12 @@ import { IDENTITY_BRAND_REFERENCE } from './companyIdentityReference.js'
 // Brand-level reference, kept apart from product identity rows. Each row: who names the brand, their link and the date we checked it.
 // A brand missing here means we do not have enough information, not that it is safe. Ethical Consumer carry-over is excluded (not re-verified).
 export const BOYCOTT_TIERS = {
+  "not-ruled": {
+    "ar": "مش عارف",
+    "en": "Not ruled",
+    "kind": "unknown",
+    "tone": "unknown"
+  },
   "owner-ruling": {
     "ar": "مقاطعة وفق التصنيف المعتمد",
     "en": "Boycotted under the adopted classification",

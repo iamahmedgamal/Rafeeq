@@ -1,8 +1,16 @@
 import { BRAND_POLICY_RELATIONSHIPS } from '../data/brandPolicyRelationships.js'
-import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference.js'
+import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../data/boycottBrandReference.js'
 import { mergeBrandReference } from './brandOverlay.js'
 import { brandAliasesFor, canonicalBrandKey, normalizeBrandAlias } from '../data/brandAliases.js'
 
+export const NOT_RULED_DETAIL_AR = 'الشركة بتشتغل في مصر ومفيش دليل كافي لتصنيفها، وده مش حكم بعدم المقاطعة.'
+export const NOT_RULED_DETAIL_EN = 'Not ruled: the brand trades in Egypt and the evidence does not settle a classification, and this is not a clearance.'
+function notRuledDetail(checkedAt, vocab = BOYCOTT_TIERS['not-ruled']) {
+  return {
+    ar: vocab?.ar || 'مش عارف', en: vocab?.en || 'Not ruled', tone: 'unknown', needsReview: true, checkedAt,
+    reason: [NOT_RULED_DETAIL_AR, NOT_RULED_DETAIL_EN],
+  }
+}
 const reasons = {
   chevron: ['تذكر BDS استخراج الغاز الذي تطالب به إسرائيل والعائدات الناتجة عنه، وتربط دعوتها بالمقاطعة بهذه الأنشطة.', 'BDS cites gas extraction and the resulting revenues as its reason for targeting Chevron.'],
   intel: ['تذكر BDS استثمارات إنتل وأنشطتها الصناعية في إسرائيل ضمن أسباب استمرار حملة المقاطعة.', 'BDS cites Intel’s investments and industrial activity in Israel.'],
@@ -60,7 +68,9 @@ export function brandReferenceMatches(row, term) {
   return [row.brand, row.company, ...brandAliasesFor(row.brand), ...brandAliasesFor(row.company)].some(value => canonicalBrandKey(value).includes(query) || normalizeBrandAlias(value).includes(rawQuery))
 }
 export function brandPresentation(row) {
-  if (!row) return { ar: 'لا توجد في قوائم المقاطعة', en: 'Not on boycott lists', tone: 'unknown', reason: ['لا يتوفر لدينا مصدر مراجع يكفي لتحديد الموقف. ده مش معناه إنها غير مقاطعة.', 'We do not have enough reviewed evidence to determine the status. This does not mean not boycotted.'] }
+  // No row is not a no-boycott verdict: a null reaching the card face must read as unruled,
+  // the same as a tier whose class the app cannot read.
+  if (!row) return notRuledDetail(undefined)
   const key = canonicalBrandKey(row.brand)
   const checkedAt = row.checkedAt
   if (key === 'microsoft' && row.tier === 'bds-priority') return { ar: 'ضغط ومقاطعة عند توفر بديل', en: 'Pressure; boycott where alternatives exist', tone: 'pressure', checkedAt, reason: reasons.microsoft }
@@ -77,19 +87,25 @@ export function brandPresentation(row) {
   if (row.tier === 'egypt-local-verified') return { ar: 'مش مقاطعة', en: 'Not boycotted', tone: 'clear', checkedAt, reason: ['الشركة مصرية حسب مصدر المراجعة، وهي مش على قائمة BDS ولا في تقارير المقاطعة اللي بنعتمد عليها.', 'The company is Egyptian per the cited source, and it is not on the BDS guide or the boycott reports we rely on.'] }
   if (row.tier === 'not-boycotted-verified') return { ar: 'مش مقاطعة', en: 'Not boycotted', tone: 'clear', checkedAt, reason: ['مصدر الشركة بيوضح مين المالك، والمالك مش أمريكي ولا إسرائيلي ومالوش ارتباط بالاحتلال، والعلامة مش على قائمة BDS ولا في تقارير المقاطعة اللي بنعتمد عليها.', 'The cited company source shows the owner, who is not American or Israeli and has no known occupation link, and the brand is not on the BDS guide or the boycott reports we rely on.'] }
   if (row.tier === 'brand-identity') return { ar: 'لا توجد في قوائم المقاطعة', en: 'Not on boycott lists', tone: 'unknown', checkedAt, reason: ['المصدر هنا للتعريف بالشركة أو العلامة فقط، وليس دليلاً على المقاطعة أو عدمها. معندناش هنا مصدر حملة مراجع يكفي لحكم مؤكد.', 'This source identifies the company or brand only. It is not evidence for a boycott or no-boycott verdict. We do not have enough reviewed campaign evidence here for a confirmed status.'] }
-  // A row that exists but carries no tier the app can read is unfinished, not cleared. It must never borrow
-  // the "not on boycott lists" wording: a shopper reads those words as a no-boycott verdict.
-  if (!row.tier?.startsWith('egypt-press-')) return {
-    ar: 'محتاج مراجعة', en: 'Needs review', tone: 'unknown', needsReview: true, checkedAt,
-    reason: ['عندنا سجل للعلامة دي، بس التصنيف لسه ما اتحددش. ده مش حكم بعدم المقاطعة.', 'We hold a record for this brand but its tier is not set. That is not a no-boycott verdict.'],
+  // A tier whose class the app cannot read as a verdict keeps the vocabulary's own wording, because that
+  // wording is the basis the row was ruled on. It still says needs review, so the card face can never fall
+  // through to the "not on boycott lists" line, which a shopper reads as a no-boycott verdict.
+  if (!row.tier?.startsWith('egypt-press-')) {
+    const vocab = BOYCOTT_TIERS[row.tier]
+    if (vocab?.ar && vocab.kind === 'unknown') return notRuledDetail(checkedAt, vocab)
+    // A row that exists but carries no tier the app can read is unfinished, not cleared. It must never
+    // borrow the "not on boycott lists" wording.
+    return {
+      ar: 'محتاج مراجعة', en: 'Needs review', tone: 'unknown', needsReview: true, checkedAt,
+      reason: ['عندنا سجل للعلامة دي، بس التصنيف لسه ما اتحددش. ده مش حكم بعدم المقاطعة.', 'We hold a record for this brand but its tier is not set. That is not a no-boycott verdict.'],
+    }
   }
   return { ar: 'لا توجد في قوائم المقاطعة', en: 'Not on boycott lists', tone: 'unknown', checkedAt, reason: ['العلامة مذكورة في تقرير صحفي أقدم، وليس لدينا هنا مصدر حملة حالي مراجع يكفي لحكم مؤكد. الذكر الصحفي وحده مش حكم بالمقاطعة أو عدمها.', 'This is an older press mention. We do not have a reviewed current campaign source here for a confirmed verdict. A press mention alone is not a boycott or no-boycott verdict.'] }
 }
 
 // Short card-face words. Attribution, campaign category and conditions stay in
 // the opened details. An unknown source never becomes a green/no-boycott label.
-export function brandCardPresentation(row) {
-  const detail = brandPresentation(row)
+export function brandCardPresentation(row, detail = brandPresentation(row)) {
   if (detail.tone === 'clear') return detail
   if (detail.tone === 'boycott') return { ...detail, ar: 'مقاطعة', en: 'Boycott' }
   if (detail.tone === 'pressure') return { ...detail, tone: 'boycott', sourceTone: 'pressure', policyApplied: true, ar: 'مقاطعة', en: 'Boycott' }
