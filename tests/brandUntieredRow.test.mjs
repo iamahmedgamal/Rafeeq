@@ -28,5 +28,7 @@ test('a tier the app does not know is treated the same way', () => {
 test('known tiers still render their own verdict', () => {
   assert.equal(brandCardPresentation(boycotted).ar, 'مقاطعة')
   assert.equal(brandCardPresentation(cleared).ar, 'مش مقاطعة')
+  // Moved from «لا توجد في قوائم المقاطعة» on the null-branch ruling: no row is not a no-boycott
+  // verdict, so a null reads as unruled rather than telling a shopper the brand is fine to buy.
   assert.equal(brandPresentation(null).ar, 'مش عارف')
 })

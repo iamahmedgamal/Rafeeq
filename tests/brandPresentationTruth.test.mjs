@@ -42,6 +42,7 @@ test('current attributed boycott, grassroots and pressure status preserve distin
 test('old press and no source never become a current boycott or no-boycott verdict', () => {
   assert.equal(brandPresentation(PRESS_ONLY).tone,'unknown')
   assert.equal(brandPresentation(null).tone,'unknown')
+  // Moved from /Not on boycott lists/ on the null-branch ruling: a null is unruled, not cleared.
   assert.match(brandPresentation(null).en,/Not ruled/)
   assert.equal(findBrandReference('unknown testing company'),null)
   const press = PRESS_ONLY
@@ -75,6 +76,8 @@ test('card faces are short, red only for supported boycott, and preserve conditi
   }
   for (const brand of ['Microsoft','Google']) assert.equal(brandCardPresentation(findBrandReference(brand)).ar,'مقاطعة')
   assert.equal(brandCardPresentation(PRESS_ONLY).ar,'لا توجد في قوائم المقاطعة')
+  // Moved from 'لا توجد في قوائم المقاطعة' on the null-branch ruling: the card face for a null
+  // must say unruled, because the old sentence was a verdict nobody had made.
   assert.equal(brandCardPresentation(null).ar,'مش عارف')
   assert.ok(!BOYCOTT_BRAND_REFERENCE.some(row => brandCardPresentation(row).tone==='nonboycott'))
 })
