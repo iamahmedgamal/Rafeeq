@@ -83,6 +83,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [nearest,setNearest]=useState(null)
   const [nearAll,setNearAll]=useState(null)
   const [nearAllBusy,setNearAllBusy]=useState(false)
+  // A location that could not be read is a state the screen has to explain, not an empty list.
+  const [geoDenied,setGeoDenied]=useState(false)
   const [shareAspect,setShareAspect]=useState('16:9')
   const [shareStatus,setShareStatus]=useState('')
   const [sharePick,setSharePick]=useState(null)
@@ -217,7 +219,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const locateAnyTransit=async()=>{
     haptic(10);setNearAllBusy(true);setNearAll(null)
     const res=await getCurrentCoords()
-    if(!res.ok){setNearAll({error:res.error||'مش قادرين نحدد موقعك دلوقتي.'});setNearAllBusy(false);return}
+    if(!res.ok){setGeoDenied(true);setNearAll({error:res.error||'مش قادرين نحدد موقعك دلوقتي.'});setNearAllBusy(false);return}
+    setGeoDenied(false)
     const hits=nearestAcross([
       {kind:'metro',label:'مترو',items:metroStationsView},
       {kind:'trains',label:'قطار',items:TRAIN_STATIONS},
@@ -246,7 +249,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
     <div className="space-y-2 px-1">
       <div data-testid="transit-mini-actions" className="flex items-center gap-1.5">
-        <button onClick={locateAnyTransit} aria-label="الأقرب ليا من كل المواصلات" disabled={nearAllBusy} className="inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 rounded-full bg-brand px-2 text-xs font-bold text-white disabled:opacity-60"><Compass size={15}/>{nearAllBusy?'بنحدد...':'الأقرب ليا'}</button>
+        <button onClick={locateAnyTransit} aria-label="الأقرب ليا من كل المواصلات" disabled={nearAllBusy} className={"inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 rounded-full px-2 text-xs font-bold disabled:opacity-60 "+(nearAll?.hits?"bg-brand text-white":"border border-line bg-transparent text-nile dark:border-night-line dark:text-slate-200")}><Compass size={15}/>{nearAllBusy?'بنحدد...':'الأقرب ليا'}</button>
         {['community','trains','lrt','monorail','metro'].includes(sub)&&<button onClick={()=>{
           haptic(10)
           setNearest(null)
@@ -274,7 +277,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>
     </div>}
 
-    {nearAll?.error&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{nearAll.error}</div>}
+    {(geoDenied||nearAll?.error)&&<div data-testid="transit-location-notice" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200"><p className="font-bold">تعذر تحديد موقعك. فعّل الـ GPS واسمح للمتصفح بالموقع.</p><p className="mt-1">وتقدر تختار الموقف أو المحطة بنفسك من القوائم تحت، وكل حاجة على الشاشة شغالة من غير الموقع.</p>{nearAll?.error&&<p className="mt-1 opacity-80">{nearAll.error}</p>}</div>}
     {nearAll?.hits&&<div className="space-y-2 rounded-2xl border border-emerald/30 bg-emerald/10 p-3" data-testid="nearest-any-transit">
       <p className="text-xs font-extrabold text-nile dark:text-white">أقرب مواصلات لموقعك دلوقتي <span className="font-semibold text-slate-500 dark:text-slate-400">(مسافة خط مستقيم تقريبية)</span></p>
       <ul className="space-y-1.5">{nearAll.hits.map(h=><li key={h.kind+':'+h.name} className="flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs dark:bg-night-2/80">
