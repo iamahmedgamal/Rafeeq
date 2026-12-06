@@ -19,6 +19,7 @@ import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyRemi
 import { HEALTH_FEATURES } from './utils/features'
 import { useRewardGrants } from './utils/rewardGrants'
 import { usePublishedConfig } from './utils/publishedConfig'
+import { readCommunityProfile } from './utils/communityProfileRead'
 import { publicCardsStudio } from './utils/cardsStudio'
 import { useDailyCardNotifications } from './components/DailyCardHome'
 import { entitlementPolicy } from './utils/entitlements'
@@ -469,7 +470,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
     if(u?.uid){
-      getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
+      readCommunityProfile(u.uid).then(sn=>{
         if(sn.exists()){const d=sn.data();setCName(d.displayName||u.displayName||'');setCUsername(d.username||suggestUsername(u.displayName,u.email,u.uid));setCAv(d.avatarId||pickDefaultAvatar(u.uid).id);setCGen(d.gender||'unspecified');setCColor(d.nameColor||'');setCFrame(d.frameId||'default');setBackgroundId(d.backgroundId||'');setCStats({points:d.points||0,badges:d.badges||[],customTag:d.customTag||null,referralCode:d.referralCode||'',referredBy:d.referredBy||'',referralsCount:Number(d.referralsCount||0)})}
         else{setCName(u.displayName||u.email?.split('@')[0]||'');setCUsername(suggestUsername(u.displayName,u.email,u.uid));setCAv(pickDefaultAvatar(u.uid).id);setCGen('unspecified')}
       }).catch(()=>{})
@@ -1162,7 +1163,7 @@ export default function SuperApp({theme,setTheme}){
     syncUser()
     if(u?.email){
       if(isNative())registerNativePushToken(false).catch(()=>{})
-      getDoc(doc(db,'communityProfiles',u.uid)).then(sn=>{
+      readCommunityProfile(u.uid).then(sn=>{
         const d=sn.exists()?sn.data():null
         if(isStoredUsername(d?.username)){
           ls.set('rfq_has_uname_'+u.uid,'1')
