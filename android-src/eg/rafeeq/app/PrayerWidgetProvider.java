@@ -195,8 +195,23 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
         if (start > bestStart) { bestStart = start; bestHy = row.optInt("hy", 0); bestHm = row.optInt("hm", 0); }
       }
       if (bestStart < 0 || bestHy <= 0 || bestHm < 1 || bestHm > 12) return "";
-      int dayOfMonth = (int) ((day - bestStart) / 86400000L) + 1;
-      if (dayOfMonth < 1 || dayOfMonth > 30) return "";
+      // How long the month is comes from the next stored row, the same way the app reads it. With the next month
+      // not published yet the month is only known through day 29, and a day past that is not the widget's to
+      // guess: it falls back, exactly like the app does, instead of inventing day 30.
+      int nextHy = bestHm == 12 ? bestHy + 1 : bestHy;
+      int nextHm = bestHm == 12 ? 1 : bestHm + 1;
+      long nextStart = -1;
+      for (int i = 0; i < rows.length(); i++) {
+        JSONObject row = rows.optJSONObject(i);
+        if (row == null) continue;
+        if (row.optInt("hy", 0) == nextHy && row.optInt("hm", 0) == nextHm) { nextStart = utcDay(row.optString("start", "")); break; }
+      }
+      int length = nextStart > bestStart ? (int) ((nextStart - bestStart) / 86400000L) : 0;
+      int lastKnownDay = length > 0 ? length - 1 : 28;
+      int offset = (int) ((day - bestStart) / 86400000L);
+      if (offset < 0 || offset > lastKnownDay) return "";
+      int dayOfMonth = offset + 1;
+      if (!(length > 0 ? dayOfMonth <= length : dayOfMonth <= 29)) return "";
       return dayOfMonth + " " + HIJRI_MONTHS[bestHm - 1] + " " + bestHy;
     } catch (Throwable t) { return ""; }
   }
