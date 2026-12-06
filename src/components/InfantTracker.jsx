@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Baby, Clock, Moon, Thermometer, Droplets, Play, Square, Trash2 } from 'lucide-react'
+import { quickTemp } from '../utils/infantLog'
+import { loadFeedTimer, saveFeedTimer } from '../utils/infantTimer'
 
 const KEY = 'rfq_fam_infant_logs_v1'
 const readLogs = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]') } catch { return [] } }
 
-export default function InfantTracker({ activeChild }) {
+export default function InfantTracker({ activeChild, vitals, setVitals }) {
   const [logs, setLogs] = useState(readLogs)
-  const [feedStart, setFeedStart] = useState(null)
+  const [feedStart, setFeedStartState] = useState(() => loadFeedTimer(localStorage))
+  const setFeedStart = t => { saveFeedTimer(localStorage, t); setFeedStartState(t) }
   const [elapsedSec, setElapsedSec] = useState(0)
   const [tempVal, setTempVal] = useState('')
   const [note, setNote] = useState('')
@@ -43,6 +46,8 @@ export default function InfantTracker({ activeChild }) {
   const logTemp = e => {
     e.preventDefault()
     if (!tempVal.trim()) return
+    const q = quickTemp({ vitals, memberId: activeChild.id, value: tempVal })
+    if (q.vitals) setVitals(q.vitals)
     addLog('temp', `حرارة: ${tempVal.trim()}°`)
     setTempVal('')
   }

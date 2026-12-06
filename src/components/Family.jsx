@@ -32,6 +32,7 @@ import {proLimitMessage} from '../utils/proCopy'
 import ProLimitCard from './ProLimitCard'
 import {familyReportHtml} from '../utils/familyReport'
 import {mergedTemps,mergedGrowth,newFever,newGrowth} from '../utils/healthMerge'
+import {initialFamilyTab} from '../utils/familyTab'
 import { haptic } from '../utils/haptics'
 import DateInput from './ui/DateInput.jsx'
 import DateTimeInput from './ui/DateTimeInput.jsx'
@@ -97,7 +98,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   const FAMILY_TOOL_TABS=['vaccines','meds','vitals','emergency','fever','growth','labs','qa','firstaid']
   const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
-  const [tab,setTab]=useState('vaccines')
+  const [tab,setTab]=useState(()=>initialFamilyTab(members,isAdultMem))
   const [medFormOpen,setMedFormOpen]=useState(false)
   const [delMemberId,setDelMemberId]=useState(null)
   const [notice,setNotice]=useState('')
@@ -386,7 +387,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     </div>}
     {notice&&limitHit&&<ProLimitCard text={notice}/>}
     {notice&&!limitHit&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
-    {!locked&&active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
+    {!locked&&active?.relation==='طفل'&&<InfantTracker activeChild={active} vitals={vitals} setVitals={setVitals}/>}
     {/* Family Switcher */}
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
