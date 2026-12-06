@@ -126,4 +126,8 @@ test('product drafts accept bounded source leads and reject forged or duplicate 
 
 test('final release floor upgrades both public300 and the privately delivered301',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));assert.ok(floor.build>=302);for(const baseline of [{version:'2.10.8',build:300},{version:'2.10.9',build:301}]){const p=planAndroidRelease(floor,baseline);assert.ok(p.build>baseline.build);assert.equal(p.version,floor.version)}})
 
-test('emergency388 is an independent upgrade over immutable304',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));assert.equal(floor.version,'2.10.53');assert.equal(floor.build,388);const p=planAndroidRelease(floor,{version:'2.10.12',build:304});assert.equal(p.version,'2.10.53');assert.equal(p.build,388)})
+// The numbers this used to pin (2.10.53 / 388) were the floor on the day it was written; pinning them made the test
+// re-pin at every release and measure nothing between re-pins, and the released number is now the release gate's job
+// (scripts/check-release-version.mjs). The contract here is that the plan carries the floor's own version and build and
+// that the floor beats the immutable 304, which still fails if the floor ever drops or planAndroidRelease stops carrying it.
+test('the current release is an independent upgrade over immutable304',()=>{const floor=JSON.parse(readFileSync('public/version.json','utf8'));const p=planAndroidRelease(floor,{version:'2.10.12',build:304});assert.equal(p.version,floor.version);assert.equal(p.build,floor.build);assert.ok(p.build>304)})
