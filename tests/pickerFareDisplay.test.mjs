@@ -136,3 +136,22 @@ test('a row that prints a fare never lacks the unconfirmed line', () => {
     assert.equal(row.currentOperationConfirmed === false || showsFare(row), true, String(row.id))
   }
 })
+
+test('a row with no price prints a statement, never a number, and a priced row always prints an amount', () => {
+  const all = [...PUBLIC_BUSES, ...gizaBusRows()]
+  let priced = 0, unpriced = 0
+  for (const row of all) {
+    const fare = fareDisplay(row)
+    const isPriced = fare.state === 'sourced' || fare.state === 'reviewed'
+    if (isPriced) {
+      priced++
+      assert.ok(fare.amount, `${row.id}: a priced row must print an amount`)
+      continue
+    }
+    unpriced++
+    assert.equal(fare.amount, '', `${row.id}: an unpriced row must not carry an amount`)
+    assert.ok(fare.text && fare.text.trim(), `${row.id}: an unpriced row must still say which it is`)
+    assert.equal(/\d/.test(fare.text), false, `${row.id}: an unpriced row must not print a digit`)
+  }
+  assert.ok(priced > 0 && unpriced > 0)
+})

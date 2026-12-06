@@ -3,8 +3,8 @@ import EnrDatedSamples from './EnrDatedSamples'
 import TransportPrices from './TransportPrices'
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { gizaBusRows } from '../utils/gizaLines'
-import { showsFare } from '../utils/fareDisplay'
-import { BusFare, BusFareDetails, BusRouteDetail, BusDocument } from './BusRowParts'
+import { groupBusRuns } from '../utils/provenance.js'
+import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusSourceStatus } from './BusRowParts'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch } from '../utils/transitHubs'
@@ -23,7 +23,7 @@ import { nearestAcross, distanceLabel } from '../utils/nearest'
 import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod, trainLeg } from '../utils/catalogBrowse'
 import {enrSampleFor,enrSampleNote,enrRecordFlag,enrSampleDateLine,enrSampleSetSpan} from '../utils/enrSample'
 import {ENR_SAMPLE} from '../data/enrSampleFares'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { buildRouteShareCard, shareTextCard } from '../utils/shareCard'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,Bus,X,Plus,MessageCircle,TramFront,Calculator,Route,Map as MapIcon, BookText, Coins } from 'lucide-react'
 import {SUPERJET_SAMPLE} from '../data/superjetSample'
@@ -549,10 +549,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <input value={busQ} onChange={e=>setBusQ(e.target.value)} placeholder="ابحث برقم الأتوبيس أو المنطقة..." className="w-full sm:w-56 rounded-xl border border-line bg-paper px-3 py-1.5 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {allBuses.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase())).map(b=>(
+          {groupBusRuns(allBuses.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase()))).map(run=><Fragment key={`run:${run.key}:${run.rows[0].id||run.rows[0].no}`}>
+            <BusProvenanceGroup note={run.groupNote}/>
+            {run.rows.map(b=>(
             <div key={b.id||`${b.no}|${b.from}|${b.to}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
               <div className="flex items-center justify-between gap-2">
-                <span className="max-w-[52%] shrink-0 rounded-lg bg-nile px-2 py-0.5 text-center text-xs font-extrabold leading-4 text-brass" dir="ltr">{b.no}</span>
+                <BusBadge row={b}/>
                 <BusFare row={b}/>
               </div>
               {String(b.route||'').trim()&&<p className="text-xs text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>}
@@ -563,9 +565,11 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
               {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="ltr" className="whitespace-nowrap">{dmy(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
               {b.unconfirmed&&!b.contentEdit&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.</p>}
-              {(b.currentOperationConfirmed===false||showsFare(b))&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.contentEdit?'التشغيل الحالي غير مؤكد، راجع الجهة قبل التحرك.':'مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.'}</p>}
+              <BusSourceStatus row={b}/>
+              <BusProvenanceNote row={b} grouped={!!run.groupNote}/>
             </div>
-          ))}
+            ))}
+          </Fragment>)}
         </div>
       </div>
     </div>}

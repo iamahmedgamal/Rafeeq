@@ -1,0 +1,107 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { PUBLIC_BUSES } from '../src/data/transit.js'
+import { gizaBusRows } from '../src/utils/gizaLines.js'
+import {
+  UNDATED_PAGE_KEY,
+  UNDATED_PAGE_GROUP_NOTE,
+  UNDATED_PAGE_GENERIC_NOTE,
+  UNDATED_PAGE_ROW_MARKER,
+  busProvenanceKey,
+  busProvenanceRowText,
+  groupBusRuns,
+} from '../src/utils/provenance.js'
+
+const allBuses = [...PUBLIC_BUSES, ...gizaBusRows()].filter((b) => !b.hidden)
+
+test('a run never mixes provenances, so no dated card sits under an undated note', () => {
+  const runs = groupBusRuns(allBuses)
+  for (const run of runs) {
+    const keys = new Set(run.rows.map(busProvenanceKey))
+    assert.equal(keys.size, 1, `run ${run.key} mixes keys: ${[...keys].join(', ')}`)
+    assert.equal(keys.has(run.key), true)
+  }
+  // The runs are the whole list, in order, with nothing dropped or duplicated.
+  assert.equal(runs.reduce((n, r) => n + r.rows.length, 0), allBuses.length)
+})
+
+test('every card under a group note is an undated page and nothing else', () => {
+  const runs = groupBusRuns(allBuses).filter((r) => r.groupNote)
+  assert.equal(runs.length > 0, true, 'no run carries a group note')
+  for (const run of runs) {
+    assert.equal(run.key, UNDATED_PAGE_KEY)
+    assert.equal(run.groupNote, UNDATED_PAGE_GROUP_NOTE)
+    assert.equal(run.rows.length > 1, true)
+    for (const row of run.rows) {
+      assert.equal(row.sourceDateUnrecorded, true, `${row.id} is under an undated note without the flag`)
+      assert.equal(row.sourceDocumentDate ?? null, null, `${row.id} carries a document date under an undated note`)
+      assert.equal(row.currentOperationConfirmed, false, `${row.id} claims current operation under an undated note`)
+      assert.equal(busProvenanceRowText(row, true), UNDATED_PAGE_ROW_MARKER)
+    }
+  }
+})
+
+test('every undated card either sits under a group note or carries the full sentence itself', () => {
+  const undated = allBuses.filter((row) => row.sourceDateUnrecorded === true)
+  assert.equal(undated.length, 128)
+  const covered = new Set(
+    groupBusRuns(allBuses)
+      .filter((r) => r.groupNote)
+      .flatMap((r) => r.rows.map((row) => row.id)),
+  )
+  for (const row of undated) {
+    if (covered.has(row.id)) {
+      assert.equal(busProvenanceRowText(row, true), UNDATED_PAGE_ROW_MARKER)
+    } else {
+      assert.notEqual(busProvenanceRowText(row, false), UNDATED_PAGE_ROW_MARKER)
+      assert.match(busProvenanceRowText(row, false), /من غير تاريخ نشر/)
+    }
+  }
+  // No card without the flag is ever covered by the undated note.
+  for (const id of covered) {
+    const row = allBuses.find((b) => b.id === id)
+    assert.equal(row.sourceDateUnrecorded, true, `${id} is covered by an undated note without the flag`)
+  }
+})
+
+test('the group note names Giza only for a run that is entirely Giza pages', () => {
+  const giza = allBuses.filter((row) => row.sourceDateUnrecorded === true)
+  assert.equal(giza.every((row) => String(row.type || '').includes('خطوط محافظة الجيزة (')), true)
+  for (const run of groupBusRuns(allBuses).filter((r) => r.groupNote)) {
+    assert.equal(run.groupNote, UNDATED_PAGE_GROUP_NOTE)
+    assert.equal(run.rows.every((row) => String(row.type || '').includes('خطوط محافظة الجيزة (')), true)
+  }
+  const other = { id: 'x1', no: '9', type: 'خط هيئة النقل العام', sourceDateUnrecorded: true, currentOperationConfirmed: false }
+  const runs = groupBusRuns([other, { ...other, id: 'x2' }])
+  assert.equal(runs[0].groupNote, UNDATED_PAGE_GENERIC_NOTE)
+})
+
+test('a mixed run puts the full sentence back on the card', () => {
+  const undated = { id: 'u1', no: '1', sourceDateUnrecorded: true, sourceDocumentDate: null, currentOperationConfirmed: false }
+  const dated = { id: 'd1', no: '2', sourceDocumentDate: '2026-03-10', currentOperationConfirmed: false }
+  const runs = groupBusRuns([undated, dated, undated])
+  assert.equal(runs.length, 3)
+  assert.deepEqual(runs.map((r) => r.key), [UNDATED_PAGE_KEY, 'document', UNDATED_PAGE_KEY])
+  assert.deepEqual(runs.map((r) => !!r.groupNote), [false, false, false])
+  assert.equal(busProvenanceRowText(undated, false), 'مسار من صفحة حي رسمية من غير تاريخ نشر، مش تأكيد تشغيل حالي.')
+  assert.equal(busProvenanceRowText(dated, false), 'مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي.')
+  // Two in a row do get the shared note.
+  const pair = groupBusRuns([undated, { ...undated, id: 'u2' }])
+  assert.equal(pair.length, 1)
+  assert.equal(pair[0].groupNote, UNDATED_PAGE_GENERIC_NOTE)
+  assert.equal(busProvenanceRowText(undated, true), UNDATED_PAGE_ROW_MARKER)
+  const gizaPair = groupBusRuns([
+    { ...undated, type: 'خطوط محافظة الجيزة (حي الهرم)' },
+    { ...undated, id: 'u3', type: 'خطوط محافظة الجيزة (حي الهرم)' },
+  ])
+  assert.equal(gizaPair[0].groupNote, UNDATED_PAGE_GROUP_NOTE)
+})
+
+test('a card with nothing to say still says nothing', () => {
+  const quiet = { id: 'q1', no: '3', sourceDocumentDate: '2026-03-10', currentOperationConfirmed: true }
+  assert.equal(busProvenanceKey(quiet), 'none')
+  assert.equal(busProvenanceRowText(quiet, false), '')
+  assert.equal(busProvenanceRowText(quiet, true), '')
+  const run = groupBusRuns([quiet, quiet])
+  assert.equal(run[0].groupNote, '')
+})

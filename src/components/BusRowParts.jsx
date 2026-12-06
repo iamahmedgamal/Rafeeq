@@ -1,4 +1,6 @@
 import { fareDisplay, fareAmountChunks } from '../utils/fareDisplay'
+import { busProvenanceKey, busProvenanceRowText } from '../utils/provenance.js'
+import { busBadge } from '../utils/busBadge.js'
 import { dmy } from '../utils/dateFormat'
 
 // An amount that is only digits and separators prints left to right, so «25 - 13» cannot come out
@@ -18,14 +20,17 @@ export function BusFare({ row }) {
   return (
     <span className="min-w-0 text-xs font-bold text-brand">
       <span className="me-1">{row?.type || 'نقل جماعي'}</span>{' '}
-      {fareAmountChunks(fare.amount).map((chunk, i) => (
-        <span key={i}>
-          {i > 0 ? ' ' : ''}
-          {chunk.pin
-            ? <bdi dir={NUMERIC_ONLY.test(chunk.text) ? 'ltr' : undefined} className="whitespace-nowrap">{chunk.text}</bdi>
-            : chunk.text}
-        </span>
-      ))}
+      {fare.amount
+        ? fareAmountChunks(fare.amount).map((chunk, i) => (
+            <span key={i}>
+              {i > 0 ? ' ' : ''}
+              {chunk.pin
+                ? <bdi dir={NUMERIC_ONLY.test(chunk.text) ? 'ltr' : undefined} className="whitespace-nowrap">{chunk.text}</bdi>
+                : chunk.text}
+            </span>
+          ))
+        // No amount means no price: the row says which it is, in plain grey, and never a number.
+        : <span data-testid="bus-fare-state" className="font-normal text-slate-500 dark:text-slate-400">{fare.text}</span>}
       {sourced && (
         <>
           {' '}
@@ -80,6 +85,49 @@ export function BusDocument({ row }) {
       {row.documentTitle ? <span className="block font-medium">{row.documentTitle}</span> : null}
       {row.company ? <>{row.company}{' '}</> : null}
       <a href={row.source} target="_blank" rel="noreferrer" className="whitespace-nowrap underline">المصدر</a>
+    </p>
+  )
+}
+
+// The one sentence a run of cards shares, printed once above the run. It spans the grid so it reads
+// as a heading for what follows rather than as part of one card.
+export function BusProvenanceGroup({ note }) {
+  if (!note) return null
+  return (
+    <p data-testid="bus-provenance-group" className="col-span-full px-1 text-xs font-semibold leading-5 text-slate-500 dark:text-slate-400">
+      {note}
+    </p>
+  )
+}
+
+// What this card itself says about its provenance. Under a group note the card prints the short
+// marker; standing alone, or in a mixed run, it prints the full sentence.
+export function BusProvenanceNote({ row, grouped }) {
+  if (busProvenanceKey(row) === 'none') return null
+  return (
+    <p data-testid="bus-provenance-note" className="text-xs text-slate-500 dark:text-slate-400">
+      {busProvenanceRowText(row, grouped)}
+    </p>
+  )
+}
+
+// The badge itself. A published line number prints as it is; a document row index prints the kind of
+// service instead, because an ordinal we generated must not look like a number the ministry printed.
+export function BusBadge({ row }) {
+  return (
+    <span data-testid="bus-badge" className="max-w-[52%] shrink-0 rounded-lg bg-nile px-2 py-0.5 text-center text-xs font-extrabold leading-4 text-brass" dir="ltr">
+      {busBadge(row)}
+    </span>
+  )
+}
+
+// A route that no official source supports says so on the card, in the same place and the same weight
+// as the other caveats. Labelling it is worth nothing if the label cannot be seen.
+export function BusSourceStatus({ row }) {
+  if (row?.sourceStatus !== 'unsourced') return null
+  return (
+    <p data-testid="bus-unsourced" className="text-xs text-amber-800 dark:text-amber-200">
+      مسار بلا مصدر رسمي مسجّل، مش من صفحات الأحياء ولا من وثائق المحافظة.
     </p>
   )
 }
