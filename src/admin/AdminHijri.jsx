@@ -18,9 +18,12 @@ export default function AdminHijri() {
   const [error, setError] = useState('')
   const [missed, setMissed] = useState(null)
   const [form, setForm] = useState({ hy: '', hm: '', start: '', source: '' })
+  // An empty list is not the same as a list that has not been read yet, and it is not the same as a read that failed.
+  const [loadState, setLoadState] = useState('loading')
 
   const load = async () => {
     setError('')
+    setLoadState('loading')
     try {
       const snapshot = await getDocFromServer(doc(db, 'settings', HIJRI_MONTHS_DOC))
       const data = snapshot.exists() ? snapshot.data() : {}
@@ -33,8 +36,10 @@ export default function AdminHijri() {
       const watch = await getDocFromServer(doc(db, 'settings', 'hijriWatch')).catch(() => null)
       const missedRow = watch && watch.exists() ? watch.data().missed : null
       setMissed(missedRow && Number(missedRow.hy) === next.hy && Number(missedRow.hm) === next.hm ? missedRow : null)
+      setLoadState('ready')
     } catch {
       setError('تعذر قراءة الشهور من الخادم. حدّث الصفحة.')
+      setLoadState('error')
     }
   }
   useEffect(() => { load() }, [])
@@ -72,7 +77,9 @@ export default function AdminHijri() {
       {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{`البيان ماجاش في ليلة ${dmy(missed.night)}. الشهر لسه مش محدد.`}</div>}
       <Card title="الشهور المحفوظة">
         <div className="divide-y">
-          {rows.length === 0 && <p className="py-3 text-sm text-slate-500">مفيش شهور محفوظة لحد الآن.</p>}
+          {loadState === 'loading' && <p role="status" className="py-3 text-sm text-slate-500 dark:text-slate-400">جاري تحميل الشهور من الخادم…</p>}
+          {loadState === 'error' && <p className="py-3 text-sm text-slate-500 dark:text-slate-400">الشهور مش مقروءة من الخادم. القائمة فاضية لأن القراءة فشلت، مش لأن مفيش شهور.</p>}
+          {loadState === 'ready' && rows.length === 0 && <p className="py-3 text-sm text-slate-500">مفيش شهور محفوظة لحد الآن.</p>}
           {rows.map(row => (
             <div key={`${row.hy}-${row.hm}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
               <span>{`${row.hm}/${row.hy}`}{row.monthName ? ` — ${row.monthName}` : ''}</span>
@@ -85,7 +92,7 @@ export default function AdminHijri() {
       </Card>
       <Card title="الشهر">
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="text-sm">الشهر<input className={inputCls} inputMode="numeric" value={form.hm} onChange={event => setForm({ ...form, hm: event.target.value })} /></label>
+          <label className="text-sm">الشهر (1 لـ 12)<input className={inputCls} inputMode="numeric" value={form.hm} onChange={event => setForm({ ...form, hm: event.target.value })} /></label>
           <label className="text-sm">أول يوم<input className={inputCls} inputMode="numeric" placeholder="يوم/شهر/سنة" value={form.start} onChange={event => setForm({ ...form, start: maskDmy(event.target.value) })} /></label>
           <label className="text-sm sm:col-span-2">لينك البيان<input className={inputCls} inputMode="url" placeholder="https://www.dar-alifta.org/ar/articles/details/…" value={form.source} onChange={event => setForm({ ...form, source: event.target.value })} /></label>
         </div>
@@ -93,6 +100,7 @@ export default function AdminHijri() {
           <Button onClick={save} disabled={busy || !startIso}>احفظ الشهر</Button>
           {selected && selected.sourceKind === 'manual' && <Button variant="secondary" onClick={revert} disabled={busy}>رجّع لبيان دار الإفتاء</Button>}
         </div>
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{form.hm && form.hy ? `هتحفظ شهر ${form.hm} سنة ${form.hy}.` : 'الشهر والسنة لسه مش متحددين.'}</p>
         {message && <p className="mt-3 text-sm text-emerald-700">{message}</p>}
         {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
       </Card>
