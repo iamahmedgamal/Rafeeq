@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Compass } from 'lucide-react'
-import { qiblaCardState } from '../utils/qiblaCard.js'
+import { headingSample, qiblaCardState } from '../utils/qiblaCard.js'
 import { declinationDeg } from '../utils/geomag.js'
 
 // The card draws the needle from the same bearing the sentence states. When the device reports no heading, or
@@ -8,22 +8,20 @@ import { declinationDeg } from '../utils/geomag.js'
 // that is not pointing at the qibla is worse than no needle.
 export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
   const en = lang === 'en'
-  const [heading, setHeading] = useState(null)
-  const [headingAt, setHeadingAt] = useState(null)
+  const [sample, setSample] = useState(null)
   const [permission, setPermission] = useState('unknown') // unknown | granted | denied | unsupported
   const [, tick] = useState(0)
   const timer = useRef(null)
 
   useEffect(() => {
     let alive = true
-    const onOrient = e => {
-      const h = typeof e.webkitCompassHeading === 'number' ? e.webkitCompassHeading
-        : (typeof e.alpha === 'number' ? (360 - e.alpha) % 360 : null)
-      if (h !== null && Number.isFinite(h)) {
-        setHeading(((h % 360) + 360) % 360)
-        setHeadingAt(Date.now())
-      }
-    }
+    // The two events are told apart here, because headingSample has to know which frame it is being handed.
+    const onAbsolute = e => setSample(prev => headingSample(prev, {
+      absolute: true, alpha: e.alpha, webkitCompassHeading: e.webkitCompassHeading, now: Date.now()
+    }))
+    const onRelative = e => setSample(prev => headingSample(prev, {
+      absolute: false, alpha: e.alpha, webkitCompassHeading: e.webkitCompassHeading, now: Date.now()
+    }))
     const start = async () => {
       if (typeof window === 'undefined' || typeof window.DeviceOrientationEvent === 'undefined') {
         if (alive) setPermission('unsupported')
@@ -37,8 +35,8 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
         }
         if (!alive) return
         setPermission('granted')
-        window.addEventListener('deviceorientationabsolute', onOrient, true)
-        window.addEventListener('deviceorientation', onOrient, true)
+        window.addEventListener('deviceorientationabsolute', onAbsolute, true)
+        window.addEventListener('deviceorientation', onRelative, true)
       } catch {
         if (alive) setPermission('denied')
       }
@@ -50,8 +48,8 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
     return () => {
       alive = false
       if (timer.current) clearInterval(timer.current)
-      window.removeEventListener('deviceorientationabsolute', onOrient, true)
-      window.removeEventListener('deviceorientation', onOrient, true)
+      window.removeEventListener('deviceorientationabsolute', onAbsolute, true)
+      window.removeEventListener('deviceorientation', onRelative, true)
     }
   }, [])
 
@@ -67,8 +65,8 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
 
   const state = qiblaCardState({
     coordTag,
-    heading: permission === 'granted' ? heading : null,
-    headingAt: permission === 'granted' ? headingAt : null,
+    heading: permission === 'granted' && sample ? sample.heading : null,
+    headingAt: permission === 'granted' && sample ? sample.at : null,
     declinationDeg: declination
   })
   if (!state.ok) return null

@@ -1,5 +1,23 @@
 import { calcQiblaAngle } from './worshipHelpers.js'
 
+const norm360 = (v) => ((v % 360) + 360) % 360
+
+// A device can report two kinds of heading. deviceorientation is relative to whatever frame the sensor picked up
+// when it started and it drifts; deviceorientationabsolute is referenced to the field. Feeding both into one
+// handler makes the last event win, so the frame can change between two readings a second apart. Once an absolute
+// heading has arrived it holds the frame, and a relative event no longer moves it. iOS has no absolute event but
+// its webkitCompassHeading is field-referenced, so it counts as absolute.
+export function headingSample(prev, ev) {
+  if (!ev) return prev
+  const ios = Number.isFinite(ev.webkitCompassHeading)
+  const absolute = ios || ev.absolute === true
+  const heading = ios ? norm360(ev.webkitCompassHeading)
+    : (Number.isFinite(ev.alpha) ? norm360(360 - ev.alpha) : null)
+  if (heading === null) return prev
+  if (!absolute && prev && prev.source === 'absolute') return prev
+  return { heading, source: absolute ? 'absolute' : 'relative', at: Number.isFinite(ev.now) ? ev.now : null }
+}
+
 // One calculation drives both the needle and the sentence, so the arrow and the words can never disagree.
 // No heading means no needle, always: not a still one, not a spinning one, and not the last heading the
 // device happened to report before it stopped. A heading older than staleMs counts as no heading.
