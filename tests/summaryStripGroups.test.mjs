@@ -25,7 +25,10 @@ test('every summary key the strip renders is a key summaryModel carries', () => 
 test('every number appears once, and the heading names what the big number actually holds', () => {
   const people = strip.slice(strip.indexOf('الاستخدام'), strip.indexOf('التطبيق والنشاط'))
   // 464 of the 520 opens carry no account at all, so the heading says opens, not accounts.
-  assert.ok(people.includes('فتحات التطبيق'), 'the total is named for what it counts')
+  // Rewritten when the live panel showed 583 = 5 Google + 527 anonymous + 0 password + 51 unmarked: the tile is a
+  // count of account records, and naming it app opens made it disagree with the «أول فتح» cell below.
+  assert.ok(people.includes('سجلات الحساب'), 'the total is named for what it counts')
+  assert.ok(!people.includes('فتحات التطبيق'), 'app opens is not what this number counts')
   assert.ok(!strip.includes('الناس'), 'the section header no longer calls app opens people')
   assert.ok(!strip.includes("'سجلات الحساب'"), 'the heading no longer claims a category the number does not hold')
   assert.ok(!strip.includes('accountSplit'), 'the line that repeated 464 under the total is gone')

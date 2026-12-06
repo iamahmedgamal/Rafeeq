@@ -41,11 +41,14 @@ export default function SummaryStrip({ summary, state, onRetry }) {
     <Card className="mb-4">
       <p className="mb-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500">الاستخدام</p>
       <div className="mb-3">
-        <p className="text-xs text-slate-500 dark:text-slate-400">فتحات التطبيق</p>
+        {/* The number is the count of account records - 5 Google, 527 anonymous, 0 password, 51 unmarked on the live
+            panel - so calling it app opens made the tile disagree with the «أول فتح» cell two lines below it. */}
+        <p className="text-xs text-slate-500 dark:text-slate-400">سجلات الحساب</p>
         {total
           ? <p title={total.detail || undefined} className={'text-sm font-bold ' + (total.warn ? 'text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400')}>{total.text}</p>
           : <p className="rf-num text-2xl font-bold">{fmt(s.usersTotal)}</p>}
       </div>
+      <p className="mb-2 text-[11px] leading-5 text-slate-400 dark:text-slate-500">كل سجل حساب في قاعدة البيانات، مسجّل أو بدون تسجيل. مش فتحات تطبيق ومش أشخاص فريدين.</p>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         <Cell label="حساب Google" value={s.usersGoogle} why={whyOf('usersGoogle')} />
         <Cell label="زوار بدون حساب" value={s.usersAnonymous} why={whyOf('usersAnonymous')} />
