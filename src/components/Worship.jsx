@@ -184,6 +184,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [activeAyahIdx, setActiveAyahIdx] = useState(0)
   const [autoAdvancePage, setAutoAdvancePage] = useState(false)
   const quranAudioRef = useRef(null)
+  // The native service reports the end of a track as mediaAction{action:'ended'}; the listener is registered
+  // once on mount, so it reaches the current handler through this ref (same pattern as SurahPlayer's goRef).
+  const endedRef = useRef(null)
   const playingModeRef = useRef('')
 
   const [city, setCity] = useState(prayerCityPreference)
@@ -499,6 +502,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       }
     }
     listen('mediaAction', ev => {
+      if (ev?.action === 'ended') { endedRef.current?.(); return }
       if (ev?.action === 'toggle' && radioRef.current?.getAttribute('src') && !quranAudioRef.current?.getAttribute('src')) {
         if (!webRadioCtl.current.pause?.()) webRadioCtl.current.resume?.()
         return
@@ -600,16 +604,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     syncMediaPlaybackNotif(false)
   }
 
-  // The native service reports the end of a track from outside React; this keeps the handler fresh
-  // (page, pageMeta, active ayah) instead of the copy captured when the screen first mounted.
-  useEffect(() => {
-    const mn = nativeMedia()
-    if (!mn?.addListener) return
-    let handle = null
-    let live = true
-    Promise.resolve(mn.addListener('ended', () => handleAudioEnded())).then(h => { if (live) handle = h; else h?.remove?.() }).catch(() => {})
-    return () => { live = false; try { handle?.remove?.() } catch {} }
-  }, [page, pageMeta, activeAyahIdx])
+  // Kept current on every render so the mount-time mediaAction listener always calls the latest one.
+  endedRef.current = handleAudioEnded
 
   useEffect(() => {
     if (sub !== 'prayers') return
@@ -1282,9 +1278,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   <div className="h-full bg-brand transition-all" style={{ width: `${Math.round((dlState.done / dlState.total) * 100)}%` }} />
                 </div>
                 <p className="text-xs text-slate-500">تم تحميل {dlState.done} من {dlState.total} صفحة {dlState.failed ? `(تعذر ${dlState.failed})` : ''}</p>
-                {!dlState.busy && dlState.quotaStopped && (
-                  <p role="alert" className="text-xs font-bold leading-5 text-coral">المساحة على موبايلك خلصت، فالتحميل وقف على {cachedCount} صفحة محفوظة من 604. فضّي مساحة ودوس «تحميل المصحف كاملاً» وهيكمّل من حيث وقف.</p>
-                )}
               </div>
             )}
           </div>}
