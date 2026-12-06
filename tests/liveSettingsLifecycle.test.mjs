@@ -4,7 +4,9 @@ import fs from 'node:fs'
 const source=fs.readFileSync(new URL('../src/admin/AdminLiveSettings.jsx',import.meta.url),'utf8')
 test('live settings preview is bound to exact draft and controls/navigation lock while source or commit pending',()=>{
  assert.match(source,/previewCurrent=preview===signature/)
- assert.match(source,/!previewCurrent\} onClick=\{\(\)=>propose\(\)\}/)
+ assert.match(source,/!previewCurrent\|\|limitIssues\.length>0\} onClick=\{\(\)=>propose\(\)\}/)
+ // Re-pinned 06/12/2026: the entitlement limit guard added its own disabled condition to the publish
+ // button. The assertion now pins both conditions, so the lock can only get stronger, never weaker.
  assert.match(source,/useAdminDraftProtection\(dirty,busy\|\|loading\)/)
  assert.match(source,/<fieldset disabled=\{busy\|\|loading\|\|!!review\}/)
  assert.match(source,/request!==epoch.current/)

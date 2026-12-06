@@ -10,6 +10,19 @@ export const ENTITLEMENT_BOUNDS = Object.freeze({
   proNoticeLeadDays:[0,30], proNoticeFinalDays:[0,14], proNoticeAtExpiry:[0,1], proNoticeFollowUpDays:[0,30]
 })
 
+// What the limits screen must not publish: a value that is not a number, or one outside the bounds the field itself
+// declares. Clearing a number input sets the draft to 0, so this is reachable by one keystroke and the screen used to
+// show that 0 as a chosen limit.
+export function entitlementIssues(value) {
+  return Object.entries(ENTITLEMENT_BOUNDS).flatMap(([key, [min, max]]) => {
+    const number = Number(value?.[key])
+    const empty = value?.[key] === '' || value?.[key] === null || value?.[key] === undefined
+    if (empty) return [{ key, min, max, reason: 'empty' }]
+    if (!Number.isFinite(number)) return [{ key, min, max, reason: 'not_a_number' }]
+    if (number < min || number > max) return [{ key, min, max, reason: 'out_of_range' }]
+    return []
+  })
+}
 export function entitlementPolicy(value) {
   if (value?.schemaVersion !== 1) return { ...ENTITLEMENT_DEFAULTS }
   return {
