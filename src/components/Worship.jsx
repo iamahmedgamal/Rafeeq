@@ -200,6 +200,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [gpsPromptOff,setGpsPromptOff]=useState(() => ls.get('rafeeq_prayer_gps_prompt_off') === '1')
   const [prayerError,setPrayerError]=useState(false)
   const [prayers, setPrayers] = useState(() => readCachedPrayerSchedule().snapshot)
+  // The coordinates of the place the times on this screen were just computed for. The cached snapshot can be a day
+  // old and carry no qibla coordinate, so the freshly computed location wins over it for the card.
+  const [qiblaTag, setQiblaTag] = useState('')
   const [prayerCalendar, setPrayerCalendar] = useState(() => readCachedPrayerSchedule().calendar)
   const [prayerMigrationError,setPrayerMigrationError]=useState(false)
   const [prayerClock, setPrayerClock] = useState(() => new Date())
@@ -588,6 +591,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if(cancelled)return
       // «مصر» in the country list means the governorate and town picker, not the country point.
       const location=prayerLocation(city,pos,country==='EG'?'':country,country==='EG'?'':countryCity)
+      if(!cancelled)setQiblaTag(location.qiblaCoordTag||'')
       const cache=readPrayerSchedule(location)
       apply(cache)
       const next=await loadPrayerSchedule(location)
@@ -1444,7 +1448,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             </details>
           </div>
-          <QiblaCard coordTag={prayers?.qiblaCoordTag || prayers?.coordTag || ''} lang={lang} />
+          <QiblaCard coordTag={qiblaTag || prayers?.qiblaCoordTag || prayers?.coordTag || ''} lang={lang} />
         </div>
       )}
 
