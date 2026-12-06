@@ -1279,8 +1279,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 }} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                   <option value="">حسب موقعي</option>
                   <option value="EG">مصر (محافظات ومدن)</option>
-                  {PRAYER_COUNTRIES.filter(([code]) => code !== 'EG').map(([code, ar]) => (
-                    <option key={code} value={code}>{ar}</option>
+                  {PRAYER_COUNTRIES.filter(c => c.code !== 'EG').map(c => (
+                    <option key={c.code} value={c.code}>{c.name}</option>
                   ))}
                 </select>
                 <label htmlFor="rfq-prayer-gov" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
@@ -1310,7 +1310,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}
             {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}
-            {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت ما اتحدثتش. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}
+            {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت محتاجة نت عشان تتحمّل. وصّل النت وافتح رافِق مرة واحدة وهتتحمّل لوحدها. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}
             {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
             {prayerToday?.timings && (
               <div className="space-y-2">

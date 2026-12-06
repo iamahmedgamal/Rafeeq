@@ -9,11 +9,11 @@ const { PRAYER_METHODS_AR } = await import('../src/utils/prayerCalendar.js')
 test('the country list is complete and every row carries a nameable method', () => {
   assert.ok(PRAYER_COUNTRIES.length >= 249, `only ${PRAYER_COUNTRIES.length} countries`)
   const codes = new Set()
-  for (const [code, ar, lat, lng, method] of PRAYER_COUNTRIES) {
+  for (const { code, name, lat, lng, method } of PRAYER_COUNTRIES) {
     assert.match(code, /^[A-Z]{2}$/, `bad code ${code}`)
     assert.ok(!codes.has(code), `duplicate ${code}`)
     codes.add(code)
-    assert.ok(ar && ar.trim().length > 1, `${code} has no Arabic name`)
+    assert.ok(name && name.trim().length > 1, `${code} has no Arabic name`)
     assert.ok(Number.isFinite(lat) && Number.isFinite(lng), `${code} has no coordinates`)
     assert.ok(PRAYER_METHODS_AR[method], `${code} method ${method} has no Arabic label`)
   }
@@ -24,7 +24,7 @@ test('the countries that matter most resolve to the method the provider applies 
   assert.equal(prayerCountryMethodId('SA'), 4)
   assert.equal(prayerCountryMethodId('AE'), 8)
   assert.equal(prayerCountryMethodId('TR'), 13)
-  assert.equal(prayerCountry('EG')[1], 'مصر')
+  assert.equal(prayerCountry('EG').name, 'مصر')
 })
 
 test('a chosen country sends its own method, not Egypt\'s', async () => {
@@ -52,8 +52,8 @@ test('a chosen country sends its own method, not Egypt\'s', async () => {
     for (const url of seen) {
       const q = new URL(url).searchParams
       assert.equal(q.get('method'), '4', `wrong method in ${url}`)
-      assert.equal(q.get('latitude'), String(prayerCountry('SA')[2]))
-      assert.equal(q.get('longitude'), String(prayerCountry('SA')[3]))
+      assert.equal(q.get('latitude'), String(prayerCountry('SA').lat))
+      assert.equal(q.get('longitude'), String(prayerCountry('SA').lng))
     }
   } finally { globalThis.fetch = realFetch }
 })
@@ -61,8 +61,8 @@ test('a chosen country sends its own method, not Egypt\'s', async () => {
 test('a country without a fix uses its largest city, not its centroid', () => {
   const near = (code, lat, lng) => {
     const row = prayerCountry(code)
-    assert.ok(Math.abs(row[2] - lat) < 0.3 && Math.abs(row[3] - lng) < 0.3,
-      `${code} sits at ${row[2]},${row[3]}, expected about ${lat},${lng}`)
+    assert.ok(Math.abs(row.lat - lat) < 0.3 && Math.abs(row.lng - lng) < 0.3,
+      `${code} sits at ${row.lat},${row.lng}, expected about ${lat},${lng}`)
   }
   near('TR', 41.01, 28.95)   // Istanbul, not the Anatolian centroid
   near('US', 40.71, -74.01)  // New York City, not Kansas
@@ -82,8 +82,25 @@ test('the screen can name the city the times are for, in Arabic', async () => {
   assert.equal(mt.cityName, 'سان باول إل بحر')
   const eg = prayerLocation('', null, 'EG')
   assert.equal(eg.cityName, 'القاهرة')
-  for (const [code, , , , , city] of PRAYER_COUNTRIES) {
+  for (const { code, city } of PRAYER_COUNTRIES) {
     assert.equal(typeof city, 'string', `${code} is missing the city field`)
     assert.ok(!/[0-9A-Za-z]/.test(city), `${code} city "${city}" is not an Arabic name`)
   }
+})
+
+test('a city name that was transliterated rather than sourced says so in its row', () => {
+  const flagged = PRAYER_COUNTRIES.filter(row => row.nameUnsourced === true).map(row => row.code).sort()
+  assert.deepEqual(flagged, ['FJ', 'IO', 'MT', 'NR'])
+  for (const row of PRAYER_COUNTRIES.filter(r => r.nameUnsourced === true)) {
+    assert.ok(row.city && row.city.trim().length > 1, `${row.code} is flagged unsourced but carries no name`)
+  }
+})
+
+test('the prayer error line names the connection and does not guess the cause', async () => {
+  const fs = await import('node:fs/promises')
+  const src = await fs.readFile(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
+  const line = src.split('\n').find(l => l.includes('prayerError&&'))
+  assert.ok(line, 'the prayer error line is gone')
+  assert.match(line, /نت/, 'the line must name the connection the times need')
+  assert.doesNotMatch(line, /مفيش نت|مافيش نت|بدون نت|مش متصل/, 'the line must not assert that the connection is missing')
 })

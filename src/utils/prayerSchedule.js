@@ -22,9 +22,9 @@ export function prayerLocation(city, pos, country = '') {
   // the provider applies there, so the screen shows the method actually used and the user can change it.
   const row = country ? prayerCountry(country) : null
   if (row) {
-    const [code, ar, latitude, longitude, method, cityAr] = row
-    return { latitude, longitude, method, city: `country:${code}`, countryName: ar, cityName: cityAr || '',
-      coordTag: `${latitude.toFixed(2)},${longitude.toFixed(2)}` }
+    return { latitude: row.lat, longitude: row.lng, method: row.method, city: `country:${row.code}`,
+      countryName: row.name, cityName: row.city || '',
+      coordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}` }
   }
   const coords = !city && pos?.ok && Number.isFinite(pos.lat) && Number.isFinite(pos.lng)
     ? { latitude: pos.lat, longitude: pos.lng } : {}
