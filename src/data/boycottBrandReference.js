@@ -14622,12 +14622,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
   },
   {
     id: 'BX540-1493',
-    brand: 'Citracal calcium cupplement',
+    brand: 'Citracal calcium supplement',
     company: 'Bayer AG (Germany)',
     tier: 'israeli-registered-subsidiary',
     source: 'https://world.openfoodfacts.org/product/0016500535362',
     checkedAt: '2026-12-06',
-    note: 'Barcode 0016500535362 passes the check digit. Open Food Facts records it under the brand string "Bayer" and the country Egypt, with the product name "Citracal calcium cupplement". Verdict, owner and tier are brand row BX214-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand.',
+    note: 'Barcode 0016500535362 passes the check digit. Open Food Facts records it under the brand string "Bayer" and the country Egypt, with the product name "Citracal calcium supplement". Verdict, owner and tier are brand row BX214-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand.',
     tierSource: 'inferred-from-note'
   },
   {
