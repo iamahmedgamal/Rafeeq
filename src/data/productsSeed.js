@@ -34,7 +34,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/05449000000996.webp",
     "id": "05449000000996",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX199-001",
+    "verdict": "yes"
   },
   {
     "name": "سبرايت 330 مل",
@@ -70,7 +72,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/05449000014535.webp",
     "id": "05449000014535",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX199-002",
+    "verdict": "yes"
   },
   {
     "name": "بيبسي كولا 1.25 لتر",
@@ -106,7 +110,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/09313820004044.webp",
     "id": "09313820004044",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX401-001",
+    "verdict": "yes"
   },
   {
     "name": "نسكافيه كابتشينو",
@@ -136,7 +142,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نسكافيه"
     ],
     "id": "07613036303019",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX120-002",
+    "verdict": "yes"
   },
   {
     "name": "نسكافيه جولد 100 جم",
@@ -160,7 +168,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "قهوة سريعة الذوبان"
     ],
     "id": "07613036299503",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX120-002",
+    "verdict": "yes"
   },
   {
     "name": "بسكويت أوريو الأصلي 154 جم",
@@ -196,7 +206,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/07622300336738.webp",
     "id": "07622300336738",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX77-001",
+    "verdict": "yes"
   },
   {
     "name": "كاتشب هاينز 700 جم",
@@ -220,7 +232,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز"
     ],
     "id": "08715700407760",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "شاي ليبتون خوخ ومانجو",
@@ -245,7 +259,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/08718114787138.webp",
     "id": "08718114787138",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX200-001",
+    "verdict": "yes"
   },
   {
     "name": "حفاضات بامبرز أكتيف بيبي مقاس 4",
@@ -270,7 +286,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/08001090950819.webp",
     "id": "08001090950819",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX71-001",
+    "verdict": "yes"
   },
   {
     "name": "لبن جهينة كامل الدسم 1 لتر",
@@ -296,7 +314,9 @@ export const EGYPT_PRODUCTS_SEED = [
     "logo": "/product-logos/brand-2090c38f77.webp",
     "id": "06223000350065",
     "fp": "rfq-a7k2",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "في 7 برتقال فوار 300 مل",
@@ -321,157 +341,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "في سفن"
     ],
     "id": "06224011241625",
-    "listed": true
-  },
-  {
-    "name": "كارفور (سلسلة متاجر)",
-    "nameEn": "Carrefour",
-    "source": "https://bdsmovement.net/boycott-carrefour",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Carrefour",
-    "parent": "Carrefour Group",
-    "origin": "فرنسا",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS بسبب شراكاتها في المستوطنات.",
-    "campaignSource": "https://bdsmovement.net/boycott-carrefour",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "Carrefour",
-      "كارفور"
-    ],
-    "id": "seed_12",
-    "listed": true
-  },
-  {
-    "name": "ماكدونالدز",
-    "nameEn": "McDonald's",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-12-01",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "McDonald's",
-    "parent": "McDonald's Corporation",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "دليل البدائل (albadeel.org)",
-    "reason": "لأنه من منتجات مكدونالدز وهي شركة أمريكية وأمريكا هي الداعم الأول للكيان الصهيوني، وقد تفاخرت مطاعم مكدونالدز بتقديم وجبات لجنود الاحتلال.",
-    "campaignSource": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d8%b5%d8%a7%d9%86%d8%af%d8%a7%d9%8a-%d9%85%d8%a7%d9%83%d8%af%d9%88%d9%86%d8%a7%d9%84%d8%af%d8%b2-mcdonalds-sundae-ice-cream/",
-    "alternatives": [],
-    "category": "restaurants",
-    "aliases": [
-      "McDonald's",
-      "ماكدونالدز",
-      "ماك"
-    ],
-    "logo": "/product-logos/seed_13.webp",
-    "id": "seed_13",
-    "listed": true
-  },
-  {
-    "name": "بيتزا هت",
-    "nameEn": "Pizza Hut",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Pizza Hut",
-    "parent": "Yum! Brands",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "restaurants",
-    "aliases": [
-      "Pizza Hut",
-      "بيتزا هت"
-    ],
-    "logo": "/product-logos/seed_14.webp",
-    "id": "seed_14",
-    "listed": true
-  },
-  {
-    "name": "برجر كنج",
-    "nameEn": "Burger King",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Burger King",
-    "parent": "Restaurant Brands International",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "restaurants",
-    "aliases": [
-      "Burger King",
-      "برجر كنج"
-    ],
-    "logo": "/product-logos/seed_15.webp",
-    "id": "seed_15",
-    "listed": true
-  },
-  {
-    "name": "دومينوز بيتزا",
-    "nameEn": "Domino's Pizza",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Domino's",
-    "parent": "Domino's Pizza Inc.",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "restaurants",
-    "aliases": [
-      "Domino's",
-      "دومينوز"
-    ],
-    "logo": "/product-logos/seed_16.webp",
-    "id": "seed_16",
-    "listed": true
-  },
-  {
-    "name": "بابا جونز",
-    "nameEn": "Papa John's",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Papa John's",
-    "parent": "Papa John's International",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة الشعبية المدعومة من حركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "restaurants",
-    "aliases": [
-      "Papa John's",
-      "بابا جونز"
-    ],
-    "logo": "/product-logos/seed_17.webp",
-    "id": "seed_17",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX56-003",
+    "verdict": "no"
   },
   {
     "name": "جبنة باندا كبير 250 جم",
@@ -496,206 +368,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "id": "06223000204986",
     "fp": "rfq-m3q9",
-    "listed": true
-  },
-  {
-    "name": "سبيرو سباتس (مشروب غازي مصري)",
-    "nameEn": "Spiro Spathis Soda",
-    "source": "https://www.spirospathis.com/about-spiro-spathis/",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Spiro Spathis",
-    "parent": "MYMCO Spiro Spathis",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مشروب غازي مصري تأسس عام 1920 وغير مدرج في دليل المقاطعة الأولي لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "drinks",
-    "aliases": [
-      "سبيرو سباتس",
-      "Spiro Spathis"
-    ],
-    "id": "seed_19",
-    "listed": true
-  },
-  {
-    "name": "دومتي (أجبان ومخبوزات وعصائر)",
-    "nameEn": "Domty Dairy & Bakery",
-    "source": "https://domty.org/about-us/",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Domty",
-    "parent": "Arabian Food Industries (Domty)",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "مدرجة في البورصة المصرية",
-    "campaign": "BDS Movement",
-    "reason": "شركة صناعات غذائية مصرية تأسست عام 1990 وغير مدرجة في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "food",
-    "aliases": [
-      "دومتي",
-      "جبنة دومتي"
-    ],
-    "id": "seed_20",
-    "listed": true
-  },
-  {
-    "name": "عبور لاند (أجبان وألبان وعصائر)",
-    "nameEn": "Obour Land Dairy & Juice",
-    "source": "https://obourland.com/",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Obour Land",
-    "parent": "Obour Land Food Industries",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "عائلة شريف 56.2% (مدرجة في البورصة المصرية)",
-    "campaign": "BDS Movement",
-    "reason": "شركة مصرية لمنتجات الأجبان والألبان والعصائر وغير مدرجة في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "food",
-    "aliases": [
-      "عبور لاند",
-      "جبنة عبور لاند"
-    ],
-    "logo": "/product-logos/seed_21.webp",
-    "id": "seed_21",
-    "listed": true
-  },
-  {
-    "name": "إيديتا (مولتو وتودو وهوهوز وتوينكيز)",
-    "nameEn": "Edita Food Industries",
-    "source": "https://edita.com.eg/",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Edita",
-    "parent": "Edita Food Industries SAE",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "مدرجة في البورصة المصرية؛ أكبر مساهم Quantum Investment BV (48.75%)",
-    "campaign": "BDS Movement",
-    "reason": "شركة أغذية مصرية مدرجة في البورصة المصرية وغير مدرجة في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "food",
-    "aliases": [
-      "ايديتا",
-      "مولتو",
-      "تودو"
-    ],
-    "logo": "/product-logos/brand-3d8be57b4c.webp",
-    "id": "seed_22",
-    "listed": true
-  },
-  {
-    "name": "كورونا (شوكولاتة وبسكويت)",
-    "nameEn": "Corona Chocolate & Biscuits",
-    "source": "https://corona.eg/about/",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Corona",
-    "parent": "Alexandria Confectionery & Chocolate Co.",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "شركة شوكولاتة وبسكويت مصرية عريقة منذ أكثر من 100 عام وغير مدرجة في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "food",
-    "aliases": [
-      "كورونا",
-      "شوكولاتة كورونا",
-      "بيمبو"
-    ],
-    "id": "seed_23",
-    "listed": true
-  },
-  {
-    "name": "بسكو مصر (بسكويت وويفر)",
-    "nameEn": "Bisco Misr Biscuits",
-    "source": "https://hsagroup.com/about-hsa/media-center/news/egyptian-food-company-bisco-misr.aspx",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Bisco Misr",
-    "parent": "Hayel Saeed Anam (HSA) Group",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "مجموعة HSA (هائل سعيد أنعم) منذ يونيو 2025",
-    "campaign": "BDS Movement",
-    "reason": "مصانع بسكويت في مصر؛ مجموعة HSA اشترتها من Kellanova: الاتفاق اتوقّع سنة 2024 واتمّ سنة 2025. غير مدرجة في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "food",
-    "aliases": [
-      "بسكو مصر",
-      "لوكس",
-      "ماري"
-    ],
-    "id": "seed_24",
-    "listed": true
-  },
-  {
-    "name": "لمار مصر (ألبان وعصائر 100%)",
-    "nameEn": "Lamar Egypt Dairy & Juice",
-    "source": "https://www.lamaregypt.com/",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Lamar",
-    "parent": "Alexandria Agriculture Co.",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "عائلة طلعت مصطفى (حصص كبيرة منذ 2002)",
-    "campaign": "BDS Movement",
-    "reason": "منتجات ألبان وعصائر مصرية غير مدرجة في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "drinks",
-    "aliases": [
-      "لمار",
-      "عصير لمار",
-      "لبن لمار"
-    ],
-    "id": "seed_25",
-    "listed": true
-  },
-  {
-    "name": "مياه صافي سيوة الطبيعية",
-    "nameEn": "Safi Siwa Natural Water",
-    "source": "https://www.nspo.com.eg/nspo/safi.html",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Safi",
-    "parent": "National Co. for Natural Water in Siwa",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "جهاز مشروعات الخدمة الوطنية",
-    "campaign": "BDS Movement",
-    "reason": "مياه طبيعية مصرية من واحة سيوة غير مدرجة في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "drinks",
-    "aliases": [
-      "صافي",
-      "مياه صافي",
-      "سيوة"
-    ],
-    "id": "seed_26",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX43-002",
+    "verdict": "no"
   },
   {
     "name": "بطاطس ليز ريدجد أوريجينال",
@@ -720,7 +395,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/08850718802524.webp",
     "id": "08850718802524",
-    "listed": true
+    "listed": true,
+    "corpusId": "NEW-RULED",
+    "verdict": "yes"
   },
   {
     "name": "برسيل جل ألوان XXL",
@@ -745,7 +422,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/04015000345019.webp",
     "id": "04015000345019",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX35-001",
+    "verdict": "yes"
   },
   {
     "name": "صابون ديتول فريش 175 جم",
@@ -769,82 +448,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ديتول"
     ],
     "id": "06001106123956",
-    "listed": true
-  },
-  {
-    "name": "إتش بي (HP / HPE)",
-    "nameEn": "Hewlett Packard (HP)",
-    "source": "https://bdsmovement.net/no-tech-oppression-apartheid-or-genocide",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "HP",
-    "parent": "HP Inc. / Hewlett Packard Enterprise",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/no-tech-oppression-apartheid-or-genocide",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "HP",
-      "اتش بي"
-    ],
-    "logo": "/product-logos/seed_30.webp",
-    "id": "seed_30",
-    "listed": true
-  },
-  {
-    "name": "ديل تكنولوجيز (Dell)",
-    "nameEn": "Dell Technologies",
-    "source": "https://bdsmovement.net/no-tech-oppression-apartheid-or-genocide",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Dell",
-    "parent": "Dell Technologies",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/no-tech-oppression-apartheid-or-genocide",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "Dell",
-      "ديل"
-    ],
-    "logo": "/product-logos/seed_31.webp",
-    "id": "seed_31",
-    "listed": true
-  },
-  {
-    "name": "ريبوك (Reebok)",
-    "nameEn": "Reebok",
-    "source": "https://bdsmovement.net/boycott-reebok",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Reebok",
-    "parent": "Authentic Brands Group",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن حملة المقاطعة الرسمية لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/boycott-reebok",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "Reebok",
-      "ريبوك"
-    ],
-    "logo": "/product-logos/seed_32.webp",
-    "id": "seed_32",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX37-001",
+    "verdict": "yes"
   },
   {
     "name": "لبن جهينة نص دسم 1 لتر",
@@ -869,7 +475,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/brand-2090c38f77.webp",
     "id": "06223000350072",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "لبن جهينة خالي الدسم 1 لتر",
@@ -894,451 +502,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/brand-2090c38f77.webp",
     "id": "06223000350089",
-    "listed": true
-  },
-  {
-    "name": "مياه بركة الطبيعية (مصر)",
-    "nameEn": "Baraka Natural Water",
-    "source": "https://baraka-co.com/contact.php",
-    "verifiedAt": "2026-12-01",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Baraka",
-    "parent": "Nestlé",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "نستله (سويسرا)",
-    "campaign": "دليل البدائل (albadeel.org)",
-    "reason": "لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية.",
-    "campaignSource": "https://albadeel.org/%d8%a8%d8%b1%d9%83%d8%a9-baraka/",
-    "alternatives": [],
-    "category": "drinks",
-    "aliases": [
-      "بركة",
-      "مياه بركة"
-    ],
-    "id": "seed_35",
-    "listed": true
-  },
-  {
-    "name": "مياه إيلانو الطبيعية (مصر)",
-    "nameEn": "Elano Natural Drinking Water",
-    "source": "https://www.carrefouregypt.com/mafegy/en/kids-water/elano-water-330m/p/624517",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Elano",
-    "parent": "Valley Water Egypt",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "شركة مساهمة مصرية (بحسب موقع الشركة)",
-    "campaign": "BDS Movement",
-    "reason": "مياه شرب مصرية غير مدرجة في دليل المقاطعة لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "drinks",
-    "aliases": [
-      "ايلانو",
-      "مياه ايلانو"
-    ],
-    "id": "seed_36",
-    "listed": true
-  },
-  {
-    "name": "إنتل (Intel)",
-    "nameEn": "Intel",
-    "source": "https://bdsmovement.net/no-tech-oppression-apartheid-or-genocide",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Intel",
-    "parent": "Intel Corporation",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/no-tech-oppression-apartheid-or-genocide",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "Intel",
-      "انتل"
-    ],
-    "logo": "/product-logos/seed_37.webp",
-    "id": "seed_37",
-    "listed": true
-  },
-  {
-    "name": "مايكروسوفت (Microsoft)",
-    "nameEn": "Microsoft",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Microsoft",
-    "parent": "Microsoft Corporation",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "Microsoft",
-      "مايكروسوفت"
-    ],
-    "logo": "/product-logos/seed_38.webp",
-    "id": "seed_38",
-    "listed": true
-  },
-  {
-    "name": "سيمنز (Siemens)",
-    "nameEn": "Siemens",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Siemens",
-    "parent": "Siemens AG",
-    "origin": "ألمانيا",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "Siemens",
-      "سيمنز"
-    ],
-    "logo": "/product-logos/seed_39.webp",
-    "id": "seed_39",
-    "listed": true
-  },
-  {
-    "name": "شيفرون / كالتكس (Chevron / Caltex)",
-    "nameEn": "Chevron / Caltex",
-    "source": "https://bdsmovement.net/chevron",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Chevron",
-    "parent": "Chevron Corporation",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/chevron",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "Chevron",
-      "Caltex",
-      "كالتكس",
-      "شيفرون"
-    ],
-    "logo": "/product-logos/seed_40.webp",
-    "id": "seed_40",
-    "listed": true
-  },
-  {
-    "name": "أكسا للتأمين (AXA)",
-    "nameEn": "AXA",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "AXA",
-    "parent": "AXA Group",
-    "origin": "فرنسا",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة ذات الأولوية لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "AXA",
-      "اكسا"
-    ],
-    "logo": "/product-logos/seed_41.webp",
-    "id": "seed_41",
-    "listed": true
-  },
-  {
-    "name": "ديزني بلس (Disney+)",
-    "nameEn": "Disney+",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Disney+",
-    "parent": "The Walt Disney Company",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف المقاطعة الرسمية لحركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "Disney",
-      "ديزني"
-    ],
-    "logo": "/product-logos/seed_42.webp",
-    "id": "seed_42",
-    "listed": true
-  },
-  {
-    "name": "سبيرو سباتس تفاح",
-    "nameEn": "Spiro Spathis Apple",
-    "source": "https://www.spirospathis.com/explore-spiro-spathis/",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Spiro Spathis",
-    "parent": "MYMCO Spiro Spathis",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مشروب غازي مصري بنكهة التفاح وغير مدرج في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "drinks",
-    "aliases": [
-      "سبيرو سباتس تفاح",
-      "Spiro Spathis Apple"
-    ],
-    "id": "seed_43",
-    "listed": true
-  },
-  {
-    "name": "سبيرو سباتس كولا دايت 330 مل",
-    "nameEn": "Spiro Spathis Cola Diet 330ml",
-    "source": "https://www.talabat.com/egypt/talabat-mart/product/spiro-spathis-cola-diet-soda-330ml/s/939212",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Spiro Spathis",
-    "parent": "MYMCO Spiro Spathis",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مشروب كولا مصري دايت غير مدرج في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "drinks",
-    "aliases": [
-      "سبيرو كولا",
-      "Spiro Cola"
-    ],
-    "id": "seed_44",
-    "listed": true
-  },
-  {
-    "name": "في كولا سوبر صودا (V Cola)",
-    "nameEn": "V Super Soda Cola 300ml",
-    "source": "https://gourmetegypt.com/beverages/carbonated/v7-sparkling",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "V7",
-    "parent": "V7 Benefits",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "شركة بنفيت للمأكولات والمشروبات الصحية (مصرية بحسب الشركة)",
-    "campaign": "BDS Movement",
-    "reason": "مشروب كولا مصري غير مدرج في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "drinks",
-    "aliases": [
-      "V Cola",
-      "في كولا"
-    ],
-    "id": "seed_45",
-    "listed": true
-  },
-  {
-    "name": "شوكولاتة كورونا دارك 45 جم",
-    "nameEn": "Corona Dark Chocolate 45g",
-    "source": "https://www.talabat.com/egypt/talabat-mart/product/corona-dark-chocolate-45g/s/911156",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Corona",
-    "parent": "Alexandria Confectionery & Chocolate Co.",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "شوكولاتة مصرية من إنتاج شركة كورونا وغير مدرجة في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "food",
-    "aliases": [
-      "كورونا دارك",
-      "Corona Dark"
-    ],
-    "id": "seed_46",
-    "listed": true
-  },
-  {
-    "name": "بسكويت بسكو مصر لوكس بالكاكاو",
-    "nameEn": "Bisco Misr Luxe Cocoa Biscuits",
-    "source": "https://www.carrefouregypt.com/mafegy/en/assorted-biscuits/bisco-misr-luxe-biscuit-cocoa-9p-12/p/455900",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Bisco Misr",
-    "parent": "Hayel Saeed Anam (HSA) Group",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "مجموعة HSA (هائل سعيد أنعم) منذ يونيو 2025",
-    "campaign": "BDS Movement",
-    "reason": "مصانع بسكويت في مصر؛ استحوذت عليها مجموعة HSA من Kellanova (2025). غير مدرجة في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "food",
-    "aliases": [
-      "لوكس",
-      "بسكويت لوكس"
-    ],
-    "id": "seed_47",
-    "listed": true
-  },
-  {
-    "name": "جهينة زبادو خوخ 220 جم",
-    "nameEn": "Juhayna Zabado Peach 220g",
-    "source": "https://gourmetegypt.com/juhayna-zabado-peaches",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Juhayna",
-    "parent": "Juhayna Food Industries",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "مدرجة في البورصة المصرية؛ Pharon Investment 50.1%، Baladna 16.3% (موقع الشركة)",
-    "campaign": "BDS Movement",
-    "reason": "مشروب زبادي مصري من جهينة وغير مدرج في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "drinks",
-    "aliases": [
-      "زبادو",
-      "جهينة زبادو"
-    ],
-    "logo": "/product-logos/brand-2090c38f77.webp",
-    "id": "seed_48",
-    "listed": true
-  },
-  {
-    "name": "مسحوق غسيل أوكسي (Oxi)",
-    "nameEn": "Oxi Laundry Detergent",
-    "source": "https://www.carrefouregypt.com/mafegy/en/detergent-liquid/oxi-l-s-gel-3k/p/533156",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "reviewed",
-    "brand": "Oxi",
-    "parent": "Arma Group (HSA Group)",
-    "origin": "مصر",
-    "manufacture": "مصر",
-    "ownership": "شركة تابعة لمجموعة HSA",
-    "campaign": "BDS Movement",
-    "reason": "مسحوق غسيل من شركة أرمـا المصرية التابعة لمجموعة HSA. غير مدرج في دليل BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "cleaning",
-    "aliases": [
-      "اوكسي",
-      "Oxi"
-    ],
-    "id": "seed_49",
-    "listed": true
-  },
-  {
-    "name": "سودا ستريم (SodaStream)",
-    "nameEn": "SodaStream",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-12-01",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "SodaStream",
-    "parent": "PepsiCo",
-    "origin": "إسرائيل",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "دليل البدائل (albadeel.org)",
-    "reason": "لأنها إحدى منتجات شركة بيبسيكو التي مقرها في الولايات المتحدة الأمريكية وهي الداعم الأول للاحتلال الصهيوني.",
-    "campaignSource": "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/",
-    "alternatives": [],
-    "category": "home",
-    "aliases": [
-      "SodaStream",
-      "سودا ستريم"
-    ],
-    "logo": "/product-logos/seed_50.webp",
-    "id": "seed_50",
-    "listed": true
-  },
-  {
-    "name": "أمازون (Amazon)",
-    "nameEn": "Amazon",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Amazon",
-    "parent": "Amazon.com Inc.",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة ضمن أهداف الضغط والمقاطعة لدى حركة BDS بسبب مشروع نيمبوس.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "Amazon",
-      "امازون"
-    ],
-    "logo": "/product-logos/seed_51.webp",
-    "id": "seed_51",
-    "listed": true
-  },
-  {
-    "name": "إير بي إن بي (Airbnb)",
-    "nameEn": "Airbnb",
-    "source": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "verifiedAt": "2026-11-20",
-    "gtin": "",
-    "classification": "listed",
-    "brand": "Airbnb",
-    "parent": "Airbnb Inc.",
-    "origin": "الولايات المتحدة",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "BDS Movement",
-    "reason": "مدرجة في قاعدة بيانات الأمم المتحدة وضمن أهداف الضغط لدى حركة BDS.",
-    "campaignSource": "https://bdsmovement.net/Guide-to-BDS-Boycott",
-    "alternatives": [],
-    "category": "other",
-    "aliases": [
-      "Airbnb",
-      "اير بي ان بي"
-    ],
-    "logo": "/product-logos/seed_52.webp",
-    "id": "seed_52",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "شيبسي",
@@ -1362,7 +528,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شيبسي"
     ],
     "id": "06221031490453",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX143-001",
+    "verdict": "yes"
   },
   {
     "name": "دوريتوس ناتشو تشيز",
@@ -1387,7 +555,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/06221031492051.webp",
     "id": "06221031492051",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX119-003",
+    "verdict": "yes"
   },
   {
     "name": "شيتوس كرانشي جبنة",
@@ -1412,7 +582,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/06221333003016.webp",
     "id": "06221333003016",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX119-004",
+    "verdict": "yes"
   },
   {
     "name": "ميرندا",
@@ -1437,7 +609,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/06223001360339.webp",
     "id": "06223001360339",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX119-001",
+    "verdict": "yes"
   },
   {
     "name": "سفن أب",
@@ -1463,7 +637,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/06223001367130.webp",
     "id": "06223001367130",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX324-004",
+    "verdict": "yes"
   },
   {
     "name": "سنيكرز ×2",
@@ -1488,7 +664,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/06221134013016.webp",
     "id": "06221134013016",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX67-002",
+    "verdict": "yes"
   },
   {
     "name": "جالاكسي سموث ميلك",
@@ -1513,7 +691,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/06221134030525.webp",
     "id": "06221134030525",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX260-005",
+    "verdict": "yes"
   },
   {
     "name": "كيت كات",
@@ -1539,7 +719,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/06223003992002.webp",
     "id": "06223003992002",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX335-001",
+    "verdict": "yes"
   },
   {
     "name": "تانج برتقال",
@@ -1564,7 +746,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/07622300768874.webp",
     "id": "07622300768874",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX165-002",
+    "verdict": "yes"
   },
   {
     "name": "دومتي جبنة فيتا بريميوم",
@@ -1589,7 +773,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "id": "06223000757215",
     "fp": "rfq-x5d1",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "لبن لمار كامل الدسم 1 لتر",
@@ -1613,7 +799,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "لبن لمار"
     ],
     "id": "06224001105005",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX82-001",
+    "verdict": "no"
   },
   {
     "name": "لبن مزارع دينا كامل الدسم",
@@ -1637,7 +825,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دينا فارمز"
     ],
     "id": "06224000432003",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX285-004",
+    "verdict": "no"
   },
   {
     "name": "كورونا شوكولاتة داكنة 72%",
@@ -1661,7 +851,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شوكولاتة كورونا"
     ],
     "id": "06221073002669",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX154-002",
+    "verdict": "no"
   },
   {
     "name": "مولتو إيديتا",
@@ -1687,7 +879,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/brand-3d8be57b4c.webp",
     "id": "06223000493533",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "هوهوز إيديتا كينج",
@@ -1712,7 +906,9 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "logo": "/product-logos/brand-3d8be57b4c.webp",
     "id": "06223000555118",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "توست ريتش بيك عالي الألياف",
@@ -1736,7 +932,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "توست ريتش بيك"
     ],
     "id": "06223003192037",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX97-001",
+    "verdict": "no"
   },
   {
     "name": "تين مجفف أبو عوف ١ كيلو",
@@ -1760,7 +958,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ابو عوف"
     ],
     "id": "06223006311985",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "سبيرو سباتس ليمون",
@@ -1784,7 +984,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سبيرو سباتيس"
     ],
     "id": "06224001998409",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX56-001",
+    "verdict": "no"
   },
   {
     "name": "بطاطس فارم فريتس",
@@ -1807,7 +1009,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "فارم فريتس"
     ],
     "id": "06223001752868",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX96-002",
+    "verdict": "no"
   },
   {
     "name": "تايجر شيبس",
@@ -1831,7 +1035,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "تايجر شيبس"
     ],
     "id": "06222035232421",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX52-001",
+    "verdict": "no"
   },
   {
     "name": "هيرو عسل نحل زهور الربيع",
@@ -1855,7 +1061,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "عسل هيرو"
     ],
     "id": "06221024992582",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX264-001",
+    "verdict": "no"
   },
   {
     "name": "يوبوليس زبادي يوناني 5%",
@@ -1878,7 +1086,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "يوبوليس"
     ],
     "id": "06224010623019",
-    "listed": true
+    "listed": true,
+    "corpusId": "NEW-RULED",
+    "verdict": "no"
   },
   {
     "name": "امتنان زبدة فول سوداني بعسل النحل",
@@ -1901,7 +1111,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "امتنان"
     ],
     "id": "06221078001971",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX281-002",
+    "verdict": "no"
   },
   {
     "name": "أطياب بانيه دجاج ٨ قطع",
@@ -1925,7 +1137,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "اطياب"
     ],
     "id": "06224000625498",
-    "listed": true
+    "listed": true,
+    "corpusId": "BX76-002",
+    "verdict": "no"
   },
   {
     "name": "أكوافينا مياه طبيعية 600 مل",
@@ -1949,7 +1163,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "اكوافينا",
       "Aquafina"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX94-002",
+    "verdict": "yes"
   },
   {
     "name": "مياه نستله بيور لايف",
@@ -1973,7 +1189,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "مياه نستله",
       "بيور لايف"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "NEW-RULED",
+    "verdict": "yes"
   },
   {
     "name": "مياه داساني 1.5 لتر",
@@ -1997,7 +1215,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دسانى",
       "Dasani"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX94-003",
+    "verdict": "yes"
   },
   {
     "name": "سيريلاك نستله",
@@ -2020,7 +1240,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيريلاك",
       "Cerelac"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-004",
+    "verdict": "yes"
   },
   {
     "name": "نسكافيه جولد (عبوة مصر)",
@@ -2043,7 +1265,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نسكافيه جولد",
       "Nescafe Gold"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-002",
+    "verdict": "yes"
   },
   {
     "name": "فيروز",
@@ -2067,7 +1291,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Fayrouz",
       "فيروز أناناس"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX158-001",
+    "verdict": "no"
   },
   {
     "name": "بيريل",
@@ -2091,7 +1317,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Birell",
       "بيرل"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX158-002",
+    "verdict": "no"
   },
   {
     "name": "مياه حياة",
@@ -2114,7 +1342,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "مياه حياة",
       "Hayat"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX157-003",
+    "verdict": "no"
   },
   {
     "name": "مسحوق غسيل أومو",
@@ -2139,7 +1369,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "OMO",
       "مسحوق اومو"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX108-001",
+    "verdict": "yes"
   },
   {
     "name": "نوتيلا 350 جم",
@@ -2164,7 +1396,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شوكولاتة نوتيلا"
     ],
     "egyptPresence": "https://www.carrefouregypt.com/mafegy/ar/chocolate-spread/nutella-chocolate-spread-nut-350g/p/19476",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX200-003",
+    "verdict": "yes"
   },
   {
     "name": "ريد بول 250 مل",
@@ -2189,7 +1423,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Red Bull"
     ],
     "egyptPresence": "https://www.amazon.eg/-/en/Red-Bull-Energy-Drink-250ml/dp/B004Y6ZW4U",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX130-002",
+    "verdict": "yes"
   },
   {
     "name": "تيك تاك",
@@ -2212,7 +1448,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "تيك تاك",
       "Tic Tac"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX200-005",
+    "verdict": "yes"
   },
   {
     "name": "مكرونة ريجينا بيني 1 كجم",
@@ -2237,7 +1475,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Regina"
     ],
     "ownershipSource": "https://pastaregina.com/corporate/about-us/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX285-002",
+    "verdict": "no"
   },
   {
     "name": "عصير جهينة كوكتيل 235 مل",
@@ -2261,7 +1501,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جهينة كوكتيل",
       "Juhayna"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "تايجر شيبس 30 جم",
@@ -2285,7 +1527,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "تايجر شيبس",
       "Tiger chips"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX52-001",
+    "verdict": "no"
   },
   {
     "name": "مياه إيفيان 500 مل",
@@ -2310,7 +1554,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ايفيان",
       "Evian"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX212-005",
+    "verdict": "yes"
   },
   {
     "name": "نسكافيه 3 في 1",
@@ -2334,7 +1580,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نسكافيه 3 في 1",
       "Nescafe 3in1"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-002",
+    "verdict": "yes"
   },
   {
     "name": "مولتو",
@@ -2358,7 +1606,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Molto"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "هوهوز",
@@ -2382,7 +1632,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "HoHos"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "جبنة فيتا عبور لاند 250 جم",
@@ -2407,7 +1659,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "فيتا عبور لاند"
     ],
     "ownershipSource": "https://english.mubasher.info/markets/EGX/stocks/OLFI/profile/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX284-001",
+    "verdict": "no"
   },
   {
     "name": "شاي ليبتون يلو ليبل أكياس",
@@ -2431,7 +1685,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شاي ليبتون",
       "Lipton"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX200-001",
+    "verdict": "yes"
   },
   {
     "name": "شوكولاتة كادبوري ديري ميلك",
@@ -2456,7 +1712,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Dairy Milk",
       "Cadbury"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "نسكويك",
@@ -2479,7 +1737,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نسكويك",
       "Nesquik"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX131-001",
+    "verdict": "yes"
   },
   {
     "name": "سيريلاك",
@@ -2502,7 +1762,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيريلاك",
       "Cerelac"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-004",
+    "verdict": "yes"
   },
   {
     "name": "نسكافيه",
@@ -2525,7 +1787,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نسكافيه",
       "Nescafe"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-002",
+    "verdict": "yes"
   },
   {
     "name": "كوفي ميت",
@@ -2548,7 +1812,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كوفي ميت",
       "Coffee-mate"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX204-007",
+    "verdict": "yes"
   },
   {
     "name": "ماجي",
@@ -2571,7 +1837,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ماجي",
       "Maggi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-003",
+    "verdict": "yes"
   },
   {
     "name": "نسكافيه",
@@ -2594,7 +1862,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نسكافيه",
       "Nescafe"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-002",
+    "verdict": "yes"
   },
   {
     "name": "نسكافيه",
@@ -2617,7 +1887,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نسكافيه",
       "Nescafe"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-002",
+    "verdict": "yes"
   },
   {
     "name": "ماجي مكعبات مرقة",
@@ -2640,7 +1912,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ماجي مكعبات مرقة",
       "Maggi Stock Cube"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-003",
+    "verdict": "yes"
   },
   {
     "name": "نيدو",
@@ -2663,7 +1937,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نيدو",
       "Nido"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-005",
+    "verdict": "yes"
   },
   {
     "name": "ماجي",
@@ -2686,7 +1962,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ماجي",
       "Maggi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-003",
+    "verdict": "yes"
   },
   {
     "name": "بيبسي",
@@ -2709,7 +1987,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بيبسي",
       "Pepsi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX401-001",
+    "verdict": "yes"
   },
   {
     "name": "بيبسي",
@@ -2732,7 +2012,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بيبسي",
       "Pepsi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX401-001",
+    "verdict": "yes"
   },
   {
     "name": "بيبسي دايت",
@@ -2755,7 +2037,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بيبسي",
       "Pepsi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX401-001",
+    "verdict": "yes"
   },
   {
     "name": "اكس بخاخ جسم",
@@ -2778,7 +2062,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "اكس بخاخ جسم",
       "Axe"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-005",
+    "verdict": "yes"
   },
   {
     "name": "شامبو دوف",
@@ -2801,7 +2087,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شامبو دوف",
       "Dove"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-001",
+    "verdict": "yes"
   },
   {
     "name": "كلير",
@@ -2824,7 +2112,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كلير",
       "Clear"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX240-006",
+    "verdict": "yes"
   },
   {
     "name": "فازلين",
@@ -2847,7 +2137,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "فازلين",
       "Vaseline"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-010",
+    "verdict": "yes"
   },
   {
     "name": "صانسيلك",
@@ -2870,7 +2162,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "صانسيلك",
       "Sunsilk"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-006",
+    "verdict": "yes"
   },
   {
     "name": "سيجنال",
@@ -2893,7 +2187,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيجنال",
       "Signal"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-008",
+    "verdict": "yes"
   },
   {
     "name": "لايف بوي",
@@ -2916,7 +2212,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "لايف بوي",
       "Lifebuoy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-003",
+    "verdict": "yes"
   },
   {
     "name": "كنور مكعبات دجاج 24",
@@ -2939,7 +2237,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كنور مكعبات دجاج 24",
       "Knorr"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-007",
+    "verdict": "yes"
   },
   {
     "name": "تودو كيك",
@@ -2962,7 +2262,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "تودو كيك"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "بيك رولز",
@@ -2985,7 +2287,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بيك رولز"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "جهينة جودو زبادي",
@@ -3008,7 +2312,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جهينة",
       "Juhayna"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "لبن جهينة",
@@ -3031,7 +2337,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جهينة",
       "Juhayna"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "عصير جهينة بيور",
@@ -3054,7 +2362,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جهينة",
       "Juhayna"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة زبادو",
@@ -3077,7 +2387,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جهينة",
       "Juhayna"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "عصير جهينة مانجو",
@@ -3100,7 +2412,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جهينة",
       "Juhayna"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "ليز شيبس",
@@ -3123,7 +2437,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ليز شيبس",
       "Lay's Chips"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "NEW-RULED",
+    "verdict": "yes"
   },
   {
     "name": "شيتوس",
@@ -3146,7 +2462,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شيتوس",
       "Cheetos"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-004",
+    "verdict": "yes"
   },
   {
     "name": "شيتوس",
@@ -3169,7 +2487,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شيتوس",
       "Cheetos"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-004",
+    "verdict": "yes"
   },
   {
     "name": "أكوافينا مياه نقية",
@@ -3193,7 +2513,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "اكوافينا",
       "Aquafina"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX94-002",
+    "verdict": "yes"
   },
   {
     "name": "شوكولاتة جالاكسي",
@@ -3216,7 +2538,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شوكولاتة جالاكسي",
       "Galaxy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX260-005",
+    "verdict": "yes"
   },
   {
     "name": "مسحوق برسيل",
@@ -3239,7 +2563,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "مسحوق برسيل",
       "Persil"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX35-001",
+    "verdict": "yes"
   },
   {
     "name": "برسيل",
@@ -3262,7 +2588,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "برسيل",
       "Persil"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX35-001",
+    "verdict": "yes"
   },
   {
     "name": "نيفيا للرجال ديب",
@@ -3285,7 +2613,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نيفيا",
       "Nivea"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX39-001",
+    "verdict": "yes"
   },
   {
     "name": "ميريندا",
@@ -3308,7 +2638,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ميريندا",
       "Mirinda"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-001",
+    "verdict": "yes"
   },
   {
     "name": "ميريندا",
@@ -3331,7 +2663,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ميريندا",
       "Mirinda"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-001",
+    "verdict": "yes"
   },
   {
     "name": "ميريندا",
@@ -3354,7 +2688,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ميريندا",
       "Mirinda"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-001",
+    "verdict": "yes"
   },
   {
     "name": "ميريندا",
@@ -3377,7 +2713,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ميريندا",
       "Mirinda"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-001",
+    "verdict": "yes"
   },
   {
     "name": "ميريندا برتقال",
@@ -3400,7 +2738,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ميريندا برتقال",
       "Mirinda"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-001",
+    "verdict": "yes"
   },
   {
     "name": "ميريندا تفاح أخضر",
@@ -3423,7 +2763,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ميريندا تفاح أخضر",
       "Mirinda"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-001",
+    "verdict": "yes"
   },
   {
     "name": "ميريندا تفاح أخضر",
@@ -3446,7 +2788,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ميريندا تفاح أخضر",
       "Mirinda"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-001",
+    "verdict": "yes"
   },
   {
     "name": "سفن أب",
@@ -3469,7 +2813,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سفن أب",
       "7Up"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX324-004",
+    "verdict": "yes"
   },
   {
     "name": "سفن أب ليمون",
@@ -3492,7 +2838,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سفن أب ليمون",
       "7Up"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX324-004",
+    "verdict": "yes"
   },
   {
     "name": "لوكس شامبو",
@@ -3515,7 +2863,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "لوكس شامبو",
       "Lux"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-002",
+    "verdict": "yes"
   },
   {
     "name": "صابون لوكس",
@@ -3538,7 +2888,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "صابون لوكس",
       "Lux"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-002",
+    "verdict": "yes"
   },
   {
     "name": "لوكس شاور جل",
@@ -3561,7 +2913,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "لوكس شاور جل",
       "Lux"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-002",
+    "verdict": "yes"
   },
   {
     "name": "كنور",
@@ -3584,7 +2938,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كنور",
       "Knorr"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-007",
+    "verdict": "yes"
   },
   {
     "name": "دوف كريم غسول",
@@ -3607,7 +2963,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دوف كريم غسول",
       "Dove"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-001",
+    "verdict": "yes"
   },
   {
     "name": "كاتشب هاينز",
@@ -3630,7 +2988,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كاتشب هاينز",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "كاتشب هاينز",
@@ -3653,7 +3013,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كاتشب هاينز",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "كاتشب هاينز",
@@ -3676,7 +3038,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كاتشب هاينز",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "هاينز",
@@ -3699,7 +3063,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "نسكويك",
@@ -3722,7 +3088,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نسكويك",
       "Nesquik"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX131-001",
+    "verdict": "yes"
   },
   {
     "name": "كوكاكولا",
@@ -3745,7 +3113,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كوكاكولا",
       "Coca-Cola"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX199-001",
+    "verdict": "yes"
   },
   {
     "name": "برسيل",
@@ -3768,7 +3138,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "برسيل",
       "Persil"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX35-001",
+    "verdict": "yes"
   },
   {
     "name": "برسيل",
@@ -3791,7 +3163,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "برسيل",
       "Persil"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX35-001",
+    "verdict": "yes"
   },
   {
     "name": "مياه نستله بيور لايف",
@@ -3814,7 +3188,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "مياه نستله بيور لايف",
       "Nestlé Pure Life"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "NEW-RULED",
+    "verdict": "yes"
   },
   {
     "name": "مياه نستله بيور لايف",
@@ -3837,7 +3213,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "مياه نستله بيور لايف",
       "Nestlé Pure Life"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "NEW-RULED",
+    "verdict": "yes"
   },
   {
     "name": "شامبو لوريال",
@@ -3860,7 +3238,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شامبو لوريال",
       "L'Oréal"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX171-001",
+    "verdict": "yes"
   },
   {
     "name": "عصير جهينة",
@@ -3884,7 +3264,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "عصير جهينة",
@@ -3908,7 +3290,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "عصير جهينة",
@@ -3932,7 +3316,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة",
@@ -3956,7 +3342,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة زبادو",
@@ -3980,7 +3368,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "مولتو",
@@ -4004,7 +3394,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Edita"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "مولتو",
@@ -4028,7 +3420,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Edita"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "مولتو",
@@ -4052,7 +3446,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Edita"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "مولتو",
@@ -4076,7 +3472,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Edita"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "شاي ليبتون",
@@ -4099,7 +3497,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شاي ليبتون",
       "Lipton"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX200-001",
+    "verdict": "yes"
   },
   {
     "name": "شاي ليبتون",
@@ -4122,7 +3522,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شاي ليبتون",
       "Lipton"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX200-001",
+    "verdict": "yes"
   },
   {
     "name": "شاي ليبتون",
@@ -4145,7 +3547,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شاي ليبتون",
       "Lipton"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX200-001",
+    "verdict": "yes"
   },
   {
     "name": "شاي ليبتون",
@@ -4168,7 +3572,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شاي ليبتون",
       "Lipton"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX200-001",
+    "verdict": "yes"
   },
   {
     "name": "نسكافيه",
@@ -4191,7 +3597,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نسكافيه",
       "Nescafe"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-002",
+    "verdict": "yes"
   },
   {
     "name": "تويكس",
@@ -4214,7 +3622,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "تويكس",
       "Twix"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX260-004",
+    "verdict": "yes"
   },
   {
     "name": "تويكس",
@@ -4237,7 +3647,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "تويكس",
       "Twix"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX260-004",
+    "verdict": "yes"
   },
   {
     "name": "تويكس",
@@ -4260,7 +3672,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "تويكس",
       "Twix"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX260-004",
+    "verdict": "yes"
   },
   {
     "name": "شوكولاتة جالاكسي",
@@ -4283,7 +3697,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شوكولاتة جالاكسي",
       "Galaxy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX260-005",
+    "verdict": "yes"
   },
   {
     "name": "دانون",
@@ -4306,7 +3722,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دانون",
       "Danone"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX174-001",
+    "verdict": "yes"
   },
   {
     "name": "بيبسي",
@@ -4329,7 +3747,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بيبسي",
       "Pepsi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX401-001",
+    "verdict": "yes"
   },
   {
     "name": "بيبسي",
@@ -4352,7 +3772,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بيبسي",
       "Pepsi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX401-001",
+    "verdict": "yes"
   },
   {
     "name": "بيبسي",
@@ -4375,7 +3797,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بيبسي",
       "Pepsi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX401-001",
+    "verdict": "yes"
   },
   {
     "name": "كادبوري ديري ميلك",
@@ -4398,7 +3822,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كادبوري ديري ميلك",
       "Cadbury Dairy Milk"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "ريكسونا",
@@ -4421,7 +3847,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ريكسونا",
       "Rexona"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-004",
+    "verdict": "yes"
   },
   {
     "name": "ريكسونا",
@@ -4444,7 +3872,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ريكسونا",
       "Rexona"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-004",
+    "verdict": "yes"
   },
   {
     "name": "اكس",
@@ -4467,7 +3897,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "اكس",
       "Axe"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-005",
+    "verdict": "yes"
   },
   {
     "name": "اكس",
@@ -4490,7 +3922,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "اكس",
       "Axe"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-005",
+    "verdict": "yes"
   },
   {
     "name": "اكس",
@@ -4513,7 +3947,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "اكس",
       "Axe"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-005",
+    "verdict": "yes"
   },
   {
     "name": "صانسيلك",
@@ -4536,7 +3972,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "صانسيلك",
       "Sunsilk"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-006",
+    "verdict": "yes"
   },
   {
     "name": "صانسيلك",
@@ -4559,7 +3997,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "صانسيلك",
       "Sunsilk"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-006",
+    "verdict": "yes"
   },
   {
     "name": "صانسيلك",
@@ -4582,7 +4022,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "صانسيلك",
       "Sunsilk"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-006",
+    "verdict": "yes"
   },
   {
     "name": "كلير للرجال",
@@ -4605,7 +4047,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كلير للرجال",
       "Clear"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX240-006",
+    "verdict": "yes"
   },
   {
     "name": "جونسون بيبي",
@@ -4628,7 +4072,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جونسون بيبي",
       "Johnson's"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX57-002",
+    "verdict": "yes"
   },
   {
     "name": "جونسون بيبي",
@@ -4651,7 +4097,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جونسون بيبي",
       "Johnson's"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX57-002",
+    "verdict": "yes"
   },
   {
     "name": "جونسون بيبي",
@@ -4674,7 +4122,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جونسون بيبي",
       "Johnson's"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX57-002",
+    "verdict": "yes"
   },
   {
     "name": "جونسون بيبي",
@@ -4697,7 +4147,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جونسون بيبي",
       "Johnson's"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX57-002",
+    "verdict": "yes"
   },
   {
     "name": "جونسون بيبي",
@@ -4720,7 +4172,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جونسون بيبي",
       "Johnson's"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX57-002",
+    "verdict": "yes"
   },
   {
     "name": "جونسون بيبي",
@@ -4743,7 +4197,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جونسون بيبي",
       "Johnson's"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX57-002",
+    "verdict": "yes"
   },
   {
     "name": "برينجلز كريم و بصل",
@@ -4768,7 +4224,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "برينجلز",
       "Pringles"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX77-009",
+    "verdict": "yes"
   },
   {
     "name": "دوريتوس فلامنج هوت",
@@ -4793,7 +4251,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دوريتوس",
       "Doritos"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX119-003",
+    "verdict": "yes"
   },
   {
     "name": "سنيكرز 23 جم",
@@ -4818,7 +4278,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سنيكرز",
       "Snickers"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX67-002",
+    "verdict": "yes"
   },
   {
     "name": "باونتي كريسبي رولز",
@@ -4843,7 +4305,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "باونتي",
       "Bounty"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX260-003",
+    "verdict": "yes"
   },
   {
     "name": "تويكس كريسبي رولز 112.5 جم",
@@ -4868,7 +4332,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "تويكس",
       "Twix"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX260-004",
+    "verdict": "yes"
   },
   {
     "name": "كادبوري ديري ميلك فروت آند نات 100 جم",
@@ -4893,7 +4359,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كادبوري",
       "Cadbury"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "دوريتوس سويت تشيلي 35 جم",
@@ -4917,7 +4385,9 @@ export const EGYPT_PRODUCTS_SEED = [
     "aliases": [
       "Doritos"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX119-003",
+    "verdict": "yes"
   },
   {
     "name": "دوريتوس فلامنج هوت 43 جم",
@@ -4941,7 +4411,9 @@ export const EGYPT_PRODUCTS_SEED = [
     "aliases": [
       "Doritos"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX119-003",
+    "verdict": "yes"
   },
   {
     "name": "دوريتوس سويت تشيلي 43 جم",
@@ -4965,7 +4437,9 @@ export const EGYPT_PRODUCTS_SEED = [
     "aliases": [
       "Doritos"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX119-003",
+    "verdict": "yes"
   },
   {
     "name": "سنيكرز 40 جم",
@@ -4989,7 +4463,9 @@ export const EGYPT_PRODUCTS_SEED = [
     "aliases": [
       "Snickers"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX67-002",
+    "verdict": "yes"
   },
   {
     "name": "باونتي ويفر رول 22.5 جم",
@@ -5013,7 +4489,9 @@ export const EGYPT_PRODUCTS_SEED = [
     "aliases": [
       "Bounty"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX260-003",
+    "verdict": "yes"
   },
   {
     "name": "باونتي 50 جم",
@@ -5037,7 +4515,9 @@ export const EGYPT_PRODUCTS_SEED = [
     "aliases": [
       "Bounty"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX260-003",
+    "verdict": "yes"
   },
   {
     "name": "لوكس غسول الجسم",
@@ -5060,7 +4540,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "لوكس غسول الجسم",
       "Lux"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-002",
+    "verdict": "yes"
   },
   {
     "name": "شيتوس",
@@ -5083,7 +4565,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شيتوس",
       "Cheetos"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-004",
+    "verdict": "yes"
   },
   {
     "name": "كنور",
@@ -5106,7 +4590,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كنور",
       "Knorr"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-007",
+    "verdict": "yes"
   },
   {
     "name": "كنور",
@@ -5129,7 +4615,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كنور",
       "Knorr"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-007",
+    "verdict": "yes"
   },
   {
     "name": "كنور",
@@ -5152,7 +4640,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كنور",
       "Knorr"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-007",
+    "verdict": "yes"
   },
   {
     "name": "بريل",
@@ -5175,7 +4665,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بريل",
       "Pril"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX259-007",
+    "verdict": "yes"
   },
   {
     "name": "بريل",
@@ -5198,7 +4690,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بريل",
       "Pril"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX259-007",
+    "verdict": "yes"
   },
   {
     "name": "بريل",
@@ -5221,7 +4715,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بريل",
       "Pril"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX259-007",
+    "verdict": "yes"
   },
   {
     "name": "شوفان كويكر أبيض 500 جم",
@@ -5245,7 +4741,9 @@ export const EGYPT_PRODUCTS_SEED = [
     "aliases": [
       "Quaker"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "BX86-001",
+    "verdict": "yes"
   },
   {
     "name": "كواليتي ستريت 850 جم",
@@ -5269,7 +4767,9 @@ export const EGYPT_PRODUCTS_SEED = [
     "aliases": [
       "Quality Street"
     ],
-    "logo": ""
+    "logo": "",
+    "corpusId": "NEW-RULED",
+    "verdict": "yes"
   },
   {
     "name": "إيزيس",
@@ -5292,7 +4792,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "إيزيس",
       "Isis"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX61-002",
+    "verdict": "no"
   },
   {
     "name": "إيزيس مياه معبأة",
@@ -5315,7 +4817,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "إيزيس",
       "Isis"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX61-002",
+    "verdict": "no"
   },
   {
     "name": "إيزيس زيت زيتون",
@@ -5338,7 +4842,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "إيزيس",
       "Isis"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX61-002",
+    "verdict": "no"
   },
   {
     "name": "إيزيس حليب عضوي",
@@ -5361,7 +4867,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "إيزيس",
       "Isis"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX61-002",
+    "verdict": "no"
   },
   {
     "name": "إيزيس شاي بالقرفة",
@@ -5384,7 +4892,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "إيزيس",
       "Isis"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX61-002",
+    "verdict": "no"
   },
   {
     "name": "ماجي شوربة كريمة الدجاج",
@@ -5407,7 +4917,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ماجي شوربة كريمة الدجاج",
       "Maggi Cream of Chicken Soup"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-003",
+    "verdict": "yes"
   },
   {
     "name": "كنور مكعبات مرقة خضار",
@@ -5430,7 +4942,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كنور مكعبات مرقة خضار",
       "Knorr Vegetable Stock"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-007",
+    "verdict": "yes"
   },
   {
     "name": "سيجنال وايت سيستم 75 مل",
@@ -5453,7 +4967,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيجنال وايت سيستم 75 مل",
       "Signal White System 75ml"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-008",
+    "verdict": "yes"
   },
   {
     "name": "فريكس ستيكس",
@@ -5476,7 +4992,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "فريكس ستيكس"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "فريسكا",
@@ -5499,7 +5017,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "فريسكا"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "مولتو",
@@ -5522,7 +5042,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "مولتو"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "تودو ميني مافن",
@@ -5545,7 +5067,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "تودو ميني مافن"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "هوهوز",
@@ -5568,7 +5092,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هوهوز"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "هوهوز",
@@ -5591,7 +5117,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هوهوز"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "هوهوز",
@@ -5614,7 +5142,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هوهوز"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "باك رولز",
@@ -5637,7 +5167,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "باك رولز"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "باك رولز",
@@ -5660,7 +5192,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "باك رولز"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "باك رولز",
@@ -5683,7 +5217,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "باك رولز"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "باك رولز",
@@ -5706,7 +5242,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "باك رولز"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "باك رولز",
@@ -5729,7 +5267,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "باك رولز"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "باك ستيكس",
@@ -5752,7 +5292,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "باك ستيكس"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "باك ستيكس",
@@ -5775,7 +5317,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "باك ستيكس"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "ميني هوهوز",
@@ -5798,7 +5342,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ميني هوهوز"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "جهينة رايب",
@@ -5822,7 +5368,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة رايب",
@@ -5846,7 +5394,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة رايب لايت",
@@ -5870,7 +5420,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة رايب",
@@ -5894,7 +5446,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة زبادو",
@@ -5918,7 +5472,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة زبادو",
@@ -5942,7 +5498,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة حليب خالي اللاكتوز",
@@ -5966,7 +5524,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "سيجنال معجون أسنان (باركود ...7373)",
@@ -5989,7 +5549,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيجنال معجون أسنان",
       "Signal"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-008",
+    "verdict": "yes"
   },
   {
     "name": "سيجنال معجون أسنان (باركود ...7819)",
@@ -6012,7 +5574,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيجنال معجون أسنان",
       "Signal"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-008",
+    "verdict": "yes"
   },
   {
     "name": "سيجنال معجون أسنان (باركود ...7796)",
@@ -6035,7 +5599,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيجنال معجون أسنان",
       "Signal"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-008",
+    "verdict": "yes"
   },
   {
     "name": "سيجنال معجون أسنان إنامل شيلد",
@@ -6058,7 +5624,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيجنال معجون أسنان",
       "Signal"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-008",
+    "verdict": "yes"
   },
   {
     "name": "سيجنال معجون أسنان (باركود ...7012)",
@@ -6081,7 +5649,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيجنال معجون أسنان",
       "Signal"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-008",
+    "verdict": "yes"
   },
   {
     "name": "سيجنال كومبليت 8",
@@ -6104,7 +5674,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيجنال معجون أسنان",
       "Signal"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-008",
+    "verdict": "yes"
   },
   {
     "name": "كلوز أب وايت ناو",
@@ -6127,7 +5699,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كلوز أب وايت ناو",
       "Close Up"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-009",
+    "verdict": "yes"
   },
   {
     "name": "كلوروكس (باركود ...1072)",
@@ -6150,7 +5724,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كلوروكس",
       "Clorox"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX54-005",
+    "verdict": "yes"
   },
   {
     "name": "كلوروكس (باركود ...1255)",
@@ -6173,7 +5749,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كلوروكس",
       "Clorox"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX54-005",
+    "verdict": "yes"
   },
   {
     "name": "كلوروكس مناديل",
@@ -6196,7 +5774,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كلوروكس",
       "Clorox"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX54-005",
+    "verdict": "yes"
   },
   {
     "name": "هيرو كرز أسود",
@@ -6219,7 +5799,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Hero"
     ],
     "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX264-001",
+    "verdict": "no"
   },
   {
     "name": "هيرو كونفتير",
@@ -6242,7 +5824,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Hero"
     ],
     "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX264-001",
+    "verdict": "no"
   },
   {
     "name": "فيتراك نكتار تفاح",
@@ -6265,7 +5849,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Vitrac"
     ],
     "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX88-001",
+    "verdict": "no"
   },
   {
     "name": "فيتراك نكتار عنب أحمر",
@@ -6288,7 +5874,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Vitrac"
     ],
     "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX88-001",
+    "verdict": "no"
   },
   {
     "name": "هيرو عسل",
@@ -6311,7 +5899,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Hero"
     ],
     "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX264-001",
+    "verdict": "no"
   },
   {
     "name": "هيرو مربى",
@@ -6334,7 +5924,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Hero"
     ],
     "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX264-001",
+    "verdict": "no"
   },
   {
     "name": "هيرو زبدة فول سوداني",
@@ -6357,7 +5949,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Hero"
     ],
     "ownershipSource": "https://hero-group.ch/en/hero-middle-east-africa ; https://vitrac.heromea.com/about-us",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX264-001",
+    "verdict": "no"
   },
   {
     "name": "عزوز (إيفا لمستحضرات التجميل)",
@@ -6382,7 +5976,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Azooz"
     ],
     "ownershipSource": "https://eva-cosmetics.com/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX154-004",
+    "verdict": "no"
   },
   {
     "name": "ليز شيبس فلفل حار وليمون",
@@ -6405,7 +6001,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ليز شيبس فلفل حار وليمون",
       "Lay's"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "NEW-RULED",
+    "verdict": "yes"
   },
   {
     "name": "ليز شيبس فلفل حار وليمون",
@@ -6428,7 +6026,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ليز شيبس فلفل حار وليمون",
       "Lay's"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "NEW-RULED",
+    "verdict": "yes"
   },
   {
     "name": "اوريو 28.5 جم",
@@ -6451,7 +6051,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "اوريو 28.5 جم",
       "Oreo"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-001",
+    "verdict": "yes"
   },
   {
     "name": "أوريو اوريجينال 358.8 جم",
@@ -6474,7 +6076,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "أوريو اوريجينال 358.8 جم",
       "Oreo"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-001",
+    "verdict": "yes"
   },
   {
     "name": "أوريو آيس كريم ساندوتش",
@@ -6497,7 +6101,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "أوريو آيس كريم ساندوتش",
       "Oreo"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-001",
+    "verdict": "yes"
   },
   {
     "name": "أوريو كريم شوكولاتة وبندق",
@@ -6520,7 +6126,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "أوريو كريم شوكولاتة وبندق",
       "Oreo"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-001",
+    "verdict": "yes"
   },
   {
     "name": "أوريو كريم شوكولاتة",
@@ -6543,7 +6151,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "أوريو كريم شوكولاتة",
       "Oreo"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-001",
+    "verdict": "yes"
   },
   {
     "name": "كادبوري بندق 37 جم",
@@ -6566,7 +6176,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كادبوري بندق 37 جم",
       "Cadbury"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "ديري ميلك بندق 35 جم",
@@ -6589,7 +6201,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ديري ميلك بندق 35 جم",
       "Cadbury"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "كادبوري بسكويت أوريو مغطى 32 جم",
@@ -6612,7 +6226,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كادبوري بسكويت أوريو مغطى 32 جم",
       "Cadbury"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "كادبوري ديري ميلك 168 جم",
@@ -6635,7 +6251,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كادبوري ديري ميلك 168 جم",
       "Cadbury"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "كادبوري فليك 159 جم",
@@ -6658,7 +6276,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كادبوري فليك 159 جم",
       "Cadbury"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "ديري ميلك أوريو",
@@ -6681,7 +6301,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ديري ميلك أوريو",
       "Cadbury"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "ديري ميلك أصلي 35 جم",
@@ -6704,7 +6326,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ديري ميلك أصلي 35 جم",
       "Cadbury"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "كادبوري ماندولين",
@@ -6727,7 +6351,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كادبوري ماندولين",
       "Cadbury"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "كادبوري ماندولين كينج سايز",
@@ -6750,7 +6376,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "كادبوري ماندولين كينج سايز",
       "Cadbury"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX77-002",
+    "verdict": "yes"
   },
   {
     "name": "بسكويت فتنس شوفان 30 جم",
@@ -6773,7 +6401,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بسكويت فتنس شوفان 30 جم",
       "Fitness"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX191-021",
+    "verdict": "yes"
   },
   {
     "name": "بسكويت فتنس عسل",
@@ -6796,7 +6426,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بسكويت فتنس عسل",
       "Fitness"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX191-021",
+    "verdict": "yes"
   },
   {
     "name": "لبن نيدو بودر 200 جم",
@@ -6819,7 +6451,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "لبن نيدو بودر 200 جم",
       "Nido"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-005",
+    "verdict": "yes"
   },
   {
     "name": "سيريلاك قمح بدون لبن",
@@ -6842,7 +6476,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيريلاك قمح بدون لبن",
       "Cerelac"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-004",
+    "verdict": "yes"
   },
   {
     "name": "سيريلاك بسكويت",
@@ -6865,7 +6501,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "سيريلاك بسكويت",
       "Cerelac"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-004",
+    "verdict": "yes"
   },
   {
     "name": "نستله بيور لايف 1.5 لتر",
@@ -6888,7 +6526,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "نستله بيور لايف 1.5 لتر",
       "Nestlé Water"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "NEW-RULED",
+    "verdict": "yes"
   },
   {
     "name": "ماجي مرقة دجاج",
@@ -6911,7 +6551,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ماجي مرقة دجاج",
       "Maggi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX120-003",
+    "verdict": "yes"
   },
   {
     "name": "هاينز كاتشب 285 جم",
@@ -6934,7 +6576,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز كاتشب 285 جم",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "هاينز مايونيز 285 جم",
@@ -6957,7 +6601,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز مايونيز 285 جم",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "هاينز مسطردة صفراء",
@@ -6980,7 +6626,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز مسطردة صفراء",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "هاينز مسطردة 125 جم",
@@ -7003,7 +6651,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز مسطردة 125 جم",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "هاينز مايونيز لايت",
@@ -7026,7 +6676,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز مايونيز لايت",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "هاينز معجون طماطم 360 جم",
@@ -7049,7 +6701,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز معجون طماطم 360 جم",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "هاينز صوص بيتزا",
@@ -7072,7 +6726,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز صوص بيتزا",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "هاينز صوص طماطم",
@@ -7095,7 +6751,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز صوص طماطم",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "هاينز كاتشب مخلل 125 جم",
@@ -7118,7 +6776,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز كاتشب مخلل 125 جم",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "هاينز كاتشب بالثوم والأوريجانو 125 جم",
@@ -7141,7 +6801,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "هاينز كاتشب بالثوم والأوريجانو 125 جم",
       "Heinz"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   },
   {
     "name": "دايت بيبسي 320 مل",
@@ -7164,7 +6826,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دايت بيبسي 320 مل",
       "Pepsi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX401-001",
+    "verdict": "yes"
   },
   {
     "name": "بيبسي",
@@ -7187,7 +6851,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "بيبسي",
       "Pepsi"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX401-001",
+    "verdict": "yes"
   },
   {
     "name": "جهينة Full Fat Milk",
@@ -7211,7 +6877,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Zabado Peach",
@@ -7235,7 +6903,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Mon cherry",
@@ -7259,7 +6929,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Oat Milk",
@@ -7283,7 +6955,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Stirred Plaim Yogurt",
@@ -7307,7 +6981,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Yogurt light",
@@ -7331,7 +7007,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Juhayna coctail",
@@ -7355,7 +7033,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Cooking Cream",
@@ -7379,7 +7059,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Whipping cream",
@@ -7403,7 +7085,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Vanilla Greek yogurt",
@@ -7427,7 +7111,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Mix Chocolate 30% Less Sugar",
@@ -7451,7 +7137,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Greek mix berries & oats drinkable yogurt",
@@ -7475,7 +7163,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Salted Caramel Pudding",
@@ -7499,7 +7189,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Rayeb Cinnamon",
@@ -7523,7 +7215,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Sour Cream",
@@ -7547,7 +7241,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Vanilla Pudding",
@@ -7571,7 +7267,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Cooking Cream",
@@ -7595,7 +7293,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Mon Cherry Fruit Drink",
@@ -7619,7 +7319,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Rayeb (Mango & Coconut)",
@@ -7643,7 +7345,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Rayeb Dates Almond",
@@ -7667,7 +7371,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Rayeb Dates And Almonds",
@@ -7691,7 +7397,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Fig and Raisins Greek Yogurt",
@@ -7715,7 +7423,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Dates Greek Yogurt",
@@ -7739,7 +7449,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Turkish labneh Sundried tomatoes",
@@ -7763,7 +7475,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "جهينة Labneh with Olive and Thyme",
@@ -7787,7 +7501,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Juhayna"
     ],
     "ownershipSource": "https://www.juhayna.com/ar",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX289-002",
+    "verdict": "no"
   },
   {
     "name": "دومتي Creamy Cheese Sandwich with Roumy Cheese",
@@ -7811,7 +7527,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي دومتي سندوتش جبنة كريمي سادة",
@@ -7835,7 +7553,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Boisson kiwi citron menthe",
@@ -7859,7 +7579,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي High Protein Toast with Chia Seeds",
@@ -7883,7 +7605,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Domty Light White",
@@ -7907,7 +7631,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Light Feta Cheese",
@@ -7931,7 +7657,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Spread Cheese With Cream And Honey",
@@ -7955,7 +7683,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Feta light cheese vegetable fat",
@@ -7979,7 +7709,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Cheese Barameely",
@@ -8003,7 +7735,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Croissant Filled With Feta Cheese",
@@ -8027,7 +7761,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Feta Cheese With Olive Flavor",
@@ -8051,7 +7787,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Domty Bites",
@@ -8075,7 +7813,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Grated Cheese mix Mozzarella & Roumy",
@@ -8099,7 +7839,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي دومتي سندوتش جبنة كريمي لايت بخبز الحبة الكاملة",
@@ -8123,7 +7865,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Whole Grain Fine Bun",
@@ -8147,7 +7891,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "دومتي Whole Grain Toast",
@@ -8171,7 +7917,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Domty"
     ],
     "ownershipSource": "https://albadeel.org/%d8%af%d9%88%d9%85%d8%aa%d9%89-domty/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-007",
+    "verdict": "no"
   },
   {
     "name": "إيديتا Fresca Waffer Biscuits Covered With Chocolate",
@@ -8195,7 +7943,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Edita"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "إيديتا Todo Brownie Biscuit Spread",
@@ -8219,7 +7969,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Edita"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "إيديتا Molto Mini King",
@@ -8243,7 +7995,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Edita"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-001",
+    "verdict": "no"
   },
   {
     "name": "مولتو MOLTO KING  Bisco Spread 120gm",
@@ -8267,7 +8021,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Molto"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-002",
+    "verdict": "no"
   },
   {
     "name": "مولتو Molto XXL- Chocolate And Hazelnut",
@@ -8291,7 +8047,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Molto"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-002",
+    "verdict": "no"
   },
   {
     "name": "مولتو Margherita Forni Pizza",
@@ -8315,7 +8073,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Molto"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-002",
+    "verdict": "no"
   },
   {
     "name": "مولتو Mini Sweet Pies",
@@ -8339,7 +8099,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Molto"
     ],
     "ownershipSource": "https://ir.edita.com.eg/en/share-corporate-information-overview",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX75-002",
+    "verdict": "no"
   },
   {
     "name": "دينا فارمز لبنة",
@@ -8363,7 +8125,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Dina Farms"
     ],
     "ownershipSource": "https://www.dinafarms.com/about",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX285-004",
+    "verdict": "no"
   },
   {
     "name": "دينا فارمز Rich Chocolate Icecream",
@@ -8387,7 +8151,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Dina Farms"
     ],
     "ownershipSource": "https://www.dinafarms.com/about",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX285-004",
+    "verdict": "no"
   },
   {
     "name": "دينا فارمز Creamy Triangle Cheese",
@@ -8411,7 +8177,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Dina Farms"
     ],
     "ownershipSource": "https://www.dinafarms.com/about",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX285-004",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Chia seeda",
@@ -8435,7 +8203,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Caramel Cinammon Popcorn",
@@ -8459,7 +8229,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Granola nuts",
@@ -8483,7 +8255,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف ABU AUF PRETZELS KETCHUP",
@@ -8507,7 +8281,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف بوب كورن ابو عوف كراميل و شوكولاته",
@@ -8531,7 +8307,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Choco Pillow",
@@ -8555,7 +8333,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Baked Sea Salt Pretzels",
@@ -8579,7 +8359,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Almond Butter",
@@ -8603,7 +8385,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف 100% Whole Grain Oat Flakes",
@@ -8627,7 +8411,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف dried whole cranberries",
@@ -8651,7 +8437,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Smoked Almonds",
@@ -8675,7 +8463,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Hot Chocolate",
@@ -8699,7 +8489,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Cashews Roasteed And Salted",
@@ -8723,7 +8515,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Birthday Cake Protein Bar",
@@ -8747,7 +8541,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Seven spices",
@@ -8771,7 +8567,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Pistachios Roasted & Salted",
@@ -8795,7 +8593,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Abu Auf cranberries &coconut",
@@ -8819,7 +8619,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Popcorn Worcester Sauce",
@@ -8843,7 +8645,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Coconut & Fruit Nut Bar",
@@ -8867,7 +8671,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Hazelnut & Cocoa Nuts Bar",
@@ -8891,7 +8697,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Salted Pretzel & Almond Nut Bar",
@@ -8915,7 +8723,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Pistachio And Kunafa Dark Chocolate",
@@ -8939,7 +8749,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "أبو عوف Abu Auf Pistachios Roasted & Salted",
@@ -8963,7 +8775,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf"
     ],
     "ownershipSource": "https://albadeel.org/%d8%a3%d8%a8%d9%88-%d8%b9%d9%88%d9%81-abu-auf/",
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "دوريتوس",
@@ -8986,7 +8800,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دوريتوس",
       "Doritos"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-003",
+    "verdict": "yes"
   },
   {
     "name": "دوريتوس سويت تشيلي",
@@ -9009,7 +8825,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دوريتوس سويت تشيلي",
       "Doritos"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-003",
+    "verdict": "yes"
   },
   {
     "name": "دوريتوس تشيكن رانش",
@@ -9032,7 +8850,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دوريتوس تشيكن رانش",
       "Doritos"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-003",
+    "verdict": "yes"
   },
   {
     "name": "فانتا 1 لتر",
@@ -9055,7 +8875,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "فانتا 1 لتر",
       "Fanta"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX199-003",
+    "verdict": "yes"
   },
   {
     "name": "ريكسونا (2)",
@@ -9078,7 +8900,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "ريكسونا",
       "Rexona"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-004",
+    "verdict": "yes"
   },
   {
     "name": "لايف بوي (2)",
@@ -9101,7 +8925,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "لايف بوي",
       "Lifebuoy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-003",
+    "verdict": "yes"
   },
   {
     "name": "دوف (1)",
@@ -9124,7 +8950,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دوف",
       "Dove"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-001",
+    "verdict": "yes"
   },
   {
     "name": "دوف (2)",
@@ -9147,7 +8975,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دوف",
       "Dove"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-001",
+    "verdict": "yes"
   },
   {
     "name": "صانسيلك (2)",
@@ -9170,7 +9000,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "صانسيلك",
       "Sunsilk"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-006",
+    "verdict": "yes"
   },
   {
     "name": "صانسيلك (4)",
@@ -9193,7 +9025,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "صانسيلك",
       "Sunsilk"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX109-006",
+    "verdict": "yes"
   },
   {
     "name": "جالاكسي (1)",
@@ -9216,7 +9050,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جالاكسي",
       "Galaxy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX260-005",
+    "verdict": "yes"
   },
   {
     "name": "جالاكسي (3)",
@@ -9239,7 +9075,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جالاكسي",
       "Galaxy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX260-005",
+    "verdict": "yes"
   },
   {
     "name": "جالاكسي (4)",
@@ -9262,7 +9100,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جالاكسي",
       "Galaxy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX260-005",
+    "verdict": "yes"
   },
   {
     "name": "جالاكسي (5)",
@@ -9285,7 +9125,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جالاكسي",
       "Galaxy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX260-005",
+    "verdict": "yes"
   },
   {
     "name": "جالاكسي (6)",
@@ -9308,7 +9150,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "جالاكسي",
       "Galaxy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX260-005",
+    "verdict": "yes"
   },
   {
     "name": "دوريتوس (1)",
@@ -9331,7 +9175,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "دوريتوس",
       "Doritos"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX119-003",
+    "verdict": "yes"
   },
   {
     "name": "شيبسي salt and vinegar chips",
@@ -9354,7 +9200,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شيبسي",
       "Chipsy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX143-001",
+    "verdict": "yes"
   },
   {
     "name": "شيبسي Zesty Ranch And Cheese",
@@ -9377,7 +9225,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شيبسي",
       "Chipsy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX143-001",
+    "verdict": "yes"
   },
   {
     "name": "شيبسي Forno Fusion Mediterranean Greek Mix",
@@ -9400,7 +9250,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شيبسي",
       "Chipsy"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX143-001",
+    "verdict": "yes"
   },
   {
     "name": "شيبسي kettle cooked chicken soy glaze",
@@ -9423,121 +9275,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "شيبسي",
       "Chipsy"
     ],
-    "alternatives": []
-  },
-  {
-    "name": "آيس كريم Outshine Ice Cream",
-    "nameEn": "Outshine Ice Cream",
-    "source": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-outshine-ice-cream/",
-    "verifiedAt": "2026-12-01",
-    "gtin": "",
-    "classification": "listed",
-    "listed": true,
-    "brand": "Outshine Ice Cream",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "دليل البدائل (albadeel.org)",
-    "reason": "لأنها إحدى منتجات شركة فرونيري وهي إحدى شركات نستله الداعمة للاحتلال، حيث تمتلك نستله شركة أوسم للصناعات الغذائية الإسرائيلية.",
-    "campaignSource": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-outshine-ice-cream/",
     "alternatives": [],
-    "category": "dairy"
-  },
-  {
-    "name": "آيس كريم باسكن روبنز ‎Baskin Robbins Ice Cream",
-    "nameEn": "باسكن روبنز ‎Baskin Robbins Ice Cream",
-    "source": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d8%a8%d8%a7%d8%b3%d9%83%d9%86-%d8%b1%d9%88%d8%a8%d9%86%d8%b2-baskin-robbins-ice-cream/",
-    "verifiedAt": "2026-12-01",
-    "gtin": "",
-    "classification": "listed",
-    "listed": true,
-    "brand": "باسكن روبنز ‎Baskin Robbins Ice Cream",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "دليل البدائل (albadeel.org)",
-    "reason": "لأنها علامة تجارية أمريكية، وأمريكا هي الداعم الرئيسي للكيان المحتل.",
-    "campaignSource": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d8%a8%d8%a7%d8%b3%d9%83%d9%86-%d8%b1%d9%88%d8%a8%d9%86%d8%b2-baskin-robbins-ice-cream/",
-    "alternatives": [],
-    "category": "dairy"
-  },
-  {
-    "name": "آيس كريم دولسى Dolce Ice Cream",
-    "nameEn": "دولسى Dolce Ice Cream",
-    "source": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d8%af%d9%88%d9%84%d8%b3%d9%89-dolce-ice-cream/",
-    "verifiedAt": "2026-12-01",
-    "gtin": "",
-    "classification": "listed",
-    "listed": true,
-    "brand": "دولسى Dolce Ice Cream",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "دليل البدائل (albadeel.org)",
-    "reason": "لأنها إحدى منتجات شركة نستله الداعمة للاحتلال، حيث تمتلك شركة أوسم للصناعات الغذائية الإسرائيلية.",
-    "campaignSource": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d8%af%d9%88%d9%84%d8%b3%d9%89-dolce-ice-cream/",
-    "alternatives": [],
-    "category": "dairy"
-  },
-  {
-    "name": "آيس كريم كولد ستون Cold Stone Ice Cream",
-    "nameEn": "كولد ستون Cold Stone Ice Cream",
-    "source": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%83%d9%88%d9%84%d8%af-%d8%b3%d8%aa%d9%88%d9%86-cold-stone-ice-cream/",
-    "verifiedAt": "2026-12-01",
-    "gtin": "",
-    "classification": "listed",
-    "listed": true,
-    "brand": "كولد ستون Cold Stone Ice Cream",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "دليل البدائل (albadeel.org)",
-    "reason": "لأنها علامة تجارية أمريكية، وأمريكا هي الداعم الرئيسي للكيان المحتل.",
-    "campaignSource": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%83%d9%88%d9%84%d8%af-%d8%b3%d8%aa%d9%88%d9%86-cold-stone-ice-cream/",
-    "alternatives": [],
-    "category": "dairy"
-  },
-  {
-    "name": "آيس كريم ماغنوم Magnum ice cream",
-    "nameEn": "ماغنوم Magnum ice cream",
-    "source": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%85%d8%a7%d8%ba%d9%86%d9%88%d9%85-magnum-ice-cream/",
-    "verifiedAt": "2026-12-01",
-    "gtin": "",
-    "classification": "listed",
-    "listed": true,
-    "brand": "ماغنوم Magnum ice cream",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "دليل البدائل (albadeel.org)",
-    "reason": "نعم لأنها من منتجات شركة يونيليفر التي تمتلك حصصاً رئيسية في عدة شركات إسرائيلية منها شركة ستراوس للبوظة.",
-    "campaignSource": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%85%d8%a7%d8%ba%d9%86%d9%88%d9%85-magnum-ice-cream/",
-    "alternatives": [],
-    "category": "dairy"
-  },
-  {
-    "name": "آيس كريم وولز Wall’s ice cream",
-    "nameEn": "وولز Wall’s ice cream",
-    "source": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%88%d9%88%d9%84%d8%b2-walls-ice-cream/",
-    "verifiedAt": "2026-12-01",
-    "gtin": "",
-    "classification": "listed",
-    "listed": true,
-    "brand": "وولز Wall’s ice cream",
-    "parent": "",
-    "origin": "",
-    "manufacture": "",
-    "ownership": "",
-    "campaign": "دليل البدائل (albadeel.org)",
-    "reason": "نعم لأنها من منتجات شركة يونيليفر التي تمتلك حصصاً رئيسية في عدة شركات إسرائيلية منها شركة ستراوس للبوظة.",
-    "campaignSource": "https://albadeel.org/%d8%a2%d9%8a%d8%b3-%d9%83%d8%b1%d9%8a%d9%85-%d9%88%d9%88%d9%84%d8%b2-walls-ice-cream/",
-    "alternatives": [],
-    "category": "dairy"
+    "corpusId": "BX143-001",
+    "verdict": "yes"
   },
   {
     "name": "أبو عوف بار بروتين موز وكاجو",
@@ -9559,7 +9299,9 @@ export const EGYPT_PRODUCTS_SEED = [
       "Abu Auf",
       "أبو عوف"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX283-001",
+    "verdict": "no"
   },
   {
     "name": "تونة هاينز قطع في ماء مملح 185 جم",
@@ -9581,6 +9323,8 @@ export const EGYPT_PRODUCTS_SEED = [
       "Heinz",
       "هاينز"
     ],
-    "alternatives": []
+    "alternatives": [],
+    "corpusId": "BX78-002",
+    "verdict": "yes"
   }
 ]
