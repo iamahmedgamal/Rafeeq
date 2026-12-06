@@ -83,6 +83,47 @@ export async function readAggregateCount(base, headers, query, fetcher = fetch) 
   return Number(value)
 }
 
+// A per-day series for the two charts. Firestore aggregation cannot group by day, so the snapshot asks one bounded
+// question per day: how many events, and how many first opens, fell inside that Cairo day. The days are cut on the
+// Cairo calendar because every other number on that screen is, and a chart whose days disagree with its cards is a
+// second, quieter wrong number.
+export const SERIES_DAYS = 14
+const cairoDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' })
+const dayOf = ms => cairoDate.format(new Date(ms))
+
+// The first millisecond whose Cairo date is the same as this instant's. Binary search, because the offset changes
+// twice a year and a fixed +2 would be wrong for half of it.
+export function cairoDayStart(ms) {
+  const target = dayOf(ms)
+  let lo = ms - 36 * 3600e3, hi = ms
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2)
+    if (dayOf(mid) === target) hi = mid; else lo = mid
+  }
+  return hi
+}
+
+// Oldest first, ending with the day that contains nowMs. Days before the launch cutoff are dropped: a day with no
+// app in it is not a day with zero activity.
+export function seriesWindows(nowMs, days = SERIES_DAYS, cutoffMs = LAUNCH_CUTOFF_MS) {
+  const out = []
+  let end = cairoDayStart(nowMs) + 24 * 3600e3
+  for (let i = 0; i < days; i++) {
+    const start = cairoDayStart(end - 1)
+    if (start + 24 * 3600e3 <= cutoffMs) break
+    out.unshift({ date: dayOf(start), from: Math.max(start, cutoffMs), to: end })
+    end = start
+  }
+  return out
+}
+
+export function seriesQuery(p, fromMs, toMs) {
+  const filters = [{ fieldFilter: { field: { fieldPath: 'ts' }, op: 'GREATER_THAN_OR_EQUAL', value: ts(fromMs) } },
+                   { fieldFilter: { field: { fieldPath: 'ts' }, op: 'LESS_THAN', value: ts(toMs) } }]
+  if (p) filters.unshift(eq('p', p))
+  return { structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: 'events' }], where: and(filters) }, aggregations: [{ alias: 'n', count: {} }] } }
+}
+
 export function encodeSummary(summary) {
   const fields = { asOf: { stringValue: summary.asOf }, truncated: { booleanValue: Boolean(summary.truncated) }, cutoff: { stringValue: LAUNCH_CUTOFF_ISO } }
   const ok = {}, asOfKey = {}
@@ -93,6 +134,15 @@ export function encodeSummary(summary) {
   }
   fields.ok = { mapValue: { fields: ok } }
   fields.keyAsOf = { mapValue: { fields: asOfKey } }
+  // The series rides with the summary and is dropped when it is not an array of real days: a chart must never be
+  // fed a row that no read produced.
+  if (Array.isArray(summary.series) && summary.series.length) {
+    fields.series = { arrayValue: { values: summary.series.map(row => ({ mapValue: { fields: {
+      date: { stringValue: String(row.date) },
+      events: { integerValue: String(row.events) },
+      firstOpens: { integerValue: String(row.firstOpens) }
+    } } })) } }
+  }
   return { fields }
 }
 
@@ -106,6 +156,17 @@ export function decodeSummary(doc) {
     out.ok[key] = f.ok?.mapValue?.fields?.[key]?.booleanValue === true
     const at = f.keyAsOf?.mapValue?.fields?.[key]?.stringValue
     if (at) out.keyAsOf[key] = at
+  }
+  const rows = f.series?.arrayValue?.values
+  if (Array.isArray(rows) && rows.length) {
+    const clean = rows.map(row => {
+      const g = row?.mapValue?.fields || {}
+      const date = g.date?.stringValue, events = g.events?.integerValue, firstOpens = g.firstOpens?.integerValue
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date)) || !/^\d+$/.test(String(events)) || !/^\d+$/.test(String(firstOpens))) return null
+      return { date, events: Number(events), firstOpens: Number(firstOpens) }
+    }).filter(Boolean)
+    // A series whose every row was malformed is no series at all: an empty array would chart as a real flat zero.
+    if (clean.length) out.series = clean
   }
   return out
 }
@@ -123,6 +184,9 @@ export function mergeSummary(previous, fresh, now = Date.now()) {
       if (previous?.keyAsOf?.[key]) out.keyAsOf[key] = previous.keyAsOf[key]
     }
   }
+  // A partial series is not merged into a full one: half a chart reads as a drop in activity that never happened.
+  if (Array.isArray(fresh.series) && fresh.series.length) out.series = fresh.series
+  else if (Array.isArray(previous?.series) && previous.series.length) out.series = previous.series
   return out
 }
 
@@ -172,7 +236,21 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
         if (quota) break
         try { values[key] = await readAggregateCount(ctx.base, ctx.headers, eventCountQuery(p), fetcher) } catch (error) { if (error.status === 429) quota = true }
       }
-      const merged = mergeSummary(previous, { values, truncated }, now())
+      // The series is best-effort and never blocks the totals: if quota runs out mid-series the previous one is kept.
+      let series = null
+      if (!quota) {
+        try {
+          const windows = seriesWindows(now())
+          const rows = []
+          for (const w of windows) {
+            const events = await readAggregateCount(ctx.base, ctx.headers, seriesQuery('', w.from, w.to), fetcher)
+            const firstOpens = await readAggregateCount(ctx.base, ctx.headers, seriesQuery('install', w.from, w.to), fetcher)
+            rows.push({ date: w.date, events, firstOpens })
+          }
+          if (rows.length) series = rows
+        } catch (error) { if (error.status === 429) quota = true }
+      }
+      const merged = mergeSummary(previous, { values, truncated, series }, now())
       if (!Object.values(merged.ok).some(Boolean)) return res.status(200).json({ ok: false, skipped: quota ? 'quota' : 'no-data' })
       await writeStoredSummary(ctx, merged, fetcher)
       return res.status(200).json({ ok: true, asOf: merged.asOf, updated: Object.keys(merged.ok).filter(k => merged.ok[k]) })
