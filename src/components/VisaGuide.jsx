@@ -7,6 +7,7 @@ import { VISA_GUIDES as BUILTIN_VISA_GUIDES } from '../data/visaGuides'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent, mergeVisaCreations, visaNoteFor, visaProcedureFor, visaEligibilityFor, visaPracticalFor } from '../utils/appContent'
 import { dmy } from '../utils/dateFormat.js'
+import { telHref } from '../utils/telHref'
 
 const KIND = { official: 'رسمي', 'official-listing': 'قائمة على منصة رسمية', 'authorized-agent': 'وكيل معتمد', news: 'خبر', secondary: 'مصدر ثانوي (تقدير)' }
 
@@ -69,7 +70,7 @@ export default function VisaGuide({ initialCountry = '' }) {
         <Block title="تقدّم فين"><ul className="list-disc ps-5">{(procedure?.patch.where ? procedure.patch.where.map(text=>({text,src:[]})) : t.where).map((d, i) => <li key={i}>{d.text}{procedure?.patch.where ? <a href={procedure.sourceUrl} target="_blank" rel="noreferrer" className="ms-1 font-bold text-brand underline">مصدر التعديل</a> : <Srcs ids={d.src} byId={byId} />}</li>)}</ul></Block>
         {contact && <Block title="بيانات البعثة في القاهرة">
           <p>{contact.address}</p>
-          <p>التليفون: <a href={'tel:'+contact.phone} className="font-bold text-brand underline"><bdi dir="ltr">{contact.phone}</bdi></a></p>
+          {telHref(contact.phone)&&<p>التليفون: <a href={telHref(contact.phone)} className="font-bold text-brand underline"><bdi dir="ltr">{contact.phone}</bdi></a></p>}
           <p>البريد: <a href={'mailto:'+contact.email} className="break-all font-bold text-brand underline"><bdi dir="ltr">{contact.email}</bdi></a></p>
           <p>{contact.days} · {contact.appointmentHours.map((hours,i)=><span key={hours}>{i>0&&' · '}<bdi dir="ltr" className="whitespace-nowrap">{hours}</bdi></span>)}</p>
           <p>{contact.note}{!contactOverride?.patch.note&&<Srcs ids={contact.src} byId={byId}/>}</p>{contactOverride&&<ReferenceSource testId="visa-contact-source" item={contactOverride} fields={Object.keys(contactOverride.patch).map(k=>travelFields[k]||k).join('، ')}/>}

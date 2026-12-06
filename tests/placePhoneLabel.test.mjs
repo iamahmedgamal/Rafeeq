@@ -26,6 +26,9 @@ test('the directory has numbers to dial and not one of them is sourced yet', () 
 test('the sheet shows the unconfirmed sentence beside the number, gated on the source', () => {
   const source = fs.readFileSync(new URL('../src/components/Places.jsx', import.meta.url), 'utf8')
   assert.ok(source.includes('الرقم غير مؤكد، اتصل وتأكد'), 'the sentence exists')
-  assert.ok(source.includes('sheet.phone&&!placePhoneIsSourced(sheet)'), 'and it is gated on the source field, not printed for every row')
-  assert.ok(source.includes("href={'tel:'+sheet.phone}"), 'the number is still dialable')
+  // The dial button now also requires a dialable number, because four rows store a bare "-"
+  // and a button that does nothing is worse than none. This assertion follows that change; it
+  // is not loosened - the sentence is still gated on the source field and still beside a number.
+  assert.ok(source.includes('telHref(sheet.phone)&&!placePhoneIsSourced(sheet)'), 'and it is gated on the source field, not printed for every row')
+  assert.ok(source.includes('href={telHref(sheet.phone)}'), 'the number is still dialable, and only when it is a number')
 })

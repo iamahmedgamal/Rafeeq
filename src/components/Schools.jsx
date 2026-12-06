@@ -1,6 +1,7 @@
 import {usePublishedConfig} from '../utils/publishedConfig'
 import {normalizeAppContent,mergeSchoolPortalOverrides} from '../utils/appContent'
 import { SCHOOL_FLOWS } from '../data/schoolFlows'
+import { telHref } from '../utils/telHref'
 import { mergeSchoolTextOverrides, mergeSchoolDocumentOverrides, schoolDocumentKey } from '../utils/schoolContent'
 import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
@@ -388,7 +389,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
                 {hasCatalogCoordinates(s) && (s.coordinatesVerified === true
                   ? <a href={`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>
                   : <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([s.name, s.area].filter(Boolean).join(' '))}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand/80 px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />دوّر عليها في الخريطة</a>)}
-                {s.phone && <a href={`tel:${s.phone}`} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}{!s.sourceUrl && !s.source && !schoolFieldEvidence(s).phone && <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">(غير مؤكد)</span>}</a>}
+                {telHref(s.phone) && <a href={telHref(s.phone)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700" dir="ltr"><Phone size={14} />{s.phone}{!s.sourceUrl && !s.source && !schoolFieldEvidence(s).phone && <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">(غير مؤكد)</span>}</a>}
                 {/^https?:\/\//i.test(s.url || s.sourceUrl || '') && <a href={s.url || s.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><ExternalLink size={14} />المصدر / الموقع</a>}
                 <button onClick={() => { const t = s.type || ""; setFlowId(/نيل|يابان|stem/i.test(t) ? "nile_ejs_stem" : /حكوم|تجريب/i.test(t) ? "gov_first" : "priv_first"); setSub("wizard"); }} className="inline-flex items-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand dark:text-mint">شروط التقديم والأوراق</button>
                 <button type="button" disabled={cardBusy} onClick={() => previewSchool(s, i)} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand disabled:opacity-60 dark:text-mint"><Image size={15} aria-hidden="true"/>{lang==='en'?'Preview school card':'معاينة بطاقة المدرسة'}</button>

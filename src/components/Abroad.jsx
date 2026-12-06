@@ -8,6 +8,7 @@ import { APP_VERSION, APP_BUILD } from '../utils/updater'
 import { orderedRates } from '../utils/fxLabels'
 import { embassyDetailsFor, embassyMapAllowed } from '../utils/embassyDetails'
 import EmbassySelector from './EmbassySelector'
+import { telHref } from '../utils/telHref'
 import { useEffect, useState } from 'react'
 import { ExternalLink, MapPin, Phone, Globe, Coins, BookOpen } from 'lucide-react'
 import { ABROAD_META, ABROAD_SERVICES, CONSULAR_SERVICES_GUIDE, CURRENCY_NAMES_AR, EMBASSIES } from '../data/abroad'
@@ -151,7 +152,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
           )}
           <div className="flex flex-wrap gap-2 pt-2">
             {embassyMapAllowed(EMBASSY_CHECKS[cur.cityEn],detailsOverride)&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${cur.lat},${cur.lng}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white"><MapPin size={14} />الموقع</a>}
-            {(!EMBASSY_CHECKS[cur.cityEn]?.hideTel||detail.phone)&&<a href={`tel:${detail.phone || cur.phone}`} className="inline-flex items-center gap-1 max-w-full rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} className="shrink-0" /><span className="min-w-0 break-words">{detail.phone || cur.phone}</span></a>}
+            {(!EMBASSY_CHECKS[cur.cityEn]?.hideTel||detail.phone)&&telHref(detail.phone || cur.phone)&&<a href={telHref(detail.phone || cur.phone)} className="inline-flex items-center gap-1 max-w-full rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2" dir="ltr"><Phone size={14} className="shrink-0" /><span className="min-w-0 break-words">{detail.phone || cur.phone}</span></a>}
             <a href={detail.url || cur.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-white px-3 py-2 text-xs font-bold shadow-sm dark:bg-night-2"><ExternalLink size={14} />الموقع الرسمي</a>
           </div>
         </div>
