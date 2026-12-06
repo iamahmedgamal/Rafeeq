@@ -15,6 +15,7 @@ import { BarList, Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat, fm
 import { LineChart } from './LineChart'
 import { queueStateLabel, withDeadline } from './queueState'
 import { cachedSeriesInfo, seriesForRange, seriesPoints } from './chartSeries'
+import { overviewQueueRowCount, overviewTicketCount, overviewTicketState } from './overviewTicketCount'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
 import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
@@ -41,9 +42,23 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const [authStats, setAuthStats] = useState(null)
   const [authErr, setAuthErr] = useState('')
   const [queueCounts, setQueueCounts] = useState({})
+  // One count, not a listener (see overviewTicketCount.js): the number has to be real without opening the
+  // tickets tab first, and opening the overview must not start a stream over the tickets collection.
+  const [ticketCount,setTicketCount]=useState({state:'not_requested',value:null})
   const [familyStates,setFamilyStates]=useState({})
   const locks=useRef(new Set()),mounted=useRef(true)
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
+  // Scoped to a boolean, not to the allowedTabs array: a new array on every render must not re-run the count.
+  const canReadTickets=allowedTabs.includes('tickets')
+  useEffect(()=>{
+    if(!canReadTickets)return
+    let alive=true
+    setTicketCount(old=>old.value==null?{state:'loading',value:null}:old)
+    readAdminSource(async()=>requireMetricCount((await getCountFromServer(query(collection(db,'tickets'),where('status','==','open')))).data().count))
+      .then(result=>{if(alive)setTicketCount({state:result.state,value:result.value})})
+      .catch(()=>{if(alive)setTicketCount({state:'error',value:null})})
+    return()=>{alive=false}
+  },[canReadTickets])
   const [downloads,setDownloads]=useState({state:'not_requested',value:null})
   const [publishedTags,setPublishedTags]=useState(null)
   const [androidRelease,setAndroidRelease]=useState(null)
@@ -192,8 +207,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const googleAccountsCount = providerCount('google.com')
   const guestsCount = sampleCount('anonymous')
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
-  const visibleQueue = queue.filter(item => { const c = queueCounts[item.tab]; return c?.value == null || c.value > 0 })
-  const openTickets = queueCounts.tickets?.value
+  const visibleQueue = queue.filter(item => { const c = overviewQueueRowCount(queueCounts, ticketCount, item.tab); return c?.value == null || c.value > 0 })
+  const openTickets = overviewTicketCount(queueCounts, ticketCount)
+  const openTicketState = overviewTicketState(queueCounts, ticketCount)
   const queueNeeds = (() => { const vals = queue.map(item => queueCounts[item.tab]?.value).filter(v => typeof v === 'number'); return vals.length ? vals.reduce((a, b) => a + b, 0) : null })()
   const sources = d.sources || {}
   const status = key => sourceMessage(sources[key] || 'not_requested')
@@ -235,7 +251,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         {visibleQueue.length > 0 && <Card title="محتاج انتباهك" pad={false}>
           <ul className="divide-y divide-line dark:divide-night-line">
             {visibleQueue.map(item => {
-              const count = queueCounts[item.tab]
+              const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
               return <li key={item.tab}>
                 <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-start hover:bg-paper dark:hover:bg-night">
                   <span className="min-w-0 text-[13px] font-semibold text-nile dark:text-white">{item.label}</span>
@@ -258,7 +274,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Stat label="ملفات عليها علامة Pro" value={fmtNum(d.profilesLoaded?proUsersCount:null)} icon={Crown} foot={`${d.profilesLoaded?'من ملفات المجتمع المحمّلة، حتى 1000 ملف':status('profiles')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
         <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
         <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
-        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(allowedTabs.includes('tickets') ? queueStateLabel(queueCounts.tickets?.state, familyStates.queues?.state) : 'forbidden')} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
+        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(allowedTabs.includes('tickets') ? queueStateLabel(openTicketState, familyStates.queues?.state) : 'forbidden')} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
         <Stat label="زوار بدون حساب" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'من سجلات المسجلين من الإطلاق، كلها مقروءة'):status('users')} />
         <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'كل سجلات الربط، مش مفلترة بالإطلاق. مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
         <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
