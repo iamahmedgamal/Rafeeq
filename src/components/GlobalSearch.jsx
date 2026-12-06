@@ -4,8 +4,8 @@ import {
   MessageSquare, Search, ShoppingBag, Siren, Train, Volume2, X
 } from 'lucide-react'
 import {
-  buildEgyptSchoolSearchRecords, buildGlobalSearchIndex, foldSearchText, groupGlobalResults,
-  searchGlobalIndex, searchGroupLabel
+  buildEgyptSchoolSearchRecords, buildGlobalSearchIndex, countLine, countOthers, foldSearchText,
+  groupGlobalResults, searchGlobalIndex, searchGroupLabel
 } from '../utils/globalSearch'
 import { loadEgyptSchoolsInfo } from '../data/schools'
 import { pushRecentSearch } from '../utils/recentSections'
@@ -110,14 +110,14 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
     </div>}
     {searching && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
       <p role="status" className={results.length ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
-        {results.length ? (en ? `${results.length} results in ${groups.length} groups` : `${results.length} نتيجة في ${groups.length} أقسام`) : egyptSchools === null && egyptRequested.current ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : t('noResults')}</p>
+        {results.length ? countLine(results.length, groups.length, lang) : egyptSchools === null && egyptRequested.current ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : t('noResults')}</p>
       {!!results.length && <div id="rfq-search-list" role="listbox" ref={listRef} aria-label={en ? 'Search results' : 'نتائج البحث'} className="max-h-[60vh] overflow-y-auto overscroll-contain">
         {groups.map(g => {
           const Icon = GROUP_ICONS[g.group] || Search
           return <div key={g.group}>
             <p className="flex items-center gap-1.5 px-3 pt-2 text-xs font-extrabold text-slate-500 dark:text-slate-400">
               <Icon size={12} aria-hidden="true" />{searchGroupLabel(g.group, lang)}
-              {g.overflow > 0 && <span className="font-bold text-slate-400">· {en ? `+${g.overflow} more` : `+${g.overflow} غيرهم`}</span>}
+              {g.overflow > 0 && <span className="font-bold text-slate-400">· {countOthers(g.overflow, lang)}</span>}
             </p>
             <ul>{g.items.map(record => {
               optionIdx++

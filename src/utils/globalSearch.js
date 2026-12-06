@@ -39,7 +39,7 @@ export const SEARCH_GROUPS = Object.freeze({
   trains:    { ar: 'القطارات',            en: 'Trains',              priority: 62 },
   lrt:       { ar: 'قطار العاصمة LRT',    en: 'LRT',                 priority: 64 },
   monorail:  { ar: 'المونوريل',           en: 'Monorail',            priority: 66 },
-  brt:       { ar: 'الترددي BRT',         en: 'BRT',                 priority: 68 },
+  brt:       { ar: 'النقل الترددي BRT',    en: 'BRT',                 priority: 68 },
   buses:     { ar: 'النقل العام',         en: 'Public buses',        priority: 70 },
   microbus:  { ar: 'مواقف الميكروباص',    en: 'Microbus stops',      priority: 72 },
   intercity: { ar: 'أوتوبيسات السفر',     en: 'Intercity buses',     priority: 74 },
@@ -293,4 +293,36 @@ export function groupGlobalResults(records, { perGroup = 6 } = {}) {
     else g.overflow++
   })
   return [...groups.values()].sort((a, b) => a.firstIdx - b.firstIdx)
+}
+
+// Arabic counted nouns for the count line: one and two take their own form, three to ten the plural, eleven and
+// up the singular accusative. The line used to print «1 أقسام» at every number, which reads as machine Arabic.
+export function countResults(n, lang = 'ar') {
+  if (lang === 'en') return `${n} ${n === 1 ? 'result' : 'results'}`
+  if (n === 1) return 'نتيجة واحدة'
+  if (n === 2) return 'نتيجتين'
+  if (n >= 3 && n <= 10) return `${n} نتائج`
+  return `${n} نتيجة`
+}
+
+export function countGroups(n, lang = 'ar') {
+  if (lang === 'en') return `${n} ${n === 1 ? 'group' : 'groups'}`
+  if (n === 1) return 'قسم واحد'
+  if (n === 2) return 'قسمين'
+  if (n >= 3 && n <= 10) return `${n} أقسام`
+  return `${n} قسمًا`
+}
+
+export function countLine(results, groups, lang = 'ar') {
+  return `${countResults(results, lang)}${lang === 'en' ? ' in ' : ' في '}${countGroups(groups, lang)}`
+}
+
+// The overflow beside a section heading. Arabic drops the numeral in the one and two forms, so only the few and
+// many forms carry it; the leading + stays, the way «+93 غيرهم» had it.
+export function countOthers(n, lang = 'ar') {
+  if (lang === 'en') return `+${n} more`
+  if (n === 1) return '+نتيجة واحدة'
+  if (n === 2) return '+نتيجتين'
+  if (n >= 3 && n <= 10) return `+${n} نتائج`
+  return `+${n} نتيجة`
 }
