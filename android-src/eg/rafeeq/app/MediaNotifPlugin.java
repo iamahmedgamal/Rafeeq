@@ -57,12 +57,15 @@ public class MediaNotifPlugin extends Plugin {
           emitAction("pause");
         } else if (ACT_TOGGLE.equals(a)) {
           emitAction("toggle");
+        } else if (RafeeqAudioService.ACT_TRACK_ENDED.equals(a)) {
+          emitAction("ended");
         }
       }
     };
     IntentFilter f = new IntentFilter();
     f.addAction(ACT_STOP);
     f.addAction(ACT_TOGGLE);
+    f.addAction(RafeeqAudioService.ACT_TRACK_ENDED);
     f.addAction(RafeeqAudioService.ACT_RADIO_STATE);
     ContextCompat.registerReceiver(getContext(), receiver, f, ContextCompat.RECEIVER_NOT_EXPORTED);
   }

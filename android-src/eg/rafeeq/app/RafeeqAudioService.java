@@ -41,6 +41,8 @@ public class RafeeqAudioService extends Service {
   private static synchronized void traceReset() { traceT0 = System.currentTimeMillis(); radioTrace = ""; }
   public static final String ACT_STOP = "eg.rafeeq.app.AUDIO_STOP";
   public static final String ACT_PAUSE_ONLY = "eg.rafeeq.app.AUDIO_PAUSE_ONLY";
+  // A non-live track reached its end: the web layer advances to the next surah and reposts the notification.
+  public static final String ACT_TRACK_ENDED = "eg.rafeeq.app.TRACK_ENDED";
 
   private MediaPlayer player;
   // Experimental live-radio path: Media3 ExoPlayer with a small start buffer. Any failure before audio starts falls back to the MediaPlayer path below.
@@ -308,7 +310,12 @@ public class RafeeqAudioService extends Service {
       player.setOnCompletionListener(mp -> {
         if (mp != player) return;
         if (liveStream) handleStreamFailure();
-        else shutdownService();
+        else {
+          // Tell the page the track ended before the service goes away, so it can start the next surah
+          // and repost the notification with that surah's name.
+          try { sendBroadcast(new Intent(ACT_TRACK_ENDED).setPackage(getPackageName())); } catch (Exception ignored) {}
+          shutdownService();
+        }
       });
       trace("mp_start");
       player.prepareAsync();
@@ -494,7 +501,11 @@ public class RafeeqAudioService extends Service {
       .putString(MediaMetadata.METADATA_KEY_TITLE, curTitle)
       .putString(MediaMetadata.METADATA_KEY_ARTIST, curArtist)
       .build());
-    long actions = PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP;
+    // A recitation is a single track, so the only control that means anything is stop; pausing it from
+    // the shade used to look like a pause and behave like a stop. Live radio keeps play/pause.
+    long actions = liveStream
+      ? (PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_STOP)
+      : PlaybackState.ACTION_STOP;
     int state = isPlaying ? PlaybackState.STATE_PLAYING : preparing ? PlaybackState.STATE_BUFFERING : PlaybackState.STATE_PAUSED;
     mediaSession.setPlaybackState(new PlaybackState.Builder().setActions(actions).setState(state, PlaybackState.PLAYBACK_POSITION_UNKNOWN, isPlaying ? 1.0f : 0.0f).build());
   }
@@ -524,8 +535,13 @@ public class RafeeqAudioService extends Service {
       .setOngoing(isPlaying || preparing)
       .setOnlyAlertOnce(true)
       .setColor(0xFF0F766E)
-      .setVisibility(Notification.VISIBILITY_PUBLIC)
-      .addAction(new Notification.Action.Builder(isPlaying || preparing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, isPlaying || preparing ? "إيقاف مؤقت" : "تشغيل", pausePi).build());
+      .setVisibility(Notification.VISIBILITY_PUBLIC);
+    // One button whose meaning is true in this state: a recitation gets stop, live radio keeps pause/play.
+    if (liveStream) {
+      b.addAction(new Notification.Action.Builder(isPlaying || preparing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, isPlaying || preparing ? "إيقاف مؤقت" : "تشغيل", pausePi).build());
+    } else {
+      b.addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إيقاف", stopPi).build());
+    }
     if (art != null) b.setLargeIcon(art);
     if (mediaSession != null) {
       b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken()).setShowActionsInCompactView(0));

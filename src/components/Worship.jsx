@@ -1565,12 +1565,20 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
   const [on,setOn]=useState(false)
   const [err,setErr]=useState('')
   const ref=useRef(null)
+  // The native service owns playback on the phone, so the listener below outlives every render and has to
+  // read the current surah and the current go() through refs instead of the closure it was created in.
+  const nowRef=useRef({sura,rec})
+  nowRef.current={sura,rec}
+  const goRef=useRef(null)
   const urlFor=(r,n)=>`${RECITER_URLS[r]}/${String(n).padStart(3,'0')}.mp3`
   useEffect(()=>{
     const mn=typeof window!=='undefined'?window.Capacitor?.Plugins?.MediaNotif:null
     if(!mn?.addListener)return
     let h=null
-    try{Promise.resolve(mn.addListener('mediaAction',ev=>{if(ev?.action==='stop'||ev?.action==='toggle'){try{ref.current?.pause()}catch{};setOn(false);syncMediaPlaybackNotif(false)}})).then(l=>{h=l}).catch(()=>{})}catch{}
+    try{Promise.resolve(mn.addListener('mediaAction',ev=>{
+      if(ev?.action==='ended'){const cur=nowRef.current||{};const n=Number(cur.sura)||1;goRef.current?.(n<114?n+1:1,cur.rec);return}
+      if(ev?.action==='stop'||ev?.action==='toggle'){try{ref.current?.pause()}catch{};setOn(false);syncMediaPlaybackNotif(false)}
+    })).then(l=>{h=l}).catch(()=>{})}catch{}
     return()=>{try{h?.remove?.()}catch{}}
   },[])
   const meta=(r,n)=>{
@@ -1604,6 +1612,7 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
     a.src=srcUrl
     a.play().then(()=>{setOn(true);meta(r,n)}).catch(()=>{setOn(false);syncMediaPlaybackNotif(false);setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')})
   }
+  goRef.current=go
   const stop=()=>{const a=ref.current;if(a){a.pause();a.removeAttribute('src');a.load()};setOn(false);syncMediaPlaybackNotif(false)}
   return <div className="mb-3 rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3 text-center">
     <h3 className="text-base font-extrabold">{en ? 'Listen to Quran Recitations' : 'استماع للقرآن بدون فتح المصحف'}</h3>
