@@ -30,7 +30,7 @@ export function foldSearchText(value) {
 export const SEARCH_GROUPS = Object.freeze({
   services:  { ar: 'خدمات حكومية',        en: 'Government services', priority: 10 },
   offices:   { ar: 'مكاتب وأماكن',        en: 'Offices & places',    priority: 20 },
-  products:  { ar: 'منتجات وبدائل',       en: 'Products & brands',   priority: 30 },
+  products:  { ar: 'مقاطعة المنتجات',      en: 'Products & brands',   priority: 30 },
   schools:   { ar: 'مدارس',               en: 'Schools',             priority: 40 },
   quran:     { ar: 'المصحف',              en: 'Quran',               priority: 50 },
   adhkar:    { ar: 'الأذكار',             en: 'Adhkar',              priority: 55 },
