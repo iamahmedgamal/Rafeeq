@@ -2,13 +2,19 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { qiblaCardState } from '../src/utils/qiblaCard.js'
 
-// Cairo: the qibla bearing is about 136 degrees from north.
+// Cairo is 136 degrees from north and Aswan is 111. The old assertion here accepted 130 to 142, so a hardcoded
+// 136 passed it and the test could not fail for the reason it exists. Both cities are now pinned to the value
+// calcQiblaAngle computes, and they are 25 degrees apart, so a constant cannot satisfy both.
 const CAIRO = '30.0444,31.2357'
+const ASWAN = '24.0889,32.8998'
 
 test('the card finds the qibla from the coordinates it is given', () => {
   const s = qiblaCardState({ coordTag: CAIRO })
   assert.equal(s.ok, true)
-  assert.ok(s.bearing > 130 && s.bearing < 142, `bearing ${s.bearing}`)
+  assert.equal(s.bearing, 136, `Cairo bearing ${s.bearing}`)
+  const aswan = qiblaCardState({ coordTag: ASWAN })
+  assert.equal(aswan.bearing, 111, `Aswan bearing ${aswan.bearing}`)
+  assert.ok(Math.abs(s.bearing - aswan.bearing) > 20, 'the two cities are far enough apart that a constant fails')
 })
 
 test('with a heading the needle is drawn from the same bearing as the sentence', () => {
