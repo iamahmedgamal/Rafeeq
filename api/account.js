@@ -8,6 +8,7 @@ import { applyCors } from '../server/_cors.js'
 import { handleAuthStats } from '../server/_adminStats.js'
 import { handleStatsSnapshot, handleStatsSummary } from '../server/_statsSnapshot.js'
 import { handleAndroidRelease } from '../server/_androidRelease.js'
+import { createFirestoreAccess, handlePackManifest, handlePack, handleLiveControl, handlePublishPacks } from '../server/_packs.js'
 import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, verifyUserToken } from '../server/_firebaseAdmin.js'
 
 export const config = { maxDuration: 60 }
@@ -108,6 +109,15 @@ export async function commitAll(base, headers, writes,fetcher=globalThis.fetch) 
   }
 }
 
+// The pack endpoints are public reads: there is no user to verify, only a service account and one access token per
+// request. Built lazily so a request that never touches a pack never pays for it.
+function packAccess(serviceAccount, accessToken) {
+  const sa = serviceAccount()
+  if (!sa) return null
+  let token = null
+  return createFirestoreAccess(sa, { accessToken: () => (token || (token = accessToken(sa, ['https://www.googleapis.com/auth/datastore']))) })
+}
+
 export function createAccountHandler({fetcher=globalThis.fetch,serviceAccount=getServiceAccount,verifyToken=verifyUserToken,accessToken=getGoogleAccessToken}={}){
 const fetch=fetcher
 return async function handler(req, res) {
@@ -115,10 +125,22 @@ return async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(204).end()
   if (req.method === 'GET' && req.query?.action === 'android_release') return handleAndroidRelease(res)
   if (req.method === 'GET' && req.query?.action === 'products_public') return handlePublicProducts(req,res)
+  if (req.method === 'GET' && ['pack_manifest', 'pack', 'live_control'].includes(req.query?.action)) {
+    const access = packAccess(serviceAccount, accessToken)
+    if (!access) return res.status(503).json({ error: 'service_unavailable' })
+    if (req.query.action === 'pack_manifest') return handlePackManifest(req, res, access)
+    if (req.query.action === 'pack') return handlePack(req, res, access)
+    return handleLiveControl(req, res, access)
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('catalog_')) return handleCatalogImport(req,res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('product_')) return handleProducts(req, res)
   if (req.body?.action === 'publish_settings') return handlePublishedSettings(req, res)
+  if (req.body?.action === 'publish_packs') {
+    const access = packAccess(serviceAccount, accessToken)
+    if (!access) return res.status(503).json({ error: 'service_unavailable' })
+    return handlePublishPacks(req, res, access)
+  }
   if (req.body?.action === 'auth_directory') return handleAuthDirectory(req, res)
   if (req.body?.action === 'customer_export') return handleCustomerExport(req, res)
   if ((req.body || {}).action === 'auth_stats') return handleAuthStats(req, res)
