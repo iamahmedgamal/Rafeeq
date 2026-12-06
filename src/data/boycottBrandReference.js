@@ -1280,7 +1280,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.primevideo.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Amazon is an American company (primevideo.com read live). Boycotted under the US-nationality rule. Available in Egypt. Marked as a product of Amazon (row BX146-009): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Amazon is an American company (primevideo.com read live). Boycotted under the US-nationality rule. Available in Egypt. Marked as a product of Amazon (row BX146-009): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.\nReason page pinned 2026-12-06 (BX-PIN-02). The corporate about page was rejected because it only describes a headquarters; the filing states the state of incorporation and the principal offices. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -4344,7 +4344,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://about.google/company-info/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Pixel is Google\'s phone line; Google is an American company - US-nationality rule. Retails on amazon.eg. Arabic alias added (جوجل): Arabic alias already carried by the same brand row BX146-004 - https://about.google/company-info/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Google (row BX146-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Pixel is Google\'s phone line; Google is an American company - US-nationality rule. Retails on amazon.eg. Arabic alias added (جوجل): Arabic alias already carried by the same brand row BX146-004 - https://about.google/company-info/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Google (row BX146-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.\nReason page pinned 2026-12-06 (BX-PIN-02). about.google/company-info/ was rejected: it states nothing about the headquarters or the nationality. The filing states the state of incorporation and the principal offices. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10252,7 +10252,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://finehh.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out. (BX511-ALIAS-09: 6 product-name spellings carried over from the branch table so the app keeps resolving them after this corpus is applied.)\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out. (BX511-ALIAS-09: 6 product-name spellings carried over from the branch table so the app keeps resolving them after this corpus is applied.)\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.\nReason-page treatment corrected 2026-12-06 (BX-PIN-03) on main ruling: a page showing the owner cannot prove a negative, so the card must not read as if that page states the reason. The owner page stays in sources as ownership evidence; the basis says no American or Israeli parent was found. Verdict unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -12810,7 +12810,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.carrefouregypt.com/mafegy/en/chocolate-spread/elmizan-cr-chocolate-spread-300g/p/469642',
     checkedAt: '2026-12-05',
-    note: 'Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The company’s own site returned an empty page, so the brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The company’s own site returned an empty page, so the brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.\nReason-page treatment corrected 2026-12-06 (BX-PIN-03) on main ruling. The owner page stays in sources as ownership evidence; the basis says no American or Israeli parent was found. Verdict unchanged.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -12820,7 +12820,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.carrefouregypt.com/mafegy/en/other-spreadables/yummies-halawah-nutcrnchspread-300g/p/664289',
     checkedAt: '2026-12-05',
-    note: 'Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.',
+    note: 'Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.\nReason-page treatment corrected 2026-12-06 (BX-PIN-03) on main ruling. The owner page stays in sources as ownership evidence; the basis says no American or Israeli parent was found. Verdict unchanged.',
     tierSource: 'inferred-from-note'
   },
   {

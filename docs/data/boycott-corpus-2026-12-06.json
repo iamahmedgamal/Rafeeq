@@ -4469,7 +4469,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "YES. US nationality: Amazon is an American company (primevideo.com read live). Boycotted under the US-nationality rule. Available in Egypt.",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Amazon is an American company (primevideo.com read live). Boycotted under the US-nationality rule. Available in Egypt. Marked as a product of Amazon (row BX146-009): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Amazon is an American company (primevideo.com read live). Boycotted under the US-nationality rule. Available in Egypt. Marked as a product of Amazon (row BX146-009): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.\nReason page pinned 2026-12-06 (BX-PIN-02). The corporate about page was rejected because it only describes a headquarters; the filing states the state of incorporation and the principal offices. Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -4480,7 +4480,11 @@
    "brand_row": "BX146-009",
    "tierSource": "transcript",
    "display": "Amazon Prime Video",
-   "rulingSourceFamily": "Amazon"
+   "rulingSourceFamily": "Amazon",
+   "rulingSource": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm",
+   "rulingSourceKind": "filing",
+   "rulingScope": "parent-level",
+   "reasonCriterion": "US parent: Amazon.com, Inc.'s Form 10-K for fiscal 2024 states Delaware as its state of incorporation and its principal executive offices at 410 Terry Avenue North, Seattle, Washington 98109-5210 (filing read 2026-12-06)."
   },
   {
    "id": "BX142-003",
@@ -12808,7 +12812,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "YES. Pixel is Google's phone line; Google is an American company - US-nationality rule. Retails on amazon.eg.",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Pixel is Google's phone line; Google is an American company - US-nationality rule. Retails on amazon.eg. Arabic alias added (جوجل): Arabic alias already carried by the same brand row BX146-004 - https://about.google/company-info/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Google (row BX146-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Pixel is Google's phone line; Google is an American company - US-nationality rule. Retails on amazon.eg. Arabic alias added (جوجل): Arabic alias already carried by the same brand row BX146-004 - https://about.google/company-info/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Google (row BX146-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.\nReason page pinned 2026-12-06 (BX-PIN-02). about.google/company-info/ was rejected: it states nothing about the headquarters or the nationality. The filing states the state of incorporation and the principal offices. Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -12819,7 +12823,11 @@
    "brand_row": "BX146-004",
    "tierSource": "transcript",
    "display": "Google Pixel",
-   "rulingSourceFamily": "Google"
+   "rulingSourceFamily": "Google",
+   "rulingSource": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+   "rulingSourceKind": "filing",
+   "rulingScope": "parent-level",
+   "reasonCriterion": "US parent: Alphabet Inc.'s Form 10-K for fiscal 2024 states Delaware as its state of incorporation and its principal executive offices at 1600 Amphitheatre Parkway, Mountain View, CA 94043 (filing read 2026-12-06)."
   },
   {
    "id": "BX186-002",
@@ -31131,17 +31139,12 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Jordanian group: Fine Hygienic Holding's own brands page lists the Fine Baby line, and its history page names founder Elia Nuqul of the Nuqul Group. Jordanian ownership is not a boycott condition, and no Israeli operation or boycotted stake was found (R-13). Carrefour Egypt carries the diapers.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out. (BX511-ALIAS-09: 6 product-name spellings carried over from the branch table so the app keeps resolving them after this corpus is applied.)\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
+   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out. (BX511-ALIAS-09: 6 product-name spellings carried over from the branch table so the app keeps resolving them after this corpus is applied.)\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.\nReason-page treatment corrected 2026-12-06 (BX-PIN-03) on main ruling: a page showing the owner cannot prove a negative, so the card must not read as if that page states the reason. The owner page stays in sources as ownership evidence; the basis says no American or Israeli parent was found. Verdict unchanged.",
    "type": "product",
    "brand": "Fine / فاين (tissues, baby, hygiene)",
    "brand_row": "BX46-001",
    "tierSource": "transcript",
-   "display": "Fine Baby",
-   "rulingSource": "https://finehh.com/history/",
-   "rulingSourceKind": "page",
-   "rulingScope": "owner-level",
-   "rulingSourceFamily": "Fine Hygienic Holding",
-   "reasonCriterion": "Owner page: Fine Hygienic Holding's own history page names its founder Elia Nuqul of the Nuqul Group, a Jordanian group; no American or Israeli parent is named."
+   "display": "Fine Baby"
   },
   {
    "id": "BX300-001",
@@ -44686,7 +44689,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Creamita is El Rashidi El Mizan’s hazelnut chocolate spread line: both Carrefour Egypt and Spinneys Egypt list the product under the company name, Creamita 300 g and 200 g, and the company is rowed already at BX282-002 with Egyptian ownership. Egyptian ownership is not a boycott condition, and no Israeli owner, plant or stake was found (R-13).",
    "checkedAt": "2026-12-05",
-   "note": "Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The company’s own site returned an empty page, so the brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
+   "note": "Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The company’s own site returned an empty page, so the brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.\nReason-page treatment corrected 2026-12-06 (BX-PIN-03) on main ruling. The owner page stays in sources as ownership evidence; the basis says no American or Israeli parent was found. Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12",
@@ -44696,12 +44699,7 @@
    "type": "product",
    "brand_row": "BX282-002",
    "tierSource": "inferred-from-note",
-   "display": "Creamita",
-   "rulingSource": "https://www.rashidielmizan.com/",
-   "rulingSourceKind": "page",
-   "rulingScope": "owner-level",
-   "rulingSourceFamily": "El Rashidi El Mizan",
-   "reasonCriterion": "Owner page: El Rashidi El Mizan's own site is the company page for the Egyptian owner the row already rests on at BX282-002; no foreign parent is named."
+   "display": "Creamita"
   },
   {
    "id": "BX429-006",
@@ -44721,7 +44719,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Yummies is El Bawadi’s spread line: Carrefour Egypt lists the Yummies halawa spread crunchy chocolate hazelnut at 300 g and Spinneys Egypt lists it as El Bawadi Yummies at 285 g, and the company is rowed already at BX327-007 with Egyptian ownership. Egyptian ownership is not a boycott condition, and no Israeli owner, plant or stake was found (R-13).",
    "checkedAt": "2026-12-05",
-   "note": "Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
+   "note": "Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.\nReason-page treatment corrected 2026-12-06 (BX-PIN-03) on main ruling. The owner page stays in sources as ownership evidence; the basis says no American or Israeli parent was found. Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12",
@@ -44731,12 +44729,7 @@
    "type": "product",
    "brand_row": "BX327-007",
    "tierSource": "inferred-from-note",
-   "display": "Yummies",
-   "rulingSource": "https://harvestfoods.com.eg/",
-   "rulingSourceKind": "page",
-   "rulingScope": "owner-level",
-   "rulingSourceFamily": "El Bawadi / Harvest Foods",
-   "reasonCriterion": "Owner page: Harvest Foods' own site is the company page for the Egyptian owner the row already rests on at BX327-007; no foreign parent is named."
+   "display": "Yummies"
   },
   {
    "id": "BX430-001",
