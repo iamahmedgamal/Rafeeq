@@ -24,6 +24,15 @@ export function parseSummary(payload) {
     out[k] = ok[k] === false ? null : num(raw[k])
     if (typeof why[k] === 'string' && why[k]) out.reason[k] = why[k]
   }
+  // The per-day series behind the charts. It is rebuilt field by field like everything else here, so a row without a
+  // real date and real counts is dropped, and a series that ends up empty is no series at all rather than a flat line.
+  const rows = Array.isArray(raw.series) ? raw.series : []
+  const series = rows.map(row => ({
+    date: typeof row?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) ? row.date : '',
+    events: num(row?.events),
+    firstOpens: num(row?.firstOpens)
+  })).filter(row => row.date && row.events !== null && row.firstOpens !== null)
+  if (series.length) out.series = series
   return out
 }
 export const isStale = (s, now = Date.now()) => !s || now - s.asOf > STALE_AFTER_MS
