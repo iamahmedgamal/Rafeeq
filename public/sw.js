@@ -1,6 +1,6 @@
-const APP_CACHE = 'rafeeq-v2_399-app'
-// Previous app cache purged on activate: rafeeq-v2_388-app
-const LEGACY_APP_CACHES = ['rafeeq-v2_388-app', 'rafeeq-v2_380-app', 'rafeeq-v2_379-app', 'rafeeq-v2_305-app', 'rafeeq-v2_301-app', 'rafeeq-v2_300-app', 'rafeeq-v2_299-app', 'rafeeq-v2_298-app', 'rafeeq-v2_297-app', 'rafeeq-v2_296-app', 'rafeeq-v2_295-app', 'rafeeq-v2_291-app', 'rafeeq-v2_270-app', 'rafeeq-v2_220-app', 'rafeeq-v2_200-app', 'rafeeq-v2_100-app', 'rafeeq-v2_000-app', 'rafeeq-v1_700-app', 'rafeeq-v1_680-app', 'rafeeq-v1_01-app']
+const APP_CACHE = 'rafeeq-v2_400-app'
+// Previous app cache purged on activate: rafeeq-v2_399-app
+const LEGACY_APP_CACHES = ['rafeeq-v2_399-app', 'rafeeq-v2_388-app', 'rafeeq-v2_380-app', 'rafeeq-v2_379-app', 'rafeeq-v2_305-app', 'rafeeq-v2_301-app', 'rafeeq-v2_300-app', 'rafeeq-v2_299-app', 'rafeeq-v2_298-app', 'rafeeq-v2_297-app', 'rafeeq-v2_296-app', 'rafeeq-v2_295-app', 'rafeeq-v2_291-app', 'rafeeq-v2_270-app', 'rafeeq-v2_220-app', 'rafeeq-v2_200-app', 'rafeeq-v2_100-app', 'rafeeq-v2_000-app', 'rafeeq-v1_700-app', 'rafeeq-v1_680-app', 'rafeeq-v1_01-app']
 // Must match MUSHAF_CACHE_NAME in src/utils/mushafCache.js
 const MUSHAF_CACHE = 'rafeeq-mushaf-v12_1'
 
