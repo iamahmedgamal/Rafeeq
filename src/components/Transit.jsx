@@ -403,7 +403,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-extrabold text-brand">الإجمالي: {totalLoggedSpend} ج.م</span>
         </div>
         <div className="max-h-36 overflow-y-auto space-y-1">
-          {tripLogs.slice(0,8).map(lg=>(
+          {tripLogs.map(lg=>(
             <div key={lg.id} className="flex items-center justify-between rounded-xl bg-paper px-3 py-1.5 dark:bg-night">
               <span className="font-semibold">{lg.label}</span>
               <div className="flex items-center gap-2">

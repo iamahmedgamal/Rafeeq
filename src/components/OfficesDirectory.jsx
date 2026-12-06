@@ -12,6 +12,7 @@ export default function OfficesDirectory({id}){
   const [err,setErr]=useState(false)
   const [group,setGroup]=useState('')
   const [q,setQ]=useState('')
+  const [showAll,setShowAll]=useState(false)
   const load=e=>{if(!e.target.open||rows||err)return;import('../data/officesDirectory').then(m=>setRows(m.OFFICES_DIRECTORY)).catch(()=>setErr(true))}
   const mine=useMemo(()=>(rows||[]).filter(r=>r.cat===cat&&!r.hidden),[rows,cat])
   const groups=useMemo(()=>[...new Set(mine.map(r=>r.group))].sort((a,b)=>a.localeCompare(b,'ar')),[mine])
@@ -29,7 +30,7 @@ export default function OfficesDirectory({id}){
       </div>
       <p className="text-slate-500 dark:text-slate-400"><bdi className="rf-num">{shown.length}</bdi> من <bdi className="rf-num">{mine.length}</bdi></p>
       <ul className="max-h-[60vh] space-y-2 overflow-y-auto">
-        {shown.slice(0,60).map(r=><li key={r.id} className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
+        {(showAll?shown:shown.slice(0,60)).map(r=><li key={r.id} className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
           <div className="flex items-start justify-between gap-2"><b className="min-w-0 break-words text-[13px]">{r.name}</b><span className={'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold '+(r.official?'bg-brand/15 text-brand':'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300')}>{r.official?'مصدر رسمي':'مصدران'}</span></div>
           <p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>
           {r.address&&<p className="mt-1 break-words">{r.address}</p>}
@@ -38,7 +39,7 @@ export default function OfficesDirectory({id}){
           <p className="mt-1 flex flex-wrap gap-x-3 text-[11px]">{r.sources.filter(s=>s.linkShown!==false&&isValidHttpsUrl(s.url)).slice(0,2).map((s,i)=><a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="underline">المصدر {i+1}{dmy(s.checkedAt)?` (${dmy(s.checkedAt)})`:''}</a>)}</p>
         </li>)}
       </ul>
-      {shown.length>60&&<p className="text-slate-500">أول 60 نتيجة. ضيّق بالمحافظة أو الاسم.</p>}
+      {shown.length>60&&<button type="button" onClick={()=>setShowAll(v=>!v)} className="min-h-11 w-full rounded-xl border border-slate-300 py-2 font-bold text-brand dark:border-night-line">{showAll?'اعرض أول 60 بس':`عرض باقي النتائج (${shown.length-60})`}</button>}
       {!shown.length&&<p className="text-slate-500">مفيش نتائج.</p>}
     </div>}
   </details>
