@@ -1,0 +1,1148 @@
+From c95b6dffae9dd2f47173ef8bf0993b75a724e44b Mon Sep 17 00:00:00 2001
+From: Rafeeq lane <lane@rafeeq.local>
+Date: Sun, 6 Dec 2026 02:47:00 +0200
+Subject: [PATCH 2/7] Brand data, vault guard and price dates: the files the
+ fixes need
+
+Pure additions, no existing file touched: the brand data inputs (alias pins, merge list, the two lane
+modules, the three templates, the byte-comparison check and its doc), the vault backup and wipe guards
+with their test, and the per-set transport price dates with their test.
+---
+ docs/data/alias_pins.json                    |  68 +++++
+ docs/data/brand-data-inputs.md               |  39 +++
+ docs/data/merge_list.txt                     |   1 +
+ scripts/check-brand-tables.mjs               |  66 ++++
+ scripts/check_app_corpus_agreement.py        | 305 +++++++++++++++++++
+ scripts/not_ruled_rule.py                    |  72 +++++
+ scripts/templates/boycottTiers.js            |  95 ++++++
+ scripts/templates/brandAliases.template.js   |  39 +++
+ scripts/templates/brandReference.template.js | 101 ++++++
+ src/utils/transportPriceDates.js             |  36 +++
+ src/utils/vaultBackupGuard.js                |  59 ++++
+ src/utils/vaultWipeGuard.js                  |  39 +++
+ tests/transportPriceDates.test.mjs           |  49 +++
+ tests/vaultBackupGuard.test.mjs              |  52 ++++
+ 14 files changed, 1021 insertions(+)
+ create mode 100644 docs/data/alias_pins.json
+ create mode 100644 docs/data/brand-data-inputs.md
+ create mode 100644 docs/data/merge_list.txt
+ create mode 100644 scripts/check-brand-tables.mjs
+ create mode 100644 scripts/check_app_corpus_agreement.py
+ create mode 100644 scripts/not_ruled_rule.py
+ create mode 100644 scripts/templates/boycottTiers.js
+ create mode 100644 scripts/templates/brandAliases.template.js
+ create mode 100644 scripts/templates/brandReference.template.js
+ create mode 100644 src/utils/transportPriceDates.js
+ create mode 100644 src/utils/vaultBackupGuard.js
+ create mode 100644 src/utils/vaultWipeGuard.js
+ create mode 100644 tests/transportPriceDates.test.mjs
+ create mode 100644 tests/vaultBackupGuard.test.mjs
+
+diff --git a/docs/data/alias_pins.json b/docs/data/alias_pins.json
+new file mode 100644
+index 0000000..97bebd2
+--- /dev/null
++++ b/docs/data/alias_pins.json
+@@ -0,0 +1,68 @@
++{
++ "_note": "Folded Arabic alias -> the one brand that keeps it, with the reason it owns the word. Every other brand loses that alias in brandAliases.js (still findable by its Latin name). Basis: 'pack-arabic' means the Arabic form is printed on the product in Egypt; 'ruling-2026-12-05' means it came from the 2026-12-05 alias ruling and has not been re-checked against a pack. A pin without a reason is a guess with authority, so every entry carries one.",
++ "بيكو": {
++  "owner": "beko",
++  "basis": "pack-arabic",
++  "why": "Beko appliances are sold in Egypt with بيكو printed on the carton and the showroom signage; the word is the brand, not a description."
++ },
++ "ماجي": {
++  "owner": "maggi",
++  "basis": "pack-arabic",
++  "why": "Maggi's Egyptian packs and cubes print ماجي; a shopper asking for ماجي means Maggi and nothing else."
++ },
++ "كنور": {
++  "owner": "knorr",
++  "basis": "pack-arabic",
++  "why": "Knorr's Egyptian packs print كنور on the sachet and the cube."
++ },
++ "ليبتون": {
++  "owner": "lipton",
++  "basis": "pack-arabic",
++  "why": "Lipton tea is sold in Egypt with ليبتون on the box and the yellow pack."
++ },
++ "كومفورت": {
++  "owner": "comfort",
++  "basis": "pack-arabic",
++  "why": "Comfort fabric softener is sold in Egypt as كومفورت; the Arabic word is the product name on the bottle."
++ },
++ "هيلمانز": {
++  "owner": "hellmanns",
++  "basis": "pack-arabic",
++  "why": "Hellmann's Egyptian jars print هيلمانز."
++ },
++ "داك": {
++  "owner": "dac",
++  "basis": "pack-arabic",
++  "why": "DAC disinfectant is sold in Egypt as داك on the bottle and in the advertising."
++ },
++ "اكس": {
++  "owner": "axe",
++  "basis": "pack-arabic",
++  "why": "Axe deodorant is sold in Egypt as اكس on the can."
++ },
++ "اكسترا": {
++  "owner": "extra",
++  "basis": "pack-arabic",
++  "why": "Extra gum is sold in Egypt as إكسترا / اكسترا on the pack."
++ },
++ "جوي": {
++  "owner": "joy",
++  "basis": "pack-arabic",
++  "why": "Joy dishwashing liquid is sold in Egypt as جوي; the Arabic word is on the bottle."
++ },
++ "بيكرولز": {
++  "owner": "bakerolz",
++  "basis": "ruling-2026-12-05",
++  "why": "From the 2026-12-05 alias ruling: بيكرولز is the Arabic form used for Edita's Bakerolz. Not re-verified against a pack since, so if this pin is ever challenged, check the pack before defending it."
++ },
++ "دايم": {
++  "owner": "dayem",
++  "basis": "ruling-2026-12-05",
++  "why": "From the 2026-12-05 alias ruling: دايم is the Arabic form recorded for this brand. Not re-verified against a pack since; treat the pin as the ruling and the pack as unconfirmed."
++ },
++ "سوفي": {
++  "owner": "sofy",
++  "basis": "ruling-2026-12-05",
++  "why": "From the 2026-12-05 alias ruling: سوفي is the Arabic form used for Sofy sanitary pads. Not re-verified against a pack since."
++ }
++}
+\ No newline at end of file
+diff --git a/docs/data/brand-data-inputs.md b/docs/data/brand-data-inputs.md
+new file mode 100644
+index 0000000..8249058
+--- /dev/null
++++ b/docs/data/brand-data-inputs.md
+@@ -0,0 +1,39 @@
++# What the brand tables are built from, and what checks them
++
++The two shipped tables (`src/data/boycottBrandReference.js`, `src/data/brandAliases.js`) are generated.
++Nothing in them is typed by hand. Four inputs, all in the repo:
++
++| input | what it is |
++| --- | --- |
++| `docs/data/boycott-corpus-2026-12-05.json` | the corpus: one row per brand, with its verdict, tier, source, checked date, note, and the display name the app shows |
++| `docs/data/alias_pins.json` | which brand owns a shopper's word, with a basis and a reason per pin |
++| `scripts/templates/` | the tier vocabulary the app renders, and the two file scaffolds |
++| `scripts/generate-brand-reference.mjs` | the generator |
++
++A retirement moves a name only where the retired row names a live target in `retired_into`. A row that
++names no target is counted and printed by every run and stays out of the tables; it is never guessed at
++from a key prefix, because a guessed prefix is how a name stops resolving when its row is retired.
++
++## Checks
++
++- `npm run brand:check` regenerates in memory and compares against the two files. Runs in prebuild.
++- `npm run brand:agreement` runs the generator into a temporary directory and compares the bytes it
++  writes against the two files that ship. No parser sits between the check and the tables, so a table
++  that is internally consistent but no longer agrees with the corpus fails here. Runs in prebuild, about
++  one second for both files.
++- `scripts/check_app_corpus_agreement.py` is the lane's own comparison, committed for the record. It is
++  not wired into the build: its `read_js()` parses JSON, and both tables are single-quoted JavaScript,
++  so it exits 2 before comparing anything. The byte comparison above replaces it and catches strictly
++  more.
++
++## The `not_ruled` list
++
++`not_ruled` in the corpus records brands the corpus knows and has not ruled. `scripts/not_ruled_rule.py`
++decides which of those entries the corpus has since answered, and `not_ruled_pruned.json` is its report.
++
++That report does not reach a user. Nothing in `src/`, `api/` or `server/` reads `not_ruled` or the pruned
++file; the app's "we cannot place this brand" behaviour is the alias index refusing an ambiguous or
++unmatched name, which is a property of the shipped tables, not of this list. So the rule is committed and
++reviewed as code, and its output is not a shipped artefact. If the pruned list ever becomes something the
++app shows, it needs the same treatment as the tables: ported to JS, generated by the same run, and byte
++checked.
+diff --git a/docs/data/merge_list.txt b/docs/data/merge_list.txt
+new file mode 100644
+index 0000000..fea5534
+--- /dev/null
++++ b/docs/data/merge_list.txt
+@@ -0,0 +1 @@
++docs/data/boycott-corpus-2026-12-05.json
+diff --git a/scripts/check-brand-tables.mjs b/scripts/check-brand-tables.mjs
+new file mode 100644
+index 0000000..2da1f97
+--- /dev/null
++++ b/scripts/check-brand-tables.mjs
+@@ -0,0 +1,66 @@
++// Does the shipped brand data still match what the corpus produces?
++//
++// The check the corpus agreement module was written for, done without a parser: run the generator
++// into a temporary directory and compare the bytes it writes with the two files that ship. Nothing
++// stands between the check and the truth, there is no second copy of the tables to keep in sync, and
++// it catches more than a fold could: a table that is internally consistent but no longer agrees with
++// the corpus fails here exactly like a stale one.
++//
++//   node scripts/check-brand-tables.mjs
++//
++// Exit 0 = the shipped files are what the corpus produces. 1 = they differ. 2 = the generator failed.
++
++import { execFileSync } from 'node:child_process'
++import fs from 'node:fs'
++import os from 'node:os'
++import path from 'node:path'
++import { fileURLToPath } from 'node:url'
++
++const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
++const corpus = path.join(root, 'docs/data/boycott-corpus-2026-12-05.json')
++const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'brand-tables-'))
++const targets = [
++  ['src/data/boycottBrandReference.js', 'boycottBrandReference.js'],
++  ['src/data/brandAliases.js', 'brandAliases.js'],
++]
++
++let failed = false
++try {
++  execFileSync(process.execPath, [
++    path.join(root, 'scripts/generate-brand-reference.mjs'),
++    '--corpus', corpus,
++    '--out', path.join(tmp, 'boycottBrandReference.js'),
++    '--aliases-out', path.join(tmp, 'brandAliases.js'),
++  ], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'] })
++
++  for (const [shippedRel, generatedName] of targets) {
++    const shipped = fs.readFileSync(path.join(root, shippedRel), 'utf8')
++    const generated = fs.readFileSync(path.join(tmp, generatedName), 'utf8')
++    if (shipped === generated) {
++      console.log('agrees with the corpus :', shippedRel)
++      continue
++    }
++    failed = true
++    const a = shipped.split('\n')
++    const b = generated.split('\n')
++    let line = 0
++    while (line < a.length && line < b.length && a[line] === b[line]) line++
++    console.error('DISAGREES at ' + shippedRel + ' line ' + (line + 1))
++    console.error('  shipped  : ' + (a[line] || '').slice(0, 160))
++    console.error('  generated: ' + (b[line] || '').slice(0, 160))
++  }
++} catch (e) {
++  if (e && e.status !== undefined) {
++    console.error('the generator failed, so the shipped tables cannot be vouched for')
++    process.exit(2)
++  }
++  throw e
++} finally {
++  fs.rmSync(tmp, { recursive: true, force: true })
++}
++
++if (failed) {
++  console.error('the shipped brand tables are not what the corpus produces: run npm run brand:generate')
++  process.exit(1)
++}
++console.log('brand data agrees with the corpus')
+diff --git a/scripts/check_app_corpus_agreement.py b/scripts/check_app_corpus_agreement.py
+new file mode 100644
+index 0000000..4896b72
+--- /dev/null
++++ b/scripts/check_app_corpus_agreement.py
+@@ -0,0 +1,305 @@
++#!/usr/bin/env python3
++"""Does the app's bundled brand data still agree with the corpus?
++
++The gap this exists to catch: on 5 December 2026 the live app carried batches only up to
++BX304 while the corpus was at BX395. Nothing failed, because nothing compared the two.
++This check is meant to run after every merge, in the app's build, and exit non-zero when
++the shipped table and the corpus disagree in any way that a shopper would feel.
++
++It compares, by brand key:
++  * staleness      - the file's own header names a last batch, and the corpus has moved past it
++  * coverage       - a live corpus brand missing from the app, or an app brand no longer live
++  * verdict        - the app's verdict against the corpus verdict
++  * tier           - the app's tier against the corpus tier
++  * aliases        - a corpus Arabic alias that the app's alias table does not carry
++
++Usage:
++  python3 check_app_corpus_agreement.py \
++      --app boycottBrandReference.js \
++      --merge-list rafeeq_tools/merge_list.txt \
++      [--aliases src/data/brandAliases.js]
++
++Exit 0 = agree. 1 = at least one disagreement (each category counted and the first few named).
++Exit 2 = an input could not be read.
++"""
++import argparse, json, os, re, sys, unicodedata
++
++VERDICT_OF_BO = {'yes': 'boycott', 'no': 'clear'}
++# The app's older tables used these verdict words for the same two outcomes.
++VERDICT_ALIASES = {'boycott': 'boycott', 'clear': 'clear', 'yes': 'boycott', 'no': 'clear',
++                   'primary': 'boycott', 'press': 'boycott', 'identity': 'clear'}
++
++
++def name_key(s):
++    s = re.sub(r'\s*/\s*.*$', '', s or '')
++    s = re.sub(r'\s*\(.*?\)', '', s)
++    s = re.sub(r'^\s*egyptian\s+', '', s, flags=re.I)
++    s = re.sub(r'\s+egypt\s*$', '', s, flags=re.I)
++    orig = s
++    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
++    k = re.sub(r'[^a-z0-9]', '', s.lower())
++    if k:
++        return k
++    # Arabic-only names have no ascii key: fall back to the folded name so the key is never empty
++    f = unicodedata.normalize('NFKD', orig or '')
++    f = ''.join(c for c in f if not unicodedata.category(c).startswith('M'))
++    f = re.sub('[أإآٱ]', 'ا', f).replace('ى', 'ي').replace('ة', 'ه').lower()
++    return re.sub(r'[^\w]', '', f)
++
++
++def slug(s):
++    base = re.sub(r'\s*/\s*.*$', '', s or '')
++    base = re.sub(r'\s*\(.*?\)', '', base)
++    base = unicodedata.normalize('NFKD', base).encode('ascii', 'ignore').decode()
++    base = re.sub(r'[^A-Za-z0-9]+', '-', base).strip('-').lower()
++    return base or 'brand'
++
++
++def read_js(path, export_hint=None):
++    """Return (value, header_lines) for an `export const NAME = <json>;` module."""
++    text = open(path, encoding='utf-8').read()
++    header = [l for l in text.splitlines() if l.strip().startswith('//')]
++    m = None
++    if export_hint:
++        m = re.search(r'export\s+const\s+%s\s*=\s*' % re.escape(export_hint), text)
++    if not m:
++        m = re.search(r'export\s+const\s+\w+\s*=\s*', text)
++    if not m:
++        raise ValueError('no `export const` found in %s' % path)
++    i = m.end()
++    opener = text[i]
++    if opener not in '[{':
++        raise ValueError('export in %s is not an array or object' % path)
++    closer = ']' if opener == '[' else '}'
++    depth, j, in_str, esc = 0, i, False, False
++    while j < len(text):
++        c = text[j]
++        if in_str:
++            if esc:
++                esc = False
++            elif c == '\\':
++                esc = True
++            elif c == '"':
++                in_str = False
++        elif c == '"':
++            in_str = True
++        elif c == opener:
++            depth += 1
++        elif c == closer:
++            depth -= 1
++            if depth == 0:
++                break
++        j += 1
++    return json.loads(text[i:j + 1]), header
++
++
++def load_corpus(merge_list):
++    rows = {}
++    for f in open(merge_list).read().split():
++        d = json.load(open(f))
++        for r in (d.get('rows') or (d if isinstance(d, list) else [])):
++            if isinstance(r, dict) and r.get('id'):
++                rows[r['id']] = r
++    live = [r for r in rows.values() if (r.get('action') or '') != 'retire']
++    live.sort(key=lambda r: r['id'])
++    last = os.path.basename(open(merge_list).read().split()[-1])
++    return live, last
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument('--app', required=True, help="the app's bundled table (boycottBrandReference.js)")
++    ap.add_argument('--merge-list', default='rafeeq_tools/merge_list.txt')
++    ap.add_argument('--aliases', help="the app's alias table (brandAliases.js), if it is a separate file")
++    ap.add_argument('--pins', help='alias_pins.json: folded Arabic alias -> the one brand that keeps it')
++    ap.add_argument('--show', type=int, default=8, help='how many examples to name per category')
++    a = ap.parse_args()
++
++    try:
++        live, last_patch = load_corpus(a.merge_list)
++    except Exception as e:
++        print('unreadable corpus: %s' % e)
++        return 2
++    try:
++        app_rows, header = read_js(a.app, 'boycottBrandReference')
++    except Exception as e:
++        print('unreadable app table: %s' % e)
++        return 2
++    alias_table = {}
++    alias_source = 'the bundled table'
++    if a.aliases:
++        if not os.path.exists(a.aliases):
++            print('alias table %s does not exist' % a.aliases)
++            return 2
++        try:
++            alias_table, _ = read_js(a.aliases)
++            alias_source = os.path.basename(a.aliases)
++        except Exception as e:
++            print('unreadable alias table: %s' % e)
++            return 2
++
++    if not isinstance(app_rows, list):
++        print('app table is not a list of brands')
++        return 2
++
++    fails = 0
++
++    # 0. guard: every live corpus row's verdict must agree with the class of its tier
++    try:
++        _t = open(a.app, encoding='utf-8').read()
++        _m = re.search(r'export\s+const\s+BOYCOTT_TIERS\s*=\s*', _t)
++        _tiers, _ = (json.JSONDecoder().raw_decode(_t[_m.end():]) if _m else (None, 0))
++    except Exception:
++        _tiers = None
++    if _tiers:
++        _yes = {'boycott', 'primary', 'press'}
++        _bad = [r for r in live if r.get('tier') not in _tiers or ((_tiers[r['tier']].get('kind') in _yes) != (r.get('bo') == 'yes'))]
++        if _bad:
++            fails += 1
++            print('FAIL tier-class: %d corpus rows whose verdict disagrees with their tier class (or unknown tier)' % len(_bad))
++            for r in _bad[:a.show]:
++                print('       %s %s: bo=%s tier=%s' % (r['id'], r['name'], r.get('bo'), r.get('tier')))
++        else:
++            print('ok   tier-class: all %d live rows have a verdict that matches their tier class' % len(live))
++    else:
++        print('warn tier-class: BOYCOTT_TIERS not readable from the app file, guard skipped')
++
++    # 1. staleness, read from the file's own header
++    stated = None
++    for line in header:
++        m = re.search(r'built from \d+ files ending (\S+?)\.?$', line.strip())
++        if m:
++            stated = m.group(1)
++    if stated and stated != last_patch:
++        fails += 1
++        print('FAIL stale: the app table was built from files ending %s, the corpus now ends %s'
++              % (stated, last_patch))
++    elif stated:
++        print('ok   staleness: the app table was built from %s, which is where the corpus ends' % stated)
++    else:
++        print('warn staleness: the app table carries no build header, so staleness cannot be read from it')
++
++    # 2. coverage
++    # Match on the folded display name, not the app's brand key: the app's keys are its own
++    # (some carry Arabic characters, some were inherited from an older export), so a key-to-key
++    # comparison reports coverage failures that are really naming differences.
++    by_key, by_name = {}, {}
++    for e in app_rows:
++        k = e.get('brandKey') or slug(e.get('displayName') or '')
++        by_key[k] = e
++        by_name.setdefault(name_key(e.get('displayName') or ''), e)
++    corpus_by_key, corpus_by_name, dup = {}, {}, []
++    for r in live:
++        nk = name_key(r.get('name') or '')
++        k = nk or slug(r.get('name') or '')
++        if k in corpus_by_key:
++            dup.append((k, r['id']))
++        corpus_by_key[k] = r
++        corpus_by_name.setdefault(nk, r)
++    missing_in_app = [r for k, r in corpus_by_name.items() if k not in by_name]
++    extra_in_app = [k for k in by_name if k not in corpus_by_name]
++    if missing_in_app or extra_in_app:
++        fails += 1
++        print('FAIL coverage: %d live corpus brands missing from the app, %d app brands not live in the corpus'
++              % (len(missing_in_app), len(extra_in_app)))
++        for r in missing_in_app[:a.show]:
++            print('       missing from app:', r['id'], '|', r['name'])
++        for k in extra_in_app[:a.show]:
++            print('       not in corpus:', k, '|', by_name[k].get('displayName'))
++    else:
++        print('ok   coverage: %d brands in both' % len(corpus_by_name))
++
++    # 3. verdict and 4. tier, on the keys both sides hold
++    v_bad, t_bad = [], []
++    for k, r in corpus_by_name.items():
++        e = by_name.get(k)
++        if not e:
++            continue
++        want = VERDICT_OF_BO.get(r.get('bo'), r.get('bo'))
++        got = VERDICT_ALIASES.get(str(e.get('verdict') or '').strip().lower(), e.get('verdict'))
++        if want != got:
++            v_bad.append((r['id'], r['name'], want, e.get('verdict'), e.get('tier'), r.get('tier')))
++        if (r.get('tier') or '') != (e.get('tier') or ''):
++            t_bad.append((r['id'], r['name'], r.get('tier'), e.get('tier')))
++    if v_bad:
++        fails += 1
++        print('FAIL verdict: %d brands the app renders with a different verdict than the corpus' % len(v_bad))
++        for i, n, want, got, atier, ctier in v_bad[:a.show]:
++            print('       %s %s: corpus %s (%s), app %s (tier %s)' % (i, n, want, ctier, got, atier))
++    else:
++        print('ok   verdict: every shared brand renders the corpus verdict')
++    if t_bad:
++        fails += 1
++        print('FAIL tier: %d brands with a different tier string' % len(t_bad))
++        for i, n, ct, at in t_bad[:a.show]:
++            print('       %s %s: corpus %s, app %s' % (i, n, ct, at))
++    else:
++        print('ok   tier: every shared brand carries the corpus tier')
++
++    # 5. aliases
++    pins = {}
++    if a.pins:
++        try:
++            pins = {k: v for k, v in json.load(open(a.pins)).items() if not k.startswith('_')}
++        except Exception as e:
++            print('unreadable pins file: %s' % e)
++            return 2
++    def fold(v):
++        v = unicodedata.normalize('NFKD', str(v)).replace('+', 'plus')
++        v = ''.join(c for c in v if not unicodedata.category(c).startswith('M'))
++        v = re.sub('[أإآٱ]', 'ا', v).replace('ى', 'ي').replace('ة', 'ه').lower()
++        return re.sub(r'[^\w]', '', v)
++    a_bad = []
++    for k, r in corpus_by_name.items():
++        e = by_name.get(k) or {}
++        have = list(e.get('arabicAliases') or [])
++        bk = e.get('brandKey') or k
++        if bk in alias_table:
++            v = alias_table[bk]
++            have += list(v if isinstance(v, list) else [v])
++        if k in alias_table:
++            v = alias_table[k]
++            have += list(v if isinstance(v, list) else [v])
++        want = [x for x in (r.get('aliases') or []) if re.search('[\u0600-\u06FF]', x)]
++        if not want and re.search('[\u0600-\u06FF]', r.get('name') or ''):
++            want = [p.strip() for p in re.split(r'[/(),]', r['name']) if re.search('[\u0600-\u06FF]', p)]
++        want = [x for x in want if not (pins.get(fold(x)) and pins[fold(x)] != k)]   # pinned away on purpose
++        gone = [x for x in want if x not in have]
++        if gone:
++            a_bad.append((r['id'], r['name'], gone))
++    if a_bad:
++        fails += 1
++        print('FAIL aliases: %d brands whose corpus Arabic name is not in %s' % (len(a_bad), alias_source))
++        for i, n, gone in a_bad[:a.show]:
++            print('       %s %s: missing %s' % (i, n, ', '.join(gone)))
++    else:
++        print('ok   aliases: every corpus Arabic name reaches %s' % alias_source)
++
++    if pins:
++        p_bad = []
++        owners = {}
++        for k, v in alias_table.items():
++            for x in [k] + list(v if isinstance(v, list) else [v]):
++                owners.setdefault(fold(x), set()).add(k)
++        for al, win in pins.items():
++            have = owners.get(al, set())
++            if win not in alias_table or al not in {fold(x) for x in [win] + list(alias_table.get(win, []))}:
++                p_bad.append('pin %s: winner %s does not carry it' % (al, win))
++            for other in sorted(have - {win}):
++                p_bad.append('pin %s: also on %s (belongs only to %s)' % (al, other, win))
++        if p_bad:
++            fails += 1
++            print('FAIL pins: %d' % len(p_bad))
++            for x in p_bad[:a.show]:
++                print('       ' + x)
++        else:
++            print('ok   pins: %d pinned aliases each live on exactly one brand' % len(pins))
++    if dup:
++        print('note %d corpus rows share a brand key with an earlier row (first: %s)' % (len(dup), dup[0]))
++    print()
++    print('RESULT: %s' % ('DISAGREE - %d categories failed' % fails if fails else 'the app and the corpus agree'))
++    return 1 if fails else 0
++
++
++if __name__ == '__main__':
++    sys.exit(main())
+diff --git a/scripts/not_ruled_rule.py b/scripts/not_ruled_rule.py
+new file mode 100644
+index 0000000..91e34bc
+--- /dev/null
++++ b/scripts/not_ruled_rule.py
+@@ -0,0 +1,72 @@
++"""Drop not_ruled entries the corpus already answers.
++
++An entry is answered when every brand named in it has a live corpus row that carries the
++thing the entry was waiting for:
++  alias-gap     -> the row carries at least one Arabic alias
++  duplicate / collision / decision / verdict-gap -> the row carries a verdict and a source
++                   that is neither a marketplace/search page nor a known directory
++  owner-source-gap -> never auto-dropped: the row exists but the source class was ruled out
++"""
++import re, importlib.util, os
++from urllib.parse import urlparse
++
++MARKET = ('amazon.', 'noon.com', 'jumia.', 'talabat.', 'instashop.', 'carrefouregypt.com',
++          'spinneys-egypt.com', 'btech.com', 'elmenus.', 'souq.', 'ebay.', 'aliexpress.',
++          'google.', 'bing.com', 'as-export.com', 'yellowpages')
++
++def is_weak(u):
++    p = urlparse(u or ''); host = p.netloc.lower(); path = (p.path + '?' + p.query).lower()
++    return any(m in host for m in MARKET) or '/search' in path or 'keyword=' in path or 'search?' in path or '/s?' in path or 'q=' in path
++
++def classify(reason):
++    r = reason or ''
++    if 'Arabic' in r and ('rendering' in r or 'string' in r or 'name' in r or 'too short' in r):
++        return 'alias-gap'
++    if 'duplicate' in r: return 'duplicate'
++    if 'collision' in r: return 'collision'
++    if 'R-01' in r or 'Main' in r or 'ruling' in r or 'BDS tiers' in r or 'owner conflict' in r:
++        return 'decision'
++    if 'directory' in r or 'as-export' in r or 'corporate page' in r or 'filing' in r:
++        return 'owner-source-gap'
++    return 'verdict-gap'
++
++def _base(n):
++    return re.sub(r'\s*\(.*?\)\s*$', '', n.split(' / ')[0]).strip()
++
++def apply(not_ruled, live_rows, name_key):
++    bynk = {}
++    for r in live_rows:
++        bynk.setdefault(name_key(_base(r['name'])), r)
++        for a in (r.get('aliases') or []):
++            if a: bynk.setdefault(name_key(a), r)
++    kept, dropped = [], []
++    for x in not_ruled:
++        kind = x.get('kind') or classify(x.get('reason', ''))
++        x = dict(x, kind=kind)
++        whole = re.sub(r'\s*\([^)]*\)\s*$', '', x['name'])
++        parts = [_base(p) for p in re.split(r'[,/]', whole) if p.strip()]
++        rows = [bynk.get(name_key(p)) for p in parts]
++        if kind in ('duplicate', 'collision'):
++            # A duplicate or collision entry is about two answers for one brand. Once the
++            # corpus holds a single answer, the entry is settled even when the second half
++            # of its name (an Arabic or parenthetical variant) does not resolve on its own.
++            hit = [bynk.get(name_key(p)) for p in parts]
++            hit = [r for r in hit if r]
++            if hit and all((r.get('bo') in ('yes', 'no')) and not is_weak((r.get('sources') or [''])[0]) for r in hit) and len({r.get('bo') for r in hit}) == 1:
++                kept_or_dropped = (dropped, [r['id'] for r in hit])
++                dropped.append((dict(x, kind=kind), [r['id'] for r in hit]))
++                continue
++        answered = bool(parts) and all(rows)
++        if answered and kind == 'decision':
++            answered = False
++        if answered:
++            if kind == 'alias-gap':
++                answered = all(any(re.search('[\u0600-\u06FF]', a or '') for a in (r.get('aliases') or [])) for r in rows)
++            elif kind == 'owner-source-gap':
++                answered = False
++            else:
++                answered = all((r.get('bo') in ('yes', 'no')) and not is_weak((r.get('sources') or [''])[0]) for r in rows)
++                if answered and kind in ('duplicate', 'collision'):
++                    answered = len({r.get('bo') for r in rows}) == 1
++        (dropped if answered else kept).append((x, [r['id'] for r in rows if r]))
++    return kept, dropped
+diff --git a/scripts/templates/boycottTiers.js b/scripts/templates/boycottTiers.js
+new file mode 100644
+index 0000000..68b471a
+--- /dev/null
++++ b/scripts/templates/boycottTiers.js
+@@ -0,0 +1,95 @@
++// The tier vocabulary, committed as a file so the generator needs no previous table.
++export const BOYCOTT_TIERS = {
++  "owner-ruling": {
++    "ar": "مقاطعة وفق التصنيف المعتمد",
++    "en": "Boycotted under the adopted classification",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "us-parent-rule": {
++    "ar": "شركة أمريكية أو مملوكة لشركة أمريكية ، مقاطعة وفق قاعدة التصنيف المعتمدة (الأمريكي أو الإسرائيلي = مقاطعة)",
++    "en": "American company or owned by an American parent, boycotted under the adopted classification rule",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "albadeel-boycott-list": {
++    "ar": "مدرجة كمقاطعة في دليل البدائل (albadeel.org)",
++    "en": "Listed as boycotted in the albadeel.org alternatives guide",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "community-boycott-list": {
++    "ar": "مدرجة كمقاطعة في قوائم مجتمعية أو تقارير منظمات، مش هدف أولوية رسمي لـ BDS",
++    "en": "Listed as boycotted on community lists or NGO reports; not an official BDS priority target",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "egypt-boycott-americana": {
++    "ar": "مقاطعة موثقة في مصر لمشغّل الامتياز أمريكانا (الجزيرة نت)",
++    "en": "Documented boycott in Egypt of the franchise operator Americana (Al Jazeera)",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "egypt-local-verified": {
++    "ar": "شركة مصرية مملوكة لمصريين، ومش مدرجة في المراجع اللي بنعتمد عليها",
++    "en": "Egyptian-owned company, not listed in the references we rely on",
++    "kind": "clear",
++    "tone": "clear"
++  },
++  "not-boycotted-verified": {
++    "ar": "ملكية غير أمريكية ومش مرتبطة بالاحتلال، ومش مدرجة في دليل BDS ولا قوائم الصحف المصرية اللي بنعتمد عليها",
++    "en": "Non-American ownership with no link to the occupation; not in the BDS guide or the Egyptian press lists we rely on",
++    "kind": "clear",
++    "tone": "clear"
++  },
++  "brand-identity": {
++    "ar": "مصدر للتعريف بالشركة أو العلامة فقط؛ مش حكم مقاطعة",
++    "en": "Company or brand identity source only; not a campaign verdict",
++    "kind": "identity",
++    "tone": "unknown"
++  },
++  "bds-priority": {
++    "ar": "على قائمة BDS ذات الأولوية",
++    "en": "On the BDS priority list",
++    "kind": "primary",
++    "tone": "boycott"
++  },
++  "bds-grassroots": {
++    "ar": "ضمن حملات شعبية تدعمها BDS",
++    "en": "Grassroots campaign supported by BDS",
++    "kind": "primary",
++    "tone": "boycott"
++  },
++  "bds-pressure": {
++    "ar": "ضمن أهداف ضغط BDS",
++    "en": "BDS pressure target; BDS calls for pressure, including boycotts where reasonable alternatives exist",
++    "kind": "primary",
++    "tone": "pressure"
++  },
++  "egypt-press-documented": {
++    "ar": "ذكرها تقرير صحفي عن أثر المقاطعة في مصر (2025-09-07)",
++    "en": "Named in a press report on the boycott in Egypt (2025-09-07)",
++    "kind": "press",
++    "publishedAt": "2025-09-07",
++    "tone": "unknown"
++  },
++  "egypt-press-reported-list": {
++    "ar": "ظهرت في قوائم متداولة نقلتها صحيفة (2023-11-04). قديمة ومش مصدر الحملة",
++    "en": "Appeared on circulated lists reported by a newspaper (2023-11-04). Older, not the campaign source",
++    "kind": "press",
++    "publishedAt": "2023-11-04",
++    "tone": "unknown"
++  },
++  "israeli-registered-subsidiary": {
++    "ar": "للشركة شركة مسجلة أو مصانع قائمة في إسرائيل (فرع إسرائيلي)",
++    "en": "Company has a registered subsidiary or active plants in Israel",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "rafeeq-verified-family-policy": {
++    "ar": "علامة تابعة لمجموعة مقاطعة، سلسلة ملكيتها متحققة",
++    "en": "Brand of a boycotted group, ownership chain verified",
++    "kind": "boycott",
++    "tone": "boycott"
++  }
++}
+diff --git a/scripts/templates/brandAliases.template.js b/scripts/templates/brandAliases.template.js
+new file mode 100644
+index 0000000..49b5b04
+--- /dev/null
++++ b/scripts/templates/brandAliases.template.js
+@@ -0,0 +1,39 @@
++export const BRAND_ALIASES = {
++}
++const aliasKey = value => String(value || '').normalize('NFKD').replace(/\+/g, 'plus').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')
++export const normalizeBrandAlias = aliasKey
++// Build once. Classification runs for whole catalog pages; rescanning and normalizing
++// every alias inside every reference comparison blocks the UI thread on entry.
++// Built once from the shipped table. An alias more than one brand claims is not evidence for either one:
++// resolving it to whichever brand happens to appear first in the table is an inference, so it resolves to
++// nothing instead and the product shows no verdict, which is the rule the app already applies to any brand
++// it cannot place. The set is built from the shipped table, never from a corpus file.
++export function buildAliasIndex(entries) {
++  const canonicalByAlias = new Map(), aliasesByCanonical = new Map(), owners = new Map()
++  for (const [name, aliases] of Object.entries(entries)) {
++    const canonical = aliasKey(name)
++    if (!aliasesByCanonical.has(canonical)) aliasesByCanonical.set(canonical, [name, ...aliases])
++    for (const value of [name, ...aliases]) {
++      const key = aliasKey(value)
++      if (!canonicalByAlias.has(key)) canonicalByAlias.set(key, canonical)
++      if (!owners.has(key)) owners.set(key, new Set())
++      owners.get(key).add(canonical)
++    }
++  }
++  const ambiguous = new Set([...owners].filter(([, claimants]) => claimants.size > 1).map(([key]) => key))
++  const resolve = value => {
++    const key = aliasKey(value)
++    return ambiguous.has(key) ? key : (canonicalByAlias.get(key) || key)
++  }
++  return { canonicalByAlias, aliasesByCanonical, ambiguous, resolve }
++}
++const aliasIndex = buildAliasIndex(BRAND_ALIASES)
++export const ambiguousAliases = () => [...aliasIndex.ambiguous]
++export function canonicalBrandKey(value) {
++  return aliasIndex.resolve(value)
++}
++export function brandAliasesFor(searchText) {
++  return [...(aliasIndex.aliasesByCanonical.get(canonicalBrandKey(searchText)) || [])]
++}
++
++
+diff --git a/scripts/templates/brandReference.template.js b/scripts/templates/brandReference.template.js
+new file mode 100644
+index 0000000..f1afdf5
+--- /dev/null
++++ b/scripts/templates/brandReference.template.js
+@@ -0,0 +1,101 @@
++import { IDENTITY_BRAND_REFERENCE } from './companyIdentityReference.js'
++
++// Brand-level reference, kept apart from product identity rows. Each row: who names the brand, their link and the date we checked it.
++// A brand missing here means we do not have enough information, not that it is safe. Ethical Consumer carry-over is excluded (not re-verified).
++export const BOYCOTT_TIERS = {
++  "owner-ruling": {
++    "ar": "مقاطعة وفق التصنيف المعتمد",
++    "en": "Boycotted under the adopted classification",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "us-parent-rule": {
++    "ar": "شركة أمريكية أو مملوكة لشركة أمريكية ، مقاطعة وفق قاعدة التصنيف المعتمدة (الأمريكي أو الإسرائيلي = مقاطعة)",
++    "en": "American company or owned by an American parent, boycotted under the adopted classification rule",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "albadeel-boycott-list": {
++    "ar": "مدرجة كمقاطعة في دليل البدائل (albadeel.org)",
++    "en": "Listed as boycotted in the albadeel.org alternatives guide",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "community-boycott-list": {
++    "ar": "مدرجة كمقاطعة في قوائم مجتمعية أو تقارير منظمات، مش هدف أولوية رسمي لـ BDS",
++    "en": "Listed as boycotted on community lists or NGO reports; not an official BDS priority target",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "egypt-boycott-americana": {
++    "ar": "مقاطعة موثقة في مصر لمشغّل الامتياز أمريكانا (الجزيرة نت)",
++    "en": "Documented boycott in Egypt of the franchise operator Americana (Al Jazeera)",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "egypt-local-verified": {
++    "ar": "شركة مصرية مملوكة لمصريين، ومش مدرجة في المراجع اللي بنعتمد عليها",
++    "en": "Egyptian-owned company, not listed in the references we rely on",
++    "kind": "clear",
++    "tone": "clear"
++  },
++  "not-boycotted-verified": {
++    "ar": "ملكية غير أمريكية ومش مرتبطة بالاحتلال، ومش مدرجة في دليل BDS ولا قوائم الصحف المصرية اللي بنعتمد عليها",
++    "en": "Non-American ownership with no link to the occupation; not in the BDS guide or the Egyptian press lists we rely on",
++    "kind": "clear",
++    "tone": "clear"
++  },
++  "brand-identity": {
++    "ar": "مصدر للتعريف بالشركة أو العلامة فقط؛ مش حكم مقاطعة",
++    "en": "Company or brand identity source only; not a campaign verdict",
++    "kind": "identity",
++    "tone": "unknown"
++  },
++  "bds-priority": {
++    "ar": "على قائمة BDS ذات الأولوية",
++    "en": "On the BDS priority list",
++    "kind": "primary",
++    "tone": "boycott"
++  },
++  "bds-grassroots": {
++    "ar": "ضمن حملات شعبية تدعمها BDS",
++    "en": "Grassroots campaign supported by BDS",
++    "kind": "primary",
++    "tone": "boycott"
++  },
++  "bds-pressure": {
++    "ar": "ضمن أهداف ضغط BDS",
++    "en": "BDS pressure target; BDS calls for pressure, including boycotts where reasonable alternatives exist",
++    "kind": "primary",
++    "tone": "pressure"
++  },
++  "egypt-press-documented": {
++    "ar": "ذكرها تقرير صحفي عن أثر المقاطعة في مصر (2025-09-07)",
++    "en": "Named in a press report on the boycott in Egypt (2025-09-07)",
++    "kind": "press",
++    "publishedAt": "2025-09-07",
++    "tone": "unknown"
++  },
++  "egypt-press-reported-list": {
++    "ar": "ظهرت في قوائم متداولة نقلتها صحيفة (2023-11-04). قديمة ومش مصدر الحملة",
++    "en": "Appeared on circulated lists reported by a newspaper (2023-11-04). Older, not the campaign source",
++    "kind": "press",
++    "publishedAt": "2023-11-04",
++    "tone": "unknown"
++  },
++  "israeli-registered-subsidiary": {
++    "ar": "للشركة شركة مسجلة أو مصانع قائمة في إسرائيل (فرع إسرائيلي)",
++    "en": "Company has a registered subsidiary or active plants in Israel",
++    "kind": "boycott",
++    "tone": "boycott"
++  },
++  "rafeeq-verified-family-policy": {
++    "ar": "علامة تابعة لمجموعة مقاطعة، سلسلة ملكيتها متحققة",
++    "en": "Brand of a boycotted group, ownership chain verified",
++    "kind": "boycott",
++    "tone": "boycott"
++  }
++}
++export const BOYCOTT_BRAND_REFERENCE = [
++]
++
+diff --git a/src/utils/transportPriceDates.js b/src/utils/transportPriceDates.js
+new file mode 100644
+index 0000000..95f6467
+--- /dev/null
++++ b/src/utils/transportPriceDates.js
+@@ -0,0 +1,36 @@
++// Which dates a transport price section is allowed to claim.
++// transportPrices.index.json carries one scalar travelDate/fetchedAt pair plus a per-set pair.
++// The scalar pair is the BUS values only: meta.dateScope says the 19,393 train rows are dated
++// 2026-12-02 and must never be labelled with the bus date. This module is the one place that
++// decides, so a component cannot reach for the scalar and get away with it.
++const str = v => (v == null ? '' : String(v))
++const pair = s => ({ travelDate: str(s && s.travelDate), fetchedAt: str(s && s.fetchedAt) })
++const same = (a, b) => a.travelDate === b.travelDate && a.fetchedAt === b.fetchedAt
++
++export function priceSets (index) {
++  const meta = (index && index.meta) || {}
++  const sets = meta.sets || {}
++  // Buses fall back to the scalar pair: the scalar pair IS the bus pair.
++  const buses = pair(sets.buses).travelDate
++    ? pair(sets.buses)
++    : { travelDate: str(meta.travelDateBuses || meta.travelDate), fetchedAt: str(meta.fetchedAtBuses || meta.fetchedAt) }
++  // Trains never fall back to the scalar pair. An empty pair means "not dated", and the
++  // component then makes no date claim rather than an untrue one.
++  const trains = pair(sets.trains).travelDate
++    ? pair(sets.trains)
++    : { travelDate: str(meta.travelDateTrains), fetchedAt: str(meta.fetchedAtTrains) }
++  return { buses, trains, disagree: !same(buses, trains) }
++}
++
++export function priceDatesFor (index, kind) {
++  const sets = priceSets(index)
++  const own = kind === 'train' ? sets.trains : sets.buses
++  return { ...own, kind: kind === 'train' ? 'train' : 'bus', disagree: sets.disagree, buses: sets.buses, trains: sets.trains }
++}
++
++// The localStorage version key. It must differ between two sets that carry different dates,
++// otherwise one set's cached rows can be served under the other set's date line.
++export function snapshotKey (index, kind) {
++  const d = priceDatesFor(index, kind)
++  return d.travelDate + '|' + d.fetchedAt
++}
+diff --git a/src/utils/vaultBackupGuard.js b/src/utils/vaultBackupGuard.js
+new file mode 100644
+index 0000000..1272bf5
+--- /dev/null
++++ b/src/utils/vaultBackupGuard.js
+@@ -0,0 +1,59 @@
++// The vault is the one part of the app whose only copy is on the phone, so the one moment it can be
++// lost without a word is the moment something is about to erase the device. These three functions are
++// the whole guard: whether to ask, what to say, and how to remember that the user already exported.
++//
++// Nothing here touches the vault or the screen. It takes a count and a timestamp and answers, so it
++// can be tested in node and called from the delete flow and from the vault screen.
++
++// When the user last exported a vault backup. Absent means never, which is the case that matters.
++export const VAULT_BACKUP_MARK_KEY = 'rfq_vault_backup_at'
++
++// A backup older than this is worth mentioning again on the vault screen. Long enough not to nag.
++export const BACKUP_STALE_DAYS = 30
++
++const DAY_MS = 24 * 60 * 60 * 1000
++
++const read = (storage, key) => {
++  try { return storage?.getItem ? storage.getItem(key) : null } catch { return null }
++}
++
++export function lastVaultBackupAt(storage) {
++  const value = Number(read(storage, VAULT_BACKUP_MARK_KEY))
++  return Number.isFinite(value) && value > 0 ? value : 0
++}
++
++export function markVaultBackup(storage, now = Date.now()) {
++  try { storage?.setItem?.(VAULT_BACKUP_MARK_KEY, String(now)); return true } catch { return false }
++}
++
++// Ask before erasing when there is something to lose and nothing recent to fall back on. A user with
++// no documents is never stopped, and a user who exported this morning is not asked twice.
++export function shouldWarnBeforeWipe({ documents = 0, lastBackupAt = 0, now = Date.now(), staleDays = BACKUP_STALE_DAYS } = {}) {
++  const count = Number(documents) || 0
++  if (count <= 0) return false
++  const last = Number(lastBackupAt) || 0
++  if (!last) return true
++  return now - last > staleDays * DAY_MS
++}
++
++// Egyptian colloquial, and the count reads the way a person says it: واحد, مستندين, ٣-١٠ مستندات,
++// eleven and up takes the singular again. Western digits throughout.
++const documentsPhrase = (count) => {
++  if (count === 1) return 'مستند واحد'
++  if (count === 2) return 'مستندين'
++  if (count >= 3 && count <= 10) return `${count} مستندات`
++  return `${count} مستند`
++}
++
++// The one line to show before the vault is erased, or nothing when there is nothing to warn about.
++export function wipeWarningLine(documents = 0) {
++  const count = Number(documents) || 0
++  if (count <= 0) return null
++  return `عندك ${documentsPhrase(count)} في الخزنة، والنسخة الوحيدة على التليفون. نزّل نسخة احتياطية الأول؟`
++}
++
++// The quieter line for the vault screen, for a user who has documents and has not exported in a while.
++export function staleBackupLine({ documents = 0, lastBackupAt = 0, now = Date.now(), staleDays = BACKUP_STALE_DAYS } = {}) {
++  if (!shouldWarnBeforeWipe({ documents, lastBackupAt, now, staleDays })) return null
++  return 'آخر نسخة احتياطية من الخزنة قديمة. نزّل نسخة جديدة تحسباً لأي حاجة.'
++}
+diff --git a/src/utils/vaultWipeGuard.js b/src/utils/vaultWipeGuard.js
+new file mode 100644
+index 0000000..88bba25
+--- /dev/null
++++ b/src/utils/vaultWipeGuard.js
+@@ -0,0 +1,39 @@
++// The one place that knows how many documents are actually in the vault, so the delete-account path
++// does not have to reach into IndexedDB itself. The decision and the wording live in
++// vaultBackupGuard.js, which is pure and tested; this file is only the adapter that reads the store.
++//
++// Why the caller asks with window.confirm and not with the app's own dialog: this check sits in front
++// of the one action in the app that destroys documents, and a system dialog in a WebView cannot be
++// styled, delayed, covered or dismissed by anything the app does later. A second styled modal would
++// need new state in App.jsx, and a safety check that depends on plumbing nobody has read is how the
++// original hole got there. The confirm text names both buttons for the same reason: "OK" and "Cancel"
++// alone do not say which one erases the vault.
++//
++// What would replace it: the app's ConfirmModal, but only after the guard is proven in place, and
++// only if the modal can carry two sentences and a danger style. That is a polish change. If it is
++// ever swapped, keep the property that makes this safe: the check runs before wipeVault(), never
++// after, and a "no" returns from deleteAccount without erasing anything.
++import { vaultTransaction, VAULT_DOCUMENTS } from './vaultStorage.js'
++import { lastVaultBackupAt, shouldWarnBeforeWipe, wipeWarningLine } from './vaultBackupGuard.js'
++
++// A count that cannot be read is treated as "nothing to lose" only because the caller must never be
++// blocked from deleting an account by a storage error; the wipe itself would fail the same way.
++export async function vaultDocumentCount() {
++  try {
++    const count = await vaultTransaction(VAULT_DOCUMENTS, 'readonly', (store) => store.count())
++    return Number(count) || 0
++  } catch {
++    return 0
++  }
++}
++
++// What a destructive action should ask before it erases the vault: null when there is nothing to
++// lose or a recent copy exists, otherwise the count and the sentence to put in front of the user.
++export async function vaultWipeGuard(storage = globalThis.localStorage) {
++  const documents = await vaultDocumentCount()
++  if (!shouldWarnBeforeWipe({ documents, lastBackupAt: lastVaultBackupAt(storage) })) return null
++  const line = wipeWarningLine(documents)
++  // The dialog has two buttons and neither of them says what it does, so the text says it for them.
++  const confirmText = `${line} موافق: احذف من غير نسخة. إلغاء: ارجع ونزّل النسخة الأول.`
++  return { documents, line, confirmText }
++}
+diff --git a/tests/transportPriceDates.test.mjs b/tests/transportPriceDates.test.mjs
+new file mode 100644
+index 0000000..a26cb80
+--- /dev/null
++++ b/tests/transportPriceDates.test.mjs
+@@ -0,0 +1,49 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { readFileSync } from 'node:fs'
++import { priceSets, priceDatesFor, snapshotKey } from '../src/utils/transportPriceDates.js'
++
++const idx = JSON.parse(readFileSync('src/data/transportPrices.index.json', 'utf8'))
++const comp = readFileSync('src/components/TransportPrices.jsx', 'utf8')
++
++test('each kind is dated by its own set, never by the scalar pair', () => {
++  for (const [kind, key] of [['bus', 'buses'], ['train', 'trains']]) {
++    const set = idx.meta.sets[key]
++    assert.ok(set && set.travelDate, 'index must carry meta.sets.' + key)
++    const d = priceDatesFor(idx, kind)
++    assert.equal(d.travelDate, set.travelDate, kind + ' travel date')
++    assert.equal(d.fetchedAt, set.fetchedAt, kind + ' read date')
++  }
++})
++
++test('the two sets really do disagree in this snapshot, so the rule has teeth', () => {
++  assert.notEqual(idx.meta.travelDate, idx.meta.sets.trains.travelDate)
++  assert.ok(priceSets(idx).disagree)
++})
++
++test('every set the index carries is covered by priceSets', () => {
++  const s = priceSets(idx)
++  for (const key of Object.keys(idx.meta.sets)) {
++    assert.equal(s[key].travelDate, idx.meta.sets[key].travelDate, key)
++    assert.equal(s[key].fetchedAt, idx.meta.sets[key].fetchedAt, key)
++  }
++})
++
++test('the cache key differs between two sets with different dates', () => {
++  assert.notEqual(snapshotKey(idx, 'bus'), snapshotKey(idx, 'train'))
++})
++
++test('trains are never dated from the scalar pair when the set is missing', () => {
++  const noSet = { meta: { travelDate: '2026-12-07', fetchedAt: '2026-12-05', sets: {} } }
++  assert.equal(priceDatesFor(noSet, 'train').travelDate, '')
++  assert.equal(priceDatesFor(noSet, 'bus').travelDate, '2026-12-07')
++})
++
++test('the component never reads the scalar dates directly', () => {
++  assert.ok(!/index\.meta\.travelDate/.test(comp), 'TransportPrices.jsx must not read index.meta.travelDate; use priceDatesFor')
++  assert.ok(!/index\.meta\.fetchedAt/.test(comp), 'TransportPrices.jsx must not read index.meta.fetchedAt; use priceDatesFor')
++})
++
++test('the component names both sets when their dates differ', () => {
++  assert.ok(/disagree/.test(comp), 'the amber line must name both sets when they disagree')
++})
+diff --git a/tests/vaultBackupGuard.test.mjs b/tests/vaultBackupGuard.test.mjs
+new file mode 100644
+index 0000000..d882426
+--- /dev/null
++++ b/tests/vaultBackupGuard.test.mjs
+@@ -0,0 +1,52 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import {
++  shouldWarnBeforeWipe, wipeWarningLine, staleBackupLine, markVaultBackup, lastVaultBackupAt,
++  VAULT_BACKUP_MARK_KEY, BACKUP_STALE_DAYS,
++} from '../src/utils/vaultBackupGuard.js'
++
++const memoryStorage = (values = {}) => {
++  const map = new Map(Object.entries(values))
++  return { getItem: (k) => (map.has(k) ? map.get(k) : null), setItem: (k, v) => map.set(k, String(v)), map }
++}
++
++test('a user with documents and no export is asked before anything is erased', () => {
++  assert.equal(shouldWarnBeforeWipe({ documents: 3, lastBackupAt: 0 }), true)
++})
++
++test('a user with nothing in the vault is never stopped', () => {
++  assert.equal(shouldWarnBeforeWipe({ documents: 0, lastBackupAt: 0 }), false)
++  assert.equal(wipeWarningLine(0), null)
++})
++
++test('a recent export is not asked about twice', () => {
++  const now = Date.parse('2026-12-05T10:00:00.000Z')
++  assert.equal(shouldWarnBeforeWipe({ documents: 4, lastBackupAt: now - 2 * 86400000, now }), false)
++  assert.equal(shouldWarnBeforeWipe({ documents: 4, lastBackupAt: now - (BACKUP_STALE_DAYS + 1) * 86400000, now }), true)
++})
++
++test('the line says the copy is only on the phone, in Egyptian Arabic and Western digits', () => {
++  assert.equal(wipeWarningLine(1), 'عندك مستند واحد في الخزنة، والنسخة الوحيدة على التليفون. نزّل نسخة احتياطية الأول؟')
++  assert.equal(wipeWarningLine(2), 'عندك مستندين في الخزنة، والنسخة الوحيدة على التليفون. نزّل نسخة احتياطية الأول؟')
++  assert.equal(wipeWarningLine(7), 'عندك 7 مستندات في الخزنة، والنسخة الوحيدة على التليفون. نزّل نسخة احتياطية الأول؟')
++  assert.equal(wipeWarningLine(25), 'عندك 25 مستند في الخزنة، والنسخة الوحيدة على التليفون. نزّل نسخة احتياطية الأول؟')
++  assert.equal(/[٠-٩]/.test(wipeWarningLine(25)), false)
++})
++
++test('the vault screen line appears only when there is something to lose and nothing recent', () => {
++  const now = Date.parse('2026-12-05T10:00:00.000Z')
++  assert.equal(staleBackupLine({ documents: 0, now }), null)
++  assert.equal(staleBackupLine({ documents: 2, lastBackupAt: now - 86400000, now }), null)
++  assert.equal(staleBackupLine({ documents: 2, lastBackupAt: 0, now }), 'آخر نسخة احتياطية من الخزنة قديمة. نزّل نسخة جديدة تحسباً لأي حاجة.')
++})
++
++test('an export is remembered, and a storage that refuses it does not throw', () => {
++  const storage = memoryStorage()
++  const at = Date.parse('2026-12-05T10:00:00.000Z')
++  assert.equal(lastVaultBackupAt(storage), 0)
++  assert.equal(markVaultBackup(storage, at), true)
++  assert.equal(storage.getItem(VAULT_BACKUP_MARK_KEY), String(at))
++  assert.equal(lastVaultBackupAt(storage), at)
++  assert.equal(markVaultBackup({ setItem: () => { throw new Error('full') } }), false)
++  assert.equal(lastVaultBackupAt(null), 0)
++})
+-- 
+2.34.1
