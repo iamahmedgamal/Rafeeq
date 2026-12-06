@@ -235,7 +235,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button disabled={busy||imageBusy} onClick={()=>{setPreview(true);setReviewed(false)}}>معاينة</Button>
-        {draft.listed&&<Button disabled={busy} onClick={()=>{if(window.confirm('إخفاء المنتج مع الاحتفاظ بتاريخه؟\nالاسم: '+(draft.name||draft.nameEn||'بدون اسم')+'\nالهوية: '+draft.id+'\nالتصنيف المسجل: '+draft.classification+'\nإلغاء بدون أي تغيير.'))send('product_unpublish')}}>إيقاف عرض المنتج</Button>}
+        {draft.listed&&<Button disabled={busy} onClick={()=>{if(window.confirm('إخفاء المنتج مع الاحتفاظ بتاريخه؟\n الاسم: '+(draft.name||draft.nameEn||'بدون اسم')+'\n الهوية: '+draft.id+'\n التصنيف المسجل: '+draft.classification+'\n إلغاء بدون أي تغيير.'))send('product_unpublish')}}>إيقاف عرض المنتج</Button>}
         {suggestion&&<Button disabled={busy} onClick={()=>{if(window.confirm('ترفض الاقتراح ده؟'))send('product_reject')}}>رفض الاقتراح</Button>}
       </div>
       {preview&&(normalized?<div className="mt-3 space-y-2 rounded-xl bg-paper p-3 dark:bg-night">

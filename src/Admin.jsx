@@ -529,8 +529,8 @@ function AdminSession({s}){
     const targetUid=user360.u.uid,accountUid=auth.currentUser?.uid
     const snapshot=await getDocFromServer(doc(db,'communityProfiles',targetUid))
     if(!snapshot.exists())throw Error('ملف العضو مش موجود في القراءة الحالية.')
-    const profile=snapshot.data(),mode=patch.mode,verify=action==='admin_verify',label=verify?(patch.verified?'توثيق الحساب':'إلغاء توثيق الحساب'):({ban:'حظر العضو',unban:'فك الحظر والكتم',mute_24h:'كتم24 ساعة'})[mode]
-    if(!window.confirm(label+'\n'+(profile.displayName||profile.username||'بدون اسم')+'\n'+targetUid+'\nالحالة الحالية: '+(profile.banned?'محظور':'غير محظور')+' · الكتم: '+(profile.mutedUntil||'غير مسجل')+' · التوثيق: '+(profile.isVerified?'نعم':'لا')+'\n'+(verify?'تغيير علامة التوثيق فقط.':mode==='unban'?'بيتشال الحظر والكتم الحاليين.':mode==='ban'?'الحظر يستبدل الكتم الحالي.':'الكتم يستبدل الحظر الحالي ويبدأ من وقت الحفظ.')+'\nمفيش تغيير للنقاط أو حذف محتوى. القرار وسجل المراجعة يتحفظوا مع بعض. إلغاء من غير تغيير.'))return 'اتلغى إجراء العضو، مفيش تغيير.'
+    const profile=snapshot.data(),mode=patch.mode,verify=action==='admin_verify',label=verify?(patch.verified?'توثيق الحساب':'إلغاء توثيق الحساب'):({ban:'حظر العضو',unban:'فك الحظر والكتم',mute_24h:'كتم 24 ساعة'})[mode]
+    if(!window.confirm(label+'\n'+(profile.displayName||profile.username||'بدون اسم')+'\n'+targetUid+'\n الحالة الحالية: '+(profile.banned?'محظور':'غير محظور')+' · الكتم: '+(profile.mutedUntil||'غير مسجل')+' · التوثيق: '+(profile.isVerified?'نعم':'لا')+'\n'+(verify?'تغيير علامة التوثيق فقط.':mode==='unban'?'بيتشال الحظر والكتم الحاليين.':mode==='ban'?'الحظر يستبدل الكتم الحالي.':'الكتم يستبدل الحظر الحالي ويبدأ من وقت الحفظ.')+'\n مفيش تغيير للنقاط أو حذف محتوى. القرار وسجل المراجعة يتحفظوا مع بعض. إلغاء من غير تغيير.'))return 'اتلغى إجراء العضو، مفيش تغيير.'
     if(auth.currentUser?.uid!==accountUid)throw Error('جلسة الإدارة اتغيّرت.')
     const expected=verify?{expectedVerified:{exists:Object.hasOwn(profile,'isVerified'),value:profile.isVerified??null}}:{expectedModeration:{banned:profile.banned??null,mutedUntil:profile.mutedUntil??null}}
     const result=await adminApi('/api/community',{action,targetUid,...patch,...expected})
@@ -740,12 +740,12 @@ function AdminSession({s}){
           u360FormBaseline.current={displayName:cp.displayName||u.name||'',username:cp.username||'',customTag:customTagPatch(customTagText(cp.customTag),cp.customTag),avatarId:cp.avatarId||'av_1',frameId:cp.frameId||'default',points:cp.points??0,manualBadges:cp.manualBadges||[]};setU360SaveStatus('اتقرت بيانات الملف من الخادم، وبدأت مسودة جديدة.');return 'اتحدث ملف المستخدم من الخادم.'
         })}>إعادة قراءة ملف المستخدم</Button>
         {u360SaveStatus&&<p role="status" className="rounded-xl border border-brand/30 p-3 text-xs leading-6">{u360SaveStatus}</p>}
-        <p className="text-[11px] text-slate-500">الأعداد من البيانات المحمّلة، مش إجمالي نشاط الحساب. المنشورات20 في الدفعة مع تحميل التالي بترتيب الهوية، مش ترتيب زمني.</p>
+        <p className="text-[11px] text-slate-500">الأعداد من البيانات المحمّلة، مش إجمالي نشاط الحساب. المنشورات 20 في الدفعة مع تحميل التالي بترتيب الهوية، مش ترتيب زمني.</p>
         {u360Edit&&<div data-user-section="profile" className="scroll-mt-36 space-y-2.5 rounded-2xl border border-softgray p-3 dark:border-night-line">
           <p className="text-xs font-extrabold text-brand-deep dark:text-brand-mint">تخصيص الحساب (اختيار مرئي مباشر)</p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div><label className="mb-1 block text-[10px] font-bold text-slate-500">الاسم الظاهر</label><input className={inp} value={u360Edit.displayName} onChange={e=>setU360Edit({...u360Edit,displayName:e.target.value})} placeholder="الاسم الظاهر"/></div>
-            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">اسم المستخدم (@username)</label><input className={inp} dir="ltr" value={u360Edit.username} maxLength={64} onChange={e=>setU360Edit({...u360Edit,username:e.target.value})} placeholder="username"/><p className="mt-1 text-[10px] text-slate-500">للإدارة: من1 إلى64 حرف إنجليزي أو رقم أو شرطة سفلية. الحجز فريد ومش بيتقص تلقائياً.</p></div>
+            <div><label className="mb-1 block text-[10px] font-bold text-slate-500">اسم المستخدم (@username)</label><input className={inp} dir="ltr" value={u360Edit.username} maxLength={64} onChange={e=>setU360Edit({...u360Edit,username:e.target.value})} placeholder="username"/><p className="mt-1 text-[10px] text-slate-500">للإدارة: من 1 إلى 64 حرف إنجليزي أو رقم أو شرطة سفلية. الحجز فريد ومش بيتقص تلقائياً.</p></div>
             <div><label className="mb-1 block text-[10px] font-bold text-slate-500">لقب مخصص (Tag)</label><input className={inp} value={u360Edit.customTag} onChange={e=>setU360Edit({...u360Edit,customTag:e.target.value})} placeholder="مثال: مؤسس، خبير معتمد" maxLength={30}/></div>
             <div><label className="mb-1 block text-[10px] font-bold text-slate-500">نقاط المجتمع</label><input type="number" min="0" className={inp} value={u360Edit.points??0} onChange={e=>setU360Edit({...u360Edit,points:Number(e.target.value)||0})}/></div>
             <div className="sm:col-span-2"><label className="mb-1 block text-[10px] font-bold text-slate-500">إطار الصورة</label><select className={inp} value={u360Edit.frameId||'default'} onChange={e=>setU360Edit({...u360Edit,frameId:e.target.value})}>{AVATAR_FRAMES.map(fr=><option key={fr.id} value={fr.id}>{fr.label}</option>)}</select></div>
@@ -818,7 +818,7 @@ function AdminSession({s}){
             setU360SaveStatus('')
             const targetUid=user360.u.uid,afterForm={displayName:u360Edit.displayName,username:u360Edit.username,customTag:customTagPatch(u360Edit.customTag,user360.cp?.customTag),avatarId:u360Edit.avatarId,frameId:u360Edit.frameId||'default',points:Number(u360Edit.points)||0,manualBadges:u360Edit.badges.split(',').map(s=>s.trim()).filter(Boolean)},patch=profilePatch(u360FormBaseline.current||{},afterForm,user360.cp||{})
             if(!Object.keys(patch.after).length)return 'مفيش تعديل في الملف للحفظ.'
-            if(!window.confirm('مراجعة تعديل ملف المستخدم: '+targetUid+'\nالحقول المتغيرة فقط. أي تغيير متزامن يوقف الحفظ.\n'+JSON.stringify({before:patch.expected,after:patch.after},null,2)))return 'اتلغى حفظ الملف، المسودة محفوظة.'
+            if(!window.confirm('مراجعة تعديل ملف المستخدم: '+targetUid+'\n الحقول المتغيرة فقط. أي تغيير متزامن يوقف الحفظ.\n'+JSON.stringify({before:patch.expected,after:patch.after},null,2)))return 'اتلغى حفظ الملف، المسودة محفوظة.'
             const result=await adminApi('/api/community',{action:'admin_update_user',targetUid,...patch.after,expectedProfile:patch.expected,pointsReason:'تعديل إداري من لوحة التحكم ملف المستخدم'})
             if(!result.ok){setU360SaveStatus(result.error||'فشل التحديث');throw Error(result.error||'فشل التحديث')}
             setUser360(x=>x?.u.uid===targetUid?{...x,cp:result.profile}:x);if(u360Target.current===targetUid)u360FormBaseline.current=afterForm
@@ -828,7 +828,7 @@ function AdminSession({s}){
         <div data-user-section="posts" className="scroll-mt-36"><h4 className="mb-2 text-sm font-extrabold">نشاط المجتمع</h4></div>
         {postsStatus==='loading'&&<p role="status" className="text-xs text-slate-500">جاري تحميل منشورات المستخدم…</p>}
         {postsStatus==='error'&&<p role="status" className="text-xs text-rose-700 dark:text-rose-300">دفعة منشورات المستخدم ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين.</p>}
-        <div className="flex flex-wrap gap-2"><Button disabled={postsStatus==='loading'} onClick={()=>loadUserPosts(false)}>تحديث منشورات المستخدم</Button>{userPosts?.uid===selectedUserUid&&userPosts.more&&<Button disabled={postsStatus==='loading'} onClick={()=>loadUserPosts(true)}>تحميل20 منشور تالي بالهوية</Button>}</div>
+        <div className="flex flex-wrap gap-2"><Button disabled={postsStatus==='loading'} onClick={()=>loadUserPosts(false)}>تحديث منشورات المستخدم</Button>{userPosts?.uid===selectedUserUid&&userPosts.more&&<Button disabled={postsStatus==='loading'} onClick={()=>loadUserPosts(true)}>تحميل 20 منشور تالي بالهوية</Button>}</div>
         {postsStatus==='ready'&&!u360Posts.length&&<p className="text-xs">مفيش منشورات في القراءة المؤكدة.</p>}
         {!!u360Posts.length&&<div><p className="text-xs font-bold mb-1">منشورات المستخدم المحمّلة ({u360Posts.length}،20 في الدفعة بترتيب الهوية، مش الأحدث):</p>
           {u360Posts.map(p=><div key={p.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-[11px] dark:bg-night">
@@ -838,7 +838,7 @@ function AdminSession({s}){
               if(!snapshot.exists())throw Error('المنشور مش موجود في القراءة الحالية.')
               const post=snapshot.data()
               if(post.uid!==selectedUserUid)throw Error('كاتب المنشور مش الحساب المفتوح. مفيش قرار اتبعت.')
-              if(!window.confirm('تأكيد حذف منشور المستخدم: '+(post.title||'بدون عنوان')+'\nالهوية: '+p.id+'\nالكاتب: '+post.uid+'\nالحالة: '+(post.status||'غير مسجلة')+'\n'+(post.body||'')+'\nهيختفي من المجتمع، وسجل الإدارة يظل محفوظًا. إلغاء بدون أي تغيير.'))return 'اتلغى حذف المنشور، مفيش تغيير.'
+              if(!window.confirm('تأكيد حذف منشور المستخدم: '+(post.title||'بدون عنوان')+'\n الهوية: '+p.id+'\n الكاتب: '+post.uid+'\n الحالة: '+(post.status||'غير مسجلة')+'\n'+(post.body||'')+'\n هيختفي من المجتمع، وسجل الإدارة يظل محفوظًا. إلغاء بدون أي تغيير.'))return 'اتلغى حذف المنشور، مفيش تغيير.'
               if(auth.currentUser?.uid!==accountUid)throw Error('جلسة الإدارة اتغيّرت.')
               const result=await adminApi('/api/community',{action:'admin_moderate',targetType:'post',postId:p.id,status:'deleted',expectedContent:Object.fromEntries(['status','title','body','uid'].map(key=>[key,post[key]??null]))})
               if(!result.ok)throw new Error(result.error||'تعذر حذف المنشور')
@@ -850,7 +850,7 @@ function AdminSession({s}){
         {d.paymentsLoaded&&<div><p className="text-xs font-bold mb-1">طلبات الدفع في العينة ({(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).length}):</p>
           {(d.payReqs||[]).filter(r=>r.uid===user360.u.uid).map(r=><div key={r.id} className="flex items-center justify-between gap-2 rounded bg-cream p-1.5 mb-1 text-[11px] dark:bg-night"><div className="min-w-0"><p className="font-bold">{r.planLabel||r.plan} · {r.amount} {r.currency} · <span className={r.status==='approved'?'text-emerald-600':r.status==='rejected'?'text-rose-600':'text-amber-600'}>{r.status||'pending'}</span></p>{(r.payerAccount||r.txRef)&&<p className="text-[10px] text-slate-500 truncate">{r.payerAccount||''} {r.txRef?`· ${r.txRef}`:''}</p>}</div>{isReceiptImage(r.receiptData)&&<img src={r.receiptData} alt="إيصال" className="h-10 w-10 shrink-0 rounded-lg border object-cover"/>}</div>)}
         </div>}
-        {can(s,'tickets')&&<div data-user-section="tickets" className="scroll-mt-36"><p className="text-xs font-bold mb-1">التذاكر في العينة ({d.ticketsLoaded?(d.tickets||[]).filter(x=>x.uid===user360.u.uid).length:'غير متاحة'}، المعروض لحد5):</p>
+        {can(s,'tickets')&&<div data-user-section="tickets" className="scroll-mt-36"><p className="text-xs font-bold mb-1">التذاكر في العينة ({d.ticketsLoaded?(d.tickets||[]).filter(x=>x.uid===user360.u.uid).length:'غير متاحة'}، المعروض لحد 5):</p>
           {(d.tickets||[]).filter(x=>x.uid===user360.u.uid).slice(0,5).map(x=><p key={x.id} className="text-[11px] rounded bg-cream p-1.5 mb-1 dark:bg-night">[{x.status}] {(x.text||'').slice(0,90)}</p>)}
         </div>}
         <div className="pt-2 border-t border-softgray dark:border-night-line">

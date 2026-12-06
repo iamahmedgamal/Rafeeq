@@ -21,10 +21,10 @@ export default function ConsularGuideEditor({ items, ready, busy, propose, setMe
       if (old?.patch[key] || JSON.stringify(value) !== JSON.stringify(base)) patch[key] = value
     }
     const next = upsertContentItem(items, { kind: 'consularGuide', itemId: target.id, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate })
-    if (!next) { setMessage('راجع التغيير ومصدر HTTPS وتاريخ غير مستقبلي. كل نص حتى600حرف، والخطوات من1إلى20سطرًا.'); return }
+    if (!next) { setMessage('راجع التغيير ومصدر HTTPS وتاريخ غير مستقبلي. كل نص حتى 600 حرف، والخطوات من 1 إلى 20 سطرًا.'); return }
     propose({ schemaVersion: 1, items: next.items }, target.title)
   }
-  return <Card title="دليل الخدمات القنصلية" subtitle="نفس8بنود الدليل، من غير تغيير الهوية أو العنوان أو الرسوم أو بيانات بعثة. المصدر يخص الحقول المعدّلة بس، ومش تعميم للشروط على كل البلاد.">
+  return <Card title="دليل الخدمات القنصلية" subtitle="نفس 8 بنود الدليل، من غير تغيير الهوية أو العنوان أو الرسوم أو بيانات بعثة. المصدر يخص الحقول المعدّلة بس، ومش تعميم للشروط على كل البلاد.">
     <Field label="بند الخدمة القنصلية"><select aria-label="بند الخدمة القنصلية" className={inputCls} value={pick} disabled={busy} onChange={event => { if (abandon()) setPick(event.target.value) }}><option value="">اختار الخدمة...</option>{CONSULAR_SERVICES_GUIDE.map(row => <option key={row.id} value={row.id}>{row.title}</option>)}</select></Field>
     {target && <div className="mt-3 grid gap-3"><p data-testid="consular-guide-identity" className="rounded-xl bg-paper p-3 text-xs font-bold leading-6 dark:bg-night">{target.title}</p>
       {[['docs','أوراق الخدمة القنصلية'],['steps','خطوات الخدمة القنصلية (سطر لكل خطوة)'],['note','ملاحظة الخدمة القنصلية']].map(([key,label])=><Field key={key} label={label}><textarea className={textareaCls} rows={4} disabled={busy} maxLength={key==='steps'?undefined:600} value={form[key]} onChange={event=>set(key,event.target.value)}/></Field>)}

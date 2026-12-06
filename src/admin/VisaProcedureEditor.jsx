@@ -24,7 +24,7 @@ export default function VisaProcedureEditor({ items, ready, busy, propose, setMe
       if (old?.patch[key] || JSON.stringify(value) !== JSON.stringify(target.base[key].map(row => row.text))) patch[key] = value
     }
     const next = upsertContentItem(items, { kind: 'visaProcedure', countryId: target.countryId, typeId: target.typeId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate })
-    if (!next) { setMessage('راجع التغيير ومصدر HTTPS وتاريخ قراءة غير مستقبلي. كل قائمة من1إلى20سطرًا، وكل سطر حتى600حرف.'); return }
+    if (!next) { setMessage('راجع التغيير ومصدر HTTPS وتاريخ قراءة غير مستقبلي. كل قائمة من 1 إلى 20 سطرًا، وكل سطر حتى 600 حرف.'); return }
     propose({ schemaVersion: 1, items: next.items }, `${target.label}: خطوات وجهة تقديم`)
   }
   return <Card title="خطوات وجهة تقديم التأشيرة" subtitle="نفس الدول والأنواع الموجودة. الخطوات وجهة التقديم فقط، من غير تغيير أهلية أو أوراق أو رسوم أو شروط طبية. المصدر والتاريخ يخصوا الحقول المعدّلة بس.">

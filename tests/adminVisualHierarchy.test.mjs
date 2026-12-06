@@ -7,7 +7,7 @@ test('user directory keeps auth, quota and partial result boundaries visible bes
  for(const text of ['للمالك فقط','تأكيد Google حديث','100 حساب','كل قراءة تستهلك','مفيش تحميل تلقائي'])assert.ok(auth.includes(text),text)
  for(const text of ['DIRECTORY_SCAN_BLOCK','DIRECTORY_SCAN_PAGE','مش حسابات Auth','النتائج جزئية','حصة Firebase','مفيش متابعة تلقائية'])assert.ok(search.includes(text),text)
  assert.ok(auth.includes('<details'));assert.ok(search.includes('<details'))
- assert.ok(auth.includes('رابط الاستكمال صالح10 دقايق'))
+ assert.ok(auth.includes('رابط الاستكمال صالح 10 دقايق'))
  assert.ok(search.includes('الإضافات أو التغييرات أثناء المسح'))
 })
 test('long dashboard section names wrap without changing navigation or hiding full labels',()=>{

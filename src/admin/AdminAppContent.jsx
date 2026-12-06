@@ -186,7 +186,7 @@ export default function AdminAppContent() {
     if (form.steps.trim() && lines(form.steps).join('\n') !== (base.steps || []).join('\n')) patch.steps = lines(form.steps)
     if (form.note.trim() && form.note.trim() !== (base.note || '')) patch.note = form.note.trim()
     const next = upsertContentItem(items, { kind: 'variants', serviceId: target.serviceId, variantId: target.variantId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() })
-    if (!next) { setMessage('راجع التغيير والمصدر والتاريخ. النص حتى600 حرف والقائمة حتى20 سطر.'); return }
+    if (!next) { setMessage('راجع التغيير والمصدر والتاريخ. النص حتى 600 حرف والقائمة حتى 20 سطر.'); return }
     propose({ schemaVersion: 1, items: next.items }, itemTitle({ kind: 'variants', ...target }))
   }
   const publish = async () => {

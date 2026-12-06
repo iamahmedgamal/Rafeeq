@@ -27,7 +27,7 @@ export default function VariantLogisticsEditor({ items, ready, busy, propose, se
       patch.fees = form.fees
     }
     const next = upsertContentItem(items, { kind: 'variantLogistics', serviceId: target.serviceId, variantId: target.variantId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate.trim() })
-    if (!next) { setMessage('راجع التغيير والمصدر HTTPS والتاريخ. الرسوم من1إلى12صفًا، وكل صف لازم وصف ومبلغ أو نص وحالة. حالة المبلغ المؤرّخ تتطلب نطاق gov.eg ومبلغًا رقميًا واحدًا، من غير نطاق أو جمع رسوم.'); return }
+    if (!next) { setMessage('راجع التغيير والمصدر HTTPS والتاريخ. الرسوم من 1 إلى 12 صفًا، وكل صف لازم وصف ومبلغ أو نص وحالة. حالة المبلغ المؤرّخ تتطلب نطاق gov.eg ومبلغًا رقميًا واحدًا، من غير نطاق أو جمع رسوم.'); return }
     propose({ schemaVersion: 1, items: next.items }, `${target.base.name}: رسوم وتقديم ومدة`)
   }
   return <Card title="رسوم وتقديم ومدة نوع الطلب" subtitle="حالات الطلب الأصلية والإضافات المحفوظة، بدون إنشاء هوية من النموذج ده أو تعديل شروط طبية. حذف حالة إضافية يزيل لوجستياتها في نفس المراجعة. التغيير هنا مستقل عن الأوراق والخطوات. كتابة مبلغ لا تعني التحقق منه.">

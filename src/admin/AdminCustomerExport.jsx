@@ -201,7 +201,7 @@ export default function AdminCustomerExport() {
         <div className="flex flex-wrap gap-2">
           <Button onClick={recheck} disabled={busy}>تأكيد الدخول بجوجل</Button>
           <Button type="submit" variant="primary" disabled={busy||!authAt}>{busy?'جاري التحضير…':'بدء التصدير'}</Button>
-          {resume&&<p className="text-xs leading-6">الاستكمال محفوظ داخل الصفحة والجلسة الحالية فقط، مش بعد إعادة التحميل. احفظ كل جزء قبل الاستكمال. المؤشر له مدة صلاحية45دقيقة من بداية التصدير. الاستكمال لنفس القسم والفترة والصيغة اللي بدأت بيهم، حتى لو غيّرت الاختيارات فوق. بداية جديدة تنشئ تصدير منفصل.</p>}
+          {resume&&<p className="text-xs leading-6">الاستكمال محفوظ داخل الصفحة والجلسة الحالية فقط، مش بعد إعادة التحميل. احفظ كل جزء قبل الاستكمال. المؤشر له مدة صلاحية 45 دقيقة من بداية التصدير. الاستكمال لنفس القسم والفترة والصيغة اللي بدأت بيهم، حتى لو غيّرت الاختيارات فوق. بداية جديدة تنشئ تصدير منفصل.</p>}
           {resume&&<Button onClick={()=>exportData(true)} disabled={busy||!authAt}>استكمال التصدير</Button>}
           {download&&<a href={download.url} download={download.name} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">تحميل الجزء الجاهز</a>}
         </div>
@@ -219,7 +219,7 @@ export default function AdminCustomerExport() {
           <span>{({ started:'بدأ',page:'دفعة',completed:'اكتمل',failed:'تعذر' })[row.status]||row.status} · {row.count} سجل</span>
         </li>)}
       </ul></>}
-      {auditMore&&<Button disabled={auditState==='loading'} onClick={()=>loadAudit(true)}>تحميل20 عملية أقدم</Button>}
+      {auditMore&&<Button disabled={auditState==='loading'} onClick={()=>loadAudit(true)}>تحميل 20 عملية أقدم</Button>}
     </Card>
     <Card title="البيانات المستثناة"><ul className="list-inside list-disc space-y-2 text-sm">{exclusions.map(item=><li key={item}>{item}</li>)}</ul></Card>
   </div>

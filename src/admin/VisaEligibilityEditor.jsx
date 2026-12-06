@@ -22,7 +22,7 @@ export default function VisaEligibilityEditor({ items, ready, busy, propose, set
     if (old?.patch.eligibility || eligibility !== target.base.eligibility.text) patch.eligibility = eligibility
     if (old?.patch.caveats || JSON.stringify(caveats) !== JSON.stringify(target.base.caveats || [])) patch.caveats = caveats
     const next = upsertContentItem(items, { kind: 'visaEligibility', countryId: target.countryId, typeId: target.typeId, patch, sourceUrl: form.sourceUrl.trim(), sourceDate: form.sourceDate })
-    if (!next) { setMessage('راجع تغيير الأهلية أو التنبيهات، مصدر HTTPS وتاريخ غير مستقبلي. النص حتى600حرف، والتنبيهات من1إلى20سطرًا.'); return }
+    if (!next) { setMessage('راجع تغيير الأهلية أو التنبيهات، مصدر HTTPS وتاريخ غير مستقبلي. النص حتى 600 حرف، والتنبيهات من 1 إلى 20 سطرًا.'); return }
     propose({ schemaVersion: 1, items: next.items }, `${target.label}: أهلية وتنبيهات`)
   }
   return <Card title="أهلية وتنبيهات التأشيرة" subtitle="نفس الدول والأنواع الموجودة. الأهلية والتنبيهات فقط، من غير تغيير أوراق أو خطوات أو رسوم أو فحص طبي أو علامات التجهيز. المصدر والتاريخ للحقول المعدّلة بس.">

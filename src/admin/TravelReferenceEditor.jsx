@@ -17,7 +17,7 @@ export default function TravelReferenceEditor({kind,items,ready,busy,propose,set
   if(!target)return
   const patch=Object.fromEntries(fields.filter(k=>selected[k]).map(k=>[k,k==='appointmentHours'?String(form[k]||'').split('\n').map(v=>v.trim()).filter(Boolean):String(form[k]||'').trim()]))
   const next=upsertContentItem(items,{kind,...target.keys,patch,sourceUrl:sourceUrl.trim(),sourceDate})
-  if(!next){setMessage('راجع الحقول المختارة والمصدرHTTPSوتاريخ القراءة غير المستقبلي. النصوص لحد600حرف. الهاتف والبريد وفترات الموعد لازم بصيغة صحيحة. مفيش حذف ضمني لحقل فاضي.');return}
+  if(!next){setMessage('راجع الحقول المختارة والمصدر HTTPSوتاريخ القراءة غير المستقبلي. النصوص لحد 600 حرف. الهاتف والبريد وفترات الموعد لازم بصيغة صحيحة. مفيش حذف ضمني لحقل فاضي.');return}
   propose({schemaVersion:1,items:next.items},`${target.label}: ${modeTitles[kind]}`)
  }
  return <Card title={modeTitles[kind]} subtitle="تعديل نصوص لنفس الهوية الموجودة فقط، مش إضافة جهة أو اعتماد مركز أو حجز. اختار الحقول اللي المصدر يغطيها. المصدر الجديد ما يثبتش باقي بيانات السجل. إزالة المنشور من مراجعة إزالة التعديل بالقائمة.">

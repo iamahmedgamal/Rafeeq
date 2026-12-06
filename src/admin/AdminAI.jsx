@@ -241,7 +241,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
                         </span>
                       </button>
                     </li>) })}
-                  {convScope==='all'&&allMore&&<li className="p-3"><Button className="w-full" disabled={busy} onClick={()=>loadConvs({more:true})}>تحميل150 محادثة إضافية</Button></li>}
+                  {convScope==='all'&&allMore&&<li className="p-3"><Button className="w-full" disabled={busy} onClick={()=>loadConvs({more:true})}>تحميل 150 محادثة إضافية</Button></li>}
                   {convScope==='recent'&&next && !activeQ && !forUid && <li className="p-3"><Button className="w-full" disabled={busy} onClick={() => loadConvs({ more: true })}>{busy ? 'جاري التحميل…' : 'تحميل محادثات أقدم'}</Button></li>}
                 </ul>}
             </div>
@@ -249,7 +249,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
               <Thread conv={opened} who={whoOf(opened)} onClose={() => setOpened(null)} onUser={() => openUser360(opened?.uid)} onAllForUser={() => filterUser(opened?.uid)} />
             </div>
           </div>
-          {convScope==='all'&&allMore&&!shown.length&&<Button disabled={busy} onClick={()=>loadConvs({more:true})}>تحميل150 محادثة إضافية</Button>}
+          {convScope==='all'&&allMore&&!shown.length&&<Button disabled={busy} onClick={()=>loadConvs({more:true})}>تحميل 150 محادثة إضافية</Button>}
         </Card>
         <p className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-400"><ShieldCheck size={12} />فتح أي محادثة بيتسجل في سجل التدقيق باسمك. المستخدمين متبلّغين في سياسة الخصوصية وجوه المساعد إن المحادثات بتتحفظ.</p>
       </>}
