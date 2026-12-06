@@ -30,7 +30,13 @@ test('every card under a group note is an undated page and nothing else', () => 
   assert.equal(runs.length > 0, true, 'no run carries a group note')
   for (const run of runs) {
     assert.equal(run.key, UNDATED_PAGE_KEY)
-    assert.equal(run.groupNote, UNDATED_PAGE_GROUP_NOTE)
+    // A run that is entirely Giza pages may name them; a run that also holds a Cairo page may not.
+    assert.equal(
+      run.groupNote,
+      run.rows.every((row) => String(row.type || '').includes('خطوط محافظة الجيزة ('))
+        ? UNDATED_PAGE_GROUP_NOTE
+        : UNDATED_PAGE_GENERIC_NOTE,
+    )
     assert.equal(run.rows.length > 1, true)
     for (const row of run.rows) {
       assert.equal(row.sourceDateUnrecorded, true, `${row.id} is under an undated note without the flag`)
@@ -43,7 +49,8 @@ test('every card under a group note is an undated page and nothing else', () => 
 
 test('every undated card either sits under a group note or carries the full sentence itself', () => {
   const undated = allBuses.filter((row) => row.sourceDateUnrecorded === true)
-  assert.equal(undated.length, 128)
+  // 128 undated Giza neighbourhood rows plus the 4 CTA rows whose own document prints no date.
+  assert.equal(undated.length, 132)
   const covered = new Set(
     groupBusRuns(allBuses)
       .filter((r) => r.groupNote)
@@ -65,11 +72,15 @@ test('every undated card either sits under a group note or carries the full sent
 })
 
 test('the group note names Giza only for a run that is entirely Giza pages', () => {
-  const giza = allBuses.filter((row) => row.sourceDateUnrecorded === true)
-  assert.equal(giza.every((row) => String(row.type || '').includes('خطوط محافظة الجيزة (')), true)
+  const undated = allBuses.filter((row) => row.sourceDateUnrecorded === true)
+  const gizaOnly = undated.filter((row) => String(row.type || '').includes('خطوط محافظة الجيزة ('))
+  assert.equal(gizaOnly.length, 128)
+  // The other undated rows are CTA rows from the undated bus document, and no run that holds one
+  // of them may name a governorate it does not belong to.
+  assert.equal(undated.length - gizaOnly.length, 4)
   for (const run of groupBusRuns(allBuses).filter((r) => r.groupNote)) {
-    assert.equal(run.groupNote, UNDATED_PAGE_GROUP_NOTE)
-    assert.equal(run.rows.every((row) => String(row.type || '').includes('خطوط محافظة الجيزة (')), true)
+    const allGiza = run.rows.every((row) => String(row.type || '').includes('خطوط محافظة الجيزة ('))
+    assert.equal(run.groupNote, allGiza ? UNDATED_PAGE_GROUP_NOTE : UNDATED_PAGE_GENERIC_NOTE)
   }
   const other = { id: 'x1', no: '9', type: 'خط هيئة النقل العام', sourceDateUnrecorded: true, currentOperationConfirmed: false }
   const runs = groupBusRuns([other, { ...other, id: 'x2' }])

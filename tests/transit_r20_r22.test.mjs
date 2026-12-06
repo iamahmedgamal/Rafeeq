@@ -22,9 +22,13 @@ test('Giza microbus half-pound fares', () => {
 })
 
 test('mb_hosary carries the 6 October table lines with the unnamed-stop caveat', () => {
-  const f = MICROBUS_HUBS.find(h => h.id === 'mb_hosary').fare
-  assert.match(f, /ميدان لبنان 17/)
-  assert.match(f, /مش مؤكد/)
+  // The table came from a news article, not from the governorate document itself, so the amounts
+  // are withheld and the hub prints no price. They stay in fareWithheld, caveat included.
+  const hub = MICROBUS_HUBS.find(h => h.id === 'mb_hosary')
+  assert.equal(hub.fare, 'حسب التعريفة')
+  assert.equal(hub.fareConfirmed, false)
+  assert.match(hub.fareWithheld.amounts, /ميدان لبنان 17/)
+  assert.match(hub.fareWithheld.amounts, /مش مؤكد/)
 })
 
 test('R24 Cairo hubs carry labelled line fares', () => {
