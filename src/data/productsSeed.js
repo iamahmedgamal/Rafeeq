@@ -124,8 +124,8 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "id": "seed_35",
     "listed": true,
-    "corpusId": "BX189-018",
-    "verdict": "no"
+    "corpusId": "BX324-003",
+    "verdict": "yes"
   },
   {
     "name": "مياه إيلانو الطبيعية (مصر)",
@@ -1597,7 +1597,7 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "alternatives": [],
     "corpusId": "BX158-001",
-    "verdict": "no"
+    "verdict": "yes"
   },
   {
     "name": "بيريل",
@@ -1623,7 +1623,7 @@ export const EGYPT_PRODUCTS_SEED = [
     ],
     "alternatives": [],
     "corpusId": "BX158-002",
-    "verdict": "no"
+    "verdict": "yes"
   },
   {
     "name": "مياه حياة",
