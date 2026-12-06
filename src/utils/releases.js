@@ -11,6 +11,9 @@ import { APP_RELEASE_NOTES } from './updater.js'
 export const MIN_SUPPORTED_FALLBACK = 398
 // Where the blocking screen sends someone when there is no APK link yet. A user told to update with no way to
 // update is worse than no prompt at all.
+// A Play install must never be sent to the APK page: sideloading is not the update path it was
+// given, and the store listing is. Kept beside the fallback so the two are read together.
+export const PLAY_LISTING_URL = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
 export const UPDATE_FALLBACK_URL = 'https://rafeeq-eg.pages.dev/install'
 
 export function decideUpdateUi({ currentBuild, remote, cfg = {}, dismissedBuild = 0, configRead = true }) {
