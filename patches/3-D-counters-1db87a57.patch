@@ -1,0 +1,170 @@
+diff --git a/api/community.js b/api/community.js
+index bbb9782..75093a0 100644
+--- a/api/community.js
++++ b/api/community.js
+@@ -3,6 +3,7 @@ import {profilePatchMatches} from '../src/admin/userProfilePatch.js'
+ import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
+ import {planBestAnswerReward,bestAnswerDeletionWrites} from '../server/_bestAnswerRewards.js'
+ import { adminPointsLedgerWrite } from '../server/_pointsLedger.js'
++import { profileCounterPatch } from '../server/_profileCounters.js'
+ import {displayNameValue,hasProfileIdentity} from '../src/utils/profileIdentity.js'
+ import { prepareOwnPostEdit } from '../server/_postEdits.js'
+ import { filterReviewWrite, FILTER_REVIEW_WARNING, resolveFilterReview } from '../server/_filterReview.js'
+@@ -936,7 +937,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
+ 
+     // Staff / Admin actions. The community admin tab is shown to staff with the "tickets"
+     // permission, so moderation uses it; granting Pro needs "settings".
+-    const staffPerm = action === 'admin_grant_pro' ? 'settings' : action === 'admin_edit_support_reply' ? 'tickets' : ['tickets', 'settings']
++    const staffPerm = action === 'admin_grant_pro' || action === 'admin_correct_counters' ? 'settings' : action === 'admin_edit_support_reply' ? 'tickets' : ['tickets', 'settings']
+     const staff = await requireStaff(req, staffPerm)
+     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+     const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
+@@ -1063,6 +1064,25 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
+       return res.status(200).json({ ok: true, profile: { ...cur, ...changes } })
+     }
+ 
++    if (action === 'admin_correct_counters') {
++      const { targetUid, counters, reason, expectedCounters } = req.body || {}
++      if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
++      const cRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
++      if (!cRes.ok) return res.status(404).json({ error: 'ملف العضو غير موجود في القراءة الحالية.' })
++      const currentRaw = await cRes.json(), cur = fromFsDoc(currentRaw)
++      let patch
++      try { patch = profileCounterPatch({ current: cur, next: counters, reason, actor: staff.email }) }
++      catch (error) { return res.status(400).json({ error: error.message }) }
++      if (expectedCounters && Object.keys(patch.audit.before).some(key => key !== 'badges' && Number(expectedCounters[key]) !== patch.audit.before[key])) return res.status(409).json({ error: 'العدّادات اتغيّرت بعد المراجعة. اقرأ الملف تاني.' })
++      const writes = [
++        partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { ...patch.fields, updatedAt: nowIso }, { updateTime: currentRaw.updateTime }),
++        { currentDocument: { exists: false }, update: { name: docName(`auditLog/${crypto.randomUUID()}`), fields: { ...toFsDoc(patch.audit), targetUid }, ts: { timestampValue: nowIso } } }
++      ]
++      const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
++      if (!r.ok) return res.status(409).json({ error: 'الملف اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.' })
++      return res.status(200).json({ ok: true, ...patch.fields })
++    }
++
+     if (action === 'admin_grant_pro') {
+       const { targetUid, days = 30 } = req.body || {}
+       if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
+diff --git a/server/_profileCounters.js b/server/_profileCounters.js
+new file mode 100644
+index 0000000..abd7545
+--- /dev/null
++++ b/server/_profileCounters.js
+@@ -0,0 +1,37 @@
++import { computeEarnedBadges } from '../src/utils/communityProfile.js'
++
++// Admin correction of the three denormalized profile counters. Every other writer of these fields
++// (api/community.js, server/_filterReview.js) only increments them, so a correction needs its own
++// explicit, audited path. The caller states the exact target values and a written reason; nothing
++// here decides what the right number is.
++const COUNTERS = ['postsCount', 'commentsCount', 'likesReceived']
++
++export function profileCounterPatch({ current, next, reason, actor }) {
++  const wanted = Object.keys(next || {})
++  if (!wanted.length) throw new Error('حدد على الأقل عدّاد واحد للتصحيح')
++  for (const field of wanted) if (!COUNTERS.includes(field)) throw new Error('الحقل «' + field + '» مش من العدّادات المسموح تصحيحها')
++  const cleaned = String(reason || '').trim()
++  if (cleaned.length < 3) throw new Error('سبب التصحيح مطلوب')
++  if (cleaned.length > 200) throw new Error('السبب أطول من200 حرف')
++  const fields = {}, before = {}, after = {}
++  for (const field of wanted) {
++    const value = next[field]
++    if (!Number.isInteger(value) || value < 0 || value > 1e6) throw new Error('قيمة العدّاد لازم تكون عدد صحيح من0')
++    const previous = Number(current?.[field]) || 0
++    if (value === previous) continue
++    fields[field] = value
++    before[field] = previous
++    after[field] = value
++  }
++  if (!Object.keys(fields).length) throw new Error('مفيش تغيير في العدّادات')
++  // The badges are earned from the same stats, so correcting the counters without them would leave a
++  // card reading zero posts with a first-post badge. Manual badges are kept by computeEarnedBadges.
++  const nextBadges = computeEarnedBadges({ ...(current || {}), ...fields })
++  const currentBadges = Array.isArray(current?.badges) ? current.badges : []
++  if (JSON.stringify(nextBadges) !== JSON.stringify(currentBadges)) {
++    fields.badges = nextBadges
++    before.badges = currentBadges
++    after.badges = nextBadges
++  }
++  return { fields, audit: { action: 'admin_profile_counters', actor, reason: cleaned, before, after } }
++}
+diff --git a/tests/adminProfileCounters.test.mjs b/tests/adminProfileCounters.test.mjs
+new file mode 100644
+index 0000000..26dd900
+--- /dev/null
++++ b/tests/adminProfileCounters.test.mjs
+@@ -0,0 +1,74 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import fs from 'node:fs'
++import {profileCounterPatch} from '../server/_profileCounters.js'
++
++const current={postsCount:9,commentsCount:13,likesReceived:1,points:23,badges:['first_post','helper_5','pro_supporter'],manualBadges:[],isPro:true}
++const base={current,next:{postsCount:0,commentsCount:0,likesReceived:0},reason:'  تصفير عدّادات محتوى تجريبي  ',actor:'iamahmedgamal.ag@gmail.com'}
++
++test('counter correction writes exactly the three counters, with before and after in the audit',()=>{
++  const patch=profileCounterPatch(base)
++  assert.deepEqual(patch.fields.postsCount,0)
++  assert.deepEqual(patch.fields.commentsCount,0)
++  assert.deepEqual(patch.fields.likesReceived,0)
++  assert.deepEqual(patch.audit.before,{postsCount:9,commentsCount:13,likesReceived:1,badges:['first_post','helper_5','pro_supporter']})
++  assert.deepEqual(patch.audit.after,{postsCount:0,commentsCount:0,likesReceived:0,badges:['pro_supporter']})
++  assert.equal(patch.audit.action,'admin_profile_counters')
++  assert.equal(patch.audit.reason,'تصفير عدّادات محتوى تجريبي')
++  assert.equal(patch.audit.actor,'iamahmedgamal.ag@gmail.com')
++  assert.ok(!('points' in patch.fields))
++})
++
++test('badges earned from the corrected stats are recomputed and manual badges survive',()=>{
++  const patch=profileCounterPatch({...base,current:{...current,manualBadges:['vip_supporter'],badges:['first_post','helper_5','vip_supporter']}})
++  assert.deepEqual(patch.fields.badges,['vip_supporter','pro_supporter'])
++  assert.deepEqual(patch.audit.before.badges,['first_post','helper_5','vip_supporter'])
++})
++
++test('badges are left out of the write when they do not change',()=>{
++  const patch=profileCounterPatch({...base,current:{...current,badges:['pro_supporter'],manualBadges:[]}})
++  assert.ok(!('badges' in patch.fields))
++  assert.ok(!('badges' in patch.audit.before))
++})
++
++test('a field that is not one of the three counters is refused',()=>{
++  assert.throws(()=>profileCounterPatch({...base,next:{postsCount:0,points:0}}),/مش من العدّادات/)
++  assert.throws(()=>profileCounterPatch({...base,next:{badges:[]}}),/مش من العدّادات/)
++  assert.throws(()=>profileCounterPatch({...base,next:{}}),/عدّاد واحد/)
++})
++
++test('negative, fractional, oversized and non-numeric values are refused',()=>{
++  assert.throws(()=>profileCounterPatch({...base,next:{postsCount:-1}}),/عدد صحيح/)
++  assert.throws(()=>profileCounterPatch({...base,next:{postsCount:1.5}}),/عدد صحيح/)
++  assert.throws(()=>profileCounterPatch({...base,next:{postsCount:'0'}}),/عدد صحيح/)
++  assert.throws(()=>profileCounterPatch({...base,next:{postsCount:1e7}}),/عدد صحيح/)
++  assert.throws(()=>profileCounterPatch({...base,next:{postsCount:null}}),/عدد صحيح/)
++})
++
++test('a written reason is required and a no-op is refused',()=>{
++  assert.throws(()=>profileCounterPatch({...base,reason:'   '}),/سبب التصحيح/)
++  assert.throws(()=>profileCounterPatch({...base,reason:'x'.repeat(201)}),/200/)
++  assert.throws(()=>profileCounterPatch({...base,next:{postsCount:9}}),/مفيش تغيير/)
++})
++
++test('only the counters that actually change are written',()=>{
++  const patch=profileCounterPatch({...base,next:{postsCount:0,likesReceived:1}})
++  assert.equal(patch.fields.postsCount,0)
++  assert.ok(!('commentsCount' in patch.fields))
++  assert.ok(!('likesReceived' in patch.fields))
++  assert.equal(patch.audit.before.postsCount,9)
++  assert.ok(!('commentsCount' in patch.audit.before))
++  // first_post is earned from postsCount, so it goes when the posts go; the other earned badges stay
++  assert.deepEqual(patch.fields.badges,['helper_5','pro_supporter'])
++})
++
++test('the staff action needs the settings permission and writes its audit row in the same commit',()=>{
++  const file=fs.readFileSync('api/community.js','utf8')
++  assert.ok(file.includes("action === 'admin_grant_pro' || action === 'admin_correct_counters' ? 'settings'"))
++  const block=file.split("if (action === 'admin_correct_counters')")[1].split("if (action === 'admin_grant_pro')")[0]
++  assert.ok(block.includes('profileCounterPatch'))
++  assert.ok(block.includes('expectedCounters'))
++  assert.ok(block.indexOf('auditLog/')<block.indexOf('`${base}:commit`'))
++  assert.ok(block.includes('updateTime: currentRaw.updateTime'))
++  assert.ok(!block.includes('adminPointsLedgerWrite'))
++})
