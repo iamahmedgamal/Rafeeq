@@ -576,6 +576,7 @@ function AdminSession({s}){
     ['live','التحكم المباشر','product',can(s,'settings')],
     ['releases','الإصدارات','product',can(s,'settings')],
     ['website','الموقع','product',can(s,'settings')],
+    ['social','بطاقات السوشيال','product',can(s,'settings')],
     ['siteContent','محتوى الموقع والقطارات','product',can(s,'settings')],
     ['appContent','محتوى الخدمات والأسرة والسفر','product',can(s,'settings')],
     ['cards','بطاقات رفيق','product',can(s,'settings')],
@@ -590,7 +591,7 @@ function AdminSession({s}){
   ].filter(x=>x[3])
   const NAV_GROUPS=[['today','النهارده'],['people','الناس'],['community','المجتمع والدعم'],['content','المحتوى'],['product','المنتج والموقع'],['revenue','الإيرادات'],['system','النظام']]
   const tabs=NAV.map(([k,l])=>[k,l])
-  const TAB_ICONS={export:Download,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,audio:Volume2,set:Settings}
+  const TAB_ICONS={export:Download,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
   const groups=[
     [lang==='ar'?'نظرة عامة':'Overview',['home']],
     [lang==='ar'?'المستخدمون والمجتمع':'Users & Community',['tickets','community']],
@@ -975,6 +976,10 @@ function AdminSession({s}){
               </div>
             </Card>}
 
+          </div>}
+
+          {tab==='social'&&can(s,'settings')&&<div className="space-y-4">
+            <PageHeader title="بطاقات السوشيال ميديا" subtitle="مولّد بوست جاهز للنشر بهوية رفيق: بتعمل صورة وتحمّلها، ومش إعداد من إعدادات الموقع." />
             <div className={card+' space-y-3'}>
               <h3 className="font-bold text-sm">مولّد بطاقات السوشيال ميديا التلقائي (Auto Social Media Card PNG 1080×1080)</h3>
               <p className="text-xs text-slate-500">صمّم وحمّل بوست سوشيال ميديا رسمي بهوية رفيق (أخضر نيلي + زمردي + ذهبي) جاهز للنشر على فيسبوك وإنستجرام بضغطة زر وبدون أي برامج تصميم.</p>
