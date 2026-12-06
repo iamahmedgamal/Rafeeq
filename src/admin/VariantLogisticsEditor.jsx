@@ -4,7 +4,7 @@ import { upsertContentItem, mergeVariantOverrides } from '../utils/appContent'
 import { Button, Card, Field, inputCls, textareaCls } from './ui'
 import DateInput from '../components/ui/DateInput.jsx'
 const baseTargets = Object.entries(VARIANTS).flatMap(([serviceId, rows]) => rows.filter(row => !row.goto).map(base => ({ serviceId, variantId: base.id, base })))
-const feeStates = { unconfirmed: 'غير مؤكدة', undated: 'غير مؤرخة', conflict: 'تعارض', current: 'مبلغ مؤرّخ من مصدر رسمي' }
+const feeStates = { unconfirmed: 'غير مؤكدة', undated: 'غير مؤرخة', conflict: 'تعارض', reported: 'مصدر صحفي', not_published: 'الجهة مش ناشرة تعريفة', current: 'مبلغ مؤرّخ من مصدر رسمي' }
 const blankFee = () => ({ label: '', price: '', state: 'unconfirmed' })
 export default function VariantLogisticsEditor({ items, ready, busy, propose, setMessage, abandon, markDirty }) {
   const [pick, setPick] = useState(''), [form, setForm] = useState({ online: '', duration: '', sourceUrl: '', sourceDate: '', fees: [] }), [feeEdit, setFeeEdit] = useState(false), [official, setOfficial] = useState(false)

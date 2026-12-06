@@ -77,7 +77,7 @@ export function validateOverrideItem(item) {
     else if (type === 'fees') {
       if (!Array.isArray(v) || !v.length || v.length > 12) return null
       const fees = v.map(row => {
-        if (!row || typeof row !== 'object' || Object.keys(row).some(key => !['label','price','state'].includes(key)) || !['current','unconfirmed','undated','conflict'].includes(row.state)) return null
+        if (!row || typeof row !== 'object' || Object.keys(row).some(key => !['label','price','state'].includes(key)) || !['current','unconfirmed','undated','conflict','reported','not_published'].includes(row.state)) return null
         const label = cleanString(row.label), price = cleanString(row.price)
         if (row.state === 'current' && (!price || !/^(?:0|[1-9]\d{0,6})(?:\.\d{1,2})?$/.test(price))) return null
         return label && price ? { label, price, state: row.state } : null

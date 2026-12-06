@@ -38,7 +38,7 @@ import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/google
 import {wipeVault} from './utils/vaultCrypto'
 import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
-import {feeEstimate,feeIsUnconfirmed,formatFeeRange,tripFeeTotals,feeShareLine} from './utils/fees'
+import {feeEstimate,feeIsUnconfirmed,feeStateTag,formatFeeRange,tripFeeTotals,feeShareLine} from './utils/fees'
 import {decideUpdateUi,releaseNotes,settleOfferedBuild,shouldShowWhatsNew} from './utils/releases'
 import OfficialSources from './components/OfficialSources'
 import IndependenceBanner from './components/IndependenceBanner'
@@ -134,7 +134,7 @@ const DOC_DEPS=[['ميلاد','birth-cert'],['بطاقة','id-card'],['قيد ع
 
 const lsJ=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch{return f}}
 const lsS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
-const feeTag=f=>{if(!feeIsUnconfirmed(f)||/غير مؤكد|بدون تاريخ|لم نحسم|تعارض/.test(`${f.label} ${f.price}`))return '';return f.state==='undated'?'بدون تاريخ':f.state==='conflict'?'تعارض':'غير مؤكد'}
+const feeTag=feeStateTag
 const feeNum=p=>{const n=parseInt(String(p).replace(/[^\d]/g,''),10);return isNaN(n)?null:n}
 const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
 

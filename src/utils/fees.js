@@ -53,6 +53,17 @@ export function formatFeeRange(range, lang = 'ar') {
 // Structured fee verification state. A fee entry carries `state`: 'current' means an official, dated
 // figure. Anything else, INCLUDING a missing state, is treated as unconfirmed (legacy unknown), so a bare
 // number is never promoted to a current price just because its text has no uncertainty words.
+// The tag a fee row carries on screen. One label per stored state, and a state with no label would print
+// its raw key, so every state the validator accepts has a line here and a test that says so.
+export function feeStateTag(fee) {
+  if (!feeIsUnconfirmed(fee) || /غير مؤكد|بدون تاريخ|لم نحسم|تعارض|مصدر صحفي|مش ناشرة/.test(`${fee.label} ${fee.price}`)) return ''
+  if (fee.state === 'undated') return 'بدون تاريخ'
+  if (fee.state === 'conflict') return 'تعارض'
+  if (fee.state === 'reported') return 'مصدر صحفي'
+  if (fee.state === 'not_published') return 'الجهة مش ناشرة تعريفة'
+  return 'غير مؤكد'
+}
+
 export function feeIsUnconfirmed(fee) {
   if (!fee) return true
   return fee.state !== 'current'
