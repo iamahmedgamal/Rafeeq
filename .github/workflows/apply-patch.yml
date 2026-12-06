@@ -1,4 +1,5 @@
 name: Apply patch
+# Manual only. This workflow is dispatched by hand; it must never fire on push.
 on:
   workflow_dispatch:
     inputs:
