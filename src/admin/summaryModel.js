@@ -17,6 +17,9 @@ export function parseSummary(payload) {
   // live: the server counted these on this open. False means this is a stored copy, and the strip says so.
   // reason: why a key could not be counted, so the screen can say it instead of showing a bare dash.
   const out = { asOf, live: payload?.live === true, reason: {} }
+  // The launch cutoff, so the strip can say which window each half of it covers instead of repeating it per cell.
+  const cutoff = when(payload?.cutoff ?? raw.cutoff)
+  if (Number.isFinite(cutoff)) out.cutoff = cutoff
   for (const k of KEYS) {
     out[k] = ok[k] === false ? null : num(raw[k])
     if (typeof why[k] === 'string' && why[k]) out.reason[k] = why[k]
@@ -46,6 +49,29 @@ export function nullState(value, reason = '') {
   if (!raw) return { text: 'مش مقروء', line: 'مش متاح', warn: false }
   if (isBlocked(raw)) return { text: 'مش مقروء', line: reasonText(raw), warn: false }
   return { text: 'مش مقروء', line: `مش متاح: ${reasonText(raw)}`, warn: true }
+}
+// The strip holds two windows: the account numbers are every record ever, the activity numbers start at launch.
+// One line names the split, so no number has to carry a disclaimer of its own.
+export function windowLine(s, zone) {
+  const cutoff = s && Number.isFinite(s.cutoff) ? new Date(s.cutoff) : null
+  if (!cutoff) return 'الحسابات: كل السجلات.'
+  let day = ''
+  try {
+    const tz = zone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo'
+    day = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: '2-digit', timeZone: tz }).format(cutoff)
+  } catch { day = '' }
+  // No terminal stop: in RTL a stop after a Latin date renders at the left edge and reads as if it led the line.
+  return day ? `الحسابات: كل السجلات. النشاط: منذ ${day}` : 'الحسابات: كل السجلات.'
+}
+// The users total counts records, not people: most of them are anonymous opens that nobody signed in to. The line
+// under it names only what is certain - the anonymous opens. It does not subtract them from the total and call the
+// rest registered, because that rest includes the legacy rows with no provider at all, and those are not accounts
+// we can vouch for. The cells above already carry the Google count and the unsplit count separately.
+export function accountSplit(s) {
+  const total = s ? s.usersTotal : null
+  const anonymous = s ? s.usersAnonymous : null
+  if (total == null || anonymous == null) return ''
+  return `منها ${anonymous} فتحة بلا تسجيل دخول`
 }
 // How many of the strip's numbers were actually read. A half-read strip must say so instead of looking complete.
 // Arabic spells out one and two, so the read side is written in words there and as a numeral from three up.

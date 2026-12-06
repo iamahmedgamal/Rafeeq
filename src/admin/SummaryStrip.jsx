@@ -1,5 +1,5 @@
 import { Badge, Card, fmtNum } from './ui'
-import { ageLabel, isStale, nullState, readCount, readLine } from './summaryModel.js'
+import { accountSplit, ageLabel, isStale, nullState, readCount, readLine, windowLine } from './summaryModel.js'
 
 const fmt = v => fmtNum(v)
 // Two populations, two rows. People and app activity are counted over different things, so one row holding users,
@@ -8,7 +8,7 @@ const GROUPS = [
   {
     title: 'الناس',
     items: [
-      ['usersTotal', 'كل المستخدمين', 'كل سجلات قاعدة البيانات، بلا حد زمني'],
+      ['usersTotal', 'سجلات الحساب', accountSplit],
       ['usersGoogle', 'حساب Google', ''],
       ['usersAnonymous', 'زوار بدون حساب', ''],
       ['usersPassword', 'بريد وكلمة سر', ''],
@@ -53,14 +53,15 @@ export default function SummaryStrip({ summary, state }) {
                       ? <p className="text-sm font-bold text-slate-500 dark:text-slate-400">{state.text}</p>
                       : <p className="rf-num text-xl font-bold">{fmt(s[key])}</p>}
                     {state && <p className={'text-[11px] leading-5 ' + (state.warn ? 'text-amber-700 dark:text-amber-300' : 'text-slate-400 dark:text-slate-500')}>{state.line}</p>}
-                    {foot && <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">{foot}</p>}
+                    {foot && <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">{typeof foot === 'function' ? foot(s) : foot}</p>}
                   </div>)
               })}
             </div>
           </div>))}
       </div>
-      <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        {counts.complete && <span>{live ? 'الأرقام محسوبة دلوقتي من قاعدة البيانات، آخر تحديث ' + ageLabel(summary) : 'أرقام محفوظة من قراءة سابقة، آخر تحديث ' + ageLabel(summary)}</span>}
+      <p className="mt-3 text-[11px] leading-5 text-slate-400 dark:text-slate-500">{windowLine(s)}</p>
+      <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+        {counts.complete && <span>{live ? 'آخر تحديث ' + ageLabel(summary) : 'أرقام محفوظة من قراءة سابقة، آخر تحديث ' + ageLabel(summary)}</span>}
         {!live && isStale(summary) && <Badge tone="warn">قديم</Badge>}
         {!counts.complete && <span>{readLine(counts)}</span>}
       </p>

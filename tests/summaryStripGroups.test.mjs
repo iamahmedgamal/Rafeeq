@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { accountSplit } from '../src/admin/summaryModel.js'
 
 const strip = fs.readFileSync(new URL('../src/admin/SummaryStrip.jsx', import.meta.url), 'utf8')
 const model = fs.readFileSync(new URL('../src/admin/summaryModel.js', import.meta.url), 'utf8')
@@ -23,7 +24,9 @@ test('people and app activity sit in two rows, each number with the line that sa
   for (const key of ['installs', 'eventsTotal'])
     assert.ok(app.includes(`'${key}'`), `${key} belongs in the app row`)
   assert.ok(/أحداث تثبيت منذ/.test(strip) && /أحداث منذ/.test(strip), 'installs and events each say what they count')
-  assert.ok(/بلا حد زمني/.test(strip), 'the users total says it has no time bound')
+  // The users total is records, not people: the line under it says how many of the records are anonymous opens.
+  assert.ok(strip.includes("'سجلات الحساب'"), 'the users total is named for what it counts')
+  assert.ok(strip.includes('accountSplit'), 'its line is computed from the split, not written by hand')
 })
 
 test('a key the server could not count still says why, instead of leaving a dash to interpret', () => {
@@ -33,4 +36,12 @@ test('a key the server could not count still says why, instead of leaving a dash
   // The wording moved into summaryModel so one reason reads the same on every screen; the strip still renders it.
   assert.ok(model.includes('const REASON_WORDS = {'))
   assert.ok(model.includes('export function reasonText('))
+})
+
+test('the users total says what it is made of, so it cannot read as a count of people', () => {
+  assert.equal(accountSplit({ usersTotal: 520, usersAnonymous: 464 }), 'منها 464 فتحة بلا تسجيل دخول')
+  assert.equal(accountSplit({ usersTotal: 520, usersAnonymous: null }), '', 'a split with an unread part says nothing rather than half of it')
+  assert.equal(accountSplit({ usersTotal: null, usersAnonymous: 464 }), '')
+  assert.equal(accountSplit(null), '')
+  assert.ok(!accountSplit({ usersTotal: 520, usersAnonymous: 464 }).includes('بحساب مسجل'), 'the legacy rows with no provider are never counted as registered accounts')
 })
