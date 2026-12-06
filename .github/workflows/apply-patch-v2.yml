@@ -20,15 +20,9 @@ concurrency:
   group: apply-patch
   cancel-in-progress: false
 jobs:
-  # A push that arrives with no patch input does nothing and says so, instead of dying red. Red on every push is how a
-  # real failure gets ignored, and the file-level trigger could not be cleared: a brand-new path, declared
-  # dispatch-only, still fired on push (run 47600976678), so the workflow is made harmless rather than left noisy.
-  notice:
-    if: ${{ github.event_name != 'workflow_dispatch' }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: No patch supplied
-        run: echo "no patch supplied by ${{ github.event_name }}; nothing to do"
+  # Dispatch only, and the job itself is conditional so a push-triggered run has nothing to run and reports skipped
+  # rather than failed: a no-op step only helps if the job reaches it, and whatever fires this run happens before any
+  # step-level guard does.
   apply:
     if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
