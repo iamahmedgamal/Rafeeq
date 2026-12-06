@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Activity, AlertTriangle, Droplet, Gauge, HeartPulse, Plus, Scale, Thermometer, Trash2, Wind } from 'lucide-react'
-import { VITAL_DISCLAIMER, VITAL_TYPES, addReading, classifyReading, formatReading, formatReadingTime, readingsFor, seriesOf, typeOf } from '../utils/vitals'
+import { READINGS_PAGE, VITAL_DISCLAIMER, VITAL_TYPES, addReading, classifyReading, formatReading, formatReadingTime, readingsFor, seriesOf, typeOf, visibleReadings } from '../utils/vitals'
 
 const ICONS = { bp: Gauge, sugar: Droplet, temp: Thermometer, spo2: Wind, pulse: HeartPulse, weight: Scale }
 const TONE = {
@@ -29,6 +29,7 @@ export default function VitalsLog({ member, adult, vitals, setVitals, readOnly =
   const [when, setWhen] = useState(() => localInput(Date.now()))
   const [error, setError] = useState('')
   const [confirmId, setConfirmId] = useState('')
+  const [showAll, setShowAll] = useState(false)
   const type = typeOf(typeId)
   const mine = useMemo(() => readingsFor(vitals, member.id), [vitals, member.id])
   const rows = useMemo(() => mine.filter(r => r.type === typeId), [mine, typeId])
@@ -81,7 +82,7 @@ export default function VitalsLog({ member, adult, vitals, setVitals, readOnly =
     <div className="space-y-2">
       <h3 className="text-sm font-extrabold text-nile dark:text-white">السجل ({rows.length})</h3>
       {!rows.length && <p className="rounded-xl bg-paper p-3 text-xs text-slate-500 dark:bg-night">لسه مفيش قراءات {type.label}.</p>}
-      {rows.slice(0, 30).map(r => { const v = classifyReading(r, { adult }), tone = TONE[v.level]
+      {visibleReadings(rows, showAll).map(r => { const v = classifyReading(r, { adult }), tone = TONE[v.level]
         return <div key={r.id} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-white p-2.5 dark:border-night-line dark:bg-night-2">
           <div className="min-w-0">
             <div className="flex items-baseline gap-1"><span className="text-lg font-extrabold tabular-nums">{formatReading(r)}</span><span className="text-xs text-slate-500">{type.unit}</span>{r.pulse ? <span className="text-xs text-slate-500 tabular-nums">· نبض {r.pulse}</span> : null}</div>
@@ -92,6 +93,7 @@ export default function VitalsLog({ member, adult, vitals, setVitals, readOnly =
             {!readOnly && <button type="button" aria-label="حذف القراءة" onClick={() => { if (confirmId === r.id) { setVitals(vitals.filter(x => x.id !== r.id)); setConfirmId('') } else setConfirmId(r.id) }} className={'rounded-lg p-1.5 ' + (confirmId === r.id ? 'bg-red-600 text-white' : 'text-slate-400 hover:text-red-600')}>{confirmId === r.id ? <span className="px-1 text-xs font-bold">تأكيد الحذف</span> : <Trash2 size={15}/>}</button>}
           </div>
         </div> })}
+      {rows.length > READINGS_PAGE && <button type="button" onClick={() => setShowAll(v => !v)} className="w-full rounded-xl border border-line bg-white py-2.5 text-xs font-bold text-brand dark:border-night-line dark:bg-night-2">{showAll ? `اعرض آخر ${READINGS_PAGE} بس` : `عرض كل القراءات (${rows.length})`}</button>}
     </div>
   </div>
 }

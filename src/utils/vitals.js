@@ -97,6 +97,13 @@ export function addReading(list, raw, now = Date.now()) {
   if (!reading) return null
   return [...(Array.isArray(list) ? list : []), reading].sort((a, b) => a.at - b.at).slice(-MAX_READINGS)
 }
+// The log printed the true count over a list that stopped at 30, so the header promised readings the screen
+// could not show and there was nothing to press. Raising the number would only move the cliff: the list is now
+// the whole log, paged by a control, so every stored reading is reachable.
+export const READINGS_PAGE = 30
+export const visibleReadings = (rows, showAll = false) =>
+  (showAll ? (Array.isArray(rows) ? rows : []) : (Array.isArray(rows) ? rows : []).slice(0, READINGS_PAGE))
+
 export const readingsFor = (list, memberId, type) => (Array.isArray(list) ? list : []).filter(r => r.memberId === memberId && (!type || r.type === type)).sort((a, b) => b.at - a.at)
 // Series for a sparkline: oldest to newest, systolic for blood pressure.
 export const seriesOf = rows => rows.slice(0, 20).reverse().map(r => (r.type === 'bp' ? r.sys : r.v))
