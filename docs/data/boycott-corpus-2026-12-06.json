@@ -372,7 +372,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "YES. Boycotted parent flips the brand: Avent is Philips' baby brand (Philips' own site). Philips was ruled boycotted by Ahmed (Nov 29) and has a registered Israeli entity (BX66). Egyptian retail on amazon.eg.",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Boycotted parent flips the brand: Avent is Philips' baby brand (Philips' own site). Philips was ruled boycotted by Ahmed (Nov 29) and has a registered Israeli entity (BX66). Egyptian retail on amazon.eg. Arabic alias added (فيلبس ايفنت): Arabic rendering read from the Arabic Wikipedia article titled فيلبس ايفنت - https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D9%84%D8%A8%D8%B3_%D8%A7%D9%8A%D9%81%D9%86%D8%AA Marked as a product of Philips (parent) (row BX66-005): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Boycotted parent flips the brand: Avent is Philips' baby brand (Philips' own site). Philips was ruled boycotted by Ahmed (Nov 29) and has a registered Israeli entity (BX66). Egyptian retail on amazon.eg. Arabic alias added (فيلبس ايفنت): Arabic rendering read from the Arabic Wikipedia article titled فيلبس ايفنت - https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D9%84%D8%A8%D8%B3_%D8%A7%D9%8A%D9%81%D9%86%D8%AA Marked as a product of Philips (parent) (row BX66-005): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-01",
     "R-05",
@@ -383,7 +383,12 @@
    "brand": "Philips (parent)",
    "brand_row": "BX66-005",
    "tierSource": "transcript",
-   "display": "Philips Avent"
+   "display": "Philips Avent",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512695560",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Philips",
+   "reasonCriterion": "Israeli stake: Philips Medical Systems Technologies Ltd, company 512695560, is an active private company in the Israeli register, incorporated 04/11/1998, registered in Haifa (record read live 2026-12-06)."
   },
   {
    "id": "BX105-002",
@@ -4464,7 +4469,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "YES. US nationality: Amazon is an American company (primevideo.com read live). Boycotted under the US-nationality rule. Available in Egypt.",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Amazon is an American company (primevideo.com read live). Boycotted under the US-nationality rule. Available in Egypt. Marked as a product of Amazon (row BX146-009): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Amazon is an American company (primevideo.com read live). Boycotted under the US-nationality rule. Available in Egypt. Marked as a product of Amazon (row BX146-009): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -4474,7 +4479,8 @@
    "brand": "Amazon / أمازون",
    "brand_row": "BX146-009",
    "tierSource": "transcript",
-   "display": "Amazon Prime Video"
+   "display": "Amazon Prime Video",
+   "rulingSourceFamily": "Amazon"
   },
   {
    "id": "BX142-003",
@@ -12802,7 +12808,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "YES. Pixel is Google's phone line; Google is an American company - US-nationality rule. Retails on amazon.eg.",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Pixel is Google's phone line; Google is an American company - US-nationality rule. Retails on amazon.eg. Arabic alias added (جوجل): Arabic alias already carried by the same brand row BX146-004 - https://about.google/company-info/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Google (row BX146-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Pixel is Google's phone line; Google is an American company - US-nationality rule. Retails on amazon.eg. Arabic alias added (جوجل): Arabic alias already carried by the same brand row BX146-004 - https://about.google/company-info/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Google (row BX146-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -12812,7 +12818,8 @@
    "brand": "Google / جوجل",
    "brand_row": "BX146-004",
    "tierSource": "transcript",
-   "display": "Google Pixel"
+   "display": "Google Pixel",
+   "rulingSourceFamily": "Google"
   },
   {
    "id": "BX186-002",
@@ -18109,7 +18116,7 @@
    "sources": [
     "https://www.nestle.com/brands/coffee"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a product of Nescafe (row BX120-002): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a product of Nescafe (row BX120-002): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "tier": "owner-ruling",
    "tier_basis": "YES. Dolce Gusto is Nestle's capsule coffee system, on Nestle's own coffee-brand page; Nestle parent is already rowed YES. Parent tier: Nestle is boycotted by name under the criteria (Ahmed’s ruling).",
    "checkedAt": "2026-12-05",
@@ -18122,7 +18129,12 @@
    "brand": "Nescafe / نسكافيه (Egypt)",
    "brand_row": "BX120-002",
    "tierSource": "transcript",
-   "display": "Nescafe Dolce Gusto"
+   "display": "Nescafe Dolce Gusto",
+   "rulingSource": "https://www.nestle.com/investors/overview/mergers-and-acquisitions/osem",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Nestle",
+   "reasonCriterion": "Israeli stake: Nestle's own site states in its own words that Osem is its subsidiary in Israel (4 February 2016), and its 2019 page states that Nestle became the sole shareholder in Osem in 2016."
   },
   {
    "id": "BX205-001",
@@ -25800,7 +25812,7 @@
     "https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/kinder-chocolate-w-cereal-23-5g-20/p/480718",
     "https://www.ferreroprofessional.com/int/en/products/kinder/kinder-country"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "tier": "owner-ruling",
    "tier_basis": "YES. New row, a Ferrero line not previously rowed by name. Ahmed ruled Ferrero boycotted on 29 November, all its countries and brands. On an Egyptian shelf: the Kinder Country 23.5 g 20-pack page on Carrefour Egypt, read live 4 December 2026, shows EGP 596. Parent tier: Ferrero is boycotted by name under the criteria (Ahmed’s ruling).",
    "checkedAt": "2026-12-05",
@@ -25813,7 +25825,12 @@
    "brand": "Kinder / كيندر (Bueno, Surprise, Chocolate)",
    "brand_row": "BX200-004",
    "tierSource": "transcript",
-   "display": "Kinder Country"
+   "display": "Kinder Country",
+   "rulingSource": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Ferrero",
+   "reasonCriterion": "Israeli stake: the albadeel Kinder page states in its own words that the company invests in an Israeli sweetener company, alongside the Italian state support it names."
   },
   {
    "id": "BX252-001",
@@ -25833,7 +25850,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "YES. New row, a Gillette product line not previously rowed by name. Gillette is on Procter and Gamble's own brands page, read live on 4 December 2026, and P and G is a US company, so the brand is boycotted under the US-nationality rule (R-13). The Mach3 handle with two blades is listed on Jumia Egypt, read live the same day, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Gillette (Egypt) (row BX67-007): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Gillette (Egypt) (row BX67-007): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -25843,7 +25860,12 @@
    "brand": "Gillette (Egypt)",
    "brand_row": "BX67-007",
    "tierSource": "transcript",
-   "display": "Gillette Mach3"
+   "display": "Gillette Mach3",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX253-001",
@@ -25907,7 +25929,7 @@
     "https://www.carrefouregypt.com/mafegy/en/kids-chocolates/kinder-joy-choco-for-boys-20g/p/419556",
     "https://www.ferrero.com/int/en/our-brands/kinder"
    ],
-   "note": "Tier added (BX343-TIER): verdict already YES, tier was missing so the row rendered under the default. Original note: Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row's verdict. The alias now carries a qualifier; a product that does not mat Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.ferrero.com/int/en/our-brands/kinder, read live, names Kinder Joy, so the row no longer rests on a marketplace listing alone. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier added (BX343-TIER): verdict already YES, tier was missing so the row rendered under the default. Original note: Alias narrowed (BX339-ALIAS): the previous alias was a generic word that also belongs to a different brand, so a scan could resolve to the wrong row and show that row's verdict. The alias now carries a qualifier; a product that does not mat Ownership citation added (BX388-OWNER-CITE-2, 2026-12-05): https://www.ferrero.com/int/en/our-brands/kinder, read live, names Kinder Joy, so the row no longer rests on a marketplace listing alone. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "aliases": [
     "كيندر جوي",
     "Kinder Joy"
@@ -25920,7 +25942,12 @@
    "brand": "Kinder / كيندر (Bueno, Surprise, Chocolate)",
    "brand_row": "BX200-004",
    "tierSource": "transcript",
-   "display": "Kinder Joy"
+   "display": "Kinder Joy",
+   "rulingSource": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Ferrero",
+   "reasonCriterion": "Israeli stake: the albadeel Kinder page states in its own words that the company invests in an Israeli sweetener company, alongside the Italian state support it names."
   },
   {
    "id": "BX255-001",
@@ -26113,7 +26140,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Colgate's own site carries Colgate Total as its own line (colgate.com/en-us/colgate-total, read live). Colgate-Palmolive is already boycotted with a registry basis: Colgate Palmolive Israel Ltd, registered Israeli company 514850486, Petah Tikva, read live at BX50-001, so the line follows the parent. Jumia's official Colgate storefront carries the Total toothpaste, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Marked as a product of Colgate (oral care, Egypt) (row BX50-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Marked as a product of Colgate (oral care, Egypt) (row BX50-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26123,7 +26150,12 @@
    "brand": "Colgate (oral care, Egypt)",
    "brand_row": "BX50-001",
    "tierSource": "transcript",
-   "display": "Colgate Total"
+   "display": "Colgate Total",
+   "rulingSource": "https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Colgate-Palmolive",
+   "reasonCriterion": "US parent: the albadeel Colgate page states in its own words that Colgate-Palmolive is an American company, that America is the first backer of the Zionist entity, and that the company has a strong presence in Israeli markets including a Hebrew version of its site."
   },
   {
    "id": "BX256-006",
@@ -26142,7 +26174,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). L'Oreal Paris's own site carries Infallible as a brand line (lorealparisusa.com/brands/infallible, read live). L'Oreal is already boycotted with a registry basis: L'Oreal Israel Ltd, reg. 520041757, rowed at BX171, so the line follows the parent. Egyptian retail: Jumia's official L'Oreal storefront lists Infaillible More Than Concealer in shade 329 Cashew at EGP 609.00, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry. Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26152,7 +26184,12 @@
    "brand": "L'Oreal / لوريال (parent)",
    "brand_row": "BX171-001",
    "tierSource": "transcript",
-   "display": "L'Oreal Paris Infallible"
+   "display": "L'Oreal Paris Infallible",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX256-007",
@@ -26171,7 +26208,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). L'Oreal Paris's own product page for Excellence Creme (read live today). Parent L'Oreal is boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Excellence Creme Hair Color - 4 Brown' at EGP 335.00 and '- 5.3 Light Golden Brown' at EGP 335.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). L'Oreal Paris's own product page for Excellence Creme (read live today). Parent L'Oreal is boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists ' ... (basis continues in the row's own note) Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). L'Oreal Paris's own product page for Excellence Creme (read live today). Parent L'Oreal is boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists ' ... (basis continues in the row's own note) Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26181,7 +26218,12 @@
    "brand": "L'Oreal / لوريال (parent)",
    "brand_row": "BX171-001",
    "tierSource": "transcript",
-   "display": "L'Oreal Paris Excellence Creme"
+   "display": "L'Oreal Paris Excellence Creme",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX256-008",
@@ -26201,7 +26243,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). L'Oreal Paris's own page for Casting Creme Gloss (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Casting Creme Gloss Hair Color - 500 Light Brown' at EGP 409.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26211,7 +26253,12 @@
    "brand": "L'Oreal / لوريال (parent)",
    "brand_row": "BX171-001",
    "tierSource": "transcript",
-   "display": "L'Oreal Paris Casting Creme Gloss"
+   "display": "L'Oreal Paris Casting Creme Gloss",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX256-009",
@@ -26230,7 +26277,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). L'Oreal Paris's own Middle East site carries Prodigy (loreal-paris-me.com/en/hair-color/prodigy, read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Prodigy Ammonia Free Hair Color - 5.3 Light Golden Brown' at EGP 401.00 and '- 6.32 Pearl Brown' at EGP 401.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). L'Oreal Paris's own Middle East site carries Prodigy (loreal-paris-me.com/en/hair-color/prodigy, read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's offi ... (basis continues in the row's own note) Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). L'Oreal Paris's own Middle East site carries Prodigy (loreal-paris-me.com/en/hair-color/prodigy, read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's offi ... (basis continues in the row's own note) Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26240,7 +26287,12 @@
    "brand": "L'Oreal / لوريال (parent)",
    "brand_row": "BX171-001",
    "tierSource": "transcript",
-   "display": "L'Oreal Paris Prodigy"
+   "display": "L'Oreal Paris Prodigy",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX256-010",
@@ -26260,7 +26312,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). L'Oreal Paris's own Middle East site carries Paradise Extatic (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Paradise Extatic Waterproof Mascara' at EGP 405.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26270,7 +26322,12 @@
    "brand": "L'Oreal / لوريال (parent)",
    "brand_row": "BX171-001",
    "tierSource": "transcript",
-   "display": "L'Oreal Paris Paradise Extatic"
+   "display": "L'Oreal Paris Paradise Extatic",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX256-011",
@@ -26290,7 +26347,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). L'Oreal Paris's own Middle East site carries Hyaluron Expert (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (BX171). Egyptian retail: Jumia's official L'Oreal storefront lists 'Hyaluron Expert 1.5% Hyaluronic Acid Serum 15ml' at EGP 389.00, the day cream 50ml at EGP 260.00 (eye cream) and the night cream mask at EGP 471.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of L'Oreal (row BX171-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26300,7 +26357,12 @@
    "brand": "L'Oreal / لوريال (parent)",
    "brand_row": "BX171-001",
    "tierSource": "transcript",
-   "display": "L'Oreal Paris Hyaluron Expert"
+   "display": "L'Oreal Paris Hyaluron Expert",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX257-001",
@@ -26456,7 +26518,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). La Roche-Posay's own Middle East site carries Effaclar as a line (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's La Roche-Posay storefront lists 'Effaclar Gel Moussant Purifiant 200ml' at EGP 730.00 and 'Effaclar Micropeeling Purifying Gel 200ml' at EGP 791.00 (read live today).",
    "checkedAt": "2026-12-06",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of La Roche-Posay (Egypt) (row BX40-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «لاروش بوزيه إيفاكلار» (laroche-posay-me.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of La Roche-Posay (Egypt) (row BX40-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «لاروش بوزيه إيفاكلار» (laroche-posay-me.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26466,7 +26528,12 @@
    "brand": "La Roche-Posay (Egypt)",
    "brand_row": "BX40-003",
    "tierSource": "transcript",
-   "display": "La Roche-Posay Effaclar"
+   "display": "La Roche-Posay Effaclar",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX257-007",
@@ -26487,7 +26554,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). La Roche-Posay's own product page for Cicaplast Baume B5+ (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's La Roche-Posay storefront lists 'Cicaplast Baume B5+ Ultra Repairing Soothing Balm 40ml' at EGP 866.00 (read live today).",
    "checkedAt": "2026-12-06",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of La Roche-Posay (Egypt) (row BX40-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «لاروش بوزيه سيكابلاس» (laroche-posay-me.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of La Roche-Posay (Egypt) (row BX40-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «لاروش بوزيه سيكابلاس» (laroche-posay-me.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26497,7 +26564,12 @@
    "brand": "La Roche-Posay (Egypt)",
    "brand_row": "BX40-003",
    "tierSource": "transcript",
-   "display": "La Roche-Posay Cicaplast Baume B5"
+   "display": "La Roche-Posay Cicaplast Baume B5",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX257-008",
@@ -26518,7 +26590,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). La Roche-Posay's own Middle East site carries Anthelios (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's La Roche-Posay storefront lists 'Anthelios SPF50+ Age Correct Cream 50ml' at EGP 1,299.00 and 'Anthelios Anti-Shine Invisible Fresh Mist 75ml' at EGP 994.00 (read live today).",
    "checkedAt": "2026-12-06",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of La Roche-Posay (Egypt) (row BX40-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «لاروش بوزيه أنثيليوس» (laroche-posay-me.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of La Roche-Posay (Egypt) (row BX40-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «لاروش بوزيه أنثيليوس» (laroche-posay-me.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26528,7 +26600,12 @@
    "brand": "La Roche-Posay (Egypt)",
    "brand_row": "BX40-003",
    "tierSource": "transcript",
-   "display": "La Roche-Posay Anthelios"
+   "display": "La Roche-Posay Anthelios",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX257-009",
@@ -26548,7 +26625,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Vichy's own site carries the Dercos range (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Vichy already rowed YES at BX40-002). Egyptian retail: Jumia's Vichy storefront lists 'Dercos Anti-Dandruff Shampoo Normal to Oily 200ml' at EGP 1,099.00 and 'Dercos Densi-Solutions Shampoo 250ml' at EGP 999.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Vichy (Egypt) (row BX239-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Vichy (Egypt) (row BX239-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26558,7 +26635,12 @@
    "brand": "Vichy (Egypt)",
    "brand_row": "BX239-004",
    "tierSource": "transcript",
-   "display": "Vichy Dercos"
+   "display": "Vichy Dercos",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX257-010",
@@ -26578,7 +26660,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Vichy's own Middle East site carries the Liftactiv range (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Vichy storefront lists 'Liftactiv Collagen Specialist Day Cream 50ml' at EGP 1,794.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Vichy (Egypt) (row BX239-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Vichy (Egypt) (row BX239-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26588,7 +26670,12 @@
    "brand": "Vichy (Egypt)",
    "brand_row": "BX239-004",
    "tierSource": "transcript",
-   "display": "Vichy Liftactiv"
+   "display": "Vichy Liftactiv",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX257-011",
@@ -26609,7 +26696,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Garnier's own site carries Micellar Cleansing Water (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Garnier rowed YES at BX171-003). Egyptian retail: Jumia's Garnier storefront lists 'Micellar Water 100ml' at EGP 90.00 and 'SkinActive Micellar Brightening 400ml' at EGP 222.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Garnier's own site carries Micellar Cleansing Water (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Garnier rowed YES at BX171-003). Egyptian retail: Jumia's Ga ... (basis continues in the row's own note) Arabic alias added (غارنييه): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled غارنييه - https://ar.wikipedia.org/wiki/%D8%BA%D8%A7%D8%B1%D9%86%D9%8A%D9%8A%D9%87 Marked as a product of Garnier (row BX171-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias narrowed 2026-12-06 (BX475): the bare Arabic brand name was resolving to two rows, the brand and this line, so the line row now carries its own Arabic name («غارنييه ميسيلار») and the bare brand name stays on the brand row only. Alias غارنييه removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Garnier's own site carries Micellar Cleansing Water (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Garnier rowed YES at BX171-003). Egyptian retail: Jumia's Ga ... (basis continues in the row's own note) Arabic alias added (غارنييه): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled غارنييه - https://ar.wikipedia.org/wiki/%D8%BA%D8%A7%D8%B1%D9%86%D9%8A%D9%8A%D9%87 Marked as a product of Garnier (row BX171-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias narrowed 2026-12-06 (BX475): the bare Arabic brand name was resolving to two rows, the brand and this line, so the line row now carries its own Arabic name («غارنييه ميسيلار») and the bare brand name stays on the brand row only. Alias غارنييه removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26619,7 +26706,12 @@
    "brand": "Garnier / جارنييه",
    "brand_row": "BX171-003",
    "tierSource": "transcript",
-   "display": "Garnier Micellar Cleansing Water"
+   "display": "Garnier Micellar Cleansing Water",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX257-012",
@@ -26639,7 +26731,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Garnier Arabia's own page for Color Naturals (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Garnier storefront lists 'Color Naturals Permanent Creme Hair Color - 6 Dark Blonde' at EGP 122.00 and '- 1 Black' at EGP 165.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Garnier (row BX171-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias narrowed 2026-12-06 (BX475): the bare Arabic brand name was resolving to two rows, the brand and this line, so the line row now carries its own Arabic name («غارنييه كولور ناتشورالز») and the bare brand name stays on the brand row only.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Garnier (row BX171-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias narrowed 2026-12-06 (BX475): the bare Arabic brand name was resolving to two rows, the brand and this line, so the line row now carries its own Arabic name («غارنييه كولور ناتشورالز») and the bare brand name stays on the brand row only.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26649,7 +26741,12 @@
    "brand": "Garnier / جارنييه",
    "brand_row": "BX171-003",
    "tierSource": "transcript",
-   "display": "Garnier Color Naturals"
+   "display": "Garnier Color Naturals",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX257-013",
@@ -26671,7 +26768,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Maybelline's own product page for Super Stay (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Maybelline rowed YES at BX171-004). Egyptian retail: Jumia's Maybelline storefront lists 'Superstay Matte Ink Lipstick - 65 Seductress 5ml' at EGP 557.00 (read live today).",
    "checkedAt": "2026-12-06",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Maybelline's own product page for Super Stay (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Maybelline rowed YES at BX171-004). Egyptian retail: Jumia's Maybel ... (basis continues in the row's own note) Arabic alias added (ميبلين): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled ميبلين - https://ar.wikipedia.org/wiki/%D9%85%D9%8A%D8%A8%D9%84%D9%8A%D9%86 Marked as a product of Maybelline (row BX171-004): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «ميبيلين» (maybelline-me.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it. Maybelline's Arabic site writes ميبيلين. Alias narrowed 2026-12-06 (BX475): the bare Arabic brand name was resolving to two rows, the brand and this line, so the line row now carries its own Arabic name («ميبيلين سوبر ستاي») and the bare brand name stays on the brand row only.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Maybelline's own product page for Super Stay (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171) (Maybelline rowed YES at BX171-004). Egyptian retail: Jumia's Maybel ... (basis continues in the row's own note) Arabic alias added (ميبلين): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled ميبلين - https://ar.wikipedia.org/wiki/%D9%85%D9%8A%D8%A8%D9%84%D9%8A%D9%86 Marked as a product of Maybelline (row BX171-004): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «ميبيلين» (maybelline-me.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it. Maybelline's Arabic site writes ميبيلين. Alias narrowed 2026-12-06 (BX475): the bare Arabic brand name was resolving to two rows, the brand and this line, so the line row now carries its own Arabic name («ميبيلين سوبر ستاي») and the bare brand name stays on the brand row only.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26681,7 +26778,12 @@
    "brand": "Maybelline / ميبيلين",
    "brand_row": "BX171-004",
    "tierSource": "transcript",
-   "display": "Maybelline Super Stay"
+   "display": "Maybelline Super Stay",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX257-014",
@@ -26701,7 +26803,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Maybelline's own product page for Lash Sensational (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's Maybelline storefront lists 'Lash Sensational Sky High Mascara - Blue Mist' at EGP 495.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Maybelline (row BX171-004): the same brand on the shelf, rowed separately because it carries its own price and source. Alias ميبيلين removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Maybelline (row BX171-004): the same brand on the shelf, rowed separately because it carries its own price and source. Alias ميبيلين removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26711,7 +26813,12 @@
    "brand": "Maybelline / ميبيلين",
    "brand_row": "BX171-004",
    "tierSource": "transcript",
-   "display": "Maybelline Lash Sensational"
+   "display": "Maybelline Lash Sensational",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX257-015",
@@ -26731,7 +26838,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Pampers' own site carries the Premium Care line, read live. Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249, read live at BX71, and Pampers itself was rowed YES at BX71-001. Egyptian retail: Jumia's Pampers storefront lists the Premium Care line, so the diaper is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Pampers (Egypt) (row BX71-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Pampers (Egypt) (row BX71-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26741,7 +26848,12 @@
    "brand": "Pampers (Egypt)",
    "brand_row": "BX71-001",
    "tierSource": "transcript",
-   "display": "Pampers Premium Care"
+   "display": "Pampers Premium Care",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX257-016",
@@ -26762,7 +26874,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Oral-B's own product page carries the Vitality line, read live. Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249, read live at BX71, and Oral-B itself was rowed YES at BX50-014. Egyptian retail: Jumia's Oral-B storefront lists the Vitality rechargeable brush, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-06",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Oral-B (Egypt) (row BX50-014): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX471): Oral-B's Arabic site writes اورال بى without the hamza (oralbarabia.com/ar-sa, read live), so that spelling is carried first; the hamza form stays as a second alias because a shopper may type it.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Oral-B (Egypt) (row BX50-014): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX471): Oral-B's Arabic site writes اورال بى without the hamza (oralbarabia.com/ar-sa, read live), so that spelling is carried first; the hamza form stays as a second alias because a shopper may type it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26772,7 +26884,12 @@
    "brand": "Oral-B (Egypt)",
    "brand_row": "BX50-014",
    "tierSource": "transcript",
-   "display": "Oral-B Vitality"
+   "display": "Oral-B Vitality",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX257-017",
@@ -26792,7 +26909,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Olay's own site carries the Regenerist collection, read live. Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249, read live at BX71, and Olay itself was rowed YES at BX71-002. Egyptian retail: Jumia's Olay storefront lists the Regenerist collection, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Olay (Egypt) (row BX71-002): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Olay (Egypt) (row BX71-002): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26802,7 +26919,12 @@
    "brand": "Olay (Egypt)",
    "brand_row": "BX71-002",
    "tierSource": "transcript",
-   "display": "Olay Regenerist"
+   "display": "Olay Regenerist",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX257-018",
@@ -26822,7 +26944,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Olay's own site carries the Total Effects collection, read live. Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249, read live at BX71. Egyptian retail: Jumia's Olay storefront lists the Total Effects collection, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Olay (Egypt) (row BX71-002): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Olay (Egypt) (row BX71-002): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26832,7 +26954,12 @@
    "brand": "Olay (Egypt)",
    "brand_row": "BX71-002",
    "tierSource": "transcript",
-   "display": "Olay Total Effects"
+   "display": "Olay Total Effects",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX257-019",
@@ -26853,7 +26980,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Dove's own site carries the Advanced Care collection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Dove rowed YES at BX109-001). Egyptian retail: Jumia's Dove storefront lists 'Advanced Care Antiperspirant Deodorant Spray Even Tone 50ml' at EGP 93.00 and 150ml at EGP 191.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Dove's own site carries the Advanced Care collection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Dove rowed YES at BX109-001). Egyptian reta ... (basis continues in the row's own note) Arabic alias added (دوف): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled دوف - https://ar.wikipedia.org/wiki/%D8%AF%D9%88%D9%81 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dove (row BX109-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Dove's own site carries the Advanced Care collection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Dove rowed YES at BX109-001). Egyptian reta ... (basis continues in the row's own note) Arabic alias added (دوف): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled دوف - https://ar.wikipedia.org/wiki/%D8%AF%D9%88%D9%81 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dove (row BX109-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26863,7 +26990,12 @@
    "brand": "Dove / دوف (personal care, Egypt)",
    "brand_row": "BX109-001",
    "tierSource": "transcript",
-   "display": "Dove Advanced Care"
+   "display": "Dove Advanced Care",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510516578",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Unilever",
+   "reasonCriterion": "Israeli stake: Unilever Israel Home and Personal Care Ltd, company 510516578, is an active private company in the Israeli register, incorporated 06/05/1969, registered in Haifa (record read live 2026-12-06)."
   },
   {
    "id": "BX257-020",
@@ -26884,7 +27016,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Dove's own Men+Care page (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch). Egyptian retail: Jumia's official Unilever storefront lists 'Unilever Men+Care Extra Fresh Anti-Perspirant Deodorant Spray 250ml' at EGP 265.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dove (row BX109-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dove (row BX109-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26894,7 +27026,12 @@
    "brand": "Dove / دوف (personal care, Egypt)",
    "brand_row": "BX109-001",
    "tierSource": "transcript",
-   "display": "Dove Men+Care"
+   "display": "Dove Men+Care",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510516578",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Unilever",
+   "reasonCriterion": "Israeli stake: Unilever Israel Home and Personal Care Ltd, company 510516578, is an active private company in the Israeli register, incorporated 06/05/1969, registered in Haifa (record read live 2026-12-06)."
   },
   {
    "id": "BX258-001",
@@ -26915,7 +27052,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). CeraVe's own facial-cleanser page lists the Foaming Cleanser (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'Foaming Cleanser Normal to Oily 236ml' at EGP 618.00 and 473ml at EGP 1,149.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe's own facial-cleanser page lists the Foaming Cleanser (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'F ... (basis continues in the row's own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of CeraVe (row BX171-005): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe's own facial-cleanser page lists the Foaming Cleanser (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'F ... (basis continues in the row's own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of CeraVe (row BX171-005): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26925,7 +27062,12 @@
    "brand": "CeraVe",
    "brand_row": "BX171-005",
    "tierSource": "transcript",
-   "display": "CeraVe Foaming Cleanser"
+   "display": "CeraVe Foaming Cleanser",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX258-002",
@@ -26946,7 +27088,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). CeraVe's own facial-cleanser page lists the Blemish Control Cleanser (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'Blemish Control Cleanser 236ml' at EGP 712.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe's own facial-cleanser page lists the Blemish Control Cleanser (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront  ... (basis continues in the row's own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of CeraVe (row BX171-005): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe's own facial-cleanser page lists the Blemish Control Cleanser (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront  ... (basis continues in the row's own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of CeraVe (row BX171-005): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26956,7 +27098,12 @@
    "brand": "CeraVe",
    "brand_row": "BX171-005",
    "tierSource": "transcript",
-   "display": "CeraVe Blemish Control Cleanser"
+   "display": "CeraVe Blemish Control Cleanser",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX258-003",
@@ -26977,7 +27124,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). CeraVe's own moisturizer page lists the Moisturizing Cream (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'Moisturizing Cream 340g' at EGP 849.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe's own moisturizer page lists the Moisturizing Cream (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'Moi ... (basis continues in the row's own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of CeraVe (row BX171-005): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). CeraVe's own moisturizer page lists the Moisturizing Cream (read live today). Parent boycotted via L'Oreal Israel Ltd, reg. 520041757 (read live at BX171). Egyptian retail: Jumia's CeraVe storefront lists 'Moi ... (basis continues in the row's own note) Arabic alias added (سيرافي): Arabic product name read on an Egyptian retail or brand page (CeraVe) - https://medimixegypt.com/brand/cerave/ Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of CeraVe (row BX171-005): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -26987,7 +27134,12 @@
    "brand": "CeraVe",
    "brand_row": "BX171-005",
    "tierSource": "transcript",
-   "display": "CeraVe Moisturizing Cream"
+   "display": "CeraVe Moisturizing Cream",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=520041757",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "L'Oreal",
+   "reasonCriterion": "Israeli stake: L'Oreal Israel Ltd, company 520041757, is an active private company in the Israeli register, incorporated 10/12/1959, registered in Netanya (record read live 2026-12-06)."
   },
   {
    "id": "BX258-004",
@@ -27007,7 +27159,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Eucerin's own international product page carries the Pigment Perfector line (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf's Israeli entity, read live in an earlier batch). Egyptian retail: Jumia's Eucerin storefront lists 'Pigment Perfector Day Cream 50ml' at EGP 1,772.00 and 'Pigment Perfector Cleansing Gel 200ml' at EGP 867.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Eucerin (Egypt) (row BX69-001): the same brand on the shelf, rowed separately because it carries its own price and source. Alias يوسيرين removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Eucerin (Egypt) (row BX69-001): the same brand on the shelf, rowed separately because it carries its own price and source. Alias يوسيرين removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-01",
     "R-05",
@@ -27018,7 +27170,12 @@
    "brand": "Eucerin (Egypt)",
    "brand_row": "BX69-001",
    "tierSource": "transcript",
-   "display": "Eucerin Pigment Perfector"
+   "display": "Eucerin Pigment Perfector",
+   "rulingSource": "https://albadeel.org/%d9%86%d9%8a%d9%81%d9%8a%d8%a7-nivea/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Beiersdorf",
+   "reasonCriterion": "Israeli stake: the albadeel Nivea page states in its own words that Beiersdorf invests in Israeli start-ups, alongside the German state support it names. The Israeli register entity named in the row basis (Alpa-BDF Ltd, 515865194) does not carry Beiersdorf in its own registered name, so the page that states the reason is used here rather than the registry record."
   },
   {
    "id": "BX258-005",
@@ -27039,7 +27196,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Nivea's own product page carries the Pearl & Beauty range (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf's Israeli entity, read live in an earlier batch) (Nivea rowed YES at BX39-001). Egyptian retail: Jumia's Nivea storefront lists 'Pearl & Beauty Antiperspirant Roll-On 50ml' at EGP 96.00 and the spray 150ml at EGP 190.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Nivea's own product page carries the Pearl & Beauty range (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf's Israeli entity, read live in an earlier batch) (Nivea rowed YES at B ... (basis continues in the row's own note) Arabic alias added (نيفيا): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled نيفيا - https://ar.wikipedia.org/wiki/%D9%86%D9%8A%D9%81%D9%8A%D8%A7 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Nivea (Egypt) (row BX39-001): the same brand on the shelf, rowed separately because it carries its own price and source. Alias نيفيا removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Nivea's own product page carries the Pearl & Beauty range (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf's Israeli entity, read live in an earlier batch) (Nivea rowed YES at B ... (basis continues in the row's own note) Arabic alias added (نيفيا): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled نيفيا - https://ar.wikipedia.org/wiki/%D9%86%D9%8A%D9%81%D9%8A%D8%A7 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Nivea (Egypt) (row BX39-001): the same brand on the shelf, rowed separately because it carries its own price and source. Alias نيفيا removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-01",
     "R-05",
@@ -27050,7 +27207,12 @@
    "brand": "Nivea (Egypt)",
    "brand_row": "BX39-001",
    "tierSource": "transcript",
-   "display": "Nivea Pearl & Beauty"
+   "display": "Nivea Pearl & Beauty",
+   "rulingSource": "https://albadeel.org/%d9%86%d9%8a%d9%81%d9%8a%d8%a7-nivea/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Beiersdorf",
+   "reasonCriterion": "Israeli stake: the albadeel Nivea page states in its own words that Beiersdorf invests in Israeli start-ups, alongside the German state support it names. The Israeli register entity named in the row basis (Alpa-BDF Ltd, 515865194) does not carry Beiersdorf in its own registered name, so the page that states the reason is used here rather than the registry record."
   },
   {
    "id": "BX258-006",
@@ -27070,7 +27232,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Nivea's own product page carries the men's range (read live today). Parent boycotted via Alpa-BDF Ltd, reg. 515865194 (Beiersdorf's Israeli entity, read live in an earlier batch). Egyptian retail: Jumia's Nivea storefront lists 'Nivea Men Deep Dark Wood Antiperspirant Roll-On 50ml' at EGP 100.00 and the spray 150ml at EGP 190.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Nivea (Egypt) (row BX39-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Nivea (Egypt) (row BX39-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-01",
     "R-05",
@@ -27081,7 +27243,12 @@
    "brand": "Nivea (Egypt)",
    "brand_row": "BX39-001",
    "tierSource": "transcript",
-   "display": "Nivea Men"
+   "display": "Nivea Men",
+   "rulingSource": "https://albadeel.org/%d9%86%d9%8a%d9%81%d9%8a%d8%a7-nivea/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Beiersdorf",
+   "reasonCriterion": "Israeli stake: the albadeel Nivea page states in its own words that Beiersdorf invests in Israeli start-ups, alongside the German state support it names. The Israeli register entity named in the row basis (Alpa-BDF Ltd, 515865194) does not carry Beiersdorf in its own registered name, so the page that states the reason is used here rather than the registry record."
   },
   {
    "id": "BX258-007",
@@ -27102,7 +27269,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Dettol's own Egypt product page carries the disinfectant range (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Dettol rowed YES at BX37-001). Egyptian retail: Jumia's Dettol storefront lists 'Dettol Disinfectant 235ml' at EGP 240.00 and 725ml at EGP 690.00 (read live today).",
    "checkedAt": "2026-12-06",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dettol (Egypt) (row BX37-001): the same brand on the shelf, rowed separately because it carries its own price and source. Source order restored 2026-12-06 (BX470) on Main's instruction: the Reckitt Israel entity (reg. 512790908) is cited first again, because Ahmed's 27 November verdict was re-sourced onto it on 1 December and that basis stands until he says otherwise; the Egyptian product page follows as retail evidence. Source corrected 2026-12-06 (BX474): the verdict rests on Reckitt's own Israel office page (reckitt.com/offices/israel), not on a directory record; the Egyptian product page is carried after it as retail evidence.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dettol (Egypt) (row BX37-001): the same brand on the shelf, rowed separately because it carries its own price and source. Source order restored 2026-12-06 (BX470) on Main's instruction: the Reckitt Israel entity (reg. 512790908) is cited first again, because Ahmed's 27 November verdict was re-sourced onto it on 1 December and that basis stands until he says otherwise; the Egyptian product page follows as retail evidence. Source corrected 2026-12-06 (BX474): the verdict rests on Reckitt's own Israel office page (reckitt.com/offices/israel), not on a directory record; the Egyptian product page is carried after it as retail evidence.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27112,7 +27279,12 @@
    "brand": "Dettol (Egypt)",
    "brand_row": "BX37-001",
    "tierSource": "transcript",
-   "display": "Dettol Disinfectant"
+   "display": "Dettol Disinfectant",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512790908",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Reckitt",
+   "reasonCriterion": "Israeli stake: Reckitt Benckiser (Near East) Ltd, company 512790908, is an active private company in the Israeli register, incorporated 10/06/1999, registered in Hod Hasharon (record read live 2026-12-06)."
   },
   {
    "id": "BX258-008",
@@ -27133,7 +27305,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Dettol's own Egypt product page carries the soap range (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37). Egyptian retail: Jumia's Dettol storefront lists 'Dettol Soap Blue 85g' at EGP 55.00 and 'Soap Honey 115ml' at EGP 65.00 (read live today).",
    "checkedAt": "2026-12-06",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dettol (Egypt) (row BX37-001): the same brand on the shelf, rowed separately because it carries its own price and source. Source order restored 2026-12-06 (BX470) on Main's instruction: the Reckitt Israel entity (reg. 512790908) is cited first again, because Ahmed's 27 November verdict was re-sourced onto it on 1 December and that basis stands until he says otherwise; the Egyptian product page follows as retail evidence. Source corrected 2026-12-06 (BX474): the verdict rests on Reckitt's own Israel office page (reckitt.com/offices/israel), not on a directory record; the Egyptian product page is carried after it as retail evidence.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Dettol (Egypt) (row BX37-001): the same brand on the shelf, rowed separately because it carries its own price and source. Source order restored 2026-12-06 (BX470) on Main's instruction: the Reckitt Israel entity (reg. 512790908) is cited first again, because Ahmed's 27 November verdict was re-sourced onto it on 1 December and that basis stands until he says otherwise; the Egyptian product page follows as retail evidence. Source corrected 2026-12-06 (BX474): the verdict rests on Reckitt's own Israel office page (reckitt.com/offices/israel), not on a directory record; the Egyptian product page is carried after it as retail evidence.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27143,7 +27315,12 @@
    "brand": "Dettol (Egypt)",
    "brand_row": "BX37-001",
    "tierSource": "transcript",
-   "display": "Dettol Soap"
+   "display": "Dettol Soap",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512790908",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Reckitt",
+   "reasonCriterion": "Israeli stake: Reckitt Benckiser (Near East) Ltd, company 512790908, is an active private company in the Israeli register, incorporated 10/06/1999, registered in Hod Hasharon (record read live 2026-12-06)."
   },
   {
    "id": "BX258-009",
@@ -27164,7 +27341,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Veet's own product page carries the wax strips (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Veet rowed YES earlier). Egyptian retail: Jumia's Veet storefront lists 'Wax Strips for Sensitive Skin 12 Stripes' at EGP 143.00 and the bikini & underarm pack at EGP 169.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Veet's own product page carries the wax strips (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Veet rowed YES earlier). Egyptian retail: Jumia's V ... (basis continues in the row's own note) Arabic alias added (فيت): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled فيت (مزيل شعر) - https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D8%AA_%28%D9%85%D8%B2%D9%8A%D9%84_%D8%B4%D8%B9%D8%B1%29 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Veet (Egypt) (row BX74-001): the same brand on the shelf, rowed separately because it carries its own price and source. Alias فيت removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Veet's own product page carries the wax strips (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Veet rowed YES earlier). Egyptian retail: Jumia's V ... (basis continues in the row's own note) Arabic alias added (فيت): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled فيت (مزيل شعر) - https://ar.wikipedia.org/wiki/%D9%81%D9%8A%D8%AA_%28%D9%85%D8%B2%D9%8A%D9%84_%D8%B4%D8%B9%D8%B1%29 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Veet (Egypt) (row BX74-001): the same brand on the shelf, rowed separately because it carries its own price and source. Alias فيت removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27174,7 +27351,12 @@
    "brand": "Veet (Egypt)",
    "brand_row": "BX74-001",
    "tierSource": "transcript",
-   "display": "Veet Wax Strips"
+   "display": "Veet Wax Strips",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512790908",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Reckitt",
+   "reasonCriterion": "Israeli stake: Reckitt Benckiser (Near East) Ltd, company 512790908, is an active private company in the Israeli register, incorporated 10/06/1999, registered in Hod Hasharon (record read live 2026-12-06)."
   },
   {
    "id": "BX258-010",
@@ -27194,7 +27376,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Veet's own product page carries the hair-removal creams (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37). Egyptian retail: Jumia's Veet storefront lists 'Hair Removal Cream Sensitive Skin 100g' at EGP 102.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Veet (Egypt) (row BX74-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Veet (Egypt) (row BX74-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27204,7 +27386,12 @@
    "brand": "Veet (Egypt)",
    "brand_row": "BX74-001",
    "tierSource": "transcript",
-   "display": "Veet Hair Removal Cream"
+   "display": "Veet Hair Removal Cream",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512790908",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Reckitt",
+   "reasonCriterion": "Israeli stake: Reckitt Benckiser (Near East) Ltd, company 512790908, is an active private company in the Israeli register, incorporated 10/06/1999, registered in Hod Hasharon (record read live 2026-12-06)."
   },
   {
    "id": "BX258-011",
@@ -27225,7 +27412,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Sensodyne's own product page for Deep Clean (read live today). Parent boycotted via Haleon CH Israel Ltd, reg. 515690758 (read live in an earlier batch) (Sensodyne rowed YES earlier). Egyptian retail: Jumia's Sensodyne storefront lists 'Deep Clean Gel 100ml pack of 6' at EGP 534.00 and 50ml at EGP 79.00 (read live today).",
    "checkedAt": "2026-12-06",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Sensodyne (Egypt) (row BX44-002): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «سنسوداين» (sensodyne-me.com/ar_AE, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it. Alias narrowed 2026-12-06 (BX475): the bare Arabic brand name was resolving to two rows, the brand and this line, so the line row now carries its own Arabic name («سنسوداين ديب كلين») and the bare brand name stays on the brand row only.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Sensodyne (Egypt) (row BX44-002): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «سنسوداين» (sensodyne-me.com/ar_AE, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it. Alias narrowed 2026-12-06 (BX475): the bare Arabic brand name was resolving to two rows, the brand and this line, so the line row now carries its own Arabic name («سنسوداين ديب كلين») and the bare brand name stays on the brand row only.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27235,7 +27422,12 @@
    "brand": "Sensodyne (Egypt)",
    "brand_row": "BX44-002",
    "tierSource": "transcript",
-   "display": "Sensodyne Deep Clean"
+   "display": "Sensodyne Deep Clean",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=515690758",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Haleon",
+   "reasonCriterion": "Israeli stake: Haleon CH Israel Ltd, company 515690758, is an active private company in the Israeli register, incorporated 26/07/2017, registered in Petah Tikva (record read live 2026-12-06)."
   },
   {
    "id": "BX258-012",
@@ -27256,7 +27448,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Finish's own product page for the Power range (read live today). Parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live at BX37) (Finish rowed YES at BX37-003). Egyptian retail: Jumia's Finish storefront lists 'Powerball Dishwasher Tablets 50 tabs Lemon Sparkle' at EGP 599.00 and 77 tabs at EGP 1,174.00 (read live today).",
    "checkedAt": "2026-12-06",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Finish (Egypt) (row BX37-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «فينش باوربول» (finisharabia.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it. Finish's Arabic site writes فينش, not فينيش.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Finish (Egypt) (row BX37-003): the same brand on the shelf, rowed separately because it carries its own price and source. Alias corrected 2026-12-06 (BX468): the brand's own Arabic site writes «فينش باوربول» (finisharabia.com/ar, read live 6 Dec 2026), so that spelling is carried first; the earlier ear-transliteration stays as a second alias because a shopper may type it. Finish's Arabic site writes فينش, not فينيش.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27266,7 +27458,12 @@
    "brand": "Finish (Egypt)",
    "brand_row": "BX37-003",
    "tierSource": "transcript",
-   "display": "Finish Powerball"
+   "display": "Finish Powerball",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512790908",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Reckitt",
+   "reasonCriterion": "Israeli stake: Reckitt Benckiser (Near East) Ltd, company 512790908, is an active private company in the Israeli register, incorporated 10/06/1999, registered in Hod Hasharon (record read live 2026-12-06)."
   },
   {
    "id": "BX258-013",
@@ -27287,7 +27484,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Rexona's own product page for Advanced Protection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Rexona rowed YES earlier). Egyptian retail: Jumia's Rexona storefront lists 'Men Advanced Protection 72H+ Spray 150ml' at EGP 176.00 and the roll-on 50ml at EGP 80.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Rexona's own product page for Advanced Protection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Rexona rowed YES earlier). Egyptian retail: Ju ... (basis continues in the row's own note) Arabic alias added (ريكسونا): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled ريكسونا - https://ar.wikipedia.org/wiki/%D8%B1%D9%8A%D9%83%D8%B3%D9%88%D9%86%D8%A7 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Rexona (row BX109-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Rexona's own product page for Advanced Protection (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Rexona rowed YES earlier). Egyptian retail: Ju ... (basis continues in the row's own note) Arabic alias added (ريكسونا): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled ريكسونا - https://ar.wikipedia.org/wiki/%D8%B1%D9%8A%D9%83%D8%B3%D9%88%D9%86%D8%A7 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Rexona (row BX109-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27297,7 +27494,12 @@
    "brand": "Rexona / ريكسونا (deodorant, Egypt)",
    "brand_row": "BX109-004",
    "tierSource": "transcript",
-   "display": "Rexona Advanced Protection"
+   "display": "Rexona Advanced Protection",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510516578",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Unilever",
+   "reasonCriterion": "Israeli stake: Unilever Israel Home and Personal Care Ltd, company 510516578, is an active private company in the Israeli register, incorporated 06/05/1969, registered in Haifa (record read live 2026-12-06)."
   },
   {
    "id": "BX258-014",
@@ -27318,7 +27520,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Vaseline's own product page for the Cocoa Butter jelly (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Vaseline rowed YES earlier). Egyptian retail: Jumia's Vaseline storefront lists 'Cocoa Butter Moisturizing Jelly 100ml' at EGP 103.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Vaseline's own product page for the Cocoa Butter jelly (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Vaseline rowed YES earlier). Egyptian ret ... (basis continues in the row's own note) Arabic alias added (فازلين): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled فازلين - https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D8%B2%D9%84%D9%8A%D9%86 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Vaseline (row BX109-010): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Vaseline's own product page for the Cocoa Butter jelly (read live today). Parent boycotted via Unilever Israel HPC Ltd, reg. 510516578 (read live in an earlier batch) (Vaseline rowed YES earlier). Egyptian ret ... (basis continues in the row's own note) Arabic alias added (فازلين): line row; no brand row carries the Arabic name, so it sits here - Arabic rendering read from the Arabic Wikipedia article titled فازلين - https://ar.wikipedia.org/wiki/%D9%81%D8%A7%D8%B2%D9%84%D9%8A%D9%86 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Vaseline (row BX109-010): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27328,7 +27530,12 @@
    "brand": "Vaseline / فازلين (skin care, Egypt)",
    "brand_row": "BX109-010",
    "tierSource": "transcript",
-   "display": "Vaseline Cocoa Butter Healing Jelly"
+   "display": "Vaseline Cocoa Butter Healing Jelly",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510516578",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Unilever",
+   "reasonCriterion": "Israeli stake: Unilever Israel Home and Personal Care Ltd, company 510516578, is an active private company in the Israeli register, incorporated 06/05/1969, registered in Haifa (record read live 2026-12-06)."
   },
   {
    "id": "BX259-001",
@@ -27348,7 +27555,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Head & Shoulders' own product page carries Classic Clean, read live. Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249, read live at BX71. Egyptian retail: Jumia's Head & Shoulders storefront lists the Classic Clean shampoo, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Head & Shoulders (Egypt) (row BX50-010): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Head & Shoulders (Egypt) (row BX50-010): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27358,7 +27565,12 @@
    "brand": "Head & Shoulders (Egypt)",
    "brand_row": "BX50-010",
    "tierSource": "transcript",
-   "display": "Head & Shoulders Classic Clean"
+   "display": "Head & Shoulders Classic Clean",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX259-002",
@@ -27378,7 +27590,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Old Spice's own product page carries High Endurance, read live. Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249, read live at BX71. Old Spice was rowed YES earlier. Egyptian retail: Jumia's Old Spice storefront lists the High Endurance deodorant, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Old Spice (deodorant, Egypt) (row BX110-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Old Spice (deodorant, Egypt) (row BX110-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27388,7 +27600,12 @@
    "brand": "Old Spice (deodorant, Egypt)",
    "brand_row": "BX110-001",
    "tierSource": "transcript",
-   "display": "Old Spice High Endurance"
+   "display": "Old Spice High Endurance",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX259-003",
@@ -27408,7 +27625,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Always' own site carries the Maxi Pads line, read live. Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249, read live at BX71. Always was rowed YES earlier. Egyptian retail: Jumia's Always storefront lists the Maxi pads, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Always (Egypt) (row BX50-007): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Always (Egypt) (row BX50-007): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27418,7 +27635,12 @@
    "brand": "Always (Egypt)",
    "brand_row": "BX50-007",
    "tierSource": "transcript",
-   "display": "Always Maxi"
+   "display": "Always Maxi",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX259-004",
@@ -27438,7 +27660,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Ariel's own UK site carries the PODS line, read live. Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249, read live at BX71. Ariel was rowed YES earlier. Egyptian retail: Jumia's Ariel storefront lists the laundry capsules, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Ariel (Egypt) (row BX50-003): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Ariel (Egypt) (row BX50-003): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27448,7 +27670,12 @@
    "brand": "Ariel (Egypt)",
    "brand_row": "BX50-003",
    "tierSource": "transcript",
-   "display": "Ariel Pods"
+   "display": "Ariel Pods",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX259-005",
@@ -27468,7 +27695,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Tide's own product page carries To Go, read live. Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249, read live at BX71. Tide was rowed YES earlier. Egyptian retail: Jumia's Tide storefront lists the To Go instant stain remover, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Tide (Egypt) (row BX50-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Tide (Egypt) (row BX50-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27478,7 +27705,12 @@
    "brand": "Tide (Egypt)",
    "brand_row": "BX50-004",
    "tierSource": "transcript",
-   "display": "Tide To Go"
+   "display": "Tide To Go",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX259-006",
@@ -27498,7 +27730,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Vicks' own product page carries VapoRub, read live. Parent boycotted via Procter & Gamble Israel M.D.O. Ltd, reg. 513109249, read live at BX71. Vicks was rowed YES earlier. Egyptian retail: Jumia's Vicks storefront lists the VapoRub ointment, so the line is on an Egyptian shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Vicks (Egypt) (row BX71-005): the same brand on the shelf, rowed separately because it carries its own price and source. Alias فيكس removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Vicks (Egypt) (row BX71-005): the same brand on the shelf, rowed separately because it carries its own price and source. Alias فيكس removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27508,7 +27740,12 @@
    "brand": "Vicks (Egypt)",
    "brand_row": "BX71-005",
    "tierSource": "transcript",
-   "display": "Vicks VapoRub"
+   "display": "Vicks VapoRub",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "US parent: the albadeel Ariel page states in its own words that Ariel is a product of the American Procter & Gamble company, that America is the main backer of the occupying entity, and that the company's activity with the Zionist entity exceeds two billion dollars a year, including a research centre there."
   },
   {
    "id": "BX259-007",
@@ -27555,7 +27792,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "UPGRADE (verdict unchanged: YES). Adds the line and a price to the Close Up row already in the file at BX109-009. Unilever's own brand page for Close Up, read live; parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578, read live in the registry. Egyptian retail: Jumia's Close Up storefront lists Deep Action Toothpaste 100ml at EGP 56.00 and the Green 100ml at EGP 80.00, both read live.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Close Up (row BX109-009): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Close Up (row BX109-009): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27565,7 +27802,12 @@
    "brand": "Close Up / كلوز أب (toothpaste, Egypt)",
    "brand_row": "BX109-009",
    "tierSource": "transcript",
-   "display": "Close Up Deep Action"
+   "display": "Close Up Deep Action",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510516578",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Unilever",
+   "reasonCriterion": "Israeli stake: Unilever Israel Home and Personal Care Ltd, company 510516578, is an active private company in the Israeli register, incorporated 06/05/1969, registered in Haifa (record read live 2026-12-06)."
   },
   {
    "id": "BX259-009",
@@ -27586,7 +27828,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "UPGRADE (verdict unchanged: YES). Adds a price to the Harpic row already in the file at BX117-007. Harpic's own toilet-cleaning page (read live today); parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 512790908 (read live today). Egyptian retail: Jumia's Harpic storefront lists 'Original Toilet Cleaner 700ml' at EGP 219.00 and 450ml at EGP 159.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: UPGRADE (verdict unchanged: YES). Adds a price to the Harpic row already in the file at BX117-007. Harpic's own toilet-cleaning page (read live today); parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 5127909 ... (basis continues in the row's own note) Arabic alias added (هاربيك): Arabic rendering read from the Arabic Wikipedia article titled هاربيك - https://ar.wikipedia.org/wiki/%D9%87%D8%A7%D8%B1%D8%A8%D9%8A%D9%83 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Harpic (Egypt) (row BX37-002): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: UPGRADE (verdict unchanged: YES). Adds a price to the Harpic row already in the file at BX117-007. Harpic's own toilet-cleaning page (read live today); parent boycotted via Reckitt Benckiser (Near East) Ltd, reg. 5127909 ... (basis continues in the row's own note) Arabic alias added (هاربيك): Arabic rendering read from the Arabic Wikipedia article titled هاربيك - https://ar.wikipedia.org/wiki/%D9%87%D8%A7%D8%B1%D8%A8%D9%8A%D9%83 Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Harpic (Egypt) (row BX37-002): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27596,7 +27838,12 @@
    "brand": "Harpic (Egypt)",
    "brand_row": "BX37-002",
    "tierSource": "transcript",
-   "display": "Harpic Original"
+   "display": "Harpic Original",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512790908",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Reckitt",
+   "reasonCriterion": "Israeli stake: Reckitt Benckiser (Near East) Ltd, company 512790908, is an active private company in the Israeli register, incorporated 10/06/1999, registered in Hod Hasharon (record read live 2026-12-06)."
   },
   {
    "id": "BX259-010",
@@ -27616,7 +27863,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "UPGRADE (verdict unchanged: YES). Adds a price to the Cif row already in the file at BX109-012. Unilever's own brand page for Cif (read live today); parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live today). Egyptian retail: Jumia's Cif storefront lists 'Multi-Purpose Cleaning Cream Lemon 500ml' at EGP 140.00 (read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Cif (row BX109-012): the same brand on the shelf, rowed separately because it carries its own price and source. Alias سيف removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Cif (row BX109-012): the same brand on the shelf, rowed separately because it carries its own price and source. Alias سيف removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -27626,7 +27873,12 @@
    "brand": "Cif / سيف (household cleaner, Egypt)",
    "brand_row": "BX109-012",
    "tierSource": "transcript",
-   "display": "Cif Multi-Purpose Cream"
+   "display": "Cif Multi-Purpose Cream",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510516578",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Unilever",
+   "reasonCriterion": "Israeli stake: Unilever Israel Home and Personal Care Ltd, company 510516578, is an active private company in the Israeli register, incorporated 06/05/1969, registered in Haifa (record read live 2026-12-06)."
   },
   {
    "id": "BX260-001",
@@ -27666,7 +27918,7 @@
     "https://www.ferrero.com/us/en/all-brands-united-states"
    ],
    "price_source": "https://www.carrefouregypt.com/mafegy/en/snacking-chocolates/kinder-bueno12-5g/p/688897",
-   "note": "Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "tier": "owner-ruling",
    "tier_basis": "UPGRADE (verdict unchanged: YES). Adds an Egyptian supermarket price to the Kinder row already in the file (BX248): Carrefour Egypt lists 'Kinder Bueno Chocolate 12.5g' at EGP 27.99 (read live today). Ferrero is boycotted by Ahmed's own ruling of 29/11, so the basis is unchanged. Parent tier: Ferrero is boycotted by name under the criteria (Ahmed’s ruling).",
    "checkedAt": "2026-12-05",
@@ -27678,7 +27930,12 @@
    "brand": "Kinder / كيندر (Bueno, Surprise, Chocolate)",
    "brand_row": "BX200-004",
    "tierSource": "transcript",
-   "display": "Kinder Bueno"
+   "display": "Kinder Bueno",
+   "rulingSource": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Ferrero",
+   "reasonCriterion": "Israeli stake: the albadeel Kinder page states in its own words that the company invests in an Israeli sweetener company, alongside the Italian state support it names."
   },
   {
    "id": "BX260-003",
@@ -28169,7 +28426,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). The Oreo ice-cream line sold in Egypt is a licensed product, and under the parent-stake rule it is boycotted on both sides of that licence: the brand is Mondelez's, boycotted as an American company, and the manufacturer Froneri carries Nestle's stake, boycotted in its own right. Egyptian retail: Carrefour Egypt lists the Oreo ice-cream tub.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Oreo (Egypt) (row BX77-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Oreo (Egypt) (row BX77-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-03",
     "R-05",
@@ -28182,7 +28439,12 @@
    "brand": "Oreo (Egypt)",
    "brand_row": "BX77-001",
    "tierSource": "transcript",
-   "display": "Oreo ice cream"
+   "display": "Oreo ice cream",
+   "rulingSource": "https://albadeel.org/%d9%85%d9%88%d8%b1%d9%88-moro/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Mondelez",
+   "reasonCriterion": "Israeli stake: the albadeel Moro page states in its own words that Mondelez invests in food start-ups of the occupying entity."
   },
   {
    "id": "BX264-004",
@@ -28201,7 +28463,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Same basis as the Oreo ice-cream row: a Mondelez brand made by Froneri with Nestle's stake in the joint venture, so the line is boycotted whichever side of the licence is read. Egyptian retail: Carrefour Egypt lists the Cadbury Dairy Milk ice-cream tub, read live.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Cadbury Dairy Milk (Egypt) (row BX77-002): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Cadbury Dairy Milk (Egypt) (row BX77-002): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-03",
     "R-05",
@@ -28214,7 +28476,12 @@
    "brand": "Cadbury Dairy Milk (Egypt)",
    "brand_row": "BX77-002",
    "tierSource": "transcript",
-   "display": "Cadbury Dairy Milk ice cream"
+   "display": "Cadbury Dairy Milk ice cream",
+   "rulingSource": "https://albadeel.org/%d9%85%d9%88%d8%b1%d9%88-moro/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Mondelez",
+   "reasonCriterion": "Israeli stake: the albadeel Moro page states in its own words that Mondelez invests in food start-ups of the occupying entity."
   },
   {
    "id": "BX265-001",
@@ -28226,7 +28493,7 @@
     "https://www.nescafe.com/coffees/range/gold",
     "https://www.carrefouregypt.com/mafegy/en/premium-coffee/nescafe-gold-instant-coffee-95g/p/592162"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a product of Nescafe (row BX120-002): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a product of Nescafe (row BX120-002): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "tier": "owner-ruling",
    "tier_basis": "ADD (YES). Nescafe's own site carries the Gold Range as a line (nescafe.com/coffees/range/gold, read live today). Nestle is boycotted by name under the criteria, so the line follows the parent. Egyptian retail: Carrefour Egypt lists 'Nescafe Gold Instant Coffee 95g' at EGP 265.99, with 47.5g and sachet packs also on the shelf (product page read live today). Parent tier: Nestle is boycotted by name under the criteria (Ahmed’s ruling).",
    "checkedAt": "2026-12-05",
@@ -28239,7 +28506,12 @@
    "brand": "Nescafe / نسكافيه (Egypt)",
    "brand_row": "BX120-002",
    "tierSource": "transcript",
-   "display": "Nescafe Gold"
+   "display": "Nescafe Gold",
+   "rulingSource": "https://www.nestle.com/investors/overview/mergers-and-acquisitions/osem",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Nestle",
+   "reasonCriterion": "Israeli stake: Nestle's own site states in its own words that Osem is its subsidiary in Israel (4 February 2016), and its 2019 page states that Nestle became the sole shareholder in Osem in 2016."
   },
   {
    "id": "BX265-002",
@@ -28251,7 +28523,7 @@
     "https://www.maggiarabia.com/en/maggi%E2%80%99s-stock-range/",
     "https://www.carrefouregypt.com/mafegy/en/chicken-cubes/maggi-chicken-bouillon-12cubes-108g/p/491231"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Alias narrowed so the bare brand alias ماجي points at the Maggi brand row alone. Marked as a product of Maggi (row BX120-003): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Alias narrowed so the bare brand alias ماجي points at the Maggi brand row alone. Marked as a product of Maggi (row BX120-003): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "tier": "owner-ruling",
    "tier_basis": "ADD (YES). Maggi Arabia's own stock-range page carries the stock cube range (read live today). Nestle is boycotted by name, so Maggi lines follow the parent (Maggi already rowed YES at BX120-003). Egyptian retail: Carrefour Egypt lists 'Maggi Chicken Stock 108g - 12 cubes' at EGP 18.99 (product page read live today). Parent tier: Nestle is boycotted by name under the criteria (Ahmed’s ruling).",
    "checkedAt": "2026-12-05",
@@ -28265,7 +28537,12 @@
    "brand": "Maggi / ماجي (Egypt)",
    "brand_row": "BX120-003",
    "tierSource": "transcript",
-   "display": "Maggi Chicken Stock"
+   "display": "Maggi Chicken Stock",
+   "rulingSource": "https://www.nestle.com/investors/overview/mergers-and-acquisitions/osem",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Nestle",
+   "reasonCriterion": "Israeli stake: Nestle's own site states in its own words that Osem is its subsidiary in Israel (4 February 2016), and its 2019 page states that Nestle became the sole shareholder in Osem in 2016."
   },
   {
    "id": "BX265-003",
@@ -28285,7 +28562,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Lipton's own site carries Yellow Label black tea, read live. The verdict rests on Ahmed's ruling of 26 November that PepsiCo including Lipton is boycotted, not on the tea business's current ownership structure. Egyptian retail: Carrefour Egypt lists Lipton Tea 100 bags, read live.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Lipton (row BX200-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Lipton (row BX200-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -28295,7 +28572,8 @@
    "brand": "Lipton / ليبتون",
    "brand_row": "BX200-001",
    "tierSource": "transcript",
-   "display": "Lipton Yellow Label"
+   "display": "Lipton Yellow Label",
+   "rulingSourceFamily": "Lipton"
   },
   {
    "id": "BX266-001",
@@ -28315,7 +28593,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Unilever Arabia's own Knorr page, read live; Knorr is already rowed YES at brand level and this row carries the stock-cube line with a price. Parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578, read live in an earlier batch. Carrefour Egypt lists Knorr Chicken Stock Cubes 72g, eight cubes, at EGP 12.99, with a 24-cube pack on the same product page.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Knorr (row BX119-007): the same brand on the shelf, rowed separately because it carries its own price and source. Alias كنور removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.",
+   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Knorr (row BX119-007): the same brand on the shelf, rowed separately because it carries its own price and source. Alias كنور removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -28325,7 +28603,12 @@
    "brand": "Knorr / كنور (soups, stock cubes, Egypt)",
    "brand_row": "BX119-007",
    "tierSource": "transcript",
-   "display": "Knorr Chicken Stock cubes"
+   "display": "Knorr Chicken Stock cubes",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510516578",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Unilever",
+   "reasonCriterion": "Israeli stake: Unilever Israel Home and Personal Care Ltd, company 510516578, is an active private company in the Israeli register, incorporated 06/05/1969, registered in Haifa (record read live 2026-12-06)."
   },
   {
    "id": "BX266-002",
@@ -28344,7 +28627,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "ADD (YES). Lipton's own site carries Green Tea as a line, read live. The verdict rests on Ahmed's ruling of 26 November that PepsiCo including Lipton is boycotted, not on the tea business's current ownership. Egyptian retail: Carrefour Egypt lists Lipton Green Tea Pure 50 bags, read live.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Lipton (row BX200-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX368-BASIS-REPAIR-8, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Lipton (row BX200-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -28354,7 +28637,8 @@
    "brand": "Lipton / ليبتون",
    "brand_row": "BX200-001",
    "tierSource": "transcript",
-   "display": "Lipton Pure Green Tea"
+   "display": "Lipton Pure Green Tea",
+   "rulingSourceFamily": "Lipton"
   },
   {
    "id": "BX266-003",
@@ -28374,7 +28658,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Unilever Arabia's own Comfort page (read live today); Comfort is already rowed YES at brand level and this row carries the variant with a price. Parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578 (read live in an earlier batch). Egyptian retail: Carrefour Egypt lists 'Comfort Spring Dew Fabric Softener 1 Litre' at EGP 103.99 (product page read live today).",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Unilever Arabia's own Comfort page (read live today); Comfort is already rowed YES at brand level and this row carries the variant with a price. Parent boycotted via Unilever Israel Home and Personal Care Ltd, ... (basis continues in the row's own note) Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Comfort (row BX87-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Unilever Arabia's own Comfort page (read live today); Comfort is already rowed YES at brand level and this row carries the variant with a price. Parent boycotted via Unilever Israel Home and Personal Care Ltd, ... (basis continues in the row's own note) Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Comfort (row BX87-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -28384,7 +28668,12 @@
    "brand": "Comfort / كومفورت (fabric softener, Egypt)",
    "brand_row": "BX87-001",
    "tierSource": "transcript",
-   "display": "Comfort Spring Dew fabric softener"
+   "display": "Comfort Spring Dew fabric softener",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510516578",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Unilever",
+   "reasonCriterion": "Israeli stake: Unilever Israel Home and Personal Care Ltd, company 510516578, is an active private company in the Israeli register, incorporated 06/05/1969, registered in Haifa (record read live 2026-12-06)."
   },
   {
    "id": "BX266-004",
@@ -28404,7 +28693,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "ADD (YES). Unilever Arabia's own Hellmann's page, read live; Hellmann's is already rowed YES at brand level and this row carries the light mayonnaise line. Parent boycotted via Unilever Israel Home and Personal Care Ltd, reg. 510516578, read live in the registry. Carrefour Egypt lists Hellmann's Light Mayonnaise 250ml on a product page read live; that page printed no price, so the row records the listing and makes no price claim.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Hellmann's (row BX323-002): the same brand on the shelf, rowed separately because it carries its own price and source. Alias هيلمانز removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.",
+   "note": "Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Hellmann's (row BX323-002): the same brand on the shelf, rowed separately because it carries its own price and source. Alias هيلمانز removed 2026-12-06 (BX495): it is the other brand's name and belonged to two rows at once, so a search on it answered for whichever loaded first. The brand row keeps it.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12"
@@ -28414,7 +28703,12 @@
    "brand": "Hellmann's / هيلمانز (mayonnaise, sauces, Egypt)",
    "brand_row": "BX323-002",
    "tierSource": "transcript",
-   "display": "Hellmann's Light Mayonnaise"
+   "display": "Hellmann's Light Mayonnaise",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=510516578",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Unilever",
+   "reasonCriterion": "Israeli stake: Unilever Israel Home and Personal Care Ltd, company 510516578, is an active private company in the Israeli register, incorporated 06/05/1969, registered in Haifa (record read live 2026-12-06)."
   },
   {
    "id": "BX269-002",
@@ -29143,7 +29437,7 @@
    "tier": "owner-ruling",
    "tier_basis": "YES. Kinder Happy Hippo sits on Carrefour's Kinder brand page and Kinder is a Ferrero brand per Ferrero's own brands page; Ferrero is boycotted per Ahmed's ruling of 29 November, so the brand follows the parent. Egyptian shelves: the Happy Hippo Cacao wafer 20.7g at EGP 26.99 on Carrefour Egypt.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX369-BASIS-REPAIR-9, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-02",
     "R-05",
@@ -29156,7 +29450,12 @@
    "brand": "Kinder / كيندر (Bueno, Surprise, Chocolate)",
    "brand_row": "BX200-004",
    "tierSource": "transcript",
-   "display": "Kinder Happy Hippo"
+   "display": "Kinder Happy Hippo",
+   "rulingSource": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Ferrero",
+   "reasonCriterion": "Israeli stake: the albadeel Kinder page states in its own words that the company invests in an Israeli sweetener company, alongside the Italian state support it names."
   },
   {
    "id": "BX276-003",
@@ -29177,7 +29476,7 @@
    "tier": "owner-ruling",
    "tier_basis": "Tier read from the row's own basis: YES. Kinder Tronky is on Carrefour's Kinder brand page, Kinder belongs to Ferrero, and Ferrero is boycotted, so YES. Egyptian shelves: Tronky cocoa wafer 18g EGP 24.99 at Carrefour, also sold in 24-piece packs.",
    "checkedAt": "2026-12-05",
-   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-02",
     "R-05",
@@ -29190,7 +29489,12 @@
    "brand": "Kinder / كيندر (Bueno, Surprise, Chocolate)",
    "brand_row": "BX200-004",
    "tierSource": "transcript",
-   "display": "Kinder Tronky"
+   "display": "Kinder Tronky",
+   "rulingSource": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Ferrero",
+   "reasonCriterion": "Israeli stake: the albadeel Kinder page states in its own words that the company invests in an Israeli sweetener company, alongside the Italian state support it names."
   },
   {
    "id": "BX276-004",
@@ -29211,7 +29515,7 @@
    "tier": "owner-ruling",
    "tier_basis": "Tier read from the row's own basis: YES. Kinder Schoko Bons is on Carrefour's Kinder brand page and Kinder belongs to Ferrero, which is boycotted, so YES. Egyptian shelves: Schoko Bons 125g EGP 187.99 at Carrefour.",
    "checkedAt": "2026-12-05",
-   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Marked as a product of Kinder (row BX200-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-02",
     "R-05",
@@ -29224,7 +29528,12 @@
    "brand": "Kinder / كيندر (Bueno, Surprise, Chocolate)",
    "brand_row": "BX200-004",
    "tierSource": "transcript",
-   "display": "Kinder Schoko Bons"
+   "display": "Kinder Schoko Bons",
+   "rulingSource": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Ferrero",
+   "reasonCriterion": "Israeli stake: the albadeel Kinder page states in its own words that the company invests in an Israeli sweetener company, alongside the Italian state support it names."
   },
   {
    "id": "BX277-001",
@@ -29285,7 +29594,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "Tier read from the row's own basis: YES. A Kellogg's line under a boycotted parent - Kellogg's MENAT site covers the region and the file already rows the Kellogg's brand YES. Egyptian shelves: Kellogg's Plain Corn Flakes 500g EGP 247.99 at Carrefour. Owner updated on 2026-12-05: Mars, Incorporated completed its acquisition of Kellanova on 11 December 2025 (Mars's own completion release; Kellanova's 8-K), so the parent is now Mars, which is American and boycotted on the same footing - verdict unchanged at YES.",
    "checkedAt": "2026-12-05",
-   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Marked as a product of Kellogg's (cereals, Egypt) (row BX52-006): the same brand on the shelf, rowed separately because it carries its own price and source. | Owner corrected (BX456 divestiture sweep): the row named Kellanova, which ceased to exist as an independent company when Mars completed the acquisition on 11 December 2025.",
+   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Marked as a product of Kellogg's (cereals, Egypt) (row BX52-006): the same brand on the shelf, rowed separately because it carries its own price and source. | Owner corrected (BX456 divestiture sweep): the row named Kellanova, which ceased to exist as an independent company when Mars completed the acquisition on 11 December 2025.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-02",
     "R-05",
@@ -29298,7 +29607,12 @@
    "brand": "Kellogg's (cereals, Egypt)",
    "brand_row": "BX52-006",
    "tierSource": "transcript",
-   "display": "Kellogg's Corn Flakes"
+   "display": "Kellogg's Corn Flakes",
+   "rulingSource": "https://albadeel.org/%d8%a8%d8%b1%d9%86%d8%ac%d9%84%d8%b2-pringles/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Kellogg/Kellanova",
+   "reasonCriterion": "US parent: the albadeel Pringles page states in its own words that Kellogg is an American company and that America is the main backer of the occupying entity."
   },
   {
    "id": "BX277-003",
@@ -29319,7 +29633,7 @@
    "tier": "owner-ruling",
    "tier_basis": "Tier read from the row's own basis: YES. The cereal line of Nesquik, a Nestle brand already rowed YES in the file. Egyptian shelves: Nesquik Cereal chocolate 330g EGP 123.99 and Nesquik cereal bar 25g EGP 21.50 at Carrefour.",
    "checkedAt": "2026-12-05",
-   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Marked as a product of Nesquik (row BX131-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Marked as a product of Nesquik (row BX131-001): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-02",
     "R-05",
@@ -29332,7 +29646,12 @@
    "brand": "Nesquik / نسكويك (Egypt)",
    "brand_row": "BX131-001",
    "tierSource": "transcript",
-   "display": "Nesquik Cereal"
+   "display": "Nesquik Cereal",
+   "rulingSource": "https://www.nestle.com/investors/overview/mergers-and-acquisitions/osem",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Nestle",
+   "reasonCriterion": "Israeli stake: Nestle's own site states in its own words that Osem is its subsidiary in Israel (4 February 2016), and its 2019 page states that Nestle became the sole shareholder in Osem in 2016."
   },
   {
    "id": "BX278-001",
@@ -29475,7 +29794,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "YES. Kellogg's acquisition release of September 2015 names both Temmy's cereals and NutriFit cereal bars as Mass Food Group's brands, so the bar line carries the same boycotted parent as Temmy's, Kellanova, under Ahmed's Kellogg-Kellanova ruling. Egyptian shelves: the NutriFit strawberry bar 35g on Carrefour Egypt. Owner updated on 2026-12-05 (BX460): Mars, Incorporated completed its acquisition of Kellanova on 11 December 2025, so the parent is Mars - American and boycotted on the same footing, verdict unchanged at YES.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Temmy's (row BX277-001): the same brand on the shelf, rowed separately because it carries its own price and source. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Temmy, which folded to a key no row carried. Bare 'Temmy' removed from this row 2026-12-06 (BX504-MISMATCH): the main Temmy's row owns that name, and two claimants made the alias resolve to nothing.",
+   "note": "Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Temmy's (row BX277-001): the same brand on the shelf, rowed separately because it carries its own price and source. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition. Catalog spelling alias added 2026-12-06 (BX504-MISMATCH): the bundled catalog writes the brand as Temmy, which folded to a key no row carried. Bare 'Temmy' removed from this row 2026-12-06 (BX504-MISMATCH): the main Temmy's row owns that name, and two claimants made the alias resolve to nothing.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-02",
     "R-05",
@@ -29487,7 +29806,12 @@
    "brand": "Temmy's / تيميز (breakfast cereal, Egypt)",
    "brand_row": "BX277-001",
    "tierSource": "transcript",
-   "display": "Temmy's NutriFit"
+   "display": "Temmy's NutriFit",
+   "rulingSource": "https://albadeel.org/%d8%a8%d8%a7%d9%88%d9%86%d8%aa%d9%8a-bounty/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Mars",
+   "reasonCriterion": "US parent: the albadeel Bounty page states in its own words that Mars is an American company backing the occupation and investing in food start-ups of the occupying entity."
   },
   {
    "id": "BX280-002",
@@ -29512,7 +29836,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "Tier read from the row's own basis: YES. A Kellogg's line under a boycotted parent, sold in Egypt as Choco Pops. Egyptian shelves: Kellogg's Choco Pops 330g listed at Carrefour; the page I opened did not print a price, so nothing here claims one. Owner updated on 2026-12-05: Mars, Incorporated completed its acquisition of Kellanova on 11 December 2025 (Mars's own completion release; Kellanova's 8-K), so the parent is now Mars, which is American and boycotted on the same footing - verdict unchanged at YES.",
    "checkedAt": "2026-12-05",
-   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Marked as a product of Kellogg's (cereals, Egypt) (row BX52-006): the same brand on the shelf, rowed separately because it carries its own price and source. | Owner corrected (BX456 divestiture sweep): the row named Kellanova, which ceased to exist as an independent company when Mars completed the acquisition on 11 December 2025.",
+   "note": "Re-tiered from the placeholder 'unmapped', which the app does not recognise and drops. Verdict unchanged. The tier is taken from the basis the row already carries. Marked as a product of Kellogg's (cereals, Egypt) (row BX52-006): the same brand on the shelf, rowed separately because it carries its own price and source. | Owner corrected (BX456 divestiture sweep): the row named Kellanova, which ceased to exist as an independent company when Mars completed the acquisition on 11 December 2025.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-02",
     "R-05",
@@ -29525,7 +29849,12 @@
    "brand": "Kellogg's (cereals, Egypt)",
    "brand_row": "BX52-006",
    "tierSource": "transcript",
-   "display": "Kellogg's Coco Pops"
+   "display": "Kellogg's Coco Pops",
+   "rulingSource": "https://albadeel.org/%d8%a8%d8%b1%d9%86%d8%ac%d9%84%d8%b2-pringles/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Kellogg/Kellanova",
+   "reasonCriterion": "US parent: the albadeel Pringles page states in its own words that Kellogg is an American company and that America is the main backer of the occupying entity."
   },
   {
    "id": "BX281-001",
@@ -30802,12 +31131,17 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Jordanian group: Fine Hygienic Holding's own brands page lists the Fine Baby line, and its history page names founder Elia Nuqul of the Nuqul Group. Jordanian ownership is not a boycott condition, and no Israeli operation or boycotted stake was found (R-13). Carrefour Egypt carries the diapers.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out. (BX511-ALIAS-09: 6 product-name spellings carried over from the branch table so the app keeps resolving them after this corpus is applied.)",
+   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out. (BX511-ALIAS-09: 6 product-name spellings carried over from the branch table so the app keeps resolving them after this corpus is applied.)\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "type": "product",
    "brand": "Fine / فاين (tissues, baby, hygiene)",
    "brand_row": "BX46-001",
    "tierSource": "transcript",
-   "display": "Fine Baby"
+   "display": "Fine Baby",
+   "rulingSource": "https://finehh.com/history/",
+   "rulingSourceKind": "page",
+   "rulingScope": "owner-level",
+   "rulingSourceFamily": "Fine Hygienic Holding",
+   "reasonCriterion": "Owner page: Fine Hygienic Holding's own history page names its founder Elia Nuqul of the Nuqul Group, a Jordanian group; no American or Israeli parent is named."
   },
   {
    "id": "BX300-001",
@@ -30832,7 +31166,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "YES. Ahmed ruled Kellogg and Kellanova boycotted, and the brand is Kellogg's own, sold under its name. It is made in Egypt by the Kellogg Tolaram joint venture with Tolaram Group, and co-manufacturing through a joint venture does not dilute the parent's nationality (R-14). Carrefour Egypt carries the vegetable noodles. Owner updated on 2026-12-05: Mars, Incorporated completed its acquisition of Kellanova on 11 December 2025 (Mars's own completion release; Kellanova's 8-K), so the parent is now Mars, which is American and boycotted on the same footing - verdict unchanged at YES. The Tolaram joint venture manufactures for the brand owner and does not change the parent's nationality (R-14).",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Kellogg's (cereals, Egypt) (row BX52-006): the same brand on the shelf, rowed separately because it carries its own price and source. | Owner corrected (BX456 divestiture sweep): the row named Kellanova, which ceased to exist as an independent company when Mars completed the acquisition on 11 December 2025.",
+   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Kellogg's (cereals, Egypt) (row BX52-006): the same brand on the shelf, rowed separately because it carries its own price and source. | Owner corrected (BX456 divestiture sweep): the row named Kellanova, which ceased to exist as an independent company when Mars completed the acquisition on 11 December 2025.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rulingDate": "2026-12-04",
    "type": "product",
    "brand": "Kellogg's (cereals, Egypt)",
@@ -30842,7 +31176,12 @@
     "R-14"
    ],
    "tierSource": "transcript",
-   "display": "Kellogg's Noodles"
+   "display": "Kellogg's Noodles",
+   "rulingSource": "https://albadeel.org/%d8%a8%d8%b1%d9%86%d8%ac%d9%84%d8%b2-pringles/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Kellogg/Kellanova",
+   "reasonCriterion": "US parent: the albadeel Pringles page states in its own words that Kellogg is an American company and that America is the main backer of the occupying entity."
   },
   {
    "id": "BX301-001",
@@ -30865,12 +31204,13 @@
    "tier": "egypt-boycott-americana",
    "tier_basis": "YES. Ahmed ruled Americana boycotted on 26 November, so its own canned foul line follows the group. Americana's own history page and the PIF release establish the group, and Carrefour Egypt carries the foul medames.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Americana (row BX312-004): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Marked as a product of Americana (row BX312-004): the same brand on the shelf, rowed separately because it carries its own price and source.\nChecked for a reason page 2026-12-06 (BX-PIN-01); none states the reason, so the row carries no sourceUrl for the reason. Verdict unchanged.",
    "type": "product",
    "brand": "Americana / أمريكانا (frozen vegetables and fruit, Egypt)",
    "brand_row": "BX312-004",
    "tierSource": "transcript",
-   "display": "Americana Foul"
+   "display": "Americana Foul",
+   "rulingSourceFamily": "Americana"
   },
   {
    "id": "BX301-002",
@@ -32826,13 +33166,18 @@
    "tier": "owner-ruling",
    "tier_basis": "Nestle boycotted by Ahmed's ruling; Mövenpick ice cream is a Nestle brand (Nestle's Egypt factory is the only one outside Europe producing it, per Nestle's Egypt brochure), now made through Froneri.",
    "checkedAt": "2026-12-05",
-   "note": "YES. Owner correction to BX181-003: that row is the Mövenpick HOTEL brand (Accor SA, France) and stays as it is. The ice cream sold in Egyptian freezers is a different business: Nestle bought the international ice cream rights in 2003, the Egyptian Nestle plant has been the only one outside Europe producing it, and since 2016 it is made through Froneri (Nestle/R&R). Nestle is boycotted by Ahmed's ruling, so the ice cream is YES. Both roads lead to YES, but the row should name the ice-cream owner, not Accor. Marked as a product of Movenpick (row BX181-003): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "YES. Owner correction to BX181-003: that row is the Mövenpick HOTEL brand (Accor SA, France) and stays as it is. The ice cream sold in Egyptian freezers is a different business: Nestle bought the international ice cream rights in 2003, the Egyptian Nestle plant has been the only one outside Europe producing it, and since 2016 it is made through Froneri (Nestle/R&R). Nestle is boycotted by Ahmed's ruling, so the ice cream is YES. Both roads lead to YES, but the row should name the ice-cream owner, not Accor. Marked as a product of Movenpick (row BX181-003): the same brand on the shelf, rowed separately because it carries its own price and source.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rulingDate": "2026-12-05",
    "type": "product",
    "brand": "Movenpick / موفنبيك",
    "brand_row": "BX181-003",
    "tierSource": "transcript",
-   "display": "Movenpick ice cream"
+   "display": "Movenpick ice cream",
+   "rulingSource": "https://www.nestle.com/investors/overview/mergers-and-acquisitions/osem",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Nestle",
+   "reasonCriterion": "Israeli stake: Nestle's own site states in its own words that Osem is its subsidiary in Israel (4 February 2016), and its 2019 page states that Nestle became the sole shareholder in Osem in 2016."
   },
   {
    "id": "BX324-001",
@@ -39788,7 +40133,7 @@
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "YES. Procter & Gamble Co. is American. Procter & Gamble Israel M.D.O. Ltd, company 513109249, is an active private company in the Israeli register, registered in Tel Aviv-Yafo and incorporated in 2001. us.pg.com/brands lists the brand. An own Israeli registered entity is a sufficient reason on its own (R-13). This row is Gillette Venus.",
    "checkedAt": "2026-12-05",
-   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Gillette (Egypt) (row BX67-007): the same brand on the shelf, rowed separately because it carries its own price and source. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PROCTER & GAMBLE ISRAEL M.D.O. LTD (פרוקטר אנד גמבל ישראל אמ.די.או בע~מ), Israeli company no. 513109249, active, incorporated 11/06/2001.",
+   "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Marked as a product of Gillette (Egypt) (row BX67-007): the same brand on the shelf, rowed separately because it carries its own price and source. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: PROCTER & GAMBLE ISRAEL M.D.O. LTD (פרוקטר אנד גמבל ישראל אמ.די.או בע~מ), Israeli company no. 513109249, active, incorporated 11/06/2001.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12",
@@ -39801,7 +40146,12 @@
    "card_line": "branch",
    "card_line_ar": "لها فرع مسجل في إسرائيل",
    "tierSource": "transcript",
-   "display": "Gillette Venus"
+   "display": "Gillette Venus",
+   "rulingSource": "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=513109249",
+   "rulingSourceKind": "registry-record",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble",
+   "reasonCriterion": "Israeli stake: Procter & Gamble Israel M.D.O. Ltd, company 513109249, is an active private company in the Israeli register, incorporated 11/06/2001, registered in Tel Aviv-Yafo (record read live 2026-12-06)."
   },
   {
    "id": "BX67-009",
@@ -44336,7 +44686,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Creamita is El Rashidi El Mizan’s hazelnut chocolate spread line: both Carrefour Egypt and Spinneys Egypt list the product under the company name, Creamita 300 g and 200 g, and the company is rowed already at BX282-002 with Egyptian ownership. Egyptian ownership is not a boycott condition, and no Israeli owner, plant or stake was found (R-13).",
    "checkedAt": "2026-12-05",
-   "note": "Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The company’s own site returned an empty page, so the brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.",
+   "note": "Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The company’s own site returned an empty page, so the brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12",
@@ -44346,7 +44696,12 @@
    "type": "product",
    "brand_row": "BX282-002",
    "tierSource": "inferred-from-note",
-   "display": "Creamita"
+   "display": "Creamita",
+   "rulingSource": "https://www.rashidielmizan.com/",
+   "rulingSourceKind": "page",
+   "rulingScope": "owner-level",
+   "rulingSourceFamily": "El Rashidi El Mizan",
+   "reasonCriterion": "Owner page: El Rashidi El Mizan's own site is the company page for the Egyptian owner the row already rests on at BX282-002; no foreign parent is named."
   },
   {
    "id": "BX429-006",
@@ -44366,7 +44721,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Yummies is El Bawadi’s spread line: Carrefour Egypt lists the Yummies halawa spread crunchy chocolate hazelnut at 300 g and Spinneys Egypt lists it as El Bawadi Yummies at 285 g, and the company is rowed already at BX327-007 with Egyptian ownership. Egyptian ownership is not a boycott condition, and no Israeli owner, plant or stake was found (R-13).",
    "checkedAt": "2026-12-05",
-   "note": "Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.",
+   "note": "Product row written from the Carrefour Egypt chocolate-spread shelf read on 5 December 2026, diffed against the live corpus first. The brand-to-company link rests on two retailers listing the product under the company name plus the existing company row. No price_source: read on a search page, not a product page.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12",
@@ -44376,7 +44731,12 @@
    "type": "product",
    "brand_row": "BX327-007",
    "tierSource": "inferred-from-note",
-   "display": "Yummies"
+   "display": "Yummies",
+   "rulingSource": "https://harvestfoods.com.eg/",
+   "rulingSourceKind": "page",
+   "rulingScope": "owner-level",
+   "rulingSourceFamily": "El Bawadi / Harvest Foods",
+   "reasonCriterion": "Owner page: Harvest Foods' own site is the company page for the Egyptian owner the row already rests on at BX327-007; no foreign parent is named."
   },
   {
    "id": "BX430-001",
@@ -44519,7 +44879,7 @@
    "tier": "owner-ruling",
    "tier_basis": "YES. Nangrow is the growing-up milk line of NAN, which is Nestle’s formula brand and is boycotted by name under the criteria (Ahmed’s ruling, row BX132-003). Nestle Nangrow 3 Optipro 400 g is on the Carrefour Egypt shelf.",
    "checkedAt": "2026-12-05",
-   "note": "Product row written from the Carrefour Egypt infant-formula shelf read on 5 December 2026, diffed against the live corpus first: the shelf carries Nangrow by name and the corpus only had the NAN brand row. No price_source: read on a search page, not a product page. rulingDate 2026-12-04 added 2026-12-06 (BX474): the generator refuses an owner-ruling row without it. The ruling it carries is the Nestle-by-name ruling of 4 December 2026, cited from row BX132-003.",
+   "note": "Product row written from the Carrefour Egypt infant-formula shelf read on 5 December 2026, diffed against the live corpus first: the shelf carries Nangrow by name and the corpus only had the NAN brand row. No price_source: read on a search page, not a product page. rulingDate 2026-12-04 added 2026-12-06 (BX474): the generator refuses an owner-ruling row without it. The ruling it carries is the Nestle-by-name ruling of 4 December 2026, cited from row BX132-003.\nReason page pinned 2026-12-06 (BX-PIN-01). Verdict unchanged.",
    "rules": [
     "R-05",
     "R-12",
@@ -44530,7 +44890,12 @@
    "brand_row": "BX132-003",
    "rulingDate": "2026-12-05",
    "tierSource": "transcript",
-   "display": "Nangrow"
+   "display": "Nangrow",
+   "rulingSource": "https://www.nestle.com/investors/overview/mergers-and-acquisitions/osem",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Nestle",
+   "reasonCriterion": "Israeli stake: Nestle's own site states in its own words that Osem is its subsidiary in Israel (4 February 2016), and its 2019 page states that Nestle became the sole shareholder in Osem in 2016."
   },
   {
    "id": "BX431-001",
