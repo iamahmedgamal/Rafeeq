@@ -56,9 +56,12 @@ export function eventCountQuery(p, cutoffMs = LAUNCH_CUTOFF_MS) {
 // The users collection is the population. One aggregation per provider value, so a dashboard open costs a handful of
 // index reads instead of a collection scan.
 export function userCountQuery(provider) {
-  const structuredQuery = { from: [{ collectionId: 'users' }], aggregations: [{ alias: 'n', count: {} }] }
+  // Firestore's RunAggregationQuery wants `aggregations` as a sibling of `structuredQuery`, not inside it. Nested the
+  // other way every users count answered 400 "Unknown name aggregations", which the panel could only render as an
+  // unreadable cell. The events query below had the same shape.
+  const structuredQuery = { from: [{ collectionId: 'users' }] }
   if (provider) structuredQuery.where = eq('provider', provider)
-  return { structuredAggregationQuery: { structuredQuery } }
+  return { structuredAggregationQuery: { structuredQuery, aggregations: [{ alias: 'n', count: {} }] } }
 }
 
 export async function readAggregateCount(base, headers, query, fetcher = fetch) {
