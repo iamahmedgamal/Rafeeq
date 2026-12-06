@@ -31,7 +31,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   // Opens on everyone. A provider filter that starts applied makes six Google accounts read as the whole population
   // while the strip above says 426, and the only hint is a select box. The filter is still one click away.
   const [prov, setProv] = useState('all')
-  const { summary, state: summaryState } = useAdminSummary()
+  const { summary, state: summaryState, reload: reloadSummary } = useAdminSummary()
   const [seg, setSeg] = useState('all')
   const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
   const rows = useMemo(() => (d.users || []).map(u => {
@@ -67,7 +67,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
 
   if (!d.usersLoaded) return <div>
     <PageHeader title="المستخدمون" actions={<Button onClick={reload} disabled={loading}>تحديث البيانات</Button>} />
-    <SummaryStrip summary={summary} state={summaryState} />
+    <SummaryStrip summary={summary} state={summaryState} onRetry={reloadSummary} />
     {isOwner&&<details className="mt-4 rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer font-bold">أدوات متقدمة</summary><UserDirectory onOpen={openUser360}/></details>}<Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{sourceMessage(d.sources?.users)||'سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.'}</p>}</Card>
   </div>
 
@@ -75,7 +75,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     <div>
       <PageHeader title="المستخدمون" subtitle="كل المستخدمين المسجلين. اضغط على أي صف لعرض ملفه."
         actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','نظام جهاز آخر دخول','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
-      <div className="mt-4"><SummaryStrip summary={summary} state={summaryState} /></div>
+      <div className="mt-4"><SummaryStrip summary={summary} state={summaryState} onRetry={reloadSummary} /></div>
       <Card className="mt-4" pad={false}>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
           <div className="relative w-full flex-1 basis-56">

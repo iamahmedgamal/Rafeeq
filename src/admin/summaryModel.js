@@ -40,28 +40,29 @@ export function reasonText(reason) {
   if (isBlocked(raw)) return 'متوقف على الأرقام التانية'
   return REASON_WORDS[reasonClass(raw)] || REASON_WORDS.failed
 }
-// A number nobody read is a state, not a dash: «مش مقروء» says it was not read, and the line under it carries the
-// reason the server gave. A real zero is a number and never comes through here: it renders as 0.
-// Only a failure takes the warning tone; a key waiting on other keys stays calm, because it did not fail.
+// A number nobody read is a state, not a dash. One line carries it and nothing else: a failed cell used to say
+// «مش مقروء» and then «مش متاح» underneath, which is the same news twice in two sizes. The cause the server gave
+// still travels as the cell's tooltip, so dropping the second line loses no information. A real zero is a number and
+// never comes through here: it renders as 0. Only a failure takes the warning tone; a key waiting on other keys
+// stays calm, because it did not fail.
 export function nullState(value, reason = '') {
   if (value != null) return null
   const raw = String(reason || '').trim()
-  if (!raw) return { text: 'مش مقروء', line: 'مش متاح', warn: false }
-  if (isBlocked(raw)) return { text: 'مش مقروء', line: reasonText(raw), warn: false }
-  return { text: 'مش مقروء', line: `مش متاح: ${reasonText(raw)}`, warn: true }
+  if (isBlocked(raw)) return { text: reasonText(raw), detail: '', warn: false }
+  return { text: 'مش متاح', detail: raw ? reasonText(raw) : '', warn: Boolean(raw) }
 }
-// The strip holds two windows: the account numbers are every record ever, the activity numbers start at launch.
+// The strip holds two windows: the usage numbers are every record ever, the activity numbers start at launch.
 // One line names the split, so no number has to carry a disclaimer of its own.
 export function windowLine(s, zone) {
   const cutoff = s && Number.isFinite(s.cutoff) ? new Date(s.cutoff) : null
-  if (!cutoff) return 'الحسابات: كل السجلات.'
+  if (!cutoff) return 'الاستخدام: كل السجلات.'
   let day = ''
   try {
     const tz = zone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Cairo'
     day = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: '2-digit', timeZone: tz }).format(cutoff)
   } catch { day = '' }
   // No terminal stop: in RTL a stop after a Latin date renders at the left edge and reads as if it led the line.
-  return day ? `الحسابات: كل السجلات. النشاط: منذ ${day}` : 'الحسابات: كل السجلات.'
+  return day ? `الاستخدام: كل السجلات. النشاط: منذ ${day}` : 'الاستخدام: كل السجلات.'
 }
 // The users total counts records, not people: most of them are anonymous opens that nobody signed in to. The line
 // under it names only what is certain - the anonymous opens. It does not subtract them from the total and call the

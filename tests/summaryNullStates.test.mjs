@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { nullState, readCount, readLine, reasonText, windowLine } from '../src/admin/summaryModel.js'
 
-test('a null is a state that says why, a real zero stays a number', () => {
-  assert.deepEqual(nullState(null, 'القراءة فشلت'), { text: 'مش مقروء', line: 'مش متاح: القراءة فشلت', warn: true })
-  assert.deepEqual(nullState(null, ''), { text: 'مش مقروء', line: 'مش متاح', warn: false })
+test('a null is one line of state, a real zero stays a number', () => {
+  assert.deepEqual(nullState(null, 'القراءة فشلت'), { text: 'مش متاح', detail: 'القراءة فشلت', warn: true })
+  assert.deepEqual(nullState(null, ''), { text: 'مش متاح', detail: '', warn: false })
   assert.equal(nullState(0, 'القراءة فشلت'), null, 'a real zero is a number and never a state')
   assert.equal(nullState(4, ''), null)
 })
@@ -19,14 +19,14 @@ test('the strip says how many of its numbers it actually read', () => {
 test('the strip renders the state instead of a dash and carries the count of read numbers', () => {
   const strip = fs.readFileSync(new URL('../src/admin/SummaryStrip.jsx', import.meta.url), 'utf8')
   assert.ok(!strip.includes("'—'"), 'no bare dash is left standing for an unread number')
-  assert.ok(strip.includes('nullState(s[key], whyOf(key))'))
+  assert.ok(strip.includes('nullState(value, why)'), 'the cell renders the state through the one helper')
   assert.ok(strip.includes('{readLine(counts)}'))
-  assert.ok(strip.includes('readCount(GROUPS'))
+  assert.ok(strip.includes('readCount(COUNTED'), 'the read count covers every number the strip states')
 })
 
 test('a key waiting on other keys reads as blocked, not as a failure', () => {
   const blocked = nullState(null, 'blocked by usersTotal, usersGoogle, usersAnonymous, usersPassword')
-  assert.deepEqual(blocked, { text: 'مش مقروء', line: 'متوقف على الأرقام التانية', warn: false })
+  assert.deepEqual(blocked, { text: 'متوقف على الأرقام التانية', detail: '', warn: false })
   assert.equal(blocked.warn, false, 'a blocked key keeps the calm tone, it did not fail')
   assert.equal(nullState(null, 'failed: http 400 Unknown name').warn, true, 'a failure keeps the warning tone')
 })
@@ -51,17 +51,22 @@ test('the read count spells out one and two and uses the numeral from three up',
   assert.equal(readLine(readCount([1, 2, null, null, null, null, null])), 'قرأنا رقمين من 7 أرقام. الباقي مش متاح.')
 })
 
-test('an incomplete strip does not claim every number was just calculated', () => {
+test('a cell says its state once, and an incomplete strip does not claim every number was just calculated', () => {
   const strip = fs.readFileSync(new URL('../src/admin/SummaryStrip.jsx', import.meta.url), 'utf8')
-  assert.ok(strip.includes('{counts.complete && <span>{live ?'), 'the live sentence only renders when every number was read')
-  assert.ok(strip.includes('{!counts.complete && <span>{readLine(counts)}</span>}'), 'when the read is partial the foot says how many came back')
+  assert.ok(!strip.includes('state.line'), 'a failed cell no longer prints a second line repeating its state')
+  assert.ok(!strip.includes('{counts.complete && <span>{live ?'), 'the age line is not gated on a complete read')
+  assert.ok(strip.includes("{live ? 'آخر تحديث ' + ageLabel(summary)"), 'the age renders in both states, which is when it matters')
+  assert.ok(strip.includes('{!counts.complete && <p className="mt-1 text-xs'), 'the read line is its own block, not a span in the age row')
+  assert.ok(!strip.includes('<span>{readLine(counts)}</span>'), 'the read line is no longer a span inside the age row')
+  assert.ok(strip.includes('{readLine(counts)}'), 'when the read is partial the foot says how many came back')
+  assert.ok(strip.includes('onRetry') && strip.includes('حاول تاني'), 'a partial read offers a retry instead of leaving the reader stuck')
 })
 
 test('the strip names the two windows once, instead of disclaiming them in every cell', () => {
-  assert.equal(windowLine({ cutoff: Date.parse('2026-12-02T19:43:00.000Z') }, 'Africa/Cairo'), 'الحسابات: كل السجلات. النشاط: منذ 02/12')
-  assert.equal(windowLine({ cutoff: Date.parse('2026-12-02T19:43:00.000Z') }, 'UTC'), 'الحسابات: كل السجلات. النشاط: منذ 02/12')
-  assert.equal(windowLine({}, 'Africa/Cairo'), 'الحسابات: كل السجلات.', 'no cutoff, no claim about the activity window')
-  assert.equal(windowLine(null, 'Africa/Cairo'), 'الحسابات: كل السجلات.')
+  assert.equal(windowLine({ cutoff: Date.parse('2026-12-02T19:43:00.000Z') }, 'Africa/Cairo'), 'الاستخدام: كل السجلات. النشاط: منذ 02/12')
+  assert.equal(windowLine({ cutoff: Date.parse('2026-12-02T19:43:00.000Z') }, 'UTC'), 'الاستخدام: كل السجلات. النشاط: منذ 02/12')
+  assert.equal(windowLine({}, 'Africa/Cairo'), 'الاستخدام: كل السجلات.', 'no cutoff, no claim about the activity window')
+  assert.equal(windowLine(null, 'Africa/Cairo'), 'الاستخدام: كل السجلات.')
   assert.ok(!windowLine({ cutoff: Date.parse('2026-12-02T19:43:00.000Z') }, 'Africa/Cairo').endsWith('.'), 'a label takes no terminal stop')
 })
 
