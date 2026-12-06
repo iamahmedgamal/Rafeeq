@@ -41,14 +41,15 @@ export async function checkForAppUpdate(manifestUrl = `${SITE_ORIGIN}/api/accoun
   }
 }
 
+// The web-bundle OTA branch that used to sit here is deleted, not gated. It called
+// CapacitorUpdater.download/set on a bundleUrl taken straight from the manifest: no pinned origin,
+// no sha256 over the downloaded bytes, so whoever filled that field chose the code the app ran.
+// The plugin is not a dependency (not in package.json, node_modules or vendor), which made the
+// branch dormant rather than safe: one `npm i` would have woken it. Deleting the call site is the
+// guarantee. Do not reinstall the plugin and reconnect it; the APK path is the only update path,
+// and it pins apkUrl to the release URL and verifies apkSha256 before installing.
 export async function applyOtaOrStoreUpdate(updateInfo, fallbackStoreUrl = '') {
   if (IS_PLAY_BUILD) return { mode: 'none', ok: false }
-  if (updateInfo?.bundleUrl && window.Capacitor?.Plugins?.CapacitorUpdater) {
-    const updater = window.Capacitor.Plugins.CapacitorUpdater
-    const v = await updater.download({ url: updateInfo.bundleUrl, version: updateInfo.version })
-    await updater.set(v)
-    return { mode: 'ota', ok: true }
-  }
   const target = updateInfo?.apkUrl || fallbackStoreUrl
   if (target) {
     window.open(target, '_blank', 'noopener,noreferrer')
