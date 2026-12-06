@@ -52,8 +52,23 @@ test('a chosen country sends its own method, not Egypt\'s', async () => {
     for (const url of seen) {
       const q = new URL(url).searchParams
       assert.equal(q.get('method'), '4', `wrong method in ${url}`)
-      assert.equal(q.get('latitude'), '25')
-      assert.equal(q.get('longitude'), '45')
+      assert.equal(q.get('latitude'), String(prayerCountry('SA')[2]))
+      assert.equal(q.get('longitude'), String(prayerCountry('SA')[3]))
     }
   } finally { globalThis.fetch = realFetch }
+})
+
+test('a country without a fix uses its largest city, not its centroid', () => {
+  const near = (code, lat, lng) => {
+    const row = prayerCountry(code)
+    assert.ok(Math.abs(row[2] - lat) < 0.3 && Math.abs(row[3] - lng) < 0.3,
+      `${code} sits at ${row[2]},${row[3]}, expected about ${lat},${lng}`)
+  }
+  near('TR', 41.01, 28.95)   // Istanbul, not the Anatolian centroid
+  near('US', 40.71, -74.01)  // New York City, not Kansas
+  near('NG', 6.45, 3.39)     // Lagos
+  near('DZ', 36.73, 3.09)    // Algiers, not the Sahara
+  near('RU', 55.75, 37.62)   // Moscow, not Siberia
+  near('AU', -33.87, 151.21) // Sydney
+  near('EG', 30.06, 31.25)   // Cairo
 })
