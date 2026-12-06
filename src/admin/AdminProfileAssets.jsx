@@ -137,7 +137,7 @@ export default function AdminProfileAssets() {
         <label className="text-sm">رفع صورة<span className="mt-1 inline-flex min-h-11 w-fit cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3.5 py-2 text-[13px] font-semibold text-nile transition-colors hover:bg-paper sm:min-h-9 sm:py-1.5 dark:border-night-line dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night">اختيار صورة</span><input className="hidden" type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={upload}/></label>
       </div>
       {draft.image&&<img key={draft.motion||'static'} alt="معاينة الأصل" src={draft.image} className={`my-3 max-h-40 max-w-full rounded-xl bg-paper dark:bg-night ${draft.motion?'rf-pop':''}`}/>}
-      <label className="my-3 flex gap-2 text-sm"><input type="checkbox" checked={draft.enabled} onChange={event=>setDraft(old=>({...old,enabled:event.target.checked}))}/> إتاحة الاختيار</label>
+      <label className="my-3 flex gap-2 text-sm accent-brand"><input type="checkbox" checked={draft.enabled} onChange={event=>setDraft(old=>({...old,enabled:event.target.checked}))}/> إتاحة الاختيار</label>
       <Button variant="primary" disabled={busy||version===null||!draft.name||!draft.image} onClick={()=>propose()}>حفظ الإصدار</Button>
       {message&&<p role="status" className="mt-2 text-sm">{message}</p>}
     </Card>

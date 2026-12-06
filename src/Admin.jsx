@@ -963,7 +963,7 @@ function AdminSession({s}){
             {websiteSection==='sections'&&<Card title="الأقسام والأسئلة الشائعة">
               <div className="grid gap-3 sm:grid-cols-2">
                 {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowPlans,setLandingShowPlans,'الباقات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'أزرار الدعم']].map(([checked,setChecked,label])=>
-                  <label key={label} className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{label}</label>)}
+                  <label key={label} className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{label}</label>)}
               </div>
               <WebsiteFaqEditor value={customFaqs} onChange={setCustomFaqs} disabled={saving||staticLoading||!settingsReady||!!settingsReview}/>
 
@@ -1046,7 +1046,7 @@ function AdminSession({s}){
                   <label className="text-xs">تاريخ المراجعة<DateInput  className={inp} value={tariffsSources[id]?.verifiedAt||''} onChange={event=>setTariffsSources(old=>({...old,[id]:{...old[id],verifiedAt:event.target.value}}))}/></label>
                 </fieldset>)}
               </div>
-              <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>
+              <label className="flex items-center gap-2 text-xs font-bold accent-brand"><input type="checkbox" checked={adsOn} onChange={e=>setAdsOn(e.target.checked)}/> تفعيل الإعلانات (عند الجاهزية)</label>
 
               </div>}
               {setSub==='ui'&&<div className="space-y-3">
@@ -1089,7 +1089,7 @@ function AdminSession({s}){
               <div className="rounded-2xl border border-softgray bg-cream/60 p-3 dark:border-night-line dark:bg-night/50 space-y-2">
                 <p className="text-xs font-extrabold text-nile dark:text-mint">نافذة التقييم والدعم الدورية (Feedback Popup)</p>
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="flex items-center gap-2 text-xs font-bold"><input type="checkbox" checked={fbOn} onChange={e=>setFbOn(e.target.checked)}/> تفعيل النافذة الدورية للمستخدمين</label>
+                  <label className="flex items-center gap-2 text-xs font-bold accent-brand"><input type="checkbox" checked={fbOn} onChange={e=>setFbOn(e.target.checked)}/> تفعيل النافذة الدورية للمستخدمين</label>
                   <select aria-label="مدة ظهور نافذة التقييم والدعم" className={inp+' w-auto'} value={fbDays} onChange={e=>setFbDays(e.target.value)}>
                     <option value="1">كل يوم (1 يوم)</option>
                     <option value="2">كل يومين (2 يوم)</option>
@@ -1181,8 +1181,8 @@ function AdminSession({s}){
                   <span className="text-[11px] font-bold text-slate-500">طلبات: {aiStats.total??'—'} · نجاح: {aiStats.ok??'—'} · محلي: {aiStats.fallback??'—'} · متوسط: {aiStats.avgMs==null?'—':aiStats.avgMs+'ms'}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 text-xs">
-                  <label className="flex items-center gap-1.5 font-bold"><input type="checkbox" checked={playOn} onChange={e=>setPlayOn(e.target.checked)}/>تفعيل زر تقييم Google Play</label>
-                  <label className="flex items-center gap-1.5 font-bold"><input type="checkbox" checked={widgetsOn} onChange={e=>setWidgetsOn(e.target.checked)}/>تفعيل ويدجت الشاشة الرئيسية</label>
+                  <label className="flex items-center gap-1.5 font-bold accent-brand"><input type="checkbox" checked={playOn} onChange={e=>setPlayOn(e.target.checked)}/>تفعيل زر تقييم Google Play</label>
+                  <label className="flex items-center gap-1.5 font-bold accent-brand"><input type="checkbox" checked={widgetsOn} onChange={e=>setWidgetsOn(e.target.checked)}/>تفعيل ويدجت الشاشة الرئيسية</label>
                   <select className="rounded-xl border border-line bg-white px-2.5 py-1 text-xs font-bold dark:border-night-line dark:bg-night-2" value={uiScale} onChange={e=>setUiScale(e.target.value)}>
                     <option value="compact">حجم خط مدمج</option>
                     <option value="normal">حجم خط عادي</option>

@@ -102,7 +102,7 @@ export default function AdminCardsStudio(){
         {daily.pin&&<><label className="text-sm">من<DateInput  className={inputCls} value={daily.from} onChange={event=>setDaily(old=>({...old,from:event.target.value}))}/></label>
         <label className="text-sm">لحد<DateInput  className={inputCls} value={daily.through} onChange={event=>setDaily(old=>({...old,through:event.target.value}))}/></label></>}
         <label className="text-sm">تكرار التذكير<select className={inputCls} value={daily.interval} onChange={event=>setDaily(old=>({...old,interval:Number(event.target.value)}))}>{[1,2,3,7].map(day=><option value={day} key={day}>كل {day} يوم</option>)}</select></label>
-        <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={daily.notices} onChange={event=>setDaily(old=>({...old,notices:event.target.checked}))}/> السماح بالتذكير الاختياري على Android</label>
+        <label className="flex items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={daily.notices} onChange={event=>setDaily(old=>({...old,notices:event.target.checked}))}/> السماح بالتذكير الاختياري على Android</label>
       </div>
       <Button disabled={busy||version===null} onClick={()=>propose(null,true)}>احفظ إعدادات بطاقة اليوم</Button>
     </Card>
@@ -116,7 +116,7 @@ export default function AdminCardsStudio(){
         <label className="grid gap-1 text-sm">الخلفية والألوان<select name="palette" className={inputCls} value={draft.palette} onChange={change}>{Object.entries(CARD_PALETTES).map(([key,value])=><option key={key} value={key}>{value.label}</option>)}</select></label>
       </div>
       <label className="mt-3 grid gap-1 text-sm">النص العام<textarea name="body" className={inputCls} maxLength={700} rows={5} value={draft.body} onChange={change}/></label>
-      <label className="my-3 flex items-start gap-2 text-sm"><input name="published" type="checkbox" checked={draft.published} onChange={change}/> انشر البطاقة للعامة بعد مراجعة المصدر والنص</label>
+      <label className="my-3 flex items-start gap-2 text-sm accent-brand"><input name="published" type="checkbox" checked={draft.published} onChange={change}/> انشر البطاقة للعامة بعد مراجعة المصدر والنص</label>
       <div className="flex flex-wrap gap-2"><Button onClick={inspect}>معاينة</Button><Button variant="primary" disabled={!preview||busy||version===null} onClick={()=>propose()}>حفظ النسخة</Button></div>
       {preview&&<div className="mt-3"><CardPreview template={preview}/></div>}
       {message&&<p role="status" className="mt-3 text-sm">{message}</p>}

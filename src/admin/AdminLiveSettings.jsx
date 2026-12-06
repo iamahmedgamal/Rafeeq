@@ -102,7 +102,7 @@ export default function AdminLiveSettings({ kind }) {
         <div className="grid gap-2 sm:grid-cols-2">
           <label className="grid gap-1 text-sm">البنر بالعربي<input className={inputCls} value={draft.banner.text||''} maxLength={180} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,text:e.target.value}}))}/></label>
           <label className="grid gap-1 text-sm">البنر بالإنجليزي<input className={inputCls} value={draft.banner.textEn||''} maxLength={180} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,textEn:e.target.value}}))}/></label>
-          <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={!!draft.banner.showOnSite} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,showOnSite:e.target.checked}}))}/> اعرض البنر في الموقع كمان</label>
+          <label className="flex items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={!!draft.banner.showOnSite} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,showOnSite:e.target.checked}}))}/> اعرض البنر في الموقع كمان</label>
           <label className="grid gap-1 text-sm">يفتح قسم<select className={inputCls} value={draft.banner.target||''} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,target:e.target.value}}))}><option value="">بدون إجراء</option>{draft.cards.map(row=><option key={row.id} value={row.id}>{labels[row.id]}</option>)}</select></label>
         </div>
         <p className="text-xs font-extrabold text-nile dark:text-mint">أقسام التطبيق بالترتيب ({draft.cards.length} قسم)</p>

@@ -183,7 +183,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
     {canSetCriteria&&<Card title="معايير التصنيف">
       <p className="text-sm">كل معيار محدد محتاج مصدر وتاريخ وسبب. إدراج منتج في حملة محتاج دليل من الحملة نفسها؛ بلد أو جنسية الشركة وحدها مش سبب للإدراج.</p>
       <div className="my-3 flex flex-wrap gap-3">{Object.entries(PRODUCT_REVIEW_DIMENSIONS).map(([key,label])=><label key={key} className="flex items-center gap-1 text-sm">
-        <input type="checkbox" checked={candidateCriteria.includes(key)} disabled={key==='campaign'||busy} onChange={event=>setCandidateCriteria(value=>event.target.checked?[...value,key]:value.filter(item=>item!==key))}/>{label}
+        <input type="checkbox" className="accent-brand" checked={candidateCriteria.includes(key)} disabled={key==='campaign'||busy} onChange={event=>setCandidateCriteria(value=>event.target.checked?[...value,key]:value.filter(item=>item!==key))}/>{label}
       </label>)}</div>
       <Button disabled={busy||criteria===undefined} onClick={publishCriteria}>نشر المعايير وإعادة السجلات للمراجعة</Button>
     </Card>}
@@ -243,7 +243,7 @@ export default function AdminProducts({ canSetCriteria=false }) {
         <p className="break-words text-sm"><bdi>{dmy(normalized.verifiedAt)}</bdi> · <a className="underline" href={normalized.source} target="_blank" rel="noreferrer">مصدر بيانات المنتج</a></p>
         {normalized.campaign&&<p className="break-words text-sm"><a className="underline" href={normalized.campaignSource} target="_blank" rel="noreferrer">{normalized.campaign}</a> · {normalized.reason}</p>}
         <ProductReview product={normalized} evidence={reviewEvidence||{}}/>
-        <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={reviewed} onChange={event=>setReviewed(event.target.checked)}/> راجعت التصنيف والمصادر وحقوق الاستخدام والبدائل قبل النشر.</label>
+        <label className="flex items-start gap-2 text-sm accent-brand"><input type="checkbox" checked={reviewed} onChange={event=>setReviewed(event.target.checked)}/> راجعت التصنيف والمصادر وحقوق الاستخدام والبدائل قبل النشر.</label>
         <Button variant="primary" disabled={busy||imageBusy||!reviewed||criteria===undefined} onClick={()=>send('product_publish')}>اعتماد ونشر</Button>
       </div>:<p className="mt-2 text-sm" role="alert">راجع الاسم والمصدر والتاريخ والباركود. التصنيف المؤكد محتاج حملة ومصدر وسبب.</p>)}
       {message&&<p className="mt-2 text-sm" role="status">{message}</p>}

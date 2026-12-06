@@ -58,11 +58,11 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                 <button type="button" onClick={()=>setSmartTemplates(DEFAULT_SMART_TEMPLATES)} className="text-xs font-bold text-rose-600 underline">استعادة القوالب الافتراضية</button>
               </div>
               <div className="grid gap-2 rounded-2xl border border-softgray bg-paper p-3 text-xs dark:border-night-line dark:bg-night sm:grid-cols-3">
-                <label className="flex items-center gap-2 font-bold"><input type="checkbox" checked={advEnabled} onChange={e=>setAdvEnabled(e.target.checked)}/>تفعيل النصائح والتنبيهات الذكية</label>
+                <label className="flex items-center gap-2 font-bold accent-brand"><input type="checkbox" checked={advEnabled} onChange={e=>setAdvEnabled(e.target.checked)}/>تفعيل النصائح والتنبيهات الذكية</label>
                 <label className="flex items-center gap-2 font-bold">الحد الأقصى في اليوم<input className={inp+' !w-16'} type="number" min="0" max="5" value={advMax} onChange={e=>setAdvMax(e.target.value)}/></label>
-                <label className="flex items-center gap-2 font-bold"><input type="checkbox" checked={updNoticeOn} onChange={e=>setUpdNoticeOn(e.target.checked)}/>إشعار هادي عند صدور تحديث</label>
+                <label className="flex items-center gap-2 font-bold accent-brand"><input type="checkbox" checked={updNoticeOn} onChange={e=>setUpdNoticeOn(e.target.checked)}/>إشعار هادي عند صدور تحديث</label>
                 <div className="grid gap-2 rounded-xl border border-softgray p-2 sm:col-span-3 sm:grid-cols-3 dark:border-night-line">
-                  <label className="flex items-center gap-2 font-bold"><input type="checkbox" checked={advQuietOn} onChange={e=>setAdvQuietOn(e.target.checked)}/>ساعات هدوء افتراضية للنصائح</label>
+                  <label className="flex items-center gap-2 font-bold accent-brand"><input type="checkbox" checked={advQuietOn} onChange={e=>setAdvQuietOn(e.target.checked)}/>ساعات هدوء افتراضية للنصائح</label>
                   <label className="flex items-center gap-2 font-bold">من<input className={inp+' !w-32'} type="time" value={advQuietFrom} onChange={e=>setAdvQuietFrom(e.target.value)}/></label>
                   <label className="flex items-center gap-2 font-bold">إلى<input className={inp+' !w-32'} type="time" value={advQuietTo} onChange={e=>setAdvQuietTo(e.target.value)}/></label>
                   <p className="text-[11px] text-slate-500 sm:col-span-3">دي القيم الافتراضية لمن لم يضبط ساعاته بنفسه. اختيار المستخدم المحفوظ على جهازه بيغلبها. الصلاة وتذكيراته بره الموضوع.</p>
@@ -90,7 +90,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                       <span className="rounded-lg bg-brand/15 px-2 py-0.5 text-[10px] font-extrabold text-brand dark:text-mint">{(SMART_NOTIF_CATEGORIES.find(c=>c.key===tpl.cat)||{}).label||tpl.cat}</span>
                       <div className="flex items-center gap-2">
                         <label className="flex items-center gap-1 font-bold text-[11px]">
-                          <input type="checkbox" checked={tpl.enabled!==false} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,enabled:e.target.checked}:x))}/> مفعل
+                          <input type="checkbox" className="accent-brand" checked={tpl.enabled!==false} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,enabled:e.target.checked}:x))}/> مفعل
                         </label>
                         <button type="button" onClick={()=>setSmartTemplates(p=>p.filter((_,i)=>i!==idx))} className="text-rose-600 font-bold text-[11px]">حذف</button>
                       </div>

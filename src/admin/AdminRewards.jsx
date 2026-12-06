@@ -62,7 +62,7 @@ export default function AdminRewards(){
         <label className="grid gap-1 text-sm">التخصيص<select className={inputCls} value={draft.target} onChange={e=>setDraft(d=>({...d,target:e.target.value}))}>{targets.map(row=><option key={row.id} value={row.id}>{row.label}</option>)}</select></label>
         {Object.entries(fields).map(([key,label])=><label key={key} className="grid gap-1 text-sm">{label}<input type="number" min={['stock','minXp'].includes(key)?0:1} required className={inputCls} value={draft[key]} onChange={e=>setDraft(d=>({...d,[key]:Number(e.target.value)}))}/></label>)}
         {[['seasonStart','بداية الموسم'],['seasonEnd','نهاية الموسم']].map(([key,label])=><label key={key} className="grid gap-1 text-sm">{label}<DateInput  className={inputCls} value={draft[key]||''} onChange={event=>setDraft(value=>({...value,[key]:event.target.value}))}/></label>)}
-        <label><input type="checkbox" checked={draft.enabled} onChange={e=>setDraft(d=>({...d,enabled:e.target.checked}))}/> ظاهرة ومتاحة للاستبدال</label>
+        <label><input type="checkbox" className="accent-brand" checked={draft.enabled} onChange={e=>setDraft(d=>({...d,enabled:e.target.checked}))}/> ظاهرة ومتاحة للاستبدال</label>
         <div className="flex gap-2"><Button type="submit" variant="primary" disabled={busy}>مراجعة المكافأة</Button><Button onClick={()=>choose(null)}>مسودة جديدة</Button></div>
       </fieldset></form>
       {status&&<p role="status" className="mt-3 text-sm">{status}</p>}
