@@ -41,10 +41,14 @@ test('a null row reads as unruled on the card face, not as a no-boycott verdict'
 
 // The guard itself, not just the happy path: needsReview is what stops the card face
 // from turning an unruled brand into the no-boycott sentence.
-test('without needsReview the same row would read as a no-boycott verdict', () => {
+// Re-pinned 2026-12-06 on the owner's ruling. This assertion used to require that a row without
+// needsReview fell through to «لا توجد في قوائم المقاطعة», which pinned the defect: that string is a
+// clearance in plain Arabic and a shopper reads it as "fine to buy". An unknown tone is unruled on
+// every surface now, whatever needsReview says.
+test('an unknown tone is unruled even without needsReview', () => {
   const detail = brandPresentation(row)
   const withoutReview = { ...detail, needsReview: false }
   const card = brandCardPresentation(row, withoutReview)
-  assert.equal(card.ar, 'لا توجد في قوائم المقاطعة')
-  assert.notEqual(card.ar, 'مش عارف')
+  assert.equal(card.ar, 'مش عارف')
+  assert.notEqual(card.ar, 'لا توجد في قوائم المقاطعة')
 })

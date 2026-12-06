@@ -75,7 +75,9 @@ test('card faces are short, red only for supported boycott, and preserve conditi
     assert.equal(brandCardPresentation(findBrandReference(brand)).tone,'boycott')
   }
   for (const brand of ['Microsoft','Google']) assert.equal(brandCardPresentation(findBrandReference(brand)).ar,'مقاطعة')
-  assert.equal(brandCardPresentation(PRESS_ONLY).ar,'لا توجد في قوائم المقاطعة')
+  // Re-pinned 2026-12-06: a press-only row is unruled, not cleared. The old expectation was the
+  // clearance string, which reads to a shopper as a verdict we have given.
+  assert.equal(brandCardPresentation(PRESS_ONLY).ar,'مش عارف')
   // Moved from 'لا توجد في قوائم المقاطعة' on the null-branch ruling: the card face for a null
   // must say unruled, because the old sentence was a verdict nobody had made.
   assert.equal(brandCardPresentation(null).ar,'مش عارف')
