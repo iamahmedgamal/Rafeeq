@@ -50,7 +50,9 @@ export const SCHOOLS_RAW = [
     "lat": 30.0485,
     "lng": 31.3852,
     "url": "https://egyptschools.info/",
-    "generalMinistryHotline": "19126"
+    "generalMinistryHotline": "19126",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-48ea93f69796d1a4",
@@ -63,7 +65,9 @@ export const SCHOOLS_RAW = [
     "lng": 30.9615,
     "url": "https://egyptschools.info/",
     "generalMinistryHotline": "19126",
-    "phone": "+201221342732"
+    "phone": "+201221342732",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-c982c296dcc419e3",
@@ -196,7 +200,8 @@ export const SCHOOLS_RAW = [
     ],
     "email": "info.zayed@nes.moe.edu.eg",
     "gov": "الجيزة",
-    "fees": "تحددها وحدة مدارس النيل سنوياً"
+    "fees": "تحددها وحدة مدارس النيل سنوياً",
+    "source": "الموقع الرسمي موجود لكن مالوش صفحة للفرع، فمفيش صفحة رسمية تتقرأ منها بيانات الفرع (اتأكدنا 2026-12-06)."
   },
   {
     "id": "rfq-school-c1418700919203c3",
@@ -233,7 +238,9 @@ export const SCHOOLS_RAW = [
     "phone": "+201155233731",
     "lat": 29.88581,
     "lng": 31.06744,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-06"
   },
 
   {
@@ -246,7 +253,9 @@ export const SCHOOLS_RAW = [
     "lat": 30.04244,
     "lng": 31.39331,
     "url": "https://ejs4students.moe.gov.eg/",
-    "unconfirmed": ["area"]
+    "unconfirmed": ["area"],
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-bb184151aee93b91",
@@ -270,7 +279,9 @@ export const SCHOOLS_RAW = [
     "phone": "+201099444645",
     "lat": 29.96369,
     "lng": 31.31144,
-    "url": "https://moe.gov.eg/stem/"
+    "url": "https://moe.gov.eg/stem/",
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-6871223336088ce0",
@@ -293,7 +304,9 @@ export const SCHOOLS_RAW = [
     "address": "قرية الرملة، بنها، القليوبية",
     "lat": 30.44151,
     "lng": 31.16758,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-690d644fd92a6420",
@@ -303,7 +316,9 @@ export const SCHOOLS_RAW = [
     "address": "كفر أبو داود، طنطا، الغربية",
     "lat": 30.77171,
     "lng": 31.01689,
-    "url": "https://stemgharbiya.app/"
+    "url": "https://stemgharbiya.app/",
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-f98c3a65258d98ab",
@@ -313,7 +328,9 @@ export const SCHOOLS_RAW = [
     "address": "مدينة قنا الجديدة",
     "lat": 26.24469,
     "lng": 32.7407,
-    "url": "https://moe.gov.eg/stem/"
+    "url": "https://moe.gov.eg/stem/",
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf",
+    "checkedAt": "2026-12-06"
   },
 
   {
@@ -342,7 +359,9 @@ export const SCHOOLS_RAW = [
     "lat": 29.9355,
     "lng": 30.9228,
     "url": "https://moe.gov.eg/",
-    "unconfirmed": ["area"]
+    "unconfirmed": ["area"],
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-4fda7573090f2d70",
@@ -353,7 +372,9 @@ export const SCHOOLS_RAW = [
     "phone": "",
     "lat": 31.2098,
     "lng": 29.9147,
-    "url": "https://saint-marc.org/"
+    "url": "https://saint-marc.org/",
+    "sourceUrl": "https://www.saint-marc.ws/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-d325a922d9255d28",
@@ -405,7 +426,9 @@ export const SCHOOLS_RAW = [
     "lat": null,
     "lng": null,
     "url": "https://egyptschools.info/",
-    "coordinatesUnavailable": true
+    "coordinatesUnavailable": true,
+    "sourceUrl": "https://cis-giza.com/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-1cef4b0579a91d4c",
@@ -553,7 +576,8 @@ export const SCHOOLS_RAW = [
     "phone": "",
     "lat": 30.0444,
     "lng": 31.2357,
-    "url": "https://egyptschools.info/"
+    "url": "https://egyptschools.info/",
+    "source": "مفيش مصدر رسمي متاح للمدرسة؛ البيانات جايه من دليل غير رسمي (اتأكدنا 2026-12-06)."
   },
   {
     "id": "rfq-school-d1ec4bc069e98ee3",
@@ -626,7 +650,9 @@ export const SCHOOLS_RAW = [
     "phone": "+20223581200",
     "lat": 29.9612,
     "lng": 31.2584,
-    "url": "https://egyptschools.info/"
+    "url": "https://egyptschools.info/",
+    "sourceUrl": "https://gani.edu.eg/schools/1774536469754",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-a02a3cc32e21ca67",
@@ -693,7 +719,9 @@ export const SCHOOLS_RAW = [
     "address": "الكيلو 27، طريق القاهرة الإسماعيلية الصحراوي، القاهرة",
     "phone": "01006069977",
     "url": "https://ngegypt.net/contact-us/",
-    "coordinatesUnavailable": true
+    "coordinatesUnavailable": true,
+    "sourceUrl": "https://www.ngischools.com/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-fe405e90d7bcd8d9",
@@ -704,7 +732,9 @@ export const SCHOOLS_RAW = [
     "phone": "",
     "lat": 29.9675,
     "lng": 30.9412,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-43a3241f643fb1ee",
@@ -728,7 +758,9 @@ export const SCHOOLS_RAW = [
         "lng": 29.58667
       }
     ],
-    "coordinatesUnavailable": true
+    "coordinatesUnavailable": true,
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf",
+    "checkedAt": "2026-12-06"
   },
 
   {
@@ -759,7 +791,8 @@ export const SCHOOLS_RAW = [
     "phone": "",
     "lat": 30.0365,
     "lng": 31.2095,
-    "url": "https://egyptschools.info/"
+    "url": "https://egyptschools.info/",
+    "source": "مفيش صفحة رسمية بتأكد بيانات المدرسة؛ الأرقام المتداولة غير مؤكدة (اتأكدنا 2026-12-06)."
   },
   {
     "id": "rfq-school-8c97d229312c280e",
@@ -770,7 +803,9 @@ export const SCHOOLS_RAW = [
     "phone": "",
     "lat": 31.2465,
     "lng": 29.9788,
-    "url": "https://egyptschools.info/"
+    "url": "https://egyptschools.info/",
+    "sourceUrl": "https://gani.edu.eg/schools/1774532549019",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "ejs-sheikh-zayed",
@@ -783,7 +818,9 @@ export const SCHOOLS_RAW = [
     "lang": "عربي / إنجليزي + توكاتسو",
     "lat": 30.0365,
     "lng": 30.9852,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "stem-maadi",
@@ -796,7 +833,9 @@ export const SCHOOLS_RAW = [
     "lang": "إنجليزي (STEM)",
     "lat": 29.9614,
     "lng": 31.3185,
-    "url": "https://moe.gov.eg/"
+    "url": "https://moe.gov.eg/",
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "nile-shorouk",
@@ -809,7 +848,8 @@ export const SCHOOLS_RAW = [
     "lang": "شهادة النيل الدولية (CNISE)",
     "lat": 30.1324,
     "lng": 31.6152,
-    "url": "https://nes.moe.gov.eg/"
+    "url": "https://nes.moe.gov.eg/",
+    "source": "الموقع الرسمي موجود لكن مالوش صفحة للفرع، فمفيش صفحة رسمية تتقرأ منها بيانات الفرع (اتأكدنا 2026-12-06)."
   },
   {
     "id": "we-suez",
@@ -899,7 +939,9 @@ export const SCHOOLS_RAW = [
     "lng": 31.4468,
     "address": "شارع الشهيد عاطف السادات، القاهرة الجديدة",
     "phone": "+20225373301",
-    "url": "https://www.nawy.com/blog/ar/22251-%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3"
+    "url": "https://www.nawy.com/blog/ar/22251-%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3",
+    "sourceUrl": "https://europaschulekairo.com/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-8a24c99933187a86",
@@ -912,7 +954,9 @@ export const SCHOOLS_RAW = [
     "lng": 31.4615,
     "address": "منطقة البنفسج، التجمع الأول، القاهرة الجديدة",
     "phone": "+20229200101",
-    "url": "https://www.nawy.com/blog/ar/22251-%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3"
+    "url": "https://www.nawy.com/blog/ar/22251-%D9%85%D8%AF%D8%A7%D8%B1%D8%B3-%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3",
+    "sourceUrl": "https://www.isc.edu.eg/concordia/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-128f34b334392b95",
@@ -925,7 +969,9 @@ export const SCHOOLS_RAW = [
     "lng": 31.2695,
     "address": "9 شارع النزهة، تقسيم المساحة، المعادي",
     "phone": "+201155509690",
-    "url": "https://www.kindaria.com/ar/schools"
+    "url": "https://www.kindaria.com/ar/schools",
+    "sourceUrl": "https://www.ormanschools.com/en/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-e565f13a3df410bd",
@@ -962,7 +1008,8 @@ export const SCHOOLS_RAW = [
     "lat": 29.9924,
     "lng": 31.1476,
     "address": "79 شارع محمد متولي الشعراوي، خلف سياج، المريوطية، الهرم",
-    "url": "https://egyptschools.info/region/giza/"
+    "url": "https://egyptschools.info/region/giza/",
+    "source": "مفيش مصدر رسمي متاح للمدرسة؛ البيانات جايه من دليل غير رسمي (اتأكدنا 2026-12-06)."
   },
 
 
@@ -977,7 +1024,9 @@ export const SCHOOLS_RAW = [
     "lat": 29.9785,
     "lng": 31.031,
     "address": "طريق الواحات، مدينة 6 أكتوبر، الجيزة",
-    "url": "https://egyptschools.info/"
+    "url": "https://egyptschools.info/",
+    "sourceUrl": "https://mls-egypt.org/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-6a4b1eb379d33627",
@@ -1003,7 +1052,9 @@ export const SCHOOLS_RAW = [
     "lat": 29.9921,
     "lng": 31.4258,
     "address": "التجمع الثالث، أمام الجامعة الألمانية، القاهرة الجديدة",
-    "url": "https://moe.gov.eg/stem/"
+    "url": "https://moe.gov.eg/stem/",
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-6853e04332f2bd88",
@@ -1015,7 +1066,8 @@ export const SCHOOLS_RAW = [
     "lat": 29.9685,
     "lng": 31.3042,
     "address": "زهراء المعادي، المعادي الجديدة، القاهرة",
-    "url": "https://ips-edu.com/"
+    "url": "https://ips-edu.com/",
+    "source": "مفيش صفحة رسمية بتأكد بيانات المدرسة؛ الأرقام المتداولة غير مؤكدة (اتأكدنا 2026-12-06)."
   },
 
   {
@@ -1042,7 +1094,8 @@ export const SCHOOLS_RAW = [
     "lat": 29.9278,
     "lng": 30.9812,
     "address": "حدائق أكتوبر، الجيزة",
-    "url": "https://ips-edu.com/"
+    "url": "https://ips-edu.com/",
+    "source": "مفيش صفحة رسمية بتأكد بيانات المدرسة؛ الأرقام المتداولة غير مؤكدة (اتأكدنا 2026-12-06)."
   },
   {
     "id": "rfq-school-61a2ef02917a8900",
@@ -1053,7 +1106,9 @@ export const SCHOOLS_RAW = [
     "phone": "+201006984061",
     "lat": 27.28819,
     "lng": 31.27295,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-eb9f53b588fa8cad",
@@ -1064,7 +1119,9 @@ export const SCHOOLS_RAW = [
     "phone": "+201554195111",
     "lat": 27.18534,
     "lng": 31.07495,
-    "url": "https://stemassiut.tech/"
+    "url": "https://stemassiut.tech/",
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-09435fd248e29fc3",
@@ -1075,7 +1132,9 @@ export const SCHOOLS_RAW = [
     "phone": "+201206869017",
     "lat": 30.62016,
     "lng": 32.23155,
-    "url": "https://www.ismailiastemhighschool.org/"
+    "url": "https://www.ismailiastemhighschool.org/",
+    "sourceUrl": "https://exls.emis.gov.eg/stem.pdf",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-12e6e0af1c89532b",
@@ -1112,7 +1171,9 @@ export const SCHOOLS_RAW = [
     "lat": null,
     "lng": null,
     "coordinatesUnavailable": true,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/",
+    "sourceUrl": "https://ejs4students.moe.gov.eg/programs/",
+    "checkedAt": "2026-12-06"
   },
   {
     "id": "rfq-school-72376ead691cdb37",
