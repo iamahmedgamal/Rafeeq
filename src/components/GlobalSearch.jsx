@@ -5,7 +5,7 @@ import {
 } from 'lucide-react'
 import {
   buildEgyptSchoolSearchRecords, buildGlobalSearchIndex, countLine, countOthers, foldSearchText,
-  groupGlobalResults, searchGlobalIndex, searchGroupLabel
+  groupGlobalResults, searchGlobalIndex, searchGroupLabel, suggestGlobalSearches
 } from '../utils/globalSearch'
 import { loadEgyptSchoolsInfo } from '../data/schools'
 import { pushRecentSearch } from '../utils/recentSections'
@@ -65,6 +65,11 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
   const groups = useMemo(() => groupGlobalResults(results, { perGroup: PER_GROUP }), [results])
   // Flattened display order for keyboard navigation and Enter-picks-first.
   const flat = useMemo(() => groups.flatMap(g => g.items), [groups])
+  // A query that finds nothing gets a way forward instead of a wall: rows that do exist once the weakest
+  // word is dropped, and one action.
+  const fallback = useMemo(
+    () => (queryKey.length >= 2 && !results.length ? suggestGlobalSearches(fullIndex, queryKey, { live, disabledTabs, raw: q }) : null),
+    [queryKey, results.length, fullIndex, live, remoteCfg.disabledTabs])
 
   const choose = result => {
     if (!result) return
@@ -120,6 +125,26 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
       {routeAnswer && <div className="px-1 pb-2"><RouteAnswerCard answer={routeAnswer} onPickCandidate={name => { setQ(name); input.current?.focus() }} /></div>}
       <p role="status" className={results.length ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
         {results.length ? countLine(results.length, groups.length, lang) : egyptSchools === null && egyptRequested.current ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : t('noResults')}</p>
+      {!!fallback && (fallback.suggestions.length > 0 || fallback.action) && <div className="px-1 pb-2">
+        {fallback.suggestions.length > 0 && <>
+          <p className="px-2 pb-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{en ? `Did you mean «${fallback.label || fallback.query}»?` : `تقصد «${fallback.label || fallback.query}»؟`}</p>
+          <ul>{fallback.suggestions.map(rec => <li key={rec.id}>
+            <button type="button" onMouseDown={e => e.preventDefault()} onClick={() => { setQ(rec.title); setActiveIdx(0); input.current?.focus() }}
+              className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-sm hover:bg-paper dark:hover:bg-night">
+              <Search size={14} aria-hidden="true" className="shrink-0 text-slate-400" />
+              <span className="min-w-0">
+                <span className="block break-words font-semibold" dir="auto">{rec.title}</span>
+                {rec.subtitle && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400" dir="auto">{rec.subtitle}</span>}
+              </span>
+            </button>
+          </li>)}</ul>
+        </>}
+        {fallback.action && <button type="button" onMouseDown={e => e.preventDefault()} onClick={() => openPortal(fallback.action.tab)}
+          className="mt-1 flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-sm font-bold text-brand dark:text-mint hover:bg-paper dark:hover:bg-night">
+          <LayoutGrid size={14} aria-hidden="true" className="shrink-0" />
+          {fallback.action.kind === 'nearest-office' ? (en ? 'Nearest office' : 'أقرب مكتب ليك') : (en ? 'Browse all services' : 'تصفح كل الخدمات')}
+        </button>}
+      </div>}
       {!!results.length && <div id="rfq-search-list" role="listbox" ref={listRef} aria-label={en ? 'Search results' : 'نتائج البحث'} className="max-h-[60vh] overflow-y-auto overscroll-contain">
         {groups.map(g => {
           const Icon = GROUP_ICONS[g.group] || Search

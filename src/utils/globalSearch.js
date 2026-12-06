@@ -286,6 +286,45 @@ export function searchRank(record, queryKey) {
   return -1
 }
 
+// A dead-end search printed «مفيش نتائج» and stopped: 38 of 133 natural queries ended there. When the full
+// query finds nothing, the weakest word is dropped and the index is searched again, so the panel can offer a
+// few real rows instead of a wall. "Weakest" is a filler word first (ضاعت، فين، عايز…), then the shortest
+// word, because a short word carries the least of the meaning.
+const SEARCH_FILLER = new Set([
+  'ضاعت', 'ضايع', 'ضايعة', 'فين', 'فينه', 'ازاي', 'إزاي', 'عايز', 'عاوز', 'عايزة', 'محتاج', 'محتاجة',
+  'من', 'على', 'في', 'عن', 'هو', 'هي', 'ايه', 'إيه', 'ليه', 'امتى', 'بتاع', 'بتاعة', 'يا', 'و'
+])
+const PLACE_WORDS = new Set(['مكتب', 'مكاتب', 'فرع', 'فروع', 'موقف', 'محطة', 'مجمع', 'منطقة', 'حي', 'شارع', 'قريب', 'اقرب', 'أقرب'])
+
+export function suggestGlobalSearches(index, queryKey, { limit = 3, live = null, disabledTabs = [], raw = '' } = {}) {
+  const words = String(queryKey || '').split(' ').filter(Boolean)
+  if (words.length < 2) return { suggestions: [], action: null }
+  const weakestFirst = [...words].sort((a, b) =>
+    (SEARCH_FILLER.has(a) ? 0 : 1) - (SEARCH_FILLER.has(b) ? 0 : 1) || a.length - b.length)
+  for (const dropped of weakestFirst) {
+    const rest = words.filter(w => w !== dropped).join(' ')
+    if (rest.length < 2) continue
+    const hits = searchGlobalIndex(index, rest, { live, disabledTabs })
+    if (!hits.length) continue
+    // A row whose title answers the shorter query beats a row that only mentions the word in its keywords:
+    // «مش مكتب» used to lead with a microbus stop.
+    const titled = hits.filter(r => searchRank(r, rest) <= 3)
+    const placeLike = words.some(w => PLACE_WORDS.has(w)) ||
+      index.some(r => r.group === 'offices' && r.titleKey.includes(words[0]))
+    // The label keeps the words as the person typed them: the search uses the folded key, but «تقصد
+    // «البطاقه»؟» reads like a spelling mistake, so the suggestion line shows their own spelling.
+    const rawWords = String(raw || '').trim().split(/\s+/).filter(Boolean)
+    const label = rawWords.length === words.length
+      ? rawWords.filter(w => foldSearchText(w) !== dropped).join(' ')
+      : rest
+    return {
+      dropped, query: rest, label, suggestions: (titled.length ? titled : hits).slice(0, limit),
+      action: placeLike ? { kind: 'nearest-office', tab: 'services' } : { kind: 'browse-services', tab: 'services' }
+    }
+  }
+  return { suggestions: [], action: { kind: 'browse-services', tab: 'services' } }
+}
+
 export function searchGlobalIndex(index, queryKey, { live = null, disabledTabs = [] } = {}) {
   if (!queryKey || queryKey.length < 2) return []
   const disabled = new Set(disabledTabs)
