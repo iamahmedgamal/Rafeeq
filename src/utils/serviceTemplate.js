@@ -36,8 +36,17 @@ export function normalizeOptions(rec, v, fees) {
     return { idx, label: shortSpeedLabel(f.label), fee: unconfirmed ? '' : (p => (/^\s*\d[\d.,]*(\s*[-–]\s*\d[\d.,]*)?\s*$/.test(p) ? p.trim().replace(/\s*[-–]\s*/, ' إلى ') + ' جنيه' : p))(String(f.price || '')), feeTag: f.state === 'estimate' ? 'تقدير' : '', duration: durationFromLabel(f.label), channel: /أونلاين/.test(`${f.label} ${f.price}`) ? 'online' : 'unknown' }
   })
 }
-export const docText = d => (d && typeof d === 'object' ? String(d.text || '') : String(d || ''))
-export const docCondition = d => (d && typeof d === 'object' && d.condition ? String(d.condition).slice(0, 20) : '')
+// A document entry is either a plain string or {text, condition}. Some research rows carry the condition inside
+// the string as «text|condition», and nothing split on the pipe, so the row rendered with the pipe visible:
+// «بطاقة قديمة أو تالفة|إن وجدت». The split lives here because this is the one place a doc entry is read.
+const docParts = d => {
+  if (d && typeof d === 'object') return { text: String(d.text || ''), condition: String(d.condition || '') }
+  const raw = String(d ?? '')
+  const at = raw.indexOf('|')
+  return at < 0 ? { text: raw, condition: '' } : { text: raw.slice(0, at).trim(), condition: raw.slice(at + 1).trim() }
+}
+export const docText = d => docParts(d).text
+export const docCondition = d => docParts(d).condition.slice(0, 20)
 
 // ---- Research overlay: map researched request types onto repo services/variants by name ----
 const STOP = new Set(['سنه', 'سنوات', 'سنة', 'او', 'أو', 'من', 'في', 'على', 'عن', 'مع', 'لو', 'الى', 'إلى', 'اول', 'أول'])

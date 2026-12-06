@@ -9,9 +9,13 @@ const list = value => Array.isArray(value) ? value : []
 const BOILERPLATE = /^حدد نوع الطلب|^راجع مستندات القناة/
 
 export function papersOf(service, variant) {
+  const serviceSteps = list(service && service.steps)
+  const variantSteps = list(variant && variant.steps)
   return {
     docs: list((variant && variant.docs) || (service && service.docs)),
-    steps: list((variant && variant.steps) || (service && service.steps)),
+    // A variant wins only when it carries more than the record. A thin variant used to replace the record's
+    // list outright, so the most-used service showed two invented steps for a five-step record.
+    steps: variantSteps.length > serviceSteps.length ? variantSteps : serviceSteps,
   }
 }
 
