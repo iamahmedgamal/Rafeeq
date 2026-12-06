@@ -119,10 +119,10 @@ export default function Places({id}){
           <button type="button" onClick={e=>toggleFavPlace(e,sheet)} className="font-extrabold text-amber-600 dark:text-brass">{placeIsFavorite(sheet)?'★ محفوظ في المفضلة':'☆ حفظ في المفضلة'}</button>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
-          <a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{placePinVerified(sheet)?'ابدأ المسار':'ابحث بالاسم والعنوان'}</a>
           {telHref(sheet.phone)&&<a href={telHref(sheet.phone)} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-paper border border-softgray px-4 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line" dir="ltr"><Phone size={14}/>{sheet.phone}</a>}
-          {telHref(sheet.phone)&&!placePhoneIsSourced(sheet)&&<span data-testid="place-phone-unconfirmed" className="inline-flex items-center rounded-full bg-amber-100 px-2 py-1 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">الرقم غير مؤكد، اتصل وتأكد</span>}
+          <a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{placePinVerified(sheet)?'ابدأ المسار':'ابحث بالاسم والعنوان'}</a>
           {isValidHttpsUrl(sheet.url)&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>الموقع</a>}
+          {telHref(sheet.phone)&&!placePhoneIsSourced(sheet)&&<p data-testid="place-phone-unconfirmed" className="w-full text-xs leading-5 text-amber-800 dark:text-amber-200">الرقم غير مؤكد، اتصل وتأكد</p>}
         </div>
       </div>
     </div>,document.body)}
