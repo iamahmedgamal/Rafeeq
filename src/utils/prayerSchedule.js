@@ -1,6 +1,6 @@
 import { deviceTimeZone, fetchPrayerCalendar, localDateKey } from './prayerCalendar.js'
 import { resolveDeviceCity } from './freeApis.js'
-import { prayerCityLabel } from './prayerCities.js'
+import { PRAYER_CITY_COORDS, prayerCityLabel } from './prayerCities.js'
 import { prayerCountry } from '../data/prayerCountries.js'
 import { prayerCountryCities } from '../data/prayerCountryCities.js'
 
@@ -33,16 +33,35 @@ export function prayerLocation(city, pos, country = '', countryCity = '') {
     const pick = countryCity ? prayerCountryCities(row.code).find(entry => entry.ar === countryCity) : null
     if (pick) {
       return { latitude: pick.lat, longitude: pick.lng, method: row.method, city: `country:${row.code}:${pick.ar}`,
-        countryName: row.name, cityName: pick.ar, coordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}` }
+        countryName: row.name, cityName: pick.ar, coordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}`,
+        qiblaCoordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}` }
     }
     return { latitude: row.lat, longitude: row.lng, method: row.method, city: `country:${row.code}`,
       countryName: row.name, cityName: row.city || '',
-      coordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}` }
+      coordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}`,
+      qiblaCoordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}` }
   }
   const coords = !city && pos?.ok && Number.isFinite(pos.lat) && Number.isFinite(pos.lng)
     ? { latitude: pos.lat, longitude: pos.lng } : {}
   const coordTag = coords.latitude === undefined ? '' : `${coords.latitude.toFixed(2)},${coords.longitude.toFixed(2)}`
-  return { ...coords, city: city || 'Cairo', coordTag }
+  // The times on this screen are already computed from PRAYER_CITY_COORDS when there is no fix, so the qibla card
+  // can use the same coordinates. It is a separate field on purpose: coordTag is what marks a location as a GPS
+  // fix, and it decides the calculation method, the timezone check, the device label and the reverse geocode.
+  const cityCoords = PRAYER_CITY_COORDS[city || 'Cairo']
+  const qiblaCoordTag = coordTag || (cityCoords ? `${cityCoords[0].toFixed(2)},${cityCoords[1].toFixed(2)}` : '')
+  return { ...coords, city: city || 'Cairo', coordTag, qiblaCoordTag }
+}
+
+// The fields a prayer snapshot carries about where it was computed. One place, so the two snapshot paths cannot
+// drift and so the qibla coordinate is testable without a network call.
+export function prayerSnapshotFields(location, gov) {
+  return {
+    city: location.city,
+    coordTag: location.coordTag,
+    qiblaCoordTag: location.qiblaCoordTag || '',
+    locationIsGps: Boolean(location.coordTag),
+    gov
+  }
 }
 
 // What the prayers screen prints for a chosen country: the country, then the city the times are
@@ -86,18 +105,16 @@ export function loadPrayerSchedule(location, now = new Date()) {
       calendar = await fetchPrayerCalendar(location, now, AbortSignal.timeout(15000))
     } catch (error) {
       if (!cachedDay) throw error
-      const offlineSnapshot = { ...cachedDay, timezoneVersion: 2, city: location.city, coordTag: location.coordTag,
-        locationIsGps: Boolean(location.coordTag),
-        gov: countryPlace(location) || cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city)),
+      const offlineSnapshot = { ...cachedDay, timezoneVersion: 2,
+        ...prayerSnapshotFields(location, countryPlace(location) || cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city))),
         offline: true }
       return { snapshot: offlineSnapshot, calendar: cached.calendar, refreshed: false }
     }
     const deviceCity=location.coordTag?await resolveDeviceCity(location.latitude,location.longitude):''
     const current = calendar.find(day => day.dateKey === localDateKey(now, day.timezone))
     if (!current) throw new Error('Prayer schedule is missing today')
-    const snapshot = { ...current, timezoneVersion: 2, city: location.city, coordTag: location.coordTag,
-      locationIsGps: Boolean(location.coordTag),
-      gov: countryPlace(location) || (location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city)) }
+    const snapshot = { ...current, timezoneVersion: 2,
+      ...prayerSnapshotFields(location, countryPlace(location) || (location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city))) }
     return { snapshot, calendar, refreshed: true }
   })().finally(() => requests.delete(key))
   requests.set(key, promise)
