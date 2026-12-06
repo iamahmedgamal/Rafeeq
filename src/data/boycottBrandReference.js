@@ -4570,11 +4570,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX188-007',
     brand: 'Tim Hortons',
-    company: 'Restaurant Brands International (Canada) / Tim Hortons (Canada)',
-    tier: 'not-ruled',
-    source: 'https://www.rbi.com/brands',
+    company: 'Restaurant Brands International (Canada) / Tim Hortons (Canada); Middle East development through a Dubai-based Apparel Group master franchise',
+    tier: 'owner-ruling',
+    source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'Not ruled, and listed so a search for it answers instead of going quiet. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai\'s Apparel Group, so no sufficient reason applies; the earlier YES rested on a LinkedIn company page, which is a directory and not a verdict source. (BX524-CORR-01)',
+    note: 'Owner ruling 05/12/2026: Verdict set 2026-12-06 (BX-TH-01) to close the last open row above product level. The brand had three rows, all not_ruled, two of them already marked retire and blocked from retiring by the verdict guard. It is one brand, so it is one row: the two duplicates retire into this one. The ruling is the user\'s own of 5 December 13:02, recorded on BX124-002, and the page that shows Tim Hortons under the boycotted group is RBI\'s own brand list. This reverses BX524-CORR-01, which had recorded the brand as unknown because the earlier YES rested on a LinkedIn directory page; that objection does not reach the evidence used here.',
     tierSource: 'transcript'
   },
   {

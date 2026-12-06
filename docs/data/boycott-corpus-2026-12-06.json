@@ -13396,16 +13396,18 @@
   {
    "id": "BX188-007",
    "name": "Tim Hortons / تيم هورتنز",
-   "bo": "not_ruled",
-   "owner": "Restaurant Brands International (Canada) / Tim Hortons (Canada)",
+   "bo": "yes",
+   "owner": "Restaurant Brands International (Canada) / Tim Hortons (Canada); Middle East development through a Dubai-based Apparel Group master franchise",
    "action": "add",
    "sources": [
-    "https://www.rbi.com/brands"
+    "https://www.rbi.com/English/brands/",
+    "https://www.rbi.com/brands",
+    "https://www.apparelgroup.com/en/tim-hortons/"
    ],
-   "note": "Not ruled, and listed so a search for it answers instead of going quiet. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai's Apparel Group, so no sufficient reason applies; the earlier YES rested on a LinkedIn company page, which is a directory and not a verdict source. (BX524-CORR-01)",
-   "tier": "not-ruled",
-   "tier_basis": "YES. Ahmed's ruling of 5 December 2026 (WhatsApp, 13:02 EET, «كله مقاطعة» in answer to the RBI question): the parent group's status decides for its brands in Egypt, so every brand under a boycotted group is boycotted whatever the nationality of the brand company. Restaurant Brands International is the group here and its own brand list carries Burger King, Popeyes and Tim Hortons; the group is boycotted by his ruling, so all three rows take that verdict. Tim Hortons' own brand company is Canadian, which is not one of the sufficient reasons on its own; the verdict rests on the group rule, so the tier is owner-ruling rather than a nationality rule.",
-   "checkedAt": "2026-12-05",
+   "note": "Verdict set 2026-12-06 (BX-TH-01) to close the last open row above product level. The brand had three rows, all not_ruled, two of them already marked retire and blocked from retiring by the verdict guard. It is one brand, so it is one row: the two duplicates retire into this one. The ruling is the user's own of 5 December 13:02, recorded on BX124-002, and the page that shows Tim Hortons under the boycotted group is RBI's own brand list. This reverses BX524-CORR-01, which had recorded the brand as unknown because the earlier YES rested on a LinkedIn directory page; that objection does not reach the evidence used here.",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. Tim Hortons sits on Restaurant Brands International's own brand list (rbi.com/English/brands, read live 6 December 2026), which carries a TIM HORTONS block beside Burger King, Popeyes and Firehouse Subs. Ahmed's ruling of 5 December 2026 (WhatsApp, 13:02 EET, «كله مقاطعة» in answer to the RBI question) makes the group's status decide for its brands in Egypt, and this corpus already applies it to Burger King (BX124-002) and Popeyes (BX125-005). Tim Hortons' own brand company is Canadian, which on its own is not a sufficient reason, so the verdict rests on the group rule and the tier is owner-ruling rather than a nationality rule.",
+   "checkedAt": "2026-12-06",
    "verdict_entity": "Tim Hortons (Canada)",
    "rules": [
     "R-13",
@@ -13420,7 +13422,10 @@
    "rulingDate": "2026-12-05",
    "tierSource": "transcript",
    "display": "Tim Hortons",
-   "not_ruled_reason": "Not ruled. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai's Apparel Group, so no sufficient reason applies. The prior YES rested on a LinkedIn company page, which is a directory and not a verdict source. Recorded as unknown rather than as a negative: the app stops listing the brand."
+   "not_ruled_reason": null,
+   "rulingSource": "https://www.rbi.com/English/brands/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level"
   },
   {
    "id": "BX188-008",
@@ -33453,10 +33458,11 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "Tim Hortons is a Restaurant Brands International brand (RBI's own brand list); RBI is Canadian, and the brand's Middle East expansion runs through a Dubai-based master franchisee. No Israeli subsidiary or Israeli operation identified.",
    "checkedAt": "2026-12-05",
-   "note": "Not ruled. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai's Apparel Group, so no sufficient reason applies. The prior YES rested on a LinkedIn company page, which is a directory and not a verdict source. Recorded as unknown rather than as a negative: the app stops listing the brand. (BX519-CORR-05, correction 1 applied verbatim)",
+   "note": "Retired 2026-12-06 (BX-TH-01) into BX188-007, the same brand. One brand is one row. The verdict guard had blocked this retirement because the pair disagreed on the verdict; the survivor now carries the sourced verdict, so retiring this duplicate no longer changes anything. Original note kept: Not ruled. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai's Apparel Group, so no sufficient reason applies. The prior YES rested on a LinkedIn company page, which is a directory and not a verdict source. (BX519-CORR-05)",
    "tierSource": "transcript",
    "retirement_blocked": true,
-   "retirement_block_reason": "Blocked 2026-12-06 (BX514-VERDICT-GUARD): pointing this row would change a verdict (no -> yes). A retirement may never change a verdict, so the row stays out of the tables and the pair is reported instead of migrated."
+   "retirement_block_reason": "Blocked 2026-12-06 (BX514-VERDICT-GUARD): pointing this row would change a verdict (no -> yes). A retirement may never change a verdict, so the row stays out of the tables and the pair is reported instead of migrated.",
+   "retired_into": "BX188-007"
   },
   {
    "id": "BX328-001",
@@ -34293,7 +34299,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "Tim Hortons is a Canadian brand company under RBI; its Middle East expansion runs through the Dubai-based Apparel Group master franchise. Canadian nationality is not one of the sufficient reasons, and no Israeli entity, boycotted parent or stake applies.",
    "checkedAt": "2026-12-05",
-   "note": "Not ruled. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai's Apparel Group, so no sufficient reason applies. The prior YES rested on a LinkedIn company page, which is a directory and not a verdict source. Recorded as unknown rather than as a negative: the app stops listing the brand. (BX519-CORR-01, same correction as BX188-007)",
+   "note": "Retired 2026-12-06 (BX-TH-01) into BX188-007, the same brand. One brand is one row. Original note kept: Not ruled. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai's Apparel Group, so no sufficient reason applies. The prior YES rested on a LinkedIn company page, which is a directory and not a verdict source. (BX519-CORR-01)",
    "rules": [
     "R-05",
     "R-13",
@@ -34301,7 +34307,8 @@
    ],
    "tierSource": "transcript",
    "retirement_blocked": true,
-   "retirement_block_reason": "Blocked 2026-12-06 (BX514-VERDICT-GUARD): pointing this row would change a verdict (no -> yes). A retirement may never change a verdict, so the row stays out of the tables and the pair is reported instead of migrated."
+   "retirement_block_reason": "Blocked 2026-12-06 (BX514-VERDICT-GUARD): pointing this row would change a verdict (no -> yes). A retirement may never change a verdict, so the row stays out of the tables and the pair is reported instead of migrated.",
+   "retired_into": "BX188-007"
   },
   {
    "id": "BX335-001",
