@@ -22,14 +22,21 @@ export function prayerLocation(city, pos, country = '') {
   // the provider applies there, so the screen shows the method actually used and the user can change it.
   const row = country ? prayerCountry(country) : null
   if (row) {
-    const [code, ar, latitude, longitude, method] = row
-    return { latitude, longitude, method, city: `country:${code}`, countryName: ar,
+    const [code, ar, latitude, longitude, method, cityAr] = row
+    return { latitude, longitude, method, city: `country:${code}`, countryName: ar, cityName: cityAr || '',
       coordTag: `${latitude.toFixed(2)},${longitude.toFixed(2)}` }
   }
   const coords = !city && pos?.ok && Number.isFinite(pos.lat) && Number.isFinite(pos.lng)
     ? { latitude: pos.lat, longitude: pos.lng } : {}
   const coordTag = coords.latitude === undefined ? '' : `${coords.latitude.toFixed(2)},${coords.longitude.toFixed(2)}`
   return { ...coords, city: city || 'Cairo', coordTag }
+}
+
+// What the prayers screen prints for a chosen country: the country, then the city the times are
+// computed for. The coordinates stay in coordTag, which is a cache key and never shown.
+function countryPlace(location) {
+  if (!location.countryName) return ''
+  return location.cityName ? `${location.countryName} · ${location.cityName}` : location.countryName
 }
 
 export function prayerCountryPreference() {
@@ -68,7 +75,7 @@ export function loadPrayerSchedule(location, now = new Date()) {
       if (!cachedDay) throw error
       const offlineSnapshot = { ...cachedDay, timezoneVersion: 2, city: location.city, coordTag: location.coordTag,
         locationIsGps: Boolean(location.coordTag),
-        gov: location.countryName || cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city)),
+        gov: countryPlace(location) || cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city)),
         offline: true }
       return { snapshot: offlineSnapshot, calendar: cached.calendar, refreshed: false }
     }
@@ -77,7 +84,7 @@ export function loadPrayerSchedule(location, now = new Date()) {
     if (!current) throw new Error('Prayer schedule is missing today')
     const snapshot = { ...current, timezoneVersion: 2, city: location.city, coordTag: location.coordTag,
       locationIsGps: Boolean(location.coordTag),
-      gov: location.countryName || (location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city)) }
+      gov: countryPlace(location) || (location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city)) }
     return { snapshot, calendar, refreshed: true }
   })().finally(() => requests.delete(key))
   requests.set(key, promise)

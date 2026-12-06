@@ -72,3 +72,18 @@ test('a country without a fix uses its largest city, not its centroid', () => {
   near('AU', -33.87, 151.21) // Sydney
   near('EG', 30.06, 31.25)   // Cairo
 })
+
+test('the screen can name the city the times are for, in Arabic', async () => {
+  const { prayerLocation } = await import('../src/utils/prayerSchedule.js')
+  const sa = prayerLocation('', null, 'SA')
+  assert.equal(sa.cityName, 'جدة')
+  assert.equal(sa.countryName, 'السعودية')
+  const mt = prayerLocation('', null, 'MT')
+  assert.equal(mt.cityName, '', 'Malta has no city name and must fall back to the country alone')
+  const eg = prayerLocation('', null, 'EG')
+  assert.equal(eg.cityName, 'القاهرة')
+  for (const [code, , , , , city] of PRAYER_COUNTRIES) {
+    assert.equal(typeof city, 'string', `${code} is missing the city field`)
+    assert.ok(!/[0-9A-Za-z]/.test(city), `${code} city "${city}" is not an Arabic name`)
+  }
+})
