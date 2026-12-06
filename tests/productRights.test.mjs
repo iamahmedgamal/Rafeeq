@@ -15,10 +15,12 @@ test('change report sends only a valid barcode', () => {
   assert.equal(changeReportCode({ gtin: 'abc' }), '')
   assert.equal(changeReportCode(null), '')
 })
-test('product sheet wires report and rights section; trips summary exists', () => {
+test('product sheet keeps the scan screen to name, state and source; trips summary exists', () => {
   const sheet = readFileSync(new URL('../src/components/ProductSheet.jsx', import.meta.url), 'utf8')
-  assert.match(sheet, /product-changed-report/)
-  assert.match(sheet, /consumer-rights/)
+  // Dec 6: the change-report action and the consumer-rights block moved off the scan screen.
+  assert.doesNotMatch(sheet, /product-changed-report/)
+  assert.doesNotMatch(sheet, /consumer-rights/)
+  assert.match(sheet, /product-sheet-title/)
   const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
   assert.match(app, /aria-label="قبل ما تنزل"/)
 })

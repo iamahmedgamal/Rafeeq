@@ -23,10 +23,11 @@ test('products: plain browsing keeps the page size, unconfirmed hidden by defaul
   assert.doesNotMatch(s, /brandInitials/)
 })
 
-test('barcode result line comes before the empty card and makes no safe or unsafe claim', () => {
+test('the barcode result keeps one state line and makes no safe or unsafe claim', () => {
   const s = read('src/components/ProductsDirectory.jsx')
-  assert.ok(s.indexOf('{exact&&!pending&&!failed&&<p role="status"') < s.indexOf('{empty&&<section'))
-  assert.match(s, /معندناش معلومات كفاية لتحديد موقفه من المقاطعة/)
+  assert.match(s, /معندناش حكم عليه/)
+  assert.match(s, /ده مش معناه إنه مش مقاطعة/)
+  assert.doesNotMatch(s, /لقينا المنتج بالباركود/)
 })
 
 test('transit starts empty and the assistant button is icon-only', () => {
