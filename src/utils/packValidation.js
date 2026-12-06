@@ -1,0 +1,110 @@
+// Content rules for the reference collections that travel as packs, plus the same rules the app applies to the rows
+// it reads today. One implementation, two call sites: the client (refCache, before anything is cached or shown) and
+// the server (before a pack is rendered), so a row the app would refuse is refused at the source rather than stored
+// and refused later.
+//
+// The generic check answers "would this row render as a hole?" - a null, a blank string, markup, a value too long to
+// be a label. The per-class rules answer "would this row mean something the screen cannot handle?" - an unknown
+// transit type, a train with no number, half a coordinate, a guide row that is neither question nor answer.
+//
+// A row that fails is dropped on its own; the rest of the set still applies. A set where nothing survives is a
+// failed read, so the caller keeps its last good copy or its bundled floor.
+
+export const MAX_ROW_STRING = 600
+export const MAX_ROW_DEPTH = 3
+const BAD_TEXT = /<[^>]*>|javascript:|data:text/i
+
+export function usableValue(value, depth = 0) {
+  if (value === null || value === undefined) return false
+  if (typeof value === 'string') return value.trim().length > 0 && value.length <= MAX_ROW_STRING && !BAD_TEXT.test(value)
+  if (typeof value === 'number') return Number.isFinite(value)
+  if (typeof value === 'boolean') return true
+  if (typeof value !== 'object') return false
+  if (depth >= MAX_ROW_DEPTH) return false
+  if (Array.isArray(value)) return value.every(v => usableValue(v, depth + 1))
+  return Object.values(value).every(v => usableValue(v, depth + 1))
+}
+
+export function rowUsable(row) {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return false
+  if (typeof row.id !== 'string' || !row.id) return false
+  return Object.values(row).every(value => usableValue(value, 0))
+}
+
+// What the transit screen actually switches on (Transit.jsx): a hub, a managed train, a metro entry. Anything else
+// falls through every branch there and renders as an empty row.
+export const TRANSIT_TYPES = Object.freeze(['hub', 'train', 'metro'])
+const coordinate = value => typeof value === 'number' && Number.isFinite(value) && value !== 0
+
+export const ROW_RULES = Object.freeze({
+  services(row) {
+    if (row.fees !== undefined && !Array.isArray(row.fees)) return false
+    if (row.docs !== undefined && !Array.isArray(row.docs)) return false
+    if (row.steps !== undefined && !Array.isArray(row.steps)) return false
+    return true
+  },
+  transitData(row) {
+    if (row.type !== undefined && !TRANSIT_TYPES.includes(row.type)) return false
+    if (row.type === 'train' && !(typeof row.no === 'string' && row.no.trim())) return false
+    const hasLat = row.lat !== undefined && row.lat !== null
+    const hasLng = row.lng !== undefined && row.lng !== null
+    if (hasLat !== hasLng) return false
+    if (hasLat && !(coordinate(row.lat) && coordinate(row.lng))) return false
+    return true
+  },
+  intercityData(row) {
+    // Intercity rows are routes and stops: a price or a duration that is not text cannot be shown as one.
+    for (const key of ['price', 'duration', 'from', 'to']) {
+      if (row[key] !== undefined && typeof row[key] !== 'string') return false
+    }
+    return true
+  },
+  familyGuides(row) {
+    // Family.jsx reads type === 'qa' and falls back to qa for a missing type; anything else is never rendered.
+    if (row.type !== undefined && row.type !== 'qa') return false
+    for (const key of ['question', 'answer']) {
+      if (row[key] !== undefined && typeof row[key] !== 'string') return false
+    }
+    return true
+  }
+})
+
+export const PACK_CLASSES_WITH_RULES = Object.freeze(Object.keys(ROW_RULES))
+
+export function rowPasses(name, row) {
+  if (!rowUsable(row)) return false
+  const rule = ROW_RULES[name]
+  return rule ? rule(row) === true : true
+}
+
+export function sanitizeRows(name, rows) {
+  if (!Array.isArray(rows)) return { docs: [], dropped: 0 }
+  const kept = rows.filter(row => rowPasses(name, row))
+  return { docs: kept, dropped: rows.length - kept.length }
+}
+
+// The predicate a pack client hands to `accept`: the envelope has already been checked by the client, so this only
+// decides whether the payload is worth keeping. An empty set is a real publication ("no overrides"); a set with
+// nothing usable in it is a damaged one.
+export function packRowsAcceptable(name) {
+  return body => {
+    if (!body || !Array.isArray(body.rows)) return false
+    if (body.rows.length === 0) return true
+    return sanitizeRows(name, body.rows).docs.length > 0
+  }
+}
+
+// A published settings document (appContent, brandReference) travels as a pack too. Its validator already exists and
+// is the one the dashboard uses, so this only refuses a document that arrived damaged: one that exists, whose items
+// are all rejected, and which is therefore not the same thing as an empty publication.
+export function packDocumentAcceptable(validate) {
+  return body => {
+    if (!body || !body.document || typeof body.document !== 'object') return false
+    const result = validate(body.document)
+    if (!result) return false
+    const items = Array.isArray(result.items) ? result.items : Array.isArray(result.rows) ? result.rows : null
+    if (!items) return true
+    if (items.length > 0) return true
+    return !(Number(result.rejected) > 0)
+  }
+}

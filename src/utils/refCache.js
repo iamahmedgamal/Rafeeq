@@ -1,5 +1,6 @@
 // Quota-safe cache for PUBLIC reference collections only (services, transitData, intercityData, familyGuides).
 // Never use it for tickets, messages, families, community or any user content.
+import { sanitizeRows } from './packValidation.js'
 
 export const REF_CACHE_COLLECTIONS = Object.freeze(['services', 'transitData', 'intercityData', 'familyGuides'])
 // Fresh window per collection (no network read inside it). Price-bearing data is shorter than stable guides.
@@ -120,9 +121,14 @@ export async function loadRefCollection(name, { fetcher, now = () => Date.now(),
       if (snap.empty) { failedAt.delete(name);lastError.delete(name); if (cached) { emptyAt.set(name, now()); return cached.docs } return null }
       if (!validateRefDocs(rows)) { failedAt.set(name, now()); return cached ? cached.docs : null }
       const { docs, dropped } = sanitizeRefDocs(rows)
+      // The generic check above answers "would this render as a hole". These rules answer "does this row mean something
+      // the screen can handle" - an unknown transit type, a train with no number, half a coordinate. A row that fails
+      // is dropped on its own, exactly like a blank one, and never reaches the cache.
+      const checked = sanitizeRows(name, docs)
+      const droppedRows = dropped + checked.dropped
       // Nothing usable survived: refuse the whole read rather than publish an empty set over a good one.
-      if (!docs.length) { failedAt.set(name, now()); lastError.set(name, 1); return cached ? cached.docs : null }
-      failedAt.delete(name); lastError.delete(name); emptyAt.delete(name); if (dropped) lastError.set(name, 1); writeRefCache(name, docs, now()); return docs
+      if (!checked.docs.length) { failedAt.set(name, now()); lastError.set(name, 1); return cached ? cached.docs : null }
+      failedAt.delete(name); lastError.delete(name); emptyAt.delete(name); if (droppedRows) lastError.set(name, 1); writeRefCache(name, checked.docs, now()); return checked.docs
     } catch {
       if(!current())return null
       failedAt.set(name, now()); lastError.set(name, 1); return cached ? cached.docs : null
