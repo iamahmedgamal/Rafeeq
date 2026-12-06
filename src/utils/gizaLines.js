@@ -1,4 +1,8 @@
-import GIZA_LINES from '../data/gizaLines.js'
+import GIZA_LINES, {
+  GIZA_PARKING_HUBS, GIZA_PARKING_HUB_STATS,
+  GIZA_ROUTE_PLACES, GIZA_ROUTE_PLACE_STATS,
+  GIZA_PRINTED_ROUTE_SEGMENTS, GIZA_PRINTED_ROUTE_SEGMENT_STATS,
+} from '../data/gizaLines.js'
 
 // Read path for src/data/gizaLines.js. The Giza documents carry routes as printed text and, where the page was
 // read properly, an ordered list of stops. Riders get the ordered stops; a row with no stop list keeps its
@@ -100,4 +104,109 @@ export function gizaBusRows() {
       note: 'مسار من وثيقة محافظة الجيزة، مش تأكيد تشغيل حالي.'
     }
   })
+}
+
+// The parking terminals the governorate prints: a place a rider stands and waits, read from the document's
+// own اسم الموقف column. Each hub names the row it came from and carries no coordinates, because the
+// documents print addresses and never positions. Nothing here claims a موقف operates today: no document in
+// this set is dated, so every hub is currentOperationConfirmed:false with the date its page was read.
+export const gizaParkingHubs = () =>
+  (GIZA_PARKING_HUBS || []).map((hub) => ({
+    id: clean(hub.id),
+    name: clean(hub.name),
+    printedForm: clean(hub.printedForm),
+    address: clean(hub.address),
+    sectors: (hub.sectorsPrinted || []).map(clean).filter(Boolean),
+    documents: (hub.documents || []).map(clean).filter(Boolean),
+    pages: (hub.pages || []).map(clean).filter(Boolean),
+    checkedAt: clean(hub.checkedAt),
+    currentOperationConfirmed: hub.currentOperationConfirmed === true,
+    coordinates: null,
+    refs: (hub.refs || []).map((ref) => ({
+      rowId: clean(ref.rowId),
+      document: clean(ref.document),
+      table: clean(ref.table),
+      page: ref.page ?? null,
+      no: ref.no ?? null,
+      printedName: clean(ref.printedName),
+      address: clean(ref.address),
+      source: clean(ref.source),
+    })),
+  }))
+
+export const gizaParkingHubStats = () => ({ ...GIZA_PARKING_HUB_STATS })
+
+// A موقف is looked up by the name the governorate printed, never by a normalised or guessed spelling.
+export const gizaParkingHubByName = (name) => {
+  const wanted = clean(name)
+  if (!wanted) return null
+  return gizaParkingHubs().find((hub) => hub.name === wanted || hub.refs.some((ref) => ref.printedName === wanted)) || null
+}
+
+// Route places: the printed endpoints of the Giza route documents that are not hubs. A record is the name
+// as the document prints it plus the rows that print it. It carries no district and no coordinate, because
+// the documents print names and never positions, and it makes no claim that the place is served today.
+export const gizaRoutePlaces = () =>
+  (GIZA_ROUTE_PLACES || []).map((place) => ({
+    id: clean(place.id),
+    name: clean(place.name),
+    kind: clean(place.kind),
+    printedAs: (place.printedAs || []).map(clean).filter(Boolean),
+    district: null,
+    coordinates: null,
+    documents: (place.documents || []).map(clean).filter(Boolean),
+    pages: (place.pages || []).map(clean).filter(Boolean),
+    checkedAt: clean(place.checkedAt),
+    currentOperationConfirmed: place.currentOperationConfirmed === true,
+    refs: (place.refs || []).map((ref) => ({
+      rowId: clean(ref.rowId),
+      document: clean(ref.document),
+      table: clean(ref.table),
+      page: ref.page ?? null,
+      no: ref.no ?? null,
+      side: clean(ref.side),
+      route: clean(ref.route),
+      source: clean(ref.source),
+    })),
+  }))
+
+export const gizaRoutePlaceStats = () => ({ ...GIZA_ROUTE_PLACE_STATS })
+
+// Looked up by the exact printed name, never by a normalised spelling: two spellings of one place are two
+// records on purpose, because that is what the papers print.
+export const gizaRoutePlaceByName = (name) => {
+  const wanted = clean(name)
+  if (!wanted) return null
+  return gizaRoutePlaces().find((place) => place.name === wanted) || null
+}
+
+// The printed route strings the service-vehicles document gives without a stop column, split on the
+// document's own dashes. A segment is a piece of the printed line, not a stop: the paper prints a line of
+// text, and the two ends here are the two ends that text itself prints. The stored row is not changed.
+export const gizaPrintedRouteSegments = () =>
+  (GIZA_PRINTED_ROUTE_SEGMENTS || []).map((record) => ({
+    rowId: clean(record.rowId),
+    document: clean(record.document),
+    documentTitle: clean(record.documentTitle),
+    source: clean(record.source),
+    table: clean(record.table),
+    page: record.page ?? null,
+    no: record.no ?? null,
+    printedRoute: clean(record.printedRoute),
+    segments: (record.segments || []).map(clean).filter(Boolean),
+    from: clean(record.from),
+    to: clean(record.to),
+    endpointsDerivedFromPrintedRoute: record.endpointsDerivedFromPrintedRoute === true,
+    stopsReadFromPage: false,
+    checkedAt: clean(record.checkedAt),
+    currentOperationConfirmed: false,
+    coordinates: null,
+  }))
+
+export const gizaPrintedRouteSegmentStats = () => ({ ...GIZA_PRINTED_ROUTE_SEGMENT_STATS })
+
+export const gizaPrintedRouteSegmentsByRowId = (rowId) => {
+  const wanted = clean(rowId)
+  if (!wanted) return null
+  return gizaPrintedRouteSegments().find((record) => record.rowId === wanted) || null
 }

@@ -76,12 +76,6 @@ const GIZA_LINES = {
    }
   ],
   "counts": {
-   "rows": 475,
-   "rowsWithStops": 69,
-   "stopEntries": 763,
-   "rowsWithACorrection": 35,
-   "endpointMismatches": 0,
-   "rowsWithStopsEndpointsAligned": 69,
    "definitions": {
     "rows": "عدد الصفوف في documents[].tables[].rows.",
     "rowsWithStops": "صفوف تحمل مصفوفة stops (طبقة المواقف المضافة في patch 1-3).",
@@ -109,8 +103,7 @@ const GIZA_LINES = {
   },
   "readingRule": "Every name is read from the rendered page, never from the text layer. The text layer is corrupted: الداسة for الماسة, كتيبم, ختيم, الشوربجى, زنين.",
   "digitsRule": "Stops are stored in ASCII digits; Arabic-Indic digits only where the place name itself is written that way in the document. Known cosmetic difference, decided 2026-12-06.",
-  "noFares": "No fare field exists anywhere in this data. None of these documents states a fare.",
-  "notInRepo": "As of 2026-12-06 this data is in no repository. It is a new module plus a new read path, not a patch to src/data/transit.js.",
+  "faresRule": "Only tariff_midan_giza states a fare, and every row that carries one is in that document. No other document in this set states a fare, and no fare is computed or copied across documents.",
   "correctionLog": {
    "total": 42,
    "entries": [
@@ -11894,6 +11887,486 @@ const GIZA_LINES = {
    "faresNote": "أول مستند في هذه المجموعة يحمل تعريفة. العمودان المطبوعان محفوظان، والقيمة المعروضة هي عمود ما بعد الزيادة لأن عنوان اليوم السابع في اليوم نفسه يذكر 9.5 جنيه حتى نهاية فيصل، وهو رقم العمود الثاني في الصف 2. لا تعريفة مخترعة ولا محسوبة في البيانات."
   }
  ]
+}
+
+// ---- Counts, derived --------------------------------------------------------
+// Every count below is computed from documents[].tables[].rows when this module loads, so a row added,
+// removed or re-read cannot leave a stale number behind. No count here is typed by hand.
+function deriveGizaCounts(lines) {
+  const counts = {
+    documents: 0, rows: 0, rowsWithStops: 0, stopEntries: 0,
+    rowsWithACorrection: 0, endpointMismatches: 0, rowsWithStopsEndpointsAligned: 0,
+    rowsByDocument: {},
+  }
+  for (const doc of lines.documents || []) {
+    counts.documents += 1
+    counts.rowsByDocument[doc.id] = 0
+    for (const table of doc.tables || []) {
+      for (const row of table.rows || []) {
+        counts.rows += 1
+        counts.rowsByDocument[doc.id] += 1
+        const stops = Array.isArray(row.stops) ? row.stops.filter(Boolean) : []
+        if (stops.length) { counts.rowsWithStops += 1; counts.stopEntries += stops.length }
+        if (row.correctedFrom || row.fieldCorrections || row.lineCorrections || row.nameCorrections) counts.rowsWithACorrection += 1
+        if (stops.length) {
+          const aligned = String(row.from || '') === String(stops[0] || '')
+            && String(row.to || '') === String(stops[stops.length - 1] || '')
+          if (aligned) counts.rowsWithStopsEndpointsAligned += 1
+          else counts.endpointMismatches += 1
+        }
+      }
+    }
+  }
+  return counts
+}
+
+GIZA_LINES.meta.counts = { ...GIZA_LINES.meta.counts, ...deriveGizaCounts(GIZA_LINES) }
+GIZA_LINES.meta.counts.derivedFrom = 'documents[].tables[].rows at module load; no count here is typed by hand. rowsByDocument shows where every row in the total comes from, so the total can be reconciled with the documents instead of taken on trust.'
+
+// ---- Parking terminals ------------------------------------------------------
+// The three parking documents (official, developed, random) print 184 rows in a column headed اسم الموقف.
+// Most name a موقف a rider stands and waits at. Some rows are control points (كنترول) or vehicle rows
+// (سيارات) that the same table prints between the مواقف; they stay document rows and do not become hubs.
+// Nothing here is geocoded: the documents print addresses and never coordinates, and a coordinate would be
+// invented. No document is dated, so every hub carries currentOperationConfirmed:false with the date its
+// page was read. One record per printed name; every row that prints that name is kept in refs, so nothing
+// printed is merged away.
+// These records are deliberately not in MICROBUS_HUBS: the picker sorts hubs by distance, and a coordinate
+// these papers never print would have to be invented to fit. Do not geocode them to make them fit.
+const GIZA_PARKING_TABLES = [
+  { document: 'official_parking', tables: ['park_internal', 'park_herm', 'park_regions'] },
+  { document: 'awkaf_random', tables: ['random_dakhel', 'random_aqalim'] },
+  { document: 'awkaf_mutawara', tables: ['mut_dev', 'mut_taqneen', 'mut_eskan', 'mut_haya1', 'mut_haya2', 'mut_aqalim'] },
+]
+
+// How the document itself wrote the name. terminal, complex, square and gate are places a rider stands at;
+// control and vehicles are not.
+function gizaParkingPrintedForm(name) {
+  const text = String(name || '').replace(/^-\s*/, '').trim()
+  if (/^كنترول/.test(text)) return 'control'
+  if (/^سيارات/.test(text)) return 'vehicles'
+  if (/^مجمع\s*(مواقف|موقف)/.test(text)) return 'complex'
+  if (/^موقف/.test(text)) return 'terminal'
+  if (/^ميدان/.test(text)) return 'square'
+  if (/^منفذ/.test(text)) return 'gate'
+  return 'printedLocation'
+}
+
+const GIZA_PARKING_NOT_A_HUB = new Set(['control', 'vehicles'])
+
+function gizaParkingRows() {
+  const rows = []
+  for (const spec of GIZA_PARKING_TABLES) {
+    const doc = (GIZA_LINES.documents || []).find((item) => item.id === spec.document)
+    if (!doc) continue
+    for (const table of doc.tables || []) {
+      if (!spec.tables.includes(table.id)) continue
+      for (const row of table.rows || []) {
+        const name = String(row.stop || '').replace(/\s+/g, ' ').trim()
+        if (!name) continue
+        rows.push({ doc, table, row, name, printedForm: gizaParkingPrintedForm(name) })
+      }
+    }
+  }
+  return rows
+}
+
+function buildGizaParkingHubs() {
+  const hubs = new Map()
+  for (const { doc, table, row, name, printedForm } of gizaParkingRows()) {
+    if (GIZA_PARKING_NOT_A_HUB.has(printedForm)) continue
+    const ref = {
+      rowId: row.id,
+      document: doc.id,
+      documentTitle: doc.title,
+      source: doc.source,
+      sourceMd5: doc.sourceMd5,
+      table: table.id,
+      tableTitle: table.title,
+      page: row.page ?? null,
+      no: row.no ?? null,
+      printedName: name,
+      address: row.address || '',
+      lines: row.lines || '',
+      sector: row.sector || '',
+      vehicles: row.values?.vehicles ?? null,
+      state: row.state || '',
+      area: row.area || '',
+      works: row.works || '',
+      checkedAt: row.sourceCheckedAt || '',
+      currentOperationConfirmed: row.currentOperationConfirmed === true,
+    }
+    if (!hubs.has(name)) hubs.set(name, { id: `giza_parking/${row.id}`, name, printedForm, refs: [] })
+    hubs.get(name).refs.push(ref)
+  }
+  return [...hubs.values()].map((hub) => {
+    const first = hub.refs[0]
+    const addresses = [...new Set(hub.refs.map((ref) => ref.address).filter(Boolean))]
+    return {
+      id: hub.id,
+      name: hub.name,
+      printedForm: hub.printedForm,
+      address: first.address || '',
+      addressRowId: first.address ? first.rowId : '',
+      addressesPrinted: addresses,
+      sectorsPrinted: [...new Set(hub.refs.map((ref) => ref.sector).filter(Boolean))],
+      documents: [...new Set(hub.refs.map((ref) => ref.document))],
+      pages: hub.refs.map((ref) => `${ref.document} p${ref.page} #${ref.no}`),
+      checkedAt: hub.refs.map((ref) => ref.checkedAt).filter(Boolean).sort().pop() || '',
+      currentOperationConfirmed: false,
+      coordinates: null,
+      refs: hub.refs,
+    }
+  })
+}
+
+export const GIZA_PARKING_HUBS = buildGizaParkingHubs()
+
+export const GIZA_PARKING_HUB_STATS = (() => {
+  const rows = gizaParkingRows()
+  const printedForms = {}
+  for (const entry of rows) printedForms[entry.printedForm] = (printedForms[entry.printedForm] || 0) + 1
+  return {
+    rowsRead: rows.length,
+    printedForms,
+    hubs: GIZA_PARKING_HUBS.length,
+    hubsWithMoreThanOneRef: GIZA_PARKING_HUBS.filter((hub) => hub.refs.length > 1).length,
+    rowsThatAreNotHubs: rows.filter((entry) => GIZA_PARKING_NOT_A_HUB.has(entry.printedForm)).length,
+    coordinates: 0,
+    note: 'كل سجل موقف مقروء من عمود «اسم الموقف» في وثيقة المحافظة، ومعرّفه هو الصف الذي طُبع فيه الاسم. لا إحداثيات: الوثائق تطبع عناوين ولا تطبع إحداثيات.',
+  }
+})()
+
+// ---- Route places -----------------------------------------------------------
+// A place record is a printed endpoint of a printed route and nothing else: the name exactly as the
+// document prints it, the rows that print it, and no district, no coordinates, no claim about where it is.
+// Which printed endpoints are Giza places was settled once, on 2026-12-06, and is recorded here as data
+// rather than recomputed by a matcher: the 156 names the eight route documents print as from/to partition
+// into the five lists below, and a test asserts that partition still holds. A name moves between lists
+// only when someone re-reads the page and says so.
+const GIZA_ENDPOINT_PLACE_NAMES = [
+  'أوسيم',
+  'ابراهيم بك',
+  'ابو النمرس',
+  'ابوالنمرس',
+  'ابورواش',
+  'ابوصير',
+  'ارض اللواء',
+  'اسكان الشباب بالرمايه',
+  'اطفيه',
+  'البدرشين',
+  'البراجيل',
+  'التبه',
+  'الحي السادس',
+  'الديسي',
+  'الشنباب',
+  'الشيخ عثمان',
+  'الصالح',
+  'الصف',
+  'الطوابق (كعابيش فيصل)',
+  'العزبه',
+  'العمرانية',
+  'العمرانيه',
+  'العياط',
+  'الكيلو 4.5',
+  'المتابيا',
+  'المريوطيه',
+  'المطبعة',
+  'المنصورية',
+  'المنطقه الصناعيه',
+  'الواحات البحريه',
+  'ام بيومى',
+  'برنشت',
+  'بشتيل',
+  'بشتيل/العالمين',
+  'بولاق الدكرور',
+  'تكلا',
+  'حزرا',
+  'حزرا/الرقة',
+  'حزرا/اللاهون',
+  'دهشور',
+  'زاوية ابومسلم',
+  'زغلول',
+  'زنين',
+  'سقاره',
+  'شبرامنت',
+  'صفط اللبن',
+  'فيصل',
+  'كتيبم',
+  'كفر حكيم',
+  'كيت كات',
+  'م الجيزه',
+  'مدينة الامل',
+  'مريوطيه',
+  'مزغونه',
+  'مساكن أملاطه',
+  'مساكن دهشور',
+  'معهد السكة الحديد',
+  'منشأة القناطر',
+  'موقف ارض اللواء',
+  'موقف المنصوريه',
+  'موقف مريوطيه',
+  'ناهيا',
+  'هاير محور/زايد',
+  'هضبة الاهرام',
+  'هضبة الهرم',
+  '٦اكتوبر',
+]
+const GIZA_ENDPOINT_OUTSIDE_GREATER_CAIRO = [
+  'ابشواي',
+  'ابوقرقاص',
+  'اسكندريه',
+  'الساحل الشمالي/مارينا',
+  'السادات',
+  'القناطر الخيرية',
+  'القوصيه',
+  'الكيلو ١٠٠.٥',
+  'النوباريه',
+  'بني مزار',
+  'ديروط',
+  'سمالوط',
+  'سنهور',
+  'شبرا الخيمة ( الشارع الجديد )',
+  'طاميه',
+  'فيصل/طنطا',
+  'كيلو ٤٠',
+  'مدينة السادات',
+  'مرسى مطروح',
+  'ملوي',
+  'وادي النطرون',
+]
+const GIZA_ENDPOINT_CAIRO_SIDE = [
+  'التجمع الاول',
+  'الدراسة',
+  'الدراسه',
+  'الرحاب بوابه 6',
+  'المظلات',
+  'النزهة الجديدة',
+  'النزهه الجديده',
+  'جامعة الازهر',
+  'زهراء عين شمس',
+  'عبدالمنعم رياض',
+  'لسيده زينب',
+  'مدينة 15 مايو',
+  'مدينة 15 مايو داخلي',
+  'مدينة الرحاب',
+  'مساكن شيراتون',
+  'مساكن عين شمس',
+  'موقف السلام العاشر الجديد',
+]
+const GIZA_ENDPOINT_ALREADY_APP_HUB = [
+  'أسيوط',
+  'اسماعيليه',
+  'اسيوط',
+  'التجمع الخامس',
+  'الجيزة',
+  'الحى العاشر مدينة نصر',
+  'الزقازيق',
+  'السلام',
+  'السويس',
+  'الشيخ زايد',
+  'العاصمة الاداريه',
+  'العباسيه',
+  'العتبه',
+  'الفيوم',
+  'المنصوره',
+  'المنيا',
+  'المنيب',
+  'الوراق',
+  'امبابه',
+  'بنها',
+  'بني سويف',
+  'تجمع',
+  'تحرير',
+  'جامعة القاهرة',
+  'حلوان',
+  'دمنهور',
+  'رمسيس',
+  'سوهاج',
+  'شبرا الخيمه',
+  'صقر قريش',
+  'طنطا',
+  'قنا',
+  'كفر الشيخ',
+  'محطة المنيب',
+  'مدينة نصر',
+  'مشروع مستقبل مصر',
+  'مشعل',
+  'منيب',
+  'موقف الحصري',
+  'موقف الفيوم',
+  'ميدان الجيزة',
+  'ميدان الجيزه',
+  'ميدان الحجاز مصر الجديده',
+  'هاير الشيخ زايد',
+]
+const GIZA_ENDPOINT_ALREADY_PARKING_HUB = [
+  'اسفل المحور',
+  'التبين',
+  'الحوامدية',
+  'الحوامديه',
+  'المنوات',
+  'كرداسه',
+  'موقف اسفل المحور',
+  'وردان',
+]
+
+// Neither Cairo's own places nor another governorate's cities become place records here.
+const GIZA_ENDPOINT_NOT_GIZA = new Set([...GIZA_ENDPOINT_OUTSIDE_GREATER_CAIRO, ...GIZA_ENDPOINT_CAIRO_SIDE])
+
+// Every name the eight route documents print as a from or a to, with the row and side it was printed on.
+// The fare table is excluded: it repeats endpoints and is not a route document.
+function gizaPrintedEndpoints() {
+  const printed = new Map()
+  for (const doc of GIZA_LINES.documents || []) {
+    if (doc.id === 'tariff_midan_giza') continue
+    for (const table of doc.tables || []) {
+      for (const row of table.rows || []) {
+        for (const side of ['from', 'to']) {
+          const name = String(row[side] || '').trim()
+          if (!name) continue
+          if (!printed.has(name)) printed.set(name, { name, refs: [] })
+          printed.get(name).refs.push({
+            rowId: row.id,
+            document: doc.id,
+            documentTitle: doc.title,
+            source: doc.source,
+            sourceMd5: doc.sourceMd5,
+            table: table.id,
+            tableTitle: table.title,
+            page: Array.isArray(row.pages) && row.pages.length ? row.pages[0] : (row.page ?? null),
+            no: row.no ?? null,
+            side,
+            route: row.route || '',
+            checkedAt: row.sourceCheckedAt || '',
+          })
+        }
+      }
+    }
+  }
+  return printed
+}
+
+function buildGizaRoutePlaces() {
+  const printed = gizaPrintedEndpoints()
+  const places = []
+  for (const name of GIZA_ENDPOINT_PLACE_NAMES) {
+    const entry = printed.get(name)
+    // A name that no longer appears in the documents is not invented back: it is reported by
+    // GIZA_ROUTE_PLACE_STATS.missingFromDocuments instead.
+    if (!entry) continue
+    const first = entry.refs[0]
+    places.push({
+      id: `giza_place/${first.rowId}/${first.side}`,
+      name,
+      kind: 'place',
+      printedAs: [...new Set(entry.refs.map((ref) => ref.side))],
+      district: null,
+      coordinates: null,
+      documents: [...new Set(entry.refs.map((ref) => ref.document))],
+      pages: entry.refs.map((ref) => `${ref.document} p${ref.page} #${ref.no} (${ref.side})`),
+      checkedAt: entry.refs.map((ref) => ref.checkedAt).filter(Boolean).sort().pop() || '',
+      currentOperationConfirmed: false,
+      note: 'الاسم كما طبعته الوثيقة، بلا حي وبلا إحداثيات وبلا ادعاء بموقع: الوثائق تطبع أسماء نقاط ولا تطبع مواقع.',
+      refs: entry.refs,
+    })
+  }
+  return places
+}
+
+export const GIZA_ROUTE_PLACES = buildGizaRoutePlaces()
+
+export const GIZA_ROUTE_PLACE_STATS = (() => {
+  const printed = gizaPrintedEndpoints()
+  return {
+    printedEndpoints: printed.size,
+    places: GIZA_ROUTE_PLACES.length,
+    alreadyAppHub: GIZA_ENDPOINT_ALREADY_APP_HUB.length,
+    alreadyParkingHub: GIZA_ENDPOINT_ALREADY_PARKING_HUB.length,
+    cairoSide: GIZA_ENDPOINT_CAIRO_SIDE.length,
+    outsideGreaterCairo: GIZA_ENDPOINT_OUTSIDE_GREATER_CAIRO.length,
+    missingFromDocuments: GIZA_ENDPOINT_PLACE_NAMES.filter((name) => !printed.has(name)),
+    coordinates: 0,
+    note: 'سجل النقطة هو الاسم المطبوع كما هو ومع الصفوف التي طبعته. لا يُنشأ سجل لنقطة لم تعد مطبوعة، بل يظهر اسمها في missingFromDocuments.',
+  }
+})()
+
+// ---- Printed route segments -------------------------------------------------
+// The service-vehicles document prints its 80 lines as one route string each, «ميدان الجيزه-الهرم», with no
+// from, no to and no stop column. This splits each printed string on the document's own dash characters and
+// keeps the pieces verbatim and in order. A piece is NOT a stop and is not stored as one: the paper prints a
+// line of text, and a segment is a piece of that text, nothing more. The first and last pieces are the two
+// ends the paper itself prints; they are offered as from/to through this export only, so the stored row
+// still says exactly what it said before. No coordinate, no district, no claim about today's operation.
+const GIZA_PRINTED_ROUTE_SEPARATOR = /\s*[-\u2013\u2014]\s*/
+
+function buildGizaPrintedRouteSegments() {
+  const records = []
+  for (const doc of GIZA_LINES.documents || []) {
+    for (const table of doc.tables || []) {
+      for (const row of table.rows || []) {
+        const route = String(row.route || '').trim()
+        if (!route) continue
+        // A row that already carries the two ends it was read with is not re-derived here.
+        if (row.from && row.to) continue
+        const segments = route.split(GIZA_PRINTED_ROUTE_SEPARATOR).map((piece) => piece.trim()).filter(Boolean)
+        if (segments.length < 2) continue
+        records.push({
+          rowId: row.id,
+          document: doc.id,
+          documentTitle: doc.title,
+          source: doc.source,
+          sourceMd5: doc.sourceMd5,
+          table: table.id,
+          tableTitle: table.title,
+          page: Array.isArray(row.pages) && row.pages.length ? row.pages[0] : (row.page ?? null),
+          no: row.no ?? null,
+          printedRoute: route,
+          segments,
+          from: segments[0],
+          to: segments[segments.length - 1],
+          endpointsDerivedFromPrintedRoute: true,
+          stopsReadFromPage: false,
+          checkedAt: row.sourceCheckedAt || '',
+          currentOperationConfirmed: false,
+          coordinates: null,
+          note: 'أجزاء النص المطبوع كما هي، مفصولة بشرطات الوثيقة نفسها. ليست مواقف: الوثيقة تطبع سطر خط ولا تطبع أعمدة مواقف.',
+        })
+      }
+    }
+  }
+  return records
+}
+
+export const GIZA_PRINTED_ROUTE_SEGMENTS = buildGizaPrintedRouteSegments()
+
+export const GIZA_PRINTED_ROUTE_SEGMENT_STATS = (() => {
+  const records = GIZA_PRINTED_ROUTE_SEGMENTS
+  const byDocument = {}
+  const bySegmentCount = {}
+  for (const record of records) {
+    byDocument[record.document] = (byDocument[record.document] || 0) + 1
+    bySegmentCount[record.segments.length] = (bySegmentCount[record.segments.length] || 0) + 1
+  }
+  return {
+    rows: records.length,
+    byDocument,
+    bySegmentCount,
+    rowsWithTwoEnds: records.filter((record) => record.from && record.to).length,
+    storedRowsChanged: 0,
+    note: 'لا صف مخزّن تغيّر: الأطراف تُعرض من هذا التصدير وحده، والصف يبقى كما قرئ من الصفحة.',
+  }
+})()
+
+// The classification itself, exported so a reader can audit it and so nobody re-derives it by matcher.
+export const GIZA_ENDPOINT_CLASSIFICATION = {
+  places: GIZA_ENDPOINT_PLACE_NAMES,
+  alreadyAppHub: GIZA_ENDPOINT_ALREADY_APP_HUB,
+  alreadyParkingHub: GIZA_ENDPOINT_ALREADY_PARKING_HUB,
+  cairoSide: GIZA_ENDPOINT_CAIRO_SIDE,
+  outsideGreaterCairo: GIZA_ENDPOINT_OUTSIDE_GREATER_CAIRO,
+  settledAt: '2026-12-06',
+  rule: 'كل اسم يطبعه المستند كطرف خط يُصنَّف مرة واحدة: إما نقطة جيزة (سجل نقطة)، أو موقف مطبوع (سجل موقف)، أو نقطة قائمة بالفعل في التطبيق، أو نقطة في القاهرة، أو وجهة خارج الجيزة. التصنيف مسجّل هنا ولا يُحسب بمطابق نصي.',
 }
 
 export default GIZA_LINES
