@@ -1,5 +1,5 @@
 import { Badge, Card, fmtNum } from './ui'
-import { ageLabel, isStale, nullState, readCount } from './summaryModel.js'
+import { ageLabel, isStale, nullState, readCount, readLine } from './summaryModel.js'
 
 const fmt = v => fmtNum(v)
 // Two populations, two rows. People and app activity are counted over different things, so one row holding users,
@@ -33,9 +33,9 @@ export default function SummaryStrip({ summary, state }) {
       </p></Card>)
   }
   const s = summary, live = s.live === true
-  // A key the server could not count says why, instead of leaving a dash the reader has to interpret.
-  const WHY = { quota: 'حصة القراءة خلصت', denied: 'الصلاحية مرفوضة', 'not-found': 'المسار مش موجود', failed: 'القراءة فشلت' }
-  const whyOf = key => (s.reason && s.reason[key] ? (WHY[s.reason[key]] || 'القراءة فشلت') : '')
+  // A key the server could not count says why, instead of leaving a dash the reader has to interpret. The wording
+  // lives in summaryModel, so a cause the server sends with detail still reads the same on every screen.
+  const whyOf = key => (s.reason && s.reason[key]) || ''
   const counts = readCount(GROUPS.flatMap(group => group.items.map(([key]) => s[key])))
   return (
     <Card className="mb-4">
@@ -60,9 +60,9 @@ export default function SummaryStrip({ summary, state }) {
           </div>))}
       </div>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span>{live ? 'الأرقام محسوبة دلوقتي من قاعدة البيانات، آخر تحديث ' + ageLabel(summary) : 'أرقام محفوظة من قراءة سابقة، آخر تحديث ' + ageLabel(summary)}</span>
+        {counts.complete && <span>{live ? 'الأرقام محسوبة دلوقتي من قاعدة البيانات، آخر تحديث ' + ageLabel(summary) : 'أرقام محفوظة من قراءة سابقة، آخر تحديث ' + ageLabel(summary)}</span>}
         {!live && isStale(summary) && <Badge tone="warn">قديم</Badge>}
-        {!counts.complete && <span>قرأنا {counts.read} من {counts.total} أرقام. الباقي مش متاح.</span>}
+        {!counts.complete && <span>{readLine(counts)}</span>}
       </p>
     </Card>)
 }

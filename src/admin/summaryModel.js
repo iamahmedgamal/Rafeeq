@@ -24,13 +24,39 @@ export function parseSummary(payload) {
   return out
 }
 export const isStale = (s, now = Date.now()) => !s || now - s.asOf > STALE_AFTER_MS
-// A number nobody read is a state, not a dash: «مش مقروء» says it was not read, and the line under it carries the reason
-// when the server gave one. A real zero is a number and never comes through here: it renders as 0.
-export function nullState(value, why = '') {
+// The server sends a reason with its class first ("failed: http 400 ..."), so the wording is chosen by the class and
+// not by the whole string. A cause that carries detail still says the same sentence, and an unknown class still says
+// something instead of falling through to nothing.
+const REASON_WORDS = { quota: 'حصة القراءة خلصت', denied: 'الصلاحية مرفوضة', 'not-found': 'المسار مش موجود', failed: 'القراءة فشلت' }
+const reasonClass = reason => String(reason || '').trim().split(/[:\s]/)[0].toLowerCase()
+// A key that waits on other keys was never attempted. It is blocked, not failed, and it must not read like a failure.
+export const isBlocked = reason => /^blocked\b/i.test(String(reason || '').trim())
+export function reasonText(reason) {
+  const raw = String(reason || '').trim()
+  if (!raw) return ''
+  if (isBlocked(raw)) return 'متوقف على الأرقام التانية'
+  return REASON_WORDS[reasonClass(raw)] || REASON_WORDS.failed
+}
+// A number nobody read is a state, not a dash: «مش مقروء» says it was not read, and the line under it carries the
+// reason the server gave. A real zero is a number and never comes through here: it renders as 0.
+// Only a failure takes the warning tone; a key waiting on other keys stays calm, because it did not fail.
+export function nullState(value, reason = '') {
   if (value != null) return null
-  return { text: 'مش مقروء', line: why ? `مش متاح: ${why}` : 'مش متاح', warn: !!why }
+  const raw = String(reason || '').trim()
+  if (!raw) return { text: 'مش مقروء', line: 'مش متاح', warn: false }
+  if (isBlocked(raw)) return { text: 'مش مقروء', line: reasonText(raw), warn: false }
+  return { text: 'مش مقروء', line: `مش متاح: ${reasonText(raw)}`, warn: true }
 }
 // How many of the strip's numbers were actually read. A half-read strip must say so instead of looking complete.
+// Arabic spells out one and two, so the read side is written in words there and as a numeral from three up.
+// The total is the strip's own count and never varies, so only the read side is spelled out.
+const readWord = n => (n === 1 ? 'رقم واحد' : n === 2 ? 'رقمين' : String(n))
+export function readLine({ read, total, complete }) {
+  if (complete) return ''
+  // Nothing read is its own sentence: there is no rest to be unavailable when none of them came back.
+  if (read === 0) return `مقدرناش نقرا ولا رقم من ${total}.`
+  return `قرأنا ${readWord(read)} من ${total} أرقام. الباقي مش متاح.`
+}
 export function readCount(values = []) {
   const total = values.length
   const read = values.filter(value => value != null).length

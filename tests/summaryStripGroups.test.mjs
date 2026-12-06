@@ -30,6 +30,7 @@ test('a key the server could not count still says why, instead of leaving a dash
   // The reason line moved into nullState so the same answer serves every reader; the strip still renders it.
   assert.ok(strip.includes('nullState(s[key], whyOf(key))'))
   assert.ok(strip.includes('{state.line}'))
-  assert.ok(strip.includes('const WHY = {'))
-  assert.ok(model.includes('`مش متاح: ${why}`'))
+  // The wording moved into summaryModel so one reason reads the same on every screen; the strip still renders it.
+  assert.ok(model.includes('const REASON_WORDS = {'))
+  assert.ok(model.includes('export function reasonText('))
 })
