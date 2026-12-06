@@ -170,7 +170,9 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
   for (const name of BRT_STATIONS) {
     records.push({
       id: 'brt:' + name, group: 'brt', tab: 'transit',
-      title: 'محطة ' + name + ' (BRT)', keywords: join('محطة ترددي بي ار تي brt', name),
+      // The mode label leads as its own segment. Appending «(BRT)» to a name that already ends in a
+      // parenthetical produced two adjacent ones and a bidi-reordered tail on screen.
+      title: 'BRT · محطة ' + name, keywords: join('محطة ترددي بي ار تي brt', name),
       intent: { sub: 'brt' }
     })
   }
