@@ -1,4 +1,5 @@
 import { deviceTimeZone, localDateKey, prayerInstant } from './prayerCalendar.js'
+import { isUnsettledBoundary } from './hijriEgypt.js'
 
 const KAABA={lat:21.4225,lng:39.8262}
 
@@ -15,20 +16,35 @@ export function calcQiblaAngle(lat,lng){
   return{degrees:brng,dirLabel}
 }
 
-export function getFastingReminder(hijriDateStr='',now=new Date(),timezone){
+// Said on a day Egypt's announcement has not settled: the app must not assert Ramadan or Eid, and must
+// not suggest a fast on a day that could be Eid. Wording is Ahmed's to approve before it ships.
+export const HIJRI_EDGE_LINE='قد يكون اليوم أول الشهر أو آخره، راجع إعلان دار الإفتاء المصرية.'
+
+export function getFastingReminder(hijriDateStr='',now=new Date(),timezone,opts={}){
   const parts=String(hijriDateStr||'').split('-').map(Number)
   const hDay=parts[0]||0,hMonth=parts[1]||0
   const wd=timezone?new Date(localDateKey(now,timezone)+'T12:00:00Z').getUTCDay():now.getDay() // 0=Sun, 1=Mon, 3=Wed, 4=Thu
 
+  // A day no announcement settles could be the first of Ramadan, the last of it, Arafah or Eid. The app
+  // says that much and nothing more: no Ramadan claim, no fast suggestion.
+  const unresolved=opts?.unresolved===true
+  // Unresolved days that matter are the ones near a month edge: the last day or two, the first two, and
+  // the Ramadan and Dhul-Hijjah windows. A day in the middle of an unannounced month says nothing special.
+  if(unresolved&&(isUnsettledBoundary(hijriDateStr)||hDay<=2||hDay>=28))
+    return{title:HIJRI_EDGE_LINE,detail:'',kind:'boundary'}
   if(hMonth===9)return{title:'شهر رمضان المبارك',detail:'نسأل الله أن يتقبل صيامكم وقيامكم.',kind:'ramadan'}
-  if(hMonth===12&&hDay===9)return{title:'صيام يوم عرفة',detail:'يكفّر السنة الماضية والباقية بإذن الله.',kind:'arafah'}
-  if((hMonth===12&&hDay>=10&&hDay<=13)||(hMonth===10&&hDay===1))return null
+  // Arafah only on a day Egypt's own announcement resolves: a fast on the wrong day is harmless, a fast on
+  // Eid is a sin, and an unresolved Dhul-Hijjah day could be either.
+  if(hMonth===12&&hDay===9&&!unresolved)return{title:'صيام يوم عرفة',detail:'يكفّر السنة الماضية والباقية بإذن الله.',kind:'arafah'}
+  // Eid days never carry a fasting suggestion: the first two of Shawwal (three while unresolved, since two
+  // days of disagreement would otherwise leave a could-be-Eid day uncovered), and 10-13 of Dhul-Hijjah.
+  if((hMonth===12&&hDay>=10&&hDay<=13)||(hMonth===10&&hDay>=1&&(hDay<=2||(unresolved&&hDay<=3))))return null
   if(hMonth===1&&hDay===10)return{title:'صيام يوم عاشوراء',detail:'يكفّر السنة الماضية، ويُستحب صيام تاسوعاء أو الحادي عشر معه.',kind:'ashura'}
   if(hMonth===1&&hDay===9)return{title:'تاسوعاء (وغداً عاشوراء)',detail:'فرصة لصيام يومي تاسوعاء وعاشوراء.',kind:'ashura'}
   if([13,14,15].includes(hDay))return{title:`الأيام البيض (${hDay} هجرياً)`,detail:'من صيام ثلاثة أيام من كل شهر، كصيام الدهر.',kind:'white'}
   if(hDay===12)return{title:'غداً بداية الأيام البيض (13 هجرياً)',detail:'ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري.',kind:'white'}
   if(wd===1||wd===4)return{title:wd===1?'صيام الاثنين':'صيام الخميس',detail:'تُعرض الأعمال يومي الاثنين والخميس.',kind:'sunnah'}
-  if(wd===0||wd===3)return{title:wd===0?'غداً الاثنين':'غداً الخميس',detail:'سُنة مستحبة — انوِ الصيام قبل الفجر.',kind:'sunnah'}
+  if(wd===0||wd===3)return{title:wd===0?'غدًا الاثنين':'غدًا الخميس',detail:'سُنة مستحبة. انوِ الصيام قبل الفجر.',kind:'sunnah'}
   return null
 }
 

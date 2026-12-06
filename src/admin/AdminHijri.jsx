@@ -1,0 +1,101 @@
+import { useEffect, useState } from 'react'
+import { doc, getDocFromServer } from 'firebase/firestore'
+import { db } from '../firebase'
+import { adminApi } from './api'
+import { Button, Card, PageHeader, inputCls } from './ui'
+import { dmy, dmyToIso, maskDmy } from '../utils/dateFormat.js'
+import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths.js'
+
+// بداية الشهر الهجري: the month file, set by hand when the watcher missed or a statement is late. Every row
+// says who set it and on what, and a month set by hand can always be given back to the announcement.
+const NEXT = (hy, hm) => (hm === 12 ? { hy: hy + 1, hm: 1 } : { hy, hm: hm + 1 })
+
+export default function AdminHijri() {
+  const [rows, setRows] = useState([])
+  const [revision, setRevision] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const [missed, setMissed] = useState(null)
+  const [form, setForm] = useState({ hy: '', hm: '', start: '', source: '' })
+
+  const load = async () => {
+    setError('')
+    try {
+      const snapshot = await getDocFromServer(doc(db, 'settings', HIJRI_MONTHS_DOC))
+      const data = snapshot.exists() ? snapshot.data() : {}
+      const loaded = mergeMonthRows(data.rows || [])
+      setRows(loaded)
+      setRevision(snapshot.exists() ? snapshot.updateTime || null : null)
+      const last = loaded[loaded.length - 1]
+      const next = last ? NEXT(last.hy, last.hm) : { hy: 1448, hm: 7 }
+      setForm(current => (current.hy ? current : { ...current, hy: String(next.hy), hm: String(next.hm) }))
+      const watch = await getDocFromServer(doc(db, 'settings', 'hijriWatch')).catch(() => null)
+      const missedRow = watch && watch.exists() ? watch.data().missed : null
+      setMissed(missedRow && Number(missedRow.hy) === next.hy && Number(missedRow.hm) === next.hm ? missedRow : null)
+    } catch {
+      setError('تعذر قراءة الشهور من الخادم. حدّث الصفحة.')
+    }
+  }
+  useEffect(() => { load() }, [])
+
+  const selected = monthRow(rows, form.hy, form.hm)
+  const replacing = selected && selected.sourceKind === 'announced'
+
+  const startIso = dmyToIso(form.start)
+
+  const save = async () => {
+    if (busy) return
+    if (!startIso) { setError('أول يوم لازم يكون تاريخ صحيح بصيغة يوم/شهر/سنة.'); return }
+    if (replacing && !window.confirm('فيه بيان منشور للشهر ده. الحفظ اليدوي هيحل محله.')) return
+    setBusy(true); setError(''); setMessage('')
+    const result = await adminApi('/api/account', { action: 'hijri_month_save', hy: Number(form.hy), hm: Number(form.hm), start: startIso, source: form.source.trim(), baseRevision: revision })
+    setBusy(false)
+    if (!result.ok) { setError(result.error || 'تعذر الحفظ.'); return }
+    setMessage('اتحفظ. التطبيقات هتشوف الشهر من غير تحديث.')
+    await load()
+  }
+
+  const revert = async () => {
+    if (busy || !selected || selected.sourceKind !== 'manual') return
+    setBusy(true); setError(''); setMessage('')
+    const result = await adminApi('/api/account', { action: 'hijri_month_revert', hy: Number(form.hy), hm: Number(form.hm), baseRevision: revision })
+    setBusy(false)
+    if (!result.ok) { setError(result.error || 'تعذر الاسترجاع.'); return }
+    setMessage('اتحفظ. التطبيقات هتشوف الشهر من غير تحديث.')
+    await load()
+  }
+
+  return (
+    <div className="space-y-4">
+      <PageHeader title="بداية الشهر الهجري" subtitle="الشهر اللي بيتحفظ هنا هو اللي التطبيقات بتقراه، من غير تحديث." />
+      {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{`البيان ماجاش في ليلة ${dmy(missed.night)}. الشهر لسه مش محدد.`}</div>}
+      <Card title="الشهور المحفوظة">
+        <div className="divide-y">
+          {rows.length === 0 && <p className="py-3 text-sm text-slate-500">مفيش شهور محفوظة لحد الآن.</p>}
+          {rows.map(row => (
+            <div key={`${row.hy}-${row.hm}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+              <span>{`${row.hm}/${row.hy}`}{row.monthName ? ` — ${row.monthName}` : ''}</span>
+              <span>{dmy(row.start)}</span>
+              <span className="text-slate-500">{row.sourceKind === 'manual' ? 'تحديد يدوي' : 'بيان دار الإفتاء'}</span>
+              <span className="text-slate-400">{row.confirmedBy}</span>
+            </div>
+          ))}
+        </div>
+      </Card>
+      <Card title="الشهر">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="text-sm">الشهر<input className={inputCls} inputMode="numeric" value={form.hm} onChange={event => setForm({ ...form, hm: event.target.value })} /></label>
+          <label className="text-sm">أول يوم<input className={inputCls} inputMode="numeric" placeholder="يوم/شهر/سنة" value={form.start} onChange={event => setForm({ ...form, start: maskDmy(event.target.value) })} /></label>
+          <label className="text-sm sm:col-span-2">لينك البيان<input className={inputCls} inputMode="url" placeholder="https://www.dar-alifta.org/ar/articles/details/…" value={form.source} onChange={event => setForm({ ...form, source: event.target.value })} /></label>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button onClick={save} disabled={busy || !startIso}>احفظ الشهر</Button>
+          {selected && selected.sourceKind === 'manual' && <Button variant="secondary" onClick={revert} disabled={busy}>رجّع لبيان دار الإفتاء</Button>}
+        </div>
+        {message && <p className="mt-3 text-sm text-emerald-700">{message}</p>}
+        {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      </Card>
+    </div>
+  )
+}
