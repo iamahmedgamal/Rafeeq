@@ -7,6 +7,8 @@ import { TOKENS, installMeta, renderInstallPage, sizeLabel, dateLabel } from '..
 const version = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
 const page = fs.readFileSync('public/install.html', 'utf8')
 const RELEASE = { size: 18726611, publishedAt: '2026-12-05T16:48:00Z' }
+const SHA = 'c41ae5e3c8e0f0dd1005663fe622bd349e88d7c474ff8c607ef11e2c24af4cba'
+const SIGNER = '8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73'
 
 test('install page carries placeholders instead of a typed version, size or date', () => {
   for (const token of TOKENS) assert.ok(page.includes(token), 'install.html is missing ' + token)
@@ -39,6 +41,41 @@ test('a missing release leaves the size and date out instead of inventing them',
   assert.equal(meta.label, `حمّل رفيق ${version.version}`)
   assert.equal(meta.sizeNote, '')
   assert.equal(meta.url, version.apkUrl)
+})
+
+test('the page shows the digest the release job published, so the file can be checked', () => {
+  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: { ...RELEASE, sha256: SHA, signer: SIGNER } }))
+  assert.ok(html.includes(SHA), 'the published SHA-256 is not on the page')
+  assert.ok(html.includes(SIGNER), 'the signing fingerprint is not on the page')
+  assert.match(html, /التأكد من الملف/, 'the verification section has no heading')
+  assert.doesNotMatch(html, /<!--APK_/, 'a placeholder survived rendering')
+})
+
+test('a release without a published digest drops the section instead of showing an empty one', () => {
+  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: RELEASE }))
+  assert.doesNotMatch(html, /التأكد من الملف/, 'the page shows a verification section with nothing to verify')
+  assert.doesNotMatch(html, /<!--APK_/, 'a placeholder survived rendering')
+})
+
+test('a malformed digest is dropped, not printed', () => {
+  const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: { ...RELEASE, sha256: 'not-a-hash' } }))
+  assert.doesNotMatch(html, /not-a-hash/, 'a value that is not a SHA-256 reached the page')
+})
+
+test('a stranger learns what the app is before the download, and where it comes from', () => {
+  const lede = page.indexOf('رفيق تطبيق مصري مجاني بيجمع')
+  const button = page.indexOf('class="btn apk-dl"')
+  assert.ok(lede > 0, 'the page never says what Rafeeq is')
+  assert.ok(lede < button, 'the description sits below the download button, where a stranger has already been asked to install')
+  // Play is not live: the page says so once, plainly, instead of implying the app is in the store.
+  assert.match(page, /رفيق لسه مش على Google Play/, 'the page does not tell the reader the Play listing is not live')
+  assert.doesNotMatch(page, /حمّل من المتجر|نزّل من المتجر|ثبّت من Google Play|التثبيت من Google Play/, 'the page implies the app can be installed from Play')
+  // The install page is not a dead end: once installed, it hands over the service pages.
+  const services = page.indexOf('href="/services/"')
+  const steps = page.indexOf('<h2>الخطوات</h2>')
+  assert.ok(services > 0, 'the page never links to the service pages')
+  assert.match(page, /<a href="\/services\/">تصفح الخدمات<\/a>/, 'the services link does not say what it does')
+  assert.ok(services > steps, 'the services link sits above the install steps, where it competes with the download')
 })
 
 test('a version.json without a version or a URL fails loudly', () => {
