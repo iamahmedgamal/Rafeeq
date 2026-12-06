@@ -67,6 +67,17 @@ test('every service page carries a last-checked line under its heading', () => {
   }
 })
 
+test('the footer names the source and says the read date is not the date of the figures', () => {
+  for (const s of services) {
+    const publishable = (Array.isArray(s.fees) ? s.fees : []).some(f => f && (f.state === 'current' || f.state === 'undated') && String(f.price || '').trim())
+    if (publishable || String(s.feesLine || '').trim()) continue
+    const html = page(slug(s))
+    assert.match(html, /<p class="note">المصدر: /, s.id + ': the footer no longer names the source')
+    assert.match(html, /المرجع ده اتقرأ في \d{2}\/\d{2}\/\d{4}، والأرقام اللي جواه ممكن تكون أقدم/, s.id + ': the footer does not say what the date is and what it is not')
+    assert.doesNotMatch(html, /المصدر المسجل|تاريخ مسجل/, s.id + ': the footer still says «مسجل», which reads as the page being saved')
+  }
+})
+
 test('the directory carries a filter field and keeps every service link', () => {
   const html = fs.readFileSync(path.join(out, 'public/services/index.html'), 'utf8')
   assert.match(html, /<input class="svc-filter" id="svc-filter" type="search"[^>]*aria-label="فلتر الخدمات بالاسم">/)
