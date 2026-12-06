@@ -29,7 +29,11 @@ export default function AdminHijri() {
       const data = snapshot.exists() ? snapshot.data() : {}
       const loaded = mergeMonthRows(data.rows || [])
       setRows(loaded)
-      setRevision(snapshot.exists() ? snapshot.updateTime || null : null)
+      // The revision is the store's own string, read from the server, not the SDK's Timestamp object.
+      setRevision(null)
+      const head = await adminApi('/api/account', { action: 'hijri_month_revision' })
+      setRevision(head.ok ? head.revision || null : null)
+      if (!head.ok) setError('رقم نسخة الشهور مش مقروء من الخادم. الحفظ موقوف لحد ما يتقرأ.')
       const last = loaded[loaded.length - 1]
       const next = last ? NEXT(last.hy, last.hm) : { hy: 1448, hm: 7 }
       setForm(current => (current.hy ? current : { ...current, hy: String(next.hy), hm: String(next.hm) }))

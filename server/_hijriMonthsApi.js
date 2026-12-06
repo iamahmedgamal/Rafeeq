@@ -54,13 +54,30 @@ async function watch(req, res) {
   })
 }
 
+// The revision the client echoes back is the store's own updateTime string from the REST API. A Firestore
+// Timestamp object from the client SDK serializes to {seconds,nanoseconds} and can never equal that string, so
+// every save and revert used to answer 409 «فيه نسخة أحدث» as soon as the document existed.
+export function revisionMatches(current, base) {
+  return (current || null) === (base || null)
+}
+
+// The one place the screen can read the revision as a string, so the write path is not guessing at it.
+async function revisionOf(req, res) {
+  res.setHeader('Cache-Control', 'no-store')
+  const staff = await requireStaff(req, 'settings')
+  if (!staff.ok) return res.status(staff.status).json({ error: 'تحتاج صلاحية تعديل الإعدادات.' })
+  const months = await readMonthDocument()
+  if (!months.available) return res.status(503).json({ error: 'حفظ الشهر مش متاح حاليًا.' })
+  return res.status(200).json({ ok: true, revision: months.revision || null })
+}
+
 async function byHand(req, res) {
   const staff = await requireStaff(req, 'settings')
   if (!staff.ok) return res.status(staff.status).json({ error: 'تحتاج صلاحية تعديل الإعدادات.' })
   const { action, hy, hm, start, source = '', baseRevision = null } = req.body || {}
   const months = await readMonthDocument()
   if (!months.available) return res.status(503).json({ error: 'حفظ الشهر مش متاح حاليًا.' })
-  if ((months.revision || null) !== (baseRevision || null)) return res.status(409).json({ error: 'فيه نسخة أحدث. حدّث الصفحة وراجعها قبل الحفظ.' })
+  if (!revisionMatches(months.revision, baseRevision)) return res.status(409).json({ error: 'فيه نسخة أحدث. حدّث الصفحة وراجعها قبل الحفظ.' })
   if (action === 'hijri_month_revert') {
     const reverted = withRevertedMonth(months.rows, hy, hm)
     if (!reverted.changed) return res.status(404).json({ error: 'الشهر ده مش محدد يدويًا.' })
@@ -105,5 +122,6 @@ export async function handleHijriMonths(req, res) {
     return res.status(200).json({ schemaVersion: 1, rows: months.rows, updatedAt: months.updatedAt })
   }
   if (action === 'hijri_watch_cron') return watch(req, res)
+  if (action === 'hijri_month_revision') return revisionOf(req, res)
   return byHand(req, res)
 }
