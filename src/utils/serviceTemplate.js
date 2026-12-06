@@ -33,7 +33,7 @@ export function normalizeOptions(rec, v, fees) {
   })
   return (fees || []).map((f, idx) => {
     const unconfirmed = f.state === 'unconfirmed' || /غير مؤكد/.test(String(f.price || ''))
-    return { idx, label: shortSpeedLabel(f.label), fee: unconfirmed ? '' : (p => (/^\s*\d[\d.,]*(\s*[-–]\s*\d[\d.,]*)?\s*$/.test(p) ? p.trim().replace(/\s*[-–]\s*/, ' إلى ') + ' جنيه' : p))(String(f.price || '')), feeTag: f.state === 'estimate' ? 'تقدير' : '', duration: durationFromLabel(f.label), channel: /أونلاين/.test(`${f.label} ${f.price}`) ? 'online' : 'unknown' }
+    return { idx, label: shortSpeedLabel(f.label), fee: unconfirmed ? '' : (p => (/^\s*[+]?\d[\d.,]*(\s*[-–]\s*\d[\d.,]*)?\s*$/.test(p) ? p.trim().replace(/\s*[-–]\s*/, ' إلى ') + ' جنيه' : p))(String(f.price || '')), feeTag: f.state === 'estimate' ? 'تقدير' : '', duration: durationFromLabel(f.label), channel: /أونلاين/.test(`${f.label} ${f.price}`) ? 'online' : 'unknown' }
   })
 }
 // A document entry is either a plain string or {text, condition}. Some research rows carry the condition inside

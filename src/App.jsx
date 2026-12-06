@@ -252,9 +252,9 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 // دون تاريخ تعريفة واضح، فلا نعرضه كسعر حالي أو إجمالي ولا ننقل حسابًا أو كود دفع», so its base
                 // rows (50 and 110) must not appear as a price column. tax-card-extract's «بدون رسوم» is scoped in
                 // its own label to الإصدار لأول مرة, so it is not the fee for تجديد أو بدل فاقد أو تالف and stays out.
-                const priceOf=o=>/^\s*\d[\d.,]*\s*(جنيه|جنيهًا|جنيهات)/.test(o.fee)&&!o.fee.includes('%')
+                const priceOf=o=>/^\s*[+]?\d[\d.,]*\s*(جنيه|جنيهًا|جنيهات)/.test(o.fee)&&!o.fee.includes('%')
                 const rawFees=feesOf(cur,null)
-                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).filter(o=>o.fee&&priceOf(o)).map(o=>{const raw=rawFees[o.idx]||{};return {...o,label:String(raw.label||o.label),state:raw.state,verdictText:raw.verdictText,sourceUrl:raw.sourceUrl,sourceReachable:raw.sourceReachable}})
+                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).map(o=>{const raw=rawFees[o.idx]||{};return {...o,label:String(raw.label||o.label),state:raw.state,verdictText:raw.verdictText,sourceUrl:raw.sourceUrl,sourceReachable:raw.sourceReachable}}).filter(o=>priceOf(o)||(o.state&&!o.fee))
                 if(tariff.length)return <div data-testid="service-options-tariff" className="space-y-2">
                   <p className="text-xs font-bold text-nile dark:text-white">التعريفة الرسمية للخدمة</p>
                   <ul className="divide-y divide-slate-100 rounded-xl bg-paper px-3 dark:divide-night-line dark:bg-night">{tariff.map(o=><TariffRow key={o.idx} row={o}/>)}</ul>

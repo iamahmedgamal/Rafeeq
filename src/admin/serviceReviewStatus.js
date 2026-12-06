@@ -8,6 +8,8 @@ const fieldLabels = {
 export const reviewFieldLabel = key => fieldLabels[key] || key
 
 // A record-wide governance/default date is not evidence that every service field is current.
+// The partial label only says "the fees were examined" when the review actually named the fee field.
+const namesFeeField = fields => fields.includes('fees') || fields.includes('current-tariff')
 export function serviceReviewStatus(service, now = Date.now()) {
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(now))
   const age = value => isValidIsoDate(value) && value <= today ? Math.floor((Date.parse(today + 'T00:00:00Z') - Date.parse(value + 'T00:00:00Z')) / 86400000) : null
@@ -18,7 +20,13 @@ export function serviceReviewStatus(service, now = Date.now()) {
   const legacyDate = [service?.legacyVerifiedAt, service?.verifiedAt].find(value => age(value) !== null)
   return {
     state: scoped ? (checkedAge > 90 ? 'stale' : 'partial') : 'needs_verification',
-    label: scoped ? (checkedAge > 90 ? 'مراجعة حقول قديمة' : 'مراجعة حقول محددة، مش تحقق كامل') : 'تحتاج تحقق من المصدر',
+    label: scoped
+      ? (checkedAge > 90
+          ? 'مراجعة حقول قديمة'
+          : namesFeeField(checkedFields)
+            ? 'فحص حقول يشمل الرسوم، مش ضمان سعر حالي'
+            : 'مراجعة حقول محددة، مش تحقق كامل')
+      : 'تحتاج تحقق من المصدر',
     date: scoped ? service.checkedAt : legacyDate || null,
     dateLabel: scoped ? 'تاريخ فحص الحقول' : legacyDate ? 'تاريخ مرجعي قديم، مش فحص جديد' : 'لا يوجد فحص حقول موثق',
     checkedFields: scoped ? checkedFields : [], unresolvedFields,
