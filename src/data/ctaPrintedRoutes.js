@@ -16,12 +16,11 @@
 // false on every row), not a fare table, not a frequency table, and not geocoded. The PDF prints route
 // paths and nothing else.
 //
-// Cross-checked when it was built against a 51-row array that had been vouched for by eye
-// (CTA_PRINTED_STOPS in src/data/transit.js): 40 rows matched exactly, 9 differed only in how the printed
-// reference mark (1) is written, and 3 rows of that array carried a neighbouring row's text (96, 170,
-// 1160) because the document prints 99// with two slashes and prints the خدمة rows without a number. That
-// array is not in the tree at 4ace7c43, so it is recorded as a cross-check and nothing here depends on it;
-// this read does not carry that defect, and the guards in tests/ctaPrintedRoutes.test.mjs keep it that way.
+// Cross-checked when it was built against a 51-row array that a person had vouched for by eye. That array
+// is not in this tree and nothing here depends on it: 40 rows matched exactly, 9 differed only in how the
+// printed reference mark (1) is written, and 3 rows of it carried a neighbouring row's text (96, 170, 1160)
+// because the document prints 99// with two slashes and prints the خدمة rows without a number. This read
+// does not carry that defect, and the guards in tests/ctaPrintedRoutes.test.mjs keep it that way.
 
 export const CTA_PRINTED_ROUTE_SOURCE = {
   url: "https://www.cairo.gov.eg/media/lezbftso/bus.pdf",
