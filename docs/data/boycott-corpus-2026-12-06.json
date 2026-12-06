@@ -2875,24 +2875,28 @@
     "مياه صافي"
    ],
    "bo": "no",
-   "owner": "National Company for Bottling Natural Water 'Safi' - National Service Projects Organization (Egyptian state, per the NSPO's own page)",
+   "owner": "الشركة الوطنية لإنتاج وتعبئة المياه الطبيعية \"صافي\" (National Company for Production and Bottling of Natural Water, est. 1996, Siwa Oasis), owned by the National Service Projects Organization (NSPO), Egyptian Armed Forces",
    "action": "correct",
    "sources": [
-    "https://www.carrefouregypt.com/mafegy/ar/still-water/safi-water-600ml/p/608052",
-    "https://www.nspo.com.eg/nspo/ar/safi.html"
+    "https://www.nspo.com.eg/nspo/ar/safi.html",
+    "https://www.masrawy.com/news/news_economy/details/2023/3/13/2383033/",
+    "https://www.carrefouregypt.com/mafegy/ar/still-water/safi-water-600ml/p/608052"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
-   "tier_basis": "NO. Safi is bottled by the National Company for Bottling Natural Water, established in 1996 in Siwa Oasis, and the brand is carried on that state company's own site (nspo.com.eg). Egyptian state ownership is not boycotted under the criteria (R-13), and no Israeli entity and no boycotted-company stake was found. Egyptian retail through Carrefour Egypt.",
-   "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
+   "tier_basis": "NO. The company that bottles Safi is named on the NSPO's own site, on the NSPO's own domain: الشركة الوطنية لإنتاج وتعبئة المياه الطبيعية \"صافي\", founded 1996 in Siwa Oasis, with three plants. The ownership is stated in words by dated press: the company is owned by the Armed Forces' National Service Projects Organization (Masrawy, 13 March 2023). An Egyptian state owner is not a boycott condition under the criteria (R-13), and no American or Israeli parent and no boycotted-company stake is named in any source read.",
+   "checkedAt": "2026-12-06",
+   "note": "Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.\nBX128-REPAIR (2026-12-06): the owner line now names the company the NSPO's own page names, the basis names the sources that say it, and the NSPO page is pinned as the reason URL. Verdict unchanged (no).\nWATCH: the Egyptian state has been offering a stake in Safi to strategic investors (Masrawy 2023-03-13; Enterprise 2026-06-16). A stake sold to a US or Israeli investor flips this row to YES under the criteria. Still NSPO-owned today.",
    "rules": [
     "R-05",
     "R-12"
    ],
    "rules_source": "inferred",
    "tierSource": "transcript",
-   "display": "Safi water"
+   "display": "Safi water",
+   "rulingSource": "https://www.nspo.com.eg/nspo/ar/safi.html",
+   "rulingSourceKind": "page",
+   "rulingScope": "owner-level"
   },
   {
    "id": "BX129-001",
@@ -48208,11 +48212,11 @@
    "name": "Safi",
    "bo": "no",
    "owner": "Safi / Wataneya Natural Water Co., owned by the NSPO (Egyptian armed forces)",
-   "action": "add",
+   "action": "retire",
    "sources": [
     "https://www.nspo.com.eg/nspo/ar/safi.html"
    ],
-   "note": "",
+   "note": "RETIRED, duplicate of the same brand: BX128-001 is the row kept for Safi. it is the same brand as BX128-001 and its own tier_basis says 'Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.' So it asserts an ownership claim that its note says was never researched. Two rows for one brand is the defect the corpus retires rows for elsewhere, and here the surviving row carries the researched basis and three sources. Both rows carry the same verdict (no); the surviving row carries the researched basis and three sources.",
    "tier": "egypt-local-verified",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-11-29",
@@ -48227,7 +48231,8 @@
     "صافي"
    ],
    "tierSource": "transcript",
-   "display": "Safi"
+   "display": "Safi",
+   "retired_into": "BX128-001"
   },
   {
    "id": "MIG462-083",

@@ -839,11 +839,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX128-001',
     brand: 'Safi water',
-    company: 'National Company for Bottling Natural Water \'Safi\' - National Service Projects Organization (Egyptian state, per the NSPO\'s own page)',
+    company: 'الشركة الوطنية لإنتاج وتعبئة المياه الطبيعية "صافي" (National Company for Production and Bottling of Natural Water, est. 1996, Siwa Oasis), owned by the National Service Projects Organization (NSPO), Egyptian Armed Forces',
     tier: 'egypt-local-verified',
     source: 'https://www.nspo.com.eg/nspo/ar/safi.html',
-    checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
+    checkedAt: '2026-12-06',
+    note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.\nBX128-REPAIR (2026-12-06): the owner line now names the company the NSPO\'s own page names, the basis names the sources that say it, and the NSPO page is pinned as the reason URL. Verdict unchanged (no).\nWATCH: the Egyptian state has been offering a stake in Safi to strategic investors (Masrawy 2023-03-13; Enterprise 2026-06-16). A stake sold to a US or Israeli investor flips this row to YES under the criteria. Still NSPO-owned today.',
     tierSource: 'transcript'
   },
   {
@@ -16224,15 +16224,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/',
     checkedAt: '2026-12-01',
-    tierSource: 'transcript'
-  },
-  {
-    id: 'MIG462-082',
-    brand: 'Safi',
-    company: 'Safi / Wataneya Natural Water Co., owned by the NSPO (Egyptian armed forces)',
-    tier: 'egypt-local-verified',
-    source: 'https://www.nspo.com.eg/nspo/ar/safi.html',
-    checkedAt: '2026-11-29',
     tierSource: 'transcript'
   },
   {
