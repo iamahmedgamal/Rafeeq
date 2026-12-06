@@ -1383,6 +1383,8 @@ export const BRAND_ALIASES = {
   'biscomisr': ['Bisco Misr', 'بسكو مصر', 'Bisco', 'بسكومصر', 'بسكو', 'BiscoMisr'],
   'scotchbrite': ['Scotch-Brite', 'سكوتش برايت', 'سكوتش بريت', 'Scotch-Brite / 3M'],
   'clorox': ['Clorox', 'كلوركس'],
+  'هايبروتينشوكولاته': ['Ehrmann هاي بروتين شوكولاته'],
+  'حليبخاليالدسم٠٥': ['Juhayna جهينه حليب خالي الدسم ٠', '٥%'],
   'glad': ['Glad', 'جلاد'],
   'spirospathis': ['سبيرو سباتس', 'سبيرو سباتيس'],
   'vcola': ['في كولا', 'فيكولا', 'Vicola', 'V Cola', 'V Super Soda'],

@@ -50226,6 +50226,386 @@
    "tierSource": "transcript",
    "not_ruled_reason": null,
    "note": "New row 2026-12-06 (BX-RBI-02). The ruling of 5 December 2026 covers the RBI group's brands and Firehouse Subs is one of the four on RBI's own brand list, so the brand he ruled on now has a row; the corpus had none, live or retired, and Firehouse Subs was named only inside the basis of BX188-007. Brand-level, not a product row: no barcode. What was searched for Egypt on 6 December 2026: the brand's own site and store locator, Egyptian restaurant and delivery listings, and the general web. No Egyptian listing came back. The nearest thing found was Apparel Group's deal announced 14 September 2023 for more than 100 restaurants across the UAE and Oman over ten years (foodtodayeg). The one Cairo hit in search was an auto-generated aggregator profile that states on its own page that it is unofficial and was not created or approved by the business, so it is not cited here. This row does not say the brand is absent from Egypt; it says no Egyptian listing was found."
+  },
+  {
+   "id": "BX540-1464",
+   "type": "product",
+   "barcode": "0048107154189",
+   "name": "GNC Advanced protein bar chocolate chip cookie dough (Egypt)",
+   "brand": "GNC",
+   "brand_row": "BX214-007",
+   "bo": "yes",
+   "owner": "GNC Holdings (US)",
+   "tier": "us-parent-rule",
+   "sources": [
+    "https://world.openfoodfacts.org/product/0048107154189",
+    "https://www.gnc.com/"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Advanced Protein Bar Chocolate Chip Cookie Dough",
+   "note": "Barcode 0048107154189 passes the EAN check digit. Open Food Facts records it under the brand string \"Gnc\" and the country Egypt. Verdict, owner and tier are brand row BX214-007's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1465",
+   "type": "product",
+   "barcode": "6223000714034",
+   "name": "YES! Mango (Egypt)",
+   "brand": "YES!",
+   "brand_row": "BX313-005",
+   "bo": "no",
+   "owner": "Mansour Manufacturing & Distribution Group (MMD), Egyptian Mansour Group; made at SECLAM",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6223000714034",
+    "https://mmd.mansourgroup.com/our-brands/"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Mango",
+   "note": "Barcode 6223000714034 passes the EAN check digit. Open Food Facts records it under the brand string \"YES!\" and the country Egypt. Verdict, owner and tier are brand row BX313-005's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1466",
+   "type": "product",
+   "barcode": "6224001927270",
+   "name": "Grazel 78% Cocoa Dark Chocolate Monkfruit Sweetened (Egypt)",
+   "brand": "Grazel",
+   "brand_row": "BX508-001",
+   "bo": "no",
+   "owner": "Hanaa Samir Habib Mikhail - Egyptian individual registrant (هناء سمير حبيب ميخائيل - فرد - مصري الجنسية), trading as Grazel, New Cairo",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6224001927270",
+    "https://www.tmdn.org/tmview/#/tmview/detail/EG500000000471497"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "78% Cocoa Dark Chocolate Monkfruit Sweetened",
+   "note": "Barcode 6224001927270 passes the EAN check digit. Open Food Facts records it under the brand string \"Grazel\" and the country Egypt. Verdict, owner and tier are brand row BX508-001's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1467",
+   "type": "product",
+   "barcode": "6224001927249",
+   "name": "Grazel Milk Chocolate Sugar Free (Egypt)",
+   "brand": "Grazel",
+   "brand_row": "BX508-001",
+   "bo": "no",
+   "owner": "Hanaa Samir Habib Mikhail - Egyptian individual registrant (هناء سمير حبيب ميخائيل - فرد - مصري الجنسية), trading as Grazel, New Cairo",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6224001927249",
+    "https://www.tmdn.org/tmview/#/tmview/detail/EG500000000471497"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Milk Chocolate Sugar Free",
+   "note": "Barcode 6224001927249 passes the EAN check digit. Open Food Facts records it under the brand string \"grazel\" and the country Egypt. Verdict, owner and tier are brand row BX508-001's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1468",
+   "type": "product",
+   "barcode": "6224001927447",
+   "name": "Grazel Almond Amber Sugar Free Chocolate (Egypt)",
+   "brand": "Grazel",
+   "brand_row": "BX508-001",
+   "bo": "no",
+   "owner": "Hanaa Samir Habib Mikhail - Egyptian individual registrant (هناء سمير حبيب ميخائيل - فرد - مصري الجنسية), trading as Grazel, New Cairo",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6224001927447",
+    "https://www.tmdn.org/tmview/#/tmview/detail/EG500000000471497"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Almond Amber Sugar Free Chocolate",
+   "note": "Barcode 6224001927447 passes the EAN check digit. Open Food Facts records it under the brand string \"grazel\" and the country Egypt. Verdict, owner and tier are brand row BX508-001's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1469",
+   "type": "product",
+   "barcode": "6224008861522",
+   "name": "Tamaraty Egyptian Dates (Egypt)",
+   "brand": "Tamaraty",
+   "brand_row": "BX508-002",
+   "bo": "no",
+   "owner": "Al Tahhan Golden Dates (شركة الطحان جولد داتس) - Egyptian limited liability company",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6224008861522",
+    "https://www.tmdn.org/tmview/#/tmview/detail/EG500000000485565"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Egyptian Dates",
+   "note": "Barcode 6224008861522 passes the EAN check digit. Open Food Facts records it under the brand string \"tamaraty\" and the country Egypt. Verdict, owner and tier are brand row BX508-002's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1470",
+   "type": "product",
+   "barcode": "6223015760255",
+   "name": "RAW Sweet Chili Chips (Egypt)",
+   "brand": "RAW",
+   "brand_row": "BX511-010",
+   "bo": "no",
+   "owner": "Prisma Foods Egypt - Egyptian kettle-cooked chips maker, plant in Egypt since 2018, exports the RAW brand",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6223015760255",
+    "https://prismafoodsegypt.com/"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Sweet Chili Chips",
+   "note": "Barcode 6223015760255 passes the EAN check digit. Open Food Facts records it under the brand string \"Raw\" and the country Egypt. Verdict, owner and tier are brand row BX511-010's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1471",
+   "type": "product",
+   "barcode": "6223015761825",
+   "name": "RAW Kettle Cooked Potatoes Jalapeno (Egypt)",
+   "brand": "RAW",
+   "brand_row": "BX511-010",
+   "bo": "no",
+   "owner": "Prisma Foods Egypt - Egyptian kettle-cooked chips maker, plant in Egypt since 2018, exports the RAW brand",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6223015761825",
+    "https://prismafoodsegypt.com/"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Kettle Cooked Potatoes Jalapeno",
+   "note": "Barcode 6223015761825 passes the EAN check digit. Open Food Facts records it under the brand string \"Raw\" and the country Egypt. Verdict, owner and tier are brand row BX511-010's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1472",
+   "type": "product",
+   "barcode": "6223015761849",
+   "name": "RAW Kettle Cooked Potato Chips (Egypt)",
+   "brand": "RAW",
+   "brand_row": "BX511-010",
+   "bo": "no",
+   "owner": "Prisma Foods Egypt - Egyptian kettle-cooked chips maker, plant in Egypt since 2018, exports the RAW brand",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6223015761849",
+    "https://prismafoodsegypt.com/"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Kettle Cooked Potato Chips",
+   "note": "Barcode 6223015761849 passes the EAN check digit. Open Food Facts records it under the brand string \"Raw\" and the country Egypt. Verdict, owner and tier are brand row BX511-010's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1473",
+   "type": "product",
+   "barcode": "6223015760156",
+   "name": "RAW raw sea salt (Egypt)",
+   "brand": "RAW",
+   "brand_row": "BX511-010",
+   "bo": "no",
+   "owner": "Prisma Foods Egypt - Egyptian kettle-cooked chips maker, plant in Egypt since 2018, exports the RAW brand",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6223015760156",
+    "https://prismafoodsegypt.com/"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Sea Salt",
+   "note": "Barcode 6223015760156 passes the EAN check digit. Open Food Facts records it under the brand string \"Raw\" and the country Egypt. Verdict, owner and tier are brand row BX511-010's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1474",
+   "type": "product",
+   "barcode": "6223015762402",
+   "name": "RAW Chili Lime Crinkles (Egypt)",
+   "brand": "RAW",
+   "brand_row": "BX511-010",
+   "bo": "no",
+   "owner": "Prisma Foods Egypt - Egyptian kettle-cooked chips maker, plant in Egypt since 2018, exports the RAW brand",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6223015762402",
+    "https://prismafoodsegypt.com/"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Chili Lime Crinkles",
+   "note": "Barcode 6223015762402 passes the EAN check digit. Open Food Facts records it under the brand string \"raw\" and the country Egypt. Verdict, owner and tier are brand row BX511-010's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1475",
+   "type": "product",
+   "barcode": "6224002028082",
+   "name": "RAW Raw Plus High Protein Bar (Egypt)",
+   "brand": "RAW",
+   "brand_row": "BX511-010",
+   "bo": "no",
+   "owner": "Prisma Foods Egypt - Egyptian kettle-cooked chips maker, plant in Egypt since 2018, exports the RAW brand",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6224002028082",
+    "https://prismafoodsegypt.com/"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Raw Plus High Protein Bar",
+   "note": "Barcode 6224002028082 passes the EAN check digit. Open Food Facts records it under the brand string \"raw\" and the country Egypt. Verdict, owner and tier are brand row BX511-010's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1476",
+   "type": "product",
+   "barcode": "0044000394004",
+   "name": "Ehrmann هاي بروتين شوكولاته (Egypt)",
+   "brand": "Ehrmann",
+   "brand_row": "BX511-034",
+   "bo": "no",
+   "owner": "Ehrmann SE (Germany)",
+   "tier": "not-boycotted-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/0044000394004",
+    "https://www.ehrmann.com/en/company/"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "هاي بروتين شوكولاته",
+   "note": "Barcode 0044000394004 passes the EAN check digit. Open Food Facts records it under the brand string \"ehrmann\" and the country Egypt. Verdict, owner and tier are brand row BX511-034's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1477",
+   "type": "product",
+   "barcode": "6223002381654",
+   "name": "HiPro Hipro Plain Greek (Egypt)",
+   "brand": "HiPro",
+   "brand_row": "BX511-035",
+   "bo": "yes",
+   "owner": "Danone SA (France), following BX174-001",
+   "tier": "owner-ruling",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6223002381654",
+    "https://www.danone.eg/our-brands/hipro.html"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Plain Greek",
+   "note": "Barcode 6223002381654 passes the EAN check digit. Open Food Facts records it under the brand string \"Hipro\" and the country Egypt. Verdict, owner and tier are brand row BX511-035's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1479",
+   "type": "product",
+   "barcode": "3073781153767",
+   "name": "Bel Kiri High Protein Cheese (Egypt)",
+   "brand": "Bel",
+   "brand_row": "BX64-001",
+   "bo": "no",
+   "owner": "Groupe Bel SA (France, family-owned)",
+   "tier": "not-boycotted-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/3073781153767",
+    "https://albadeel.org/?s=Bel"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Kiri High Protein Cheese",
+   "note": "Barcode 3073781153767 passes the EAN check digit. Open Food Facts records it under the brand string \"Bel\" and the country Egypt. Verdict, owner and tier are brand row BX64-001's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1480",
+   "type": "product",
+   "barcode": "3073781221770",
+   "name": "Bel Heat-treated labneh after fermentation with thyme taste (Egypt)",
+   "brand": "Bel",
+   "brand_row": "BX64-001",
+   "bo": "no",
+   "owner": "Groupe Bel SA (France, family-owned)",
+   "tier": "not-boycotted-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/3073781221770",
+    "https://albadeel.org/?s=Bel"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Heat-treated Labneh with Thyme",
+   "note": "Barcode 3073781221770 passes the EAN check digit. Open Food Facts records it under the brand string \"Bel\" and the country Egypt. Verdict, owner and tier are brand row BX64-001's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1481",
+   "type": "product",
+   "barcode": "6224000649838",
+   "name": "ASN Advanced Whey Protein (Egypt)",
+   "brand": "ASN",
+   "brand_row": "BX511-003",
+   "bo": "no",
+   "owner": "Advanced Sports Nutrition Co. (ASN) - Egyptian sports nutrition company operating since 1993",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6224000649838",
+    "https://www.asnegypt.com/about"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Advanced Whey Protein",
+   "note": "Barcode 6224000649838 passes the EAN check digit. Open Food Facts records it under the brand string \"ASN\" and the country Egypt. Verdict, owner and tier are brand row BX511-003's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1482",
+   "type": "product",
+   "barcode": "6224000649609",
+   "name": "ASN Protein Pancake Mix (Egypt)",
+   "brand": "ASN",
+   "brand_row": "BX511-003",
+   "bo": "no",
+   "owner": "Advanced Sports Nutrition Co. (ASN) - Egyptian sports nutrition company operating since 1993",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6224000649609",
+    "https://www.asnegypt.com/about"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "Protein Pancake Mix",
+   "note": "Barcode 6224000649609 passes the EAN check digit. Open Food Facts records it under the brand string \"asn\" and the country Egypt. Verdict, owner and tier are brand row BX511-003's, inherited unchanged; no barcode source decided a verdict. The brand string is an exact match to that row's name or an alias, not a substring of a longer brand, and the product name matches the row's category."
+  },
+  {
+   "id": "BX540-1488",
+   "type": "product",
+   "barcode": "6223000350201",
+   "name": "Juhayna جهينه حليب خالي الدسم ٠,٥% (Egypt)",
+   "brand": "Juhayna",
+   "brand_row": "BX289-002",
+   "bo": "no",
+   "owner": "Juhayna Food Industries (Egypt, listed on the Egyptian exchange as JUFO)",
+   "tier": "egypt-local-verified",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6223000350201",
+    "https://english.mubasher.info/markets/EGX/stocks/JUFO/profile/"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "display": "حليب خالي الدسم ٠,٥%",
+   "note": "Barcode 6223000350201 passes the EAN check digit. Open Food Facts records it under the brand string \"جهينه\" and the country Egypt. Verdict, owner and tier are brand row BX289-002's, inherited unchanged; no barcode source decided a verdict."
   }
  ],
  "batch": "BX522",
