@@ -154,6 +154,11 @@ export function productEvidence(raw, required, now=Date.now()) {
 export function currentProductClassification(row, criteria) {
   const reference=findBrandReference(row.brand||'')
   if(reference?.tier==='rafeeq-verified-family-policy')return 'listed'
+  // A row that carries its corpus verdict shows that verdict. The corpus is the one place a verdict lives;
+  // the product card does not form a second opinion of its own.
+  const corpusVerdict=typeof row.verdict==='string'?row.verdict.trim().toLowerCase():''
+  if(corpusVerdict==='yes')return 'listed'
+  if(corpusVerdict==='no')return 'reviewed'
   return (criteria?.version||'')===(row.criteriaVersion||'') ?
     (PRODUCT_CLASSIFICATIONS.includes(row.classification)?row.classification:'unknown') : 'unknown'
 }

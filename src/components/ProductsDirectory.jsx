@@ -476,7 +476,9 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const policyReference=findBrandReference(row.brand)
       const inherited=policyReference?.tier==='rafeeq-verified-family-policy'
       const rawClass=inherited?'listed':currentProductClassification(row,criteria)
-      const classification=rawClass==='reviewed'?'unknown':rawClass
+      // A row that carries its own corpus verdict keeps it on the card; only a row with no corpus verdict
+      // falls back to "not enough information".
+      const classification=rawClass==='reviewed'&&!row.verdict?'unknown':rawClass
       const hasSource=isValidHttpsUrl(row.source)
       const [ar, english, tone] = label[classification]
       const displayName=((en?row.nameEn:row.name)||row.name||row.nameEn||'').trim()
