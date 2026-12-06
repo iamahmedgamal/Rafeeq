@@ -117,7 +117,7 @@ export function BusDocument({ row }) {
     <p data-testid="bus-document" className="text-xs text-slate-500 dark:text-slate-400">
       <span className="me-1">وثيقة محافظة الجيزة</span>{' '}
       {row.documentTitle ? <span className="block font-medium">{row.documentTitle}</span> : null}
-      {row.company ? <>{row.company}{' '}</> : null}
+      {row.company ? <span className="block">{row.company}</span> : null}
       <a href={row.source} target="_blank" rel="noreferrer" className="whitespace-nowrap underline">المصدر</a>
     </p>
   )
@@ -149,7 +149,7 @@ export function BusProvenanceNote({ row, grouped }) {
 // service instead, because an ordinal we generated must not look like a number the ministry printed.
 export function BusBadge({ row }) {
   return (
-    <span data-testid="bus-badge" className="max-w-[52%] shrink-0 rounded-lg bg-nile px-2 py-0.5 text-center text-xs font-extrabold leading-4 text-brass" dir="ltr">
+    <span data-testid="bus-badge" className="shrink-0 whitespace-nowrap rounded-lg bg-nile px-2 py-0.5 text-center text-xs font-extrabold leading-4 text-brass" dir="ltr">
       {busBadgeNumber(row)}
     </span>
   )
