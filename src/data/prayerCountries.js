@@ -290,3 +290,13 @@ export function prayerCountryMethodId(code) {
   const row = prayerCountry(code)
   return row ? row.method : null
 }
+
+// Said on screen only for a country whose city name was transliterated rather than sourced, so the
+// reader knows the name is ours and the times are not. It sits in the source disclosure, not in the
+// line the person reads at a glance.
+export function prayerCityNameNote(code) {
+  const row = prayerCountry(code)
+  return row && row.nameUnsourced
+    ? 'اسم المدينة هنا بالعربي من غير مصدر منشور، والمواقيت محسوبة على إحداثياتها.'
+    : ''
+}

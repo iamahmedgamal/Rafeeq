@@ -2,6 +2,7 @@
 // and a chosen country must actually send its method to the provider instead of Cairo's.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 
 const { PRAYER_COUNTRIES, prayerCountry, prayerCountryMethodId } = await import('../src/data/prayerCountries.js')
 const { PRAYER_METHODS_AR } = await import('../src/utils/prayerCalendar.js')
@@ -115,4 +116,20 @@ test('coming back online refetches the times instead of waiting for a tap', asyn
   off()
   target.dispatchEvent(new Event('online'))
   assert.equal(fired, 1, 'the listener must be removed when the screen goes away')
+})
+
+test('the unsourced name note is said on screen for exactly the four flagged countries', async () => {
+  const { prayerCityNameNote } = await import('../src/data/prayerCountries.js')
+  const note = 'اسم المدينة هنا بالعربي من غير مصدر منشور، والمواقيت محسوبة على إحداثياتها.'
+  for (const code of ['IO', 'FJ', 'MT', 'NR']) assert.equal(prayerCityNameNote(code), note, `${code} must say the name is unsourced`)
+  for (const code of ['SA', 'EG', 'DE', 'US', 'AQ', 'BV']) assert.equal(prayerCityNameNote(code), '', `${code} must not carry the note`)
+})
+
+test('the note lives inside the source disclosure, beside the method line, and nowhere else', () => {
+  const src = readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
+  const start = src.indexOf('data-testid="prayer-single-method"')
+  const end = src.indexOf('</details>', start)
+  const block = src.slice(start, end)
+  assert.ok(block.includes('data-testid="prayer-city-name-note"'), 'the note must sit in the مصدر المواقيت block')
+  assert.equal(src.split('prayer-city-name-note').length - 1, 1, 'the note must not appear a second time on the screen')
 })
