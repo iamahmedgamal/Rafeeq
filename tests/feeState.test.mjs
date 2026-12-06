@@ -1,0 +1,64 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { createRequire } from 'node:module'
+import { build } from 'esbuild'
+import { FEE_STATES, feeSourceHref } from '../src/utils/feeState.js'
+const require = createRequire(import.meta.url)
+const root = path.resolve(new URL('..', import.meta.url).pathname)
+
+// The row the app has always drawn, captured before TariffRow existed. A row with no state has to come out of the
+// new component byte for byte identical to this, because the data that carries states lands after the build.
+const TODAY = '<li class="flex items-start justify-between gap-3 py-2.5 text-xs"><span class="min-w-0 font-bold text-slate-700 dark:text-slate-200">رسم البطاقة</span><span class="shrink-0 text-start font-bold text-brand rf-num dark:text-mint">25 جنيه</span></li>'
+
+async function renderRows(rows) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fee-row-'))
+  const entry = `import React from 'react';import {renderToStaticMarkup as render} from 'react-dom/server';
+import R from './src/components/TariffRow.jsx';const rows=${JSON.stringify(rows)};
+export const htmls=rows.map((r,i)=>render(<R key={i} row={r}/>));`
+  const out = path.join(dir, 'rows.cjs')
+  await build({ stdin: { contents: entry, resolveDir: root, loader: 'jsx' }, bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', define: { 'import.meta.env': '{}' }, outfile: out })
+  return require(out).htmls
+}
+
+test('a row with no state renders exactly the row the app draws today', async () => {
+  const [html] = await renderRows([{ label: 'رسم البطاقة', fee: '25 جنيه' }])
+  assert.equal(html, TODAY)
+})
+
+test('a state the map does not know renders as no state rather than a wrong badge', async () => {
+  const [html] = await renderRows([{ label: 'رسم البطاقة', fee: '25 جنيه', state: 'invented_by_a_lane' }])
+  assert.equal(html, TODAY)
+})
+
+test('all six states exist and each renders its badge and its sentence', async () => {
+  assert.deepEqual(Object.keys(FEE_STATES).sort(), ['conflict', 'current', 'not_published', 'reported', 'unconfirmed', 'undated'])
+  const rows = Object.keys(FEE_STATES).map(state => ({ label: 'رسم البطاقة', fee: '25 جنيه', state }))
+  const htmls = await renderRows(rows)
+  Object.keys(FEE_STATES).forEach((state, i) => {
+    assert.match(htmls[i], /data-testid="fee-state-badge"/)
+    assert.ok(htmls[i].includes(FEE_STATES[state].badge), `${state} badge`)
+    assert.ok(htmls[i].includes(FEE_STATES[state].line), `${state} sentence`)
+    assert.ok(htmls[i].includes('25 جنيه'), `${state} keeps the amount`)
+  })
+})
+
+test('a row carries its own sentence when it has one, and the state default otherwise', async () => {
+  const [withText, without] = await renderRows([
+    { label: 'رسم', fee: '25 جنيه', state: 'reported', verdictText: 'السعر من تقرير بتاريخ 4 ديسمبر.' },
+    { label: 'رسم', fee: '25 جنيه', state: 'reported' }
+  ])
+  assert.ok(withText.includes('السعر من تقرير بتاريخ 4 ديسمبر.'))
+  assert.ok(!withText.includes(FEE_STATES.reported.line))
+  assert.ok(without.includes(FEE_STATES.reported.line))
+})
+
+test('a row whose source was not reachable offers no link, and a reachable https source does', () => {
+  assert.equal(feeSourceHref({ sourceUrl: 'https://example.test/a', sourceReachable: false }), null)
+  assert.equal(feeSourceHref({ sourceUrl: 'https://example.test/a' }), 'https://example.test/a')
+  assert.equal(feeSourceHref({ sourceUrl: 'http://example.test/a' }), null)
+  assert.equal(feeSourceHref({ sourceUrl: '' }), null)
+  assert.equal(feeSourceHref(null), null)
+})

@@ -12,6 +12,7 @@ import {mergeServiceCatalog} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docCondition,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import CatalogEvidence from './components/ui/CatalogEvidence'
+import TariffRow from './components/TariffRow'
 import { profileAssets, visibleProfileAsset } from './utils/profileAssets'
 import { cosmeticTargets, SEASONAL_BADGES } from './utils/cosmetics'
 import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyReminders'
@@ -253,10 +254,10 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 // its own label to الإصدار لأول مرة, so it is not the fee for تجديد أو بدل فاقد أو تالف and stays out.
                 const priceOf=o=>/^\s*\d[\d.,]*\s*(جنيه|جنيهًا|جنيهات)/.test(o.fee)&&!o.fee.includes('%')
                 const rawFees=feesOf(cur,null)
-                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).filter(o=>o.fee&&priceOf(o)).map(o=>({...o,label:String((rawFees[o.idx]&&rawFees[o.idx].label)||o.label)}))
+                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).filter(o=>o.fee&&priceOf(o)).map(o=>{const raw=rawFees[o.idx]||{};return {...o,label:String(raw.label||o.label),state:raw.state,verdictText:raw.verdictText,sourceUrl:raw.sourceUrl,sourceReachable:raw.sourceReachable}})
                 if(tariff.length)return <div data-testid="service-options-tariff" className="space-y-2">
                   <p className="text-xs font-bold text-nile dark:text-white">التعريفة الرسمية للخدمة</p>
-                  <ul className="divide-y divide-slate-100 rounded-xl bg-paper px-3 dark:divide-night-line dark:bg-night">{tariff.map(o=><li key={o.idx} className="flex items-start justify-between gap-3 py-2.5 text-xs"><span className="min-w-0 font-bold text-slate-700 dark:text-slate-200">{o.label}</span><span className="shrink-0 text-start font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span></li>)}</ul>
+                  <ul className="divide-y divide-slate-100 rounded-xl bg-paper px-3 dark:divide-night-line dark:bg-night">{tariff.map(o=><TariffRow key={o.idx} row={o}/>)}</ul>
                   <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">الرسوم النهائية بتختلف حسب حالتك، فاسأل المكتب قبل ما تدفع.{where&&(' · المكان: '+where)}</p>
                 </div>
                 // A request type a service publishes without a price is still a real choice: id-card's عادي، مستعجل،

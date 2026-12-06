@@ -1,0 +1,51 @@
+// What a fee row is allowed to say about its own sourcing. A row may carry a state, and a state always means
+// two things on screen: a badge beside the amount and one sentence under the row saying where the number came
+// from. A row with no state is the old row: no badge, no sentence, nothing changed. That is what lets this ship
+// before the data that uses it, so the no-state path must stay byte-identical to the markup it replaces.
+//
+// price is never prose: a figure, «بدون رسوم», or empty. A row with no published figure carries the sentence in
+// verdictText instead of inventing a number.
+export const FEE_STATES = {
+  current: {
+    badge: 'سعر منشور',
+    line: 'السعر ده منشور على صفحة الجهة نفسها بتاريخ تحديث ظاهر.'
+  },
+  reported: {
+    badge: 'منقول من تقرير',
+    line: 'السعر ده مش منشور على صفحة رسمية؛ جايبينه من تقرير بتاريخه.'
+  },
+  undated: {
+    badge: 'صفحة بلا تاريخ',
+    line: 'الأرقام دي من صفحة الجهة نفسها، والصفحة مش منزّلة تاريخ تحديث، فمش بنقدر نقول إنها سارية النهارده.'
+  },
+  conflict: {
+    badge: 'مصادر مختلفة',
+    line: 'فيه أكتر من رقم من مصادر مختلفة، وكل رقم معروض بتاريخه؛ مفيش رقم واحد نختاره.'
+  },
+  not_published: {
+    badge: 'مفيش تعريفة منشورة',
+    line: 'مفيش تعريفة منشورة، والرسم بيتحدد جوه الطلب أو في المكتب.'
+  },
+  unconfirmed: {
+    badge: 'مصدر واحد',
+    line: 'الرقم ده من مصدر واحد ولسه ما اتأكدش من مصدر تاني.'
+  }
+}
+
+// A state the map does not know is treated as no state at all: an unknown key must never render a wrong badge.
+// The row still shows its amount and label, exactly as it does today.
+export function feeStateOf(row) {
+  const key = row && row.state
+  const entry = key && Object.hasOwn(FEE_STATES, key) ? FEE_STATES[key] : null
+  if (!entry) return null
+  const verdict = typeof row.verdictText === 'string' ? row.verdictText.trim() : ''
+  return { badge: entry.badge, line: verdict || entry.line }
+}
+
+// A row whose source could not be reached keeps its URL in the data for the audit, but the screen must not offer
+// it as something to tap: a dead link is a promise the row cannot keep.
+export function feeSourceHref(row) {
+  if (!row || row.sourceReachable === false) return null
+  const url = typeof row.sourceUrl === 'string' ? row.sourceUrl.trim() : ''
+  return /^https:\/\//.test(url) ? url : null
+}
