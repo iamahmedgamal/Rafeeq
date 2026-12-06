@@ -63,8 +63,9 @@ export function cardsStudio(raw) {
     ids.add(id)
     if(template.kind&&!Object.hasOwn(CARD_KINDS,template.kind))return null
     const attribution=text(template.attribution,100)
+    const updatedAt=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(String(template.updatedAt||''))?template.updatedAt:''
     templates.push({id,title,body,source,palette:template.palette,published:template.published===true,
-      ...(template.kind?{kind:template.kind}:{}),...(attribution?{attribution}:{})})
+      ...(template.kind?{kind:template.kind}:{}),...(attribution?{attribution}:{}),...(updatedAt?{updatedAt}:{})})
   }
   const daily=raw.daily?normalizeDailyCards(raw.daily,templates):undefined
   if(daily===null)return null

@@ -34,6 +34,9 @@ test('studio cards limit public copy to sourced, approved palette templates', as
   assert.equal(cardsStudio({schemaVersion:1,templates:[card,card]}),null)
   assert.equal(cardsStudio({schemaVersion:1,templates:[{...card,palette:'url(unsafe)'}]}),null)
   assert.equal(cardsStudio({schemaVersion:1,templates:[{...card,source:'javascript:test'}]}),null)
+  const stamped={...card,updatedAt:'2026-12-05T09:30:00.000Z'}
+  assert.deepEqual(cardsStudio({schemaVersion:1,templates:[stamped]}).templates,[stamped])
+  assert.deepEqual(cardsStudio({schemaVersion:1,templates:[{...card,updatedAt:'not-a-date'}]}).templates,[card])
 })
 
 test('cosmetic availability uses Cairo dates and preserves VIP grants for the owner route', async () => {

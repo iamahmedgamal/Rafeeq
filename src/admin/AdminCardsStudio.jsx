@@ -64,7 +64,7 @@ export default function AdminCardsStudio(){
   }
   const propose=(restore,onlyDaily=false)=>{
     if(lock.current||busy||loading||version===null)return
-    const rows=onlyDaily?templates:[...templates.filter(row=>row.id!==editing),draft]
+    const rows=onlyDaily?templates:[...templates.filter(row=>row.id!==editing),{...draft,updatedAt:new Date().toISOString()}]
     const policy=!onlyDaily&&daily.pin===draft.id&&!draft.published?{...daily,pin:''}:daily
     const value=cardsStudio({schemaVersion:1,templates:rows,daily:policy})
     if(!restore&&!value){setMessage('راجع الحقول ومعرّف البطاقة وعدد البطاقات.');return}
@@ -93,7 +93,7 @@ export default function AdminCardsStudio(){
     <PageHeader title="استوديو بطاقات رفيق" subtitle="البطاقات المنشورة علنية. استخدم نصوص عامة من مصدر موثوق ومن غير بيانات شخصية." actions={<Button onClick={()=>{if(abandon(true)){setDraft(empty);setEditing('');setPreview(null);refresh()}}} disabled={busy||loading||!!review}>تحديث</Button>}/>
     <fieldset disabled={busy||loading||!!review} className="min-w-0 space-y-4">
     <Card title="البطاقات">
-      <div className="flex flex-wrap gap-2"><Button onClick={()=>choose(null)}>بطاقة جديدة</Button>{templates.map(row=><Button key={row.id} onClick={()=>choose(row)}>{row.title} · {row.published?'منشورة':'مسودة'}</Button>)}</div>
+      <div className="flex flex-wrap gap-2"><Button onClick={()=>choose(null)}>بطاقة جديدة</Button>{templates.map(row=><Button key={row.id} onClick={()=>choose(row)}>{row.title} · {row.published?'منشورة':'مسودة'}{row.updatedAt?` · ${row.updatedAt.slice(0,10)}`:''}</Button>)}</div>
     </Card>
     <Card title="بطاقة رفيق اليوم">
       <div className="grid gap-3 sm:grid-cols-2">
