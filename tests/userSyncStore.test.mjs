@@ -108,7 +108,13 @@ test('a long import is split into batches a commit can carry', async () => {
 test('the first sign-in uploads only what the account is missing and names what stays on the device', async () => {
   const remote = {
     'users/uid-ahmed/expenses': [
-      { id: 'expenses_fp_x', data: { date: '2026-11-01', amount: 30, category: 'أكل', note: '', updatedAt: '2026-11-01T10:00:00.000Z' } },
+      // Every document the app writes names the local key it came from: toDocument() stamps sourceKey.
+      // One collection carries several sources (the manual log, the monthly history, the transit log,
+      // the trip log), and a document that names no source is an expense-log document by the planner's
+      // own rule for documents written before a key was named. So a document with no sourceKey is not
+      // the same record as a month-history entry, even when the day and the amount are the same, and
+      // the fixture says which key it came from because that is what the app actually writes.
+      { id: 'expenses_fp_x', data: { date: '2026-11-01', amount: 30, category: 'أكل', note: '', sourceKey: 'rfq_household_budget_history', updatedAt: '2026-11-01T10:00:00.000Z' } },
     ],
   }
   const { api, commits } = fakeFirestore(remote)
@@ -133,6 +139,27 @@ test('the first sign-in uploads only what the account is missing and names what 
   assert.equal(written.some((item) => JSON.stringify(item.data).includes('dark')), false)
 })
 
+test('a document written before sourceKey existed is recognised by its document id, not uploaded twice', async () => {
+  // The other half of the rule above: a real account from before sourceKey existed holds the same
+  // record under the document id the entry's own id produces. The planner matches on documentId as
+  // well as on the fingerprint, so that document is recognised and nothing is written again.
+  const remote = {
+    'users/uid-ahmed/expenses': [
+      { id: 'expenses_e1', data: { date: '2026-11-01', amount: 30, category: 'أكل', note: '', updatedAt: '2026-11-01T10:00:00.000Z' } },
+    ],
+  }
+  const { api, commits } = fakeFirestore(remote)
+  const values = {
+    rfq_household_budget_history: JSON.stringify([{ id: 'e1', date: '2026-11-01', amount: 30, category: 'أكل', note: '' }]),
+  }
+  const storage = { getItem: (key) => (key in values ? values[key] : null) }
+  const result = await syncDeviceData({ db: {}, storage, user: account, deviceId: 'phone', now: '2026-12-05T10:00:00.000Z', api })
+  assert.equal(result.ok, true)
+  assert.equal(result.written, 0, 'the account already holds this record')
+  assert.equal(result.skippedCount, 1)
+  assert.equal(commits.length, 0)
+})
+
 test('a signed-in device with nothing local writes nothing and still reports the boundary', async () => {
   const { api, commits } = fakeFirestore()
   const result = await syncDeviceData({ db: {}, storage: { getItem: () => null }, user: account, api })
@@ -142,12 +169,15 @@ test('a signed-in device with nothing local writes nothing and still reports the
   assert.equal(result.deviceOnlyKeys.length, LOCAL_SOURCES.length)
 })
 
-test('a read hands back documents with their ids so the same one can be updated later', async () => {
+test('a read hands back two ids on purpose: id for the record, documentId for the document the account holds', async () => {
   const remote = {
     'users/uid-ahmed/khatma': [{ id: 'khatma_fp_1', data: { date: '2026-11-01', deleted: false } }],
   }
   const { api } = fakeFirestore(remote)
   const result = await readUserCollection({ db: {}, uid: 'uid-ahmed', collection: SYNC_COLLECTIONS.khatma, api })
   assert.equal(result.ok, true)
-  assert.deepEqual(result.entries, [{ id: 'khatma_fp_1', date: '2026-11-01', deleted: false }])
+  // documentId is the document's own id, kept beside the record's id: the planner recognises a
+  // tombstone by documentId, and a record that carries its own id keeps it. It is part of what a read
+  // returns deliberately, not an accident of spreading the snapshot, so it is asserted here.
+  assert.deepEqual(result.entries, [{ id: 'khatma_fp_1', documentId: 'khatma_fp_1', date: '2026-11-01', deleted: false }])
 })
