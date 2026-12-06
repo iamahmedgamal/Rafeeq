@@ -9,8 +9,19 @@ test('brand reference rows are sourced, dated, tiered and never say safe', () =>
   // all, so their pages are cited over plain http. The allowance is an exact host list, not a
   // relaxed pattern: a new plain-http source still fails the suite until someone adds its host here.
   const PLAIN_HTTP_HOSTS = new Set(['elarosatea.com', 'puvana.com', 'badawygroup.net', 'expoegypt.gov.eg'])
+  // Re-pinned 06/12/2026 (main ruling): a row may carry no source at all when the corpus could not
+  // find a page that states its reason - a wrong page was removed rather than kept. The allowance is
+  // pinned to the lane's dated no-source note, not to an empty string: the note must carry an ISO
+  // date AND say why no page exists, so a row that loses its source by accident still fails here.
+  const NO_SOURCE_NOTE = /\b20\d{2}-\d{2}-\d{2}\b/
+  const NO_SOURCE_PHRASE = /no page exists|no page states the reason|no sourceUrl/i
   for (const r of BOYCOTT_BRAND_REFERENCE) {
     assert.ok(BOYCOTT_TIERS[r.tier], r.brand)
+    if (!r.source) {
+      assert.match(String(r.note || ''), NO_SOURCE_NOTE, `${r.brand} has no source and no dated note`)
+      assert.match(String(r.note || ''), NO_SOURCE_PHRASE, `${r.brand} has no source and no reason for it`)
+      continue
+    }
     if (/^http:\/\//.test(r.source)) {
       assert.ok(PLAIN_HTTP_HOSTS.has(new URL(r.source).hostname.replace(/^www\./, '')), `${r.brand} cites an unlisted plain-http host`)
       continue

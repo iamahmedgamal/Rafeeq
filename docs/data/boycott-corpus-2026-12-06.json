@@ -5256,15 +5256,12 @@
    "bo": "no",
    "owner": "Arla Foods (Denmark)",
    "action": "correct",
-   "sources": [
-    "https://albadeel.org/?s=%D9%84%D9%88%D8%B1%D8%A8%D8%A7%D9%83",
-    "https://www.lurpak.com/il/"
-   ],
+   "sources": [],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "The app carries two rows: لورباكlurpak boycott albadeel-boycott-list and lurpak clear egypt-local-verified. An Albadeel search for لورباك returns no Lurpak entry, only the generic Ramadan guide, so the cited listing could not be found. Lurpak is Arla Foods, Danish, with a Hebrew consumer site but no registered Israeli entity established here.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.\nWrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries a Lurpak page, but its reason section is empty: the page says nothing about why. A site-search URL can never be a reason page. No page states the reason for this row. The row carries no sourceUrl for the reason and this dated note instead.",
    "rules": [
     "R-05",
     "R-12"
@@ -46740,10 +46737,8 @@
    "bo": "yes",
    "owner": "Nestlé (Aero Bubbly)",
    "action": "add",
-   "sources": [
-    "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/"
-   ],
-   "note": "",
+   "sources": [],
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Bubbly page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -46947,9 +46942,9 @@
    "owner": "Colgate-Palmolive (US)",
    "action": "add",
    "sources": [
-    "https://albadeel.org/speed-stick-%d8%b3%d8%a8%d9%8a%d8%af-%d8%b3%d8%aa%d9%8a%d9%83/"
+    "https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/"
    ],
-   "note": "",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Speed Stick page was a page for a different product. The Colgate page is the parent company page: it states in its own words that Colgate-Palmolive is an American company, that America is the first backer of the Zionist entity, and that the company has a strong Israeli market presence including a Hebrew version of its site.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -46965,7 +46960,11 @@
     "colgate-palmolive"
    ],
    "tierSource": "transcript",
-   "display": "Colgate-Palmolive"
+   "display": "Colgate-Palmolive",
+   "rulingSource": "https://albadeel.org/%d9%83%d9%88%d9%84%d8%ac%d9%8a%d8%aa-colgate/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Colgate-Palmolive"
   },
   {
    "id": "MIG462-020",
@@ -47132,9 +47131,9 @@
    "owner": "Ferrero (Italy)",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/"
+    "https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%8a%d8%b1%d9%88-%d8%b1%d9%88%d8%b4%d9%8a%d9%87-ferrero-rocher/"
    ],
-   "note": "",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Kinder page was a page for a different product on a company row. The Ferrero Rocher page is the flagship Ferrero page: it names Ferrero and states in its own words that the company invests in an Israeli sweetener company.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -47149,7 +47148,11 @@
     "فيريرو"
    ],
    "tierSource": "transcript",
-   "display": "Ferrero"
+   "display": "Ferrero",
+   "rulingSource": "https://albadeel.org/%d9%81%d9%8a%d8%b1%d9%8a%d8%b1%d9%88-%d8%b1%d9%88%d8%b4%d9%8a%d9%87-ferrero-rocher/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Ferrero"
   },
   {
    "id": "MIG462-027",
@@ -47184,10 +47187,8 @@
    "bo": "yes",
    "owner": "Cadbury / Mondelez International (US)",
    "action": "add",
-   "sources": [
-    "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/"
-   ],
-   "note": "",
+   "sources": [],
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -47931,10 +47932,8 @@
    "bo": "yes",
    "owner": "Mars, Incorporated (US)",
    "action": "add",
-   "sources": [
-    "https://albadeel.org/%d9%85%d8%a7%d8%b1%d8%b3-mars/"
-   ],
-   "note": "",
+   "sources": [],
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -47956,9 +47955,9 @@
    "owner": "Mondelez International (US)",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/"
+    "https://albadeel.org/%d9%85%d9%88%d8%b1%d9%88-moro/"
    ],
-   "note": "",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Oreo biscuit page was a page for a different product. The Moro page names Mondelez and states in its own words that Mondelez invests in food start-ups of the occupying entity.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -47974,7 +47973,11 @@
     "Mondelez group"
    ],
    "tierSource": "transcript",
-   "display": "Mondelez"
+   "display": "Mondelez",
+   "rulingSource": "https://albadeel.org/%d9%85%d9%88%d8%b1%d9%88-moro/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Mondelez"
   },
   {
    "id": "MIG462-059",
@@ -48134,9 +48137,9 @@
    "owner": "Nestlé",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/"
+    "https://albadeel.org/%d9%86%d9%8a%d8%af%d9%88-nido/"
    ],
-   "note": "Nesstle is a garbled token, not a spelling a shopper uses (BX524-CLEAN-6).",
+   "note": "Nesstle is a garbled token, not a spelling a shopper uses (BX524-CLEAN-6).\nWrong citation replaced 2026-12-06 (BX-CITE-01). The San Pellegrino page was a page for a different product. The Nido page names Nestle and states in its own words that Nestle owns Osem, the Israeli food company.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48156,7 +48159,11 @@
    "display": "Nestlé",
    "suppress_name_alias": [
     "Nesstle"
-   ]
+   ],
+   "rulingSource": "https://albadeel.org/%d9%86%d9%8a%d8%af%d9%88-nido/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Nestle"
   },
   {
    "id": "MIG462-066",
@@ -48164,10 +48171,8 @@
    "bo": "yes",
    "owner": "Kenvue (US)",
    "action": "add",
-   "sources": [
-    "https://albadeel.org/neutrogena-%d9%86%d9%8a%d8%aa%d8%b1%d9%88%da%86%d9%8a%d9%86%d8%a7/"
-   ],
-   "note": "",
+   "sources": [],
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no OGX page. The Neutrogena page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48320,7 +48325,7 @@
    "sources": [
     "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/"
    ],
-   "note": "RULINGSOURCE PIN (2026-12-06): albadeel page last modified 2025-02-15 04:14:28 UTC, seven minutes newer than the albadeel Ferrero Rocher page (2025-02-15 04:07:23 UTC). Both state the identical reason, that the product is one of the Italian Ferrero company products and the company invests in an Israeli sweetener company. Neither page names Power Crunch.",
+   "note": "RULINGSOURCE PIN (2026-12-06): albadeel page last modified 2025-02-15 04:14:28 UTC, seven minutes newer than the albadeel Ferrero Rocher page (2025-02-15 04:07:23 UTC). Both state the identical reason, that the product is one of the Italian Ferrero company products and the company invests in an Israeli sweetener company. Neither page names Power Crunch.\nNo change to the source: main ruled the Kinder page as this row’s reason page, applied last by the one-row pin patch. Kept in this batch only so the full set of 17 is accounted for.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48336,7 +48341,7 @@
    "display": "Power Crunch",
    "rulingSource": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/",
    "rulingSourceKind": "page",
-   "rulingScope": "owner-level"
+   "rulingScope": "parent-level"
   },
   {
    "id": "MIG462-073",
@@ -48369,9 +48374,9 @@
    "owner": "Procter & Gamble (US)",
    "action": "add",
    "sources": [
-    "https://albadeel.org/venus-gillette-%d8%ac%d9%8a%d9%84%d9%8a%d8%aa-%d9%81%d9%8a%d9%86%d9%88%d8%b3/"
+    "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/"
    ],
-   "note": "",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Gillette Venus page was a page for a different product. The Ariel page is the parent company page: it states in its own words that P&G is an American company and that its activity with the Zionist entity exceeds two billion dollars a year.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48387,7 +48392,11 @@
     "procter & gamble"
    ],
    "tierSource": "transcript",
-   "display": "Procter & Gamble"
+   "display": "Procter & Gamble",
+   "rulingSource": "https://albadeel.org/%d8%a3%d8%b1%d9%8a%d8%a7%d9%84-ariel/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Procter & Gamble"
   },
   {
    "id": "MIG462-075",
@@ -48449,10 +48458,8 @@
    "bo": "yes",
    "owner": "Puritan's Pride (Holbrook NY; listed under Nestlé Health Science) (US)",
    "action": "add",
-   "sources": [
-    "https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/"
-   ],
-   "note": "Puritan's Pride is printed on its own supplement bottles, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A)",
+   "sources": [],
+   "note": "Puritan's Pride is printed on its own supplement bottles, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A)\nWrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Puritan's Pride page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48504,9 +48511,9 @@
    "owner": "Reckitt Benckiser (UK/Netherlands)",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d9%81%d8%a7%d9%86%d9%8a%d8%b4-vanish/"
+    "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/"
    ],
-   "note": "",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Vanish page was a page for a different product. The Dettol page names Reckitt Benckiser and states in its own words that the company invests in start-ups of the occupation.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48522,7 +48529,11 @@
     "ريكيت"
    ],
    "tierSource": "transcript",
-   "display": "Reckitt"
+   "display": "Reckitt",
+   "rulingSource": "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Reckitt"
   },
   {
    "id": "MIG462-080",
@@ -48814,9 +48825,9 @@
    "owner": "Unilever",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d8%aa%d8%b1%d9%8a%d8%b3%d9%8a%d9%85%d9%8a-tresemme/"
+    "https://albadeel.org/%d8%af%d9%88%d9%81-dove/"
    ],
-   "note": "",
+   "note": "Wrong citation replaced 2026-12-06 (BX-CITE-01). The Tresemme page was a page for a different product. The Dove page names Unilever and states in its own words that Unilever holds major stakes in several Israeli companies, including Strauss ice cream.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48831,7 +48842,11 @@
     "يونيليفر"
    ],
    "tierSource": "transcript",
-   "display": "Unilever"
+   "display": "Unilever",
+   "rulingSource": "https://albadeel.org/%d8%af%d9%88%d9%81-dove/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Unilever"
   },
   {
    "id": "MIG462-092",
@@ -48866,10 +48881,8 @@
    "bo": "yes",
    "owner": "Reckitt (UK/NL) (UK)",
    "action": "add",
-   "sources": [
-    "https://albadeel.org/%d8%af%d9%8a%d8%aa%d9%88%d9%84-dettol/"
-   ],
-   "note": "",
+   "sources": [],
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Veet page. The Dettol page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -49027,10 +49040,8 @@
    "bo": "yes",
    "owner": "Edgewell Personal Care (US)",
    "action": "add",
-   "sources": [
-    "https://albadeel.org/carefree-%d9%83%d9%8a%d8%b1%d9%81%d8%b1%d9%8a/"
-   ],
-   "note": "",
+   "sources": [],
+   "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -49080,7 +49091,7 @@
    "sources": [
     "https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/"
    ],
-   "note": "Wrigley is printed on gum packs as Wrigley’s, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A)",
+   "note": "Wrigley is printed on gum packs as Wrigley’s, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A)\nWrong citation replaced 2026-12-06 (BX-CITE-01). The Extra page is the right page for this row: it names Wrigley in its own text and states that Wrigley is one of Mars’s American companies backing the occupation, which invests in food start-ups of the occupying entity.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -49093,7 +49104,11 @@
    },
    "aliases": [],
    "tierSource": "inferred-from-note",
-   "display": "Wrigley"
+   "display": "Wrigley",
+   "rulingSource": "https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level",
+   "rulingSourceFamily": "Wrigley"
   },
   {
    "id": "MIG462-102",
