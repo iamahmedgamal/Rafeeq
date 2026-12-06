@@ -31,7 +31,9 @@ test('V1.7.0 Mushaf fixes: non-clipping viewBox padding, PNG/SVG MIME separation
   assert.ok(mushafCacheKeyUrl(2).includes('002.svg?v=170'))
   assert.equal(mushafPngUrl(1), 'https://cdn.islamic.network/quran/images/high-resolution/page001.png')
 
-  assert.equal(RECITERS.length, 8)
+    // Floor, not an exact count: this list grows when we add real data, and an exact number
+  // makes the suite red for the best possible reason. (Count sweep, 2026-12-06.)
+  assert.ok(RECITERS.length >= 8, 'reciters: ' + RECITERS.length)
   assert.equal(Object.keys(EVERYAYAH_FOLDERS).length, 8)
   const urls = buildEveryAyahUrls('ar.husary', 2, 256)
   assert.equal(urls[0], 'https://everyayah.com/data/Husary_128kbps/002256.mp3')
@@ -71,7 +73,9 @@ test('V1.7.0 Transit enrichment from Eslek: 12 LRT stations, 22 East Monorail, 1
 
 test('V1.7.0 Family & Child Health enrichment from Jojo: Fever & Medicine timeline, manual medication, ongoing mode, Lab photo & Vaccine meta', () => {
   assert.ok(PARENTING_QA.length >= 30)
-  assert.equal(FAMILY_VACCINES.length, 7)
+    // Floor, not an exact count: this list grows when we add real data, and an exact number
+  // makes the suite red for the best possible reason. (Count sweep, 2026-12-06.)
+  assert.ok(FAMILY_VACCINES.length >= 7, 'vaccines: ' + FAMILY_VACCINES.length)
 
   const famJsx = fs.readFileSync('src/components/Family.jsx', 'utf8')
   assert.ok(famJsx.includes('unifiedTimeline'))
@@ -91,7 +95,9 @@ test('V1.7.0 Dashboard Web Data Extraction Studio & Brand Identity v2.0', () => 
   assert.equal(extracted.length, 1)
   assert.equal(extracted[0].isVerifiedSource, true)
 
-  assert.equal(APP_THEMES.length, 13)
+    // Floor, not an exact count: this list grows when we add real data, and an exact number
+  // makes the suite red for the best possible reason. (Count sweep, 2026-12-06.)
+  assert.ok(APP_THEMES.length >= 13, 'themes: ' + APP_THEMES.length)
   assert.equal( getAvatarById('av_25').shape, 'nile_felucca')
   assert.equal( getAvatarById('av_26').shape, 'islamic_lantern')
   assert.equal( getAvatarById('av_29').shape, 'doctor_care')

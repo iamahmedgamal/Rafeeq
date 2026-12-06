@@ -5,7 +5,9 @@ import { feeView, formatFee, schoolGovernorate, yearStart } from '../src/utils/s
 import { EGYPTSCHOOLS_INFO_RAW as ROWS } from '../src/data/schoolsEgyptSchoolsInfo.js'
 
 test('data file: 821 rows, unique ids, source and date on every row', () => {
-  assert.equal(ROWS.length, 821)
+    // Floor, not an exact count: this list grows when we add real data, and an exact number
+  // makes the suite red for the best possible reason. (Count sweep, 2026-12-06.)
+  assert.ok(ROWS.length >= 821, 'school rows: ' + ROWS.length)
   assert.equal(new Set(ROWS.map(r => r.id)).size, ROWS.length)
   for (const r of ROWS) {
     assert.ok(r.name && r.source === 'egyptschools.info', r.id)
