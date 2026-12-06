@@ -12,7 +12,7 @@ import { pushRecentSearch } from '../utils/recentSections'
 
 const GROUP_ICONS = {
   services: Landmark, offices: MapPin, products: ShoppingBag, schools: GraduationCap,
-  quran: BookOpen, adhkar: BookOpen, radio: Volume2,
+  quran: BookOpen, adhkar: BookOpen, radio: Volume2, worship: BookOpen,
   metro: Train, trains: Train, lrt: Train, monorail: Train, brt: Bus, buses: Bus,
   microbus: Bus, intercity: Bus,
   visas: FileText, embassies: Globe, emergency: Siren, sections: LayoutGrid, assistant: MessageSquare

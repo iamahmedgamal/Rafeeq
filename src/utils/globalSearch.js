@@ -34,6 +34,7 @@ export const SEARCH_GROUPS = Object.freeze({
   schools:   { ar: 'مدارس',               en: 'Schools',             priority: 40 },
   quran:     { ar: 'المصحف',              en: 'Quran',               priority: 50 },
   adhkar:    { ar: 'الأذكار',             en: 'Adhkar',              priority: 55 },
+  worship:   { ar: 'شاشات العبادة',       en: 'Worship screens',     priority: 53 },
   radio:     { ar: 'الاستماع للقرآن',     en: 'Quran listening',     priority: 58 },
   metro:     { ar: 'المترو',              en: 'Metro',               priority: 60 },
   trains:    { ar: 'القطارات',            en: 'Trains',              priority: 62 },
@@ -141,6 +142,22 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
       intent: { sub: 'radio' }
     })
   }
+  // A screen's own name opens the screen. «مواقيت الصلاة» and «راديو» returned nothing against the whole
+  // index while the worship group held 130 records and no row for either screen.
+  records.push(
+    {
+      id: 'worship:prayers', group: 'worship', tab: 'worship',
+      title: 'مواقيت الصلاة', subtitle: 'الفجر والظهر والعصر والمغرب والعشاء',
+      keywords: join('مواقيت الصلاة وقت الاذان اذان الفجر الظهر العصر المغرب العشاء صلاة اليوم'),
+      intent: { sub: 'prayers' }
+    },
+    {
+      id: 'worship:radio', group: 'worship', tab: 'worship',
+      title: 'راديو القرآن', subtitle: 'استماع وتلاوة',
+      keywords: join('راديو اذاعة استماع تلاوة قران مشايخ بث'),
+      intent: { sub: 'radio' }
+    }
+  )
   for (const x of METRO_STATIONS) {
     records.push({
       id: 'metro:' + x.name, group: 'metro', tab: 'transit',
