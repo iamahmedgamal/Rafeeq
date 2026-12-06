@@ -1,0 +1,41 @@
+// A new day with no network: the cached month already holds today's times, so the screen must
+// still show them instead of going empty. Without a cached day the failure must still surface.
+import test from 'node:test'
+import assert from 'node:assert/strict'
+
+const realFetch = globalThis.fetch
+function withStorage(store) {
+  globalThis.localStorage = {
+    getItem: k => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v) },
+    removeItem: k => { delete store[k] }
+  }
+  return store
+}
+const day = (dateKey, extra = {}) => ({ dateKey, timezone: 'Africa/Cairo', timings: { Fajr: '05:12', Dhuhr: '11:55', Asr: '15:10', Maghrib: '17:02', Isha: '18:20' }, hijri: '17 Jumada II 1448', date: dateKey, method: { id: 5, name: 'Egyptian General Authority of Survey' }, isEgypt: true, ...extra })
+
+test('a new day offline uses the cached month instead of going empty', async () => {
+  const store = withStorage({
+    rafeeq_prayer_times: JSON.stringify({ ...day('2026-12-05'), city: 'Cairo', coordTag: '', locationIsGps: false, gov: 'القاهرة', timezoneVersion: 2 }),
+    rfq_prayer_calendar: JSON.stringify([day('2026-12-05'), day('2026-12-06'), day('2026-12-07')])
+  })
+  globalThis.fetch = () => Promise.reject(new Error('offline'))
+  try {
+    const { loadPrayerSchedule, prayerLocation } = await import('../src/utils/prayerSchedule.js')
+    const out = await loadPrayerSchedule(prayerLocation('Cairo', null), new Date('2026-12-06T10:00:00+02:00'))
+    assert.equal(out.snapshot.dateKey, '2026-12-06')
+    assert.equal(out.snapshot.timings.Maghrib, '17:02')
+    assert.equal(out.refreshed, false)
+    assert.equal(out.snapshot.offline, true)
+    assert.equal(out.snapshot.gov, 'القاهرة')
+  } finally { globalThis.fetch = realFetch; delete globalThis.localStorage; assert.ok(store) }
+})
+
+test('no cache and no network still surfaces the failure', async () => {
+  withStorage({})
+  globalThis.fetch = () => Promise.reject(new Error('offline'))
+  try {
+    const { loadPrayerSchedule, prayerLocation } = await import('../src/utils/prayerSchedule.js')
+    await assert.rejects(() => loadPrayerSchedule(prayerLocation('Cairo', null), new Date('2026-12-06T10:00:00+02:00')))
+  } finally { globalThis.fetch = realFetch; delete globalThis.localStorage }
+})

@@ -41,10 +41,23 @@ export function loadPrayerSchedule(location, now = new Date()) {
   if (cached.snapshot?.dateKey === today && cached.calendar?.some(day => day.dateKey > today)) {
     return Promise.resolve(cached)
   }
+  // The cached month already carries today's row: a new day with no network must not leave the
+  // screen empty while the times sit in localStorage.
+  const cachedDay = cached.calendar?.find(day => day.dateKey === today)
   const key = JSON.stringify([location.city, location.coordTag, today])
   if (requests.has(key)) return requests.get(key)
   const promise = (async () => {
-    const calendar = await fetchPrayerCalendar(location, now, AbortSignal.timeout(15000))
+    let calendar
+    try {
+      calendar = await fetchPrayerCalendar(location, now, AbortSignal.timeout(15000))
+    } catch (error) {
+      if (!cachedDay) throw error
+      const offlineSnapshot = { ...cachedDay, timezoneVersion: 2, city: location.city, coordTag: location.coordTag,
+        locationIsGps: Boolean(location.coordTag),
+        gov: cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city)),
+        offline: true }
+      return { snapshot: offlineSnapshot, calendar: cached.calendar, refreshed: false }
+    }
     const deviceCity=location.coordTag?await resolveDeviceCity(location.latitude,location.longitude):''
     const current = calendar.find(day => day.dateKey === localDateKey(now, day.timezone))
     if (!current) throw new Error('Prayer schedule is missing today')
