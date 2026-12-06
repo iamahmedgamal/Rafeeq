@@ -1019,11 +1019,12 @@ function AdminSession({s}){
                 {Object.entries(PRAYER_VOICES).map(([pk,pv])=><div key={pk} className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="w-14 font-bold">{pv.label}</span>
                   <input className={inp+' flex-1'} dir="ltr" value={prayerAudioOverrides[pk]||''} onChange={e=>setPrayerAudioOverrides(p=>({...p,[pk]:e.target.value}))} placeholder={`افتراضي مدمج: ${pv.url}`}/>
-                  <button type="button" onClick={()=>previewAdhanSound('cairo_abdulbasit','voice',undefined,pk)} className="rounded-xl bg-brand/10 px-2.5 py-1.5 font-bold text-brand">استماع 🔊</button>
+                  <button type="button" onClick={()=>previewAdhanSound('cairo_abdulbasit','voice',undefined,pk,prayerAudioOverrides[pk])} className="rounded-xl bg-brand/10 px-2.5 py-1.5 font-bold text-brand">استماع 🔊</button>
                 </div>)}
               </div>
               <div className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
                 <p className="text-xs font-extrabold text-nile dark:text-mint">نغمات إشعارات التطبيق المتاحة للمستخدم:</p>
+                {!APP_TONES.some(t=>t.id!=='default')&&<p className="text-xs">مفيش نغمات إضافية متاحة دلوقتي — النغمة الافتراضية للموبايل بس، ومفيش نغمة تتقفل أو تتفتح من هنا.</p>}
                 <div className="flex flex-wrap gap-2">
                   {APP_TONES.filter(t=>t.id!=='default').map(t=>{
                     const off=disabledTones.includes(t.id)
