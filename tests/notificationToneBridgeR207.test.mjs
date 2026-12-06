@@ -24,6 +24,7 @@ const load=async path=>{
  source=source.replace(/^import .*localDateKey.*$/m,'const localDateKey=()=>{},prayerInstant=()=>{},upcomingPrayerDays=()=>[]')
  source=source.replace(/^import .*HEALTH_FEATURES.*$/m,'const HEALTH_FEATURES=true')
  source=source.replace(/^import .*LocalNotifications.*$/m,'const LocalNotifications=globalThis.__tonePlugin')
+  source=source.replace(/^import .*dailyEvents.*$/m,'const buildDailyEvents=()=>[]')
  // reminders.js reads the tone table from notificationPrefs; a data: module cannot resolve a relative
  // import, so hand it the already-loaded module's table instead.
  source=source.replace(/^import \{ APP_TONES \}.*$/m,'const APP_TONES=globalThis.__APP_TONES')

@@ -48,7 +48,11 @@ test('sender carries only Ahmed-approved fixed strings and no Play link', () => 
   assert.doesNotMatch(sc, /PENDING_COPY|TITLE_TEMPLATE|whatsnew/)
   assert.doesNotMatch(sc, /PLAY_URL|openUrl|play\.google\.com/)
   assert.match(sc, /topic: TOPIC/)
-  assert.match(sc, /channel_id: 'rafeeq_updates'/)
+  // Re-pinned: the sender now holds the channel name in one constant and passes it to channel_id, so the
+  // assertion reads the constant and the field that consumes it. It still fails if the value changes, because
+  // the constant itself is pinned here. Same channel, same value, one hop.
+  assert.match(sc, /const CHANNEL = 'rafeeq_updates'/)
+  assert.match(sc, /channel_id: CHANNEL/)
   assert.match(sc, /rafeeq-22196/)
 })
 test('publish job sends the push only after the public APK is verified live', () => {

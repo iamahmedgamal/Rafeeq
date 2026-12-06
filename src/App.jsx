@@ -28,6 +28,8 @@ import { dismissActiveModal, hasActiveModal, hasPendingModalBack } from './utils
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from './utils/familyCard'
 import AiAssistant from './components/AiAssistant'
 import { autoScheduleStartupReminders, notifyAppUpdate, requestAllNotificationPermissions } from './utils/notificationPrefs'
+import { dueLiveNotice } from './utils/liveNotices'
+import { readCachedPrayerSchedule } from './utils/prayerSchedule'
 import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
@@ -84,7 +86,7 @@ import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import FirstRunPermissions from './components/FirstRunPermissions'
 import {useAppLang} from './utils/i18n'
-import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,getAdvicePolicy,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
+import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,scheduleTestNotification,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
 import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnReferral,ownReferral} from './utils/referralLink'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
@@ -1109,6 +1111,27 @@ export default function SuperApp({theme,setTheme}){
   const [pushBusy,setPushBusy]=useState(false)
   const [pushStatus,setPushStatus]=useState('')
   const [pushDeniedHelp,setPushDeniedHelp]=useState(false)
+  // Live in-app notices. While the app is open, Android draws no push, and a person who has just opened
+  // Rafeeq does not need one: the right surface is the one thing that is true at this minute - a prayer
+  // that has just come in, the adhkar window, tonight's fast. Each notice carries a key, so it is shown
+  // once and never repeated.
+  const [liveNotice,setLiveNotice]=useState(null)
+  useEffect(()=>{
+    let alive=true
+    const tick=()=>{
+      try{
+        const {snapshot,calendar}=readCachedPrayerSchedule()
+        if(!snapshot?.timings)return
+        let templates=DEFAULT_SMART_TEMPLATES
+        try{const cached=JSON.parse(localStorage.getItem('rfq_smart_templates')||'null');if(Array.isArray(cached)&&cached.length)templates=cached}catch{}
+        const notice=dueLiveNotice({now:new Date(),snapshot,calendar,templates,prefs:getNotifPrefs(),seenKey:ls.get('rfq_live_notice_seen')||''})
+        if(alive&&notice){setLiveNotice(notice);ls.set('rfq_live_notice_seen',notice.key)}
+      }catch{}
+    }
+    tick()
+    const timer=setInterval(tick,60000)
+    return()=>{alive=false;clearInterval(timer)}
+  },[])
   const [recentTabs,setRecentTabs]=useState(()=>pushRecentSection(ls.getJson('rfq_recent_tabs',[]),''))
   const [visited,setVisited]=useState(()=>{const v=ls.getJson('rafeeq_visited_tabs',[]);return Array.isArray(v)?v:[]})
   const ticketSource=useMyTickets(),myTickets=ticketSource.items,inbox=useInbox(),[seenPop,setSeenPop]=useState(()=>{const v=ls.getJson('rfq_seen_pop',[]);return Array.isArray(v)?v:[]})
@@ -1486,11 +1509,20 @@ export default function SuperApp({theme,setTheme}){
     </div>}
     {notice&&<div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">{notice}</div>}
 
+    {liveNotice&&<div className="mb-4 flex items-start gap-2 rounded-3xl border border-brand/30 bg-white p-4 shadow-sm dark:border-brand/40 dark:bg-night-2">
+      <Bell size={17} className="mt-0.5 shrink-0 text-emerald"/>
+      <button type="button" onClick={()=>{const dest=liveNotice.targetTab;setLiveNotice(null);if(dest&&VALID_TABS.includes(dest)){setTab(dest);ls.set('rfq_last_tab',dest)}}} className="min-w-0 flex-1 text-start">
+        <p className="text-sm font-bold text-nile dark:text-white">{liveNotice.title}</p>
+        {liveNotice.body?<p className="mt-0.5 text-xs leading-5 text-slate-600 dark:text-slate-300">{liveNotice.body}</p>:null}
+      </button>
+      <button type="button" aria-label="إغلاق" onClick={()=>setLiveNotice(null)} className="shrink-0 rounded-lg p-1 text-slate-400"><X size={15}/></button>
+    </div>}
+
     {pushPrompt&&!themeIntro&&tab==='home'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-      <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>تفعيل إشعارات رفيق</h3>
-      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{(HEALTH_FEATURES?'عشان تستفيد بكل الخدمات وتوصلك تذكيرات الأدوية والتطعيمات وتجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.':'عشان تستفيد بكل الخدمات وتوصلك تذكيرات تجديد مستنداتك في ميعادها، اسمح للتطبيق بالإشعارات.')}</p>
+      <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>خليك على علم — من غير ما تفتح رفيق</h3>
+      <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{HEALTH_FEATURES?'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، وتذكيرات الأدوية والتطعيمات، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.':'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.'}</p>
       <div className="flex gap-2">
-        <button disabled={pushBusy} onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-60">{pushBusy?'جاري التفعيل...':'سماح بالإشعارات'}</button>
+        <button disabled={pushBusy} onClick={askSystemPush} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-60">{pushBusy?'جاري التفعيل...':'اسمح بالإشعارات'}</button>
         <button disabled={pushBusy} onClick={()=>{setPushPrompt(false);ls.set('push_prompt_snooze',String(Date.now()+7*86400000));ls.set('push_prompt_shown','')}} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-semibold dark:bg-slate-700 disabled:opacity-60">مش دلوقتي</button>
       </div>
       {pushStatus&&<p role="status" className="mt-2 text-xs font-semibold leading-5 text-brand dark:text-mint">{pushStatus}</p>}
@@ -1498,10 +1530,11 @@ export default function SuperApp({theme,setTheme}){
 
     {pushDeniedHelp&&!themeIntro&&tab==='home'&&<div className="mb-4 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-xs leading-6 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
       <div className="flex items-start justify-between gap-2">
-        <p className="font-bold">الإشعارات مش مفعّلة على موبايلك</p>
+        <p className="font-bold">الإشعارات مقفولة على موبايلك</p>
         <button onClick={()=>{setPushDeniedHelp(false);ls.set('push_denied_seen','1')}}><X size={15}/></button>
       </div>
-      <p className="mt-1">{(HEALTH_FEATURES?"عشان توصلك تذكيرات الأدوية ومواعيد المستندات":"عشان توصلك تذكيرات مواعيد المستندات")}: افتح إعدادات الجهاز &gt; التطبيقات &gt; رفيق (أو إعدادات الموقع في المتصفح) &gt; الإشعارات، واسمح بها يدوياً. وتقدر ترجع تفعّلها في أي وقت من تبويب "حسابي".</p>
+      <p className="mt-1">من غير إذن الإشعارات، الصلاة والأذكار وتذكير صيام بكرة مش هيوصلوك وانت مش فاتح التطبيق. باقي رفيق شغال عادي زي ما هو. لو عايز تفعّلها: إعدادات الموبايل &gt; التطبيقات &gt; رفيق &gt; الإشعارات (أو إعدادات الموقع في المتصفح)، أو من هنا في أي وقت.</p>
+      <p className="mt-1">{isNative()?'التنبيهات جوّه التطبيق هتفضل شغالة وانت فاتحه.':'ولو المتصفح مش بيدعم إشعارات الخلفية، هتفضل التنبيهات جوّه التطبيق بس وانت فاتحه.'}</p>
       {isNative()&&<button type="button" onClick={()=>{openNotificationSettings();setPushDeniedHelp(false);ls.set('push_denied_seen','1')}} className="mt-2 rounded-xl bg-amber-900 px-3.5 py-2 text-xs font-bold text-white dark:bg-amber-200 dark:text-amber-950">افتح إعدادات الإشعارات</button>}
     </div>}
 

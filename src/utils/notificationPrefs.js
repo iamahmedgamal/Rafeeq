@@ -3,8 +3,15 @@ import {HEALTH_FEATURES} from './features.js'
 import { ANDROID_NOTIFICATION_BRAND } from './notificationBrand.js'
 import { localDateKey, prayerInstant, upcomingPrayerDays } from './prayerCalendar.js'
 import { LocalNotifications } from '@capacitor/local-notifications'
+import { buildDailyEvents } from './dailyEvents.js'
 const KEY='rfq_notif_prefs'
 const REMOTE_AUDIO_KEY='rfq_remote_audio_cfg'
+// How far ahead prayer, adhkar and fasting alerts are scheduled, on every app open. Thirty days is
+// where the cached prayer calendar and Android's own ceiling meet: an app can hold about 500 pending
+// alarms (AlarmManager throws past that), and this horizon keeps Rafeeq near 280 including the adhkar
+// and fasting events. The prayer cache only carries the current and the next month in any case, so a
+// longer horizon would schedule nothing extra.
+export const PRAYER_HORIZON_DAYS=30
 // Legacy channel IDs retained for migration/purge on upgrade: rafeeq_family_v1, rafeeq_prayer_voice_fajr_v4
 export const LEGACY_NOTIFICATION_CHANNELS=[
   'rafeeq_family_v1',
@@ -412,15 +419,21 @@ export async function scheduleWorshipNotifications(timings,calendar=[],snapshot=
   return prayerNotificationUpdate
 }
 
-const prayerNotificationIds=[9101,9102,9103,9104,9105,9106,...Array.from({length:35},(_,i)=>9200+i),...Array.from({length:14},(_,i)=>9400+i)]
-// True once the morning and evening adhkar reminders were scheduled on Fajr and Maghrib. While it
-// is false the fixed-hour templates keep firing, so a device that cannot take the anchored ones
-// still gets its reminders.
+// Slots: the five prayers per day for PRAYER_HORIZON_DAYS (10000+), the adhkar and fasting events for
+// the same days (9400+ and 9500+), the single-day prayer slots, and the 9200 block older builds used.
+const prayerNotificationIds=[9101,9102,9103,9104,9105,9106,...Array.from({length:35},(_,i)=>9200+i),...Array.from({length:60},(_,i)=>9400+i),...Array.from({length:61},(_,i)=>9500+i),...Array.from({length:150},(_,i)=>10000+i)]
+// True once the morning and evening adhkar reminders were scheduled on the prayer they follow.
+// While it is false the fixed-hour templates keep firing, so a device that cannot take the
+// anchored ones still gets its reminders.
 let adhkarAnchoredScheduled=false
+// True once the fasting reminder is driven by the day itself (utils/dailyEvents.js). While it is
+// false the older Monday/Thursday templates keep firing.
+let fastingEventsScheduled=false
 
 async function writeWorshipNotifications(timings,calendar,snapshot){
   const ln=getLN()
   adhkarAnchoredScheduled=false
+  fastingEventsScheduled=false
   if(!ln||!timings)return false
   try{
     const perm=await ln.checkPermissions()
@@ -433,7 +446,7 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
     const notifs=[]
     const timezone=snapshot.timezone||'Africa/Cairo'
     const dateKey=snapshot.dateKey||localDateKey(new Date(),timezone)
-    const days=upcomingPrayerDays(calendar.length?calendar:[{dateKey,timings,timezone}])
+    const days=upcomingPrayerDays(calendar.length?calendar:[{dateKey,timings,timezone}],new Date(),PRAYER_HORIZON_DAYS)
     for(const [dayIndex,day] of days.entries())for(const [prayerIndex,[k,label]] of map.entries()){
       const mode=prefs.prayers?.[k]||'adhan'
       if(mode==='off')continue
@@ -443,7 +456,7 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
       const useSound=mode==='adhan'&&prefs.adhanStyle!=='silent'
       const ch=useSound?adhanChannelFor(prefs.muezzin,prefs.adhanStyle,k,vib):{id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
       notifs.push({
-        id:9200+dayIndex*5+prayerIndex,
+        id:10000+dayIndex*5+prayerIndex,
         ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
         title:`حان الآن وقت صلاة ${label}`,
         body:'حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.',
@@ -452,33 +465,48 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
         extra: { targetTab: 'worship' }
       })
     }
-    // Morning and evening adhkar follow the two prayer times the app already computed: the morning
-    // set from Fajr and the evening set from Maghrib, so the reminder moves with the season and the
-    // city instead of sitting at 07:30 and 16:30. The fixed-hour templates remain the fallback.
+    // Worship reminders that follow a real event. One builder (utils/dailyEvents.js) decides what is
+    // true about a day: the adhkar wait for the prayer to be prayed, and the fasting reminder goes out
+    // only on the night before a day that is actually a fast. The fixed-hour templates stay as the
+    // fallback for a device that cannot establish the Hijri date.
     const smartMode=prefs.smartAdhkar||'off'
-    if(smartMode!=='off'&&getAdvicePolicy().enabled){
-      let templates=DEFAULT_SMART_TEMPLATES
-      try{const cached=JSON.parse(localStorage.getItem('rfq_smart_templates')||'null');if(Array.isArray(cached)&&cached.length)templates=cached}catch{}
-      const vibAdhkar=prefs.vibration!==false
-      const adhkarCh=smartMode==='silent'?{id:withVibSuffix('rafeeq_adhan_silent_v3',vibAdhkar),sound:undefined}:appToneChannelFor(prefs.appTone||'default',vibAdhkar)
+    const fastingMode=prefs.smartFasting||'off'
+    const policy=getAdvicePolicy()
+    let templates=DEFAULT_SMART_TEMPLATES
+    try{const cached=JSON.parse(localStorage.getItem('rfq_smart_templates')||'null');if(Array.isArray(cached)&&cached.length)templates=cached}catch{}
+    const built=buildDailyEvents({days,calendar,snapshot:{...snapshot,timezone},templates:templates.filter(t=>t&&t.enabled!==false&&t.prayerAnchor),now:new Date()})
+    fastingEventsScheduled=policy.enabled&&built.usable
+    const vibAdvice=prefs.vibration!==false
+    if(policy.enabled&&smartMode!=='off'){
+      const adhkarCh=smartMode==='silent'?{id:withVibSuffix('rafeeq_adhan_silent_v3',vibAdvice),sound:undefined}:appToneChannelFor(prefs.appTone||'default',vibAdvice)
       let anchored=0
-      for(const [dayIndex,day] of days.entries())for(const [anchor,slot] of [['Fajr',0],['Maghrib',1]]){
-        const tpl=templates.find(t=>t&&t.enabled!==false&&t.prayerAnchor===anchor)
-        if(!tpl)continue
-        const at=prayerInstant(day.dateKey,day.timings?.[anchor],day.timezone)
-        if(!at||at<=new Date())continue
+      for(const ev of built.events.filter(e=>e.slot==='adhkarMorning'||e.slot==='adhkarEvening')){
         notifs.push({
-          id:9400+dayIndex*2+slot,
+          id:9400+ev.dayIndex*2+(ev.slot==='adhkarEvening'?1:0),
           ...ANDROID_NOTIFICATION_BRAND,channelId:adhkarCh.id,
-          title:tpl.title||'رفيق',
-          body:tpl.body||'',
-          schedule:{at,allowWhileIdle:true},
+          title:ev.title||'رفيق',
+          body:ev.body||'',
+          schedule:{at:ev.at,allowWhileIdle:true},
           sound:adhkarCh.sound,
-          extra:{ targetTab:tpl.targetTab||'worship', worshipIntent:tpl.worshipIntent||null }
+          extra:ev.extra||{targetTab:'worship'}
         })
         anchored++
       }
       adhkarAnchoredScheduled=anchored>0
+    }
+    if(fastingEventsScheduled&&fastingMode!=='off'&&!isWithinQuietHours(21,0,prefs.quietHours)){
+      const fastCh=fastingMode==='silent'?{id:withVibSuffix('rafeeq_adhan_silent_v3',vibAdvice),sound:undefined}:appToneChannelFor(prefs.appTone||'default',vibAdvice)
+      for(const ev of built.events.filter(e=>e.slot==='fasting')){
+        notifs.push({
+          id:9500+ev.dayIndex,
+          ...ANDROID_NOTIFICATION_BRAND,channelId:fastCh.id,
+          title:ev.title||'رفيق',
+          body:ev.body||'',
+          schedule:{at:ev.at,allowWhileIdle:true},
+          sound:fastCh.sound,
+          extra:{targetTab:'worship'}
+        })
+      }
     }
     // id 9106 (a nightly repeating fasting notice) is only cancelled now; Monday/Thursday reminders come from the smart templates
     if(notifs.length){
@@ -563,7 +591,7 @@ export async function scheduleSmartNotifications(customTemplates=null){
     const soundCh=appToneChannelFor(prefs.appTone||'default',vib)
     const silentCh={id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
     const notifs=[]
-    const active=!getAdvicePolicy().enabled?[]:pickAdviceTemplates(list.slice(0,35).filter(t=>t&&t.enabled!==false&&(prefs[t.cat||'smartGeneral']||'off')!=='off'&&!(t.prayerAnchor&&adhkarAnchoredScheduled)))
+    const active=!getAdvicePolicy().enabled?[]:pickAdviceTemplates(list.slice(0,35).filter(t=>t&&t.enabled!==false&&(prefs[t.cat||'smartGeneral']||'off')!=='off'&&!(t.prayerAnchor&&adhkarAnchoredScheduled)&&!(fastingEventsScheduled&&String(t.id||'').startsWith('fasting_'))))
     active.forEach((tpl,idx)=>{
       if(!tpl||tpl.enabled===false)return
       const catKey=tpl.cat||'smartGeneral'

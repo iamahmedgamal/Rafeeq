@@ -33,11 +33,14 @@ export function prayerInstant(dateKey, time, timezone = deviceTimeZone()) {
   } catch { return null }
 }
 
-export function upcomingPrayerDays(days, now = new Date()) {
+// `limit` is how many upcoming days to return. Seven is the default the screens use; the notification
+// scheduler asks for a longer horizon (see PRAYER_HORIZON_DAYS in utils/notificationPrefs.js).
+export function upcomingPrayerDays(days, now = new Date(), limit = 7) {
+  const keep = Number.isSafeInteger(limit) && limit > 0 ? limit : 7
   return (Array.isArray(days) ? days : []).filter(day => {
     const end = prayerInstant(day.dateKey, '23:59', day.timezone)
     return end && end > now
-  }).sort((a,b)=>a.dateKey.localeCompare(b.dateKey)).slice(0,7)
+  }).sort((a,b)=>a.dateKey.localeCompare(b.dateKey)).slice(0,keep)
 }
 
 export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo', method = null }, now = new Date(), signal) {

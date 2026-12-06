@@ -22,6 +22,7 @@ const load=async()=>{
   source=source.replace(/^import .*ANDROID_NOTIFICATION_BRAND.*$/m,"const ANDROID_NOTIFICATION_BRAND={smallIcon:'ic',largeIcon:'ic',iconColor:'#0F766E'}")
   source=source.replace(/^import .*prayerCalendar.*$/m,'const localDateKey=()=>{},prayerInstant=()=>{},upcomingPrayerDays=()=>[]')
   source=source.replace(/^import .*@capacitor\/local-notifications.*$/m,'const LocalNotifications={schedule:async()=>({}),cancel:async()=>({}),getPending:async()=>({notifications:[]}),checkPermissions:async()=>({display:\'granted\'}),requestPermissions:async()=>({display:\'granted\'}),createChannel:async()=>({})}')
+  source=source.replace(/^import .*dailyEvents.*$/m,'const buildDailyEvents=()=>[]')
   return import('data:text/javascript;base64,'+Buffer.from(source,'utf8').toString('base64'))
 }
 const prefs=await load()
