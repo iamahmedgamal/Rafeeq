@@ -79,7 +79,7 @@ test('the screen can name the city the times are for, in Arabic', async () => {
   assert.equal(sa.cityName, 'جدة')
   assert.equal(sa.countryName, 'السعودية')
   const mt = prayerLocation('', null, 'MT')
-  assert.equal(mt.cityName, '', 'Malta has no city name and must fall back to the country alone')
+  assert.equal(mt.cityName, 'سان باول إل بحر')
   const eg = prayerLocation('', null, 'EG')
   assert.equal(eg.cityName, 'القاهرة')
   for (const [code, , , , , city] of PRAYER_COUNTRIES) {
