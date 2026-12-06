@@ -240,6 +240,20 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
               {(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
                 if(opts.length>=2&&known.length)return <div data-testid="service-options" className="grid grid-cols-2 gap-2">{opts.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex flex-col items-start gap-1 rounded-2xl border px-3 py-2 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile dark:text-white':'border-slate-200 bg-white dark:border-night-line dark:bg-night-2')}><span className="font-extrabold">{o.label}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span>}{o.duration&&<span className="text-slate-500 dark:text-slate-400">{o.duration}</span>}{channelBadge(o.channel)&&<span className="rounded-full bg-mint-wash px-2 py-0.5 font-bold text-nile dark:bg-brand/20 dark:text-mint">{channelBadge(o.channel)}</span>}</button>})}</div>
                 if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service-options" className="rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{[o.label,channelBadge(o.channel)||channelBadge(chan),o.fee,o.duration].filter(Boolean).join(' · ')}{o.feeTag&&<span className="ms-1 text-amber-700 dark:text-gold">({o.feeTag})</span>}</p>}
+                // A chosen request type with no price of its own must not erase the tariff the service publishes.
+                // Only rows that open with an amount and a currency word count as prices: real-estate-tax publishes
+                // percentages and exemption thresholds, and those in a two-column fee grid read as fees.
+                // integrated-card / تجديد is excluded by name: its own note says «تذكر الصفحتان 50 جنيهًا إداريًا
+                // دون تاريخ تعريفة واضح، فلا نعرضه كسعر حالي أو إجمالي ولا ننقل حسابًا أو كود دفع», so its base
+                // rows (50 and 110) must not appear as a price column. tax-card-extract's «بدون رسوم» is scoped in
+                // its own label to الإصدار لأول مرة, so it is not the fee for تجديد أو بدل فاقد أو تالف and stays out.
+                const priceOf=o=>/^\s*\d[\d.,]*\s*(جنيه|جنيهًا|جنيهات)/.test(o.fee)&&!o.fee.includes('%')
+                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,feesOf(cur,null)).filter(o=>o.fee&&priceOf(o))
+                if(tariff.length)return <div data-testid="service-options-tariff" className="space-y-2">
+                  <p className="text-xs font-bold text-nile dark:text-white">التعريفة الرسمية للخدمة</p>
+                  <div className="grid grid-cols-2 gap-2">{tariff.map(o=><div key={o.idx} className="flex flex-col items-start gap-1 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-start text-xs dark:border-night-line dark:bg-night-2"><span className="font-extrabold">{o.label}</span><span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span></div>)}</div>
+                  <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">الرسوم النهائية بتختلف حسب حالتك، فاسأل المكتب قبل ما تدفع.{where&&(' · المكان: '+where)}</p>
+                </div>
                 return <p data-testid="service-options-unknown" className="text-xs leading-6 text-slate-500 dark:text-slate-400">{[channelBadge(chan)&&(channelBadge(chan)+(chanNote?': '+chanNote:'')),'الرسوم والمدة: اسأل المكتب',where&&('المكان: '+where)].filter(Boolean).join(' · ')}</p>})()}
             </>
           })()}
