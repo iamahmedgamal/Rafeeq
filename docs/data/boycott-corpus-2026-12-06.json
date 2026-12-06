@@ -50606,6 +50606,139 @@
    "action": "add",
    "display": "حليب خالي الدسم ٠,٥%",
    "note": "Barcode 6223000350201 passes the EAN check digit. Open Food Facts records it under the brand string \"جهينه\" and the country Egypt. Verdict, owner and tier are brand row BX289-002's, inherited unchanged; no barcode source decided a verdict."
+  },
+  {
+   "id": "BX540-1489",
+   "type": "product",
+   "barcode": "8718951358874",
+   "name": "AJAX glass cleaning spray Triple Action 750ml (Egypt)",
+   "brand": "AJAX",
+   "brand_row": "BX175-002",
+   "bo": "yes",
+   "owner": "Colgate-Palmolive (US)",
+   "tier": "us-parent-rule",
+   "display": "glass cleaning spray Triple Action 750ml",
+   "sources": [
+    "https://world.openfoodfacts.org/product/8718951358874"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "note": "Barcode 8718951358874 passes the check digit. Open Food Facts records it under the brand string \"AJAX\" and the country Egypt, with the product name \"Ajax glass cleaning spray Triple Action 750ml\". Verdict, owner and tier are brand row BX175-002's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name, not the brand."
+  },
+  {
+   "id": "BX540-1490",
+   "type": "product",
+   "barcode": "71729466",
+   "name": "American Garden Apple cider (Egypt)",
+   "brand": "American Garden",
+   "brand_row": "BX284-004",
+   "bo": "yes",
+   "owner": "GEMCO, Global Export Marketing Co. (New York, USA)",
+   "tier": "us-parent-rule",
+   "display": "Apple cider",
+   "sources": [
+    "https://world.openfoodfacts.org/product/71729466"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "note": "Barcode 71729466 passes the check digit. Open Food Facts records it under the brand string \"American Garden\" and the country Egypt, with the product name \"Apple cider\". Verdict, owner and tier are brand row BX284-004's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name, not the brand."
+  },
+  {
+   "id": "BX540-1491",
+   "type": "product",
+   "barcode": "0032894022189",
+   "name": "Americana Peeled fava beans with chili (Egypt)",
+   "brand": "Americana",
+   "brand_row": "BX312-004",
+   "bo": "yes",
+   "owner": "Americana Group (Kuwait-origin, Dubai-based; Adeptio and Saudi PIF shareholders), frozen fruit and vegetable plants in Egypt",
+   "tier": "egypt-boycott-americana",
+   "display": "Peeled fava beans with chili",
+   "sources": [
+    "https://world.openfoodfacts.org/product/0032894022189"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "note": "Barcode 0032894022189 passes the check digit. Open Food Facts records it under the brand string \"Americana\" and the country Egypt, with the product name \"Peeled fava beans with chili\". Verdict, owner and tier are brand row BX312-004's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name, not the brand."
+  },
+  {
+   "id": "BX540-1492",
+   "type": "product",
+   "barcode": "0689304250009",
+   "name": "Anastasia Beverly Hills Loose Setting Powder Shade Translucent Sealed (Egypt)",
+   "brand": "Anastasia Beverly Hills",
+   "brand_row": "MIG462-006",
+   "bo": "yes",
+   "owner": "Anastasia Beverly Hills, Inc. (private) (US)",
+   "tier": "us-parent-rule",
+   "display": "Loose Setting Powder Shade Translucent Sealed",
+   "sources": [
+    "https://world.openfoodfacts.org/product/0689304250009"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "note": "Barcode 0689304250009 passes the check digit. Open Food Facts records it under the brand string \"Anastasia Beverly Hills\" and the country Egypt, with the product name \"Anastasia Beverly Hills Loose Setting Powder Shade Translucent Sealed\". Verdict, owner and tier are brand row MIG462-006's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name, not the brand."
+  },
+  {
+   "id": "BX540-1493",
+   "type": "product",
+   "barcode": "0016500535362",
+   "name": "Bayer Citracal calcium cupplement (Egypt)",
+   "brand": "Bayer",
+   "brand_row": "BX214-001",
+   "bo": "yes",
+   "owner": "Bayer AG (Germany)",
+   "tier": "israeli-registered-subsidiary",
+   "display": "Citracal calcium cupplement",
+   "sources": [
+    "https://world.openfoodfacts.org/product/0016500535362"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "note": "Barcode 0016500535362 passes the check digit. Open Food Facts records it under the brand string \"Bayer\" and the country Egypt, with the product name \"Citracal calcium cupplement\". Verdict, owner and tier are brand row BX214-001's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name, not the brand."
+  },
+  {
+   "id": "BX540-1494",
+   "type": "product",
+   "barcode": "6221007038757",
+   "name": "Bonjorno Cappuccino Double Shot (Egypt)",
+   "brand": "Bonjorno",
+   "brand_row": "BX84-001",
+   "bo": "yes",
+   "owner": "Nestle SA (boycotted) - Nestle's own press release: acquired Caravan Marketing Company SAE, owner of the Bonjorno brand (2017); inaugurated Bonjorno coffee factory in Egypt (2019)",
+   "tier": "owner-ruling",
+   "display": "Cappuccino Double Shot",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6221007038757"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "note": "Barcode 6221007038757 passes the check digit. Open Food Facts records it under the brand string \"Bonjorno\" and the country Egypt, with the product name \"Cappuccino Double Shot\". Verdict, owner and tier are brand row BX84-001's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name, not the brand."
+  },
+  {
+   "id": "BX540-1495",
+   "type": "product",
+   "barcode": "6222027800034",
+   "name": "CALIFORNIA GARDEN WHOLE KERNEL SWEET CORN (Egypt)",
+   "brand": "CALIFORNIA GARDEN",
+   "brand_row": "BX301-003",
+   "bo": "yes",
+   "owner": "Americana Foods / Americana Solutions (Americana Group), acquired 2024",
+   "tier": "egypt-boycott-americana",
+   "display": "WHOLE KERNEL SWEET CORN",
+   "sources": [
+    "https://world.openfoodfacts.org/product/6222027800034"
+   ],
+   "price_source": null,
+   "checkedAt": "2026-12-06",
+   "action": "add",
+   "note": "Barcode 6222027800034 passes the check digit. Open Food Facts records it under the brand string \"CALIFORNIA GARDEN\" and the country Egypt, with the product name \"WHOLE KERNEL SWEET CORN\". Verdict, owner and tier are brand row BX301-003's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name, not the brand."
   }
  ],
  "batch": "BX522",
