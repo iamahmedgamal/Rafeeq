@@ -4,7 +4,7 @@ import TransportPrices from './TransportPrices'
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { gizaBusRows } from '../utils/gizaLines'
 import { showsFare } from '../utils/fareDisplay'
-import { BusFare, BusRouteDetail, BusDocument } from './BusRowParts'
+import { BusFare, BusFareDetails, BusRouteDetail, BusDocument } from './BusRowParts'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch } from '../utils/transitHubs'
@@ -552,14 +552,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           {allBuses.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase())).map(b=>(
             <div key={b.id||`${b.no}|${b.from}|${b.to}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
               <div className="flex items-center justify-between gap-2">
-                <span className="rounded-lg bg-nile px-2 py-0.5 text-xs font-extrabold text-brass" dir="ltr">{b.no}</span>
+                <span className="max-w-[52%] shrink-0 rounded-lg bg-nile px-2 py-0.5 text-center text-xs font-extrabold leading-4 text-brass" dir="ltr">{b.no}</span>
                 <BusFare row={b}/>
               </div>
               {String(b.route||'').trim()&&<p className="text-xs text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>}
               <BusRouteDetail row={b}/>
               <BusDocument row={b}/>
               {!b.contentEdit&&b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}
-              {b.fareSourceNote&&<details className="text-xs text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">عن المصدر</summary><p className="mt-1 leading-5">{b.fareSourceNote}</p></details>}
+              <BusFareDetails row={b}/>
               {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
               {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="ltr" className="whitespace-nowrap">{dmy(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
               {b.unconfirmed&&!b.contentEdit&&<p data-testid="bus-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من التشغيل قبل التحرك.</p>}

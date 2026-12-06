@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { fareDisplay, showsFare, SHOW_DATED_SOURCE_FARES } from '../src/utils/fareDisplay.js'
+import { fareDisplay, fareDocumentDate, splitPrintedFare, fareAmountChunks, showsFare, SHOW_DATED_SOURCE_FARES } from '../src/utils/fareDisplay.js'
 import { PUBLIC_BUSES } from '../src/data/transit.js'
 import { gizaBusRows } from '../src/utils/gizaLines.js'
 
@@ -10,6 +10,8 @@ test('a fare prints only with the document date and its source on the row', () =
   const ok = fareDisplay(dated)
   assert.equal(ok.state, 'sourced')
   assert.equal(ok.text, '9.50 ج')
+  assert.equal(ok.amount, '9.50 ج')
+  assert.equal(ok.note, '')
   assert.equal(ok.date, '2026-03-10')
   assert.equal(ok.source, 'https://example.test/doc')
   assert.equal(showsFare(dated), true)
@@ -20,11 +22,64 @@ test('a fare prints only with the document date and its source on the row', () =
   assert.equal(fareDisplay({ ...dated, source: '' }).state, 'unverified')
 })
 
+test('a fare prints the date of its own document and never borrows the route document date', () => {
+  const routeDoc = { fare: '13 ج', sourceDocumentDate: '2025-10-20', source: 'https://example.test/route.pdf' }
+  const withOwnDate = fareDisplay({ ...routeDoc, fareSource: 'https://example.test/fare.pdf', fareSourceDocumentDate: '2026-03-10' })
+  assert.equal(withOwnDate.state, 'sourced')
+  assert.equal(withOwnDate.date, '2026-03-10')
+
+  const withoutOwnDate = fareDisplay({ ...routeDoc, fareSource: 'https://example.test/fare.pdf' })
+  assert.equal(withoutOwnDate.state, 'sourced')
+  assert.equal(withoutOwnDate.date, '')
+  assert.equal(withoutOwnDate.dateMissing, true)
+  assert.notEqual(withoutOwnDate.date, '2025-10-20')
+  assert.equal(fareDocumentDate({ ...routeDoc, fareSource: 'https://example.test/fare.pdf' }), '')
+
+  const badOwnDate = fareDisplay({ ...routeDoc, fareSource: 'https://example.test/fare.pdf', fareSourceDocumentDate: '10 مارس 2026' })
+  assert.equal(badOwnDate.date, '')
+  assert.equal(badOwnDate.dateMissing, true)
+
+  assert.equal(fareDisplay(routeDoc).date, '2025-10-20')
+})
+
+test('the row prints the amount and the note travels with the disclosure, unshortened', () => {
+  const printed = '25 - 13 (كما وردت في وثيقة «الخطوط العاملة على وسيلة الأتوبيس»، 12 مارس 2026؛ القيمتان مطبوعتان بلا تعيين عادي/مكيف)'
+  const row = {
+    fare: printed,
+    source: 'https://example.test/route.pdf',
+    sourceDocumentDate: '2025-10-20',
+    fareSource: 'https://example.test/fare.pdf',
+    fareSourceDocumentDate: '2026-03-12',
+  }
+  const shown = fareDisplay(row)
+  assert.equal(shown.amount, '25 - 13')
+  assert.match(shown.note, /^\(كما وردت في وثيقة/)
+  assert.equal(shown.date, '2026-03-12')
+  assert.equal(`${shown.amount} ${shown.note}`, printed)
+
+  assert.deepEqual(splitPrintedFare('13 ج'), { amount: '13 ج', note: '' })
+  assert.deepEqual(splitPrintedFare('19 ج.م عادي / 25 ج.م مكيف (وثيقة محافظة القاهرة 2026)'), {
+    amount: '19 ج.م عادي / 25 ج.م مكيف',
+    note: '(وثيقة محافظة القاهرة 2026)',
+  })
+  assert.deepEqual(splitPrintedFare('من 8 ج حتى 25 ج حسب المسافة'), { amount: 'من 8 ج حتى 25 ج حسب المسافة', note: '' })
+})
+
+test('a fare pair is pinned so it cannot split, and words in the amount still wrap', () => {
+  assert.deepEqual(fareAmountChunks('25 - 13'), [{ text: '25 - 13', pin: true }])
+  assert.deepEqual(fareAmountChunks('13 ج'), [{ text: '13 ج', pin: true }])
+  const phrase = fareAmountChunks('من 8 ج حتى 25 ج حسب المسافة')
+  assert.ok(phrase.some(chunk => !chunk.pin), 'a printed phrase must stay wrappable')
+  assert.ok(phrase.every(chunk => chunk.text.length <= 14), JSON.stringify(phrase))
+  assert.deepEqual(fareAmountChunks('19 ج.م عادي / 25 ج.م مكيف').map(chunk => chunk.pin), [true, false, true, false])
+})
+
 test('a fare field that is not an amount never prints as a price', () => {
   for (const fare of ['غير مؤكد', 'حسب التعريفة', 'غير معلن', '—']) {
     const shown = fareDisplay({ ...dated, fare })
     assert.equal(shown.state, 'unverified', fare)
     assert.equal(shown.fare, '', fare)
+    assert.equal(shown.amount, '', fare)
   }
   assert.equal(fareDisplay({ ...dated, fare: '' }).state, 'unpublished')
   assert.equal(fareDisplay({}).state, 'unpublished')
@@ -49,28 +104,33 @@ test('the fare state of every row the grid renders', () => {
   const states = { published: 0, sourced: 0, reviewed: 0, unverified: 0, unpublished: 0 }
   let withStops = 0
   let endpointOnly = 0
+  let dateMissing = 0
+  let longestAmount = 0
+  let borrowedDates = 0
   for (const row of rows) {
     const shown = fareDisplay(row)
     states[shown.state] += 1
     if (Array.isArray(row.stops) && row.stops.length >= 2) withStops += 1
     if (row.endpointsOnly) endpointOnly += 1
-    if (shown.state === 'sourced') {
-      // Nothing prints a fare without its date and its link, and nothing prints a non-amount.
-      assert.match(shown.date, /^\d{4}-\d{2}-\d{2}$/)
+    if (shown.state === 'sourced' || shown.state === 'reviewed') {
       assert.match(shown.source, /^https:\/\//)
-      assert.match(shown.text, /\d/)
-      // A row that prints a fare also prints that current operation is unconfirmed.
+      assert.match(shown.amount, /\d/)
+      assert.ok(shown.amount.length <= 40, `${row.id} amount too long for the cell: ${shown.amount}`)
+      for (const chunk of fareAmountChunks(shown.amount)) assert.ok(chunk.text.length <= 14, `${row.id} pinned chunk too long: ${chunk.text}`)
+      longestAmount = Math.max(longestAmount, shown.amount.length)
+      if (shown.dateMissing) dateMissing += 1
+      else assert.match(shown.date, /^\d{4}-\d{2}-\d{2}$/)
+      if (row.fareSource && row.source && row.fareSource !== row.source && shown.date && shown.date === row.sourceDocumentDate) borrowedDates += 1
       assert.equal(row.currentOperationConfirmed === false || showsFare(row), true)
     }
     if (shown.state !== 'sourced' && shown.state !== 'reviewed') assert.equal(shown.fare, '')
   }
   assert.equal(states.sourced + states.reviewed + states.unverified + states.unpublished, rows.length)
-  console.log(`grid_rows=${rows.length} bundled=${PUBLIC_BUSES.length} giza=${gizaBusRows().length} fare_shown=${states.sourced + states.reviewed} (sourced=${states.sourced} reviewed=${states.reviewed}) fare_hidden_unverified=${states.unverified} fare_unpublished=${states.unpublished} stops_rows=${withStops} endpoint_only_rows=${endpointOnly}`)
+  assert.equal(borrowedDates, 0, 'no fare may print the route document date')
+  console.log(`grid_rows=${rows.length} bundled=${PUBLIC_BUSES.length} giza=${gizaBusRows().length} fare_shown=${states.sourced + states.reviewed} (sourced=${states.sourced} reviewed=${states.reviewed}) fare_hidden_unverified=${states.unverified} fare_unpublished=${states.unpublished} fare_date_missing=${dateMissing} longest_amount=${longestAmount} stops_rows=${withStops} endpoint_only_rows=${endpointOnly}`)
 })
 
 test('a row that prints a fare never lacks the unconfirmed line', () => {
-  // The grid prints «مسار في وثيقة مؤرخة، مش تأكيد تشغيل حالي» when currentOperationConfirmed is
-  // false or when a fare is shown. Every sourced row is covered by one of the two.
   for (const row of [...PUBLIC_BUSES, ...gizaBusRows()]) {
     if (!showsFare(row)) continue
     assert.equal(row.currentOperationConfirmed === false || showsFare(row), true, String(row.id))
