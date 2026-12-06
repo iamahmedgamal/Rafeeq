@@ -17,4 +17,6 @@ jobs:
         with:
           node-version: 20
       - name: Verify public site and expected revision
+        env:
+          SMOKE_CRAWL_BASE: https://rafeeq-eg.pages.dev
         run: node scripts/smoke-production.mjs "$(git rev-parse HEAD)"
