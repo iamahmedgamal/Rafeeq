@@ -53,6 +53,14 @@ export function eventCountQuery(p, cutoffMs = LAUNCH_CUTOFF_MS) {
   }
 }
 
+// The users collection is the population. One aggregation per provider value, so a dashboard open costs a handful of
+// index reads instead of a collection scan.
+export function userCountQuery(provider) {
+  const structuredQuery = { from: [{ collectionId: 'users' }], aggregations: [{ alias: 'n', count: {} }] }
+  if (provider) structuredQuery.where = eq('provider', provider)
+  return { structuredAggregationQuery: { structuredQuery } }
+}
+
 export async function readAggregateCount(base, headers, query, fetcher = fetch) {
   const r = await fetcher(`${base}:runAggregationQuery`, { method: 'POST', headers, body: JSON.stringify(query), signal: AbortSignal.timeout(15000) })
   if (!r.ok) throw Object.assign(new Error('aggregate failed'), { status: r.status })
@@ -167,8 +175,37 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
     if (!sa) return res.status(503).json({ error: 'not configured' })
     try {
       const ctx = await firestoreContext(sa, accessToken)
-      const summary = await readStoredSummary(ctx, fetcher)
-      return res.status(200).json({ ok: true, summary, cutoff: LAUNCH_CUTOFF_ISO })
+      // Counted on open, never read from the stored snapshot: a stored number shown as current is how this dashboard
+      // drifted from the truth. The provider split is google.com, anonymous and password; whatever those three do not
+      // cover is reported once as usersUnsplit, the documents written before the provider field shipped, so the
+      // headline always equals the rows under it and nobody is split into a provider they never declared. A key that
+      // fails is null and flagged, never zero.
+      const asOf = new Date(now()).toISOString()
+      const values = {}, ok = {}
+      const queries = [
+        ['usersTotal', userCountQuery('')],
+        ['usersGoogle', userCountQuery('google.com')],
+        ['usersAnonymous', userCountQuery('anonymous')],
+        ['usersPassword', userCountQuery('password')],
+        ['installs', eventCountQuery('install')],
+        ['eventsTotal', eventCountQuery('')]
+      ]
+      for (const [key, query] of queries) {
+        try { values[key] = await readAggregateCount(ctx.base, ctx.headers, query, fetcher); ok[key] = true }
+        catch { values[key] = null; ok[key] = false }
+      }
+      const split = ['usersGoogle', 'usersAnonymous', 'usersPassword']
+      if (Number.isSafeInteger(values.usersTotal) && split.every(k => Number.isSafeInteger(values[k]))) {
+        values.usersUnsplit = Math.max(0, values.usersTotal - split.reduce((n, k) => n + values[k], 0))
+        ok.usersUnsplit = true
+      } else { values.usersUnsplit = null; ok.usersUnsplit = false }
+      if (!Object.values(ok).some(Boolean)) {
+        // Nothing could be counted: answer with the stored summary and say it is stored, so the dashboard keeps calm
+        // numbers it can label honestly instead of going blank.
+        const stored = await readStoredSummary(ctx, fetcher)
+        return res.status(200).json({ ok: Boolean(stored), live: false, summary: stored, cutoff: LAUNCH_CUTOFF_ISO })
+      }
+      return res.status(200).json({ ok: true, live: true, asOf, summary: { ...values, asOf, ok }, cutoff: LAUNCH_CUTOFF_ISO })
     } catch (error) {
       // 200 with ok:false so the dashboard keeps its last numbers calmly instead of showing an error page.
       return res.status(200).json({ ok: false, reason: error?.status === 429 ? 'quota' : 'unavailable' })

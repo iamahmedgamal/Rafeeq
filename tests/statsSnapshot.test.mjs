@@ -47,12 +47,13 @@ test('event count queries are launch-bound aggregations', () => {
   assert.equal(q.structuredQuery.where.compositeFilter.filters[1].fieldFilter.value.timestampValue, '2026-12-02T19:43:00.000Z')
 })
 
-function harness({ stored = null, failAggregate = null, quotaOnRead = false } = {}) {
+function harness({ stored = null, failAggregate = null, quotaOnRead = false, failAll = false } = {}) {
   const calls = []
   let doc = stored
   const fetcher = async (url, init = {}) => {
     calls.push(`${init.method || 'GET'} ${url.split('/documents')[1] || url}`)
     if (url.includes(':runAggregationQuery')) {
+      if (failAll) return { ok: false, status: 500, json: async () => ({}) }
       const body = JSON.parse(init.body).structuredAggregationQuery.structuredQuery.where
       const p = body.compositeFilter?.filters?.[0]?.fieldFilter?.value?.stringValue || 'all'
       if (failAggregate === p) return { ok: false, status: 500, json: async () => ({}) }
@@ -111,16 +112,31 @@ test('quota exhaustion stops quietly with no write', async () => {
   assert.equal(r.body.skipped, 'quota'); assert.equal(h.calls.some(c => c.startsWith('PATCH')), false)
 })
 
-test('summary endpoint is staff only and degrades calmly on quota', async () => {
+// Re-pinned with the parent's approval. The endpoint counts on open now, so quota shows up where the counting happens,
+// not in the stored-document read. Before: quota on the document read had to answer ok:false with reason 'quota'.
+// After: still staff-only, still 200, and a key the counts could not answer is null and flagged while the keys that
+// could be counted still come back. Never zero, and never a stored number presented as current.
+test('summary endpoint is staff only and keeps unanswered keys null, never zero', async () => {
   const h = harness({ quotaOnRead: true })
   const denied = res(); await h.handlers.handleStatsSummary({ headers: {} }, denied); assert.equal(denied.code, 401)
-  const quota = res(); await h.handlers.handleStatsSummary({ headers: { authorization: 'Bearer owner' } }, quota)
-  assert.equal(quota.code, 200); assert.equal(quota.body.ok, false); assert.equal(quota.body.reason, 'quota')
+  const r = res(); await h.handlers.handleStatsSummary({ headers: { authorization: 'Bearer owner' } }, r)
+  assert.equal(r.code, 200); assert.equal(r.body.ok, true); assert.equal(r.body.live, true)
+  assert.equal(r.body.summary.usersTotal, null); assert.equal(r.body.summary.ok.usersTotal, false)
+  assert.equal(r.body.summary.installs, 7); assert.equal(r.body.summary.ok.installs, true)
 })
 
-test('summary endpoint returns the stored summary', async () => {
+// Re-pinned with the parent's approval: the summary endpoint no longer serves the stored document, it counts on open.
+// Before: asserted the stored document's numbers came back. After: the same endpoint must answer with live counts, and
+// with the stored summary labelled live:false only when nothing could be counted.
+test('summary endpoint counts live on open and falls back to the stored summary when nothing can be counted', async () => {
   const stored = encodeSummary(mergeSummary(null, { values: { usersTotal: 2, usersGoogle: 1, usersAnonymous: 1, installs: 1, eventsTotal: 5, landingVisits: 2 } }, 1000))
-  const h = harness({ stored }); const r = res()
-  await h.handlers.handleStatsSummary({ headers: { authorization: 'Bearer owner' } }, r)
-  assert.equal(r.body.ok, true); assert.equal(r.body.summary.usersGoogle, 1)
+  const live = harness({ stored }); const r = res()
+  await live.handlers.handleStatsSummary({ headers: { authorization: 'Bearer owner' } }, r)
+  assert.equal(r.body.ok, true); assert.equal(r.body.live, true)
+  assert.equal(r.body.summary.installs, 7); assert.equal(r.body.summary.eventsTotal, 100)
+  assert.equal(r.body.summary.usersTotal, null); assert.equal(r.body.summary.ok.usersTotal, false)
+  assert.equal(r.body.summary.usersUnsplit, null)
+  const dead = harness({ stored, failAll: true }); const r2 = res()
+  await dead.handlers.handleStatsSummary({ headers: { authorization: 'Bearer owner' } }, r2)
+  assert.equal(r2.body.ok, true); assert.equal(r2.body.live, false); assert.equal(r2.body.summary.usersGoogle, 1)
 })
