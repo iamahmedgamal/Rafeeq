@@ -4,7 +4,7 @@ import TransportPrices from './TransportPrices'
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { gizaBusRows } from '../utils/gizaLines'
 import { groupBusRuns } from '../utils/provenance.js'
-import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusSourceStatus } from './BusRowParts'
+import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus } from './BusRowParts'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, placeAddsNothing } from '../utils/transitHubs'
@@ -579,12 +579,16 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <BusProvenanceGroup note={run.groupNote}/>
             {run.rows.map(b=>(
             <div key={b.id||`${b.no}|${b.from}|${b.to}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
-              <div className="flex items-center justify-between gap-2">
-                <BusBadge row={b}/>
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <span className="flex min-w-0 shrink-0 items-center gap-1.5">
+                  <BusBadge row={b}/>
+                  <BusOperator row={b}/>
+                </span>
                 <BusFare row={b}/>
               </div>
               {String(b.route||'').trim()&&<p className="text-xs text-slate-600 dark:text-slate-300 leading-5">{b.route}</p>}
               <BusRouteDetail row={b}/>
+              <BusPrintedRoute row={b}/>
               <BusDocument row={b}/>
               {!b.contentEdit&&b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}
               <BusFareDetails row={b}/>

@@ -1,6 +1,7 @@
 import { fareDisplay, fareAmountChunks } from '../utils/fareDisplay'
 import { busProvenanceKey, busProvenanceRowText } from '../utils/provenance.js'
-import { busBadge } from '../utils/busBadge.js'
+import { busBadgeNumber } from '../utils/busBadge.js'
+import { printedRouteForBusRow } from '../utils/cairoPrinted.js'
 import { dmy } from '../utils/dateFormat'
 
 // An amount that is only digits and separators prints left to right, so «25 - 13» cannot come out
@@ -19,7 +20,6 @@ export function BusFare({ row }) {
   // one: the date and «المصدر» are nowrap, so neither can be cut in half.
   return (
     <span className="min-w-0 text-xs font-bold text-brand">
-      <span className="me-1">{row?.type || 'نقل جماعي'}</span>{' '}
       {fare.amount
         ? fareAmountChunks(fare.amount).map((chunk, i) => (
             <span key={i}>
@@ -42,6 +42,40 @@ export function BusFare({ row }) {
         </>
       )}
     </span>
+  )
+}
+
+// Which operator the line belongs to, printed beside the number. Two operators can number a line the
+// same way, so the number on its own does not say whose line this is: the operator travels with it.
+export function BusOperator({ row }) {
+  const operator = String(row?.type || '').trim() || 'نقل جماعي'
+  // Some rows carry the operator's own name inside the badge text, and printing it again beside the
+  // same words reads as a stutter. The operator appears once on every card either way.
+  if (String(busBadgeNumber(row)).includes(operator)) return null
+  return (
+    <span data-testid="bus-operator" className="shrink-0 whitespace-nowrap text-xs font-semibold leading-4 text-slate-500 dark:text-slate-400">
+      {operator}
+    </span>
+  )
+}
+
+// What the operator's own document prints for this line, and the page it is on. A CTA row whose number
+// the document does not print gets nothing here rather than another line's path. When the catalog text
+// and the printed text are the same after folding, the block says so instead of repeating the path.
+export function BusPrintedRoute({ row }) {
+  const printed = printedRouteForBusRow(row)
+  if (!printed) return null
+  return (
+    <div data-testid="bus-printed" className="space-y-1 rounded-xl border border-softgray bg-paper px-2 py-1.5 text-xs leading-5 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">
+      <p className="font-bold text-slate-500 dark:text-slate-400">
+        كما ورد في المستند{' · '}
+        صفحة <bdi dir="ltr">{printed.page}</bdi>
+        {printed.printedNumberDiffers ? <> {' · '}رقم مطبوع <bdi dir="ltr">{printed.printedNumber}</bdi></> : null}
+      </p>
+      {printed.pathDiffersFromCatalog
+        ? <p>{printed.path}</p>
+        : <p className="text-slate-500 dark:text-slate-400">المسار المطبوع مطابق للمسار أعلاه.</p>}
+    </div>
   )
 }
 
@@ -116,7 +150,7 @@ export function BusProvenanceNote({ row, grouped }) {
 export function BusBadge({ row }) {
   return (
     <span data-testid="bus-badge" className="max-w-[52%] shrink-0 rounded-lg bg-nile px-2 py-0.5 text-center text-xs font-extrabold leading-4 text-brass" dir="ltr">
-      {busBadge(row)}
+      {busBadgeNumber(row)}
     </span>
   )
 }
