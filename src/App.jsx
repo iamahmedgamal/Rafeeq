@@ -262,6 +262,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 const askLine=[channelBadge(chan)&&(channelBadge(chan)+(chanNote?': '+chanNote:'')),'الرسوم والمدة: اسأل المكتب',where&&('المكان: '+where)].filter(Boolean).join(' · ')
                 const labels=opts.filter(o=>o.label)
                 if(labels.length>1)return <div data-testid="service-options-labels" className="space-y-2">
+                  <p className="text-xs font-bold text-nile dark:text-white">أنواع الطلب للخدمة</p>
                   <ul className="divide-y divide-slate-100 rounded-xl bg-paper px-3 dark:divide-night-line dark:bg-night">{labels.map(o=><li key={o.idx} className="flex items-start justify-between gap-3 py-2.5 text-xs"><span className="min-w-0 font-bold text-slate-700 dark:text-slate-200">{o.label}</span>{o.duration&&<span className="shrink-0 text-slate-500 dark:text-slate-400">{o.duration}</span>}</li>)}</ul>
                   <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{askLine}</p>
                 </div>
