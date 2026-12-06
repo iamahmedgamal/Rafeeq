@@ -73,7 +73,8 @@ function PlayBadge({ href, top, name, size = '' }) {
     <svg viewBox="0 0 24 24" aria-hidden="true">{PLAY_PATHS.map(p => <path key={p.fill} d={p.d} fill={p.fill} />)}</svg>
     <span className="rs-play-text"><span className="rs-play-top">{top}</span><span className="rs-play-name">{name}</span></span>
   </>
-  if (!href) return <span className={cls + ' rs-play-soon'}>{inner}</span>
+  // Not public yet: a plain line, not a button and not a link.
+  if (!href) return <span className="rs-play-line">{top} {name}</span>
   return (
     <a href={href} target="_blank" rel="noreferrer" className={cls}>{inner}</a>
   )
@@ -445,6 +446,8 @@ export default function SiteLanding() {
           <div>
             <h4>{tx('الخصوصية والدعم', 'Privacy & support')}</h4>
             <ul>
+              <li><a href="/help/">{tx('المساعدة','Help')}</a></li>
+              <li><a href="/about/">{tx('عن رفيق','About Rafeeq')}</a></li>
               <li><a href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></li>
               <li><a href={HEALTH_FEATURES?"/privacy.html":"/privacy-play.html"}>{tx('سياسة الخصوصية', 'Privacy policy')}</a></li>
               <li><a href={HEALTH_FEATURES?"/official-sources.html":"/official-sources-play.html"}>{tx('المصادر الحكومية', 'Government references')}</a></li>

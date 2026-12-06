@@ -16,7 +16,7 @@ test('landing-only build strips family wording from the page head like the Play 
 })
 test('public landing-only build runs on the Play flag and swaps in the Play policy pages',()=>{
   assert.match(vite,/const healthLiteral=\(playBuild\|\|landingOnly\)\?'false':'true'/)
-  assert.match(vite,/closeBundle\(\)\{if\(playBuild\|\|landingOnly\)prunePlayPublic\(playOut\)\}/)
+  assert.match(vite,/closeBundle\(\)\{if\(playBuild\)prunePlayPublic\(playOut\);else if\(landingOnly\)prunePlayPublic\(playOut,\{dropMedicalGuides:false\}\)\}/)
 })
 test('landing-only build drops the family-tab routing (health words) from its service worker copy',()=>{
   assert.match(vite,/line\.includes\('tab=family'\)/)

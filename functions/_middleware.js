@@ -269,13 +269,23 @@ export async function onRequest(context) {
 
   if (
     PAGE_ROUTES.has(path) ||
-    (path.startsWith("/services/") && SERVICE_PAGES.has(path.slice("/services/".length))) ||
     path.startsWith("/api/") ||
     path.startsWith("/assets/") ||
     path.startsWith("/.well-known/") ||
     ASSET_EXTENSION.test(path)
   ) {
     return next();
+  }
+
+  // A listed service page can still be missing from this build: the public landing drops the medical
+  // entries (scripts/play-public-boundary.mjs), and a page can be listed before its HTML is generated.
+  // Answer a missing page with the 404 page, never with the marketing homepage the SPA catch-all serves.
+  if (path.startsWith("/services/")) {
+    const id = path.slice("/services/".length);
+    if (SERVICE_PAGES.has(id)) {
+      const page = await context.env.ASSETS.fetch(new URL(`/services/${id}/index.html`, url));
+      if (page.ok) return page;
+    }
   }
 
   try {
