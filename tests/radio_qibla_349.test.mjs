@@ -83,5 +83,11 @@ test('radio 355: notification Stop pauses and keeps the notification (plugin and
 })
 
 test('bus list: search title has no dangling arrow', () => {
-  assert.match(read('src/utils/globalSearch.js'), /x\.to \? `\$\{x\.no\}: \$\{x\.from\} ← \$\{x\.to\}`/)
+  // Re-pinned 06/12/2026 with the C5 search fix. Before: the title was a two-way ternary on x.to, so a
+  // row with no from/to printed «M5: undefined». After: the arrow is built only when both ends exist and
+  // the row falls back to its route string. The guarantee this test exists for - an arrow never appears
+  // without a destination - is unchanged, and tests/globalSearchBusTitle.test.mjs now also asserts it
+  // from the built index rather than from the source text.
+  assert.match(read('src/utils/globalSearch.js'), /busFrom && busTo \? `\$\{x\.no\}: \$\{busFrom\} ← \$\{busTo\}`/)
+  assert.doesNotMatch(read('src/utils/globalSearch.js'), /← \$\{x\.to\}` : `/)
 })

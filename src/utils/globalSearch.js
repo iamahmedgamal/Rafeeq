@@ -175,9 +175,12 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
     })
   }
   for (const x of PUBLIC_BUSES) {
+    // A route with no from/to used to print «M5: undefined». The row falls back to the route string it
+    // does hold, so a bus row always names something a person can recognise.
+    const busFrom = String(x.from || '').trim(), busTo = String(x.to || '').trim(), busRoute = String(x.route || '').trim()
     records.push({
       id: 'bus:' + (x.id || x.no), group: 'buses', tab: 'transit',
-      title: x.to ? `${x.no}: ${x.from} ← ${x.to}` : `${x.no}: ${x.from}`,
+      title: busFrom && busTo ? `${x.no}: ${busFrom} ← ${busTo}` : busFrom ? `${x.no}: ${busFrom}` : (busRoute ? `${x.no}: ${busRoute}` : String(x.no)),
       keywords: join('اتوبيس أتوبيس نقل عام', x.no, x.from, x.to, x.route),
       intent: { sub: 'buses', query: x.no }
     })
