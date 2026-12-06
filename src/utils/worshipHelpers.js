@@ -152,3 +152,18 @@ export function getDatedPrayerState(snapshot, calendar, now = new Date()) {
     progress: pct === null ? null : { nextLabel: next.label, minsLeft: next.minsLeft, pct, urgencyColor }
   }
 }
+
+// The day a next prayer falls on, for the home card. Empty when it is today, «غداً» when it is tomorrow, and the
+// weekday otherwise: the card used to carry no day at all and an unrelated fasting pill sat where a day label reads.
+const AR_WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
+const EN_WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+export function prayerDayLabel(dateKey, todayKey, lang = 'ar') {
+  if (!dateKey || !todayKey || dateKey === todayKey) return ''
+  const day = new Date(dateKey + 'T00:00:00Z')
+  const now = new Date(todayKey + 'T00:00:00Z')
+  if (Number.isNaN(day.getTime()) || Number.isNaN(now.getTime())) return ''
+  const diff = Math.round((day - now) / 86400000)
+  if (diff === 1) return lang === 'en' ? 'tomorrow' : 'غداً'
+  const names = lang === 'en' ? EN_WEEKDAYS : AR_WEEKDAYS
+  return names[day.getUTCDay()] || ''
+}

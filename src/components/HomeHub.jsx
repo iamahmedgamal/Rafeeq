@@ -8,7 +8,7 @@ import { Check, MessageCircle, Plus, ChevronLeft, ChevronRight, CloudSun, Dollar
 import { fetchLocalWeather } from '../utils/freeApis'
 import { useExchangeRates } from '../utils/useExchangeRates'
 import { exchangeRateLabel } from '../utils/exchangeDisplay'
-import { getDatedPrayerState, getFastingReminder } from '../utils/worshipHelpers'
+import { getDatedPrayerState, getFastingReminder, prayerDayLabel } from '../utils/worshipHelpers'
 import { FAMILY_VACCINES } from '../data/family'
 import { HEALTH_FEATURES } from '../utils/features'
 import { getCoordsIfAllowed } from '../utils/location'
@@ -185,6 +185,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     : prayerCityLabel(pt?.city||pt?.gov)
 
   const fr=pt?.dateKey===todayKey&&pt.hijri?getFastingReminder(pt.hijri,new Date(),pt.timezone):null
+  // The day of the next prayer, and only when it is not today: a countdown and a clock time say the rest.
+  const npDay=np?.dateKey?prayerDayLabel(np.dateKey,todayKey,lang):''
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
@@ -218,7 +220,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           <div className="flex items-center justify-between gap-2 text-xs text-white/75">
             <span className="font-medium">{np?'الصلاة الجاية':'مواقيت الصلاة'}{prayerPlace?` · ${prayerPlace}`:''}</span>
             <span className="flex items-center gap-1">
-              {fr&&<span className="rounded-full bg-brass/20 px-2 py-0.5 text-xs font-bold text-brass">{fr.title}</span>}
               <Chev size={14} className="text-white/60"/>
             </span>
           </div>
@@ -226,11 +227,13 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             ?<div className="mt-1 flex items-baseline justify-between gap-2">
               <div className="flex min-w-0 flex-col items-start gap-1 min-[360px]:flex-row min-[360px]:items-baseline min-[360px]:gap-2">
                 <p className="shrink-0 whitespace-nowrap text-[19px] font-extrabold leading-none min-[360px]:text-[21px]">{np.label}</p>
+                {npDay&&<span className="shrink-0 text-[11px] text-white/80">{npDay}</span>}
                 <span className="min-w-0 whitespace-nowrap text-[11px] text-white/80 rf-num min-[360px]:text-xs">{remainingAr((hrs||0)*60+mins)}</span>
               </div>
               <p className="shrink-0 text-[19px] font-extrabold leading-none rf-num whitespace-nowrap min-[360px]:text-[21px]">{formatPrayerTime(np.time,lang)}</p>
             </div>
             :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
+          {fr&&<p data-testid="home-fasting-reminder" className="mt-2 text-[11px] font-bold text-brass">{fr.title} · {fr.detail}</p>}
           {np&&prayerProgress&&<div className="mt-3" role="progressbar" aria-label={`الوقت المنقضي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={prayerProgress.pct}>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
               <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{width:`${prayerProgress.pct}%`}}/>
