@@ -16141,6 +16141,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/',
     checkedAt: '2026-12-01',
+    note: 'RULINGSOURCE PIN (2026-12-06): albadeel page last modified 2025-02-15 04:14:28 UTC, seven minutes newer than the albadeel Ferrero Rocher page (2025-02-15 04:07:23 UTC). Both state the identical reason, that the product is one of the Italian Ferrero company products and the company invests in an Israeli sweetener company. Neither page names Power Crunch.',
     tierSource: 'inferred-from-note'
   },
   {
