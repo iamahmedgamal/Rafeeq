@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { execFileSync } from 'node:child_process'
-import { readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, readdirSync, rmSync, writeFileSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { prunePlayPublic } from './scripts/play-public-boundary.mjs'
 import { serviceVisible } from './src/utils/playContent.js'
@@ -21,6 +21,11 @@ const siteMode=JSON.parse(readFileSync(new URL('./site-mode.json',import.meta.ur
 const landingOnly=process.env.VITE_LANDING_ONLY==='1'||(process.env.CF_PAGES==='1'&&siteMode.publicLandingOnly===true&&String(process.env.CF_PAGES_URL||'').includes(siteMode.publicProjectHost))
 const dashboardOnly=process.env.VITE_DASHBOARD_ONLY==='1'||(process.env.CF_PAGES==='1'&&(siteMode.dashboardProjectHosts||[]).some(host=>String(process.env.CF_PAGES_URL||'').includes(host)))
 const PRUNE_FROM_LANDING=['manifest.json','dashboard-manifest.json','services','product-logos','brand-logos','audio','profile-starter','rank-insignia','schools','transit','cairo-metro-map-hires.png','cairo-metro-map-2024.jpg','open-data/egypt-products-open-food-facts.json']
+// Sections the landing does not carry. Deleting the files is not enough: the SPA catch-all still answers
+// their paths, and the generated pages still link to them, so the section looks present and every link
+// under it dead-ends. The landing either has a section or does not.
+const PRUNED_SECTIONS=['services','schools','transit']
+const htmlFiles=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?htmlFiles(join(dir,entry.name)):entry.name.endsWith('.html')?[join(dir,entry.name)]:[])
 const landingPrune={
   name:'rafeeq-landing-prune',
   apply:()=>landingOnly,
@@ -35,6 +40,19 @@ const landingPrune={
     if(existsSync(map)){
       const kept=readFileSync(map,'utf8').split('\n').filter(line=>!/<loc>[^<]*\/(services|schools|transit)\//.test(line)).join('\n')
       writeFileSync(map,kept)
+    }
+    // Redirect the pruned sections at the edge, ahead of the SPA catch-all, so their paths are not
+    // answered by a shell for a page that is not there. Redirect rules are matched before assets.
+    const redirects=join(out,'_redirects')
+    const catchAll=existsSync(redirects)?readFileSync(redirects,'utf8'):''
+    const sectionRules=PRUNED_SECTIONS.flatMap(section=>[`/${section}/*  /  301`,`/${section}  /  301`]).join('\n')
+    writeFileSync(redirects,`${sectionRules}\n${catchAll}`)
+    // Strip the anchors that point into the pruned sections from every page the landing still serves.
+    const anchors=new RegExp(`<a href="\\/(${PRUNED_SECTIONS.join('|')})\\/">[^<]*</a>`,'g')
+    for(const file of htmlFiles(out)){
+      const html=readFileSync(file,'utf8')
+      const stripped=html.replace(anchors,'')
+      if(stripped!==html)writeFileSync(file,stripped)
     }
   }
 }
