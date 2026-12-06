@@ -64,11 +64,16 @@ const SERVICE_ALIASES = {
 
 const join = (...parts) => parts.filter(Boolean).join(' ')
 
+const METRO_LINE_LABEL = { line1: 'الخط 1', line2: 'الخط 2', line3: 'الخط 3', line4: 'الخط 4' }
+
 // One record: {id, group, tab, title, keywords, intent}
 // intent is handed back to the caller's navigation: {serviceId} | {sub, page} | {query} | ...
 export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null } = {}) {
   const en = lang === 'en'
   const records = []
+  // An office row is one place × one service, so the row itself has to name the service it opens:
+  // without it the nine rows for «سجل مدني الساحل» read pixel-identical and each opens a different one.
+  const serviceTitle = new Map(BUILTIN.map(x => [x.id, pickLang(x, 'name', lang)]))
 
   for (const x of BUILTIN) {
     if (!serviceVisible(x, HEALTH_FEATURES)) continue
@@ -85,7 +90,8 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
     for (const place of places || []) {
       records.push({
         id: 'office:' + serviceId + ':' + (place.id || place.name), group: 'offices', tab: 'services',
-        title: place.name, keywords: join(place.name, place.hours),
+        title: place.name, subtitle: serviceTitle.get(serviceId) || '',
+        keywords: join(place.name, place.hours),
         intent: { serviceId }
       })
     }
@@ -138,14 +144,16 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
   for (const x of METRO_STATIONS) {
     records.push({
       id: 'metro:' + x.name, group: 'metro', tab: 'transit',
-      title: 'محطة ' + x.name, keywords: join('محطة مترو', x.name, (x.lines || []).join(' ')),
+      title: 'محطة ' + x.name,
+      subtitle: 'مترو' + ((x.lines || []).length ? ' · ' + x.lines.map(l => METRO_LINE_LABEL[l] || l).join('، ') : ''),
+      keywords: join('محطة مترو', x.name, (x.lines || []).join(' ')),
       intent: { sub: 'metro', from: x.name }
     })
   }
   for (const x of TRAIN_STATIONS) {
     records.push({
       id: 'trainstation:' + x.name, group: 'trains', tab: 'transit',
-      title: x.name, keywords: join('محطة قطار سكة حديد', x.name),
+      title: x.name, subtitle: 'قطار', keywords: join('محطة قطار سكة حديد', x.name),
       intent: { sub: 'trains', query: x.name }
     })
   }
@@ -159,10 +167,12 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
   }
   for (const net of LRT_AND_MONORAIL) {
     const group = net.id.startsWith('monorail') ? 'monorail' : 'lrt'
+    // The authority's own name for the network, without the parenthetical list of termini.
+    const netLabel = String(net.name || '').split(' (')[0].trim()
     for (const st of net.stations || []) {
       records.push({
         id: net.id + ':' + st.name, group, tab: 'transit',
-        title: 'محطة ' + st.name, keywords: join('محطة', st.name, net.name),
+        title: 'محطة ' + st.name, subtitle: netLabel, keywords: join('محطة', st.name, net.name),
         intent: { sub: group }
       })
     }
@@ -172,6 +182,7 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
       id: 'brt:' + name, group: 'brt', tab: 'transit',
       // The mode label leads as its own segment. Appending «(BRT)» to a name that already ends in a
       // parenthetical produced two adjacent ones and a bidi-reordered tail on screen.
+      // No subtitle: the mode already leads the title, and a subtitle would only repeat it.
       title: 'BRT · محطة ' + name, keywords: join('محطة ترددي بي ار تي brt', name),
       intent: { sub: 'brt' }
     })

@@ -135,7 +135,10 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
               return <li key={record.id} id={`rfq-search-opt-${myIdx}`} role="option" aria-selected={active}>
                 <button type="button" onMouseDown={e => e.preventDefault()} onMouseEnter={() => setActiveIdx(myIdx)} onClick={() => choose(record)}
                   className={'flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-start text-sm ' + (active ? 'bg-mint-wash dark:bg-brand/15' : 'hover:bg-paper dark:hover:bg-night')}>
-                  <span className="min-w-0 break-words font-semibold" dir="auto">{record.title}</span>
+                  <span className="min-w-0">
+                    <span className="block break-words font-semibold" dir="auto">{record.title}</span>
+                    {record.subtitle && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400" dir="auto">{record.subtitle}</span>}
+                  </span>
                 </button>
               </li>
             })}</ul>
