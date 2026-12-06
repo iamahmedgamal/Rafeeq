@@ -541,7 +541,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <div className="min-w-0 flex-1">
               <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||cColor):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" style={{textAlign:'start'}}>@{cUsername}</p>}
-              <p className="truncate text-xs text-white/60" dir="ltr" style={{textAlign:'start'}}>{au.email}</p>
+              <p className="break-all text-xs leading-5 text-white/60" dir="ltr" style={{textAlign:'start'}}>{au.email}</p>
             </div>
             <button type="button" onClick={()=>setSheet('edit')} className="shrink-0 rounded-xl bg-white/12 px-3 py-2 text-[12px] font-bold text-white ring-1 ring-white/20 hover:bg-white/20">{en?'Edit':'تعديل'}</button>
           </div>
@@ -549,7 +549,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         {!!(seasonalBadges.length+profileStickers.length)&&<div className="flex flex-wrap gap-2 px-4 py-2">{seasonalBadges.map(badge=><span key={badge.id} className="rounded-full bg-mint-wash px-2 py-1 text-xs font-bold text-nile">{badge.symbol} {badge.label}</span>)}{profileStickers.map(sticker=><span key={sticker.id} title={sticker.label} className="rounded-full bg-paper px-2 py-1 text-xs font-bold text-nile">{sticker.icon} {sticker.label}</span>)}</div>}
         <div className="grid grid-cols-3 divide-x divide-line border-b border-line text-center rtl:divide-x-reverse dark:divide-night-line dark:border-night-line">
           <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.points||0}</p><p className="text-xs text-slate-500">{en?'Points':'نقطة'}</p></div>
-          <div className="px-2 py-3"><span className="mx-auto flex items-center justify-center"><RankInsignia rankId={tier.id} size={30}/></span><p className="mt-1 text-xs text-slate-500">{en?'Level':'المستوى'}</p></div>
+          <div className="px-2 py-3"><p className="truncate text-xs font-extrabold text-nile dark:text-white">{en?(tier.en||tier.label):tier.label}</p><span className="mx-auto mt-0.5 flex items-center justify-center"><RankInsignia rankId={tier.id} size={18}/></span><p className="mt-0.5 text-xs text-slate-500">{en?'Level':'المستوى'}</p></div>
           <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.referralsCount||0}</p><p className="text-xs text-slate-500">{en?'Invites':'دعوة'}</p></div>
         </div>
         {(()=>{

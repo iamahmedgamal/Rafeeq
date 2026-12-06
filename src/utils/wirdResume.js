@@ -144,9 +144,19 @@ export function readWirdResume() {
   }
 }
 
+const AR_MARKS = /[\u064B-\u0652\u0670\u0640\u06D6-\u06ED]/g
+
+function stripSurahPrefix(name) {
+  const text = String(name || '').trim()
+  if (!text) return ''
+  const [first, ...rest] = text.split(/\s+/)
+  if (first.replace(AR_MARKS, '') === 'سورة' && rest.length) return rest.join(' ')
+  return text
+}
+
 // Short label used on the home card, e.g. «صفحة 42 · سورة البقرة».
 export function wirdResumeLabel(resume) {
   if (!resume?.page) return ''
-  const surah = cleanText(resume.surahName, 40)
+  const surah = stripSurahPrefix(cleanText(resume.surahName, 40))
   return surah ? `صفحة ${resume.page} · سورة ${surah}` : `صفحة ${resume.page}`
 }

@@ -200,11 +200,11 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
           <label className="block text-slate-500">موبايل (ج.م، اختياري)</label>
           <input type="text" inputMode="decimal" aria-label="موبايل (ج.م)" defaultValue={mobBill||''} placeholder="0" onChange={e=>{const n=parseAmount(e.target.value);const v=Number.isFinite(n)&&n>0?n:0;setMobBill(v);try{localStorage.setItem('rfq_mob_bill',String(v))}catch{}}} className="mt-0.5 w-full rounded bg-paper px-1.5 py-0.5 font-bold text-nile dark:bg-night dark:text-white"/>
         </div>
-        <div className="rounded-xl bg-white p-2 dark:bg-night-2 col-span-2 sm:col-span-1">
+        <div className="rounded-xl bg-white p-2 dark:bg-night-2">
           <span className="block text-slate-500">مصاريف المشاوير المسجلة</span>
           <strong className="text-brand">{transitSpend} ج.م</strong>
         </div>
-        <div className="rounded-xl bg-white p-2 dark:bg-night-2">
+        <div className="rounded-xl bg-white p-2 dark:bg-night-2 col-span-2 sm:col-span-1">
           <span className="block text-slate-500">المصاريف اليومية المسجلة</span>
           <strong className="text-brand">{smartExpenseTotal} ج.م</strong>
         </div>

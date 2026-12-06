@@ -57,7 +57,6 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
   return (
     <div className="space-y-4">
       <header className="space-y-3 rounded-3xl bg-white p-4 dark:bg-night-2">
-        <h2 className="text-lg font-extrabold text-nile dark:text-white">سفر وفلوس</h2>
         <div role="tablist" aria-label="أقسام سفر وفلوس" onKeyDown={event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const buttons=[...event.currentTarget.querySelectorAll('button')],index=buttons.indexOf(document.activeElement);const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowLeft'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();buttons[next].click()}} className="grid grid-cols-3 gap-2">
           {[['currency','العملات والدهب',Coins],['visas','التأشيرات',BookOpen],['embassies','السفارات',Globe]].map(([id,label,Icon])=><button id={`travel-tab-${id}`} key={id} type="button" role="tab" aria-selected={section===id} tabIndex={section===id?0:-1} aria-controls={`travel-panel-${id}`} onClick={()=>setSection(id)} className={'flex min-h-16 min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-2 py-3 text-xs font-bold '+(section===id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}><Icon size={18}/>{label}</button>)}
         </div>

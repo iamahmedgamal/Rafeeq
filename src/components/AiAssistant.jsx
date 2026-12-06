@@ -32,7 +32,6 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const welcome = { role: 'assistant', text: isEn ? WELCOME_EN : WELCOME_AR, welcome: true }
   const [open, setOpen] = useState(false)
   const [scrolling, setScrolling] = useState(false)
-  const [nearTop, setNearTop] = useState(() => { try { return window.scrollY < 150 } catch { return true } })
   const [view, setView] = useState('chat')
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
@@ -56,7 +55,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
 
   useEffect(() => {
     let timer
-    const onScroll=()=>{setNearTop(window.scrollY<150);setScrolling(true);clearTimeout(timer);timer=setTimeout(()=>setScrolling(false),500)}
+    const onScroll=()=>{setScrolling(true);clearTimeout(timer);timer=setTimeout(()=>setScrolling(false),500)}
     window.addEventListener('scroll',onScroll,{passive:true,capture:true})
     return()=>{window.removeEventListener('scroll',onScroll,true);clearTimeout(timer)}
   },[])
@@ -139,7 +138,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     <>
       {!visible&&<button type="button" data-testid="assistant-floating-entry" onClick={() => setOpen(true)} aria-label={isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}
 
-        className={`rf-ai-entry fixed bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] right-3 z-20 inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-full bg-nile p-0 text-[12px] font-bold text-white shadow-lg transition-all duration-200 hover:!opacity-100 focus:!opacity-100 active:scale-95 dark:bg-brand dark:ring-night ${scrolling || nearTop ? 'pointer-events-none translate-y-16 opacity-0' : ''}`}>
+        className={`rf-ai-entry fixed bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] right-3 z-20 inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-full bg-nile p-0 text-[12px] font-bold text-white shadow-lg transition-all duration-200 hover:!opacity-100 focus:!opacity-100 active:scale-95 dark:bg-brand dark:ring-night ${scrolling ? 'pointer-events-none translate-y-16 opacity-0' : ''}`}>
         <Avatar size={24} /><span className="sr-only">{isEn ? 'Ask Rafeeq' : 'اسأل رفيق'}</span>
       </button>}
 

@@ -757,13 +757,13 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
 
         {viewMode === 'feed' && (
           <div className="space-y-2">
-          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-2 pb-1 [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>button]:shrink-0 [&>button]:whitespace-nowrap" role="group" aria-label={en ? 'Community areas' : 'أقسام اسأل مجرب'}>
+          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-2 pb-1 [mask-image:linear-gradient(to_right,transparent,black_36px,black_calc(100%-36px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>button]:shrink-0 [&>button]:whitespace-nowrap" role="group" aria-label={en ? 'Community areas' : 'أقسام اسأل مجرب'}>
             <button type="button" aria-pressed={roomFilter === 'all'} onClick={() => setRoomFilter('all')} className={'min-h-[36px] rounded-full px-2.5 py-1.5 text-center text-xs font-bold ' + (roomFilter === 'all' ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All areas' : 'كل الأقسام'}</button>
             {COMMUNITY_ROOMS.map(r => (
               <button type="button" key={r.id} aria-pressed={roomFilter === r.id} onClick={() => setRoomFilter(r.id)} className={'min-h-[36px] rounded-full px-2.5 py-1.5 text-center text-xs font-bold ' + (roomFilter === r.id ? 'bg-nile text-white dark:bg-brass dark:text-nile' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{getRoomLabel(r)}</button>
             ))}
           </div>
-          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-2 pb-1 [mask-image:linear-gradient(to_right,transparent,black_14px,black_calc(100%-14px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>button]:shrink-0 [&>button]:whitespace-nowrap">
+          <div className="-mx-1 flex gap-1.5 overflow-x-auto px-2 pb-1 [mask-image:linear-gradient(to_right,transparent,black_36px,black_calc(100%-36px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>button]:shrink-0 [&>button]:whitespace-nowrap">
             <button onClick={() => setTagFilter('all')} className={'rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === 'all' ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{en ? 'All' : 'الكل'}</button>
             {activeTags.map(tg => (
               <button key={tg.id} onClick={() => setTagFilter(tg.id)} className={'rounded-full px-2.5 py-1 text-xs font-bold ' + (tagFilter === tg.id ? 'rf-grad-btn' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{tg.label}</button>

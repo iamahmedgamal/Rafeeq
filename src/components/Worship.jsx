@@ -1346,7 +1346,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <div className="min-w-0">
                 <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
               </div>
-              <div className="flex min-w-0 max-w-[48%] shrink flex-col gap-1">
+              <div className="flex min-w-0 max-w-[62%] shrink flex-col gap-1">
                 <label htmlFor="rfq-prayer-country" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">الدولة</label>
                 <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={country} onChange={e => {
                   const value = e.target.value
