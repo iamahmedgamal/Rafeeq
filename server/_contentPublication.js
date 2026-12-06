@@ -4,7 +4,7 @@ import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUp
 
 const fail = (res, status, error) => res.status(status).json({ error })
 const validRevision = value => value === null || (typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,9})?Z$/.test(value) && Number.isFinite(Date.parse(value)))
-export function createContentPublicationHandler({ kind, validate, fields, empty, count, maxCount = 500, auditName = kind }) {
+export function createContentPublicationHandler({ kind, validate, fields, empty, count, maxCount = 500, auditName = kind, publicValue = value => value }) {
 const allowedFields = [...fields, 'version', 'publishedAt']
 function currentValue(document) {
   if (!document) return empty()
@@ -63,9 +63,11 @@ return async function handleContentPublication(req, res) {
     const revision = document?.updateTime || null, previousVersion = document ? fromFsDoc(document).version || '' : ''
     if (operation === 'read') return res.status(200).json({ ok: true, protocolVersion: 1, value: current, revision, version: previousVersion })
     if (baseRevision !== revision) return fail(res, 409, 'فيه نسخة أحدث. المسودة لسه موجودة، حدّث النسخة وراجعها قبل النشر.')
-    if (JSON.stringify(candidate) === JSON.stringify(current)) return fail(res, 400, 'مفيش تغيير جديد للنشر.')
+    if (JSON.stringify(publicValue(candidate)) === JSON.stringify(current)) return fail(res, 400, 'مفيش تغيير جديد للنشر.')
     const id = randomUUID(), publishedAt = new Date().toISOString()
-    const write = partialUpdateWrite(`${root}/settings/${kind}`, { ...candidate, version: id, publishedAt }, document ? { updateTime: revision } : { exists: false })
+    // The public canonical copy carries what every client reads; the private version beside it keeps the full
+    // record, so a preview or a restore still sees the provenance the validator requires.
+    const write = partialUpdateWrite(`${root}/settings/${kind}`, { ...publicValue(candidate), version: id, publishedAt }, document ? { updateTime: revision } : { exists: false })
     delete write.updateMask
     const audit = partialUpdateWrite(`${root}/auditLog/${id}`, { action: operation === 'restore' ? 'restore_' + auditName : 'publish_' + auditName, detail: kind, by: staff.email, ts: publishedAt, version: id, previousVersion }, { exists: false })
     audit.update.fields.ts = { timestampValue: publishedAt }

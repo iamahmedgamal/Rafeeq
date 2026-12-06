@@ -7,7 +7,10 @@ const project='rafeeq-site-content-test',origin='http://'+host,root=`projects/${
 process.env.FIREBASE_PROJECT_ID=project;process.env.FIREBASE_WEB_API_KEY='fixture'
 process.env.FIREBASE_SERVICE_ACCOUNT=JSON.stringify({project_id:project,client_email:'local@example.test',private_key:generateKeyPairSync('rsa',{modulusLength:2048}).privateKey.export({type:'pkcs8',format:'pem'})})
 const [{default:account},{toFsDoc,fromFsDoc}]=await Promise.all([import('../../api/account.js'),import('../../server/_firebaseAdmin.js')])
-const value=(note='Synthetic train note')=>({schemaVersion:1,features:{services:{title:'Synthetic site title',body:'',titleEn:'',bodyEn:''}},trainNotes:{965:{note,reviewedAt:'2026-11-22',source:'https://example.test/train'}}})
+// A feature row carries provenance now: reviewedAt and reviewedBy are required on every new publication, and the
+// reviewer's address must not reach the published copy, so the expected published value is this one without it.
+const value=(note='Synthetic train note')=>({schemaVersion:1,features:{services:{title:'Synthetic site title',body:'',titleEn:'',bodyEn:'',reviewedAt:'2026-11-22',reviewedBy:'settings@example.test',source:'https://example.test/services'}},trainNotes:{965:{note,reviewedAt:'2026-11-22',source:'https://example.test/train'}}})
+const publishedValue=(note='Synthetic train note')=>{const v=value(note);const {reviewedBy,...services}=v.features.services;return {...v,features:{services}}}
 let fault='',commits=0
 const boundary=t=>t.mock.method(globalThis,'fetch',async(url,options={})=>{
  const u=new URL(url)
@@ -52,6 +55,8 @@ test('site first publication atomically stores public canonical copy, private ve
  assert.equal(await count('settings/siteContent/versions'),2);assert.equal(await count('auditLog'),1)
  const audit=await read('auditLog/'+id);assert.ok(audit.fields.ts.timestampValue)
  const history=await call('history');assert.equal(history.status,200);assert.equal(history.body.rows.length,2);assert.ok(!JSON.stringify(history.body).includes('settings@example.test'))
+ // Preview is a staff-only read of the stored version, so it carries the full record including the reviewer;
+ // only the public canonical copy is stripped.
  assert.deepEqual((await call('preview',{version:id})).body.value,value())
 })
 test('site concurrent editors cannot overwrite one another or duplicate private history',async t=>{
@@ -80,7 +85,7 @@ test('site uncertain commits are not falsely confirmed and stale retries cannot 
 test('site restores preserve immutable source versions and can restore the empty baseline',async t=>{
  boundary(t);await reset();const first=await initial(),snapshot=await read('settings/siteContent/versions/'+first),head=await call('read')
  assert.equal((await call('save',{baseRevision:head.body.revision,value:value('Second')})).status,200)
- let h=await call('read');const r=await call('restore',{baseRevision:h.body.revision,version:first});assert.equal(r.status,200);assert.notEqual(r.body.version,first);assert.deepEqual(await read('settings/siteContent/versions/'+first),snapshot);assert.deepEqual((await call('read')).body.value,value())
+ let h=await call('read');const r=await call('restore',{baseRevision:h.body.revision,version:first});assert.equal(r.status,200);assert.notEqual(r.body.version,first);assert.deepEqual(await read('settings/siteContent/versions/'+first),snapshot);assert.deepEqual((await call('read')).body.value,publishedValue())
  const baseline=(await call('history')).body.rows.find(row=>row.source==='baseline');h=await call('read');assert.equal((await call('restore',{baseRevision:h.body.revision,version:baseline.id})).status,200);assert.deepEqual((await call('read')).body.value,{schemaVersion:1,features:{},trainNotes:{}})
 })
 test('site reads distinguish failure from empty and cannot read another content kind history',async t=>{
