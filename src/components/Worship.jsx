@@ -8,6 +8,7 @@ import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } fro
 import { loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { PRAYER_COUNTRIES } from '../data/prayerCountries'
 import { syncAllWidgets } from '../utils/widgets'
+import { onReconnect } from '../utils/reconnect'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
@@ -606,6 +607,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     document.addEventListener('visibilitychange', onVis)
     return () => { live = false; window.removeEventListener('focus', onVis); document.removeEventListener('visibilitychange', onVis) }
   }, [sub, prayerResume])
+
+  // The error line promises the times load by themselves once there is a connection, so the screen
+  // refetches on reconnect rather than waiting for the retry tap.
+  useEffect(() => onReconnect(() => setPrayerResume(n => n + 1)), [])
 
   // Explicit tap: allowed to prompt for the location permission, unlike the silent background read.
   const useMyLocation = async () => {

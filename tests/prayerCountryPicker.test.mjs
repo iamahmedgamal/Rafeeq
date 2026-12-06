@@ -104,3 +104,15 @@ test('the prayer error line names the connection and does not guess the cause', 
   assert.match(line, /نت/, 'the line must name the connection the times need')
   assert.doesNotMatch(line, /مفيش نت|مافيش نت|بدون نت|مش متصل/, 'the line must not assert that the connection is missing')
 })
+
+test('coming back online refetches the times instead of waiting for a tap', async () => {
+  const { onReconnect } = await import('../src/utils/reconnect.js')
+  const target = new EventTarget()
+  let fired = 0
+  const off = onReconnect(() => { fired += 1 }, target)
+  target.dispatchEvent(new Event('online'))
+  assert.equal(fired, 1, 'the reconnect hook must fire when the device comes back online')
+  off()
+  target.dispatchEvent(new Event('online'))
+  assert.equal(fired, 1, 'the listener must be removed when the screen goes away')
+})
