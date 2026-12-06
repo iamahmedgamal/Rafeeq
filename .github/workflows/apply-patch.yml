@@ -52,8 +52,9 @@ jobs:
           npm test > "$RUNNER_TEMP/unit.log" 2>&1
           test_code=$?
           plain=$(sed -e 's/\x1b\[[0-9;]*m//g' "$RUNNER_TEMP/unit.log")
-          counts=$(printf '%s\n' "$plain" | grep -E '^# (tests|pass|fail) ' | tr '\n' ' ')
-          fails=$(printf '%s\n' "$plain" | grep -E '^not ok ' | head -n 8 | sed -e 's/^not ok [0-9]* - //' | paste -sd ';' -)
+          norm=$(printf '%s\n' "$plain" | sed -e 's/^[^A-Za-z0-9]*//' -e 's/^# //')
+          counts=$(printf '%s\n' "$norm" | grep -E '^(tests|pass|fail) [0-9]+' | tr '\n' ' ')
+          fails=$(printf '%s\n' "$plain" | grep -E '^[[:space:]]*(✖|not ok )' | sed -e 's/^[[:space:]]*//' -e 's/^not ok [0-9]* - //' -e 's/^✖ //' | head -n 8 | paste -sd ';' -)
           echo "unit tests: npm-ci-exit=$ci_code test-exit=$test_code ${counts:-no-summary}"
           [ -n "$fails" ] && echo "failing: $fails"
           {
