@@ -248,13 +248,25 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 // rows (50 and 110) must not appear as a price column. tax-card-extract's «بدون رسوم» is scoped in
                 // its own label to الإصدار لأول مرة, so it is not the fee for تجديد أو بدل فاقد أو تالف and stays out.
                 const priceOf=o=>/^\s*\d[\d.,]*\s*(جنيه|جنيهًا|جنيهات)/.test(o.fee)&&!o.fee.includes('%')
-                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,feesOf(cur,null)).filter(o=>o.fee&&priceOf(o))
+                const rawFees=feesOf(cur,null)
+                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).filter(o=>o.fee&&priceOf(o)).map(o=>({...o,label:String((rawFees[o.idx]&&rawFees[o.idx].label)||o.label)}))
                 if(tariff.length)return <div data-testid="service-options-tariff" className="space-y-2">
                   <p className="text-xs font-bold text-nile dark:text-white">التعريفة الرسمية للخدمة</p>
-                  <div className="grid grid-cols-2 gap-2">{tariff.map(o=><div key={o.idx} className="flex flex-col items-start gap-1 rounded-2xl border border-slate-200 bg-white px-3 py-2 text-start text-xs dark:border-night-line dark:bg-night-2"><span className="font-extrabold">{o.label}</span><span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span></div>)}</div>
+                  <ul className="divide-y divide-slate-100 rounded-xl bg-paper px-3 dark:divide-night-line dark:bg-night">{tariff.map(o=><li key={o.idx} className="flex items-start justify-between gap-3 py-2.5 text-xs"><span className="min-w-0 font-bold text-slate-700 dark:text-slate-200">{o.label}</span><span className="shrink-0 text-start font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span></li>)}</ul>
                   <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">الرسوم النهائية بتختلف حسب حالتك، فاسأل المكتب قبل ما تدفع.{where&&(' · المكان: '+where)}</p>
                 </div>
-                return <p data-testid="service-options-unknown" className="text-xs leading-6 text-slate-500 dark:text-slate-400">{[channelBadge(chan)&&(channelBadge(chan)+(chanNote?': '+chanNote:'')),'الرسوم والمدة: اسأل المكتب',where&&('المكان: '+where)].filter(Boolean).join(' · ')}</p>})()}
+                // A request type a service publishes without a price is still a real choice: id-card's عادي، مستعجل،
+                // خاصة (24 ساعة)، VIP، فوري are exactly what a person is choosing between, and «اسأل المكتب» alone
+                // says none of it. A label that is itself a fee statement (رسم البطاقة، الرسوم مش منشورة…) adds nothing
+                // to the caveat and stays out, so those cases keep today's line.
+                const askLine=[channelBadge(chan)&&(channelBadge(chan)+(chanNote?': '+chanNote:'')),'الرسوم والمدة: اسأل المكتب',where&&('المكان: '+where)].filter(Boolean).join(' · ')
+                const labels=opts.filter(o=>o.label)
+                if(labels.length>1)return <div data-testid="service-options-labels" className="space-y-2">
+                  <ul className="divide-y divide-slate-100 rounded-xl bg-paper px-3 dark:divide-night-line dark:bg-night">{labels.map(o=><li key={o.idx} className="flex items-start justify-between gap-3 py-2.5 text-xs"><span className="min-w-0 font-bold text-slate-700 dark:text-slate-200">{o.label}</span>{o.duration&&<span className="shrink-0 text-slate-500 dark:text-slate-400">{o.duration}</span>}</li>)}</ul>
+                  <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{askLine}</p>
+                </div>
+                const typeName=labels.length===1&&labels[0].label.length<=40&&!/(رسم|رسوم|تعريفة|غير مؤكد|منشور|لم نثبت)/.test(labels[0].label)?labels[0].label:''
+                return <p data-testid="service-options-unknown" className="text-xs leading-6 text-slate-500 dark:text-slate-400">{[typeName,askLine].filter(Boolean).join(' · ')}</p>})()}
             </>
           })()}
 
