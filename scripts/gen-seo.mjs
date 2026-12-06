@@ -66,14 +66,22 @@ function feesSection(s) {
   const all = Array.isArray(s.fees) ? s.fees : []
   const rows = publishedFeeRows(s)
   if (!rows.length) return '<h2>الرسوم</h2><p>غير مؤكدة في هذه الصفحة. لم نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية.</p>'
-  const basis = String(s.feesBasis || '').trim() || (rows.every(f => f.state === 'current') ? 'الرسوم المنشورة على الجهة الرسمية' : 'أرقام منشورة على صفحة الجهة من غير تاريخ')
   const date = reviewDate(s)
   const sourceLink = isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''
+  // The source line closes the list instead of opening it: a citation placed above the claim has nothing
+  // to attach to, and in the small grey note style it reads as a condition on the section. It also says
+  // «قرأناه في», not «مسجلة في»: a reader hears the second as "the page was saved that day".
+  const readOn = date ? `، قرأناه في ${esc(dmy(date))}` : ''
+  const basisText = String(s.feesBasis || '').trim()
+  const authority = String(s.source || '').split(':')[0].trim() || String(s.source || '').trim()
+  const provenance = basisText && rows.every(f => f.state === 'current')
+    ? `<p class="note">الأرقام دي من ${esc(basisText)} على موقع ${esc(authority)}${readOn}${sourceLink}</p>`
+    : `<p class="note">الأرقام دي من صفحة ${esc(String(s.source || '').trim())}${readOn}${sourceLink}</p>`
   const caveat = rows.some(f => f.state !== 'current')
     ? 'الأرقام دي منشورة على صفحة الجهة، والصفحة نفسها مش مؤرخة، فاتأكد من الرسم عند الجهة قبل الدفع.'
     : 'كل الأرقام دي منشورة على الجهة الرسمية، وأي تغيير معلن بعد كده ومش منشور على موقعها مش داخل فيها.'
   const withheld = all.length > rows.length ? '<p class="note">فيه بنود تانية على الصفحة من غير رقم منشور، فسأل الجهة عنها.</p>' : ''
-  return `<h2>الرسوم</h2><p class="note">${esc(basis)} · ${esc(s.source || '')}${date ? ` · مسجلة في ${esc(dmy(date))}` : ''}${sourceLink}</p><ul>${rows.map(f => `<li>${esc(f.label)}: ${esc(f.price)}</li>`).join('')}</ul><p class="note">${caveat}</p>${withheld}`
+  return `<h2>الرسوم</h2><ul>${rows.map(f => `<li>${esc(f.label)}: ${esc(f.price)}</li>`).join('')}</ul>${provenance}<p class="note">${caveat}</p>${withheld}`
 }
 
 for (const s of list) {
