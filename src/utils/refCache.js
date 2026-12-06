@@ -1,6 +1,7 @@
 // Quota-safe cache for PUBLIC reference collections only (services, transitData, intercityData, familyGuides).
 // Never use it for tickets, messages, families, community or any user content.
-import { sanitizeRows } from './packValidation.js'
+import { sanitizeRows, packRowsAcceptable } from './packValidation.js'
+import { packClient } from './packClient.js'
 
 export const REF_CACHE_COLLECTIONS = Object.freeze(['services', 'transitData', 'intercityData', 'familyGuides'])
 // Fresh window per collection (no network read inside it). Price-bearing data is shorter than stable guides.
@@ -92,11 +93,35 @@ export function invalidateRefCache(name) {
   for (const n of name ? [name] : REF_CACHE_COLLECTIONS) { generations.set(n,(generations.get(n)||0)+1);inflight.delete(n);failedAt.delete(n);emptyAt.delete(n); lastError.delete(n); forcedAt.delete(n); if (s) try { s.removeItem(PREFIX + n) } catch {} }
 }
 
-async function defaultFetch(name) {
+async function defaultFirestoreFetch(name) {
   const [{ collection, getDocs, limit, query }, { db }] = await Promise.all([import('firebase/firestore'), import('../firebase')])
   // Bounded read: never pull more than the cache itself would accept.
   return getDocs(query(collection(db, name), limit(MAX_DOCS)))
 }
+
+// A session whose first answer says the manifest endpoint is not there stops asking. One request per launch is the
+// cost of finding out, and it is not paid again until the app is opened again. A class the manifest simply does not
+// name yet is not that case: the endpoint exists, the owner has not published that pack.
+let packUnavailable = false
+export function __resetPackAvailabilityForTests() { packUnavailable = false }
+export const rowsToDocs = rows => rows.map(row => ({ id: row.id, data: () => row }))
+
+// Pack first, Firestore second. The fallback is what makes this shippable before the endpoints are deployed: an
+// install that gets no pack reads exactly what it reads today, and one that gets a pack pays no Firestore read.
+export async function fetchRefSnapshot(name, { packLoader, firestoreLoader } = {}) {
+  if (!packUnavailable) {
+    const pack = packLoader || (n => packClient.load(n, { accept: packRowsAcceptable(n) }))
+    try {
+      const result = await pack(name)
+      const value = result && result.value
+      if (value && Array.isArray(value.rows)) return { empty: value.rows.length === 0, docs: rowsToDocs(value.rows) }
+      if (result && result.reason === 'no-manifest') packUnavailable = true
+    } catch {}
+  }
+  return (firestoreLoader || defaultFirestoreFetch)(name)
+}
+
+async function defaultFetch(name) { return fetchRefSnapshot(name) }
 
 // Returns docs [{id,...data}] or null (caller keeps its built-in data). Never throws.
 export async function loadRefCollection(name, { fetcher, now = () => Date.now(), force = false, timeoutMs = REF_READ_TIMEOUT_MS } = {}) {

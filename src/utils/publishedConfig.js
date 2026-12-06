@@ -3,6 +3,7 @@ import { doc, getDoc, getDocFromServer, onSnapshot } from 'firebase/firestore'
 import { db } from '../firebase'
 import { createPublishedConfigSubscriptions } from './publishedConfigSubscriptions'
 import { keepStoredPublication, markRefused, clearRefused, refusedRecently } from './configPublication'
+import { readPackDocument, snapshotOf } from './packDocuments'
 
 const subscribeConfig=createPublishedConfigSubscriptions({
   watch:(kind,next,fail)=>onSnapshot(doc(db,'settings',kind),{includeMetadataChanges:true},next,fail),
@@ -49,7 +50,16 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
       // A document that was just refused is not asked for again inside the retry window: the answer will be the same
       // and the read is paid for by the user's free tier.
       if(refusedRecently(kind)){if(withStatus){clearTimeout(deadline);setStatus('invalid')}return()=>{active=false;clearTimeout(deadline)}}
-      getDoc(doc(db,'settings',kind)).then(snapshot=>{if(apply(snapshot))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}}).catch(fail)
+      // A pack first: it is the only path that needs no Firestore read on the device. When no pack answers - no
+      // endpoint deployed, or nothing published for this kind - the document read below runs exactly as it did, and
+      // when a pack did answer the freshness mark it just set skips that read.
+      readPackDocument(kind).then(packed=>{
+        if(!active||!packed)return
+        if(apply(snapshotOf(packed.document)))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}
+      }).catch(()=>{}).then(()=>{
+        if(!active||oneShotFresh(kind))return
+        return getDoc(doc(db,'settings',kind)).then(snapshot=>{if(apply(snapshot))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}}).catch(fail)
+      })
       return()=>{active=false;clearTimeout(deadline)}
     }
     const unsubscribe=subscribeConfig(kind,event=>event.snapshot?apply(event.snapshot):fail(event.error))

@@ -1,0 +1,47 @@
+// Published settings documents that travel as packs: appContent and brandReference. The read is the same shape as
+// the Firestore one, so the hook that consumes it does not know which transport answered.
+//
+// It lives in its own module rather than inside publishedConfig.js because publishedConfig pulls React and the
+// Firebase client in, and this logic has to be testable on its own. The validators are imported lazily for the same
+// reason: a hook that only reads liveControl must not load the whole services catalogue to get here.
+import { packClient } from './packClient.js'
+import { packDocumentAcceptable } from './packValidation.js'
+
+export const PACK_DOCUMENT_KINDS = Object.freeze(['appContent', 'brandReference'])
+
+async function acceptFor(kind) {
+  if (kind === 'appContent') {
+    const { validateContentDocument } = await import('./appContent.js')
+    return packDocumentAcceptable(validateContentDocument)
+  }
+  if (kind === 'brandReference') {
+    const { normalizeBrandOverlay } = await import('./brandOverlay.js')
+    return packDocumentAcceptable(normalizeBrandOverlay)
+  }
+  return null
+}
+
+// Returns { document, publishedAt, source } or null. Null means "no pack answered", and the caller falls back to the
+// document read it does today, so a build with no endpoint deployed behaves exactly as before.
+export async function readPackDocument(kind, { loader, validator } = {}) {
+  if (!PACK_DOCUMENT_KINDS.includes(kind)) return null
+  let accept
+  if (typeof validator === 'function') accept = packDocumentAcceptable(validator)
+  else {
+    try { accept = await acceptFor(kind) } catch { return null }
+  }
+  if (!accept) return null
+  const load = loader || ((name, acceptBody) => packClient.load(name, { accept: acceptBody }))
+  try {
+    const result = await load(kind, accept)
+    const value = result && result.value
+    if (value && value.document && typeof value.document === 'object') {
+      return { document: value.document, publishedAt: value.publishedAt, source: result.source }
+    }
+  } catch {}
+  return null
+}
+
+// The shape usePublishedConfig already knows how to apply, so the pack path goes through the same last-good and
+// refusal rules as the Firestore path rather than around them.
+export const snapshotOf = document => ({ exists: () => true, data: () => document })
