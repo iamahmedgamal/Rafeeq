@@ -13966,11 +13966,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX507-001',
     brand: 'Stevia',
-    company: 'Evolve Nutrition (Egypt - the brand\'s own store at evolvenutrition-eg.com, trading as \'Evolve Nutrition - ZERO\'; the pack brand on Open Food Facts is \'Zero\' and Stevia is its zero-sugar line, not the company)',
+    company: 'Evolve Nutrition (Egypt) - the brand\'s own store at evolvenutrition-eg.com, trading as "Evolve Nutrition - ZERO"; the pack brand on Open Food Facts is "Zero" and Stevia is its zero-sugar line. No legal entity name found for Evolve Nutrition.',
     tier: 'not-ruled',
     source: 'https://evolvenutrition-eg.com/product/stevia-milk-chocolate/',
     checkedAt: '2026-12-06',
-    note: 'Not ruled, and listed so a search for it answers instead of going quiet (BX525-NEW-01). The line trades in Egypt: thirteen product rows at Elmahalawy carry it, from zero-sugar milk and dark chocolate to oat biscuits. Two things were established and one was not. Established: the store that sells it is the brand\'s own (evolvenutrition-eg.com, \'Evolve Nutrition - ZERO\'), and the pack brand recorded on Open Food Facts for these barcodes is \'Zero\' with Stevia as the line, so the row is named for the line a shopper types and the company is named in this field. Not established: no page states the owning company, an address or a nationality - the site offers a mobile number and no about page, and the packs carry no producer line in any source I could read. That absence is the state of the source, recorded here so the next reader does not repeat the search. What would settle it: a back-of-pack image carrying the manufacturer or importer line, or a trademark record naming the registrant. Egyptian trademark data (ITDA, searched through TMview on 2026-12-06) holds one record containing the word استيفيا: EG/480611, SEKEM سيكم إستيفيا محلى طبيعى بديل للسكر, class 5, filed 17/07/2022, registered to معامل سيكم للمنتجات الحيوية (SEKEM Laboratories for Bio Products). That is a different product using the word descriptively, and it names no owner for this chocolate and biscuit line, so it does not settle this row.',
+    note: 'Not ruled, and kept with the exact gap (BX507-TM-01). The brand\'s own store names "Evolve Nutrition" and gives a phone and info@evolvenutrition-eg.com, but no company name, address or registration number; its terms page is placeholder text. Egyptian register search for EVOLVE returns five records, all unrelated companies (Evolve Gym, Evolve Consulting, HSBC, EAH Holding, Electronic House), none of them Evolve Nutrition. The row\'s own source cites EG/480611 and I have not read what that record is. What would settle it: the legal entity behind Evolve Nutrition from a pack, invoice or register record, or a read of EG/480611.',
     tierSource: 'transcript'
   },
   {
@@ -14006,11 +14006,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX508-003',
     brand: 'Refuel',
-    company: 'not established',
-    tier: 'not-ruled',
-    source: 'https://refuelnutrition.com/',
+    company: 'Mighty Foods for Trading and Distribution (مايتى فودز للتجارة والتوزيع - شركة ذات مسئولية محدودة) - Egyptian limited liability company',
+    tier: 'egypt-local-verified',
+    source: 'https://refuelnutrition.com/pages/contact',
     checkedAt: '2026-12-06',
-    note: 'Not ruled, and kept so the next attempt starts where this one stopped (BX508-TM-03). The brand trades in Egypt: refuelnutrition.com prices in Egyptian pounds and sells protein cups and minis. No page read names the owning company. Egyptian trademark data returns 728 hits for the word worldwide and no Egyptian record in the returned set, so no owner source was reached. What would settle it: an Egyptian trademark record naming the applicant, or a pack carrying the manufacturer or importer line.',
+    note: 'Ruled from the brand\'s own page plus the Egyptian trademark register (BX508-TM-03). The brand\'s contact page says "Born in 2023, Refuel Protein Bar by Mighty Foods", which ties the brand to the company. Egypt\'s register holds EG/455555, filed 05/10/2021, class 35, naming مايتى فودز للتجارة والتوزيع - شركة ذات مسئولية محدودة (Mighty Foods for Trading and Distribution, an Egyptian limited liability company) as applicant. The register record is class 35, so it establishes the company and its Egyptian legal form, not a food-class mark; the brand-to-company tie rests on the brand page. No foreign parent was found in either source, and the brand is not on the BDS guide or the boycott reports the table relies on. No sufficient reason to list it was found, so the verdict is NO.',
     tierSource: 'transcript'
   },
   {
@@ -14020,17 +14020,17 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-ruled',
     source: 'https://kayyfoods.org/',
     checkedAt: '2026-12-06',
-    note: 'Not ruled, and kept with the reason it failed (BX508-TM-04). kayyfoods.org serves a CentOS server test page rather than a shop, so no owner page was read; the Egyptian trademark search for the name errored twice on the register\'s own search service and returned no record. Press coverage describes it as an Egyptian brand, which is a lead and not an owner source. What would settle it: the register answering for the name, or a pack carrying the manufacturer or importer line.',
+    note: 'Not ruled, and kept so the next attempt starts here (BX508-TM-04). kayyfoods.org now serves a default hosting page (CentOS WebPanel), so the brand\'s own site yields nothing. Egyptian register search for KAYY returns 15 records; the closest is EG/376980, filed 23/09/2018, class 30, naming ريو فودز للصناعات الغذائيه - شركة مساهمة مصرية (Rio Foods for Food Industries, Egyptian joint stock). That is a lead, not an owner source: the search returns the applicant and class but not the mark text, so nothing shows the record is the KAYY mark itself. What would settle it: a read of the mark text on EG/376980, or a live brand page naming the company.',
     tierSource: 'transcript'
   },
   {
     id: 'BX508-005',
     brand: 'Wonderville',
-    company: 'not established',
-    tier: 'not-ruled',
+    company: 'Squadra for Food Industries (سكوادرا للصناعات الغذائية) - Egyptian simple limited partnership (شركة توصية بسيطة)',
+    tier: 'egypt-local-verified',
     source: 'https://squadra-eg.com/wonderville/',
     checkedAt: '2026-12-06',
-    note: 'Not ruled, and kept with the reason it failed (BX508-TM-05). The page that carries the brand sits behind a bot check on squadra-eg.com and could not be read, and no register lookup for the name was completed. Search results suggest a link to Squadra for Food Investment, which is a lead and not an owner source. What would settle it: the Squadra page read in a browser, or an Egyptian trademark record naming the applicant.',
+    note: 'Ruled from the owner\'s own brand page, read in a browser, plus the Egyptian trademark register (BX508-TM-05). squadra-eg.com/wonderville/ carries the page title "Wonderville – Squadra" and says Wonderville has been making ice cream for the Egyptian market since 2020, so the brand is Squadra\'s own. Egypt\'s register holds EG/408962, filed 18/02/2020, class 30, naming هانى شاكر اسحق وشريكتيه - سكوادرا للصناعات الغذائية - شركة توصية بسيطة as applicant: an Egyptian simple limited partnership, food class. No foreign parent was found in either source, and the brand is not on the BDS guide or the boycott reports the table relies on. No sufficient reason to list it was found, so the verdict is NO.',
     tierSource: 'transcript'
   },
   {
