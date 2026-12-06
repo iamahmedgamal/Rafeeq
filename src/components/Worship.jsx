@@ -1282,6 +1282,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   <div className="h-full bg-brand transition-all" style={{ width: `${Math.round((dlState.done / dlState.total) * 100)}%` }} />
                 </div>
                 <p className="text-xs text-slate-500">تم تحميل {dlState.done} من {dlState.total} صفحة {dlState.failed ? `(تعذر ${dlState.failed})` : ''}</p>
+                {!dlState.busy && dlState.quotaStopped && (
+                  <p role="alert" className="text-xs font-bold leading-5 text-coral">المساحة على موبايلك خلصت، فالتحميل وقف على {cachedCount} صفحة محفوظة من 604. فضّي مساحة ودوس «تحميل المصحف كاملاً» وهيكمّل من حيث وقف.</p>
+                )}
               </div>
             )}
           </div>}
