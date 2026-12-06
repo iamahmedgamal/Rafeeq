@@ -90,6 +90,10 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   const [cardWorking,setCardWorking]=useState(false)
   const [legacyGrace,setLegacyGrace]=useState(()=>ls.get('rfq_med_grace_end',0))
   const isAdultMem=m=>['شخصي','الزوجة','الزوج','أم','أب','بالغ'].includes(m?.relation)||m?.role==='adult'
+  // Every tile in the tools grid must open to content or to an empty state that is itself the add
+  // action. A tile that does nothing on a tap reads as a broken feature, so a key that has no
+  // section falls back to a message instead of rendering nothing.
+  const FAMILY_TOOL_TABS=['vaccines','meds','vitals','emergency','fever','growth','labs','qa','firstaid']
   const [members,setMembers]=useState(()=>{const def={id:'self',name:'أنا',relation:'شخصي',birthDate:'',vaccines:[],vacMeta:{}};const v=ls.get('rfq_fam_members',[def]);const arr=Array.isArray(v)&&v.length?v:[def];return arr.some(x=>x.id==='self'||x.relation==='شخصي')?arr:[def,...arr]})
   const [selId,setSelId]=useState(()=>members[0]?.id||'m1')
   const [tab,setTab]=useState('vaccines')
@@ -439,9 +443,14 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       </form>}
     </div>
 
+    {/* The Pro sharing card sits above the family's own records, not under them: an upsell is not
+        the last thing on a screen holding someone's medications and lab results. */}
+    <FamilyHousehold activeChild={locked?null:active} meds={locked?[]:mMeds} isPro={isPro} hasFamilyPro={hasFamilyPro} onNotice={setNotice}/>
+
     <div className="[mask-image:linear-gradient(to_right,transparent,black_32px)]"><SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab} scroll
       options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['vitals','قراءاتي',Activity],['emergency','طوارئ',ShieldCheck],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||!['vaccines','growth'].includes(key)) } /></div>
 
+    {!FAMILY_TOOL_TABS.includes(tab)&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night dark:text-slate-200">القسم ده مش متاح في النسخة الحالية. اختار قسم تاني من فوق، أو ارجع لأقسام الأسرة.</p>}
     {locked&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night">الملف محفوظ للقراءة. اختار الطفل المجاني أو جدّد Pro عشان تعدّل بياناته.</p>}
     <fieldset disabled={locked&&!['qa','firstaid','emergency','vitals'].includes(tab)} className="min-w-0 space-y-4">
     {/* 1. Vaccines */}
@@ -783,8 +792,6 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     </div>}
 
     </fieldset>
-    {/* Reminders and Family Pro sharing come after the family's own data */}
-    <FamilyHousehold activeChild={locked?null:active} meds={locked?[]:mMeds} isPro={isPro} hasFamilyPro={hasFamilyPro} onNotice={setNotice}/>
 
     <div className="space-y-2 rounded-3xl bg-white p-4 text-xs shadow-sm dark:bg-night-2">
       <div className="flex items-center justify-between gap-3">
