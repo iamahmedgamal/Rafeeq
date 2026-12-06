@@ -23,7 +23,10 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } cat
 
 const PER_GROUP = 6
 
-export default function GlobalSearch({ openPortal, openService, sections = [], t = (k => k), lang = 'ar', remoteCfg = {}, live = null }) {
+import { answerRouteQuery } from '../utils/routePlanner'
+import RouteAnswerCard from './RouteAnswerCard'
+
+export default function GlobalSearch({ openPortal, openService, sections = [], t = (k => k), lang = 'ar', remoteCfg = {}, live = null, originPoint = null }) {
   const en = lang === 'en'
   const [q, setQ] = useState('')
   const [focused, setFocused] = useState(false)
@@ -54,6 +57,11 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
   const results = useMemo(
     () => searchGlobalIndex(fullIndex, queryKey, { live, disabledTabs }),
     [fullIndex, queryKey, live, remoteCfg.disabledTabs])
+
+  // «من الجيزة للمعادي» مش بحث بالكلمة، ده سؤال مسار: بيتحسب لوحده وبيتعرض فوق النتائج.
+  const routeAnswer = useMemo(
+    () => (queryKey.length >= 4 ? answerRouteQuery(q, { originPoint }) : null),
+    [q, queryKey, originPoint])
   const groups = useMemo(() => groupGlobalResults(results, { perGroup: PER_GROUP }), [results])
   // Flattened display order for keyboard navigation and Enter-picks-first.
   const flat = useMemo(() => groups.flatMap(g => g.items), [groups])
@@ -109,6 +117,7 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
       <ul>{recentQ.map(term => <li key={term}><button type="button" onMouseDown={e => e.preventDefault()} onClick={() => { setQ(term); input.current?.focus() }} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 py-2 text-start text-sm hover:bg-paper dark:hover:bg-night"><Search size={14} aria-hidden="true" className="shrink-0 text-slate-400" /><span className="min-w-0 break-words" dir="auto">{term}</span></button></li>)}</ul>
     </div>}
     {searching && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
+      {routeAnswer && <div className="px-1 pb-2"><RouteAnswerCard answer={routeAnswer} onPickCandidate={name => { setQ(name); input.current?.focus() }} /></div>}
       <p role="status" className={results.length ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
         {results.length ? countLine(results.length, groups.length, lang) : egyptSchools === null && egyptRequested.current ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : t('noResults')}</p>
       {!!results.length && <div id="rfq-search-list" role="listbox" ref={listRef} aria-label={en ? 'Search results' : 'نتائج البحث'} className="max-h-[60vh] overflow-y-auto overscroll-contain">
