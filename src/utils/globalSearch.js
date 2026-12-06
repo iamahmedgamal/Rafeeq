@@ -301,16 +301,21 @@ export function suggestGlobalSearches(index, queryKey, { limit = 3, live = null,
   if (words.length < 2) return { suggestions: [], action: null }
   const weakestFirst = [...words].sort((a, b) =>
     (SEARCH_FILLER.has(a) ? 0 : 1) - (SEARCH_FILLER.has(b) ? 0 : 1) || a.length - b.length)
+  // The action does not depend on whether a row survived: a person who typed a place word still gets the
+  // nearest office when the index has nothing to show them.
+  const placeLike = words.some(w => PLACE_WORDS.has(w)) ||
+    index.some(r => r.group === 'offices' && r.titleKey.includes(words[0]))
+  const action = placeLike ? { kind: 'nearest-office', tab: 'services' } : { kind: 'browse-services', tab: 'services' }
   for (const dropped of weakestFirst) {
     const rest = words.filter(w => w !== dropped).join(' ')
     if (rest.length < 2) continue
     const hits = searchGlobalIndex(index, rest, { live, disabledTabs })
     if (!hits.length) continue
-    // A row whose title answers the shorter query beats a row that only mentions the word in its keywords:
-    // «مش مكتب» used to lead with a microbus stop.
-    const titled = hits.filter(r => searchRank(r, rest) <= 3)
-    const placeLike = words.some(w => PLACE_WORDS.has(w)) ||
-      index.some(r => r.group === 'offices' && r.titleKey.includes(words[0]))
+    // Only rows whose own title shows the words left in the query. A keyword-only match is noise here: «مش
+    // مكتب» led with a microbus stop, and a row that does not show what was searched for reads as a mistake.
+    // Two honest rows beat three, and one beats a wrong one.
+    const titled = hits.filter(r => rest.split(' ').every(w => r.titleKey.includes(w)))
+    if (!titled.length) continue
     // The label keeps the words as the person typed them: the search uses the folded key, but «تقصد
     // «البطاقه»؟» reads like a spelling mistake, so the suggestion line shows their own spelling.
     const rawWords = String(raw || '').trim().split(/\s+/).filter(Boolean)
@@ -318,11 +323,11 @@ export function suggestGlobalSearches(index, queryKey, { limit = 3, live = null,
       ? rawWords.filter(w => foldSearchText(w) !== dropped).join(' ')
       : rest
     return {
-      dropped, query: rest, label, suggestions: (titled.length ? titled : hits).slice(0, limit),
-      action: placeLike ? { kind: 'nearest-office', tab: 'services' } : { kind: 'browse-services', tab: 'services' }
+      dropped, query: rest, label, suggestions: titled.slice(0, limit),
+      action
     }
   }
-  return { suggestions: [], action: { kind: 'browse-services', tab: 'services' } }
+  return { suggestions: [], action }
 }
 
 export function searchGlobalIndex(index, queryKey, { live = null, disabledTabs = [] } = {}) {

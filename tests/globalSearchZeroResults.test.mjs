@@ -38,3 +38,17 @@ test('the suggestion line keeps the words as the person typed them', () => {
   const s = suggestGlobalSearches(index, foldSearchText('البطاقة ضاعت'), { raw: 'البطاقة ضاعت' })
   assert.equal(s.label, 'البطاقة')
 })
+
+test('a suggestion shows the words that were searched for, and no row is padded in', () => {
+  for (const q of ['البطاقة ضاعت', 'رخصة القيادة ضاعت']) {
+    const s = suggest(q)
+    assert.ok(s.suggestions.length > 0)
+    for (const r of s.suggestions) {
+      for (const w of s.query.split(' ')) assert.ok(r.titleKey.includes(w), `${r.title} shows «${w}»`)
+    }
+  }
+  // nothing in the index has «مش مكتب» in a title, so the panel offers the action and no rows
+  const place = suggest('مش لاقي مكتب')
+  assert.deepEqual(place.suggestions, [])
+  assert.equal(place.action.kind, 'nearest-office')
+})
