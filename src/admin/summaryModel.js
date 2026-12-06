@@ -13,9 +13,14 @@ export function parseSummary(payload) {
   const asOf = when(payload?.asOf ?? raw.asOf)
   if (!Number.isFinite(asOf)) return null
   const ok = raw.ok && typeof raw.ok === 'object' ? raw.ok : {}
+  const why = raw.reason && typeof raw.reason === 'object' ? raw.reason : {}
   // live: the server counted these on this open. False means this is a stored copy, and the strip says so.
-  const out = { asOf, live: payload?.live === true }
-  for (const k of KEYS) out[k] = ok[k] === false ? null : num(raw[k])
+  // reason: why a key could not be counted, so the screen can say it instead of showing a bare dash.
+  const out = { asOf, live: payload?.live === true, reason: {} }
+  for (const k of KEYS) {
+    out[k] = ok[k] === false ? null : num(raw[k])
+    if (typeof why[k] === 'string' && why[k]) out.reason[k] = why[k]
+  }
   return out
 }
 export const isStale = (s, now = Date.now()) => !s || now - s.asOf > STALE_AFTER_MS

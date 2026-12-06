@@ -190,9 +190,13 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
         ['installs', eventCountQuery('install')],
         ['eventsTotal', eventCountQuery('')]
       ]
+      // A false flag on its own leaves the screen with a bare dash. Every failed key also carries a reason, so the
+      // strip can say why instead of asking the reader to guess: quota, denied, not-found or failed.
+      const reason = {}
+      const whyOf = error => (error?.status === 429 ? 'quota' : error?.status === 403 ? 'denied' : error?.status === 404 ? 'not-found' : 'failed')
       for (const [key, query] of queries) {
         try { values[key] = await readAggregateCount(ctx.base, ctx.headers, query, fetcher); ok[key] = true }
-        catch { values[key] = null; ok[key] = false }
+        catch (error) { values[key] = null; ok[key] = false; reason[key] = whyOf(error) }
       }
       const split = ['usersGoogle', 'usersAnonymous', 'usersPassword']
       if (Number.isSafeInteger(values.usersTotal) && split.every(k => Number.isSafeInteger(values[k]))) {
@@ -205,7 +209,7 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
         const stored = await readStoredSummary(ctx, fetcher)
         return res.status(200).json({ ok: Boolean(stored), live: false, summary: stored, cutoff: LAUNCH_CUTOFF_ISO })
       }
-      return res.status(200).json({ ok: true, live: true, asOf, summary: { ...values, asOf, ok }, cutoff: LAUNCH_CUTOFF_ISO })
+      return res.status(200).json({ ok: true, live: true, asOf, summary: { ...values, asOf, ok, reason }, cutoff: LAUNCH_CUTOFF_ISO })
     } catch (error) {
       // 200 with ok:false so the dashboard keeps its last numbers calmly instead of showing an error page.
       return res.status(200).json({ ok: false, reason: error?.status === 429 ? 'quota' : 'unavailable' })

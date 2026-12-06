@@ -12,22 +12,26 @@ export default function SummaryStrip({ summary, state }) {
       </p></Card>)
   }
   const s = summary, live = s.live === true
+  // A key the server could not count says why, instead of leaving a dash the reader has to interpret.
+  const WHY = { quota: 'حصة القراءة خلصت', denied: 'الصلاحية مرفوضة', 'not-found': 'المسار مش موجود', failed: 'القراءة فشلت' }
+  const whyOf = key => (s.reason && s.reason[key] ? (WHY[s.reason[key]] || 'القراءة فشلت') : '')
   const items = [
-    ['كل المستخدمين', 'سجلات قاعدة البيانات', s.usersTotal],
-    ['حساب Google', '', s.usersGoogle],
-    ['زوار بدون حساب', '', s.usersAnonymous],
-    ['بريد وكلمة سر', '', s.usersPassword],
-    ['مش محدد', 'سجلات قديمة قبل ما يتسجل نوع الحساب', s.usersUnsplit],
-    ['التثبيتات', '', s.installs],
-    ['الأحداث', '', s.eventsTotal],
+    ['usersTotal', 'كل المستخدمين', 'كل سجلات قاعدة البيانات، بلا حد زمني'],
+    ['usersGoogle', 'حساب Google', ''],
+    ['usersAnonymous', 'زوار بدون حساب', ''],
+    ['usersPassword', 'بريد وكلمة سر', ''],
+    ['usersUnsplit', 'مش محدد', 'سجلات قديمة قبل ما يتسجل نوع الحساب'],
+    ['installs', 'التثبيتات', 'أحداث تثبيت منذ 02/12'],
+    ['eventsTotal', 'الأحداث', 'أحداث منذ 02/12'],
   ]
   return (
     <Card className="mb-4">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {items.map(([label, foot, v]) => (
-          <div key={label}>
+        {items.map(([key, label, foot]) => (
+          <div key={key}>
             <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
-            <p className="rf-num text-xl font-bold">{fmt(v)}</p>
+            <p className="rf-num text-xl font-bold">{fmt(s[key])}</p>
+            {s[key] == null && whyOf(key) && <p className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">مش متاح: {whyOf(key)}</p>}
             {foot && <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">{foot}</p>}
           </div>))}
       </div>
