@@ -34,7 +34,8 @@ test('an empty state says what it means and what changes it', () => {
   assert.ok(live.includes('أول حفظ أو نشر هيظهر هنا'), 'and names what fills it')
   assert.ok(studio.includes('أول حفظ هيظهر هنا'), 'studio names what fills its empty history')
   assert.ok(catalog.includes('أول استيراد هيظهر هنا'), 'catalog import names what fills its empty history')
-  assert.ok(staff.includes('مفيش مشرفين مسجلين لسه. أول إضافة من فوق هتظهر هنا.'), 'the staff list says its empty state instead of showing nothing')
+  assert.ok(staff.includes('مفيش سجلات صلاحيات مضافة من الشاشة دي'), 'the staff list says its empty state instead of showing nothing')
+  assert.ok(!staff.includes('مفيش مشرفين مسجلين لسه'), 'and no longer tells a signed-in admin that no admins exist')
 })
 
 test('one state gets one sentence, so the empty history is not said twice', () => {
