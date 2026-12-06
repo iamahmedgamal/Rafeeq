@@ -62,15 +62,21 @@ export function contentContradictions(items = []) {
 
     // Unknown state that still holds a value.
     const rows = []
-    const collect = node => {
+    const collect = (node, field) => {
       if (!node || typeof node !== 'object') return
-      if (Array.isArray(node)) { node.forEach(collect); return }
-      if (UNKNOWN_STATES.includes(node.state)) rows.push(node)
-      Object.values(node).forEach(collect)
+      if (Array.isArray(node)) { node.forEach(child => collect(child, field)); return }
+      if (UNKNOWN_STATES.includes(node.state)) rows.push({ row: node, field })
+      for (const [key, child] of Object.entries(node)) collect(child, key)
     }
-    collect(patch)
-    for (const row of rows) {
-      const held = MONEY_FIELDS.map(field => row[field]).find(cell => typeof cell === 'string' && /\d/.test(cell))
+    collect(patch, '')
+    for (const { row, field } of rows) {
+      // A conflict inside a fee row is not this contradiction. The guard exists so a row never tells one person two
+      // things without saying so; a conflict fee row does the opposite - it names both sources, both numbers and both
+      // dates in the cell, the screen tags it «تعارض», and it is kept out of every total. Refusing it would push the
+      // content back to picking one number, which is the thing that must not happen. The fee field is the only place
+      // this applies: a conflict in any other shape still refuses, and 'unknown' refuses everywhere.
+      if (row.state === 'conflict' && field === 'fees') continue
+      const held = MONEY_FIELDS.map(key => row[key]).find(cell => typeof cell === 'string' && /\d/.test(cell))
       if (held) issues.push({ code: 'unknown-state-with-value', ...id, detail: `الحالة «${row.state}» وفيها قيمة ${held}.` })
     }
   }

@@ -38,3 +38,24 @@ test('the publish gate refuses a document that contradicts itself', () => {
   const good = { schemaVersion: 1, items: [item('metroSubscription', { itemId: 'sub-1' }, { price: '60 ج', note: 'الاشتراك 60 ج.م' })] }
   assert.ok(validateAppContentPublication(good), 'consistent document publishes')
 })
+
+// A conflict fee row is the one shape where holding two numbers is the honest answer: the cell names both sources,
+// both numbers and both dates, the screen tags it «تعارض», and no total adds it. It publishes.
+test('a conflict fee row publishes: naming both numbers and their dates is not a contradiction', () => {
+  const row = item('variantLogistics', { serviceId: 'criminal-record', variantId: 'work' }, { fees: [
+    { label: 'مميكنة', price: '42 + 5 طابع (جدول وزارة الداخلية، بلا تاريخ تحديث) — 70 (فيتو 10 أكتوبر 2026)', state: 'conflict' },
+    { label: 'ورقية عادية', price: '23 + 5 طابع (الوزارة، بلا تاريخ) — 75 ابتداءً (مصرواي 26 أبريل 2026)', state: 'conflict' },
+  ] })
+  assert.deepEqual(contentContradictions([row]), [])
+  assert.ok(validateAppContentPublication({ schemaVersion: 1, items: [row] }), 'the document publishes')
+})
+
+// The narrowing is the fee field only. A conflict row in any other shape still refuses, so the guard keeps doing
+// its job where it was written.
+test('a conflict row outside a fee field still refuses', () => {
+  const row = item('visaPractical', { countryId: 'tr', typeId: 'tourist' }, { costs: [{ label: 'الرسم', amount: '400', kind: 'base', state: 'conflict' }] })
+  const found = contentContradictions([row])
+  assert.equal(found.length, 1)
+  assert.equal(found[0].code, 'unknown-state-with-value')
+  assert.equal(validateAppContentPublication({ schemaVersion: 1, items: [row] }), null, 'a conflict cost row does not publish')
+})
