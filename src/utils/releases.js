@@ -16,6 +16,16 @@ export function decideUpdateUi({ currentBuild, remote, cfg = {}, dismissedBuild 
   return 'optional'
 }
 
+// What the admin's preview should show for the values currently in the form. An empty preview build means
+// one build behind the published one, which is the assumption the screen used to hardcode without saying so.
+export function releasePreview({ latestBuild, minSupportedBuild, updateMode, previewBuild } = {}) {
+  const currentBuild = previewBuild === '' || previewBuild === null || previewBuild === undefined
+    ? Math.max(0, Number(latestBuild || 0) - 1)
+    : Number(previewBuild || 0)
+  const minimum = Number(minSupportedBuild || 0)
+  return { currentBuild, minSupportedBuild: minimum, result: decideUpdateUi({ currentBuild, remote: { build: Number(latestBuild || 0) }, cfg: { updateMode, minSupportedBuild: minimum } }) }
+}
+
 // The build the user was already offered (accepted or dismissed). A strictly newer build clears it,
 // so the same version is never offered twice and the next real release is.
 export function settleOfferedBuild(stored, remoteBuild) {

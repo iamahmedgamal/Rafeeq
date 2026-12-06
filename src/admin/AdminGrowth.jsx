@@ -11,7 +11,7 @@ import { auth, db } from '../firebase'
 import { Megaphone, Rocket, Save } from 'lucide-react'
 import { audit } from '../audit'
 import { APP_BUILD, APP_VERSION } from '../utils/updater'
-import { decideUpdateUi } from '../utils/releases'
+import { releasePreview } from '../utils/releases'
 import { Badge, BarList, Button, Card, ColumnChart, DataTable, Empty, Field, PageHeader, Segmented, Stat, Toggle, fmtNum, inputCls, textareaCls } from './ui'
 import { dailySeries, toDate } from './analytics'
 import {referralAwardSettings,referralAwardInput,commitReferralAwards} from './referralSettings'
@@ -158,6 +158,7 @@ export function AdminReleases({ d, setMsg }) {
   const [settingsState, setSettingsState] = useState('loading')
   const [manifestState, setManifestState] = useState('loading')
   const [reloadRelease, setReloadRelease] = useState(0)
+  const [previewBuild, setPreviewBuild] = useState('')
   useEffect(() => {
     let active = true
     const controller = new AbortController()
@@ -210,7 +211,8 @@ export function AdminReleases({ d, setMsg }) {
   const formError = releaseFormError(r)
   const sourceLabel = sourceMessage(sample.state)
   const sampleFoot = sample.state === 'ready' ? `من ${sample.count} سجل محمّل، حتى 1000. بناء معروف: ${sample.knownBuilds}؛ بناء غير معروف: ${sample.missingBuilds}. مش إجمالي المستخدمين أو الأجهزة.` : sourceLabel
-  const preview = decideUpdateUi({ currentBuild: Number(r.latestBuild || 0) - 1, remote: { build: Number(r.latestBuild || 0) }, cfg: { ...r, minSupportedBuild: 0 } })
+  const previewState = releasePreview({ latestBuild: r.latestBuild, minSupportedBuild: r.minSupportedBuild, updateMode: r.updateMode, previewBuild })
+  const preview = previewState.result, previewCurrentBuild = previewState.currentBuild, previewMinBuild = previewState.minSupportedBuild
   const releaseDirty=!!releaseInitial&&JSON.stringify(r)!==JSON.stringify(releaseInitial)
   useAdminDraftProtection(releaseDirty,saving)
   const save = async () => {
@@ -246,8 +248,8 @@ export function AdminReleases({ d, setMsg }) {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="نسخة لوحة التحكم" value={`v${APP_VERSION}`} foot={`Build ${APP_BUILD}`} icon={Rocket} />
         <Stat label="آخر إصدار منشور (GitHub)" value={manifest ? `v${manifest.version}` : '—'} foot={manifest ? `Build ${manifest.build} · من إصدار GitHub الحالي` : sourceMessage(manifestState)} />
-        <Stat label="سجلات ببناء غير مدعوم في العينة" value={fmtNum(settingsState === 'ready' ? sample.outdated : null)} tone={sample.outdated ? 'warn' : 'brand'} foot={(settingsState !== 'ready' ? 'إعدادات الحد الأدنى غير مؤكدة. ' : r.minSupportedBuild && Number(r.minSupportedBuild) > 0 ? `أقل من Build ${r.minSupportedBuild}. ` : 'مفيش حد أدنى صالح محدد، المؤشر مش منطبق. ') + sampleFoot} />
-        <Stat label="شكل التحديث للمستخدم" value={settingsState === 'ready' ? { optional: 'اختياري', mandatory: 'إجباري', silent: 'بدون إشعار', none: '—' }[preview] || '—' : '—'} />
+        <Stat label={settingsState === 'ready' ? `سجلات ببناء غير مدعوم من ${fmtNum(sample.count)} محمّل` : 'سجلات ببناء غير مدعوم في العينة'} value={fmtNum(settingsState === 'ready' ? sample.outdated : null)} tone={sample.outdated ? 'warn' : 'brand'} foot={(settingsState !== 'ready' ? 'إعدادات الحد الأدنى غير مؤكدة. ' : r.minSupportedBuild && Number(r.minSupportedBuild) > 0 ? `أقل من Build ${r.minSupportedBuild}. ` : 'مفيش حد أدنى صالح محدد، المؤشر مش منطبق. ') + sampleFoot} />
+        <Stat label="شكل التحديث للمستخدم" value={settingsState !== 'ready' ? 'مش مقروء' : ({ optional: 'اختياري', mandatory: 'إجباري', silent: 'بدون إشعار', none: 'مش منطبق' }[preview] || 'مش منطبق')} foot={`معاينة لبناء ${previewCurrentBuild} · أقل Build مدعوم ${previewMinBuild || 'مفيش'}`} />
       </div>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="بيانات الإصدار">
@@ -257,6 +259,7 @@ export function AdminReleases({ d, setMsg }) {
             <Field label="رابط ملف APK"><input className={inputCls} dir="ltr" value={r.apkUrl} onChange={e => set('apkUrl', e.target.value)} placeholder="https://github.com/…/releases/latest/download/rafeeq.apk" /></Field>
             <Field label="بصمة SHA-256 للملف" hint="اختياري — للتأكد إن الملف المتحمّل هو الأصلي"><input className={inputCls} dir="ltr" value={r.apkSha256} onChange={e => set('apkSha256', e.target.value)} /></Field>
             <div className="md:col-span-2"><Field label="طريقة ظهور التحديث"><Segmented value={r.updateMode} onChange={v => set('updateMode', v)} options={[['optional', 'اختياري (المستخدم يقدر يأجله)'], ['mandatory', 'إجباري'], ['silent', 'بدون إشعار']]} /></Field></div>
+            <Field label="بناء المستخدم الحالي (للمعاينة)" hint="البناء اللي المعاينة بتفترض إن المستخدم عليه. سيبه فاضي يعني بناء واحد قبل المنشور."><input className={inputCls} dir="ltr" type="number" min="0" value={previewBuild} onChange={e => setPreviewBuild(e.target.value)} placeholder={String(Math.max(0, Number(r.latestBuild || 0) - 1))} /></Field>
             <Field label="أقل Build مدعوم" hint="أي نسخة أقدم بيظهر لها تحديث إجباري حتى لو الوضع اختياري"><input className={inputCls} dir="ltr" type="number" value={r.minSupportedBuild} onChange={e => set('minSupportedBuild', e.target.value)} /></Field>
             <div className="pt-6"><Toggle checked={r.showWhatsNew} onChange={v => set('showWhatsNew', v)} label="عرض «الجديد في رفيق» بعد التحديث" hint="بيظهر مرة واحدة بس لكل نسخة" /></div>
             <Field label="الجديد في النسخة (عربي)" hint="كل سطر نقطة"><textarea rows={5} className={textareaCls} value={r.releaseNotesAr} onChange={e => set('releaseNotesAr', e.target.value)} /></Field>
