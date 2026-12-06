@@ -1373,6 +1373,7 @@ export const BRAND_ALIASES = {
   'davincigourmet': ['DaVinci Gourmet', 'دافنشي', 'DaVinci'],
   'noman': ['Noman', 'نعمان', 'بطاطس نعمان', 'الشركة اليمنية لصناعة الأغذية الخفيفة', 'الشركة اليمنية لصناعة المواد الغذائية'],
   'limitlessalpha': ['Limitless Alpha', 'ليمتلس ألفا', 'Limitless Naturals', 'ليمتلس ناتشورالز', 'Limitless'],
+  'firehousesubs': ['Firehouse Subs'],
   'tiger': ['تايجر', 'Tiger'],
   'jaguar': ['جاجوار'],
   'kalbaz': ['كلبز'],
