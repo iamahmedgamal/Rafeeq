@@ -1,0 +1,107 @@
+diff --git a/src/components/AvatarSvg.jsx b/src/components/AvatarSvg.jsx
+--- a/src/components/AvatarSvg.jsx
++++ b/src/components/AvatarSvg.jsx
+@@ -463,7 +463,7 @@
+         : (isPro ? 'ring-2 ring-brass' : fr.ring)
+   const source=studioAvatar?.image||(validAvatarImage(avatarId)?avatarId:null)
+   if(source||studioFrame){
+-    return <span className={`${dim} relative inline-block shrink-0 rounded-full ${studioFrame?'':frameCls} ${studioAvatar?.motion||studioFrame?.motion?'rf-pop':''}`} style={{backgroundColor:av.bg,background:`color-mix(in srgb, ${av.accent} ${tintPct(av.accent)}%, var(--rf-surface, #fff))`}}>
++    return <span className={`${dim} relative inline-block shrink-0 rounded-full ${studioFrame?'':frameCls} ${studioAvatar?.motion||studioFrame?.motion?'rf-pop':''}`} style={{backgroundColor:av.bg,background:`color-mix(in srgb, ${av.accent} ${tintPct(av.accent)}%, var(--rf-surface))`}}>
+       {source?<img src={source} alt="" className="h-full w-full rounded-full object-cover"/>:
+         <svg viewBox="0 0 40 40" className="h-full w-full" aria-hidden="true"><ShapeGlyph shape={av.shape} fg={av.fg} accent={av.accent}/></svg>}
+       {studioFrame&&<img src={studioFrame.image} alt="" className="pointer-events-none absolute inset-0 h-full w-full object-contain"/>}
+@@ -474,7 +474,7 @@
+   return (
+     <div
+       className={`${dim} relative shrink-0 rounded-full ${animCls} ${frameCls}`}
+-      style={{ backgroundColor: av.bg, background: `color-mix(in srgb, ${av.accent} ${tintPct(av.accent)}%, var(--rf-surface, #fff))` }}
++      style={{ backgroundColor: av.bg, background: `color-mix(in srgb, ${av.accent} ${tintPct(av.accent)}%, var(--rf-surface))` }}
+       title={av.label}
+     >
+       <div className="h-full w-full overflow-hidden rounded-full">
+diff --git a/src/index.css b/src/index.css
+--- a/src/index.css
++++ b/src/index.css
+@@ -941,7 +941,7 @@
+   --c-danger: 225 29 72;          /* fill only */
+   --c-danger-text: 205 26 66;          /* text on paper 5.07:1 */
+   --c-info: 124 58 237;          /* fill only */
+-  --c-info-text: 124 58 237;          /* text on paper 5.25:1 */
++  --c-info-text: 91 33 182;          /* text on paper 8.28:1 */
+   --c-success: 16 185 129;
+   --c-warning: 245 158 11;
+   --c-brass: 244 185 66;
+@@ -961,8 +961,8 @@
+   --c-night: 30 8 15;
+   --c-night-2: 48 13 26;
+   --c-night-line: 80 28 45;
+-  --c-danger: 154 52 18;          /* fill only */
+-  --c-danger-text: 154 52 18;          /* text on paper 6.72:1 */
++  --c-danger: 225 29 72;          /* fill only */
++  --c-danger-text: 205 26 66;          /* text on paper 5.06:1 */
+   --c-info: 2 132 199;          /* fill only */
+   --c-info-text: 2 111 167;          /* text on paper 5.04:1 */
+   --c-success: 16 185 129;
+@@ -1032,8 +1032,8 @@
+   --c-night-line: 30 68 102;
+   --c-danger: 225 29 72;          /* fill only */
+   --c-danger-text: 207 27 66;          /* text on paper 5.04:1 */
+-  --c-info: 124 58 237;          /* fill only */
+-  --c-info-text: 124 58 237;          /* text on paper 5.32:1 */
++  --c-info: 2 132 199;          /* fill only */
++  --c-info-text: 2 112 169;          /* text on paper 5.04:1 */
+   --c-success: 16 185 129;
+   --c-warning: 245 158 11;
+   --c-brass: 244 185 66;
+@@ -1161,11 +1161,11 @@
+ .dark[data-theme="royal_gold"] .bg-brand { color: rgb(var(--c-on-action)); }
+ .dark[data-theme="emerald_night"] { --c-danger-text: 234 95 125; --c-info-text: 42 152 208; }
+ .dark[data-theme="midnight_indigo"] { --c-danger-text: 234 95 125; --c-info-text: 163 117 242; }
+-.dark[data-theme="burgundy_velvet"] { --c-danger-text: 188 121 99; --c-info-text: 30 146 205; }
++.dark[data-theme="burgundy_velvet"] { --c-danger-text: 234 95 125; --c-info-text: 30 146 205; }
+ .dark[data-theme="royal_violet"] { --c-danger-text: 233 88 120; --c-info-text: 32 147 206; }
+ .dark[data-theme="papyrus_sand"] { --c-danger-text: 233 92 123; --c-info-text: 37 149 207; --c-action: 186 161 140; --c-on-action: 26 18 8; }
+ .dark[data-theme="papyrus_sand"] .bg-brand { color: rgb(var(--c-on-action)); }
+-.dark[data-theme="mediterranean_breeze"] { --c-danger-text: 235 101 131; --c-info-text: 167 123 243; }
++.dark[data-theme="mediterranean_breeze"] { --c-danger-text: 235 101 131; --c-info-text: 48 154 209; }
+ .dark[data-theme="nubian_terracotta"] { --c-danger-text: 233 90 121; --c-info-text: 37 149 207; --c-action: 240 138 108; --c-on-action: 26 18 8; }
+ .dark[data-theme="nubian_terracotta"] .bg-brand { color: rgb(var(--c-on-action)); }
+ .dark[data-theme="emerald_calm"] { --c-danger-text: 234 95 125; --c-info-text: 40 150 207; }
+@@ -1177,3 +1177,37 @@
+ /* Buttons use --c-action. Exact .bg-brand only: tints like bg-brand/10 and the dark:bg-emerald pills are untouched. */
+ .bg-brand { background-color: rgb(var(--c-action) / var(--tw-bg-opacity, 1)); }
+ .hover\:bg-brand:hover { background-color: rgb(var(--c-action) / var(--tw-bg-opacity, 1)); }
++
++/* ===== Surface and ink tokens (v5) =====
++   One definition per theme and per mode, so the token export and the CSS cannot drift.
++   Light surfaces are white except classic in the app shell (#F0F4F2, set above).
++   Dark surface is the theme night-2 by reference, not a copied hex.
++   --rf-ink is the light text ink used on dark surfaces; it is the same for every theme by design.
++   The avatar tint mixes against --rf-surface with no fallback: if the token is ever missing the
++   tint drops out instead of silently mixing against white. */
++[data-theme="classic"] { --rf-surface: #FFFFFF; }
++[data-theme="royal_gold"] { --rf-surface: #FFFFFF; }
++[data-theme="emerald_night"] { --rf-surface: #FFFFFF; }
++[data-theme="midnight_indigo"] { --rf-surface: #FFFFFF; }
++[data-theme="burgundy_velvet"] { --rf-surface: #FFFFFF; }
++[data-theme="royal_violet"] { --rf-surface: #FFFFFF; }
++[data-theme="papyrus_sand"] { --rf-surface: #FFFFFF; }
++[data-theme="mediterranean_breeze"] { --rf-surface: #FFFFFF; }
++[data-theme="nubian_terracotta"] { --rf-surface: #FFFFFF; }
++[data-theme="emerald_calm"] { --rf-surface: #FFFFFF; }
++[data-theme="nile_mist"] { --rf-surface: #FFFFFF; }
++[data-theme="graphite_slate"] { --rf-surface: #FFFFFF; }
++[data-theme="warm_night"] { --rf-surface: #FFFFFF; }
++.dark[data-theme="classic"], .dark:not([data-theme]) { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="royal_gold"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="emerald_night"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="midnight_indigo"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="burgundy_velvet"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="royal_violet"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="papyrus_sand"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="mediterranean_breeze"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="nubian_terracotta"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="emerald_calm"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="nile_mist"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="graphite_slate"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
++.dark[data-theme="warm_night"] { --rf-surface: rgb(var(--c-night-2)); --rf-ink: #E8F1EF; }
