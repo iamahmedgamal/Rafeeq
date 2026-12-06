@@ -72,15 +72,15 @@ export default function Places({id}){
       <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)} كم خط مستقيم تقريبًا)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours} · <span className="text-amber-700 dark:text-amber-200">دبوس المكتب ومواعيده محتاجين تأكيد، مش تقدير لوقت القيادة</span></p>{textEvidence(nearest.p)}</div>
       <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{placePinVerified(nearest.p)?'ابدأ المسار':'ابحث في الخريطة'}</a>
     </div>}
-    <button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?'إخفاء باقي الفروع':`كل المكاتب (${list.length})`}</button>
-    {showAll&&<div className="space-y-2">
-      <div className="flex flex-wrap gap-1.5">
+    {list.length>1&&<button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?'إخفاء باقي الفروع':`كل المكاتب (${list.length})`}</button>}
+    {!!list.length&&<div className="space-y-2">
+      {list.length>1&&<div className="flex flex-wrap gap-1.5">
         {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
         <button onClick={()=>{haptic(6);setEveOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(eveOnly?'bg-amber-600 text-white':'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300')}>فترة مسائية</button>
         <button onClick={()=>{haptic(6);setFavOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>⭐ المفضلة ({favPlaces.length})</button>
-      </div>
+      </div>}
       <div className="space-y-1.5">
-        {filteredList.map((p,i)=>{
+        {(showAll?filteredList:filteredList.slice(0,1)).map((p,i)=>{
           const st=getPlaceStatus(p.hours)
           return <div key={i} onClick={()=>{haptic(8);setSheet(p)}} className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-softgray bg-white p-2.5 transition-all active:scale-[0.99] dark:border-night-line dark:bg-night-2">
             <div className="min-w-0 flex-1">
