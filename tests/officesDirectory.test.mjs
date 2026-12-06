@@ -40,6 +40,12 @@ test('offices directory: every shown non-official row has two sources, both date
   assert.ok(R.filter(r => r.cat === 'civil' && r.hidden).every(r => !r.hours))
 })
 
+// Hosts that cannot serve https, with the reason recorded once rather than per row.
+const HTTP_ONLY_HOSTS = [
+  /^http:\/\/(www\.)?ewra\.gov\.eg\//, // water companies register, http only, expired certificate
+  /^http:\/\/(www\.)?gcsdc\.com\.eg\//, // Cairo drainage, no https listener (checked 06/12/2026)
+]
+
 test('offices directory 2026-12-01 batches: qadaya courts retired; new official cats present with unique renumbered ids', () => {
   assert.equal(R.filter(r => r.cat === 'courts').length, 0)
   const counts = { police: 25, rta: 299, water: 153, notary: 560, health: 649, passport: 16, government: 5, insurance: 575, post: 1, school: 477 }
@@ -55,10 +61,12 @@ test('offices directory 2026-12-01 batches: qadaya courts retired; new official 
     assert.equal(arr.length, n, label)
     for (const r of arr) {
       assert.ok(r.lat >= 21 && r.lat <= 32 && r.lng >= 24 && r.lng <= 37, r.id)
-      // One documented exception: the Red Sea water company register entry (ewra.gov.eg) is published
-      // only over http and its https certificate has expired (checked 06/12/2026). We cite what exists
-      // rather than invent a secure URL to satisfy this regex.
-      assert.ok(/^https:\/\//.test(r.sourceUrl) || r.id === 'office-2619', r.id)
+      // The exception is the host, not a row, and each host is listed with the reason it cannot be https.
+      // Checked 06/12/2026: ewra.gov.eg (the water companies register) publishes over http only and its
+      // https certificate has expired; www.gcsdc.com.eg (Cairo drainage) has no https listener at all.
+      // Every other host must be https, so a ninth row on either register passes without an edit and a new
+      // http host still fails.
+      assert.ok(/^https:\/\//.test(r.sourceUrl) || HTTP_ONLY_HOSTS.some(h => h.test(r.sourceUrl)), r.id)
     }
     const pins = arr.map(r => r.lat.toFixed(4) + ',' + r.lng.toFixed(4))
     assert.equal(new Set(pins).size, pins.length, 'unique pins in ' + label)
