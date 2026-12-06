@@ -439,7 +439,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [au,setAu]=useState(auth.currentUser),[aerr,setAerr]=useState(''),[gBusy,setGBusy]=useState(false)
   const [nprefs,setNprefs]=useState(()=>getNotifPrefs())
   const [hapticLvl,setHapticLvl]=useState(()=>getHapticLevel())
-  const {isPro:profIsPro}=useSubscription()
+  const {isPro:profIsPro,expiresAt:profProUntil,packageName:profPackage}=useSubscription()
   const [cName,setCName]=useState('')
   const [cAv,setCAv]=useState('av_1')
   const [cGen,setCGen]=useState('unspecified')
@@ -548,7 +548,20 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <div className="px-2 py-3"><span className="mx-auto flex items-center justify-center"><RankInsignia rankId={tier.id} size={30}/></span><p className="mt-1 text-xs text-slate-500">{en?'Level':'المستوى'}</p></div>
           <div className="px-2 py-3"><p className="rf-num text-lg font-extrabold text-nile dark:text-white">{cStats.referralsCount||0}</p><p className="text-xs text-slate-500">{en?'Invites':'دعوة'}</p></div>
         </div>
-        {!!cStats.badges.length&&<div className="flex flex-wrap gap-1.5 border-b border-line px-4 py-3 dark:border-night-line">{cStats.badges.map(b=>BADGE_DEFS[b]&&<span key={b} className={'rounded-full px-2 py-0.5 text-xs font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}</div>}
+        {(()=>{
+          // Two different things used to share this row: awards a person earned, and «رفيق برو», which is a
+          // subscription the server granted as a badge id. They now read as what they are - a headed row of
+          // achievements, and a labelled subscription with the date the card above already shows. Old profile docs
+          // still carry pro_supporter, so it is filtered out here rather than shown as an award.
+          const earned=cStats.badges.filter(b=>b!=='pro_supporter'&&BADGE_DEFS[b])
+          const proUntil=profIsPro&&profProUntil?dmyOf(Date.parse(profProUntil)):''
+          if(!earned.length&&!proUntil)return null
+          const proLabel=/تجريب|trial/i.test(String(profPackage||''))?`تجربة حتى ${proUntil}`:`رفيق برو · حتى ${proUntil}`
+          return <div className="border-b border-line px-4 py-3 dark:border-night-line">
+            <p className="mb-1.5 text-[12px] font-bold text-slate-500 dark:text-slate-400">{en?'Badges':'الشارات'}</p>
+            <div className="flex flex-wrap gap-1.5">{earned.map(b=><span key={b} className={'rounded-full px-2 py-0.5 text-xs font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}{proUntil&&<span className="rounded-full bg-nile px-2 py-0.5 text-xs font-bold text-brass dark:bg-brass dark:text-nile">{proLabel}</span>}</div>
+          </div>
+        })()}
         {myRefCode&&<div className="p-4">
           <div className="flex items-center gap-3 rounded-2xl border border-dashed border-brand/40 bg-mint-wash/50 p-3 dark:bg-brand/10">
             <Gift size={20} className="shrink-0 text-brand"/>
