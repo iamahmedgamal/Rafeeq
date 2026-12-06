@@ -4,6 +4,8 @@ import { db } from '../firebase'
 import { createPublishedConfigSubscriptions } from './publishedConfigSubscriptions'
 import { keepStoredPublication, markRefused, clearRefused, refusedRecently } from './configPublication'
 import { readPackDocument, snapshotOf } from './packDocuments'
+import { createLiveControlClient } from './liveControlClient'
+import { apiUrl } from './apiBase'
 
 const subscribeConfig=createPublishedConfigSubscriptions({
   watch:(kind,next,fail)=>onSnapshot(doc(db,'settings',kind),{includeMetadataChanges:true},next,fail),
@@ -44,6 +46,33 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
       if(!active||!withStatus)return
       clearTimeout(deadline)
       setStatus(error?.code==='permission-denied'?'denied':'offline')
+    }
+    // The kill-switch is not a content document and it does not ride the content manifest: a section withdrawn
+    // because it is wrong has to stop being shown in minutes. Small payload, own short TTL, revalidated by the
+    // WebView's HTTP cache, and checked whenever the app comes to the foreground. If the endpoint is not deployed,
+    // this falls back once to the listener the app has always used, so a build ahead of the deploy still has a
+    // working switch.
+    if(kind==='liveControl'){
+      const client=createLiveControlClient({ url:()=>apiUrl('/api/account?action=live_control'), validate:normalize, storageKey:key })
+      let unsubscribe=null
+      let stopped=false
+      const applyValue=value=>{
+        if(!active||stopped||!value)return
+        setValue(value)
+        if(withStatus){clearTimeout(deadline);setStatus('ready')}
+        try{localStorage.setItem(key,JSON.stringify(value))}catch{}
+      }
+      const poll=async()=>{
+        let result=null
+        try{result=await client.refresh()}catch{}
+        if(!active||stopped||!result)return
+        if(result.ok){applyValue(result.value);return}
+        if(result.reason==='unavailable'&&!unsubscribe)unsubscribe=subscribeConfig('liveControl',event=>event.snapshot?apply(event.snapshot):fail(event.error))
+      }
+      poll()
+      const onVisible=()=>{try{if(document.visibilityState==='visible')poll()}catch{}}
+      try{document.addEventListener('visibilitychange',onVisible)}catch{}
+      return()=>{active=false;stopped=true;clearTimeout(deadline);try{document.removeEventListener('visibilitychange',onVisible)}catch{};if(unsubscribe)unsubscribe()}
     }
     if(ONE_SHOT_KINDS.includes(kind)){
       if(oneShotFresh(kind)){if(withStatus){clearTimeout(deadline);setStatus('ready')}return()=>{active=false;clearTimeout(deadline)}}
