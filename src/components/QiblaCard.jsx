@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Compass } from 'lucide-react'
-import { headingSample, qiblaCardState } from '../utils/qiblaCard.js'
+import { headingSample, qiblaCardState, qiblaPermissionPlan } from '../utils/qiblaCard.js'
 import { declinationDeg } from '../utils/geomag.js'
 
 // The card draws the needle from the same bearing the sentence states. When the device reports no heading, or
@@ -8,10 +8,18 @@ import { declinationDeg } from '../utils/geomag.js'
 // that is not pointing at the qibla is worse than no needle.
 export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
   const en = lang === 'en'
+  const enableLabel = en ? 'Turn the compass on' : 'فعّل البوصلة'
   const [sample, setSample] = useState(null)
   const [permission, setPermission] = useState('unknown') // unknown | granted | denied | unsupported
   const [, tick] = useState(0)
   const timer = useRef(null)
+  const attachRef = useRef(null)
+
+  // iOS only answers a motion-permission request that comes from a gesture, so the card does not ask on mount:
+  // it works out what the device needs and waits for the button. Asking on mount would leave a refused request
+  // looking like a permission the person switched off.
+  const hasOrientationApi = typeof window !== 'undefined' && typeof window.DeviceOrientationEvent !== 'undefined'
+  const needsGesture = hasOrientationApi && typeof window.DeviceOrientationEvent.requestPermission === 'function'
 
   useEffect(() => {
     let alive = true
@@ -22,26 +30,15 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
     const onRelative = e => setSample(prev => headingSample(prev, {
       absolute: false, alpha: e.alpha, webkitCompassHeading: e.webkitCompassHeading, now: Date.now()
     }))
-    const start = async () => {
-      if (typeof window === 'undefined' || typeof window.DeviceOrientationEvent === 'undefined') {
-        if (alive) setPermission('unsupported')
-        return
-      }
-      try {
-        if (typeof window.DeviceOrientationEvent.requestPermission === 'function') {
-          const res = await window.DeviceOrientationEvent.requestPermission()
-          if (!alive) return
-          if (res !== 'granted') { setPermission('denied'); return }
-        }
-        if (!alive) return
-        setPermission('granted')
-        window.addEventListener('deviceorientationabsolute', onAbsolute, true)
-        window.addEventListener('deviceorientation', onRelative, true)
-      } catch {
-        if (alive) setPermission('denied')
-      }
+    const attach = () => {
+      window.addEventListener('deviceorientationabsolute', onAbsolute, true)
+      window.addEventListener('deviceorientation', onRelative, true)
+      attachRef.current = null
     }
-    start()
+    const plan = qiblaPermissionPlan({ hasApi: hasOrientationApi, needsGesture })
+    if (plan === 'unsupported') setPermission('unsupported')
+    else if (plan === 'listen') { setPermission('granted'); attach() }
+    else attachRef.current = attach // ask-on-tap: nothing is listened to until the button is pressed
     // A heading that stops arriving must stop drawing a needle, so the card re-renders once a second and the
     // staleness rule in qiblaCardState decides. Nothing here keeps the last heading alive.
     timer.current = setInterval(() => { if (alive) tick(n => n + 1) }, 1000)
@@ -50,8 +47,20 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
       if (timer.current) clearInterval(timer.current)
       window.removeEventListener('deviceorientationabsolute', onAbsolute, true)
       window.removeEventListener('deviceorientation', onRelative, true)
+      attachRef.current = null
     }
-  }, [])
+  }, [hasOrientationApi, needsGesture])
+
+  const enableCompass = async () => {
+    try {
+      const res = await window.DeviceOrientationEvent.requestPermission()
+      if (res !== 'granted') { setPermission('denied'); return }
+      setPermission('granted')
+      if (attachRef.current) attachRef.current()
+    } catch {
+      setPermission('denied')
+    }
+  }
 
   // The declination is computed from the field model for the place the card is showing, once per place rather
   // than once per second. null means the model does not cover this date, and then the card names magnetic north
@@ -67,7 +76,8 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
     coordTag,
     heading: permission === 'granted' && sample ? sample.heading : null,
     headingAt: permission === 'granted' && sample ? sample.at : null,
-    declinationDeg: declination
+    declinationDeg: declination,
+    awaitingTap: permission === 'unknown'
   })
   if (!state.ok) return null
   const sentence = en ? state.sentenceEn : state.sentenceAr
@@ -84,7 +94,11 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
         </div>
       : <p data-testid="qibla-angle" className="text-center text-3xl font-extrabold text-brand dark:text-mint" dir="ltr">{state.bearing}°</p>}
     <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{sentence}</p>
-    {state.mode === 'no-heading' && permission === 'denied' &&
-      <p className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">{en ? 'Compass permission is off for this app.' : 'صلاحية البوصلة مقفولة للتطبيق.'}</p>}
+    {permission === 'unknown' &&
+      <button type="button" onClick={enableCompass} data-testid="qibla-enable" className="w-full rounded-2xl bg-brand px-4 py-2 text-sm font-extrabold text-white dark:bg-mint dark:text-night">
+        {enableLabel}
+      </button>}
+    {permission === 'denied' &&
+      <p className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">{en ? 'The compass permission is off. You can turn it on from the browser settings for this site.' : 'صلاحية البوصلة مقفولة. تقدر تفتحها من إعدادات المتصفح للموقع.'}</p>}
   </section>
 }

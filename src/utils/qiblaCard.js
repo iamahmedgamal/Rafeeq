@@ -2,6 +2,14 @@ import { calcQiblaAngle } from './worshipHelpers.js'
 
 const norm360 = (v) => ((v % 360) + 360) % 360
 
+// What the card has to do before it can listen: nothing on a device with no orientation API, a plain listen
+// where the platform grants it on mount, and a tap where the platform only answers a gesture (iOS). Asking
+// from the mount effect on iOS is refused, and a refusal looks the same as a permission the person turned off.
+export function qiblaPermissionPlan({ hasApi = false, needsGesture = false } = {}) {
+  if (!hasApi) return 'unsupported'
+  return needsGesture ? 'ask-on-tap' : 'listen'
+}
+
 // A device can report two kinds of heading. deviceorientation is relative to whatever frame the sensor picked up
 // when it started and it drifts; deviceorientationabsolute is referenced to the field. Feeding both into one
 // handler makes the last event win, so the frame can change between two readings a second apart. Once an absolute
@@ -21,7 +29,7 @@ export function headingSample(prev, ev) {
 // One calculation drives both the needle and the sentence, so the arrow and the words can never disagree.
 // No heading means no needle, always: not a still one, not a spinning one, and not the last heading the
 // device happened to report before it stopped. A heading older than staleMs counts as no heading.
-export function qiblaCardState({ coordTag = '', heading = null, headingAt = null, now = Date.now(), staleMs = 4000, declinationDeg = 0 } = {}) {
+export function qiblaCardState({ coordTag = '', heading = null, headingAt = null, now = Date.now(), staleMs = 4000, declinationDeg = 0, awaitingTap = false } = {}) {
   const m = String(coordTag || '').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/)
   const lat = m ? Number(m[1]) : NaN
   const lng = m ? Number(m[2]) : NaN
@@ -47,9 +55,13 @@ export function qiblaCardState({ coordTag = '', heading = null, headingAt = null
     rotationDeg: fresh ? ((degrees - trueHeading) % 360 + 360) % 360 : null,
     sentenceAr: fresh
       ? `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. لفّ الموبايل لحد ما السهم يطلع لفوق.`
-      : `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. جهازك مش بيبعت اتجاه، فمفيش سهم بيتحرك هنا.`,
+      : awaitingTap
+        ? `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. دوس «فعّل البوصلة» عشان يظهر السهم.`
+        : `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. جهازك مش بيبعت اتجاه، فمفيش سهم بيتحرك هنا.`,
     sentenceEn: fresh
       ? `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. Turn the phone until the arrow points up.`
-      : `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. This device does not report a heading, so there is no moving needle here.`
+      : awaitingTap
+        ? `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. Turn the compass on to show the arrow.`
+        : `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. This device does not report a heading, so there is no moving needle here.`
   }
 }
