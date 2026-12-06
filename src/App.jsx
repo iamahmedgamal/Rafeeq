@@ -39,7 +39,7 @@ import {wipeVault} from './utils/vaultCrypto'
 import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
 import {feeEstimate,feeIsUnconfirmed,feeStateTag,formatFeeRange,tripFeeTotals,feeShareLine} from './utils/fees'
-import {decideUpdateUi,releaseNotes,settleOfferedBuild,shouldShowWhatsNew} from './utils/releases'
+import {UPDATE_FALLBACK_URL,decideUpdateUi,releaseNotes,settleOfferedBuild,shouldShowWhatsNew} from './utils/releases'
 import OfficialSources from './components/OfficialSources'
 import IndependenceBanner from './components/IndependenceBanner'
 import {serviceOfficialLinks} from './utils/officialLinks'
@@ -1074,20 +1074,25 @@ export default function SuperApp({theme,setTheme}){
     return()=>window.removeEventListener('rfq_renewal_pref',syncNotices)
   },[appIsPro,proExpiry,entitlementLoading,policy])
   const [appUpdate,setAppUpdate]=useState(null)
+  // Whether settings/app actually arrived. A read that failed leaves it false, and the update gate then applies
+  // the baked floor instead of quietly deciding there is nothing to say.
+  const cfgLoaded=useRef(false)
   const [updPct,setUpdPct]=useState(null)
   const [remoteVersion,setRemoteVersion]=useState(null)
   const [whatsNew,setWhatsNew]=useState(false)
   // Update prompt: optional (dismissible), mandatory (blocking) or silent — set from the dashboard
   useEffect(()=>{
-    if(!remoteVersion){setAppUpdate(null);return}
     let live=true
     installedAppVersion().then(inst=>{
       if(!live)return
       const stored=Number(ls.get('rfq_upd_dismissed')||0)
-      const kept=settleOfferedBuild(stored,remoteVersion.build)
+      const kept=settleOfferedBuild(stored,remoteVersion?.build)
       if(kept!==stored)ls.set('rfq_upd_dismissed',String(kept))
-      const mode=decideUpdateUi({currentBuild:inst.build,remote:remoteVersion,cfg:remoteCfg,dismissedBuild:kept})
-      setAppUpdate(mode==='none'?null:{...remoteVersion,mode})
+      // The manifest only supplies the download link. The decision runs off the Firestore config and the baked
+      // floor, so a failed manifest fetch can no longer delete the prompt: it used to return early here.
+      const configRead=cfgLoaded.current&&Number(remoteCfg?.minSupportedBuild||0)>0
+      const mode=decideUpdateUi({currentBuild:inst.build,remote:remoteVersion||null,cfg:remoteCfg,dismissedBuild:kept,configRead})
+      setAppUpdate(mode==='none'?null:{...(remoteVersion||{}),mode})
     }).catch(()=>{})
     return()=>{live=false}
   },[remoteVersion,remoteCfg])
@@ -1250,7 +1255,7 @@ export default function SuperApp({theme,setTheme}){
       }
     }catch{}
   },[remoteCfg?.feedbackEnabled,remoteCfg?.feedbackIntervalDays])
-  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}}}).catch(()=>{})},[])
+  useEffect(()=>{getDoc(doc(db,'settings','app')).then(d=>{cfgLoaded.current=true;if(d.exists()){const x=d.data();if(x.notice)setNotice(x.notice);setRemoteCfg(x);syncRemoteAudioConfig(x);if(Array.isArray(x.smartNotificationTemplates)&&x.smartNotificationTemplates.length){try{localStorage.setItem('rfq_smart_templates',JSON.stringify(x.smartNotificationTemplates))}catch{}if(isNative())scheduleSmartNotifications(x.smartNotificationTemplates).catch(()=>{})}try{document.documentElement.style.fontSize=x.uiScale==='compact'?'14.5px':x.uiScale==='large'?'17.5px':'16px'}catch{}}}).catch(()=>{cfgLoaded.current=true})},[])
   useEffect(()=>{
     let unsub=()=>{}
     onForegroundPush(p=>{
@@ -1467,7 +1472,7 @@ export default function SuperApp({theme,setTheme}){
         <h2 className="mt-3 text-lg font-bold text-nile dark:text-white">{lang==='en'?'Please update Rafeeq':'محتاج تحدّث رفيق'}</h2>
         <p className="mt-1.5 text-[13px] leading-6 text-slate-500 dark:text-slate-400">{lang==='en'?'This version is no longer supported. The update keeps your data.':'النسخة دي مبقتش مدعومة. التحديث بيحافظ على بياناتك كلها.'}</p>
         <ul className="mt-3 space-y-1 text-start text-[13px] text-ink dark:text-slate-200">{releaseNotes(remoteCfg,appUpdate,lang).slice(0,4).map((n,i)=><li key={i} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand"/>{n}</li>)}</ul>
-        <button disabled={updPct!==null} onClick={async()=>{setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate);else setNotice('كمّل التثبيت من شاشة أندرويد. لو خرجت منها قبل التثبيت، تقدر تحاول تاني.')}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(lang==='en'?'Update now':'حدّث دلوقتي')}</button>
+        <button disabled={updPct!==null} onClick={async()=>{if(!appUpdate?.apkUrl){openUpdateInBrowser(UPDATE_FALLBACK_URL);return}setUpdPct(0);const ok=await downloadAndInstallApk(appUpdate,p=>setUpdPct(p));if(ok==='needs_permission'){setUpdPct(null);setNotice('اسمح بتثبيت التطبيقات من الإعدادات ثم اضغط «حدّث» مرة أخرى.');return}if(typeof ok==='string'&&ok.startsWith('error:')){setUpdPct(null);setNotice('تعذر تحميل التحديث داخل التطبيق: '+ok.slice(6));return}setUpdPct(null);if(!ok)applyOtaOrStoreUpdate(appUpdate);else setNotice('كمّل التثبيت من شاشة أندرويد. لو خرجت منها قبل التثبيت، تقدر تحاول تاني.')}} className="mt-5 w-full rounded-2xl bg-brand py-3 text-sm font-bold text-white disabled:opacity-60">{updPct!==null?`${lang==='en'?'Downloading':'جاري التحميل'} ${updPct}%`:(lang==='en'?'Update now':'حدّث دلوقتي')}</button>
       </div>
     </div>}
     {whatsNew&&<div className="fixed inset-0 z-[65] flex items-end justify-center bg-night/50 sm:items-center" role="dialog" aria-modal="true" onClick={()=>setWhatsNew(false)}>

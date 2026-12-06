@@ -5,7 +5,19 @@ import { APP_RELEASE_NOTES } from './updater.js'
 //   showWhatsNew: show a one-time "What's new" sheet after the user updates
 //   releaseNotesAr / releaseNotesEn: text for that sheet (falls back to version.json notes)
 
-export function decideUpdateUi({ currentBuild, remote, cfg = {}, dismissedBuild = 0 }) {
+// The floor the app applies when the config never arrived. A prompt that a failed Firestore read or a failed
+// release-manifest fetch can delete is not a mandatory update, so build numbers below this one are told to update
+// whether or not any network call succeeded. It moves only when a later release raises it on purpose.
+export const MIN_SUPPORTED_FALLBACK = 398
+// Where the blocking screen sends someone when there is no APK link yet. A user told to update with no way to
+// update is worse than no prompt at all.
+export const UPDATE_FALLBACK_URL = 'https://rafeeq-eg.pages.dev/install'
+
+export function decideUpdateUi({ currentBuild, remote, cfg = {}, dismissedBuild = 0, configRead = true }) {
+  const build = Number(currentBuild)
+  // Fail closed. configRead is false when the settings read failed or arrived with no minimum build, and the
+  // baked floor then decides, so an old build cannot slip through on a network failure.
+  if (configRead === false) return build < MIN_SUPPORTED_FALLBACK ? 'mandatory' : 'none'
   const remoteBuild = Number(remote?.build || cfg.latestBuild || 0)
   const minSupported = Number(cfg.minSupportedBuild || 0)
   if (minSupported && Number(currentBuild) < minSupported) return 'mandatory'
