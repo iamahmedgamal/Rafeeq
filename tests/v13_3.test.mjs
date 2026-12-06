@@ -132,7 +132,8 @@ test('V1.0.0 P0 Security, Store Pages, Egyptian Naming, Community 2.0 & Admin 2.
   assert.ok(ss.includes('!process.env.CRON_SECRET'))
 
   const mc = fs.readFileSync('src/utils/mushafCache.js', 'utf8')
-  assert.ok(mc.includes('let pngStored = false') && mc.includes('b.size >= 500'))
+  // V2.10.58: pages are stored as gzip members and the dead PNG fallback is gone.
+  assert.ok(mc.includes('MUSHAF_GZIP_TYPE') && mc.includes('DecompressionStream') && !mc.includes('let pngStored = false'))
 
   const delPage = fs.readFileSync('public/delete-account.html', 'utf8')
   const privPage = fs.readFileSync('public/privacy.html', 'utf8')
