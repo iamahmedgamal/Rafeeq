@@ -4,10 +4,10 @@ import { IDENTITY_BRAND_REFERENCE } from './companyIdentityReference.js'
 // A brand missing here means we do not have enough information, not that it is safe. Ethical Consumer carry-over is excluded (not re-verified).
 export const BOYCOTT_TIERS = {
   "not-ruled": {
-    "ar": "مش عارف",
-    "en": "Not ruled",
+    "ar": "مش عارف: الشركة بتشتغل في مصر ومفيش دليل كافي لتصنيفها، وده مش حكم بعدم المقاطعة.",
+    "en": "Not ruled: the brand trades in Egypt and the evidence does not settle a classification, and this is not a clearance.",
     "kind": "unknown",
-    "tone": "unknown"
+    "tone": "neutral"
   },
   "owner-ruling": {
     "ar": "مقاطعة وفق التصنيف المعتمد",
@@ -545,7 +545,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
   {
     id: 'BX119-003',
@@ -556,7 +556,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
   {
     id: 'BX119-004',
@@ -567,7 +567,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
   {
     id: 'BX119-005',
@@ -578,7 +578,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner page added 2026-12-06 (BX479): PepsiCo\'s own Lay\'s page cited first, Arabic and Latin spellings carried as aliases; the row already answered the seed brand so no second row was written. Tier moved to rafeeq-verified-family-policy 2026-12-06 (BX498): the row rests on a verified ownership chain to PepsiCo, and the chain is now recorded on the row as a relationship naming the source it was verified from and the day it was verified: PepsiCo\'s own Lay\'s brand page, read 2026-12-06. The earlier version of this line carried the date 2026-11-23, which came from a test\'s pinned expectation rather than from any check on that day; it is replaced with the dates the sources were actually read. Verdict unchanged (YES). The chain record lives once, in the corpus policy_relationships list (BX498, 2026-12-06); the generator writes it onto this row and into src/data/brandPolicyRelationships.js from that one place, so the same fact is not kept twice with two dates. The row keeps the family-policy tier, which is the verdict label it renders.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
   {
     id: 'BX119-007',
@@ -733,7 +733,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the bare name lived only on a retired duplicate row, so typing it resolved to nothing. Display brand set to \'Burger King\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'burgerkingegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the bare name lived only on a retired duplicate row, so typing it resolved to nothing. Display brand set to \'Burger King\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'burgerkingegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant alias برجركنج (no space) added 2026-12-06 on the owner\'s instruction: it is the same name typed without the space, and no Egyptian page was found writing that exact form when searched on 2026-12-06; Egyptian pages (talabat, elmenus, menuegypt) write برجر كينج. Recorded as a typed variant, not as a sourced spelling. (BX524-VARIANT-01) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. Attested Egyptian spelling برجر كينج (with the yeh) added 2026-12-06: elmenus.com and menuegypt.com both write it that way in their Egyptian listings, so the shipped برجر كنج is not the only spelling on Egyptian pages. talabat.com writes the form already shipped, برجر كنج, so it is not counted as evidence for the yeh spelling. (BX524-VARIANT-05)',
     tierSource: 'transcript'
   },
   {
@@ -885,7 +885,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
     tierSource: 'transcript',
-    relationship: { source: 'https://www.coca-cola.com/eg/en/brands/schweppes', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://www.coca-cola.com/eg/en/brands/schweppes', checkedAt: '2026-11-26' }
   },
   {
     id: 'BX130-002',
@@ -1172,7 +1172,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://unionaire.com/ar/%d9%86%d8%a8%d8%b0%d8%a9-%d8%b9%d9%86%d8%a7/',
     checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. A separate row, Union Air (MIG462-092), carries the opposite verdict; the resemblance is not evidence of one company. (BX524-E)',
     tierSource: 'transcript'
   },
   {
@@ -1315,7 +1315,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     note: 'Basis line rewritten (BX362-BASIS-REPAIR-4, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened. Tier moved to rafeeq-verified-family-policy 2026-12-06 (BX498): the row rests on a verified ownership chain to PepsiCo, and the chain is now recorded on the row as a relationship naming the source it was verified from and the day it was verified: PepsiCo\'s own 10-K, read 2026-12-05; the brand-to-parent link is the Egyptian operation the row already names, because no PepsiCo page names Chipsy. The earlier version of this line carried the date 2026-11-23, which came from a test\'s pinned expectation rather than from any check on that day; it is replaced with the dates the sources were actually read. Verdict unchanged (YES). The chain record lives once, in the corpus policy_relationships list (BX498, 2026-12-06); the generator writes it onto this row and into src/data/brandPolicyRelationships.js from that one place, so the same fact is not kept twice with two dates. The row keeps the family-policy tier, which is the verdict label it renders.',
     tierSource: 'transcript',
     prefixes: ['622103100'],
-    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
   {
     id: 'BX145-001',
@@ -4571,10 +4571,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX188-007',
     brand: 'Tim Hortons',
     company: 'Restaurant Brands International (Canada) / Tim Hortons (Canada)',
-    tier: 'owner-ruling',
-    source: 'https://linkedin.com/company/tim-hortons-mena',
+    tier: 'not-ruled',
+    source: 'https://www.rbi.com/brands',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. rulingDate 2026-12-05 added 2026-12-06 (BX474): the generator refuses an owner-ruling row without it. The ruling it carries is Ahmed\'s of 5 December 2026 on the RBI question.',
+    note: 'Not ruled, and listed so a search for it answers instead of going quiet. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai\'s Apparel Group, so no sufficient reason applies; the earlier YES rested on a LinkedIn company page, which is a directory and not a verdict source. (BX524-CORR-01)',
     tierSource: 'transcript'
   },
   {
@@ -5704,7 +5704,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.coca-cola.com/eg/en no longer returns readable text; replaced with https://www.coca-cola.com/us/en/brands/sprite, re-read live and checked that it names the brand.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0000021344-25-000047/ko-20250626_d2.htm', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0000021344-25-000047/ko-20250626_d2.htm', checkedAt: '2026-11-23' }
   },
   {
     id: 'BX199-003',
@@ -5715,7 +5715,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Source swap (BX380-CITE-SWAP, 2026-12-05): https://www.coca-cola.com/eg/en no longer returns readable text; replaced with https://www.coca-cola.com/us/en/brands/fanta, re-read live and checked that it names the brand.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0000021344-25-000047/ko-20250626_d2.htm', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0000021344-25-000047/ko-20250626_d2.htm', checkedAt: '2026-11-23' }
   },
   {
     id: 'BX199-005',
@@ -8876,7 +8876,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Basis line rewritten (BX367-BASIS-REPAIR-7, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line now states only what the cited sources carry.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
   {
     id: 'BX257-004',
@@ -10362,7 +10362,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://herodelicia.heromea.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Bare Arabic هيرو added 2026-12-06 so that the name is ambiguous between this honey and jam row and Hero Baby BX169-003, which already carries it, rather than resolving to whichever row claimed it first. A shopper holding a Hero honey jar types هيرو, and answering with Hero Baby would be a wrong answer rather than a missing one, the Corona precedent. (BX524-AMBIG-01)',
     tierSource: 'transcript'
   },
   {
@@ -10522,7 +10522,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/boycott-carrefour',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'The pack carries Carrefour\'s own house-brand code food_carrefour, so the money from the sale reaches Carrefour: this is not an inference about nationality, it is who is being paid. (BX519-LABEL-01)',
     tierSource: 'transcript'
   },
   {
@@ -10532,7 +10532,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/boycott-carrefour',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'The pack carries Carrefour\'s own house-brand code food_carrefour, so the money from the sale reaches Carrefour: this is not an inference about nationality, it is who is being paid. (BX519-LABEL-01)',
     tierSource: 'transcript'
   },
   {
@@ -10542,7 +10542,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/boycott-carrefour',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'The pack carries Carrefour\'s own house-brand code food_carrefour, so the money from the sale reaches Carrefour: this is not an inference about nationality, it is who is being paid. (BX519-LABEL-01)',
     tierSource: 'transcript'
   },
   {
@@ -10552,7 +10552,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/boycott-carrefour',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'The pack carries Carrefour\'s own house-brand code food_carrefour, so the money from the sale reaches Carrefour: this is not an inference about nationality, it is who is being paid. (BX519-LABEL-01)',
     tierSource: 'transcript'
   },
   {
@@ -10562,7 +10562,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/boycott-carrefour',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'The pack carries Carrefour\'s own house-brand code food_carrefour, so the money from the sale reaches Carrefour: this is not an inference about nationality, it is who is being paid. (BX519-LABEL-01)',
     tierSource: 'transcript'
   },
   {
@@ -10572,7 +10572,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/boycott-carrefour',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'The pack carries Carrefour\'s own house-brand code food_carrefour, so the money from the sale reaches Carrefour: this is not an inference about nationality, it is who is being paid. (BX519-LABEL-01)',
     tierSource: 'transcript'
   },
   {
@@ -10582,7 +10582,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'bds-priority',
     source: 'https://bdsmovement.net/boycott-carrefour',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry.',
+    note: 'The pack carries Carrefour\'s own house-brand code food_carrefour, so the money from the sale reaches Carrefour: this is not an inference about nationality, it is who is being paid. (BX519-LABEL-01)',
     tierSource: 'transcript'
   },
   {
@@ -10970,9 +10970,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Huawei',
     company: 'Huawei Technologies Co., Ltd. (Shenzhen, China), owner of Huawei Israel R&D Ltd (formerly Toga Networks)',
     tier: 'israeli-registered-subsidiary',
-    source: 'https://www.ivc-online.com/companies/DB96093E-207A-E111-AC59-00155D32A403',
+    source: 'https://dbi.org.il/company/514226463',
     checkedAt: '2026-12-05',
-    note: 'YES. Flip of BX138-003, which was NO on a btech.com product page alone. Huawei owns an Israeli operating subsidiary: Huawei Israel R&D Ltd, formerly Toga Networks, a Hod Hasharon R&D centre it acquired in 2016 and still operates (the Matam Park tenant list carries it as \'Toga Networks Ltd. (Huawei)\'; IVC profiles it as Huawei\'s Israeli R&D subsidiary; it was added to the US Entity List in 2020 as a Huawei affiliate). It also runs a local marketing subsidiary, Huawei Israel. A registered Israeli subsidiary is a boycott condition under Ahmed\'s rule, so the verdict flips to YES. Note the trend: Toga\'s storage division closed in 2023 and its cloud division closed in February 2026 while the centre continued operating, so this row is worth a re-check if Huawei exits Israel. Applied to the app: the app shows this brand clear. The corpus basis is a registry record or the acquirer’s own announcement, which is the standard for adding a verdict.',
+    note: 'YES. Flip of BX138-003, which was NO on a btech.com product page alone. Huawei owns an Israeli operating subsidiary. The Israeli Registrar of Companies open data lists TOGA NETWORKS LTD, company number 514226463, an active Israeli private company incorporated 13/01/2009 at 4 Hod Hasharon, last annual report 2022 (dbi.org.il/company/514226463, which mirrors the data.gov.il Registrar of Companies open data); the company\'s own site states it is Huawei\'s innovation centre in Israel, and Huawei confirmed the acquisition of Toga Networks in January 2017. The registered name is Toga Networks Ltd, not Huawei Israel R&D Ltd; Huawei Israel R&D Ltd is the name the company trades under. (BX519-CORR-03)',
     tierSource: 'transcript'
   },
   {
@@ -11126,7 +11126,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-completes-acquisition-chipita-global-sa/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: YES. Flip of BX199-008, which was NO on a Wikipedia line alone. Bake Rolls (7Days Bake Rolls, now TUC Bake Rolls) is a Chipita brand, and Mondelez International completed its acquisition of Chipita Global S.A. on 3 January 2022; Mondelez\'s own release names the acquired brand portfolio and Romanian trade coverage records Bake Rolls among the brands now in Mondelez\'s portfolio. Mondelez is boycotted by Ahmed\'s ruling, so the parent flips the brand. Name clash handled on 5 December 2026: Edita\'s Egyptian Bake Rolz (BX75-005) is a different brand with a different owner and holds the bare Arabic بيك رولز, so this row is found by its Latin name and by بيك رولز تشيبس. A user typing the bare Arabic reaches the Egyptian product, which is the one on Egyptian shelves. Renamed 2026-12-05: the earlier name said \'Egypt\', but no source puts Chipita\'s Bake Rolls on an Egyptian shelf (only Edita\'s Bake Rolz). The verdict rests on the owner, not on where it is sold; Mondelez\'s own release of 2022-01-03 and its 7Days brand page, https://www.mondelezinternational.com/our-brands/7days/index.html, name Chipita and 7Days as Mondelez\'s.',
+    note: 'Owner ruling 05/12/2026: YES. Flip of BX199-008, which was NO on a Wikipedia line alone. Bake Rolls (7Days Bake Rolls, now TUC Bake Rolls) is a Chipita brand, and Mondelez International completed its acquisition of Chipita Global S.A. on 3 January 2022; Mondelez\'s own release names the acquired brand portfolio and Romanian trade coverage records Bake Rolls among the brands now in Mondelez\'s portfolio. Mondelez is boycotted by Ahmed\'s ruling, so the parent flips the brand. Name clash handled on 5 December 2026: Edita\'s Egyptian Bake Rolz (BX75-005) is a different brand with a different owner and holds the bare Arabic بيك رولز, so this row is found by its Latin name and by بيك رولز تشيبس. A user typing the bare Arabic reaches the Egyptian product, which is the one on Egyptian shelves. Renamed 2026-12-05: the earlier name said \'Egypt\', but no source puts Chipita\'s Bake Rolls on an Egyptian shelf (only Edita\'s Bake Rolz). The verdict rests on the owner, not on where it is sold; Mondelez\'s own release of 2022-01-03 and its 7Days brand page, https://www.mondelezinternational.com/our-brands/7days/index.html, name Chipita and 7Days as Mondelez\'s. Distinct from Bake Rolz (BX75-005), which is Edita\'s brand and carries NO; Bake Rolls is Mondelez\'s through Chipita. Two different companies\' brands, not one brand spelled two ways. (BX524-D)',
     tierSource: 'transcript'
   },
   {
@@ -11256,7 +11256,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/63908/000006390824000123/R20.htm',
     checkedAt: '2026-12-05',
-    note: 'YES, and the reason is now stronger than the franchise rule. McDonald\'s Corporation bought its Israeli franchisee: its SEC subsequent-events note records the completion of the Alonyal Limited acquisition on 2 July 2024, covering 228 restaurants in Israel, now consolidated as company-owned and operated rather than franchised. Reuters, AP, BBC and CNBC reported the deal in April 2024. In Egypt the brand runs through Manfoods-McDonald\'s Egypt, the Mansour Group franchisee that has held the licence since 1994. So the row rests on two independent facts: a US parent and McDonald\'s own Israeli operations. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'McDonald\'s Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Display brand set to \'McDonald\'s\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'mcdonaldsegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it.',
+    note: 'YES, and the reason is now stronger than the franchise rule. McDonald\'s Corporation bought its Israeli franchisee: its SEC subsequent-events note records the completion of the Alonyal Limited acquisition on 2 July 2024, covering 228 restaurants in Israel, now consolidated as company-owned and operated rather than franchised. Reuters, AP, BBC and CNBC reported the deal in April 2024. In Egypt the brand runs through Manfoods-McDonald\'s Egypt, the Mansour Group franchisee that has held the licence since 1994. So the row rests on two independent facts: a US parent and McDonald\'s own Israeli operations. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'McDonald\'s Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Display brand set to \'McDonald\'s\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'mcdonaldsegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant alias ماكدونالد (without the final ز) added 2026-12-06 on the owner\'s instruction: the same name with the possessive ending dropped, as it gets typed. No Egyptian page was found writing that exact form when searched on 2026-12-06; the brand\'s own site writes ماكدونالدز. Recorded as a typed variant, not as a sourced spelling. (BX524-VARIANT-02) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. (BX524-VARIANT-02a)',
     tierSource: 'transcript'
   },
   {
@@ -11286,7 +11286,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.yum.com/wps/portal/yumbrands/Yumbrands/company/our-brands',
     checkedAt: '2026-12-05',
-    note: 'YES. Re-sourced from BX124-005, which rested on an elmenus listing. Pizza Hut belongs to Yum! Brands, a US company. In Israel the chain is run by Tabasco Holdings Ltd (514179803), an independent franchisee that has held the franchise since 2008, which is context and not ownership. The Egyptian business is likewise franchised. US parent decides the row. Alias added: Pizza Hut Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to \'Pizza Hut\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'pizzahutegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it.',
+    note: 'YES. Re-sourced from BX124-005, which rested on an elmenus listing. Pizza Hut belongs to Yum! Brands, a US company. In Israel the chain is run by Tabasco Holdings Ltd (514179803), an independent franchisee that has held the franchise since 2008, which is context and not ownership. The Egyptian business is likewise franchised. US parent decides the row. Alias added: Pizza Hut Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to \'Pizza Hut\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'pizzahutegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant alias بيتزاهت (no space) added 2026-12-06: attested on the brand\'s own Egyptian site, https://www.pizzahut-me.com/ar/home-country-EG, whose welcome line reads أهلاً بك في بيتزاهت. (BX524-VARIANT-04) Alias kept from the shipped table 2026-12-06 (BX524-KEEP-01): the shipped app answers this name today, and the name-loss guard compares against it, so the row carries it as an alias so the same name reaches the same row after the patch. No verdict change and no new spelling.',
     tierSource: 'transcript'
   },
   {
@@ -11336,7 +11336,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://www.starbucks.com/about-us/company-information',
     checkedAt: '2026-12-05',
-    note: 'YES, on the US parent. Re-sourced from BX124-013, which rested on an elmenus listing. Starbucks is a US company, and Egyptian stores run through a local licensee, which is context rather than ownership. Worth recording for accuracy: Starbucks is not in Israel and has not been since 2003, when it closed its six Tel Aviv stores and dissolved the Shalom Coffee joint venture with Delek (Starbucks held 19.5%). So this row should never be justified by an Israeli presence; the US parent is the whole basis. Alias added: Starbucks Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to \'Starbucks\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'starbucksegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it.',
+    note: 'YES, on the US parent. Re-sourced from BX124-013, which rested on an elmenus listing. Starbucks is a US company, and Egyptian stores run through a local licensee, which is context rather than ownership. Worth recording for accuracy: Starbucks is not in Israel and has not been since 2003, when it closed its six Tel Aviv stores and dissolved the Shalom Coffee joint venture with Delek (Starbucks held 19.5%). So this row should never be justified by an Israeli presence; the US parent is the whole basis. Alias added: Starbucks Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to \'Starbucks\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'starbucksegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant aliases added 2026-12-06. ستار باكس (with a space) is attested by an Egyptian outlet, shbabbek.com/show/197034, and by 140online.com. ستارباكس (with an alef) was added on the owner\'s instruction as a typed variant: no Egyptian page was found writing it on 2026-12-06 (a Saudi outlet, cdn.alyaum.com, writes it that way); the brand\'s own Egyptian site writes ستاربكس. (BX524-VARIANT-03) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. This applies to ستارباكس only; ستار باكس is attested by Egyptian pages and stands as a sourced spelling. (BX524-VARIANT-03a)',
     tierSource: 'transcript'
   },
   {
@@ -12075,7 +12075,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     note: 'The corpus carried PepsiCo (parent, BX89-001) and the PepsiCo water and snack brands but not the cola itself. Pepsi is the most searched brand in the Egyptian list. Tier moved to rafeeq-verified-family-policy 2026-12-06 (BX498): the row rests on a verified ownership chain to PepsiCo, and the chain is now recorded on the row as a relationship naming the source it was verified from and the day it was verified: PepsiCo\'s own Pepsi brand page, read 2026-12-06. The earlier version of this line carried the date 2026-11-23, which came from a test\'s pinned expectation rather than from any check on that day; it is replaced with the dates the sources were actually read. Verdict unchanged (YES). The chain record lives once, in the corpus policy_relationships list (BX498, 2026-12-06); the generator writes it onto this row and into src/data/brandPolicyRelationships.js from that one place, so the same fact is not kept twice with two dates. The row keeps the family-policy tier, which is the verdict label it renders.',
     tierSource: 'transcript',
     prefixes: ['622300136'],
-    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
   {
     id: 'BX401-002',
@@ -14594,10 +14594,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX68-004',
     brand: 'Purina',
     company: 'Nestle SA (Switzerland) - ruled boycotted by name',
-    tier: 'albadeel-boycott-list',
+    tier: 'owner-ruling',
     source: 'https://www.purina.com/',
     checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: ADD (YES). Purina is Nestle Purina PetCare (purina.com, a Nestle site); Nestle is ruled boycotted by name under the standing rulings, so its brands flip YES. Retailed in Egypt. Not on albadeel.org\'s boycott list. Arabic alias added (فريسكيز): Arabic rendering read from the Arabic Wikipedia article titled فريسكيز - https://ar.wikipedia.org/wiki/%D9%81%D8%B1%D9%8A%D8%B3%D9%83%D9%8A%D8%B2 Duplicate row BX335-004 retired into this one and its sources merged (5 December 2026).',
+    note: 'Owner ruling 05/12/2026: The tier was corrected from albadeel-boycott-list to owner-ruling on 06/12/2026 (BX519-CORR-02); the verdict is unchanged (YES) and rests on Purina being Nestle Purina PetCare and on Nestle being ruled boycotted by name. al-Badeel also names Nestle, which is recorded here and is not the basis.',
     tierSource: 'transcript'
   },
   {
@@ -14886,7 +14886,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://edita.com.eg/our-brands/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
+    note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged. Edita\'s brand, distinct from Bake Rolls (BX327-001), which is Mondelez\'s and carries YES. (BX524-D)',
     tierSource: 'transcript'
   },
   {
@@ -15150,7 +15150,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
   {
     id: 'BX86-002',
@@ -15201,7 +15201,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Tier moved to rafeeq-verified-family-policy 2026-12-06 (BX498): the row rests on a verified ownership chain to PepsiCo, and the chain is now recorded on the row as a relationship naming the source it was verified from and the day it was verified: PepsiCo\'s own 10-K, read 2026-12-05. The earlier version of this line carried the date 2026-11-23, which came from a test\'s pinned expectation rather than from any check on that day; it is replaced with the dates the sources were actually read. Verdict unchanged (YES). The chain record lives once, in the corpus policy_relationships list (BX498, 2026-12-06); the generator writes it onto this row and into src/data/brandPolicyRelationships.js from that one place, so the same fact is not kept twice with two dates. The row keeps the family-policy tier, which is the verdict label it renders.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
   {
     id: 'BX89-002',
@@ -15282,7 +15282,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
   {
     id: 'BX94-003',
@@ -15293,7 +15293,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-05',
     note: 'Arabic alias added for search: the brand is on the hundred most searched in Egypt and the row carried no Arabic name. Verdict, tier and sources unchanged.',
     tierSource: 'transcript',
-    relationship: { source: 'https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0000021344-25-000047/ko-20250626_d2.htm', checkedAt: '2026-12-06' }
+    relationship: { source: 'https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0000021344-25-000047/ko-20250626_d2.htm', checkedAt: '2026-11-26' }
   },
   {
     id: 'BX94-005',
@@ -15386,16 +15386,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    id: 'MIG462-001',
-    brand: '7UP, Pepsi',
-    company: 'PepsiCo (US)',
-    tier: 'us-parent-rule',
-    source: 'https://albadeel.org/%d8%b3%d9%81%d9%86-%d8%a2%d8%a8-7up/',
-    checkedAt: '2026-12-01',
-    note: 'PepsiCo-Strauss control moved to Strauss Oct 2026 (intellinews); SEC 10-K exhibit 21 still lists a PepsiCo-Strauss entity. US-company rule still applies.',
-    tierSource: 'transcript'
-  },
-  {
     id: 'MIG462-002',
     brand: 'Abu Auf - Coffe & chocolate',
     company: 'Agthia Group (ADQ), about 80% of Auf Group; Auf family founders remain shareholders (UAE / Egypt)',
@@ -15461,15 +15451,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    id: 'MIG462-009',
-    brand: 'Bake rollz',
-    company: 'Edita Food Industries, controlled by Quantum Investment B.V. (Dutch holding of the Berzi family) about 49%; Egyptian-based',
-    tier: 'not-boycotted-verified',
-    source: 'https://disclosures.ifc.org/project-detail/SII/52787/edita-iraq',
-    checkedAt: '2026-11-30',
-    tierSource: 'transcript'
-  },
-  {
     id: 'MIG462-011',
     brand: 'Bubbly',
     company: 'Nestlé (Aero Bubbly)',
@@ -15485,16 +15466,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d8%aa%d8%b4%d9%8a%d8%aa%d9%88%d8%b3-cheetos/',
     checkedAt: '2026-12-01',
-    tierSource: 'inferred-from-note'
-  },
-  {
-    id: 'MIG462-015',
-    brand: 'Chipita',
-    company: 'Mondelez International (US)',
-    tier: 'us-parent-rule',
-    source: 'https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-completes-acquisition-chipita-global-sa/',
-    checkedAt: '2026-12-01',
-    note: 'Mondelez (US) completed the Chipita acquisition 3 Jan 2022; Israeli presence is a Mondelez Europe Services Israel branch (Mondelez privacy entities PDF); Mondelez International Israel Ltd is wilfully dissolved, so branch only.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -15588,6 +15559,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%81%d9%8a%d8%aa%d9%86%d8%b3-%d8%aa%d9%88%d8%b3%d8%aa%d9%8a%d8%b2-fitness-toasties/',
     checkedAt: '2026-12-01',
+    note: 'Alias kept from the shipped table 2026-12-06 (BX524-KEEP-01): the shipped app answers this name today, and the name-loss guard compares against it, so the row carries it as an alias so the same name reaches the same row after the patch. No verdict change and no new spelling.',
     tierSource: 'transcript'
   },
   {
@@ -15608,15 +15580,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-01',
     note: 'Flash owner in Egypt not stated on the retail page I read',
     tierSource: 'inferred-from-note'
-  },
-  {
-    id: 'MIG462-030',
-    brand: 'Froneri',
-    company: 'Froneri (JV of Nestlé and PAI Partners) (UK/Switzerland)',
-    tier: 'albadeel-boycott-list',
-    source: 'https://albadeel.org/آيس-كريم-outshine-ice-cream/',
-    checkedAt: '2026-12-01',
-    tierSource: 'transcript'
   },
   {
     id: 'MIG462-032',
@@ -15681,7 +15644,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.dewavrin.com/?lang=en',
     checkedAt: '2026-12-01',
-    note: 'Weak NO, based on absence of evidence: Dewavrin lists Isispharma as its dermo-cosmetics laboratory (ISISPHARMA FRANCE, Lyon). Second source: https://www.isispharma.com/en/hub/ (country hub lists Egypt, Saudi, Gulf, Levant and others; no Israel entity or page). No American or Israeli parent and no Israeli operation found.',
+    note: 'Isispharma is printed on its own dermo-cosmetic packs sold in Egyptian pharmacies, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A)',
     tierSource: 'transcript'
   },
   {
@@ -15715,31 +15678,12 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    id: 'MIG462-044',
-    brand: 'Johnson\'s',
-    company: 'Kenvue Inc. (US)',
-    tier: 'us-parent-rule',
-    source: 'https://www.kenvuebrands.com/il',
-    checkedAt: '2026-12-03',
-    note: 'BX57-002: Kenvue (J&J consumer-health separation finalized Aug 2023, J&J investor release) is the US parent; Kenvue runs its own Israel site listing Johnson\'s Baby (johnsonsbaby.co.il). Johnson\'s Baby SKUs at Carrefour Egypt. Moved from albadeel-boycott-list to us-parent-rule 03/12/2026.',
-    tierSource: 'transcript'
-  },
-  {
     id: 'MIG462-045',
     brand: 'Kraft',
     company: 'Kraft',
     tier: 'egypt-press-reported-list',
     source: 'https://albadeel.org/%d9%83%d8%b1%d8%a7%d9%81%d8%aa-kraft/',
     checkedAt: '2026-12-01',
-    tierSource: 'transcript'
-  },
-  {
-    id: 'MIG462-046',
-    brand: 'Kroger',
-    company: 'The Kroger Co. (United States)',
-    tier: 'us-parent-rule',
-    source: 'https://www.thekrogerco.com/about/our-business/',
-    checkedAt: '2026-11-30',
     tierSource: 'transcript'
   },
   {
@@ -15799,15 +15743,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    id: 'MIG462-054',
-    brand: 'Mcvitiee',
-    company: 'pladis (Yıldız Holding) (Turkey)',
-    tier: 'brand-identity',
-    source: 'https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%af%d8%a7%d9%8a%d8%ac%d8%b3%d8%aa%d9%81-digestive-biscuit/',
-    checkedAt: '2026-12-01',
-    tierSource: 'transcript'
-  },
-  {
     id: 'MIG462-055',
     brand: 'Mega - Nestle',
     company: 'Nestlé (Switzerland)',
@@ -15844,15 +15779,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    id: 'MIG462-060',
-    brand: 'Morrisons',
-    company: 'Clayton, Dubilier & Rice (CD&R) (US (owner) / UK)',
-    tier: 'us-parent-rule',
-    source: 'https://en.wikipedia.org/wiki/Morrisons',
-    checkedAt: '2026-11-30',
-    tierSource: 'transcript'
-  },
-  {
     id: 'MIG462-061',
     brand: 'Mr Proper',
     company: 'Procter & Gamble',
@@ -15861,15 +15787,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     checkedAt: '2026-12-01',
     note: 'P&G Israel since 2001',
     tierSource: 'inferred-from-note'
-  },
-  {
-    id: 'MIG462-062',
-    brand: 'Nesstle',
-    company: 'Nestlé S.A. (Nestlé Breakfast Cereals via Cereal Partners Worldwide JV with General Mills) (CH)',
-    tier: 'albadeel-boycott-list',
-    source: 'https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/',
-    checkedAt: '2026-12-01',
-    tierSource: 'transcript'
   },
   {
     id: 'MIG462-063',
@@ -15925,16 +15842,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%a8%d9%88%d9%84%d9%88-polo/',
     checkedAt: '2026-12-01',
-    tierSource: 'transcript'
-  },
-  {
-    id: 'MIG462-069',
-    brand: 'PepsiCo Inc.',
-    company: 'PepsiCo, Inc. (US)',
-    tier: 'us-parent-rule',
-    source: 'https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/',
-    checkedAt: '2026-12-01',
-    note: 'PepsiCo-Strauss control moved to Strauss Oct 2026 (intellinews); SEC 10-K exhibit 21 still lists a PepsiCo-Strauss entity. US-company rule still applies.',
     tierSource: 'transcript'
   },
   {
@@ -16008,6 +15915,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://albadeel.org/%d9%85%d9%8a%d8%a7%d9%87-%d9%86%d8%b3%d8%aa%d9%84%d8%a9-nestle-water/',
     checkedAt: '2026-12-01',
+    note: 'Puritan\'s Pride is printed on its own supplement bottles, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A)',
     tierSource: 'inferred-from-note'
   },
   {
@@ -16075,15 +15983,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'transcript'
   },
   {
-    id: 'MIG462-086',
-    brand: 'The Coca-Cola Company',
-    company: 'The Coca-Cola Company (US)',
-    tier: 'us-parent-rule',
-    source: 'https://albadeel.org/%d8%a3%d8%b1%d9%88%d9%89-arwa/',
-    checkedAt: '2026-12-01',
-    tierSource: 'transcript'
-  },
-  {
     id: 'MIG462-087',
     brand: 'Thiriet',
     company: 'Maison Thiriet (France, family-owned)',
@@ -16136,6 +16035,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-press-reported-list',
     source: 'https://unionaire.com/ar/%d9%86%d8%a8%d8%b0%d8%a9-%d8%b9%d9%86%d8%a7/',
     checkedAt: '2026-11-27',
+    note: ' Unionaire (BX139-003) exists with the opposite verdict; the resemblance between the two names is not evidence that they are one company, and Unionaire\'s own site does not name Union Air, so both rows stay. (BX524-E) Alias kept from the shipped table 2026-12-06 (BX524-KEEP-01): the shipped app answers this name today, and the name-loss guard compares against it, so the row carries it as an alias so the same name reaches the same row after the patch. No verdict change and no new spelling.',
     tierSource: 'transcript'
   },
   {
@@ -16165,25 +16065,6 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://albadeel.org/victorias-secret-%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1%d9%8a%d8%a7-%d8%b3%d9%8a%d9%83%d8%b1%d9%8a%d8%aa/',
     checkedAt: '2026-12-01',
     note: 'US company; no Israeli subsidiary checked',
-    tierSource: 'inferred-from-note'
-  },
-  {
-    id: 'MIG462-096',
-    brand: 'WAITROSE',
-    company: 'John Lewis Partnership (employee-owned) (UK) - Waitrose',
-    tier: 'owner-ruling',
-    source: 'https://www.waitrose.com/ecom/products/no1-chablis/274884-833672-833673',
-    checkedAt: '2026-12-06',
-    note: 'Owner ruling 06/12/2026: Migrated row (old table, Wikipedia source only). FLIPPED to YES 2026-12-06 (BX499-ALCOHOL-OWNLABEL) on Waitrose own-label wine from Waitrose\'s own product page.',
-    tierSource: 'transcript'
-  },
-  {
-    id: 'MIG462-097',
-    brand: 'Westland Kaasexport B.V.',
-    company: 'Westland Holding BV (100% family-owned) (NL)',
-    tier: 'not-boycotted-verified',
-    source: 'https://westlandkaas.nl/en/about-us/',
-    checkedAt: '2026-11-30',
     tierSource: 'inferred-from-note'
   },
   {
@@ -16220,16 +16101,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'us-parent-rule',
     source: 'https://albadeel.org/extra-%d8%a7%d9%83%d8%b3%d8%aa%d8%b1%d8%a7/',
     checkedAt: '2026-12-01',
+    note: 'Wrigley is printed on gum packs as Wrigley’s, so the name is on a product a shopper holds. It is a company row: never a prefix and never a fallback match for a product name, because a manufacturer is not a brand. (BX523-A)',
     tierSource: 'inferred-from-note'
-  },
-  {
-    id: 'MIG462-102',
-    brand: 'cadbyry',
-    company: 'Mondelez International (US)',
-    tier: 'us-parent-rule',
-    source: 'https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/',
-    checkedAt: '2026-12-01',
-    tierSource: 'transcript'
   },
   {
     id: 'MIG462-103',

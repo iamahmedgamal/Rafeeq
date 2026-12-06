@@ -3,12 +3,20 @@ import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../data/boycottBrandRefe
 import { mergeBrandReference } from './brandOverlay.js'
 import { brandAliasesFor, canonicalBrandKey, normalizeBrandAlias } from '../data/brandAliases.js'
 
+export const NOT_RULED_LABEL_AR = 'مش عارف'
+export const NOT_RULED_LABEL_EN = 'Not ruled'
 export const NOT_RULED_DETAIL_AR = 'الشركة بتشتغل في مصر ومفيش دليل كافي لتصنيفها، وده مش حكم بعدم المقاطعة.'
 export const NOT_RULED_DETAIL_EN = 'Not ruled: the brand trades in Egypt and the evidence does not settle a classification, and this is not a clearance.'
+// The card face is always the label, wherever the vocabulary puts its sentence. The corpus tier carries the
+// whole sentence in its ar/en, so that text becomes the detail and the label stays the two words a shopper
+// reads on the badge; a vocabulary that ever carries only a label falls back to the settled sentence.
 function notRuledDetail(checkedAt, vocab = BOYCOTT_TIERS['not-ruled']) {
+  const tierAr = String(vocab?.ar || '').trim()
+  const tierEn = String(vocab?.en || '').trim()
   return {
-    ar: vocab?.ar || 'مش عارف', en: vocab?.en || 'Not ruled', tone: 'unknown', needsReview: true, checkedAt,
-    reason: [NOT_RULED_DETAIL_AR, NOT_RULED_DETAIL_EN],
+    ar: NOT_RULED_LABEL_AR, en: NOT_RULED_LABEL_EN, tone: 'unknown', needsReview: true, checkedAt,
+    reason: [tierAr && tierAr !== NOT_RULED_LABEL_AR ? tierAr : NOT_RULED_DETAIL_AR,
+             tierEn && tierEn !== NOT_RULED_LABEL_EN ? tierEn : NOT_RULED_DETAIL_EN],
   }
 }
 const reasons = {

@@ -270,7 +270,10 @@ const liveKeyById = new Map(live.map((r) => [String(r.id), aliasFold(disp.get(r.
 const retirementReview = []
 const retirementMissing = []
 for (const r of retired) {
-  if (r.withdrawn) continue
+  // Two markers mean the same thing to the guard: the corpus withdrew the row, or the corpus itself
+  // recorded that the retirement is blocked pending a target. Neither names a live row, and the corpus
+  // is the record of what was decided, so the generator reads both rather than the corpus renaming.
+  if (r.withdrawn || r.retirement_blocked) continue
   const target = r.retired_into
   if (!target) { (r.needs_review ? retirementReview : retirementMissing).push(r.id); continue }
   const key = liveKeyById.get(String(target))
@@ -342,10 +345,18 @@ if (lostNames.length) {
 // verdict the app answers with has gone. A retire with no target is how a brand leaves without anyone
 // deciding it should, so the row ids are compared before anything is written.
 const liveIds = new Set(live.map((r) => String(r.id)))
+// A row that leaves is only a loss if nobody decided it should. The corpus records the decision either as
+// a withdrawal or as a retirement that names a live row, so those ids are accounted for; a retire with
+// neither is still a failure, which is what this guard is for.
+const decidedRetirement = new Set(
+  retired
+    .filter((r) => r.withdrawn || r.retirement_blocked || (r.retired_into && liveIds.has(String(r.retired_into))))
+    .map((r) => String(r.id)),
+)
 const shippedRefText = fs.existsSync(outPath) ? read(outPath) : ''
 const lostIds = [...shippedRefText.matchAll(/^\s{4}id: '([^']+)'/gm)]
   .map((m) => m[1])
-  .filter((id) => !liveIds.has(id) && !allowLoss.has(aliasFold(id)))
+  .filter((id) => !liveIds.has(id) && !decidedRetirement.has(id) && !allowLoss.has(aliasFold(id)))
 if (lostIds.length) {
   console.error(`GUARD FAILED: ${lostIds.length} brand rows that ship today would disappear:`)
   for (const id of lostIds.slice(0, 40)) console.error('  ' + id)

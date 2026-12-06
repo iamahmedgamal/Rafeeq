@@ -1,6 +1,11 @@
 // The tier vocabulary, committed as a file so the generator needs no previous table.
 export const BOYCOTT_TIERS = {
-  "not-ruled": {"ar": "مش عارف", "en": "Not ruled", "kind": "unknown", "tone": "unknown"},
+  "not-ruled": {
+    "ar": "مش عارف: الشركة بتشتغل في مصر ومفيش دليل كافي لتصنيفها، وده مش حكم بعدم المقاطعة.",
+    "en": "Not ruled: the brand trades in Egypt and the evidence does not settle a classification, and this is not a clearance.",
+    "kind": "unknown",
+    "tone": "neutral"
+  },
   "owner-ruling": {
     "ar": "مقاطعة وفق التصنيف المعتمد",
     "en": "Boycotted under the adopted classification",
