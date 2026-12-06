@@ -73,7 +73,9 @@ export function Stat({ label, value, delta, deltaLabel, foot, icon: Icon, tone =
         {Icon && <span className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-lg', tone === 'warn' ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300' : tone === 'bad' ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300' : 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light')}><Icon size={16} /></span>}
       </div>
       <div>
-        <p className="mt-2 break-words text-[clamp(20px,6.4vw,26px)] font-bold leading-none text-nile rf-num rf-a-stat-num dark:text-white" dir="ltr" style={{ textAlign: 'start' }}>{value}</p>
+        {/* A number gets the big type; a word gets one that fits on one line in the same cell. A state word broken
+            across two lines reads as a headline, not as the value of a stat. */}
+        <p className={cx('mt-2 break-words font-bold leading-none text-nile rf-num rf-a-stat-num dark:text-white', /^[\d.,%+\-\u2014\s]+$/.test(String(value ?? '')) ? 'text-[clamp(20px,6.4vw,26px)]' : 'whitespace-nowrap text-[clamp(15px,4.2vw,20px)]')} dir="ltr" style={{ textAlign: 'start' }}>{value}</p>
         {(delta !== undefined || foot) && (
           <p className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
             {typeof delta === 'number' && <span className={cx('font-semibold rf-num', up && 'text-emerald-700 dark:text-mint', down && 'text-rose-700 dark:text-rose-300')} dir="ltr">{up ? '▲' : down ? '▼' : '•'} {Math.abs(delta)}{deltaLabel || ''}</span>}

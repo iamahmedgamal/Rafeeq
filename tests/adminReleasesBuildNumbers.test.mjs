@@ -12,9 +12,9 @@ const explainerLine=()=>growth.split('\n').find(row=>row.includes('تلات أر
 test('each build number on the screen is named with what it actually is',()=>{
   const explainer=explainerLine()
   assert.ok(explainer,'the screen says there are three build numbers on it')
-  const panel=explainer.indexOf('Build {APP_BUILD}')
-  const draft=explainer.indexOf('Build {r.latestBuild')
-  const preview=explainer.indexOf('Build {previewCurrentBuild}')
+  const panel=explainer.indexOf('بناء {APP_BUILD}')
+  const draft=explainer.indexOf('بناء {r.latestBuild')
+  const preview=explainer.indexOf('بناء {previewCurrentBuild}')
   assert.ok(panel>=0&&draft>=0&&preview>=0,'all three numbers appear in the sentence')
   assert.ok(panel<draft&&draft<preview,'they are named in the order they appear on the screen')
   assert.match(explainer.slice(panel,draft),/نسخة اللوحة/,'the first number is the panel reading this')
@@ -24,9 +24,9 @@ test('each build number on the screen is named with what it actually is',()=>{
 })
 
 test('the outdated-builds tile names its two empty states instead of printing a dash',()=>{
-  const tile=growth.split('\n').find(row=>row.includes('سجلات ببناء غير مدعوم'))
+  const tile=growth.split('\n').find(row=>row.includes('سجلات بناء غير مدعومة'))
   assert.ok(tile,'the tile is still on the screen')
-  assert.match(tile,/settingsState !== 'ready' \? 'مش مقروء'/,'before the settings read settles it says it could not read them')
+  assert.match(tile,/settingsState !== 'ready' \? 'مش متاح'/,'before the settings read settles it says they are unavailable')
   assert.match(tile,/'مش منطبق'/,'when no minimum build is set it says the count does not apply')
   assert.ok(!/fmtNum\(settingsState === 'ready' \? sample\.outdated : null\)/.test(tile),'it no longer renders a bare number-or-nothing')
 })

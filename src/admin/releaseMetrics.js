@@ -21,12 +21,12 @@ export function releaseSample(d, minimum) {
 }
 
 export function releaseFormError(r) {
-  if (!validReleaseManifest({ version: r.latestVersion, build: Number(r.latestBuild), apkUrl: r.apkUrl })) return 'اكتب إصداراً بصيغة 1.2.3 ورقم بناء صحيحاً موجباً ورابط APK آمن https.'
+  if (!validReleaseManifest({ version: r.latestVersion, build: Number(r.latestBuild), apkUrl: r.apkUrl })) return 'اكتب رقم إصدار من تلات أرقام مفصولة بنقط، ورقم بناء صحيح أكبر من صفر، ورابط تحميل آمن.'
   const minimum = r.minSupportedBuild
   if (minimum !== '' && minimum !== 0 && minimum !== '0' && (!validBuild(minimum) || Number(minimum) > Number(r.latestBuild))) return 'أقل بناء مدعوم لازم يكون صفراً أو عدداً صحيحاً لا يتجاوز بناء الإصدار.'
   if (!['optional', 'mandatory', 'silent'].includes(r.updateMode)) return 'طريقة التحديث غير صالحة.'
   if (typeof r.showWhatsNew !== 'boolean') return 'إعداد عرض الجديد غير صالح.'
-  if (r.apkSha256 && !/^[a-fA-F0-9]{64}$/.test(r.apkSha256)) return 'بصمة الملف لازم تكون 64 خانة hexadecimal.'
+  if (r.apkSha256 && !/^[a-fA-F0-9]{64}$/.test(r.apkSha256)) return 'بصمة الملف لازم تكون 64 خانة سداسية عشرية.'
   if (typeof r.releaseNotesAr !== 'string' || typeof r.releaseNotesEn !== 'string') return 'ملاحظات الإصدار لازم تكون نصاً.'
   return ''
 }
