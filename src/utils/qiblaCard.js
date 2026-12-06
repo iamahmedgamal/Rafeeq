@@ -2,6 +2,20 @@ import { calcQiblaAngle } from './worshipHelpers.js'
 
 const norm360 = (v) => ((v % 360) + 360) % 360
 
+// The Kaaba, the same point calcQiblaAngle uses for the bearing, so the arrow and the distance describe one
+// destination.
+const KAABA = { lat: 21.4225, lng: 39.8262 }
+
+// Great-circle distance on the mean earth radius, in whole kilometres. The card says how far the Kaaba is, not
+// only which way it lies.
+export function distanceToKaabaKm(lat, lng) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null
+  const r = (d) => d * Math.PI / 180
+  const dLat = r(KAABA.lat - lat), dLng = r(KAABA.lng - lng)
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(r(lat)) * Math.cos(r(KAABA.lat)) * Math.sin(dLng / 2) ** 2
+  return Math.round(6371.0088 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)))
+}
+
 // What the card has to do before it can listen: nothing on a device with no orientation API, a plain listen
 // where the platform grants it on mount, and a tap where the platform only answers a gesture (iOS). Asking
 // from the mount effect on iOS is refused, and a refusal looks the same as a permission the person turned off.
@@ -80,6 +94,7 @@ export function qiblaCardState({ coordTag = '', heading = null, headingAt = null
     ok: true,
     bearing: degrees,
     dirLabel,
+    distanceKm: distanceToKaabaKm(lat, lng),
     mode: fresh ? 'needle' : 'no-heading',
     trueHeading,
     northRef,

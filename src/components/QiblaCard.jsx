@@ -99,6 +99,9 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
           </div>
         </div>
       : <p data-testid="qibla-angle" className="text-center text-3xl font-extrabold text-brand dark:text-mint" dir="ltr">{state.bearing}°</p>}
+    <p data-testid="qibla-distance" className="text-center text-xs font-bold text-slate-600 dark:text-slate-300">
+      {String(state.distanceKm ?? '').replace(/\B(?=(\d{3})+(?!\d))/g, ',')} {en ? 'km to the Kaaba' : 'كم للكعبة'}
+    </p>
     <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{sentence}</p>
     {permission === 'unknown' &&
       <button type="button" onClick={enableCompass} data-testid="qibla-enable" className="w-full rounded-2xl bg-brand px-4 py-2 text-sm font-extrabold text-white dark:bg-mint dark:text-night">
