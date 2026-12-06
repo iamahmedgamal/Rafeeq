@@ -1,5 +1,5 @@
 import { CATEGORY_ALTERNATIVES } from '../data/categoryAlternatives.js'
-import { brandAliasesFor } from '../data/brandAliases.js'
+import { brandAliasesFor, canonicalBrandKey, ambiguousAliases, normalizeBrandAlias } from '../data/brandAliases.js'
 import { findBrandReference } from './brandPresentation.js'
 import { isValidHttpsUrl } from './dataValidation.js'
 
@@ -86,10 +86,28 @@ export function normalizeProduct(raw, now = Date.now()) {
 
 export const PRODUCT_SEARCH_MAX = 80
 
+// A leading «ال» is not part of a name, so the search text drops it - «الكادبوري» has to find
+// Cadbury. But dropping it blindly hands one brand's name to another: «البركة» is Al Baraka Bank,
+// and the stripped «بركة» is Baraka water. So the strip is guarded by the shipped table: it
+// happens only when the bare form is unclaimed, or claimed by the same brand, and never when the
+// bare form is a key two brands already share.
+const LEADING_AL = /(^| )ال(?=[\p{Script=Arabic}]{3})/u
+const AMBIGUOUS_ALIAS_KEYS = new Set(ambiguousAliases())
+const stripLeadingAl = text => text.replace(/(^| )ال(?=[\p{Script=Arabic}]{3})/gu, '$1')
+
 export function productSearchText(value) {
-  return String(value || '').normalize('NFKD').replace(/\p{M}/gu, '').replace(/ـ/g, '')
+  const base = String(value || '').normalize('NFKD').replace(/\p{M}/gu, '').replace(/ـ/g, '')
     .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase().trim().replace(/\s+/g, ' ').replace(/(^| )ال(?=[\p{Script=Arabic}]{3})/gu,'$1')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase().trim().replace(/\s+/g, ' ')
+  if (!LEADING_AL.test(base)) return base
+  const stripped = stripLeadingAl(base)
+  if (stripped === base) return base
+  const fullKey = normalizeBrandAlias(base), bareKey = normalizeBrandAlias(stripped)
+  const full = canonicalBrandKey(base), bare = canonicalBrandKey(stripped)
+  const fullOwned = full !== fullKey, bareOwned = bare !== bareKey
+  if (bareOwned && AMBIGUOUS_ALIAS_KEYS.has(bare)) return base
+  if (fullOwned && bareOwned && full !== bare) return base
+  return stripped
 }
 
 export function productSearchKeys(product) {
