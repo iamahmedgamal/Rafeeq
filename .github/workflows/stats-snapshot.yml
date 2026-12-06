@@ -1,0 +1,33 @@
+name: stats snapshot
+
+# The dashboard's summary strip reads a cached payload that only a POST to /api/account with
+# action=stats_snapshot rebuilds. Nothing scheduled that call, so the numbers on the panel were
+# frozen at whatever the last manual run left there. This runs it hourly, which is well inside the
+# 30-minute floor server/_statsSnapshot.js enforces, and keeps the count of runs trivial.
+on:
+  schedule:
+    - cron: '7 * * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild the dashboard snapshot
+        env:
+          SNAPSHOT_SECRET: ${{ secrets.SNAPSHOT_SECRET }}
+        run: |
+          if [ -z "$SNAPSHOT_SECRET" ]; then
+            echo "SNAPSHOT_SECRET is not set on this repository; the snapshot cannot be rebuilt."
+            exit 1
+          fi
+          code=$(curl -sS -o /tmp/snapshot.json -w '%{http_code}' \
+            -X POST https://rafeeq-eg.pages.dev/api/account \
+            -H 'content-type: application/json' \
+            -H "authorization: Bearer $SNAPSHOT_SECRET" \
+            -d '{"action":"stats_snapshot"}')
+          cat /tmp/snapshot.json || true
+          echo "HTTP $code"
+          test "$code" = "200"
