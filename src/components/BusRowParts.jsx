@@ -11,9 +11,13 @@ const NUMERIC_ONLY = /^[\d\s.\-–—/×:]+$/u
 export function BusFare({ row }) {
   const fare = fareDisplay(row)
   const sourced = fare.state === 'sourced' || fare.state === 'reviewed'
+  // The parts are told apart by weight, colour and space, not by a middle dot. A separator glyph
+  // can be left stranded at a line edge at some width; a separator that does not exist cannot.
+  // Every part still has a real space beside it, so a line breaks between parts and never inside
+  // one: the date and «المصدر» are nowrap, so neither can be cut in half.
   return (
     <span className="min-w-0 text-xs font-bold text-brand">
-      {row?.type || 'نقل جماعي'} ·{' '}
+      <span className="me-1">{row?.type || 'نقل جماعي'}</span>{' '}
       {fareAmountChunks(fare.amount).map((chunk, i) => (
         <span key={i}>
           {i > 0 ? ' ' : ''}
@@ -23,11 +27,14 @@ export function BusFare({ row }) {
         </span>
       ))}
       {sourced && (
-        <span data-testid="bus-fare-source" className="font-normal text-slate-500 dark:text-slate-400">
-          {fare.label ? ` · ${fare.label}` : ''}
-          {fare.date ? <> · <bdi dir="ltr" className="whitespace-nowrap">{dmy(fare.date)}</bdi></> : ''}
-          {fare.source ? <> · <a href={fare.source} target="_blank" rel="noreferrer" className="underline">المصدر</a></> : ''}
-        </span>
+        <>
+          {' '}
+          <span data-testid="bus-fare-source" className="ms-1 font-normal text-slate-500 dark:text-slate-400">
+            {fare.label ? <>{fare.label}{' '}</> : null}
+            {fare.date ? <><bdi dir="ltr" className="whitespace-nowrap">{dmy(fare.date)}</bdi>{' '}</> : null}
+            {fare.source ? <a href={fare.source} target="_blank" rel="noreferrer" className="whitespace-nowrap underline">المصدر</a> : null}
+          </span>
+        </>
       )}
     </span>
   )
@@ -65,12 +72,14 @@ export function BusRouteDetail({ row }) {
 // A row that came from a governorate document says which document, and links it.
 export function BusDocument({ row }) {
   if (!row?.documentRow || !row?.source) return null
+  // Same rule as the fare cell: the parts are separated by space and weight, never by a glyph,
+  // so nothing can strand at a line edge. The source link stays whole.
   return (
     <p data-testid="bus-document" className="text-xs text-slate-500 dark:text-slate-400">
-      وثيقة محافظة الجيزة{row.documentTitle ? ` · ${row.documentTitle}` : ''}
-      {row.company ? ` · ${row.company}` : ''}
-      {' · '}
-      <a href={row.source} target="_blank" rel="noreferrer" className="underline">المصدر</a>
+      <span className="me-1">وثيقة محافظة الجيزة</span>{' '}
+      {row.documentTitle ? <span className="block font-medium">{row.documentTitle}</span> : null}
+      {row.company ? <>{row.company}{' '}</> : null}
+      <a href={row.source} target="_blank" rel="noreferrer" className="whitespace-nowrap underline">المصدر</a>
     </p>
   )
 }
