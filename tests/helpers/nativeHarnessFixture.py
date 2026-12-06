@@ -1,17 +1,23 @@
 """Pure simulated ADB fixture. No emulator, account or network access."""
-import json,os,runpy,subprocess,sys,time
+import json,os,re,runpy,subprocess,sys,time
 from pathlib import Path
 script,mode,target=sys.argv[1:]
 os.environ['RUNNER_TEMP']=target
 state={'page':'home','started':False,'checks':0,'dumps':0,'starts':0}
-markers={'home':'الأقسام الرئيسية','services':'خلّص ورقك','transit':'أروح إزاي؟','family':'بيتك وولادك','worship':'صلاتك ومصحفك','bills':'فواتيرك بكام؟','products':'بدّل منتجك'}
+# The simulated UI has to say what the real one says, so both labels are read from the app source the same way
+# scripts/test-android-native-smoke.py reads them. A copy change must not leave the fixture behind.
+repo=Path(script).resolve().parent.parent
+def _app_source(rel):return (repo/rel).read_text(encoding='utf-8')
+_products_card=re.search(r"\{id:'products',t:'([^']*)'",_app_source('src/App.jsx')).group(1)
+_products_screen=re.search(r"tr\('([^']+)',\s*'Products & alternatives'\)",_app_source('src/components/ProductsDirectory.jsx')).group(1)
+markers={'home':'الأقسام الرئيسية','services':'خلّص ورقك','transit':'أروح إزاي؟','family':'بيتك وولادك','worship':'صلاتك ومصحفك','bills':'فواتيرك بكام؟','products':_products_screen}
 labels=['حسابي','بيتك','صلاتك','مواصلات','ورقك','الرئيسية']
 def tree():
  if mode in ['provider-death','generic-death'] and state['starts']==1:return '<hierarchy><node text="Launcher" class="android.widget.TextView"/></hierarchy>'
  nodes=[f'<node text="{markers[state["page"]]}" class="android.widget.TextView" bounds="[10,80][310,150]"/>','<node text="التنقل الرئيسي" bounds="[0,584][320,640]"/>']
  for i,label in enumerate(labels):nodes.append(f'<node text="{label}" class="android.widget.Button" bounds="[{int(i*320/6)},585][{int((i+1)*320/6)},640]"/>')
  if state['page']=='home':
-  nodes+=['<node text="بدّل منتجك" class="android.widget.Button" bounds="[16,180][160,260]"/>','<node text="خلّص ورقك" class="android.widget.Button" bounds="[16,420][160,500]"/>','<node text="فواتيرك بكام؟" class="android.widget.Button" bounds="[16,300][160,400]"/>']
+  nodes+=[f'<node text="{_products_card}" class="android.widget.Button" bounds="[16,180][160,260]"/>','<node text="خلّص ورقك" class="android.widget.Button" bounds="[16,420][160,500]"/>','<node text="فواتيرك بكام؟" class="android.widget.Button" bounds="[16,300][160,400]"/>']
  if state['page']=='products':nodes+=['<node text="Coca-Cola" class="android.widget.TextView" bounds="[16,300][160,400]"/>']
  return '<hierarchy>'+''.join(nodes)+'</hierarchy>'
 def fake_run(cmd,**kw):
