@@ -47,7 +47,11 @@ export function classifyReading(reading, { adult = true } = {}) {
     return L('ok', 'طبيعية', 'الحرارة في المعدل الطبيعي.')
   }
   if (r.type === 'spo2') {
-    if (r.v < 92) return L('red', 'أكسجين منخفض', 'تحت 92 محتاج تقييم طبي سريع، خصوصًا مع ضيق نفس.', 'روح الطوارئ لو معاك ضيق نفس أو زرقة.')
+    // Red at 92 or less. Source: NHS England home pulse-oximeter easy-read leaflet, read 2026-12-06,
+    // https://www.england.nhs.uk/wp-content/uploads/sites/6/2022/02/pulse-oximeter-easy-read-final-online.pdf :
+    // go to A&E or call 999 if the number "stays at 92% or less". The leaflet is written for COVID home monitoring.
+    // 93 and 94 are "call for advice" there, which matches the watch grade below. The 95 line is not from that leaflet.
+    if (r.v <= 92) return L('red', 'أكسجين منخفض', '92 أو أقل محتاج تقييم طبي سريع، خصوصًا مع ضيق نفس.', 'روح الطوارئ لو معاك ضيق نفس أو زرقة.')
     if (r.v < 95) return L('watch', 'أقل من المعتاد', 'قيس تاني وإيدك دافية ومرتاحة. لو فضل أقل من 95 اسأل دكتور.')
     return L('ok', 'طبيعي', 'نسبة الأكسجين في المعدل الطبيعي.')
   }

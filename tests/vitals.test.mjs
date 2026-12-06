@@ -58,3 +58,9 @@ test('list helpers: sorted, capped, per member, latin digits', () => {
   let big = []; for (const m of many) big = addReading(big, m)
   assert.equal(big.length, 1000)
 })
+test('oxygen: 92 or less is red, 93 is not (NHS England home oximeter leaflet)', () => {
+  const lv = v => classifyReading(R({ type: 'spo2', v })).level
+  assert.equal(lv(91), 'red'); assert.equal(lv(92), 'red'); assert.equal(lv(93), 'watch'); assert.equal(lv(94), 'watch')
+  assert.equal(lv(95), 'ok'); assert.equal(lv(98), 'ok')
+  assert.ok(classifyReading(R({ type: 'spo2', v: 92 })).red.length > 0)
+})
