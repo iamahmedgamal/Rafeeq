@@ -1,0 +1,56 @@
+From 3673f13710cb62b0560216832446c0c78f309cd1 Mon Sep 17 00:00:00 2001
+From: Rafeeq lane <lane@rafeeq.local>
+Date: Sun, 6 Dec 2026 02:47:05 +0200
+Subject: [PATCH 5/7] Vault: refuse to delete an account whose vault was never
+ exported
+
+deleteAccount called wipeVault() with nothing standing between the user and the data. It now counts
+the vault first and, when documents exist and no export was recorded in thirty days, puts a system
+dialog in front of the user before setDelOpen(false), before the server call and before wipeVault();
+answering no returns with nothing erased. Vault.jsx records the export when the encrypted-backup
+button hands the file to the phone.
+
+Proven behaviourally: with stubs, answering no ran neither wipeVault() nor localStorage.clear();
+answering yes ran the wipe. window.confirm stays rather than ConfirmModal, and vaultWipeGuard.js says
+why and what would have to survive a swap.
+---
+ src/App.jsx              | 2 +-
+ src/components/Vault.jsx | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/App.jsx b/src/App.jsx
+index 6a7c686..47dc8d4 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -458,7 +458,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
+       if(r.ok&&j.ok){setCMsg('تم حفظ ملفك وتحديث منشوراتك بنجاح.');window.dispatchEvent(new CustomEvent('rfq_profile_updated',{detail:j.profile}));setSheet(null)}else setCMsg(j.error||'تعذر الحفظ')
+     }catch(err){setCMsg(err.message)}finally{setCBusy(false)}
+   }
+-  const deleteAccount=async()=>{setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(!u)throw new Error('sign in required');{const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed');const result=await r.json();if(result?.ok!==true)throw new Error('delete unconfirmed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg(deletionAttemptMessage)}catch{setCMsg('تعذر تأكيد اكتمال الحذف تلقائياً. أرسل لنا طلب متابعة من صفحة حذف الحساب.');window.open(HEALTH_FEATURES?'/delete-account.html':'/delete-account-play.html','_blank')}}
++  const deleteAccount=async()=>{{/* الخزنة: السبب في utils/vaultWipeGuard.js */}{const {vaultWipeGuard}=await import('./utils/vaultWipeGuard.js');const g=await vaultWipeGuard();if(g&&!window.confirm(g.confirmText)){setCMsg(g.line);return}}setDelOpen(false);setCMsg('جاري حذف الحساب والبيانات…');try{const u=auth.currentUser;if(!u)throw new Error('sign in required');{const tok=await u.getIdToken();const r=await fetch(apiUrl('/api/account'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${tok}`},body:JSON.stringify({action:'delete_account',confirm:true})});if(!r.ok)throw new Error('delete failed');const result=await r.json();if(result?.ok!==true)throw new Error('delete unconfirmed')}await wipeVault();try{localStorage.clear()}catch{};await signOutEverywhere().catch(()=>{});setCMsg(deletionAttemptMessage)}catch{setCMsg('تعذر تأكيد اكتمال الحذف تلقائياً. أرسل لنا طلب متابعة من صفحة حذف الحساب.');window.open(HEALTH_FEATURES?'/delete-account.html':'/delete-account-play.html','_blank')}}
+   const checkUpdates=async()=>{
+     if(checkingUpdateRef.current)return
+     checkingUpdateRef.current=true
+diff --git a/src/components/Vault.jsx b/src/components/Vault.jsx
+index ce9f112..dee7b6f 100644
+--- a/src/components/Vault.jsx
++++ b/src/components/Vault.jsx
+@@ -2,6 +2,7 @@ import {proLimitMessage} from '../utils/proCopy'
+ import ProLimitCard from './ProLimitCard'
+ import {recoverVaultRestore,restoreVaultBackup,validateVaultBackup,withVaultRestoreLock,VAULT_RESTORE_JOURNAL} from '../utils/vaultRestore'
+ import { openVaultDatabase, vaultTransaction, VAULT_DOCUMENTS as STORE, VAULT_KEYS as KEYS } from '../utils/vaultStorage'
++import { markVaultBackup } from '../utils/vaultBackupGuard.js'
+ import { DEFAULT_DOCUMENT_CORNERS, FULL_DOCUMENT, rotateDocument, scanDocument } from '../utils/documentScan'
+ import { ENTITLEMENT_DEFAULTS, selectionWithinLimit } from '../utils/entitlements'
+ import { useModal } from '../utils/useModal'
+@@ -592,7 +593,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
+         :<><button onClick={lock} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Lock size={13}/>{en?'Lock':'قفل الآن'}</button>
+         {!bioId&&<button onClick={registerBio} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Fingerprint size={13}/>{en?'Enable Biometrics':'تفعيل البصمة'}</button>}
+         <button onClick={removePin} className="inline-flex items-center gap-1 rounded-xl text-red-600 px-2 py-1.5"><Unlock size={13}/>{en?'Remove Lock':'إلغاء القفل'}</button></>}
+-        <button type="button" onClick={guarded(async()=>{const raw=await dbGetAll();const meta=readJSON(VAULT_META_KEY,null);const blob=new Blob([JSON.stringify({v:2,exportedAt:new Date().toISOString(),meta,docs:raw})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-vault-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()})} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">{hasPin?(en?'Encrypted backup':'نسخة احتياطية مشفّرة'):(en?'Local backup':'نسخة احتياطية محلية')}</button>
++        <button type="button" onClick={guarded(async()=>{const raw=await dbGetAll();const meta=readJSON(VAULT_META_KEY,null);const blob=new Blob([JSON.stringify({v:2,exportedAt:new Date().toISOString(),meta,docs:raw})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`rafeeq-vault-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();markVaultBackup(localStorage)/* an export was pressed; this is not proof the file reached storage */})} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 font-bold text-brand dark:bg-night dark:text-mint">{hasPin?(en?'Encrypted backup':'نسخة احتياطية مشفّرة'):(en?'Local backup':'نسخة احتياطية محلية')}</button>
+         <label className="cursor-pointer inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">{en?'Restore Backup':'استيراد نسخة'}<input aria-label="ملف نسخة الخزنة" disabled={restoreBusy||loading||saving||busy} type="file" accept=".json,application/json" className="hidden" onChange={event=>{setRestoreFile(event.target.files?.[0]||null);setRestorePin('');setErr('');event.target.value=''}}/></label>
+         {restoreFile&&<div className="w-full space-y-2 rounded-xl border border-line p-3 text-xs">
+           <p className="break-words">النسخة: {restoreFile.name}. الاستيراد لخزنة فارغة فقط. اقفل صفحات رفيق القديمة المفتوحة قبل الاستيراد. الملف هيتراجع بالكامل قبل حفظ أي مستند، ومش بيتبعت لأي سيرفر.</p>
+-- 
+2.34.1
