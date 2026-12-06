@@ -225,11 +225,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           </div>
           {np
             ?<div className="mt-1 flex items-baseline justify-between gap-2">
-              <div className="flex min-w-0 flex-col items-start gap-1 min-[360px]:flex-row min-[360px]:items-baseline min-[360px]:gap-2">
-                <p className="shrink-0 whitespace-nowrap text-[19px] font-extrabold leading-none min-[360px]:text-[21px]">{np.label}</p>
-                {npDay&&<span className="shrink-0 text-[11px] text-white/80">{npDay}</span>}
-                <span className="min-w-0 whitespace-nowrap text-[11px] text-white/80 rf-num min-[360px]:text-xs">{remainingAr((hrs||0)*60+mins)}</span>
-              </div>
+              <p className="shrink-0 whitespace-nowrap text-[19px] font-extrabold leading-none min-[360px]:text-[21px]">{np.label}{npDay?<span className="ms-1 align-baseline text-[11px] font-normal text-white/80">{npDay}</span>:null}</p>
+              <span className="shrink-0 whitespace-nowrap text-[11px] text-white/80 rf-num min-[360px]:text-xs">{remainingAr((hrs||0)*60+mins)}</span>
               <p className="shrink-0 text-[19px] font-extrabold leading-none rf-num whitespace-nowrap min-[360px]:text-[21px]">{formatPrayerTime(np.time,lang)}</p>
             </div>
             :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
