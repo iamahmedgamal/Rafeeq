@@ -2,6 +2,27 @@ import { Badge, Card, fmtNum } from './ui'
 import { ageLabel, isStale } from './summaryModel.js'
 
 const fmt = v => (v == null ? '—' : fmtNum(v))
+// Two populations, two rows. People and app activity are counted over different things, so one row holding users,
+// installs and events invites subtracting one from another. Each number carries the line that says what it counts.
+const GROUPS = [
+  {
+    title: 'الناس',
+    items: [
+      ['usersTotal', 'كل المستخدمين', 'كل سجلات قاعدة البيانات، بلا حد زمني'],
+      ['usersGoogle', 'حساب Google', ''],
+      ['usersAnonymous', 'زوار بدون حساب', ''],
+      ['usersPassword', 'بريد وكلمة سر', ''],
+      ['usersUnsplit', 'مش محدد', 'سجلات قديمة قبل ما يتسجل نوع الحساب'],
+    ],
+  },
+  {
+    title: 'التطبيق والنشاط',
+    items: [
+      ['installs', 'التثبيتات', 'أحداث تثبيت منذ 02/12'],
+      ['eventsTotal', 'الأحداث', 'أحداث منذ 02/12'],
+    ],
+  },
+]
 // The server counts these on open, it does not read a saved copy. When it cannot count, it answers with the stored
 // summary and says so, and this strip labels that honestly instead of presenting it as current.
 export default function SummaryStrip({ summary, state }) {
@@ -15,24 +36,21 @@ export default function SummaryStrip({ summary, state }) {
   // A key the server could not count says why, instead of leaving a dash the reader has to interpret.
   const WHY = { quota: 'حصة القراءة خلصت', denied: 'الصلاحية مرفوضة', 'not-found': 'المسار مش موجود', failed: 'القراءة فشلت' }
   const whyOf = key => (s.reason && s.reason[key] ? (WHY[s.reason[key]] || 'القراءة فشلت') : '')
-  const items = [
-    ['usersTotal', 'كل المستخدمين', 'كل سجلات قاعدة البيانات، بلا حد زمني'],
-    ['usersGoogle', 'حساب Google', ''],
-    ['usersAnonymous', 'زوار بدون حساب', ''],
-    ['usersPassword', 'بريد وكلمة سر', ''],
-    ['usersUnsplit', 'مش محدد', 'سجلات قديمة قبل ما يتسجل نوع الحساب'],
-    ['installs', 'التثبيتات', 'أحداث تثبيت منذ 02/12'],
-    ['eventsTotal', 'الأحداث', 'أحداث منذ 02/12'],
-  ]
   return (
     <Card className="mb-4">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {items.map(([key, label, foot]) => (
-          <div key={key}>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
-            <p className="rf-num text-xl font-bold">{fmt(s[key])}</p>
-            {s[key] == null && whyOf(key) && <p className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">مش متاح: {whyOf(key)}</p>}
-            {foot && <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">{foot}</p>}
+      <div className="space-y-3">
+        {GROUPS.map(group => (
+          <div key={group.title}>
+            <p className="mb-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500">{group.title}</p>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+              {group.items.map(([key, label, foot]) => (
+                <div key={key}>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
+                  <p className="rf-num text-xl font-bold">{fmt(s[key])}</p>
+                  {s[key] == null && whyOf(key) && <p className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">مش متاح: {whyOf(key)}</p>}
+                  {foot && <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">{foot}</p>}
+                </div>))}
+            </div>
           </div>))}
       </div>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
