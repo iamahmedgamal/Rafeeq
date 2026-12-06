@@ -1012,7 +1012,7 @@ const HOME_CARDS=[
   {id:'community',t:'اسأل مجرب',d:'غرف نقاش ونقاط وبادجات',I:Users,core:false},
   {id:'expenses',t:'مصروفاتك',d:'سجّل مصروفك في ثواني',I:Wallet,core:false},
   {id:'cards',t:'بطاقة اليوم',d:'بطاقة جديدة كل يوم، احفظها وابعتها',I:Share2,core:false},
-  {id:'products',t:'مقاطعة المنتجات',d:'بدّل منتجك بمنتج مش مقاطع',I:ShoppingBag,core:false},
+  {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:ShoppingBag,core:false},
   {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark,core:true},
   {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:Train,core:true},
   {id:'worship',t:'صلاتك ومصحفك',d:'مصحف أوفلاين بعد أول تحميل، مواقيت، وأذكار',I:BookOpen,core:true},
