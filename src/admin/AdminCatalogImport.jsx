@@ -133,7 +133,7 @@ export default function AdminCatalogImport({services,settings,initialKind='schoo
       <p className="text-xs">سجل النوع المختار فقط، 20 دفعة في القراءة. تحميل المزيد يعرض الأقدم.</p>
       {historyState==='loading'&&<p role="status">جاري تحميل سجل الدفعات…</p>}
       {historyState==='error'&&<p role="alert">سجل الدفعات مش متاح أو غير متوافق. آخر قائمة مؤكدة ممكن تكون قديمة. الاسترجاع والتراجع مقفولين لحد تحديث ناجح.</p>}
-      {historyState==='ready'&&!historyRows.length&&<p className="text-sm">مفيش دفعات محمّلة للنوع «{CATALOG_TYPES[kind]?.label}» لسه.</p>}
+      {historyState==='ready'&&!historyRows.length&&<p className="text-sm">مفيش دفعات محمّلة للنوع «{CATALOG_TYPES[kind]?.label}» لسه. أول استيراد هيظهر هنا.</p>}
       {historyRows.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 p-2 text-sm">
         <bdi dir="ltr" className="whitespace-nowrap">{row.at}</bdi><span>{({review:'مستنية المراجعة',published:'منشورة',rejected:'مرفوضة',rolled_back:'اتعمل تراجع'})[row.stage]}</span>
         {row.stage==='review'&&<Button disabled={busy||historyState!=='ready'} onClick={()=>recover(row)}>فتح المسودة</Button>}
