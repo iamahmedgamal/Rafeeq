@@ -50946,5 +50946,20 @@
    "decision": "«Yemeni food company» is a descriptor of Noman's manufacturer, not a brand; it resolves to BX511-016 and adds no row.",
    "why": "The string describes الشركة اليمنية لصناعة الأغذية الخفيفة, the company that makes بطاطس نعمان and is already ruled at BX511-016 from yemensnackfood.com. Treating the words as a brand name would create a second row for the same company, and the app's lookup would then show two rows for one manufacturer."
   }
+ ],
+ "data_sources": [
+  {
+   "name": "Open Food Facts",
+   "licence": "ODbL 1.0",
+   "licence_uri": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "contents_licence": "DbCL 1.0",
+   "contents_licence_uri": "https://opendatacommons.org/licenses/dbcl/1-0/",
+   "database_uri": "https://world.openfoodfacts.org",
+   "modified": true,
+   "modification": "barcodes matched to Rafeeq brand rows and verdicts; fields taken are barcode, brand string, product name where present, and country",
+   "notice_ar": "يحتوي هذا التطبيق على معلومات من قاعدة بيانات Open Food Facts، المتاحة تحت رخصة Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/ . بيانات الباركود والأسماء مأخوذة منها، وربطناها بصفوف العلامات التجارية والأحكام الخاصة بنا؛ التصنيفات والأحكام من عملنا وليست من قاعدة البيانات.",
+   "notice_en": "This app contains information from the Open Food Facts database, made available under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/ . Barcode and product-name data come from it and are matched to our own brand rows and verdicts; the classifications and verdicts are our own work, not part of that database.",
+   "existing_notice": "the app's own notice page, open-data/OPEN_FOOD_FACTS_NOTICE.md, shipped in the APK"
+  }
  ]
 }
