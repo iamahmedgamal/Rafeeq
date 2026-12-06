@@ -1,4 +1,5 @@
 import { SITE_ORIGIN } from '../site/siteOrigin.js'
+import { VITAL_TYPES } from './vitals.js'
 // Minimal dependency-free .xlsx writer (OOXML in a stored ZIP). Text only, every cell is an inline string.
 const enc = new TextEncoder()
 const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0 } return t })()
@@ -83,11 +84,25 @@ export function medicationsWorkbook(member, meds, { url = SITE_ORIGIN } = {}) {
 }
 
 // Readable local copy of the recorded family data. Never adds advice or future doses.
-export function familyHealthWorkbook({ members = [], medications = [], temperature = [], growth = [], labs = [] } = {}, { vaccineLabels = {} } = {}) {
+export function familyHealthWorkbook({ members = [], medications = [], temperature = [], growth = [], readings = [], labs = [] } = {}, { vaccineLabels = {} } = {}) {
   const list = value => Array.isArray(value) ? value : []
   const people = list(members)
   const byId = new Map(people.map(member => [member.id, member.name]))
   const person = id => `${byId.get(id) || 'فرد غير موجود في القائمة'} (${id || 'بدون معرّف'})`
+  // Vitals readings are printed exactly as recorded: no grading, no range, no advice. The label, unit and
+  // context come from VITAL_TYPES so the sheet and the app cannot drift apart.
+  const vitalType = row => VITAL_TYPES.find(t => t.id === row?.type)
+  const vitalLabel = row => vitalType(row)?.label || String(row?.type || '')
+  const vitalUnit = row => vitalType(row)?.unit || ''
+  const vitalContext = row => { const c = vitalType(row)?.contexts?.find(([key]) => key === row?.ctx); return c ? c[1] : '' }
+  const vitalValue = row => {
+    if (!row) return ''
+    if (row.type === 'bp') {
+      const bp = [row.sys, row.dia].filter(v => v !== undefined && v !== null && v !== '').join('/')
+      return row.pulse ? `${bp} (نبض ${row.pulse})` : bp
+    }
+    return row.v === undefined || row.v === null ? '' : String(row.v)
+  }
   const table = (name, head, rows, widths) => ({ name, rows: [head, ...rows], widths, styles: { 0: 1 }, heights: Object.fromEntries([head, ...rows].map((row, i) => [i, i === 0 ? 32 : Math.min(180, Math.max(28, ...row.map((value, c) => (Math.ceil(String(value ?? '').length / Math.max(8, (widths[c] || 20) - 3)) + 1) * 15)))])) })
   const medRows = list(medications)
   return buildXlsx([
@@ -106,6 +121,7 @@ export function familyHealthWorkbook({ members = [], medications = [], temperatu
     table('التطعيمات المسجلة', ['الفرد (المعرّف)', 'اسم التطعيم أو معرّفه', 'المعرّف', 'التاريخ المسجل', 'الملاحظة المسجلة'], people.flatMap(member => list(member.vaccines).map(id => [person(member.id), vaccineLabels[id] || id, id, member.vacMeta?.[id]?.date || '', member.vacMeta?.[id]?.note || ''])), [28, 48, 24, 22, 40]),
     table('الحرارة', ['الفرد (المعرّف)', 'درجة الحرارة (°C)', 'وقت التسجيل (UTC)', 'ملاحظات', 'وقت التذكير المسجل (UTC)'], list(temperature).map(row => [person(row.memberId), row.temp, fmtDate(row.at), row.note, fmtDate(row.remindAt)]), [28, 22, 26, 42, 28]),
     table('النمو', ['الفرد (المعرّف)', 'التاريخ', 'الوزن (كجم)', 'الطول (سم)', 'محيط الرأس كما سُجل'], list(growth).map(row => [person(row.memberId), row.date, row.w, row.h, row.head]), [28, 22, 20, 20, 26]),
+    table('القراءات', ['الفرد (المعرّف)', 'النوع', 'القراءة', 'الوحدة', 'السياق كما سُجل', 'وقت التسجيل (UTC)', 'ملاحظات'], list(readings).slice().sort((a, b) => Number(b?.at) - Number(a?.at)).map(row => [person(row?.memberId), vitalLabel(row), vitalValue(row), vitalUnit(row), vitalContext(row), fmtDate(Number.isFinite(Number(row?.at)) ? new Date(Number(row.at)).toISOString() : ''), row?.note]), [28, 16, 18, 12, 18, 26, 34]),
     table('التحاليل', ['الفرد (المعرّف)', 'التحليل', 'النتيجة كما سُجلت', 'الحد الأدنى كما سُجل', 'الحد الأعلى كما سُجل', 'التاريخ', 'المعمل', 'ملاحظات', 'مرفق على الجهاز'], list(labs).map(row => [person(row.memberId), row.name, row.val, row.min, row.max, row.date, row.labCenter, row.note, row.photo ? 'نعم، غير مضمّن في الملف' : 'لا']), [28, 24, 25, 22, 22, 20, 26, 36, 28])
   ])
 }

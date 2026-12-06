@@ -197,7 +197,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   const exportHealth=()=>{
     try{
       const vaccineLabels=Object.fromEntries(vaccines.flatMap(stage=>[...stage.mandatory,...stage.optional]).map(row=>[row.id,row.name]))
-      const bytes=familyHealthWorkbook({members,medications:meds,temperature:mergedTemps(fevers,vitals),growth:mergedGrowth(growth,vitals),labs},{vaccineLabels})
+      const bytes=familyHealthWorkbook({members,medications:meds,temperature:mergedTemps(fevers,vitals),growth:mergedGrowth(growth,vitals),readings:vitals,labs},{vaccineLabels})
       saveFileOut(bytes,'rafeeq-family-health.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet').catch(()=>setNotice('ما قدرناش نحفظ ملف Excel. جرّب تاني.'))
     }catch{setNotice('ما قدرناش نجهّز ملف Excel. جرّب تاني.')}
   }
