@@ -2,11 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Compass } from 'lucide-react'
 import { attachOrientationListeners, headingSample, qiblaCardState, qiblaPermissionPlan } from '../utils/qiblaCard.js'
 import { declinationDeg } from '../utils/geomag.js'
+import { PRAYER_CITY_COORDS } from '../utils/prayerCities'
 
 // The card draws the needle from the same bearing the sentence states. When the device reports no heading, or
 // the permission is refused, or the heading goes stale, it draws no needle at all and says why: a still needle
 // that is not pointing at the qibla is worse than no needle.
-export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
+export default function QiblaCard({ coordTag = '', city = '', country = '', lang = 'ar' }) {
+  // The times API does not send a coordinate tag for every place, and the card used to render nothing at all
+  // for any place without one, even though the app already holds the coordinates of the city the person picked.
+  // A place named by a tag always wins; the city is the fallback, and only inside Egypt where the table is.
+  const cityCoords = country === 'EG' ? PRAYER_CITY_COORDS[city] : null
+  const placeTag = coordTag || (Array.isArray(cityCoords) ? `${cityCoords[0]},${cityCoords[1]}` : '')
   const en = lang === 'en'
   const enableLabel = en ? 'Turn the compass on' : 'فعّل البوصلة'
   const [sample, setSample] = useState(null)
@@ -85,14 +91,14 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
   // than once per second. null means the model does not cover this date, and then the card names magnetic north
   // instead of pretending the correction happened.
   const declination = useMemo(() => {
-    const m = String(coordTag || '').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/)
+    const m = String(placeTag || '').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/)
     if (!m) return null
     const d = declinationDeg(Number(m[1]), Number(m[2]))
     return Number.isFinite(d) ? d : null
-  }, [coordTag])
+  }, [placeTag])
 
   const state = qiblaCardState({
-    coordTag,
+    coordTag: placeTag,
     heading: permission === 'granted' && sample ? sample.heading : null,
     headingAt: permission === 'granted' && sample ? sample.at : null,
     declinationDeg: declination,

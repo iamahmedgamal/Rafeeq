@@ -1448,7 +1448,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             </details>
           </div>
-          <QiblaCard coordTag={qiblaTag || prayers?.qiblaCoordTag || prayers?.coordTag || ''} lang={lang} />
+          <QiblaCard coordTag={qiblaTag || prayers?.qiblaCoordTag || prayers?.coordTag || ''} city={city} country={country} lang={lang} />
         </div>
       )}
 
