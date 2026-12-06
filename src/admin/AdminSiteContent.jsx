@@ -1,7 +1,8 @@
 import { useAdminDraftProtection } from './useAdminDraftProtection'
 import { createPortal } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
-import { SITE_FEATURE_IDS, SITE_LIMITS, siteTrainDraftIssues, validateSiteContentPublication } from '../utils/siteContent'
+import { SITE_FEATURE_IDS, SITE_LIMITS, siteTrainDraftIssues, stampSiteReview, validateSiteContentPublication } from '../utils/siteContent'
+import { auth } from '../firebase'
 import { useModal } from '../utils/useModal'
 import { siteContentApi } from './siteContentApi'
 import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
@@ -80,7 +81,10 @@ export default function AdminSiteContent() {
   }
   const reviewDraft = () => {
     if (siteTrainDraftIssues(notes).length || notes.length > SITE_LIMITS.trains) { setMessage('راجع أرقام القطارات: مفيش رقم مكرر أو ملاحظة بدون رقم. المصدر لازم يكون HTTPS صالح أو فاضي.'); return }
-    propose({ schemaVersion: 1, features, trainNotes: Object.fromEntries(notes.filter(row => row.no?.trim()).map(row => [row.no.trim(), { note: row.note, reviewedAt: row.reviewedAt, source: row.source || '' }])) }, 'التغييرات الحالية')
+    const trainNotes = Object.fromEntries(notes.filter(row => row.no?.trim()).map(row => [row.no.trim(), { note: row.note, reviewedAt: row.reviewedAt, source: row.source || '' }]))
+    // reviewedAt and the staff email come from the session, never typed. A body that states something about the
+    // world still needs its own source, and the validator refuses the publication without one.
+    propose(stampSiteReview({ schemaVersion: 1, features, trainNotes }, { email: auth.currentUser?.email || '' }), 'التغييرات الحالية')
   }
   const publish = async () => {
     if (lock.current || !ready || !proposal || !PUBLISH_ENABLED) return

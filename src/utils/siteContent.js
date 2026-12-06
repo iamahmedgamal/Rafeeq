@@ -1,4 +1,4 @@
-import { isValidHttpsUrl, isValidIsoDate } from './dataValidation.js'
+import { hasArabicIndicDigits, isValidHttpsUrl, isValidIsoDate } from './dataValidation.js'
 
 // Public, content-only overrides for the website feature cards and short notes on train cards.
 // Anything missing or invalid falls back to the built-in text. Validation here runs in the browser,
@@ -7,11 +7,25 @@ export const SITE_FEATURE_IDS = ['services', 'transit', 'worship', 'family', 'ca
 export const SITE_LIMITS = { title: 60, body: 280, note: 240, trains: 60 }
 
 const text = (value, max) => {
-  if (typeof value !== 'string') return ''
+  if (typeof value !== 'string' || hasArabicIndicDigits(value)) return ''
   const plain = value.replace(/<[^>]*>/g, '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim()
   return plain.length > max ? '' : plain
 }
 const isDate = isValidIsoDate
+
+// Our own copy needs no authority, but a sentence that could be wrong about the world does: a figure, a date,
+// a price, or a claim about a government body. The test is the question a reviewer can answer in one second.
+const FACTUAL = /\d|حكوم|وزار|جهة رسمية|قانون|رسمي|بموجب|يجب|ممنوع|مسموح|جنيه|%/
+export const featureNeedsSource = row => [row?.title, row?.body, row?.titleEn, row?.bodyEn].some(value => typeof value === 'string' && FACTUAL.test(value))
+const STAFF_EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/
+const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+
+// Who last said this and when, taken from the session rather than typed. No URL is invented for our own copy.
+export function stampSiteReview(value, { email = '', at = today() } = {}) {
+  const features = value?.features && typeof value.features === 'object' ? value.features : {}
+  const stamped = Object.fromEntries(Object.entries(features).map(([id, row]) => [id, { ...row, reviewedAt: at, reviewedBy: email }]))
+  return { ...value, features: stamped }
+}
 
 export function normalizeSiteContent(raw) {
   const out = { features: {}, trainNotes: {} }
@@ -20,11 +34,18 @@ export function normalizeSiteContent(raw) {
   for (const id of SITE_FEATURE_IDS) {
     const row = features[id]
     if (!row || typeof row !== 'object') continue
-    const next = {
+    const copy = {
       title: text(row.title, SITE_LIMITS.title), body: text(row.body, SITE_LIMITS.body),
       titleEn: text(row.titleEn, SITE_LIMITS.title), bodyEn: text(row.bodyEn, SITE_LIMITS.body)
     }
-    if (Object.values(next).some(Boolean)) out.features[id] = next
+    // An empty feature is dropped, as before. Provenance rides along only with real copy.
+    if (!Object.values(copy).some(Boolean)) continue
+    out.features[id] = {
+      ...copy,
+      ...(isDate(row.reviewedAt) ? { reviewedAt: row.reviewedAt } : {}),
+      ...(typeof row.reviewedBy === 'string' && STAFF_EMAIL.test(row.reviewedBy) ? { reviewedBy: row.reviewedBy } : {}),
+      ...(isValidHttpsUrl(row.source) ? { source: row.source } : {})
+    }
   }
   const notes = raw.trainNotes && typeof raw.trainNotes === 'object' ? raw.trainNotes : {}
   for (const [no, row] of Object.entries(notes).slice(0, SITE_LIMITS.trains)) {
@@ -68,9 +89,19 @@ export function validateSiteContentPublication(input, legacy = false) {
   const features = Object.hasOwn(input, 'features') ? input.features : legacy ? {} : null, trainNotes = Object.hasOwn(input, 'trainNotes') ? input.trainNotes : legacy ? {} : null
   if (!plain(features) || !plain(trainNotes) || Object.keys(trainNotes).length > SITE_LIMITS.trains) return null
   const limits = { title: SITE_LIMITS.title, body: SITE_LIMITS.body, titleEn: SITE_LIMITS.title, bodyEn: SITE_LIMITS.body }
-  const validText = (value, max, allowEmpty = true) => typeof value === 'string' && value.length <= max && !/<[^>]*>|[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value) && (allowEmpty || !!value.trim())
+  const validText = (value, max, allowEmpty = true) => typeof value === 'string' && value.length <= max && !hasArabicIndicDigits(value) && !/<[^>]*>|[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value) && (allowEmpty || !!value.trim())
+  const allowedFeatureKeys = [...Object.keys(limits), 'reviewedAt', 'reviewedBy', 'source']
   for (const [id, row] of Object.entries(features)) {
-    if (!SITE_FEATURE_IDS.includes(id) || !plain(row) || Object.keys(row).some(key => !Object.hasOwn(limits, key) || !validText(row[key], limits[key]))) return null
+    if (!SITE_FEATURE_IDS.includes(id) || !plain(row) || Object.keys(row).some(key => !allowedFeatureKeys.includes(key))) return null
+    if (Object.keys(row).some(key => Object.hasOwn(limits, key) && !validText(row[key], limits[key]))) return null
+    // Provenance is required on every new publication. Legacy reads keep working, which is why this sits in the !legacy branch.
+    if (!legacy) {
+      if (!isDate(row.reviewedAt) || row.reviewedAt > today()) return null
+      if (typeof row.reviewedBy !== 'string' || !STAFF_EMAIL.test(row.reviewedBy)) return null
+      if (featureNeedsSource(row) && !isValidHttpsUrl(row.source)) return null
+    }
+    if (row.source !== undefined && typeof row.source !== 'string') return null
+    if (row.source && (row.source.length > 2048 || !isValidHttpsUrl(row.source))) return null
   }
   for (const [no, row] of Object.entries(trainNotes)) {
     if (!/^[0-9A-Za-z-]{1,8}$/.test(no) || !plain(row) || Object.keys(row).some(key => !['note', 'reviewedAt', 'source'].includes(key)) || !Object.hasOwn(row, 'note') || !Object.hasOwn(row, 'reviewedAt') || (!legacy && !Object.hasOwn(row, 'source')) || !validText(row.note, SITE_LIMITS.note, false) || !isDate(row.reviewedAt)) return null

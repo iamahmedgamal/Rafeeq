@@ -1,9 +1,9 @@
 import {readSettingsVersionPage} from './settingsVersionPages'
 import { useEffect, useRef, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
-import { db } from '../firebase'
+import { auth, db } from '../firebase'
 import { entitlementPolicy, ENTITLEMENT_BOUNDS } from '../utils/entitlements'
-import { liveConfiguration, LIVE_SECTION_IDS, LIVE_STATES } from '../utils/liveControl'
+import { liveConfiguration, liveNeedsSource, liveSourceIssues, LIVE_SECTION_IDS, LIVE_STATES, stampLiveReview } from '../utils/liveControl'
 import { adminApi } from './api'
 import ConfirmModal from '../components/ui/ConfirmModal'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
@@ -63,7 +63,13 @@ export default function AdminLiveSettings({ kind }) {
     if(lock.current||busy||loading||version===null||(!restore&&!previewCurrent))return
     const previous=restore?history.find(row=>row.id===restore):null
     if(restore&&!previous)return
-    setReviewError('');setReview({restore,kind,baseVersion:version,value:structuredClone(restore?previous.value:draft),publishedAt:previous?.publishedAt})
+    // A label that carries a figure, a date or a claim about the world needs a source, unless it is exactly what is
+    // already published. The reviewer's name comes from the session, never typed.
+    if(!restore&&kind!=='entitlements'){
+      const missing=liveSourceIssues(draft,baseline)
+      if(missing.length){setMessage(`مش هينشر: ${missing.length} قسم فيه رقم أو تاريخ أو ادعاء وبدون مصدر (${missing.map(id=>labels[id]).join('، ')}). حط رابط HTTPS في خانة المصدر.`);return}
+    }
+    setReviewError('');setReview({restore,kind,baseVersion:version,value:structuredClone(restore?previous.value:(kind==='entitlements'?draft:stampLiveReview(draft,{email:auth.currentUser?.email||''}))),publishedAt:previous?.publishedAt})
   }
   const publish=async()=>{
     if(lock.current||!review||reviewError)return
@@ -102,7 +108,7 @@ export default function AdminLiveSettings({ kind }) {
             <Button disabled={index===draft.cards.length-1} onClick={()=>move(index,1)}>حرّك لتحت</Button>
             <label className="grid gap-1 text-sm">حالة القسم<select className={inputCls} value={row.state||''} onChange={e=>edit(index,{state:e.target.value})}><option value="">السلوك الحالي</option>{LIVE_STATES.map(state=><option key={state} value={state}>{stateLabels[state]}</option>)}</select></label>
           </div>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2">{(row.state==='maintenance'?[['maintenance','رسالة الصيانة بالعربي',180],['maintenanceEn','رسالة الصيانة بالإنجليزي',180]]:[]).map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}{[['title','عنوان عربي',65],['titleEn','عنوان إنجليزي',65],['description','وصف عربي',140],['descriptionEn','وصف إنجليزي',140]].map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}</div>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">{(row.state==='maintenance'?[['maintenance','رسالة الصيانة بالعربي',180],['maintenanceEn','رسالة الصيانة بالإنجليزي',180]]:[]).map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}{[['title','عنوان عربي',65],['titleEn','عنوان إنجليزي',65],['description','وصف عربي',140],['descriptionEn','وصف إنجليزي',140]].map(([key,label,len])=><label key={key} className="grid gap-1 text-sm">{label}<input maxLength={len} className={inputCls} value={row[key]||''} onChange={e=>edit(index,{[key]:e.target.value})}/></label>)}<label className="grid gap-1 text-sm sm:col-span-2">المصدر (رابط HTTPS){liveNeedsSource(row)&&!row.source?<span className="text-xs font-bold text-amber-700 dark:text-amber-400">مطلوب: النص ده فيه رقم أو تاريخ أو ادعاء</span>:null}<input dir="ltr" maxLength={300} className={inputCls} value={row.source||''} onChange={e=>edit(index,{source:e.target.value})}/></label></div>
         </details>)}
       </div>}
       <div className="mt-4 flex gap-2"><Button onClick={()=>setPreview(previewCurrent?false:signature)}>معاينة</Button><Button variant="primary" disabled={busy||version===null||!previewCurrent} onClick={()=>propose()}>نشر المسودة</Button></div>
@@ -117,7 +123,7 @@ export default function AdminLiveSettings({ kind }) {
     </Card>
     </fieldset>
     {loading&&<p role="status">جاري تحميل الإعدادات من الخادم…</p>}
-    <ConfirmModal open={!!review} title={review?.restore?'استرجاع إصدار إعدادات':'مراجعة نشر الإعدادات'} confirmText="تأكيد نشر الإصدار" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy)setReview(null)}} onConfirm={publish} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">{review?.kind==='entitlements'?'حدود \u2066Free\u2069 و\u2066Pro\u2069':'التحكم المباشر'}</span>{review?.restore&&<span className="block">الإصدار {review.restore} · {review.publishedAt}. هيستبدل المسودة المفتوحة بإصدار جديد، والسجل يفضل محفوظ.</span>}{review?.kind==='entitlements'?<span className="block">{Object.entries(fields).map(([key,label])=><span className="block" key={key}>{label}: {review?.value?.[key]}</span>)}</span>:<><span className="block">البنر: {review?.value?.banner?.text||'بدون نص عربي'}<span className="block" dir="ltr">{review?.value?.banner?.textEn||'No English banner'}</span></span><span className="block">الظهور في الموقع: {review?.value?.banner?.showOnSite?'نعم':'لا'} · الهدف: {review?.value?.banner?.target||'بدون إجراء'}</span>{review?.value?.cards?.map((row,i)=><span className="block border-t pt-1" key={row.id}>{i+1}. {row.title||labels[row.id]} · {stateLabels[row.state]||(row.hidden?'البطاقة مخفية':'السلوك الحالي')}{row.state==='maintenance'?' · '+(row.maintenance||'القسم تحت الصيانة'):row.description?' · '+row.description:''}<span className="block" dir="ltr">{[row.titleEn,row.descriptionEn,row.maintenanceEn].filter(Boolean).join(' · ')}</span></span>)}</>}<span className="block">النشر يغيّر إعدادات التطبيق. تغيير متزامن في الإصدار يوقف الحفظ. الإلغاء يحتفظ بالمسودة.</span></span>}/>
+    <ConfirmModal open={!!review} title={review?.restore?'استرجاع إصدار إعدادات':'مراجعة نشر الإعدادات'} confirmText="تأكيد نشر الإصدار" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onCancel={()=>{if(!busy)setReview(null)}} onConfirm={publish} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">{review?.kind==='entitlements'?'حدود \u2066Free\u2069 و\u2066Pro\u2069':'التحكم المباشر'}</span>{review?.restore&&<span className="block">الإصدار {review.restore} · {review.publishedAt}. هيستبدل المسودة المفتوحة بإصدار جديد، والسجل يفضل محفوظ.</span>}{review?.kind==='entitlements'?<span className="block">{Object.entries(fields).map(([key,label])=><span className="block" key={key}>{label}: {review?.value?.[key]}</span>)}</span>:<><span className="block">البنر: {review?.value?.banner?.text||'بدون نص عربي'}<span className="block" dir="ltr">{review?.value?.banner?.textEn||'No English banner'}</span></span><span className="block">الظهور في الموقع: {review?.value?.banner?.showOnSite?'نعم':'لا'} · الهدف: {review?.value?.banner?.target||'بدون إجراء'}</span>{review?.value?.cards?.map((row,i)=><span className="block border-t pt-1" key={row.id}>{i+1}. {row.title||labels[row.id]} · {stateLabels[row.state]||(row.hidden?'البطاقة مخفية':'السلوك الحالي')}{row.state==='maintenance'?' · '+(row.maintenance||'القسم تحت الصيانة'):row.description?' · '+row.description:''}<span className="block" dir="ltr">{[row.titleEn,row.descriptionEn,row.maintenanceEn].filter(Boolean).join(' · ')}</span></span>)}</>}{review?.value?.reviewedAt&&<span className="block">المراجعة: <bdi dir="ltr">{review.value.reviewedBy}</bdi> · <bdi dir="ltr">{review.value.reviewedAt}</bdi></span>}<span className="block">النشر يغيّر إعدادات التطبيق. تغيير متزامن في الإصدار يوقف الحفظ. الإلغاء يحتفظ بالمسودة.</span></span>}/>
   </div>
 }
 

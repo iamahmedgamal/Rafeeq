@@ -1,5 +1,6 @@
 import {BUILTIN as BUILTIN_SERVICES} from '../data/services.js'
-import { isValidIsoDate } from './dataValidation.js'
+import { hasArabicIndicDigits, isValidIsoDate } from './dataValidation.js'
+import { contentContradictions } from './contentContradictions.js'
 
 // Pure logic for dashboard content overrides and strict server publication validation.
 // Overrides are validated on read. Anything invalid is skipped and the built-in content is used.
@@ -45,7 +46,7 @@ const METRO_SOURCE_KINDS = ['metroSubscription', 'metroLine', 'metroStation']
 const METRO_PRICE = /^\d{1,5}(?:\.\d{1,2})?(?: ?[–-] ?\d{1,5}(?:\.\d{1,2})?)? ج$/
 const officialHost = host => host === 'gov.eg' || host.endsWith('.gov.eg')
 
-const cleanString = v => (typeof v === 'string' && v.trim() && v.length <= MAX_STR && !BAD_TEXT.test(v) ? v.trim() : null)
+const cleanString = v => (typeof v === 'string' && v.trim() && v.length <= MAX_STR && !BAD_TEXT.test(v) && !hasArabicIndicDigits(v) ? v.trim() : null)
 
 export function validateOverrideItem(item) {
   if (!Object.hasOwn(CONTENT_KINDS, item?.kind)) return null
@@ -230,6 +231,9 @@ export function validateAppContentPublication(input) {
     seen.add(key)
     items.push(item)
   }
+  // A document whose own rows contradict each other does not publish. The reviewer sees the named pairs first,
+  // because the alternative is a screen that tells a person two different things.
+  if (contentContradictions(items).length) return null
   if (new TextEncoder().encode(JSON.stringify({ schemaVersion: 1, items })).length > 750 * 1024) return null
   return { schemaVersion: 1, items }
 }

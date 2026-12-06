@@ -4,7 +4,7 @@ import { ageLabel, isStale, nullState, readCount, readLine, windowLine } from '.
 const fmt = v => fmtNum(v)
 // The numbers the strip has to read before it can call itself complete. Installs is counted here even though it has
 // no cell of its own: it is stated inside the events number, so an unread installs still leaves a real gap.
-const COUNTED = ['usersTotal', 'usersGoogle', 'usersAnonymous', 'usersPassword', 'usersUnsplit', 'installs', 'eventsTotal']
+const COUNTED = ['usersTotal', 'usersGoogle', 'usersAnonymous', 'usersPassword', 'usersUnsplit', 'installs']
 
 // One cell: a label, the number or the state that replaced it, and at most one line under it. A cell that could not
 // be read says one thing in one line; the cause the server gave rides along as the cell's tooltip.
@@ -36,7 +36,7 @@ export default function SummaryStrip({ summary, state, onRetry }) {
   const counts = readCount(COUNTED.map(key => s[key]))
   const total = nullState(s.usersTotal, whyOf('usersTotal'))
   const unsplit = nullState(s.usersUnsplit, whyOf('usersUnsplit'))
-  const events = nullState(s.eventsTotal, whyOf('eventsTotal'))
+  const opens = nullState(s.installs, whyOf('installs'))
   return (
     <Card className="mb-4">
       <p className="mb-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500">الاستخدام</p>
@@ -66,16 +66,13 @@ export default function SummaryStrip({ summary, state, onRetry }) {
             <span className="text-[11px] text-slate-400 dark:text-slate-500">سجلات قديمة قبل ما يتسجل نوع الحساب</span>
           </>}
       </div>
-      <p className="mb-1.5 mt-4 text-[11px] font-bold text-slate-400 dark:text-slate-500">التطبيق والنشاط</p>
+      <p className="mb-1.5 mt-4 text-[11px] font-bold text-slate-400 dark:text-slate-500">التطبيق</p>
       <div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">الأحداث</p>
-        {events
-          ? <p title={events.detail || undefined} className={'text-sm font-bold ' + (events.warn ? 'text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400')}>{events.text}</p>
-          : <p className="rf-num text-xl font-bold">{fmt(s.eventsTotal)}</p>}
-        {s.installs != null
-          ? <p className="text-xs text-slate-600 dark:text-slate-300">منها {fmt(s.installs)} تثبيتات</p>
-          : <p className="text-xs text-slate-500 dark:text-slate-400">التثبيتات مش متاحة</p>}
-        {!events && <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">أحداث منذ 02/12</p>}
+        <p className="text-xs text-slate-500 dark:text-slate-400">أول فتح</p>
+        {opens
+          ? <p title={opens.detail || undefined} className={'text-sm font-bold ' + (opens.warn ? 'text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400')}>{opens.text}</p>
+          : <p className="rf-num text-xl font-bold">{fmt(s.installs)}</p>}
+        <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">أول مرة يفتح فيها المتصفح التطبيق. مش تثبيت من المتجر، ومش عدّاد نشاط.</p>
       </div>
       <p className="mt-3 text-[11px] leading-5 text-slate-400 dark:text-slate-500">{windowLine(s)}</p>
       <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">

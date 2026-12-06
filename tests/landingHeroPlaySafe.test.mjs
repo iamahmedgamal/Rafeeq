@@ -32,12 +32,15 @@ test('install guide page exists, is routed, linked from the landing, and carries
   assert.ok(fs.readFileSync(new URL('../functions/_middleware.js',import.meta.url),'utf8').includes('"/install"'))
 })
 
-test('landing: no visit logging or sign-in on load; one download click per version per session, never blocks', async () => {
+// Rewritten when the click moved from one-per-session to one-per-browser-per-version: a second click in a later
+// session is the same person intending one download, so the guard moved from sessionStorage to localStorage.
+test('landing: no visit logging or sign-in on load; one download click per version per browser, never blocks', async () => {
   const { readFileSync } = await import('node:fs')
   const src = readFileSync(new URL('../src/site/SiteLanding.jsx', import.meta.url), 'utf8')
   assert.ok(!src.includes('landing_visit') && !src.includes('rfq_visit_logged'))
   assert.ok(!/ensureAuth|signInAnonymously/.test(src))
-  assert.ok(/rfq_dl_click_\$\{v\}/.test(src))
+  assert.ok(!/sessionStorage/.test(src), 'the click guard no longer resets every session')
+  assert.ok(/downloadOnce\(globalThis\.localStorage, v\)/.test(src))
   assert.ok(/landing_download:\$\{v\}/.test(src))
   assert.ok(/auth\.currentUser\?\.uid/.test(src))
   assert.ok(/logDownloadClick\(androidRelease\?\.version\); setInstallHelp\(true\)/.test(src))

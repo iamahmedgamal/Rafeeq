@@ -38,12 +38,15 @@ test('every number appears once, and the heading names what the big number actua
   assert.ok(unsplitLine.includes('منها'), 'the line opens with «منها» so the 51 reads as part of the 520 above the rule')
 })
 
-test('the installs count is stated inside the events number instead of as a second total', () => {
-  const app = strip.slice(strip.indexOf('التطبيق والنشاط'))
-  assert.ok(app.includes('s.eventsTotal'), 'the events number stays')
-  assert.ok(app.includes('منها {fmt(s.installs)} تثبيتات'), 'installs reads as part of the events number')
-  assert.ok(!app.includes("'التثبيتات'"), 'no installs cell of its own, so 7 cannot look like a second total beside 478')
-  assert.ok(/أحداث منذ/.test(strip), 'the events cell still says which window it covers')
+test('the app section states first-open, and stops counting download clicks as app activity', () => {
+  // The old cell was labelled الأحداث and counted the whole events collection, which is one first-open row per browser
+  // plus one row per click on the site's download link. A click is a website fact, not activity inside the app.
+  const app = strip.slice(strip.indexOf('>التطبيق'))
+  assert.ok(app.includes('s.installs'), 'first-open is the number in the app section')
+  assert.ok(app.includes('أول فتح'), 'labelled first-open')
+  assert.ok(!app.includes('s.eventsTotal'), 'the events total no longer stands in for app activity')
+  assert.ok(!app.includes('تثبيتات'), 'no install wording: the counter is a browser first-open, not a store install')
+  assert.ok(/مش تثبيت من المتجر/.test(app), 'and the line says what the number is not')
 })
 
 test('a key the server could not count still says why, instead of leaving a dash to interpret', () => {

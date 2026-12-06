@@ -1,4 +1,4 @@
-import { isValidHttpsUrl } from './dataValidation.js'
+import { hasArabicIndicDigits, isValidHttpsUrl } from './dataValidation.js'
 import { SITE_ORIGIN } from '../site/siteOrigin.js'
 import { normalizeDailyCards } from './dailyCards.js'
 
@@ -41,7 +41,7 @@ export const STARTER_CARDS = [
 
 export const publicCardsStudio=raw=>raw===null?{schemaVersion:1,templates:STARTER_CARDS}:cardsStudio(raw)
 
-const text=(value,max)=>typeof value==='string'?value.trim().slice(0,max):''
+const text=(value,max)=>typeof value==='string'&&!hasArabicIndicDigits(value)?value.trim().slice(0,max):''
 export function studioCardCopy(template) {
   const signature=value=>value.normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().toLowerCase()
   const body=template.body.trim()

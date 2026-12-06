@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, ShieldCheck, Share2, ShoppingBag, Sparkles, Star, Train, Users, X } from 'lucide-react'
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from '../firebase'
+import { downloadOnce, eventMeta } from '../utils/eventMeta.js'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { resolveLandingSettings } from './settings'
@@ -109,12 +110,12 @@ function CountUp({ to, prefix = '' }) {
 export function logDownloadClick(version) {
   try {
     const v = /^\d+\.\d+\.\d+$/.test(version || '') ? version : 'unknown'
-    const key = `rfq_dl_click_${v}`
-    if (sessionStorage.getItem(key)) return
-    sessionStorage.setItem(key, '1')
+    // Once per browser per version, across sessions: a person who clicks twice intended one download.
+    if (!downloadOnce(globalThis.localStorage, v)) return
     const uid = auth.currentUser?.uid
     if (!uid) return
-    addDoc(collection(db, 'events'), { p: `landing_download:${v}`, ts: serverTimestamp(), u: uid }).catch(() => {})
+    const meta = eventMeta({ storage: globalThis.localStorage, userAgent: globalThis.navigator?.userAgent })
+    addDoc(collection(db, 'events'), { p: `landing_download:${v}`, ts: serverTimestamp(), u: uid, ...meta }).catch(() => {})
   } catch {}
 }
 

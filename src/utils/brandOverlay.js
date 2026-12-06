@@ -1,5 +1,6 @@
 import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../data/boycottBrandReference.js'
 import { canonicalBrandKey } from '../data/brandAliases.js'
+import { hasArabicIndicDigits } from './dataValidation.js'
 
 // Brand-reference rows published from the dashboard (settings/brandReference). They are merged over the
 // bundled list, so new or corrected brands reach the app without a new APK. A row with the same brand
@@ -7,7 +8,7 @@ import { canonicalBrandKey } from '../data/brandAliases.js'
 export const BRAND_OVERLAY_MAX_ROWS = 400
 const ROW_KEYS = ['brand', 'company', 'tier', 'source', 'checkedAt', 'note', 'prefixes']
 export const CLEAR_TIERS = ['egypt-local-verified', 'not-boycotted-verified']
-const text = (value, max) => typeof value === 'string' && value.trim() && value.trim().length <= max && !/[<>\u0000-\u001f]/.test(value) ? value.trim() : ''
+const text = (value, max) => typeof value === 'string' && value.trim() && value.trim().length <= max && !/[<>\u0000-\u001f]/.test(value) && !hasArabicIndicDigits(value) ? value.trim() : ''
 const day = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value + 'T00:00:00Z')) && new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value
 export const brandOverlayTiers = () => Object.keys(BOYCOTT_TIERS)
 

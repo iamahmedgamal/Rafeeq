@@ -1,3 +1,5 @@
+import { hasArabicIndicDigits } from './dataValidation.js'
+
 export const ASSET_SIZES = {
   avatar:{width:128,height:128,label:'صورة رمزية'},
   frame:{width:160,height:160,label:'إطار شفاف'},
@@ -41,7 +43,7 @@ export function profileAssets(value) {
   const assets=[]
   for(const row of value.assets){
     const name=typeof row?.name==='string'?row.name.trim().slice(0,60):''
-    if(!name||!isStudioAssetId(row.id)||seen.has(row.id)||!Object.hasOwn(ASSET_SIZES,row.kind)||
+    if(!name||hasArabicIndicDigits(name)||!isStudioAssetId(row.id)||seen.has(row.id)||!Object.hasOwn(ASSET_SIZES,row.kind)||
         !['free','pro'].includes(row.access)||!validStudioImage(row.image,row.kind)||
         (row.motion&&!(row.motion==='pulse'&&row.kind!=='background')))return null
     seen.add(row.id)

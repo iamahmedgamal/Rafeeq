@@ -1,6 +1,7 @@
 import { apiUrl } from './utils/apiBase'
 import { HEALTH_FEATURES } from './utils/features.js'
 import {installedAppVersion} from './utils/updater'
+import {eventMeta} from './utils/eventMeta.js'
 import {initializeApp} from 'firebase/app'
 import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
 import {addDoc,collection,connectFirestoreEmulator,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,runTransaction,serverTimestamp,setDoc} from 'firebase/firestore'
@@ -19,7 +20,9 @@ if(USE_EMULATORS){
   window.__rfqDevSignIn=(email,password)=>signInWithEmailAndPassword(auth,email,password)
 }
 export const ensureAuth=async()=>{try{await auth.authStateReady?.()}catch{};return auth.currentUser||(await signInAnonymously(auth)).user}
-export const log=async p=>{try{const u=await ensureAuth();if(u.isAnonymous)return;await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid})}catch{}}
+// Every row says which environment, which platform and which browser wrote it, so a count can be read for what it is.
+// The fields are additive: rows written before this carry only p, ts and u and still read.
+export const log=async p=>{try{const u=await ensureAuth();if(u.isAnonymous)return;const meta=eventMeta({storage:globalThis.localStorage,native:Boolean(globalThis.Capacitor?.isNativePlatform?.()),userAgent:globalThis.navigator?.userAgent});await addDoc(collection(db,'events'),{p,ts:serverTimestamp(),u:u.uid,...meta})}catch{}}
 
 let nativePushListeners
 let pendingNativeRegistration

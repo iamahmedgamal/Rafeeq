@@ -193,3 +193,7 @@ export function runAllDataValidations({ placesByService, publicStations, schools
     transit: transitRes
   }
 }
+
+// Arabic-Indic and Eastern Arabic-Indic digits. Latin digits are a rule on every screen, so the guard sits where
+// content enters, not in a formatter a new field can bypass.
+export const hasArabicIndicDigits = value => typeof value === 'string' && /[\u0660-\u0669\u06F0-\u06F9]/.test(value)
