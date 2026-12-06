@@ -506,7 +506,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
 
   const tier=getTierForPoints(cStats.points||0)
   const myRefCode=cStats.referralCode||(au?.uid&&au?.email?referralCodeForUid(au.uid):'')
-  const shareBase=(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف أوفلاين بعد أول تحميل، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقط هدية فوراً:').replace(/\{CODE\}/g,myRefCode)
+  const shareBase=(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف أوفلاين بعد أول تحميل، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقاط هدية فوراً:').replace(/\{CODE\}/g,myRefCode)
   useEffect(()=>{rememberOwnReferral(myRefCode)},[myRefCode])
   const shareLink=withReferral(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||SHARE_SITE,myRefCode)
   const shareApp=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:shareBase,url:shareLink,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:shareBase,url:shareLink});return}}catch{}navigator.clipboard?.writeText(`${shareBase}\n${shareLink}`);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')}
@@ -553,7 +553,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
             <Gift size={20} className="shrink-0 text-brand"/>
             <div className="min-w-0 flex-1">
               <p className="text-[12px] font-bold text-nile dark:text-white">{en?'Your invite code':'كود الدعوة بتاعك'}</p>
-              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?`Friend gets ${remoteCfg?.communityPointsRules?.referralInvitee??5} pts & you get ${remoteCfg?.communityPointsRules?.referralInviter??15} pts`:`صاحبك ياخد ${remoteCfg?.communityPointsRules?.referralInvitee??5} نقط وانت تاخد ${remoteCfg?.communityPointsRules?.referralInviter??15}`}</p>
+              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{en?`Friend gets ${remoteCfg?.communityPointsRules?.referralInvitee??5} pts & you get ${remoteCfg?.communityPointsRules?.referralInviter??15} pts`:`صاحبك ياخد ${remoteCfg?.communityPointsRules?.referralInvitee??5} نقاط وانت تاخد ${remoteCfg?.communityPointsRules?.referralInviter??15}`}</p>
             </div>
             <button type="button" onClick={()=>{navigator.clipboard?.writeText(myRefCode);haptic(8);setCMsg('تم نسخ كود الدعوة ✓')}} className="flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-2.5 py-1.5 font-mono text-[13px] font-extrabold tracking-wider text-brand shadow-sm dark:bg-night-2" dir="ltr" aria-label="نسخ كود الدعوة">{myRefCode}<Copy size={13}/></button>
           </div>
@@ -564,7 +564,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       :<div className="rounded-[24px] border border-line bg-white p-5 text-center dark:border-night-line dark:bg-night-2">
         <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15"><User size={26}/></span>
         <h2 className="text-base font-bold text-nile dark:text-white">{en?'Sign in to Rafeeq':'سجّل دخولك'}</h2>
-        <p className="mx-auto mb-4 mt-1 max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقط.</p>
+        <p className="mx-auto mb-4 mt-1 max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.</p>
         <button disabled={gBusy} onClick={async()=>{setAerr('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e))}finally{setGBusy(false)}}} className="flex w-full items-center justify-center gap-3 rounded-2xl bg-white py-3.5 text-base font-extrabold text-nile shadow-sm ring-1 ring-slate-300 active:scale-[0.98] disabled:opacity-60 dark:bg-night dark:text-white dark:ring-night-line">
           <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
           {gBusy?'جاري الدخول...':'المتابعة بجوجل'}

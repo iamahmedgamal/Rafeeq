@@ -2,6 +2,7 @@ import { deviceTimeZone, fetchPrayerCalendar, localDateKey } from './prayerCalen
 import { resolveDeviceCity } from './freeApis.js'
 import { prayerCityLabel } from './prayerCities.js'
 import { prayerCountry } from '../data/prayerCountries.js'
+import { prayerCountryCities } from '../data/prayerCountryCities.js'
 
 const snapshotKey = 'rafeeq_prayer_times'
 const calendarKey = 'rfq_prayer_calendar'
@@ -17,11 +18,23 @@ export function prayerCityPreference() {
   return mode==='manual'||(!mode&&city!=='Cairo')?city:''
 }
 
-export function prayerLocation(city, pos, country = '') {
+export function prayerCountryCityPreference() {
+  const key = read('rafeeq_prayer_country_city', '')
+  return typeof key === 'string' ? key : ''
+}
+
+export function prayerLocation(city, pos, country = '', countryCity = '') {
   // A country chosen from the picker wins over both: it brings its own coordinates and the method
   // the provider applies there, so the screen shows the method actually used and the user can change it.
   const row = country ? prayerCountry(country) : null
   if (row) {
+    // A city picked under that country keeps the country's method and only moves the coordinates,
+    // so a user in Riyadh or Makkah is not limited to the row's own city.
+    const pick = countryCity ? prayerCountryCities(row.code).find(entry => entry.ar === countryCity) : null
+    if (pick) {
+      return { latitude: pick.lat, longitude: pick.lng, method: row.method, city: `country:${row.code}:${pick.ar}`,
+        countryName: row.name, cityName: pick.ar, coordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}` }
+    }
     return { latitude: row.lat, longitude: row.lng, method: row.method, city: `country:${row.code}`,
       countryName: row.name, cityName: row.city || '',
       coordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}` }

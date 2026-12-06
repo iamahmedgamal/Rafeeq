@@ -5,8 +5,9 @@ import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
-import { loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
+import { loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { PRAYER_COUNTRIES, prayerCityNameNote } from '../data/prayerCountries'
+import { prayerCountryCities } from '../data/prayerCountryCities'
 import { syncAllWidgets } from '../utils/widgets'
 import { onReconnect } from '../utils/reconnect'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
@@ -185,6 +186,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   const [city, setCity] = useState(prayerCityPreference)
   const [country, setCountry] = useState(prayerCountryPreference)
+  const [countryCity, setCountryCity] = useState(prayerCountryCityPreference)
   // A saved value is either a governorate key (the original 27) or a town key that hangs under one.
   const cityGov = prayerTownGov(city) || city
   const cityTowns = prayerTownsFor(cityGov)
@@ -192,6 +194,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [gpsEnableError,setGpsEnableError]=useState('')
   const [locPerm,setLocPerm]=useState('')
   const [notifPerm,setNotifPerm]=useState('')
+  // The offer to move onto the user's own location, shown while the times come from a manual pick and
+  // location is not granted. Dismissing it hides the card, not the «حسب موقعي» option in the select above.
+  const [gpsPromptOff,setGpsPromptOff]=useState(() => ls.get('rafeeq_prayer_gps_prompt_off') === '1')
   const [prayerError,setPrayerError]=useState(false)
   const [prayers, setPrayers] = useState(() => readCachedPrayerSchedule().snapshot)
   const [prayerCalendar, setPrayerCalendar] = useState(() => readCachedPrayerSchedule().calendar)
@@ -581,7 +586,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if(readCachedPrayerSchedule().rejectedLegacyGps)await syncAllWidgets()
       if(cancelled)return
       // «مصر» in the country list means the governorate and town picker, not the country point.
-      const location=prayerLocation(city,pos,country==='EG'?'':country)
+      const location=prayerLocation(city,pos,country==='EG'?'':country,country==='EG'?'':countryCity)
       const cache=readPrayerSchedule(location)
       apply(cache)
       const next=await loadPrayerSchedule(location)
@@ -628,6 +633,19 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     if (isNativeApp() && locPerm === 'denied') { await openAppSettings(); return }
     useMyLocation()
   }
+  // Manual pick -> «حسب موقعي»: clear the country/city choice first, then ask for the permission the way the
+  // denied card does (settings on Android after a hard denial, the system prompt otherwise).
+  const switchToGps = () => {
+    ls.set('rafeeq_prayer_country', '')
+    ls.set('rafeeq_prayer_city_mode', 'auto')
+    ls.set('rafeeq_prayer_city', '')
+    ls.set('rafeeq_prayer_country_city', '')
+    setCountry('')
+    setCountryCity('')
+    setCity('')
+    grantLocation()
+  }
+  const dismissGpsPrompt = () => { ls.set('rafeeq_prayer_gps_prompt_off', '1'); setGpsPromptOff(true) }
   const grantNotifications = async () => {
     if (isNativeApp() && notifPerm === 'denied') { await openNotificationSettings(); return }
     const r = await requestAllNotificationPermissions().catch(() => null)
@@ -1283,6 +1301,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={country} onChange={e => {
                   const value = e.target.value
                   setCountry(value)
+                  setCountryCity(''); ls.set('rafeeq_prayer_country_city', '')
                   if (value) { ls.set('rafeeq_prayer_country', value); ls.set('rafeeq_prayer_city_mode', 'country'); setCity('') }
                   else { ls.set('rafeeq_prayer_country', ''); ls.set('rafeeq_prayer_city_mode', 'auto') }
                 }} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
@@ -1292,13 +1311,31 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                     <option key={c.code} value={c.code}>{c.name}</option>
                   ))}
                 </select>
-                <label htmlFor="rfq-prayer-gov" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
-                <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={country && country !== 'EG' ? '' : cityGov} onChange={e => {const value=e.target.value;setCountry('');ls.set('rafeeq_prayer_country','');setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
-                  <option value="">{usingFallbackLocation(prayers, country, city) ? `${prayers.gov || 'القاهرة'} (افتراضي)` : 'حسب موقعي'}</option>
-                  {PRAYER_CITIES.map(([v, l]) => (
-                    <option key={v} value={v}>{l}</option>
-                  ))}
-                </select>
+                {country && country !== 'EG' && prayerCountryCities(country).length > 0 && (
+                  <>
+                    <label htmlFor="rfq-prayer-country-city" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>
+                    <select id="rfq-prayer-country-city" aria-label="مدينة مواقيت الصلاة جوه الدولة" value={countryCity} onChange={e => {const value=e.target.value;setCountryCity(value);ls.set('rafeeq_prayer_country_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                      <option value="">{PRAYER_COUNTRIES.find(c => c.code === country)?.city || ''}</option>
+                      {prayerCountryCities(country).map(c => (
+                        <option key={c.ar} value={c.ar}>{c.ar}</option>
+                      ))}
+                    </select>
+                  </>
+                )}
+                {country && country !== 'EG' && prayerCountryCities(country).length === 0 && (
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">البلد دي معروضة بمدينتها الأكبر، مفيش قايمة مدن ليها.</p>
+                )}
+                {(!country || country === 'EG') && (
+                  <>
+                    <label htmlFor="rfq-prayer-gov" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
+                    <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={country && country !== 'EG' ? '' : cityGov} onChange={e => {const value=e.target.value;setCountry('');ls.set('rafeeq_prayer_country','');setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                      <option value="">{usingFallbackLocation(prayers, country, city) ? `${prayers.gov || 'القاهرة'} (افتراضي)` : 'حسب موقعي'}</option>
+                      {PRAYER_CITIES.map(([v, l]) => (
+                        <option key={v} value={v}>{l}</option>
+                      ))}
+                    </select>
+                  </>
+                )}
               </div>
             </div>
             {cityTowns.length > 0 && (
@@ -1316,6 +1353,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {methodPhrase}</p>
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {prayers.gov||'القاهرة'} ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<div role="alert" data-testid="prayer-gps-fallback" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><p className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مش متاحة، فبنعرض مواقيت {prayers.gov||'القاهرة'}.</p><button type="button" onClick={useMyLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">استخدم موقعي الحالي</button></div>}
+            {city!==''&&prayers&&!prayers.locationIsGps&&locPerm!=='granted'&&!gpsPromptOff&&<div data-testid="prayer-switch-to-gps" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><div className="flex items-start justify-between gap-2"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">المواقيت على {prayers.gov||prayerCityLabel(city)||countryCity}. تحب تخلّيها حسب موقعك؟</p><button type="button" aria-label="إغلاق" onClick={dismissGpsPrompt} className="shrink-0 rounded-full p-1 text-amber-700 dark:text-amber-300"><X size={15}/></button></div><button type="button" onClick={switchToGps} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()&&locPerm==='denied'?'افتح الإعدادات وفعّل الموقع':'حسب موقعي'}</button></div>}
             {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}
             {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}

@@ -13,7 +13,7 @@ import { FAMILY_VACCINES } from '../data/family'
 import { HEALTH_FEATURES } from '../utils/features'
 import { getCoordsIfAllowed } from '../utils/location'
 import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
-import { loadPrayerSchedule, prayerCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
+import { loadPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { clearObsoleteGpsPrayerNotifications, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
 import { expensesWidgetData } from '../utils/expensesStore'
@@ -65,7 +65,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       // otherwise a user who picks Nigeria sees Nigeria's times on that screen and Cairo's on the home
       // widget. «مصر» means the governorate and town picker, not the country point.
       const prefCountry=prayerCountryPreference()
-      const location=prayerLocation(prayerCityPreference(),pos,prefCountry==='EG'?'':prefCountry)
+      const prefCountryCity=prayerCountryCityPreference()
+      const location=prayerLocation(prayerCityPreference(),pos,prefCountry==='EG'?'':prefCountry,prefCountry==='EG'?'':prefCountryCity)
       const cache=readPrayerSchedule(location)
       setSchedule(cache)
       try{
