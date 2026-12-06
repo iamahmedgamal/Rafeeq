@@ -520,13 +520,16 @@ jobs:
           unzip -p "$RUNNER_TEMP/rafeeq-official/app-release.apk" assets/public/build-info.json > "$RUNNER_TEMP/embedded-source.json"
           node scripts/verify-release-evidence.mjs source "$RUNNER_TEMP/embedded-source.json" "$GITHUB_SHA"
       - name: Publish the unchanged verified APK to the existing public channel
+        id: publish
         env:
           RELEASE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN || secrets.GH_PAT }}
         run: |
           bash scripts/publish-android-release.sh "$RUNNER_TEMP/rafeeq-official/app-release.apk" "$RUNNER_TEMP/rafeeq-official/android-plan.json"
       - name: Notify installs about the new version (FCM topic updates)
-        if: success()
+        # Gated on the publish step itself, not on the job: a publish that is skipped must not notify either, or every
+        # install gets told about a version that was never released.
+        if: success() && steps.publish.outcome == 'success'
         env:
           FCM_SERVICE_ACCOUNT_JSON: ${{ secrets.FCM_SERVICE_ACCOUNT_JSON }}
         run: node scripts/notify-update-push.mjs "$RUNNER_TEMP/rafeeq-official/android-plan.json"

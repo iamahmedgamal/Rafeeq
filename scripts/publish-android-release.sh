@@ -40,7 +40,12 @@ if [[ "$previous_package" != "$package" || "$previous_build" != "$expected_basel
   echo "::error::Public APK changed since the upgrade test; rerun against the new baseline."
   exit 1
 fi
-previous_tag=$(gh release view --repo "$repo" --json tagName --jq .tagName)
+# A token that exists but cannot reach the release repo fails here first, and a bare gh error at this point reads as a
+# broken script rather than as an access problem. Name it, and name the thing to check.
+if ! previous_tag=$(gh release view --repo "$repo" --json tagName --jq .tagName 2>"$work/gh-release-error.txt"); then
+  echo "::error::Cannot read releases in $repo. Check that PUBLIC_RELEASE_TOKEN (or GH_PAT) still has write access to that repository. gh said: $(tr '\n' ' ' < "$work/gh-release-error.txt" | cut -c1-300)"
+  exit 1
+fi
 test "$previous_tag" = "v$previous_version"
 asset="$work/rafeeq.apk"
 manifest="$work/android-release.json"
