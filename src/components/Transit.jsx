@@ -670,7 +670,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           return <div className="space-y-1 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
             <p className="font-bold">عينة أسعار من موقع الحجز الرسمي</p>
             {sample.map(l=><p key={l.to} className="leading-5">إلى {l.to}: {l.classes.map(([label,fare],i)=><span key={label}>{i>0&&' · '}<bdi dir="ltr">{label}: {Number(fare).toLocaleString('en-US')}</bdi> ج</span>)}{l.dep?` · قيام ${l.dep} حسب الموقع`:''}{l.depDiffers?` (موعد الدليل ${t.dep}، راجع الفرق قبل السفر)`:''}</p>)}
-            <p className="leading-5 text-slate-600 dark:text-slate-300">{enrSampleDateLine(sample)} {ENR_SAMPLE.note}. ده مش سعر ثابت، راجع الموقع الرسمي قبل الحجز.</p>
+            <p className="leading-5 text-slate-600 dark:text-slate-300">{enrSampleDateLine(sample)} {ENR_SAMPLE.note}. الدرجات المتاحة بتختلف من يوم ليوم، فدرجة مش معروضة للبيع في اليوم ده مش هتلاقي لها سعر هنا. ده مش سعر ثابت، راجع الموقع الرسمي قبل الحجز.</p>
             {enrSampleNote(t)&&<p data-testid="enr-conflict-note" className="leading-5 text-amber-700 dark:text-amber-300">{enrSampleNote(t)}</p>}
             <a href={ENR_SAMPLE.source} target="_blank" rel="noreferrer" className="font-bold text-brand dark:text-mint">موقع الحجز الرسمي</a>
           </div>

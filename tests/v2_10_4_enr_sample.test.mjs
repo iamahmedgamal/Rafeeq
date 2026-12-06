@@ -38,19 +38,32 @@ test('unverified rows blank their times and fares instead of borrowing the porta
     assert.equal(t.unconfirmed, true)
     }
     const legs = enrSampleFor(t, TRAINS)
-    // Unconfirmed rows may surface a leg only when the official sample recorded no departure for it
-    // (number/origin/destination match with no time to conflict); dated-official rows may time-match.
-    if (legs && !t.sampleDate) assert.ok(legs.every(l => l.depKnown === false), t.no)
+    // A blanked departure means there is no time on the app side, so no fare can attach at all.
+    if (!t.sampleDate) assert.equal(legs, null, t.no)
   }
   assert.equal(fare('965', 'المنصورة', 'AC 2'), undefined)
-  // 2030's official sample row recorded no departure, so it still surfaces as a dated portal sample.
-  assert.equal(fare('2030 تالجو', 'أسوان', 'AC 1'), 1000)
+  // 2030's sample row recorded no departure, so it no longer surfaces a fare: the number, origin and
+  // destination matched, the departure did not, and a guessed train with a real fare is worse than none.
+  assert.equal(fare('2030 تالجو', 'أسوان', 'AC 1'), undefined)
+})
+
+test('a fare attaches only when the departure is visible on both sides', () => {
+  // The 7/12/2026 portal read sells 1902 with AC 2 only, 996 with AC 2 and PRIMUM, and 2010 with AC 1
+  // only. The sample rows for all three carry no departure, so before this rule the whole recorded class
+  // list attached and the card could print a price for a class that was not on sale that day.
+  for (const [no, dep] of [['1902', '20:10'], ['996', '08:00'], ['2010', '10:00 ص']]) {
+    assert.equal(enrSampleFor({ no, stops: ['القاهرة', 'أسوان'], dep }, []), null, no)
+  }
+  // A row that recorded its departure still matches, and the card says the classes vary by day.
+  const matched = enrSampleFor({ no: '980', stops: ['القاهرة', 'أسوان'], dep: '08:00' }, [])
+  assert.ok(matched && matched[0].classes.some(([label]) => label === 'AC 2'), '980 keeps its recorded fare')
+  const card = fs.readFileSync(new URL('../src/components/Transit.jsx', import.meta.url), 'utf8')
+  assert.ok(card.includes('الدرجات المتاحة بتختلف من يوم ليوم'))
 })
 
 test('records that do not match exactly stay unconfirmed instead of borrowing a nearby fare', () => {
   for (const no of ['2022 تالجو', '915 مكيف', '2032', '4603', '939', '86 نوم', '87 نوم', '970 VIP', '1110', '951 إكسبريس']) {
-    const legs = enrSampleFor(byNo(no), TRAINS)
-    if (legs) assert.ok(legs.every(l => l.depKnown === false), no)
+    assert.equal(enrSampleFor(byNo(no), TRAINS), null, no)
   }
   assert.equal(byNo('2032'), undefined)
   assert.equal(byNo('970 VIP'), undefined)

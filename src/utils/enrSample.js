@@ -17,8 +17,11 @@ const trainNumber=no=>String(no||'').match(/^\s*(\d+)/)?.[1]||''
 const MAX_DEP_GAP_MIN=15
 
 // Only exact matches count: same train number, same origin city, a destination that is one of the
-// train's recorded stops, and a departure within 15 minutes of the recorded one (or no departure recorded in the sample). Anything else stays
-// unmatched so the app keeps saying the price is not confirmed.
+// train's recorded stops, and a departure within 15 minutes of the recorded one. A departure has to be
+// visible on both sides. With no recorded departure in the sample the match rests on number, origin and
+// destination alone, which cannot tell two services with the same number apart, and a guessed train
+// carrying a real fare reads as a price for something that may not be running that day. Those stay
+// unmatched, so the app keeps saying the price is not confirmed.
 export function enrSampleFor(train,allTrains=[]){
   if(train?.contentEdit?.verification==='unconfirmed')return null
   const stops=Array.isArray(train?.stops)?train.stops:[]
@@ -30,15 +33,13 @@ export function enrSampleFor(train,allTrains=[]){
   for(const {from:pf,to:pt,trainNo:pno,departure:pdep,portalTrainType:ptype,classes,tripDate,datasetReadOn} of ENR_SAMPLE_FARES_SOURCED){
     if(pno!==no||pf!==from)continue
     if(!stops.some((s,i)=>i>0&&cityOf(s)===pt))continue
-    // The sample did not record a departure for some rows. The train number, origin and destination
-    // still match, so keep them and say the departure was not recorded.
-    const depKnown=Boolean(pdep)
-    // Without a recorded departure the sample cannot tell two services with the same number apart.
-    if(!depKnown&&allTrains.some(o=>o!==train&&trainNumber(o?.no)===no&&cityOf(o?.stops?.[0])===from&&(o.stops||[]).some((s,i)=>i>0&&cityOf(s)===pt)))continue
-    const gap=depKnown&&appDep!=null?Math.abs(toMinutes(pdep)-appDep):0
-    if(depKnown&&(appDep==null||gap>MAX_DEP_GAP_MIN))continue
+    // Both sides or nothing: 25 of the 219 sample rows recorded no departure, and 20 of the 21
+    // Cairo-Aswan rows are among them.
+    if(!pdep||appDep==null)continue
+    const gap=Math.abs(toMinutes(pdep)-appDep)
+    if(gap>MAX_DEP_GAP_MIN)continue
     // The dates ride on the row, not on the dataset: a leg can only claim the read that produced its own row.
-    legs.push({to:pt,dep:pdep,type:ptype,classes,depKnown,depDiffers:depKnown&&gap>0,tripDate:String(tripDate||''),observedOn:String(datasetReadOn||'')})
+    legs.push({to:pt,dep:pdep,type:ptype,classes,depDiffers:gap>0,tripDate:String(tripDate||''),observedOn:String(datasetReadOn||'')})
   }
   return legs.length?legs:null
 }
