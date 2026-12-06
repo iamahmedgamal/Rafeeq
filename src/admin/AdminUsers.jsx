@@ -55,7 +55,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
     { key: 'displayName', label: 'الحساب', render: r => (
       <div className="min-w-0">
         <button type="button" className="block max-w-full truncate text-start font-semibold text-brand hover:underline dark:text-mint" onClick={event=>{event.stopPropagation();openUser360(r.uid)}}>{r.displayName || (r.provider === 'anonymous' ? 'زائر' : 'بدون اسم')}{r.username && <span className="ms-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</button>
-        <p className="truncate text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
+        <p className="break-all text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
       </div>) },
     { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
     { key: 'platform', label: 'نظام جهاز آخر دخول', render: r => <span className="text-xs">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{r.appVersion}</span>}</span> },
@@ -92,7 +92,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold text-brand dark:text-mint">{r.displayName || (r.provider === 'anonymous' ? 'زائر' : r.username || r.uid)}</p>
-              <p className="block max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
+              <p className="block max-w-full break-all text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
               <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion ? ` · v${r.appVersion}` : ''} · {r.native ? 'التطبيق مثبّت' : 'جلسة ويب'} · آخر ظهور {rel(r.lastSeen || r.firstSeen)}</p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1">
