@@ -52,7 +52,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   const google = rows.filter(r => r.provider === 'google.com').length
 
   const columns = [
-    { key: 'displayName', label: 'المستخدم', render: r => (
+    { key: 'displayName', label: 'الحساب', render: r => (
       <div className="min-w-0">
         <button type="button" className="block max-w-full truncate text-start font-semibold text-brand hover:underline dark:text-mint" onClick={event=>{event.stopPropagation();openUser360(r.uid)}}>{r.displayName || (r.provider === 'anonymous' ? 'زائر' : 'بدون اسم')}{r.username && <span className="ms-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</button>
         <p className="truncate text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
@@ -73,7 +73,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
 
   return (
     <div>
-      <PageHeader title="المستخدمون" subtitle="كل المستخدمين المسجلين. اضغط على أي صف لعرض ملفه."
+      <PageHeader title="المستخدمون" subtitle="كل سجلات الحساب: المسجّلين والزوار بدون حساب. اضغط على أي صف لعرض ملفه."
         actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','نظام جهاز آخر دخول','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
       <div className="mt-4"><SummaryStrip summary={summary} state={summaryState} onRetry={reloadSummary} /></div>
       <Card className="mt-4" pad={false}>
