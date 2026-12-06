@@ -3,6 +3,7 @@ import {profilePatchMatches} from '../src/admin/userProfilePatch.js'
 import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
 import {planBestAnswerReward,bestAnswerDeletionWrites} from '../server/_bestAnswerRewards.js'
 import { adminPointsLedgerWrite } from '../server/_pointsLedger.js'
+import { profileCounterPatch } from '../server/_profileCounters.js'
 import {displayNameValue,hasProfileIdentity} from '../src/utils/profileIdentity.js'
 import { prepareOwnPostEdit } from '../server/_postEdits.js'
 import { filterReviewWrite, FILTER_REVIEW_WARNING, resolveFilterReview } from '../server/_filterReview.js'
@@ -936,7 +937,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
 
     // Staff / Admin actions. The community admin tab is shown to staff with the "tickets"
     // permission, so moderation uses it; granting Pro needs "settings".
-    const staffPerm = action === 'admin_grant_pro' ? 'settings' : action === 'admin_edit_support_reply' ? 'tickets' : ['tickets', 'settings']
+    const staffPerm = action === 'admin_grant_pro' || action === 'admin_correct_counters' ? 'settings' : action === 'admin_edit_support_reply' ? 'tickets' : ['tickets', 'settings']
     const staff = await requireStaff(req, staffPerm)
     if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
     const docName = p => `projects/${sa.project_id}/databases/(default)/documents/${p}`
@@ -1061,6 +1062,25 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         authorCustomTag: nextTag
       })
       return res.status(200).json({ ok: true, profile: { ...cur, ...changes } })
+    }
+
+    if (action === 'admin_correct_counters') {
+      const { targetUid, counters, reason, expectedCounters } = req.body || {}
+      if (!isSafeId(targetUid)) return res.status(400).json({ error: 'targetUid مطلوب' })
+      const cRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
+      if (!cRes.ok) return res.status(404).json({ error: 'ملف العضو غير موجود في القراءة الحالية.' })
+      const currentRaw = await cRes.json(), cur = fromFsDoc(currentRaw)
+      let patch
+      try { patch = profileCounterPatch({ current: cur, next: counters, reason, actor: staff.email }) }
+      catch (error) { return res.status(400).json({ error: error.message }) }
+      if (expectedCounters && Object.keys(patch.audit.before).some(key => key !== 'badges' && Number(expectedCounters[key]) !== patch.audit.before[key])) return res.status(409).json({ error: 'العدّادات اتغيّرت بعد المراجعة. اقرأ الملف تاني.' })
+      const writes = [
+        partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { ...patch.fields, updatedAt: nowIso }, { updateTime: currentRaw.updateTime }),
+        { currentDocument: { exists: false }, update: { name: docName(`auditLog/${crypto.randomUUID()}`), fields: { ...toFsDoc(patch.audit), targetUid }, ts: { timestampValue: nowIso } } }
+      ]
+      const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
+      if (!r.ok) return res.status(409).json({ error: 'الملف اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.' })
+      return res.status(200).json({ ok: true, ...patch.fields })
     }
 
     if (action === 'admin_grant_pro') {
