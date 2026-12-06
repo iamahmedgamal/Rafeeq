@@ -1628,7 +1628,7 @@
     "https://www.amazon.eg/%D9%85%D8%B4%D8%B1%D9%88%D8%A8-%D8%BA%D8%A7%D8%B2%D9%8A-%D8%B3%D9%81%D9%86-%D8%A7%D8%A8%D8%8C-1-5/dp/B0CLRXK2JK",
     "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
    ],
-   "note": "RETIRED, duplicate of the same brand: BX324-004 is the row kept for 7 up. Both rows carry the same verdict (yes); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order.",
+   "note": "RETIRED, duplicate of the same brand: BX324-004 is the row kept for 7 up. Both rows carry the same verdict (yes); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX324-004.",
    "aliases": [
     "سفن أب",
     "7 Up"
@@ -1638,7 +1638,8 @@
    "tier_basis": "YES. The 7UP trademark is Keurig Dr Pepper's (KDP brands page, read live), and PepsiCo bottles 7UP in Egypt and holds the brand outside the US (PepsiCo 10-K). Both are US companies, so the US-parent rule applies whichever entity a shopper means, and the verdict is the same either way.",
    "superseded_by": "BX324-004",
    "tierSource": "transcript",
-   "retired_into": "BX324-004"
+   "retired_into": "BX324-004",
+   "no_name_migration": true
   },
   {
    "id": "BX119-003",
@@ -9361,7 +9362,8 @@
     "L'Oreal Paris",
     "لوريال باريس",
     "لوريأل",
-    "L'Oréal Paris"
+    "L'Oréal Paris",
+    "loréal"
    ],
    "bo": "yes",
    "owner": "L'Oreal (France)",
@@ -16801,7 +16803,8 @@
    "name": "Bath & Body Works / باث آند بودي وركس",
    "aliases": [
     "باث آند بودي وركس",
-    "باث اند بادي ووركس"
+    "باث اند بادي ووركس",
+    "Bath & Body Works"
    ],
    "bo": "yes",
    "owner": "Bath & Body Works, Inc. (US)",
@@ -24732,7 +24735,7 @@
    "tier": "us-parent-rule",
    "tier_basis": "YES, availability verified. Retailer: Jumia Egypt. The Scotch-Brite cleaning cloth 9-piece product page, read live 4 December 2026, shows EGP 249 (with EGP 30 and 300 variants). Buyable in Egypt.",
    "checkedAt": "2026-12-05",
-   "note": "RETIRED, duplicate of the same brand: BX54-004 is the row kept for scotchbrite. Both rows carry the same verdict (yes); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order.",
+   "note": "RETIRED, duplicate of the same brand: BX54-004 is the row kept for scotchbrite. Both rows carry the same verdict (yes); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX54-004.",
    "rules": [
     "R-05",
     "R-12"
@@ -24740,7 +24743,8 @@
    "rules_source": "inferred",
    "superseded_by": "BX54-004",
    "tierSource": "transcript",
-   "retired_into": "BX54-004"
+   "retired_into": "BX54-004",
+   "no_name_migration": true
   },
   {
    "id": "BX244-002",
@@ -25479,14 +25483,15 @@
    "tier": "us-parent-rule",
    "tier_basis": "YES. New row, not previously in the file. 7UP is a Keurig Dr Pepper brand, listed on KDP own brands page read live 4 December 2026; KDP is a US company, so the brand is boycotted under the US-nationality rule. On an Egyptian shelf: the 7Up 1.5 litre page on Carrefour Egypt, read live the same day, shows EGP 35 and EGP 39.99.",
    "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, not previously in the file. 7UP is a Keurig Dr Pepper brand, listed on KDP own brands page read live 4 December 2026; KDP is a US company, so the brand is boycotted under the US-nationality rule. On an Egyp ... (basis continues in the row's own note) Retired (BX397-DUPLICATES, 2026-12-05): this row and BX324-004 are the same brand under two spellings, and the duplicate check missed it because it compared exact names. BX324-004 carries the better evidence and survives. Verdict unchanged either way.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. New row, not previously in the file. 7UP is a Keurig Dr Pepper brand, listed on KDP own brands page read live 4 December 2026; KDP is a US company, so the brand is boycotted under the US-nationality rule. On an Egyp ... (basis continues in the row's own note) Retired (BX397-DUPLICATES, 2026-12-05): this row and BX324-004 are the same brand under two spellings, and the duplicate check missed it because it compared exact names. BX324-004 carries the better evidence and survives. Verdict unchanged either way. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX324-004.",
    "rules": [
     "R-05",
     "R-12"
    ],
    "rules_source": "inferred",
    "tierSource": "transcript",
-   "retired_into": "BX324-004"
+   "retired_into": "BX324-004",
+   "no_name_migration": true
   },
   {
    "id": "BX246-002",
@@ -27971,7 +27976,8 @@
    "aliases": [
     "هاجن داز",
     "هاجن دازز",
-    "هاغن داز"
+    "هاغن داز",
+    "häagen-dazs"
    ],
    "bo": "yes",
    "owner": "General Mills (US) brand, made by Froneri - boycotted on both counts",
@@ -30758,7 +30764,8 @@
    "aliases": [
     "فاين بيبي",
     "حفاضات فاين",
-    "Fine Baby"
+    "Fine Baby",
+    "فاين بيبي حفاضات حديثي الولادة"
    ],
    "bo": "no",
    "owner": "Fine Hygienic Holding (Jordan; Nuqul Group). Same owner as Fine tissues, BX291-001",
@@ -30772,7 +30779,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Jordanian group: Fine Hygienic Holding's own brands page lists the Fine Baby line, and its history page names founder Elia Nuqul of the Nuqul Group. Jordanian ownership is not a boycott condition, and no Israeli operation or boycotted stake was found (R-13). Carrefour Egypt carries the diapers.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source.",
+   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out.",
    "type": "product",
    "brand": "Fine / فاين (tissues, baby, hygiene)",
    "brand_row": "BX46-001",
@@ -31891,7 +31898,8 @@
    "aliases": [
     "رافيز",
     "Raphy's",
-    "خليط كيك رافيز"
+    "خليط كيك رافيز",
+    "Raphys"
    ],
    "bo": "yes",
    "owner": "Majid Al Futtaim Retail (UAE), the Carrefour franchise operator in Egypt; the label belongs to the retailer, not to the Egyptian factory that packs it",
@@ -32862,7 +32870,8 @@
    "aliases": [
     "بركة",
     "Baraka",
-    "مياه بركة"
+    "مياه بركة",
+    "Baraka water"
    ],
    "bo": "yes",
    "owner": "Nestle Waters Egypt (Nestle, Switzerland)",
@@ -36794,7 +36803,7 @@
     "https://www.alborsaanews.com/2025/11/30/1932573",
     "https://pitchbook.com/profiles/company/107325-28"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a brand row on 5 December 2026, so its product rows can point at it.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a brand row on 5 December 2026, so its product rows can point at it. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out.",
    "tier": "not-boycotted-verified",
    "tier_basis": "Fine Hygienic Holding, owned by Jordan's Nuqul family (Nuqul Brothers, est. 1952); minority stake sold 2015 to investors led by Affirma Capital (ex-Standard Chartered PE, Singapore), which sought to exit in 2022. No Israeli subsidiary or boycotted-company stake found on finehh.com, Forbes ME or Reuters; absence of evidence, not a negative proof. Egypt plants and investment: alborsaanews.com 2023/2025, masrawy 2019.",
    "action": "correct",
@@ -36803,7 +36812,12 @@
     "Fine",
     "فاين",
     "Fine / فاين",
-    "مناديل فاين"
+    "مناديل فاين",
+    "فاين مناديل سحب",
+    "فاين مناديل تواليت سمارت",
+    "بريست",
+    "بكر",
+    "منديل سليم"
    ],
    "tierSource": "transcript",
    "display": "Fine"
@@ -36811,10 +36825,7 @@
   {
    "id": "BX46-002",
    "name": "فاين مناديل سحب 500 بريست (Fine Prestige Plus pull tissues 500)",
-   "aliases": [
-    "فاين مناديل سحب",
-    "بريست"
-   ],
+   "aliases": [],
    "bo": "no",
    "owner": "Fine Hygienic Holding (Nuqul Group, Jordan)",
    "action": "retire",
@@ -36828,14 +36839,16 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "Barcode on hypergreentree.com listing 'فاين مناديل سحب 500منديل بريست'; 622 prefix is GS1 Egypt. Inherits the brand verdict.",
    "checkedAt": "2026-12-05",
-   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX46-001, which carries the same verdict.",
+   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX46-001, which carries the same verdict. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-1): its name is a pack description, not a brand, so it hands no name to BX46-001. Its two aliases, فاين مناديل سحب and بريست, are product words and were removed for the same reason. Withdrawn as a brand row 2026-12-06 (BX525-WD-01): the name is a pack description with a size or a count, not a brand a shopper types, so the row leaves the brand corpus and moves no name to its target. The products stay products and the target row keeps the brand verdict.",
    "rules": [
     "R-05",
     "R-12"
    ],
    "rules_source": "inferred",
    "tierSource": "inferred-from-note",
-   "retired_into": "BX46-001"
+   "retired_into": "BX46-001",
+   "no_name_migration": true,
+   "withdrawn": true
   },
   {
    "id": "BX47-001",
@@ -36857,14 +36870,16 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "Barcode confirmed on two independent listings (each page contains the barcode); verdict inherited from Fine brand row BX46-001.",
    "checkedAt": "2026-12-05",
-   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX46-001, which carries the same verdict.",
+   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX46-001, which carries the same verdict. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX46-001. Withdrawn as a brand row 2026-12-06 (BX525-WD-01): the name is a pack description with a size or a count, not a brand a shopper types, so the row leaves the brand corpus and moves no name to its target. The products stay products and the target row keeps the brand verdict.",
    "rules": [
     "R-05",
     "R-12"
    ],
    "rules_source": "inferred",
    "tierSource": "inferred-from-note",
-   "retired_into": "BX46-001"
+   "retired_into": "BX46-001",
+   "no_name_migration": true,
+   "withdrawn": true
   },
   {
    "id": "BX47-002",
@@ -36913,14 +36928,16 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "Barcode confirmed on two independent listings (each page contains the barcode); verdict inherited from Fine brand row BX46-001.",
    "checkedAt": "2026-12-05",
-   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX46-001, which carries the same verdict.",
+   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX46-001, which carries the same verdict. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX46-001. Withdrawn as a brand row 2026-12-06 (BX525-WD-01): the name is a pack description with a size or a count, not a brand a shopper types, so the row leaves the brand corpus and moves no name to its target. The products stay products and the target row keeps the brand verdict.",
    "rules": [
     "R-05",
     "R-12"
    ],
    "rules_source": "inferred",
    "tierSource": "inferred-from-note",
-   "retired_into": "BX46-001"
+   "retired_into": "BX46-001",
+   "no_name_migration": true,
+   "withdrawn": true
   },
   {
    "id": "BX47-004",
@@ -36943,14 +36960,16 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "Barcode confirmed on two independent listings (each page contains the barcode); verdict inherited from Fine brand row BX46-001.",
    "checkedAt": "2026-12-05",
-   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict.",
+   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX299-001. Withdrawn as a brand row 2026-12-06 (BX525-WD-01): the name is a pack description with a size or a count, not a brand a shopper types, so the row leaves the brand corpus and moves no name to its target. The products stay products and the target row keeps the brand verdict.",
    "rules": [
     "R-05",
     "R-12"
    ],
    "rules_source": "inferred",
    "tierSource": "inferred-from-note",
-   "retired_into": "BX299-001"
+   "retired_into": "BX299-001",
+   "no_name_migration": true,
+   "withdrawn": true
   },
   {
    "id": "BX47-005",
@@ -36973,14 +36992,16 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "Barcode confirmed on two independent listings (each page contains the barcode); verdict inherited from Fine brand row BX46-001.",
    "checkedAt": "2026-12-05",
-   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict.",
+   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX299-001. Withdrawn as a brand row 2026-12-06 (BX525-WD-01): the name is a pack description with a size or a count, not a brand a shopper types, so the row leaves the brand corpus and moves no name to its target. The products stay products and the target row keeps the brand verdict.",
    "rules": [
     "R-05",
     "R-12"
    ],
    "rules_source": "inferred",
    "tierSource": "inferred-from-note",
-   "retired_into": "BX299-001"
+   "retired_into": "BX299-001",
+   "no_name_migration": true,
+   "withdrawn": true
   },
   {
    "id": "BX47-006",
@@ -37004,14 +37025,16 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "Barcode confirmed on two independent listings (each page contains the barcode); verdict inherited from Fine brand row BX46-001.",
    "checkedAt": "2026-12-05",
-   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict.",
+   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX299-001. Withdrawn as a brand row 2026-12-06 (BX525-WD-01): the name is a pack description with a size or a count, not a brand a shopper types, so the row leaves the brand corpus and moves no name to its target. The products stay products and the target row keeps the brand verdict.",
    "rules": [
     "R-05",
     "R-12"
    ],
    "rules_source": "inferred",
    "tierSource": "inferred-from-note",
-   "retired_into": "BX299-001"
+   "retired_into": "BX299-001",
+   "no_name_migration": true,
+   "withdrawn": true
   },
   {
    "id": "BX47-007",
@@ -37033,14 +37056,16 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "Barcode confirmed on two independent listings (each page contains the barcode); verdict inherited from Fine brand row BX46-001.",
    "checkedAt": "2026-12-05",
-   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict.",
+   "note": "RETIRED: this is a product name, not a brand - a pack size and a product type in Arabic. It came in from a retail listing and should never have been a brand row. Fine itself is rowed separately. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX299-001. Withdrawn as a brand row 2026-12-06 (BX525-WD-01): the name is a pack description with a size or a count, not a brand a shopper types, so the row leaves the brand corpus and moves no name to its target. The products stay products and the target row keeps the brand verdict.",
    "rules": [
     "R-05",
     "R-12"
    ],
    "rules_source": "inferred",
    "tierSource": "inferred-from-note",
-   "retired_into": "BX299-001"
+   "retired_into": "BX299-001",
+   "no_name_migration": true,
+   "withdrawn": true
   },
   {
    "id": "BX47-008",
@@ -37055,14 +37080,16 @@
     "https://finehh.com/history/",
     "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
    ],
-   "note": "RETIRED, duplicate of the same brand: BX47-005 is the row kept for 3 80. Both rows carry the same verdict (no); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict.",
+   "note": "RETIRED, duplicate of the same brand: BX47-005 is the row kept for 3 80. Both rows carry the same verdict (no); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX299-001. Withdrawn as a brand row 2026-12-06 (BX525-WD-01): the name is a pack description with a size or a count, not a brand a shopper types, so the row leaves the brand corpus and moves no name to its target. The products stay products and the target row keeps the brand verdict.",
    "tier": "not-boycotted-verified",
    "tier_basis": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001). Tier: foreign owner named on the row, no Israeli entity, no boycotted parent.",
    "action": "retire",
    "checkedAt": "2026-12-05",
    "superseded_by": "BX47-005",
    "tierSource": "inferred-from-note",
-   "retired_into": "BX299-001"
+   "retired_into": "BX299-001",
+   "no_name_migration": true,
+   "withdrawn": true
   },
   {
    "id": "BX47-009",
@@ -37077,14 +37104,16 @@
     "https://finehh.com/history/",
     "https://www.forbesmiddleeast.com/lists/top-100-arab-family-businesses-2025/nuqul-group/"
    ],
-   "note": "RETIRED, duplicate of the same brand: BX47-006 is the row kept for 1 60. Both rows carry the same verdict (no); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict.",
+   "note": "RETIRED, duplicate of the same brand: BX47-006 is the row kept for 1 60. Both rows carry the same verdict (no); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order. Target set 2026-12-06 (BX514-RETIRE-TARGETS): BX299-001, which carries the same verdict. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX299-001. Withdrawn as a brand row 2026-12-06 (BX525-WD-01): the name is a pack description with a size or a count, not a brand a shopper types, so the row leaves the brand corpus and moves no name to its target. The products stay products and the target row keeps the brand verdict.",
    "tier": "not-boycotted-verified",
    "tier_basis": "Barcode taken from the hypergreentree.com listing URL and title (single retailer listing); verdict inherited from the Fine brand row (BX46-001). Tier: foreign owner named on the row, no Israeli entity, no boycotted parent.",
    "action": "retire",
    "checkedAt": "2026-12-05",
    "superseded_by": "BX47-006",
    "tierSource": "inferred-from-note",
-   "retired_into": "BX299-001"
+   "retired_into": "BX299-001",
+   "no_name_migration": true,
+   "withdrawn": true
   },
   {
    "id": "BX48-001",
@@ -38521,7 +38550,8 @@
     "Ulker / Biskrem",
     "بيسكرم",
     "أولكر",
-    "أولكار"
+    "أولكار",
+    "ülker"
    ],
    "bo": "no",
    "owner": "Ulker (Yildiz Holding, Turkish)",
@@ -38592,7 +38622,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "Own site plus Tissue World Magazine operations interview positioning Zeina Group as an Egyptian tissue manufacturer. NO.",
    "checkedAt": "2026-12-05",
-   "note": "Retired as a duplicate: the same brand already has a row, and two rows for one brand make the app's answer depend on load order.",
+   "note": "Retired as a duplicate: the same brand already has a row, and two rows for one brand make the app's answer depend on load order. Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to BX291-002.",
    "rules": [
     "R-05",
     "R-12"
@@ -38600,7 +38630,8 @@
    "rules_source": "inferred",
    "superseded_by": "BX291-002",
    "tierSource": "inferred-from-note",
-   "retired_into": "BX291-002"
+   "retired_into": "BX291-002",
+   "no_name_migration": true
   },
   {
    "id": "BX60-003",
@@ -39849,7 +39880,7 @@
    "tier": "owner-ruling",
    "tier_basis": "ADD (YES). Purina is Nestle Purina PetCare (purina.com, a Nestle site); Nestle is ruled boycotted by name under the standing rulings, so its brands flip YES. Retailed in Egypt. Not on albadeel.org's boycott list. Verdict also carried by the owner ruling 04/12/2026; this tier rests on the registered-subsidiary evidence recorded above.",
    "checkedAt": "2026-12-05",
-   "note": "The tier was corrected from albadeel-boycott-list to owner-ruling on 06/12/2026 (BX519-CORR-02); the verdict is unchanged (YES) and rests on Purina being Nestle Purina PetCare and on Nestle being ruled boycotted by name. al-Badeel also names Nestle, which is recorded here and is not the basis.",
+   "note": "Owner ruling 05/12/2026: The tier was corrected from albadeel-boycott-list to owner-ruling on 06/12/2026 (BX519-CORR-02); the verdict is unchanged (YES) and rests on Purina being Nestle Purina PetCare and on Nestle being ruled boycotted by name. al-Badeel also names Nestle, which is recorded here and is not the basis.",
    "rules": [
     "R-05",
     "R-12",
@@ -40782,7 +40813,10 @@
    "rules_source": "inferred",
    "type": "brand",
    "tierSource": "transcript",
-   "display": "Cadbury Dairy Milk"
+   "display": "Cadbury Dairy Milk",
+   "suppress_name_alias": [
+    "cadbyry"
+   ]
   },
   {
    "id": "BX77-003",
@@ -46058,7 +46092,7 @@
    "sources": [
     "https://albadeel.org/%d8%b3%d9%81%d9%86-%d8%a2%d8%a8-7up/"
    ],
-   "note": "The brand field holds two brands, 7UP and Pepsi, and a row that is two brands can only carry one verdict, so a 7UP bottle matching it would get Pepsi's answer. Pepsi has its own row (BX401-001); 7UP has none yet. (BX524-C)",
+   "note": "The brand field holds two brands, 7UP and Pepsi, and a row that is two brands can only carry one verdict, so a 7UP bottle matching it would get Pepsi's answer. Pepsi has its own row (BX401-001); 7UP has none yet. (BX524-C) Row marked no_name_migration 2026-12-06 (BX524-CLEAN-3, owner ruling): its name is a pack description, not a brand a shopper types, so it hands no name and no alias to None.",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -46073,7 +46107,8 @@
    "tierSource": "transcript",
    "display": "7UP, Pepsi",
    "withdrawn": true,
-   "withdrawal_reason": "The brand field holds two brands, 7UP and Pepsi, and a row that is two brands can only carry one verdict, so a 7UP bottle matching it would get Pepsi's answer. Pepsi has its own row (BX401-001); 7UP has none yet. (BX524-C)"
+   "withdrawal_reason": "The brand field holds two brands, 7UP and Pepsi, and a row that is two brands can only carry one verdict, so a 7UP bottle matching it would get Pepsi's answer. Pepsi has its own row (BX401-001); 7UP has none yet. (BX524-C)",
+   "no_name_migration": true
   },
   {
    "id": "MIG462-002",
@@ -46168,7 +46203,8 @@
     "old_source": "https://www.aeo-inc.com"
    },
    "aliases": [
-    "أمريكان إيجل"
+    "أمريكان إيجل",
+    "american eagle"
    ],
    "tierSource": "transcript",
    "display": "American Eagle"
@@ -46531,7 +46567,8 @@
     "old_source": "https://albadeel.org/speed-stick-%d8%b3%d8%a8%d9%8a%d8%af-%d8%b3%d8%aa%d9%8a%d9%83/"
    },
    "aliases": [
-    "كولجيت بالموليف"
+    "كولجيت بالموليف",
+    "colgate-palmolive"
    ],
    "tierSource": "transcript",
    "display": "Colgate-Palmolive"
@@ -46557,7 +46594,8 @@
     "old_source": "https://albadeel.org/%d9%83%d8%a7%d8%af%d8%a8%d9%88%d8%b1%d9%8a-%d8%af%d9%8a%d8%b1%d9%8a-%d9%85%d9%8a%d9%84%d9%83-cadbury-dairy-milk/"
    },
    "aliases": [
-    "ديري ميلك"
+    "ديري ميلك",
+    "dairy milk"
    ],
    "tierSource": "transcript",
    "display": "Dairy Milk"
@@ -46739,7 +46777,8 @@
     "old_source": "https://albadeel.org/%d9%81%d9%8a%d8%aa%d9%86%d8%b3-%d8%aa%d9%88%d8%b3%d8%aa%d9%8a%d8%b2-fitness-toasties/"
    },
    "aliases": [
-    "Fitness Toasties"
+    "Fitness Toasties",
+    "fitness toasties"
    ],
    "tierSource": "transcript",
    "display": "Fitness Toasties"
@@ -46868,7 +46907,8 @@
     "old_source": "https://albadeel.org/ghadeer-water-%d9%85%d9%8a%d8%a7%d9%87-%d8%ba%d8%af%d9%8a%d8%b1/"
    },
    "aliases": [
-    "مياه غدير"
+    "مياه غدير",
+    "ghadeer water"
    ],
    "tierSource": "transcript",
    "display": "Ghadeer Water"
@@ -46893,7 +46933,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://www.loreal.com/en/israel/"
    },
-   "aliases": [],
+   "aliases": [
+    "Giorgio Armani"
+   ],
    "tierSource": "inferred-from-note",
    "display": "Giorgio Armani چورچيو أرماني"
   },
@@ -47149,7 +47191,8 @@
    },
    "aliases": [
     "جونسون اند جونسون",
-    "جونسون وجونسون"
+    "جونسون وجونسون",
+    "johnson johnson"
    ],
    "tierSource": "transcript",
    "display": "Johnson & Johnson"
@@ -47300,7 +47343,8 @@
     "old_source": "https://lapoire-group.com/"
    },
    "aliases": [
-    "لابوار"
+    "لابوار",
+    "la poire"
    ],
    "tierSource": "transcript",
    "display": "La Poire"
@@ -47417,7 +47461,7 @@
    "sources": [
     "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%af%d8%a7%d9%8a%d8%ac%d8%b3%d8%aa%d9%81-digestive-biscuit/"
    ],
-   "note": "Defective name: 'Mcvitiee' is a misspelling of \"McVitie's (biscuits, Egypt)\", which already has row BX83-001 carrying the correct spelling and the same verdict. Folded onto it, GTIN hits included. (BX523-B)",
+   "note": "Defective name: 'Mcvitiee' is a misspelling of \"McVitie's (biscuits, Egypt)\", which already has row BX83-001 carrying the correct spelling and the same verdict. Folded onto it, GTIN hits included. (BX523-B) Row marked no_name_migration 2026-12-06 (BX524-CLEAN-2): its name is a garbled token (Mcvitiee), not a spelling anyone types, so it hands no name to BX83-001.",
    "tier": "brand-identity",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -47431,7 +47475,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "Mcvitiee",
-   "retired_into": "BX83-001"
+   "retired_into": "BX83-001",
+   "no_name_migration": true
   },
   {
    "id": "MIG462-055",
@@ -47478,7 +47523,8 @@
     "old_source": "https://mmd.mansourgroup.com/retail/metro/"
    },
    "aliases": [
-    "مترو"
+    "مترو",
+    "metro markets"
    ],
    "tierSource": "transcript",
    "display": "Metro Markets"
@@ -47694,7 +47740,7 @@
    "sources": [
     "https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/"
    ],
-   "note": "",
+   "note": "Nesstle is a garbled token, not a spelling a shopper uses (BX524-CLEAN-6).",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -47707,10 +47753,14 @@
    },
    "aliases": [
     "نستله",
-    "نسلة"
+    "نسلة",
+    "nestlé"
    ],
    "tierSource": "transcript",
-   "display": "Nestlé"
+   "display": "Nestlé",
+   "suppress_name_alias": [
+    "Nesstle"
+   ]
   },
   {
    "id": "MIG462-066",
@@ -47798,7 +47848,7 @@
    "sources": [
     "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/"
    ],
-   "note": "Defective name: 'PepsiCo Inc.' is a misspelling of 'PepsiCo (parent)', which already has row BX89-001 carrying the correct spelling and the same verdict. Folded onto it, GTIN hits included. (BX523-B)",
+   "note": "Defective name: 'PepsiCo Inc.' is a misspelling of 'PepsiCo (parent)', which already has row BX89-001 carrying the correct spelling and the same verdict. Folded onto it, GTIN hits included. (BX523-B) Row marked no_name_migration 2026-12-06 (BX524-CLEAN-4): PepsiCo Inc. is a corporate entity, not a name a shopper types into a product search; answering that with a product verdict would be a wrong answer where a missing one would do (owner ruling 6 Dec 2026).",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -47812,7 +47862,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "PepsiCo Inc.",
-   "retired_into": "BX89-001"
+   "retired_into": "BX89-001",
+   "no_name_migration": true
   },
   {
    "id": "MIG462-070",
@@ -47933,7 +47984,8 @@
     "old_source": "https://albadeel.org/venus-gillette-%d8%ac%d9%8a%d9%84%d9%8a%d8%aa-%d9%81%d9%8a%d9%86%d9%88%d8%b3/"
    },
    "aliases": [
-    "بروكتر آند غامبل"
+    "بروكتر آند غامبل",
+    "procter & gamble"
    ],
    "tierSource": "transcript",
    "display": "Procter & Gamble"
@@ -47959,7 +48011,8 @@
     "old_source": "https://albadeel.org/%d8%a8%d8%b1%d9%88%d8%ac%d8%b1%d8%b3-%d8%a8%d8%b1%d9%88%d9%83%d9%8a%d8%af%d8%b2-progress-kids/"
    },
    "aliases": [
-    "بروجرس كيدز"
+    "بروجرس كيدز",
+    "progress kids"
    ],
    "tierSource": "transcript",
    "display": "Progress Kids"
@@ -47985,7 +48038,8 @@
     "old_source": "https://albadeel.org/%d8%a8%d8%b1%d9%88%d9%85%d9%8a%d8%b3-pe-%d8%ac%d9%88%d9%84%d8%af-promise-pe-gold/"
    },
    "aliases": [
-    "بروميس جولد"
+    "بروميس جولد",
+    "promise pe gold"
    ],
    "tierSource": "transcript",
    "display": "Promise PE Gold"
@@ -48037,7 +48091,8 @@
     "old_source": "https://albadeel.org/%d9%83%d9%88%d8%a7%d9%84%d9%8a%d8%aa%d9%8a-%d8%b3%d8%aa%d8%b1%d9%8a%d8%aa-quality-street/"
    },
    "aliases": [
-    "كواليتي ستريت"
+    "كواليتي ستريت",
+    "quality street"
    ],
    "rulingDate": "2026-12-06",
    "tierSource": "transcript",
@@ -48115,7 +48170,8 @@
     "old_source": "https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/"
    },
    "aliases": [
-    "سان بيلجرينو"
+    "سان بيلجرينو",
+    "s.pellegrino"
    ],
    "tierSource": "transcript",
    "display": "S.Pellegrino"
@@ -48232,7 +48288,7 @@
    "sources": [
     "https://albadeel.org/%d8%a3%d8%b1%d9%88%d9%89-arwa/"
    ],
-   "note": "Defective name: 'The Coca-Cola Company' is a misspelling of 'Coca-Cola', which already has row BX199-001 carrying the correct spelling and the same verdict. Folded onto it, GTIN hits included. (BX523-B)",
+   "note": "Defective name: 'The Coca-Cola Company' is a misspelling of 'Coca-Cola', which already has row BX199-001 carrying the correct spelling and the same verdict. Folded onto it, GTIN hits included. (BX523-B) Row marked no_name_migration 2026-12-06 (BX524-CLEAN-4): The Coca-Cola Company is a corporate entity, not a name a shopper types into a product search; answering that with a product verdict would be a wrong answer where a missing one would do (owner ruling 6 Dec 2026).",
    "tier": "us-parent-rule",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48246,7 +48302,8 @@
    "aliases": [],
    "tierSource": "transcript",
    "display": "The Coca-Cola Company",
-   "retired_into": "BX199-001"
+   "retired_into": "BX199-001",
+   "no_name_migration": true
   },
   {
    "id": "MIG462-087",
@@ -48318,7 +48375,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/tropicana-frutz-%d8%aa%d8%b1%d9%88%d8%a8%d9%8a%d9%83%d8%a7%d9%86%d8%a7-%d9%81%d8%b1%d9%88%d8%aa%d8%b2/"
    },
-   "aliases": [],
+   "aliases": [
+    "Tropicana Frutz"
+   ],
    "tierSource": "inferred-from-note",
    "display": "Tropicana Frutz تروبيكانا فروتز"
   },
@@ -48395,7 +48454,8 @@
     "old_source": "https://unionaire.com/ar/%d9%86%d8%a8%d8%b0%d8%a9-%d8%b9%d9%86%d8%a7/"
    },
    "aliases": [
-    "Union Air"
+    "Union Air",
+    "union air"
    ],
    "tierSource": "transcript",
    "display": "Union Air"
@@ -48447,7 +48507,8 @@
    "aliases": [
     "Venus",
     "فينوس",
-    "فينوس جيليت"
+    "فينوس جيليت",
+    "venus gillette"
    ],
    "tierSource": "transcript",
    "display": "Venus Gillette"
@@ -48472,7 +48533,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/victorias-secret-%d9%81%d9%8a%d9%83%d8%aa%d9%88%d8%b1%d9%8a%d8%a7-%d8%b3%d9%8a%d9%83%d8%b1%d9%8a%d8%aa/"
    },
-   "aliases": [],
+   "aliases": [
+    "Victoria’s Secret"
+   ],
    "tierSource": "inferred-from-note",
    "display": "Victoria’s Secret فيكتوريا سيكريت"
   },
@@ -48677,7 +48740,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://www.loreal.com/en/israel/"
    },
-   "aliases": [],
+   "aliases": [
+    "kerastase Paris"
+   ],
    "tierSource": "transcript",
    "display": "kerastase Paris كريستاس باريس"
   },
@@ -48725,7 +48790,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://www.loreal.com/en/israel/"
    },
-   "aliases": [],
+   "aliases": [
+    "lancome paris"
+   ],
    "tierSource": "inferred-from-note",
    "display": "lancome paris لانكوم باريس"
   },
@@ -48738,7 +48805,7 @@
    "sources": [
     "https://albadeel.org/sport-cola-%d8%b3%d8%a8%d9%88%d8%b1%d8%aa-%d9%83%d9%88%d9%84%d8%a7/"
    ],
-   "note": "",
+   "note": "Sport cola is a description, not a brand: any cola can be called that, so it resolves to nothing (BX524-AMBIG-07).",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48751,7 +48818,10 @@
    },
    "aliases": [],
    "tierSource": "inferred-from-note",
-   "display": "sport cola سبورت كولا"
+   "display": "sport cola سبورت كولا",
+   "suppress_name_alias": [
+    "sport cola"
+   ]
   },
   {
    "id": "MIG462-107",
@@ -48773,7 +48843,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/%d8%a3%d8%b1%d9%88%d9%89-arwa/"
    },
-   "aliases": [],
+   "aliases": [
+    "arwa"
+   ],
    "tierSource": "inferred-from-note",
    "display": "أروى arwa"
   },
@@ -48797,7 +48869,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/%d8%a3%d9%85%d8%b3%d8%aa%d9%84-amstel/"
    },
-   "aliases": [],
+   "aliases": [
+    "Amstel"
+   ],
    "tierSource": "inferred-from-note",
    "display": "أمستل Amstel"
   },
@@ -48810,7 +48884,7 @@
    "sources": [
     "https://www.henkel.com/our-businesses/xtra-49516"
    ],
-   "note": "BX65-005: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Henkel's own X-tra brand page plus Egyptian retail presence; boycotted parent flips the brand. YES.",
+   "note": "BX65-005: Verdict unchanged (YES); evidence upgraded from albadeel's German-nationality rationale to official grade: Henkel's own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Henkel's own X-tra brand page plus Egyptian retail presence; boycotted parent flips the brand. YES. X.TRA is a stylisation of Extra that nobody types (BX524-CLEAN-7).",
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-03",
@@ -48823,7 +48897,10 @@
    },
    "aliases": [],
    "tierSource": "inferred-from-note",
-   "display": "اكسترا X.TRA"
+   "display": "اكسترا X.TRA",
+   "suppress_name_alias": [
+    "X.TRA"
+   ]
   },
   {
    "id": "MIG462-110",
@@ -48869,7 +48946,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d8%aa%d9%88%d8%af%d9%8a-today-chocolate/"
    },
-   "aliases": [],
+   "aliases": [
+    "Today Chocolate"
+   ],
    "tierSource": "transcript",
    "display": "تودي Today Chocolate"
   },
@@ -48893,7 +48972,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/%d8%aa%d9%8a%d9%81%d8%a7%d9%86%d9%8a-%d8%a8%d8%b1%d9%8a%d9%83-tiffany-break/"
    },
-   "aliases": [],
+   "aliases": [
+    "Tiffany Break"
+   ],
    "tierSource": "transcript",
    "display": "تيفاني بريك Tiffany Break"
   },
@@ -48906,7 +48987,7 @@
    "sources": [
     "https://albadeel.org/%d8%aa%d9%8a%d9%85-teem/"
    ],
-   "note": "",
+   "note": "Teem is a drink and also a verb, so the string does not name one thing (BX524-AMBIG-03).",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48919,7 +49000,10 @@
    },
    "aliases": [],
    "tierSource": "inferred-from-note",
-   "display": "تيم Teem"
+   "display": "تيم Teem",
+   "suppress_name_alias": [
+    "Teem"
+   ]
   },
   {
    "id": "MIG462-114",
@@ -48930,7 +49014,7 @@
    "sources": [
     "https://www.kenvuebrands.com/il"
    ],
-   "note": "Kenvue Israel site",
+   "note": "Kenvue Israel site Johnson is Johnson's Baby here, Johnson & Johnson the company elsewhere in the table, and a surname besides; three meanings, so it resolves to nothing (BX524-AMBIG-04). Alias: the Latin half \"Johnson\" is carried (BX524 rule). Every Johnson-family row in the corpus answers yes (MIG462-043 and MIG462-114 israeli-registered-subsidiary, BX57-002 us-parent-rule), so the string cannot resolve to a verdict we do not hold.",
    "tier": "israeli-registered-subsidiary",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -48941,7 +49025,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://www.kenvuebrands.com/il"
    },
-   "aliases": [],
+   "aliases": [
+    "Johnson"
+   ],
    "tierSource": "transcript",
    "display": "جونسون Johnson"
   },
@@ -48984,7 +49070,7 @@
    "sources": [
     "https://albadeel.org/%d8%b4%d8%b1%d9%83%d8%a9-%d8%b3%d8%a8%d8%a7%d8%b1%d8%aa%d9%86-%d9%84%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-spartan-sml/"
    ],
-   "note": "Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 2026-12-01) was wrong against its own cited page.",
+   "note": "Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 2026-12-01) was wrong against its own cited page. Spartan sml is a company abbreviation, not a brand name (BX524-CLEAN-8).",
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Checked against the cited albadeel page on 2026-12-05 (22:37 EET): the page's title answers «لا» and says the company is 100% Jordanian with all owners Jordanian, distinct from the US company of the same name. The old row said boycott, which the same page contradicts.",
    "checkedAt": "2026-12-05",
@@ -48997,7 +49083,10 @@
    },
    "aliases": [],
    "tierSource": "transcript",
-   "display": "سبارتن للصناعات الحديثة Spartan sml"
+   "display": "سبارتن للصناعات الحديثة Spartan sml",
+   "suppress_name_alias": [
+    "Spartan sml"
+   ]
   },
   {
    "id": "MIG462-117",
@@ -49019,7 +49108,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/%d8%a8%d8%b3%d9%83%d9%88%d9%8a%d8%aa-%d8%b3%d9%88%d8%a8%d8%b1-%d9%85%d8%a7%d8%b1%d9%8a-marie-super/"
    },
-   "aliases": [],
+   "aliases": [
+    "Marie Super"
+   ],
    "tierSource": "inferred-from-note",
    "display": "سوبر ماري Marie Super"
   },
@@ -49032,7 +49123,7 @@
    "sources": [
     "https://albadeel.org/%d9%81%d9%84%d9%88%d8%aa%d8%b3-flutes/"
    ],
-   "note": "",
+   "note": "Flutes is a brand name and an ordinary word; a shopper typing it may mean neither (BX524-AMBIG-05).",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -49045,7 +49136,10 @@
    },
    "aliases": [],
    "tierSource": "transcript",
-   "display": "فلوتس Flutes"
+   "display": "فلوتس Flutes",
+   "suppress_name_alias": [
+    "Flutes"
+   ]
   },
   {
    "id": "MIG462-119",
@@ -49067,7 +49161,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://en.wikipedia.org/wiki/Unilever_Israel"
    },
-   "aliases": [],
+   "aliases": [
+    "Fair & Lovely"
+   ],
    "tierSource": "inferred-from-note",
    "display": "فير أند لفلي Fair & Lovely"
   },
@@ -49104,7 +49200,7 @@
    "sources": [
     "https://albadeel.org/%d9%83%d8%b1%d8%a7%d8%b4-crush/"
    ],
-   "note": "",
+   "note": "Crush is a soft drink and also an ordinary English word, so a shopper typing it may mean neither; it resolves to nothing rather than to a verdict (BX524-AMBIG-02).",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -49117,7 +49213,10 @@
    },
    "aliases": [],
    "tierSource": "inferred-from-note",
-   "display": "كراش Crush"
+   "display": "كراش Crush",
+   "suppress_name_alias": [
+    "Crush"
+   ]
   },
   {
    "id": "MIG462-122",
@@ -49139,7 +49238,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://reports.beiersdorf.com/annual-report/2025/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/notes-to-the-balance-sheet/non-controlling-interests.html"
    },
-   "aliases": [],
+   "aliases": [
+    "Nivea cream"
+   ],
    "tierSource": "transcript",
    "display": "كريم نيفيا Nivea cream"
   },
@@ -49152,7 +49253,7 @@
    "sources": [
     "https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/"
    ],
-   "note": "",
+   "note": "The row is the Kinder Chocolate line; Kinder alone is German for children and a different brand family, so the product-line string is not carried as a name (BX524-AMBIG-06).",
    "tier": "albadeel-boycott-list",
    "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
    "checkedAt": "2026-12-01",
@@ -49165,7 +49266,10 @@
    },
    "aliases": [],
    "tierSource": "inferred-from-note",
-   "display": "كيندر Kinder Chocolate"
+   "display": "كيندر Kinder Chocolate",
+   "suppress_name_alias": [
+    "Kinder Chocolate"
+   ]
   },
   {
    "id": "MIG462-124",
@@ -49187,7 +49291,9 @@
     "old_checkedAt": "2026-12-01",
     "old_source": "https://albadeel.org/%d9%84%d9%8a%d8%ac%d9%88%d8%b1%d9%8a-liguori/"
    },
-   "aliases": [],
+   "aliases": [
+    "Liguori"
+   ],
    "tierSource": "inferred-from-note",
    "display": "ليجوري Liguori"
   },

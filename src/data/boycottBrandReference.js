@@ -10252,7 +10252,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://finehh.com/brands/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source.',
+    note: 'Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out.',
     tierSource: 'transcript'
   },
   {
@@ -13446,7 +13446,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://finehh.com/history/',
     checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a brand row on 5 December 2026, so its product rows can point at it.',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a brand row on 5 December 2026, so its product rows can point at it. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out.',
     tierSource: 'transcript'
   },
   {
@@ -15814,6 +15814,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%b3%d8%a7%d9%86-%d8%a8%d9%8a%d9%84%d9%8a%d8%ac%d8%b1%d9%8a%d9%86%d9%88-s-pellegrino/',
     checkedAt: '2026-12-01',
+    note: 'Nesstle is a garbled token, not a spelling a shopper uses (BX524-CLEAN-6).',
     tierSource: 'transcript'
   },
   {
@@ -16140,6 +16141,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/sport-cola-%d8%b3%d8%a8%d9%88%d8%b1%d8%aa-%d9%83%d9%88%d9%84%d8%a7/',
     checkedAt: '2026-12-01',
+    note: 'Sport cola is a description, not a brand: any cola can be called that, so it resolves to nothing (BX524-AMBIG-07).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -16167,7 +16169,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.henkel.com/our-businesses/xtra-49516',
     checkedAt: '2026-12-03',
-    note: 'BX65-005: Verdict unchanged (YES); evidence upgraded from albadeel\'s German-nationality rationale to official grade: Henkel\'s own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Henkel\'s own X-tra brand page plus Egyptian retail presence; boycotted parent flips the brand. YES.',
+    note: 'BX65-005: Verdict unchanged (YES); evidence upgraded from albadeel\'s German-nationality rationale to official grade: Henkel\'s own 2025 information-on-shares lists Henkel Soad Ltd., Natanya, Israel, 100.00% — a wholly-owned registered Israeli subsidiary (verified against the PDF), plus the israel.com registry page (510494321). Henkel\'s own X-tra brand page plus Egyptian retail presence; boycotted parent flips the brand. YES. X.TRA is a stylisation of Extra that nobody types (BX524-CLEAN-7).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -16197,6 +16199,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%aa%d9%8a%d9%85-teem/',
     checkedAt: '2026-12-01',
+    note: 'Teem is a drink and also a verb, so the string does not name one thing (BX524-AMBIG-03).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -16206,7 +16209,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'israeli-registered-subsidiary',
     source: 'https://www.kenvuebrands.com/il',
     checkedAt: '2026-12-01',
-    note: 'Kenvue Israel site',
+    note: 'Kenvue Israel site Johnson is Johnson\'s Baby here, Johnson & Johnson the company elsewhere in the table, and a surname besides; three meanings, so it resolves to nothing (BX524-AMBIG-04). Alias: the Latin half "Johnson" is carried (BX524 rule). Every Johnson-family row in the corpus answers yes (MIG462-043 and MIG462-114 israeli-registered-subsidiary, BX57-002 us-parent-rule), so the string cannot resolve to a verdict we do not hold.',
     tierSource: 'transcript'
   },
   {
@@ -16226,7 +16229,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://albadeel.org/%d8%b4%d8%b1%d9%83%d8%a9-%d8%b3%d8%a8%d8%a7%d8%b1%d8%aa%d9%86-%d9%84%d9%84%d8%b5%d9%86%d8%a7%d8%b9%d8%a7%d8%aa-%d8%a7%d9%84%d8%ad%d8%af%d9%8a%d8%ab%d8%a9-spartan-sml/',
     checkedAt: '2026-12-05',
-    note: 'Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 2026-12-01) was wrong against its own cited page.',
+    note: 'Corrected during the albadeel check of the migrated rows. Old verdict (boycott, 2026-12-01) was wrong against its own cited page. Spartan sml is a company abbreviation, not a brand name (BX524-CLEAN-8).',
     tierSource: 'transcript'
   },
   {
@@ -16245,6 +16248,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%81%d9%84%d9%88%d8%aa%d8%b3-flutes/',
     checkedAt: '2026-12-01',
+    note: 'Flutes is a brand name and an ordinary word; a shopper typing it may mean neither (BX524-AMBIG-05).',
     tierSource: 'transcript'
   },
   {
@@ -16264,6 +16268,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d9%83%d8%b1%d8%a7%d8%b4-crush/',
     checkedAt: '2026-12-01',
+    note: 'Crush is a soft drink and also an ordinary English word, so a shopper typing it may mean neither; it resolves to nothing rather than to a verdict (BX524-AMBIG-02).',
     tierSource: 'inferred-from-note'
   },
   {
@@ -16283,6 +16288,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'albadeel-boycott-list',
     source: 'https://albadeel.org/%d8%b4%d9%88%d9%83%d9%88%d9%84%d8%a7%d8%aa%d8%a9-%d9%83%d9%8a%d9%86%d8%af%d8%b1-kinder-chocolate/',
     checkedAt: '2026-12-01',
+    note: 'The row is the Kinder Chocolate line; Kinder alone is German for children and a different brand family, so the product-line string is not carried as a name (BX524-AMBIG-06).',
     tierSource: 'inferred-from-note'
   },
   {
