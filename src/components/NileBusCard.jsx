@@ -1,8 +1,8 @@
-import { NILE_BUS } from '../data/nileBus'
 import { dmy } from '../utils/dateFormat.js'
+import {usePublishedNileBus} from '../utils/publishedAreas'
 
 export default function NileBusCard() {
-  const n = NILE_BUS
+  const n = usePublishedNileBus()
   return (
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3" data-testid="nile-bus">
       <h3 className="font-bold text-sm text-nile dark:text-white">{n.mode}</h3>
@@ -16,11 +16,13 @@ export default function NileBusCard() {
             {r.returns && <p className="text-xs leading-5">العودة: {r.returns}</p>}
             <p className="text-xs leading-5">المدة: {r.duration}</p>
             <div className="flex flex-wrap gap-x-3 text-xs">{r.sources.map((u, i) => <a key={i} href={u} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر {i + 1}</a>)}</div>
+            {r.contentSource&&<p className="text-slate-500"><a href={r.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر التعديل</a> · <bdi>{dmy(r.contentSource.date)}</bdi></p>}
           </div>
         ))}
       </div>
       <p className="text-xs leading-5 text-amber-800 dark:text-amber-200">{n.caveats}</p>
-      <p className="text-xs text-slate-500">آخر مراجعة <bdi>{dmy(n.verifiedAt)}</bdi></p>
+      {n.contentSource?<p className="text-xs text-slate-500"><a href={n.contentSource.url} target="_blank" rel="noreferrer" className="font-bold text-brand underline">مصدر تعديل الملاحظة</a> · <bdi>{dmy(n.contentSource.date)}</bdi></p>:null}
+      <p className="text-xs text-slate-500">مراجعة البيانات الأصلية <bdi>{dmy(n.verifiedAt)}</bdi></p>
     </div>
   )
 }

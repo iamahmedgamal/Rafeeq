@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CalendarDays, ChevronDown } from 'lucide-react'
-import { HOLIDAYS_2026_REST, HOLIDAYS_2027, HOLIDAYS_LEFT_OUT } from '../data/egyptHolidays'
 import { isoToDmy } from '../utils/dateFormat'
+import {usePublishedHolidays} from '../utils/publishedAreas'
 
 const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربع', 'الخميس', 'الجمعة', 'السبت']
 const utc = iso => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10))
@@ -9,8 +9,9 @@ const cairoToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Ca
 
 export default function HolidaysCard() {
   const [open, setOpen] = useState(false)
+  const {holidays,holidaysLeftOut} = usePublishedHolidays()
   const today = cairoToday()
-  const all = [...HOLIDAYS_2026_REST, ...HOLIDAYS_2027].sort((a, b) => a.date.localeCompare(b.date))
+  const all = [...holidays].sort((a, b) => a.date.localeCompare(b.date))
   const upcoming = all.filter(h => h.date >= today)
   if (!upcoming.length) return null
   const next = upcoming[0]
@@ -20,18 +21,18 @@ export default function HolidaysCard() {
   return <div className="rounded-2xl border border-line bg-white px-3 py-1 shadow-sm dark:border-night-line dark:bg-night-2" data-testid="holidays-card">
     <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} className="flex min-h-11 w-full items-center gap-2 text-right">
       <CalendarDays size={18} aria-hidden="true" className="shrink-0 text-brand dark:text-mint" />
-      <span className="min-w-0 flex-1 truncate text-xs font-bold text-nile dark:text-white">{next.name}</span>
+      <span className="min-w-0 flex-1 truncate text-xs font-bold text-nile dark:text-white">{next.name} · {next.closes==='confirmed'?'مؤكدة بقرار':'التعطيل غير مؤكد'}</span>
       <span className="rf-num shrink-0 whitespace-nowrap text-xs font-semibold text-slate-600 dark:text-slate-300">· {isoToDmy(next.date)} · {when}</span>
       <ChevronDown size={16} aria-hidden="true" className={'shrink-0 text-slate-400 transition-transform ' + (open ? 'rotate-180' : '')} />
     </button>
     {open && <div className="mt-3 space-y-2 border-t border-line pt-3 dark:border-night-line">
       <ul className="space-y-1.5">
         {upcoming.map(h => <li key={h.date} className="flex items-start justify-between gap-2 text-xs">
-          <span className="min-w-0 font-bold text-nile dark:text-slate-100">{h.name}{h.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{h.note}</span>}</span>
+          <span className="min-w-0 font-bold text-nile dark:text-slate-100">{h.name} · {h.closes==='confirmed'?'مؤكدة بقرار':'التعطيل غير مؤكد'}{h.note && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{h.note}</span>}{h.contentSource&&<a href={h.contentSource.url} target="_blank" rel="noreferrer" className="block font-normal text-brand underline">مصدر التعديل · <bdi>{isoToDmy(h.contentSource.date)}</bdi></a>}</span>
           <span className="rf-num shrink-0 font-semibold text-slate-600 dark:text-slate-300">{dayName(h.date)} {isoToDmy(h.date)}</span>
         </li>)}
       </ul>
-      {!!HOLIDAYS_LEFT_OUT.length && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">تاريخها لسه ما اتعلنش: {HOLIDAYS_LEFT_OUT.join('، ')}.</p>}
+      {!!holidaysLeftOut.length && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">تاريخها لسه ما اتعلنش: {holidaysLeftOut.join('، ')}.</p>}
       <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">التواريخ دي حسب قائمة الإجازات الرسمية. يوم الإجازة الفعلي والتعطيل بيتأكدوا بقرار رسمي من مجلس الوزراء قبلها بوقت قصير، وممكن يتنقل لخميس. اتابع الإعلان الرسمي.</p>
     </div>}
   </div>

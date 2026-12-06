@@ -35,7 +35,20 @@ export const CONTENT_KINDS = Object.freeze({
   abroadService: { fields: { name: 'string', url: 'string' }, key: ['itemId'] },
   metroSubscription: { fields: { price: 'string', note: 'string' }, key: ['itemId'] },
   metroLine: { fields: { name: 'string', note: 'string' }, key: ['itemId'] },
-  metroStation: { fields: { note: 'string', lat: 'coordinate', lng: 'coordinate' }, key: ['itemId'] }
+  metroStation: { fields: { note: 'string', lat: 'coordinate', lng: 'coordinate' }, key: ['itemId'] },
+  // Our own copy and our own links. No source URL is invented for a sentence we wrote, so these kinds carry no
+  // sourceUrl/sourceDate requirement - the figure rule does not apply to a statement about ourselves.
+  independenceText: { fields: { textAr: 'string', textEn: 'string', shortAr: 'string', shortEn: 'string', checkAr: 'string', checkEn: 'string' }, key: ['itemId'], ownCopy: true },
+  officialSource: { fields: { name: 'string', nameEn: 'string', domain: 'string' }, key: ['itemId'] },
+  socialLink: { fields: { name: 'string', url: 'string' }, key: ['itemId'], ownCopy: true },
+  // Areas that carry times, dates or medical claims. These keep the source rule: the item's own sourceUrl and
+  // sourceDate are what let a reader check the sentence, so they are required as for any other factual override.
+  nileBusRoute: { fields: { departs: 'string', returns: 'string', duration: 'string' }, key: ['itemId'] },
+  nileBusNotice: { fields: { note: 'string', caveats: 'string' }, key: ['itemId'] },
+  vaccineEvidenceNote: { fields: { summary: 'string', limit: 'string' }, key: ['itemId'] },
+  // A holiday row is keyed by its date. Only a row that already exists can be corrected: adding a holiday is a
+  // cabinet decision, not a content edit, and an invented date is the one thing this card must never show.
+  holidayRow: { fields: { name: 'string', note: 'string', closes: 'holidayStatus' }, key: ['itemId'] }
 })
 const MAX_STR = 600
 const MAX_LIST = 20
@@ -54,15 +67,25 @@ export function validateOverrideItem(item) {
   const ids = {}
   for (const k of spec.key) { if (!SAFE_ID.test(String(item[k] || ''))) return null; ids[k] = item[k] }
   let url
-  try { url = new URL(item.sourceUrl) } catch { return null }
-  if (url.protocol !== 'https:') return null
-  if (!isValidIsoDate(item.sourceDate)) return null
+  if (spec.ownCopy) {
+    // A published sentence or link of ours still needs to be safe, just not sourced.
+    if (item.sourceUrl !== undefined || item.sourceDate !== undefined) {
+      try { url = new URL(item.sourceUrl) } catch { return null }
+      if (url.protocol !== 'https:') return null
+      if (!isValidIsoDate(item.sourceDate)) return null
+    }
+  } else {
+    try { url = new URL(item.sourceUrl) } catch { return null }
+    if (url.protocol !== 'https:') return null
+    if (!isValidIsoDate(item.sourceDate)) return null
+  }
   if (item.kind === 'variantLogistics' && (item.sourceDate > new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) || url.username || url.password)) return null
   const patch = {}
   for (const [field, type] of Object.entries(spec.fields)) {
     const v = item.patch?.[field]
     if (v === undefined) continue
-    if(type==='visaCosts'){
+    if(type==='holidayStatus'){if(!['expected','confirmed'].includes(v))return null;patch[field]=v}
+    else if(type==='visaCosts'){
       if(!Array.isArray(v)||!v.length||v.length>20)return null
       const rows=v.map(row=>{
         if(!row||typeof row!=='object'||Object.keys(row).some(k=>!['label','amount','kind','state','note'].includes(k)))return null
@@ -134,9 +157,14 @@ export function validateOverrideItem(item) {
       try { const site = new URL(patch.url); if (site.protocol !== 'https:' || site.username || site.password || site.port || /^[\d.]+$/.test(site.hostname) || site.hostname.includes(':')) return null } catch { return null }
     }
   }
+  const sourcedArea = ['nileBusRoute','nileBusNotice','vaccineEvidenceNote','holidayRow'].includes(item.kind)
+  if (sourcedArea && (item.sourceDate > new Date().toLocaleDateString('en-CA', {timeZone:'Africa/Cairo'}) || url.username || url.password)) return null
+  if (item.kind === 'holidayRow' && (!isValidIsoDate(item.itemId) || !officialHost(url.hostname) || !patch.closes)) return null
+  if (item.kind === 'vaccineEvidenceNote' && !(url.hostname === 'edaegypt.gov.eg' || url.hostname.endsWith('.edaegypt.gov.eg'))) return null
   if (!Object.keys(patch).length) return null
   if (Object.keys(item.patch || {}).some(f => !(f in spec.fields))) return null
-  return { kind: item.kind, ...ids, patch, sourceUrl: url.href, sourceDate: item.sourceDate }
+  // Our own copy carries no invented source: it is a statement about us, not a claim about the world.
+  return { kind: item.kind, ...ids, patch, ...(url ? { sourceUrl: url.href } : {}), ...(item.sourceDate ? { sourceDate: item.sourceDate } : {}) }
 }
 
 export function validateContentDocument(doc) {
@@ -226,9 +254,12 @@ export function validateAppContentPublication(input) {
     const spec = CONTENT_KINDS[item.kind]
     if (Object.keys(raw.patch).some(field => !Object.hasOwn(spec.fields, field))) return null
     const allowed = new Set(['kind', ...spec.key, 'patch', 'sourceUrl', 'sourceDate'])
-    if ([...allowed].some(key => !Object.hasOwn(raw, key)) || Object.keys(raw).some(key => !allowed.has(key)) || spec.key.some(key => typeof raw[key] !== 'string')) return null
-    const source = new URL(item.sourceUrl)
-    if (source.username || source.password || item.sourceUrl.length > 2048) return null
+    const required = spec.ownCopy ? ['kind',...spec.key,'patch'] : [...allowed]
+    if (required.some(key => !Object.hasOwn(raw, key)) || Object.keys(raw).some(key => !allowed.has(key)) || spec.key.some(key => typeof raw[key] !== 'string')) return null
+    if(item.sourceUrl){
+      const source = new URL(item.sourceUrl)
+      if (source.username || source.password || item.sourceUrl.length > 2048) return null
+    }
     const key = JSON.stringify([item.kind, ...spec.key.map(field => item[field])])
     if (seen.has(key)) return null
     seen.add(key)
@@ -345,4 +376,89 @@ export function mergeMetroStationOverrides(base, items) {
   const hits = validHits(items, 'metroStation')
   if (!hits.size) return base
   return base.map(station => { const hit = hits.get(metroStationRowId(station.name)); return hit ? { ...station, ...hit.patch, contentSource: source(hit) } : station })
+}
+
+
+// The areas that used to be compiled into the app. Each one reads the published key first and falls back to what
+// shipped in the build, so a screen can be corrected without a release.
+export function mergeIndependenceOverrides(base, items) {
+  const hit = (items || []).map(validateOverrideItem).filter(Boolean).find(item => item.kind === 'independenceText' && item.itemId === 'main')
+  return hit ? { ...base, ...hit.patch } : base
+}
+
+// A published official source is keyed by its domain, which is also what the list is sorted and de-duplicated by.
+export function mergeOfficialSourceOverrides(base, items) {
+  const hits = (items || []).map(validateOverrideItem).filter(Boolean).filter(item => item.kind === 'officialSource')
+  if (!hits.length) return base
+  const out = base.map(row => [...row])
+  const index = new Map(out.map((row, i) => [row[0], i]))
+  for (const hit of hits) {
+    const domain = hit.patch.domain || hit.itemId
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(domain)) continue
+    const row = [domain, hit.patch.name || out[index.get(domain)]?.[1] || domain, hit.patch.nameEn || out[index.get(domain)]?.[2] || domain]
+    if (index.has(domain)) out[index.get(domain)] = row
+    else { index.set(domain, out.length); out.push(row) }
+  }
+  return out
+}
+
+// Social profiles: the built-in four are defaults; a published key can rename, repoint or add one.
+export function mergeSocialLinkOverrides(base, items) {
+  const hits = (items || []).map(validateOverrideItem).filter(Boolean).filter(item => item.kind === 'socialLink')
+  if (!hits.length) return base
+  const out = base.map(row => ({ ...row }))
+  const index = new Map(out.map((row, i) => [row.name.toLowerCase(), i]))
+  for (const hit of hits) {
+    const name = hit.patch.name || hit.itemId
+    let url
+    try { url = new URL(hit.patch.url || '') } catch { continue }
+    if (url.protocol !== 'https:' || url.username || url.password) continue
+    const row = { ...(out[index.get(name.toLowerCase())] || {}), name, url: url.toString() }
+    if (index.has(name.toLowerCase())) out[index.get(name.toLowerCase())] = row
+    else { index.set(name.toLowerCase(), out.length); out.push(row) }
+  }
+  return out
+}
+
+
+// The Nile bus card: per-route times patched by route id, and the card's own note and caveats patched as a whole.
+export function mergeNileBusOverrides(base, items) {
+  const hits = (items || []).map(validateOverrideItem).filter(Boolean)
+  const routes = new Map(hits.filter(hit => hit.kind === 'nileBusRoute').map(hit => [hit.itemId, hit]))
+  const notice = hits.find(hit => hit.kind === 'nileBusNotice' && hit.itemId === 'main')
+  if (!routes.size && !notice) return base
+  return {
+    ...base,
+    ...(notice ? {...notice.patch, contentSource: {url:notice.sourceUrl,date:notice.sourceDate}} : {}),
+    routes: (base.routes || []).map(route => {
+      const hit = routes.get(route.id)
+      return hit ? { ...route, ...hit.patch, contentSource: { url: hit.sourceUrl, date: hit.sourceDate } } : route
+    })
+  }
+}
+
+// Vaccine evidence: the summary and the limits are what a parent reads before acting, so a published correction
+// keeps the reader's trail - the item's source replaces nothing, it is shown as where the correction came from.
+export function mergeVaccineEvidenceOverrides(base, items) {
+  const hits = (items || []).map(validateOverrideItem).filter(Boolean).filter(hit => hit.kind === 'vaccineEvidenceNote')
+  if (!hits.length) return base
+  const out = { ...base }
+  for (const hit of hits) {
+    const row = out[hit.itemId]
+    if (!row) continue
+    out[hit.itemId] = { ...row, ...hit.patch, contentSource: { url: hit.sourceUrl, date: hit.sourceDate } }
+  }
+  return out
+}
+
+
+// Holidays: rename or annotate an existing row, never invent one. The date is the key, so a row that is not already
+// in the built-in list cannot be created here.
+export function mergeHolidayOverrides(base, items) {
+  const hits = new Map((items || []).map(validateOverrideItem).filter(Boolean).filter(hit => hit.kind === 'holidayRow').map(hit => [hit.itemId, hit]))
+  if (!hits.size) return base
+  return base.map(row => {
+    const hit = hits.get(row.date)
+    return hit ? { ...row, ...hit.patch, cabinetDecreeNeeded:hit.patch.closes!=='confirmed', contentSource: { url: hit.sourceUrl, date: hit.sourceDate } } : row
+  })
 }
