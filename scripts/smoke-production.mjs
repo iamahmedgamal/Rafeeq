@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { crawlSite } from './crawl-site.mjs'
 
 // The app host, not the landing host: rafeeq-eg.vercel.app redirects to the landing site,
 // which prunes /services by design, so the smoke could never pass against it.
@@ -23,6 +24,15 @@ for(const route of routes){
   assert.match(await response.text(),/رفيق|Rafeeq/i,route)
   console.log('OK',route)
 }
+// Every internal link from the root has to answer 200 and must not be the 404 page. The route
+// list above only covers pages someone remembered to add; the crawl covers what is actually
+// linked, which is what a visitor follows.
+const crawlBase = process.env.SMOKE_CRAWL_BASE || base
+const crawl = await crawlSite(crawlBase, { log: message => console.log(message) })
+for (const failure of crawl.failures) console.error('BROKEN', failure)
+assert.equal(crawl.failures.length, 0, `Link crawl on ${crawlBase} found ${crawl.failures.length} broken page(s)`)
+console.log(`OK link crawl on ${crawlBase} → ${crawl.checked} page(s), none broken`)
+
 // The static manifest is the release floor (pinned by tests/liveBeta.test.mjs); the API is what
 // the app actually updates against. Only the API proves the Functions bundle landed, so check it
 // here rather than trusting the static file.
