@@ -5,7 +5,8 @@ import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
-import { loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
+import { loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
+import { PRAYER_COUNTRIES } from '../data/prayerCountries'
 import { syncAllWidgets } from '../utils/widgets'
 import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
@@ -178,6 +179,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const playingModeRef = useRef('')
 
   const [city, setCity] = useState(prayerCityPreference)
+  const [country, setCountry] = useState(prayerCountryPreference)
   // A saved value is either a governorate key (the original 27) or a town key that hangs under one.
   const cityGov = prayerTownGov(city) || city
   const cityTowns = prayerTownsFor(cityGov)
@@ -573,7 +575,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if(!cleared)throw Error('Old prayer notification cancellation failed')
       if(readCachedPrayerSchedule().rejectedLegacyGps)await syncAllWidgets()
       if(cancelled)return
-      const location=prayerLocation(city,pos)
+      // «مصر» in the country list means the governorate and town picker, not the country point.
+      const location=prayerLocation(city,pos,country==='EG'?'':country)
       const cache=readPrayerSchedule(location)
       apply(cache)
       const next=await loadPrayerSchedule(location)
@@ -586,7 +589,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       }
     }).catch(()=>{if(!cancelled)setPrayerError(true)}).finally(()=>{if(!cancelled)setLoadingPrayers(false)})
     return ()=>{cancelled=true}
-  }, [sub, city, prayerDateKey, prayerResume])
+  }, [sub, city, country, prayerDateKey, prayerResume])
 
   // Deny-state awareness for the prayers screen: re-read both permission states on open and on
   // returning from Android settings, so the grant cards below flip themselves without a reload.
@@ -1267,8 +1270,21 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
               </div>
               <div className="flex min-w-0 max-w-[48%] shrink flex-col gap-1">
+                <label htmlFor="rfq-prayer-country" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">الدولة</label>
+                <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={country} onChange={e => {
+                  const value = e.target.value
+                  setCountry(value)
+                  if (value) { ls.set('rafeeq_prayer_country', value); ls.set('rafeeq_prayer_city_mode', 'country'); setCity('') }
+                  else { ls.set('rafeeq_prayer_country', ''); ls.set('rafeeq_prayer_city_mode', 'auto') }
+                }} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                  <option value="">حسب موقعي</option>
+                  <option value="EG">مصر (محافظات ومدن)</option>
+                  {PRAYER_COUNTRIES.filter(([code]) => code !== 'EG').map(([code, ar]) => (
+                    <option key={code} value={code}>{ar}</option>
+                  ))}
+                </select>
                 <label htmlFor="rfq-prayer-gov" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
-                <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={cityGov} onChange={e => {const value=e.target.value;setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={country && country !== 'EG' ? '' : cityGov} onChange={e => {const value=e.target.value;setCountry('');ls.set('rafeeq_prayer_country','');setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                   <option value="">حسب موقعي</option>
                   {PRAYER_CITIES.map(([v, l]) => (
                     <option key={v} value={v}>{l}</option>
