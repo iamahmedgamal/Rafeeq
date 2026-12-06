@@ -13,6 +13,10 @@ import {auth,db} from './firebase'
 
 const slaBadge=t=>{if(!t?.ts?.seconds)return 'تاريخ الإنشاء مش متاح، مفيش تقييم SLA';const hrs=(Date.now()/1000-t.ts.seconds)/3600;return hrs>48?'تأخير +48س':hrs>24?'تنبيه +24س':'SLA ممتاز'}
 const when=t=>{const s=t?.seconds;if(!s)return '';const d=Date.now()/1000-s;if(d<60)return 'دلوقتي';if(d<3600)return Math.floor(d/60)+' د';if(d<86400)return Math.floor(d/3600)+' س';return dmyTime(new Date(s*1000),{time:false})}
+const TICKET_FILTERS=[['open','تحتاج رد'],['answered','تم الرد'],['closed','مغلقة'],['all','الكل']]
+const ticketFilterLabel=f=>(TICKET_FILTERS.find(([k])=>k===f)||['','الكل'])[1]
+const ticketEmptyTitle=(f,q)=>{const term=(q||'').trim();if(term)return `مفيش تذاكر مطابقة لـ«${term}»`;return f==='all'?'مفيش تذاكر في المحمّل':`مفيش تذاكر ${ticketFilterLabel(f)} في المحمّل`}
+const ticketEmptyBody=(f,q,loaded)=>{const term=(q||'').trim();if(term)return `البحث بيدوّر في المحمّل بس. امسح كلمة البحث تشوف تذاكر «${ticketFilterLabel(f)}»، أو جرّب كلمة تانية.`;if(!loaded)return 'مفيش تذاكر محمّلة من الخادم. جرّب «تحديث نطاق التذاكر».';if(f==='all')return `المحمّل ${loaded} تذكرة. جرّب «تحميل 100 تذكرة أقدم» أو نطاق «كل الهويات» لو المتوقع تذاكر أقدم.`;return `الفلتر الحالي «${ticketFilterLabel(f)}». فيه ${loaded} تذكرة محمّلة على حالات تانية؛ غيّر الفلتر تشوفها.`}
 const ST={open:['تحتاج رد','bg-amber-100 text-amber-900 dark:bg-amber-950/50 dark:text-amber-200'],answered:['تم الرد','bg-emerald-100 text-emerald-900 dark:bg-emerald-950/50 dark:text-mint'],closed:['مغلقة','bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200']}
 const CANNED=['شكراً لتواصلك معانا! هنراجع المعلومة ونحدّثها في أقرب وقت.','تم تحديث المعلومة في التطبيق، شكراً على ملاحظتك.','ممكن توضّح أكتر أو تبعتلنا لقطة شاشة عشان نفهم المشكلة؟','اقتراحك وصلنا وضفناه لقائمة التطوير، شكراً لمشاركتك.']
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
@@ -144,7 +148,7 @@ export default function AdminDesk({onOpenUser}){
     <Card title="نطاق قائمة التذاكر" className="mb-3"><label className="grid min-w-0 gap-1 text-xs">نطاق التذاكر<select aria-label="نطاق التذاكر" className={inp+' min-w-0 truncate text-ellipsis'} value={scope} disabled={busy||pageBusy||!!replyReview||!!stateReview||!!editReview} onChange={e=>readTickets(false,e.target.value)}><option value="dated">الأحدث المؤرخ،300 مباشر</option><option value="all">كل الهويات، يشمل بدون تاريخ</option></select></label><p className="text-xs">{scope==='all'?'ترتيب الهوية،100في الدفعة، من غير تحديث مباشر. غياب التاريخ مش معناه تذكرة جديدة.':'الأحدث300 مؤرخة بتحديث مباشر، والأقدم100في الدفعة. التذاكر بدون تاريخ مش ضمن ترتيب التاريخ.'}</p><div className="flex flex-wrap gap-2"><Button disabled={busy||pageBusy||!!replyReview||!!stateReview||!!editReview} onClick={()=>readTickets(false)}>تحديث نطاق التذاكر</Button>{pageError&&<Button disabled={busy||pageBusy} onClick={()=>readTickets(listRetry.current.append,listRetry.current.scope)}>إعادة نفس قراءة التذاكر</Button>}</div>{pageBusy&&<p role="status">جاري قراءة نطاق أو دفعة التذاكر…</p>}{pageError&&<p role="alert">{pageError}</p>}</Card>
     <fieldset disabled={pageBusy} className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
     <div className={'space-y-2 '+(sel?'hidden md:block':'')}>
-      <div className="flex flex-wrap gap-1.5">{[['open','تحتاج رد'],['answered','تم الرد'],['closed','مغلقة'],['all','الكل']].map(([k,l])=><button key={k} aria-pressed={f===k} onClick={()=>setF(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(f===k?'bg-nile text-white dark:bg-brand':'bg-white shadow-sm dark:bg-night-2 dark:text-line')}>{l}{k!=='all'&&listState==='ready'?` (${cnt(k)})`:''}</button>)}</div>
+      <div className="flex flex-wrap gap-1.5">{TICKET_FILTERS.map(([k,l])=><button key={k} aria-pressed={f===k} onClick={()=>setF(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(f===k?'bg-nile text-white dark:bg-brand':'bg-white shadow-sm dark:bg-night-2 dark:text-line')}>{l}{k!=='all'&&listState==='ready'?` (${cnt(k)})`:''}</button>)}</div>
       <Card title="فتح تذكرة بالهوية"><p className="text-xs">افتح تذكرة معروفة خارج الصفحات أو بدون تاريخ. بنقرأها من الخادم قبل فتح المحادثة، من غير تغيير الهوية.</p><label className="grid gap-1 text-xs">هوية التذكرة<input aria-label="هوية التذكرة للفتح" dir="ltr" className={inp} disabled={busy} value={lookupId} onChange={e=>setLookupId(e.target.value)}/></label><Button disabled={busy||!lookupId.trim()} onClick={()=>selectTicket(lookupId.trim())}>فتح التذكرة من الخادم</Button></Card>
       <input type="search" aria-label="البحث في التذاكر" className={inp} placeholder="بحث بالاسم أو البريد أو النص..." value={q} onChange={e=>setQ(e.target.value)}/>
       <p role="status" className="text-xs">محمّل {datedCount} تذكرة مؤرّخة{undatedCount?` و${undatedCount} بدون تاريخ ضمن المحمّل`:""}. المطابق {list.length}. {scope==='all'?'نطاق الهوية من غير تحديث مباشر.':'التذاكر القديمة المحمّلة مش باشتراك مباشر.'}</p>
@@ -157,11 +161,11 @@ export default function AdminDesk({onOpenUser}){
           <span className={'mt-1 inline-block rounded-lg px-2 py-0.5 text-[10px] font-bold '+st[1]}>{st[0]}</span></button>})}
               {listState==='loading'&&<p role="status" className="p-3 text-sm">جاري تحميل التذاكر…</p>}
         {listState==='error'&&<p role="alert" className="p-3 text-sm text-rose-700 dark:text-rose-300">التذاكر ما اتحمّلتش. اتأكد من الاتصال والصلاحيات.</p>}
-        {listState==='ready'&&!list.length&&<Card><Empty title="مفيش تذاكر مطابقة" body="جرّب فلتر تاني أو امسح كلمة البحث."/></Card>}
+        {listState==='ready'&&!list.length&&<Card><Empty title={ticketEmptyTitle(f,q)} body={ticketEmptyBody(f,q,datedCount)}/></Card>}
       </div>
     </div>
     <div className={sel?'':'hidden md:block'}>
-      {!cur?<p className="rounded-2xl bg-white p-6 text-sm text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">اختار محادثة من القائمة.</p>:
+      {!cur?<p className="rounded-2xl bg-white p-6 text-sm text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">{list.length?'اختار محادثة من القائمة.':'مفيش تذاكر في الفلتر الحالي، فمفيش محادثة تتفتح. غيّر الفلتر أو امسح البحث.'}</p>:
       <div className="space-y-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div><button className="mb-1 text-xs underline md:hidden" disabled={busy||!!replyReview} onClick={()=>{if(abandonReply()){setDraft('');setEditing(null);setSel(null)}}}>رجوع للقائمة</button>
