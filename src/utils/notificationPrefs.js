@@ -255,12 +255,12 @@ function playWebAudioFallback(freqs = [523.25, 659.25, 783.99], dur = 0.22) {
   }
 }
 
-export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='voice',onEnded,prayerKey='Fajr'){
+export async function previewAdhanSound(muezzinId='cairo_abdulbasit',style='voice',onEnded,prayerKey='Fajr',overrideUrl=''){
   stopAdhanPreview()
   if(style==='silent')return {ok:false,reason:'silent'}
   const remote=getRemoteAudioConfig()
   const pv=PRAYER_VOICES[prayerKey]||PRAYER_VOICES.Fajr
-  const candidates=[remote?.prayerAudioOverrides?.[prayerKey],pv.url].filter(Boolean)
+  const candidates=[String(overrideUrl||'').trim(),remote?.prayerAudioOverrides?.[prayerKey],pv.url].filter(Boolean)
   for(const src of candidates){
     try{
       const audio=new Audio(src)
