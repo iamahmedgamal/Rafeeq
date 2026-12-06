@@ -141,6 +141,7 @@ export default function AdminProfileAssets() {
       {message&&<p role="status" className="mt-2 text-sm">{message}</p>}
     </Card>
     <Card title="الإصدارات">
+      {historyState==='ready'&&!history.length&&<p className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">مفيش إصدارات محفوظة لسه · الاستوديو شغال بالأصول الأساسية.</p>}
       <p className="text-xs">محمّل {history.length} إصدار،15في الدفعة. ترتيب تاريخ النشر والهوية. السجل بدون تاريخ نشر مش ضمن القراءة، والدفعات مش لقطة ثابتة. تحميل التاريخ مش بيستبدل المسودة.</p><div className="my-2 flex flex-wrap gap-2"><Button disabled={historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الإصدارات</Button>{historyMore&&<Button disabled={historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 15 إصدار إضافي</Button>}</div>{historyState==='loading'&&<p role="status">جاري قراءة تاريخ الإصدارات…</p>}{historyState==='error'&&<p role="alert">التاريخ ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}
       {history.map(row=><div key={row.id} className="flex flex-wrap items-center gap-2 text-sm"><span className="min-w-0"><bdi className="block">{row.publishedAt}</bdi><bdi className="block break-all text-xs">{row.id}</bdi></span><Button disabled={busy||version===row.id} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
     </Card>
