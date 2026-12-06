@@ -121,11 +121,12 @@ export default function AdminProfileAssets() {
       else setReviewError(result.error||'تعذر الحفظ. ألغِ المراجعة وحدّث المصدر قبل المحاولة.')
     }finally{lock.current=false;setBusy(false)}
   }
+  const startersMissing=starters.filter(item=>!assets.some(row=>row.id===item.id)).length
   return <div className="space-y-4">
     <PageHeader title="استوديو أصول البروفايل" subtitle="اختار صورة أو إطار أو خلفية. التطبيق بيقصّ الصورة من النص ويظبط مقاسها قبل المعاينة." actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){setDraft(empty);refresh()}}}>تحديث</Button>}/>
     <fieldset disabled={busy||loading||!!review} className="min-w-0 space-y-4">
     <Card title="الأصول">
-      <div className="flex flex-wrap gap-2"><Button onClick={()=>choose(null)}>أصل جديد</Button><Button disabled={busy||version===null||starters.every(item=>assets.some(row=>row.id===item.id))} onClick={addStarters}>أضف مجموعة النيل كمسودات</Button>{assets.map(row=><Button key={row.id} onClick={()=>choose(row)}>{row.name} · {row.enabled?'منشور':'مسودة'}</Button>)}</div>
+      <div className="flex flex-wrap gap-2"><Button onClick={()=>choose(null)}>أصل جديد</Button><Button disabled={busy||version===null||!startersMissing} onClick={addStarters}>{`أضف مجموعة النيل كمسودات (${startersMissing} من ${starters.length} لسه مش مضافة)`}</Button>{assets.map(row=><Button key={row.id} onClick={()=>choose(row)}>{row.name} · {row.enabled?'منشور':'مسودة'}</Button>)}</div>
     </Card>
     <Card title="تحرير ومعاينة">
       <div className="grid gap-3 sm:grid-cols-2">
