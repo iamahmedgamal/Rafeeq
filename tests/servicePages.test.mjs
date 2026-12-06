@@ -1,0 +1,126 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import vm from 'node:vm'
+import { execFileSync } from 'node:child_process'
+import { BUILTIN } from '../src/data/services.js'
+
+// The pages are generated, so the checks run against a real generation into a temp directory.
+const repo = path.dirname(path.dirname(new URL(import.meta.url).pathname))
+const out = fs.mkdtempSync(path.join(os.tmpdir(), 'rafeeq-seo-'))
+execFileSync(process.execPath, [path.join(repo, 'scripts/gen-seo.mjs')], { cwd: out, encoding: 'utf8' })
+const page = id => fs.readFileSync(path.join(out, 'public/services', id, 'index.html'), 'utf8')
+const simple = id => fs.readFileSync(path.join(out, 'public', id, 'index.html'), 'utf8')
+const ids = fs.readdirSync(path.join(out, 'public/services'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
+const NO_NUMBERS = 'لم نعرض أرقام المرجع القديم'
+const services = BUILTIN.filter(s => s && s.id && s.name)
+const slug = s => String(s.id).replace(/[^a-zA-Z0-9-_]/g, '-')
+
+test('the electricity page states the published tariff instead of saying it shows no numbers', () => {
+  const html = page('electricity-tariff')
+  assert.doesNotMatch(html, new RegExp(NO_NUMBERS), 'the fees slot still claims it shows no figures')
+  assert.match(html, /تعريفة أبريل 2026/)
+  assert.match(html, /68 قرشًا للك\.و\.س/, 'the first residential tier is missing')
+  assert.match(html, /مسجلة في 05\/12\/2026/, 'the fees slot does not carry the recorded date')
+  assert.match(html, /egyptera\.org/, 'the fees slot does not link its source')
+  assert.match(html, /مش منشور على موقعها/, 'the fees slot does not say later changes are unpublished')
+})
+
+test('the passport page prints the one fee line the app prints', () => {
+  const line = 'الرسم المنشور 705 جنيه، و1155 لبدل الفاقد أو التالف. العاجل +100 ونفس اليوم +500. راجع الجوازات قبل الدفع.'
+  assert.match(page('passport'), new RegExp(line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+  // One wording, two surfaces: the app's own sentence must be the same string, not a copy that drifted.
+  assert.ok(fs.readFileSync(path.join(repo, 'src/App.jsx'), 'utf8').includes(line), 'App.jsx no longer prints this sentence')
+  assert.equal(fs.readFileSync(path.join(repo, 'src/data/services.js'), 'utf8').split(line).length - 1, 1, 'the sentence must exist once in the data')
+})
+
+test('a service with no published figure still says why it has none', () => {
+  const html = page('id-card')
+  assert.match(html, new RegExp(NO_NUMBERS))
+})
+
+test('no page both disclaims its numbers and shows them', () => {
+  for (const s of services) {
+    const html = page(slug(s))
+    const publishable = (Array.isArray(s.fees) ? s.fees : []).some(f => f && (f.state === 'current' || f.state === 'undated') && String(f.price || '').trim())
+    const showsNumbers = publishable || String(s.feesLine || '').trim()
+    assert.equal(html.includes(NO_NUMBERS), !showsNumbers, s.id + ': disclaimer and published figures disagree')
+  }
+})
+
+test('every service page carries a last-checked line under its heading', () => {
+  for (const s of services) {
+    const html = page(slug(s))
+    assert.match(html, /<h1>[^<]*<\/h1>\s*<p class="note">آخر مراجعة: [^<]+<\/p>/, s.id + ': no last-checked line under the H1')
+  }
+})
+
+test('the directory carries a filter field and keeps every service link', () => {
+  const html = fs.readFileSync(path.join(out, 'public/services/index.html'), 'utf8')
+  assert.match(html, /<input class="svc-filter" id="svc-filter" type="search"[^>]*aria-label="فلتر الخدمات بالاسم">/)
+  assert.match(html, /<ul id="svc-list">/)
+  assert.match(html, /<script src="\/services\/filter\.js" defer><\/script>/)
+  assert.match(html, /<p class="note" id="svc-none" hidden>/)
+  assert.equal(html.split('<li>').length - 1, services.length, 'the list must keep every service')
+  assert.ok(fs.existsSync(path.join(repo, 'public/services/filter.js')), 'the filter script is not in public/')
+})
+
+// The filter runs on the real script against a minimal stand-in for the generated list.
+function filter(names) {
+  const input = { value: '', handlers: {}, addEventListener(type, fn) { this.handlers[type] = fn } }
+  const list = { children: names.map(name => ({ textContent: name, hidden: false })) }
+  const none = { hidden: true }
+  const document = { getElementById: id => (id === 'svc-filter' ? input : id === 'svc-list' ? list : id === 'svc-none' ? none : null) }
+  vm.runInNewContext(fs.readFileSync(path.join(repo, 'public/services/filter.js'), 'utf8'), { document })
+  return {
+    none,
+    type(query) {
+      input.value = query
+      input.handlers.input()
+      return list.children.filter(row => !row.hidden).map(row => row.textContent)
+    }
+  }
+}
+
+test('the filter narrows on the name and ignores alef and ta-marbuta spelling', () => {
+  const list = ['جواز السفر', 'بطاقة الرقم القومي', 'أسعار الكهرباء للمنازل']
+  const f = filter(list)
+  assert.deepEqual(f.type('جواز'), ['جواز السفر'])
+  assert.deepEqual(f.type('بطاقه'), ['بطاقة الرقم القومي'], 'a typed ta-marbuta must match a written one')
+  assert.deepEqual(f.type('اسعار'), ['أسعار الكهرباء للمنازل'], 'a typed alef must match a hamza alef')
+  assert.deepEqual(f.type('مفيش'), [])
+  assert.equal(f.none.hidden, false, 'the empty line must show when nothing matches')
+  assert.deepEqual(f.type(''), list, 'clearing the field must restore the whole list')
+  assert.equal(f.none.hidden, true)
+})
+
+test('the transit and schools pages name the app, not a city directory', () => {
+  const pairs = [
+    ['transit', 'دليل المواصلات داخل تطبيق رفيق', 'دليل المواصلات داخل تطبيق رفيق'],
+    ['schools', 'دليل المدارس داخل تطبيق رفيق', 'دليل المدارس']
+  ]
+  for (const [id, title, h1] of pairs) {
+    const html = simple(id)
+    assert.ok(html.includes(`<title>${title} | رفيق</title>`), id + ': the tab title is not ' + title)
+    assert.ok(html.includes(`<h1>${h1}</h1>`), id + ': the heading is not ' + h1)
+    assert.ok(!/القاهرة والجيزة<\/title>|في مصر<\/title>/.test(html), id + ': the tab title still carries a place name')
+  }
+})
+
+test('the electricity page carries each published rate once, in the fees slot only', () => {
+  const html = page('electricity-tariff')
+  const count = figure => (html.match(new RegExp('(^|[^0-9])' + figure.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length
+  for (const figure of ['68 قرشًا', '78 قرشًا', '95 قرشًا', '155 قرشًا', '195 قرشًا', '210 قروش', '258 قرشًا', '2.74']) {
+    assert.equal(count(figure), 1, figure + ' appears more than once on the page')
+  }
+})
+
+test('the schools description keeps the substance and drops the place names', () => {
+  const html = simple('schools')
+  const desc = html.match(/<meta name="description" content="([^"]*)"/)[1]
+  assert.equal(desc, 'شروط التقديم والتحويل للمدارس داخل تطبيق رفيق.')
+  assert.ok(!/القاهرة|الجيزة|في مصر/.test(desc), 'the description still names a place')
+  assert.ok(desc.includes('التقديم') && desc.includes('التحويل'), 'the description lost the substance')
+})

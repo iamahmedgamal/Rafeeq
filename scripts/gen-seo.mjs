@@ -18,7 +18,8 @@ main{max-width:760px;margin:0 auto;padding:24px 18px}a{color:#168B78;font-weight
 h1{font-size:26px;margin:.2em 0}h2{font-size:18px;margin-top:1.4em}li{margin:.3em 0}
 .card{background:#fff;border:1px solid #dfe8e5;border-radius:18px;padding:16px;margin:12px 0}
 .cta{display:inline-block;background:#168B78;color:#fff;border-radius:14px;padding:10px 22px;text-decoration:none}
-.note{font-size:12px;color:#5b6b6e}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}`
+.note{font-size:12px;color:#5b6b6e}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.svc-filter{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #dfe8e5;border-radius:12px;font:inherit;background:#fff;color:inherit;margin:0 0 12px}`
 
 function page({ path, title, desc, body }) {
   const url = `${ORIGIN}${path}`
@@ -43,15 +44,39 @@ function write(path, html) {
 const urls = ['/']
 const list = BUILTIN.filter(s => s && s.id && s.name)
 
+const reviewDate = s => s.checkedAt || s.verifiedAt || s.legacyVerifiedAt || ''
+
+// The fees slot states only what the page can stand behind, and never prints "we show no numbers" above
+// numbers it does show. Three cases, in order: a fee the source publishes row by row; one published line
+// that the app prints too (feesLine), so both surfaces give one answer; the published figures with the
+// reference they came from. A page with nothing publishable keeps the sentence that says so.
+function feesSection(s) {
+  const verified = verifiedGuideFees(s)
+  if (verified.length) return `<h2>رسوم لها دليل مستقل</h2><ul>${verified.map(f => `<li>${esc(f.label)}: ${esc(f.price)} · <a href="${esc(f.sourceUrl)}" rel="nofollow noopener">مصدر الرسم</a> · ${esc(f.sourceDate)}</li>`).join('')}</ul>`
+  const line = String(s.feesLine || '').trim()
+  if (line) return `<h2>الرسوم</h2><p>${esc(line)}</p>`
+  const all = Array.isArray(s.fees) ? s.fees : []
+  const rows = all.filter(f => f && (f.state === 'current' || f.state === 'undated') && String(f.label || '').trim() && String(f.price || '').trim())
+  if (!rows.length) return '<h2>الرسوم</h2><p>غير مؤكدة في هذه الصفحة. لم نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية.</p>'
+  const basis = String(s.feesBasis || '').trim() || (rows.every(f => f.state === 'current') ? 'الرسوم المنشورة على الجهة الرسمية' : 'أرقام منشورة على صفحة الجهة من غير تاريخ')
+  const date = reviewDate(s)
+  const sourceLink = isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''
+  const caveat = rows.some(f => f.state !== 'current')
+    ? 'الأرقام دي منشورة على صفحة الجهة، والصفحة نفسها مش مؤرخة، فاتأكد من الرسم عند الجهة قبل الدفع.'
+    : 'كل الأرقام دي منشورة على الجهة الرسمية، وأي تغيير معلن بعد كده ومش منشور على موقعها مش داخل فيها.'
+  const withheld = all.length > rows.length ? '<p class="note">فيه بنود تانية على الصفحة من غير رقم منشور، فسأل الجهة عنها.</p>' : ''
+  return `<h2>الرسوم</h2><p class="note">${esc(basis)} · ${esc(s.source || '')}${date ? ` · مسجلة في ${esc(dmy(date))}` : ''}${sourceLink}</p><ul>${rows.map(f => `<li>${esc(f.label)}: ${esc(f.price)}</li>`).join('')}</ul><p class="note">${caveat}</p>${withheld}`
+}
+
 for (const s of list) {
   const p = `/services/${slug(s)}/`
-  const fees = verifiedGuideFees(s).map(f => `<li>${esc(f.label)}: ${esc(f.price)} · <a href="${esc(f.sourceUrl)}" rel="nofollow noopener">مصدر الرسم</a> · ${esc(f.sourceDate)}</li>`).join('')
   const body = `<h1>${esc(s.name)}</h1>
+<p class="note">آخر مراجعة: ${reviewDate(s) ? esc(dmy(reviewDate(s))) : 'مش مسجلة على الصفحة دي'}</p>
 <p class="card"><strong>مرجع أولي، مش تأكيد حالي:</strong> بعض الأوراق والخطوات من بيانات قديمة أو جزئية. تأكد من الجهة المختصة قبل تجهيز الأوراق أو دفع أي مبلغ. تاريخ إنشاء الصفحة مش تاريخ تحقق جديد من كل بند.</p>
 ${s.online ? `<p>${esc(s.online)}</p>` : ''}
 ${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : `<p>لم تُدرج الجهة الأوراق المطلوبة في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
 ${(s.steps || []).length ? `<h2>الخطوات</h2><ol>${(s.steps || []).map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : `<p>لم تُدرج الجهة الخطوات في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
-${fees ? `<h2>رسوم لها دليل مستقل</h2><ul>${fees}</ul>` : '<h2>الرسوم</h2><p>غير مؤكدة في هذه الصفحة. لم نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية.</p>'}
+${feesSection(s)}
 ${s.note ? `<p class="card">${esc(s.note)}</p>` : ''}
 <p class="note">المصدر المسجل: ${esc(s.source || '')}${s.checkedAt || s.verifiedAt ? ` · تاريخ مسجل للمرجع، لا لكل حقل: ${esc(dmy(s.checkedAt || s.verifiedAt))}` : ''}${isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''}</p>`
   write(p, page({ path: p, title: s.name, desc: `مرجع أولي لأوراق وخطوات ${s.name} في مصر. تأكد من المتطلبات والرسوم من الجهة المختصة قبل أي إجراء.`.slice(0, 160), body }))
@@ -61,7 +86,11 @@ ${s.note ? `<p class="card">${esc(s.note)}</p>` : ''}
 write('/services/', page({
   path: '/services/', title: 'دليل الخدمات الحكومية في مصر',
   desc: 'مرجع أولي لأوراق وخطوات خدمات مصر: البطاقة، جواز السفر، رخصة القيادة، الفيش، والمزيد. الرسوم والمتطلبات تحتاج تأكيد الجهة المختصة.',
-  body: `<h1>دليل الخدمات الحكومية في مصر</h1><ul>${list.map(s => `<li><a href="/services/${slug(s)}/">${esc(s.name)}</a></li>`).join('')}</ul>`
+  body: `<h1>دليل الخدمات الحكومية في مصر</h1>
+<input class="svc-filter" id="svc-filter" type="search" inputmode="search" autocomplete="off" placeholder="فلتر الخدمات بالاسم" aria-label="فلتر الخدمات بالاسم">
+<ul id="svc-list">${list.map(s => `<li><a href="/services/${slug(s)}/">${esc(s.name)}</a></li>`).join('')}</ul>
+<p class="note" id="svc-none" hidden>مفيش خدمة بالاسم ده.</p>
+<script src="/services/filter.js" defer></script>`
 }))
 urls.push('/services/')
 
@@ -70,8 +99,8 @@ urls.push('/services/')
 const licencesAbout = JSON.parse(readFileSync(new URL('../src/data/licences.json', import.meta.url), 'utf8')).about
 
 const simple = [
-  ['/transit/', 'دليل المواصلات في مصر', 'مترو القاهرة والقطار الكهربائي والمونوريل والأتوبيس الترددي والقطارات والسوبر جيت.', '<h1>دليل المواصلات في مصر</h1><p>تصفح أدلة المترو والقطار الكهربائي والمونوريل والأتوبيس الترددي، وقراءات قطارات مرتبطة بتاريخها داخل تطبيق رفيق. التغطية والمواعيد والأسعار مش كلها متحققة أو لحظية؛ راجع المشغل قبل السفر.</p><p class="note">مصادر وروابط المراجعة وحدود التحقق موجودة في الشاشات ذات الصلة داخل التطبيق.</p>'],
-  ['/schools/', 'دليل المدارس في القاهرة والجيزة', 'ابحث عن مدارس القاهرة والجيزة وشروط التقديم والتحويل داخل تطبيق رفيق.', '<h1>دليل المدارس</h1><p>تصفح دليل المدارس وبوابات التقديم داخل تطبيق رفيق. بعض الحقول لها مصدر مستقل وبعضها لسه محتاج تأكيد، ومش كل مدرسة لها هاتف أو موقع دقيق متحقق.</p><p class="note">المصادر تشمل صفحات رسمية وأدلة مرجعية. المصدر والتاريخ وحدود كل حقل موضحين حيث تتوفر الأدلة.</p>'],
+  ['/transit/', 'دليل المواصلات داخل تطبيق رفيق', 'مترو القاهرة والقطار الكهربائي والمونوريل والأتوبيس الترددي والقطارات والسوبر جيت.', '<h1>دليل المواصلات داخل تطبيق رفيق</h1><p>تصفح أدلة المترو والقطار الكهربائي والمونوريل والأتوبيس الترددي، وقراءات قطارات مرتبطة بتاريخها داخل تطبيق رفيق. التغطية والمواعيد والأسعار مش كلها متحققة أو لحظية؛ راجع المشغل قبل السفر.</p><p class="note">مصادر وروابط المراجعة وحدود التحقق موجودة في الشاشات ذات الصلة داخل التطبيق.</p>'],
+  ['/schools/', 'دليل المدارس داخل تطبيق رفيق', 'شروط التقديم والتحويل للمدارس داخل تطبيق رفيق.', '<h1>دليل المدارس</h1><p>تصفح دليل المدارس وبوابات التقديم داخل تطبيق رفيق. بعض الحقول لها مصدر مستقل وبعضها لسه محتاج تأكيد، ومش كل مدرسة لها هاتف أو موقع دقيق متحقق.</p><p class="note">المصادر تشمل صفحات رسمية وأدلة مرجعية. المصدر والتاريخ وحدود كل حقل موضحين حيث تتوفر الأدلة.</p>'],
   ['/help/', 'مساعدة رفيق', 'أسئلة وإجابات عن استخدام تطبيق رفيق.', '<h1>مساعدة</h1><h2>هل التطبيق مجاني؟</h2><p>نعم، الخدمات الأساسية مجانية، وبرو اختياري وحدود مزاياه موضحة داخل التطبيق.</p><h2>هل مستندات الخزنة ترفع للإنترنت؟</h2><p>لا، صور المستندات تبقى على جهازك. التشفير مرتبط بتفعيل قفل الخزنة برقم سري؛ بعض الملفات القديمة غير المقفلة قد تكون محفوظة من غير تشفير.</p><h2>كيف أبلغ عن معلومة خاطئة؟</h2><p>من داخل التطبيق عبر «تواصل معنا».</p><p><a href="/privacy">الخصوصية</a> · <a href="/delete-account">حذف الحساب وحدوده</a></p>'],
   ['/about/', 'عن رفيق', 'رفيق تطبيق مصري مستقل يجمع الخدمات الحكومية والمواصلات والعبادات في مكان واحد.', '<h1>عن رفيق</h1><p>رفيق تطبيق مجاني يساعدك في الخدمات الحكومية والمواصلات والمصحف. معاك في كل خطوة.</p><p><a href="' + licencesAbout.page + '/">التراخيص والنسب</a></p>']
 ]

@@ -11,13 +11,23 @@ test('static guides require independent dated HTTPS fee evidence, not a service-
   assert.deepEqual(verifiedGuideFees(null),[])
 })
 
-test('all generated service guides withhold legacy fees and separate reference dates from field verification', () => {
+test('all generated service guides print only published figures and keep reference dates separate from field verification', () => {
   for(const service of BUILTIN.filter(s=>s?.id&&s.name)){
     const html=fs.readFileSync(new URL(`../public/services/${service.id}/index.html`,import.meta.url),'utf8')
     assert.ok(html.includes('مرجع أولي، مش تأكيد حالي'),service.id)
-    assert.ok(!html.includes('آخر مراجعة:'),service.id)
-    if(!verifiedGuideFees(service).length)assert.ok(html.includes('غير مؤكدة في هذه الصفحة'),service.id)
-    for(const fee of service.fees||[])if(!verifiedGuideFees(service).includes(fee))assert.ok(!html.includes(`<li>${fee.label}: ${fee.price}</li>`),service.id)
+    // A page-level review date is shown, and it never claims to be a per-field check: the recorded
+    // reference date keeps its own line, and a page with no date says so instead of going without.
+    assert.match(html,/<p class="note">آخر مراجعة: (مش مسجلة على الصفحة دي|\d{2}\/\d{2}\/\d{4})<\/p>/,service.id)
+    const line=String(service.feesLine||'').trim()
+    const published=(service.fees||[]).filter(f=>f&&(f.state==='current'||f.state==='undated')&&String(f.price||'').trim())
+    // The fees slot prints figures only where a published reference names them, and otherwise says it has none.
+    assert.equal(html.includes('غير مؤكدة في هذه الصفحة'),!line&&!published.length,service.id)
+    for(const fee of service.fees||[]){
+      const row=`<li>${fee.label}: ${fee.price}</li>`
+      if(line)continue
+      if(fee.state==='current'||fee.state==='undated')assert.ok(html.includes(row),service.id+' must print its published figure')
+      else assert.ok(!html.includes(row),service.id+' must not print an unconfirmed figure')
+    }
     const ld=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1]
     assert.ok(ld,service.id);assert.equal(JSON.parse(ld)['@type'],'WebPage')
   }

@@ -43,8 +43,15 @@ test('electricity-tariff keeps every household fee line and appends the code met
   assert.equal(last.state,'current')
 })
 
-test('electricity-tariff note carries the published flat price and the certificate caveat',()=>{
-  assert.ok(row.note.includes('274 قرشًا'))
+test('the electricity note carries no published rate and the fees slot carries the flat price',()=>{
+  // One place for a number: the note states no price at all, and the fees slot states the flat one.
+  for(const rate of ['68','78','95','155','195','210','258','274','2.74'])assert.ok(!row.note.includes(rate),'the note repeats the published figure '+rate)
+  const html=readFileSync(new URL('../public/services/electricity-tariff/index.html',import.meta.url),'utf8')
+  const start=html.indexOf('<h2>الرسوم</h2>'),slot=html.slice(start,html.indexOf('</ul>',start))
+  assert.ok(start>-1&&slot.length,'the fees slot is missing from the generated page')
+  assert.ok(slot.includes('عداد كودي'),'the fees slot lost the code-meter row')
+  assert.ok(slot.includes('2.74'),'the fees slot lost the flat price in pounds')
+  assert.ok(slot.includes('274'),'the fees slot lost the flat price in piasters')
   assert.ok(row.note.includes('شهادة موافقة على توصيل المرافق'))
   assert.ok(row.note.includes('6 سبتمبر 2026'))
   assert.ok(row.note.includes('بدون شرائح')||row.note.includes('من غير شرائح'))
