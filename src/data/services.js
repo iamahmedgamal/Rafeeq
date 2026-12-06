@@ -2472,7 +2472,7 @@ export const BUILTIN=[
     "office": "محطات الوقود ومستودعات البوتاجاز؛ الأسعار معلنة من وزارة البترول والثروة المعدنية",
     "sourceUrl": "https://www.petroleum.gov.eg/ar-eg/media-center/news/news-pages/Pages/mop_10032026_02.aspx",
     "sourceTitle": "وزارة البترول والثروة المعدنية: بيان أسعار المنتجات البترولية اعتبارًا من 10 مارس 2026",
-    "checkedAt": "2026-12-03",
+    "checkedAt": "2026-12-06",
     "checkedFields": [
       "homepage-price-table-2026-12-03",
       "gasoline-95-92-80-prices",
