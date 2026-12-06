@@ -18,7 +18,7 @@ test('each kind is dated by its own set, never by the scalar pair', () => {
 })
 
 test('the two sets really do disagree in this snapshot, so the rule has teeth', () => {
-  assert.notEqual(idx.meta.travelDate, idx.meta.sets.trains.travelDate)
+  assert.notEqual(idx.meta.sets.buses.travelDate, idx.meta.sets.trains.travelDate)
   assert.ok(priceSets(idx).disagree)
 })
 

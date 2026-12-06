@@ -6,16 +6,17 @@ pickers from the index, and loads a chunk only for the file the index names.
 
 ## Rules when refreshing a snapshot
 
-1. Write the chunks and the index in the same pass, with the same `meta.travelDate` and
-   `meta.fetchedAt`. An index from an older snapshot points at rows that are no longer
+1. Write the chunks and the index in the same pass, with the same per-set dates in `meta.sets`
+   (`travelDate`, `fetchedAt`, and `fetchedFrom`/`fetchedTo` when a set was read across more than one day). An index from an older snapshot points at rows that are no longer
    there, and the component will show the old date over new prices.
 2. After writing the index, check origin coverage: every `originAr` that appears in the
    chunks must be listed under `buses.origins` (or `trains.origins`), and every
    destination under that origin. A row whose origin is missing from the index exists in
    the data but can never be selected, which looks like coverage and is not.
-3. Do not change the localStorage version key. The component keys its cache on
-   `${meta.travelDate}|${meta.fetchedAt}` and evicts other versions, so a new snapshot
-   cannot serve old prices under a new date line. Reusing the old version string breaks that.
+3. Do not change the localStorage version key. The component keys its cache on the section's own
+   set (`travelDate|fetchedFrom|fetchedTo` from `meta.sets`) and evicts other versions, so a new
+   snapshot cannot serve old prices under a new date line, and the two sections never share a key.
+   Reusing the old version string breaks that.
 
 ## The example to keep in mind
 
@@ -31,3 +32,10 @@ The metro map image the app displays (`<img src="/cairo-metro-map-2024.jpg">` in
 `https://www.cairometro.gov.eg/images/2020-9.jpg` (linked from `https://www.cairometro.gov.eg/ar/Maps`),
 dated 2020-09 by its own filename and therefore behind the network we hold, so it is a reference
 only and nothing in the app should claim it as the official map.
+
+## Reviewer note: compare the two levels, not each level against itself
+
+The 2026-12-06 defect: every row carried its own correct dates, and `routePriceLabel` printed them per row, so the
+row label was honest. The section header above it printed the top-level scalar dates, which were the bus values, so
+the same screen said 2026-12-07 over rows dated 2026-12-02. A review that checked either level alone passed it.
+When a screen prints a date, check the row label and the section header against each other.
