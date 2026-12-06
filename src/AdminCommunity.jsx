@@ -16,6 +16,10 @@ import AvatarSvg from './components/AvatarSvg'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-navy dark:border-night-line dark:bg-night dark:text-line'
+const COMMUNITY_STATUS_LABELS = { active: 'منشور', hold: 'معلّق للمراجعة', hidden: 'مخفي', deleted: 'محذوف', deleted_by_user: 'حذفه المستخدم' }
+const REPORT_REASON_LABELS = { spam: 'إعلان أو سبام', abuse: 'ألفاظ غير لائقة أو إساءة', misleading: 'معلومة مضللة أو غير صحيحة', personal_info: 'نشر أرقام هواتف أو بيانات شخصية' }
+const REPORT_STATUS_LABELS = { open: 'مفتوح', resolved: 'اتحل' }
+const codeLabel = (map, code) => map[code] || code
 
 export default function AdminCommunity({ onInspectUser }) {
   const [sub, setSub] = useState('posts')
@@ -387,7 +391,7 @@ export default function AdminCommunity({ onInspectUser }) {
               {commentHistory[p.id]?.open&&<section aria-label="سجل تعليقات المنشور" className="space-y-2 rounded-xl border border-line p-3">
                 <p className="text-slate-500">سجل للإدارة فقط.50 تعليق في الدفعة بترتيب الهوية، مش الأحدث، بما فيها اللي من غير تاريخ. العرض ده مش بيعيد نشر أي تعليق.</p>
                 {(commentHistory[p.id].rows||[]).map(c=><article key={c.id} className="rounded-lg bg-slate-50 p-3 dark:bg-night">
-                  <p className="font-bold"><bdi>{c.authorName||c.authorUsername||c.uid}</bdi> · <span>{c.status||'غير محدد'}</span>{c.deletedByUser&&<span> · حذفه المستخدم</span>}</p>
+                  <p className="font-bold"><bdi>{c.authorName||c.authorUsername||c.uid}</bdi> · <span title={c.status||''}>{c.status?codeLabel(COMMUNITY_STATUS_LABELS,c.status):'غير محدد'}</span>{c.deletedByUser&&<span> · حذفه المستخدم</span>}</p>
                   {c.parentCommentId&&<p className="text-slate-500">رد على تعليق: <bdi>{c.parentCommentId}</bdi></p>}
                   <p dir="auto" className="whitespace-pre-wrap break-words">{c.body}</p>
                   {!['deleted','deleted_by_user'].includes(c.status)&&!c.deletedByUser&&<button type="button" className="mt-2 font-bold text-brand underline" disabled={commentSaving} onClick={()=>setEditComment({postId:p.id,id:c.id,body:c.body,expectedBody:c.body})}>تعديل التعليق</button>}
@@ -411,8 +415,8 @@ export default function AdminCommunity({ onInspectUser }) {
           {reports.map(r => (
             <div key={r.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex items-center justify-between">
-                <span className="font-bold text-red-600">{r.reason} · ({r.targetType})</span>
-                <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] dark:bg-night">{r.status}</span>
+                <span className="font-bold text-red-600"><span title={r.reason||''}>{r.reason?codeLabel(REPORT_REASON_LABELS,r.reason):'بلاغ'}</span> · ({r.targetType==='comment'?'تعليق':r.targetType==='post'?'منشور':r.targetType})</span>
+                <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] dark:bg-night" title={r.status||''}>{r.status?codeLabel(REPORT_STATUS_LABELS,r.status):'—'}</span>
               </div>
               <p className="break-all text-[10px] text-slate-500 dark:text-slate-400" dir="ltr">{r.id}</p>
               <p className="rounded-xl bg-slate-50 p-2 dark:bg-night">{r.preview}</p>

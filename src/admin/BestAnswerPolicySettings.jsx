@@ -18,7 +18,7 @@ export default function BestAnswerPolicySettings(){
   {readState==='reading'&&<p role="status" className="mb-3 text-sm text-slate-500 dark:text-slate-400">جاري تحميل السياسة من الخادم… الحقول مقفولة لحد ما توصل.</p>}
   {readState==='error'&&<p role="status" className="mb-3 text-sm text-slate-500 dark:text-slate-400">السياسة مش مقروءة من الخادم. الحقول مقفولة لحد ما القراءة تنجح.</p>}
   <fieldset disabled={busy||!!review||!source} className="grid gap-3 sm:grid-cols-2">
-   <label className="flex gap-2 text-sm"><input type="checkbox" checked={draft?.enabled||false} onChange={e=>setDraft(d=>({...d,enabled:e.target.checked}))}/>منح بونص للإجابات الجديدة المؤهلة</label>
+   <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-brand" checked={draft?.enabled||false} onChange={e=>setDraft(d=>({...d,enabled:e.target.checked}))}/>منح بونص للإجابات الجديدة المؤهلة</label>
    <label className="grid gap-1 text-sm">قيمة البونص الجديد (من 0 إلى 100)<input className={inputCls} type="number" min="0" max="100" value={draft?.bonus??''} onChange={e=>setDraft(d=>({...d,bonus:e.target.value===''?'':Number(e.target.value)}))}/></label>
    <Button disabled={!dirty||!Number.isInteger(draft?.bonus)||draft.bonus<0||draft.bonus>100} onClick={()=>{setError('');setReview({value:structuredClone(draft),revision:source.revision})}}>مراجعة سياسة الإجابات</Button>
   </fieldset>
