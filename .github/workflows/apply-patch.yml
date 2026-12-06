@@ -20,31 +20,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        continue-on-error: true
         with:
           ref: main
           fetch-depth: 0
-      - name: Apply, commit and push when it applies cleanly
-        id: go
-        continue-on-error: true
+      - name: Apply the patch to the working tree, nothing committed yet
         env:
           PATCH_PATH: ${{ inputs.patch }}
-          COMMIT_MESSAGE: ${{ inputs.message }}
         run: |
           set -u
           echo "patch: $PATCH_PATH"
-          if [ ! -f "$PATCH_PATH" ]; then echo "outcome=missing-file"; exit 0; fi
-          if ! git apply --check "$PATCH_PATH"; then echo "outcome=does-not-apply"; exit 0; fi
-          if ! git apply "$PATCH_PATH"; then echo "outcome=apply-error"; exit 0; fi
-          rm -f "$PATCH_PATH"
-          git add -A
-          if git diff --cached --quiet; then echo "outcome=nothing-changed"; exit 0; fi
-          git -c user.name="Rafeeq" -c user.email="rafeeq@users.noreply.github.com" commit -m "$COMMIT_MESSAGE"
-          if git push origin HEAD:main; then echo "outcome=pushed $(git rev-parse --short HEAD)"; else echo "outcome=push-refused"; exit 0; fi
-          exit 0
-      - name: Unit tests, report only, never fails this run
-        if: always()
-        continue-on-error: true
+          if [ ! -f "$PATCH_PATH" ]; then echo "outcome=missing-file"; exit 1; fi
+          if ! git apply --check "$PATCH_PATH"; then echo "outcome=does-not-apply"; exit 1; fi
+          if ! git apply "$PATCH_PATH"; then echo "outcome=apply-error"; exit 1; fi
+          echo "outcome=applied, not committed until the suite passes"
+      - name: Unit tests, blocking: a red patch never reaches main
         run: |
           set +e
           npm ci --no-audit --no-fund > "$RUNNER_TEMP/npm-ci.log" 2>&1
@@ -56,9 +45,9 @@ jobs:
           counts=$(printf '%s\n' "$norm" | grep -E '^(tests|pass|fail) [0-9]+' | tr '\n' ' ')
           fails=$(printf '%s\n' "$plain" | grep -E '^[[:space:]]*(✖|not ok )' | sed -e 's/^[[:space:]]*//' -e 's/^not ok [0-9]* - //' -e 's/^✖ //' | head -n 8 | paste -sd ';' -)
           echo "unit tests: npm-ci-exit=$ci_code test-exit=$test_code ${counts:-no-summary}"
-          [ -n "$fails" ] && echo "failing: $fails"
+          echo "failing: ${fails:-none}"
           {
-            echo "### Unit tests (report only, this run cannot fail on them)"
+            echo "### Unit tests, blocking"
             echo ""
             echo "- npm ci exit: $ci_code"
             echo "- npm test exit: $test_code"
@@ -69,8 +58,19 @@ jobs:
             printf '%s\n' "$plain" | tail -n 15
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$ci_code" -ne 0 ] || [ "$test_code" -ne 0 ]; then
+            echo "outcome=blocked, suite red, patch not committed"
+            exit 1
+          fi
           exit 0
-      - name: Note the outcome on the run
-        if: always()
-        continue-on-error: true
-        run: echo "see the log line starting with outcome=" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit and push only after the suite passes
+        env:
+          PATCH_PATH: ${{ inputs.patch }}
+          COMMIT_MESSAGE: ${{ inputs.message }}
+        run: |
+          set -u
+          rm -f "$PATCH_PATH"
+          git add -A
+          if git diff --cached --quiet; then echo "outcome=nothing-changed"; exit 0; fi
+          git -c user.name="Rafeeq" -c user.email="rafeeq@users.noreply.github.com" commit -m "$COMMIT_MESSAGE"
+          if git push origin HEAD:main; then echo "outcome=pushed $(git rev-parse --short HEAD)"; else echo "outcome=push-refused"; exit 1; fi
