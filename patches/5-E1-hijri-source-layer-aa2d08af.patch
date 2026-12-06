@@ -1,0 +1,1478 @@
+diff --git a/server/_hijriMonthsApi.js b/server/_hijriMonthsApi.js
+new file mode 100644
+index 0000000..a0b7552
+--- /dev/null
++++ b/server/_hijriMonthsApi.js
+@@ -0,0 +1,109 @@
++// The month file over HTTP, on the existing account function (the plan allows twelve functions and they are all
++// taken). Four things live here and nothing else does:
++//
++//   GET  ?action=hijri_months          the rows every phone reads — public, cached for five minutes
++//   POST  action=hijri_watch_cron      the scheduled look at Dar al-Ifta — CRON_SECRET only
++//   POST  action=hijri_month_save      set a month by hand — staff with the settings permission
++//   POST  action=hijri_month_revert    give a month back to the announcement — same staff permission
++import { applyCors } from './_cors.js'
++import { requireStaff } from './_auth.js'
++import { normalizeMonthRow } from '../src/utils/hijriMonths.js'
++import { missedNight, readStatement } from './_hijriStatementWatch.js'
++import { readMonthDocument, readWatchState, saveMonthRows, saveWatchState, withAnnouncedRow, withManualRow, withRevertedMonth } from './_hijriMonthsStore.js'
++
++const MAX_ROWS = 60
++
++async function watch(req, res) {
++  res.setHeader('Cache-Control', 'no-store')
++  const secret = process.env.CRON_SECRET
++  if (req.method !== 'POST' || !secret || req.headers.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: 'auth' })
++  const months = await readMonthDocument()
++  if (!months.available) return res.status(503).json({ error: 'store_unavailable' })
++  const watchState = await readWatchState()
++  const now = Date.now()
++  const look = await readStatement({ now, state: watchState.state, rows: months.rows })
++  const next = { ...watchState.state }
++  if (look.checked) next.lastCheckMs = now
++  if (look.lastSeenId) next.lastSeenId = look.lastSeenId
++  let wrote = false
++  let conflict = false
++  if (look.reason === 'confirmed') {
++    const row = normalizeMonthRow({
++      hy: look.parsed.hy, hm: look.parsed.hm, start: look.parsed.start, monthName: look.parsed.monthName,
++      source: look.url, sourceKind: 'announced', confirmedBy: 'watcher', confirmedAt: new Date(now).toISOString()
++    })
++    if (row) {
++      const saved = await saveMonthRows(withAnnouncedRow(months.rows, row), months.revision, { by: 'watcher', action: 'hijri_month_announced' })
++      wrote = saved.ok
++      conflict = !saved.ok
++    }
++  }
++  // A night that ends with the month still missing is reported the same night, once, and shown in the dashboard.
++  const missed = missedNight(now, next, months.rows)
++  if (missed) {
++    next.missedReportedFor = missed.key
++    next.missed = { hy: missed.hy, hm: missed.hm, night: missed.days[0], closedAt: missed.closedAt }
++  }
++  await saveWatchState(next)
++  return res.status(200).json({
++    checked: look.checked, reason: look.reason, wrote, conflict,
++    window: look.window ? { open: look.window.open, hy: look.window.hy, hm: look.window.hm, days: look.window.days } : null,
++    requests: look.checked ? 1 + (look.idsTried ? look.idsTried.length : look.id ? 1 : 0) : 0,
++    note: look.note || null,
++    missed: missed || null
++  })
++}
++
++async function byHand(req, res) {
++  const staff = await requireStaff(req, 'settings')
++  if (!staff.ok) return res.status(staff.status).json({ error: 'تحتاج صلاحية تعديل الإعدادات.' })
++  const { action, hy, hm, start, source = '', baseRevision = null } = req.body || {}
++  const months = await readMonthDocument()
++  if (!months.available) return res.status(503).json({ error: 'حفظ الشهر مش متاح حاليًا.' })
++  if ((months.revision || null) !== (baseRevision || null)) return res.status(409).json({ error: 'فيه نسخة أحدث. حدّث الصفحة وراجعها قبل الحفظ.' })
++  if (action === 'hijri_month_revert') {
++    const reverted = withRevertedMonth(months.rows, hy, hm)
++    if (!reverted.changed) return res.status(404).json({ error: 'الشهر ده مش محدد يدويًا.' })
++    const saved = await saveMonthRows(reverted.rows, months.revision, { by: staff.email, action: 'hijri_month_reverted' })
++    if (!saved.ok) return res.status(409).json({ error: 'الحفظ ما اتأكدش. حدّث الصفحة وحاول تاني.' })
++    return res.status(200).json({ ok: true, rows: saved.rows })
++  }
++  const row = normalizeMonthRow({ hy, hm, start, sourceKind: 'manual', source, confirmedBy: staff.email, confirmedAt: new Date().toISOString() })
++  if (!row) return res.status(400).json({ error: 'راجع الشهر وأول يوم واللينك قبل الحفظ.' })
++  if (months.rows.length >= MAX_ROWS) return res.status(400).json({ error: 'الشهور المحفوظة كتير. راجع الصفوف القديمة.' })
++  const saved = await saveMonthRows(withManualRow(months.rows, row), months.revision, { by: staff.email, action: 'hijri_month_by_hand' })
++  if (!saved.ok) return res.status(409).json({ error: 'الحفظ ما اتأكدش. حدّث الصفحة وحاول تاني.' })
++  return res.status(200).json({ ok: true, rows: saved.rows })
++}
++
++// The public read is cached for one minute and revalidated after that. One minute keeps a month set by hand at
++// 21:00 arriving at 21:01 instead of 21:05, and keeps Firestore reads at one per minute per edge node rather than
++// one per app open — the free tier is a hard constraint. The ETag is what makes the revalidation cheap: an
++// unchanged document answers 304 with no body, and only a write changes the revision.
++export const HIJRI_READ_MAX_AGE = 60
++
++export function hijriReadPlan(revision, ifNoneMatch) {
++  const etag = `"${revision || 'empty'}"`
++  return {
++    etag,
++    headers: { ETag: etag, 'Cache-Control': `public, max-age=${HIJRI_READ_MAX_AGE}, s-maxage=${HIJRI_READ_MAX_AGE}` },
++    notModified: String(ifNoneMatch || '') === etag
++  }
++}
++
++export async function handleHijriMonths(req, res) {
++  const action = String(req.query?.action || req.body?.action || '')
++  if (action === 'hijri_months') {
++    if (applyCors(req, res)) return
++    if (req.method === 'OPTIONS') return res.status(204).end()
++    if (req.method !== 'GET') return res.status(405).json({ error: 'method' })
++    const months = await readMonthDocument()
++    if (!months.available) return res.status(503).json({ error: 'store_unavailable' })
++    const plan = hijriReadPlan(months.revision, req.headers['if-none-match'])
++    for (const [key, value] of Object.entries(plan.headers)) res.setHeader(key, value)
++    if (plan.notModified) return res.status(304).end()
++    return res.status(200).json({ schemaVersion: 1, rows: months.rows, updatedAt: months.updatedAt })
++  }
++  if (action === 'hijri_watch_cron') return watch(req, res)
++  return byHand(req, res)
++}
+diff --git a/server/_hijriMonthsStore.js b/server/_hijriMonthsStore.js
+new file mode 100644
+index 0000000..bb600c2
+--- /dev/null
++++ b/server/_hijriMonthsStore.js
+@@ -0,0 +1,96 @@
++// The published month document and the watcher's own state, both in Firestore, both written by our side only.
++//
++// settings/hijriMonths is the small file every phone reads: the rows both writers produce, with who wrote each
++// one. settings/hijriWatch is the watcher's memory between runs — the newest article id it has seen, when it
++// last looked, and which missed night it has already reported — and it is never published to phones.
++//
++// Every write is conditional on the revision that was read, so two writers landing at the same moment cannot
++// silently lose one of them: the loser is told to read again rather than overwrite.
++import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite } from './_firebaseAdmin.js'
++import { hijriMonthsDocument, mergeMonthRows, revertMonthRow } from '../src/utils/hijriMonths.js'
++
++export const MONTHS_DOC = 'hijriMonths'
++export const WATCH_DOC = 'hijriWatch'
++
++async function firestore() {
++  const account = getServiceAccount()
++  if (!account) return null
++  const root = `projects/${account.project_id}/databases/(default)/documents`
++  const token = await getGoogleAccessToken(account, ['https://www.googleapis.com/auth/datastore'])
++  return { root, base: 'https://firestore.googleapis.com/v1/' + root, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } }
++}
++
++async function readDoc(fs, name) {
++  const response = await fetch(`${fs.base}/settings/${name}`, { headers: fs.headers })
++  if (response.status === 404) return { value: null, revision: null }
++  if (!response.ok) throw Error(`read ${name} ${response.status}`)
++  const document = await response.json()
++  return { value: fromFsDoc(document), revision: document.updateTime || null }
++}
++
++async function writeDoc(fs, name, value, revision) {
++  const write = partialUpdateWrite(`${fs.root}/settings/${name}`, value, revision ? { updateTime: revision } : { exists: false })
++  const response = await fetch(`${fs.base}:commit`, { method: 'POST', headers: fs.headers, body: JSON.stringify({ writes: [write] }) })
++  return response.ok
++}
++
++// The published rows, newest document revision, and whether anything has ever been published.
++export async function readMonthDocument() {
++  const fs = await firestore()
++  if (!fs) return { available: false, rows: [], updatedAt: '', revision: null }
++  const { value, revision } = await readDoc(fs, MONTHS_DOC)
++  return { available: true, rows: mergeMonthRows(value?.rows || []), updatedAt: value?.updatedAt || '', revision }
++}
++
++export async function readWatchState() {
++  const fs = await firestore()
++  if (!fs) return { available: false, state: {} }
++  const { value } = await readDoc(fs, WATCH_DOC)
++  return { available: true, state: value || {} }
++}
++
++export async function saveWatchState(state) {
++  const fs = await firestore()
++  if (!fs) return false
++  const { revision } = await readDoc(fs, WATCH_DOC)
++  return writeDoc(fs, WATCH_DOC, state, revision)
++}
++
++// One write of the whole row set, conditional on the revision the caller read. Returns { ok, conflict } so the
++// caller can read again instead of overwriting someone else's month.
++export async function saveMonthRows(rows, revision, { by = '', action = '' } = {}) {
++  const fs = await firestore()
++  if (!fs) return { ok: false, unavailable: true }
++  const value = hijriMonthsDocument(rows)
++  const ok = await writeDoc(fs, MONTHS_DOC, value, revision)
++  if (ok && by) {
++    const audit = partialUpdateWrite(`${fs.root}/auditLog/${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, { action: action || 'save_hijri_months', detail: MONTHS_DOC, ts: value.updatedAt, by }, { exists: false })
++    await fetch(`${fs.base}:commit`, { method: 'POST', headers: fs.headers, body: JSON.stringify({ writes: [audit] }) }).catch(() => {})
++  }
++  return { ok, conflict: !ok, rows: value.rows, updatedAt: value.updatedAt }
++}
++
++// The row set with one month set by hand. The published statement it replaces rides along inside the row.
++export function withManualRow(rows, row) {
++  const kept = (Array.isArray(rows) ? rows : []).filter(existing => !(Number(existing.hy) === Number(row.hy) && Number(existing.hm) === Number(row.hm)))
++  const current = mergeMonthRows(rows).find(existing => Number(existing.hy) === Number(row.hy) && Number(existing.hm) === Number(row.hm))
++  const displaced = current && current.sourceKind === 'announced' ? current : current?.displaced || null
++  return [...kept, displaced ? { ...row, displaced } : row]
++}
++
++// The row set with the watcher's row for a month. A month already set by hand keeps winning, and the
++// announcement is stored inside it so the dashboard can still put the statement back later.
++export function withAnnouncedRow(rows, row) {
++  const list = Array.isArray(rows) ? rows : []
++  const current = mergeMonthRows(list).find(existing => Number(existing.hy) === Number(row.hy) && Number(existing.hm) === Number(row.hm))
++  if (current && current.sourceKind === 'manual') {
++    // mergeMonthRows returns fresh objects, so the month is matched by identity of the month, not of the object.
++    return list.map(existing => (Number(existing.hy) === Number(row.hy) && Number(existing.hm) === Number(row.hm) && existing.sourceKind === 'manual' ? { ...existing, displaced: row } : existing))
++  }
++  return [...list.filter(existing => !(Number(existing.hy) === Number(row.hy) && Number(existing.hm) === Number(row.hm))), row]
++}
++
++// The row set with the hand-set month dropped and the announcement, if there was one, put back.
++export function withRevertedMonth(rows, hy, hm) {
++  return revertMonthRow(rows, hy, hm)
++}
+diff --git a/server/_hijriStatementWatch.js b/server/_hijriStatementWatch.js
+new file mode 100644
+index 0000000..26cd960
+--- /dev/null
++++ b/server/_hijriStatementWatch.js
+@@ -0,0 +1,163 @@
++// Watches Dar al-Ifta for the night's month announcement, on our side, once per night that could start a month.
++//
++// The app never touches dar-alifta.org: one watcher reads the authority, and every phone reads the small
++// published document instead. The statement appears after maghrib on the sighting night, so the watcher looks
++// only inside that window, at most once every twenty minutes, and it reads two pages at most per look: the
++// listing, and any article id newer than the last one it saw. Nothing else about the site is touched — no
++// search, no sitemap, no query strings (robots.txt disallows them and the WAF is watching).
++//
++// Two things it must never do: write a date it did not read (the parser returns null and nothing is written),
++// and go quiet when a night passes without a statement. The second is what missedNight() is for.
++import { fetchPublicPage } from './_publicPage.js'
++import { parseAnnouncement } from '../src/utils/darAlIftaStatement.js'
++import { monthRow, mergeMonthRows } from '../src/utils/hijriMonths.js'
++
++export const LISTING_URL = 'https://www.dar-alifta.org/ar/articles'
++export const MIN_GAP_MS = 20 * 60 * 1000
++export const MAX_PROBES = 2
++// The sighting night runs from just after maghrib to a little after midnight, Cairo time.
++const WINDOW_OPEN = [17, 30]
++const WINDOW_CLOSE = [2, 0]
++const DAY = 86400000
++
++function cairoParts(ms) {
++  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(ms))
++  const pick = type => Number((parts.find(part => part.type === type) || {}).value)
++  return { y: pick('year'), m: pick('month'), d: pick('day'), hh: pick('hour'), mm: pick('minute') }
++}
++
++// Wall-clock in Cairo to an instant. Two passes settle the DST offset without a timezone library.
++export function cairoMs(y, m, d, hh, mm) {
++  const wanted = Date.UTC(y, m - 1, d, hh, mm)
++  let guess = wanted
++  for (let pass = 0; pass < 2; pass++) {
++    const p = cairoParts(guess)
++    guess += wanted - Date.UTC(p.y, p.m - 1, p.d, p.hh, p.mm)
++  }
++  return guess
++}
++
++export function addDays(key, days) {
++  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''))
++  if (!m) return ''
++  const t = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) + days * DAY
++  return new Date(t).toISOString().slice(0, 10)
++}
++
++// The month the next statement would open: the one after the newest row we hold, starting 29 or 30 days
++// after that row's first day. Both candidate days are kept because which one it is is exactly what the
++// statement decides.
++export function expectedMonth(rows) {
++  const known = mergeMonthRows(rows)
++  const newest = known[known.length - 1]
++  if (!newest) return null
++  const hy = newest.hm === 12 ? newest.hy + 1 : newest.hy
++  const hm = newest.hm === 12 ? 1 : newest.hm + 1
++  return { hy, hm, days: [addDays(newest.start, 29), addDays(newest.start, 30)], after: newest.start }
++}
++
++// Whether right now is inside the night on which that month could be declared. One window per candidate day:
++// the evening before it, from 17:30, to 02:00 on the day itself.
++export function watchWindow(nowMs, rows) {
++  const expected = expectedMonth(rows)
++  if (!expected) return { open: false, reason: 'no_rows' }
++  for (const day of expected.days) {
++    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day)
++    if (!m) continue
++    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3])
++    const eve = new Date(Date.UTC(y, mo - 1, d) - DAY)
++    const startsAt = cairoMs(eve.getUTCFullYear(), eve.getUTCMonth() + 1, eve.getUTCDate(), ...WINDOW_OPEN)
++    const endsAt = cairoMs(y, mo, d, ...WINDOW_CLOSE)
++    if (nowMs >= startsAt && nowMs <= endsAt) return { open: true, hy: expected.hy, hm: expected.hm, days: expected.days, night: addDays(day, -1), startsAt, endsAt }
++  }
++  const soonest = Math.min(...expected.days.map(day => {
++    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day)
++    const eve = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) - DAY)
++    return cairoMs(eve.getUTCFullYear(), eve.getUTCMonth() + 1, eve.getUTCDate(), ...WINDOW_OPEN)
++  }))
++  return { open: false, reason: 'outside_window', hy: expected.hy, hm: expected.hm, days: expected.days, nextWindowAt: soonest }
++}
++
++// Article ids in the listing, newest first. The page is server-rendered, so the ids are in the HTML.
++export function listingIds(html) {
++  const ids = []
++  for (const match of String(html || '').matchAll(/\/ar\/articles\/details\/(\d{1,9})/g)) {
++    const id = Number(match[1])
++    if (!ids.includes(id)) ids.push(id)
++  }
++  return ids.sort((a, b) => b - a)
++}
++
++export function newIds(html, lastSeenId, limit = MAX_PROBES) {
++  const seen = Number(lastSeenId) || 0
++  return listingIds(html).filter(id => id > seen).slice(0, limit)
++}
++
++export const statementUrl = id => `https://www.dar-alifta.org/ar/articles/details/${id}`
++
++// The statement has to be the month we were waiting for, on a day close to where the calendar put it. A page
++// that parses to a different month is a real statement about something else, and reporting it as ours would
++// move a date for no reason.
++export function confirmStatement(parsed, expected) {
++  if (!parsed) return { ok: false, reason: 'unparsed' }
++  if (!expected) return { ok: false, reason: 'no_expected_month' }
++  if (parsed.hy !== expected.hy || parsed.hm !== expected.hm) return { ok: false, reason: 'unexpected_month' }
++  const first = Date.parse(`${expected.days[0]}T00:00:00Z`)
++  const last = Date.parse(`${expected.days[1]}T00:00:00Z`)
++  const start = Date.parse(`${parsed.start}T00:00:00Z`)
++  if (!Number.isFinite(start) || start < first - DAY || start > last + DAY) return { ok: false, reason: 'unexpected_day' }
++  return { ok: true }
++}
++
++// One look. Returns what happened; the caller decides whether to write.
++export async function readStatement({ now, state = {}, rows, fetchPage = fetchPublicPage }) {
++  const window = watchWindow(now, rows)
++  if (!window.open) return { checked: false, reason: window.reason, window }
++  const lastCheck = Number(state.lastCheckMs) || 0
++  if (lastCheck && now - lastCheck < MIN_GAP_MS) return { checked: false, reason: 'too_soon', window }
++  let listing
++  try {
++    listing = await fetchPage(LISTING_URL)
++  } catch (error) {
++    return { checked: true, reason: 'listing_unavailable', window, detail: String(error?.message || error).slice(0, 60) }
++  }
++  const ids = newIds(listing.text, state.lastSeenId)
++  const highest = listingIds(listing.text)[0] || Number(state.lastSeenId) || 0
++  // Said in one line so a log reader does not take the first look's two ids for a mistake: with no state yet
++  // there is nothing to compare against, so the two newest articles are read whatever they are.
++  const note = state.lastSeenId ? undefined : 'first look: no state yet, so the newest articles were read; neither has to be a statement'
++  if (!ids.length) return { checked: true, reason: 'no_new_article', window, lastSeenId: highest, note }
++  for (const id of ids) {
++    let page
++    try {
++      page = await fetchPage(statementUrl(id))
++    } catch {
++      continue
++    }
++    const parsed = parseAnnouncement(page.text)
++    if (!parsed) continue
++    const confirmed = confirmStatement(parsed, window)
++    if (confirmed.ok) return { checked: true, reason: 'confirmed', window, id, parsed, url: statementUrl(id), lastSeenId: highest, note }
++    return { checked: true, reason: confirmed.reason, window, id, parsed, url: statementUrl(id), lastSeenId: highest, note }
++  }
++  return { checked: true, reason: 'no_statement', window, lastSeenId: highest, idsTried: ids, note }
++}
++
++// A night that ended without the month landing. Reported once per window, and only when the row is still
++// missing: a late statement the next evening is a different night's business.
++export function missedNight(now, state = {}, rows) {
++  const window = watchWindow(now, rows)
++  if (window.open || window.reason !== 'outside_window') return null
++  const expected = expectedMonth(rows)
++  if (!expected) return null
++  if (monthRow(rows, expected.hy, expected.hm)) return null
++  const closes = expected.days.map(day => {
++    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day)
++    return cairoMs(Number(m[1]), Number(m[2]), Number(m[3]), ...WINDOW_CLOSE)
++  })
++  const passed = closes.filter(at => now > at).sort((a, b) => b - a)[0]
++  if (!passed) return null
++  const key = `${expected.hy}-${expected.hm}-${new Date(passed).toISOString().slice(0, 10)}`
++  if (state.missedReportedFor === key) return null
++  return { hy: expected.hy, hm: expected.hm, closedAt: new Date(passed).toISOString(), key, days: expected.days }
++}
+diff --git a/src/admin/AdminHijri.jsx b/src/admin/AdminHijri.jsx
+new file mode 100644
+index 0000000..416b29a
+--- /dev/null
++++ b/src/admin/AdminHijri.jsx
+@@ -0,0 +1,101 @@
++import { useEffect, useState } from 'react'
++import { doc, getDocFromServer } from 'firebase/firestore'
++import { db } from '../firebase'
++import { adminApi } from './api'
++import { Button, Card, PageHeader, inputCls } from './ui'
++import { dmy, dmyToIso, maskDmy } from '../utils/dateFormat.js'
++import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths.js'
++
++// بداية الشهر الهجري: the month file, set by hand when the watcher missed or a statement is late. Every row
++// says who set it and on what, and a month set by hand can always be given back to the announcement.
++const NEXT = (hy, hm) => (hm === 12 ? { hy: hy + 1, hm: 1 } : { hy, hm: hm + 1 })
++
++export default function AdminHijri() {
++  const [rows, setRows] = useState([])
++  const [revision, setRevision] = useState(null)
++  const [busy, setBusy] = useState(false)
++  const [message, setMessage] = useState('')
++  const [error, setError] = useState('')
++  const [missed, setMissed] = useState(null)
++  const [form, setForm] = useState({ hy: '', hm: '', start: '', source: '' })
++
++  const load = async () => {
++    setError('')
++    try {
++      const snapshot = await getDocFromServer(doc(db, 'settings', HIJRI_MONTHS_DOC))
++      const data = snapshot.exists() ? snapshot.data() : {}
++      const loaded = mergeMonthRows(data.rows || [])
++      setRows(loaded)
++      setRevision(snapshot.exists() ? snapshot.updateTime || null : null)
++      const last = loaded[loaded.length - 1]
++      const next = last ? NEXT(last.hy, last.hm) : { hy: 1448, hm: 7 }
++      setForm(current => (current.hy ? current : { ...current, hy: String(next.hy), hm: String(next.hm) }))
++      const watch = await getDocFromServer(doc(db, 'settings', 'hijriWatch')).catch(() => null)
++      const missedRow = watch && watch.exists() ? watch.data().missed : null
++      setMissed(missedRow && Number(missedRow.hy) === next.hy && Number(missedRow.hm) === next.hm ? missedRow : null)
++    } catch {
++      setError('تعذر قراءة الشهور من الخادم. حدّث الصفحة.')
++    }
++  }
++  useEffect(() => { load() }, [])
++
++  const selected = monthRow(rows, form.hy, form.hm)
++  const replacing = selected && selected.sourceKind === 'announced'
++
++  const startIso = dmyToIso(form.start)
++
++  const save = async () => {
++    if (busy) return
++    if (!startIso) { setError('أول يوم لازم يكون تاريخ صحيح بصيغة يوم/شهر/سنة.'); return }
++    if (replacing && !window.confirm('فيه بيان منشور للشهر ده. الحفظ اليدوي هيحل محله.')) return
++    setBusy(true); setError(''); setMessage('')
++    const result = await adminApi('/api/account', { action: 'hijri_month_save', hy: Number(form.hy), hm: Number(form.hm), start: startIso, source: form.source.trim(), baseRevision: revision })
++    setBusy(false)
++    if (!result.ok) { setError(result.error || 'تعذر الحفظ.'); return }
++    setMessage('اتحفظ. التطبيقات هتشوف الشهر من غير تحديث.')
++    await load()
++  }
++
++  const revert = async () => {
++    if (busy || !selected || selected.sourceKind !== 'manual') return
++    setBusy(true); setError(''); setMessage('')
++    const result = await adminApi('/api/account', { action: 'hijri_month_revert', hy: Number(form.hy), hm: Number(form.hm), baseRevision: revision })
++    setBusy(false)
++    if (!result.ok) { setError(result.error || 'تعذر الاسترجاع.'); return }
++    setMessage('اتحفظ. التطبيقات هتشوف الشهر من غير تحديث.')
++    await load()
++  }
++
++  return (
++    <div className="space-y-4">
++      <PageHeader title="بداية الشهر الهجري" subtitle="الشهر اللي بيتحفظ هنا هو اللي التطبيقات بتقراه، من غير تحديث." />
++      {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{`البيان ماجاش في ليلة ${dmy(missed.night)}. الشهر لسه مش محدد.`}</div>}
++      <Card title="الشهور المحفوظة">
++        <div className="divide-y">
++          {rows.length === 0 && <p className="py-3 text-sm text-slate-500">مفيش شهور محفوظة لحد الآن.</p>}
++          {rows.map(row => (
++            <div key={`${row.hy}-${row.hm}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
++              <span>{`${row.hm}/${row.hy}`}{row.monthName ? ` — ${row.monthName}` : ''}</span>
++              <span>{dmy(row.start)}</span>
++              <span className="text-slate-500">{row.sourceKind === 'manual' ? 'تحديد يدوي' : 'بيان دار الإفتاء'}</span>
++              <span className="text-slate-400">{row.confirmedBy}</span>
++            </div>
++          ))}
++        </div>
++      </Card>
++      <Card title="الشهر">
++        <div className="grid gap-3 sm:grid-cols-2">
++          <label className="text-sm">الشهر<input className={inputCls} inputMode="numeric" value={form.hm} onChange={event => setForm({ ...form, hm: event.target.value })} /></label>
++          <label className="text-sm">أول يوم<input className={inputCls} inputMode="numeric" placeholder="يوم/شهر/سنة" value={form.start} onChange={event => setForm({ ...form, start: maskDmy(event.target.value) })} /></label>
++          <label className="text-sm sm:col-span-2">لينك البيان<input className={inputCls} inputMode="url" placeholder="https://www.dar-alifta.org/ar/articles/details/…" value={form.source} onChange={event => setForm({ ...form, source: event.target.value })} /></label>
++        </div>
++        <div className="mt-3 flex flex-wrap gap-2">
++          <Button onClick={save} disabled={busy || !startIso}>احفظ الشهر</Button>
++          {selected && selected.sourceKind === 'manual' && <Button variant="secondary" onClick={revert} disabled={busy}>رجّع لبيان دار الإفتاء</Button>}
++        </div>
++        {message && <p className="mt-3 text-sm text-emerald-700">{message}</p>}
++        {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
++      </Card>
++    </div>
++  )
++}
+diff --git a/src/data/hijriEgyptStarts.js b/src/data/hijriEgyptStarts.js
+new file mode 100644
+index 0000000..845bf08
+--- /dev/null
++++ b/src/data/hijriEgyptStarts.js
+@@ -0,0 +1,17 @@
++// Dar al-Ifta's announced month starts for Egypt, one row per month the authority has announced.
++// Each row is the Gregorian date Egypt declared as the first day of that Hijri month, with the
++// statement it came from, so a reader can check every number against the authority itself.
++//
++// The app otherwise follows AlAdhan's Umm al-Qura calendar, which agrees with Egypt in most months
++// and not in others — 1 Ramadan 1447 was 19 Feb 2026 in Egypt and 18 Feb 2026 in Umm al-Qura, while
++// 1 Shawwal and 1 Dhul-Hijjah of the same year agreed. A fixed offset would break the months that
++// agree, so the announced dates live here as data.
++//
++// To update without a release: add rows here, or publish the same shape as JSON and store it under
++// localStorage key 'rfq_hijri_egypt'; src/utils/hijriEgypt.js merges both, newest data winning.
++export const HIJRI_EGYPT_STARTS = [
++  { hy: 1447, hm: 9, start: '2026-02-19', source: 'https://www.dar-alifta.org/ar/articles/details/11039' },
++  { hy: 1447, hm: 10, start: '2026-03-20', source: 'https://www.dar-alifta.org/ar/articles/details/11079' },
++  { hy: 1447, hm: 12, start: '2026-05-18', source: 'https://www.dar-alifta.org/ar/articles/details/11149' },
++  { hy: 1448, hm: 6, start: '2026-11-11', source: 'https://www.dar-alifta.org/ar/articles/details/12529' }
++]
+diff --git a/src/utils/darAlIftaStatement.js b/src/utils/darAlIftaStatement.js
+new file mode 100644
+index 0000000..23141bd
+--- /dev/null
++++ b/src/utils/darAlIftaStatement.js
+@@ -0,0 +1,161 @@
++// Reads Dar al-Ifta's own month announcement and returns the month it declared.
++//
++// The authority writes its statement in prose with the dates spelled out in words — «وأن يوم الخميس
++// الموافق التاسع عشر من شهر فبراير ... هو أول أيام شهر رمضان» — and never in digits. This module turns
++// that sentence into a calendar day. It is deliberately strict: if the sentence is not in the shape it
++// knows, it returns null and the caller writes nothing, so a changed page can never become a wrong date.
++// The four statements it is tested against were read from dar-alifta.org on 06/12/2026.
++
++// Normalising away the harakat first means one table serves both the fully vowelled statement and any
++// plainer copy of it: أ/إ/آ all become ا, ى becomes ي, ة becomes ه, and the tatweel disappears.
++function norm(value) {
++  return String(value || '')
++    .replace(/<[^>]*>/g, ' ')
++    .replace(/&nbsp;|&#160;/g, ' ')
++    .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g, '')
++    .replace(/[أإآٱ]/g, 'ا')
++    .replace(/ى/g, 'ي')
++    .replace(/ة/g, 'ه')
++    .replace(/\s+/g, ' ')
++    .trim()
++}
++
++// Matching runs on a character-normalised copy; the label must not. prepare() builds both at once, with an
++// index back into the raw string for every character it kept, so a month name can be read out exactly as the
++// statement wrote it — «ذي الحجة» with its ة and its harakat — while the comparison still sees «ذي الحجه».
++function prepare(value) {
++  const raw = String(value || '')
++    .replace(/<[^>]*>/g, ' ')
++    .replace(/&nbsp;|&#160;/g, ' ')
++  let matching = ''
++  const index = []
++  let space = -1
++  for (let i = 0; i < raw.length; i++) {
++    const ch = raw[i]
++    if (/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/.test(ch)) continue
++    if (/\s/.test(ch)) { if (space < 0) space = i; continue }
++    const plain = ch === 'أ' || ch === 'إ' || ch === 'آ' || ch === 'ٱ' ? 'ا' : ch === 'ى' ? 'ي' : ch === 'ة' ? 'ه' : ch
++    if (space >= 0) {
++      if (matching) { matching += ' '; index.push(space) }
++      space = -1
++    }
++    matching += plain
++    index.push(i)
++  }
++  return { matching, raw, index }
++}
++
++const key = norm
++
++const HIJRI_MONTHS = {}
++for (const [names, number] of [
++  [['محرم'], 1],
++  [['صفر'], 2],
++  [['ربيع الأول', 'ربيع الاول', 'ربيع أول'], 3],
++  [['ربيع الآخر', 'ربيع الاخر', 'ربيع الثاني', 'ربيع ثان'], 4],
++  [['جمادى الأولى', 'جمادى الاولى', 'جمادى أولى'], 5],
++  [['جمادى الآخرة', 'جمادى الاخرة', 'جمادى الثانية'], 6],
++  [['رجب'], 7],
++  [['شعبان'], 8],
++  [['رمضان'], 9],
++  [['شوال'], 10],
++  [['ذو القعدة', 'ذي القعدة', 'ذو القعده', 'ذي القعده'], 11],
++  [['ذو الحجة', 'ذي الحجة', 'ذو الحجه', 'ذي الحجه'], 12]
++]) for (const name of names) HIJRI_MONTHS[key(name)] = number
++
++const GREGORIAN_MONTHS = {}
++for (const [names, number] of [
++  [['يناير', 'كانون الثاني'], 1],
++  [['فبراير', 'شباط'], 2],
++  [['مارس', 'آذار'], 3],
++  [['أبريل', 'ابريل', 'نيسان'], 4],
++  [['مايو', 'أيار', 'ايار'], 5],
++  [['يونيو', 'حزيران'], 6],
++  [['يوليو', 'تموز'], 7],
++  [['أغسطس', 'اغسطس', 'آب'], 8],
++  [['سبتمبر', 'أيلول', 'ايلول'], 9],
++  [['أكتوبر', 'اكتوبر', 'تشرين الأول'], 10],
++  [['نوفمبر', 'تشرين الثاني'], 11],
++  [['ديسمبر', 'كانون الأول'], 12]
++]) for (const name of names) GREGORIAN_MONTHS[key(name)] = number
++
++const UNITS = { 'الحادي': 1, 'الاول': 1, 'واحد': 1, 'الاولي': 1, 'الثاني': 2, 'اثنان': 2, 'الثالث': 3, 'ثلاثه': 3, 'الرابع': 4, 'اربعه': 4, 'الخامس': 5, 'خمسه': 5, 'السادس': 6, 'سته': 6, 'السابع': 7, 'سبعه': 7, 'الثامن': 8, 'ثمانيه': 8, 'التاسع': 9, 'تسعه': 9 }
++const TENS = { 'العاشر': 10, 'عشره': 10, 'عشر': 10, 'العشرون': 20, 'العشرين': 20, 'عشرون': 20, 'عشرين': 20, 'الثلاثون': 30, 'الثلاثين': 30, 'ثلاثون': 30, 'ثلاثين': 30, 'الاربعون': 40, 'الاربعين': 40, 'اربعون': 40, 'اربعين': 40, 'الخمسون': 50, 'الخمسين': 50, 'خمسون': 50, 'خمسين': 50, 'الستون': 60, 'الستين': 60, 'ستون': 60, 'ستين': 60, 'السبعون': 70, 'السبعين': 70, 'سبعون': 70, 'سبعين': 70, 'الثمانون': 80, 'الثمانين': 80, 'ثمانون': 80, 'ثمانين': 80, 'التسعون': 90, 'التسعين': 90, 'تسعون': 90, 'تسعين': 90 }
++const HUNDREDS = { 'مائه': 100, 'مائهً': 100, 'مائتان': 200, 'مائتين': 200, 'ثلاثمائه': 300, 'اربعمائه': 400, 'خمسمائه': 500, 'ستمائه': 600, 'سبعمائه': 700, 'ثمانمائه': 800, 'تسعمائه': 900 }
++const THOUSANDS = { 'الف': 1000, 'الفين': 2000, 'الاف': 1000 }
++
++// A spelled-out number between one and thirty, or a year: «التاسع عشر», «التاسع والعشرين», «ألف وأربعمائة
++// وسبعة وأربعين». Returns null on anything it does not recognise, never a partial number.
++export function wordsToNumber(phrase) {
++  const tokens = key(phrase).split(' ').filter(Boolean).map(token => token.replace(/^و/, ''))
++  if (!tokens.length) return null
++  let total = 0
++  let small = 0
++  let seen = false
++  for (let i = 0; i < tokens.length; i++) {
++    const token = tokens[i]
++    const thousand = THOUSANDS[token]
++    if (thousand !== undefined) { total += thousand; seen = true; continue }
++    const hundred = HUNDREDS[token]
++    if (hundred !== undefined) { small += hundred; seen = true; continue }
++    const tens = TENS[token]
++    const unit = UNITS[token]
++    if (tens !== undefined) {
++      // «التاسع عشر» is a unit followed by عشر, which reads as a teen, not nine plus ten.
++      // «التاسع عشر»: the unit was counted on the previous token, so عشر adds ten to it, not another nine.
++      if (tens === 10 && i > 0 && UNITS[tokens[i - 1]] !== undefined) {
++        small += 10
++        continue
++      }
++      small += tens
++      seen = true
++      continue
++    }
++    if (unit !== undefined) { small += unit; seen = true; continue }
++    return null
++  }
++  return seen ? total + small : null
++}
++
++// The month Dar al-Ifta declared, or null when the text is not a statement in the expected shape.
++export function parseAnnouncement(text) {
++  const { matching, raw, index } = prepare(text)
++  if (!matching) return null
++  // The date has to sit in the same clause as «هو أول أيام», not merely somewhere before it. Both February
++  // statements name two days — «يوم الأربعاء الموافق الثامن عشر ... هو المتمم لشعبان، وأن يوم الخميس الموافق
++  // التاسع عشر ... هو أول أيام رمضان» — and a looser rule silently answered with the completion day when the
++  // first-day clause did not parse. One clause, one date, or nothing.
++  const marker = matching.indexOf('هو اول ايام')
++  if (marker < 0) return null
++  const separator = ch => /[،.,؛\n]/.test(ch)
++  let from = marker
++  let to = marker + 'هو اول ايام'.length
++  while (from > 0 && !separator(matching[from - 1])) from--
++  while (to < matching.length && !separator(matching[to])) to++
++  const clause = matching.slice(from, to)
++  if (clause.split('الموافق').length - 1 !== 1) return null
++  const dates = [...clause.matchAll(/الموافق (.+?) من شهر (.+?) لعام (.+?) ميلادي/g)]
++  if (dates.length !== 1) return null
++  const declared = /هو اول ايام شهر (.+?) لعام (.+?) هجري/.exec(clause)
++  if (!declared) return null
++  const hm = HIJRI_MONTHS[key(declared[1])]
++  const hy = wordsToNumber(declared[2])
++  if (!hm || !Number.isInteger(hy) || hy < 1300 || hy > 1600) return null
++  const [, dayWords, monthWord, yearWords] = dates[0]
++  const day = wordsToNumber(dayWords)
++  const month = GREGORIAN_MONTHS[key(monthWord)]
++  const year = wordsToNumber(yearWords)
++  if (!Number.isInteger(day) || day < 1 || day > 31) return null
++  if (!month) return null
++  if (!Number.isInteger(year) || year < 1900 || year > 2200) return null
++  const start = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
++  const check = new Date(`${start}T00:00:00Z`)
++  if (!Number.isFinite(check.getTime()) || check.getUTCDate() !== day) return null
++  // The label is the month name as the statement wrote it: no normalising, no diacritics removed.
++  const labelFrom = clause.indexOf('هو اول ايام شهر ') + 'هو اول ايام شهر '.length
++  const labelTo = clause.indexOf(' لعام', labelFrom)
++  const monthName = labelTo > labelFrom && index.length > from + labelTo - 1
++    ? raw.slice(index[from + labelFrom], index[from + labelTo - 1] + 1)
++    : declared[1]
++  return { hy, hm, start, monthName, day, gregorianMonth: month, gregorianYear: year }
++}
+diff --git a/src/utils/hijriEgypt.js b/src/utils/hijriEgypt.js
+new file mode 100644
+index 0000000..8d3a646
+--- /dev/null
++++ b/src/utils/hijriEgypt.js
+@@ -0,0 +1,181 @@
++// Which Hijri date Egypt is on, from Dar al-Ifta's announced month starts.
++//
++// The app's own Hijri date comes from AlAdhan's Umm al-Qura calendar. Egypt follows the authority's
++// sighting announcement, which agrees with Umm al-Qura in some months and differs by a day in others
++// (1 Ramadan 1447: Egypt 19 Feb 2026, Umm al-Qura 18 Feb 2026). This module answers "what did Egypt
++// announce" for a Gregorian day. When no announcement settles the day it says so — resolved:false —
++// so the caller keeps the provider's date and knows it is uncorrected rather than corrected.
++import { HIJRI_EGYPT_STARTS } from '../data/hijriEgyptStarts.js'
++
++const DAY = 86400000
++const OVERRIDE_KEY = 'rfq_hijri_egypt'
++const HIJRI_CAL = 'en-u-ca-islamic-umalqura-nu-latn'
++// Egypt's land borders, used when the prayer snapshot carries coordinates but no country field.
++const EGYPT = { minLat: 22, maxLat: 31.7, minLng: 24.7, maxLng: 36.9 }
++
++function utcOf(key) {
++  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''))
++  return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null
++}
++
++function hijriPartsAt(t) {
++  try {
++    const parts = new Intl.DateTimeFormat(HIJRI_CAL, { year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC' }).formatToParts(new Date(t))
++    const num = type => Number((parts.find(p => p.type === type) || {}).value)
++    const out = { year: num('year'), month: num('month'), day: num('day') }
++    return Number.isFinite(out.year) && Number.isFinite(out.month) && Number.isFinite(out.day) ? out : null
++  } catch { return null }
++}
++
++function hijriYearNow() {
++  const p = hijriPartsAt(Date.now())
++  return p ? p.year : null
++}
++
++function prevMonthOf(hy, hm) {
++  return hm === 1 ? { hy: hy - 1, hm: 12 } : { hy, hm: hm - 1 }
++}
++
++// A row is only usable if its start date really falls in the month it claims. Umm al-Qura can sit a day
++// either side of an announced start, so the start is accepted as that month's day 1 or 2, or as the last
++// day or two of the month before it. Anything else is a typo, not an announcement.
++function rowStartsInItsMonth(row) {
++  const hm = Number(row.hm)
++  const ref = hijriPartsAt(utcOf(row.start))
++  if (!ref || !Number.isFinite(hm) || hm < 1 || hm > 12) return false
++  if (ref.month === hm && (ref.day === 1 || ref.day === 2)) return true
++  const prev = hm === 1 ? 12 : hm - 1
++  return ref.month === prev && ref.day >= 29
++}
++
++// One row per (Hijri year, month), the later row replacing the earlier, so an override cannot leave two
++// rows for one month and two consecutive days both reading day 1. Rows older than last year are dropped
++// on load, and a row whose distance from the row of the month before it is not 29-31 days is dropped too:
++// that single check catches a poisoned override, a duplicate month and an impossible month length.
++export function normalizeStartRows(rows) {
++  const floor = hijriYearNow()
++  const byMonth = new Map()
++  for (const row of Array.isArray(rows) ? rows : []) {
++    if (!row) continue
++    const hy = Number(row.hy), hm = Number(row.hm)
++    if (!Number.isFinite(hy) || !Number.isFinite(hm)) continue
++    if (utcOf(row.start) === null) continue
++    if (floor !== null && hy < floor - 1) continue
++    if (!rowStartsInItsMonth({ ...row, hy, hm })) continue
++    byMonth.set(`${hy}-${hm}`, { ...row, hy, hm })
++  }
++  const kept = [...byMonth.values()].sort((a, b) => utcOf(a.start) - utcOf(b.start))
++  return kept.filter(row => {
++    const prev = prevMonthOf(row.hy, row.hm)
++    const prevRow = kept.find(r => r.hy === prev.hy && r.hm === prev.hm)
++    if (!prevRow) return true
++    const gap = Math.round((utcOf(row.start) - utcOf(prevRow.start)) / DAY)
++    return gap >= 29 && gap <= 31
++  })
++}
++
++// Announced rows plus anything published later under the override key, so a new month can be added
++// without a release. A malformed override is dropped by normalizeStartRows rather than moving a date.
++export function egyptStartRows() {
++  let extra = []
++  try {
++    const raw = JSON.parse((typeof localStorage !== 'undefined' && localStorage.getItem(OVERRIDE_KEY)) || 'null')
++    if (Array.isArray(raw)) extra = raw
++  } catch { extra = [] }
++  return normalizeStartRows([...HIJRI_EGYPT_STARTS, ...extra])
++}
++
++// True when the prayer snapshot is for a place in Egypt. The country, not the timezone string: a phone in
++// Egypt can be served a provider zone that is not Africa/Cairo, and that must not silently lose Egypt's
++// calendar. Snapshots cached before the country field fall back to the Cairo zone.
++export function isEgyptPlace(snapshot) {
++  if (!snapshot) return false
++  if (snapshot.isEgypt === true) return true
++  if (snapshot.isEgypt === false) return false
++  if (snapshot.timezone === 'Africa/Cairo') return true
++  const lat = Number(snapshot.latitude ?? snapshot.lat)
++  const lng = Number(snapshot.longitude ?? snapshot.lng)
++  if (Number.isFinite(lat) && Number.isFinite(lng)) return coordsInEgypt(lat, lng)
++  return false
++}
++
++// Whether coordinates sit in Egypt, for the fetch path that knows them before a country field exists.
++export function coordsInEgypt(lat, lng) {
++  const la = Number(lat), ln = Number(lng)
++  return Number.isFinite(la) && Number.isFinite(ln) && la >= EGYPT.minLat && la <= EGYPT.maxLat && ln >= EGYPT.minLng && ln <= EGYPT.maxLng
++}
++
++// The Hijri day Egypt is on for a Gregorian dateKey. resolved:false means no announcement settles this day:
++// no announced month covers it, or it is the last day of a month whose length is not known, or it is the
++// day before an announced start whose previous month has no row.
++export function egyptHijri(dateKey, rows = egyptStartRows()) {
++  const t = utcOf(dateKey)
++  if (t === null) return null
++  const list = normalizeStartRows(rows)
++  const lengthOf = row => {
++    const next = { hy: row.hm === 12 ? row.hy + 1 : row.hy, hm: row.hm === 12 ? 1 : row.hm + 1 }
++    const nextRow = list.find(r => r.hy === next.hy && r.hm === next.hm)
++    return nextRow ? Math.round((utcOf(nextRow.start) - utcOf(row.start)) / DAY) : null
++  }
++  let best = null
++  for (const row of list) {
++    const offset = Math.round((t - utcOf(row.start)) / DAY)
++    if (offset < 0) continue
++    const length = lengthOf(row)
++    const lastKnownDay = length ? length - 1 : 28
++    if (offset > lastKnownDay) continue
++    if (!best || utcOf(row.start) > utcOf(best.row.start)) best = { row, offset, length }
++  }
++  if (best) {
++    const day = best.offset + 1
++    const certain = best.length ? day <= best.length : day <= 29
++    // A row written before the file carried a kind is still an announcement when it names its statement.
++    const kind = best.row.sourceKind || (best.row.source ? 'announced' : '')
++    return { day, month: Number(best.row.hm), year: Number(best.row.hy), resolved: certain, source: best.row.source || '', sourceKind: kind }
++  }
++  // The day before an announced start is the last day of the month before it, and its number is that
++  // month's length — arithmetic from two announced starts, never a default.
++  const eve = list.find(row => Math.round((utcOf(row.start) - t) / DAY) === 1)
++  if (eve) {
++    const prev = prevMonthOf(Number(eve.hy), Number(eve.hm))
++    const prevRow = list.find(r => r.hy === prev.hy && r.hm === prev.hm)
++    if (!prevRow) return { resolved: false, source: eve.source || '' }
++    const length = Math.round((utcOf(eve.start) - utcOf(prevRow.start)) / DAY)
++    if (length < 29 || length > 31) return { resolved: false, source: eve.source || '' }
++    return { day: length, month: prev.hm, year: prev.hy, resolved: true, lastDayOfMonth: true, source: eve.source || '' }
++  }
++  return null
++}
++
++// The Hijri string in the app's own "DD-MM-YYYY" shape, Egypt first and the provider as the fallback.
++export function hijriForPlace(dateKey, umalqura, isEgypt, rows) {
++  const api = String(umalqura || '')
++  if (!isEgypt) return { date: api, resolved: true, egypt: false }
++  const e = egyptHijri(dateKey, rows)
++  if (!e || e.resolved !== true) return { date: api, resolved: false, egypt: true }
++  return { date: `${e.day}-${e.month}-${e.year}`, resolved: true, egypt: true, source: e.source, sourceKind: e.sourceKind || '' }
++}
++
++// The device's own Hijri date in the same shape, for a first open before any schedule has loaded.
++export function deviceHijriApi(value = new Date(), timeZone) {
++  const d = value instanceof Date ? value : new Date(value)
++  if (!Number.isFinite(d.getTime())) return ''
++  try {
++    const parts = new Intl.DateTimeFormat(HIJRI_CAL, { ...(timeZone ? { timeZone } : {}), day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d)
++    const num = type => Number((parts.find(p => p.type === type) || {}).value)
++    const out = `${num('day')}-${num('month')}-${num('year')}`
++    return /^\d{1,2}-\d{1,2}-\d{4}$/.test(out) ? out : ''
++  } catch { return '' }
++}
++
++// Days on which the app must not assert Ramadan or Eid, because a one-day disagreement could put the reader
++// on the wrong side of the month: the end of Sha'ban, the end of Ramadan, and the days of Dhul-Hijjah around
++// Arafah and Eid. Callers AND this with their own "unresolved" flag.
++export function isUnsettledBoundary(hijriDateStr) {
++  const [d, m] = String(hijriDateStr || '').split('-').map(Number)
++  if (!Number.isFinite(d) || !Number.isFinite(m)) return false
++  if (m === 8) return d >= 29
++  if (m === 9) return d >= 28
++  if (m === 12) return d >= 8 && d <= 11
++  return false
++}
+diff --git a/src/utils/hijriMonths.js b/src/utils/hijriMonths.js
+new file mode 100644
+index 0000000..34b685c
+--- /dev/null
++++ b/src/utils/hijriMonths.js
+@@ -0,0 +1,109 @@
++// The published month file: one small document that every phone reads, and the only way a new month reaches
++// an installed app without a release.
++//
++// Two writers fill it. The watcher writes a row when Dar al-Ifta announces a month (sourceKind 'announced'),
++// and the dashboard can write one by hand (sourceKind 'manual'). Both carry who wrote it, when, and on what
++// source, so the line under the date can say where the date came from and a wrong date is always traceable.
++// A hand-set row always beats the watcher for the month it covers: a person looking at the statement should
++// never lose to a parser. The row itself is the same shape either way, so the app does not care which wrote it.
++export const HIJRI_MONTHS_DOC = 'hijriMonths'
++export const HIJRI_MONTHS_KEY = 'rfq_hijri_egypt'
++export const HIJRI_SOURCE_KINDS = ['announced', 'manual']
++
++const DATE_KEY = /^(\d{4})-(\d{2})-(\d{2})$/
++const utcOf = key => {
++  const m = DATE_KEY.exec(String(key || ''))
++  return m ? Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null
++}
++const cleanText = (value, max) => typeof value === 'string' && value.trim() !== '' && value.trim().length <= max && !/[<>\u0000-\u001f]/.test(value.trim())
++
++// One row, or null. A row that cannot be read exactly is dropped rather than repaired: a repaired date is a
++// guess, and this file is the thing that decides which day the reader is told it is.
++export function normalizeMonthRow(input) {
++  if (!input || typeof input !== 'object' || Array.isArray(input)) return null
++  const hy = Number(input.hy), hm = Number(input.hm)
++  if (!Number.isInteger(hy) || hy < 1300 || hy > 1600) return null
++  if (!Number.isInteger(hm) || hm < 1 || hm > 12) return null
++  const start = String(input.start || '')
++  const t = utcOf(start)
++  if (t === null) return null
++  if (new Date(t).getUTCDate() !== Number(start.slice(8, 10))) return null
++  if (!HIJRI_SOURCE_KINDS.includes(input.sourceKind)) return null
++  if (!cleanText(input.confirmedBy, 120)) return null
++  if (!Number.isFinite(Date.parse(String(input.confirmedAt || '')))) return null
++  const source = String(input.source || '')
++  if (source) {
++    let url = null
++    try { url = new URL(source) } catch { url = null }
++    if (!url || url.protocol !== 'https:' || url.username || url.password) return null
++  }
++  // A hand-set month is a person's decision and may have no page behind it; an announced one without the
++  // statement it came from is not evidence, so it is refused.
++  if (input.sourceKind === 'announced' && !source) return null
++  const displaced = displacedOf(input)
++  return {
++    hy, hm, start,
++    monthName: typeof input.monthName === 'string' && input.monthName.trim() ? input.monthName.trim().slice(0, 40) : '',
++    source,
++    sourceKind: input.sourceKind,
++    confirmedBy: input.confirmedBy.trim(),
++    confirmedAt: new Date(String(input.confirmedAt)).toISOString(),
++    ...(displaced ? { displaced } : {})
++  }
++}
++
++// A hand-set row that replaced a published statement carries that statement with it. Keeping it is what makes
++// «رجّع لبيان دار الإفتاء» possible: the dashboard can put the announcement back instead of guessing, and the
++// next person can see that the month was set by hand while a statement existed.
++function displacedOf(input) {
++  const raw = input?.displaced
++  if (!raw || raw.sourceKind !== 'announced') return null
++  const row = normalizeMonthRow({ ...raw, displaced: undefined })
++  return row && row.sourceKind === 'announced' ? row : null
++}
++
++// Manual before announced; within one kind the later confirmation wins. Order decides ties, never the caller.
++export function rowRank(row) {
++  return [row.sourceKind === 'manual' ? 1 : 0, Date.parse(row.confirmedAt) || 0]
++}
++
++export function betterRow(a, b) {
++  if (!a) return b
++  if (!b) return a
++  const [kindA, atA] = rowRank(a)
++  const [kindB, atB] = rowRank(b)
++  return kindB > kindA || (kindB === kindA && atB > atA) ? b : a
++}
++
++// One row per month, the winner picked by betterRow, sorted by the day each month starts.
++export function mergeMonthRows(rows) {
++  const byMonth = new Map()
++  for (const raw of Array.isArray(rows) ? rows : []) {
++    const row = normalizeMonthRow(raw)
++    if (!row) continue
++    const key = `${row.hy}-${row.hm}`
++    byMonth.set(key, betterRow(byMonth.get(key), row))
++  }
++  return [...byMonth.values()].sort((a, b) => utcOf(a.start) - utcOf(b.start))
++}
++
++// What gets written to the document and read by the phones.
++export function hijriMonthsDocument(rows, now = Date.now()) {
++  return { schemaVersion: 1, rows: mergeMonthRows(rows), updatedAt: new Date(now).toISOString() }
++}
++
++// Put the announcement back for a month that was set by hand. With a displaced statement that is the statement
++// itself; without one the month simply has no row again and the app falls back to the provider and the hedge.
++export function revertMonthRow(rows, hy, hm) {
++  const list = Array.isArray(rows) ? rows : []
++  const mine = row => row && Number(row.hy) === Number(hy) && Number(row.hm) === Number(hm)
++  const manual = list.find(row => mine(row) && row.sourceKind === 'manual')
++  if (!manual) return { changed: false, rows: list }
++  const rest = list.filter(row => !(mine(row) && row.sourceKind === 'manual'))
++  return { changed: true, rows: manual.displaced ? [...rest, manual.displaced] : rest }
++}
++
++// The row for one month, for the provenance line and for the watcher's "has this month landed yet".
++export function monthRow(rows, hy, hm) {
++  return mergeMonthRows(rows).find(row => row.hy === Number(hy) && row.hm === Number(hm)) || null
++}
+diff --git a/src/utils/hijriMonthsSync.js b/src/utils/hijriMonthsSync.js
+new file mode 100644
+index 0000000..dac453d
+--- /dev/null
++++ b/src/utils/hijriMonthsSync.js
+@@ -0,0 +1,29 @@
++// Reads the hosted month file into the key the app already merges, so a month Dar al-Ifta announced (or one we
++// set by hand) reaches an installed app without a release.
++//
++// The file is ours, never the authority's: the app asks our server for one small JSON and stores the rows.
++// Whatever comes back is re-validated here, so a malformed or hostile payload can only ever be dropped — it
++// cannot move a date, because every row has to survive normalizeMonthRow before it is stored.
++import { HIJRI_MONTHS_KEY, mergeMonthRows } from './hijriMonths.js'
++import { apiUrl } from './apiBase.js'
++
++export function rowsFromPayload(payload) {
++  const rows = mergeMonthRows(payload?.rows)
++  return rows.length ? rows : null
++}
++
++// Returns { updated, rows } — updated is false when the file had nothing usable, and the stored rows are left
++// exactly as they were rather than being replaced with an empty list.
++export async function syncEgyptMonths({ fetchImpl = typeof fetch === 'function' ? fetch : null, storage = typeof localStorage !== 'undefined' ? localStorage : null } = {}) {
++  if (!fetchImpl || !storage) return { updated: false, rows: null }
++  try {
++    const response = await fetchImpl(apiUrl('/api/account?action=hijri_months'), { headers: { accept: 'application/json' } })
++    if (!response.ok) return { updated: false, rows: null }
++    const rows = rowsFromPayload(await response.json())
++    if (!rows) return { updated: false, rows: null }
++    storage.setItem(HIJRI_MONTHS_KEY, JSON.stringify(rows))
++    return { updated: true, rows }
++  } catch {
++    return { updated: false, rows: null }
++  }
++}
+diff --git a/src/utils/worshipHelpers.js b/src/utils/worshipHelpers.js
+index 2d912c9..b3d9a1a 100644
+--- a/src/utils/worshipHelpers.js
++++ b/src/utils/worshipHelpers.js
+@@ -1,4 +1,5 @@
+ import { deviceTimeZone, localDateKey, prayerInstant } from './prayerCalendar.js'
++import { isUnsettledBoundary } from './hijriEgypt.js'
+ 
+ const KAABA={lat:21.4225,lng:39.8262}
+ 
+@@ -15,20 +16,35 @@ export function calcQiblaAngle(lat,lng){
+   return{degrees:brng,dirLabel}
+ }
+ 
+-export function getFastingReminder(hijriDateStr='',now=new Date(),timezone){
++// Said on a day Egypt's announcement has not settled: the app must not assert Ramadan or Eid, and must
++// not suggest a fast on a day that could be Eid. Wording is Ahmed's to approve before it ships.
++export const HIJRI_EDGE_LINE='قد يكون اليوم أول الشهر أو آخره، راجع إعلان دار الإفتاء المصرية.'
++
++export function getFastingReminder(hijriDateStr='',now=new Date(),timezone,opts={}){
+   const parts=String(hijriDateStr||'').split('-').map(Number)
+   const hDay=parts[0]||0,hMonth=parts[1]||0
+   const wd=timezone?new Date(localDateKey(now,timezone)+'T12:00:00Z').getUTCDay():now.getDay() // 0=Sun, 1=Mon, 3=Wed, 4=Thu
+ 
++  // A day no announcement settles could be the first of Ramadan, the last of it, Arafah or Eid. The app
++  // says that much and nothing more: no Ramadan claim, no fast suggestion.
++  const unresolved=opts?.unresolved===true
++  // Unresolved days that matter are the ones near a month edge: the last day or two, the first two, and
++  // the Ramadan and Dhul-Hijjah windows. A day in the middle of an unannounced month says nothing special.
++  if(unresolved&&(isUnsettledBoundary(hijriDateStr)||hDay<=2||hDay>=28))
++    return{title:HIJRI_EDGE_LINE,detail:'',kind:'boundary'}
+   if(hMonth===9)return{title:'شهر رمضان المبارك',detail:'نسأل الله أن يتقبل صيامكم وقيامكم.',kind:'ramadan'}
+-  if(hMonth===12&&hDay===9)return{title:'صيام يوم عرفة',detail:'يكفّر السنة الماضية والباقية بإذن الله.',kind:'arafah'}
+-  if((hMonth===12&&hDay>=10&&hDay<=13)||(hMonth===10&&hDay===1))return null
++  // Arafah only on a day Egypt's own announcement resolves: a fast on the wrong day is harmless, a fast on
++  // Eid is a sin, and an unresolved Dhul-Hijjah day could be either.
++  if(hMonth===12&&hDay===9&&!unresolved)return{title:'صيام يوم عرفة',detail:'يكفّر السنة الماضية والباقية بإذن الله.',kind:'arafah'}
++  // Eid days never carry a fasting suggestion: the first two of Shawwal (three while unresolved, since two
++  // days of disagreement would otherwise leave a could-be-Eid day uncovered), and 10-13 of Dhul-Hijjah.
++  if((hMonth===12&&hDay>=10&&hDay<=13)||(hMonth===10&&hDay>=1&&(hDay<=2||(unresolved&&hDay<=3))))return null
+   if(hMonth===1&&hDay===10)return{title:'صيام يوم عاشوراء',detail:'يكفّر السنة الماضية، ويُستحب صيام تاسوعاء أو الحادي عشر معه.',kind:'ashura'}
+   if(hMonth===1&&hDay===9)return{title:'تاسوعاء (وغداً عاشوراء)',detail:'فرصة لصيام يومي تاسوعاء وعاشوراء.',kind:'ashura'}
+   if([13,14,15].includes(hDay))return{title:`الأيام البيض (${hDay} هجرياً)`,detail:'من صيام ثلاثة أيام من كل شهر، كصيام الدهر.',kind:'white'}
+   if(hDay===12)return{title:'غداً بداية الأيام البيض (13 هجرياً)',detail:'ذكّر نفسك بصيام 13 و14 و15 من الشهر الهجري.',kind:'white'}
+   if(wd===1||wd===4)return{title:wd===1?'صيام الاثنين':'صيام الخميس',detail:'تُعرض الأعمال يومي الاثنين والخميس.',kind:'sunnah'}
+-  if(wd===0||wd===3)return{title:wd===0?'غداً الاثنين':'غداً الخميس',detail:'سُنة مستحبة — انوِ الصيام قبل الفجر.',kind:'sunnah'}
++  if(wd===0||wd===3)return{title:wd===0?'غدًا الاثنين':'غدًا الخميس',detail:'سُنة مستحبة. انوِ الصيام قبل الفجر.',kind:'sunnah'}
+   return null
+ }
+ 
+diff --git a/tests/fixtures/darAlIftaStatements.mjs b/tests/fixtures/darAlIftaStatements.mjs
+new file mode 100644
+index 0000000..c4efca4
+--- /dev/null
++++ b/tests/fixtures/darAlIftaStatements.mjs
+@@ -0,0 +1,41 @@
++// The four Dar al-Ifta statements the parser is tested against, copied verbatim from the authority's own
++// pages on 06/12/2026, fetched with a plain GET and no browser. Nothing is paraphrased: the point of the
++// test is that the parser reads the real sentences, including the two that declare two days at once.
++export const STATEMENTS = [
++  {
++    id: '11039',
++    url: 'https://www.dar-alifta.org/ar/articles/details/11039',
++    hy: 1447,
++    hm: 9,
++    start: '2026-02-19',
++    text:
++      'استطلعَت دارُ الإفتاءِ المصريةُ هلالَ شهرِ رمضان لعام ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا بعد غروب شمس يوم الثلاثاء التاسع والعشرين من شهر شعبان لعام ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا، الموافق السابع عشر من شهر فبراير لعام ألفين وستة وعشرين ميلاديًّا بواسطة اللِّجان الشرعيةِ والعلميةِ المنتشرةِ في أنحاء الجمهورية. وقد تحقَّقَ لدينا شرعًا من نتائج هذه الرؤية البصرية الشرعية الصحيحة عدمُ ثبوتِ رؤية هلالِ شهر رمضان لعام ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا. وعلى ذلك تُعلن دارُ الإفتاءِ المصريةُ أن يومَ الأربعاء الموافق الثامن عشر من شهر فبراير لعام ألفين وستة وعشرين ميلاديًّا هو المتمم لشهر شعبان لعام ألف وأربعمائة وسبعة وأربعين هجريًّا، وأن يوم الخميس الموافق التاسع عشر من شهر فبراير لعام ألفين وستة وعشرين ميلاديًّا هو أول أيام شهر رمضان لعام ألف وأربعمائة وسبعة وأربعين هجريًّا. '
++  },
++  {
++    id: '11079',
++    url: 'https://www.dar-alifta.org/ar/articles/details/11079',
++    hy: 1447,
++    hm: 10,
++    start: '2026-03-20',
++    text:
++      'استطلعَت دارُ الإفتاءِ المصريةُ هلالَ شهرِ شوال لعام ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا بعد غروب شمس يوم الخميس التاسع والعشرين من شهر رمضان لعام ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا، الموافق التاسع عشر من شهر مارس لعام ألفين وستة وعشرين ميلاديًّا بواسطة اللِّجان الشرعيةِ والعلميةِ المنتشرةِ في أنحاء الجمهورية. وقد تحقَّقَ لدينا شرعًا من نتائج هذه الرؤية البصرية الشرعية الصحيحة ثبوتُ رؤية هلالِ شهر شوال لعامِ ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا. وعلى ذلك تُعلن دارُ الإفتاءِ المصريةُ أن يومَ الجمعة الموافق العشرين من شهر مارس لعام ألفين وستة وعشرين ميلاديًّا هو أول أيام شهر شوال لعام ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا. '
++  },
++  {
++    id: '11149',
++    url: 'https://www.dar-alifta.org/ar/articles/details/11149',
++    hy: 1447,
++    hm: 12,
++    start: '2026-05-18',
++    text:
++      'استطلعَت دارُ الإفتاءِ المصريةُ هلالَ شهرِ ذي الحجة لعام ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا بعد غروب شمس يوم الأحد التاسع والعشرين من شهر ذي القعدة لعام ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا، الموافق السابع عشر من شهر مايو لعام ألفين وستة وعشرين ميلاديًّا بواسطة اللِّجان الشرعيةِ والعلميةِ المنتشرةِ في أنحاء الجمهورية.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; وبناء على قرار المحكمة العليا بالمملكة العربية السعودية فقد تقرر لدينا شرعًا من نتائج هذه الرؤية البصرية الشرعية الصحيحة وقرار المحكمة العليا ثبوتُ رؤية هلالِ شهر ذي الحجة لعامِ ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا وعلى ذلك تُعلن دارُ الإفتاءِ المصريةُ أن يومَ الإثنين الموافق الثامن عشر من شهر مايو لعام ألفين وستة وعشرين ميلاديًّا هو أول أيام شهر ذي الحجة لعام ألفٍ وأربعمائةٍ وسبعة وأربعين هجريًّا. '
++  },
++  {
++    id: '12529',
++    url: 'https://www.dar-alifta.org/ar/articles/details/12529',
++    hy: 1448,
++    hm: 6,
++    start: '2026-11-11',
++    text:
++      'استطلعَت دارُ الإفتاءِ المصريةُ هلالَ شهرِ جمادى الآخرة لعام ألفٍ وأربعمائةٍ وثمانية وأربعين هجريًّا بعد غروب شمس يوم الإثنين التاسع والعشرين من شهر جمادى الأولى لعام ألفٍ وأربعمائةٍ وثمانية وأربعين هجريًّا، الموافق التاسع من شهر نوفمبر لعام ألفين وستة وعشرين ميلاديًّا بواسطة اللِّجان الشرعيةِ والعلميةِ المنتشرةِ في أنحاء الجمهورية.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; وقد تحقَّقَ لدينا شرعًا من نتائج هذه الرؤية البصرية الشرعية الصحيحة عدمُ ثبوتِ رؤية هلالِ شهر جمادى الآخرة لعام ألفٍ وأربعمائةٍ وثمانية وأربعين هجريًّا. وعلى ذلك تُعلن دارُ الإفتاءِ المصريةُ أن يومَ الثلاثاء الموافق العاشر من شهر نوفمبر لعام ألفين وستة وعشرين ميلاديًّا هو المتمم لشهر جمادى الأولى لعام ألف وأربعمائة وثمانية وأربعين هجريًّا، وأن يوم الأربعاء الموافق الحادي عشر من شهر نوفمبر لعام ألفين وستة وعشرين ميلاديًّا هو أول أيام شهر جمادى الآخرة لعام ألف وأربعمائة وثمانية وأربعين هجريًّا. '
++  },
++]
+diff --git a/tests/hijriMonthsFile20261206.test.mjs b/tests/hijriMonthsFile20261206.test.mjs
+new file mode 100644
+index 0000000..84105b4
+--- /dev/null
++++ b/tests/hijriMonthsFile20261206.test.mjs
+@@ -0,0 +1,130 @@
++// The month file both writers share: what the phone stores, what a hand-set month does to a statement, and the
++// exact words the dashboard uses (approved by Ahmed on 06/12/2026, one language per line).
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { readFileSync } from 'node:fs'
++
++const { mergeMonthRows, monthRow, normalizeMonthRow, revertMonthRow, HIJRI_MONTHS_KEY } = await import('../src/utils/hijriMonths.js')
++const { rowsFromPayload, syncEgyptMonths } = await import('../src/utils/hijriMonthsSync.js')
++const store = await import('../server/_hijriMonthsStore.js')
++
++const announced = (hm, start, extra = {}) => ({ hy: 1448, hm, start, sourceKind: 'announced', source: `https://www.dar-alifta.org/ar/articles/details/${12000 + hm}`, confirmedBy: 'watcher', confirmedAt: '2026-11-10T20:00:00Z', ...extra })
++const manual = (hm, start, extra = {}) => ({ hy: 1448, hm, start, sourceKind: 'manual', source: '', confirmedBy: 'admin@rafeeq.app', confirmedAt: '2026-11-10T21:00:00Z', ...extra })
++
++test('the phone stores only rows that survive validation', async () => {
++  const good = announced(6, '2026-11-11')
++  const payload = { schemaVersion: 1, rows: [good, { hy: 1448, hm: 7, start: '2026-02-30' }, { nonsense: true }, null] }
++  const rows = rowsFromPayload(payload)
++  assert.equal(rows.length, 1)
++  assert.equal(rows[0].start, '2026-11-11')
++  assert.equal(rowsFromPayload({ rows: [] }), null, 'an empty file is not a month list')
++  assert.equal(rowsFromPayload(null), null)
++})
++
++test('a failed or empty read leaves the stored rows alone', async () => {
++  const written = []
++  const storage = { setItem: (key, value) => written.push([key, value]) }
++  const fail = async () => ({ ok: false, status: 503, json: async () => ({}) })
++  assert.equal((await syncEgyptMonths({ fetchImpl: fail, storage })).updated, false)
++  assert.equal(written.length, 0)
++  const garbage = async () => ({ ok: true, json: async () => ({ rows: [{ hy: 1, hm: 2, start: 'x' }] }) })
++  assert.equal((await syncEgyptMonths({ fetchImpl: garbage, storage })).updated, false)
++  assert.equal(written.length, 0)
++  const ok = async () => ({ ok: true, json: async () => ({ rows: [announced(6, '2026-11-11')] }) })
++  assert.equal((await syncEgyptMonths({ fetchImpl: ok, storage })).updated, true)
++  assert.equal(written[0][0], HIJRI_MONTHS_KEY)
++  assert.equal(JSON.parse(written[0][1])[0].start, '2026-11-11')
++})
++
++test('a hand-set month carries the statement it replaced, and gives it back', () => {
++  const statement = announced(7, '2026-12-11')
++  const byHand = normalizeMonthRow(manual(7, '2026-12-12'))
++  const written = store.withManualRow([statement], byHand)
++  const current = monthRow(written, 1448, 7)
++  assert.equal(current.sourceKind, 'manual')
++  assert.equal(current.start, '2026-12-12')
++  assert.equal(current.displaced.sourceKind, 'announced', 'the statement rides along inside the manual row')
++  assert.equal(current.displaced.start, '2026-12-11')
++  const back = revertMonthRow(written, 1448, 7)
++  assert.equal(back.changed, true)
++  assert.equal(monthRow(back.rows, 1448, 7).sourceKind, 'announced', 'the announcement is back')
++  assert.equal(monthRow(back.rows, 1448, 7).start, '2026-12-11')
++})
++
++test('a month set by hand is not overwritten by a late statement, and can still be reverted', () => {
++  const byHand = normalizeMonthRow(manual(7, '2026-12-12'))
++  const rows = [byHand]
++  const late = normalizeMonthRow(announced(7, '2026-12-11'))
++  const after = store.withAnnouncedRow(rows, late)
++  const current = monthRow(after, 1448, 7)
++  assert.equal(current.sourceKind, 'manual', 'the person still wins')
++  assert.equal(current.start, '2026-12-12')
++  assert.equal(current.displaced.start, '2026-12-11', 'and the late statement is kept for the way back')
++  const back = store.withRevertedMonth(after, 1448, 7)
++  assert.equal(monthRow(back.rows, 1448, 7).start, '2026-12-11')
++})
++
++test('reverting a month with no statement behind it leaves the month unresolved', () => {
++  const byHand = normalizeMonthRow(manual(7, '2026-12-12'))
++  const back = revertMonthRow([byHand], 1448, 7)
++  assert.equal(back.changed, true)
++  assert.equal(monthRow(back.rows, 1448, 7), null, 'no row, so the hedge shows again')
++  assert.equal(revertMonthRow([announced(7, '2026-12-11')], 1448, 7).changed, false, 'nothing to revert')
++})
++
++test('the dashboard says exactly what Ahmed approved', () => {
++  const source = readFileSync(new URL('../src/admin/AdminHijri.jsx', import.meta.url), 'utf8')
++  for (const line of [
++    'بداية الشهر الهجري',
++    'الشهر',
++    'أول يوم',
++    'لينك البيان',
++    'احفظ الشهر',
++    'بيان دار الإفتاء',
++    'تحديد يدوي',
++    'فيه بيان منشور للشهر ده. الحفظ اليدوي هيحل محله.',
++    'اتحفظ. التطبيقات هتشوف الشهر من غير تحديث.',
++    'البيان ماجاش في ليلة',
++    'الشهر لسه مش محدد.',
++    'رجّع لبيان دار الإفتاء'
++  ]) assert.ok(source.includes(line), `missing approved string: ${line}`)
++  assert.ok(!source.includes('تحديد يدوي من رفيق'), 'the app name is not in the label')
++})
++
++test('the trigger is a Worker cron, not GitHub Actions, and it only asks our own route', () => {
++  const worker = readFileSync(new URL('../workers/hijri-watch/src/index.js', import.meta.url), 'utf8')
++  const config = readFileSync(new URL('../workers/hijri-watch/wrangler.toml', import.meta.url), 'utf8')
++  assert.ok(/async scheduled\(/.test(worker), 'a scheduled handler')
++  assert.ok(worker.includes('/api/account?action=hijri_watch_cron'), 'calls our route')
++  const code = worker.split('\n').filter(line => !line.trim().startsWith('//')).join('\n')
++  assert.ok(!/dar-alifta/.test(code), 'the Worker never reads the authority itself')
++  assert.ok(/crons = \["\*\/20 15-23 \* \* \*"\]/.test(config), 'twenty minutes across the Cairo night band')
++  assert.ok(worker.includes('result.missed'), 'a missed night fails the run')
++  assert.throws(() => readFileSync(new URL('../.github/workflows/hijri-watch.yml', import.meta.url), 'utf8'), 'no Actions workflow')
++})
++
++test('a phone that asks again after a write gets the new rows, not five minutes of yesterday', async () => {
++  const { hijriReadPlan, HIJRI_READ_MAX_AGE } = await import('../server/_hijriMonthsApi.js')
++  const before = hijriReadPlan('2026-12-10T20:00:00Z', null)
++  assert.equal(before.notModified, false)
++  // One minute of cache, not five: inside the window that matters on Eid night, and one Firestore read per
++  // minute per edge node instead of one per app open.
++  assert.equal(HIJRI_READ_MAX_AGE, 60)
++  assert.equal(before.headers['Cache-Control'], 'public, max-age=60, s-maxage=60')
++  assert.equal(hijriReadPlan('2026-12-10T20:00:00Z', before.etag).notModified, true)
++  assert.equal(hijriReadPlan('2026-12-10T21:00:00Z', before.etag).notModified, false)
++  assert.notEqual(hijriReadPlan('2026-12-10T21:00:00Z', null).etag, before.etag)
++})
++
++test('the hedge shows until a writer has the month, and stops the moment one does', async () => {
++  const { egyptHijri, hijriForPlace } = await import('../src/utils/hijriEgypt.js')
++  const { HIJRI_EDGE_LINE } = await import('../src/utils/worshipHelpers.js')
++  const rajab = { hy: 1448, hm: 7, start: '2026-12-11', sourceKind: 'announced', source: 'https://www.dar-alifta.org/ar/articles/details/13000', confirmedBy: 'watcher', confirmedAt: '2026-12-10T20:00:00Z' }
++  // No row covers the day yet: the app keeps the provider's date and marks it unresolved, which is the hedge.
++  assert.equal(hijriForPlace('2026-12-11', '1-7-1448', true, [announced(6, '2026-11-11')]).resolved, false)
++  const settled = egyptHijri('2026-12-11', [announced(6, '2026-11-11'), rajab])
++  assert.equal(settled.resolved, true)
++  assert.equal(settled.day, 1)
++  assert.equal(settled.month, 7)
++  assert.equal(HIJRI_EDGE_LINE, 'قد يكون اليوم أول الشهر أو آخره، راجع إعلان دار الإفتاء المصرية.')
++})
+diff --git a/tests/hijriStatementWatch20261206.test.mjs b/tests/hijriStatementWatch20261206.test.mjs
+new file mode 100644
+index 0000000..2ba9d49
+--- /dev/null
++++ b/tests/hijriStatementWatch20261206.test.mjs
+@@ -0,0 +1,162 @@
++// The watcher's decisions, tested without the network: every page it would read is injected.
++import test from 'node:test'
++import assert from 'node:assert/strict'
++
++import { STATEMENTS } from './fixtures/darAlIftaStatements.mjs'
++const W = await import('../server/_hijriStatementWatch.js')
++const { mergeMonthRows, normalizeMonthRow, monthRow, betterRow } = await import('../src/utils/hijriMonths.js')
++
++const statementText = id => STATEMENTS.find(statement => statement.id === id).text
++const listingHtml = ids => `<html><body>${ids.map(id => `<a href="/ar/articles/details/${id}/x">خبر</a>`).join('')}</body></html>`
++const row = (hm, start, extra = {}) => ({ hy: 1448, hm, start, sourceKind: 'announced', source: `https://www.dar-alifta.org/ar/articles/details/${1000 + hm}`, confirmedBy: 'watcher', confirmedAt: '2026-11-10T20:00:00Z', ...extra })
++
++// The month after Jumada al-Akhira 1448 (11 Nov 2026) is Rajab, expected on 10 or 11 December 2026.
++const ROWS = [row(6, '2026-11-11')]
++const NIGHT = Date.parse('2026-12-10T19:30:00Z') // 21:30 in Cairo, inside the window
++
++const page = (listing, pages) => async url => {
++  if (url === W.LISTING_URL) return { text: listing, url }
++  const id = Number(String(url).split('/').pop())
++  if (!pages[id]) throw Error('Page unavailable')
++  return { text: pages[id], url }
++}
++
++test('the expected month and its two candidate days come from the newest row', () => {
++  const expected = W.expectedMonth(ROWS)
++  assert.deepEqual({ hy: expected.hy, hm: expected.hm, days: expected.days }, { hy: 1448, hm: 7, days: ['2026-12-10', '2026-12-11'] })
++  // Muharram rolls the year over instead of counting a thirteenth month.
++  assert.deepEqual(W.expectedMonth([row(12, '2026-05-18')]).hy, 1449)
++  assert.equal(W.expectedMonth([row(12, '2026-05-18')]).hm, 1)
++  assert.equal(W.expectedMonth([]), null)
++})
++
++test('the window is the sighting night in Cairo, and nothing else', () => {
++  assert.equal(W.watchWindow(NIGHT, ROWS).open, true)
++  assert.equal(W.watchWindow(Date.parse('2026-12-10T14:00:00Z'), ROWS).open, false, '15:00 Cairo is before maghrib')
++  assert.equal(W.watchWindow(Date.parse('2026-12-10T14:00:00Z'), ROWS).reason, 'outside_window')
++  assert.equal(W.watchWindow(Date.parse('2026-12-10T23:30:00Z'), ROWS).open, true, '01:30 Cairo on the 11th is still the night')
++  assert.equal(W.watchWindow(Date.parse('2026-12-11T01:00:00Z'), ROWS).open, false, '03:00 Cairo is over')
++  assert.equal(W.watchWindow(Date.parse('2026-12-11T05:00:00Z'), ROWS).open, false, '07:00 Cairo is over')
++  assert.equal(W.watchWindow(NIGHT, []).reason, 'no_rows')
++})
++
++test('a statement about another month is refused, never written as ours', async () => {
++  const pages = { 13000: statementText('12529') }
++  const out = await W.readStatement({ now: NIGHT, state: {}, rows: ROWS, fetchPage: page(listingHtml([13000, 12999]), pages) })
++  // 12529 is the Jumada al-Akhira statement, so as the Rajab statement it must be refused, not written.
++  assert.equal(out.reason, 'unexpected_month')
++  assert.equal(out.parsed.hm, 6)
++})
++
++test('the real statement for the awaited month confirms and carries its URL', async () => {
++  // The Dhul-Hijjah 1447 statement, awaited as Dhul-Hijjah: same page, same parse, confirming role.
++  const rows = [{ ...row(11, '2026-04-18'), hy: 1447 }]
++  const pages = { 11149: statementText('11149') }
++  const at = Date.parse('2026-05-16T20:00:00Z')
++  const out = await W.readStatement({ now: at, state: {}, rows, fetchPage: page(listingHtml([11149]), pages) })
++  assert.equal(out.reason, 'confirmed', `got ${out.reason}`)
++  assert.equal(out.parsed.start, '2026-05-18')
++  assert.equal(out.parsed.hm, 12)
++  assert.equal(out.url, 'https://www.dar-alifta.org/ar/articles/details/11149')
++})
++
++test('nothing new in the listing means no page is opened beyond it', async () => {
++  const calls = []
++  const fetchPage = async url => { calls.push(url); return { text: listingHtml([12529]), url } }
++  const out = await W.readStatement({ now: NIGHT, state: { lastSeenId: 12529 }, rows: ROWS, fetchPage })
++  assert.equal(out.reason, 'no_new_article')
++  assert.equal(calls.length, 1, 'one request: the listing')
++})
++
++test('a changed page shape writes nothing', async () => {
++  const pages = { 13001: '<html><body>خبر عادي بدون بيان</body></html>' }
++  const out = await W.readStatement({ now: NIGHT, state: {}, rows: ROWS, fetchPage: page(listingHtml([13001]), pages) })
++  assert.equal(out.reason, 'no_statement')
++  assert.equal(out.parsed, undefined)
++})
++
++test('a dead listing is reported, not retried in a loop', async () => {
++  const fetchPage = async () => { throw Error('Page unavailable') }
++  const out = await W.readStatement({ now: NIGHT, state: {}, rows: ROWS, fetchPage })
++  assert.equal(out.reason, 'listing_unavailable')
++  assert.equal(out.checked, true)
++})
++
++test('two looks inside twenty minutes cost one', async () => {
++  const fetchPage = page(listingHtml([12529]), {})
++  const first = await W.readStatement({ now: NIGHT, state: {}, rows: ROWS, fetchPage })
++  assert.equal(first.checked, true)
++  const second = await W.readStatement({ now: NIGHT + 60000, state: { lastCheckMs: NIGHT }, rows: ROWS, fetchPage })
++  assert.equal(second.checked, false)
++  assert.equal(second.reason, 'too_soon')
++})
++
++test('outside the window the watcher does not open the site at all', async () => {
++  let calls = 0
++  const fetchPage = async url => { calls++; return { text: '', url } }
++  const out = await W.readStatement({ now: Date.parse('2026-12-10T12:00:00Z'), state: {}, rows: ROWS, fetchPage })
++  assert.equal(out.checked, false)
++  assert.equal(calls, 0)
++})
++
++test('a night that closed with no row is reported once, and only while the row is missing', () => {
++  const after = Date.parse('2026-12-11T04:00:00Z') // 06:00 Cairo, window over
++  const missed = W.missedNight(after, {}, ROWS)
++  assert.equal(missed.hy, 1448)
++  assert.equal(missed.hm, 7)
++  assert.ok(missed.key)
++  assert.equal(W.missedNight(after, { missedReportedFor: missed.key }, ROWS), null, 'reported once')
++  assert.equal(W.missedNight(after, {}, [...ROWS, row(7, '2026-12-11')]), null, 'the row landed')
++  assert.equal(W.missedNight(NIGHT, {}, ROWS), null, 'the window is still open')
++})
++
++test('one row per month, and a hand-set row beats the watcher', () => {
++  const announced = normalizeMonthRow(row(7, '2026-12-11', { confirmedAt: '2026-12-10T20:00:00Z' }))
++  const manual = normalizeMonthRow({ ...row(7, '2026-12-12'), sourceKind: 'manual', source: '', confirmedBy: 'admin@rafeeq.app', confirmedAt: '2026-12-10T21:00:00Z' })
++  assert.equal(mergeMonthRows([manual, announced]).length, 1)
++  assert.equal(mergeMonthRows([manual, announced])[0].start, '2026-12-12', 'manual wins whatever the order')
++  assert.equal(mergeMonthRows([announced, manual])[0].start, '2026-12-12', 'manual wins the other way too')
++  assert.equal(betterRow(announced, manual), manual)
++  assert.equal(monthRow([announced, manual], 1448, 7).sourceKind, 'manual')
++})
++
++test('a row that cannot be read exactly is dropped, never repaired', () => {
++  assert.equal(normalizeMonthRow({ ...row(7, '2026-02-30') }), null, 'no such day')
++  assert.equal(normalizeMonthRow(row(7, '2026-12-11', { source: '' })), null, 'an announced month needs its statement')
++  assert.ok(normalizeMonthRow({ ...row(7, '2026-12-11'), sourceKind: 'manual', source: '' }), 'a hand-set month does not')
++  assert.equal(normalizeMonthRow({ ...row(7, '2026-12-11'), confirmedBy: '' }), null)
++  assert.equal(normalizeMonthRow({ ...row(7, '2026-12-11'), hm: 13 }), null)
++  assert.equal(normalizeMonthRow({ ...row(7, '2026-12-11'), source: 'http://insecure.example/x' }), null)
++  assert.equal(normalizeMonthRow(null), null)
++})
++
++test('a night with no announcement ends in the hedge, not a blank, whatever the provider says', async () => {
++  const { hijriForPlace } = await import('../src/utils/hijriEgypt.js')
++  const { getFastingReminder, HIJRI_EDGE_LINE } = await import('../src/utils/worshipHelpers.js')
++  const onlyJumada = [row(6, '2026-11-11')]
++  for (const provider of ['30-6-1448', '1-7-1448']) {
++    for (const day of ['2026-12-10', '2026-12-11']) {
++      const resolved = hijriForPlace(day, provider, true, onlyJumada)
++      assert.equal(resolved.resolved, false, `${day} is unsettled while no writer has Rajab`)
++      const reminder = getFastingReminder(resolved.date, new Date(`${day}T12:00:00Z`), 'Africa/Cairo', { unresolved: true })
++      assert.equal(reminder.title, HIJRI_EDGE_LINE, `${day} ${provider} must show the hedge`)
++      assert.equal(reminder.kind, 'boundary')
++    }
++  }
++  const withRajab = [...onlyJumada, row(7, '2026-12-11')]
++  const settled = hijriForPlace('2026-12-11', '1-7-1448', true, withRajab)
++  assert.equal(settled.resolved, true)
++  assert.notEqual(getFastingReminder(settled.date, new Date('2026-12-11T12:00:00Z'), 'Africa/Cairo', { unresolved: false })?.kind, 'boundary')
++})
++
++test('the first look says in one line why it read two unrelated articles', async () => {
++  const pages = { 12615: '<html><body>خبر عادي</body></html>', 12614: '<html><body>خبر تاني</body></html>' }
++  const fetchPage = async url => {
++    if (url === W.LISTING_URL) return { text: listingHtml([12615, 12614]), url }
++    return { text: pages[Number(String(url).split('/').pop())], url }
++  }
++  const first = await W.readStatement({ now: NIGHT, state: {}, rows: ROWS, fetchPage })
++  assert.match(first.note, /first look/)
++  const later = await W.readStatement({ now: NIGHT, state: { lastSeenId: 12613 }, rows: ROWS, fetchPage })
++  assert.equal(later.note, undefined, 'only the first look needs the explanation')
++})
+diff --git a/workers/hijri-watch/src/index.js b/workers/hijri-watch/src/index.js
+new file mode 100644
+index 0000000..9693557
+--- /dev/null
++++ b/workers/hijri-watch/src/index.js
+@@ -0,0 +1,29 @@
++// One job, once every twenty minutes across the Cairo night: ask our own api to look at Dar al-Ifta.
++//
++// The Worker never touches dar-alifta.org. The window, the twenty-minute gap, the page reads and the writing all
++// live in the route, so this file stays a trigger and nothing else. A failed look or a night that closed with no
++// statement throws, which marks the cron run failed and shows up in the Workers dashboard the same night.
++export default {
++  async scheduled(event, env, ctx) {
++    const base = String(env.API_BASE || '').replace(/\/+$/, '')
++    if (!base || !env.CRON_SECRET) {
++      console.error('hijri-watch: API_BASE or CRON_SECRET is missing')
++      throw Error('hijri-watch: not configured')
++    }
++    const response = await fetch(`${base}/api/account?action=hijri_watch_cron`, {
++      method: 'POST',
++      headers: { authorization: `Bearer ${env.CRON_SECRET}`, 'content-type': 'application/json' }
++    })
++    const body = await response.text()
++    if (!response.ok) {
++      console.error('hijri-watch: route failed', response.status, body.slice(0, 200))
++      throw Error('hijri-watch: route failed')
++    }
++    let result = null
++    try { result = JSON.parse(body) } catch { throw Error('hijri-watch: route did not answer with JSON') }
++    if (result.missed) {
++      console.error('hijri-watch: a night passed with no statement', JSON.stringify(result.missed))
++      throw Error('hijri-watch: missed night')
++    }
++  }
++}
+diff --git a/workers/hijri-watch/wrangler.toml b/workers/hijri-watch/wrangler.toml
+new file mode 100644
+index 0000000..33b9c9b
+--- /dev/null
++++ b/workers/hijri-watch/wrangler.toml
+@@ -0,0 +1,16 @@
++# The sighting-night trigger. A Worker cron, not GitHub Actions: 27 fires a night is about 800 runs a month,
++# and Actions minutes are a hard cap on this project. On the Workers free plan the trigger costs nothing.
++#
++# Cairo is UTC+2 in winter, so 15:30-00:00 UTC covers the 17:30-02:00 window the route enforces. Every fire
++# outside that window is one request to our own api and nothing else: the route refuses to open Dar al-Ifta's
++# pages before it has checked the window and the twenty-minute gap. The authority sees about 20 requests a
++# month either way.
++name = "rafeeq-hijri-watch"
++main = "src/index.js"
++compatibility_date = "2026-12-01"
++
++[triggers]
++crons = ["*/20 15-23 * * *"]
++
++[vars]
++API_BASE = "https://rafeeq-eg.pages.dev"
