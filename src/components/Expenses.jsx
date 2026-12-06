@@ -202,6 +202,7 @@ export default function Expenses({ focusAdd = false }){
           className={'rf-tap flex min-h-[40px] min-w-0 items-center justify-center gap-1 rounded-full border px-2 text-[12px] font-bold '+(category===c.id?'border-brand bg-brand text-white':'border-line bg-paper text-slate-700 dark:border-night-line dark:bg-night dark:text-slate-200')}><CatIcon id={c.id} size={15}/>{c.label}</button>)}
       </div>
       <input value={note} onChange={e=>setNote(e.target.value)} maxLength={80} placeholder="ملحوظة (اختياري)" aria-label="ملحوظة" className="rf-field mt-3 w-full rounded-2xl border border-line bg-paper px-3 py-2.5 text-[13px] text-ink outline-none placeholder:text-slate-400 dark:border-night-line dark:bg-night dark:text-white"/>
+      <p role="status" aria-live="polite" className="sr-only">{saved==='edit'?'اتحفظ التعديل':saved?'اتسجّل المصروف':''}</p>
       {error&&<p role="alert" className="mt-2 text-[12px] font-semibold text-red-600 dark:text-red-400">{error}</p>}
       <button ref={submitRef} type="submit" className="rf-tap mt-3 flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-2xl bg-brand text-[14px] font-extrabold text-white">
         {saved?<><Check size={16}/> {saved==='edit'?'اتحفظ التعديل':'اتسجّل'}</>:editingId?<><Check size={16}/> احفظ التعديل</>:<><Plus size={16}/> سجّل المصروف</>}

@@ -248,6 +248,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   transform: scale(0.98);
 }
 
+.rf-press {
+  transition: transform .15s ease, background-color .15s ease;
+}
+.rf-press:active {
+  transform: scale(0.97);
+}
+
 .rf-grad-btn { background: var(--rf-grad) !important; color: #fff !important; }
 .rf-theme-text { color: var(--rf-emerald); }
 @keyframes rf-flame { 0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 4px rgba(244,185,66,.6)); } 50% { transform: scale(1.07) translateY(-1.5px); filter: drop-shadow(0 0 9px rgba(249,115,22,.9)); } }

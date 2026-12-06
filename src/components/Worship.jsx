@@ -1421,7 +1421,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm">متابعة صلوات اليوم</h3>
-              <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">
+              <span role="status" aria-live="polite" className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">
                 {fardNames.filter(([k]) => !!todayPrayers[k]).length} / 5 فروض
               </span>
             </div>
@@ -1429,7 +1429,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               {fardNames.map(([k, label]) => {
                 const done = !!todayPrayers[k]
                 return (
-                  <button key={k} onClick={() => togglePrayerDone(k)} className={'flex flex-col items-center gap-1 rounded-2xl border px-0.5 py-2 text-xs font-bold whitespace-nowrap transition-all active:scale-95 ' + (done ? 'border-brand bg-brand text-white' : 'border-softgray bg-cream text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300')}>
+                  <button key={k} type="button" aria-pressed={done} onClick={() => togglePrayerDone(k)} className={'flex flex-col items-center gap-1 rounded-2xl border px-0.5 py-2 text-xs font-bold whitespace-nowrap transition-all active:scale-95 ' + (done ? 'border-brand bg-brand text-white' : 'border-softgray bg-cream text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300')}>
                     {done ? <CheckCircle2 size={16} /> : <Circle size={16} />}
                     <span>{label}</span>
                   </button>
