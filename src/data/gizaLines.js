@@ -1,5 +1,5 @@
 // Giza governorate transport project documents, read page by page from the rendered pages.
-// Rows: 474 across 8 documents, 69 of them with ordered stops (763 stop entries), 0 endpoint mismatches.
+// Rows: 475 across 8 documents, 69 of them with ordered stops (763 stop entries), 0 endpoint mismatches.
 // Four rows of the printed document are its own duplicates (page 3 reprints rows 8-11 as 13-16) and are kept
 // verbatim under meta.droppedDuplicates so the drop reverses without a re-read. Do not restore them as rows.
 // No fares here and none are to be added: the documents carry vehicles, routes and stops, not prices.
