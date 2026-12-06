@@ -32,7 +32,7 @@ export default {
         cream: v('paper'),
         softgray: v('line'),
         gold: v('brass-deep'),
-        coral: '#C8664F',
+        coral: '#B4553F',          // was #C8664F: white on it was 3.84:1, #B4553F gives 4.87:1
         edublue: '#5B7FB0',
         lavender: '#7A6EA8',
         sage: '#4F8C70'
