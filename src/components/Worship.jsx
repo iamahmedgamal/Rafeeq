@@ -94,6 +94,10 @@ const ls = {
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
 }
 
+// A snapshot that is not from a GPS fix, with neither country nor city chosen, means the times on screen are a
+// fallback. The two selects must say that too, or the control says «حسب موقعي» while the banner says otherwise.
+const usingFallbackLocation = (prayers, country, city) => !!prayers && !prayers.locationIsGps && !country && !city
+
 export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }) {
   const en = lang === 'en'
   const [sub, setSub] = useState(initialSub || 'prayers')
@@ -1282,7 +1286,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   if (value) { ls.set('rafeeq_prayer_country', value); ls.set('rafeeq_prayer_city_mode', 'country'); setCity('') }
                   else { ls.set('rafeeq_prayer_country', ''); ls.set('rafeeq_prayer_city_mode', 'auto') }
                 }} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
-                  <option value="">حسب موقعي</option>
+                  <option value="">{usingFallbackLocation(prayers, country, city) ? 'حسب موقعي (مش متاح)' : 'حسب موقعي'}</option>
                   <option value="EG">مصر (محافظات ومدن)</option>
                   {PRAYER_COUNTRIES.filter(c => c.code !== 'EG').map(c => (
                     <option key={c.code} value={c.code}>{c.name}</option>
@@ -1290,7 +1294,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </select>
                 <label htmlFor="rfq-prayer-gov" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
                 <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={country && country !== 'EG' ? '' : cityGov} onChange={e => {const value=e.target.value;setCountry('');ls.set('rafeeq_prayer_country','');setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
-                  <option value="">حسب موقعي</option>
+                  <option value="">{usingFallbackLocation(prayers, country, city) ? `${prayers.gov || 'القاهرة'} (افتراضي)` : 'حسب موقعي'}</option>
                   {PRAYER_CITIES.map(([v, l]) => (
                     <option key={v} value={v}>{l}</option>
                   ))}
