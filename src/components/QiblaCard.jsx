@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Compass } from 'lucide-react'
-import { headingSample, qiblaCardState, qiblaPermissionPlan } from '../utils/qiblaCard.js'
+import { attachOrientationListeners, headingSample, qiblaCardState, qiblaPermissionPlan } from '../utils/qiblaCard.js'
 import { declinationDeg } from '../utils/geomag.js'
 
 // The card draws the needle from the same bearing the sentence states. When the device reports no heading, or
@@ -14,6 +14,8 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
   const [, tick] = useState(0)
   const timer = useRef(null)
   const attachRef = useRef(null)
+  const detachRef = useRef(null)
+  const permissionRef = useRef('unknown')
 
   // iOS only answers a motion-permission request that comes from a gesture, so the card does not ask on mount:
   // it works out what the device needs and waits for the button. Asking on mount would leave a refused request
@@ -32,15 +34,24 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
     const read = (e, absolute) => setSample(prev => headingSample(prev, {
       absolute,
       alpha: e.alpha, beta: e.beta, gamma: e.gamma, screenAngle: screenAngle(),
-      webkitCompassHeading: e.webkitCompassHeading, now: Date.now()
+      webkitCompassHeading: e.webkitCompassHeading, webkitCompassAccuracy: e.webkitCompassAccuracy, now: Date.now()
     }))
     const onAbsolute = e => read(e, true)
     const onRelative = e => read(e, false)
     const attach = () => {
-      window.addEventListener('deviceorientationabsolute', onAbsolute, true)
-      window.addEventListener('deviceorientation', onRelative, true)
+      if (detachRef.current) detachRef.current()
+      detachRef.current = attachOrientationListeners({ target: window, onAbsolute, onRelative })
       attachRef.current = null
     }
+    // iOS suspends orientation events while the app is in the background, so on the way back nothing would
+    // re-attach and the last heading ages past the staleness window: the needle is gone until a remount. The
+    // sample is dropped on the way out too, because a heading from before the app went away is not evidence now.
+    const onVisible = () => {
+      if (typeof document === 'undefined' || document.visibilityState !== 'visible') return
+      setSample(null)
+      if (permissionRef.current === 'granted') attach()
+    }
+    if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisible)
     const plan = qiblaPermissionPlan({ hasApi: hasOrientationApi, needsGesture })
     if (plan === 'unsupported') setPermission('unsupported')
     else if (plan === 'listen') { setPermission('granted'); attach() }
@@ -51,11 +62,13 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
     return () => {
       alive = false
       if (timer.current) clearInterval(timer.current)
-      window.removeEventListener('deviceorientationabsolute', onAbsolute, true)
-      window.removeEventListener('deviceorientation', onRelative, true)
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisible)
+      if (detachRef.current) { detachRef.current(); detachRef.current = null }
       attachRef.current = null
     }
   }, [hasOrientationApi, needsGesture])
+
+  useEffect(() => { permissionRef.current = permission }, [permission])
 
   const enableCompass = async () => {
     try {
@@ -83,7 +96,8 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
     heading: permission === 'granted' && sample ? sample.heading : null,
     headingAt: permission === 'granted' && sample ? sample.at : null,
     declinationDeg: declination,
-    awaitingTap: permission === 'unknown'
+    awaitingTap: permission === 'unknown',
+    headingQuality: sample ? sample.quality : 'good'
   })
   if (!state.ok) return null
   const sentence = en ? state.sentenceEn : state.sentenceAr

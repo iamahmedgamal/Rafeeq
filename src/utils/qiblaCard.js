@@ -68,19 +68,44 @@ export function headingSample(prev, ev) {
   const heading = ios ? norm360(ev.webkitCompassHeading) : headingFromOrientation(ev)
   if (heading === null) return prev
   if (!absolute && prev && prev.source === 'absolute') return prev
-  return { heading, source: absolute ? 'absolute' : 'relative', at: Number.isFinite(ev.now) ? ev.now : null }
+  const samples = [...((prev && prev.samples) || []), heading].slice(-5)
+  const accuracy = Number.isFinite(ev.webkitCompassAccuracy) ? ev.webkitCompassAccuracy : null
+  return {
+    heading,
+    source: absolute ? 'absolute' : 'relative',
+    at: Number.isFinite(ev.now) ? ev.now : null,
+    accuracy,
+    samples,
+    quality: qiblaHeadingQuality({ accuracy })
+  }
+}
+
+// A magnetometer that is wrong is worse than one that is silent. iOS reports how wrong it is in
+// webkitCompassAccuracy. Only a negative value is a gate: Apple defines -1 as "not calibrated, readings are not
+// usable", and a working iPhone reports 14 to 16 on a good run, so a threshold in that band would blank the
+// needle on the one platform that reports accuracy at all. Above 25 the needle stays and the card adds the
+// figure-eight as advice. Android reports nothing, so it takes the same path with no hint: no proxy is invented.
+export function qiblaHeadingQuality({ accuracy = null } = {}) {
+  if (!Number.isFinite(accuracy)) return 'good'
+  if (accuracy < 0) return 'invalid'
+  return accuracy > 25 ? 'rough' : 'good'
 }
 
 // One calculation drives both the needle and the sentence, so the arrow and the words can never disagree.
 // No heading means no needle, always: not a still one, not a spinning one, and not the last heading the
 // device happened to report before it stopped. A heading older than staleMs counts as no heading.
-export function qiblaCardState({ coordTag = '', heading = null, headingAt = null, now = Date.now(), staleMs = 4000, declinationDeg = 0, awaitingTap = false } = {}) {
+export function qiblaCardState({ coordTag = '', heading = null, headingAt = null, now = Date.now(), staleMs = 4000, declinationDeg = 0, awaitingTap = false, headingQuality = 'good' } = {}) {
   const m = String(coordTag || '').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/)
   const lat = m ? Number(m[1]) : NaN
   const lng = m ? Number(m[2]) : NaN
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { ok: false, mode: 'no-place' }
   const { degrees, dirLabel } = calcQiblaAngle(lat, lng)
-  const fresh = Number.isFinite(heading) && (headingAt === null || (Number.isFinite(headingAt) && now - headingAt <= staleMs))
+  const hasHeading = Number.isFinite(heading) && (headingAt === null || (Number.isFinite(headingAt) && now - headingAt <= staleMs))
+  // A heading the sensor itself does not trust is not a heading: no needle, and the card asks for the figure-eight
+  // instead of pointing somewhere wrong with confidence.
+  const calibrated = headingQuality !== 'invalid'
+  const rough = headingQuality === 'rough'
+  const fresh = hasHeading && calibrated
   // A compass sensor reports a magnetic heading. The bearing above is a true-north bearing. Subtracting one from
   // the other without the declination mixes two references and tilts every reading by the local declination.
   // When the declination is not known the card does not guess: it keeps the raw heading and says which north it
@@ -100,14 +125,32 @@ export function qiblaCardState({ coordTag = '', heading = null, headingAt = null
     northRef,
     rotationDeg: fresh ? ((degrees - trueHeading) % 360 + 360) % 360 : null,
     sentenceAr: fresh
-      ? `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. لفّ الموبايل لحد ما السهم يطلع لفوق.`
-      : awaitingTap
+      ? `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. لفّ الموبايل لحد ما السهم يطلع لفوق.${rough ? ' البوصلة مش مضبوطة، حرّك الموبايل في الهوا على شكل ٨.' : ''}`
+      : hasHeading && !calibrated
+        ? `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. البوصلة مش مضبوطة، حرّك الموبايل في الهوا على شكل ٨.`
+        : awaitingTap
         ? `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. دوس «فعّل البوصلة» عشان يظهر السهم.`
         : `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. جهازك مش بيبعت اتجاه، فمفيش سهم بيتحرك هنا.`,
     sentenceEn: fresh
-      ? `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. Turn the phone until the arrow points up.`
-      : awaitingTap
+      ? `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. Turn the phone until the arrow points up.${rough ? ' The compass is not calibrated: move the phone in a figure eight.' : ''}`
+      : hasHeading && !calibrated
+        ? `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. The compass is not calibrated: move the phone in a figure eight.`
+        : awaitingTap
         ? `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. Turn the compass on to show the arrow.`
         : `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. This device does not report a heading, so there is no moving needle here.`
+  }
+}
+
+// The two orientation listeners, in one place, so the card can attach them on mount, detach on unmount, and
+// attach them again when the app comes back to the foreground. iOS suspends orientation events while the app is
+// backgrounded, so without the second attach the last heading ages past the staleness window and the needle never
+// comes back. addEventListener with the same function is idempotent, so re-attaching is safe.
+export function attachOrientationListeners({ target, onAbsolute, onRelative }) {
+  if (!target || typeof target.addEventListener !== 'function') return () => {}
+  target.addEventListener('deviceorientationabsolute', onAbsolute, true)
+  target.addEventListener('deviceorientation', onRelative, true)
+  return () => {
+    target.removeEventListener('deviceorientationabsolute', onAbsolute, true)
+    target.removeEventListener('deviceorientation', onRelative, true)
   }
 }
