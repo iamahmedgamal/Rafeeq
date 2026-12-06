@@ -10,7 +10,12 @@ test('parse: real numbers only, ok:false and junk become null, missing time reje
 test('stale and age',()=>{
  const s=parseSummary({asOf:t,summary:{}})
  assert.equal(isStale(s,t+1000),false); assert.equal(isStale(s,t+STALE_AFTER_MS+1),true); assert.equal(isStale(null),true)
- assert.equal(ageLabel(s,t+3*3600e3),'من 3 ساعة')
+ // Re-pinned with the parent's approval: the relative time is «قبل …» with the dual and plural forms spelled out,
+ // because «آخر تحديث من 5 ساعة» is not Arabic. Before: 'من 3 ساعة'. After: 'قبل 3 ساعات'.
+ assert.equal(ageLabel(s,t+3*3600e3),'قبل 3 ساعات')
+ assert.equal(ageLabel(s,t+3600e3),'قبل ساعة'); assert.equal(ageLabel(s,t+2*3600e3),'قبل ساعتين')
+ assert.equal(ageLabel(s,t+30e3),'قبل أقل من دقيقة'); assert.equal(ageLabel(s,t+2*6e4),'قبل دقيقتين')
+ assert.equal(ageLabel(s,t+30*24*3600e3),'قبل 30 يوم')
 })
 test('cache roundtrip keeps its own timestamp; bad cache is null',()=>{
  const s=parseSummary({asOf:t,summary:{usersGoogle:3}})

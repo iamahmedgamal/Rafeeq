@@ -19,12 +19,16 @@ export function parseSummary(payload) {
   return out
 }
 export const isStale = (s, now = Date.now()) => !s || now - s.asOf > STALE_AFTER_MS
+// Egyptian Arabic relative time, with the singular, dual and plural forms spelled out: «قبل ساعة», «قبل ساعتين»,
+// «قبل 3 ساعات», «قبل 11 ساعة». Every relative time in the dashboard goes through this one helper.
+const plural = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`)
 export function ageLabel(s, now = Date.now()) {
   if (!s) return ''
   const m = Math.max(0, Math.floor((now - s.asOf) / 6e4))
-  if (m < 1) return 'من أقل من دقيقة'
-  if (m < 60) return `من ${m} دقيقة`
+  if (m < 1) return 'قبل أقل من دقيقة'
+  if (m < 60) return 'قبل ' + plural(m, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة')
   const h = Math.floor(m / 60)
-  return h < 24 ? `من ${h} ساعة` : `من ${Math.floor(h / 24)} يوم`
+  if (h < 24) return 'قبل ' + plural(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة')
+  return 'قبل ' + plural(Math.floor(h / 24), 'يوم', 'يومين', 'أيام', 'يوم')
 }
 export function readCache(text) { try { return parseSummary({ summary: JSON.parse(text) , asOf: JSON.parse(text)?.asOf }) } catch { return null } }
