@@ -1,5 +1,8 @@
 name: Apply patch
-# Manual only. This workflow is dispatched by hand; it must never fire on push.
+# Manual only, at a new path on purpose: GitHub was still firing the old
+# .github/workflows/apply-patch.yml on every push to main even though that file
+# declared workflow_dispatch alone, and it died each time on the missing inputs.
+# A new path is a new workflow identity, so no stale trigger carries over.
 on:
   workflow_dispatch:
     inputs:
