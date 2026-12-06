@@ -158,6 +158,15 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
       title: 'راديو القرآن', subtitle: 'استماع وتلاوة',
       keywords: join('راديو اذاعة استماع تلاوة قران مشايخ بث'),
       intent: { sub: 'radio' }
+    },
+    // The qibla card sits inside the prayers screen, so its row opens that tab and not a sub-tab of its own:
+    // {sub:'qibla'} lands nowhere. Both spellings of the word are indexed, because the query carries the «ال»
+    // and the row would otherwise match one form only.
+    {
+      id: 'worship:qibla', group: 'worship', tab: 'worship',
+      title: 'اتجاه القبلة', subtitle: 'بوصلة القبلة والكعبة',
+      keywords: join('قبلة القبلة اتجاه القبلة بوصلة الكعبة مكة اتجاه الصلاة سمت القبلة'),
+      intent: { sub: 'prayers' }
     }
   )
   for (const x of METRO_STATIONS) {
