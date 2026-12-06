@@ -18,7 +18,8 @@ import { db } from '../firebase'
 import { loadRefCollection } from '../utils/refCache'
 import RefStatus from './RefStatus'
 import { trEn } from '../utils/i18nContent'
-import { getCurrentCoords } from '../utils/location'
+import { getCurrentCoords, getLocationPermissionState } from '../utils/location'
+import { isNativeApp, openAppSettings } from '../utils/nativeSystem'
 import { nearestAcross, distanceLabel } from '../utils/nearest'
 import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod, trainLeg } from '../utils/catalogBrowse'
 import {enrSampleFor,enrSampleNote,enrRecordFlag,enrSampleDateLine,enrSampleSetSpan} from '../utils/enrSample'
@@ -216,6 +217,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     setSaved(next);try{localStorage.setItem('rfq_metro_saved',JSON.stringify(next))}catch{}
   }
   const railStations=[...new Set(allTrains.flatMap(train=>train.stops))].sort((a,b)=>a.localeCompare(b,'ar'))
+  // The same recovery the prayers card offers: after a hard denial, retrying the permission does
+  // nothing, so on Android the button opens the app's settings instead; on the web it re-asks.
+  const grantTransitLocation=async()=>{
+    if(isNativeApp()&&await getLocationPermissionState()==='denied'){await openAppSettings();return}
+    locateAnyTransit()
+  }
   const locateAnyTransit=async()=>{
     haptic(10);setNearAllBusy(true);setNearAll(null)
     const res=await getCurrentCoords()
@@ -277,7 +284,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>
     </div>}
 
-    {(geoDenied||nearAll?.error||(!fromSt&&!nearAll))&&<div data-testid="transit-location-notice" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">{(geoDenied||nearAll?.error)?<p className="font-bold">تعذر تحديد موقعك. فعّل الـ GPS واسمح للمتصفح بالموقع.</p>:<><p className="font-bold">محتاجين نعرف مكانك نبدأ منه.</p><button type="button" onClick={locateAnyTransit} disabled={nearAllBusy} className="mt-1.5 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{nearAllBusy?'بنحدد...':'حدّد موقعي'}</button></>}<p className="mt-1">وتقدر تختار الموقف أو المحطة بنفسك من القوائم تحت، وكل حاجة على الشاشة شغالة من غير الموقع.</p>{nearAll?.error&&<p className="mt-1 opacity-80">{nearAll.error}</p>}</div>}
+    {(geoDenied||nearAll?.error||(!fromSt&&!nearAll))&&<div data-testid="transit-location-notice" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">{geoDenied||nearAll?.error?<><p className="font-bold">تعذر تحديد موقعك. فعّل الـ GPS واسمح للمتصفح بالموقع.</p><p className="mt-1">وتقدر تختار الموقف أو المحطة بنفسك من القوائم تحت، وكل حاجة على الشاشة شغالة من غير الموقع.</p>{nearAll?.error&&<p className="mt-1 opacity-80">{nearAll.error}</p>}<button type="button" onClick={grantTransitLocation} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</>:<><p className="font-bold">محتاجين نعرف مكانك نبدأ منه.</p><p className="mt-1">هنجيب أقرب موقف أو محطة ليك، وتقدر كمان تختار بنفسك من القوائم تحت.</p><button type="button" onClick={locateAnyTransit} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{nearAllBusy?'بنحدد...':'حدّد موقعي'}</button></>}</div>}
     {nearAll?.hits&&<div className="space-y-2 rounded-2xl border border-emerald/30 bg-emerald/10 p-3" data-testid="nearest-any-transit">
       <p className="text-xs font-extrabold text-nile dark:text-white">أقرب مواصلات لموقعك دلوقتي <span className="font-semibold text-slate-500 dark:text-slate-400">(مسافة خط مستقيم تقريبية)</span></p>
       <ul className="space-y-1.5">{nearAll.hits.map(h=><li key={h.kind+':'+h.name} className="flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs dark:bg-night-2/80">
