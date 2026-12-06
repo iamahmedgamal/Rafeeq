@@ -81,7 +81,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
         </li>)}</ul>
       </div>}
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
-        {hasSource && <a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج', 'Product source')}</a>}
+        {hasSource && <a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر', 'Source')}</a>}
       </div>
       {hasSource && row.verifiedAt && onShare && <button type="button" disabled={Boolean(sharing)} onClick={() => onShare(row, classification)} className="rf-tap mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">
         <Share2 size={15}/>{sharing === row.id ? tr('جاري تجهيز البطاقة…', 'Generating card…') : tr('شارك بطاقة المنتج', 'Share product card')}

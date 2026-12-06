@@ -449,6 +449,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       {exact&&<p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{brandHit?tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.'):tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
       {!exact&&<p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>}
       {!exact&&narrowed&&<button type="button" className={btnSoft} onClick={()=>{setFilters({});setSearch('')}}>{tr('امسح البحث والفلاتر','Clear search and filters')}</button>}
+      {exact&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('اتبعت رقم الباركود بس للمراجعة، من غير أي بيانات عنك.','Only the barcode number was sent for review, with no personal data.')}</p>}
       {exact&&<button type="button" className={btnMain} disabled={busy} onClick={openSuggest}>{tr('ضيف بيانات المنتج','Add the product details')}</button>}
     </section>}
     {!exact&&<button type="button" className={action} disabled={busy} onClick={toggleSuggest}>{tr('اقترح منتج أو تصحيح', 'Suggest a product or correction')}</button>}
