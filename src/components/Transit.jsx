@@ -505,7 +505,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     </div>}
 
     {sub==='community'&&(()=>{
-      const hubCities=['الكل','القاهرة','الجيزة','القليوبية','الإسكندرية','القاهرة الجديدة','الشرقية','الغربية','الدقهلية']
+      // A governorate chip appears when that governorate has at least one SOURCED hub, not when it has
+      // a hub: a chip over an unsourced card would advertise coverage the app does not have.
+      const hubCities=['الكل',...[...new Set(allHubs.filter(h=>h.verification&&h.verification.source).map(h=>h.city).filter(Boolean))]]
       const fHubs=allHubs.filter(h=>hubMatchesCity(h,hubCity)&&hubMatchesSearch(h,hubQ))
       return <div className="w-full min-w-0 space-y-4">
         <CommunityTransit openSignal={suggestSignal} activeMode={sub} lang={lang}/>
@@ -526,14 +528,16 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                 <span className="font-extrabold text-nile dark:text-white">{h.hub}</span>
                 <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand">{h.locationLabel}</span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-5">الخطوط: {(h.routes||[]).join(' · ')}</p>
+              {h.verification&&h.verification.source
+                ? <p className="text-xs text-slate-600 dark:text-slate-300 leading-5">الخطوط: {(h.routes||[]).join(' · ')}</p>
+                : <p className="text-xs text-slate-500 dark:text-slate-400 leading-5">مفيش مصدر رسمي للموقف ده لحد الآن، فالخطوط والاتجاهات مش معروضة.</p>}
               <div className="flex items-start justify-between gap-2 text-xs text-slate-500 pt-0.5">
                 <span className="min-w-0">{h.fareVerifiedAt?<>الأجرة: <strong className="text-brand">{h.fare}</strong></>:'الأجرة غير موثقة حالياً'}</span>
-                {h.lat&&h.lng&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}`} target="_blank" rel="noreferrer" className="shrink-0 whitespace-nowrap font-bold text-brand underline">الاتجاهات ↗</a>}
+                {h.verification&&h.verification.source&&h.lat&&h.lng&&<a href={`https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}`} target="_blank" rel="noreferrer" className="shrink-0 whitespace-nowrap font-bold text-brand underline">الاتجاهات ↗</a>}
               </div>
               {h.unconfirmed&&!(h.verification&&h.verification.status==='official')&&<p data-testid="hub-unconfirmed" className="text-xs text-amber-800 dark:text-amber-200">بيانات الموقف غير مؤكدة رسمياً — اتأكد من تشغيل الخطوط قبل التحرك.</p>}
               {h.contentEdit&&<p data-testid="hub-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · {h.contentEdit.sourceDate} · <a href={h.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد تشغيل الخطوط.</p>}
-              {h.note&&<p className="text-xs text-slate-400">{h.note}</p>}
+              {h.note&&h.verification&&h.verification.source&&<p className="text-xs text-slate-400">{h.note}</p>}
             </div>)}
           </div>
         </div>
