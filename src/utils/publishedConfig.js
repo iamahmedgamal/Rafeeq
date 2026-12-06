@@ -46,6 +46,8 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
     }
     if(ONE_SHOT_KINDS.includes(kind)){
       if(oneShotFresh(kind)){if(withStatus){clearTimeout(deadline);setStatus('ready')}return()=>{active=false;clearTimeout(deadline)}}
+      // A document that was just refused is not asked for again inside the retry window: the answer will be the same
+      // and the read is paid for by the user's free tier.
       if(refusedRecently(kind)){if(withStatus){clearTimeout(deadline);setStatus('invalid')}return()=>{active=false;clearTimeout(deadline)}}
       getDoc(doc(db,'settings',kind)).then(snapshot=>{if(apply(snapshot))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}}).catch(fail)
       return()=>{active=false;clearTimeout(deadline)}

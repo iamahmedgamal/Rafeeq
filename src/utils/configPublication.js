@@ -1,5 +1,3 @@
-import { REF_BACKOFF_MS } from './refCache.js'
-
 // One decision, used by the published-config hook: does an incoming document replace the copy already on the
 // device, or does the device keep what it has?
 //
@@ -13,13 +11,28 @@ export function keepStoredPublication(normalize, raw) {
   return typeof refused === 'function' && refused(raw) === true
 }
 
-// A refused document is retried at most once per REF_BACKOFF_MS (the same 15 minutes refCache uses after a failed
-// read) per kind. Without this a damaged document would cost one read per launch per install for as long as it stays
-// published. The mark lives beside the stored copy and never touches it.
+// A refused document is retried at most once per RETRY_MS per kind. Without this, a document that stays damaged
+// costs one read per launch per install for as long as it stays published, and read cost is the thing the free
+// tier cannot absorb. Fifteen minutes is the same window refCache uses after a failed read (REF_BACKOFF_MS), so
+// there is one number in the codebase rather than two; a test holds the two together.
+export const RETRY_MS = 15 * 60 * 1000
 export const refusedKey = kind => 'rfq_config_refused_' + kind
-const store = storage => { try { return storage || globalThis.localStorage || null } catch { return null } }
-export function refusedRecently(kind, now = Date.now(), storage) {
-  try { const at = Number(store(storage)?.getItem(refusedKey(kind))); return at > 0 && at <= now + 60000 && now - at < REF_BACKOFF_MS } catch { return false }
+
+const storageOf = storage => {
+  try { return storage || (typeof localStorage === 'undefined' ? null : localStorage) } catch { return null }
 }
-export function markRefused(kind, now = Date.now(), storage) { try { store(storage)?.setItem(refusedKey(kind), String(now)) } catch {} }
-export function clearRefused(kind, storage) { try { store(storage)?.removeItem(refusedKey(kind)) } catch {} }
+
+export function refusedRecently(kind, now = Date.now(), storage) {
+  try {
+    const at = Number(storageOf(storage)?.getItem(refusedKey(kind)))
+    return at > 0 && at <= now + 60000 && now - at < RETRY_MS
+  } catch { return false }
+}
+
+export function markRefused(kind, now = Date.now(), storage) {
+  try { storageOf(storage)?.setItem(refusedKey(kind), String(now)) } catch {}
+}
+
+export function clearRefused(kind, storage) {
+  try { storageOf(storage)?.removeItem(refusedKey(kind)) } catch {}
+}
