@@ -976,7 +976,7 @@ function AdminSession({s}){
             </Card>}
 
             <div className={card+' space-y-3'}>
-              <h3 className="font-bold text-sm">🎨 مولّد بطاقات السوشيال ميديا التلقائي (Auto Social Media Card PNG 1080×1080)</h3>
+              <h3 className="font-bold text-sm">مولّد بطاقات السوشيال ميديا التلقائي (Auto Social Media Card PNG 1080×1080)</h3>
               <p className="text-xs text-slate-500">صمّم وحمّل بوست سوشيال ميديا رسمي بهوية رفيق (أخضر نيلي + زمردي + ذهبي) جاهز للنشر على فيسبوك وإنستجرام بضغطة زر وبدون أي برامج تصميم.</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 <input className={inp} value={socialPostTitle} onChange={e=>setSocialPostTitle(e.target.value)} placeholder="عنوان البوست الرئيسي"/>
@@ -993,7 +993,7 @@ function AdminSession({s}){
 
           {tab==='audio'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
-              <h2 className="font-bold text-sm">🔊 إدارة أصوات الأذان ونغمات الإشعارات</h2>
+              <h2 className="font-bold text-sm">إدارة أصوات الأذان ونغمات الإشعارات</h2>
               <p className="rounded-xl bg-paper p-2.5 text-xs leading-6 dark:bg-night" role="status">ملخص: {smartTemplates.filter(t=>t.enabled!==false).length} قالب مفعّل من {smartTemplates.length} · الحد {advEnabled?advMax:0} نصيحة يوميًا{advQuietOn?` · ساعات الهدوء ${advQuietFrom} إلى ${advQuietTo}`:''}. دي إعدادات القوالب، والجدولة الفعلية بتحصل على كل جهاز، ومش بتظهر هنا.</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
@@ -1036,7 +1036,7 @@ function AdminSession({s}){
             <div className={card+' space-y-3'}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="font-bold text-sm">🧠 إدارة قوالب ومواعيد الإشعارات الذكية التلقائية (Smart Notifications Studio)</h2>
+                  <h2 className="font-bold text-sm">إدارة قوالب ومواعيد الإشعارات الذكية التلقائية (Smart Notifications Studio)</h2>
                   <p className="text-xs text-slate-500">تعمل تلقائياً على موبايلات المستخدمين حسب المواعيد المحددة، ويمكن لكل مستخدم ضبط كل فئة (بصوت / صامت / إيقاف).</p>
                 </div>
                 <button type="button" onClick={()=>setSmartTemplates(DEFAULT_SMART_TEMPLATES)} className="text-xs font-bold text-rose-600 underline">استعادة القوالب الافتراضية</button>

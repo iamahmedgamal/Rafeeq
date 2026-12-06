@@ -358,12 +358,12 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
 
       <div className="flex flex-wrap gap-1.5">
         {[
-          ['gov', '🏛️ مصالح حكومية'],
-          ['transit', '🚇 مواصلات وخطوط جديدة'],
-          ['trains', '🚆 القطارات والسكة الحديد'],
-          ['family', '👶 الأسرة والطفل (حسب العمر)'],
-          ['schools', '🎓 مدارس'],
-          ['tips', '💡 نصائح ذكية للبيت والمشاوير']
+          ['gov', 'مصالح حكومية'],
+          ['transit', 'مواصلات وخطوط جديدة'],
+          ['trains', 'القطارات والسكة الحديد'],
+          ['family', 'الأسرة والطفل (حسب العمر)'],
+          ['schools', 'مدارس'],
+          ['tips', 'نصائح ذكية للبيت والمشاوير']
         ].map(([k, l]) => (
           <button key={k} onClick={() => setSection(k)} className={'rounded-xl px-3.5 py-2 text-xs font-bold transition ' + (section === k ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{l}</button>
         ))}
