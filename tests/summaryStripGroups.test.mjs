@@ -27,6 +27,9 @@ test('people and app activity sit in two rows, each number with the line that sa
 })
 
 test('a key the server could not count still says why, instead of leaving a dash to interpret', () => {
-  assert.ok(strip.includes('مش متاح: {whyOf(key)}'))
-  assert.ok(strip.includes("const WHY = {"))
+  // The reason line moved into nullState so the same answer serves every reader; the strip still renders it.
+  assert.ok(strip.includes('nullState(s[key], whyOf(key))'))
+  assert.ok(strip.includes('{state.line}'))
+  assert.ok(strip.includes('const WHY = {'))
+  assert.ok(model.includes('`مش متاح: ${why}`'))
 })

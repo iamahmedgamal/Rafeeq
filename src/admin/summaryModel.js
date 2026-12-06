@@ -24,6 +24,18 @@ export function parseSummary(payload) {
   return out
 }
 export const isStale = (s, now = Date.now()) => !s || now - s.asOf > STALE_AFTER_MS
+// A number nobody read is a state, not a dash: «مش مقروء» says it was not read, and the line under it carries the reason
+// when the server gave one. A real zero is a number and never comes through here: it renders as 0.
+export function nullState(value, why = '') {
+  if (value != null) return null
+  return { text: 'مش مقروء', line: why ? `مش متاح: ${why}` : 'مش متاح', warn: !!why }
+}
+// How many of the strip's numbers were actually read. A half-read strip must say so instead of looking complete.
+export function readCount(values = []) {
+  const total = values.length
+  const read = values.filter(value => value != null).length
+  return { read, total, complete: read === total }
+}
 // Egyptian Arabic relative time, with the singular, dual and plural forms spelled out: «قبل ساعة», «قبل ساعتين»,
 // «قبل 3 ساعات», «قبل 11 ساعة». Every relative time in the dashboard goes through this one helper.
 const plural = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`)

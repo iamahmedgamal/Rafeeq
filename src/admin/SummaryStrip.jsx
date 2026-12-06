@@ -1,7 +1,7 @@
 import { Badge, Card, fmtNum } from './ui'
-import { ageLabel, isStale } from './summaryModel.js'
+import { ageLabel, isStale, nullState, readCount } from './summaryModel.js'
 
-const fmt = v => (v == null ? '—' : fmtNum(v))
+const fmt = v => fmtNum(v)
 // Two populations, two rows. People and app activity are counted over different things, so one row holding users,
 // installs and events invites subtracting one from another. Each number carries the line that says what it counts.
 const GROUPS = [
@@ -36,6 +36,7 @@ export default function SummaryStrip({ summary, state }) {
   // A key the server could not count says why, instead of leaving a dash the reader has to interpret.
   const WHY = { quota: 'حصة القراءة خلصت', denied: 'الصلاحية مرفوضة', 'not-found': 'المسار مش موجود', failed: 'القراءة فشلت' }
   const whyOf = key => (s.reason && s.reason[key] ? (WHY[s.reason[key]] || 'القراءة فشلت') : '')
+  const counts = readCount(GROUPS.flatMap(group => group.items.map(([key]) => s[key])))
   return (
     <Card className="mb-4">
       <div className="space-y-3">
@@ -43,19 +44,25 @@ export default function SummaryStrip({ summary, state }) {
           <div key={group.title}>
             <p className="mb-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500">{group.title}</p>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-              {group.items.map(([key, label, foot]) => (
-                <div key={key}>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
-                  <p className="rf-num text-xl font-bold">{fmt(s[key])}</p>
-                  {s[key] == null && whyOf(key) && <p className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">مش متاح: {whyOf(key)}</p>}
-                  {foot && <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">{foot}</p>}
-                </div>))}
+              {group.items.map(([key, label, foot]) => {
+                const state = nullState(s[key], whyOf(key))
+                return (
+                  <div key={key}>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{label}</p>
+                    {state
+                      ? <p className="text-sm font-bold text-slate-500 dark:text-slate-400">{state.text}</p>
+                      : <p className="rf-num text-xl font-bold">{fmt(s[key])}</p>}
+                    {state && <p className={'text-[11px] leading-5 ' + (state.warn ? 'text-amber-700 dark:text-amber-300' : 'text-slate-400 dark:text-slate-500')}>{state.line}</p>}
+                    {foot && <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">{foot}</p>}
+                  </div>)
+              })}
             </div>
           </div>))}
       </div>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
         <span>{live ? 'الأرقام محسوبة دلوقتي من قاعدة البيانات، آخر تحديث ' + ageLabel(summary) : 'أرقام محفوظة من قراءة سابقة، آخر تحديث ' + ageLabel(summary)}</span>
         {!live && isStale(summary) && <Badge tone="warn">قديم</Badge>}
+        {!counts.complete && <span>قرأنا {counts.read} من {counts.total} أرقام. الباقي مش متاح.</span>}
       </p>
     </Card>)
 }
