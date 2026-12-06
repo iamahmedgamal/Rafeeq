@@ -1,6 +1,6 @@
 // icon is a lucide-react component name, so it looks the same on every device (no emoji fonts needed).
 // Manual expense log for the standalone "مصروفاتك" section. Local only: nothing here talks to a server.
-import { parseAmount } from './budgetTotals.js'
+import { parseAmount, budgetPeriod, budgetSummary } from './budgetTotals.js'
 
 export const EXPENSES_KEY = 'rfq_expenses_v1'
 export const EXPENSES_SETTINGS_KEY = 'rfq_expenses_settings_v1'
@@ -113,6 +113,54 @@ const store = storage => storage || (typeof localStorage !== 'undefined' ? local
 export const LEGACY_EXPENSES_KEY = 'rfq_smart_expenses'
 export const LEGACY_MIGRATED_KEY = 'rfq_expenses_merged_v1'
 export const EXPENSES_CHANGED_EVENT = 'rfq-expenses-changed'
+
+// ---- The monthly budget limit lives here, not in a bare key read by each screen. ----
+export const BUDGET_LIMIT_KEY = 'rfq_budget_limit'
+const LEGACY_BUDGET_LIMIT_KEY = 'rfq_monthly_budget_limit'
+
+/** The limit the user set, or null when they never set one. Never invents a default. */
+export function loadBudgetLimit() {
+  try {
+    const raw = localStorage.getItem(BUDGET_LIMIT_KEY)
+    if (raw != null) {
+      const n = Number(raw)
+      return Number.isFinite(n) && n > 0 ? n : null
+    }
+    const legacy = localStorage.getItem(LEGACY_BUDGET_LIMIT_KEY)
+    if (legacy == null) return null
+    const n = Number(legacy)
+    if (!Number.isFinite(n) || n <= 0) return null
+    try { localStorage.setItem(BUDGET_LIMIT_KEY, String(n)) } catch {}
+    return n
+  } catch { return null }
+}
+
+/** Saves the limit and clears the old key, so only one place holds it. */
+export function saveBudgetLimit(value) {
+  try {
+    if (value == null || !Number.isFinite(Number(value)) || Number(value) <= 0) {
+      localStorage.removeItem(BUDGET_LIMIT_KEY)
+    } else {
+      localStorage.setItem(BUDGET_LIMIT_KEY, String(Number(value)))
+    }
+    localStorage.removeItem(LEGACY_BUDGET_LIMIT_KEY)
+    window.dispatchEvent(new CustomEvent(EXPENSES_CHANGED_EVENT))
+    return true
+  } catch { return false }
+}
+
+/** The transit logger's rows, in the one schema the totals understand. */
+export function loadTransitLog() {
+  try {
+    const rows = JSON.parse(localStorage.getItem('rfq_transit_expense_log') ?? localStorage.getItem('rfq_trip_logs') ?? '[]')
+    return Array.isArray(rows) ? rows : []
+  } catch { return [] }
+}
+
+/** Read-only month position for screens that must not do their own arithmetic. */
+export function readBudgetSummary(month = budgetPeriod()) {
+  return budgetSummary(loadExpenses(), loadTransitLog(), month, loadBudgetLimit())
+}
 const LEGACY_CATS = { food: 'food', transit: 'transport', health: 'health', bills: 'home', schools: 'kids', other: 'other' }
 
 /** One-time merge of the old Bills-screen log (rfq_smart_expenses) into the Expenses store. The old key is left untouched as a backup. */

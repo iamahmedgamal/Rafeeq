@@ -32,6 +32,22 @@ export function budgetPeriod(date = new Date()) {
   return `${parts.find(part=>part.type==='year').value}-${parts.find(part=>part.type==='month').value}`
 }
 
+/** Read-only summary for any screen that only shows the month's budget position.
+ *  Pure: the caller supplies the rows, the trips and the limit, so nothing here reads storage. */
+export function budgetSummary(entries, trips, month, limit) {
+  const { spending, income, transit } = monthBudget(entries, trips, month)
+  const hasLimit = Number.isFinite(limit) && limit > 0
+  return {
+    month,
+    limit: hasLimit ? limit : null,
+    spending,
+    income,
+    transit,
+    remaining: hasLimit ? cents(limit - spending) : null,
+    pct: hasLimit ? Math.min(100, Math.round((spending / Math.max(1, limit)) * 100)) : null,
+  }
+}
+
 export function monthBudget(entries, trips, month) {
   const rows = (Array.isArray(entries)?entries:[]).filter(item=>typeof item?.date==='string'&&item.date.slice(0,7)===month)
   const incomes = rows.filter(item=>item.kind==='income')

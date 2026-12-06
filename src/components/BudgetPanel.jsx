@@ -7,7 +7,7 @@ import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/
 import { IS_PLAY_BUILD } from '../utils/updater'
 import {EXPENSE_CATEGORIES,parseSmartExpenseText} from '../utils/billCalc'
 import {budgetPeriod, monthBudget, parseAmount} from '../utils/budgetTotals'
-import {loadExpenses, saveExpenses, EXPENSES_CHANGED_EVENT, catOf} from '../utils/expensesStore'
+import {loadExpenses, saveExpenses, EXPENSES_CHANGED_EVENT, catOf, loadBudgetLimit, saveBudgetLimit} from '../utils/expensesStore'
 import {syncAllWidgets} from '../utils/widgets'
 
 /** Monthly budget, transactions, voice logging and the household budget.
@@ -23,7 +23,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
   const [voiceBusy,setVoiceBusy]=useState(false)
   const [voiceMsg,setVoiceMsg]=useState('')
   // No default limit: the budget figures stay hidden until the user sets their own number.
-  const [monthlyLimit,setMonthlyLimit]=useState(()=>{const v=localStorage.getItem('rfq_monthly_budget_limit');return v?Number(v):null})
+  const [monthlyLimit,setMonthlyLimit]=useState(()=>loadBudgetLimit())
   const [month,setMonth]=useState(budgetPeriod)
   const [visibleEntries,setVisibleEntries]=useState(8)
   const [entryKind,setEntryKind]=useState('expense')
@@ -115,7 +115,7 @@ export default function BudgetPanel({lang='ar'}){ const en=lang==='en'
         </div>
         <div className="flex items-center gap-1.5 text-xs">
           <label htmlFor="rfq-monthly-limit" className="text-slate-500">{en?'Monthly limit':'هدف الميزانية'}</label>
-          <input id="rfq-monthly-limit" type="number" min="500" step="500" value={monthlyLimit??''} placeholder="—" onChange={e=>{const raw=e.target.value;if(!raw){setMonthlyLimit(null);try{localStorage.removeItem('rfq_monthly_budget_limit')}catch{}return}const v=Math.max(500,Number(raw)||10000);setMonthlyLimit(v);try{localStorage.setItem('rfq_monthly_budget_limit',String(v))}catch{}}} className="w-24 rounded-lg border border-line bg-paper px-2 py-1 font-extrabold text-nile dark:border-night-line dark:bg-night dark:text-mint"/>
+          <input id="rfq-monthly-limit" type="number" min="500" step="500" value={monthlyLimit??''} placeholder="—" onChange={e=>{const raw=e.target.value;if(!raw){setMonthlyLimit(null);saveBudgetLimit(null);return}const v=Math.max(500,Number(raw)||10000);setMonthlyLimit(v);saveBudgetLimit(v)}} className="w-24 rounded-lg border border-line bg-paper px-2 py-1 font-extrabold text-nile dark:border-night-line dark:bg-night dark:text-mint"/>
         </div>
       </div>
 

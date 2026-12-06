@@ -9,6 +9,7 @@ import { normalizeAppContent, mergeFamilyVaccineOverrides } from '../utils/appCo
 import { familyHealthWorkbook, medicationsWorkbook } from '../utils/xlsx'
 import { buildFamilyItems } from '../utils/familyReminders'
 import { nextVaccineStage, isVerifiedVaccine } from '../utils/familyDates'
+import { readBudgetSummary, EXPENSES_CHANGED_EVENT } from '../utils/expensesStore'
 import { ENTITLEMENT_DEFAULTS, isChildMember, isPersonalMember, reminderEntitlements, selectionWithinLimit } from '../utils/entitlements'
 import { SectionSwitch } from './ui/StateViews'
 import { syncAllWidgets } from '../utils/widgets'
@@ -37,13 +38,13 @@ import { dmy, dmyTime } from '../utils/dateFormat.js'
 
 const ls={
   get:(k,fb)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):fb}catch{return fb}},
-  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+  set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
 }
 
 function calcAge(birthStr){
   if(!birthStr)return {months:0,label:''}
   const b=new Date(birthStr),n=new Date()
-  if(isNaN(b.getTime())||b>n)return {months:0,label:'حديث الولادة'}
+  if(isNaN(b.getTime())||b>n)return {months:0,label:'',invalid:true}
   let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),d=n.getDate()-b.getDate()
   if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
   if(m<0){y--;m+=12}
@@ -52,6 +53,20 @@ function calcAge(birthStr){
   if(m>0)parts.push(`${m} شهر`)
   if(y<2&&(d>0||parts.length===0))parts.push(`${d} يوم`)
   return {months:y*12+m,label:parts.join(' و ')}
+}
+
+const budgetMoney = v => Number(v).toLocaleString('en-US', {maximumFractionDigits:2})
+// Read-only: the expenses section owns the ledger and the arithmetic. This screen only prints the month's remainder.
+const familyBudgetLine = () => {
+  try {
+    const s = readBudgetSummary()
+    if (!s || s.remaining == null) return null
+    const [y,mo] = s.month.split('-').map(Number)
+    const monthLabel = new Date(y, mo-1, 1).toLocaleDateString('ar-EG',{month:'long'})
+    return s.remaining < 0
+      ? {label:`زيادة على ميزانية ${monthLabel}`, amountText:budgetMoney(Math.abs(s.remaining))}
+      : {label:`فاضل من ميزانية ${monthLabel}`, amountText:budgetMoney(s.remaining)}
+  } catch { return null }
 }
 
 const medStartOf=m=>{const t=m.startAt?new Date(m.startAt):new Date(Number(String(m.id).replace(/\D/g,''))||Date.now());return isNaN(t.getTime())?new Date():t}
@@ -64,7 +79,7 @@ const nextDoseOf=m=>{
 }
 const hm=d=>d.toLocaleString('ar-EG-u-nu-latn',{weekday:'short',hour:'numeric',minute:'2-digit'})
 
-export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEFAULTS}){
+export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=ENTITLEMENT_DEFAULTS}){
   const content = usePublishedConfig('appContent', normalizeAppContent)
   const vaccines = mergeFamilyVaccineOverrides(FAMILY_VACCINES, content.items)
   const {isPro,hasFamilyPro,ownExpiresAt:expiresAt,loading}=useSubscription()
@@ -81,6 +96,9 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   const [medFormOpen,setMedFormOpen]=useState(false)
   const [delMemberId,setDelMemberId]=useState(null)
   const [notice,setNotice]=useState('')
+  const [storeFails,setStoreFails]=useState({})
+  const storeWarn=Object.keys(storeFails).some(key=>storeFails[key])
+  const keep=(key,value)=>{const ok=ls.set(key,value);setStoreFails(prev=>prev[key]===!ok?prev:{...prev,[key]:!ok});return ok}
   const [limitHit,setLimitHit]=useState(false)
   const [mCustomRel,setMCustomRel]=useState('')
   const [vacFilter,setVacFilter]=useState('all')
@@ -90,6 +108,8 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   const [labMax,setLabMax]=useState('')
   const [labCenter,setLabCenter]=useState('')
   const [labPhoto,setLabPhoto]=useState('')
+  const [budgetLine,setBudgetLine]=useState(()=>familyBudgetLine())
+  useEffect(()=>{const sync=()=>setBudgetLine(familyBudgetLine());window.addEventListener(EXPENSES_CHANGED_EVENT,sync);window.addEventListener('focus',sync);return()=>{window.removeEventListener(EXPENSES_CHANGED_EVENT,sync);window.removeEventListener('focus',sync)}},[])
   const [remOn,setRemOn]=useState(()=>ls.get('rfq_rem_on',true)),[showNames,setShowNames]=useState(()=>ls.get('rfq_rem_names',true)),[remCount,setRemCount]=useState(0),[remMsg,setRemMsg]=useState('')
 
   // Add member
@@ -120,12 +140,12 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   const [remoteGuides,setRemoteGuides]=useState([])
   useEffect(()=>{loadRefCollection('familyGuides').then(r=>{if(Array.isArray(r))setRemoteGuides(r)})},[])
 
-  useEffect(()=>{ls.set('rfq_fam_members',members)},[members])
-  useEffect(()=>{ls.set('rfq_fam_meds',meds);syncAllWidgets().catch(()=>{})},[meds])
-  useEffect(()=>{ls.set('rfq_fam_fevers',fevers)},[fevers])
-  useEffect(()=>{ls.set('rfq_fam_growth',growth)},[growth])
-  useEffect(()=>{ls.set('rfq_fam_labs',labs)},[labs])
-  useEffect(()=>{ls.set('rfq_fam_vitals',vitals)},[vitals])
+  useEffect(()=>{keep('members',members)},[members])
+  useEffect(()=>{keep('meds',meds);syncAllWidgets().catch(()=>{})},[meds])
+  useEffect(()=>{keep('fevers',fevers)},[fevers])
+  useEffect(()=>{keep('growth',growth)},[growth])
+  useEffect(()=>{keep('labs',labs)},[labs])
+  useEffect(()=>{keep('vitals',vitals)},[vitals])
   useEffect(()=>{ls.set('rfq_rem_on',remOn);ls.set('rfq_rem_names',showNames)},[remOn,showNames])
   useEffect(()=>{
     if(loading)return
@@ -176,7 +196,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     }catch{setNotice('ما قدرناش نجهّز ملف Excel. جرّب تاني.')}
   }
 
-  useEffect(()=>{if(isAdultMem(active)&&tab==='vaccines')setTab('meds')},[active?.id,active?.relation])
+  useEffect(()=>{if(isAdultMem(active)&&(tab==='vaccines'||tab==='growth'))setTab('meds')},[active?.id,active?.relation])
   const dueVaccines=isAdultMem(active)?0:vaccines.filter(g=>g.months<=(calcAge(active?.birthDate).months||0)&&g.mandatory.filter(i=>!i.supplement&&isVerifiedVaccine(i)).some(i=>!(active?.vaccines||[]).includes(i.id))).length
   const age=calcAge(active?.birthDate)
 
@@ -292,10 +312,14 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       const img=new Image()
       img.onload=()=>{
         const c=document.createElement('canvas')
-        const maxW=520,scale=Math.min(1,maxW/Math.max(1,img.width))
+        const maxW=420,scale=Math.min(1,maxW/Math.max(1,img.width))
         c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale)
         c.getContext('2d').drawImage(img,0,0,c.width,c.height)
-        setLabPhoto(c.toDataURL('image/jpeg',0.72))
+        const dataUrl=c.toDataURL('image/jpeg',0.6)
+        // The photo lives inside the same local record as the family data, so it is capped:
+        // one oversized report must never be able to fill the store and stop later saves.
+        if(dataUrl.length>200000){setNotice('صورة التقرير كبيرة على مساحة الجهاز، فالنتيجة اتسجلت من غير الصورة. صوّرها أقرب لو محتاجها.');setLabPhoto('');return}
+        setLabPhoto(dataUrl)
       }
       img.src=r.result
     }
@@ -332,9 +356,14 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
   }
   const mGrowth=growth.filter(x=>x.memberId===active?.id)
   const mLabs=labs.filter(x=>x.memberId===active?.id)
-  const qaAges=['الكل','0-3 شهور','3-6 شهور','6-12 شهر','1-3 سنوات','3-6 سنوات','6-12 سنة']
   const allQa=[...PARENTING_QA,...remoteGuides.filter(x=>!x.type||x.type==='qa')]
-  const filteredQa=allQa.filter(q=>(qaAge==='الكل'||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
+  // Chips come from the data itself: an age label that is not listed still gets its own chip,
+  // so a question can never disappear just because its age wording changed.
+  const qaAgeOrder=['0-3 شهور','3-6 شهور','6-12 شهر','1-3 سنوات','3-6 سنوات','6-12 سنة','0-12 شهر','0-3 سنوات','3-12 سنة']
+  const qaPresent=Array.from(new Set(allQa.map(item=>item.age).filter(age=>age&&age!=='الكل')))
+  const qaAges=['الكل',...qaAgeOrder.filter(a=>qaPresent.includes(a)),...qaPresent.filter(a=>!qaAgeOrder.includes(a))]
+  const qaFilterOk=qaAge==='الكل'||!qaAges.includes(qaAge)
+  const filteredQa=allQa.filter(q=>(qaFilterOk||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
   return <div className="space-y-4"><p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">{lang==='en'?'This section is for organising your family\'s records and reminders. It is not medical advice. Ask your doctor about any treatment.':'القسم ده لتنظيم سجلات وتذكيرات أسرتك بس، مش نصيحة طبية. اسأل دكتورك في أي علاج. بياناتك محفوظة على جهازك.'}</p><ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setFevers(fevers.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id));setVitals(vitals.filter(x=>x.memberId!==id))}}/>
     {!famPro&&children.length>policy.freeChildren&&<div className="rounded-2xl bg-paper p-4 text-sm dark:bg-night">
@@ -351,6 +380,10 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
       <p className="basis-full text-xs leading-5 text-slate-600 dark:text-slate-400">ملف مقروء فيه سجل أفراد الأسرة والأدوية والجرعات والتطعيمات والحرارة والنمو والتحاليل زي ما اتسجلوا، من غير صور مرفقات التحاليل أو نصيحة طبية. بيانات صحية حساسة وغير مشفّرة، بتتحفظ على جهازك من غير مشاركة. احفظه في مكان آمن. للصورة استخدم «بطاقة متابعة الأدوية» ومعاينتها.</p>
       </details>
     </section>
+    {storeWarn&&<div role="alert" className="rounded-2xl border border-amber-400/60 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-500/40 dark:bg-night-2 dark:text-amber-200">
+      <b>مقدرناش نحفظ آخر تغيير على الموبايل.</b> مساحة التطبيق اتملّت، والتغييرات الجديدة مش محفوظة وممكن تضيع لو قفلت التطبيق. صدّر بيانات الأسرة دلوقتي، وبعدها امسح صور تحاليل قديمة عشان الحفظ يرجع.
+      <button type="button" onClick={exportHealth} className="mt-2 block rounded-xl bg-brand px-3 py-2 font-bold text-white">صدّر بيانات الأسرة دلوقتي</button>
+    </div>}
     {notice&&limitHit&&<ProLimitCard text={notice}/>}
     {notice&&!limitHit&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
     {!locked&&active?.relation==='طفل'&&<InfantTracker activeChild={active}/>}
@@ -367,6 +400,12 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           {m.name}{calcAge(m.birthDate).label?` · ${calcAge(m.birthDate).label}`:''}
         </button>)}
       </div></div>
+      {active&&calcAge(active.birthDate).invalid&&<p role="alert" className="rounded-xl border border-amber-400/60 bg-amber-50 p-2.5 text-xs font-bold leading-6 text-amber-950 dark:border-amber-500/40 dark:bg-night dark:text-amber-200">تاريخ الميلاد المسجّل بعد النهارده، فالتطعيمات مش هتتحسب صح. عدّله من «تعديل بيانات».</p>}
+      {budgetLine&&<div className="flex items-center gap-2 rounded-2xl border border-line bg-paper px-3 py-2.5 text-xs dark:border-night-line dark:bg-night-2">
+        <span className="min-w-0 text-slate-600 dark:text-slate-300">{budgetLine.label}</span>
+        <b className="shrink-0 whitespace-nowrap font-extrabold tabular-nums text-nile dark:text-mint">{budgetLine.amountText} ج.م</b>
+        {onOpenExpenses&&<button type="button" onClick={onOpenExpenses} className="ms-auto shrink-0 whitespace-nowrap font-bold text-brand dark:text-mint">مصروفاتك ←</button>}
+      </div>}
 
       {active&&<div className="flex flex-wrap gap-2 text-xs">
         <button type="button" aria-expanded={cardOptions} onClick={()=>{setIncludeVaccines(false);setCardOptions(value=>!value)}} className="whitespace-nowrap rounded-xl border border-line bg-transparent text-slate-700 dark:border-night-line dark:text-slate-200 px-3 py-1.5 font-bold">بطاقة متابعة الأدوية</button>
@@ -401,7 +440,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     </div>
 
     <div className="[mask-image:linear-gradient(to_right,transparent,black_32px)]"><SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab} scroll
-      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['vitals','قراءاتي',Activity],['emergency','طوارئ',ShieldCheck],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||key!=='vaccines') } /></div>
+      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['vitals','قراءاتي',Activity],['emergency','طوارئ',ShieldCheck],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||!['vaccines','growth'].includes(key)) } /></div>
 
     {locked&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night">الملف محفوظ للقراءة. اختار الطفل المجاني أو جدّد Pro عشان تعدّل بياناته.</p>}
     <fieldset disabled={locked&&!['qa','firstaid','emergency','vitals'].includes(tab)} className="min-w-0 space-y-4">
@@ -411,8 +450,10 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
         const allMand=vaccines.flatMap(st=>st.mandatory).filter(v=>!v.supplement&&isVerifiedVaccine(v))
         const doneMand=allMand.filter(v=>(active?.vaccines||[]).includes(v.id)).length
         const nx=nextVaccineStage(vaccines,active?.birthDate,st=>st.mandatory.filter(v=>!v.supplement&&isVerifiedVaccine(v)).some(v=>!(active?.vaccines||[]).includes(v.id)))
-        const nextStage=nx?nx.stage:null,daysLeft=nx?nx.days:null
+        const birthInvalid=!!active?.birthDate&&!!calcAge(active.birthDate).invalid
+        const nextStage=nx&&!birthInvalid?nx.stage:null,daysLeft=nx?nx.days:null
         return <div className="space-y-2.5">
+          {birthInvalid&&<div role="alert" className="rounded-2xl border border-amber-400/60 bg-amber-50 p-3 text-xs font-bold leading-6 text-amber-950 dark:border-amber-500/40 dark:bg-night dark:text-amber-200">موعد التطعيم الجاي مش هيظهر لحد ما تاريخ الميلاد يتصلّح، لأن الحساب كله مبني عليه.</div>}
           {nextStage&&<div className="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-600 p-4 text-white shadow-sm">
             <div className="flex items-center justify-between text-xs font-bold opacity-90">
               <span>موعد التطعيم الجاي · {active?.name}</span>
@@ -425,6 +466,7 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
             <div><span className="font-extrabold text-sm tabular-nums">{doneMand} / {allMand.length}</span> <span className="text-slate-500">تطعيمات إجبارية · {age.label}</span></div>
             <button onClick={()=>setConfirmPast(v=>!v)} className="whitespace-nowrap font-bold text-emerald underline">تحديد السابقة لعمره</button>
           </div>
+          <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">الجدول المسجّل هنا هو جدول وزارة الصحة الروتيني من الولادة لحد 18 شهر، وبيخلص عند السن ده. بعد كده مفيش جرعات روتينية مسجّلة في رفيق، ولو الطفل محتاج جرعة اسأل الوحدة الصحية.</p>
           {confirmPast&&<div className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs dark:border-amber-500/40 dark:bg-night-2">
             <p className="font-bold">هتتعلّم الجرعات دي على إنها اتاخدت فعلًا. علّم عليها لو متأكد إنها اتاخدت بالفعل، مش لمجرد إن السن عدّى. فيتامين أ والإضافي مش داخلين.</p>
             {pastItems().length===0?<p className="text-slate-500">مفيش جرعات إجبارية محتاجة تعليم.</p>:<ul className="list-disc space-y-0.5 pr-5">{pastItems().map(v=><li key={v.id}>{v.name} <span className="text-slate-500">({v.label})</span></li>)}</ul>}
@@ -646,9 +688,11 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
           </>})()}
         </svg>:<p className="text-xs text-slate-500">أضف قياساً ثانياً لعرض منحنى التطور البياني.</p>}
       </div>}
-      <div className="rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
-        النطاق الاسترشادي لعمر الطفل (WHO): الوزن <strong>{whoRef.w[0]} - {whoRef.w[1]} كجم</strong> · الطول <strong>{whoRef.h[0]} - {whoRef.h[1]} سم</strong>
-      </div>
+      {age.months<=36
+        ?<div className="rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
+          النطاق الاسترشادي لعمر الطفل (WHO): الوزن <strong>{whoRef.w[0]} - {whoRef.w[1]} كجم</strong> · الطول <strong>{whoRef.h[0]} - {whoRef.h[1]} سم</strong>
+        </div>
+        :<p className="rounded-2xl bg-white p-3 text-xs leading-5 text-slate-600 dark:bg-night-2 dark:text-slate-300">النطاقات الاسترشادية في رفيق مسجّلة من الولادة لحد 3 سنين بس، فمش بنعرض نطاق لعمر أكبر.</p>}
       <form onSubmit={addGrowth} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
         <DateInput  value={gDate} onChange={e=>setGDate(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         <input type="number" step="0.1" value={gW} onChange={e=>setGW(e.target.value)} placeholder="الوزن (كجم)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
@@ -728,6 +772,8 @@ export default function Family({onOpenCommunity,lang='ar',policy=ENTITLEMENT_DEF
     {tab==='qa'&&<div className="space-y-3">
       <RefStatus names={['familyGuides']} onRefreshed={out=>{setRemoteGuides(previous=>refreshedOverrides(previous,out[0]))}}/>
       <div className="flex flex-wrap gap-2">{qaAges.map(a=><button key={a} onClick={()=>setQaAge(a)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold '+(qaAge===a?'bg-navy text-white dark:bg-emerald':'bg-white dark:bg-night-2')}>{a}</button>)}</div>
+      <input type="search" value={qaQ} onChange={e=>setQaQ(e.target.value)} placeholder="دوّر في الأسئلة (مثال: نوم، سخونية، تخاطب)" aria-label="بحث في الأسئلة التربوية" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
+      {!filteredQa.length&&<p role="status" className="rounded-xl bg-paper p-3 text-xs text-slate-600 dark:bg-night dark:text-slate-300">مفيش سؤال مطابق. جرّب كلمة تانية أو اختار «الكل».</p>}
       {filteredQa.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand">{item.age}</span>
         <h3 className="font-bold text-sm">{item.q}</h3>
