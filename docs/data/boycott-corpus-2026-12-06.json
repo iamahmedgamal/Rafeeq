@@ -7135,7 +7135,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Corona (founded 1919, Alexandria) is owned by Sami Saad's Sonid Group, Egyptian (ar.wikipedia + company LinkedIn). Egyptian-owned = NO. Retails on amazon.eg. Ownership documented by the Egyptian Businessmen’s Association company record (eba.org.eg, comp_id 344), which names Sonid, Saad and Corona together, and by two press accounts of Corona’s revival (Ahram Online and Business Forward, each naming Corona with Saad) - both read live 5 December 2026 (BX393-CORONA). The brand has no corporate site naming its owner: corona.eg is the product site and does not mention Sonid. The basis therefore rests on the association record and the press, not on a company page. The bundled identity row for this brand named the company as \"Alexandria Confectionery & Chocolate (Soneed Group)\": the same company under two spellings of Sonid, which the company history (privatised 2000, bought by Sonid Group / Eng. Sami Saad) records, so this row replaces it rather than sitting beside it.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 2026-12-05): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 2026-12-05: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 2026-12-06 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app's own brand string, Corona (chocolate), on 2026-12-06 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX393-CORONA, 2026-12-05): the Egyptian Businessmen’s Association record and two press pieces; no Sonid corporate site exists to cite. Verdict untouched. Duplicate resolved 2026-12-05: the corpus row and the bundled identity row name one company (Alexandria Confectionery & Chocolate = Sonid Group, Eng. Sami Saad); the corpus row wins and the bundled row is replaced, so the brand ships once. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-name rule set 2026-12-06 (BX494): a search for the bare Latin word Corona must not answer for the chocolate company, because Corona is also a beer brand with a different owner. The row keeps كورونا and Corona Chocolate & Biscuits, and a bare Corona returns nothing rather than a wrong answer. Display name restored to the app's own brand string, Corona (chocolate), on 2026-12-06 (BX498): the repo test pins that exact string and requires the bare name Corona to resolve to nothing, so the bare Arabic spelling كورونا came off the alias list and only كورونا للشوكولاتة stays. Verdict, tier, owner and sources unchanged. (BX511-ALIAS-07: a bare Latin «Corona» was added and withdrawn the same day; Corona is also a beer brand with a different owner, so the bare word stays unanswered.)",
    "rules": [
     "R-05",
     "R-12"
@@ -9139,7 +9139,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Hero Baby is a Hero Group brand, carried on Hero Group's own site, and the group is Swiss. The Israeli register was searched for Hero Baby and every candidate read live is a name collision (Hyper Baby 511261059, Herzel Bibi 513095539, Home Hero 516753266), so no Hero entity exists there. Swiss ownership is not boycotted under the criteria (R-13). Egyptian retail on amazon.eg.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.",
+   "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. (BX511-ALIAS-02: bare هيرو restored 6 Dec 2026 on main ruling - tests/brandAliasSingleClaim.test.mjs deliberately shares it between Hero Delicia BX309-002 and Hero Baby BX169-003 so a Hero honey jar gets no verdict rather than a wrong one.)",
    "rules": [
     "R-05",
     "R-12"
@@ -30773,7 +30773,13 @@
     "فاين بيبي",
     "حفاضات فاين",
     "Fine Baby",
-    "فاين بيبي حفاضات حديثي الولادة"
+    "فاين بيبي حفاضات حديثي الولادة",
+    "فاين بيبي مقاس 3",
+    "فاين بيبي حفاضات مقاس 3، 58 حفاضة",
+    "فاين بيبي حفاضات مقاس 3، 80 قطعة",
+    "فاين بيبي مقاس 1",
+    "فاين بيبي حفاضات مقاس 1، 60 قطعة",
+    "فاين بيبي حفاضات حديثي الولادة 18"
    ],
    "bo": "no",
    "owner": "Fine Hygienic Holding (Jordan; Nuqul Group). Same owner as Fine tissues, BX291-001",
@@ -30787,7 +30793,7 @@
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Jordanian group: Fine Hygienic Holding's own brands page lists the Fine Baby line, and its history page names founder Elia Nuqul of the Nuqul Group. Jordanian ownership is not a boycott condition, and no Israeli operation or boycotted stake was found (R-13). Carrefour Egypt carries the diapers.",
    "checkedAt": "2026-12-05",
-   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out.",
+   "note": "Basis line rewritten (BX371-BASIS-REPAIR-11, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marked as a product of Fine (row BX46-001): the same brand on the shelf, rowed separately because it carries its own price and source. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out. (BX511-ALIAS-09: 6 product-name spellings carried over from the branch table so the app keeps resolving them after this corpus is applied.)",
    "type": "product",
    "brand": "Fine / فاين (tissues, baby, hygiene)",
    "brand_row": "BX46-001",
@@ -36811,7 +36817,7 @@
     "https://www.alborsaanews.com/2025/11/30/1932573",
     "https://pitchbook.com/profiles/company/107325-28"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a brand row on 5 December 2026, so its product rows can point at it. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Marked as a brand row on 5 December 2026, so its product rows can point at it. Line-name aliases carried 2026-12-06 (BX525-KEEP-03, owner ruling): these are product-line spellings a shopper types, they sit on this brand row, and the worst case of carrying them is that the shopper gets this brand, which is the right brand; dropping them is silence where the shipped app answers today. بكر is an ordinary word elsewhere, so it is carried only because it sits on this row and cannot resolve to another row in the table; if it ever appears on a non-Fine row it comes out. (BX511-ALIAS-09: 3 product-name spellings carried over from the branch table so the app keeps resolving them after this corpus is applied.)",
    "tier": "not-boycotted-verified",
    "tier_basis": "Fine Hygienic Holding, owned by Jordan's Nuqul family (Nuqul Brothers, est. 1952); minority stake sold 2015 to investors led by Affirma Capital (ex-Standard Chartered PE, Singapore), which sought to exit in 2022. No Israeli subsidiary or boycotted-company stake found on finehh.com, Forbes ME or Reuters; absence of evidence, not a negative proof. Egypt plants and investment: alborsaanews.com 2023/2025, masrawy 2019.",
    "action": "correct",
@@ -36825,7 +36831,10 @@
     "فاين مناديل تواليت سمارت",
     "بريست",
     "بكر",
-    "منديل سليم"
+    "منديل سليم",
+    "فاين مناديل سحب 500 بريست",
+    "فاين مناديل تواليت سمارت 8 بكر",
+    "فاين مناديل سحب 120 منديل سليم"
    ],
    "tierSource": "transcript",
    "display": "Fine"
@@ -37794,7 +37803,8 @@
    "id": "BX52-001",
    "name": "Tiger / تايجر (chips, Egypt)",
    "aliases": [
-    "تايجر"
+    "تايجر",
+    "Tiger"
    ],
    "bo": "no",
    "owner": "Egypt Foods Group (Egyptian, est. 1999; chairman Hisham Kamal per Food Today)",
@@ -37808,7 +37818,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "Egyptian snacks manufacturer since 1999 (own site); Food Today names chairman Hisham Kamal and lists Tiger and Jaguar among its 25 products. Egyptian-owned, NO.",
    "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. (BX511-ALIAS-02: Latin «Tiger» added as a search alias; the row carried only تايجر, so English-titled product rows missed it. The brand is listed on Egypt Foods Group's own brands page, egyptfoodsgroup.com/our-brands/, read 6 Dec 2026.)",
    "rules": [
     "R-05",
     "R-12"
@@ -46070,12 +46080,17 @@
    "name": "Scrunch / سكرانش (granola bars, nut clusters, Egypt)",
    "aliases": [
     "سكرانش",
-    "Scrunch Granola"
+    "Scrunch Granola",
+    "Scrunch",
+    "سكرانتش",
+    "LifeSnacks",
+    "Life Snacks"
    ],
    "bo": "no",
    "owner": "LifeSnacks Co. (Cairo, Egypt) - Scrunch is its first brand, launched 2020",
    "action": "add",
    "sources": [
+    "https://scrunchuae.com/pages/about-us",
     "https://www.lifesnacks.me/pages/about-us",
     "https://sharktank.ahmed-ibrahim.com/en/founders/hany-el-tamamy/",
     "https://www.carrefouregypt.com/mafegy/en/search?keyword=%D8%AC%D8%B1%D8%A7%D9%86%D9%88%D9%84%D8%A7"
@@ -46084,7 +46099,7 @@
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Scrunch is an Egyptian brand: LifeSnacks' own about page says SCRUNCH launched in 2020 and introduced Egypt to a new snacking habit, and the Shark Tank Egypt founder profile describes Scrunch as the Egyptian snack brand behind Life Snacks, founded by Hany El-Tamamy in Cairo. No Israeli, US or boycotted-company link found - NO.",
    "checkedAt": "2026-12-05",
-   "note": "Found on the granola and cereal-bar shelf, which the English keyword 'cereal bars' never reached: it returned soap and aloe-vera gel, and the Arabic جرانولا reached the shelf immediately. That is the Arabic-retry rule paying again. Every other brand on the shelf was already rowed (Abu Auf, Sante, Lino, Nature's Wonders, Snaxi); Scrunch was the only gap. Price read live on the Carrefour product page: granola bar with mixed nuts, 30g, EGP 29.99.",
+   "note": "Found on the granola and cereal-bar shelf, which the English keyword 'cereal bars' never reached: it returned soap and aloe-vera gel, and the Arabic جرانولا reached the shelf immediately. That is the Arabic-retry rule paying again. Every other brand on the shelf was already rowed (Abu Auf, Sante, Lino, Nature's Wonders, Snaxi); Scrunch was the only gap. Price read live on the Carrefour product page: granola bar with mixed nuts, 30g, EGP 29.99. (BX511-011 was withdrawn as a duplicate of this row the same day: same company, same verdict. Its aliases were folded in here — Scrunch, سكرانتش, LifeSnacks, Life Snacks — and the owner page scrunchuae.com/pages/about-us added to the sources, which is the page that spells the brand SCRUNCH and names LifeSnacks as the company behind it.)",
    "rules": [
     "R-05",
     "R-13"
@@ -50439,6 +50454,246 @@
    ],
    "note": "Ruled from the brand's own about page (BX511-05). It says: «موكا كافيه احدي منتجات شركة ايجيبت كافيه رقم السجل التجاري 28514 بجمهورية مصر العربية» and «علامة موكا كافيه علامة مسجلة و هي ملك لشركة ايجيبت كافيه» - Moca Coffee is a product of Egypt Cafe, commercial register 28514 in the Arab Republic of Egypt, and the mark is registered and owned by that company. Egyptian owner, no boycotted-company tie found, so the verdict is NO.",
    "tier_basis": "Ruled from the brand's own about page (BX511-05). It says: «موكا كافيه احدي منتجات شركة ايجيبت كافيه رقم السجل التجاري 28514 بجمهورية مصر العربية» and «علامة موكا كافيه علامة مسجلة و هي ملك لشركة ايجيبت كافيه» - Moca Coffee is a product of Egypt Cafe, commercial register 28514 in the Arab Republic of Egypt, and the mark is registered and owned by that company. Egyptian owner, no boycotted-company tie found, so the verdict is NO."
+  },
+  {
+   "id": "BX511-006",
+   "name": "Edafco / إيدافكو (dairy and juices, Egypt)",
+   "bo": "no",
+   "tier": "egypt-local-verified",
+   "action": "add",
+   "owner": "Edafco for Food Industries (إيدافكو للصناعات الغذائية) - Egyptian company, factory in 10th of Ramadan, brands include Milky Land, Viva, Froot and Breez",
+   "sources": [
+    "https://edafco.com/about/",
+    "https://edafco.com/"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "Edafco",
+    "إيدافكو",
+    "Milky Land",
+    "ميلكي لاند"
+   ],
+   "note": "Ruled from the company's own about page (BX511-06). It says «شركة مصرية تصنع الحب في كل عبوة، منذ 1999» and «إيدافكو للصناعات الغذائية تصنّع وتسوّق وتوزّع الحليب الطازج والمصنّع والعصائر ... ومن مصنعنا في العاشر من رمضان». Egyptian company, no boycotted-company tie found, so the verdict is NO. Milky Land is its brand, shown on the same site with Viva, Froot and Breez.",
+   "tier_basis": "Ruled from the company's own about page (BX511-06). It says «شركة مصرية تصنع الحب في كل عبوة، منذ 1999» and «إيدافكو للصناعات الغذائية تصنّع وتسوّق وتوزّع الحليب الطازج والمصنّع والعصائر ... ومن مصنعنا في العاشر من رمضان». Egyptian company, no boycotted-company tie found, so the verdict is NO. Milky Land is its brand, shown on the same site with Viva, Froot and Breez."
+  },
+  {
+   "id": "BX511-007",
+   "name": "AFI (snacks, biscuits and confectionery, Egypt)",
+   "bo": "no",
+   "tier": "egypt-local-verified",
+   "action": "add",
+   "owner": "AFI - Egyptian FMCG manufacturer since 2003, plant of 53,000 sqm in an Egyptian industrial zone; Agthia Group (Abu Dhabi) holds a majority",
+   "sources": [
+    "https://afi-eg.com/about-us/"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "AFI",
+    "أفي"
+   ],
+   "note": "Ruled from the company's own about page (BX511-07). It says AFI is «founded in 2003 and became a leading Snacks, Biscuits and Confectionery manufacturer ... with a vast facility over a size of 53,000 sqm in a prominent location in one of the biggest industrial zones in Egypt». Ownership note: Agthia Group of Abu Dhabi took a majority holding, reported by Just Food, and an Emirati parent is not a boycotted entity under the adopted rule, so the verdict stays NO either way.",
+   "tier_basis": "Ruled from the company's own about page (BX511-07). It says AFI is «founded in 2003 and became a leading Snacks, Biscuits and Confectionery manufacturer ... with a vast facility over a size of 53,000 sqm in a prominent location in one of the biggest industrial zones in Egypt». Ownership note: Agthia Group of Abu Dhabi took a majority holding, reported by Just Food, and an Emirati parent is not a boycotted entity under the adopted rule, so the verdict stays NO either way."
+  },
+  {
+   "id": "BX511-008",
+   "name": "Al Jawhara / El Jawhara (chips, tea and food industries, Egypt)",
+   "bo": "no",
+   "tier": "egypt-local-verified",
+   "action": "add",
+   "owner": "El Jawhara Group - Egyptian food group established 1979, factories at Housh Issa and El Kom El Akhdar in Behera and New Borg El Arab in Alexandria",
+   "sources": [
+    "https://aljawharagroup.com/en/about.html",
+    "https://aljawharagroup.com/en/chips.html"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "Al Jawhara",
+    "El Jawhara",
+    "Chipseco",
+    "تشيبسيكو"
+   ],
+   "note": "Ruled from the group's own site (BX511-08). The about page says «El Jawahara Group is a pioneering company in the field of food industries ... Its factories are located at Housh Issa and El Kom El Akhdar in Behera and New Borg El Arab in Alexandria ... established in 1979». The chips page lists its own brands: Chipseco, Masrawy, Mix and True Chips. Egyptian company, no boycotted-company tie found, so the verdict is NO. (BX511-ALIAS-08: the Arabic spelling «الجوهرة» is left with BX62-003, whose source carries it in legal form; this row keeps the Latin spellings and its own brand Chipseco.) (BX511-ALIAS-08b: the Arabic spelling «الجوهرة» is not carried in this row's name or aliases, because BX62-003 claims it on a source that spells it in legal form; the generator derives aliases from the name, so keeping it here would re-create the two-claim failure.)",
+   "tier_basis": "Ruled from the group's own site (BX511-08). The about page says «El Jawahara Group is a pioneering company in the field of food industries ... Its factories are located at Housh Issa and El Kom El Akhdar in Behera and New Borg El Arab in Alexandria ... established in 1979». The chips page lists its own brands: Chipseco, Masrawy, Mix and True Chips. Egyptian company, no boycotted-company tie found, so the verdict is NO."
+  },
+  {
+   "id": "BX511-009",
+   "name": "Gotella / جوتيلا (chocolate spreads, Egypt)",
+   "bo": "no",
+   "tier": "egypt-local-verified",
+   "action": "add",
+   "owner": "Gotella - Egyptian chocolate spread maker exporting from Egypt to the UAE and Saudi Arabia",
+   "sources": [
+    "https://gotellachocolate.com/who-we-are/"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "Gotella",
+    "جوتيلا"
+   ],
+   "note": "Ruled from the brand's own site (BX511-09). It says «Gotella is a leading brand in Egypt, the Middle East, and Africa. We specialize in producing a wide variety of premium chocolate spreads» and «From Egypt to the United Arab Emirates, and soon Saudi Arabia». Egyptian company, no boycotted-company tie found, so the verdict is NO.",
+   "tier_basis": "Ruled from the brand's own site (BX511-09). It says «Gotella is a leading brand in Egypt, the Middle East, and Africa. We specialize in producing a wide variety of premium chocolate spreads» and «From Egypt to the United Arab Emirates, and soon Saudi Arabia». Egyptian company, no boycotted-company tie found, so the verdict is NO."
+  },
+  {
+   "id": "BX511-010",
+   "name": "RAW / رو (kettle-cooked potato chips, Egypt)",
+   "bo": "no",
+   "tier": "egypt-local-verified",
+   "action": "add",
+   "owner": "Prisma Foods Egypt - Egyptian kettle-cooked chips maker, plant in Egypt since 2018, exports the RAW brand",
+   "sources": [
+    "https://prismafoodsegypt.com/",
+    "https://prismafoodsegypt.com/products/"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "RAW",
+    "Prisma Foods",
+    "بريزما فودز",
+    "رو شيبسي"
+   ],
+   "note": "Ruled from the maker's own site (BX511-10). It says «At Prisma Foods Egypt-RAW (kettle cooked potatoes), we are dedicated to crafting the finest premium kettle cooked potato chips» and «Established in 2018, our state-of-the-art production facility in the heart of Egypt's agricultural heartland is where the magic happens», and «We at PRISMA FOODS are excited to offer our Premium Kettle Cooked chips RAW brand, to wholesale, distribution & importer partners». Egyptian company, no boycotted-company tie found, so the verdict is NO.",
+   "tier_basis": "Ruled from the maker's own site (BX511-10). It says «At Prisma Foods Egypt-RAW (kettle cooked potatoes), we are dedicated to crafting the finest premium kettle cooked potato chips» and «Established in 2018, our state-of-the-art production facility in the heart of Egypt's agricultural heartland is where the magic happens», and «We at PRISMA FOODS are excited to offer our Premium Kettle Cooked chips RAW brand, to wholesale, distribution & importer partners». Egyptian company, no boycotted-company tie found, so the verdict is NO."
+  },
+  {
+   "id": "BX511-012",
+   "name": "Seelaz / سيلاز (coffee, Egypt)",
+   "bo": "no",
+   "tier": "egypt-local-verified",
+   "action": "add",
+   "owner": "Seelaz (Egypt) - Egyptian specialty coffee roaster, roasting since 2019",
+   "sources": [
+    "https://seelaz.com/pages/about-us",
+    "https://seelaz.com/"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "Seelaz",
+    "سيلاز"
+   ],
+   "note": "Ruled from the brand's own site (BX511-12). It says «Seelaz was born in 2019 from a love of specialty coffee and Egyptian heritage. From coffee farms in Colombia, Ethiopia and Honduras to your morning ritual in Cairo» and «We started Seelaz because we believed Egyptian coffee culture deserved more». Egyptian company, no boycotted-company tie found, so the verdict is NO.",
+   "tier_basis": "Ruled from the brand's own site (BX511-12). It says «Seelaz was born in 2019 from a love of specialty coffee and Egyptian heritage. From coffee farms in Colombia, Ethiopia and Honduras to your morning ritual in Cairo» and «We started Seelaz because we believed Egyptian coffee culture deserved more». Egyptian company, no boycotted-company tie found, so the verdict is NO."
+  },
+  {
+   "id": "BX511-013",
+   "name": "Smoochy / سموتشي (mochi ice cream, Egypt)",
+   "bo": "no",
+   "tier": "egypt-local-verified",
+   "action": "add",
+   "owner": "Smoochy - Egyptian mochi ice cream maker, New Cairo",
+   "sources": [
+    "https://www.smoochymochi.com/about",
+    "https://www.smoochymochi.com/"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "Smoochy",
+    "سموتشي"
+   ],
+   "note": "Ruled from the brand's own about page (BX511-13). It says «Smoochy, an Egyptian based company, brings joy packed Mochi stuffed with delectable gelato. As the pioneers in the region, we specialize in crafting packaged mochi ice cream to be sold in all retail channels» and gives its address as District 5, Ain El Sokhna Rd, New Cairo 3, Egypt. Egyptian company, no boycotted-company tie found, so the verdict is NO.",
+   "tier_basis": "Ruled from the brand's own about page (BX511-13). It says «Smoochy, an Egyptian based company, brings joy packed Mochi stuffed with delectable gelato. As the pioneers in the region, we specialize in crafting packaged mochi ice cream to be sold in all retail channels» and gives its address as District 5, Ain El Sokhna Rd, New Cairo 3, Egypt. Egyptian company, no boycotted-company tie found, so the verdict is NO."
+  },
+  {
+   "id": "BX511-014",
+   "name": "Twist / تويست (juices and flavoured milk, Egypt)",
+   "bo": "no",
+   "tier": "egypt-local-verified",
+   "action": "add",
+   "owner": "Sakr Group (Egypt) - Egyptian food and beverage manufacturer, Alexandria, founded 1985",
+   "sources": [
+    "https://sakrgroup.net/brands/twist/",
+    "https://sakrgroup.net/"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "Twist",
+    "تويست",
+    "Sakr Group"
+   ],
+   "note": "Ruled from the owner's own site (BX511-14). Sakr Group's brand page says «A Sakr Group Brand ... Twist is Sakr Group's range of fruit nectars, milk and flavoured milk. For more than 20 years it has brought real fruit taste to Egyptian homes», and the group's own homepage says «Sakr Group Egypt: Seven brands, Seven factories, One Egyptian story», «Founded in Alexandria in 1985», «Location Alexandria, Egypt». Egyptian company, no boycotted-company tie found, so the verdict is NO.",
+   "tier_basis": "Ruled from the owner's own site (BX511-14). Sakr Group's brand page says «A Sakr Group Brand ... Twist is Sakr Group's range of fruit nectars, milk and flavoured milk. For more than 20 years it has brought real fruit taste to Egyptian homes», and the group's own homepage says «Sakr Group Egypt: Seven brands, Seven factories, One Egyptian story», «Founded in Alexandria in 1985», «Location Alexandria, Egypt». Egyptian company, no boycotted-company tie found, so the verdict is NO."
+  },
+  {
+   "id": "BX511-015",
+   "name": "DaVinci Gourmet / دافنشي (syrups and sauces, Kerry)",
+   "bo": "no",
+   "tier": "egypt-local-verified",
+   "action": "add",
+   "owner": "Kerry Group plc (Ireland) - DaVinci Gourmet is a Kerry foodservice brand",
+   "sources": [
+    "https://www.kerryfoodservice.com/pages/davinci-gourmet",
+    "https://www.kerry.com/about"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "DaVinci Gourmet",
+    "دافنشي",
+    "DaVinci"
+   ],
+   "note": "Ruled from the owner's own pages (BX511-15). Kerry's foodservice site titles the brand page «DaVinci Gourmet | Kerry Foodservice | Kerry North American Brands», and Kerry's own about page says «From a small dairy company in the southwest of Ireland to a global organisation, the journey of Kerry is a story of a belief in innovation and a commitment to excellence». Irish company, no boycotted-company tie found, so the verdict is NO.",
+   "tier_basis": "Ruled from the owner's own pages (BX511-15). Kerry's foodservice site titles the brand page «DaVinci Gourmet | Kerry Foodservice | Kerry North American Brands», and Kerry's own about page says «From a small dairy company in the southwest of Ireland to a global organisation, the journey of Kerry is a story of a belief in innovation and a commitment to excellence». Irish company, no boycotted-company tie found, so the verdict is NO."
+  },
+  {
+   "id": "BX511-016",
+   "name": "Noman / نعمان (potato chips, Yemen)",
+   "bo": "no",
+   "tier": "not-boycotted-verified",
+   "action": "add",
+   "owner": "Yemeni Company for Light Food Industries (الشركة اليمنية لصناعة الأغذية الخفيفة), part of Al-Aqel Trading Companies Group - first snack factory in Yemen, 1984",
+   "sources": [
+    "https://yemensnackfood.com/",
+    "https://yemensnackfood.com/noman-products"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "Noman",
+    "نعمان",
+    "بطاطس نعمان",
+    "الشركة اليمنية لصناعة الأغذية الخفيفة",
+    "الشركة اليمنية لصناعة المواد الغذائية"
+   ],
+   "note": "Ruled from the company's own site (BX511-16). It says «شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة ومن خلالها تم انشاء اول مصنع للأغذية الخفيفة في اليمن عام 1984م» and «بطاطس نعمان ... البطاطا المحلية في أكياس». Yemeni company, no boycotted-company tie found, so the verdict is NO. The bundled brand field reads «الشركة اليمنية لصناعة المواد الغذائية», a shorter form of the company's own name; the products it carries are بطاطس نعمان, which this site shows as its own.",
+   "tier_basis": "Ruled from the company's own site (BX511-16). It says «شد تحضير الأغذية الخفيفة للأطفال انتباه مجموعة شركات العاقل التجارية. لهذا الغرض، تم انشاء الشركة اليمنية لصناعة الأغذية الخفيفة ومن خلالها تم انشاء اول مصنع للأغذية الخفيفة في اليمن عام 1984م» and «بطاطس نعمان ... البطاطا المحلية في أكياس». Yemeni company, no boycotted-company tie found, so the verdict is NO. The bundled brand field reads «الشركة اليمنية لصناعة المواد الغذائية», a shorter form of the company's own name; the products it carries are بطاطس نعمان, which this site shows as its own."
+  },
+  {
+   "id": "BX511-017",
+   "name": "Limitless Alpha / ليمتلس ألفا (sports supplements, Egypt)",
+   "bo": "no",
+   "tier": "egypt-local-verified",
+   "action": "add",
+   "owner": "EVA Pharma (Egypt) - Limitless Naturals is the group's dietary-supplement facility, and Limitless Alpha is its sports-supplement line",
+   "sources": [
+    "https://evapharma.com/newsroom/eva-pharma-inaugurates-its-new-state-of-the-art-dietary-supplement-facility-%E2%80%9Climitless-naturals%E2%80%9D-592",
+    "https://www.eg.limitlessnaturals.com/"
+   ],
+   "checkedAt": "2026-12-06",
+   "tierSource": "transcript",
+   "aliases": [
+    "Limitless Alpha",
+    "ليمتلس ألفا",
+    "Limitless Naturals",
+    "ليمتلس ناتشورالز",
+    "Limitless"
+   ],
+   "note": "Ruled from EVA Pharma's own newsroom (BX511-17). It says «The facility, owned by EVA Pharma and named “Limitless Naturals,” is poised to produce a wide range of high-quality supplements for both the domestic market and exports to over 13 countries», and the Limitless Egypt site says its sports supplements line is «ليمتلس ألفا». EVA Pharma is Egyptian (its own site: «1st in the Egyptian Pharmaceutical Industry»), so the verdict is NO. Separately noted: the alphastaging.evapharma.com host that surfaced in search is a staging subdomain, not a source; the ruling rests on the newsroom page and the Limitless site.",
+   "tier_basis": "Ruled from EVA Pharma's own newsroom (BX511-17). It says «The facility, owned by EVA Pharma and named “Limitless Naturals,” is poised to produce a wide range of high-quality supplements for both the domestic market and exports to over 13 countries», and the Limitless Egypt site says its sports supplements line is «ليمتلس ألفا». EVA Pharma is Egyptian (its own site: «1st in the Egyptian Pharmaceutical Industry»), so the verdict is NO.",
+   "rules": [
+    "R-05",
+    "R-12",
+    "R-13"
+   ],
+   "rules_source": "inferred",
+   "type": "brand",
+   "display": "Limitless Alpha"
   }
  ],
  "batch": "BX522",
@@ -51101,6 +51356,66 @@
    "date": "2026-12-06",
    "decision": "Being sold at a shop is not inheriting the shop's verdict. A token inherits a shop's ruling only when the row's brand field or the product name identifies that shop's own label.",
    "why": "Bobs Bake protein brownie is sold on ASN Egypt's own store and ASN is ruled NO as an Egyptian company; that makes ASN the retailer, not the maker. The legitimate case is the opposite one: a Carrefour own-label product carries Carrefour's house-brand code and so does inherit Carrefour's verdict, because the money reaches Carrefour. Applied here to Bobs Bake (held, 2 rows), Aria Milk (distributed by Multi Food, held), Mighty Crisp (sold by the importer Mighty Foods, held) and Mouyo (tied to AGI only by a Knowde directory page, held)."
+  },
+  {
+   "id": "BX511-ALIAS-04",
+   "date": "2026-12-06",
+   "decision": "Bare «Mega» and bare «Royal» stay unaliased. Both are ordinary English words, and an alias is a search name that hands a product a verdict, so aliasing them would label products that are not those brands. The Mega ice-cream row (BX185-001) keeps its Arabic spelling only; the Royal rows (Royal Herbs BX159-003, Royal Canin BX244-006) keep their own full names.",
+   "why": "Three bundled rows carry brand «Mega» and three carry «Royal» and currently find nothing. A missing label is recoverable and visible as «مش عارف»; a wrong label on a product a shopper is holding is neither. Checked on /downloads/rafeeq-products-gtin-name-brand-d09c9173.tsv, 2,939 rows."
+  },
+  {
+   "id": "BX511-ALIAS-05",
+   "date": "2026-12-06",
+   "decision": "«Halo» is a missing brand, not an alias gap. The only corpus row containing that string is El-Halouba (BX439-004, الحلوبة, butter and cheese), a different company, so no alias is added and the 8 rows carrying brand «Halo» stay unmatched until an owner page is found.",
+   "why": "Treating a similar-sounding row as the same brand is the failure mode the alias rules exist to prevent. Recorded so a later pass does not read the 8 rows as a matcher bug."
+  },
+  {
+   "id": "BX511-ALIAS-06",
+   "date": "2026-12-06",
+   "decision": "A missing Latin or Arabic short form of a brand whose row exists is an alias gap and is fixed by adding the alias (Corona, Tiger); a brand whose row does not exist is a sourcing gap and is fixed by a ruling (Twist, DaVinci Gourmet); a word that is also a product or ordinary word is neither (Mega, Royal, Zero).",
+   "why": "Three different fixes were applied in one session and they look alike from the outside. Corona 16 rows and Tiger 3 rows were alias additions with no new verdict; Twist and DaVinci Gourmet were new rows with sourced verdicts; Mega, Royal and Zero were left alone. Naming the class makes the next pass repeat the right one."
+  },
+  {
+   "id": "BX511-ALIAS-07",
+   "date": "2026-12-06",
+   "decision": "Bare Latin «Corona» is not an alias of the chocolate row (BX154-002). Corona is also a beer brand with a different owner, and companyIdentityReference already requires that a bare Corona must not answer for the chocolate company. The 16 bundled rows carrying brand «Corona» stay unmatched; the row keeps its Arabic and product-level spellings.",
+   "why": "The alias was added and then withdrawn the same day after the identity test failed. It belongs in the third class of BX511-ALIAS-06: a word that is also another brand is neither an alias gap nor a sourcing gap."
+  },
+  {
+   "id": "BX511-ALIAS-08",
+   "date": "2026-12-06",
+   "decision": "The Arabic spelling «الجوهرة» stays with BX62-003 (El Gawhara for Food Industries, cited to the Egyptian export council listing that carries that Arabic legal name). The new Al Jawhara row (BX511-008) keeps Al Jawhara, El Jawhara, Chipseco and تشيبسيكو only.",
+   "why": "Two live rows claimed the same Arabic spelling and brandAliasSingleClaim failed. The older row's source carries the Arabic name in legal form; the new row's source spells the group in Latin only, so the Arabic spelling was my rendering, not the source's. Both rows are NO, so the shopper's answer does not change either way. Open question, not a verdict: whether El Gawhara for Food Industries and El Jawhara Group are one company or two, which a registry lookup would settle; if they are one, the older row should be superseded by the owner-sourced one."
+  },
+  {
+   "id": "BX511-GEN-01",
+   "date": "2026-12-06",
+   "decision": "Every generator run is seeded from the branch's committed src/data files, never from a previous generation of my own. The loss guard compares what it is about to write against the files it was seeded with, so seeding from my own output makes a withdrawn alias look like a name the app already resolves and the guard then refuses the withdrawal.",
+   "why": "Found when a bare «Corona» alias, added and then withdrawn, blocked regeneration with «GUARD FAILED: 1 names the app can resolve today would disappear: corona». The app never resolved it; my previous run did. Fixed by copying gate2/src/data/boycottBrandReference.js and brandAliases.js into a clean directory before every run."
+  },
+  {
+   "id": "BX511-POP-01",
+   "date": "2026-12-06",
+   "decision": "The bundled product population is 2,937 rows. The union export holds 2,939 records, but two of them are one fragment of a single line (the record with gtin «chocolate corn flakes», an empty name and brand «openfoodfacts», and its partner at line 1011). They are not products and are excluded from every count.",
+   "why": "Counting them inflated every denominator by two and made a serialiser fault look like a product. The app-side merge writes from merged rows, so it never sees the split. Population measured on /downloads/rafeeq-products-union-marked-1dd4bb9e.tsv: 2,844 unmarked, 33 same-product, 60 different-product; of 2,937 real rows, 1,437 match a ruled brand and 1,500 do not."
+  },
+  {
+   "id": "BX511-ALIAS-10",
+   "date": "2026-12-06",
+   "decision": "Four words are recorded as unaliased on purpose, in the same structure as Corona: Corona (also a beer brand with a different owner), Mega (ordinary English word), Royal (already two unrelated rows, Royal Herbs and Royal Canin), Zero (a product claim, as in «زيرو شوكولاتة 75%»). None gets an alias and none gets a row from the word alone.",
+   "why": "Each would hand a product a verdict it has not earned. The rows carrying these words stay unmatched and show «مش عارف», which is the correct state. This entry exists so a later pass does not read their unmatched counts as defects."
+  },
+  {
+   "id": "BX511-ALIAS-11",
+   "date": "2026-12-06",
+   "decision": "«Dream» in the products file is not folded into Dreem (BX262-001) and gets no row of its own; it stays a decision.",
+   "why": "Two different companies answer to the sound. Dreem is Dreem Mashreq Foods S.A.E. (Egypt), already ruled at BX262-001. «Dream Snacks» is a separate company that Al Monairy Holding says it acquired, but the only statement of that is a LinkedIn post, and monairy.com's own list of its companies (Al Nada Mills, AlMonairy for Corn, Olive Land, Rich Land) does not mention Dream Snacks. A spelling variant is only the same brand when a source says so, so neither reading is grounded: folding it into Dreem would invent a match, and a new row would rest on a social post. Needs a source that names the owner."
+  },
+  {
+   "id": "BX511-ALIAS-12",
+   "date": "2026-12-06",
+   "decision": "«Yemeni food company» is a descriptor of Noman's manufacturer, not a brand; it resolves to BX511-016 and adds no row.",
+   "why": "The string describes الشركة اليمنية لصناعة الأغذية الخفيفة, the company that makes بطاطس نعمان and is already ruled at BX511-016 from yemensnackfood.com. Treating the words as a brand name would create a second row for the same company, and the app's lookup would then show two rows for one manufacturer."
   }
  ]
 }

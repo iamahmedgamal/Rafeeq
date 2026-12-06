@@ -3,8 +3,8 @@
 //   1. src/data/boycottBrandReference.js  the brand reference rows
 //   2. src/data/brandAliases.js           the Arabic (and Latin) aliases the app searches on
 //
-//   node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-05.json --check
-//   node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-05.json
+//   node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-06.json --check
+//   node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-06.json
 //
 // The corpus is the only source of a row. There is no previous table to merge into: every display
 // name, prefix, identity note, tier source and card line a row carries is a corpus field, so the

@@ -17,7 +17,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const corpus = path.join(root, 'docs/data/boycott-corpus-2026-12-05.json')
+const corpus = path.join(root, 'docs/data/boycott-corpus-2026-12-06.json')
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'brand-tables-'))
 const targets = [
   ['src/data/boycottBrandReference.js', 'boycottBrandReference.js'],
