@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Compass, MapPin } from 'lucide-react'
 import { PLACES_BY_SERVICE } from '../data/places'
 import { BUILTIN } from '../data/services'
@@ -6,34 +6,24 @@ import { getCurrentCoords } from '../utils/location'
 import { placeMapUrl } from '../utils/placeDiscovery'
 import { nearestAcross, distanceLabel } from '../utils/nearest'
 import { haptic } from '../utils/haptics'
+import { officesFor } from '../utils/nearestOffices'
+import { normalizeAppContent } from '../utils/appContent'
+import { usePublishedConfig } from '../utils/publishedConfig'
 
 const SERVICE_NAMES = Object.fromEntries(BUILTIN.map(s => [s.id, s.name]))
-// One entry per physical office: the same building often serves several services.
-const ALL_OFFICES = (() => {
-  const seen = new Set()
-  const out = []
-  for (const [serviceId, places] of Object.entries(PLACES_BY_SERVICE)) {
-    for (const p of places || []) {
-      const key = p.id || p.name
-      if (seen.has(key)) continue
-      seen.add(key)
-      out.push({ ...p, serviceId })
-    }
-  }
-  return out
-})()
-
 // Cross-service «nearest government office to me» from device GPS (permission-based),
 // straight-line distance over the directory's coordinates, directions via maps URL.
 export default function NearestOffice({ lang = 'ar', inline = false }) {
   const en = lang === 'en'
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
+  const content = usePublishedConfig('appContent', normalizeAppContent)
+  const allOffices = useMemo(() => officesFor(content?.items), [content])
   const locate = async () => {
     haptic(10); setBusy(true); setResult(null)
     const res = await getCurrentCoords()
     if (!res.ok) { setResult({ error: res.error }); setBusy(false); return }
-    const hits = nearestAcross([{ kind: 'office', label: en ? 'Office' : 'مكتب', items: ALL_OFFICES }], res.lat, res.lng, { perKind: 3, total: 3 })
+    const hits = nearestAcross([{ kind: 'office', label: en ? 'Office' : 'مكتب', items: allOffices }], res.lat, res.lng, { perKind: 3, total: 3 })
     setResult(hits.length ? { hits } : { error: en ? 'No usable office coordinates to compare yet.' : 'مفيش إحداثيات مكاتب صالحة للمقارنة دلوقتي. ابحث بالاسم والعنوان.' })
     setBusy(false)
   }

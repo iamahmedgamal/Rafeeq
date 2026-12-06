@@ -4,9 +4,11 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, CalendarClock, ChevronLeft, FileWarning, Pill, Sparkles, Syringe, Train, X, Mic, Lock } from 'lucide-react'
 import { FAMILY_VACCINES } from '../data/family'
-import { METRO_STATION_COORDS } from '../data/transit'
+import { METRO_STATIONS } from '../data/transit'
 import { getCurrentCoords } from '../utils/location'
 import { useModal } from '../utils/useModal'
+import { mergeFamilyVaccineOverrides, mergeMetroStationOverrides, normalizeAppContent } from '../utils/appContent'
+import { usePublishedConfig } from '../utils/publishedConfig'
 
 function readJson(key, fb) {
   try {
@@ -29,6 +31,11 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
   const [open, setOpen] = useState(false)
   const [pos, setPos] = useState(() => readJson('rfq_quick_bubble_pos', { x: 16, y: 144 }))
   const dragRef = useRef({ active: false, moved: false, startX: 0, startY: 0, origX: 16, origY: 144 })
+  // The quick list reads the same merged values the family and transit screens do, so a corrected vaccine name or a
+  // moved station reaches it too. Importing the compiled data here was why it could disagree with them.
+  const content = usePublishedConfig('appContent', normalizeAppContent)
+  const vaccines = useMemo(() => mergeFamilyVaccineOverrides(FAMILY_VACCINES, content?.items), [content])
+  const metroCoords = useMemo(() => Object.fromEntries(mergeMetroStationOverrides(METRO_STATIONS, content?.items).map(st => [st.name, [st.lat, st.lng]])), [content])
   const hasActions = ['worship','bills','family','vault','transit'].some(id => !disabledSections.includes(id))
   const visible = open && hasActions
   const panelRef = useModal(visible, () => setOpen(false))
@@ -53,7 +60,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
       const posRes = await getCurrentCoords()
       if (!posRes?.lat || !posRes?.lng) return
       let best = null
-      for (const [name, coords] of Object.entries(METRO_STATION_COORDS || {})) {
+      for (const [name, coords] of Object.entries(metroCoords)) {
         const [lat, lng] = coords
         const dKm = Math.hypot((lat - posRes.lat) * 111, (lng - posRes.lng) * 96)
         if (!best || dKm < best.dKm) best = { name, dKm: Math.round(dKm * 10) / 10 }
@@ -105,7 +112,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
     if (children.length > 0) {
       const child = children[0]
       const doneArr = Array.isArray(child.vaccines) ? child.vaccines : []
-      for (const st of FAMILY_VACCINES) {
+      for (const st of vaccines) {
         const pending = (st.mandatory || []).filter(v => !v.supplement && isVerifiedVaccine(v)).find(v => !doneArr.includes(v.id))
         if (pending) {
           list.push({
@@ -121,7 +128,7 @@ export default function LifeTimeline({ onNavigate, disabledSections=[] }) {
       }
     }
     return list
-  }, [vaultDocs])
+  }, [vaultDocs, vaccines])
 
   const onPointerDown = e => {
     const pt = e.touches ? e.touches[0] : e
