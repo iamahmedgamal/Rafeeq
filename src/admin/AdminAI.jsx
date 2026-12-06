@@ -185,7 +185,10 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
 
   const usage = useMemo(() => stats || (logs ? { ...summarizeAiWindow(logs, metricNow), source: 'browser-sample', sampleLimit: 1000, partial: logs.length >= 1000 } : null), [stats, logs, metricNow])
   const perDay = useMemo(() => dailySeries(logs || [], row => row.ts, 14, metricNow), [logs, metricNow])
-  const usageRate = count => usage?.total > 0 ? `${pct(count, usage.total)}%` : '—'
+  // Three different states used to print the same dash: the stats never arrived, the window has no requests at all,
+  // and a real percentage. Each one now says which it is.
+  const usageRate = count => usage == null ? 'مش مقروء' : !(usage.total > 0) ? 'مفيش طلبات في الفترة' : `${pct(count, usage.total)}%`
+  const latencyValue = usage == null ? 'مش مقروء' : usage.avgMs == null ? 'مفيش قياس صالح' : `${fmtNum(usage.avgMs)}ms`
   const usageLoading = statsState === 'loading' || logsState === 'loading'
   const usageSource = stats ? `سجلات الخادم بصيغة ISO، بحد أقصى ${stats.sampleLimit} سجل` : statsState === 'loading' ? 'عينة المتصفح حتى 1000 سجل؛ إحصائيات الخادم لسه بتتحمّل' : `عينة المتصفح حتى 1000 سجل؛ إحصائيات الخادم مش متاحة: ${sourceMessage(statsState) || 'غير مؤكدة'}`
 
@@ -259,8 +262,8 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="طلبات مسجلة خلال 7 أيام" value={fmtNum(usage?.total)} foot="في مصدر البيانات الموضح، مش كل تاريخ الأشخاص" />
           <Stat label="ردود Gemini المؤكدة" value={usageRate(usage?.geminiCount)} foot={`${fmtNum(usage?.geminiCount)} سجل، ويشمل ردود الكاش`} />
-          <Stat label="ردود احتياطية مسجلة" value={usageRate(usage?.fallback)} tone={pct(usage?.fallback, usage?.total) > 30 ? 'bad' : 'brand'} foot="fallbackUsed = true في السجلات المحمّلة" />
-          <Stat label="متوسط زمن مسجّل صالح" value={usage?.avgMs==null?'—':`${fmtNum(usage.avgMs)}ms`} foot={`${fmtNum(usage?.latencySamples)} قياس صالح · ${fmtNum(usage?.cache)} من الكاش`} />
+          <Stat label="ردود احتياطية مسجلة" value={usageRate(usage?.fallback)} tone={pct(usage?.fallback, usage?.total) > 30 ? 'bad' : 'brand'} foot="الردود اللي رجعت للرد البديل في السجلات المحمّلة" />
+          <Stat label="متوسط زمن مسجّل صالح" value={latencyValue} foot={`${usage == null ? 'مش مقروء' : fmtNum(usage.latencySamples)} قياس صالح · ${fmtNum(usage?.cache)} من الكاش`} />
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
           <Card className="xl:col-span-2" title="طلبات مسجلة يومياً" subtitle="آخر 14 يوم بتوقيت القاهرة، من أحدث 1000 سجل محمّل">{logs === null ? <Empty title={sourceMessage(logsState)} /> : <ColumnChart data={perDay} label="طلبات مسجلة يومياً" valueLabel="طلب مسجّل" />}</Card>
