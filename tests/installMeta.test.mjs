@@ -6,7 +6,7 @@ import { TOKENS, installMeta, renderInstallPage, sizeLabel, dateLabel } from '..
 // The install page is the download page: it may only name the build public/version.json publishes.
 const version = JSON.parse(fs.readFileSync('public/version.json', 'utf8'))
 const page = fs.readFileSync('public/install.html', 'utf8')
-const RELEASE = { size: 18726611, publishedAt: '2026-12-05T16:48:00Z' }
+const RELEASE = { version: '2.10.56', size: 18828615, publishedAt: '2026-12-06T18:08:00Z' }
 const SHA = 'c41ae5e3c8e0f0dd1005663fe622bd349e88d7c474ff8c607ef11e2c24af4cba'
 const SIGNER = '8bb2c35b779b56aa6c1957831ab12ed11aef40865dfeb79294f942cdb3d53c73'
 
@@ -26,19 +26,24 @@ test('the steps point at the button on this page, not at a page the reader is no
   assert.match(steps, /حمّل رفيق/, 'the step does not name the button that is actually on the page')
 })
 
-test('rendering names the version and the download URL that version.json publishes', () => {
+// Re-pinned 06/12/2026 on the parent's ruling: the page now carries two numbers with two labels.
+// The site line names what the site is running (public/version.json); the download block names the
+// published release, because the site ships before the APK and one shared number promised a build
+// nobody could download. Before: the button label and the meta line both read version.json's version.
+test('the site line names the site version, and the download block names the published release', () => {
   const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: RELEASE }))
   assert.ok(html.includes(`href="${version.apkUrl}"`), 'download button does not point at version.json apkUrl')
-  assert.ok(html.includes(`الإصدار ${version.version}`), 'meta line does not name the version.json version')
-  assert.ok(html.includes(`حمّل رفيق ${version.version}`), 'button label does not name the version.json version')
+  assert.ok(html.includes(`إصدار الموقع ${version.version}`), 'the site line does not name the version.json version')
+  assert.ok(html.includes(`آخر إصدار منشور للتحميل: ${RELEASE.version}`), 'the download block does not name the published release')
+  assert.ok(html.includes(`حمّل رفيق ${RELEASE.version}`), 'button label does not name the published release')
   assert.ok(html.includes(sizeLabel(RELEASE.size)) && html.includes(dateLabel(RELEASE.publishedAt)))
   assert.doesNotMatch(html, /<!--APK_/, 'a placeholder survived rendering')
 })
 
-test('a missing release leaves the size and date out instead of inventing them', () => {
+test('a missing release leaves the size, date and download version out instead of inventing them', () => {
   const meta = installMeta({ version: version.version, apkUrl: version.apkUrl, release: null })
-  assert.equal(meta.meta, `الإصدار ${version.version}`)
-  assert.equal(meta.label, `حمّل رفيق ${version.version}`)
+  assert.equal(meta.meta, `إصدار الموقع ${version.version}`)
+  assert.equal(meta.label, 'حمّل رفيق')
   assert.equal(meta.sizeNote, '')
   assert.equal(meta.url, version.apkUrl)
 })

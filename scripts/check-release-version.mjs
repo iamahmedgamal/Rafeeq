@@ -17,6 +17,7 @@
 // download, and the download fails in their hands. A stale line is merely wrong; a phantom update is wrong and
 // actionable. Bump this file after the release exists, never before, and never to make this check pass.
 import { readFileSync, existsSync } from 'node:fs'
+import { DOWNLOAD_VERSION_SOURCE } from './install-meta.mjs'
 export const MANIFEST_URL = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/android-release.json'
 export const parseVersion = v => { const m = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(String(v || '').trim()); return m ? [+m[1], +m[2], +m[3]] : null }
 const cmp = (a, b) => (a[0] - b[0]) || (a[1] - b[1]) || (a[2] - b[2])
@@ -39,6 +40,16 @@ export async function readManifest(fetcher = fetch) {
     return parseVersion(body?.version) ? body : null
   } catch { return null }
 }
+// The gate's decision, kept pure so it can be tested without a network. A site behind the release is
+// the original defect: it hands over an old file under a new promise. A site ahead of the release is
+// only honest while the download block takes its version from the release manifest - when it takes the
+// site's own number instead, the page names a build nobody can download, which is what happened twice
+// on 06/12/2026.
+export function gateFails(verdict, downloadSource = DOWNLOAD_VERSION_SOURCE) {
+  if (verdict?.state === 'behind') return true
+  if (verdict?.state === 'ahead' && downloadSource !== 'release-manifest') return true
+  return false
+}
 const off = () => process.env.RAFEEQ_ALLOW_STALE_VERSION === '1' || existsSync(new URL('../.release-gate-off', import.meta.url))
 async function main() {
   const site = JSON.parse(readFileSync(new URL('../public/version.json', import.meta.url), 'utf8'))
@@ -51,7 +62,13 @@ async function main() {
     console.log('release version: الموقع متأخر عن أحدث إصدار. حدّث public/version.json أو أوقف البوابة للنشر الطارئ.')
     return 1
   }
-  console.log(`release version: v${site.version} (Build ${site.build}) — ${verdict.state === 'ahead' ? 'أحدث من آخر إصدار منشور' : 'مطابق لأحدث إصدار'}.`)
+  if (gateFails(verdict)) {
+    console.log(`release version: الموقع على v${site.version}، وأحدث إصدار منشور v${manifest.version}، وبلوك التحميل بياخد رقمه من نسخة الموقع مش من الإصدار المنشور.`)
+    if (off()) { console.log('release version: البوابة متوقفة (RAFEEQ_ALLOW_STALE_VERSION أو .release-gate-off)، والبناء مكمل.'); return 0 }
+    console.log('release version: البوابة واقفة. خلّي بلوك التحميل ياخد رقمه من الإصدار المنشور.')
+    return 1
+  }
+  console.log(`release version: v${site.version} (Build ${site.build}) — ${verdict.state === 'ahead' ? 'أحدث من آخر إصدار منشور، وبلوك التحميل بيسمّي الإصدار المنشور' : 'مطابق لأحدث إصدار'}.`)
   return 0
 }
 if (process.argv[1] && process.argv[1].endsWith('check-release-version.mjs')) process.exit(await main())

@@ -16,7 +16,13 @@ export const APK_SIZE_NOTE_TOKEN = '<!--APK_SIZE_NOTE-->'
 // The whole verification section, so a release without a published hash renders no section at all
 // instead of a heading over an empty value.
 export const APK_HASH_TOKEN = '<!--APK_HASH-->'
-export const TOKENS = [APK_URL_TOKEN, APK_META_TOKEN, APK_LABEL_TOKEN, APK_SIZE_NOTE_TOKEN, APK_HASH_TOKEN]
+// The download block names the published release, never the site's own number: the site can be ahead
+// of the release, and a page that carries one number for both promises a build nobody can download.
+export const APK_RELEASE_TOKEN = '<!--APK_RELEASE-->'
+export const TOKENS = [APK_URL_TOKEN, APK_META_TOKEN, APK_RELEASE_TOKEN, APK_LABEL_TOKEN, APK_SIZE_NOTE_TOKEN, APK_HASH_TOKEN]
+// Read by the prebuild release gate: an ahead site is only honest while this says the download block
+// takes its version from the release manifest rather than from public/version.json.
+export const DOWNLOAD_VERSION_SOURCE = 'release-manifest'
 
 // Decimal megabytes, one decimal, Latin digits: 18,726,611 bytes reads 18.7 in every Android file manager.
 export function sizeLabel(bytes) {
@@ -30,6 +36,35 @@ export function dateLabel(iso) {
   const at = new Date(iso)
   if (Number.isNaN(at.getTime())) return ''
   return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Cairo' }).format(at)
+}
+
+// The newest published release, whatever the site's own version says, or null when it cannot be read.
+export async function latestRelease(fetchImpl = fetch) {
+  try {
+    const res = await fetchImpl(`${RELEASE_API}/latest`, { headers: { accept: 'application/vnd.github+json' } })
+    if (!res.ok) return null
+    const data = await res.json()
+    const tag = String(data.tag_name || '').replace(/^v/, '')
+    if (!tag) return null
+    const asset = (data.assets || []).find(item => item.name === 'rafeeq.apk')
+    if (!asset || !asset.size) return null
+    let sha256 = ''
+    let signer = ''
+    const infoAsset = (data.assets || []).find(item => item.name === 'android-release.json')
+    if (infoAsset && infoAsset.browser_download_url) {
+      try {
+        const infoRes = await fetchImpl(infoAsset.browser_download_url, { headers: { accept: 'application/json' } })
+        if (infoRes.ok) {
+          const info = await infoRes.json()
+          if (/^[0-9a-f]{64}$/.test(String(info.apkSha256 || ''))) sha256 = String(info.apkSha256)
+          if (/^[0-9a-f]{64}$/.test(String(info.signer || ''))) signer = String(info.signer)
+        }
+      } catch {}
+    }
+    return { version: tag, size: asset.size, publishedAt: data.published_at || '', sha256, signer }
+  } catch {
+    return null
+  }
 }
 
 // Size and publish date of rafeeq.apk for this exact version, or null. Never throws: a build without
@@ -73,16 +108,22 @@ export function installMeta({ version, apkUrl, release } = {}) {
   if (!version || !apkUrl) throw new Error('public/version.json must carry version and apkUrl')
   const size = sizeLabel(release?.size)
   const date = dateLabel(release?.publishedAt)
-  const line = [`الإصدار ${version}`, size, date && `نُشر في ${date}`].filter(Boolean).join(' · ')
-  // A person who installs an APK from a website has no store to vouch for the file. The digest the
-  // release job published is the one thing they can check by themselves, so it goes on the page.
+  const releaseVersion = String(release?.version || '')
+  // The site's own line says what the site is running and nothing about the file.
+  const line = `إصدار الموقع ${version}`
+  // The download block says what the button hands over, and only the published release can say that.
+  const releaseLine = releaseVersion
+    ? [`آخر إصدار منشور للتحميل: ${releaseVersion}`, size, date && `نُشر في ${date}`].filter(Boolean).join(' · ')
+    : 'آخر إصدار منشور للتحميل مش متاح دلوقتي، فالصفحة مش بتقول رقم.'
+  const label = releaseVersion ? (size ? `حمّل رفيق ${releaseVersion} · ${size}` : `حمّل رفيق ${releaseVersion}`) : 'حمّل رفيق'
   const hash = /^[0-9a-f]{64}$/.test(String(release?.sha256 || ''))
     ? `<section><h2>التأكد من الملف</h2><p>بصمة الملف اللي نزّلته من الرابط اللي فوق (SHA-256) المفروض تكون:</p><p><code dir="ltr" style="word-break:break-all">${release.sha256}</code></p>${/^[0-9a-f]{64}$/.test(String(release?.signer || '')) ? `<p>وبصمة توقيع التطبيق: <code dir="ltr" style="word-break:break-all">${release.signer}</code>.</p>` : ''}<p>لو البصمة مش زي اللي فوق، الملف مش هو اللي نزّلناه من صفحة الإصدارات — امسحه ونزّله تاني من الرابط اللي فوق.</p></section>`
     : ''
   return {
     url: apkUrl,
     meta: line,
-    label: size ? `حمّل رفيق ${version} · ${size}` : `حمّل رفيق ${version}`,
+    release: releaseLine,
+    label,
     sizeNote: size ? ` (الملف حوالي ${size})` : '',
     hash
   }
@@ -93,6 +134,7 @@ export function renderInstallPage(html, meta) {
   const out = String(html)
     .split(APK_URL_TOKEN).join(meta.url)
     .split(APK_META_TOKEN).join(meta.meta)
+    .split(APK_RELEASE_TOKEN).join(meta.release || '')
     .split(APK_LABEL_TOKEN).join(meta.label)
     .split(APK_SIZE_NOTE_TOKEN).join(meta.sizeNote)
     .split(APK_HASH_TOKEN).join(meta.hash || '')
@@ -105,9 +147,9 @@ export function renderInstallPage(html, meta) {
 export async function applyInstallMeta(distDir, version, fetchImpl = fetch) {
   const file = join(distDir, 'install.html')
   if (!existsSync(file)) return null
-  const release = await releaseApk(version?.version, fetchImpl)
-  if (!release) console.warn('[install-meta] release metadata for v' + (version?.version || '?') + ' not found; the install page will name the version without size or date')
+  const release = await latestRelease(fetchImpl)
+  if (!release) console.warn('[install-meta] no published release could be read; the download block will not name a version, size or date')
   const html = renderInstallPage(readFileSync(file, 'utf8'), installMeta({ version: version?.version, apkUrl: version?.apkUrl, release }))
   writeFileSync(file, html)
-  return { version: version.version, size: release?.size ?? null, publishedAt: release?.publishedAt ?? null, sha256: release?.sha256 ?? null }
+  return { version: version.version, releaseVersion: release?.version ?? null, size: release?.size ?? null, publishedAt: release?.publishedAt ?? null, sha256: release?.sha256 ?? null }
 }
