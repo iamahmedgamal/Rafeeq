@@ -1,3 +1,6 @@
+# Stopped 2026-12-06: Ahmed ruled that nothing builds or runs on GitHub - the Actions
+# allowance is his and it was being spent by scheduled and event triggers. Local scripts
+# replace this. Do not re-add a trigger without his say-so.
 name: stats snapshot
 
 # The dashboard's summary strip reads a cached payload that only a POST to /api/account with
@@ -5,8 +8,7 @@ name: stats snapshot
 # frozen at whatever the last manual run left there. This runs it hourly, which is well inside the
 # 30-minute floor server/_statsSnapshot.js enforces, and keeps the count of runs trivial.
 on:
-  schedule:
-    - cron: '7 * * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read

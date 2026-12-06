@@ -1,6 +1,8 @@
+# Stopped 2026-12-06: Ahmed ruled that nothing builds or runs on GitHub - the Actions
+# allowance is his and it was being spent by scheduled and event triggers. Local scripts
+# replace this. Do not re-add a trigger without his say-so.
 name: Rafeeq production smoke
 on:
-  deployment_status:
   workflow_dispatch:
 permissions:
   contents: read

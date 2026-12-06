@@ -1,10 +1,12 @@
+# Stopped 2026-12-06: Ahmed ruled that nothing builds or runs on GitHub - the Actions
+# allowance is his and it was being spent by scheduled and event triggers. Local scripts
+# replace this. Do not re-add a trigger without his say-so.
 # Cheap pull-request signal only: lint + unit tests.
 # The full release gate runs ONLY via workflow_dispatch of android-apk.yml
 # for a batched release or a critical fix (batch mode).
 name: Rafeeq — PR check (lint + unit tests)
 on:
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 concurrency:
   group: pr-check-${{ github.event.pull_request.number }}
   cancel-in-progress: true
