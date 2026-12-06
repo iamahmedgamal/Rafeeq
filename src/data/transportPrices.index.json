@@ -1,6 +1,6 @@
 {
  "meta": {
-  "dateScope": "This file holds two sets with different dates. Buses: travel date 2026-12-07, read 2026-12-05. Trains: travel date 2026-12-02, read 2026-11-30. The top-level travelDate and fetchedAt scalars are gone: one scalar could only be right for one set, and the app read it as if it were the whole file date. Every section reads its own set in `sets`, including fetchedFrom and fetchedTo when a set was read across more than one day. The 19,393 train rows are dated 2026-12-02 and must never be labelled with 2026-12-07. Per-set dates are in `sets`.",
+  "dateScope": "This file holds two sets with different dates. Buses: travel date 2026-12-07, read 2026-12-05. Trains: travel date 2026-12-02, read 2026-11-30 (10,315 rows) and 2026-12-01 (9,078 rows), so the train section prints a range and never one date. The top-level travelDate and fetchedAt scalars are gone: one scalar could only be right for one set, and the app read it as if it were the whole file date. Every section reads its own set in `sets`, including fetchedFrom and fetchedTo when a set was read across more than one day. The 19,393 train rows are dated 2026-12-02 and must never be labelled with 2026-12-07. Per-set dates are in `sets`.",
   "note": "startFrom is the lowest price seen for that route and class on the travel date, in EGP, excluding extra services (a starting price, not a fixed fare). Fares across other dates were not checked.",
   "trainsNote": "ENR coverage complete: 1482 of 1482 directed station pairs read for 2026-12-02. ENR is availability-shaped: only trains with seats on sale between two online-sellable stations appear, so a missing train does not prove it does not run. One row per train, pair and class. 454 rows with an ENR class that has no name were dropped. trainTypeAr is shown only where ENR publishes Arabic (15905 of 19393 rows). Per-stop times are not provided; departAr/arriveAr are the pair origin and destination. (صفوف القطارات هي قراءة 2026-12-02 ولم تُقرأ لتاريخ 2026-12-07: تعريفة ENR ليست مرتبطة بالتاريخ كما هو حال الأتوبيسات.)",
   "superjetNote": "Super Jet: 225 صفًّا لتاريخ 2026-12-07، قراءة 2026-12-05 (07:35 و13:46). أسماء المحطات إنجليزي من الشركة، والعربي اسم المدينة.",
@@ -33,10 +33,10 @@
     "fetchedFrom": "2026-11-30",
     "fetchedTo": "2026-12-01",
     "rows": 19393,
-    "note": "قطارات ENR كما هي في البيانات الحالية، لم تُقرأ في هذا التصدير. تاريخها 2026-12-02 وقراءتها 2026-11-30، لا تاريخ الأتوبيسات."
+    "note": "قطارات ENR كما هي في البيانات الحالية، لم تُقرأ في هذا التصدير. تاريخها 2026-12-02، وقراءتها على يومين: 2026-11-30 (10,315 صفًّا) و2026-12-01 (9,078 صفًّا)، لا تاريخ الأتوبيسات."
    }
   },
-  "dateNote": "تاريخان في ملف واحد: الأتوبيسات 2026-12-07 (قراءة 2026-12-05) والقطارات 2026-12-02 (قراءة 2026-11-30). لا يوجد تاريخ واحد في أعلى meta: كل قسم يقرأ تاريخه من sets. Dates per set: buses 2026-12-07 read 2026-12-05, trains 2026-12-02 read 2026-11-30. There is no top-level date; each section carries its own in `sets`.",
+  "dateNote": "تاريخان في ملف واحد: الأتوبيسات 2026-12-07 (قراءة 2026-12-05) والقطارات 2026-12-02 (قراءة 2026-11-30 و2026-12-01). لا يوجد تاريخ واحد في أعلى meta: كل قسم يقرأ تاريخه من sets. Dates per set: buses 2026-12-07 read 2026-12-05, trains 2026-12-02 read 2026-11-30 and 2026-12-01. There is no top-level date; each section carries its own in `sets`.",
   "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)",
   "travelDateBuses": "2026-12-07",
   "fetchedAtBuses": "2026-12-05",
