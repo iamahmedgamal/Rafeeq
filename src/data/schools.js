@@ -39,7 +39,7 @@ export const SCHOOL_PORTALS = [
   }
 ]
 
-const SCHOOLS_RAW = [
+export const SCHOOLS_RAW = [
   {
     "id": "rfq-school-76e2c91d18e685bd",
     "name": "المدرسة المصرية اليابانية بزهراء مدينة نصر (EJS Nasr City)",
@@ -62,7 +62,8 @@ const SCHOOLS_RAW = [
     "lat": 30.0382,
     "lng": 30.9615,
     "url": "https://egyptschools.info/",
-    "generalMinistryHotline": "19126"
+    "generalMinistryHotline": "19126",
+    "phone": "+201221342732"
   },
   {
     "id": "rfq-school-c982c296dcc419e3",
@@ -192,7 +193,9 @@ const SCHOOLS_RAW = [
     "phones": [
       "+201026399446"
     ],
-    "email": "info.zayed@nes.moe.edu.eg"
+    "email": "info.zayed@nes.moe.edu.eg",
+    "gov": "الجيزة",
+    "fees": "تحددها وحدة مدارس النيل سنوياً"
   },
   {
     "id": "rfq-school-c1418700919203c3",
@@ -231,17 +234,9 @@ const SCHOOLS_RAW = [
     "lng": 31.06744,
     "url": "https://ejs4students.moe.gov.eg/"
   },
+
   {
-    "name": "المدرسة المصرية اليابانية — الشيخ زايد",
-    "type": "المدارس اليابانية",
-    "area": "الجيزة · الشيخ زايد",
-    "address": "مدينة الشيخ زايد، الجيزة",
-    "phone": "+201221342732",
-    "lat": 30.04506,
-    "lng": 30.96606,
-    "url": "https://ejs4students.moe.gov.eg/"
-  },
-  {
+    "id": "rfq-school-ff41f325247883ad",
     "name": "المدرسة المصرية اليابانية — زهراء مدينة نصر",
     "type": "المدارس اليابانية",
     "area": "القاهرة · مدينة نصر",
@@ -249,7 +244,8 @@ const SCHOOLS_RAW = [
     "phone": "+201150946125",
     "lat": 30.04244,
     "lng": 31.39331,
-    "url": "https://ejs4students.moe.gov.eg/"
+    "url": "https://ejs4students.moe.gov.eg/",
+    "unconfirmed": ["area"]
   },
   {
     "id": "rfq-school-bb184151aee93b91",
@@ -318,15 +314,7 @@ const SCHOOLS_RAW = [
     "lng": 32.7407,
     "url": "https://moe.gov.eg/stem/"
   },
-  {
-    "name": "مدرسة WE للتكنولوجيا التطبيقية (مدينة نصر)",
-    "type": "مدارس التكنولوجيا التطبيقية",
-    "area": "القاهرة · مدينة نصر",
-    "address": "الحديقة الدولية، مدينة نصر، القاهرة",
-    "lat": 30.04589,
-    "lng": 31.33867,
-    "url": "https://moe.gov.eg/"
-  },
+
   {
     "id": "rfq-school-e9dbb7ff4b44f065",
     "name": "مدرسة السويدي الدولية للتكنولوجيا التطبيقية والبرمجيات",
@@ -338,27 +326,10 @@ const SCHOOLS_RAW = [
     "lng": 30.90692,
     "url": "https://moe.gov.eg/"
   },
+
+
   {
-    "name": "المدرسة المصرية اليابانية بالشيخ زايد",
-    "type": "المدارس اليابانية",
-    "area": "الجيزة · الشيخ زايد",
-    "address": "الحي الحادي عشر، الشيخ زايد، الجيزة",
-    "phone": "",
-    "lat": 30.0432,
-    "lng": 30.9854,
-    "url": "https://ejs4students.moe.gov.eg/"
-  },
-  {
-    "name": "مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالمعادي",
-    "type": "مدارس المتفوقين STEM",
-    "area": "القاهرة · المعادي",
-    "address": "زهراء المعادي، القاهرة",
-    "phone": "",
-    "lat": 29.9688,
-    "lng": 31.3095,
-    "url": "https://moe.gov.eg/"
-  },
-  {
+    "id": "rfq-school-c0dcd5952dbb5783",
     "name": "مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالسادس من أكتوبر",
     "type": "مدارس المتفوقين STEM",
     "area": "الجيزة · 6 أكتوبر",
@@ -366,7 +337,8 @@ const SCHOOLS_RAW = [
     "phone": "",
     "lat": 29.9355,
     "lng": 30.9228,
-    "url": "https://moe.gov.eg/"
+    "url": "https://moe.gov.eg/",
+    "unconfirmed": ["area"]
   },
   {
     "id": "rfq-school-4fda7573090f2d70",
@@ -561,7 +533,9 @@ const SCHOOLS_RAW = [
     "lng": 31.4173199,
     "url": "https://egyptschools.info/",
     "coordinatesNote": "صُححت 2026-11-27: العنوان من دليل المدارس: قطعة 4، قرية النخيل بجوار أكاديمية الشرطة، التجمع الأول، القاهرة الجديدة (easyschools وelmasareef، محدثة أكتوبر 2026). كانت الإحداثيات القديمة أبعد شرقًا بحوالي 4.8 كم. الإحداثيات من دبوس خرائط جوجل (OPERATIONAL)، تقريبية على مستوى المبنى.",
-    "sourceUrl": "https://elmasareef.com/schools/manaret-al-farouk-new-cairo"
+    "sourceUrl": "https://elmasareef.com/schools/manaret-al-farouk-new-cairo",
+    "gov": "القاهرة",
+    "fees": "تحددها المدرسة سنوياً"
   },
   {
     "id": "rfq-school-161ea46f0ae12d52",
@@ -749,16 +723,7 @@ const SCHOOLS_RAW = [
     ],
     "coordinatesUnavailable": true
   },
-  {
-    "name": "مدرسة وي (WE) للتكنولوجيا التطبيقية — مدينة نصر",
-    "type": "مدارس التكنولوجيا التطبيقية",
-    "area": "القاهرة · مدينة نصر",
-    "address": "الحي السادس، مدينة نصر، القاهرة",
-    "phone": "",
-    "lat": 30.0512,
-    "lng": 31.3215,
-    "url": "https://moe.gov.eg/"
-  },
+
   {
     "id": "rfq-school-49beda2777ff47be",
     "name": "مدرسة طيبة الدولية بالمعادي",
@@ -802,7 +767,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "ejs-sheikh-zayed",
-    
+
     "name": "المدرسة المصرية اليابانية (الشيخ زايد)",
     "area": "الشيخ زايد - الجيزة",
     "gov": "الجيزة",
@@ -815,7 +780,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "stem-maadi",
-    
+
     "name": "مدرسة المتفوقين للعلوم والتكنولوجيا (STEM المعادي للبنات)",
     "area": "زهراء المعادي - القاهرة",
     "gov": "القاهرة",
@@ -828,7 +793,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "nile-shorouk",
-    
+
     "name": "مدرسة النيل المصرية الدولية (الشروق)",
     "area": "مدينة الشروق - القاهرة",
     "gov": "القاهرة",
@@ -841,7 +806,7 @@ const SCHOOLS_RAW = [
   },
   {
     "id": "we-suez",
-    
+
     "name": "مدرسة WE للتكنولوجيا التطبيقية (السويس)",
     "area": "عتاقة - السويس",
     "gov": "السويس",
@@ -992,42 +957,9 @@ const SCHOOLS_RAW = [
     "address": "79 شارع محمد متولي الشعراوي، خلف سياج، المريوطية، الهرم",
     "url": "https://egyptschools.info/region/giza/"
   },
-  {
-    "name": "مدرسة منارة الفاروق الإسلامية للغات — القاهرة الجديدة",
-    "gov": "القاهرة",
-    "area": "القاهرة الجديدة / النخيل",
-    "type": "لغات إسلامي",
-    "fees": "تحددها المدرسة سنوياً",
-    "lat": 30.0577,
-    "lng": 31.4173,
-    "address": "قرية النخيل، القاهرة الجديدة، القاهرة",
-    "phone": "+20223899107",
-    "url": "https://egyptschools.info/"
-  },
-  {
-    "name": "مدرسة أورمان سمارت للغات — المعادي",
-    "gov": "القاهرة",
-    "area": "المعادي / البساتين",
-    "type": "لغات / خاص",
-    "fees": "تحددها المدرسة سنوياً",
-    "lat": 29.9742,
-    "lng": 31.2695,
-    "address": "9 شارع النزهة، تقسيم المساحة، المعادي، القاهرة",
-    "phone": "+201155509690",
-    "url": "https://www.kindaria.com/ar/schools"
-  },
-  {
-    "name": "مدرسة ويست كليف الدولية — المريوطية الهرم",
-    "gov": "الجيزة",
-    "area": "المريوطية / الهرم",
-    "type": "دولي بريطاني / أمريكي",
-    "fees": "تحددها المدرسة سنوياً",
-    "lat": 29.969,
-    "lng": 31.1485,
-    "address": "طريق سقارة المريوطية، الجيزة",
-    "phone": "+201271112724",
-    "url": "https://www.kindaria.com/ar/schools"
-  },
+
+
+
   {
     "id": "rfq-school-8d5645efa8ade13b",
     "name": "مدرسة مصر للغات (MLS) — 6 أكتوبر",
@@ -1078,17 +1010,7 @@ const SCHOOLS_RAW = [
     "address": "زهراء المعادي، المعادي الجديدة، القاهرة",
     "url": "https://ips-edu.com/"
   },
-  {
-    "name": "مدرسة النيل المصرية الدولية — فرع الشيخ زايد",
-    "gov": "الجيزة",
-    "area": "الشيخ زايد",
-    "type": "مدارس النيل",
-    "fees": "تحددها وحدة مدارس النيل سنوياً",
-    "lat": 30.0315,
-    "lng": 30.9731,
-    "address": "مدينة الشيخ زايد، الجيزة",
-    "url": "https://nes.moe.gov.eg/"
-  },
+
   {
     "id": "rfq-school-b3c819da476acfbb",
     "name": "مدرسة المتفوقين STEM — 6 أكتوبر (القرية الكونية)",
