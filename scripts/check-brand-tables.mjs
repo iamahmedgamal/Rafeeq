@@ -51,7 +51,12 @@ try {
   }
 } catch (e) {
   if (e && e.status !== undefined) {
-    console.error('the generator failed, so the shipped tables cannot be vouched for')
+    // A generator that merges into the shipped table cannot be checked this way: its output would be a
+    // function of the thing being checked, so the comparison would pass whenever the corpus adds nothing.
+    // Name that plainly instead of surfacing the generator's own exit code.
+    console.error('the generator could not produce a table from the corpus alone.')
+    console.error('This comparison needs a generator whose output depends on the corpus and the templates only;')
+    console.error('a generator that reads the shipped table as an input cannot be byte-compared against it.')
     process.exit(2)
   }
   throw e

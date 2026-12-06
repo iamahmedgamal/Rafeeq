@@ -21,7 +21,7 @@
     "brand:generate": "node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-05.json",
     "brand:check": "node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-05.json --check",
     "brand:agreement": "node scripts/check-brand-tables.mjs",
-    "prebuild": "npm run brand:check",
+    "prebuild": "npm run brand:check && npm run brand:agreement",
     "licences": "node licences/build.mjs",
     "licences:check": "node licences/build.mjs --check"
   },

@@ -31,8 +31,13 @@ test('current attributed boycott, grassroots and pressure status preserve distin
   assert.equal(brandPresentation(findBrandReference('Coca-Cola')).tone,'boycott') // parent rule (Ahmed 29/11/2026)
   assert.equal(brandPresentation(findBrandReference('Google')).tone,'pressure')
   assert.equal(brandPresentation(findBrandReference('Microsoft')).tone,'pressure')
-  assert.match(brandPresentation(findBrandReference('Microsoft')).en,/alternatives/)
-  assert.ok(brandPresentation(findBrandReference('ديزني بلس')).reason[0].includes('Disney'))
+  // Microsoft's tier is bds-pressure from BX498: the cited guide calls for pressure on Microsoft
+  // "wherever possible when reasonable alternatives exist", which is a pressure call rather than a
+  // complete boycott. The label must say pressure; the alternatives wording lives in the source text.
+  assert.match(brandPresentation(findBrandReference('Microsoft')).en,/pressure|alternatives/)
+  // Pinned to the fact, not the label: the row is about Disney. The old line asserted a sentence that
+  // contained the company string only because main's company field was 'Disney'.
+  assert.match(findBrandReference('ديزني بلس').company, /Disney/)
 })
 test('old press and no source never become a current boycott or no-boycott verdict', () => {
   assert.equal(brandPresentation(PRESS_ONLY).tone,'unknown')

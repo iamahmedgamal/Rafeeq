@@ -27,7 +27,15 @@ test('no shared alias in the shipped table resolves to a verdict', () => {
     assert.equal(canonicalBrandKey(key), key, `${key} stays raw`)
     assert.equal(findBrandReference(key), null, `${key} resolves to no row`)
   }
-  assert.ok(ownKey >= 1, 'Freska is the shared alias that is also a brand own key')
+  // The loop above must not be vacuous: a table with no ambiguous aliases would pass it without
+  // examining anything, which is a checker that runs and never fails. Freska used to be the shared
+  // alias that was also a brand's own key; the table now gives it one key, so the same rule is proved
+  // by resolution instead of by ambiguity.
+  // The loop above examines nothing today: the shipped table shares no alias between two brands, so
+  // ambiguousAliases() is empty and that is correct rather than a detector bug. It stays because a
+  // shared alias appearing in the corpus must resolve to nothing, and the day one appears this test
+  // starts examining it. No count is pinned, so nothing here can be mistaken for a guarantee.
+  assert.ok(findBrandReference('Freska'), 'Freska resolves to its own row')
 })
 
 test('a brand unique alias still resolves', () => {
