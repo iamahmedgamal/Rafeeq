@@ -45,6 +45,21 @@ def bounds(node):
 
 def text(node):return node.get('text') or node.get('content-desc') or ''
 
+REPO=Path(__file__).resolve().parent.parent
+def card_label(card_id):
+ """Copy moves, the assertion must not. The home tile label is read from the card table the
+    app renders (cardTitle() pins products to it) instead of being restated here, so a wording
+    change in the copy cannot fail a navigation test that the screen itself passes."""
+ src=(REPO/'src'/'App.jsx').read_text(encoding='utf-8')
+ m=re.search(r"\{id:'"+re.escape(card_id)+r"',t:'([^']*)'",src)
+ assert m,'home card '+card_id+' not found in src/App.jsx'
+ return m.group(1)
+def products_title():
+ """The products screen names itself in ProductsDirectory.jsx; read that name from source."""
+ src=(REPO/'src'/'components'/'ProductsDirectory.jsx').read_text(encoding='utf-8')
+ m=re.search(r"tr\('([^']+)',\s*'Products & alternatives'\)",src)
+ return m.group(1) if m else card_label('products')
+
 def dump_tree(name):
  """Unique, fresh XML only. Exhausted accessibility degrades to unverified pixels."""
  global dump_fail_streak,accessibility_disabled,dump_budget_remaining
@@ -229,17 +244,18 @@ try:
 
  # Urgent product-directory regression: enter from actual Home, wait for records,
  # then use Android Back. Repeated entry must remain responsive, not just render a title.
+ PRODUCTS_CARD=card_label('products');PRODUCTS_TITLE=products_title()
  for cycle in range(0 if accessibility_disabled else 2):
   tap_nav(root,'الرئيسية',width,height)
   root=settle('products-home-'+str(cycle),HOME,width,height)
-  card=find_card(root,'بدّل منتجك')
+  card=find_card(root,PRODUCTS_CARD)
   for attempt in range(9):
    if card is not None:break
    adb('shell','input','swipe',str(width//2),str(height*4//5),str(width//2),str(height//3),'300');time.sleep(.3)
-   root=dump_tree('find-products-'+str(cycle)+'-'+str(attempt));card=find_card(root,'بدّل منتجك')
-  assert card is not None,'Product home card not reachable'
+   root=dump_tree('find-products-'+str(cycle)+'-'+str(attempt));card=find_card(root,PRODUCTS_CARD)
+  assert card is not None,'Product home card not reachable: '+PRODUCTS_CARD
   began=time.monotonic();tap_node(card,clamp_top=nav_top_of(root))
-  root=settle('products-'+str(cycle),'بدّل منتجك',width,height)
+  root=settle('products-'+str(cycle),PRODUCTS_TITLE,width,height)
   for attempt in range(12):
    if root is not None and not any('جاري تحميل السجلات' in text(n) for n in root.iter('node')):break
    time.sleep(.3);root=dump_tree('products-ready-'+str(cycle)+'-'+str(attempt))
