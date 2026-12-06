@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { doc, getDoc, getDocFromServer, onSnapshot } from 'firebase/firestore'
 import { db } from '../firebase'
 import { createPublishedConfigSubscriptions } from './publishedConfigSubscriptions'
-import { keepStoredPublication } from './configPublication'
+import { keepStoredPublication, markRefused, clearRefused, refusedRecently } from './configPublication'
 
 const subscribeConfig=createPublishedConfigSubscriptions({
   watch:(kind,next,fail)=>onSnapshot(doc(db,'settings',kind),{includeMetadataChanges:true},next,fail),
@@ -31,11 +31,12 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
     const apply=snapshot=>{
       if(!active)return false
       const raw=snapshot.exists()?snapshot.data():null
-      if(keepStoredPublication(normalize,raw)){if(withStatus){clearTimeout(deadline);setStatus('invalid')}return false}
+      if(keepStoredPublication(normalize,raw)){markRefused(kind);if(withStatus){clearTimeout(deadline);setStatus('invalid')}return false}
       const result=normalize(raw)
       setValue(result)
       if(withStatus){clearTimeout(deadline);setStatus(result?'ready':'invalid')}
       try{localStorage.setItem(key,JSON.stringify(result))}catch{}
+      clearRefused(kind)
       return true
     }
     const fail=error=>{
@@ -45,6 +46,7 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
     }
     if(ONE_SHOT_KINDS.includes(kind)){
       if(oneShotFresh(kind)){if(withStatus){clearTimeout(deadline);setStatus('ready')}return()=>{active=false;clearTimeout(deadline)}}
+      if(refusedRecently(kind)){if(withStatus){clearTimeout(deadline);setStatus('invalid')}return()=>{active=false;clearTimeout(deadline)}}
       getDoc(doc(db,'settings',kind)).then(snapshot=>{if(apply(snapshot))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}}).catch(fail)
       return()=>{active=false;clearTimeout(deadline)}
     }
