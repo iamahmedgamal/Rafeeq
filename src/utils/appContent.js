@@ -79,7 +79,10 @@ export function validateOverrideItem(item) {
       const fees = v.map(row => {
         if (!row || typeof row !== 'object' || Object.keys(row).some(key => !['label','price','state'].includes(key)) || !['current','unconfirmed','undated','conflict','reported','not_published'].includes(row.state)) return null
         const label = cleanString(row.label), price = cleanString(row.price)
-        if (row.state === 'current' && (!price || !/^(?:0|[1-9]\d{0,6})(?:\.\d{1,2})?$/.test(price))) return null
+        // current takes a digits-only amount, or the exact words the authority uses for a zero fee.
+        // Exact equality on purpose: if any non-numeric text passed, every vague string would show untagged.
+        const currentPrice = price === 'بدون رسوم' || /^(?:0|[1-9]\d{0,6})(?:\.\d{1,2})?$/.test(price)
+        if (row.state === 'current' && (!price || !currentPrice)) return null
         return label && price ? { label, price, state: row.state } : null
       })
       if (fees.some(row => !row)) return null

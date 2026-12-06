@@ -19,7 +19,8 @@ export function parseFeeRange(price) {
   if (typeof price === 'number') return Number.isFinite(price) ? { min: price, max: price } : null
   const raw = toLatinDigits(price).trim()
   if (!raw) return null
-  if (/مجان|free/i.test(raw) && !/\d/.test(raw)) return { min: 0, max: 0 }
+  // A zero the authority states in words is a zero here too, so a free service never totals as «متغيرة».
+  if (/مجان|بدون رسوم|free/i.test(raw) && !/\d/.test(raw)) return { min: 0, max: 0 }
   // thousands separators: "1,200" → 1200 (a comma between digit groups of 3)
   const cleaned = raw.replace(/(\d),(?=\d{3}\b)/g, '$1')
   const nums = (cleaned.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(Number.isFinite)

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { validateOverrideItem } from '../src/utils/appContent.js'
-import { feeStateTag } from '../src/utils/fees.js'
+import { feeStateTag, parseFeeRange, formatFeeRange } from '../src/utils/fees.js'
 
 // The states a service fee row may carry. `current` is the only one that needs a numeric price and an
 // official host; the rest are free text, because the honest answer to "how much" is sometimes a sentence.
@@ -24,13 +24,35 @@ test('every fee row state the app stores is accepted, and only those', () => {
   for (const rejected of ['estimate', 'official', 'source-stated', 'not_priced', 'unknown', '']) {
     assert.equal(item(rejected), null, rejected)
   }
-  // current keeps its two conditions: a numeric price and an official host.
+  // current keeps its two conditions: a digits-only price and an official host.
   assert.equal(item('current', 'حسب السرعة'), null)
+  assert.equal(item('current', 'حسب الحالة'), null)
+  assert.equal(item('current', 'تقدير 300–500'), null)
   assert.equal(validateOverrideItem({
     kind: 'variantLogistics', serviceId: 'id-card', variantId: 'first',
     patch: { fees: [{ label: 'رسم', price: '100', state: 'current' }] },
     sourceUrl: 'https://example.test/x', sourceDate: '2026-12-06',
   }), null)
+})
+
+test('a stated zero is current only as the authority words it, and only on its own host', () => {
+  // «بدون رسوم» is the authority's own claim, so it earns the untagged state on a government page.
+  assert.ok(item('current', 'بدون رسوم'))
+  // The same words on a non-government host are not a claim by the authority.
+  assert.equal(validateOverrideItem({
+    kind: 'variantLogistics', serviceId: 'tax-card', variantId: 'first',
+    patch: { fees: [{ label: 'فتح الملف', price: 'بدون رسوم', state: 'current' }] },
+    sourceUrl: 'https://example.test/x', sourceDate: '2026-12-06',
+  }), null)
+  // A digits price on a non-government host is still rejected: that rule did not soften.
+  assert.equal(validateOverrideItem({
+    kind: 'variantLogistics', serviceId: 'tax-card', variantId: 'first',
+    patch: { fees: [{ label: 'رسم', price: '100', state: 'current' }] },
+    sourceUrl: 'https://example.test/x', sourceDate: '2026-12-06',
+  }), null)
+  // And the words carry through the arithmetic as a zero, not as an unreadable string.
+  assert.deepEqual(parseFeeRange('بدون رسوم'), { min: 0, max: 0 })
+  assert.equal(formatFeeRange(parseFeeRange('بدون رسوم')), 'مجاناً')
 })
 
 test('a state never reaches the screen as its raw key', () => {
