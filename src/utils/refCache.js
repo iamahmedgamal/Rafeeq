@@ -42,6 +42,35 @@ export function validateRefDocs(docs) {
   return true
 }
 
+// Shape is not content. validateRefDocs above only proves the set looks like rows; mergeServiceCatalog spreads each
+// row over the built-in row with the same id, so a null or a blank string does not mean "no change", it means "erase
+// what the app shipped with". These two checks are the content gate: a row that would render empty, or carry markup,
+// is dropped on its own, and a read where nothing survives is treated as a failed read so the last good copy or the
+// built-in floor keeps serving. Dropped rows are never cached.
+const BAD_REF_TEXT = /<[^>]*>|javascript:|data:text/i
+const MAX_REF_STRING = 600
+const MAX_REF_DEPTH = 3
+function usableRefValue(value, depth) {
+  if (value === null || value === undefined) return false
+  if (typeof value === 'string') return value.trim().length > 0 && value.length <= MAX_REF_STRING && !BAD_REF_TEXT.test(value)
+  if (typeof value === 'number') return Number.isFinite(value)
+  if (typeof value === 'boolean') return true
+  if (typeof value !== 'object') return false
+  if (depth >= MAX_REF_DEPTH) return false
+  if (Array.isArray(value)) return value.every(v => usableRefValue(v, depth + 1))
+  return Object.values(value).every(v => usableRefValue(v, depth + 1))
+}
+export function refRowUsable(row) {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return false
+  if (typeof row.id !== 'string' || !row.id) return false
+  return Object.values(row).every(value => usableRefValue(value, 0))
+}
+export function sanitizeRefDocs(docs) {
+  if (!Array.isArray(docs)) return { docs: [], dropped: 0 }
+  const kept = docs.filter(refRowUsable)
+  return { docs: kept, dropped: docs.length - kept.length }
+}
+
 export function readRefCache(name, now = Date.now()) {
   const s = store(); if (!s || !REF_CACHE_COLLECTIONS.includes(name)) return null
   try {
@@ -85,12 +114,15 @@ export async function loadRefCollection(name, { fetcher, now = () => Date.now(),
     try {
       const snap = await Promise.race([Promise.resolve().then(()=>fetcher ? fetcher(name) : defaultFetch(name)),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Reference read timeout')),timeoutMs)})])
       if(!current())return null
-      const docs = plain(snap.docs.map(d => ({ ...d.data(), id: d.id })))
+      const rows = plain(snap.docs.map(d => ({ ...d.data(), id: d.id })))
       // An empty read keeps the last good copy (a transient empty result must not wipe it) and pauses re-reading for the backoff window.
       // With no cached copy, empty = no overrides and the built-ins apply.
       if (snap.empty) { failedAt.delete(name);lastError.delete(name); if (cached) { emptyAt.set(name, now()); return cached.docs } return null }
-      if (!validateRefDocs(docs)) { failedAt.set(name, now()); return cached ? cached.docs : null }
-      failedAt.delete(name); lastError.delete(name); emptyAt.delete(name); writeRefCache(name, docs, now()); return docs
+      if (!validateRefDocs(rows)) { failedAt.set(name, now()); return cached ? cached.docs : null }
+      const { docs, dropped } = sanitizeRefDocs(rows)
+      // Nothing usable survived: refuse the whole read rather than publish an empty set over a good one.
+      if (!docs.length) { failedAt.set(name, now()); lastError.set(name, 1); return cached ? cached.docs : null }
+      failedAt.delete(name); lastError.delete(name); emptyAt.delete(name); if (dropped) lastError.set(name, 1); writeRefCache(name, docs, now()); return docs
     } catch {
       if(!current())return null
       failedAt.set(name, now()); lastError.set(name, 1); return cached ? cached.docs : null
