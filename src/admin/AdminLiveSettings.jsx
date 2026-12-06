@@ -112,6 +112,7 @@ export default function AdminLiveSettings({ kind }) {
         </details>)}
       </div>}
       <div className="mt-4 flex gap-2"><Button onClick={()=>setPreview(previewCurrent?false:signature)}>معاينة</Button><Button variant="primary" disabled={busy||version===null||!previewCurrent} onClick={()=>propose()}>نشر المسودة</Button></div>
+      {version===null&&<p role="status" className="mt-2 text-xs text-slate-600 dark:text-slate-300">بتحديث نسخة السيرفر… النشر هيتفتح بعد ما النسخة توصل.</p>}
       {previewCurrent&&<div className="mt-3 rounded-xl bg-paper p-3 text-sm dark:bg-night" aria-label="معاينة المسودة">
         {kind==='entitlements'?<ul>{Object.keys(fields).map(key=><li key={key}>{fields[key]} · {draft[key]}</li>)}</ul>:<><p>{draft.banner.text||draft.banner.textEn}</p><ol className="mt-2 grid gap-2 sm:grid-cols-2">{draft.cards.filter(row=>row.state ? row.state!=='hidden' : !row.hidden).map(row=><li key={row.id} className="rounded-lg border border-line p-2"><b>{row.title||labels[row.id]}</b><p>{row.state==='maintenance' ? row.maintenance||'القسم تحت الصيانة' : row.description}</p></li>)}</ol></>}
       </div>}
