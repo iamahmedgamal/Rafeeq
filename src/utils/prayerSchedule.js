@@ -1,6 +1,7 @@
 import { deviceTimeZone, fetchPrayerCalendar, localDateKey } from './prayerCalendar.js'
 import { resolveDeviceCity } from './freeApis.js'
 import { prayerCityLabel } from './prayerCities.js'
+import { prayerCountry } from '../data/prayerCountries.js'
 
 const snapshotKey = 'rafeeq_prayer_times'
 const calendarKey = 'rfq_prayer_calendar'
@@ -16,11 +17,24 @@ export function prayerCityPreference() {
   return mode==='manual'||(!mode&&city!=='Cairo')?city:''
 }
 
-export function prayerLocation(city, pos) {
+export function prayerLocation(city, pos, country = '') {
+  // A country chosen from the picker wins over both: it brings its own coordinates and the method
+  // the provider applies there, so the screen shows the method actually used and the user can change it.
+  const row = country ? prayerCountry(country) : null
+  if (row) {
+    const [code, ar, latitude, longitude, method] = row
+    return { latitude, longitude, method, city: `country:${code}`, countryName: ar,
+      coordTag: `${latitude.toFixed(2)},${longitude.toFixed(2)}` }
+  }
   const coords = !city && pos?.ok && Number.isFinite(pos.lat) && Number.isFinite(pos.lng)
     ? { latitude: pos.lat, longitude: pos.lng } : {}
   const coordTag = coords.latitude === undefined ? '' : `${coords.latitude.toFixed(2)},${coords.longitude.toFixed(2)}`
   return { ...coords, city: city || 'Cairo', coordTag }
+}
+
+export function prayerCountryPreference() {
+  const code = read('rafeeq_prayer_country', '')
+  return typeof code === 'string' && prayerCountry(code) ? code : ''
 }
 
 export function readCachedPrayerSchedule() {
@@ -54,7 +68,7 @@ export function loadPrayerSchedule(location, now = new Date()) {
       if (!cachedDay) throw error
       const offlineSnapshot = { ...cachedDay, timezoneVersion: 2, city: location.city, coordTag: location.coordTag,
         locationIsGps: Boolean(location.coordTag),
-        gov: cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city)),
+        gov: location.countryName || cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city)),
         offline: true }
       return { snapshot: offlineSnapshot, calendar: cached.calendar, refreshed: false }
     }
@@ -63,7 +77,7 @@ export function loadPrayerSchedule(location, now = new Date()) {
     if (!current) throw new Error('Prayer schedule is missing today')
     const snapshot = { ...current, timezoneVersion: 2, city: location.city, coordTag: location.coordTag,
       locationIsGps: Boolean(location.coordTag),
-      gov: location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city) }
+      gov: location.countryName || (location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city)) }
     return { snapshot, calendar, refreshed: true }
   })().finally(() => requests.delete(key))
   requests.set(key, promise)

@@ -40,7 +40,7 @@ export function upcomingPrayerDays(days, now = new Date()) {
   }).sort((a,b)=>a.dateKey.localeCompare(b.dateKey)).slice(0,7)
 }
 
-export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' }, now = new Date(), signal) {
+export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo', method = null }, now = new Date(), signal) {
   const byGps = Number.isFinite(latitude) && Number.isFinite(longitude)
   if (!byGps && PRAYER_CITY_COORDS[city]) {
     ;[latitude, longitude] = PRAYER_CITY_COORDS[city]
@@ -53,7 +53,11 @@ export async function fetchPrayerCalendar({ latitude, longitude, city = 'Cairo' 
     // Manual Egyptian cities always use the Egyptian Survey Authority method. GPS mode omits
     // the method so AlAdhan applies the calculation method of the country the person is in
     // (verified 03/12/2026: Cairo coords -> method 5, Riyadh coords -> method 4 Umm Al-Qura).
-    if (!byGps) query.set('method','5')
+    // A country chosen from the picker carries its own method, taken from the provider's answer for
+    // that country, so the picker and GPS mode cannot disagree about the calculation.
+    const chosenMethod = method === null || method === undefined || method === '' ? null : Number(method)
+    if (Number.isFinite(chosenMethod)) query.set('method', String(chosenMethod))
+    else if (!byGps) query.set('method','5')
     if (hasCoords) { query.set('latitude', String(latitude)); query.set('longitude', String(longitude)) }
     else { query.set('city',city); query.set('country','Egypt') }
     const response = await fetch(`https://api.aladhan.com/v1/${hasCoords?'calendar':'calendarByCity'}?${query}`, { signal })
