@@ -5,16 +5,16 @@ import assert from 'node:assert/strict'
 import {
   answerRouteQuery, parseRouteQuery, resolvePlace, foldRouteText, latinDigits, placeKey, routeNetworkStats
 } from '../src/utils/routePlanner.js'
+// The hub count is not a number anyone types: the planner counts the micobus hub table it reads,
+// so the test asks that same table. A literal here went stale the moment the transit data grew.
+import { MICROBUS_HUBS } from '../src/data/transit.js'
 
 const ARABIC_INDIC = /[٠-٩۰-۹]/
 
 test('الشبكة اتبنت من بيانات الشجرة', () => {
   const stats = routeNetworkStats()
   assert.ok(stats.nodes > 250, 'nodes: ' + stats.nodes)
-  // Floor, not an exact count: the transport delta added 27 hub rows and the graph is built
-  // from the tree's own data, so an exact number turns every hub addition into a red test.
-  // Same reasoning the pickerCtaSources floor was kept for. 50 was the count before the delta.
-  assert.ok(stats.hubs >= 50, 'hubs: ' + stats.hubs)
+  assert.equal(stats.hubs, MICROBUS_HUBS.length, 'hubs: ' + MICROBUS_HUBS.length)
   assert.equal(stats.busLines, 638)
   assert.equal(stats.tips, 18)
 })
@@ -193,4 +193,45 @@ test('العملة «ج.م» زي باقي التطبيق، ومفيش «ج» ل
     assert.ok(!/(^|\s)ج(?!\.م)(\s|$|،|\.)/.test(text), 'bare ج in: ' + text.slice(0, 80))
   }
   assert.match(answerRouteQuery('من الجيزة للمعادي').sentence, /12 ج\.م/)
+})
+
+test('منطقة معروفة من مسارات الأتوبيس بس: بنقول الخطوط بدل «مش عارف»', () => {
+  // «البساتين» مش محطة ولا موقف، بس فيه خطوط نقل عام بتمر عليها في وثيقة الخطوط.
+  const answer = answerRouteQuery('أروح البساتين')
+  assert.equal(answer.status, 'area')
+  assert.match(answer.sentence, /البساتين/)
+  assert.match(answer.sentence, /نقل جماعي|هيئة النقل العام/)
+  assert.ok(answer.unknowns.length > 0, 'لازم يقول إن ده من مسارات الخطوط مش من موقف')
+  assert.doesNotMatch(answer.sentence, ARABIC_INDIC)
+  // اسم المنطقة زي ما الشخص كتبه، مش بالشكل المطوي.
+  assert.doesNotMatch(answer.sentence, /القلعه|السيده|العجوزه/)
+  assert.match(answerRouteQuery('أروح القلعة').sentence, /«القلعة»/)
+})
+
+test('«من البساتين للزمالك»: منطقتين، بنسمّي الاتنين ونقول مفيش خط مشترك', () => {
+  const answer = answerRouteQuery('من البساتين للزمالك')
+  assert.equal(answer.status, 'area')
+  assert.match(answer.sentence, /«البساتين»/)
+  assert.match(answer.sentence, /«الزمالك»/)
+  assert.match(answer.sentence, /مفيش خط واحد/)
+})
+
+test('«من المعادي للبساتين»: طرف معروف وطرف منطقة، بنقول مفيش مسار محسوب', () => {
+  const answer = answerRouteQuery('من المعادي للبساتين')
+  assert.equal(answer.status, 'area')
+  assert.match(answer.sentence, /مفيش مسار محسوب من «المعادي» لـ«البساتين»/)
+})
+
+test('سؤال عن وسيلة من غير مكان نعرفه ما بيرجّعش فاضي ولا بيرمي', () => {
+  // «مواصلات الشرابية»: الاسم مش في الفهرس، وكان بيرمي TypeError قبل كده.
+  for (const q of ['مواصلات الشرابية', 'أروح الشرابية', 'مواصلات']) {
+    const answer = answerRouteQuery(q)
+    assert.ok(answer, 'جواب موجود لـ ' + q)
+    assert.ok(['unknown-place', 'needs-place'].includes(answer.status), q + ' → ' + answer.status)
+    assert.doesNotMatch(answer.sentence, ARABIC_INDIC)
+  }
+  assert.match(answerRouteQuery('أروح الشرابية').sentence, /«الشرابية»/)
+  assert.match(answerRouteQuery('مواصلات').sentence, /محتاج أعرف المكان/)
+  // «أرخص طريقة» لسه بترجّع مقارنة الأرخص، مش سؤال عن المكان.
+  assert.equal(answerRouteQuery('أرخص طريقة').status, 'cheapest-overview')
 })

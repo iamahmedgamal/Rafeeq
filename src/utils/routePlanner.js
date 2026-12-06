@@ -409,6 +409,24 @@ function placeNames() {
 // تحليل الجملة: إيه اللي اتقال، ومين المصدر والوجهة.
 // ---------------------------------------------------------------------------
 
+// «أروح الشرابية» / «مواصلات الشرابية»: الاسم مش في فهرس الأماكن، فبناخده من النص
+// الأصلي زي ما المستخدم كتبه ونحاول نحلّه. من غير كده السؤال بيرجع فاضي خالص.
+function nameAfterMin(rawText) {
+  const text = latinDigits(String(rawText || '')).trim()
+  const match = text.match(/(?:^|\s)من\s+(.+?)\s+(?:إلى|الى|لحد|ناحية|لل|ل)/)
+  if (!match) return null
+  const name = match[1].replace(/[؟?!.]+$/, '').trim()
+  return name.length >= 3 ? name : null
+}
+
+function nameAfterAsking(rawText) {
+  const text = latinDigits(String(rawText || '')).trim()
+  const match = text.match(/(?:أروح|اروح|أوصل|اوصل|أطلع|اطلع|أذهب|اذهب|أمشي|امشي|أركب|اركب|مواصلات|مواصلة|وسيلة|طريق|طريقة)\s+(?:من\s+)?(?:إلى|الى|لحد|ناحية|لل|ل)?\s*(.+)$/)
+  if (!match) return null
+  const name = match[1].replace(/^(?:من|فى|في)\s+/, '').replace(/[؟?!.]+$/, '').trim()
+  return name.length >= 3 ? name : null
+}
+
 const ASK_VERB = /(اروح|اوصل|اطلع|اذهب|امشي|اركب|اوصلي|أروح|أوصل|أطلع|أذهب|أمشي|أركب)/
 const TRANSPORT_WORD = /(مواصلات|مواصله|طريق|طريقه|ازاي|ازاى|وسيله|اتوبيس|مترو|ميكروباص|قطار|تاكسي)/
 const CHEAPEST_WORD = /(ارخص|اوفر|اقل تكلفه|اقل سعر|ارخص طريقه|ارخص مواصله)/
@@ -469,7 +487,15 @@ export function parseRouteQuery(text) {
     if (only.role === 'from') from = only
     else to = only
   }
-  if (!from && !to && mentions.length === 0 && !cheapest && !fastest && !TRANSPORT_WORD.test(folded)) return { kind: 'none' }
+  if (!from && !to && mentions.length === 0) {
+    const guess = nameAfterAsking(rawText)
+    if (cheapest && !fastest) return { kind: 'cheapest-any', mentions, text: rawText, nameGuess: guess }
+    if (cheapest || fastest || TRANSPORT_WORD.test(folded)) {
+      return { kind: 'transport-generic', mentions, text: rawText, nameGuess: guess }
+    }
+    if (guess) return { kind: 'to-only', to: guess, mentions, text: rawText, guessed: true }
+    return { kind: 'none' }
+  }
 
   // «من الجيزة لزيمبابوي»: الاسم التاني مش في بياناتنا، بس الجملة بتقول إنه وجهة.
   if (!to && from && mentions.length) {
@@ -481,6 +507,11 @@ export function parseRouteQuery(text) {
       const word = marker[1] === 'لل' ? 'ال' + marker[2].trim() : marker[2].trim()
       to = { name: word, raw: word, role: 'to' }
     }
+  }
+  // «من الجمالية للمعادي»: الوجهة معروفة والمصدر لأ. بناخد اللي بعد «من» كمصدر مرشح.
+  if (!from && to) {
+    const guess = nameAfterMin(rawText)
+    if (guess) from = { name: guess, raw: guess, role: 'from', guessed: true }
   }
   if (from && to) return { kind: cheapest ? 'cheapest' : fastest ? 'fastest' : 'route', from: from.name, to: to.name, mentions, text: rawText }
   if (to) return { kind: cheapest ? 'cheapest-to' : 'to-only', to: to.name, mentions, text: rawText }
@@ -764,8 +795,21 @@ function directBusPlans(fromKey, toKey) {
   for (const row of PUBLIC_BUSES) {
     if (!row.no || !row.route) continue
     const route = foldRouteText(row.route || '')
-    const fromHit = route.includes(fromKey) || foldRouteText(row.from || '') === fromKey || foldRouteText(row.from || '').includes(fromKey)
-    const toHit = route.includes(toKey) || foldRouteText(row.to || '') === toKey || foldRouteText(row.to || '').includes(toKey)
+    // المطابقة على اسم المحطة كامل مش على أي جزء من الحروف: «زهراء المعادي» مش «المعادي».
+    const segments = String(row.route || '').split(/[–\-←]/).map(part => foldRouteText(part.trim())).filter(Boolean)
+    // «ميدان الجيزة» = «الجيزة»، و«المعادي» = «معادي»، لكن «كورنيش النيل» مش
+    // «شارع النيل» و«زهراء المعادي» مش «المعادي»: كلمة الوصف بتتشال بس لما
+    // الطرف التاني اسم مجرد، وأداة التعريف بتتشال من الاتنين.
+    const PREFIX = /^(?:ميدان|شارع|موقف|كورنيش|محطه|محطة)\s+/
+    const bare = value => value.replace(/^ال/, '')
+    const covers = key => segments.some(seg => {
+      if (seg === key) return true
+      if (!PREFIX.test(key) && seg.replace(PREFIX, '') === key) return true
+      if (!PREFIX.test(key) && bare(seg.replace(PREFIX, '')) === bare(key)) return true
+      return false
+    })
+    const fromHit = covers(fromKey) || foldRouteText(row.from || '') === fromKey
+    const toHit = covers(toKey) || foldRouteText(row.to || '') === toKey
     if (fromHit && toHit) hits.push(row)
   }
   // اللي اسمه بيطابق الطرفين بالظبط بيقدم على اللي بيمر عليهم في نص المسار،
@@ -969,6 +1013,9 @@ export function answerRouteQuery(text, { originPoint = null } = {}) {
     if (pairTip) return tipAnswer(pairTip, parsed.from, parsed.to)
   }
 
+  // اسم مش في الفهرس بس السؤال بيقول إنه وجهة: بنحلّه زي أي وجهة.
+  if (!parsed.from && !parsed.to && parsed.nameGuess) parsed.to = parsed.nameGuess
+
   let fromResolved = parsed.from ? resolvePlace(parsed.from) : null
   let toResolved = parsed.to ? resolvePlace(parsed.to) : null
 
@@ -986,6 +1033,26 @@ export function answerRouteQuery(text, { originPoint = null } = {}) {
     const tip = tipMentioning(name)
     if (tip) return tipMentionAnswer(tip, name)
     return unknownAnswer(name)
+  }
+
+  // منطقة معروفة من مسارات خطوط النقل العام بس: بنقول الخطوط اللي بتمر عليها
+  // بدل «مش عارف المكان ده فين» — دي معلومة عندنا فعلًا.
+  if (fromResolved?.status === 'area' || toResolved?.status === 'area') {
+    if (parsed.from && parsed.to) {
+      const shared = directBusPlans(foldRouteText(parsed.from), foldRouteText(parsed.to))
+      if (shared.length) return withAssumption(shared[0], fromResolved, toResolved)
+    }
+    return withAssumption(areaAnswer(fromResolved, toResolved, parsed), fromResolved, toResolved)
+  }
+
+  // سؤال عن وسيلة من غير أي مكان نعرفه: بنسأل عن المكان بدل ما نرجّع فاضي.
+  if (!fromResolved && !toResolved) {
+    return {
+      status: 'needs-place',
+      query: parsed.text,
+      sentence: 'محتاج أعرف المكان: قولي رايح فين، زي «المعادي» أو «موقف رمسيس»، وأنا أقولك الوسايل والمسار.',
+      unknowns: ['مفيش اسم مكان في السؤال ده نعرفه.']
+    }
   }
 
   // «أروح المعادي» من غير مصدر: بنستخدم موقع الجهاز لو موجود، وإلا بنقول اللي
@@ -1021,7 +1088,91 @@ export function answerRouteQuery(text, { originPoint = null } = {}) {
   return withAssumption(answer, fromResolved, toResolved)
 }
 
+// اسم المنطقة بنكتبه زي ما هو مكتوب في مسار الخط، مش بالشكل المطوي اللي بنطابق بيه:
+// «القلعه» في الجملة بتبان غلط، و«القلعة» هي اللي في البيانات.
+function displaySpelling(foldedName, rows) {
+  const bare = value => value.replace(/^ال/, '')
+  const parts = []
+  for (const row of rows || []) {
+    for (const part of String(row.route || '').split(/[–\-←]/)) {
+      const text = part.trim()
+      if (text) parts.push(text)
+    }
+  }
+  // بس الجزء اللي هو الاسم نفسه: «القلعة» أيوه، «محور شمال الجمالية» لأ —
+  // ده مقطع من مسار الخط مش اسم المنطقة اللي الشخص كتبها.
+  return parts.find(part => foldRouteText(part) === foldedName)
+    || parts.find(part => bare(foldRouteText(part)) === bare(foldedName))
+    || null
+}
+
+// الاسم المطوي مش بيتكتب للمستخدم زي ما هو: «القلعه» بتبان غلط، و«القلعة» هي الصح.
+function readableName(foldedName) {
+  return String(foldedName || '').replace(/ه$/, 'ة')
+}
+
+// بنرجّع اسم المنطقة زي ما الشخص كتبه بالظبط، لو لقيناه في الجملة:
+// «من البساتين للزمالك» فيها «الزمالك»، مش «زمالك» المطوية.
+function typedSpelling(rawText, foldedName) {
+  const text = latinDigits(String(rawText || ''))
+  const target = String(foldedName || '').replace(/^ال/, '')
+  if (!target) return null
+  for (const token of text.split(/[\s،.؟!]+/).filter(Boolean)) {
+    const stripped = token.replace(/^(?:من|فى|في|إلى|الى|لحد|ناحية|لل|ل)/, '')
+    const withAl = token.startsWith('لل') ? 'ال' + stripped : stripped
+    const folded = foldRouteText(withAl)
+    if (folded === foldedName || folded.replace(/^ال/, '') === target) return withAl
+  }
+  return null
+}
+
+function areaAnswer(fromResolved, toResolved, parsed) {
+  const isFrom = fromResolved?.status === 'area'
+  const area = isFrom ? fromResolved : toResolved
+  const other = isFrom ? toResolved : fromResolved
+  // الاتنين مناطق: بنسمّي الاتنين بالخطوط اللي بتمر على كل واحد، ونقول إن مفيش خط مشترك.
+  if (fromResolved?.status === 'area' && toResolved?.status === 'area') {
+    const linesOf = resolved => {
+      const rows = resolved.busLines || []
+      const shown = rows.slice(0, 4).map(row => latinDigits(row.no)).join('، ')
+      return `${shown}${rows.length > 4 ? ' وغيرها' : ''}`
+    }
+    const nameOf = resolved => {
+      const folded = foldRouteText(resolved.query || '')
+      return typedSpelling(parsed.text, folded) || displaySpelling(folded, resolved.busLines) || readableName(folded)
+    }
+    const a = nameOf(fromResolved), b = nameOf(toResolved)
+    return {
+      status: 'area',
+      query: parsed.text,
+      area: a,
+      sentence: `«${a}» و«${b}» مش محطات ولا مواقف مسجلة عندنا. الخطوط اللي بتمر على «${a}»: ${linesOf(fromResolved)}. والخطوط اللي بتمر على «${b}»: ${linesOf(toResolved)}. مفيش خط واحد منهم بيمشي على الاتنين في اللي نعرفه.`,
+      unknowns: ['المنطقتين معروفين من مسارات خطوط النقل العام بس، من غير محطة أو موقف باسمهم، فمفيش مواعيد ولا زمن نحسبه.']
+    }
+  }
+  const rows = area?.busLines || []
+  const shown = rows.slice(0, 5).map(row => latinDigits(row.no)).join('، ')
+  const more = rows.length > 5 ? ' وغيرها' : ''
+  const foldedName = foldRouteText(area?.query || parsed.from || parsed.to || '')
+  const name = typedSpelling(parsed.text, foldedName) || displaySpelling(foldedName, rows) || readableName(foldedName)
+  const otherNode = other?.status === 'ok' ? other.nodes?.[0] : null
+  const otherText = otherNode && !isFrom
+    ? ` و«${otherNode.name}» بيوصلها: ${servingModes(otherNode).slice(0, 3).join('، ') || 'مفيش وسيلة مسجلة'}.`
+    : ''
+  const ask = otherNode
+    ? `مفيش مسار محسوب ${isFrom ? `من «${name}» لـ«${otherNode.name}»` : `من «${otherNode.name}» لـ«${name}»`} في اللي نعرفه.`
+    : isFrom ? 'قولي رايح فين وأنا أشوف خط مشترك.' : 'قولي بتبدأ منين وأنا أشوف خط مشترك.'
+  return {
+    status: 'area',
+    query: parsed.text,
+    area: name,
+    sentence: `«${name}» مش محطة ولا موقف مسجل عندنا، بس الخطوط دي بتمر عليها: ${shown}${more}.${otherText} ${ask}`,
+    unknowns: ['المنطقة دي معروفة من مسارات خطوط النقل العام بس، من غير محطة أو موقف باسمها، فمفيش مواعيد ولا زمن نحسبه.']
+  }
+}
+
 function planBetweenResolved(fromResolved, toResolved, parsed) {
+  if (!fromResolved || !toResolved) return noRouteAnswer(fromResolved || {}, toResolved || {}, parsed)
   // (1) نصيحة تنقل مجتمعية للزوج ده بالظبط.
   const fromKey = foldRouteText(parsed.from), toKey = foldRouteText(parsed.to)
   const tip = tipPlan(fromKey, toKey)
