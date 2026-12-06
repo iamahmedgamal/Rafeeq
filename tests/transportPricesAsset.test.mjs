@@ -55,7 +55,10 @@ test('chunks are lazy-loaded per origin and never imported statically', () => {
   assert.ok(ui.includes('transportPrices.index.json'))
   assert.ok(!/^import .*transportPrices/m.test(ui))
   // cache key carries the snapshot stamp, a failed load is dropped from the memory cache, and localStorage stays small
-  assert.ok(ui.includes('index.meta.travelDate')&&ui.includes('index.meta.fetchedAt'))
+  // The cache key is built from the per-kind snapshot dates, never from the scalar pair: the scalar
+  // pair is the bus values only. Naming the literal scalar reads pinned the defect in place, so the
+  // assertion names the guarantee instead.
+  assert.ok(/loadChunk\(snapshotKey\(index,mode\)/.test(ui))
   assert.ok(/chunkCache\.delete\(key\)/.test(ui))
   assert.ok(/const LS_MAX=4\b/.test(ui))
   assert.ok(!/transportPrices/.test(readFileSync('src/data/transit.js', 'utf8')))

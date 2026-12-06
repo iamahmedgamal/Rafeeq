@@ -1,6 +1,7 @@
 import {useState,useMemo,useEffect} from 'react'
 import {routePriceLabel} from '../utils/routePrice'
 import IndependenceBanner from './IndependenceBanner'
+import {priceDatesFor,snapshotKey} from '../utils/transportPriceDates'
 
 // Dated starting prices for one day. The index (a few kB) loads when the section opens; the rows for one origin
 // load only when the user picks that origin, and are cached in memory plus localStorage so a repeat or offline lookup is instant.
@@ -51,6 +52,9 @@ export default function TransportPrices({kind}){
   const [rowsErr,setRowsErr]=useState(false)
   const [limit,setLimit]=useState(PAGE)
   const load=e=>{if(!e.target.open||index||err)return;import('../data/transportPrices.index.json').then(m=>setIndex(m.default||m)).catch(()=>setErr(true))}
+  // Each kind is dated by its own set. The scalar date pair in the index is the bus values only
+  // and must never be used for trains; priceDatesFor is the only place that decides.
+  const dates=useMemo(()=>index?priceDatesFor(index,mode):null,[index,mode])
   const origins=useMemo(()=>index?(mode==='train'?index.trains.origins:index.buses.origins):[],[index,mode])
   const entry=useMemo(()=>origins.find(o=>o.origin===from)||null,[origins,from])
   const tos=useMemo(()=>entry?entry.destinations:[],[entry])
@@ -58,7 +62,7 @@ export default function TransportPrices({kind}){
     if(!entry){setRows(null);return}
     let alive=true
     setRowsErr(false);setRows(null)
-    loadChunk(`${index.meta.travelDate}|${index.meta.fetchedAt}`,mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
+    loadChunk(snapshotKey(index,mode),mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
     return()=>{alive=false}
   },[mode,entry])
   const shown=useMemo(()=>{
@@ -68,7 +72,7 @@ export default function TransportPrices({kind}){
   },[rows,to,mode])
   const sel='min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-night-line dark:bg-night'
   return <details data-testid={'transport-prices-'+kind} onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
-    <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{kind==='train'?'أسعار قطارات':'أسعار أتوبيسات جو باص وسوبر جيت'}{index?` ليوم ${dmy(index.meta.travelDate)} (عينة)`:' (عينة)'}</summary>
+    <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{kind==='train'?'أسعار قطارات':'أسعار أتوبيسات جو باص وسوبر جيت'}{dates&&dates.travelDate?` ليوم ${dmy(dates.travelDate)} (عينة)`:' (عينة)'}</summary>
     {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">القائمة ما اتحمّلتش. جرّب تاني.</p>}
     {!index&&!err&&<p role="status" className="mt-2 text-slate-500">جاري التحميل…</p>}
     {index&&<div className="mt-2 space-y-2">
@@ -76,7 +80,7 @@ export default function TransportPrices({kind}){
         ?<a href="https://obs.enr.gov.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">حجز تذاكر السكة الحديد (ENR)</a>
         :<><a href="https://go-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">جو باص</a><a href="https://www.superjet.com.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">سوبر جيت</a></>}
         <span>(مواقع الشركات نفسها، مش رفيق)</span></p>
-      <p className="leading-6 text-amber-800 dark:text-amber-200">أقل سعر ظاهر لرحلات يوم <bdi>{dmy(index.meta.travelDate)}</bdi> فقط، اتقرا يوم <bdi>{dmy(index.meta.fetchedAt)}</bdi>. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?'التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.':'مش كل خطوط جو باص وسوبر جيت ولا باقي الشركات. أسماء محطات سوبر جيت من الشركة إنجليزي فقط، والعربي المعروض هو اسم المدينة.'}</p>
+      <p className="leading-6 text-amber-800 dark:text-amber-200">أقل سعر ظاهر لرحلات يوم <bdi>{dmy(dates.travelDate)}</bdi> فقط، اتقرا يوم <bdi>{dmy(dates.fetchedAt)}</bdi>. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?'التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.':'مش كل خطوط جو باص وسوبر جيت ولا باقي الشركات. أسماء محطات سوبر جيت من الشركة إنجليزي فقط، والعربي المعروض هو اسم المدينة.'}{dates&&dates.disagree?<> القسمين مش على نفس اليوم: الأتوبيسات يوم <bdi>{dmy(dates.buses.travelDate)}</bdi> (اتقرات <bdi>{dmy(dates.buses.fetchedAt)}</bdi>)، والقطارات يوم <bdi>{dmy(dates.trains.travelDate)}</bdi> (اتقرات <bdi>{dmy(dates.trains.fetchedAt)}</bdi>).</>:null}</p>
       <div className="grid grid-cols-2 gap-2">
         <select aria-label="من" value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">من</option>{origins.map(x=><option key={x.origin} value={x.origin}>{x.origin}</option>)}</select>
         <select aria-label="إلى" value={to} onChange={e=>{setTo(e.target.value);setLimit(PAGE)}} className={sel} disabled={!from}><option value="">إلى</option>{tos.map(x=><option key={x} value={x}>{x}</option>)}</select>
