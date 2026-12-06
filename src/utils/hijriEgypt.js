@@ -108,6 +108,12 @@ export function coordsInEgypt(lat, lng) {
 // The Hijri day Egypt is on for a Gregorian dateKey. resolved:false means no announcement settles this day:
 // no announced month covers it, or it is the last day of a month whose length is not known, or it is the
 // day before an announced start whose previous month has no row.
+// The month table the home-screen widget receives, cut to the fields it reads. The widget shows the same
+// table the app dates from, so the two cannot disagree about which day of the month it is.
+export function widgetHijriRows() {
+  return egyptStartRows().map(row => ({ hy: row.hy, hm: row.hm, start: row.start }))
+}
+
 export function egyptHijri(dateKey, rows = egyptStartRows()) {
   const t = utcOf(dateKey)
   if (t === null) return null

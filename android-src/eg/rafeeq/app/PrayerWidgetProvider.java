@@ -173,8 +173,60 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
 
   private static final String[] HIJRI_MONTHS = {"محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"};
 
-  // Umm al-Qura Hijri date, Latin digits. Empty when the device API cannot compute it (below API 24).
-  private static String hijriLabel(Calendar cal) {
+  // The widget shows the same Egypt month table the app shows, synced through WidgetBridge, instead of computing
+  // Umm al-Qura on its own. Umm al-Qura and the authority's announcement differ by a day in some months, so the
+  // widget and the app used to disagree on the same day. The rows are validated by the app before they are
+  // stored, so this only has to find which stored month a day falls in.
+  private static String hijriFromTable(Context context, Calendar cal) {
+    try {
+      SharedPreferences sp = context.getSharedPreferences(WidgetBridgePlugin.PREFS, Context.MODE_PRIVATE);
+      String raw = sp.getString("hijriMonths", null);
+      if (raw == null || raw.isEmpty()) return "";
+      JSONArray rows = new JSONArray(raw);
+      long day = utcDayOf(cal);
+      if (day < 0) return "";
+      long bestStart = -1;
+      int bestHy = 0, bestHm = 0;
+      for (int i = 0; i < rows.length(); i++) {
+        JSONObject row = rows.optJSONObject(i);
+        if (row == null) continue;
+        long start = utcDay(row.optString("start", ""));
+        if (start < 0 || start > day) continue;
+        if (start > bestStart) { bestStart = start; bestHy = row.optInt("hy", 0); bestHm = row.optInt("hm", 0); }
+      }
+      if (bestStart < 0 || bestHy <= 0 || bestHm < 1 || bestHm > 12) return "";
+      int dayOfMonth = (int) ((day - bestStart) / 86400000L) + 1;
+      if (dayOfMonth < 1 || dayOfMonth > 30) return "";
+      return dayOfMonth + " " + HIJRI_MONTHS[bestHm - 1] + " " + bestHy;
+    } catch (Throwable t) { return ""; }
+  }
+
+  // The calendar day the widget is showing, as UTC midnight, so the table's yyyy-mm-dd keys compare directly.
+  private static long utcDayOf(Calendar cal) {
+    try {
+      Calendar c = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+      c.clear();
+      c.set(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH));
+      return c.getTimeInMillis();
+    } catch (Throwable t) { return -1; }
+  }
+
+  private static long utcDay(String key) {
+    if (key == null || key.length() != 10 || key.charAt(4) != '-' || key.charAt(7) != '-') return -1;
+    try {
+      int y = Integer.parseInt(key.substring(0, 4)), m = Integer.parseInt(key.substring(5, 7)), d = Integer.parseInt(key.substring(8, 10));
+      if (m < 1 || m > 12 || d < 1 || d > 31) return -1;
+      Calendar c = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+      c.clear();
+      c.set(y, m - 1, d);
+      return c.getTimeInMillis();
+    } catch (Throwable t) { return -1; }
+  }
+
+  // The stored table first; Umm al-Qura only for a day no stored month settles, the same way the app falls back.
+  private static String hijriLabel(Context context, Calendar cal) {
+    String fromTable = hijriFromTable(context, cal);
+    if (!fromTable.isEmpty()) return fromTable;
     if (android.os.Build.VERSION.SDK_INT < 24) return "";
     try {
       android.icu.util.IslamicCalendar h = new android.icu.util.IslamicCalendar(new android.icu.util.ULocale("ar@calendar=islamic-umalqura"));
@@ -275,7 +327,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     String nextName = nextIdx >= 0 ? prayers[nextIdx][0] : "الصلاة القادمة";
     String nextTime = nextIdx >= 0 ? (tomorrow ? WidgetUi.time12(tomorrowTimings != null ? tomorrowTimings.optString("Fajr") : "") : WidgetUi.time12(prayers[nextIdx][1])) : "--:--";
     String[] keys = {"fajr", "dhuhr", "asr", "maghrib", "isha"};
-    String hijri = hijriLabel(cal);
+    String hijri = hijriLabel(context, cal);
     String phase = "night";
     for (int k = 0; k < prayers.length; k++) {
       int pm = toMins(prayers[k][1]);

@@ -5,6 +5,7 @@ import { getDatedPrayerState } from './worshipHelpers'
 import { expensesWidgetData } from './expensesStore'
 import { HEALTH_FEATURES } from './features'
 import { drainWidgetExpenses } from './widgetExpenseQueue'
+import { widgetHijriRows } from './hijriEgypt'
 
 export const WIDGET_DEFS = [
   { id: 'prayer', title: '🕌 الصلاة القادمة', desc: 'يعرض اسم ووقت الصلاة القادمة والمحافظة على الشاشة الرئيسية' },
@@ -106,6 +107,9 @@ export function buildWidgetSnapshot() {
     prayerAsr,
     prayerMaghrib,
     prayerIsha,
+    // The same Egypt month table the app's own date comes from, so the widget and the app cannot show
+    // different Hijri dates on the same day. Only the fields the widget needs travel.
+    hijriMonths: JSON.stringify(widgetHijriRows()),
     dhikrTitle: '📿 ذكر اليوم',
     dhikrMain,
     dhikrSub,
