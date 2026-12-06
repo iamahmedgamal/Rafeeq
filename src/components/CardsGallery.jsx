@@ -5,6 +5,7 @@ import DailyCardHome from './DailyCardHome'
 import { cairoDay, dailyCardHistory, dailyCardOn } from '../utils/dailyCards'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { useSubscription } from '../utils/pro'
+import { requestOpenSubscription } from './ProUpsell'
 import { generateStudioCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 
 export function CardPreview({ template, format='square', lang='ar', skin='', isPro=false }) {
@@ -68,7 +69,10 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
         <button type="button" aria-pressed={!skin} onClick={()=>setSkin('')} className={'rounded-full border px-3 py-1 text-xs font-bold '+(!skin?'border-brand bg-brand text-white':'border-line')}>{en?'Classic':'الكلاسيك'}</button>
         {Object.entries(CARD_SKINS).map(([id,s])=><button key={id} type="button" aria-pressed={skin===id&&isPro} aria-disabled={!isPro} onClick={()=>{if(isPro){setSkinNote('');setSkin(id)}else setSkinNote(en?(HEALTH_FEATURES?'This style is for Rafeeq Pro subscribers.':'This style is for subscribers.'):(HEALTH_FEATURES?'الشكل ده لمشتركي رفيق برو.':'الشكل ده للمشتركين.'))}} className={'rounded-full border px-3 py-1 text-xs font-bold '+(skin===id&&isPro?'border-brand bg-brand text-white':'border-line')+(!isPro?' opacity-60':'')}>{s.label}</button>)}
       </div>
-      {skinNote&&!isPro&&<p role="status" className="text-xs text-slate-500 dark:text-slate-400">{skinNote}</p>}
+      {skinNote&&!isPro&&<div className="flex flex-wrap items-center gap-2">
+        <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{skinNote}</p>
+        <button type="button" onClick={()=>requestOpenSubscription()} className="rounded-full border border-brand px-3 py-1 text-xs font-bold text-brand">{en?'See plans':'شوف الباقات'}</button>
+      </div>}
       <div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white" disabled={busy} onClick={share}>{en?'Share or save image':'احفظها أو ابعتها كصورة'}</button>
 </div>
     </>:status==='loading'?<div role="status" className="space-y-2">

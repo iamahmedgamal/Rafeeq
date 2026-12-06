@@ -104,8 +104,24 @@ function PaymentReply({ payment, lang }) {
 
 export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEFAULTS }) {
   const { isPro, inRenewalGrace, viaFamily, tier, daysRemaining, isExpiringSoon, startsAt, expiresAt, packageName, loading } = useSubscription()
-  const [expanded, setExpanded] = useState(() => consumeOpenSubscription())
+  const autoOpenRef = useRef(false)
+  const [expanded, setExpanded] = useState(() => {
+    const auto = consumeOpenSubscription()
+    autoOpenRef.current = auto
+    return auto
+  })
   const rootRef = useRef(null)
+  // When the card mounts already expanded because something asked for the plans
+  // (the Pro refusal button, the Pro banner), the event listener below never sees
+  // the event - the card was not mounted yet - so it never scrolls. Land the user
+  // on the plans instead of at the top of the account page.
+  useEffect(() => {
+    if (!autoOpenRef.current) return undefined
+    const jump = () => rootRef.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' })
+    const first = setTimeout(jump, 150)
+    const second = setTimeout(jump, 500)
+    return () => { clearTimeout(first); clearTimeout(second) }
+  }, [])
   useEffect(() => {
     const open = () => { if (consumeOpenSubscription()) { setExpanded(true); setTimeout(() => rootRef.current?.scrollIntoView?.({ block: 'start', behavior: 'smooth' }), 80) } }
     window.addEventListener(OPEN_SUBSCRIPTION_EVENT, open)
