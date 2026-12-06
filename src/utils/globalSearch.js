@@ -326,23 +326,31 @@ const PLACE_WORDS = new Set(['مكتب', 'مكاتب', 'فرع', 'فروع', 'م
 
 export function suggestGlobalSearches(index, queryKey, { limit = 3, live = null, disabledTabs = [], raw = '' } = {}) {
   const words = String(queryKey || '').split(' ').filter(Boolean)
-  if (words.length < 2) return { suggestions: [], action: null }
   const weakestFirst = [...words].sort((a, b) =>
     (SEARCH_FILLER.has(a) ? 0 : 1) - (SEARCH_FILLER.has(b) ? 0 : 1) || a.length - b.length)
   // The action does not depend on whether a row survived: a person who typed a place word still gets the
-  // nearest office when the index has nothing to show them.
+  // nearest office when the index has nothing to show them, and a person who typed one word still gets
+  // something to press. It used to be computed below the one-word return, so «ضاعت» ended with no action at all.
   const placeLike = words.some(w => PLACE_WORDS.has(w)) ||
-    index.some(r => r.group === 'offices' && r.titleKey.includes(words[0]))
+    index.some(r => r.group === 'offices' && r.titleKey.includes(words[0] || ''))
   const action = placeLike ? { kind: 'nearest-office', tab: 'services' } : { kind: 'browse-services', tab: 'services' }
+  if (words.length < 2) return { suggestions: [], action }
+  // A leading «ال» is how Arabic writes the article, and it is on the query far more often than on a title:
+  // «البطاقة» matched no row while «بطاقة» matched several. Only the matching token loses the «ال»; the label
+  // below keeps the words as the person typed them.
+  const stripAl = (w) => (w.length > 3 && w.startsWith('ال') ? w.slice(2) : w)
+  const attempt = (strip) => {
   for (const dropped of weakestFirst) {
-    const rest = words.filter(w => w !== dropped).join(' ')
+    const restWords = words.filter(w => w !== dropped)
+    const rest = restWords.join(' ')
     if (rest.length < 2) continue
-    const hits = searchGlobalIndex(index, rest, { live, disabledTabs })
+    const matchWords = (strip ? restWords.map(stripAl) : restWords).filter(Boolean)
+    const hits = searchGlobalIndex(index, matchWords.join(' '), { live, disabledTabs })
     if (!hits.length) continue
     // Only rows whose own title shows the words left in the query. A keyword-only match is noise here: «مش
     // مكتب» led with a microbus stop, and a row that does not show what was searched for reads as a mistake.
     // Two honest rows beat three, and one beats a wrong one.
-    const titled = hits.filter(r => rest.split(' ').every(w => r.titleKey.includes(w)))
+    const titled = hits.filter(r => matchWords.every(w => r.titleKey.includes(w)))
     if (!titled.length) continue
     // The label keeps the words as the person typed them: the search uses the folded key, but «تقصد
     // «البطاقه»؟» reads like a spelling mistake, so the suggestion line shows their own spelling.
@@ -355,7 +363,13 @@ export function suggestGlobalSearches(index, queryKey, { limit = 3, live = null,
       action
     }
   }
-  return { suggestions: [], action }
+  return null
+  }
+  // The unstripped pass runs first, so a query that already worked behaves exactly as it did before. Only when it
+  // finds nothing does the second pass drop a leading «ال» from the tokens used for matching, which is what
+  // «البطاقة ضاعت» needed. The row rule is untouched: a suggestion still has to show the searched words in its own
+  // title, and the label still shows the words as the person typed them.
+  return attempt(false) || attempt(true) || { suggestions: [], action }
 }
 
 export function searchGlobalIndex(index, queryKey, { live = null, disabledTabs = [] } = {}) {
