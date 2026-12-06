@@ -4,7 +4,7 @@ import {installedAppVersion} from './utils/updater'
 import {eventMeta} from './utils/eventMeta.js'
 import {initializeApp} from 'firebase/app'
 import {browserLocalPersistence,connectAuthEmulator,getAuth,indexedDBLocalPersistence,setPersistence,signInAnonymously,signInWithEmailAndPassword} from 'firebase/auth'
-import {addDoc,collection,connectFirestoreEmulator,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,runTransaction,serverTimestamp,setDoc} from 'firebase/firestore'
+import {addDoc,collection,connectFirestoreEmulator,deleteDoc,doc,initializeFirestore,memoryLocalCache,persistentLocalCache,persistentMultipleTabManager,runTransaction,serverTimestamp,setDoc} from 'firebase/firestore'
 // firebase/messaging loads only when push is used, so the landing page and first open skip it.
 const loadMessaging=()=>import('firebase/messaging')
 const app=initializeApp({apiKey:'AIzaSyCXXQBZrHaC0c1Mo6PQqF1cN3Zpk60vut8',authDomain:'rafeeq-22196.firebaseapp.com',projectId:'rafeeq-22196',storageBucket:'rafeeq-22196.firebasestorage.app',messagingSenderId:'734830815787',appId:'1:734830815787:web:3f4352b81a7b3a6a40986e',measurementId:'G-J6B6YKFM8P'})
@@ -83,6 +83,26 @@ export const registerNativePushToken=async(requestIfNeeded=false)=>{
   } catch {
     return {ok:false,state:'error',msg:'تعذر تسجيل إشعارات الجهاز. حاول تاني.'}
   }
+}
+
+// The off switch has to reach the server, not just this device's settings. A token left in
+// fcmTokens is still a device the sender can page, so switching notifications off removes it and
+// switching them back on registers it again. Deleting by uid, not by the in-memory binding, so it
+// works in a later session where this process never saw the registration.
+export async function disablePushToken() {
+  nativeRegistrationAllowed = false
+  pendingNativeRegistration?.finish({ ok: false, state: 'session-changed' })
+  try {
+    const user = await ensureAuth()
+    if (user && !user.isAnonymous) await deleteDoc(doc(db, 'fcmTokens', user.uid)).catch(() => {})
+    const cap = typeof window !== 'undefined' ? window.Capacitor : null
+    if (cap?.isNativePlatform?.()) {
+      const { PushNotifications } = await import('@capacitor/push-notifications')
+      await PushNotifications.unregister().catch(() => {})
+      await PushNotifications.removeAllDeliveredNotifications().catch(() => {})
+    }
+  } catch { /* the switch must not fail loudly: the local preference is already saved */ }
+  finally { nativeRegistrationAllowed = true }
 }
 
 export async function releaseNativePushToken(signOut) {

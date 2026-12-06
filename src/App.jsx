@@ -465,7 +465,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [delOpen,setDelOpen]=useState(false)
   const closeSheet=()=>{setSheet(null);if(previewPlaying){stopAdhanPreview();setPreviewPlaying(false)}}
   const advicePolicy=getAdvicePolicy()
-  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);try{window.dispatchEvent(new Event('rfq_renewal_pref'))}catch{};if(next.family===false)syncGroup('fam',[]).catch(()=>{});if(next.general===false)syncGroup('vault',[]).catch(()=>{});if(isNative())autoScheduleStartupReminders(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
+  const updPref=next=>{haptic(6);setNprefs(next);saveNotifPrefs(next);if(next.general!==nprefs.general){import('./firebase').then(m=>next.general===false?m.disablePushToken():m.registerNativePushToken(true)).catch(()=>{})}try{window.dispatchEvent(new Event('rfq_renewal_pref'))}catch{};if(next.family===false)syncGroup('fam',[]).catch(()=>{});if(next.general===false)syncGroup('vault',[]).catch(()=>{});if(isNative())autoScheduleStartupReminders(remoteCfg?.smartNotificationTemplates).catch(()=>{})}
   useEffect(()=>onAuthStateChanged(auth,u=>{
     setAu(u)
     if(u?.uid){
