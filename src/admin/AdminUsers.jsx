@@ -54,7 +54,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         <p className="truncate text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
       </div>) },
     { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
-    { key: 'platform', label: 'المنصة', render: r => <span className="text-xs">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{r.appVersion}</span>}</span> },
+    { key: 'platform', label: 'نظام جهاز آخر دخول', render: r => <span className="text-xs">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{r.appVersion}</span>}</span> },
     { key: 'isPro', label: 'الباقة', sort: r => (r.isPro ? 1 : 0), render: r => (r.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-xs text-slate-400">{profiles.has(r.uid)?'مجاني':'—'}</span>) },
     { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
     { key: 'firstAt', label: 'أول دخول', render: r => <span className="text-xs text-slate-500">{rel(r.firstSeen)}</span> },
@@ -70,7 +70,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   return (
     <div>
       <PageHeader title="المستخدمون" subtitle="كل المستخدمين المسجلين. اضغط على أي صف لعرض ملفه."
-        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','المنصة','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
+        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','نظام جهاز آخر دخول','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
       <div className="mt-4"><SummaryStrip summary={summary} state={summaryState} onRefresh={reloadSummary} /></div>
       <Card className="mt-4" pad={false}>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
@@ -89,7 +89,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold text-brand dark:text-mint">{r.displayName || (r.provider === 'anonymous' ? 'زائر' : r.username || r.uid)}</p>
               <p className="block max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-xs text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
-              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion ? ` · v${r.appVersion}` : ''} · آخر ظهور {rel(r.lastSeen || r.firstSeen)}</p>
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion ? ` · v${r.appVersion}` : ''} · {r.native ? 'التطبيق مثبّت' : 'جلسة ويب'} · آخر ظهور {rel(r.lastSeen || r.firstSeen)}</p>
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1">
               <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge>

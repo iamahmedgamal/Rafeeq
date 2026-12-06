@@ -10,6 +10,7 @@ import { filterReviewWrite, FILTER_REVIEW_WARNING, resolveFilterReview } from '.
 import { usernameClaimWrites } from '../server/_usernameClaims.js'
 import { adminUsername, isReservedUsername, isStoredUsername, profileUsername, RESERVED_USERNAMES, usernameMentions } from '../src/utils/usernames.js'
 import { editSupportReply } from '../server/_supportReplies.js'
+import { purgePlan } from '../server/_communityPurge.js'
 import { isStudioAssetId, profileAssets, visibleProfileAsset } from '../src/utils/profileAssets.js'
 import { liveSection } from '../src/utils/liveControl.js'
 import { validAvatarImage } from '../src/utils/cosmetics.js'
@@ -986,6 +987,47 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const r=await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes})})
       if(!r.ok)return res.status(409).json({error:'المنشور اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.'})
       return res.status(200).json({ ok: true })
+    }
+
+    // The audited delete the dashboard's community tab uses for test rows: a post that is already deleted, or an
+    // empty member shell. The guards live in server/_communityPurge.js. The delete and its audit row go in one commit,
+    // so a purge either happened with a record of who did it or did not happen at all.
+    if (action === 'admin_purge_community_row') {
+      const { kind, id, reason } = req.body || {}
+      if (kind !== 'post' && kind !== 'profile') return res.status(400).json({ error: 'حدد نوع السجل: منشور أو ملف' })
+      const reasonText = String(reason || '').trim()
+      if (reasonText.length < 5) return res.status(400).json({ error: 'اكتب سبب الحذف (٥ حروف على الأقل)' })
+      let path
+      try { path = docPath(kind === 'post' ? 'communityPosts' : 'communityProfiles', id) } catch { return res.status(400).json({ error: 'هوية السجل غير صالحة' }) }
+      const beforeRaw = await readRewardDoc(path)
+      if (!beforeRaw) return res.status(404).json({ error: 'السجل مش موجود' })
+      const before = fromFsDoc(beforeRaw)
+      const countOf = async (collectionId, filters = []) => {
+        const structuredQuery = { from: [{ collectionId }], ...(filters.length ? { where: filters.length === 1 ? filters[0] : { compositeFilter: { op: 'AND', filters } } } : {}) }
+        const r = await fetch(`${base}:runAggregationQuery`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ structuredAggregationQuery: { structuredQuery, aggregations: [{ alias: 'n', count: {} }] } }) })
+        if (!r.ok) throw new Error('count failed')
+        const j = await r.json()
+        return Number(j?.[0]?.result?.aggregateFields?.n?.integerValue ?? 0)
+      }
+      const collectionCounts = async () => { try { return { posts: await countOf('communityPosts'), profiles: await countOf('communityProfiles') } } catch { return null } }
+      let authoredPosts = 0
+      if (kind === 'profile') {
+        try { authoredPosts = await countOf('communityPosts', [{ fieldPath: 'uid', op: 'EQUAL', value: { stringValue: id } }]) } catch { return res.status(503).json({ error: 'تعذّر التأكد إن الملف له منشورات. مفيش حذف.' }) }
+      }
+      const countsBefore = await collectionCounts()
+      const plan = purgePlan({ kind, before, authoredPosts, counts: countsBefore })
+      // A dry run answers with the same plan and writes nothing. The dashboard shows it above the reason field, so the
+      // first real delete of a row nobody can restore has been read on screen before it happens.
+      if (req.body?.dryRun === true) return res.status(200).json({ ok: true, dryRun: true, kind, id, plan })
+      if (plan.blockers.length) return res.status(409).json({ error: plan.blockers[0], blockers: plan.blockers })
+      const writes = [
+        { delete: beforeRaw.name, currentDocument: { updateTime: beforeRaw.updateTime } },
+        { currentDocument: { exists: false }, update: { name: docName(`auditLog/${crypto.randomUUID()}`), fields: { ...toFsDoc({ by: staff.email, action: 'purge_community_row', kind, id, reason: reasonText, before: plan.before, countsBefore }), ts: { timestampValue: nowIso } } } }
+      ]
+      const purgeRes = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
+      if (!purgeRes.ok) return res.status(409).json({ error: 'السجل اتغيّر أو الحذف ما اكتملش. مفيش تغيير اتحفظ.' })
+      const countsAfter = await collectionCounts()
+      return res.status(200).json({ ok: true, kind, id, counts: { before: countsBefore, after: countsAfter } })
     }
 
     if (action === 'admin_update_moderation') {

@@ -5,6 +5,7 @@ import {assertReviewedRadarQueue,RADAR_QUEUE_DESTINATIONS} from './admin/radarQu
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import {RADAR_LISTS,mergeRadarPage,radarPageResult} from './admin/radarPages'
 import { invalidateRefCache } from './utils/refCache'
+import { sharedTopics } from './utils/radarTopics'
 import { adminApi } from './admin/api'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { Button, PageHeader } from './admin/ui'
@@ -49,6 +50,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
   const [rollbackReview,setRollbackReview]=useState(null),[rollbackError,setRollbackError]=useState('')
   const [decisionReview,setDecisionReview]=useState(null),[decisionError,setDecisionError]=useState('')
   const [queueReview,setQueueReview]=useState(null),[queueReviewError,setQueueReviewError]=useState('')
+  const [topicReview,setTopicReview]=useState(null)
   const [reviewBusy,setReviewBusy]=useState(false)
   const reviewLock=useRef(false)
   useAdminDraftProtection(!!queueReview||!!confirmRemove||!!decisionReview||!!rollbackReview,reviewBusy)
@@ -180,7 +182,8 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
     }
   }
 
-  const approveQueueItem = async (item) => {
+  const approveQueueItem = async (item, options = {}) => {
+    const silent = options.silent === true
     if(item.knowledgeCandidate){
       const title=window.prompt('عنوان الدليل بعد المراجعة:')
       if(!title)return
@@ -217,13 +220,31 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       })
       invalidateRefCache()
       setQueueReview(null);setQueueReviewError('')
-      setMsg('تم الاعتماد والنشر داخل التطبيق مباشرة مع توثيق هوية المراجع!')
-      await Promise.all(Object.keys(RADAR_LISTS).map(name=>loadPage(name)))
-    } catch (e) {
-      setQueueReviewError(e.message||'تعذر النشر. النتيجة ما اتغيرتش.');
-      setMsg('تعذر النشر: ' + e.message)
+      if(!silent){
+        setMsg('تم الاعتماد والنشر داخل التطبيق مباشرة مع توثيق هوية المراجع!')
+        await Promise.all(Object.keys(RADAR_LISTS).map(name=>loadPage(name)))
+      }
+      return true
+    } catch (error) {
+      if(silent)return false
+      setQueueReviewError(error.message||'تعذر النشر. النتيجة ما اتغيرتش.');
+      setMsg('تعذر النشر: ' + error.message)
+      return false
     }
   }
+
+  // One decision over a topic approves every source under it as it stands at this moment. Each source still goes through
+  // its own reviewed-payload check, so a source edited after the confirmation opened fails that check and stays in the
+  // queue on its own: the group approval never covers content that changed after it was given.
+  const approveTopic = group => review(async () => {
+    const targets = group.items.filter(item => !item.knowledgeCandidate)
+    let done = 0, held = 0
+    for (const item of targets) { if (await approveQueueItem(item, { silent: true })) done++; else held++ }
+    const skipped = group.items.length - targets.length
+    setMsg(`اتعمد ${done} من ${targets.length} مصدر في موضوع «${group.label}».${held ? ` ${held} ما اتحفظش، غالبًا اتغيّر بعد فتح المراجعة، ورجع للطابور لوحده.` : ''}${skipped ? ' المصادر اللي محتاجة عنوان وملخص بنفسها بتتعمد لوحدها.' : ''}`)
+    setTopicReview(null)
+    await Promise.all(Object.keys(RADAR_LISTS).map(name=>loadPage(name)))
+  })
 
   const removeQueueItem = async (item) => {
     try{
@@ -318,7 +339,8 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       {!!readErrors.length&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">تعذر تحميل {readErrors.join('، ')}.</p>}
       <ConfirmModal open={!!rollbackReview} danger title="مراجعة استرجاع نسخة الخدمة" confirmText="تأكيد استرجاع الخدمة" confirmDisabled={reviewBusy||!!rollbackError} cancelDisabled={reviewBusy} error={rollbackError} onCancel={()=>{if(!reviewBusy){setRollbackReview(null);setRollbackError('')}}} onConfirm={()=>review(rollbackSnapshot)} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{rollbackReview?.expectedVersion.serviceId}</bdi><b className="block">{rollbackReview?.expectedVersion.serviceName}</b><span className="block">الاسترجاع يعيد السجل السابق بالكامل، أو يزيل التجاوز السحابي لو الخدمة كانت مدمجة فقط. أي تعديل أحدث يوقف العملية. النسخ القديمة غير المسجلة بالمقارنة الآمنة لا تُسترجع تلقائيًا.</span><span className="block whitespace-pre-wrap" dir="auto">{rollbackReview&&JSON.stringify(rollbackReview.expectedVersion.previousCloud,null,2)}</span></span>}/>
       <ConfirmModal open={!!decisionReview} title="مراجعة قرار تحديث الخدمة" confirmText="تأكيد قرار التحديث" confirmDisabled={reviewBusy||!!decisionError} cancelDisabled={reviewBusy} error={decisionError} onCancel={()=>{if(!reviewBusy){setDecisionReview(null);setDecisionError('')}}} onConfirm={()=>review(decide)} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{decisionReview?.id}</bdi><b className="block">{decisionReview?.expectedChange.serviceName}</b><span className="block">القرار: {RADAR_REVIEW_STATUSES[decisionReview?.status]?.label}</span><span className="block">قبل: {decisionReview?.expectedChange.previousInfo||'غير مسجل'}</span><span className="block">المقترح: {decisionReview?.expectedChange.newInfo}</span><bdi className="block">{decisionReview?.expectedChange.officialSourceUrl}</bdi><span className="block">الاعتماد ينشر ملاحظة مصدرية فقط، مش تعديل تلقائي للرسوم أو الأوراق أو الخطوات، ومش توثيق جديد لكل حقول الخدمة. استخدم محرر الخدمة للتعديل المنظم. أي تغيير متزامن في التحديث أو الخدمة يوقف الحفظ.</span></span>}/>
-      <ConfirmModal open={!!queueReview} title="مراجعة نشر نتيجة الرادار" confirmText="تأكيد نشر النتيجة" confirmDisabled={reviewBusy||!!queueReviewError} cancelDisabled={reviewBusy} error={queueReviewError} onCancel={()=>{if(!reviewBusy){setQueueReview(null);setQueueReviewError('')}}} onConfirm={()=>review(()=>approveQueueItem(queueReview))} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{queueReview?.id}</bdi><span className="block">الوجهة: {RADAR_QUEUE_DESTINATIONS[queueReview?.mode]||'غير مدعومة'}</span><b className="block">{queueReview?.title}</b><span className="block">{queueReview?.summary||queueReview?.description||'مفيش ملخص مسجل'}</span>{queueReview?.route&&<span className="block">المسار: {queueReview.route}</span>}{queueReview?.fare&&<span className="block">نص السعر في النتيجة: {queueReview.fare}</span>}<bdi className="block">{queueReview?.sourceUrl||'مفيش رابط مصدر مسجل'}</bdi><span className="block whitespace-pre-wrap" dir="auto">{queueReview&&JSON.stringify(Object.fromEntries(Object.entries(queueReview).filter(([key])=>key!=='id')),null,2)}</span><span className="block">النشر يضيف سجلات ظاهرة للمستخدمين، مش مجرد نقل لطابور تاني. اسم الجهة أو نطاقها مش تحقق من كل التفاصيل. راجع النص والمصدر وهوية الهدف قبل التأكيد. أي تغيير في النتيجة بعد فتح المراجعة يوقف الحفظ.</span></span>}/>
+      <ConfirmModal open={!!topicReview} title="اعتماد موضوع كامل" confirmText="تأكيد اعتماد الموضوع" cancelText="إلغاء" confirmDisabled={reviewBusy||!topicReview?.items?.length} cancelDisabled={reviewBusy} onCancel={()=>{if(!reviewBusy)setTopicReview(null)}} onConfirm={()=>approveTopic(topicReview)} message={topicReview?<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><b className="block">{topicReview.label}</b><span className="block">{topicReview.items.length} مصدر تحت الموضوع ده:</span><ul className="list-disc space-y-1 ps-5">{topicReview.items.map(item=><li key={item.id}><span className="block">{item.title||'بدون عنوان'}</span><bdi className="block text-[11px]">{item.id}</bdi></li>)}</ul><span className="block font-bold">الاعتماد ده بيغطي المصادر زي ما هي دلوقتي. أي مصدر يتعدّل بعد الاعتماد بيرجع للطابور لوحده، والاعتماد ما بيغطيهوش.</span><span className="block">كل مصدر بيتحفظ لوحده بنفس فحص المحتوى المراجَع، فالمصدر اللي اتغيّر بينهم ما بيتنشرش. النشر يضيف سجلات ظاهرة للمستخدمين، والنتيجة وسجل التدقيق بيتحفظوا مع بعض.</span></span>:''}/>
+            <ConfirmModal open={!!queueReview} title="مراجعة نشر نتيجة الرادار" confirmText="تأكيد نشر النتيجة" confirmDisabled={reviewBusy||!!queueReviewError} cancelDisabled={reviewBusy} error={queueReviewError} onCancel={()=>{if(!reviewBusy){setQueueReview(null);setQueueReviewError('')}}} onConfirm={()=>review(()=>approveQueueItem(queueReview))} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{queueReview?.id}</bdi><span className="block">الوجهة: {RADAR_QUEUE_DESTINATIONS[queueReview?.mode]||'غير مدعومة'}</span><b className="block">{queueReview?.title}</b><span className="block">{queueReview?.summary||queueReview?.description||'مفيش ملخص مسجل'}</span>{queueReview?.route&&<span className="block">المسار: {queueReview.route}</span>}{queueReview?.fare&&<span className="block">نص السعر في النتيجة: {queueReview.fare}</span>}<bdi className="block">{queueReview?.sourceUrl||'مفيش رابط مصدر مسجل'}</bdi><span className="block whitespace-pre-wrap" dir="auto">{queueReview&&JSON.stringify(Object.fromEntries(Object.entries(queueReview).filter(([key])=>key!=='id')),null,2)}</span><span className="block">النشر يضيف سجلات ظاهرة للمستخدمين، مش مجرد نقل لطابور تاني. اسم الجهة أو نطاقها مش تحقق من كل التفاصيل. راجع النص والمصدر وهوية الهدف قبل التأكيد. أي تغيير في النتيجة بعد فتح المراجعة يوقف الحفظ.</span></span>}/>
       <ConfirmModal open={!!confirmRemove} danger title={'حذف نتيجة الطابور: '+(confirmRemove?.title||'')} message={<span className="block break-words"><bdi className="block">{confirmRemove?.id}</bdi><span className="block">{confirmRemove?.summary||confirmRemove?.description||''}</span><span className="block">الإزالة من طابور المراجعة فقط، مش حذف سجلات منشورة أو سجل التدقيق. أي تغيير في النتيجة بعد فتح التأكيد يوقف الإزالة.</span></span>} error={removeError} confirmDisabled={reviewBusy||!!removeError} cancelDisabled={reviewBusy}
         onCancel={()=>{if(!reviewBusy){setConfirmRemove(null);setRemoveError('')}}} onConfirm={()=>review(()=>removeQueueItem(confirmRemove))}/>
 
@@ -328,6 +350,10 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
         const steps=[['detected','مرصود',Radio,'bg-amber-100 text-amber-900',cnt('detected')],['needs_verification','مراجعة',Eye,'bg-orange-100 text-orange-900',cnt('needs_verification')],['approved','معتمد',CheckCircle2,'bg-teal-100 text-teal-900',cnt('approved')],['published','منشور',Rocket,'bg-brand text-white',cnt('published')]]
         return <div data-testid="radar-strip" className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-brand/30 bg-mint-wash/40 px-4 py-2.5 text-xs font-bold dark:bg-night">
           {steps.map(([k,l,Icon,tone,n],i)=><span key={k} className="inline-flex items-center gap-1.5">{i>0&&<span aria-hidden="true">←</span>}<span className={'inline-flex items-center gap-1 rounded-lg px-2.5 py-1 '+tone}><Icon size={13}/>{l} <bdi className="rf-num">{n}</bdi></span></span>)}
+          {/* The funnel and the queue count different things unless both say their scope on the line: the funnel is
+              every loaded record, the queue is the records of the section being reviewed. Two numbers with one small
+              caveat below them read as a broken screen. */}
+          <span className="font-normal text-slate-500 dark:text-slate-400">من <bdi className="rf-num">{all.length}</bdi> سجل محمّل، مش إجمالي التاريخ</span>
         </div>})()}
 
       <div className="flex flex-wrap gap-1.5">
@@ -380,7 +406,8 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
         {msg && <p className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-night dark:text-mint">{msg}</p>}
 
         <div className="space-y-2">
-          <h3 className="text-xs font-bold text-slate-500">قائمة الانتظار للمراجعة والاعتماد ({visibleQueue.length})</h3>
+          <h3 className="text-xs font-bold text-slate-500">قائمة الانتظار للمراجعة والاعتماد ({visibleQueue.length} من {queue.length} محمّل في القسم ده)</h3>
+          {(()=>{const groups=sharedTopics(visibleQueue);if(!groups.length)return null;return <div className="rounded-xl border border-brand/30 bg-mint-wash/40 p-2 dark:bg-night"><p className="text-xs font-bold">مواضيع فيها أكتر من مصدر: قرار واحد لكل موضوع</p>{groups.map(group=><div key={group.key} className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs"><span className="min-w-0 break-words">{group.label} · {group.items.length} مصدر</span><button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={()=>setTopicReview(group)} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد الموضوع كله</button></div>)}</div>})()}
           {pageControls('radarQueue')}{visibleQueue.map(item => (
             <div key={item.id} className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-slate-200 p-3 text-xs dark:border-night-line">
               <div className="min-w-0 flex-1 space-y-1">

@@ -416,10 +416,18 @@ function AdminSession({s}){
       // none of those 100 land in "other" = records with a version minus the counted ones.
       userCounts:canReadUsers?async()=>{
         const since30=Timestamp.fromMillis(Date.now()-30*86400000)
-        const [all,active30,withVer,seed]=await Promise.all([cnt(col('users')),cnt(query(col('users'),where('lastSeen','>=',since30))),cnt(query(col('users'),where('appVersion','>=',''))),rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)])
+        const [all,active30,withVer,native,seed]=await Promise.all([cnt(col('users')),cnt(query(col('users'),where('lastSeen','>=',since30))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)])
         const names=[...new Set(seed.filter(v=>typeof v==='string'&&v))].slice(0,12)
         const counted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('appVersion','==',v)))})))
-        return {all,active30,withVer,versions:counted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n)}
+        // Installs are users.native (!!window.Capacitor?.isNativePlatform?.()), never platform: platform is parsed from the
+        // user agent, so it says "opened on an Android device", not "installed the app". Equality filters only here:
+        // equality plus a range on another field would need a composite index, deliberately not added.
+        const nativeCounted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('native','==',true),where('appVersion','==',v)))})))
+        // Web sessions are records with native false. NOT platform: platform is parsed from the user agent, so a record
+        // can be an install with a desktop user agent (62 of the 64 records on v2.10.48 are exactly that), and calling
+        // those web sessions would put a false number on the screen.
+        const webCounted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('native','==',false),where('appVersion','==',v)))})))
+        return {all,active30,withVer,native,versions:counted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),nativeVersions:nativeCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n),webVersions:webCounted.filter(r=>r.n>0).sort((a,b)=>b.n-a.n)}
       }:null,
       events:()=>rows(query(col('events'),where('ts','>=',LAUNCH_CUTOFF_DATE),orderBy('ts','desc'),limit(200)),x=>x.data()),
       redemptions:can(s,'settings')?()=>rows(query(col('promoRedemptions'),limit(100)),x=>x.data()):null,
@@ -893,7 +901,7 @@ function AdminSession({s}){
               </button>
               {openSet.dashTools&&<div className="mt-3 flex flex-wrap gap-2">
               {top&&<button className={btn+' bg-brand text-white'} onClick={exportFullDashboardJson}>تصدير ملخص الداشبورد (JSON)</button>}
-              {d.usersLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,['طريقة التسجيل','المنصة','الإصدار'],d.users.map(publicUserRow))}>تصدير ملخص المستخدمين (CSV)</button>}
+              {d.usersLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,['طريقة التسجيل','نظام جهاز آخر دخول','الإصدار'],d.users.map(publicUserRow))}>تصدير ملخص المستخدمين (CSV)</button>}
               {d.paymentsLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-payments-${today()}.csv`,['الباقة','الطريقة','المبلغ','العملة','الحالة'],d.payReqs.map(publicPaymentRow))}>تصدير ملخص المدفوعات (CSV)</button>}
               {can(s,'tickets')&&d.ticketsLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['الحالة'],d.tickets.map(publicTicketRow))}>تصدير ملخص التذاكر (CSV)</button>}
               {can(s,'settings')&&<button className={btn+' bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'} onClick={resetTestAnalytics}>تصفير ذروة المتصلين</button>}
@@ -1152,7 +1160,7 @@ function AdminSession({s}){
 
           {tab==='family'&&can(s,'catalog')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
-              <h2 className="font-bold text-sm">👶 إدارة إرشادات الأسرة والأطفال وتنبيهات الخزنة</h2>
+              <h2 className="font-bold text-sm">إدارة إرشادات الأسرة والأطفال وتنبيهات الخزنة</h2>
               {can(s,'settings')&&<VaultAlertSettings/>}
               <AdminFamilyGuides canEdit={can(s,'catalog')}/>
 
@@ -1271,7 +1279,7 @@ function AdminSession({s}){
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2 pt-1 border-t border-softgray/60 dark:border-night-line/60">
                   <div><label className="block text-[10px] font-bold text-slate-500 mb-1">أقل عدد حروف لليوزرنيم (3–10):</label><input type="number" min="3" max="10" className={inp} value={minUnameLen} onChange={e=>setMinUnameLen(e.target.value)}/></div>
-                  {can(s,'settings')&&<label className="grid gap-1 text-xs font-bold">تنبيهات انتهاء مستندات الخزنة بالأيام<input className={inp} dir="ltr" value={vaultDays} onChange={e=>setVaultDays(e.target.value)} placeholder="30,15,1,0"/></label>}
+                  {can(s,'settings')&&<label className="grid gap-1 text-xs font-bold">تنبيهات انتهاء مستندات الخزنة بالأيام<input className={inp} dir="ltr" value={vaultDays} onChange={e=>setVaultDays(e.target.value)} placeholder="30,15,1,0"/>{(()=>{const days=String(vaultDays||'').split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0);const eff=[...new Set(days.length?days:[30,15,1,0])].sort((a,b)=>b-a);const when=eff.map(d=>d===0?'يوم الانتهاء':`قبل ${d} يوم`);return <span className="text-[11px] font-normal leading-6 text-slate-500 dark:text-slate-400">{days.length?'':'الحقل فاضي، والقيمة الفعالة '}<bdi dir="ltr">{eff.join(', ')}</bdi> يوم: {when.join('، ')}.</span>})()}</label>}
                 </div>
                 <div className="pt-1 border-t border-softgray/60 dark:border-night-line/60 space-y-2">
                   <div className="flex items-center justify-between gap-2">

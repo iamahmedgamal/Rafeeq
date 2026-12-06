@@ -59,3 +59,6 @@ export const AUTOMATION_JOBS = [
   }
 ]
 export const IMPLEMENTED_AUTOMATION_JOBS=new Set(['source_health','data_watchdog','system_health','ai_usage_monitor','community_moderation','school_sync'])
+// No scheduler runs these, but a person feeds the queue by hand, so the card must not say «غير منفّذ»: that wording is
+// reserved for a job with no path at all. gov_radar's review queue is live and staffed, places_sync has no path.
+export const MANUAL_ONLY_AUTOMATION_JOBS=new Set(['gov_radar'])

@@ -6,7 +6,7 @@ import { collection, getDocsFromServer, limit, orderBy, query, startAfter, docum
 import { db } from './firebase'
 import { adminApi } from './admin/api'
 import { Button, Empty, PageHeader } from './admin/ui'
-import {IMPLEMENTED_AUTOMATION_JOBS} from './utils/automationJobs'
+import {IMPLEMENTED_AUTOMATION_JOBS,MANUAL_ONLY_AUTOMATION_JOBS} from './utils/automationJobs'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 const formatRunDate=value=>{try{const d=typeof value?.toDate==='function'?value.toDate():typeof value==='object'&&Number.isFinite(value?.seconds)?new Date(value.seconds*1000):new Date(value);return value&&Number.isFinite(d.getTime())?dmyTime(d):''}catch{return ''}}
 import { AUTOMATION_JOBS, runDeterministicWatchdog, VERIFIED_PORTAL_SOURCES as VERIFIED_SOURCES } from './utils/automationCatalog'
@@ -146,7 +146,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                     }`}
                   >
                     {enabled ? <ToggleRight size={14} /> : <ToggleLeft size={14} />}
-                    <span>{!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?'غير منفّذ':enabled ? 'الزر متاح' : 'الزر متوقف'}</span>
+                    <span>{!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?(MANUAL_ONLY_AUTOMATION_JOBS.has(job.id)?'يدوي فقط':'غير منفّذ'):enabled ? 'الزر متاح' : 'الزر متوقف'}</span>
                   </button>
                 </div>
                 <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{job.description}</p>
@@ -172,7 +172,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                   className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 sm:min-h-9"
                 >
                   <Play size={12} />
-                  <span>{denied?'يحتاج صلاحية القسم':isRunning ? 'جاري التنفيذ...' : !IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?'غير منفّذ':'تشغيل يدوي الآن'}</span>
+                  <span>{denied?'يحتاج صلاحية القسم':isRunning ? 'جاري التنفيذ...' : !IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?(MANUAL_ONLY_AUTOMATION_JOBS.has(job.id)?'يدوي فقط — الطابور بيتغذّى من الرادار':'غير منفّذ'):'تشغيل يدوي الآن'}</span>
                 </button>
               </div>
             </div>

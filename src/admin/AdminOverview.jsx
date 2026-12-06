@@ -43,6 +43,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const locks=useRef(new Set()),mounted=useRef(true)
   useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
   const [downloads,setDownloads]=useState({state:'not_requested',value:null})
+  const [publishedTags,setPublishedTags]=useState(null)
   const [androidRelease,setAndroidRelease]=useState(null)
   const [eventStatus,setEventStatus]=useState('not_requested')
   const [eventsStale,setEventsStale]=useState(false)
@@ -83,9 +84,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         setAndroidRelease(null);setDownloads({state:'loading',value:null})
         const [releaseResult,downloadResult]=await Promise.all([
           readAdminSource(async()=>{const response=await fetch(apiUrl('/api/account?action=android_release'));if(!response.ok)throw {status:response.status};const value=await response.json();if(!validAndroidRelease(value))throw {code:'invalid-response'};return value}),
-          readAdminSource(async()=>{const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100');if(!response.ok)throw {status:response.status};return apkDownloadsSince(await response.json(),LAUNCH_DOWNLOAD_CUTOFF_MS)})
+          readAdminSource(async()=>{const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100');if(!response.ok)throw {status:response.status};const list=await response.json();return {sum:apkDownloadsSince(list,LAUNCH_DOWNLOAD_CUTOFF_MS),tags:list.map(row=>String(row?.tag_name||'').replace(/^v/,'')).filter(Boolean)}})
         ])
-        if(mounted.current){setAndroidRelease(releaseResult.value);setDownloads(downloadResult)}
+        if(mounted.current){setAndroidRelease(releaseResult.value);setDownloads(downloadResult.state==='ready'&&downloadResult.value?{state:'ready',value:downloadResult.value.sum}:downloadResult);setPublishedTags(downloadResult.state==='ready'&&downloadResult.value?downloadResult.value.tags:null)}
         result={state:'settled',value:null}
       }
     }catch{result={state:'error',value:null}}
@@ -141,6 +142,32 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
     if (!uc) return null
     return { old: uc.versions.filter(r => older(r.v)).reduce((a, r) => a + r.n, 0), of: uc.versions.reduce((a, r) => a + r.n, 0) }
   }, [uc, androidRelease])
+  // Latest published version against the one before it. Installs only, from the same userCounts load the bars use,
+  // so the headline and the foot are two readings of one field set and cannot disagree. Web sessions are their own
+  // number: a session is not an install, and mixing them is how this screen once reported visitors as phones.
+  const versionCompare = useMemo(() => {
+    if (!uc?.nativeVersions?.length) return null
+    const key = v => String(v || '').split('.').map(n => parseInt(n, 10) || 0)
+    const cmp = (a, b) => { const A = key(a), B = key(b); for (let i = 0; i < Math.max(A.length, B.length); i++) { const d = (A[i] || 0) - (B[i] || 0); if (d) return d } return 0 }
+    const latestV = String(androidRelease?.version || '')
+    const rows = uc.nativeVersions.filter(r => r && r.n > 0)
+    const latest = latestV ? rows.find(r => r.v === latestV) : null
+    const below = rows.filter(r => !latestV || cmp(r.v, latestV) < 0).sort((a, b) => cmp(b.v, a.v))
+    const named = rows.reduce((a, r) => a + r.n, 0)
+    const web = (uc.webVersions || []).find(r => r.v === latestV)
+    return { latestV, latestCount: latest ? latest.n : null, previous: below[0] || null, installs: uc.native ?? null, other: uc.native == null ? null : Math.max(0, uc.native - named), webLatest: web ? web.n : null }
+  }, [uc, androidRelease])
+  // A version people report that no release ever published. The release list this screen already fetches decides it,
+  // and the row stays visible on the card instead of shrinking into a footnote.
+  const unpublishedVersion = useMemo(() => {
+    if (!uc || !Array.isArray(publishedTags) || !publishedTags.length) return null
+    const rows = (uc.versions || []).filter(r => r && r.n > 0 && !publishedTags.includes(String(r.v)))
+    if (!rows.length) return null
+    const top = [...rows].sort((a, b) => b.n - a.n)[0]
+    const web = (uc.webVersions || []).find(r => r.v === top.v)
+    const install = (uc.nativeVersions || []).find(r => r.v === top.v)
+    return { v: top.v, n: top.n, web: web ? web.n : null, installs: install ? install.n : null }
+  }, [uc, publishedTags])
   const sampleCount = provider => d.usersLoaded ? users.filter(u => providerOf(u) === provider).length : null
   const providerCount = provider => authStats?.byProvider ? authStats.byProvider[provider] ?? 0 : sampleCount(provider)
   const googleAccountsCount = providerCount('google.com')
@@ -241,8 +268,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       <div className="mt-4"><ActivityTimeline events={events===undefined?null:events} state={sourceMessage(eventStatus)} /></div>
 
       <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <Card title="المنصة" subtitle={usersCapped ? 'المسجلين من الإطلاق، وصلنا لحد 1000 سجل' : 'كل المسجلين من الإطلاق'}>{d.usersLoaded ? <BarList items={platforms} total={users.length} scaleToTotal /> : <Empty title={status('users')} />}</Card>
-        <Card title="إصدارات التطبيق المستخدمة" subtitle="معدود على الخادم لكل إصدار، من كل السجلات. «غير ذلك» = الباقي">{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{outdated.old} من {outdated.of} على إصدار أقدم من <bdi dir="ltr">v{androidRelease.version}</bdi></p>}{uc ? <BarList items={versions} total={uc.withVer} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('userCounts')} />}</Card>
+        <Card title="نظام جهاز آخر دخول" subtitle={'مقروء من تعريف المتصفح وقت آخر ظهور، مش من التطبيق المثبّت. مثبّت ولا لأ له كارت لوحده. ' + (usersCapped ? 'المسجلين من الإطلاق، وصلنا لحد 1000 سجل' : 'كل المسجلين من الإطلاق')}>{d.usersLoaded ? <BarList items={platforms} total={users.length} scaleToTotal /> : <Empty title={status('users')} />}</Card>
+        <Card title="التطبيق مثبّت على الجهاز" subtitle={uc ? `من ${fmtNum(uc.all)} سجل، بالحقل native اللي التطبيق بيكتبه بنفسه` : undefined}>{uc ? <BarList sort={false} items={[{ label: 'مثبّت عليه التطبيق', value: uc.native }, { label: 'جلسة ويب أو متصفح', value: Math.max(0, uc.all - uc.native) }]} total={uc.all} scaleToTotal /> : <Empty title={status('userCounts')} />}</Card>
+        <Card title="إصدارات التطبيق المستخدمة" subtitle="معدود على الخادم لكل إصدار. الرقم هنا تثبيتات التطبيق، وجلسات الويب ليها رقم لوحدها. «غير ذلك» = الباقي">{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{outdated.old} من {outdated.of} على إصدار أقدم من <bdi dir="ltr">v{androidRelease.version}</bdi></p>}{unpublishedVersion && <p data-testid="unpublished-version" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><bdi dir="ltr">v{unpublishedVersion.v}</bdi> مش إصدار منشور على GitHub، و{fmtNum(unpublishedVersion.n)} سجل بيقولوا إنهم عليه{unpublishedVersion.installs != null ? `، منهم ${fmtNum(unpublishedVersion.installs)} سجل مثبّت عليه التطبيق` : ''}{unpublishedVersion.web ? ` و${fmtNum(unpublishedVersion.web)} جلسة ويب` : ''}. السجل بيقول إصدار مش موجود في الإصدارات، فده محتاج مراجعة مش تفسير.</p>}{versionCompare && <p data-testid="version-compare" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold leading-6 dark:bg-night">التطبيق على آخر إصدار مقابل اللي قبله: <bdi dir="ltr">{versionCompare.latestCount == null ? '—' : fmtNum(versionCompare.latestCount)} / {versionCompare.previous ? fmtNum(versionCompare.previous.n) : '—'}</bdi> — آخر إصدار <bdi dir="ltr">{versionCompare.latestV ? `v${versionCompare.latestV}${versionCompare.latestCount == null ? ' مش مسجل في العينة' : ''}` : 'مش محمّل'}</bdi> مقابل <bdi dir="ltr">{versionCompare.previous ? `v${versionCompare.previous.v}` : 'إصدار أقدم مش مسجل'}</bdi>. من {versionCompare.installs == null ? 'السجلات المثبّت عليها التطبيق' : fmtNum(versionCompare.installs) + ' سجل مثبّت عليه التطبيق'}{versionCompare.other ? `، منهم ${fmtNum(versionCompare.other)} على إصدارات تانية` : ''}. جلسات الويب (native false) مش محسوبة هنا{versionCompare.webLatest != null ? `: على آخر إصدار ${fmtNum(versionCompare.webLatest)} جلسة` : ''}.</p>}{uc ? <BarList items={versions} total={uc.withVer} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('userCounts')} />}</Card>
         <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
           <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
             { label: `نقرات تحميل من الموقع ضمن أحدث ${eventsCap} حدث / 90 يوم`, value: Array.isArray(events)?countSince(events.filter(e=>isDownloadClick(e.p)),e=>e.ts,90*DAY,metricNow):null },
