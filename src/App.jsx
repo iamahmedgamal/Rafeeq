@@ -1341,6 +1341,9 @@ export default function SuperApp({theme,setTheme}){
     if(id==='products')setProductQuery(worshipIntent?.query||'')
     if(id==='schools')setSchoolQuery(worshipIntent?.query||'')
     if(id==='transit')setTransitFocus(worshipIntent||null)
+    // Opening the section without naming a service means the hub. Clearing here is what makes the home card
+    // land on the list even when a notification or the schools screen left a service pending.
+    if(id==='services')setTargetSvc(worshipIntent?.service||null)
     if(id==='worship'&&worshipIntent?.sub){
       setWorshipSub(worshipIntent.sub)
       queueWorshipIntent(worshipIntent)
@@ -1599,7 +1602,7 @@ export default function SuperApp({theme,setTheme}){
         <button type="button" className="rounded-xl bg-brand px-4 py-2 font-bold text-white" onClick={()=>openPortal('home')}>{t('home')}</button>
       </section>}
       {activePane&&<>
-      {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} searchSections={HOME_CARDS.map(x=>({id:x.id,title:lang==='en'?(t('card_'+x.id+'_t')||x.t):x.t,desc:x.t+' '+x.d}))} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>{setTargetSvc(id);openPortal('services')}} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} onAddExpense={()=>{openPortal('expenses');setExpenseAdd(true)}} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
+      {tab==='home'&&<HomeHub live={live} cards={HOME_CARDS} SearchComponent={GlobalSearch} searchSections={HOME_CARDS.map(x=>({id:x.id,title:lang==='en'?(t('card_'+x.id+'_t')||x.t):x.t,desc:x.t+' '+x.d}))} setWorshipSub={setWorshipSub} openPortal={openPortal} openService={id=>openPortal('services',{service:id})} visited={visited} recent={recentTabs} openTour={()=>setTour(true)} onAddExpense={()=>{openPortal('expenses');setExpenseAdd(true)}} disabledTabs={(remoteCfg?.disabledTabs||[]).filter(id=>!live?.cards?.some(row=>row.id===id&&row.state))} t={t} lang={lang} remoteCfg={remoteCfg}/>}
       {tab==='services'&&<Services initialId={targetSvc} onClearInitial={()=>setTargetSvc(null)} remoteCfg={remoteCfg} onOpenCommunity={()=>openCommunityRoom('services')} lang={lang}/>}
       {tab==='transit'&&<Transit onOpenCommunity={()=>openCommunityRoom('transit')} remoteCfg={remoteCfg} lang={lang} focus={transitFocus} onConsumeFocus={()=>setTransitFocus(null)}/>}
       {HEALTH_FEATURES&&tab==='family'&&<Family policy={policy} onOpenCommunity={()=>openCommunityRoom('family')} onOpenExpenses={()=>{setTab('expenses');ls.set('rfq_last_tab','expenses')}} lang={lang}/>}
@@ -1610,7 +1613,7 @@ export default function SuperApp({theme,setTheme}){
       {tab==='vault'&&<Vault policy={policy} remoteCfg={remoteCfg} lang={lang}/>}
       {tab==='cards'&&<CardsGallery key={cardId} initialId={cardId} lang={lang} title={section.title}/>}
       {tab==='products'&&<ProductsDirectory lang={lang} title={section.title} initialQuery={productQuery} onConsumeInitialQuery={()=>setProductQuery('')}/>}
-      {tab==='schools'&&<Schools onOpenService={id=>{setTargetSvc(id);openPortal('services')}} lang={lang} initialQuery={schoolQuery} onConsumeInitialQuery={()=>setSchoolQuery('')}/>}
+      {tab==='schools'&&<Schools onOpenService={id=>openPortal('services',{service:id})} lang={lang} initialQuery={schoolQuery} onConsumeInitialQuery={()=>setSchoolQuery('')}/>}
       
       {tab==='abroad'&&<Abroad lang={lang} initialSection={abroadSection} initialCountry={visaCountry} onOpenSupport={visible('suggest')?()=>openPortal('suggest'):undefined}/>}
       {['services','transit','schools','abroad'].includes(tab)&&<IndependenceBanner lang={lang} className="mt-6"/>}
