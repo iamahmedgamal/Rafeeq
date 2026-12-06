@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Compass } from 'lucide-react'
 import { qiblaCardState } from '../utils/qiblaCard.js'
+import { declinationDeg } from '../utils/geomag.js'
 
 // The card draws the needle from the same bearing the sentence states. When the device reports no heading, or
 // the permission is refused, or the heading goes stale, it draws no needle at all and says why: a still needle
@@ -54,10 +55,21 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
     }
   }, [])
 
+  // The declination is computed from the field model for the place the card is showing, once per place rather
+  // than once per second. null means the model does not cover this date, and then the card names magnetic north
+  // instead of pretending the correction happened.
+  const declination = useMemo(() => {
+    const m = String(coordTag || '').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/)
+    if (!m) return null
+    const d = declinationDeg(Number(m[1]), Number(m[2]))
+    return Number.isFinite(d) ? d : null
+  }, [coordTag])
+
   const state = qiblaCardState({
     coordTag,
     heading: permission === 'granted' ? heading : null,
-    headingAt: permission === 'granted' ? headingAt : null
+    headingAt: permission === 'granted' ? headingAt : null,
+    declinationDeg: declination
   })
   if (!state.ok) return null
   const sentence = en ? state.sentenceEn : state.sentenceAr
