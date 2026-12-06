@@ -7,6 +7,7 @@ import '@fontsource/alexandria/arabic-700.css'
 import '@fontsource/alexandria/latin-400.css'
 import '@fontsource/alexandria/latin-700.css'
 import RafeeqRoot from './RafeeqRoot'
+import {syncEgyptMonths} from './utils/hijriMonthsSync'
 import './index.css'
 import './motion/motion.css'
 import {installChunkReload} from './utils/chunkReload'
@@ -16,4 +17,10 @@ initMotion()
 const isCapNative=!!(typeof window!=='undefined'&&window.Capacitor?.isNativePlatform?.());
 if(import.meta.env.VITE_LANDING_ONLY==='1'&&'serviceWorker' in navigator)addEventListener('load',()=>Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('rafeeq-')).map(k=>caches.delete(k)))),navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.filter(r=>r.active?.scriptURL.endsWith('/sw.js')).map(r=>r.unregister()))) ]).catch(()=>{}))
 if(import.meta.env.VITE_LANDING_ONLY!=='1'&&!isCapNative&&'serviceWorker' in navigator&&import.meta.env.PROD)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))
-createRoot(document.getElementById('root')).render(<RafeeqRoot/>)
+// The month file the dashboard writes has to land in the key the date code already merges, or a month set by hand
+// never reaches a phone. Paint first and paint once more only when the file actually landed, so a slow read never
+// holds up the first screen and a failed one leaves the bundled table exactly as it was.
+const root=createRoot(document.getElementById('root'))
+const paint=()=>root.render(<RafeeqRoot/>)
+paint()
+syncEgyptMonths().then(result=>{if(result.updated)paint()}).catch(()=>{})
