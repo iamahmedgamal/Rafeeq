@@ -3,7 +3,9 @@ import { ageLabel, isStale } from './summaryModel.js'
 
 const fmt = v => (v == null ? '—' : fmtNum(v))
 // Cached numbers with an honest "last updated" line. Never replaces live data; it only fills the gap when live reads are off.
-export default function SummaryStrip({ summary, state, onRefresh }) {
+// No refresh control: the server builds this snapshot on a schedule and the dashboard only reads it, so a button here
+// could not re-run the aggregation and would promise an update it cannot make. The label says where the numbers come from.
+export default function SummaryStrip({ summary, state }) {
   if (!summary) {
     return (
       <Card className="mb-4"><p role="status" className="text-sm text-slate-500 dark:text-slate-400">
@@ -19,9 +21,8 @@ export default function SummaryStrip({ summary, state, onRefresh }) {
           <div key={label}><p className="text-xs text-slate-500 dark:text-slate-400">{label}</p><p className="rf-num text-xl font-bold">{fmt(v)}</p></div>))}
       </div>
       <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <span>حسابات الدخول: آخر تحديث {ageLabel(summary)}</span>
+        <span>الأرقام من آخر قراءة محفوظة، آخر تحديث {ageLabel(summary)}</span>
         {stale && <Badge tone="warn">قديم</Badge>}
-        {onRefresh && <button type="button" className="underline" onClick={onRefresh}>إعادة قراءة الملخص</button>}
       </p>
     </Card>)
 }
