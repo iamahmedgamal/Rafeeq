@@ -28,6 +28,7 @@ import {
   surahForPage
 } from '../utils/mushafCache'
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
+import QiblaCard from './QiblaCard'
 import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, getNotificationPermissionState, requestAllNotificationPermissions, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils/nativeSystem'
 import { registerNativePushToken } from '../firebase'
@@ -1443,6 +1444,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             </details>
           </div>
+          <QiblaCard coordTag={prayers?.coordTag || ''} lang={lang} />
         </div>
       )}
 

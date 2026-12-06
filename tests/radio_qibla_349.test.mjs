@@ -1,12 +1,27 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { qiblaCardState } from '../src/utils/qiblaCard.js'
 
 const read = f => fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8')
 
-test('Qibla card is not shipped (no live compass proven on a device)', () => {
-  assert.ok(!fs.existsSync(new URL('../src/components/QiblaCard.jsx', import.meta.url)))
-  assert.ok(!read('src/components/Worship.jsx').includes('QiblaCard'))
+// This guard used to assert the opposite - that no qibla card exists at all - because a card could have shown
+// a wrong needle. It ships now because the card draws no needle at all when there is no heading, and says why
+// in the same sentence as the number. Three facts behind it: Ahmed asked for a qibla card; the no-heading
+// behaviour is what made it safe to ship; and no live compass has been proven on a device yet, so the needle
+// itself is unproven on hardware even though the bearing is not.
+test('Qibla card ships with a bearing, and never a needle without a heading', () => {
+  assert.ok(fs.existsSync(new URL('../src/components/QiblaCard.jsx', import.meta.url)), 'the card exists')
+  assert.ok(read('src/components/Worship.jsx').includes('QiblaCard'), 'it sits on the prayers screen')
+  const card = read('src/components/QiblaCard.jsx')
+  assert.match(card, /state\.bearing/, 'it renders the bearing as a number')
+  assert.match(card, /state\.mode === 'needle'/, 'the needle is conditional, never unconditional')
+  const withHeading = qiblaCardState({ coordTag: '30.0444,31.2357', heading: 100, headingAt: 1000, now: 1500 })
+  const without = qiblaCardState({ coordTag: '30.0444,31.2357' })
+  assert.equal(withHeading.mode, 'needle')
+  assert.equal(without.mode, 'no-heading')
+  assert.equal(without.rotationDeg, null)
+  assert.ok(without.sentenceAr.includes(`${without.bearing}°`), 'no heading still shows the angle')
 })
 
 test('radio: native start resets the shared state and the page ignores a stale failed read', () => {
