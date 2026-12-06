@@ -26,7 +26,9 @@ const rel = v => {
 export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false }) {
   const metricNow = useMetricClock()
   const [q, setQ] = useState('')
-  const [prov, setProv] = useState('google.com')
+  // Opens on everyone. A provider filter that starts applied makes six Google accounts read as the whole population
+  // while the strip above says 426, and the only hint is a select box. The filter is still one click away.
+  const [prov, setProv] = useState('all')
   const { summary, state: summaryState } = useAdminSummary()
   const [seg, setSeg] = useState('all')
   const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
@@ -79,7 +81,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
             <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو البريد أو معرّف المستخدم" className={inputCls + ' ps-9'} />
           </div>
           <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-auto min-w-[170px]')} aria-label="طريقة التسجيل">
-            <option value="google.com">حسابات Google (الافتراضي)</option><option value="all">كل طرق التسجيل</option>
+            <option value="all">كل طرق التسجيل</option><option value="google.com">حسابات Google بس</option>
             {Object.entries(PROVIDER_LABELS).filter(([k]) => k !== 'google.com').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
           </select>
           <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
