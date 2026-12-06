@@ -632,7 +632,18 @@ export async function autoScheduleStartupReminders(customTemplates=null) {
   try {
     if(!await clearObsoleteGpsPrayerNotifications())return false
     if(await getNotificationPermissionState()!=='granted')return false
-    const {snapshot:parsed,calendar}=readCachedPrayerSchedule()
+    let {snapshot:parsed,calendar}=readCachedPrayerSchedule()
+    // A settings toggle must never no-op silently. A device that never opened the prayer screen has no
+    // cached snapshot, so resolve the saved location and fetch the schedule once before giving up.
+    if (!upcomingPrayerDays(calendar).length && !(parsed?.dateKey===localDateKey(new Date(),parsed?.timezone||'Africa/Cairo')&&parsed?.timings)) {
+      try {
+        const { loadPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, savePrayerSchedule } = await import('./prayerSchedule.js')
+        const country=prayerCountryPreference()
+        const location=prayerLocation(prayerCityPreference(),null,country==='EG'?'':country,country==='EG'?'':prayerCountryCityPreference())
+        const next=await loadPrayerSchedule(location)
+        if (next?.snapshot?.timings) { savePrayerSchedule(next); parsed=next.snapshot; calendar=next.calendar||[] }
+      } catch {}
+    }
     if (upcomingPrayerDays(calendar).length) await scheduleWorshipNotifications(parsed?.timings||{},calendar,parsed||{})
     else if (parsed?.dateKey===localDateKey(new Date(),parsed?.timezone||'Africa/Cairo')&&parsed?.timings) await scheduleWorshipNotifications(parsed.timings,[],parsed)
     else await stopWorshipNotifications()

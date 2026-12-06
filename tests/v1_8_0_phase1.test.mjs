@@ -137,8 +137,11 @@ test('V1.8.0 Full Suite: Automation Center (8 jobs), Controlled Radar Workflow, 
 
 test('V1.8.0 Polish: Mushaf Direct Image Candidates & Long-Press, Say Expense Parser, APK versionCode 201, SuperJet & EgyptSchools', () => {
   const cands = mushafDirectImageCandidates(1)
-  assert.equal(cands.length, 4)
-  assert.ok(cands[0].includes('page001.png') && cands[1].includes('001.png'))
+  // cdn.islamic.network's image path answers 403 for every page (checked 07/12/2026), so the chain now
+  // leads with the mirror that actually serves PNGs and the two SVG sources close it: three, not four.
+  assert.equal(cands.length, 3)
+  assert.ok(cands[0].includes('001.png') && !cands[0].includes('page001.png'))
+  assert.ok(cands[1].includes('001.svg') && cands[2].includes('001.svg'))
 
   const worshipSrc = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
   assert.ok(worshipSrc.includes('startLongPressAyah') && worshipSrc.includes('mushafDirectImageCandidates'))

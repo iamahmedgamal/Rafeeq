@@ -180,6 +180,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [reciter, setReciter] = useState(() => ls.get('rafeeq_reciter') || RECITERS[0].id)
   const [playMode, setPlayMode] = useState(() => ls.get('rafeeq_quran_play_mode') || 'page')
   const [playingAudio, setPlayingAudio] = useState(false)
+  const [audioErr, setAudioErr] = useState('')
   const [activeAyahIdx, setActiveAyahIdx] = useState(0)
   const [autoAdvancePage, setAutoAdvancePage] = useState(false)
   const quranAudioRef = useRef(null)
@@ -382,10 +383,32 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     return () => ctrl.abort()
   }, [tafsirOpen, page, tafsirEdition])
 
+  // Native playback goes through RafeeqAudioService (the same foreground service the radio uses), so a
+  // recitation keeps playing with the screen off. The WebView <audio> element stays as the web fallback.
+  const nativeMedia = () => (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.MediaNotif : null)
+
   const playSpecificAyah = async (ayahObj, idx = 0, mode = 'page') => {
-    if (!quranAudioRef.current || !ayahObj) return
+    if (!ayahObj) return false
     const urls = buildEveryAyahUrls(reciter, ayahObj.sura || surahForPage(page), ayahObj.n || 1)
     setActiveAyahIdx(idx)
+    setAudioErr('')
+    const native = nativeMedia()
+    if (native?.playUrl) {
+      try {
+        await native.playUrl({
+          url: urls[0],
+          title: `${ayahObj.surah || curSurahName} — آية ${ayahObj.n}`,
+          artist: RECITERS.find(r => r.id === reciter)?.name || 'رفيق',
+          alternatives: urls.slice(1),
+          live: false
+        })
+        playingModeRef.current = mode
+        setPlayingAudio(true)
+        saveAudioResume({ page, ayah: ayahObj.n, surah: ayahObj.sura, surahName: ayahObj.surah || curSurahName, mode: 'page', reciter })
+        return true
+      } catch {}
+    }
+    if (!quranAudioRef.current) return false
     for (const u of urls) {
       try {
         quranAudioRef.current.src = u
@@ -411,6 +434,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     }
     setPlayingAudio(false)
     syncMediaPlaybackNotif(false)
+    setAudioErr('مقدرتش أشغّل التلاوة. اتأكد من اتصالك بالنت وحاول تاني.')
     return false
   }
 
@@ -502,6 +526,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   const toggleSurahAudio = async () => {
     if (playingAudio) {
+      nativeMedia()?.stopNative?.().catch(() => {})
       quranAudioRef.current?.pause()
       setPlayingAudio(false)
       syncMediaPlaybackNotif(false)
@@ -509,6 +534,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       return
     }
     if (!quranAudioRef.current) return
+    setAudioErr('')
 
     if (playMode === 'page') {
       let meta = pageMeta?.page === page ? pageMeta : null
@@ -526,7 +552,18 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     // Fallback or explicit 'surah' mode: play the Surah of the current page
     const sNum = topSurah || (pageMeta?.page === page ? pageMeta?.surahNum : 0) || surahForPage(page) || 1
     const baseUrl = RECITER_URLS[reciter]
-    quranAudioRef.current.src = baseUrl ? `${baseUrl}/${String(sNum).padStart(3, '0')}.mp3` : `${WORSHIP_META.audioCdn}/${sNum}.mp3`
+    const surahUrl = baseUrl ? `${baseUrl}/${String(sNum).padStart(3, '0')}.mp3` : `${WORSHIP_META.audioCdn}/${sNum}.mp3`
+    const nativeSurah = nativeMedia()
+    if (nativeSurah?.playUrl) {
+      try {
+        await nativeSurah.playUrl({ url: surahUrl, title: curSurahName || 'تلاوة القرآن الكريم', artist: RECITERS.find(r => r.id === reciter)?.name || 'رفيق', live: false })
+        playingModeRef.current = 'surah'
+        setPlayingAudio(true)
+        saveAudioResume({ page, surah: sNum, surahName: curSurahName, mode: 'surah', reciter })
+        return
+      } catch {}
+    }
+    quranAudioRef.current.src = surahUrl
     quranAudioRef.current.play().then(() => {
       playingModeRef.current = 'surah'
       setPlayingAudio(true)
@@ -543,7 +580,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           navigator.mediaSession.setActionHandler('stop', () => { quranAudioRef.current?.pause(); setPlayingAudio(false); syncMediaPlaybackNotif(false) })
         } catch {}
       }
-    }).catch(() => { setPlayingAudio(false); syncMediaPlaybackNotif(false) })
+    }).catch(() => { setPlayingAudio(false); syncMediaPlaybackNotif(false); setAudioErr('مقدرتش أشغّل التلاوة. اتأكد من اتصالك بالنت وحاول تاني.') })
   }
 
   const handleAudioEnded = () => {
@@ -562,6 +599,17 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     setPlayingAudio(false)
     syncMediaPlaybackNotif(false)
   }
+
+  // The native service reports the end of a track from outside React; this keeps the handler fresh
+  // (page, pageMeta, active ayah) instead of the copy captured when the screen first mounted.
+  useEffect(() => {
+    const mn = nativeMedia()
+    if (!mn?.addListener) return
+    let handle = null
+    let live = true
+    Promise.resolve(mn.addListener('ended', () => handleAudioEnded())).then(h => { if (live) handle = h; else h?.remove?.() }).catch(() => {})
+    return () => { live = false; try { handle?.remove?.() } catch {} }
+  }, [page, pageMeta, activeAyahIdx])
 
   useEffect(() => {
     if (sub !== 'prayers') return
@@ -1153,6 +1201,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }
 
   return <>
+    {audioErr && <p role="status" className="mb-2 text-center text-xs font-bold text-amber-600">{audioErr}</p>}
     <audio ref={quranAudioRef} preload="none" onEnded={handleAudioEnded} />
         <audio ref={radioRef} preload="none" onError={() => {
           if (!radioLoading && radioOn) {

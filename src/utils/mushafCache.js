@@ -333,7 +333,7 @@ export async function clearMushafCache() {
 export function mushafDirectImageCandidates(page) {
   const p3 = pad3(page)
   return [
-    mushafPngUrl(page),
+    // cdn.islamic.network images answer 403 for every page (checked 07/12/2026); lead with a mirror that serves PNGs.
     `https://raw.githubusercontent.com/govarjabbar/Quran-PNG/master/${p3}.png`,
     mushafSvgUrl(page),
     mushafSvgFallbackUrl(page)
