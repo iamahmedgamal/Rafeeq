@@ -1,5 +1,5 @@
 import {dmy} from './dateFormat.js'
-import {ENR_SAMPLE_FARES} from '../data/enrSampleFares.js'
+import {ENR_SAMPLE, ENR_SAMPLE_FARES, ENR_SAMPLE_FARES_SOURCED} from '../data/enrSampleFares.js'
 import {ENR_TIME_CONFLICTS_1124,ENR_CONFLICT_DATES} from '../data/enrTimeConflicts.js'
 
 const DIGITS=/[٠-٩]/g
@@ -27,7 +27,7 @@ export function enrSampleFor(train,allTrains=[]){
   const from=cityOf(stops[0])
   const appDep=toMinutes(train.dep)
   const legs=[]
-  for(const [pf,pt,pno,pdep,ptype,classes] of ENR_SAMPLE_FARES){
+  for(const {from:pf,to:pt,trainNo:pno,departure:pdep,portalTrainType:ptype,classes,tripDate,datasetReadOn} of ENR_SAMPLE_FARES_SOURCED){
     if(pno!==no||pf!==from)continue
     if(!stops.some((s,i)=>i>0&&cityOf(s)===pt))continue
     // The sample did not record a departure for some rows. The train number, origin and destination
@@ -37,9 +37,45 @@ export function enrSampleFor(train,allTrains=[]){
     if(!depKnown&&allTrains.some(o=>o!==train&&trainNumber(o?.no)===no&&cityOf(o?.stops?.[0])===from&&(o.stops||[]).some((s,i)=>i>0&&cityOf(s)===pt)))continue
     const gap=depKnown&&appDep!=null?Math.abs(toMinutes(pdep)-appDep):0
     if(depKnown&&(appDep==null||gap>MAX_DEP_GAP_MIN))continue
-    legs.push({to:pt,dep:pdep,type:ptype,classes,depKnown,depDiffers:depKnown&&gap>0})
+    // The dates ride on the row, not on the dataset: a leg can only claim the read that produced its own row.
+    legs.push({to:pt,dep:pdep,type:ptype,classes,depKnown,depDiffers:depKnown&&gap>0,tripDate:String(tripDate||''),observedOn:String(datasetReadOn||'')})
   }
   return legs.length?legs:null
+}
+
+// The distinct (trip date, read date) pairs actually present in a set of rows or legs. A pair only
+// exists if the row it came from carries both dates; nothing is inherited from a dataset scalar.
+export function enrSampleDatePairs(rows){
+  const seen=new Map()
+  for(const r of rows||[]){
+    const t=r&&r.tripDate, o=r&&r.observedOn
+    if(!t||!o)continue
+    const k=String(t)+'|'+String(o)
+    if(!seen.has(k))seen.set(k,{tripDate:String(t),observedOn:String(o)})
+  }
+  return [...seen.values()]
+}
+
+// The date line for a block of sample legs, derived from the legs on screen. One read prints one
+// pair; a block that mixes reads names every pair it shows.
+export function enrSampleDateLine(legs){
+  const pairs=enrSampleDatePairs(legs)
+  if(!pairs.length)return ''
+  const join=arr=>arr.map(dmy).join(' و ')
+  const trips=[...new Set(pairs.map(p=>p.tripDate))]
+  const reads=[...new Set(pairs.map(p=>p.observedOn))]
+  return pairs.length===1
+    ? `رحلة ${dmy(trips[0])}، اتراجعت ${dmy(reads[0])}.`
+    : `رحلات ${join(trips)}، اتراجعت ${join(reads)}.`
+}
+
+// The same span, phrased for the source sentence that describes the whole sample set. Derived from
+// the rows, so a set that ever mixes reads says so instead of naming one date for all of them.
+export function enrSampleSetSpan(rows){
+  const pairs=enrSampleDatePairs(rows||ENR_SAMPLE_FARES_SOURCED.map(r=>({tripDate:r.tripDate,observedOn:r.datasetReadOn})))
+  if(!pairs.length)return ''
+  const span=p=>`يوم ${dmy(p.observedOn)} لرحلة ${dmy(p.tripDate)}`
+  return pairs.length===1?span(pairs[0]):pairs.map(span).join('، و')
 }
 
 export const formatEnrClasses=classes=>classes.map(([label,fare])=>`${label}: ${Number(fare).toLocaleString('en-US')} ج`).join(' · ')

@@ -21,7 +21,7 @@ import { trEn } from '../utils/i18nContent'
 import { getCurrentCoords } from '../utils/location'
 import { nearestAcross, distanceLabel } from '../utils/nearest'
 import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod, trainLeg } from '../utils/catalogBrowse'
-import {enrSampleFor,enrSampleNote,enrRecordFlag} from '../utils/enrSample'
+import {enrSampleFor,enrSampleNote,enrRecordFlag,enrSampleDateLine,enrSampleSetSpan} from '../utils/enrSample'
 import {ENR_SAMPLE} from '../data/enrSampleFares'
 import { useEffect, useRef, useState } from 'react'
 import { buildRouteShareCard, shareTextCard } from '../utils/shareCard'
@@ -643,14 +643,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           return <div className="space-y-1 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
             <p className="font-bold">عينة أسعار من موقع الحجز الرسمي</p>
             {sample.map(l=><p key={l.to} className="leading-5">إلى {l.to}: {l.classes.map(([label,fare],i)=><span key={label}>{i>0&&' · '}<bdi dir="ltr">{label}: {Number(fare).toLocaleString('en-US')}</bdi> ج</span>)}{l.dep?` · قيام ${l.dep} حسب الموقع`:''}{l.depDiffers?` (موعد الدليل ${t.dep}، راجع الفرق قبل السفر)`:''}</p>)}
-            <p className="leading-5 text-slate-600 dark:text-slate-300">رحلة {dmy(ENR_SAMPLE.tripDate)}، اتراجعت {dmy(ENR_SAMPLE.observedOn)}. {dmy(ENR_SAMPLE.note)}. ده مش سعر ثابت، راجع الموقع الرسمي قبل الحجز.</p>
+            <p className="leading-5 text-slate-600 dark:text-slate-300">{enrSampleDateLine(sample)} {ENR_SAMPLE.note}. ده مش سعر ثابت، راجع الموقع الرسمي قبل الحجز.</p>
             {enrSampleNote(t)&&<p data-testid="enr-conflict-note" className="leading-5 text-amber-700 dark:text-amber-300">{enrSampleNote(t)}</p>}
             <a href={ENR_SAMPLE.source} target="_blank" rel="noreferrer" className="font-bold text-brand dark:text-mint">موقع الحجز الرسمي</a>
           </div>
         })()}
       </div>)}
       {TRANSIT_SOURCES.rail.verifiedAt&&<p data-testid="transit-data-date" className="px-2 text-xs text-slate-500 dark:text-slate-400">{TRANSIT_SOURCES.rail.verifiedAt.startsWith("غير") ? "بيانات " + TRANSIT_SOURCES.rail.verifiedAt.replace("غير مؤكد ","(غير مؤكدة) ").replace(/[()]/g,"") : "بيانات " + TRANSIT_SOURCES.rail.verifiedAt}</p>}
-      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><CatalogEvidence record={TRANSIT_SOURCES.rail} lang={lang}/><p className="mt-1">المصدر: {TRANSIT_SOURCES.rail.source}. الأسعار والمواعيد في القائمة مش متراجعة كلها: القطارات اللي عليها «عينة أسعار» بس اتطابقت مع موقع الحجز يوم {dmy(ENR_SAMPLE.observedOn)} لرحلة {dmy(ENR_SAMPLE.tripDate)}، وباقي الأسعار والمواعيد محتاجة تأكيد. {TRANSIT_SOURCES.rail.note}</p></details>
+      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><CatalogEvidence record={TRANSIT_SOURCES.rail} lang={lang}/><p className="mt-1">المصدر: {TRANSIT_SOURCES.rail.source}. الأسعار والمواعيد في القائمة مش متراجعة كلها: القطارات اللي عليها «عينة أسعار» بس اتطابقت مع موقع الحجز {enrSampleSetSpan()}، وباقي الأسعار والمواعيد محتاجة تأكيد. {TRANSIT_SOURCES.rail.note}</p></details>
       </details>
     </div>}
     {sub==='trains'&&<TransportPrices kind="train"/>}
