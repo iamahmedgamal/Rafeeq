@@ -7,6 +7,7 @@ import { canSubmitTransitAction, fareReviewed, REPORT_REASONS, ROUTE_STATUSES } 
 import { EmptyState, StatusBadge } from './ui/StateViews'
 import { MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES, TRAIN_STATIONS, TRAIN_CLASSES, METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL } from '../data/transit'
 import { dmy } from '../utils/dateFormat'
+import { intercityCompanies, busOperators, egyptCities } from '../utils/transitOptions'
 
 const TRANSPORT_MODES = [
   { id: 'microbus', labelAr: 'ميكروباص', labelEn: 'Microbus', prefix: 'ميكروباص' },
@@ -19,35 +20,17 @@ const TRANSPORT_MODES = [
   { id: 'monorail', labelAr: 'المونوريل', labelEn: 'Monorail', prefix: 'مونوريل' }
 ]
 
-const INTERCITY_COMPANIES = [
-  'سوبر جيت (الاتحاد العربي للنقل البري)',
-  'الاتحاد العربي للنقل البري (مشغّل سوبر جيت)',
-  'الحصان الذهبي (Golden Horse)',
-  'جو باص (Go Bus)',
-  'بلو باص (Blue Bus)',
+// The lists below are built from src/data/transit.js, so the form can only offer a company, an operator or a
+// city the data can actually match. These three typed arrays hold only what the data does not carry, and each
+// value is skipped when the data already names it.
+const EXTRA_COMPANIES = [
   'سويفل (Swvl)',
-  'وايت باص (White Bus)',
-  'شرق الدلتا للنقل والسياحة',
-  'غرب ووسط الدلتا للنقل والسياحة',
-  'الصعيد للنقل والسياحة (EGBus)',
-  'أخرى'
+  'الحصان الذهبي (Golden Horse)',
+  'الاتحاد العربي للنقل البري (مشغّل سوبر جيت)'
 ]
 
-const BUS_OPERATORS = [
-  'هيئة النقل العام بالقاهرة',
-  'مواصلات مصر (Mwasalat Misr)',
-  'ميني باص / جمعية نقل جماعي',
-  'نقل داخلي بالمحافظات',
-  'أتوبيس العاصمة الإدارية'
-]
-
-const EGYPT_CITIES = [
-  'القاهرة (رمسيس / الترجمان / ألماظة)',
-  'الجيزة (المنيب / مشعل / الحصري)',
-  'الإسكندرية (محرم بك / سيدي جابر)',
+const EXTRA_CITIES = [
   '6 أكتوبر والشيخ زايد',
-  'القاهرة الجديدة (التجمع الخامس)',
-  'العاصمة الإدارية الجديدة',
   'العاشر من رمضان',
   'بنها (القليوبية)',
   'طنطا (الغربية)',
@@ -67,13 +50,12 @@ const EGYPT_CITIES = [
   'بني سويف',
   'المنيا',
   'أسيوط',
-  'سوهاج',
-  'قنا',
-  'الأقصر',
-  'أسوان',
-  'العريش (شمال سيناء)',
-  'الخارجة والداخلة (الوادي الجديد)'
+  'سوهاج'
 ]
+
+const INTERCITY_COMPANIES = intercityCompanies(EXTRA_COMPANIES)
+const BUS_OPERATORS = busOperators()
+const EGYPT_CITIES = egyptCities(EXTRA_CITIES)
 
 
 
