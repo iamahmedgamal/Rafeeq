@@ -5,6 +5,38 @@ const norm360 = (v) => ((v % 360) + 360) % 360
 // What the card has to do before it can listen: nothing on a device with no orientation API, a plain listen
 // where the platform grants it on mount, and a tap where the platform only answers a gesture (iOS). Asking
 // from the mount effect on iOS is refused, and a refusal looks the same as a permission the person turned off.
+// The heading of what the person is actually pointing. alpha alone is the rotation of the device frame about the
+// vertical: that is the direction the screen's top points only while the phone lies flat and upright, so a
+// landscape screen is 90 degrees out and a phone held upright with any roll is read from the wrong axis. The
+// rotation matrix below turns the device frame into the earth frame (x east, y north, z up, W3C device
+// orientation order Z-X'-Y''), then takes the horizontal projection of the screen's up axis and of the back of
+// the phone, and uses whichever of the two is actually horizontal.
+export function headingFromOrientation({ alpha, beta = 0, gamma = 0, screenAngle = 0 } = {}) {
+  if (!Number.isFinite(alpha)) return null
+  const a = alpha * Math.PI / 180, b = (beta || 0) * Math.PI / 180, g = (gamma || 0) * Math.PI / 180
+  const sa = (screenAngle || 0) * Math.PI / 180
+  const ca = Math.cos(a), sn = Math.sin(a)
+  const cb = Math.cos(b), sb = Math.sin(b)
+  const cg = Math.cos(g), sg = Math.sin(g)
+  // R = Rz(a) Rx(b) Ry(g)
+  const R = [
+    [ca * cg - sn * sb * sg, -sn * cb, ca * sg + sn * sb * cg],
+    [sn * cg + ca * sb * sg, ca * cb, sn * sg - ca * sb * cg],
+    [-cb * sg, sb, cb * cg]
+  ]
+  const apply = (v) => [
+    R[0][0] * v[0] + R[0][1] * v[1] + R[0][2] * v[2],
+    R[1][0] * v[0] + R[1][1] * v[1] + R[1][2] * v[2],
+    R[2][0] * v[0] + R[2][1] * v[1] + R[2][2] * v[2]
+  ]
+  const upScreen = apply([-Math.sin(sa), Math.cos(sa), 0]) // the screen's up axis, in device coordinates
+  const backOfPhone = apply([0, 0, -1])
+  const flat = (v) => Math.hypot(v[0], v[1])
+  const v = flat(upScreen) >= flat(backOfPhone) ? upScreen : backOfPhone
+  if (flat(v) < 1e-6) return null
+  return norm360(Math.atan2(v[0], v[1]) * 180 / Math.PI)
+}
+
 export function qiblaPermissionPlan({ hasApi = false, needsGesture = false } = {}) {
   if (!hasApi) return 'unsupported'
   return needsGesture ? 'ask-on-tap' : 'listen'
@@ -19,8 +51,7 @@ export function headingSample(prev, ev) {
   if (!ev) return prev
   const ios = Number.isFinite(ev.webkitCompassHeading)
   const absolute = ios || ev.absolute === true
-  const heading = ios ? norm360(ev.webkitCompassHeading)
-    : (Number.isFinite(ev.alpha) ? norm360(360 - ev.alpha) : null)
+  const heading = ios ? norm360(ev.webkitCompassHeading) : headingFromOrientation(ev)
   if (heading === null) return prev
   if (!absolute && prev && prev.source === 'absolute') return prev
   return { heading, source: absolute ? 'absolute' : 'relative', at: Number.isFinite(ev.now) ? ev.now : null }

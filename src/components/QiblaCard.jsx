@@ -24,12 +24,18 @@ export default function QiblaCard({ coordTag = '', lang = 'ar' }) {
   useEffect(() => {
     let alive = true
     // The two events are told apart here, because headingSample has to know which frame it is being handed.
-    const onAbsolute = e => setSample(prev => headingSample(prev, {
-      absolute: true, alpha: e.alpha, webkitCompassHeading: e.webkitCompassHeading, now: Date.now()
+    const screenAngle = () => {
+      const o = typeof window !== 'undefined' && window.screen && window.screen.orientation
+      if (o && Number.isFinite(o.angle)) return o.angle
+      return typeof window !== 'undefined' && Number.isFinite(window.orientation) ? window.orientation : 0
+    }
+    const read = (e, absolute) => setSample(prev => headingSample(prev, {
+      absolute,
+      alpha: e.alpha, beta: e.beta, gamma: e.gamma, screenAngle: screenAngle(),
+      webkitCompassHeading: e.webkitCompassHeading, now: Date.now()
     }))
-    const onRelative = e => setSample(prev => headingSample(prev, {
-      absolute: false, alpha: e.alpha, webkitCompassHeading: e.webkitCompassHeading, now: Date.now()
-    }))
+    const onAbsolute = e => read(e, true)
+    const onRelative = e => read(e, false)
     const attach = () => {
       window.addEventListener('deviceorientationabsolute', onAbsolute, true)
       window.addEventListener('deviceorientation', onRelative, true)
