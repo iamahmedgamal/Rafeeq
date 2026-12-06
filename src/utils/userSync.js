@@ -31,8 +31,12 @@ export const SYNC_COLLECTIONS = Object.freeze({
 export const LOCAL_SOURCES = Object.freeze([
   // expenses: the manual log and everything that feeds the budget totals
   { key: 'rfq_expenses_v1', collection: 'expenses', kind: 'expense-log' },
-  { key: 'rfq_household_budget_history', collection: 'expenses', kind: 'expense-log' },
-  { key: 'rfq_transit_expense_log', collection: 'expenses', kind: 'expense-log' },
+  // Two of these are not expense-shaped: a month's budget history and a transit trip carry none of
+  // date/amount/category/note. They were declared as expense-log, which made every entry in them
+  // fingerprint to the same empty string and collapse to a single document on upload. They keep
+  // their own kind now, and every shape without the tuned rule is identified by its own content.
+  { key: 'rfq_household_budget_history', collection: 'expenses', kind: 'month-log' },
+  { key: 'rfq_transit_expense_log', collection: 'expenses', kind: 'transit-log' },
   { key: 'rfq_trip_logs', collection: 'expenses', kind: 'trip-log' },
   { key: 'rfq_trips', collection: 'expenses', kind: 'trip-log' },
   // budgets: single-value settings, last write wins
@@ -83,10 +87,118 @@ export function khatmaFingerprint(entry) {
   return String(entry?.date || '').slice(0, 10)
 }
 
+// Fields that belong to the account rather than to the record. They are left out of a fingerprint
+// and out of anything rebuilt from a document.
+export const DOCUMENT_FIELDS = Object.freeze([
+  'owner', 'collection', 'updatedAt', 'deviceId', 'origin', 'deleted', 'sourceKey', 'documentId',
+])
+
+// Fields a fingerprint must never see: the account's own, plus the three that identify or date a
+// record without saying what it is. Two devices that typed the same entry carry different ids and
+// different creation times and are still one entry.
+const NOT_IDENTITY = Object.freeze([...DOCUMENT_FIELDS, 'id', 'key', 'createdAt'])
+
+// Kinds that hold one value per local key, not a list of records. Their document id is the key, so
+// two keys that share a collection cannot land on the same document: rfq_net_bill and rfq_mob_bill
+// both used to become budgets_bill, and the mobile bill was overwritten by the net bill.
+export const SINGLE_DOCUMENT_KINDS = Object.freeze([
+  'expenses-settings', 'categories', 'monthly-limit', 'bill', 'khatma-plan', 'self-role', 'grace',
+])
+
+// The local keys a collection's documents belong to. One collection can hold several (expenses
+// carries the manual log, the monthly history and the transit log), so the key a document names
+// decides, and the first key of the collection is only the fallback for a document that names none.
+export function sourcesForCollection(collection) {
+  return LOCAL_SOURCES.filter((source) => source.collection === collection)
+}
+
+export function sourceForDocument(collection, entry) {
+  const sources = sourcesForCollection(collection)
+  const named = sources.find((source) => source.key === entry?.sourceKey)
+  return named || sources[0] || null
+}
+
+// A stable text for whatever an entry holds, whatever shape it is: keys sorted, strings trimmed and
+// inner whitespace collapsed, numbers rounded to cents. This is what gives a shape nobody wrote a
+// rule for an identity of its own instead of an empty one.
+const canonical = (value) => {
+  if (value === undefined) return ''
+  if (value === null) return 'null'
+  if (typeof value === 'number') return Number.isFinite(value) ? String(Math.round(value * 100) / 100) : '0'
+  if (typeof value === 'string') return JSON.stringify(value.trim().replace(/\s+/g, ' '))
+  if (typeof value === 'boolean') return value ? 'true' : 'false'
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`
+  if (typeof value === 'object') {
+    const keys = Object.keys(value).filter((key) => !NOT_IDENTITY.includes(key) && value[key] !== undefined).sort()
+    return `{${keys.map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`).join(',')}}`
+  }
+  return JSON.stringify(String(value))
+}
+
+// The identity of a record whose shape has no rule of its own: its own content, under its own local
+// key. Two entries that differ in any field are two records; two that agree on every field are one,
+// which is what "the same entry typed on two devices" means.
+export function contentFingerprint(collection, entry) {
+  const source = sourceForDocument(collection, entry)
+  return `${collection}|${source?.key || ''}|${canonical(entry)}`
+}
+
+// What makes two entries the same, by shape rather than by collection. An expense keeps the tuned
+// rule (an amount written 45 or 45.00 is one expense); a khatma day is a fact about a date; every
+// other shape, including the ones added later, is identified by its own content.
+const looksLikeExpense = (entry) => Boolean(String(entry?.date || '').trim()) && Number.isFinite(Number(entry?.amount))
+
 export function fingerprintFor(collection, entry) {
-  if (collection === SYNC_COLLECTIONS.expenses) return expenseFingerprint(entry)
+  if (collection === SYNC_COLLECTIONS.expenses) {
+    const source = sourceForDocument(collection, entry)
+    // The tuned rule belongs to the manual expense log and to documents written before a key was
+    // named, and only to entries that actually carry a day and an amount. Everything else in this
+    // collection (a month's history, a transit trip, a saved trip) is identified by its content, and
+    // before this it was identified by an empty string.
+    const expenseShaped = entry?.sourceKey ? source?.kind === 'expense-log' : true
+    if (expenseShaped && looksLikeExpense(entry)) return expenseFingerprint(entry)
+  }
   if (collection === SYNC_COLLECTIONS.khatma) return khatmaFingerprint(entry)
-  return JSON.stringify([collection, entry?.id || entry?.key || '', money(entry?.amount)])
+  return contentFingerprint(collection, entry)
+}
+
+// The document id an entry lives at, decided here so the planner can recognise a remote document by
+// id as well as by fingerprint - a tombstone for an entry that was never uploaded carries no fields
+// to fingerprint. The store's syncDocumentId delegates to this, so there is one answer.
+const fnv1a = (text) => {
+  let hash = 0x811c9dc5
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i)
+    hash = Math.imul(hash, 0x01000193)
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0')
+}
+
+const sanitizeId = (value) => String(value).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 120)
+
+// An id written by a screen that had none to give ("undefined") is treated as no id, so it cannot
+// upload as expenses_undefined and collide with every other such entry.
+const usableLocalId = (value) => {
+  const text = String(value ?? '').trim()
+  return text && text !== 'undefined' && text !== 'null' && text !== 'NaN' ? text : ''
+}
+
+// The document id a single-value source lives at, for a caller that holds the source rather than an
+// entry: a setting's document id is its local key, while the entry it travels as carries the kind.
+export function documentIdForSource(collection, source) {
+  return `${collection}_${sanitizeId(source?.key || '')}`
+}
+
+export function documentIdFor(collection, entry) {
+  const local = usableLocalId(entry?.id) || usableLocalId(entry?.k)
+  if (local) return `${collection}_${sanitizeId(local)}`
+  // A setting is one document per local key, so two keys in one collection stay two documents.
+  const source = sourceForDocument(collection, entry)
+  if (source && SINGLE_DOCUMENT_KINDS.includes(source.kind)) return documentIdForSource(collection, source)
+  const legacyKey = usableLocalId(entry?.key)
+  if (legacyKey) return `${collection}_${sanitizeId(legacyKey)}`
+  // Everything else is one document per record, keyed by what the record is.
+  return `${collection}_fp_${fnv1a(fingerprintFor(collection, entry))}`
 }
 
 // An entry as it is written to the account. updatedAt is set on every change; createdAt is set
@@ -106,18 +218,72 @@ export function toDocument(collection, entry, { uid, deviceId, now, origin = 'ap
   }
 }
 
+// A Firestore document has a hard ceiling of 1 MiB and a commit request carries about 10 MiB, so a
+// record is measured before it is written and a batch is closed before it grows past what one commit
+// can carry. Without this, one lab result with a phone photo in it is refused by the server, the whole
+// batch fails with it, and because a failed run never marks the day the app retries and fails forever.
+export const MAX_DOCUMENT_BYTES = 1000000
+export const MAX_BATCH_BYTES = 8000000
+
+// Fields that are worth keeping on the device when a record is too big to travel: a photo is the
+// difference between a record that syncs and a record that never does.
+export const DEVICE_ONLY_FIELDS = Object.freeze(['photo'])
+
+const encoder = () => (typeof TextEncoder === 'function' ? new TextEncoder() : null)
+
+// Bytes, not characters: an Arabic name is two bytes a letter, and the server counts bytes.
+export function documentBytes(document) {
+  const json = JSON.stringify(document)
+  const enc = encoder()
+  if (enc) return enc.encode(json).length
+  return unescape(encodeURIComponent(json)).length
+}
+
+// The document to send, and what had to stay behind to make it fit. A record too large even after
+// the heavy fields are gone is reported rather than sent, so one oversized record can never take a
+// batch down with it.
+export function planDocument(collection, entry, context) {
+  const document = toDocument(collection, entry, context)
+  if (documentBytes(document) <= MAX_DOCUMENT_BYTES) return { document, dropped: [] }
+  const trimmed = { ...document }
+  const dropped = []
+  for (const field of DEVICE_ONLY_FIELDS) {
+    if (trimmed[field] === undefined) continue
+    delete trimmed[field]
+    dropped.push(field)
+    if (documentBytes(trimmed) <= MAX_DOCUMENT_BYTES) return { document: trimmed, dropped }
+  }
+  return { document: trimmed, dropped, tooLarge: documentBytes(trimmed) > MAX_DOCUMENT_BYTES }
+}
+
+// What a screen says when something had to stay on the phone. One line, plain Egyptian, no
+// Arabic-Indic digits, and nothing at all when nothing was left behind.
+export function sizeLimitLine(trimmed = []) {
+  const photos = (trimmed || []).filter((item) => (item?.dropped || []).includes('photo')).length
+  if (!photos) return null
+  if (photos === 1) return 'نتيجة معمل اترفعت من غير الصورة، والصورة فضلت على التليفون.'
+  return `${photos} نتائج معمل اترفعت من غير صور، والصور فضلت على التليفون.`
+}
+
 // What an import may write. Local data goes up with its real dates; anything the account already
 // holds under the same fingerprint is skipped, and the caller is told how many were skipped and
 // why, because a user who is told "skipped 3 duplicates" trusts the import and one who is silently
 // missing three expenses does not.
 export function planImport(collection, localEntries, remoteEntries) {
   const seen = new Set()
-  for (const remote of remoteEntries || []) seen.add(fingerprintFor(collection, remote))
+  const seenDocuments = new Set()
+  for (const remote of remoteEntries || []) {
+    seen.add(fingerprintFor(collection, remote))
+    if (remote?.documentId) seenDocuments.add(remote.documentId)
+  }
   const toWrite = []
   const skipped = []
   for (const entry of localEntries || []) {
     const fingerprint = fingerprintFor(collection, entry)
-    if (seen.has(fingerprint)) {
+    // A tombstone for an entry that was never uploaded carries no fields to fingerprint, so the
+    // document id is the only thing that can recognise it. Without this the device that still holds
+    // the entry plans the same upload on every run, forever.
+    if (seen.has(fingerprint) || seenDocuments.has(documentIdFor(collection, entry))) {
       skipped.push({ entry, reason: 'already-on-account' })
       continue
     }
@@ -202,3 +368,4 @@ export function planMigration(storage, remoteByCollection = {}) {
   const deviceOnlyKeys = LOCAL_SOURCES.filter((source) => !uploaded.has(source.key)).map((source) => source.key)
   return { plans, toWriteCount, skippedCount, uploadedKeys, deviceOnlyKeys }
 }
+

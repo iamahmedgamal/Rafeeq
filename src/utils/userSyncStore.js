@@ -12,7 +12,11 @@
 
 import {
   SYNC_COLLECTIONS, planMigration, toDocument, fingerprintFor,
+  SINGLE_DOCUMENT_KINDS, sourceForDocument,
+  documentIdFor,
 } from './userSync.js'
+import { restoreLocalFromAccount } from './userRestore.js'
+import { MAX_BATCH_BYTES, documentBytes, planDocument } from './userSync.js'
 
 export const SYNC_ROOT = 'users'
 
@@ -30,26 +34,10 @@ export function syncCollectionPath(uid, collection) {
   return `${SYNC_ROOT}/${uid}/${collection}`
 }
 
-// A document id that is the same on every device for the same entry. An entry that already carries
-// its own local id keeps it, so editing an amount updates the document instead of leaving the old
-// one behind; an entry without one is keyed by its fingerprint, which is what makes the same
-// expense typed on two phones land on one document rather than two.
-const fnv1a = (text) => {
-  let hash = 0x811c9dc5
-  for (let i = 0; i < text.length; i += 1) {
-    hash ^= text.charCodeAt(i)
-    hash = Math.imul(hash, 0x01000193)
-  }
-  return (hash >>> 0).toString(16).padStart(8, '0')
-}
-
-const sanitizeId = (value) => String(value).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 120)
-
-export function syncDocumentId(collection, entry) {
-  const local = String(entry?.id ?? entry?.key ?? '').trim()
-  if (local) return `${collection}_${sanitizeId(local)}`
-  return `${collection}_fp_${fnv1a(fingerprintFor(collection, entry))}`
-}
+// The document id is decided in userSync.js, where the planner can see it too: a tombstone for an
+// entry that was never uploaded carries no fields to fingerprint, so the id is the only thing that
+// can recognise it. One implementation, imported here rather than written twice.
+export const syncDocumentId = (collection, entry) => documentIdFor(collection, entry)
 
 const loadFirestore = () => import('firebase/firestore')
 
@@ -59,25 +47,47 @@ export async function readUserCollection({ db, uid, collection, api }) {
   if (!isSyncAccount({ uid })) return { ok: false, reason: 'not-signed-in', entries: [] }
   const fs = api || (await loadFirestore())
   const snapshot = await fs.getDocs(fs.collection(db, SYNC_ROOT, uid, collection))
-  return { ok: true, entries: snapshot.docs.map((item) => ({ id: item.id, ...item.data() })) }
+  // documentId is the document's own id, kept beside the record's id: a record that carries its own
+  // id keeps it, and the planner matches documents by documentId so a tombstone is recognised.
+  return { ok: true, entries: snapshot.docs.map((item) => ({ id: item.id, documentId: item.id, ...item.data() })) }
 }
 
-export async function writeUserEntries({ db, uid, collection, entries, deviceId, now, api }) {
-  if (!isSyncAccount({ uid })) return { ok: false, reason: 'not-signed-in', written: 0 }
+export async function writeUserEntries({
+  db, uid, collection, entries, deviceId, now, api, maxBatchBytes = MAX_BATCH_BYTES,
+}) {
+  if (!isSyncAccount({ uid })) return { ok: false, reason: 'not-signed-in', written: 0, trimmed: [], skipped: [] }
   const list = entries || []
-  if (!list.length) return { ok: true, written: 0 }
+  if (!list.length) return { ok: true, written: 0, trimmed: [], skipped: [] }
   const fs = api || (await loadFirestore())
   let written = 0
-  for (let start = 0; start < list.length; start += MAX_BATCH) {
-    const batch = fs.writeBatch(db)
-    for (const entry of list.slice(start, start + MAX_BATCH)) {
-      const document = toDocument(collection, entry, { uid, deviceId, now })
-      batch.set(fs.doc(db, SYNC_ROOT, uid, collection, syncDocumentId(collection, entry)), document, { merge: true })
-      written += 1
-    }
+  const trimmed = []
+  const skipped = []
+  let batch = fs.writeBatch(db)
+  let inBatch = 0
+  let batchBytes = 0
+  const commit = async () => {
+    if (!inBatch) return
     await batch.commit()
+    batch = fs.writeBatch(db)
+    inBatch = 0
+    batchBytes = 0
   }
-  return { ok: true, written }
+  for (const entry of list) {
+    const id = syncDocumentId(collection, entry)
+    const planned = planDocument(collection, entry, { uid, deviceId, now })
+    // A record that cannot fit even after its photo stays behind is reported, never sent: sending it
+    // would fail the commit and take every other record in the batch down with it.
+    if (planned.tooLarge) { skipped.push({ id, collection, reason: 'too-large' }); continue }
+    const size = documentBytes(planned.document)
+    if (inBatch && (inBatch >= MAX_BATCH || batchBytes + size > maxBatchBytes)) await commit()
+    batch.set(fs.doc(db, SYNC_ROOT, uid, collection, id), planned.document, { merge: true })
+    inBatch += 1
+    batchBytes += size
+    written += 1
+    if (planned.dropped.length) trimmed.push({ id, collection, dropped: planned.dropped })
+  }
+  await commit()
+  return { ok: true, written, trimmed, skipped }
 }
 
 // A delete is a fact about the entry, written to the same document id the entry lives at. Nothing
@@ -117,12 +127,42 @@ export async function syncDeviceData({ db, storage, user, deviceId, now, api }) 
   }
   const plan = planMigration(storage, remoteByCollection)
   let written = 0
+  const trimmed = []
+  const tooLarge = []
   for (const [collection, collectionPlan] of Object.entries(plan.plans)) {
     if (!collectionPlan.toWrite.length) continue
     const result = await writeUserEntries({
       db, uid: user.uid, collection, entries: collectionPlan.toWrite, deviceId, now, api: fs,
     })
     written += result.written
+    // What had to stay on the phone travels up with the result, so a screen can say it.
+    if (result.trimmed?.length) trimmed.push(...result.trimmed)
+    if (result.skipped?.length) tooLarge.push(...result.skipped)
   }
-  return { ok: true, ...plan, written }
+  return { ok: true, ...plan, written, trimmed, tooLarge }
+}
+
+// Everything the account holds, read once. The restore uses it; the upload path below keeps its own
+// read, so this change does not touch the code that was already reviewed and working.
+export async function readAllCollections({ db, uid, api }) {
+  if (!isSyncAccount({ uid })) return {}
+  const fs = api || (await loadFirestore())
+  const byCollection = {}
+  for (const collection of Object.values(SYNC_COLLECTIONS)) {
+    const remote = await readUserCollection({ db, uid, collection, api: fs })
+    byCollection[collection] = remote.entries
+  }
+  return byCollection
+}
+
+// The restore: what the account holds comes back down into the local keys the screens read. It is
+// called before the upload pass, so by the time syncDeviceData() plans what to send, the restored
+// records are already on this device and already on the account, and nothing is sent back up twice.
+export async function restoreFromAccount({ db, storage, user, api }) {
+  if (!isSyncAccount(user)) {
+    return { ok: false, reason: 'not-signed-in', restoredCount: 0, restoredByCollection: {}, line: null }
+  }
+  const fs = api || (await loadFirestore())
+  const remoteByCollection = await readAllCollections({ db, uid: user.uid, api: fs })
+  return { ok: true, ...restoreLocalFromAccount({ remoteByCollection, storage }) }
 }

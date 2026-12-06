@@ -5,7 +5,8 @@
 // Nothing here draws anything. It reports what it did through the 'rfq-user-sync' event so a screen
 // can say "5 مصروفات اترفعت" when there is wording for it, and it stays quiet otherwise.
 
-import { isSyncAccount, syncDeviceData } from './userSyncStore.js'
+import { isSyncAccount, syncDeviceData, restoreFromAccount } from './userSyncStore.js'
+import { sizeLimitLine } from './userSync.js'
 
 export const SYNC_RUN_KEY = 'rfq_user_sync_last'
 export const SYNC_DEVICE_KEY = 'rfq_device_id'
@@ -39,16 +40,35 @@ export async function runUserDataSync({ user, storage, db, api, now = Date.now()
   if (!isSyncAccount(user)) return { ok: false, reason: 'not-signed-in', written: 0 }
   if (!shouldRunSync(user, storage, now)) return { ok: true, skipped: true, reason: 'recently-run', written: 0 }
   const deviceId = deviceIdFor(storage)
+  // Down before up. What the account holds lands on this device first, so the upload plan below sees
+  // it as already on the account and does not send the same record back as a new one.
+  const restored = await restoreFromAccount({ db, storage, user, api })
   const result = await syncDeviceData({ db, storage, user, deviceId, now: new Date(now).toISOString(), api })
   if (result.ok) {
     try { storage?.setItem?.(SYNC_RUN_KEY, String(now)) } catch {}
     try {
       if (typeof window !== 'undefined' && window.dispatchEvent) {
         window.dispatchEvent(new CustomEvent(SYNC_EVENT, {
-          detail: { written: result.written, skippedCount: result.skippedCount, uploadedKeys: result.uploadedKeys },
+          detail: {
+            written: result.written,
+            skippedCount: result.skippedCount,
+            uploadedKeys: result.uploadedKeys,
+            restored: restored.restoredByCollection || {},
+            restoredCount: restored.restoredCount || 0,
+            line: restored.line || null,
+            keptOnDevice: result.trimmed || [],
+            keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
+          },
         }))
       }
     } catch {}
   }
-  return result
+  return {
+    ...result,
+    restoredByCollection: restored.restoredByCollection || {},
+    restoredCount: restored.restoredCount || 0,
+    line: restored.line || null,
+    keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
+  }
 }
+

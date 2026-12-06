@@ -1,0 +1,257 @@
+// The direction the app was missing. userSyncStore.js reads the account and userSync.js decides what
+// a document means; this file puts what the account holds back into the local keys the screens read,
+// so signing in on a new phone brings the records back instead of leaving them on the server.
+//
+// Three rules, and they are the whole design:
+//
+//   1. A restore never destroys local data. A key this device already holds is merged with what came
+//      down, never replaced by it, so a device that was used offline before signing in does not lose
+//      what was typed into it.
+//   2. A tombstone is not a record. A deleted entry does not come back, and because the fingerprint of
+//      a tombstone equals the fingerprint of the entry it replaced, the upload plan already skips the
+//      local copy instead of pushing it up again.
+//   3. A single-value setting already on this device wins on the first pull. Two devices that both
+//      changed it cannot be ordered from a value alone, and the device that opens last is the one
+//      whose upload wins, so nothing changes under someone without a trace.
+//
+// Nothing here talks to a network and nothing here draws anything: storage is passed in, so the
+// tests run in node against a plain object and the same code runs on every device.
+
+import {
+  LOCAL_SOURCES, LAST_WRITE_WINS_KINDS, DOCUMENT_FIELDS, fingerprintFor,
+  sourcesForCollection, sourceForDocument,
+  documentIdForSource,
+  SINGLE_DOCUMENT_KINDS,
+} from './userSync.js'
+
+const parse = (raw) => {
+  if (raw == null) return undefined
+  if (typeof raw !== 'string') return raw
+  try { return JSON.parse(raw) } catch { return raw }
+}
+
+const readLocal = (storage, key) => {
+  try { return parse(storage?.getItem?.(key)) } catch { return undefined }
+}
+
+const writeLocal = (storage, key, value) => {
+  try {
+    if (typeof storage?.setItem !== 'function') return false
+    storage.setItem(key, JSON.stringify(value))
+    return true
+  } catch { return false }
+}
+
+const has = (value) => value !== undefined && value !== null
+
+// The local keys a collection's documents come back into. One collection can hold more than one key
+// (expenses carries the manual log, the monthly history and the transit log), so the key a document
+// names decides, and the first key of the collection is only the fallback for a document that names
+// none.
+// A setting one device can change for the other: it never merges, it is kept or replaced whole.
+export function isSingleValueSource(source) {
+  return LAST_WRITE_WINS_KINDS.includes(source?.kind)
+}
+
+// Document ids the sync layer made up for a record that has no id of its own. Writing one back would
+// hand a local entry an id no device can ever find again, so they are removed on the way down.
+// A trip is keyed by k, so its document id is the collection plus k, cleaned the way the id builder
+// cleans it: a real k is svc_12:v_3 and its document id is svc_12_v_3. That id is not part of the
+// record, so writing it back would give the trip an id the app never gave it.
+const asIdPart = (value) => String(value).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 120)
+
+const syntheticId = (collection, id, source, entry) => {
+  const value = String(id || '')
+  if (new RegExp(`^${collection}_fp_[0-9a-f]{8}$`).test(value)) return true
+  if (!value.startsWith(`${collection}_`)) return false
+  const tail = value.slice(collection.length + 1)
+  if (tail === source?.key || tail === source?.kind) return true
+  if (entry?.key && tail === String(entry.key)) return true
+  return Boolean(entry?.k) && tail === asIdPart(entry.k)
+}
+
+export function stripDocumentFields(collection, entry, source) {
+  if (!entry || typeof entry !== 'object') return entry
+  const clean = {}
+  for (const [key, value] of Object.entries(entry)) {
+    if (DOCUMENT_FIELDS.includes(key)) continue
+    if (key === 'id' && syntheticId(collection, value, source, entry)) continue
+    // createdAt is the one field both sides use. An expense carries its own as a millisecond number
+    // (expensesStore.makeExpense) and must keep it; the sync layer writes an ISO string for records
+    // that have none, and that one is not part of the record.
+    if (key === 'createdAt' && typeof value === 'string') continue
+    if (value === undefined) continue
+    clean[key] = value
+  }
+  return clean
+}
+
+const unwrapEntry = (entry) => {
+  if (!entry || typeof entry !== 'object') return entry
+  const keys = Object.keys(entry)
+  if (keys.length === 1 && 'value' in entry) return entry.value
+  if (keys.length === 1 && 'amount' in entry) return entry.amount
+  return entry
+}
+
+// The value a local key should hold, rebuilt from the documents that belong to it. The shapes are
+// the ones entriesFor() reads, so a value that goes up comes back down the way it left: an array
+// stays an array, a single setting stays one value, and a day-map stays an object keyed by date.
+export function valueForSource(source, documents) {
+  // An account that synced under the old code holds documents at ids that no longer exist: the bill
+  // and the monthly limit changed document id, and nothing writes to the old one again. Those are a
+  // fallback, not a competitor: when a document sits at the key's current id it wins and the old one
+  // is ignored, so a stale bill can never overwrite the live one. With no current document the old
+  // one still restores, which is the account that only ever synced under the old code.
+  const expected = SINGLE_DOCUMENT_KINDS.includes(source.kind) ? documentIdForSource(source.collection, source) : ''
+  const current = expected ? (documents || []).filter((document) => document?.documentId === expected) : []
+  const chosen = current.length ? current : (documents || [])
+  const list = chosen.map((document) => stripDocumentFields(source.collection, document, source))
+  if (!list.length) return undefined
+  if (source.kind === 'day-map') {
+    const days = {}
+    for (const entry of list) {
+      const date = String(entry?.date || '').slice(0, 10)
+      if (date) days[date] = true
+    }
+    return days
+  }
+  if (list.length === 1) {
+    const only = list[0]
+    const keys = Object.keys(only)
+    // A single setting travels as { key: <kind>, amount, value }; the kind is what makes it one value
+    // rather than a list of one. The check needs every other field to be one of those three, so a
+    // record that happens to carry a `key` field is still a record.
+    const scalar = keys.every((key) => key === 'key' || key === 'amount' || key === 'value')
+    if (scalar && only.key === source.kind) return 'value' in only ? only.value : only.amount
+    if (keys.length === 1 && 'value' in only) return only.value
+    if (keys.length === 1 && 'amount' in only) return only.amount
+  }
+  return list.map(unwrapEntry)
+}
+
+// What a restore would write, and what it deliberately would not. Pure: storage is only read here,
+// so a caller can show the plan, a test can check it, and nothing lands until applyRestore() runs.
+export function planRestore(remoteByCollection = {}, storage) {
+  const writes = []
+  const restoredByCollection = {}
+  const createdKeys = []
+  const mergedKeys = []
+  const keptLocalKeys = []
+  let skippedCount = 0
+
+  const bump = (collection, by) => {
+    if (by > 0) restoredByCollection[collection] = (restoredByCollection[collection] || 0) + by
+  }
+
+  for (const [collection, documents] of Object.entries(remoteByCollection || {})) {
+    const byKey = new Map()
+    for (const document of documents || []) {
+      if (document?.deleted === true) continue
+      const source = sourceForDocument(collection, document)
+      if (!source) { skippedCount += 1; continue }
+      const group = byKey.get(source.key) || []
+      group.push(document)
+      byKey.set(source.key, group)
+    }
+
+    for (const [key, group] of byKey) {
+      const source = LOCAL_SOURCES.find((item) => item.key === key)
+      const incoming = valueForSource(source, group)
+      if (incoming === undefined) { skippedCount += group.length; continue }
+      const existing = readLocal(storage, key)
+
+      if (!has(existing)) {
+        writes.push({ key, value: incoming, action: 'created' })
+        createdKeys.push(key)
+        bump(collection, group.length)
+        continue
+      }
+
+      if (source.kind === 'day-map') {
+        const local = existing && typeof existing === 'object' ? existing : {}
+        const added = Object.keys(incoming).filter((day) => !local[day]).length
+        if (added) {
+          writes.push({ key, value: { ...local, ...incoming }, action: 'merged' })
+          mergedKeys.push(key)
+          bump(collection, added)
+        }
+        continue
+      }
+
+      if (Array.isArray(incoming) && Array.isArray(existing) && !isSingleValueSource(source)) {
+        const seen = new Set(existing.map((entry) => fingerprintFor(collection, entry)))
+        // An entry that carries an id this device already has is the same record, edited somewhere
+        // else. The local copy wins (rule 3) and the incoming one is dropped: appending it would put
+        // two entries with one id in the same list, which no screen expects.
+        const localIds = new Set(existing.map((entry) => entry?.id).filter(Boolean).map(String))
+        const added = incoming.filter((entry) => !seen.has(fingerprintFor(collection, entry))
+          && !(entry?.id && localIds.has(String(entry.id))))
+        if (added.length) {
+          writes.push({ key, value: [...existing, ...added], action: 'merged' })
+          mergedKeys.push(key)
+          bump(collection, added.length)
+        }
+        continue
+      }
+
+      keptLocalKeys.push(key)
+    }
+  }
+
+  const restoredCount = Object.values(restoredByCollection).reduce((sum, count) => sum + count, 0)
+  return {
+    writes, restoredByCollection, restoredCount, createdKeys, mergedKeys, keptLocalKeys, skippedCount,
+  }
+}
+
+// Writing the plan down. A storage that refuses one key (a full quota, a private window) is reported
+// per key instead of stopping the rest: half a restore is still better than none, and the caller has
+// to know which half.
+export function applyRestore(plan, storage) {
+  const failedKeys = []
+  let applied = 0
+  for (const write of plan?.writes || []) {
+    if (writeLocal(storage, write.key, write.value)) applied += 1
+    else failedKeys.push(write.key)
+  }
+  return { applied, failedKeys }
+}
+
+// The nouns the quiet line uses. Settings and budgets are deliberately absent: they are not records
+// the user counts, and "3 إعداد" in a restore message reads like a bug.
+export const RESTORE_LABELS = Object.freeze({
+  meds: 'دوا',
+  expenses: 'مصروف',
+  family: 'سجل عيلي',
+  khatma: 'يوم ختمة',
+})
+
+// One quiet line, or nothing at all. Silence is the answer for an account with nothing to bring back:
+// a message that says "restored 0 records" teaches the user to ignore the message.
+export function restoreLine(restoredByCollection = {}) {
+  const parts = Object.entries(RESTORE_LABELS)
+    .filter(([collection]) => Number(restoredByCollection[collection] || 0) > 0)
+    .map(([collection, label]) => `${Number(restoredByCollection[collection])} ${label}`)
+  if (!parts.length) return null
+  return `رجّعنا بياناتك من حسابك: ${parts.join('، ')}.`
+}
+
+// Plan and apply in one call, shaped for the sync result: what came back, per collection, plus the
+// one line a screen may show. The counts are records, not writes, so "12 دوا" means twelve
+// medications and not twelve storage keys.
+export function restoreLocalFromAccount({ remoteByCollection, storage } = {}) {
+  const plan = planRestore(remoteByCollection, storage)
+  const applied = applyRestore(plan, storage)
+  return {
+    writes: plan.writes,
+    restoredByCollection: plan.restoredByCollection,
+    restoredCount: plan.restoredCount,
+    restoredKeys: [...plan.createdKeys, ...plan.mergedKeys],
+    keptLocalKeys: plan.keptLocalKeys,
+    restoreSkippedCount: plan.skippedCount,
+    applied: applied.applied,
+    failedKeys: applied.failedKeys,
+    line: restoreLine(plan.restoredByCollection),
+  }
+}
