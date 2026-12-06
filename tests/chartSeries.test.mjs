@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { seriesForRange, seriesPoints, cachedSeries } from '../src/admin/chartSeries.js'
+import fs from 'node:fs'
+import { seriesForRange, seriesPoints, cachedSeries, cachedSeriesInfo } from '../src/admin/chartSeries.js'
 import { parseSummary } from '../src/admin/summaryModel.js'
 
 const rows = Array.from({ length: 14 }, (_, i) => ({ date: `2026-11-${String(23 + i).padStart(2, '0')}`, events: 10 + i, firstOpens: i }))
@@ -35,4 +36,32 @@ test('the cache reader returns nothing instead of throwing when there is no summ
   assert.equal(cachedSeries({ getItem: () => { throw new Error('blocked') } }), null)
   const good = cachedSeries({ getItem: () => JSON.stringify({ asOf: 1796553492090, series: rows }) })
   assert.equal(good.length, 14)
+})
+
+// A series counted before environments were stamped includes test traffic. The chart may still draw it, but it must say
+// so, and a carried-forward old series must never be relabelled as production.
+test('the cache reader says whether the series is production-only', () => {
+  const wrap = body => ({ getItem: () => JSON.stringify({ asOf: 1796553492090, series: rows, ...body }) })
+  assert.equal(cachedSeriesInfo(wrap({ seriesEnv: 'prod' })).prod, true)
+  assert.equal(cachedSeriesInfo(wrap({})).prod, false)
+  assert.equal(cachedSeriesInfo(wrap({ seriesEnv: 'test' })).prod, false)
+  assert.equal(cachedSeriesInfo({ getItem: () => null }), null)
+})
+
+test('the overview names what the chart counts and shows a not-current line for an unfiltered series', () => {
+  const src = fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
+  assert.ok(src.includes('serverRows && !seriesIsProd'))
+  assert.ok(src.includes('الرقم ده مش محدّث: الرسم بيشمل تسجيلات من نسخ تجريبية'))
+  assert.ok(src.includes('بيئة الإنتاج بس'))
+  assert.ok(src.includes("e.env === 'prod'"), 'the client-sample fallback keeps only rows that say they are production')
+})
+
+// A chart titled for user records that draws first-open events is a wrong label on screen. The server series counts
+// first-open events, so when it is the source the chart says first opens; the user-records title stays only for the
+// user-records fallback it describes.
+test('the first chart is titled for what it draws', () => {
+  const src = fs.readFileSync(new URL('../src/admin/AdminOverview.jsx', import.meta.url), 'utf8')
+  assert.ok(src.includes("serverFirst ? 'أول فتح للتطبيق يومياً' : 'أول ظهور في السجلات يومياً'"))
+  assert.ok(src.includes('<LineChart data={serverFirst} label="أول فتح للتطبيق يومياً" valueLabel="أول فتح" />'))
+  assert.ok(!src.includes('<LineChart data={serverFirst} label="أول ظهور في السجلات يومياً"'))
 })

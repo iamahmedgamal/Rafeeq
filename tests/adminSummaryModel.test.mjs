@@ -21,3 +21,8 @@ test('cache roundtrip keeps its own timestamp; bad cache is null',()=>{
  const s=parseSummary({asOf:t,summary:{usersGoogle:3}})
  const back=readCache(JSON.stringify(s)); assert.equal(back.usersGoogle,3); assert.equal(back.asOf,t); assert.equal(readCache('{bad'),null)
 })
+
+test('the production-only counts pass through the parser and a failed one is null, not zero',()=>{
+ const s=parseSummary({asOf:Date.now(),summary:{installsProd:3,eventsProd:12,ok:{eventsProd:false}}})
+ assert.equal(s.installsProd,3);assert.equal(s.eventsProd,null)
+})

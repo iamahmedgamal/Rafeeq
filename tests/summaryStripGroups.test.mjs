@@ -45,7 +45,10 @@ test('the app section states first-open, and stops counting download clicks as a
   // The old cell was labelled الأحداث and counted the whole events collection, which is one first-open row per browser
   // plus one row per click on the site's download link. A click is a website fact, not activity inside the app.
   const app = strip.slice(strip.indexOf('>التطبيق'))
-  assert.ok(app.includes('s.installs'), 'first-open is the number in the app section')
+  // Rewritten when the first-open cell began preferring the production-only count: the number is still first-open and
+  // still comes from installs, now through installsProd when the server can count it.
+  assert.ok(strip.includes('s.installsProd') && strip.includes('s.installs'), 'first-open is built from installs, preferring the production count')
+  assert.ok(app.includes('{fmt(shownOpens)}'), 'the cell prints the chosen count, not a raw key')
   assert.ok(app.includes('أول فتح'), 'labelled first-open')
   assert.ok(!app.includes('s.eventsTotal'), 'the events total no longer stands in for app activity')
   assert.ok(!app.includes('تثبيتات'), 'no install wording: the counter is a browser first-open, not a store install')
@@ -68,4 +71,15 @@ test('the users total says what it is made of, so it cannot read as a count of p
   assert.equal(accountSplit({ usersTotal: null, usersAnonymous: 464 }), '')
   assert.equal(accountSplit(null), '')
   assert.ok(!accountSplit({ usersTotal: 520, usersAnonymous: 464 }).includes('بحساب مسجل'), 'the legacy rows with no provider are never counted as registered accounts')
+})
+
+// The unfiltered first-open count includes rows written by test builds. When the production-only count is not available,
+// the old number may still show, but the card must say it is not current: a plausible number nobody can source is the
+// defect this card exists to remove.
+test('first opens say so when the shown number is not the production-only count', () => {
+  assert.ok(strip.includes('Number.isFinite(s.installsProd)'), 'the production count is preferred when it exists')
+  assert.ok(strip.includes('الرقم ده مش محدّث'), 'the fallback number carries a visible not-current line')
+  assert.ok(strip.includes('العدّ الصح بيتحسب من أول نسخة جديدة'))
+  assert.ok(strip.includes('بيئة الإنتاج بس'), 'the production number says what it covers')
+  assert.ok(!/prodOpens\s*\?\s*s\.installs\b/.test(strip), 'the fallback never relabels itself as the production number')
 })

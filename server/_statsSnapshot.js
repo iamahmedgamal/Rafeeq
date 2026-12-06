@@ -44,10 +44,14 @@ const eq = (field, value) => ({ fieldFilter: { field: { fieldPath: field }, op: 
 const since = ms => ({ fieldFilter: { field: { fieldPath: 'ts' }, op: 'GREATER_THAN_OR_EQUAL', value: ts(ms) } })
 const and = filters => filters.length === 1 ? filters[0] : { compositeFilter: { op: 'AND', filters } }
 
-export function eventCountQuery(p, cutoffMs = LAUNCH_CUTOFF_MS) {
+// prodOnly counts only rows that say env == 'prod'. Rows written before the build that stamped its environment carry no
+// env at all, so they are not counted and nothing is guessed about them: the count starts from the first stamped build.
+// It needs the (env, ts) and (env, p, ts) indexes in firestore.indexes.json, which must be deployed before it can answer.
+export function eventCountQuery(p, cutoffMs = LAUNCH_CUTOFF_MS, prodOnly = false) {
+  const filters = [...(prodOnly ? [eq('env', 'prod')] : []), ...(p ? [eq('p', p)] : []), since(cutoffMs)]
   return {
     structuredAggregationQuery: {
-      structuredQuery: { from: [{ collectionId: 'events' }], where: and(p ? [eq('p', p), since(cutoffMs)] : [since(cutoffMs)]) },
+      structuredQuery: { from: [{ collectionId: 'events' }], where: and(filters) },
       aggregations: [{ alias: 'n', count: {} }]
     }
   }
@@ -117,10 +121,13 @@ export function seriesWindows(nowMs, days = SERIES_DAYS, cutoffMs = LAUNCH_CUTOF
   return out
 }
 
-export function seriesQuery(p, fromMs, toMs) {
+export function seriesQuery(p, fromMs, toMs, prodOnly = false) {
   const filters = [{ fieldFilter: { field: { fieldPath: 'ts' }, op: 'GREATER_THAN_OR_EQUAL', value: ts(fromMs) } },
                    { fieldFilter: { field: { fieldPath: 'ts' }, op: 'LESS_THAN', value: ts(toMs) } }]
   if (p) filters.unshift(eq('p', p))
+  // Production rows only: rows from before env was stamped carry none, so they are not in the series and nothing is
+  // guessed about them. Needs the (env, p, ts) and (env, ts) indexes.
+  if (prodOnly) filters.unshift(eq('env', 'prod'))
   return { structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: 'events' }], where: and(filters) }, aggregations: [{ alias: 'n', count: {} }] } }
 }
 
@@ -136,6 +143,7 @@ export function encodeSummary(summary) {
   fields.keyAsOf = { mapValue: { fields: asOfKey } }
   // The series rides with the summary and is dropped when it is not an array of real days: a chart must never be
   // fed a row that no read produced.
+  if (summary.seriesEnv === 'prod') fields.seriesEnv = { stringValue: 'prod' }
   if (Array.isArray(summary.series) && summary.series.length) {
     fields.series = { arrayValue: { values: summary.series.map(row => ({ mapValue: { fields: {
       date: { stringValue: String(row.date) },
@@ -166,7 +174,7 @@ export function decodeSummary(doc) {
       return { date, events: Number(events), firstOpens: Number(firstOpens) }
     }).filter(Boolean)
     // A series whose every row was malformed is no series at all: an empty array would chart as a real flat zero.
-    if (clean.length) out.series = clean
+    if (clean.length) { out.series = clean; if (f.seriesEnv?.stringValue === 'prod') out.seriesEnv = 'prod' }
   }
   return out
 }
@@ -185,8 +193,10 @@ export function mergeSummary(previous, fresh, now = Date.now()) {
     }
   }
   // A partial series is not merged into a full one: half a chart reads as a drop in activity that never happened.
-  if (Array.isArray(fresh.series) && fresh.series.length) out.series = fresh.series
-  else if (Array.isArray(previous?.series) && previous.series.length) out.series = previous.series
+  // The environment the series was counted over travels with it. A kept previous series keeps its own marker, so an old
+  // unfiltered series is never relabelled as production by being carried forward.
+  if (Array.isArray(fresh.series) && fresh.series.length) { out.series = fresh.series; if (fresh.seriesEnv === 'prod') out.seriesEnv = 'prod' }
+  else if (Array.isArray(previous?.series) && previous.series.length) { out.series = previous.series; if (previous.seriesEnv === 'prod') out.seriesEnv = 'prod' }
   return out
 }
 
@@ -243,14 +253,14 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
           const windows = seriesWindows(now())
           const rows = []
           for (const w of windows) {
-            const events = await readAggregateCount(ctx.base, ctx.headers, seriesQuery('', w.from, w.to), fetcher)
-            const firstOpens = await readAggregateCount(ctx.base, ctx.headers, seriesQuery('install', w.from, w.to), fetcher)
+            const events = await readAggregateCount(ctx.base, ctx.headers, seriesQuery('', w.from, w.to, true), fetcher)
+            const firstOpens = await readAggregateCount(ctx.base, ctx.headers, seriesQuery('install', w.from, w.to, true), fetcher)
             rows.push({ date: w.date, events, firstOpens })
           }
           if (rows.length) series = rows
         } catch (error) { if (error.status === 429) quota = true }
       }
-      const merged = mergeSummary(previous, { values, truncated, series }, now())
+      const merged = mergeSummary(previous, { values, truncated, series, seriesEnv: series ? 'prod' : undefined }, now())
       if (!Object.values(merged.ok).some(Boolean)) return res.status(200).json({ ok: false, skipped: quota ? 'quota' : 'no-data' })
       await writeStoredSummary(ctx, merged, fetcher)
       return res.status(200).json({ ok: true, asOf: merged.asOf, updated: Object.keys(merged.ok).filter(k => merged.ok[k]) })
@@ -279,7 +289,11 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
         ['usersAnonymous', userCountQuery('anonymous')],
         ['usersPassword', userCountQuery('password')],
         ['installs', eventCountQuery('install')],
-        ['eventsTotal', eventCountQuery('')]
+        ['eventsTotal', eventCountQuery('')],
+        // Same two counts over production rows only. Separate keys, so while the indexes are not built these fail with
+        // their own reason and the unfiltered numbers above keep arriving, labelled as such by the panel.
+        ['installsProd', eventCountQuery('install', LAUNCH_CUTOFF_MS, true)],
+        ['eventsProd', eventCountQuery('', LAUNCH_CUTOFF_MS, true)]
       ]
       // A false flag on its own leaves the screen with a bare dash. Every failed key also carries a reason, so the
       // strip can say why instead of asking the reader to guess: quota, denied, not-found or failed.
@@ -317,7 +331,14 @@ export function createSnapshotHandlers({ fetcher = fetch, serviceAccount = getSe
         const stored = await readStoredSummary(ctx, fetcher)
         return res.status(200).json({ ok: Boolean(stored), live: false, summary: stored, cutoff: LAUNCH_CUTOFF_ISO })
       }
-      return res.status(200).json({ ok: true, live: true, asOf, summary: { ...values, asOf, ok, reason }, cutoff: LAUNCH_CUTOFF_ISO })
+      // The per-day series is stored by the snapshot, not counted on open (28 queries per open would be a different bill).
+      // It rides along so the charts have something to draw; one document read, and any failure just omits it.
+      let series, seriesEnv
+      try {
+        const stored = await readStoredSummary(ctx, fetcher)
+        if (stored?.series?.length) { series = stored.series; seriesEnv = stored.seriesEnv === 'prod' ? 'prod' : undefined }
+      } catch { /* no series: the charts fall back */ }
+      return res.status(200).json({ ok: true, live: true, asOf, summary: { ...values, asOf, ok, reason, ...(series ? { series, seriesEnv } : {}) }, cutoff: LAUNCH_CUTOFF_ISO })
     } catch (error) {
       // 200 with ok:false so the dashboard keeps its last numbers calmly instead of showing an error page.
       return res.status(200).json({ ok: false, reason: error?.status === 429 ? 'quota' : 'unavailable' })

@@ -9,6 +9,16 @@ export const cachedSeries = (storage = typeof localStorage === 'undefined' ? nul
   } catch { return null }
 }
 
+// Same read, plus whether the series was counted over production rows only. A series without that marker was counted
+// before environments were stamped and includes test traffic, and the chart says so.
+export const cachedSeriesInfo = (storage = typeof localStorage === 'undefined' ? null : localStorage) => {
+  try {
+    const raw = storage?.getItem(SUMMARY_CACHE_KEY)
+    const parsed = raw ? readCache(raw) : null
+    return parsed?.series ? { rows: parsed.series, prod: parsed.seriesEnv === 'prod' } : null
+  } catch { return null }
+}
+
 // A series is only usable for a range it actually covers. Half a range drawn as a whole one is a line that ends early
 // and reads as activity stopping, so a short series falls back instead of being stretched.
 export const seriesForRange = (series, days) => Array.isArray(series) && Number.isFinite(days) && days > 0 && series.length >= days ? series.slice(-days) : null

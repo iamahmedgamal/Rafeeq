@@ -36,7 +36,11 @@ export default function SummaryStrip({ summary, state, onRetry }) {
   const counts = readCount(COUNTED.map(key => s[key]))
   const total = nullState(s.usersTotal, whyOf('usersTotal'))
   const unsplit = nullState(s.usersUnsplit, whyOf('usersUnsplit'))
-  const opens = nullState(s.installs, whyOf('installs'))
+  // First opens count production rows only once the server can say so. Until then the number on screen is the old one,
+  // which includes rows written by test builds, and the card says that instead of showing it as current.
+  const prodOpens = Number.isFinite(s.installsProd)
+  const shownOpens = prodOpens ? s.installsProd : s.installs
+  const opens = nullState(shownOpens, prodOpens ? '' : whyOf('installs'))
   return (
     <Card className="mb-4">
       <p className="mb-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500">الاستخدام</p>
@@ -74,8 +78,11 @@ export default function SummaryStrip({ summary, state, onRetry }) {
         <p className="text-xs text-slate-500 dark:text-slate-400">أول فتح</p>
         {opens
           ? <p title={opens.detail || undefined} className={'text-sm font-bold ' + (opens.warn ? 'text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400')}>{opens.text}</p>
-          : <p className="rf-num text-xl font-bold">{fmt(s.installs)}</p>}
+          : <p className="rf-num text-xl font-bold">{fmt(shownOpens)}</p>}
         <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">أول مرة يفتح فيها المتصفح التطبيق. مش تثبيت من المتجر، ومش عدّاد نشاط.</p>
+        {opens ? null : prodOpens
+          ? <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">العدّ من أول نسخة بتسجّل بيئتها، وبيئة الإنتاج بس. اللي اتسجّل قبلها مش داخل.</p>
+          : <p role="status" className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">الرقم ده مش محدّث: بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.</p>}
       </div>
       <p className="mt-3 text-[11px] leading-5 text-slate-400 dark:text-slate-500">{windowLine(s)}</p>
       <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">

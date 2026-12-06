@@ -14,7 +14,7 @@ import { Activity, AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sp
 import { BarList, Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
 import { LineChart } from './LineChart'
 import { queueStateLabel, withDeadline } from './queueState'
-import { cachedSeries, seriesForRange, seriesPoints } from './chartSeries'
+import { cachedSeriesInfo, seriesForRange, seriesPoints } from './chartSeries'
 import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
 import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
 import { useMetricClock } from './useMetricClock'
@@ -130,11 +130,13 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
   const act = useMemo(() => activeUsers(users, metricNow), [users, metricNow])
   const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
-  const activity = useMemo(() => dailySeries(events || [], e => e.ts, days, metricNow), [events, days, metricNow])
+  // The client sample can only be trusted as far as its rows say they are production: rows with no env predate the stamp.
+  const activity = useMemo(() => dailySeries((events || []).filter(e => e && e.env === 'prod'), e => e.ts, days, metricNow), [events, days, metricNow])
   // Server-side daily series first: it is counted on the server over the whole day, so it does not depend on the
   // client sample loading. The sample stays as the fallback for a range the series does not cover.
-  const [storedSeries] = useState(() => cachedSeries())
-  const serverRows = useMemo(() => seriesForRange(storedSeries, days), [storedSeries, days])
+  const [storedSeries] = useState(() => cachedSeriesInfo())
+  const serverRows = useMemo(() => seriesForRange(storedSeries?.rows, days), [storedSeries, days])
+  const seriesIsProd = !!storedSeries?.prod
   const serverFirst = serverRows ? seriesPoints(serverRows, 'firstOpens') : null
   const serverActivity = serverRows ? seriesPoints(serverRows, 'events') : null
   const providers = useMemo(() => {
@@ -265,12 +267,13 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <ManualPresence />
       <div className="mt-4 grid grid-cols-1 gap-4">
-        <Card title={chartView === 'first' ? 'أول ظهور في السجلات يومياً' : 'نشاط التطبيق يومياً'} subtitle={chartView === 'first' ? `${rangeLabel} بتوقيت القاهرة ${serverRows?'من العدّ اليومي على الخادم':'من سجلات التطبيق المحمّلة'}، مش تاريخ إنشاء الحساب` : `أحداث استخدام مسجلة، مش أشخاص فريدين · ${rangeLabel} بتوقيت القاهرة ${serverRows?'من العدّ اليومي على الخادم':`من أحدث ${eventsCap} حدث`}`}>
+        <Card title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً' : 'أول ظهور في السجلات يومياً') : 'نشاط التطبيق يومياً'} subtitle={chartView === 'first' ? `${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':'من العدّ اليومي على الخادم'):'من سجلات التطبيق المحمّلة'}، مش تاريخ إنشاء الحساب` : `أحداث استخدام مسجلة، مش أشخاص فريدين · ${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':'من العدّ اليومي على الخادم'):`من أحدث ${eventsCap} حدث، بيئة الإنتاج بس`}`}>
           <div className="mb-3 inline-flex rounded-xl border border-line p-0.5 text-xs font-bold dark:border-night-line" role="group" aria-label="نوع الرسم">
             <button type="button" aria-pressed={chartView === 'first'} onClick={() => setChartView('first')} className={'rounded-lg px-3 py-1.5 ' + (chartView === 'first' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>أول ظهور</button>
             <button type="button" aria-pressed={chartView === 'events'} onClick={() => setChartView('events')} className={'rounded-lg px-3 py-1.5 ' + (chartView === 'events' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>الأحداث</button>
           </div>
-          {chartView === 'first' ? (serverFirst?<LineChart data={serverFirst} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />) : (serverActivity?<LineChart data={serverActivity} label="نشاط التطبيق" valueLabel="حدث" />:events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />)}
+          {chartView === 'first' ? (serverFirst?<LineChart data={serverFirst} label="أول فتح للتطبيق يومياً" valueLabel="أول فتح" />:d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />) : (serverActivity?<LineChart data={serverActivity} label="نشاط التطبيق" valueLabel="حدث" />:events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />)}
+          {serverRows && !seriesIsProd && <p role="status" className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">الرقم ده مش محدّث: الرسم بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.</p>}
         </Card>
       </div>
 

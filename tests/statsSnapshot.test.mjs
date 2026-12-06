@@ -164,3 +164,23 @@ test('summary endpoint counts live on open and falls back to the stored summary 
   await dead.handlers.handleStatsSummary({ headers: { authorization: 'Bearer owner' } }, r2)
   assert.equal(r2.body.ok, true); assert.equal(r2.body.live, false); assert.equal(r2.body.summary.usersGoogle, 1)
 })
+
+// Production-only counts. Rows from before the build that stamped env carry no env, so filtering on it drops them
+// without any date guess, and the query needs the matching indexes.
+test('prod-only event counts filter on env == prod and keep the launch cutoff', () => {
+  const where = eventCountQuery('install', LAUNCH_CUTOFF_MS, true).structuredAggregationQuery.structuredQuery.where.compositeFilter.filters
+  assert.deepEqual(where.map(f => f.fieldFilter.field.fieldPath), ['env', 'p', 'ts'])
+  assert.equal(where[0].fieldFilter.value.stringValue, 'prod')
+  const total = eventCountQuery('', LAUNCH_CUTOFF_MS, true).structuredAggregationQuery.structuredQuery.where.compositeFilter.filters
+  assert.deepEqual(total.map(f => f.fieldFilter.field.fieldPath), ['env', 'ts'])
+  // The default is unchanged, so the unfiltered keys mean what they always meant.
+  const plain = eventCountQuery('install').structuredAggregationQuery.structuredQuery.where.compositeFilter.filters
+  assert.deepEqual(plain.map(f => f.fieldFilter.field.fieldPath), ['p', 'ts'])
+})
+
+test('the indexes the prod-only counts need are declared', async () => {
+  const fs = await import('node:fs')
+  const idx = JSON.parse(fs.readFileSync(new URL('../firestore.indexes.json', import.meta.url), 'utf8')).indexes
+  const has = fields => idx.some(i => i.collectionGroup === 'events' && i.fields.map(f => f.fieldPath).join() === fields)
+  assert.ok(has('p,ts') && has('env,ts') && has('env,p,ts'))
+})

@@ -68,3 +68,17 @@ test('a day that fails to count drops the whole series instead of storing a zero
   const kept = mergeSummary({ series: [{ date: '2026-12-05', events: 1, firstOpens: 1 }] }, { values: {}, series })
   assert.equal(kept.series.length, 1)
 })
+
+
+// Production-only series. The marker travels with the series; a kept old series keeps its own marker.
+test('the series query can filter on env == prod, and the marker survives storage and merge', () => {
+  const f = seriesQuery('install', 1000, 2000, true).structuredAggregationQuery.structuredQuery.where.compositeFilter.filters
+  assert.deepEqual(f.map(x => x.fieldFilter.field.fieldPath), ['env', 'p', 'ts', 'ts'])
+  assert.deepEqual(seriesQuery('install', 1000, 2000).structuredAggregationQuery.structuredQuery.where.compositeFilter.filters.map(x => x.fieldFilter.field.fieldPath), ['p', 'ts', 'ts'])
+  const rows = [{ date: '2026-12-06', events: 3, firstOpens: 1 }]
+  assert.equal(decodeSummary(encodeSummary({ asOf: '2026-12-06T08:00:00.000Z', ok: {}, keyAsOf: {}, series: rows, seriesEnv: 'prod' })).seriesEnv, 'prod')
+  assert.equal(decodeSummary(encodeSummary({ asOf: '2026-12-06T08:00:00.000Z', ok: {}, keyAsOf: {}, series: rows })).seriesEnv, undefined)
+  assert.equal(mergeSummary({ series: rows }, { values: {}, series: null, seriesEnv: undefined }).seriesEnv, undefined)
+  assert.equal(mergeSummary({ series: rows, seriesEnv: 'prod' }, { values: {}, series: null }).seriesEnv, 'prod')
+  assert.equal(mergeSummary({ series: rows, seriesEnv: 'prod' }, { values: {}, series: [{ date: '2026-12-06', events: 1, firstOpens: 0 }] }).seriesEnv, undefined)
+})
