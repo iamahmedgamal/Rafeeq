@@ -1,8 +1,8 @@
 // Giza governorate transport project documents, read page by page from the rendered pages.
-// Rows: 475 across 8 documents, 69 of them with ordered stops (763 stop entries), 0 endpoint mismatches.
-// Four rows of the printed document are its own duplicates (page 3 reprints rows 8-11 as 13-16) and are kept
+// Rows: 497 across 9 documents, 69 of them with ordered stops (763 stop entries), 0 endpoint mismatches.
+// 4 rows of the printed document are its own duplicates (page 3 reprints rows 8-11 as 13-16) and are kept
 // verbatim under meta.droppedDuplicates so the drop reverses without a re-read. Do not restore them as rows.
-// No fares here and none are to be added: the documents carry vehicles, routes and stops, not prices.
+// 22 rows carry a printed fare, from tariff_midan_giza (22); both printed columns are kept as printed. No other row has a fare and none are to be added.
 const GIZA_LINES = {
  "meta": {
   "name": "gizaLines",
@@ -64,6 +64,15 @@ const GIZA_LINES = {
     "url": "http://www.giza.gov.eg/citizens/Transport%20project/DocLib1/%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A%D8%A9.pdf",
     "md5": "fd5fcc018c34204ede444a7eacc1c033",
     "pages": 2
+   },
+   {
+    "id": "tariff_midan_giza",
+    "title": "اسعار تعريفة الركوب لوسائل المواصلات الخطوط الداخلية (السرفيس الداخلي)",
+    "publisher": "الجهاز التنفيذي لمشروع النقل الجماعي – محافظة الجيزة (الجدول الرسمي، منشور في المصري اليوم 2026-03-10)",
+    "url": "https://www.almasryalyoum.com/news/details/4218934",
+    "publishedAt": "2026-03-10",
+    "checkedAt": "2026-12-06",
+    "faresPresent": true
    }
   ],
   "counts": {
@@ -11320,6 +11329,569 @@ const GIZA_LINES = {
      "note": "الصفحة الثالثة تطبع الصفوف 61-80 ثم تعيد 61-70، والصفحة الرابعة تعيد 71-80؛ الكتلة المكررة (61-80) محمولة مرة واحدة ولم تُضاعف. الصفوف هنا خطوط سير لا مواقف، فلا تحمل اسم موقف ولا تدخل في sameStopAs."
     }
    ]
+  },
+  {
+   "id": "tariff_midan_giza",
+   "title": "اسعار تعريفة الركوب لوسائل المواصلات الخطوط الداخلية (السرفيس الداخلي)",
+   "source": "https://www.almasryalyoum.com/news/details/4218934",
+   "sourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+   "sourceMd5": "206d362765cfe4035b80590c5ae58d47",
+   "publisher": "الجهاز التنفيذي لمشروع النقل الجماعي – محافظة الجيزة (الجدول الرسمي، منشور في المصري اليوم 2026-03-10)",
+   "sourcePublishedAt": "2026-03-10",
+   "sourceCheckedAt": "2026-12-06",
+   "pages": 1,
+   "tables": [
+    {
+     "id": "sarfis_dakhili",
+     "title": "اولاً: السرفيس الداخلي",
+     "pages": [
+      1
+     ],
+     "columns": [
+      {
+       "key": "fareCurrentEGP",
+       "label": "التعريفة المقررة حالياً (ج.م)"
+      },
+      {
+       "key": "fareAfterIncreaseEGP",
+       "label": "التعريفة بعد زيادة ١٧٪ (ج.م)"
+      }
+     ],
+     "rowsSum": 22,
+     "rows": [
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/1",
+       "no": 1,
+       "from": "ميدان الجيزة",
+       "to": "نهاية الهرم",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 8.0,
+        "fareAfterIncreaseEGP": 9.5
+       },
+       "printed": {
+        "fareCurrent": "٨٫٠٠",
+        "fareAfterIncrease": "٩٫٥٠"
+       },
+       "fare": "9.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 8.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/2",
+       "no": 2,
+       "from": "ميدان الجيزة",
+       "to": "نهاية فيصل",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 8.0,
+        "fareAfterIncreaseEGP": 9.5
+       },
+       "printed": {
+        "fareCurrent": "٨٫٠٠",
+        "fareAfterIncrease": "٩٫٥٠"
+       },
+       "fare": "9.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 8.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/3",
+       "no": 3,
+       "from": "ميدان الجيزة",
+       "to": "ابو الهول",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 9.0,
+        "fareAfterIncreaseEGP": 10.5
+       },
+       "printed": {
+        "fareCurrent": "٩٫٠٠",
+        "fareAfterIncrease": "١٠٫٥٠"
+       },
+       "fare": "10.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 9.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/4",
+       "no": 4,
+       "from": "ميدان الجيزة",
+       "to": "التجنيد",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 9.0,
+        "fareAfterIncreaseEGP": 10.5
+       },
+       "printed": {
+        "fareCurrent": "٩٫٠٠",
+        "fareAfterIncrease": "١٠٫٥٠"
+       },
+       "fare": "10.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 9.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/5",
+       "no": 5,
+       "from": "ميدان الجيزة",
+       "to": "العمرانيه",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 7.0,
+        "fareAfterIncreaseEGP": 8.0
+       },
+       "printed": {
+        "fareCurrent": "٧٫٠٠",
+        "fareAfterIncrease": "٨٫٠٠"
+       },
+       "fare": "8.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 7.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/6",
+       "no": 6,
+       "from": "ميدان الجيزة",
+       "to": "الكيت كات",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 7.0,
+        "fareAfterIncreaseEGP": 8.0
+       },
+       "printed": {
+        "fareCurrent": "٧٫٠٠",
+        "fareAfterIncrease": "٨٫٠٠"
+       },
+       "fare": "8.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 7.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/7",
+       "no": 7,
+       "from": "ميدان الجيزة",
+       "to": "صفط اللبن",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 7.0,
+        "fareAfterIncreaseEGP": 8.0
+       },
+       "printed": {
+        "fareCurrent": "٧٫٠٠",
+        "fareAfterIncrease": "٨٫٠٠"
+       },
+       "fare": "8.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 7.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/8",
+       "no": 8,
+       "from": "ميدان الجيزة",
+       "to": "الوراق كورنيش",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 9.0,
+        "fareAfterIncreaseEGP": 10.5
+       },
+       "printed": {
+        "fareCurrent": "٩٫٠٠",
+        "fareAfterIncrease": "١٠٫٥٠"
+       },
+       "fare": "10.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 9.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/9",
+       "no": 9,
+       "from": "ميدان الجيزة",
+       "to": "الوراق دائرى",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 11.0,
+        "fareAfterIncreaseEGP": 13.0
+       },
+       "printed": {
+        "fareCurrent": "١١٫٠٠",
+        "fareAfterIncrease": "١٣٫٠٠"
+       },
+       "fare": "13.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 11.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/10",
+       "no": 10,
+       "from": "ميدان الجيزة",
+       "to": "السيده عائشه",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 7.5,
+        "fareAfterIncreaseEGP": 8.5
+       },
+       "printed": {
+        "fareCurrent": "٧٫٥٠",
+        "fareAfterIncrease": "٨٫٥٠"
+       },
+       "fare": "8.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 7.50)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/11",
+       "no": 11,
+       "from": "ميدان الجيزة",
+       "to": "دار السلام",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 8.0,
+        "fareAfterIncreaseEGP": 9.5
+       },
+       "printed": {
+        "fareCurrent": "٨٫٠٠",
+        "fareAfterIncrease": "٩٫٥٠"
+       },
+       "fare": "9.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 8.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/12",
+       "no": 12,
+       "from": "ميدان الجيزة",
+       "to": "المعادى",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 13.5,
+        "fareAfterIncreaseEGP": 15.5
+       },
+       "printed": {
+        "fareCurrent": "١٣٫٥٠",
+        "fareAfterIncrease": "١٥٫٥٠"
+       },
+       "fare": "15.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 13.50)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/13",
+       "no": 13,
+       "from": "ميدان الجيزة",
+       "to": "حلوان",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 16.0,
+        "fareAfterIncreaseEGP": 19.0
+       },
+       "printed": {
+        "fareCurrent": "١٦٫٠٠",
+        "fareAfterIncrease": "١٩٫٠٠"
+       },
+       "fare": "19.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 16.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/14",
+       "no": 14,
+       "from": "ميدان الجيزة",
+       "to": "السيده زينب",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 7.0,
+        "fareAfterIncreaseEGP": 8.0
+       },
+       "printed": {
+        "fareCurrent": "٧٫٠٠",
+        "fareAfterIncrease": "٨٫٠٠"
+       },
+       "fare": "8.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 7.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/15",
+       "no": 15,
+       "from": "ميدان الجيزة",
+       "to": "كفر طهرمس",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 7.0,
+        "fareAfterIncreaseEGP": 8.0
+       },
+       "printed": {
+        "fareCurrent": "٧٫٠٠",
+        "fareAfterIncrease": "٨٫٠٠"
+       },
+       "fare": "8.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 7.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/16",
+       "no": 16,
+       "from": "ميدان الجيزة",
+       "to": "مساكن فيصل",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 7.0,
+        "fareAfterIncreaseEGP": 8.0
+       },
+       "printed": {
+        "fareCurrent": "٧٫٠٠",
+        "fareAfterIncrease": "٨٫٠٠"
+       },
+       "fare": "8.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 7.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/17",
+       "no": 17,
+       "from": "ميدان الجيزة",
+       "to": "كرداسه",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 9.0,
+        "fareAfterIncreaseEGP": 10.5
+       },
+       "printed": {
+        "fareCurrent": "٩٫٠٠",
+        "fareAfterIncrease": "١٠٫٥٠"
+       },
+       "fare": "10.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 9.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/18",
+       "no": 18,
+       "from": "ميدان الجيزة",
+       "to": "منشأة البكارى",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 9.0,
+        "fareAfterIncreaseEGP": 10.5
+       },
+       "printed": {
+        "fareCurrent": "٩٫٠٠",
+        "fareAfterIncrease": "١٠٫٥٠"
+       },
+       "fare": "10.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 9.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/19",
+       "no": 19,
+       "from": "ميدان الجيزة",
+       "to": "خاتم المرسلين – ترسا",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 9.0,
+        "fareAfterIncreaseEGP": 10.5
+       },
+       "printed": {
+        "fareCurrent": "٩٫٠٠",
+        "fareAfterIncrease": "١٠٫٥٠"
+       },
+       "fare": "10.50 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 9.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/20",
+       "no": 20,
+       "from": "ميدان الجيزة",
+       "to": "خاتم المرسلين – بوابات حدائق الاهرام",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 16.0,
+        "fareAfterIncreaseEGP": 19.0
+       },
+       "printed": {
+        "fareCurrent": "١٦٫٠٠",
+        "fareAfterIncrease": "١٩٫٠٠"
+       },
+       "fare": "19.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 16.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/21",
+       "no": 21,
+       "from": "ميدان الجيزة",
+       "to": "دارى بوابات حدائق الاهرام",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 16.0,
+        "fareAfterIncreaseEGP": 19.0
+       },
+       "printed": {
+        "fareCurrent": "١٦٫٠٠",
+        "fareAfterIncrease": "١٩٫٠٠"
+       },
+       "fare": "19.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 16.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      },
+      {
+       "id": "tariff_midan_giza/sarfis_dakhili/22",
+       "no": 22,
+       "from": "ميدان الجيزة",
+       "to": "٦ اكتوبر",
+       "page": 1,
+       "values": {
+        "fareCurrentEGP": 16.0,
+        "fareAfterIncreaseEGP": 19.0
+       },
+       "printed": {
+        "fareCurrent": "١٦٫٠٠",
+        "fareAfterIncrease": "١٩٫٠٠"
+       },
+       "fare": "19.00 ج (التعريفة بعد زيادة ١٧٪ المعلنة 10 مارس 2026؛ كانت 16.00)",
+       "fareSource": "https://www.almasryalyoum.com/news/details/4218934",
+       "fareSourceLabel": "المصري اليوم · 10 مارس 2026 (صورة جدول التعريفة الرسمي)",
+       "fareSourceKind": "صحافة — صورة الجدول الرسمي لمشروع النقل الجماعي بمحافظة الجيزة",
+       "fareSourceCorroboration": "https://www.youm7.com/story/2026/3/10/%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%B1%D9%83%D9%88%D8%A8-%D9%84%D9%84%D8%B3%D8%B1%D9%81%D9%8A%D8%B3-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%89-%D9%85%D9%86-%D9%85%D9%8A%D8%AF%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9/7335360",
+       "sourceDocumentDate": "2026-03-10",
+       "sourceCheckedAt": "2026-12-06",
+       "currentOperationConfirmed": false,
+       "note": "الصف مطبوع في جدول «اولاً: السرفيس الداخلي» الصادر عن مشروع النقل الجماعي – محافظة الجيزة، منشور في المصري اليوم 2026-03-10. العمودان المطبوعان محفوظان كما هما: التعريفة المقررة حالياً والتعريفة بعد زيادة 17٪. لم يُتحقق من سريان التعريفة أو الخط في 2026-12-06."
+      }
+     ]
+    }
+   ],
+   "faresPresent": true,
+   "faresNote": "أول مستند في هذه المجموعة يحمل تعريفة. العمودان المطبوعان محفوظان، والقيمة المعروضة هي عمود ما بعد الزيادة لأن عنوان اليوم السابع في اليوم نفسه يذكر 9.5 جنيه حتى نهاية فيصل، وهو رقم العمود الثاني في الصف 2. لا تعريفة مخترعة ولا محسوبة في البيانات."
   }
  ]
 }

@@ -9,7 +9,7 @@ import { Button, PageHeader } from './admin/ui'
 import { useEffect, useState,useRef } from 'react'
 import { collection, getDocsFromServer, limit, orderBy, query,startAfter } from 'firebase/firestore'
 import { db } from './firebase'
-import { ROUTE_STATUSES, REPORT_REASONS, REPORT_STATUSES, canApplyReport, fareEvidenceValid, proposalValue } from './utils/transitModeration'
+import { ROUTE_STATUSES, REPORT_REASONS, REPORT_STATUSES, canApplyReport, fareEvidenceValid, proposalValue, promoteBlockedReason } from './utils/transitModeration'
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 
@@ -21,6 +21,7 @@ export default function AdminTransit() {
   const [reviewing, setReviewing] = useState('')
   const [reviewMsg, setReviewMsg] = useState('')
   const [proposal,setProposal]=useState(null),[reviewError,setReviewError]=useState('')
+  const [promoteDecision,setPromoteDecision]=useState(null)
   const reviewLock=useRef(false),readLocks=useRef({}),readEpoch=useRef({}),mounted=useRef(true)
   const [pages,setPages]=useState({routes:{state:'idle'},reports:{state:'idle'}}),[routeSearch,setRouteSearch]=useState(''),[reportSearch,setReportSearch]=useState('')
   const [reportEvidence,setReportEvidence]=useState({}),[reportDecision,setReportDecision]=useState(null),[reportError,setReportError]=useState('')
@@ -69,6 +70,21 @@ export default function AdminTransit() {
     finally { setReviewing('');reviewLock.current=false }
   }
 
+  // Publishing is the only path from a reviewed suggestion to what riders see. The server refuses
+  // an unverified route, an existing line with the same number and endpoints, and a route that
+  // changed since this list was loaded; points already awarded are never touched here.
+  const promoteRoute = async (route) => {
+    if(reviewLock.current)return;reviewLock.current=true
+    setReviewing(route.id);setReviewError('');setReviewMsg('')
+    try {
+      const result=await adminApi('/api/transit',{ action:'promote', routeId:route.id, expected:promoteDecision?.expected })
+      if(!result.ok)throw new Error(result.error)
+      setReviewMsg(`اتنشر الخط في البيانات المعروضة كسجل ${result.rowId}. سجل الاقتراح والنقاط الممنوحة مش بيتغيّروا.`)
+      setPromoteDecision(null);await load()
+    } catch(error) { setReviewError(error.message||'تعذر نشر الخط في البيانات المعروضة.') }
+    finally { setReviewing('');reviewLock.current=false }
+  }
+
 
   const decideReport = async (decision) => {
     if(reviewLock.current)return;reviewLock.current=true
@@ -100,6 +116,7 @@ export default function AdminTransit() {
       {loadState==='loading'&&<p role="status" className="text-sm">جاري تحميل البيانات…</p>}
       {reviewMsg&&<p role="status" className="text-sm font-semibold">{reviewMsg}</p>}
       <ConfirmModal open={!!proposal} title={'مراجعة قرار الخط: '+(proposal?.route.name||proposal?.route.id||'')} message={proposal?`الهوية: ${proposal.route.id}. ${proposal.route.origin} إلى ${proposal.route.destination}. الأجرة المعروضة: ${proposal.route.fare||'غير مكتوبة'}. ${proposal.kind==='status'?'الحالة المطلوبة: '+(ROUTE_STATUSES[proposal.value]?.label||proposal.value)+(['verified','community_confirmed'].includes(proposal.value)?'. الاعتماد قد يضيف مكافأة المساهمة حسب إعدادات النقاط الحالية، ولا يوثق الأجرة.':'. القرار ده مش اعتماد أجرة ولا مكافأة جديدة.'):proposal.value?'إزالة مراجعة الأجرة فقط.':'مصدر مراجعة هذه الأجرة فقط: '+proposal.evidence}. أي تغيير في بيانات المسار المعروضة هيوقف القرار لحد التحديث.`:''} confirmDisabled={!!reviewing||!!reviewError} cancelDisabled={!!reviewing} error={reviewError} onCancel={()=>{if(!reviewing)setProposal(null)}} onConfirm={()=>proposal.kind==='status'?setStatus(proposal.route,proposal.value):reviewFare(proposal.route,proposal.value)}/>
+      <ConfirmModal open={!!promoteDecision} title={'نشر الخط في البيانات المعروضة: '+(promoteDecision?.route.name||'')} message={promoteDecision?`الهوية: ${promoteDecision.route.id}. ${promoteDecision.route.origin} إلى ${promoteDecision.route.destination}. هيتعمل سجل جديد في البيانات اللي التطبيق بيقراها، وفيه مين نشر الخط وإمتى ومن أنهي اقتراح. ${promoteDecision.route.fare?'الأجرة هتتنشر بس لو عليها مراجعة أجرة منفصلة.':'مفيش أجرة على الخط، فمش هيتنشر رقم أجرة.'} لو فيه خط بنفس الرقم ونفس الطرفين في البيانات المعروضة، النشر هيتوقف ومش هيتعمل نسخة تانية. النقاط الممنوحة مش هتتلغي، وسجل الاقتراح مش هيتغيّر.`:''} confirmText="تأكيد النشر" confirmDisabled={!!reviewing||!!reviewError} cancelDisabled={!!reviewing} error={reviewError} onCancel={()=>{if(!reviewing){setPromoteDecision(null);setReviewError('')}}} onConfirm={()=>promoteRoute(promoteDecision.route)}/>
       <AdminCatalogImport initialKind="transit" allowedKinds={['transit','intercity']}/>
       <AdminTransitRecords canEdit bundled collectionName="transitData" label="سجلات المواصلات الداخلية"/>
       <AdminTransitRecords canEdit bundled collectionName="intercityData" label="سجلات السفر وسوبر جيت"/>
@@ -123,6 +140,10 @@ export default function AdminTransit() {
               <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','community_confirmed')} className="rounded-lg bg-slate-100 dark:bg-night dark:text-line px-2.5 py-1 font-bold">مؤكد مجتمعياً</button>
               <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','stale')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">قديم</button>
               <button disabled={!!reviewing||pages.routes.state!=='ready'} onClick={() => prepare(r,'status','rejected')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">رفض</button>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button disabled={!!reviewing||pages.routes.state!=='ready'||!!promoteBlockedReason(r.status)} onClick={() => {setReviewError('');setPromoteDecision({route:r,expected:transitReviewBinding(r)})}} className="rounded-lg bg-emerald-700 px-2.5 py-1 font-bold text-white disabled:cursor-not-allowed disabled:opacity-40">نشر في البيانات المعروضة</button>
+              {promoteBlockedReason(r.status)&&<span className="text-slate-500 dark:text-slate-400">{promoteBlockedReason(r.status)}</span>}
             </div>
             {r.fare && <div className="space-y-1.5 rounded-xl bg-slate-50 p-2 dark:bg-night">
               <p className="font-semibold">الأجرة المقترحة: {r.fare} · {r.fareReview?.verifiedAt && r.fareReview.fare === String(r.fare).trim() ? `اتراجعت ${String(r.fareReview.verifiedAt).slice(0,10)} (${r.fareReview.evidence})` : 'غير مراجعة (مش بتظهر للمستخدمين)'}</p>

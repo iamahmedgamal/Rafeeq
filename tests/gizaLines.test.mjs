@@ -16,11 +16,11 @@ const walk = (node, visit) => {
   }
 }
 
-test('the Giza file carries the 475 rows read from the eight documents', () => {
-  assert.equal(GIZA_LINES.documents.length, 8)
-  assert.equal(gizaDocuments().length, 8)
-  assert.equal(gizaRows().length, 475)
-  assert.equal(allRows().length, 475)
+test('the Giza file carries the 497 rows read from the nine documents', () => {
+  assert.equal(GIZA_LINES.documents.length, 9)
+  assert.equal(gizaDocuments().length, 9)
+  assert.equal(gizaRows().length, 497)
+  assert.equal(allRows().length, 497)
 })
 
 test('69 rows carry stops read from their page, and they hold 763 stop entries', () => {
@@ -43,6 +43,7 @@ test('only the sharekat document was read for stops; the other seven carry their
   assert.deepEqual(byDoc, {
     khotoot_jadida: 0, mawqaf_mahwar: 0, sharekat: 69, awkaf_random: 0,
     awkaf_mutawara: 0, official_parking: 0, coop_assoc: 0, service_vehicles: 0,
+    tariff_midan_giza: 0,
   })
 })
 
@@ -56,13 +57,22 @@ test('every row has an id and a document, and every route row has a source', () 
   }
 })
 
-test('no row carries a fare, a price or a money amount', () => {
-  const offenders = []
-  walk(GIZA_LINES, (key, value) => {
-    if (/^(fare|price|tariff|fareEgp|fareRangeEgp|feeEgp)$/i.test(key)) offenders.push(`key ${key}`)
-    if (typeof value === 'string' && /\d\s*ج\.?\s?م/.test(value)) offenders.push(`amount ${value.slice(0, 40)}`)
-  })
-  assert.deepEqual(offenders, [])
+test('only the tariff document carries fares, and every fare row carries its source and its date', () => {
+  const withFare = allRows().filter((row) => String(row.fare ?? '').trim() !== '')
+  assert.equal(withFare.length, 22)
+  for (const row of withFare) {
+    assert.ok(row.id.startsWith('tariff_midan_giza/'), `fare outside the tariff document: ${row.id}`)
+    assert.match(row.sourceDocumentDate, /^\d{4}-\d{2}-\d{2}$/, `${row.id} without a document date`)
+    assert.match(row.fareSource, /^https:\/\//, `${row.id} without a source url`)
+    assert.ok(String(row.fareSourceLabel ?? '').trim(), `${row.id} without a source label`)
+    assert.equal(row.currentOperationConfirmed, false)
+    assert.ok(row.values && row.printed, `${row.id} lost its printed columns`)
+  }
+  for (const doc of GIZA_LINES.documents) {
+    if (doc.id === 'tariff_midan_giza') continue
+    const priced = doc.tables.flatMap((table) => table.rows || []).filter((row) => String(row.fare ?? '').trim() !== '')
+    assert.deepEqual(priced, [], `${doc.id} carries a fare`)
+  }
 })
 
 test('a row whose endpoints were derived from its stops starts and ends on those stops', () => {
@@ -92,7 +102,7 @@ test('search finds a line by one of its stops and by its company', () => {
 
 test('a row without a stop list is not given one', () => {
   const without = gizaRows().filter((row) => row.stops.length < 2)
-  assert.equal(without.length, 475 - 68)
+  assert.equal(without.length, 497 - 68)
   for (const row of without) {
     assert.equal(row.stopsReadFromPage, false)
     assert.ok(Array.isArray(row.stops) && row.stops.length <= 1)

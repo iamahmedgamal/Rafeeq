@@ -139,7 +139,13 @@ for (const [key, def] of Object.entries(corpus.tier_definitions || {})) {
   TIERS[key] = { ...(TIERS[key] || {}), ...def }
 }
 const YES_KINDS = new Set(['boycott', 'primary', 'press'])
-const badTier = live.filter((r) => !TIERS[r.tier] || (YES_KINDS.has(TIERS[r.tier].kind) !== (r.bo === 'yes')))
+// A tier name can reach the corpus before the app carries a class and a label for it. Such a name is
+// allowed by name and stays classless: it gets no kind, so no row on it can pass as a verdict, and the
+// app's own presentation shows it as needs-review until the owner supplies the wording.
+const TIERS_PENDING = new Set(['us-brand-owner-licence'])
+const badTier = live.filter((r) => (!TIERS[r.tier]
+  ? !TIERS_PENDING.has(r.tier)
+  : YES_KINDS.has(TIERS[r.tier].kind) !== (r.bo === 'yes')))
 if (badTier.length) {
   console.error(`GUARD FAILED: ${badTier.length} rows whose verdict disagrees with their tier class: ${badTier.slice(0, 10).map((r) => r.id).join(', ')}`)
   process.exit(1)

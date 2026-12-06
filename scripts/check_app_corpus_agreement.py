@@ -153,7 +153,11 @@ def main():
         _tiers = None
     if _tiers:
         _yes = {'boycott', 'primary', 'press'}
-        _bad = [r for r in live if r.get('tier') not in _tiers or ((_tiers[r['tier']].get('kind') in _yes) != (r.get('bo') == 'yes'))]
+        # A tier the corpus may use before the app carries a class for it: allowed by name, classless,
+        # so it is not compared against a class it does not have yet.
+        _pending = {'us-brand-owner-licence'}
+        _bad = [r for r in live if (r.get('tier') not in _tiers and r.get('tier') not in _pending)
+                or (r.get('tier') in _tiers and ((_tiers[r['tier']].get('kind') in _yes) != (r.get('bo') == 'yes')))]
         if _bad:
             fails += 1
             print('FAIL tier-class: %d corpus rows whose verdict disagrees with their tier class (or unknown tier)' % len(_bad))

@@ -1,5 +1,5 @@
 import { requireStaff } from '../server/_auth.js'
-import { applyTransitReport, dismissTransitReport, moderateTransitRoute, reviewTransitFare } from '../server/_transitModeration.js'
+import { applyTransitReport, dismissTransitReport, moderateTransitRoute, promoteTransitRoute, reviewTransitFare } from '../server/_transitModeration.js'
 import { applyCors } from '../server/_cors.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
@@ -53,6 +53,18 @@ export default async function handler(req, res) {
       const result = await reviewTransitFare({ base, path, headers, routeId, evidence, clear: clear === true, staff, expected })
       if (result.error) return res.status(result.status).json({ error: result.error })
       return res.status(200).json({ ok: true })
+    } catch (error) { return serverError(res, error) }
+  }
+
+  if (action === 'promote') {
+    const staff = await requireStaff(req, 'catalog')
+    if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+    try {
+      const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+      const headers = { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      const result = await promoteTransitRoute({ base, path, headers, routeId, staff, expected })
+      if (result.error) return res.status(result.status).json({ error: result.error, code: result.code, existing: result.existing })
+      return res.status(200).json({ ok: true, rowId: result.rowId })
     } catch (error) { return serverError(res, error) }
   }
 

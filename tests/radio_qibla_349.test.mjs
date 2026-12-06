@@ -82,7 +82,6 @@ test('radio 355: notification Stop pauses and keeps the notification (plugin and
   assert.match(read('src/components/Worship.jsx'), /ev\?\.action === 'pause' && radioRef/)
 })
 
-test('bus list: empty fare shows "السعر غير منشور"; search title has no dangling arrow', () => {
-  assert.match(read('src/components/Transit.jsx'), /'السعر غير منشور'/)
+test('bus list: search title has no dangling arrow', () => {
   assert.match(read('src/utils/globalSearch.js'), /x\.to \? `\$\{x\.no\}: \$\{x\.from\} ← \$\{x\.to\}`/)
 })

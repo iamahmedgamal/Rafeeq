@@ -1,6 +1,9 @@
 import {sameTransitReviewBinding} from '../src/utils/transitReviewBinding.js'
 import { randomUUID } from 'node:crypto'
-import { ROUTE_STATUSES, REPORT_FIELD, proposalValue } from '../src/utils/transitModeration.js'
+import { ROUTE_STATUSES, REPORT_FIELD, proposalValue, fareReviewed, lineNumberKey, endpointHash, promoteBlockedReason, sameLineIdentity } from '../src/utils/transitModeration.js'
+// The bundled lines, reduced at build time to [id, line number key, endpoint hash] so this function
+// never imports src/data/transit.js. Regenerate with: node scripts/buildTransitBundleIndex.mjs
+import { TRANSIT_BUNDLE_INDEX } from './transitBundleIndex.js'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
 
 export async function moderateTransitRoute({ base, path, headers, routeId, status, staff, expected }) {
@@ -156,4 +159,132 @@ export async function dismissTransitReport({ base, path, headers, reportId, note
   const failure = await committed.json().catch(() => null)
   if (committed.status === 409 || failure?.error?.status === 'FAILED_PRECONDITION') return { status: 409, error: 'البلاغ اتغيّر أثناء المراجعة. حدّث القائمة وجرّب تاني.' }
   return { status: 503, error: 'تعذر حفظ قرار البلاغ.' }
+}
+
+// ---------- Promotion ----------
+// The only path from a reviewed community route to what riders see. It copies the route into
+// transitData — the one collection the app reads — and records on the row who promoted it, when,
+// and which transitRoutes record it came from, so a bad promotion can be traced and undone.
+// It never writes the route, the profile or the points: a reward already given for verification
+// stays given, whatever later happens to the promoted copy.
+
+const promotedRowId = routeId => `promo_${routeId}`
+
+async function findTransitDuplicates({ base, headers, candidate }) {
+  const numbers = [...new Set([String(candidate.no || '').trim(), lineNumberKey(candidate.no)].filter(Boolean))]
+  const found = []
+  for (const value of numbers) {
+    const response = await fetch(`${base}:runQuery`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'transitData' }],
+          where: { fieldFilter: { field: { fieldPath: 'no' }, op: 'EQUAL', value: { stringValue: value } } },
+          limit: 50
+        }
+      })
+    })
+    if (!response.ok) return { status: 503, error: 'تعذر التحقق من البيانات المعروضة الحالية' }
+    const batch = await response.json().catch(() => [])
+    for (const item of Array.isArray(batch) ? batch : []) {
+      if (!item?.document) continue
+      const row = { id: String(item.document.name || '').split('/').pop(), ...fromFsDoc(item.document) }
+      if (sameLineIdentity(row, candidate) && !found.some(seen => seen.id === row.id)) found.push(row)
+    }
+  }
+  return { rows: found }
+}
+
+// The bundled data ships with the app. A promoted line that matches a bundled line would show the
+// same line twice, so it is refused and the message names the bundled row it collided with.
+// Only a line with the same number AND the same two endpoints matches; a shared number with a
+// different corridor is a different service and stays allowed.
+export function findBundledDuplicate(candidate) {
+  const key = lineNumberKey(candidate?.no)
+  const hash = endpointHash(candidate)
+  if (!key || !hash) return ''
+  const hit = TRANSIT_BUNDLE_INDEX.find(([, bundledKey, bundledHash]) => bundledKey === key && bundledHash === hash)
+  return hit ? hit[0] : ''
+}
+
+export async function promoteTransitRoute({ base, path, headers, routeId, staff, expected, now = new Date().toISOString() }) {
+  if (!isSafeId(routeId)) return { status: 400, error: 'معرّف الخط غير صالح' }
+  const routeResponse = await fetch(`${base}/transitRoutes/${encodeURIComponent(routeId)}`, { headers })
+  if (!routeResponse.ok) return { status: routeResponse.status === 404 ? 404 : 503, error: 'تعذر تحميل الخط' }
+  const raw = await routeResponse.json()
+  if (!raw.updateTime) return { status: 503, error: 'تعذر التحقق من نسخة الخط الحالية' }
+  const route = fromFsDoc(raw)
+  if (!sameTransitReviewBinding(route, expected)) return { status: 409, error: 'الخط أو الأجرة اتغيروا من آخر عرض. حدّث القائمة وراجع البيانات الجديدة قبل التأكيد.' }
+  const blocked = promoteBlockedReason(route.status)
+  if (blocked) return { status: 409, error: blocked, code: 'not_verified' }
+
+  const rowId = promotedRowId(routeId)
+  const existingRow = await fetch(`${base}/transitData/${encodeURIComponent(rowId)}`, { headers })
+  if (existingRow.ok) return { status: 409, error: `الخط اتنشر قبل كده كسجل ${rowId}.`, code: 'already_promoted', existing: rowId }
+
+  const stops = Array.isArray(route.stops) ? route.stops.map(stop => String(stop).trim()).filter(Boolean) : []
+  const no = String(route.lineNo || route.name || '').trim()
+  const corridor = stops.length ? stops.join(' – ') : [route.origin, route.destination].map(part => String(part || '').trim()).filter(Boolean).join(' – ')
+  if (!no || !corridor) return { status: 409, error: 'الخط ناقص رقم أو مسار، فمش هينشر كسجل معروض.' }
+
+  const candidate = { no, route: corridor, stops }
+  const duplicates = await findTransitDuplicates({ base, headers, candidate })
+  if (duplicates.error) return { status: duplicates.status, error: duplicates.error }
+  if (duplicates.rows.length) {
+    return {
+      status: 409,
+      error: `الخط موجود بالفعل في البيانات المعروضة (${duplicates.rows[0].id}). مش هيتعمل سجل تاني.`,
+      code: 'duplicate_line',
+      existing: duplicates.rows[0].id,
+      existingSource: 'transitData'
+    }
+  }
+
+  const bundled = findBundledDuplicate(candidate)
+  if (bundled) {
+    return {
+      status: 409,
+      error: `الخط موجود بالفعل في البيانات المدمجة اللي بتيجي مع التطبيق (${bundled}). مش هينشر كسجل تاني.`,
+      code: 'duplicate_line',
+      existing: bundled,
+      existingSource: 'bundle'
+    }
+  }
+
+  const fields = {
+    type: 'bus',
+    no,
+    route: corridor,
+    from: String(route.origin || stops[0] || '').trim(),
+    to: String(route.destination || stops[stops.length - 1] || '').trim(),
+    unconfirmed: true,
+    note: 'اتعتمد من فريق رفيق من مساهمة مجتمعية، مش من وثيقة حكومية. التشغيل الحالي مش مؤكد.',
+    reviewedAt: now.slice(0, 10),
+    promotedFrom: { collection: 'transitRoutes', id: routeId, status: route.status, by: staff.email, at: now }
+  }
+  if (stops.length) fields.stops = stops
+  if (route.provider) fields.provider = String(route.provider)
+  if (route.serviceClass) fields.serviceClass = String(route.serviceClass)
+  if (fareReviewed(route)) {
+    fields.fare = String(route.fare).trim()
+    fields.fareReview = { fare: String(route.fare).trim(), evidence: String(route.fareReview.evidence), verifiedAt: String(route.fareReview.verifiedAt), by: String(route.fareReview.by || '') }
+  }
+
+  const writes = [
+    partialUpdateWrite(`${path}/transitData/${rowId}`, fields, { exists: false }),
+    partialUpdateWrite(`${path}/auditLog/${randomUUID()}`, {
+      action: 'transit_promote',
+      detail: `${routeId} → transitData/${rowId} (${route.status}, by ${staff.email})`,
+      by: staff.email,
+      ts: now
+    }, { exists: false })
+  ]
+  const committed = await fetch(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes }) })
+  if (committed.ok) return { status: 200, rowId, promoted: true }
+  const failure = await committed.json().catch(() => null)
+  if (committed.status === 409 || failure?.error?.status === 'FAILED_PRECONDITION' || failure?.error?.status === 'ALREADY_EXISTS') {
+    return { status: 409, error: 'الخط اتغيّر أو اتنشر في نفس اللحظة. حدّث القائمة وجرّب تاني.', code: 'conflict' }
+  }
+  return { status: 503, error: 'تعذر نشر الخط في البيانات المعروضة. جرّب تاني.' }
 }

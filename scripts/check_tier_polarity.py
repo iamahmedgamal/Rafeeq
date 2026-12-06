@@ -33,6 +33,9 @@ NOT_BOYCOTT_SIDE = {"egypt-local-verified", "not-boycotted-verified"}
 NO_TIER = {"", "none", "null", "n/a", "-"}
 # the thirteen strings the live build's tier map knows (owner-ruling is build-1)
 KNOWN = BOYCOTT_SIDE | NOT_BOYCOTT_SIDE | {"brand-identity"}
+# A tier the corpus may use before the app carries a class for it: allowed by name, on neither side,
+# so no verdict is inferred from it either way.
+PENDING = {"us-brand-owner-licence"}
 
 def rows_of(path):
     d = json.load(open(path, encoding="utf-8"))
@@ -74,7 +77,7 @@ def main(paths):
                 fails.append((r.get("id"), r.get("name"), bo, tier, "NO row carries a boycott-side tier"))
             elif bo == "yes" and tier in NOT_BOYCOTT_SIDE:
                 fails.append((r.get("id"), r.get("name"), bo, tier, "YES row carries a not-boycotted-side tier"))
-            elif tier not in KNOWN:
+            elif tier not in KNOWN and tier not in PENDING:
                 fails.append((r.get("id"), r.get("name"), bo, tier, "tier string not in the app's tier map"))
         status = "PASS" if not fails else "FAIL"
         note = ""

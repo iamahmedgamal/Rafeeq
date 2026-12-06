@@ -78,3 +78,68 @@ export function fareEvidenceValid(evidence) {
   const text = String(evidence || '').trim()
   return text.length >= 10 && text.length <= 300
 }
+
+// ---------- Promotion: the one path from a reviewed community route to what riders see ----------
+// A submitted route lives in transitRoutes; the app reads transitData only. Promotion copies a
+// verified route into transitData. These helpers are shared by the admin screen and the server so
+// both agree on when promotion is allowed and on what counts as the same line.
+
+const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+const DIACRITICS = /[\u0640\u064B-\u0652]/g
+
+export const latinDigits = value => String(value ?? '').replace(/[٠-٩]/g, digit => String(ARABIC_DIGITS.indexOf(digit)))
+
+// What identifies the line to a rider: its digits plus the ط marker the printed sheets use
+// («8ط», «/8», «هيئة النقل العام 59»). Text around the number is not part of the identity.
+export function lineNumberKey(value) {
+  const match = latinDigits(value).replace(DIACRITICS, '').match(/(\d+)\s*(ط)?/)
+  return match ? match[1] + (match[2] ? 'ط' : '') : ''
+}
+
+// Place names are compared after the usual spelling differences, never merged on resemblance alone.
+export const placeKey = value => latinDigits(value).replace(DIACRITICS, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+  .replace(/[–—−-]/g, ' ').replace(/\s+/g, ' ').trim()
+
+// Endpoints from the ordered stops when the route has them, else from its printed corridor,
+// else from the two endpoint fields.
+export function routeEndpoints(route) {
+  const stops = Array.isArray(route?.stops) ? route.stops.map(stop => String(stop).trim()).filter(Boolean) : []
+  // The bundle prints corridors with arrows as well as dashes, so both split into endpoints.
+  const corridor = String(route?.route || route?.description || '').split(/[–—−\-←→]/).map(part => part.trim()).filter(Boolean)
+  const from = stops.length ? stops[0] : corridor.length ? corridor[0] : String(route?.origin || route?.from || '').trim()
+  const to = stops.length ? stops[stops.length - 1] : corridor.length > 1 ? corridor[corridor.length - 1] : String(route?.destination || route?.to || '').trim()
+  return { from: placeKey(from), to: placeKey(to) }
+}
+
+// Same number and same endpoints = the same line. A shared number with different endpoints is a
+// different service and must be allowed through.
+export function sameLineIdentity(a, b) {
+  const left = lineNumberKey(a?.no), right = lineNumberKey(b?.no)
+  if (!left || left !== right) return false
+  const one = routeEndpoints(a), two = routeEndpoints(b)
+  return !!one.from && !!one.to && one.from === two.from && one.to === two.to
+}
+
+// A stable fingerprint of the two endpoints, so the serverless function can check a candidate
+// against the bundled data through a small generated index instead of importing the whole module.
+// FNV-1a over the UTF-8 of "from>to"; the same function runs at build time and at request time.
+export function endpointHash(route) {
+  const { from, to } = routeEndpoints(route)
+  if (!from || !to) return ''
+  let hash = 0x811c9dc5
+  for (const byte of new TextEncoder().encode(`${from}>${to}`)) {
+    hash ^= byte
+    hash = Math.imul(hash, 0x01000193) >>> 0
+  }
+  return hash.toString(16).padStart(8, '0')
+}
+
+export const PROMOTABLE_STATUSES = ['verified', 'community_confirmed']
+
+// Why the promote control is disabled, or '' when this route can be promoted.
+export function promoteBlockedReason(status) {
+  if (PROMOTABLE_STATUSES.includes(status)) return ''
+  const label = ROUTE_STATUSES[status]?.label || status || 'غير معروفة'
+  return `النشر متاح بعد التوثيق فقط. الحالة الحالية: ${label}`
+}
