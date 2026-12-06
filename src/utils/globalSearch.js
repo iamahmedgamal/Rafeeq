@@ -100,7 +100,9 @@ export function buildGlobalSearchIndex({ lang = 'ar', sections = [], live = null
   for (const x of EGYPT_PRODUCTS_SEED) {
     records.push({
       id: 'product:' + (x.id || x.gtin || x.name), group: 'products', tab: 'products',
-      title: x.name, keywords: join(x.name, x.nameEn, x.brand, x.parent),
+      // «مقاطعة» returned nothing across 375 product rows: the word a person uses for this whole surface was
+      // in no record. The keyword changes what the search finds, never what a row says.
+      title: x.name, keywords: join(x.name, x.nameEn, x.brand, x.parent, 'مقاطعة مقاطعه منتجات'),
       intent: { query: x.name }
     })
   }
