@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { nullState, readCount, readLine, reasonText } from '../src/admin/summaryModel.js'
+import { nullState, readCount, readLine, reasonText, windowLine } from '../src/admin/summaryModel.js'
 
 test('a null is a state that says why, a real zero stays a number', () => {
   assert.deepEqual(nullState(null, 'القراءة فشلت'), { text: 'مش مقروء', line: 'مش متاح: القراءة فشلت', warn: true })
@@ -55,4 +55,19 @@ test('an incomplete strip does not claim every number was just calculated', () =
   const strip = fs.readFileSync(new URL('../src/admin/SummaryStrip.jsx', import.meta.url), 'utf8')
   assert.ok(strip.includes('{counts.complete && <span>{live ?'), 'the live sentence only renders when every number was read')
   assert.ok(strip.includes('{!counts.complete && <span>{readLine(counts)}</span>}'), 'when the read is partial the foot says how many came back')
+})
+
+test('the strip names the two windows once, instead of disclaiming them in every cell', () => {
+  assert.equal(windowLine({ cutoff: Date.parse('2026-12-02T19:43:00.000Z') }, 'Africa/Cairo'), 'الحسابات: كل السجلات. النشاط: منذ 02/12')
+  assert.equal(windowLine({ cutoff: Date.parse('2026-12-02T19:43:00.000Z') }, 'UTC'), 'الحسابات: كل السجلات. النشاط: منذ 02/12')
+  assert.equal(windowLine({}, 'Africa/Cairo'), 'الحسابات: كل السجلات.', 'no cutoff, no claim about the activity window')
+  assert.equal(windowLine(null, 'Africa/Cairo'), 'الحسابات: كل السجلات.')
+  assert.ok(!windowLine({ cutoff: Date.parse('2026-12-02T19:43:00.000Z') }, 'Africa/Cairo').endsWith('.'), 'a label takes no terminal stop')
+})
+
+test('the footer says when the numbers were read, and never that they were read just now and are old', () => {
+  const strip = fs.readFileSync(new URL('../src/admin/SummaryStrip.jsx', import.meta.url), 'utf8')
+  assert.ok(!strip.includes('محسوبة دلوقتي'), 'a sentence cannot say it was counted now and name an age in the same breath')
+  assert.ok(strip.includes("'آخر تحديث ' + ageLabel(summary)"), 'it says when it was read')
+  assert.ok(strip.includes('windowLine(s)'), 'the two windows are named once, under the numbers')
 })
