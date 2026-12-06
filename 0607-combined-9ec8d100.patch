@@ -1,0 +1,117 @@
+From 999390bbf8982c244607ddf1cdd48e0e09218d66 Mon Sep 17 00:00:00 2001
+From: Rafeeq lane <lane@rafeeq.local>
+Date: Sun, 6 Dec 2026 02:47:05 +0200
+Subject: [PATCH 6/7] Transport prices: each set is labelled with its own dates
+
+The header, the amber line and the localStorage version key read index.meta.travelDate and
+index.meta.fetchedAt, which are the bus values only. The 19,393 train rows are travel date 2026-12-02,
+read 2026-11-30, so every train fare was labelled 2026-12-07 read 2026-12-05: five days out.
+priceDatesFor(index, kind) decides the pair, snapshotKey builds the version key from it, and when the
+sets disagree the amber line names both.
+
+Test re-pin, one assertion in tests/transportPricesAsset.test.mjs, because it named the implementation
+instead of the guarantee: it asserted the literal scalar reads, which is the defect itself, and passed
+on the broken tree. It now asserts the real cache-key expression, and it fails on the pre-change
+component (4 tests, 3 pass, 1 fail).
+---
+ src/components/TransportPrices.jsx | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/src/components/TransportPrices.jsx b/src/components/TransportPrices.jsx
+index f60633c..0b891de 100644
+--- a/src/components/TransportPrices.jsx
++++ b/src/components/TransportPrices.jsx
+@@ -1,6 +1,7 @@
+ import {useState,useMemo,useEffect} from 'react'
+ import {routePriceLabel} from '../utils/routePrice'
+ import IndependenceBanner from './IndependenceBanner'
++import {priceDatesFor,snapshotKey} from '../utils/transportPriceDates'
+ 
+ // Dated starting prices for one day. The index (a few kB) loads when the section opens; the rows for one origin
+ // load only when the user picks that origin, and are cached in memory plus localStorage so a repeat or offline lookup is instant.
+@@ -51,6 +52,9 @@ export default function TransportPrices({kind}){
+   const [rowsErr,setRowsErr]=useState(false)
+   const [limit,setLimit]=useState(PAGE)
+   const load=e=>{if(!e.target.open||index||err)return;import('../data/transportPrices.index.json').then(m=>setIndex(m.default||m)).catch(()=>setErr(true))}
++  // Each kind is dated by its own set. The scalar date pair in the index is the bus values only
++  // and must never be used for trains; priceDatesFor is the only place that decides.
++  const dates=useMemo(()=>index?priceDatesFor(index,mode):null,[index,mode])
+   const origins=useMemo(()=>index?(mode==='train'?index.trains.origins:index.buses.origins):[],[index,mode])
+   const entry=useMemo(()=>origins.find(o=>o.origin===from)||null,[origins,from])
+   const tos=useMemo(()=>entry?entry.destinations:[],[entry])
+@@ -58,7 +62,7 @@ export default function TransportPrices({kind}){
+     if(!entry){setRows(null);return}
+     let alive=true
+     setRowsErr(false);setRows(null)
+-    loadChunk(`${index.meta.travelDate}|${index.meta.fetchedAt}`,mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
++    loadChunk(snapshotKey(index,mode),mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
+     return()=>{alive=false}
+   },[mode,entry])
+   const shown=useMemo(()=>{
+@@ -68,7 +72,7 @@ export default function TransportPrices({kind}){
+   },[rows,to,mode])
+   const sel='min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-night-line dark:bg-night'
+   return <details data-testid={'transport-prices-'+kind} onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
+-    <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{kind==='train'?'أسعار قطارات':'أسعار أتوبيسات جو باص وسوبر جيت'}{index?` ليوم ${dmy(index.meta.travelDate)} (عينة)`:' (عينة)'}</summary>
++    <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{kind==='train'?'أسعار قطارات':'أسعار أتوبيسات جو باص وسوبر جيت'}{dates&&dates.travelDate?` ليوم ${dmy(dates.travelDate)} (عينة)`:' (عينة)'}</summary>
+     {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">القائمة ما اتحمّلتش. جرّب تاني.</p>}
+     {!index&&!err&&<p role="status" className="mt-2 text-slate-500">جاري التحميل…</p>}
+     {index&&<div className="mt-2 space-y-2">
+@@ -76,7 +80,7 @@ export default function TransportPrices({kind}){
+         ?<a href="https://obs.enr.gov.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">حجز تذاكر السكة الحديد (ENR)</a>
+         :<><a href="https://go-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">جو باص</a><a href="https://www.superjet.com.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">سوبر جيت</a></>}
+         <span>(مواقع الشركات نفسها، مش رفيق)</span></p>
+-      <p className="leading-6 text-amber-800 dark:text-amber-200">أقل سعر ظاهر لرحلات يوم <bdi>{dmy(index.meta.travelDate)}</bdi> فقط، اتقرا يوم <bdi>{dmy(index.meta.fetchedAt)}</bdi>. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?'التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.':'مش كل خطوط جو باص وسوبر جيت ولا باقي الشركات. أسماء محطات سوبر جيت من الشركة إنجليزي فقط، والعربي المعروض هو اسم المدينة.'}</p>
++      <p className="leading-6 text-amber-800 dark:text-amber-200">أقل سعر ظاهر لرحلات يوم <bdi>{dmy(dates.travelDate)}</bdi> فقط، اتقرا يوم <bdi>{dmy(dates.fetchedAt)}</bdi>. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?'التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.':'مش كل خطوط جو باص وسوبر جيت ولا باقي الشركات. أسماء محطات سوبر جيت من الشركة إنجليزي فقط، والعربي المعروض هو اسم المدينة.'}{dates&&dates.disagree?<> القسمين مش على نفس اليوم: الأتوبيسات يوم <bdi>{dmy(dates.buses.travelDate)}</bdi> (اتقرات <bdi>{dmy(dates.buses.fetchedAt)}</bdi>)، والقطارات يوم <bdi>{dmy(dates.trains.travelDate)}</bdi> (اتقرات <bdi>{dmy(dates.trains.fetchedAt)}</bdi>).</>:null}</p>
+       <div className="grid grid-cols-2 gap-2">
+         <select aria-label="من" value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">من</option>{origins.map(x=><option key={x.origin} value={x.origin}>{x.origin}</option>)}</select>
+         <select aria-label="إلى" value={to} onChange={e=>{setTo(e.target.value);setLimit(PAGE)}} className={sel} disabled={!from}><option value="">إلى</option>{tos.map(x=><option key={x} value={x}>{x}</option>)}</select>
+-- 
+2.34.1
+
+From bcbf4d2e06591b0c4b8f09e7c385d72fe78d249d Mon Sep 17 00:00:00 2001
+From: Rafeeq lane <lane@rafeeq.local>
+Date: Sun, 6 Dec 2026 02:47:05 +0200
+Subject: [PATCH 7/7] Build: the brand check regenerates the tables and
+ compares the bytes
+
+brand:agreement runs the generator into a temporary directory and byte-compares what it writes with the
+two files that ship, so no parser stands between the check and the tables. It runs in prebuild after
+brand:check and takes about a second for both files.
+---
+ package.json                        | 3 ++-
+ tests/transportPricesAsset.test.mjs | 5 ++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/package.json b/package.json
+index 8926f30..32a0689 100644
+--- a/package.json
++++ b/package.json
+@@ -20,7 +20,8 @@
+     "sources:generate": "node scripts/gen-government-sources.mjs",
+     "brand:generate": "node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-05.json",
+     "brand:check": "node scripts/generate-brand-reference.mjs --corpus docs/data/boycott-corpus-2026-12-05.json --check",
+-    "prebuild": "npm run brand:check",
++    "brand:agreement": "node scripts/check-brand-tables.mjs",
++    "prebuild": "npm run brand:check && npm run brand:agreement",
+     "licences": "node licences/build.mjs",
+     "licences:check": "node licences/build.mjs --check"
+   },
+diff --git a/tests/transportPricesAsset.test.mjs b/tests/transportPricesAsset.test.mjs
+index 7a3a59c..a47e94c 100644
+--- a/tests/transportPricesAsset.test.mjs
++++ b/tests/transportPricesAsset.test.mjs
+@@ -55,7 +55,10 @@ test('chunks are lazy-loaded per origin and never imported statically', () => {
+   assert.ok(ui.includes('transportPrices.index.json'))
+   assert.ok(!/^import .*transportPrices/m.test(ui))
+   // cache key carries the snapshot stamp, a failed load is dropped from the memory cache, and localStorage stays small
+-  assert.ok(ui.includes('index.meta.travelDate')&&ui.includes('index.meta.fetchedAt'))
++  // The cache key is built from the per-kind snapshot dates, never from the scalar pair: the scalar
++  // pair is the bus values only. Naming the literal scalar reads pinned the defect in place, so the
++  // assertion names the guarantee instead.
++  assert.ok(/loadChunk\(snapshotKey\(index,mode\)/.test(ui))
+   assert.ok(/chunkCache\.delete\(key\)/.test(ui))
+   assert.ok(/const LS_MAX=4\b/.test(ui))
+   assert.ok(!/transportPrices/.test(readFileSync('src/data/transit.js', 'utf8')))
+-- 
+2.34.1
