@@ -83,11 +83,11 @@ export const BOYCOTT_TIERS = {
     "tone": "unknown"
   },
   "egypt-press-reported-list": {
-    "ar": "ظهرت في قوائم متداولة نقلتها صحيفة (2023-11-04). قديمة ومش مصدر الحملة",
-    "en": "Appeared on circulated lists reported by a newspaper (2023-11-04). Older, not the campaign source",
+    "ar": "ظهرت في قوائم مقاطعة متداولة نشرتها صحيفة (2023-11-04). أساس أضعف من دليل البدائل، لكن قائمة منشورة تسمي الجهة هي مصدر، والحكم قائم.",
+    "en": "Appeared on circulated boycott lists reported by a newspaper (2023-11-04). A weaker basis than the alternatives guide, but a published list naming the entity is a source and the verdict stands.",
     "kind": "press",
     "publishedAt": "2023-11-04",
-    "tone": "unknown"
+    "tone": "boycott"
   },
   "israeli-registered-subsidiary": {
     "ar": "للشركة شركة مسجلة أو مصانع قائمة في إسرائيل (فرع إسرائيلي)",
@@ -1130,9 +1130,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'HP',
     company: 'HP Inc (US)',
     tier: 'bds-priority',
-    source: 'https://www.hp.com/us-en/hp-information/about-hp.html',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: HP Inc is an American company (Palo Alto). Boycotted under the US-nationality rule. Egyptian retail at B.Tech. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.hp.com/us-en/home.html, read live, names HP, so the row no longer rests on a marketplace listing alone. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Source order fixed 2026-12-06 (BX483): the B.Tech product page is dropped from the row\'s sources because a marketplace listing cannot carry a verdict; HP\'s own About Us pages lead instead. HP Inc.\'s own 10-K and office-locations page put the company at Palo Alto, California.',
+    source: 'https://bdsmovement.net/ar/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-06',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: HP Inc is an American company (Palo Alto). Boycotted under the US-nationality rule. Egyptian retail at B.Tech. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.hp.com/us-en/home.html, read live, names HP, so the row no longer rests on a marketplace listing alone. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Source order fixed 2026-12-06 (BX483): the B.Tech product page is dropped from the row\'s sources because a marketplace listing cannot carry a verdict; HP\'s own About Us pages lead instead. HP Inc.\'s own 10-K and office-locations page put the company at Palo Alto, California. Basis corrected 2026-12-06: tier_basis no longer cites a retailer as the campaign source; the BNC guide (Arabic edition) is primary.',
     tierSource: 'transcript'
   },
   {
@@ -1484,9 +1484,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Amazon',
     company: 'Amazon.com, Inc. (US)',
     tier: 'bds-pressure',
-    source: 'https://www.aboutamazon.com/about-us',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.amazon.com/, read live, names Amazon, so the row no longer rests on a marketplace listing alone. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Amazon.com, Inc. (US). Verdict untouched. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Marked as a brand row on 5 December 2026, so its product rows can point at it.',
+    source: 'https://bdsmovement.net/ar/Guide-to-BDS-Boycott',
+    checkedAt: '2026-12-06',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.amazon.com/, read live, names Amazon, so the row no longer rests on a marketplace listing alone. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Amazon.com, Inc. (US). Verdict untouched. Tier restored 2026-12-05: the corpus had replaced the campaign tier with an ownership tier; the campaign tier is what the row shipped with and what the app campaign reasoning reads. Marked as a brand row on 5 December 2026, so its product rows can point at it. Basis corrected 2026-12-06: the campaign basis is the BNC guide, not Amazon\'s own corporate page, which stays as identification only.',
     tierSource: 'transcript'
   },
   {
@@ -8244,9 +8244,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'SodaStream',
     company: 'SodaStream Industries Ltd (Israel)',
     tier: 'bds-priority',
-    source: 'https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=511491979',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: SODASTREAM INDUSTRIES  LTD (סודהסטרים תעשיות בע~מ), Israeli company no. 511491979, active, incorporated 23/07/1990.',
+    source: 'https://bdsmovement.net/news/%E2%80%9Csodastream-still-subject-boycott%E2%80%9D',
+    checkedAt: '2026-12-06',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: SODASTREAM INDUSTRIES  LTD (סודהסטרים תעשיות בע~מ), Israeli company no. 511491979, active, incorporated 23/07/1990. Basis corrected 2026-12-06: tier_basis no longer cites a marketplace as the campaign source; the BDS news page is primary and the PepsiCo acquisition release is corroboration.',
     tierSource: 'transcript',
     cardLine: 'branch',
     cardLineAr: 'لها فرع مسجل في إسرائيل'
@@ -9952,7 +9952,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'egypt-local-verified',
     source: 'https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/Harvest-Foods-%D8%B1%D8%A7%D8%A6%D8%AF-%D8%B5%D9%86%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D8%AD%D9%84%D8%A7%D9%88%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A8%D9%80-%D8%A7%D9%84%D8%A8%D9%88%D8%A7%D8%AF%D9%8A-20227',
     checkedAt: '2026-12-06',
-    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marketplace source removed 2026-12-06 (BX476): buymassry and the tradewheel brochure are out, the press article is in.',
+    note: 'Basis line rewritten (BX370-BASIS-REPAIR-10, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Marketplace source removed 2026-12-06 (BX476): buymassry and the tradewheel brochure are out, the press article is in. Collapsed with the هارفست canned foul and fasolia row on 6 December 2026 (BX525-TM-04) rather than kept as a second row: Egyptian trademark records name one registrant for both lines - شركة هارفست فودز - شركة مساهمة مصرية - holding هارفست فوودز in class 30 (EG/352821, 2017) and in class 29, which is where canned foul and fasolia sit (EG/268047, 2011; EG/371073 and EG/371074, 2018). Same registrant, same verdict, one row. The Arabic هارفست is an alias here so a shopper typing it reaches this row, and the class 29 record is carried as an added source because that registration covers what those shoppers scan. Do not split it again for being a different product: a second row would fold to the same brand key and shadow this one in the app\'s lookup.',
     tierSource: 'transcript'
   },
   {
@@ -10362,7 +10362,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://herodelicia.heromea.com/',
     checkedAt: '2026-12-05',
-    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Bare Arabic هيرو added 2026-12-06 so that the name is ambiguous between this honey and jam row and Hero Baby BX169-003, which already carries it, rather than resolving to whichever row claimed it first. A shopper holding a Hero honey jar types هيرو, and answering with Hero Baby would be a wrong answer rather than a missing one, the Corona precedent. (BX524-AMBIG-01)',
+    note: 'Basis line rewritten (BX372-BASIS-REPAIR-12, 2026-12-05). The earlier builder had cut this line mid-sentence at a fixed length; the verdict is unchanged and the line states only what the cited sources carry. Bare Arabic هيرو added 2026-12-06 so that the name is ambiguous between this honey and jam row and Hero Baby BX169-003, which already carries it, rather than resolving to whichever row claimed it first. A shopper holding a Hero honey jar types هيرو, and answering with Hero Baby would be a wrong answer rather than a missing one, the Corona precedent. (BX524-AMBIG-01) Bare هيرو is carried by this row and covers both Hero Baby (BX169-003) and Hero Delicia, because both are one owner, Hero Group: a shopper holding either pack who types هيرو gets this answer and it is right for both. The baby row keeps هيرو بيبي and Hero Baby for anyone who types the fuller name.',
     tierSource: 'transcript'
   },
   {
@@ -12290,7 +12290,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'not-boycotted-verified',
     source: 'https://www.ulker.com.tr/en/brands/halley',
     checkedAt: '2026-12-05',
-    note: 'New brand from the Carrefour Egypt biscuits shelf read on 5 December 2026. Sits under the Ulker brand row, as McVitie\'s does under pladis. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded.',
+    note: 'New brand from the Carrefour Egypt biscuits shelf read on 5 December 2026. Sits under the Ulker brand row, as McVitie\'s does under pladis. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded. (BX511-ALIAS-01: Biskrem added as a search alias for this row. Ulker\'s own brand page, ulker.com.tr/en/brands/biskrem, read live 6 Dec 2026, lists Biskrem as an Ulker brand; the row already carries Biskrem in its own name.)',
     tierSource: 'inferred-from-note'
   },
   {
@@ -13964,6 +13964,106 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'inferred-from-note'
   },
   {
+    id: 'BX507-001',
+    brand: 'Stevia',
+    company: 'Evolve Nutrition (Egypt - the brand\'s own store at evolvenutrition-eg.com, trading as \'Evolve Nutrition - ZERO\'; the pack brand on Open Food Facts is \'Zero\' and Stevia is its zero-sugar line, not the company)',
+    tier: 'not-ruled',
+    source: 'https://evolvenutrition-eg.com/product/stevia-milk-chocolate/',
+    checkedAt: '2026-12-06',
+    note: 'Not ruled, and listed so a search for it answers instead of going quiet (BX525-NEW-01). The line trades in Egypt: thirteen product rows at Elmahalawy carry it, from zero-sugar milk and dark chocolate to oat biscuits. Two things were established and one was not. Established: the store that sells it is the brand\'s own (evolvenutrition-eg.com, \'Evolve Nutrition - ZERO\'), and the pack brand recorded on Open Food Facts for these barcodes is \'Zero\' with Stevia as the line, so the row is named for the line a shopper types and the company is named in this field. Not established: no page states the owning company, an address or a nationality - the site offers a mobile number and no about page, and the packs carry no producer line in any source I could read. That absence is the state of the source, recorded here so the next reader does not repeat the search. What would settle it: a back-of-pack image carrying the manufacturer or importer line, or a trademark record naming the registrant. Egyptian trademark data (ITDA, searched through TMview on 2026-12-06) holds one record containing the word استيفيا: EG/480611, SEKEM سيكم إستيفيا محلى طبيعى بديل للسكر, class 5, filed 17/07/2022, registered to معامل سيكم للمنتجات الحيوية (SEKEM Laboratories for Bio Products). That is a different product using the word descriptively, and it names no owner for this chocolate and biscuit line, so it does not settle this row.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX507-002',
+    brand: 'Dobella',
+    company: 'not established - no owner or manufacturer page found; the brand is sold by Carrefour Egypt, Spinneys Egypt and Amazon.eg',
+    tier: 'not-ruled',
+    source: 'https://www.tmdn.org/tmview/#/tmview/detail/EG500000000365648',
+    checkedAt: '2026-12-06',
+    note: 'Not ruled, and listed so a search for it answers instead of going quiet (BX525-NEW-02). The brand trades in Egypt: seven product rows at Elmahalawy plus listings at Carrefour Egypt, Spinneys Egypt and Amazon.eg cover basmati and brown rice, flour, peanut butter, soy sauce, coconut milk and sardines. No page found names the company behind it, and the retail listings are not owner sources, so the owner is not established. What would settle it: the pack\'s manufacturer or importer line, or a trademark record naming the registrant. Egyptian trademark data (ITDA, searched through TMview on 2026-12-06) holds one record for the Arabic name: EG/365648, DOBELLA دوبيلا, classes 31 and 32, filed 14/02/2018, registered, expiry 14/02/2028, applicant مصطفى الدفراوى و احمد الدفراوى - شركة المشرق للتجارة والتوزيع - شركة تضامن. It names an Egyptian applicant for the name, but classes 31 and 32 do not cover the sardines (class 29) or the rice and flour (class 30) these products are in, so it does not establish that this applicant makes them. What would settle it: an Egyptian record in class 29 or 30, or a back-of-pack manufacturer or importer line.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX508-001',
+    brand: 'Grazel',
+    company: 'Hanaa Samir Habib Mikhail - Egyptian individual registrant (هناء سمير حبيب ميخائيل - فرد - مصري الجنسية), trading as Grazel, New Cairo',
+    tier: 'egypt-local-verified',
+    source: 'https://www.tmdn.org/tmview/#/tmview/detail/EG500000000471497',
+    checkedAt: '2026-12-06',
+    note: 'Ruled from the Egyptian trademark record, not from a marketplace (BX508-TM-01). Egypt\'s trademark data holds four registered GRAZEL جريزل marks filed 20/03/2022, all naming هناء سمير حبيب ميخائيل - فرد - مصري الجنسية as the applicant: EG/471497 (class 29), EG/471498 (class 31), EG/471499 (class 32) and EG/471482 (class 35). The store\'s own legal notice gives a New Cairo address and Egyptian VAT number 699625475, and its Arabic page says the chocolate is made in Egypt. Egyptian owner, and the brand is not on the BDS guide or the boycott reports the table relies on, so the verdict is NO.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX508-002',
+    brand: 'Tamaraty',
+    company: 'Al Tahhan Golden Dates (شركة الطحان جولد داتس) - Egyptian limited liability company',
+    tier: 'egypt-local-verified',
+    source: 'https://www.tmdn.org/tmview/#/tmview/detail/EG500000000485565',
+    checkedAt: '2026-12-06',
+    note: 'Ruled from the Egyptian trademark record (BX508-TM-02). EG/485565, تمراتي, class 29, filed 15/09/2022, registered, expiry 15/09/2032, names شركة الطحان جولد داتس - شركة ذات مسئوليه محدودة as the holder. The store\'s own site describes it as a dates company working in its own factories and prices in Egyptian pounds. Egyptian LLC owner, and the brand is not on the BDS guide or the boycott reports the table relies on, so the verdict is NO.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX508-003',
+    brand: 'Refuel',
+    company: 'not established',
+    tier: 'not-ruled',
+    source: 'https://refuelnutrition.com/',
+    checkedAt: '2026-12-06',
+    note: 'Not ruled, and kept so the next attempt starts where this one stopped (BX508-TM-03). The brand trades in Egypt: refuelnutrition.com prices in Egyptian pounds and sells protein cups and minis. No page read names the owning company. Egyptian trademark data returns 728 hits for the word worldwide and no Egyptian record in the returned set, so no owner source was reached. What would settle it: an Egyptian trademark record naming the applicant, or a pack carrying the manufacturer or importer line.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX508-004',
+    brand: 'Kayy',
+    company: 'not established',
+    tier: 'not-ruled',
+    source: 'https://kayyfoods.org/',
+    checkedAt: '2026-12-06',
+    note: 'Not ruled, and kept with the reason it failed (BX508-TM-04). kayyfoods.org serves a CentOS server test page rather than a shop, so no owner page was read; the Egyptian trademark search for the name errored twice on the register\'s own search service and returned no record. Press coverage describes it as an Egyptian brand, which is a lead and not an owner source. What would settle it: the register answering for the name, or a pack carrying the manufacturer or importer line.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX508-005',
+    brand: 'Wonderville',
+    company: 'not established',
+    tier: 'not-ruled',
+    source: 'https://squadra-eg.com/wonderville/',
+    checkedAt: '2026-12-06',
+    note: 'Not ruled, and kept with the reason it failed (BX508-TM-05). The page that carries the brand sits behind a bot check on squadra-eg.com and could not be read, and no register lookup for the name was completed. Search results suggest a link to Squadra for Food Investment, which is a lead and not an owner source. What would settle it: the Squadra page read in a browser, or an Egyptian trademark record naming the applicant.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX508-006',
+    brand: 'Picky Baker',
+    company: 'not established',
+    tier: 'not-ruled',
+    source: 'https://www.bassna.com/picky-baker',
+    checkedAt: '2026-12-06',
+    note: 'Not ruled, and kept with the reason it failed (BX508-TM-06). The only owner evidence found is a design studio\'s portfolio page naming Silo Foods as the client for the 2022 rebrand; a studio page is not an owner source, so it is recorded as a lead and not as a verdict. What would settle it: Silo Foods\' own page naming the brand, or an Egyptian trademark record naming the applicant.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX509-001',
+    brand: 'Keep Going',
+    company: 'Keep Going - Egyptian sports-nutrition brand; store run from 5 Zamalek, Cairo',
+    tier: 'egypt-local-verified',
+    source: 'https://kgoing.com/pages/about-us',
+    checkedAt: '2026-12-06',
+    note: 'Ruled from the brand\'s own pages (BX509-01). Its about page says it is the first locally made active-lifestyle nutrition brand in the region, founded by two siblings; its terms page describes the store as selling supplements in Egypt, states that Egyptian law governs and Egyptian courts decide disputes, and gives an address at 5 Zamalek, Cairo, Egypt. Egyptian brand trading in Egypt, and it is not on the BDS guide or the boycott reports the table relies on, so the verdict is NO.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX509-002',
+    brand: 'Tostatura Caffè',
+    company: 'Tostatura Caffe - part of ALMOSTAFA, registered and located in Cairo, Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://tostatura-caffe.com/pages/terms-conditions',
+    checkedAt: '2026-12-06',
+    note: 'Ruled from the brand\'s own terms page (BX509-02): \'TOSTATURA CAFFE is part of ALMOSTAFA, registered and located in Cairo, Egypt\', with shipping across Cairo and Egypt; its about page gives the address as Block 2017, Industrial Zone, Second Obour City, Cairo. Egyptian company, and the brand is not on the BDS guide or the boycott reports the table relies on, so the verdict is NO.',
+    tierSource: 'transcript'
+  },
+  {
     id: 'BX51-003',
     brand: 'Pledge',
     company: 'S.C. Johnson & Son',
@@ -14015,6 +14115,66 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://www.esteelauder.co.il/corp_info',
     checkedAt: '2026-12-05',
     note: 'Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner\'s established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited. Arabic alias added (بوبي براون): Arabic product name read on an Egyptian retail or brand page (Bobbi Brown) - https://ramfabeauty.com/collections/bobbi-brown',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX510-001',
+    brand: 'Novy',
+    company: 'Egypt Foods Group - Egyptian limited liability company established 1999, snacks and confectionery manufacturer in Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://egyptfoodsgroup.com/',
+    checkedAt: '2026-12-06',
+    note: 'Ruled from the group\'s own site (BX510-01). The homepage says \'Egypt Foods was established in 1999 as a limited liability company\' and describes itself as a snack manufacturer and market leader in Egypt; the about page says it has manufactured in Egypt since 1999. Novy is its confectionery brand: the brands page names Blazo as \'one of Novy\'s superstars across the different confectionary categories\' and lists Novy Bisk, Torta, Spaghettus, Jenjo and Marshello under the same family. Egyptian owner, not on the BDS guide or the boycott reports the table relies on, so the verdict is NO. Same owner and same tier as BX269-005 Balance, which is already shipped.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX511-001',
+    brand: 'Spice World',
+    company: 'Spice World for Export - Egyptian company, herbs/spices/seeds grower, producer and exporter',
+    tier: 'egypt-local-verified',
+    source: 'https://spiceworldexport.com/',
+    checkedAt: '2026-12-06',
+    note: 'Ruled from the company\'s own site (BX511-01). The homepage says in its first line: "Spice World for Export is a leading Egyptian company specializing in Growing, producing, and Exporting organic and conventional dried herbs, spices, and seeds all over the world." Egyptian company, no boycotted-company tie found, so the verdict is NO.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX511-002',
+    brand: 'Max Muscle',
+    company: 'Max Muscle (Egypt) - supplement and functional-food brand company operating since 2013, contact info@maxmuscle.com.eg',
+    tier: 'egypt-local-verified',
+    source: 'https://maxmuscleelite.com/pages/about-us',
+    checkedAt: '2026-12-06',
+    note: 'Ruled from the brand\'s own about page (BX511-02). It says: "Since 2013, Max Muscle has embarked on a journey to help the numberless athletes and fitness enthusiasts in Egypt by creating inclusive and innovative brands of high-quality supplements and nutritious food", and its contact address is on the Egyptian registered domain maxmuscle.com.eg. Egyptian company, no boycotted-company tie found, so the verdict is NO.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX511-003',
+    brand: 'ASN',
+    company: 'Advanced Sports Nutrition Co. (ASN) - Egyptian sports nutrition company operating since 1993',
+    tier: 'egypt-local-verified',
+    source: 'https://www.asnegypt.com/about',
+    checkedAt: '2026-12-06',
+    note: 'Ruled from the company\'s own about page (BX511-03). It says: "Since 1993 ADVANCED Sports Nutrition Co. has been committed to delivering sports nutrition supplements..." and describes itself as one of the few global sports nutrition companies that formulates and manufactures its own products and the first company in the Middle East to introduce its own brand. Egyptian company (asnegypt.com), no boycotted-company tie found, so the verdict is NO.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX511-004',
+    brand: 'Swiss Fru',
+    company: 'Chocosuisse - Verband Schweizerischer Schokoladefabrikanten (the Swiss chocolate manufacturers\' association), named as the applicant on Egyptian trademark EG/509452',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.tmdn.org/tmview/#/tmview/results?page=1&pageSize=30&criteria=C&basicSearch=Swiss%20Fru',
+    checkedAt: '2026-12-06',
+    note: 'Ruled from the Egyptian trademark record (BX511-04). TMview over ITDA returns EG/509452, class 30, status registered, applicant Chocosuisse Verband Schweizerischer Schokoladefabrikanten (the Swiss chocolate manufacturers\' association). A Swiss registrant is not a boycotted entity under the adopted rule, so the verdict is NO. If a pack later shows a different maker, reopen the row.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX511-005',
+    brand: 'Moca Coffee',
+    company: 'Egypt Cafe (شركة ايجيبت كافيه), Egyptian commercial register 28514',
+    tier: 'egypt-local-verified',
+    source: 'https://mocacoffee.net/about-us/',
+    checkedAt: '2026-12-06',
+    note: 'Ruled from the brand\'s own about page (BX511-05). It says: «موكا كافيه احدي منتجات شركة ايجيبت كافيه رقم السجل التجاري 28514 بجمهورية مصر العربية» and «علامة موكا كافيه علامة مسجلة و هي ملك لشركة ايجيبت كافيه» - Moca Coffee is a product of Egypt Cafe, commercial register 28514 in the Arab Republic of Egypt, and the mark is registered and owned by that company. Egyptian owner, no boycotted-company tie found, so the verdict is NO.',
     tierSource: 'transcript'
   },
   {
@@ -15531,7 +15691,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'brand-identity',
     source: 'https://www.meed.com/citadel-capital-subsidiary-buys-enjoy/',
     checkedAt: '2026-12-01',
-    note: 'Egyptian owners as of 2009;',
+    note: 'Egyptian owners as of 2009; (BX511-CONS-01: bo changed no -> not_ruled; brand-identity is an identity source, not a verdict.)',
     tierSource: 'inferred-from-note'
   },
   {
@@ -15654,7 +15814,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'brand-identity',
     source: 'https://www.pladisglobal.com/about-us',
     checkedAt: '2026-12-01',
-    note: 'No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak.',
+    note: 'No Israeli subsidiary or US owner found on pladis pages; absence of evidence, basis weak. (BX511-CONS-01: bo changed no -> not_ruled; brand-identity is an identity source, not a verdict.)',
     tierSource: 'inferred-from-note'
   },
   {
