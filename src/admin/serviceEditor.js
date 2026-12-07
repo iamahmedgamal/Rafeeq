@@ -33,7 +33,7 @@ export function sourceLines(text,baseline=[]){
  })
 }
 export const validServiceEditorRow=row=>!row||typeof row==='object'&&!Array.isArray(row)&&['docs','steps','fees'].every(key=>row[key]===undefined||Array.isArray(row[key])&&(key==='fees'?row[key].every(f=>f&&typeof f==='object'&&typeof f.label==='string'&&['string','number'].includes(typeof f.price)):row[key].every(v=>typeof v==='string')))&&(row.documentKeys===undefined||Array.isArray(row.documentKeys)&&row.documentKeys.every(k=>typeof k==='string'))&&(row.options===undefined||Array.isArray(row.options)&&row.options.every(o=>o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.label==='string'))&&(row.sources===undefined||Array.isArray(row.sources)&&row.sources.every(s=>s&&typeof s==='object'&&!Array.isArray(s)&&typeof s.url==='string'))&&(row.channel===undefined||['','online','office','both'].includes(row.channel))&&['name','nameEn','online','channel','channelNote','where','office','duration','warning','sourceNote','link','source','note'].every(key=>row[key]===undefined||typeof row[key]==='string')
-export const serviceForm=row=>Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,key==='fees'?(row?.fees||[]).map(f=>`${f.label}:${f.price}`).join('\n'):key==='options'?optionsText(row?.options):key==='sources'?sourcesText(row?.sources):['docs','steps'].includes(key)?(row?.[key]||[]).join('\n'):key==='source'?row?.contentEdit?.source||row?.source||'':row?.[key]||'']))
+export const serviceForm=row=>Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,key==='fees'?(row?.fees||[]).map(f=>`${f.label}:${f.price}`).join('\n'):key==='options'?optionsText(row?.options):key==='sources'?sourcesText(row?.sources):['docs','steps'].includes(key)?(row?.[key]||[]).join('\n'):key==='source'?row?.contentEdit?.sourceUrl||row?.contentEdit?.source||row?.source||'':row?.[key]||'']))
 // Firestore returns map fields in a different order from one read to the next (a plain read and a transaction read
 // of the same unchanged doc differ), so compare with sorted keys. Arrays keep their order.
 const stable=value=>JSON.stringify(value,(_key,item)=>item&&typeof item==='object'&&!Array.isArray(item)?Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])):item)
@@ -58,10 +58,18 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString()){
  // A field the row never had and the editor left empty is not written at all, so an empty box never becomes a
  // dashboard value that hides the sourced research underneath it.
  ;['nameEn','channel','channelNote','where','office','duration','warning','sourceNote'].forEach(k=>{if(value[k]===''&&baseline?.[k]===undefined)delete patch[k]})
- const changed=Object.keys(patch).filter(k=>!sameService(patch[k],k==='source'?(baseline?.contentEdit?.source||baseline?.source||''):baseline?.[k]??(['docs','steps','fees','options','sources'].includes(k)?[]:'')))
+ const changed=Object.keys(patch).filter(k=>!sameService(patch[k],k==='source'?(baseline?.contentEdit?.sourceUrl||baseline?.contentEdit?.source||baseline?.source||''):baseline?.[k]??(['docs','steps','fees','options','sources'].includes(k)?[]:'')))
  if(baseline)delete patch.source
  if(changed.includes('docs'))patch.documentKeys=serviceDocumentKeys(baseline,docs)
  if(!changed.length)return null
+ // A fee is money-facing. His rule is that a price carries a sourced verdict, and an unsure price is left out rather
+ // than guessed, so setting or changing a fee - in the fee rows or in an option's price - needs a link someone can
+ // open. This is the same refusal the verified tariff path already makes. A note that is not a link stays text: a dead
+ // link built from prose is worse than no link, and a non-money edit is not blocked by this.
+ // A link is a link: the rule protects provenance, not which input it arrived in, so an https URL in the
+ // sources list counts the same as one typed in the free-text source field. Prefer sources[], never refuse it there.
+ const openableSource=()=>isValidHttpsUrl(value.source)||String(value.sources||'').split('\n').some(line=>{const at=line.lastIndexOf('|');return isValidHttpsUrl((at<0?line:line.slice(at+1)).trim())})
+ if((changed.includes('fees')||changed.includes('options'))&&!openableSource())throw Error('تعديل سعر أو رسم محتاج رابط HTTPS للمصدر تقدر تفتحه. حط لينك السعر في المصدر، أو سيب السعر زي ما هو.')
  const scopes={fees:['fees','current-tariff'],docs:['docs','general-passport-documents','renewal-specific-documents','in-person-docs','online-docs'],steps:['steps','notary-steps','online-process','in-person-route'],online:['online','online-conditions','online-copy-conditions'],link:['online'],name:[],source:[],note:[],nameEn:['nameEn'],channel:['channel','online-conditions'],channelNote:['channelNote'],where:['where'],office:['office'],duration:['duration'],warning:['warning'],sourceNote:['sourceNote'],sources:['sources'],options:['options']}
  // A broad form edit cannot claim to verify any previously scoped content. Preserve
  // old provenance but invalidate its scope, including specialized field labels.
@@ -70,7 +78,10 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString()){
  const invalidated=substantive?oldChecked:[]
  patch.checkedFields=substantive?[]:oldChecked
  patch.unresolvedFields=[...new Set([...(Array.isArray(baseline?.unresolvedFields)?baseline.unresolvedFields:[]),...invalidated,...changed.flatMap(k=>scopes[k]||[])])]
- patch.contentEdit={recordedAt:now,source:value.source,verification:'unconfirmed',fields:changed}
+ // The other manual-edit editors (family guide, transit hubs, buses, intercity) record their source as sourceUrl and
+ // render it as a link. Writing only free text here meant a source nobody downstream could open, and reopening this
+ // editor read back an empty field. A real link goes in sourceUrl; a note that is not a link stays text only.
+ patch.contentEdit={recordedAt:now,source:value.source,...(isValidHttpsUrl(value.source)?{sourceUrl:value.source}:{}),verification:'unconfirmed',fields:changed}
  return {patch,changed}
 }
 

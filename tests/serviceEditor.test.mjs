@@ -12,12 +12,12 @@ test('editor round trip preserves fields and metadata without inventing change',
  assert.equal(merged.contentEdit.source,'manual entry');assert.equal(merged.contentEdit.verification,'unconfirmed')
 })
 test('fee changes become unconfirmed; unchanged fee rows retain full metadata',()=>{
- const draft=serviceDraft({...serviceForm(row),fees:'fee:11'},row)
+ const draft=serviceDraft({...serviceForm(row),fees:'fee:11',source:'https://www.gov.eg/fees'},row)
  assert.equal(draft.patch.fees[0].state,'unconfirmed');assert.ok(draft.patch.unresolvedFields.includes('current-tariff'))
  assert.equal(sameService(row,{...row,fees:[{...row.fees[0],state:'conflict'}]}),false)
 })
 test('malformed input and unsafe links fail, valid new identity has no false verification stamp',()=>{
- const form={...EMPTY_SERVICE_FORM,name:'New',source:'source',fees:'fee:0'}
+ const form={...EMPTY_SERVICE_FORM,name:'New',source:'https://www.gov.eg/service',fees:'fee:0'}
  assert.equal(serviceDraft(form).patch.fees[0].state,'unconfirmed')
  for(const patch of[{name:''},{source:''},{fees:'missing colon'},{fees:':2'},{fees:'fee:'},{link:'javascript:alert(1)'}])assert.throws(()=>serviceDraft({...form,...patch}))
 })
