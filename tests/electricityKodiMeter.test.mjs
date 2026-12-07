@@ -43,7 +43,15 @@ test('electricity-tariff keeps every household fee line and appends the code met
   // The April 2026 table carries no update date, so the code-meter row is a dated read, not a current figure.
   assert.equal(last.state,'undated','a figure from a page with no update date must not be marked current')
   // Every household tier and every customer-service line must still be there, not merely the two spot-checked above.
-  for(const tier of ['0 إلى 50','51 إلى 100','101 إلى 200','201 إلى 350','351 إلى 650','650 وحتى 1000','أكثر من 1000'])assert.ok(row.fees.some(f=>f.label.includes(tier)),'the tier is missing from the fee table: '+tier)
+  // Inverted with the band labels: the page labels the bracket and the band separately, so each consumption row now
+  // carries both, and the bare band wording that read the bracket as the band must stay gone.
+  for(const band of ['الشريحة من 0 إلى 200','الشريحة من 201 إلى 350','الشريحة من 351 إلى 650','الشريحة من صفر إلى 1000','الشريحة من صفر إلى أكثر من 1000'])assert.ok(row.fees.some(f=>f.label.includes(band)),'the band is missing from the fee table: '+band)
+  const consumption=row.fees.filter(f=>!f.label.includes('رسم خدمة العملاء')&&!f.label.includes('عداد كودي'))
+  for(const gone of ['استهلاك من 101 إلى 200 ك.و.س','استهلاك من 201 إلى 350 ك.و.س','استهلاك من 351 إلى 650 ك.و.س','استهلاك أكثر من 650 وحتى 1000 ك.و.س'])assert.ok(!consumption.some(f=>f.label.includes(gone)),'the old bare-band wording came back: '+gone)
+  const ninetyFive=row.fees.find(f=>f.price.includes('95 قرشًا'))
+  assert.ok(ninetyFive.price.includes('للجزء من صفر إلى 200'),'the 95-piastre row prices the part from zero to 200, not the whole band')
+  assert.ok(!ninetyFive.price.includes('على كامل الاستهلاك'),'«على كامل الاستهلاك» is false above 200 kWh and must not come back')
+  for(const tier of ['0 إلى 50','51 إلى 100','101 إلى 200','201 إلى 350','351 إلى 650','651 إلى 1000','أكثر من 1000'])assert.ok(row.fees.some(f=>f.label.includes(tier)),'the tier is missing from the fee table: '+tier)
   assert.equal(row.fees.filter(f=>f.label.includes('رسم خدمة العملاء')).length,8,'the customer-service ladder lost a band')
 })
 
