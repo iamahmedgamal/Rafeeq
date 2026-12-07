@@ -1122,7 +1122,7 @@ export default function SuperApp({theme,setTheme}){
   const [tour,setTour]=useState(false)
   // First-open permissions ask: once-forever flag, skippable, re-settable any time from the profile
   const [permsIntro,setPermsIntro]=useState(()=>{try{return localStorage.getItem('rfq_perms_done')!=='1'}catch{return false}})
-  const closePermsIntro=()=>{try{localStorage.setItem('rfq_perms_done','1')}catch{}setPermsIntro(false)}
+  const closePermsIntro=reason=>{try{localStorage.setItem('rfq_perms_done','1')}catch{}if(reason!=='start'){ls.set('push_prompt_shown','1');setPushPrompt(false)}setPermsIntro(false)}
   const [notice,setNotice]=useState('')
   useEffect(()=>{
     if(entitlementLoading)return

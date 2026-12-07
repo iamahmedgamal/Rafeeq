@@ -125,8 +125,8 @@ export default function FirstRunPermissions({ onClose }) {
         </ul>
         {acctErr && <p role="alert" className="mt-2 text-xs font-bold text-rose-600">{acctErr}</p>}
         <div className="mt-3 flex items-center justify-between gap-2">
-          <button type="button" onClick={onClose} className="text-xs font-semibold text-slate-500">تخطي دلوقتي</button>
-          <button type="button" onClick={onClose} className="rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">يلا نبدأ</button>
+          <button type="button" onClick={() => onClose('skip')} className="text-xs font-semibold text-slate-500">تخطي دلوقتي</button>
+          <button type="button" onClick={() => onClose('start')} className="rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">يلا نبدأ</button>
         </div>
       </div>
     </div>
