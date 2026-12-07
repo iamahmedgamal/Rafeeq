@@ -44,6 +44,8 @@ export default function AdminHealth(){
     setAgedPayments(result)
   }
   const [showSvcDates,setShowSvcDates]=useState(false)
+  // The validator speaks in code; the screen speaks to a person. The count is the sentence, the lines are the detail.
+  const [showDataDetail,setShowDataDetail]=useState(false)
   const loadLog=async(append=false,scope=logScopeRef.current)=>{
     if(logLock.current)return
     logLock.current=true;logRetry.current={append,scope};const revision=++logRevision.current;setLogState('loading');setLogError('')
@@ -92,7 +94,7 @@ export default function AdminHealth(){
     <div className={card+' space-y-2'}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">جودة بيانات التطبيق</h2>
-        <span className={'rounded-full px-2.5 py-1 text-xs font-bold '+(dataIssues.length?'bg-red-100 text-red-700':'bg-emerald-100 text-emerald-800')}>{dataIssues.length?'تحتاج معالجة':'الفحوص الهيكلية ناجحة'}</span>
+        <span className={'rounded-full px-2.5 py-1 text-xs font-bold '+(dataIssues.length?'bg-red-100 text-red-700':dataWarnings.length?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800')}>{dataIssues.length?`${dataIssues.length} خطأ${dataWarnings.length?` · ${dataWarnings.length} تحذير`:''}`:dataWarnings.length?`مفيش أخطاء · ${dataWarnings.length} تحذير`:'مفيش أخطاء ولا تحذيرات'}</span>
       </div>
       <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.places.stats.totalPlaces}</strong><p className="text-slate-500">مواقع وخدمات مكانية</p></div>
@@ -101,8 +103,10 @@ export default function AdminHealth(){
         <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.transit.stats.metroStations+dataQuality.transit.stats.trainStations+dataQuality.transit.stats.brtStations}</strong><p className="text-slate-500">محطات نقل مدرجة</p></div>
       </div>
       <p className="text-[11px] text-slate-500">الفحص يتحقق من البنية والإحداثيات والروابط والحقول المطلوبة؛ لا يثبت وحده أن السعر أو الموعد ما زال سارياً لدى الجهة الرسمية.</p>
-      {dataIssues.slice(0,5).map((x,i)=><p key={'e'+i} className="text-xs text-red-700">• {x}</p>)}
-      {dataWarnings.slice(0,5).map((x,i)=><p key={'w'+i} className="text-xs text-amber-700">• {x}</p>)}
+      {dataIssues.length>0&&<p className="text-xs font-semibold text-red-700">{dataIssues.length} ملاحظة هيكلية محتاجة معالجة في بيانات التطبيق.</p>}
+      {dataWarnings.length>0&&<p className="text-xs font-semibold text-amber-700">{dataWarnings.length} تحذير هيكلي في بيانات التطبيق.</p>}
+      {(dataIssues.length>0||dataWarnings.length>0)&&<button type="button" onClick={()=>setShowDataDetail(v=>!v)} className="text-xs font-bold text-brand">{showDataDetail?'إخفاء تفاصيل الفحص ▲':`عرض تفاصيل الفحص (${dataIssues.length+dataWarnings.length}) ▼`}</button>}
+      {showDataDetail&&<div className="space-y-1" dir="ltr">{dataIssues.map((x,i)=><p key={'e'+i} className="break-words text-[11px] text-red-700">• {x}</p>)}{dataWarnings.map((x,i)=><p key={'w'+i} className="break-words text-[11px] text-amber-700">• {x}</p>)}</div>}
       {!dataIssues.length&&!dataWarnings.length&&<p className="text-xs font-semibold text-emerald-700">لا توجد ملاحظات هيكلية في مجموعات البيانات المحلية.</p>}
     </div>
     <div className={card+' space-y-2'}>
