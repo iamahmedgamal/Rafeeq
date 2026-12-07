@@ -2331,7 +2331,15 @@ export const EDUCATION_GUIDE = [
 
 // Duplicate entries of the same school were removed (v2.8.2). Remaining records still need field verification.
 const DUPLICATE_SCHOOL_NAMES = new Set(['المدرسة المصرية اليابانية — الشيخ زايد', 'المدرسة المصرية اليابانية بالشيخ زايد', 'المدرسة المصرية اليابانية (الشيخ زايد)', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالمعادي', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM المعادي للبنات)', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM) بالسادس من أكتوبر', 'مدرسة المتفوقين للعلوم والتكنولوجيا (STEM 6 أكتوبر)', 'مدرسة WE للتكنولوجيا التطبيقية (مدينة نصر)', 'مدرسة وي (WE) للتكنولوجيا التطبيقية — مدينة نصر', 'المدرسة المصرية اليابانية — زهراء مدينة نصر', 'مدرسة النيل المصرية الدولية (الشروق)', 'مدرسة النيل المصرية الدولية — فرع الشيخ زايد', 'مدرسة أورمان سمارت للغات — المعادي', 'مدرسة ويست كليف الدولية — المريوطية الهرم', 'مدرسة منارة الفاروق الإسلامية للغات — القاهرة الجديدة'])
-export const SCHOOLS = SCHOOLS_RAW.filter(school => !DUPLICATE_SCHOOL_NAMES.has(school.name))
+// The official portals publish a school's name and address, not a coordinate, so a row with no pin cannot be given
+// one. A bare flag left a reader unable to tell a deliberate omission from a value we lost, so the reason is written
+// on the row itself and the health check reads it there instead of counting the flag as a defect.
+export const COORDINATES_NOT_PUBLISHED = 'الدليل الرسمي بينشر اسم المدرسة والعنوان من غير إحداثيات، ومفيش دبوس رسمي للمدرسة. الإحداثيات مسيبة فاضية عن قصد، راجع العنوان قبل الذهاب.'
+export const SCHOOLS = SCHOOLS_RAW
+  .filter(school => !DUPLICATE_SCHOOL_NAMES.has(school.name))
+  .map(school => school.coordinatesUnavailable === true && !String(school.coordinatesNote || '').trim()
+    ? {...school, coordinatesNote: COORDINATES_NOT_PUBLISHED}
+    : school)
 
 // egyptschools.info rows (831) live in their own file and are bundled as a separate lazy chunk, so the
 // ~2MB list is not part of the main bundle. Load it with loadEgyptSchoolsInfo() when the directory opens.

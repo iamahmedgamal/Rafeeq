@@ -27,6 +27,10 @@ export function productBarcode(value) {
   return (10 - sum % 10) % 10 === check ? code.padStart(14, '0') : ''
 }
 
+export function findProductsByScannedCode(catalog, exact) {
+  return (Array.isArray(catalog) ? catalog : []).filter(row => row.gtin === exact || row.id === exact)
+}
+
 export function codeFromScan(value) {
   return productBarcode(value) || productBarcode(String(value || '').match(/^https:\/\/id\.gs1\.org\/01\/([0-9]{14})(?:[/?#]|$)/)?.[1])
 }

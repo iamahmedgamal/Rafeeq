@@ -40,8 +40,11 @@ test('electricity-tariff keeps every household fee line and appends the code met
   assert.ok(last.label.includes('عداد كودي'))
   assert.ok(last.price.includes('2.74'))
   assert.ok(last.price.includes('274'))
-  // The April 2026 table carries no update date, so the code-meter row is a dated read, not a current figure.
-  assert.equal(last.state,'undated','a figure from a page with no update date must not be marked current')
+  // The April 2026 table publishes the month its tariff took effect, so the row is current and dated by that. It is
+  // not dated by an update stamp: the page carries none, and a row that claimed one would invent it.
+  assert.equal(last.state,'current','the tariff page publishes an effective date, so the code-meter row is current')
+  assert.equal(last.sourceDate,'2026-04-01','the code-meter row lost the day the tariff took effect')
+  assert.equal(last.sourceDateKind,'effective','the code-meter row is dated by the tariff taking effect, not by a page update')
   // Every household tier and every customer-service line must still be there, not merely the two spot-checked above.
   // Inverted with the band labels: the page labels the bracket and the band separately, so each consumption row now
   // carries both, and the bare band wording that read the bracket as the band must stay gone.

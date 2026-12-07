@@ -49,7 +49,7 @@ function Thread({ conv, who, onClose, onUser, onAllForUser }) {
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mint-wash text-sm font-bold text-brand dark:bg-brand/15">{who.initial}</span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold text-nile dark:text-white">{who.name}</p>
-          <p className="truncate text-[11px] text-slate-500" dir="ltr" style={{ textAlign: 'start' }}>{who.email || conv.uid}</p>
+          <p className="truncate text-xs text-slate-500" dir="ltr" style={{ textAlign: 'start' }}>{who.email || conv.uid}</p>
         </div>
         <Button size="sm" variant="ghost" onClick={onAllForUser} title="كل محادثات المستخدم ده">كل محادثاته</Button>
         {who.known && <Button size="sm" variant="ghost" onClick={onUser}><User size={13} />الملف</Button>}
@@ -57,7 +57,7 @@ function Thread({ conv, who, onClose, onUser, onAllForUser }) {
         <Button size="sm" variant="ghost" onClick={download} aria-label="تحميل"><Download size={13} /></Button>
       </header>
       <div ref={endRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-paper p-4 dark:bg-night">
-        <p className="text-center text-[11px] text-slate-400">{dmyTime(toDate(conv.createdAt)) || ''} · {(conv.messages || []).length} رسالة</p>
+        <p className="text-center text-xs text-slate-400">{dmyTime(toDate(conv.createdAt)) || ''} · {(conv.messages || []).length} رسالة</p>
         {(conv.messages || []).map((m, i) => {
           const fb = String(m.model || '').startsWith('fallback')
           return (
@@ -65,7 +65,7 @@ function Thread({ conv, who, onClose, onUser, onAllForUser }) {
               {m.role === 'assistant' && <img src="/icon.svg" alt="" className="order-2 h-7 w-7 shrink-0 rounded-full" />}
               <div className={cx('max-w-[82%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-[13px] leading-6', m.role === 'user' ? 'rounded-es-md bg-white text-nile shadow-sm dark:bg-night-2 dark:text-slate-100' : fb ? 'rounded-ee-md bg-amber-100 text-amber-950 dark:bg-amber-900/40 dark:text-amber-100' : 'rounded-ee-md bg-brand text-white')}>
                 {m.text}
-                <span className="mt-1 block text-[10px] opacity-60 rf-num" dir="ltr">{toDate(m.ts)?.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) || ''}{m.model ? ` · ${m.model}` : ''}</span>
+                <span className="mt-1 block text-xs opacity-60 rf-num" dir="ltr">{toDate(m.ts)?.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) || ''}{m.model ? ` · ${m.model}` : ''}</span>
               </div>
             </div>
           )
@@ -237,9 +237,9 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
                       <button onClick={() => open(c)} className={cx('flex w-full items-start gap-3 border-b border-line px-3.5 py-3 text-start transition-colors dark:border-night-line', on ? 'bg-mint-wash/60 dark:bg-brand/15' : 'hover:bg-paper dark:hover:bg-night')}>
                         <span className={cx('grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold', c.anonymous ? 'bg-slate-100 text-slate-500 dark:bg-night dark:text-slate-400' : 'bg-mint-wash text-brand dark:bg-brand/15')}>{w.initial}</span>
                         <span className="min-w-0 flex-1">
-                          <span className="flex items-center gap-2"><span className="truncate text-[13px] font-bold text-nile dark:text-white">{w.name}</span><span className="ms-auto shrink-0 text-[11px] text-slate-400">{openingId === c.docId ? '…' : ago(c.updatedAt)}</span></span>
+                          <span className="flex items-center gap-2"><span className="truncate text-[13px] font-bold text-nile dark:text-white">{w.name}</span><span className="ms-auto shrink-0 text-xs text-slate-400">{openingId === c.docId ? '…' : ago(c.updatedAt)}</span></span>
                           <span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">{c.match || c.lastQuestion || c.title}</span>
-                          <span className="mt-1 flex items-center gap-1.5 text-[10px] text-slate-400"><span className="rf-num">{Number.isSafeInteger(c.questions) && c.questions >= 0 ? `${fmtNum(c.questions)} رسالة مستخدم محفوظة` : 'عدد رسائلها مش مسجل'}</span>{c.fallbacks > 0 && <Badge tone="warn">احتياطي {c.fallbacks}</Badge>}{c.anonymous && <span>· زائر</span>}</span>
+                          <span className="mt-1 flex items-center gap-1.5 text-xs text-slate-400"><span className="rf-num">{Number.isSafeInteger(c.questions) && c.questions >= 0 ? `${fmtNum(c.questions)} رسالة مستخدم محفوظة` : 'عدد رسائلها مش مسجل'}</span>{c.fallbacks > 0 && <Badge tone="warn">احتياطي {c.fallbacks}</Badge>}{c.anonymous && <span>· زائر</span>}</span>
                         </span>
                       </button>
                     </li>) })}
@@ -253,7 +253,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           </div>
           {convScope==='all'&&allMore&&!shown.length&&<Button disabled={busy} onClick={()=>loadConvs({more:true})}>تحميل 150 محادثة إضافية</Button>}
         </Card>
-        <p className="mt-2 flex items-center gap-1.5 text-[11px] text-slate-400"><ShieldCheck size={12} />فتح أي محادثة بيتسجل في سجل التدقيق باسمك. المستخدمين متبلّغين في سياسة الخصوصية وجوه المساعد إن المحادثات بتتحفظ.</p>
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-400"><ShieldCheck size={12} />فتح أي محادثة بيتسجل في سجل التدقيق باسمك. المستخدمين متبلّغين في سياسة الخصوصية وجوه المساعد إن المحادثات بتتحفظ.</p>
       </>}
 
       {view === 'usage' && <>
@@ -289,12 +289,12 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <div>
             <p className="font-bold">نماذج المساعد بالترتيب (كلها في الفئة المجانية)</p>
             <ol className="mt-1 list-decimal ps-5 text-xs" dir="ltr">{ASSISTANT_MODELS.map(m => <li key={m}>{m}{ASSISTANT_MODEL_NOTES.retires[m] ? ' (retires ' + ASSISTANT_MODEL_NOTES.retires[m] + ')' : ''}</li>)}</ol>
-            <p className="mt-2 text-[11px] text-slate-500">راجعتها يوم {dmy(ASSISTANT_MODEL_NOTES.checkedAt)} من <a className="underline" href={ASSISTANT_MODEL_NOTES.pricing} target="_blank" rel="noreferrer">صفحة الأسعار</a> و<a className="underline" href={ASSISTANT_MODEL_NOTES.deprecations} target="_blank" rel="noreferrer">صفحة الإيقاف</a>. القايمة ثابتة في الكود ومش بتتعدل من هنا عشان ما يتختارش نموذج مدفوع. في الفئة المجانية جوجل ممكن تستخدم المحتوى لتحسين منتجاتها، والشروط ممكن تتغير.</p>
+            <p className="mt-2 text-xs text-slate-500">راجعتها يوم {dmy(ASSISTANT_MODEL_NOTES.checkedAt)} من <a className="underline" href={ASSISTANT_MODEL_NOTES.pricing} target="_blank" rel="noreferrer">صفحة الأسعار</a> و<a className="underline" href={ASSISTANT_MODEL_NOTES.deprecations} target="_blank" rel="noreferrer">صفحة الإيقاف</a>. القايمة ثابتة في الكود ومش بتتعدل من هنا عشان ما يتختارش نموذج مدفوع. في الفئة المجانية جوجل ممكن تستخدم المحتوى لتحسين منتجاتها، والشروط ممكن تتغير.</p>
           </div>
           <div>
             <p className="font-bold">آخر تقرير لفحص روابط المصادر</p>
             <p className="mt-1 text-xs">{dmy(linksReport.checkedAt.slice(0, 10))}: {linksReport.total} رابط، ميت {linksReport.dead.length}، غير متحقق منه {linksReport.unverified.length}.</p>
-            <p className="mt-2 text-[11px] text-slate-500">التقرير ده مضمّن في النسخة وقت التجهيز مش حي. «غير متحقق منه» يعني مفيش رد أو رفض من الموقع (مواقع .gov.eg كتير بتمنع الاتصال من الخارج)، مش إنه ميت. الفحص اليومي جاهز في المصدر لكنه مش شغال: مش منشور ولا مفعّل.</p>
+            <p className="mt-2 text-xs text-slate-500">التقرير ده مضمّن في النسخة وقت التجهيز مش حي. «غير متحقق منه» يعني مفيش رد أو رفض من الموقع (مواقع .gov.eg كتير بتمنع الاتصال من الخارج)، مش إنه ميت. الفحص اليومي جاهز في المصدر لكنه مش شغال: مش منشور ولا مفعّل.</p>
           </div>
         </div>
       </Card>}

@@ -123,7 +123,7 @@ export default function Places({id}){
           </div>
           <button onClick={()=>setSheet(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700" aria-label={tx('places-close')}><X size={16}/></button>
         </div>
-        {sheet.address&&<p className="text-xs">العنوان: {sheet.address}</p>}
+        {sheet.address&&<p className="text-xs">العنوان: {latinDigits(sheet.address)}</p>}
         {sheet.coordinateNote&&<p data-testid="place-coordinate-note" className="text-xs leading-5 text-amber-800 dark:text-amber-200">{sheet.coordinateNote}</p>}
         <p className="text-xs text-slate-600 dark:text-slate-300">{placeHoursPublished(sheet)?'المواعيد الواردة في الدليل، مش حالة تشغيل حية: '+latinDigits(sheet.hours):placeHoursText(sheet)}</p><p className="text-xs text-amber-800 dark:text-amber-200">{placePinVerified(sheet)?'دبوس الإحداثيات له مصدر وتاريخ مستقلان. باقي الحقول مش مؤكدة تلقائيًا.':'الإحداثيات تقريبية وغير مؤكدة. البحث بالاسم والعنوان، مش توجيه مباشر للدبوس.'}</p>
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
@@ -131,7 +131,7 @@ export default function Places({id}){
           <button type="button" onClick={e=>toggleFavPlace(e,sheet)} className="font-extrabold text-amber-600 dark:text-brass">{placeIsFavorite(sheet)?tx('places-fav-on'):tx('places-fav-off')}</button>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
-          {telHref(sheet.phone)&&<a href={telHref(sheet.phone)} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-paper border border-softgray px-4 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line" dir="ltr"><Phone size={14}/>{sheet.phone}</a>}
+          {telHref(sheet.phone)&&<a href={telHref(sheet.phone)} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-paper border border-softgray px-4 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line" dir="ltr"><Phone size={14}/>{latinDigits(sheet.phone)}</a>}
           <a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{placePinVerified(sheet)?tx('places-route'):tx('places-search-name')}</a>
           {isValidHttpsUrl(sheet.url)&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>{tx('places-website')}</a>}
           {telHref(sheet.phone)&&!placePhoneIsSourced(sheet)&&<p data-testid="place-phone-unconfirmed" className="w-full text-xs leading-5 text-amber-800 dark:text-amber-200">الرقم غير مؤكد، اتصل وتأكد</p>}

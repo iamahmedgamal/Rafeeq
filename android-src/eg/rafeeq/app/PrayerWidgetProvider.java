@@ -9,6 +9,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
 import android.widget.RemoteViews;
 import java.util.Calendar;
 import java.util.Locale;
@@ -18,6 +24,25 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class PrayerWidgetProvider extends AppWidgetProvider {
+  /**
+   * The meridiem set apart from the digits: one step larger, bold, behind a thin space. At row size «ص» and «م»
+   * are the same smudge, and that letter is the whole difference between five in the morning and five in the
+   * evening. The digits keep the view's own colour, so the highlighted row still reads on its own background.
+   */
+  private static CharSequence timeWithMeridiem(String time12, String meridiemColor) {
+    if (time12 == null) return "";
+    int cut = time12.lastIndexOf(' ');
+    if (cut <= 0) return time12;
+    String digits = time12.substring(0, cut);
+    String meridiem = time12.substring(cut + 1);
+    SpannableString out = new SpannableString(digits + "\u2009" + meridiem);
+    int start = out.length() - meridiem.length();
+    out.setSpan(new RelativeSizeSpan(1.15f), start, out.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    out.setSpan(new StyleSpan(Typeface.BOLD), start, out.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    out.setSpan(new ForegroundColorSpan(Color.parseColor(meridiemColor)), start, out.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    return out;
+  }
+
   private static int toMins(String hhmm) {
     if (hhmm == null) return -1;
     try {
@@ -357,7 +382,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
       RemoteViews rv = new RemoteViews(context.getPackageName(), layoutId);
       rv.setTextViewText(WidgetUi.id(context, "wp_gov"), "رفيق · مواقيت الصلاة · " + gov);
       rv.setTextViewText(WidgetUi.id(context, "wp_name"), nextName);
-      rv.setTextViewText(WidgetUi.id(context, "wp_time"), nextTime);
+      rv.setTextViewText(WidgetUi.id(context, "wp_time"), timeWithMeridiem(nextTime, "#F4B942"));
       int cdId = WidgetUi.id(context, "wp_cd");
       if (cdTarget > 0 && android.os.Build.VERSION.SDK_INT >= 24) {
         // Counts down against the system clock: base = elapsedRealtime + remaining ms computed now from the real time.
@@ -377,7 +402,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
         rv.setTextViewText(WidgetUi.id(context, "wp_label"), tomorrow ? "فجر بكرة" : "الصلاة القادمة");
         for (int k = 0; k < 5; k++) {
           boolean on = !tomorrow && k == nextIdx;
-          rv.setTextViewText(WidgetUi.id(context, "wp_" + keys[k] + "_t"), WidgetUi.time12(prayers[k][1]));
+          rv.setTextViewText(WidgetUi.id(context, "wp_" + keys[k] + "_t"), timeWithMeridiem(WidgetUi.time12(prayers[k][1]), on ? "#06201B" : "#5FD3B6"));
           rv.setTextColor(WidgetUi.id(context, "wp_" + keys[k] + "_t"), Color.parseColor(on ? "#06201B" : "#FFFFFF"));
           rv.setTextColor(WidgetUi.id(context, "wp_" + keys[k] + "_n"), Color.parseColor(on ? "#06201B" : "#BFD6D1"));
           rv.setInt(WidgetUi.id(context, "wp_row_" + keys[k]), "setBackgroundResource", WidgetUi.drawable(context, on ? "wg_row_on" : "wg_row_off"));
@@ -388,3 +413,4 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
     }
   }
 }
+

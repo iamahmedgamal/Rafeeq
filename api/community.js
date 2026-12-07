@@ -23,7 +23,7 @@ import { applyCors } from '../server/_cors.js'
 import { requireStaff } from '../server/_auth.js'
 import { docPath, fcmMessage, fromFsDoc, getGoogleAccessToken, getServiceAccount, isDeadTokenResponse, isSafeId, partialUpdateWrite, patchFields, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 import { checkProfanity, DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from '../src/utils/profanityFilter.js'
-import { AVATARS, AVATAR_FRAMES, computeEarnedBadges } from '../src/utils/communityProfile.js'
+import { AVATARS, AVATAR_FRAMES, canGrantBadgeManually, computeEarnedBadges } from '../src/utils/communityProfile.js'
 
 const OWNERS = new Set(['iamahmedgamal.ag@gmail.com', 'rafeeqapp.eg@gmail.com', 'ahmedgamalhq@gmail.com'])
 export const ALLOWED_ROOMS = new Set(['services', 'transit', 'family'])
@@ -1085,7 +1085,15 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const nextPts = points !== undefined ? Math.max(0, Math.min(1e7, Number(points) || 0)) : prevPts
       const ptsDelta = nextPts - prevPts
       if (ptsDelta !== 0 && String(pointsReason || '').trim().length < 3) return res.status(400).json({ error: 'يجب ذكر سبب التعديل الإداري للنقاط' })
-      const nextManual = Array.isArray(manualBadges) ? manualBadges.map(b => String(b).slice(0, 40)).slice(0, 30) : (cur.manualBadges || [])
+      // A manual grant is for a badge nothing can earn. Asking for one the award rule grants, for رفيق برو, or for an id
+      // that does not exist is refused rather than dropped, so the person clicking it is told why instead of seeing a save
+      // that quietly did nothing. Existing ids are left untouched when the field is not part of the edit.
+      const manualIds = manualBadges === undefined ? null : (Array.isArray(manualBadges) ? manualBadges.map(b => String(b).slice(0, 40)).slice(0, 30) : [])
+      if (manualIds) {
+        const refused = manualIds.filter(b => !canGrantBadgeManually(b))
+        if (refused.length) return res.status(400).json({ error: 'الشارات دي بتتكسب بقواعد أو بالاشتراك، مش بتتوهب يدوي: ' + refused.join('، ') })
+      }
+      const nextManual = manualIds || (cur.manualBadges || [])
       const cleanTag = customTag && typeof customTag === 'object'
         ? { label: String(customTag.label || '').slice(0, 30), bg: /^#[0-9a-fA-F]{6}$/.test(customTag.bg) ? customTag.bg : '#123F46', text: /^#[0-9a-fA-F]{6}$/.test(customTag.text) ? customTag.text : '#FFFFFF' }
         : null

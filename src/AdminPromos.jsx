@@ -36,7 +36,7 @@ const PAYMENT_TABS = [
   ['pending', 'مستنية المراجعة'], ['activated', 'اتفعّلت'], ['code_sent', 'الكود اتبعت'],
   ['rejected', 'مرفوضة'], ['refunded', 'مستردة'], ['all', 'الكل']
 ]
-const lbl = 'mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300'
+const lbl = 'mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300'
 
 function randCode(prefix = 'RFQ') {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -360,7 +360,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
           <h2 className="font-bold">طلبات الدفع والتفعيل</h2>
           <div className="flex flex-wrap gap-1">
             {PAYMENT_TABS.map(([k, l]) => (
-              <button key={k} type="button" onClick={() => { if(k!==reqFilter){setPaymentLoad('loading');setCursors([]);setReqFilter(k)} }} aria-pressed={reqFilter === k} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
+              <button key={k} type="button" onClick={() => { if(k!==reqFilter){setPaymentLoad('loading');setCursors([]);setReqFilter(k)} }} aria-pressed={reqFilter === k} className={'rounded-lg px-2.5 py-1 text-xs font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
             ))}
           </div>
         </div>
@@ -373,15 +373,15 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
                 <span className="font-bold">{rq.displayName || 'مستخدم'}</span>
                 {rq.username && <span className="mr-1 text-slate-400" dir="ltr">@{rq.username}</span>}
               </div>
-              <span className={'rounded-full px-2.5 py-0.5 text-[10px] font-bold ' + (rq.delivered ? 'bg-emerald/15 text-brand' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
+              <span className={'rounded-full px-2.5 py-0.5 text-xs font-bold ' + (rq.delivered ? 'bg-emerald/15 text-brand' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
                 {rq.status === 'refunded' ? 'مسترد' : rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : rq.status==='needs_info'?'مطلوب استكمال':rq.status==='processing'?'قيد المراجعة':'جديد'}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">
+            <p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">
               {rq.email} · UID: {rq.uid} · {rq.plan} ({rq.days}d) · {rq.method} ({rq.amount})
             </p>
             {(rq.payerAccount || rq.txRef) && (
-              <p className="text-[11px] font-bold text-brand">
+              <p className="text-xs font-bold text-brand">
                 {rq.payerAccount && <span>الحساب المحوّل منه: {rq.payerAccount}</span>}
                 {rq.txRef && <span className="mr-2 text-slate-500">· مرجع: {rq.txRef}</span>}
               </p>
@@ -402,8 +402,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
               {rq.status!=='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'needs_info'})}>اطلب استكمال</Button>}
               {rq.status==='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>رجّع للمراجعة</Button>}
               </>}
-                    {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
-                    <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
+                    {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
+                    <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
             </div>
           </div>
         ))}

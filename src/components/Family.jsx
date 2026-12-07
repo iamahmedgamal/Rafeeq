@@ -525,7 +525,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
               </div>
             }
             return <>
-              <p className="inline-block rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand">إجباري · جدول وزارة الصحة</p>
+              <p className="inline-block rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-bold text-brand-ink">إجباري · جدول وزارة الصحة</p>
               {mand.map(v=>row(v))}
               {!!unv.length&&<>
                 <p className="mt-1 inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-500/20 dark:text-amber-200">لسه مش متحقق من مصدر رسمي</p>
@@ -601,7 +601,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
               <div>
                 <span className="font-bold text-sm">{m.name} — {m.dose}</span>
                 <div className="mt-0.5 flex flex-wrap gap-1.5 text-xs">
-                  {m.ongoing&&<span className="rounded-full bg-brand/15 px-2 py-0.5 font-extrabold text-brand dark:text-mint">{m.stopped?tx('family-med-status-stopped'):tx('family-med-status-ongoing')}</span>}
+                  {m.ongoing&&<span className="rounded-full bg-brand/15 px-2 py-0.5 font-extrabold text-brand-ink dark:text-mint">{m.stopped?tx('family-med-status-stopped'):tx('family-med-status-ongoing')}</span>}
                   {m.doctor&&<span className="rounded-full bg-paper px-2 py-0.5 font-bold text-nile dark:bg-night dark:text-slate-300"><Stethoscope size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> د. {m.doctor}</span>}
                   {m.diagnosis&&<span className="rounded-full bg-amber-50 px-2 py-0.5 font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><ClipboardList size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> {m.diagnosis}</span>}
                 </div>
@@ -680,7 +680,10 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
             ))}
           </div>
         ) : (
-          <p className="py-4 text-center text-slate-400">لا توجد قراءات حرارة أو جرعات مسجلة بعد لهذا الفرد.</p>
+          <>
+            <p className="py-4 text-center text-slate-400">لا توجد قراءات حرارة أو جرعات مسجلة بعد لهذا الفرد.</p>
+            {(()=>{const g=(FIRST_AID_GUIDES||[]).find(x=>x.id==='fa_fever');const rule=g?((g.steps||[]).find(s=>String(s).indexOf('39')>-1)||''):'';return rule?<p className="rounded-xl bg-paper p-3 text-xs leading-6 text-slate-600 dark:bg-night dark:text-slate-300">{rule} <span className="text-slate-400">المصدر: {g.source}</span></p>:null})()}
+          </>
         )}
       </div>
     </div>}
@@ -784,12 +787,12 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
 
         {/* 5. Parenting Q&A */}
     {tab==='qa'&&<div className="space-y-3">
-      <RefStatus names={['familyGuides']} onRefreshed={out=>{setRemoteGuides(previous=>refreshedOverrides(previous,out[0]))}}/>
+      {!allQa.length && <RefStatus names={['familyGuides']} onRefreshed={out=>{setRemoteGuides(previous=>refreshedOverrides(previous,out[0]))}}/>}
       <div className="flex flex-wrap gap-2">{qaAges.map(a=><button key={a} onClick={()=>setQaAge(a)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold '+(qaAge===a?'bg-navy text-white dark:bg-emerald':'bg-white dark:bg-night-2')}>{a}</button>)}</div>
       <input type="search" value={qaQ} onChange={e=>setQaQ(e.target.value)} placeholder={tx('family-qa-search-placeholder')} aria-label={tx('family-qa-search-aria')} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
       {!filteredQa.length&&<p role="status" className="rounded-xl bg-paper p-3 text-xs text-slate-600 dark:bg-night dark:text-slate-300">{tx('family-qa-empty')}</p>}
       {filteredQa.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
-        <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand">{item.age}</span>
+        <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand-ink">{item.age}</span>
         <h3 className="font-bold text-sm">{item.q}</h3>
         <p className="leading-6 text-slate-600 dark:text-slate-300">{item.a}</p>
         {item.contentEdit?.verification==='unconfirmed'?<p data-testid="family-guide-manual-entry" className="text-xs leading-6 text-amber-700 dark:text-amber-300">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المراجعة تخص النص المعدّل، والمصدر الأصلي مش تأكيد للنص الجديد.</p>:<p className="text-xs text-slate-400">المصدر: {item.source}</p>}

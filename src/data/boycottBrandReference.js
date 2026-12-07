@@ -1606,9 +1606,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Skechers',
     company: 'Skechers U.S.A., Inc. (US)',
     tier: 'not-ruled',
-    source: 'https://about.skechers.com/',
+    source: 'https://about.skechers.com/press-release/3g-capital-completes-acquisition-of-skechers',
     checkedAt: '2026-12-07',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads "Skechers U.S.A., Inc. (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parked as not-ruled (lane-A pass 25). The registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds and the record does not state their nationality, so the \'American company\' line no longer describes the brand\'s owner. The row keeps its place so a search still answers, and the park is not a clearance.',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads "Skechers U.S.A., Inc. (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parked as not-ruled (lane-A pass 25). The registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds and the record does not state their nationality, so the \'American company\' line no longer describes the brand\'s owner. The row keeps its place so a search still answers, and the park is not a clearance. Acquisition detail added 2026-12-07 from Skechers’ own completion release: 3G Capital completed the acquisition on 12 September 2025; no verdict or tier change.',
     tierSource: 'transcript'
   },
   {
@@ -7464,11 +7464,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX223-006',
     brand: 'Birkenstock',
-    company: 'Birkenstock Holding (Germany)',
+    company: 'Birkenstock Holding plc (Jersey)',
     tier: 'not-boycotted-verified',
     source: 'https://www.birkenstock.com/',
     checkedAt: '2026-12-07',
-    note: 'Tier correction (BX338-CORR). The BX332 pass pulled the string \'israeli-registered-subsidiary\' out of this row\'s own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
+    note: 'Tier correction (BX338-CORR). The BX332 pass pulled the string \'israeli-registered-subsidiary\' out of this row\'s own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Evidence refresh 2026-12-07 (pass 9): the Birkenstock Holding plc Form 20-F cover identifies Jersey as its jurisdiction of incorporation. This is the corporate nationality evidence; the German operating business is context. Verdict and tier unchanged.',
     tierSource: 'transcript'
   },
   {
@@ -10961,7 +10961,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Keurig Dr Pepper (US) owns the 7UP trademark. PepsiCo Egypt bottles it in Egypt (bottler relationship, recorded on BX119-002).',
     tier: 'us-parent-rule',
     source: 'https://www.keurigdrpepper.com/brands',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
     tierSource: 'transcript'
   },
@@ -11255,7 +11255,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'McDonald\'s Corporation (US), which now owns and operates its Israeli restaurants directly after buying Alonyal Limited on 2 July 2024',
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/63908/000006390824000123/R20.htm',
-    checkedAt: '2026-12-06',
+    checkedAt: '2026-12-07',
     note: 'YES, and the reason is now stronger than the franchise rule. McDonald\'s Corporation bought its Israeli franchisee: its SEC subsequent-events note records the completion of the Alonyal Limited acquisition on 2 July 2024, covering 228 restaurants in Israel, now consolidated as company-owned and operated rather than franchised. Reuters, AP, BBC and CNBC reported the deal in April 2024. In Egypt the brand runs through Manfoods-McDonald\'s Egypt, the Mansour Group franchisee that has held the licence since 1994. So the row rests on two independent facts: a US parent and McDonald\'s own Israeli operations. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'McDonald\'s Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Display brand set to \'McDonald\'s\' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was \'mcdonaldsegypt\' and the app\'s fixed prominence list, which holds the bare brand key, could not rank it. Variant alias ماكدونالد (without the final ز) added 2026-12-06 on the owner\'s instruction: the same name with the possessive ending dropped, as it gets typed. No Egyptian page was found writing that exact form when searched on 2026-12-06; the brand\'s own site writes ماكدونالدز. Recorded as a typed variant, not as a sourced spelling. (BX524-VARIANT-02) This alias exists so that a search answers; it is not asserted as the brand\'s spelling. (BX524-VARIANT-02a) The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
@@ -11385,7 +11385,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'MTY Food Group (Canada), through its Kahala Brands subsidiary (US)',
     tier: 'us-parent-rule',
     source: 'https://www.prnewswire.com/news-releases/mty-completes-the-acquisition-of-kahala-brands-ltd-588307062.html',
-    checkedAt: '2026-12-06',
+    checkedAt: '2026-12-07',
     note: 'Parent line updated: the owner is MTY Food Group since the 2016 merger, which the Kahala brand list alone did not show. Verdict and tier unchanged, and the basis now says which rule carries it. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as \'Cold Stone Creamery Egypt\', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Rule citation corrected 2026-12-06 (BX-PARENT-01): The franchise rule is not one of his rules and is removed from this row. The verdict now rests on the brand\'s American nationality, and the Canadian ownership through MTY and Kahala is stated in the basis rather than left out. Verdict unchanged. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.',
     tierSource: 'transcript'
   },
@@ -11693,7 +11693,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'PepsiCo, Inc. (USA)',
     tier: 'us-parent-rule',
     source: 'https://www.pepsico.com/brands/gatorade',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'New brand row (BX374-COVERAGE-ELEC, 2026-12-05): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line.',
     tierSource: 'transcript'
   },
@@ -11783,7 +11783,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Mars, Incorporated (US), which acquired Kellanova on 11 December 2025 - Cheez-It is a Mars brand',
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/55067/000162828025007118/k-20241228.htm',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'New brand row (BX377-BRANDS, 2026-12-05): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.',
     tierSource: 'transcript'
   },
@@ -11793,7 +11793,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Mars, Incorporated (US), which acquired Kellanova on 11 December 2025 - Pop-Tarts is a Mars brand',
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/55067/000162828025007118/k-20241228.htm',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'New brand row (BX377-BRANDS, 2026-12-05): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.',
     tierSource: 'transcript'
   },
@@ -11803,7 +11803,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Mars, Incorporated (US), which acquired Kellanova on 11 December 2025 - Special K is a Mars brand',
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/55067/000162828025007118/k-20241228.htm',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'New brand row (BX377-BRANDS, 2026-12-05): read from the owner\'s own brands page, the owner\'s SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.',
     tierSource: 'transcript'
   },
@@ -12007,7 +12007,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Mondelez International, Inc. (USA) through Mondelez Canada Inc.',
     tier: 'us-parent-rule',
     source: 'https://ised-isde.canada.ca/cipo/trademark-search/1164230',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'New brand row (BX381-MARKS, 2026-12-05): built on the trademark register record for the mark plus Mondelez International\'s Exhibit 21 subsidiary list, which names Mondelez Canada Inc. The register alone would have put this row on Canadian nationality; the filing is what carries it to the boycotted parent.',
     tierSource: 'transcript'
   },
@@ -12599,7 +12599,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Newell Brands (United States), whose brand page carries Spontex',
     tier: 'us-parent-rule',
     source: 'https://www.newellbrands.com/our-brands/spontex',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'New brand from the Carrefour Egypt cleaning shelf read on 5 December 2026, diffed against the live corpus first. The Egyptian seller was not identified; the verdict follows the US brand owner. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded.',
     tierSource: 'inferred-from-note'
   },
@@ -12889,7 +12889,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Energizer Holdings (US)',
     tier: 'us-parent-rule',
     source: 'https://www.energizerholdings.com/brands',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'New brand from the Carrefour Egypt battery shelf read on 5 December 2026, diffed against the live corpus first. The Egyptian distributor is not named on the page read. No price_source: read on a search page, not a product page.',
     tierSource: 'inferred-from-note'
   },
@@ -12919,7 +12919,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Lamb Weston Holdings, Inc. (US)',
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1679273/000167927326000026/lw-20260531.htm',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'New brand from the Carrefour Egypt frozen-fries shelf read on 5 December 2026, diffed against the live corpus first. The American basis is the 10-K cover rather than the company’s about page, which returned a 404 on the paths tried. The Egyptian importer is not identified on the page read. No price_source: read on a search page, not a product page.',
     tierSource: 'inferred-from-note'
   },
@@ -14294,7 +14294,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tier: 'owner-ruling',
     source: 'https://www.rbi.com/English/brands/',
     checkedAt: '2026-12-05',
-    note: 'Owner ruling 05/12/2026: New row 2026-12-06 (BX-RBI-02). The ruling of 5 December 2026 covers the RBI group\'s brands and Firehouse Subs is one of the four on RBI\'s own brand list, so the brand he ruled on now has a row; the corpus had none, live or retired, and Firehouse Subs was named only inside the basis of BX188-007. Brand-level, not a product row: no barcode. What was searched for Egypt on 6 December 2026: the brand\'s own site and store locator, Egyptian restaurant and delivery listings, and the general web. No Egyptian listing came back. The nearest thing found was Apparel Group\'s deal announced 14 September 2023 for more than 100 restaurants across the UAE and Oman over ten years (foodtodayeg). The one Cairo hit in search was an auto-generated aggregator profile that states on its own page that it is unofficial and was not created or approved by the business, so it is not cited here. This row does not say the brand is absent from Egypt; it says no Egyptian listing was found.',
+    note: 'Owner ruling 05/12/2026: New row 2026-12-06 (BX-RBI-02). The ruling of 5 December 2026 covers the RBI group\'s brands and Firehouse Subs is one of the four on RBI\'s own brand list, so the brand he ruled on now has a row; the corpus had none, live or retired, and Firehouse Subs was named only inside the basis of BX188-007. Brand-level, not a product row: no barcode. What was searched for Egypt on 6 December 2026: the brand\'s own site and store locator, Egyptian restaurant and delivery listings, and the general web. No Egyptian listing came back. The nearest thing found was Apparel Group\'s deal announced 14 September 2023 for more than 100 restaurants across the UAE and Oman over ten years (foodtodayeg). The one Cairo hit in search was an auto-generated aggregator profile that states on its own page that it is unofficial and was not created or approved by the business, so it is not cited here. This row does not say the brand is absent from Egypt; it says no Egyptian listing was found. The RBI owner-ruling extension to Firehouse Subs is based on RBI’s four-brand list; Ahmed explicitly named Burger King, Popeyes and Tim Hortons, not Firehouse Subs.',
     tierSource: 'transcript'
   },
   {
@@ -14596,8 +14596,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'GEMCO, Global Export Marketing Co. (New York, USA)',
     tier: 'us-parent-rule',
     source: 'https://world.openfoodfacts.org/product/71729466',
-    checkedAt: '2026-12-06',
-    note: 'Barcode 71729466 passes the check digit. Open Food Facts records it under the brand string "American Garden" and the country Egypt, with the product name "Apple cider". Verdict, owner and tier are brand row BX284-004\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand.',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 71729466 passes the check digit. Open Food Facts records it under the brand string "American Garden" and the country Egypt, with the product name "Apple cider". Verdict, owner and tier are brand row BX284-004\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. Rechecked 2026-12-07 in the Delaware registry: an entity named GLOBAL EXPORT MARKETING INCORPORATED exists there (file 2279920, formed 25 November 1991, exempt corporation, registered agent The Company Corporation, 2711 Centerville Road Suite 400, Wilmington). Nothing in that record ties it to the American Garden brand, and this row’s owner line names a New York company, so the name match is recorded but not used and the gap stands.',
     tierSource: 'inferred-from-note'
   },
   {
@@ -14778,7 +14778,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://world.openfoodfacts.org/product/6221333000732',
     checkedAt: '2026-12-07',
     note: 'Barcode 6221333000732 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Doritos flamin\'hot أشكيف", which begins with the brand name "doritos"; that name matches live brand row BX119-003 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
-    tierSource: 'inferred-from-note'
+    tierSource: 'inferred-from-note',
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-26' }
   },
   {
     id: 'BX540-1529',
@@ -14978,7 +14979,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     source: 'https://world.openfoodfacts.org/product/8850718804573',
     checkedAt: '2026-12-07',
     note: 'Barcode 8850718804573 passes the check digit. Open Food Facts records it under the brand string "lay-s", which differs from live brand row BX119-005\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Lays stax". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
-    tierSource: 'inferred-from-note'
+    tierSource: 'inferred-from-note',
+    relationship: { source: 'https://investor.pepsico.com/docs/pepsico-5v9wci20/media/Files/investors/q4-2025-form-10k.pdf', checkedAt: '2026-11-23' }
   },
   {
     id: 'BX540-1549',
@@ -16520,8 +16522,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Flake',
     company: 'Cadbury / Mondelez International (US)',
     tier: 'us-parent-rule',
-    source: '',
-    checkedAt: '2026-12-01',
+    source: 'https://www.cadbury.co.uk/products/cadbury-flake-chocolate-bar-32g/',
+    checkedAt: '2026-12-07',
     note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'transcript'
   },
@@ -16722,8 +16724,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Milky Way',
     company: 'Mars, Incorporated (US)',
     tier: 'us-parent-rule',
-    source: '',
-    checkedAt: '2026-12-01',
+    source: 'https://tsdr.uspto.gov/statusview/sn85869041',
+    checkedAt: '2026-12-07',
     note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'transcript'
   },
@@ -16819,11 +16821,11 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-071',
     brand: 'Pert',
-    company: 'شركة هاي ريدج براندز الأمريكية',
-    tier: 'not-ruled',
-    source: 'https://albadeel.org/%d8%a8%d8%b1%d8%aa-%d8%a8%d9%84%d8%a7%d8%b3-pert-plus/',
-    checkedAt: '2026-12-06',
-    note: 'US company, no Israeli ops found Parked as not_ruled 2026-12-06 (BX-PARENT-02): the migrated owner field asserted an American parent with no source behind it. Nothing here says the brand is or is not boycotted; it says the claim was never sourced.',
+    company: 'Sodalis Group (Italy), through Sodalis USA, which bought the High Ridge Brands portfolio including Pert in a deal that closed at the end of 2024',
+    tier: 'not-boycotted-verified',
+    source: 'https://www.sodalisgroup.com/en/news/sodalis-lands-america',
+    checkedAt: '2026-12-07',
+    note: 'US company, no Israeli ops found Parked as not_ruled 2026-12-06 (BX-PARENT-02): the migrated owner field asserted an American parent with no source behind it. Nothing here says the brand is or is not boycotted; it says the claim was never sourced. Verdict closed 2026-12-07 under the ultimate-parent reading: Sodalis Group (Italy), not its US operating subsidiary, is the relevant parent.',
     tierSource: 'transcript'
   },
   {
@@ -16878,10 +16880,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'MIG462-077',
     brand: 'Puritan\'s Pride',
-    company: 'Puritan\'s Pride (Holbrook NY; listed under Nestlé Health Science) (US)',
+    company: 'Yellow Wood Partners (US, Boston MA), which bought Nestlé’s mainstream vitamins, minerals and supplements business on 2 December 2026',
     tier: 'us-parent-rule',
-    source: '',
-    checkedAt: '2026-12-01',
+    source: 'https://www.nestle.com/media/pressreleases/allpressreleases/agreement-divest-mainstream-vitamins-minerals-supplements-business',
+    checkedAt: '2026-12-07',
     note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Puritan\'s Pride page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'inferred-from-note'
   },
@@ -17044,8 +17046,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     brand: 'Wilkinson',
     company: 'Edgewell Personal Care (US)',
     tier: 'us-parent-rule',
-    source: '',
-    checkedAt: '2026-12-01',
+    source: 'https://www.sec.gov/Archives/edgar/data/1096752/000162828026073923/epc-20260930.htm',
+    checkedAt: '2026-12-07',
     note: 'Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.',
     tierSource: 'transcript'
   },

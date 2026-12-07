@@ -5375,18 +5375,17 @@
    "owner": "Skechers U.S.A., Inc. (US)",
    "action": "correct",
    "sources": [
-    "https://about.skechers.com/",
-    "https://www.citystars-heliopolis.com.eg/en/directory/store/skechers",
-    "https://www.sec.gov/Archives/edgar/data/1065837/000119312525201846/d41926d8k.htm"
+    "https://about.skechers.com/press-release/3g-capital-completes-acquisition-of-skechers",
+    "https://www.3gcapital.com/contact/"
    ],
    "price_source": null,
    "tier": "not-ruled",
-   "tier_basis": "NOT RULED. The row's basis said 'Skechers U.S.A., Inc. is an American company'. The company is no longer the brand's owner: Skechers U.S.A., Inc. (SEC CIK 0001065837, Delaware) filed an 8-K on 2025-09-12 reporting that the merger closed that day under the Agreement and Plan of Merger dated 2025-05-04, with Merger Sub merging into the Company and the Company continuing as an indirect subsidiary of Beach Acquisition Co Parent, LLC, a Delaware limited liability company, and stating that 'The Buyer Parties are affiliates of investment funds managed by 3G Capital Partners L.P.' (page 1, Introductory Note; https://www.sec.gov/Archives/edgar/data/1065837/000119312525201846/d41926d8k.htm, read 2026-12-07). The same day the company filed a Form 25-NSE delisting notice and on 2025-09-23 a Form 15-12G, and its last annual report is the FY2024 10-K filed 2025-02-28. The acquiring entity is Delaware-formed but is managed by 3G Capital funds, and the filing does not state 3G Capital's nationality, so this record does not support a us-parent verdict for the brand. This is a holding position: not ruled, and not a clearance. What would settle it: a source for 3G Capital's nationality, or a ruling on an owner formed in the United States but managed from outside it.",
+   "tier_basis": "NOT RULED. The row’s basis said “Skechers U.S.A., Inc. is an American company”, which stopped being the whole story on 12 September 2025: Skechers’ own press release that day says “Skechers U.S.A., Inc., a Fortune 500 company and the third largest footwear company in the world, and 3G Capital today announced that 3G Capital has completed its acquisition of Skechers.”, so the parent is now 3G Capital, not the listed Delaware company. What is missing is 3G Capital’s nationality. Its own site gives only “123 Fifth Avenue, NY 10160, New York, USA”, and an address is not a nationality, which the corpus already holds on American Garden (BX284-004). A press release about a purchase is not a registration record either, so the acquisition does not by itself establish where 3G is organised. The row stays not_ruled until a registry record for 3G Capital Management LLC, stating where it is organised, is read.",
    "checkedAt": "2026-12-07",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads \"Skechers U.S.A., Inc. (US)\". The URL is kept in sources. Verdict untouched. 2026-12-07: parked as not-ruled (lane-A pass 25). The registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds and the record does not state their nationality, so the 'American company' line no longer describes the brand's owner. The row keeps its place so a search still answers, and the park is not a clearance.",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads \"Skechers U.S.A., Inc. (US)\". The URL is kept in sources. Verdict untouched. 2026-12-07: parked as not-ruled (lane-A pass 25). The registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds and the record does not state their nationality, so the 'American company' line no longer describes the brand's owner. The row keeps its place so a search still answers, and the park is not a clearance. Acquisition detail added 2026-12-07 from Skechers’ own completion release: 3G Capital completed the acquisition on 12 September 2025; no verdict or tier change.",
    "tierSource": "transcript",
    "display": "Skechers",
-   "not_ruled_reason": "NOT RULED. The row's basis said 'Skechers U.S.A., Inc. is an American company'. The company is no longer the brand's owner: Skechers U.S.A., Inc. (SEC CIK 0001065837, Delaware) filed an 8-K on 2025-09-12 reporting that the merger closed that day under the Agreement and Plan of Merger dated 2025-05-04, with Merger Sub merging into the Company and the Company continuing as an indirect subsidiary of Beach Acquisition Co Parent, LLC, a Delaware limited liability company, and stating that 'The Buyer Parties are affiliates of investment funds managed by 3G Capital Partners L.P.' (page 1, Introductory Note; https://www.sec.gov/Archives/edgar/data/1065837/000119312525201846/d41926d8k.htm, read 2026-12-07). The same day the company filed a Form 25-NSE delisting notice and on 2025-09-23 a Form 15-12G, and its last annual report is the FY2024 10-K filed 2025-02-28. The acquiring entity is Delaware-formed but is managed by 3G Capital funds, and the filing does not state 3G Capital's nationality, so this record does not support a us-parent verdict for the brand. This is a holding position: not ruled, and not a clearance. What would settle it: a source for 3G Capital's nationality, or a ruling on an owner formed in the United States but managed from outside it."
+   "not_ruled_reason": "PARKED 2026-12-07. Owner changed: 3G Capital completed its acquisition of Skechers on 12 September 2025 (Skechers’ own press release). 3G’s nationality is not established: its site gives a New York address only, and an address is not a nationality (American Garden, BX284-004). Needs a registry record for 3G Capital Management LLC stating its jurisdiction of organisation; the fact that a US acquisition vehicle was used does not establish the parent’s nationality."
   },
   {
    "id": "BX148-005",
@@ -20219,25 +20218,26 @@
     "بيركنستوك"
    ],
    "bo": "no",
-   "owner": "Birkenstock Holding (Germany)",
+   "owner": "Birkenstock Holding plc (Jersey)",
    "action": "correct",
    "sources": [
     "https://www.birkenstock.com/",
-    "https://www.birkenstock.com/gb/imprint/legal-imprint.html"
+    "https://www.birkenstock.com/gb/imprint/legal-imprint.html",
+    "https://www.sec.gov/Archives/edgar/data/1977102/000119312525323599/birk-20250930.htm"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
-   "tier_basis": "Birkenstock's own imprint names BIRKENSTOCK Europe GmbH at Linz am Rhein, Germany, with its registered office in Munich. A German operating company of the Birkenstock group: no US parent, no Israeli registration and no boycotted stake on the record, so the row is a no.",
+   "tier_basis": "The brand is the registrant's own corporate name, and the cover states Jersey as the jurisdiction of incorporation. Jersey is a Crown Dependency, not a US state and not Israel. The operating business is German; that is context, not the proof, and the proof is the jurisdiction line.",
    "checkedAt": "2026-12-07",
-   "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
+   "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Evidence refresh 2026-12-07 (pass 9): the Birkenstock Holding plc Form 20-F cover identifies Jersey as its jurisdiction of incorporation. This is the corporate nationality evidence; the German operating business is context. Verdict and tier unchanged.",
    "tierSource": "transcript",
    "display": "Birkenstock",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Only source is birkenstock.com. Grade: company own page.",
-   "ruling_quote": "\"This website is operated by: BIRKENSTOCK Europe GmbH Burg Ockenfels 53545 Linz am Rhein Germany\"; \"Registered office: Munich\".",
-   "ruling_source_page": "Birkenstock, Imprint page, read live",
+   "ruling_quote": "Birkenstock Holding plc (Exact name of Registrant as specified in its charter) n/a (Translation of Registrant's name into English) Jersey (Jurisdiction of incorporation or organization)",
+   "ruling_source_page": "Form 20-F for the fiscal year ended 30 September 2025, cover page",
    "ruling_date": "2026-12-07",
-   "ruling_source_kind": "company-own-site",
+   "ruling_source_kind": "regulatory-filing",
    "ruling_scope": "brand-level"
   },
   {
@@ -33022,12 +33022,14 @@
    "owner": "Procter & Gamble (US)",
    "action": "retire",
    "sources": [
-    "https://us.pg.com/brands/"
+    "https://us.pg.com/brands/",
+    "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm",
+    "https://www.sec.gov/Archives/edgar/data/80424/000008042426000103/pg-20260630.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "Oral-B is listed on P&G's own brand page; US parent under the app's US-parent rule.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "Oral-B is listed on P&G's own brand page; US parent under the app's US-parent rule. Parent nationality now rests on the owner’s own filing: the Form 10-K cover gives the jurisdiction of incorporation, “Ohio”, and the filing names the brand, “Oral Care ( Toothbrushes, Toothpastes, Other Oral Care ) Crest, Oral-B”. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "RETIRED, duplicate of the same brand: BX50-014 is the row kept for oralb. Both rows carry the same verdict (yes); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order.",
    "superseded_by": "BX50-014",
    "tierSource": "transcript",
@@ -33046,12 +33048,14 @@
    "owner": "The Hershey Company (US)",
    "action": "retire",
    "sources": [
-    "https://www.thehersheycompany.com/en_us/brands.html"
+    "https://www.thehersheycompany.com/en_us/brands.html",
+    "https://www.sec.gov/Archives/edgar/data/47111/000162828026008586/hsy-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/47111/000162828026008586/hsy-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "Hershey's is The Hershey Company's flagship brand on the company's own brand page; US parent.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "Hershey's is The Hershey Company's flagship brand on the company's own brand page; US parent. Parent nationality now rests on the owner’s own filing: the Form 10-K cover gives the jurisdiction of incorporation, “Delaware 23-0691590 (State or other jurisdiction of incorporation or organization)”, and the filing names the brand, “our product portfolio includes a wide variety of chocolate offerings marketed and sold under the renowned brands of Hershey’s, Reese’s and Kisses”. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "RETIRED, duplicate of the same brand: BX78-003 is the row kept for hersheys. Both rows carry the same verdict (yes); this one is older or thinner. Two rows for one brand double the table on a merge that inserts rather than matches, and make the app answer depend on load order.",
    "superseded_by": "BX78-003",
    "tierSource": "transcript",
@@ -33250,12 +33254,13 @@
    "sources": [
     "https://www.keurigdrpepper.com/brands",
     "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
-    "https://www.carrefouregypt.com/mafegy/en/lemonade-mixers/7up-1-5-liter/p/3792"
+    "https://www.carrefouregypt.com/mafegy/en/lemonade-mixers/7up-1-5-liter/p/3792",
+    "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000016/kdp-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "Two US owners either way: Keurig Dr Pepper holds the 7UP trademark and PepsiCo holds the brand outside the US and bottles it in Egypt. Both US companies, so the US-parent rule applies and the verdict is the same whichever owner is named.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "Two US owners either way: Keurig Dr Pepper holds the 7UP trademark and PepsiCo holds the brand outside the US and bottles it in Egypt. Both US companies, so the US-parent rule applies and the verdict is the same whichever owner is named. Parent nationality rests on the owner’s own filing: the Form 10-K cover gives the jurisdiction of incorporation, “Delaware 98-0517725 (State or other jurisdiction of incorporation or organization)”, and the same filing’s business description names the brand, “Our Brands — the “7UP” section heading, with “Get Product Facts 7UP … Visit Brand Site 7UP””. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
    "tierSource": "transcript",
    "display": "7 Up",
@@ -33791,22 +33796,25 @@
     "تيم هورتنز",
     "Tim Hortons"
    ],
-   "bo": "not_ruled",
-   "owner": "Restaurant Brands International (Canada); GCC master franchise with the Apparel Group",
+   "bo": "yes",
+   "owner": "Restaurant Brands International Inc. (Canada); GCC master franchise with the Apparel Group",
    "action": "retire",
    "sources": [
-    "https://www.rbi.com/brands",
-    "https://www.apparelgroup.com/en/tim-hortons/"
+    "https://www.sec.gov/Archives/edgar/data/1618756/000161875626000017/qsr-20251231.htm"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "Tim Hortons is a Restaurant Brands International brand (RBI's own brand list); RBI is Canadian, and the brand's Middle East expansion runs through a Dubai-based master franchisee. No Israeli subsidiary or Israeli operation identified.",
-   "checkedAt": "2026-12-05",
-   "note": "Retired 2026-12-06 (BX-TH-01) into BX188-007, the same brand. One brand is one row. The verdict guard had blocked this retirement because the pair disagreed on the verdict; the survivor now carries the sourced verdict, so retiring this duplicate no longer changes anything. Original note kept: Not ruled. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai's Apparel Group, so no sufficient reason applies. The prior YES rested on a LinkedIn company page, which is a directory and not a verdict source. (BX519-CORR-05)",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. Ahmed's parent-level ruling of 5 December 2026 applies the Restaurant Brands International group decision to Tim Hortons in Egypt alongside Burger King and Popeyes. The original exchange framed these three named brands and distinguished brand-level rulings from a group-level ruling; Ahmed selected the group-level answer, then confirmed that Burger King, Popeyes and Tim Hortons are all boycotted by the parent company. The group's own Form 10-K (year ended 31 December 2025) names Tim Hortons as one of the brands it owns and gives Canada as RBI's jurisdiction of incorporation. That Canadian nationality is retained as context, not the reason for the verdict; the verdict follows Ahmed's parent-level owner ruling.",
+   "checkedAt": "2026-12-07",
+   "note": "Retired 2026-12-06 (BX-TH-01) into BX188-007, the same brand. One brand is one row. The verdict guard had blocked this retirement because the pair disagreed on the verdict; the survivor now carries the sourced verdict, so retiring this duplicate no longer changes anything. Original note kept: Not ruled. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai's Apparel Group, so no sufficient reason applies. The prior YES rested on a LinkedIn company page, which is a directory and not a verdict source. (BX519-CORR-05) Verdict closed 2026-12-07 from RBI’s own Form 10-K, which names Tim Hortons and gives Canada as jurisdiction of incorporation. Parent-level owner ruling applied 2026-12-07: Tim Hortons was explicitly included with Burger King and Popeyes in Ahmed’s 5 December decision. RBI’s Canadian nationality is context only.",
    "tierSource": "transcript",
    "retirement_blocked": true,
    "retirement_block_reason": "Blocked 2026-12-06 (BX514-VERDICT-GUARD): pointing this row would change a verdict (no -> yes). A retirement may never change a verdict, so the row stays out of the tables and the pair is reported instead of migrated.",
-   "retired_into": "BX188-007"
+   "retired_into": "BX188-007",
+   "rulingDate": "2026-12-05",
+   "rulingSource": "https://www.rbi.com/English/brands/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level"
   },
   {
    "id": "BX328-001",
@@ -33985,12 +33993,14 @@
    "sources": [
     "https://www.sec.gov/Archives/edgar/data/63908/000006390824000123/R20.htm",
     "https://www.reuters.com/world/middle-east/mcdonalds-israel-franchise-owner-sell-operations-fast-food-giant-2024-04-04/",
-    "https://www.mcdonalds.eg/about"
+    "https://www.mcdonalds.eg/about",
+    "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "McDonald's Corporation completed the acquisition of Alonyal Limited, which owns and operates 228 McDonald's restaurants in Israel, on 2 July 2024 and consolidates them as company-owned sales (its own SEC filing). US parent plus its own Israeli operation.",
-   "checkedAt": "2026-12-06",
+   "tier_basis": "McDonald's Corporation completed the acquisition of Alonyal Limited, which owns and operates 228 McDonald's restaurants in Israel, on 2 July 2024 and consolidates them as company-owned sales (its own SEC filing). US parent plus its own Israeli operation. Parent nationality now rests on the owner’s own filing: the Form 10-K cover gives the jurisdiction of incorporation, “Delaware 36-2361282 (State or other jurisdiction of incorporation or organization)”, and the filing names the brand, “The Company franchises and owns and operates McDonald’s restaurants, which serve a locally relevant menu of quality food and beverages in communities across more than 100 countries”. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "YES, and the reason is now stronger than the franchise rule. McDonald's Corporation bought its Israeli franchisee: its SEC subsequent-events note records the completion of the Alonyal Limited acquisition on 2 July 2024, covering 228 restaurants in Israel, now consolidated as company-owned and operated rather than franchised. Reuters, AP, BBC and CNBC reported the deal in April 2024. In Egypt the brand runs through Manfoods-McDonald's Egypt, the Mansour Group franchisee that has held the licence since 1994. So the row rests on two independent facts: a US parent and McDonald's own Israeli operations. Alias narrowed on 5 December 2026 so the bare brand name points at the brand row and this row is found by its own wording. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as 'McDonald's Egypt', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Display brand set to 'McDonald's' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was 'mcdonaldsegypt' and the app's fixed prominence list, which holds the bare brand key, could not rank it. Variant alias ماكدونالد (without the final ز) added 2026-12-06 on the owner's instruction: the same name with the possessive ending dropped, as it gets typed. No Egyptian page was found writing that exact form when searched on 2026-12-06; the brand's own site writes ماكدونالدز. Recorded as a typed variant, not as a sourced spelling. (BX524-VARIANT-02) This alias exists so that a search answers; it is not asserted as the brand's spelling. (BX524-VARIANT-02a) The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.",
    "app_brand": "McDonald's",
    "tierSource": "transcript",
@@ -34075,7 +34085,7 @@
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "The US leg, and it is the whole verdict: the owner on the row is American and the row states it from Yum! Brands, Inc. Form 10-K for the fiscal year ended December 31, 2025, accession no. 0001041061-26-000084, filed 2026-02-20, Item 1 Business and cover page.",
+   "tier_basis": "The US leg, and it is the whole verdict: the owner on the row is American and the row states it from Yum! Brands, Inc. Form 10-K for the fiscal year ended December 31, 2025, accession no. 0001041061-26-000084, filed 2026-02-20, Item 1 Business and cover page. Parent nationality and the brand tie both come from Yum!’s own Form 10-K: the cover gives the jurisdiction, “North Carolina 13-3951308 (State or other jurisdiction of incorporation or organization)”, and the business description names the brand, “YUM has over 63,000 restaurants in 155 countries and territories primarily operating under the four concepts of KFC, Taco Bell, Pizza Hut and Habit Burger & Grill”. That is one document, not two, and the row says so. Read 2026-12-07.",
    "checkedAt": "2026-12-07",
    "note": "YES. Re-sourced from BX124-005, which rested on an elmenus listing. Pizza Hut belongs to Yum! Brands, a US company. In Israel the chain is run by Tabasco Holdings Ltd (514179803), an independent franchisee that has held the franchise since 2008, which is context and not ownership. The Egyptian business is likewise franchised. US parent decides the row. Alias added: Pizza Hut Egypt. The app holds an Egypt-specific row and a base row for this brand; both carry the same verdict, so the Egypt name becomes an alias of the base brand and both rows stand. Nothing is merged or deleted. Display brand set to 'Pizza Hut' 2026-12-06 (BX503-PROMINENCE): the row carried the market suffix in its display name, so its canonical key was 'pizzahutegypt' and the app's fixed prominence list, which holds the bare brand key, could not rank it. Variant alias بيتزاهت (no space) added 2026-12-06: attested on the brand's own Egyptian site, https://www.pizzahut-me.com/ar/home-country-EG, whose welcome line reads أهلاً بك في بيتزاهت. (BX524-VARIANT-04) Alias kept from the shipped table 2026-12-06 (BX524-KEEP-01): the shipped app answers this name today, and the name-loss guard compares against it, so the row carries it as an alias so the same name reaches the same row after the patch. No verdict change and no new spelling. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.",
    "app_key": "pizzahut",
@@ -34352,12 +34362,14 @@
    "action": "correct",
    "sources": [
     "https://www.prnewswire.com/news-releases/mty-completes-the-acquisition-of-kahala-brands-ltd-588307062.html",
-    "https://www.kahalamgmt.com/brands/"
+    "https://www.kahalamgmt.com/brands/",
+    "https://www.kahalabrands.com/",
+    "https://icis.corp.delaware.gov/Ecorp/EntitySearch/NameSearch.aspx"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Cold Stone Creamery is an American brand, founded in Scottsdale, Arizona, and his nationality rule applies to the brand's own nationality, not only to whoever owns it today, so the brand is boycotted. The ownership is Canadian and is stated here so nobody reading this is misled: MTY Food Group of Canada acquired all of Kahala Brands' shares on 26 July 2016, in MTY's own release headed Montreal and TSX: MTY, and that release says the operations stay in Kahala's headquarters in Scottsdale, Arizona, where the brand company still sits. The Canadian parent is the reason this note has to spell the ownership out; it does not change the verdict. The earlier basis rested on a franchise rule of ours that he never gave, and that rule is no longer cited here.",
-   "checkedAt": "2026-12-06",
+   "tier_basis": "YES. Cold Stone Creamery is an American brand, founded in Scottsdale, Arizona, and his nationality rule applies to the brand's own nationality, not only to whoever owns it today, so the brand is boycotted. The ownership is Canadian and is stated here so nobody reading this is misled: MTY Food Group of Canada acquired all of Kahala Brands' shares on 26 July 2016, in MTY's own release headed Montreal and TSX: MTY, and that release says the operations stay in Kahala's headquarters in Scottsdale, Arizona, where the brand company still sits. The Canadian parent is the reason this note has to spell the ownership out; it does not change the verdict. The earlier basis rested on a franchise rule of ours that he never gave, and that rule is no longer cited here. The US leg the row was missing is now on record: Cold Stone Creamery is a Kahala Brands concept (Kahala’s own site: “From Cold Stone Creamery ® where the ice cream is made fresh in each store to Blimpie ®”), and Kahala Brands, Ltd. is a Delaware corporation, file 5265523, formed 26 December 2012, per the Delaware Division of Corporations entity record read 2026-12-07. The ultimate owner is still Canadian, MTY Food Group, and that stays stated in the basis.",
+   "checkedAt": "2026-12-07",
    "note": "Parent line updated: the owner is MTY Food Group since the 2016 merger, which the Kahala brand list alone did not show. Verdict and tier unchanged, and the basis now says which rule carries it. Product-style aliases added 2026-12-06 (BX485): the writer lane removed the brand-only product rows, and these names stopped resolving, so the spellings a product row carries are aliases on this row. Bare-brand alias added 2026-12-06 (BX501-BARE-BRAND): the row is displayed as 'Cold Stone Creamery Egypt', so typing the bare brand resolved to nothing. Both apostrophe forms are carried where the brand has one. Rule citation corrected 2026-12-06 (BX-PARENT-01): The franchise rule is not one of his rules and is removed from this row. The verdict now rests on the brand's American nationality, and the Canadian ownership through MTY and Kahala is stated in the basis rather than left out. Verdict unchanged. The undefined tag was removed 2026-12-06 (BX-R08-01): it had no definition anywhere in the corpus, so it was a label with nothing behind it. The basis now states the reason in words against his criteria and cites the source.",
    "tierSource": "transcript",
    "display": "Cold Stone Creamery Egypt"
@@ -34536,19 +34548,17 @@
     "تيم هورتنز",
     "Tim Hortons"
    ],
-   "bo": "not_ruled",
-   "owner": "Restaurant Brands International (Canada); GCC master franchise with the Apparel Group",
+   "bo": "yes",
+   "owner": "Restaurant Brands International Inc. (Canada); GCC master franchise with the Apparel Group",
    "action": "retire",
    "sources": [
-    "https://www.rbi.com/brands",
-    "https://www.apparelgroup.com/en/tim-hortons/",
-    "https://albadeel.org/?s=%D8%AA%D9%8A%D9%85+%D9%87%D9%88%D8%B1%D8%AA%D9%86%D8%B2"
+    "https://www.sec.gov/Archives/edgar/data/1618756/000161875626000017/qsr-20251231.htm"
    ],
    "price_source": null,
-   "tier": "not-boycotted-verified",
-   "tier_basis": "Tim Hortons is a Canadian brand company under RBI; its Middle East expansion runs through the Dubai-based Apparel Group master franchise. Canadian nationality is not one of the sufficient reasons, and no Israeli entity, boycotted parent or stake applies.",
-   "checkedAt": "2026-12-05",
-   "note": "Retired 2026-12-06 (BX-TH-01) into BX188-007, the same brand. One brand is one row. Original note kept: Not ruled. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai's Apparel Group, so no sufficient reason applies. The prior YES rested on a LinkedIn company page, which is a directory and not a verdict source. (BX519-CORR-01)",
+   "tier": "owner-ruling",
+   "tier_basis": "YES. Ahmed's parent-level ruling of 5 December 2026 applies the Restaurant Brands International group decision to Tim Hortons in Egypt alongside Burger King and Popeyes. The original exchange framed these three named brands and distinguished brand-level rulings from a group-level ruling; Ahmed selected the group-level answer, then confirmed that Burger King, Popeyes and Tim Hortons are all boycotted by the parent company. The group's own Form 10-K (year ended 31 December 2025) names Tim Hortons as one of the brands it owns and gives Canada as RBI's jurisdiction of incorporation. That Canadian nationality is retained as context, not the reason for the verdict; the verdict follows Ahmed's parent-level owner ruling.",
+   "checkedAt": "2026-12-07",
+   "note": "Retired 2026-12-06 (BX-TH-01) into BX188-007, the same brand. One brand is one row. Original note kept: Not ruled. Tim Hortons is a Canadian brand company under Restaurant Brands International, and the Middle East development is a master franchise held by Dubai's Apparel Group, so no sufficient reason applies. The prior YES rested on a LinkedIn company page, which is a directory and not a verdict source. (BX519-CORR-01) Verdict closed 2026-12-07 from RBI’s own Form 10-K, which names Tim Hortons and gives Canada as jurisdiction of incorporation. Parent-level owner ruling applied 2026-12-07: Tim Hortons was explicitly included with Burger King and Popeyes in Ahmed’s 5 December decision. RBI’s Canadian nationality is context only.",
    "rules": [
     "R-05",
     "R-13",
@@ -34557,7 +34567,11 @@
    "tierSource": "transcript",
    "retirement_blocked": true,
    "retirement_block_reason": "Blocked 2026-12-06 (BX514-VERDICT-GUARD): pointing this row would change a verdict (no -> yes). A retirement may never change a verdict, so the row stays out of the tables and the pair is reported instead of migrated.",
-   "retired_into": "BX188-007"
+   "retired_into": "BX188-007",
+   "rulingDate": "2026-12-05",
+   "rulingSource": "https://www.rbi.com/English/brands/",
+   "rulingSourceKind": "page",
+   "rulingScope": "parent-level"
   },
   {
    "id": "BX335-001",
@@ -35384,11 +35398,13 @@
    "sources": [
     "https://data.gov.il/api/3/action/datastore_search?resource_id=f004176c-b85f-4542-8901-7b3176f9a054&q=512112368",
     "https://www.3misrael.co.il/3M/en_IL/company-v2-il/",
-    "https://data.sec.gov/submissions/CIK0000066740.json"
+    "https://data.sec.gov/submissions/CIK0000066740.json",
+    "https://www.sec.gov/Archives/edgar/data/66740/000006674026000014/mmm-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/66740/000006674026000014/mmm-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "The US leg. The Israeli leg was refused: 3misrael.co.il's legal page says only that copyright belongs to \"3M and/or its subsidiaries worldwide\", which is a boilerplate notice and says nothing about 3M Israel Ltd. A name match is not a link.",
+   "tier_basis": "The US leg. The Israeli leg was refused: 3misrael.co.il's legal page says only that copyright belongs to \"3M and/or its subsidiaries worldwide\", which is a boilerplate notice and says nothing about 3M Israel Ltd. A name match is not a link. Parent nationality now rests on the owner’s own filing: the Form 10-K cover gives the jurisdiction of incorporation, “Delaware”, and the filing names the brand, “Example brands/offerings • 3M™ Cubitron™ Abrasives; Scotch-Brite™ Abrasives; Scotch ® Vinyl Tapes, 3M™ Temflex™ Vinyl Tapes; 3M™ Scotchkote™ Coatings”. Read 2026-12-07.",
    "checkedAt": "2026-12-07",
    "note": "New brand row (BX374-COVERAGE-ELEC, 2026-12-05): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line. Source replaced 2026-12-06 (BX496): the row cited a business directory; it now cites the Registrar of Companies record in the Ministry of Justice open-data set: 3M ISRAEL LTD (3 אם ישראל בע~מ), Israeli company no. 512112368, active, incorporated 20/02/1995.",
    "card_line": "branch",
@@ -35456,12 +35472,14 @@
    "sources": [
     "https://www.pepsico.com/brands/gatorade",
     "https://gourmetegypt.com/gatorade-energy-drink-lemon-flavor",
-    "https://www.amazon.eg/-/en/Sports-Nutrition-Drinks/b?ie=UTF8&node=21840376031"
+    "https://www.amazon.eg/-/en/Sports-Nutrition-Drinks/b?ie=UTF8&node=21840376031",
+    "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+    "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Gatorade is a PepsiCo brand, and Ahmed ruled PepsiCo boycotted on 26 November, including its licensed brands. Sold in Egypt: Gourmet Egypt lists the 495ml bottle at EGP 240 and amazon.eg lists the 500ml bottle at EGP 160, both read live.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Gatorade is a PepsiCo brand, and Ahmed ruled PepsiCo boycotted on 26 November, including its licensed brands. Sold in Egypt: Gourmet Egypt lists the 495ml bottle at EGP 240 and amazon.eg lists the 500ml bottle at EGP 160, both read live. Parent nationality and the brand tie both come from PepsiCo’s own Form 10-K: the cover gives the jurisdiction, “North Carolina 13-1584302 (State or Other Jurisdiction of Incorporation or Organization)”, and the business description names the brand, “a complementary portfolio of brands, including Lay’s, Doritos, Cheetos, Gatorade, Pepsi-Cola, Mountain Dew, Quaker and SodaStream”. That is one document, not two, and the row says so. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "New brand row (BX374-COVERAGE-ELEC, 2026-12-05): the app carries this brand and the corpus had no row for it. The verdict rests on the owner nationality or the registered Israeli company named in the line.",
    "tierSource": "transcript",
    "display": "Gatorade"
@@ -35675,8 +35693,8 @@
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Cheez-It is named in Kellanova's own annual report filed with the SEC for the year ended 28 December 2024, read live, among the brands the company sells. Kellanova is boycotted under Ahmed's Kellogg-Kellanova ruling, so the brand follows the parent. Owner updated on 2026-12-05 (BX460): Mars, Incorporated completed its acquisition of Kellanova on 11 December 2025, so the parent is Mars - American and boycotted on the same footing, verdict unchanged at YES.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Cheez-It is named in Kellanova's own annual report filed with the SEC for the year ended 28 December 2024, read live, among the brands the company sells. Kellanova is boycotted under Ahmed's Kellogg-Kellanova ruling, so the brand follows the parent. Owner updated on 2026-12-05 (BX460): Mars, Incorporated completed its acquisition of Kellanova on 11 December 2025, so the parent is Mars - American and boycotted on the same footing, verdict unchanged at YES. Parent nationality and the brand tie both come from Kellanova’s own Form 10-K: the cover gives the jurisdiction, “Delaware 38-0710690 (State or other jurisdiction of Incorporation or organization)”, and the business description names the brand, “Our snacks brands are marketed under brands such as Kellogg’s, Cheez-It, Pringles, Austin, Parati, and RXBAR.”. That is one document, not two, and the row says so. Kellanova is now a wholly owned Mars subsidiary (Kellanova Form 8-K, 11 December 2025), and Mars, Incorporated is a Delaware corporation, so the chain stays American. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "New brand row (BX377-BRANDS, 2026-12-05): read from the owner's own brands page, the owner's SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.",
    "tierSource": "transcript",
    "display": "Cheez-It"
@@ -35698,8 +35716,8 @@
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Pop-Tarts is named in Kellanova's own annual report filed with the SEC for the year ended 28 December 2024, read live, among the brands the company sells. Kellanova is boycotted under Ahmed's Kellogg-Kellanova ruling, so the brand follows the parent. Owner updated on 2026-12-05 (BX460): Mars, Incorporated completed its acquisition of Kellanova on 11 December 2025, so the parent is Mars - American and boycotted on the same footing, verdict unchanged at YES.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Pop-Tarts is named in Kellanova's own annual report filed with the SEC for the year ended 28 December 2024, read live, among the brands the company sells. Kellanova is boycotted under Ahmed's Kellogg-Kellanova ruling, so the brand follows the parent. Owner updated on 2026-12-05 (BX460): Mars, Incorporated completed its acquisition of Kellanova on 11 December 2025, so the parent is Mars - American and boycotted on the same footing, verdict unchanged at YES. Parent nationality and the brand tie both come from Kellanova’s own Form 10-K: the cover gives the jurisdiction, “Delaware 38-0710690 (State or other jurisdiction of Incorporation or organization)”, and the business description names the brand, “Pop-Tarts for toaster pastries”. That is one document, not two, and the row says so. Kellanova is now a wholly owned Mars subsidiary (Kellanova Form 8-K, 11 December 2025), and Mars, Incorporated is a Delaware corporation, so the chain stays American. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "New brand row (BX377-BRANDS, 2026-12-05): read from the owner's own brands page, the owner's SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.",
    "tierSource": "transcript",
    "display": "Pop-Tarts"
@@ -35721,8 +35739,8 @@
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Special K is named in Kellanova's own annual report filed with the SEC for the year ended 28 December 2024, read live, among the brands the company sells. Kellanova is boycotted under Ahmed's Kellogg-Kellanova ruling, so the brand follows the parent. Owner updated on 2026-12-05 (BX460): Mars, Incorporated completed its acquisition of Kellanova on 11 December 2025, so the parent is Mars - American and boycotted on the same footing, verdict unchanged at YES.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Special K is named in Kellanova's own annual report filed with the SEC for the year ended 28 December 2024, read live, among the brands the company sells. Kellanova is boycotted under Ahmed's Kellogg-Kellanova ruling, so the brand follows the parent. Owner updated on 2026-12-05 (BX460): Mars, Incorporated completed its acquisition of Kellanova on 11 December 2025, so the parent is Mars - American and boycotted on the same footing, verdict unchanged at YES. Parent nationality and the brand tie both come from Kellanova’s own Form 10-K: the cover gives the jurisdiction, “Delaware 38-0710690 (State or other jurisdiction of Incorporation or organization)”, and the business description names the brand, “other key brands such as Tony the Tiger, Kellogg’s Frosted Flakes, Toucan Sam, Froot Loops, Special K, Rice Krispies and Snap, Crackle and Pop”. That is one document, not two, and the row says so. Kellanova is now a wholly owned Mars subsidiary (Kellanova Form 8-K, 11 December 2025), and Mars, Incorporated is a Delaware corporation, so the chain stays American. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "New brand row (BX377-BRANDS, 2026-12-05): read from the owner's own brands page, the owner's SEC filing, or the Israeli registry record named in the line. | Owner corrected (BX460, completing the BX456 sweep): the row still named Kellanova, which ceased to exist as an independent company on 11 December 2025 when Mars completed its acquisition.",
    "tierSource": "transcript",
    "display": "Special K"
@@ -36289,12 +36307,15 @@
    "action": "add",
    "sources": [
     "https://ised-isde.canada.ca/cipo/trademark-search/1164230",
-    "https://www.sec.gov/Archives/edgar/data/1103982/000110398225000030/ex211_123124.htm"
+    "https://www.sec.gov/Archives/edgar/data/1103982/000110398225000030/ex211_123124.htm",
+    "https://tsdr.uspto.gov/statusview/sn88122117",
+    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/ex211_123125.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. The mark is held on the Canadian register by Mondelez Canada Inc., record 1164230, registration TMA596768, status registered, read live, and Mondelez Canada Inc. appears by name in Mondelez International's own Exhibit 21 subsidiary list filed with its FY2024 Form 10-K, so the brand sits inside the boycotted American parent and follows it downward. The register's proprietor is the Canadian company, not the American parent, which is why the Exhibit 21 record is cited alongside it.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. The mark is held on the Canadian register by Mondelez Canada Inc., record 1164230, registration TMA596768, status registered, read live, and Mondelez Canada Inc. appears by name in Mondelez International's own Exhibit 21 subsidiary list filed with its FY2024 Form 10-K, so the brand sits inside the boycotted American parent and follows it downward. The register's proprietor is the Canadian company, not the American parent, which is why the Exhibit 21 record is cited alongside it. The brand tie is a registry record: “US Registration Number: 5733600 … Owner Name: MONDELEZ CANADA INC. … Legal Entity Type: CORPORATION State or Country Where Organized: CANADA”. The registry record names Mondelez Canada Inc., a Canadian company, so the US leg comes from Mondelēz International’s own Exhibit 21.1 to its Form 10-K for the year ended 31 December 2025, which lists “Mondelez Canada Inc.” among its subsidiaries, and from the cover page, Virginia. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "New brand row (BX381-MARKS, 2026-12-05): built on the trademark register record for the mark plus Mondelez International's Exhibit 21 subsidiary list, which names Mondelez Canada Inc. The register alone would have put this row on Canadian nationality; the filing is what carries it to the boycotted parent.",
    "tierSource": "transcript",
    "display": "Sour Patch Kids"
@@ -43797,12 +43818,14 @@
    "action": "add",
    "sources": [
     "https://www.carrefouregypt.com/mafegy/en/search?keyword=cleaning",
-    "https://www.newellbrands.com/our-brands/spontex"
+    "https://www.newellbrands.com/our-brands/spontex",
+    "https://www.newellbrands.com/our-brands",
+    "https://www.sec.gov/Archives/edgar/data/814453/000081445326000008/nwl-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Spontex is a Newell Brands brand: Newell's own brands page carries Spontex as its European household cleaning brand. Newell Brands is a United States company, and a US parent flips the brand under Ahmed's ruling whatever the local distributor is. Carrefour Egypt lists Spontex cleaning sponges.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Spontex is a Newell Brands brand: Newell's own brands page carries Spontex as its European household cleaning brand. Newell Brands is a United States company, and a US parent flips the brand under Ahmed's ruling whatever the local distributor is. Carrefour Egypt lists Spontex cleaning sponges. Parent nationality rests on the owner’s own filing: the Form 10-K cover gives the jurisdiction of incorporation, “NEWELL BRANDS INC. … Delaware 36-3514169 (State or other jurisdiction of incorporation or organization)”, and the same filing’s business description names the brand, “Our Brands — the brand tile labelled “Spontex””. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "New brand from the Carrefour Egypt cleaning shelf read on 5 December 2026, diffed against the live corpus first. The Egyptian seller was not identified; the verdict follows the US brand owner. No price_source: the brand was read on a Carrefour Egypt search page, not a product page, so no price is recorded.",
    "type": "brand",
    "tierSource": "inferred-from-note",
@@ -44412,11 +44435,13 @@
    "sources": [
     "https://www.carrefouregypt.com/mafegy/en/search?keyword=energy%20drinks",
     "https://www.pepsico.com/newsroom/press-releases/2026/from-the-roar-of-formula-1-to-a-global-anthem-alan-walker-sting-energy-bring-sound-of-f1-to-life",
-    "https://albadeel.org/%d8%b3%d8%aa%d9%8a%d9%86%d8%ac-sting/"
+    "https://albadeel.org/%d8%b3%d8%aa%d9%8a%d9%86%d8%ac-sting/",
+    "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+    "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "The US leg: PepsiCo is American and the list answers yes in its own title.",
+   "tier_basis": "The US leg: PepsiCo is American and the list answers yes in its own title. Parent nationality and the brand tie both come from PepsiCo’s own Form 10-K: the cover gives the jurisdiction, “North Carolina 13-1584302 (State or Other Jurisdiction of Incorporation or Organization)”, and the business description names the brand, “beverage brands including 7UP, Aquafina, Gatorade, Mirinda, Mountain Dew, Pepsi, Pepsi Black, Pepsi Zero Sugar, and Sting Energy”. That is one document, not two, and the row says so. Read 2026-12-07.",
    "checkedAt": "2026-12-07",
    "note": "New brand from the Carrefour Egypt energy-drink shelf read on 5 December 2026, diffed against the live corpus first. The PepsiCo bottler in Egypt is not named on the page read. No price_source: read on a search page, not a product page. Second claim added 2026-12-06 (BX494): the albadeel guide also lists Sting as boycotted. The shipped table carried that as a separate row; it is carried here as a second source on the same row instead, so the brand has one answer and the guide's claim is still visible.",
    "type": "brand",
@@ -44528,8 +44553,8 @@
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Energizer Holdings’ own brands page carries EVEREADY alongside Energizer, Rayovac and Varta, describing Eveready as the quality-and-value line, so Eveready is an Energizer brand. Energizer Holdings is American on the parent row BX79-004: its FY2026 10-K cover gives Missouri as the state of incorporation and Saint Louis, Missouri as its principal executive offices. American nationality is a sufficient reason on its own. Eveready super heavy-duty AA and AAA packs are on the Carrefour Egypt battery shelf.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Energizer Holdings’ own brands page carries EVEREADY alongside Energizer, Rayovac and Varta, describing Eveready as the quality-and-value line, so Eveready is an Energizer brand. Energizer Holdings is American on the parent row BX79-004: its FY2026 10-K cover gives Missouri as the state of incorporation and Saint Louis, Missouri as its principal executive offices. American nationality is a sufficient reason on its own. Eveready super heavy-duty AA and AAA packs are on the Carrefour Egypt battery shelf. Parent nationality rests on the owner’s own filing: the Form 10-K cover gives the jurisdiction of incorporation, “Missouri 36-4802442 (State or other jurisdiction of incorporation or organization)”, and the same filing’s business description names the brand, “Brands — “EVEREADY”, whose tile reads “Eveready Brand owned by Energizer Holdings, Inc.””. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "New brand from the Carrefour Egypt battery shelf read on 5 December 2026, diffed against the live corpus first. The Egyptian distributor is not named on the page read. No price_source: read on a search page, not a product page.",
    "type": "brand",
    "tierSource": "inferred-from-note",
@@ -44606,8 +44631,8 @@
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Lamb Weston Holdings’ own FY2026 Form 10-K cover, read live, gives Delaware as its state of jurisdiction of incorporation and 599 S. Rivershore Lane, Eagle, Idaho as its address of principal executive offices, with EIN 61-1797411. American nationality is a sufficient reason on its own, and the same ground was used for the Energizer row (BX79-004). Lamb Weston Wedges and Ziggy Fries are on the Carrefour Egypt frozen-fries shelf.",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Lamb Weston Holdings’ own FY2026 Form 10-K cover, read live, gives Delaware as its state of jurisdiction of incorporation and 599 S. Rivershore Lane, Eagle, Idaho as its address of principal executive offices, with EIN 61-1797411. American nationality is a sufficient reason on its own, and the same ground was used for the Energizer row (BX79-004). Lamb Weston Wedges and Ziggy Fries are on the Carrefour Egypt frozen-fries shelf. Parent nationality now rests on the owner’s own filing: the Form 10-K cover gives the jurisdiction of incorporation, “Delaware 61-1797411 (State or other jurisdiction of incorporation or organization)”, and the filing names the brand, “Our North America segment’s product portfolio includes frozen potatoes, commercial ingredients, and appetizers sold under the Lamb Weston brand”. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "note": "New brand from the Carrefour Egypt frozen-fries shelf read on 5 December 2026, diffed against the live corpus first. The American basis is the 10-K cover rather than the company’s about page, which returned a 404 on the paths tried. The Egyptian importer is not identified on the page read. No price_source: read on a search page, not a product page.",
    "type": "brand",
    "tierSource": "inferred-from-note",
@@ -46169,12 +46194,14 @@
    "owner": "Mondelez International (USA)",
    "action": "retire",
    "sources": [
-    "https://www.mondelezinternational.com/our-brands/cadbury/"
+    "https://www.mondelezinternational.com/our-brands/cadbury/",
+    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"
    ],
    "note": "Cadbury is listed as a Mondelez International brand on its own brand page. Mondelez Egypt, a Mondelez International business, is on https://www.mondelezinternational.com/egypt/ . Retired 2026-12-06 (BX495): second live row for the same brand as BX77-002 (Cadbury Dairy Milk (Egypt)). One brand, one answer; the surviving row carries the verdict.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own. Parent nationality now rests on the owner’s own filing: the cover gives the jurisdiction of incorporation, “Virginia 52-2284372 (State or other jurisdiction of incorporation or organization)”, and the filing names the brand, “Our portfolio includes iconic global and local brands such as Oreo, Ritz, LU, Clif Bar and Tate’s Bake Shop biscuits and baked snacks, as well as Cadbury Dairy Milk, Milka and Toblerone chocolate.”. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -46306,12 +46333,14 @@
    "owner": "Mars (acquired Kellanova/Kellogg's Dec 2025) (US)",
    "action": "retire",
    "sources": [
-    "https://albadeel.org/%d8%a8%d8%b1%d9%86%d8%ac%d9%84%d8%b2-pringles/"
+    "https://albadeel.org/%d8%a8%d8%b1%d9%86%d8%ac%d9%84%d8%b2-pringles/",
+    "https://www.sec.gov/Archives/edgar/data/55067/000162828025007118/k-20241228.htm",
+    "https://www.sec.gov/Archives/edgar/data/55067/000162828025007118/k-20241228.htm"
    ],
    "note": " Retired 2026-12-06 (BX495): second live row for the same brand as BX280-002 (Kellogg's Coco Pops). One brand, one answer; the surviving row carries the verdict.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own. Parent nationality now rests on the owner’s own filing: the cover gives the jurisdiction of incorporation, “Delaware 38-0710690 (State or other jurisdiction of Incorporation or organization)”, and the filing names the brand, “Nutri-Grain, Coco Pops, Crunchy Nut, Krave, Frosties, and Rice Krispies Squares for convenience foods in Europe”. Kellanova became a wholly owned Mars subsidiary on 11 December 2025 (Kellanova Form 8-K), and Mars, Incorporated is a Delaware corporation, so the chain stays American. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -46638,11 +46667,15 @@
    "bo": "yes",
    "owner": "Cadbury / Mondelez International (US)",
    "action": "add",
-   "sources": [],
+   "sources": [
+    "https://www.cadbury.co.uk/products/cadbury-flake-chocolate-bar-32g/",
+    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/ex211_123125.htm",
+    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"
+   ],
    "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Flake page. Its only Cadbury page is the Cadbury Dairy Milk ice cream page, which is a different product. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own. The brand tie is the Cadbury brand’s own product page for “Cadbury Flake Chocolate Bar 32g”, and the US leg is the parent’s own subsidiary list, Exhibit 21.1 to Mondelēz International’s Form 10-K, which lists “Cadbury Limited”, with the cover page giving Virginia. The product page is the Cadbury brand’s own site and names the bar; the US leg is Mondelēz International’s Exhibit 21.1, which lists “Cadbury Limited” among its subsidiaries, plus the cover page, Virginia. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47088,12 +47121,14 @@
    "owner": "Kenvue Inc. (US)",
    "action": "retire",
    "sources": [
-    "https://www.kenvuebrands.com/il"
+    "https://www.kenvuebrands.com/il",
+    "https://www.sec.gov/Archives/edgar/data/1944048/000194404826000030/kvue-20251228.htm",
+    "https://www.sec.gov/Archives/edgar/data/1944048/000194404826000030/kvue-20251228.htm"
    ],
    "note": "Defective name: \"Johnson's\" is a misspelling of \"Johnson's Baby (Egypt)\", which already has row BX57-002 carrying the correct spelling and the same verdict. Folded onto it, GTIN hits included. (BX523-B)",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-03",
+   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own. Parent nationality now rests on the owner’s own filing: the cover gives the jurisdiction of incorporation, “Delaware 88-1032011 (State or other jurisdiction of incorporation or organization)”, and the filing names the brand, “our continued use of legacy J&J branding, including the “Johnson’s ® ” brand”. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47451,11 +47486,14 @@
    "bo": "yes",
    "owner": "Mars, Incorporated (US)",
    "action": "add",
-   "sources": [],
+   "sources": [
+    "https://tsdr.uspto.gov/statusview/sn85869041",
+    "https://tsdr.uspto.gov/statusview/sn85869041"
+   ],
    "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Milky Way page. The Mars page was a page for a different product. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own. The brand tie is a registry record: “Mark: MILKY WAY … US Registration Number: 4535789 … Status: The registration has been renewed … Owner Name: Mars, Incorporated … Legal Entity Type: CORPORATION State or Country Where Organized: DELAWARE”. The row’s owner is a private company that files nothing, so the instrument is the trademark registry: the MILKY WAY registration is live and renewed and names Mars, Incorporated, organised in Delaware. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47732,7 +47770,7 @@
    ],
    "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no OGX page. The Neutrogena page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "us-parent-rule",
-   "tier_basis": "The migrated owner line named Kenvue and stopped there. Kenvue Inc. was merged into Kimberly-Clark on 2 November 2026 and now sits under K-C, so the line has to name the parent that owns the brand today, exactly as the Clean & Clear correction did.",
+   "tier_basis": "The migrated owner line named Kenvue and stopped there. Kenvue Inc. was merged into Kimberly-Clark on 2 November 2026 and now sits under K-C, so the line has to name the parent that owns the brand today, exactly as the Clean & Clear correction did. Parent nationality now rests on the owner’s own filing: the cover gives the jurisdiction of incorporation, “Delaware 88-1032011 (State or other jurisdiction of incorporation or organization)”, and the filing names the brand, “Major brands in the segment include Aveeno ® , Dr.Ci:Labo ® , Le Petit Marseillais ® , Lubriderm ® , Neutrogena ® , OGX ® , and Rogaine ® .”. Read 2026-12-07.",
    "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
@@ -47821,12 +47859,14 @@
    "owner": "PepsiCo, Inc. (US)",
    "action": "retire",
    "sources": [
-    "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/"
+    "https://albadeel.org/%d8%a8%d9%8a%d8%a8%d8%b3%d9%8a-pepsi/",
+    "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+    "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
    ],
    "note": "Defective name: 'PepsiCo Inc.' is a misspelling of 'PepsiCo (parent)', which already has row BX89-001 carrying the correct spelling and the same verdict. Folded onto it, GTIN hits included. (BX523-B) Row marked no_name_migration 2026-12-06 (BX524-CLEAN-4): PepsiCo Inc. is a corporate entity, not a name a shopper types into a product search; answering that with a product verdict would be a wrong answer where a missing one would do (owner ruling 6 Dec 2026).",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own. Parent nationality now rests on the owner’s own filing: the cover gives the jurisdiction of incorporation, “North Carolina 13-1584302 (State or Other Jurisdiction of Incorporation or Organization)”, and the filing names the brand, “a complementary portfolio of brands, including Lay’s, Doritos, Cheetos, Gatorade, Pepsi-Cola, Mountain Dew, Quaker and SodaStream”. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47869,16 +47909,18 @@
   {
    "id": "MIG462-071",
    "name": "Pert",
-   "bo": "not_ruled",
-   "owner": "شركة هاي ريدج براندز الأمريكية",
+   "bo": "no",
+   "owner": "Sodalis Group (Italy), through Sodalis USA, which bought the High Ridge Brands portfolio including Pert in a deal that closed at the end of 2024",
    "action": "add",
    "sources": [
-    "https://albadeel.org/%d8%a8%d8%b1%d8%aa-%d8%a8%d9%84%d8%a7%d8%b3-pert-plus/"
+    "https://www.sodalisgroup.com/en/news/sodalis-lands-america",
+    "https://www.sodalisgroup.com/en/contacts/",
+    "https://www.highridgebrands.com/"
    ],
-   "note": "US company, no Israeli ops found Parked as not_ruled 2026-12-06 (BX-PARENT-02): the migrated owner field asserted an American parent with no source behind it. Nothing here says the brand is or is not boycotted; it says the claim was never sourced.",
-   "tier": "not-ruled",
-   "tier_basis": "The owner field names an American company in Arabic only, with no name in Latin script, and the only source on the row is a third-party boycott list. Nothing found names the owning company in its own words, so the owner is unproven rather than the country.",
-   "checkedAt": "2026-12-06",
+   "note": "US company, no Israeli ops found Parked as not_ruled 2026-12-06 (BX-PARENT-02): the migrated owner field asserted an American parent with no source behind it. Nothing here says the brand is or is not boycotted; it says the claim was never sourced. Verdict closed 2026-12-07 under the ultimate-parent reading: Sodalis Group (Italy), not its US operating subsidiary, is the relevant parent.",
+   "tier": "not-boycotted-verified",
+   "tier_basis": "NO. Pert’s owner is Sodalis Group: the group’s own release on the High Ridge Brands acquisition names “The main brands are Zest, Sure, Pert, VO5, SGX NYC, Thicker Fuller Hair, Coast and Brut”, its US arm’s own site lists “Our portfolio of hair care brands, household names such as Alberto VO5®, Rave®, LA Looks®, Salon Grafix®, SGX NYC™, Thicker Fuller Hair®, Infusium®, and PERT®”, and the group is Italian, with its contacts page listing “SODALIS ITALY SRL Via Solferino, 7 20121 Milano (MI)” and the same release describing a company “born in a small Italian province”. The brand is held through Sodalis USA, a Connecticut company, but the rule looks at the ultimate parent: the ownership and the profit sit with an Italian group, so this is not a US-parent brand. Verdict no. Rule reading recorded in the lane notes on 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -47890,8 +47932,7 @@
     "بيرت"
    ],
    "tierSource": "transcript",
-   "display": "Pert",
-   "not_ruled_reason": "The owner field names an American company in Arabic only, with no name in Latin script, and the only source on the row is a third-party boycott list. Nothing found names the owning company in its own words, so the owner is unproven rather than the country."
+   "display": "Pert"
   },
   {
    "id": "MIG462-072",
@@ -48067,13 +48108,17 @@
    "id": "MIG462-077",
    "name": "Puritan's Pride",
    "bo": "yes",
-   "owner": "Puritan's Pride (Holbrook NY; listed under Nestlé Health Science) (US)",
+   "owner": "Yellow Wood Partners (US, Boston MA), which bought Nestlé’s mainstream vitamins, minerals and supplements business on 2 December 2026",
    "action": "add",
-   "sources": [],
+   "sources": [
+    "https://www.nestle.com/media/pressreleases/allpressreleases/agreement-divest-mainstream-vitamins-minerals-supplements-business",
+    "https://www.nestle.com/media/pressreleases/allpressreleases/closes-sale-mainstream-vitamins-minerals-supplements-business",
+    "https://www.yellowwoodpartners.com/contact"
+   ],
    "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Puritan's Pride page. The Nestle water page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own. Owner settled 2026-12-07. Puritan’s Pride is no longer a Nestlé brand: Nestlé’s own release of 1 September 2026 names it among the seven brands in the mainstream VMS business sold to Yellow Wood Partners, and its release of 2 December 2026 states “Nestlé has today completed the sale of its mainstream Vitamins, Minerals and Supplements business to Yellow Wood Partners for USD 1.0 billion (CHF 0.8 billion).” Yellow Wood Partners gives its office as “One International Place Suite 3420 Boston, MA 02110”, so the parent is American, the us-parent-rule tier is the right tier, and the old owner line naming Nestlé Health Science was the stale part. The Swiss seller is history, not the parent. Verdict unchanged.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -48339,12 +48384,14 @@
    "owner": "The Coca-Cola Company (US)",
    "action": "retire",
    "sources": [
-    "https://albadeel.org/%d8%a3%d8%b1%d9%88%d9%89-arwa/"
+    "https://albadeel.org/%d8%a3%d8%b1%d9%88%d9%89-arwa/",
+    "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm"
    ],
    "note": "Defective name: 'The Coca-Cola Company' is a misspelling of 'Coca-Cola', which already has row BX199-001 carrying the correct spelling and the same verdict. Folded onto it, GTIN hits included. (BX523-B) Row marked no_name_migration 2026-12-06 (BX524-CLEAN-4): The Coca-Cola Company is a corporate entity, not a name a shopper types into a product search; answering that with a product verdict would be a wrong answer where a missing one would do (owner ruling 6 Dec 2026).",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own. Parent nationality now rests on the owner’s own filing: the cover gives the jurisdiction of incorporation, “COCA COLA CO (Exact name of Registrant as specified in its charter) Delaware 58-0628465 (State or other jurisdiction of incorporation)”, and the filing names the brand, “COCA COLA CO (Exact name of Registrant as specified in its charter) Delaware 58-0628465 (State or other jurisdiction of incorporation)”. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -48722,11 +48769,14 @@
    "bo": "yes",
    "owner": "Edgewell Personal Care (US)",
    "action": "add",
-   "sources": [],
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1096752/000162828026073923/epc-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/1096752/000162828026073923/epc-20260930.htm"
+   ],
    "note": "Wrong citation removed 2026-12-06 (BX-CITE-01), no page exists to put in its place. albadeel carries no Wilkinson page. The Carefree page was a page for a different product and a different brand. The row carries no sourceUrl for the reason and this dated note instead.",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own. Parent nationality now rests on the owner’s own filing: the cover gives the jurisdiction of incorporation, “Missouri 43-1863181 (State or other jurisdiction of incorporation or organization)”, and the filing names the brand, “Wet Shave products are sold under the Schick®, Wilkinson Sword®, Edge, Skintimate®, Billie®, Shave Guard and our custom brands group”. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -48813,12 +48863,14 @@
    "owner": "Mondelez International (US)",
    "action": "retire",
    "sources": [
-    "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/"
+    "https://albadeel.org/%d8%a3%d9%88%d8%b1%d9%8a%d9%88-oreo/",
+    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm",
+    "https://www.sec.gov/Archives/edgar/data/1103982/000162828026005345/mdlz-20251231.htm"
    ],
    "note": "Defective name: 'cadbyry' is a misspelling of 'Cadbury Dairy Milk (Egypt)', which already has row BX77-002 carrying the correct spelling and the same verdict. Folded onto it, GTIN hits included. (BX523-B)",
    "tier": "us-parent-rule",
-   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own.",
-   "checkedAt": "2026-12-01",
+   "tier_basis": "Migrated from the old app table row unchanged. No re-research. Tier and verdict are the old row's own. Parent nationality now rests on the owner’s own filing: the cover gives the jurisdiction of incorporation, “Virginia 52-2284372 (State or other jurisdiction of incorporation or organization)”, and the filing names the brand, “Our portfolio includes iconic global and local brands such as Oreo, Ritz, LU, Clif Bar and Tate’s Bake Shop biscuits and baked snacks, as well as Cadbury Dairy Milk, Milka and Toblerone chocolate.”. The row name is a misspelling of Cadbury and is left as it is; the evidence is the same Cadbury brand line in Mondelēz International’s 10-K. Read 2026-12-07.",
+   "checkedAt": "2026-12-07",
    "migrated": {
     "from": "src/data/boycottBrandReference.js (iamahmedgamal/Rafeeq default branch, read 2026-12-05 22:32)",
     "old_tier": "us-parent-rule",
@@ -50887,7 +50939,7 @@
     "https://www.foodtodayeg.com/Section-163/%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9/Firehouse-Subs-%D9%88-Apparel-Group-%D8%AA%D9%83%D8%B4%D9%81%D8%A7%D9%86-%D8%B9%D9%86-%D8%AE%D8%B7%D8%B7-%D9%84%D9%84%D8%AA%D9%88%D8%B3%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7-33209"
    ],
    "tier": "owner-ruling",
-   "tier_basis": "YES. Firehouse Subs sits on Restaurant Brands International's own brand list (rbi.com/English/brands, read live 6 December 2026), which names TIM HORTONS, BURGER KING, POPEYES and FIREHOUSE SUBS as its four brands. Ahmed's ruling of 5 December 2026 (WhatsApp, 13:02 EET, «كله مقاطعة») answered the question that put the group's brands to him and said that judged by the parent company the four are one verdict; the group's status therefore decides for its brands, and this corpus already applies it to Burger King (BX124-002), Popeyes (BX125-005) and Tim Hortons (BX188-007). The brand company is American, but nationality is not the reason here: the reason is his ruling on the group. Brand-level row, not a product row: it carries no barcode, and on 6 December 2026 a search of the brand's own site, Egyptian restaurant and delivery listings and the general web returned no Egyptian listing. That is what was searched, not a finding that the brand has no Egyptian presence.",
+   "tier_basis": "YES. Firehouse Subs sits on Restaurant Brands International's own brand list (rbi.com/English/brands, read live 6 December 2026), which names TIM HORTONS, BURGER KING, POPEYES and FIREHOUSE SUBS as its four brands. Ahmed's ruling of 5 December 2026 (WhatsApp, 13:02 EET, «كله مقاطعة») answered the question that put the group's brands to him and said that judged by the parent company the four are one verdict; the group's status therefore decides for its brands, and this corpus already applies it to Burger King (BX124-002), Popeyes (BX125-005) and Tim Hortons (BX188-007). The brand company is American, but nationality is not the reason here: the reason is his ruling on the group. Brand-level row, not a product row: it carries no barcode, and on 6 December 2026 a search of the brand's own site, Egyptian restaurant and delivery listings and the general web returned no Egyptian listing. That is what was searched, not a finding that the brand has no Egyptian presence. Extension note: Ahmed’s 5 December owner ruling explicitly named Burger King, Popeyes and Tim Hortons, not Firehouse Subs. Firehouse Subs is included here as an extension of that parent-level ruling because it is also one of RBI’s four brands on RBI’s own brand list; this is not attributed to Ahmed as an explicitly named brand.",
    "checkedAt": "2026-12-06",
    "verdict_entity": "Firehouse Subs (US)",
    "rulingDate": "2026-12-05",
@@ -50896,7 +50948,7 @@
    "rulingScope": "parent-level",
    "tierSource": "transcript",
    "not_ruled_reason": null,
-   "note": "New row 2026-12-06 (BX-RBI-02). The ruling of 5 December 2026 covers the RBI group's brands and Firehouse Subs is one of the four on RBI's own brand list, so the brand he ruled on now has a row; the corpus had none, live or retired, and Firehouse Subs was named only inside the basis of BX188-007. Brand-level, not a product row: no barcode. What was searched for Egypt on 6 December 2026: the brand's own site and store locator, Egyptian restaurant and delivery listings, and the general web. No Egyptian listing came back. The nearest thing found was Apparel Group's deal announced 14 September 2023 for more than 100 restaurants across the UAE and Oman over ten years (foodtodayeg). The one Cairo hit in search was an auto-generated aggregator profile that states on its own page that it is unofficial and was not created or approved by the business, so it is not cited here. This row does not say the brand is absent from Egypt; it says no Egyptian listing was found."
+   "note": "New row 2026-12-06 (BX-RBI-02). The ruling of 5 December 2026 covers the RBI group's brands and Firehouse Subs is one of the four on RBI's own brand list, so the brand he ruled on now has a row; the corpus had none, live or retired, and Firehouse Subs was named only inside the basis of BX188-007. Brand-level, not a product row: no barcode. What was searched for Egypt on 6 December 2026: the brand's own site and store locator, Egyptian restaurant and delivery listings, and the general web. No Egyptian listing came back. The nearest thing found was Apparel Group's deal announced 14 September 2023 for more than 100 restaurants across the UAE and Oman over ten years (foodtodayeg). The one Cairo hit in search was an auto-generated aggregator profile that states on its own page that it is unofficial and was not created or approved by the business, so it is not cited here. This row does not say the brand is absent from Egypt; it says no Egyptian listing was found. The RBI owner-ruling extension to Firehouse Subs is based on RBI’s four-brand list; Ahmed explicitly named Burger King, Popeyes and Tim Hortons, not Firehouse Subs."
   },
   {
    "id": "BX540-1464",
@@ -51312,9 +51364,9 @@
     "https://world.openfoodfacts.org/product/71729466"
    ],
    "price_source": null,
-   "checkedAt": "2026-12-06",
+   "checkedAt": "2026-12-07",
    "action": "add",
-   "note": "Barcode 71729466 passes the check digit. Open Food Facts records it under the brand string \"American Garden\" and the country Egypt, with the product name \"Apple cider\". Verdict, owner and tier are brand row BX284-004's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name, not the brand."
+   "note": "Barcode 71729466 passes the check digit. Open Food Facts records it under the brand string \"American Garden\" and the country Egypt, with the product name \"Apple cider\". Verdict, owner and tier are brand row BX284-004's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name, not the brand. Rechecked 2026-12-07 in the Delaware registry: an entity named GLOBAL EXPORT MARKETING INCORPORATED exists there (file 2279920, formed 25 November 1991, exempt corporation, registered agent The Company Corporation, 2711 Centerville Road Suite 400, Wilmington). Nothing in that record ties it to the American Garden brand, and this row’s owner line names a New York company, so the name match is recorded but not used and the gap stands."
   },
   {
    "id": "BX540-1491",
@@ -51664,12 +51716,15 @@
    "display": "flamin'hot أشكيف",
    "evidence_strength_class": null,
    "sources": [
-    "https://world.openfoodfacts.org/product/6221333000732"
+    "https://world.openfoodfacts.org/product/6221333000732",
+    "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm",
+    "https://www.sec.gov/Archives/edgar/data/77476/000007747626000007/pep-20251227.htm"
    ],
    "price_source": null,
    "checkedAt": "2026-12-07",
    "action": "add",
-   "note": "Barcode 6221333000732 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name \"Doritos flamin'hot أشكيف\", which begins with the brand name \"doritos\"; that name matches live brand row BX119-003 exactly, and the product is in that row's range. Verdict and tier are the brand row's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either."
+   "note": "Barcode 6221333000732 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name \"Doritos flamin'hot أشكيف\", which begins with the brand name \"doritos\"; that name matches live brand row BX119-003 exactly, and the product is in that row's range. Verdict and tier are the brand row's, inherited unchanged; no barcode source decided a verdict. Display is the product's own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.",
+   "tier_basis": " Parent nationality and the brand tie both come from PepsiCo’s own Form 10-K: the cover gives the jurisdiction, “North Carolina 13-1584302 (State or Other Jurisdiction of Incorporation or Organization)”, and the business description names the brand, “a complementary portfolio of brands, including Lay’s, Doritos, Cheetos, Gatorade, Pepsi-Cola, Mountain Dew, Quaker and SodaStream”. That is one document, not two, and the row says so. Read 2026-12-07."
   },
   {
    "id": "BX540-1529",
@@ -52952,6 +53007,16 @@
    "date": "2026-12-06",
    "decision": "«Yemeni food company» is a descriptor of Noman's manufacturer, not a brand; it resolves to BX511-016 and adds no row.",
    "why": "The string describes الشركة اليمنية لصناعة الأغذية الخفيفة, the company that makes بطاطس نعمان and is already ruled at BX511-016 from yemensnackfood.com. Treating the words as a brand name would create a second row for the same company, and the app's lookup would then show two rows for one manufacturer."
+  },
+  {
+   "id": "BX-RBI-OWNER-RULING-01",
+   "date": "2026-12-05",
+   "decision": "Ahmed ruled that Burger King, Popeyes and Tim Hortons in Egypt are boycotted together under Restaurant Brands International (RBI), judged by the parent group. The ruling explicitly names these three brands and is parent-level, not based on the brands’ individual nationalities or RBI’s Canadian nationality.",
+   "why": "In the WhatsApp group exchange at 12:55 EET, the question contrasted the brand-level outcomes with a parent-level decision for the group brands. Ahmed selected “all boycotted” at 13:02 EET, then confirmed at 13:03 EET that RBI as parent controls and named Burger King, Popeyes and Tim Hortons. This decision does not explicitly name Firehouse Subs; that brand may only inherit this group ruling by documented extension from RBI’s own four-brand list, and that extension must be described as such rather than attributed to Ahmed.",
+   "source": [
+    "https://www.rbi.com/English/brands/",
+    "WhatsApp group wachanconn-01M7V8PD63MRPTERX612GS8JYT, 2026-12-05 12:55-13:03 EET"
+   ]
   }
  ],
  "data_sources": [

@@ -49,3 +49,11 @@ test('widget snapshot never invents a Cairo zone or Cairo weather for an unknown
   assert.ok(!/PRAYER_CITY_COORDS\.Cairo/.test(widgets), 'no hardcoded Cairo coordinate fallback')
   assert.match(widgets, /const c=PRAYER_CITY_COORDS\[prayerCityPreference\(\)\];if\(c\)/)
 })
+
+test('the meridiem is set apart from the digits, so «ص» and «م» are not the same smudge', () => {
+  assert.match(java, /private static CharSequence timeWithMeridiem\(String time12, String meridiemColor\)/)
+  assert.match(java, /new RelativeSizeSpan\(1\.15f\)/)
+  assert.match(java, /"\\u2009"/)
+  assert.match(java, /setTextViewText\(WidgetUi\.id\(context, "wp_time"\), timeWithMeridiem\(nextTime, "#F4B942"\)\)/)
+  assert.match(java, /timeWithMeridiem\(WidgetUi\.time12\(prayers\[k\]\[1\]\), on \? "#06201B" : "#5FD3B6"\)/)
+})

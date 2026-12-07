@@ -6,7 +6,7 @@ import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit
 import { Camera, ChevronDown, CupSoda, ExternalLink, Info, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
-import { alternativesFor, codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
+import { alternativesFor, codeFromScan, currentProductClassification, findProductsByScannedCode, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
 import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
 import { mergeProductSources } from '../utils/productMerge'
 import { reportBarcodeMiss } from '../utils/barcodeMiss'
@@ -90,7 +90,7 @@ function seedBrowseMatch(row, browseKey) {
   })
 }
 function filterSeedProducts(term, browseKey, exact) {
-  if (exact) return seedProductsList.filter(r => r.gtin === exact || r.id === exact)
+  if (exact) return findProductsByScannedCode(seedProductsList, exact)
   return seedProductsList.filter(r => {
     if (term && !r.searchKeys.includes(term)) return false
     if (!seedBrowseMatch(r, browseKey)) return false

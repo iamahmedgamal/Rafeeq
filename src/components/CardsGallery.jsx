@@ -66,7 +66,7 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
     <h1 className="sr-only">{title||(en?'Card of the day':tx('cards-title'))}</h1>
     <DailyCardHome config={config} lang={lang} openCard={setSelected} titleHidden/>
     <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{en?'A new card every day: a reminder, a tip or a dua you can save as an image and share.':tx('cards-subtitle')}</p>
-    {current?<>{isToday&&<p className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand dark:bg-brand/20 dark:text-mint">{en?'Today':tx('cards-today')}</p>}
+    {current?<>{isToday&&<p className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand-ink dark:bg-brand/20 dark:text-mint">{en?'Today':tx('cards-today')}</p>}
     <div role="group" aria-label={en?'Image format':tx('cards-format-label')} className="flex flex-wrap gap-1.5">{Object.entries(CARD_FORMATS).map(([id,[,,ratio]])=><button key={id} type="button" aria-pressed={format===id} onClick={()=>setFormat(id)} className={'min-h-9 rounded-full px-3 text-xs font-bold '+(format===id?'bg-brand text-white':'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200')}>{ratio}</button>)}</div>
       <div key={current.id} className="rf-page-enter"><CardPreview template={current} format={format} lang={lang} skin={skin} isPro={isPro}/></div>
       <div role="group" aria-label={en?'Card style':tx('cards-style-label')} className="flex flex-wrap items-center gap-1.5">

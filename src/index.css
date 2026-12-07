@@ -15,7 +15,7 @@
   --c-mint: 189 229 217;      /* #BDE5D9 */
   --c-mint-wash: 228 242 238; /* #E4F2EE icon tiles */
   --c-brass: 244 185 66;      /* #F4B942 Pro accent */
-  --c-brass-deep: 138 106 43; /* #8A6A2B */
+  --c-brass-deep: 131 101 41; /* #836529 - was #8A6A2B, which sat at 4.27:1 on the light paper */
   --c-ink: 23 42 46;          /* #172A2E body text */
   --c-night: 9 29 32;         /* #091D20 */
   --c-night-2: 15 41 45;      /* #0F292D deep teal surface */
@@ -25,17 +25,20 @@
   --c-warning: 245 158 11;    /* #F59E0B */
   --c-danger: 225 29 72;      /* #E11D48 */
   --c-info: 2 132 199;        /* #0284C7 */
+  /* brand used as text on a brand or emerald tint: a shade darker than --c-brand, same hue, so a chip's label
+     clears AA instead of landing at 3.9-4.3:1. Defined per palette below. */
+  --c-brand-ink: 13 101 95;
   --r-card: 20px;
   --r-pill: 9999px;
 }
-[data-theme="royal_gold"]           { --c-brand: 139 94 19;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 248 245 238; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 18 22 28; --c-night-2: 28 34 43; --c-night-line: 50 58 70; }
-[data-theme="emerald_night"]        { --c-brand: 4 120 87;    --c-brand-light: 110 220 170; --c-nile: 6 78 59;   --c-paper: 240 248 244; --c-mint-wash: 220 244 233; --c-mint: 180 230 205; --c-night: 4 26 20;  --c-night-2: 9 42 33;  --c-night-line: 22 70 56; }
-[data-theme="midnight_indigo"]      { --c-brand: 3 105 161;   --c-brand-light: 125 200 245; --c-nile: 30 58 138; --c-paper: 242 246 252; --c-mint-wash: 224 236 252; --c-mint: 190 214 245; --c-night: 10 20 44;  --c-night-2: 17 32 66; --c-night-line: 36 56 100; }
-[data-theme="burgundy_velvet"]      { --c-brand: 190 18 60;   --c-brand-light: 250 150 170; --c-nile: 76 5 25;   --c-paper: 250 244 245; --c-mint-wash: 252 228 233; --c-mint: 245 196 206; --c-night: 30 8 15;  --c-night-2: 48 13 26; --c-night-line: 80 28 45; }
-[data-theme="royal_violet"]         { --c-brand: 109 40 217;  --c-brand-light: 196 170 250; --c-nile: 59 7 100;  --c-paper: 246 244 252; --c-mint-wash: 236 230 253; --c-mint: 214 202 250; --c-night: 22 9 38;  --c-night-2: 36 15 62; --c-night-line: 62 34 98; }
-[data-theme="papyrus_sand"]         { --c-brand: 152 86 23;  --c-brand-light: 246 196 128; --c-nile: 92 52 18;  --c-paper: 250 246 238; --c-line: 232 222 204; --c-mint-wash: 245 235 215; --c-mint: 235 214 176; --c-night: 28 18 10; --c-night-2: 42 28 16; --c-night-line: 74 52 32; }
-[data-theme="mediterranean_breeze"] { --c-brand: 0 112 169;   --c-brand-light: 125 211 252; --c-nile: 12 74 110; --c-paper: 242 248 252; --c-line: 216 232 244; --c-mint-wash: 224 242 254; --c-mint: 186 230 253; --c-night: 8 28 44;  --c-night-2: 14 42 66; --c-night-line: 30 68 102; }
-[data-theme="nubian_terracotta"]    { --c-brand: 188 63 11;   --c-brand-light: 253 186 116; --c-nile: 124 45 18; --c-paper: 252 246 242; --c-line: 238 220 210; --c-mint-wash: 254 235 224; --c-mint: 254 215 170; --c-night: 32 14 8;  --c-night-2: 48 22 14; --c-night-line: 84 40 26; }
+[data-theme="royal_gold"]           { --c-brand: 139 94 19;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 248 245 238; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 18 22 28; --c-night-2: 28 34 43; --c-night-line: 50 58 70;  --c-brand-ink: 121 82 17;}
+[data-theme="emerald_night"]        { --c-brand: 4 120 87;    --c-brand-light: 110 220 170; --c-nile: 6 78 59;   --c-paper: 240 248 244; --c-mint-wash: 220 244 233; --c-mint: 180 230 205; --c-night: 4 26 20;  --c-night-2: 9 42 33;  --c-night-line: 22 70 56;  --c-brand-ink: 3 103 75;}
+[data-theme="midnight_indigo"]      { --c-brand: 3 105 161;   --c-brand-light: 125 200 245; --c-nile: 30 58 138; --c-paper: 242 246 252; --c-mint-wash: 224 236 252; --c-mint: 190 214 245; --c-night: 10 20 44;  --c-night-2: 17 32 66; --c-night-line: 36 56 100;  --c-brand-ink: 3 93 143;}
+[data-theme="burgundy_velvet"]      { --c-brand: 190 18 60;   --c-brand-light: 250 150 170; --c-nile: 76 5 25;   --c-paper: 250 244 245; --c-mint-wash: 252 228 233; --c-mint: 245 196 206; --c-night: 30 8 15;  --c-night-2: 48 13 26; --c-night-line: 80 28 45;  --c-brand-ink: 169 16 53;}
+[data-theme="royal_violet"]         { --c-brand: 109 40 217;  --c-brand-light: 196 170 250; --c-nile: 59 7 100;  --c-paper: 246 244 252; --c-mint-wash: 236 230 253; --c-mint: 214 202 250; --c-night: 22 9 38;  --c-night-2: 36 15 62; --c-night-line: 62 34 98;  --c-brand-ink: 107 39 213;}
+[data-theme="papyrus_sand"]         { --c-brand: 152 86 23;  --c-brand-light: 246 196 128; --c-nile: 92 52 18;  --c-paper: 250 246 238; --c-line: 232 222 204; --c-mint-wash: 245 235 215; --c-mint: 235 214 176; --c-night: 28 18 10; --c-night-2: 42 28 16; --c-night-line: 74 52 32;  --c-brand-ink: 134 76 20;}
+[data-theme="mediterranean_breeze"] { --c-brand: 0 112 169;   --c-brand-light: 125 211 252; --c-nile: 12 74 110; --c-paper: 242 248 252; --c-line: 216 232 244; --c-mint-wash: 224 242 254; --c-mint: 186 230 253; --c-night: 8 28 44;  --c-night-2: 14 42 66; --c-night-line: 30 68 102;  --c-brand-ink: 0 95 144;}
+[data-theme="nubian_terracotta"]    { --c-brand: 188 63 11;   --c-brand-light: 253 186 116; --c-nile: 124 45 18; --c-paper: 252 246 242; --c-line: 238 220 210; --c-mint-wash: 254 235 224; --c-mint: 254 215 170; --c-night: 32 14 8;  --c-night-2: 48 22 14; --c-night-line: 84 40 26;  --c-brand-ink: 160 54 9;}
 
 /* Legacy variables used by the landing page and older components */
 :root {
@@ -56,6 +59,8 @@
 }
 /* Brand-colored text needs a lighter tone on dark backgrounds to stay readable (WCAG AA) */
 .dark .text-brand, .dark .text-emerald { color: rgb(var(--c-brand-light)); }
+/* in dark the tint sits on night, so the ink becomes the light brand: one variable, both modes */
+html.dark { --c-brand-ink: var(--c-brand-light); }
 .dark .text-slate-500:not([class*="dark:text-"]) { color: #94a3b8; }
 .dark { --rf-brand-text: var(--c-brand-light); }
 /* Muted body text sat at 4.41:1 on white, just under AA; one step darker keeps the hierarchy and clears it */
@@ -67,6 +72,13 @@
 .text-coral { color: #96402A; }
 .dark .text-coral { color: #FF9A85; }
 .dark .text-rose-600:not([class*="dark:text-"]) { color: #fda4af; }
+
+/* Placeholder text had no rule of its own, so it kept Tailwind preflight's #9CA3AF: 2.16:1 on paper,
+   unreadable as a hint. slate-600 is 6.44:1 on the same background. Dark keeps the old tone, which
+   reads on night. A field that sets its own placeholder colour with a utility class still wins,
+   because a class beats this element selector. */
+input::placeholder, textarea::placeholder { color: #475569; }
+.dark input::placeholder, .dark textarea::placeholder { color: #9ca3af; }
 
 /* Calm surfaces: hairlines instead of drop shadows; depth only where something floats */
 .shadow-sm { box-shadow: 0 0 0 1px rgb(var(--c-line)) !important; }
@@ -95,7 +107,7 @@ h1, h2, .font-display {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
   .rf-page-enter, .rf-sheet-panel, .rf-sheet-up { animation: rf-fade .18s linear !important; }
-  .rf-tap:active, .rf-press:active, [data-m-press] { transform: none !important; }
+  .rf-tap:active, .rf-press:active, .rf-grad-btn:active, [data-m-press] { transform: none !important; }
 }
 @keyframes rf-fade { from { opacity: 0; } to { opacity: 1; } }
 
@@ -324,25 +336,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   --c-paper: 244 251 249; --c-line: 214 232 226; --c-mint: 153 246 228;
   --c-mint-wash: 225 247 242; --c-ink: 24 54 51; --c-night: 5 31 30;
   --c-night-2: 10 45 43; --c-night-line: 32 76 72;
-}
+ --c-brand-ink: 13 103 96;}
 [data-theme="nile_mist"] {
   --c-brand: 29 78 216; --c-brand-light: 147 197 253; --c-nile: 30 58 138;
   --c-paper: 244 247 255; --c-line: 220 228 245; --c-mint: 191 219 254;
   --c-mint-wash: 232 240 255; --c-ink: 30 41 59; --c-night: 10 20 44;
   --c-night-2: 17 32 66; --c-night-line: 36 56 100;
-}
+ --c-brand-ink: 28 75 207;}
 [data-theme="graphite_slate"] {
   --c-brand: 71 85 105; --c-brand-light: 203 213 225; --c-nile: 30 41 59;
   --c-paper: 245 246 248; --c-line: 223 227 233; --c-mint: 203 213 225;
   --c-mint-wash: 232 236 241; --c-ink: 24 30 40; --c-night: 12 14 18;
   --c-night-2: 20 23 29; --c-night-line: 42 47 58;
-}
+ --c-brand-ink: 71 85 105;}
 [data-theme="warm_night"] {
   --c-brand: 174 80 8; --c-brand-light: 253 186 116; --c-nile: 120 53 15;
   --c-paper: 255 251 242; --c-line: 238 226 207; --c-mint: 253 230 138;
   --c-mint-wash: 250 240 218; --c-ink: 67 45 28; --c-night: 35 22 13;
   --c-night-2: 52 33 20; --c-night-line: 91 60 36;
-}
+ --c-brand-ink: 151 70 7;}
 @keyframes rfGlowPulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35), 0 4px 14px rgba(18, 63, 70, 0.14); }
   50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0), 0 6px 20px rgba(16, 185, 129, 0.28); }

@@ -72,3 +72,25 @@ test('the editor offers every storable state, so none has to be typed by hand', 
   for (const state of STATES) assert.ok(editor.includes(`${state}:`), state)
   assert.ok(editor.includes('مصدر صحفي') && editor.includes('الجهة مش ناشرة تعريفة'))
 })
+
+// The kind of date a row holds is not decoration: «منشور على صفحة بتاريخ تحديث» and «ساري من» are different
+// claims, and the badge has to say which one before the reader decides to trust the number.
+test('an effective date is its own kind, with its own badge, and the row still speaks for itself', async () => {
+  const { feeStateOf, feeSourceHref } = await import('../src/utils/feeState.js')
+  const row = (extra) => ({ label: 'رسم', price: '68', state: 'current', source: 'https://egyptera.org/en/TarrifApril2026.aspx', ...extra })
+  // A tariff in force from a day is badged as such, and keeps the sentence the row wrote for itself.
+  assert.deepEqual(feeStateOf(row({ sourceDate: '2026-04-01', sourceDateKind: 'effective', verdictText: 'التعريفة سارية من أبريل 2026.' })),
+    { badge: 'سارية من', line: 'التعريفة سارية من أبريل 2026.' })
+  // With no sentence of its own the row prints the effective-date line, not the update-stamp one.
+  const own = feeStateOf(row({ sourceDate: '2026-04-01', sourceDateKind: 'effective' }))
+  assert.equal(own.badge, 'سارية من')
+  assert.match(own.line, /ساري من 1\/4\/2026/)
+  assert.ok(!/تاريخ تحديث 1\/4\/2026/.test(own.line))
+  // The other two kinds keep the published-price badge: the badge names the kind only where it differs.
+  assert.equal(feeStateOf(row({ sourceDate: '2026-12-01', sourceDateKind: 'update' })).badge, 'سعر منشور')
+  assert.equal(feeStateOf(row({ sourceDate: '2026-12-01' })).badge, 'سعر منشور')
+  // An effective date with no date to print claims nothing.
+  assert.equal(feeStateOf(row({ sourceDate: '2026-13-40', sourceDateKind: 'effective' })).badge, 'سعر منشور')
+  // A row whose figures come from a calculator the page does not print offers no link to it.
+  assert.equal(feeSourceHref({ label: 'رسم', price: '1.40', state: 'undated', source: '' }), null)
+})

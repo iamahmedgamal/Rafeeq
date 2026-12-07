@@ -47,6 +47,11 @@ export default function EmergencyCard({ member, onSave, readOnly = false }) {
       <div className="flex items-center gap-2 text-sm font-extrabold"><ShieldPlus size={18} aria-hidden="true"/> بطاقة طوارئ {member?.name}</div>
       <p className="mt-1 text-xs leading-5 text-white/90">بيانات الطوارئ بتتحفظ على موبايلك بس ومش بتتبعت لأي سيرفر. الرمز بيطلع نص عادي يقرأه أي كاميرا، فاعرضه لحد تثق فيه وقت الحاجة.</p>
     </div>
+    <div className="flex flex-wrap gap-2">
+      <a href="tel:123" className="rounded-xl bg-rose-600 px-3 py-2 text-xs font-bold text-white" dir="ltr">إسعاف 123</a>
+      <a href="tel:0223647545" className="rounded-xl border border-rose-300 px-3 py-2 text-xs font-bold text-rose-700 dark:border-rose-500/40 dark:text-rose-300" dir="ltr">مركز السموم 0223647545</a>
+    </div>
+    <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">الأرقام دي بتشتغل من غير ما تملأ أي حاجة، والذي تكتبه تحت بيتضاف للرمز لما تحفظه.</p>
     <fieldset disabled={readOnly} className="grid gap-2.5 rounded-2xl border border-line bg-white p-3 sm:grid-cols-2 dark:border-night-line dark:bg-night-2">
       {MEDICAL_FIELDS.map(([key, label, max]) => <label key={key} className="grid gap-1 text-xs font-bold">{label}
         <input value={card[key] || ''} maxLength={max} onChange={event => set(key, event.target.value)} inputMode={key === 'contactPhone' ? 'tel' : 'text'} className={input}/>

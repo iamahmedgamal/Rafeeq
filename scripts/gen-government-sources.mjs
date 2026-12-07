@@ -56,8 +56,8 @@ const PLAY_FEATURE_SOURCES=[
   {title:'مواقيت الصلاة والقرآن والإذاعة',links:[
     ['https://aladhan.com/','مواقيت الصلاة: AlAdhan (api.aladhan.com)'],
     ['https://alquran.cloud/','نص القرآن والتفسير والصوتيات: AlQuran Cloud (api.alquran.cloud)'],
-    ['https://cdn.islamic.network/','Islamic Network (cdn.islamic.network)'],
-    ['https://everyayah.com/','التلاوات: EveryAyah (everyayah.com)'],['https://mirrors.quranicaudio.com/','QuranicAudio (mirrors.quranicaudio.com)'],
+    ['https://islamic.network/','Islamic Network (islamic.network)'],
+    ['https://everyayah.com/','التلاوات: EveryAyah (everyayah.com)'],['https://quranicaudio.com/','QuranicAudio (quranicaudio.com)'],
     ['https://cdn.jsdelivr.net/','صفحات المصحف: MushafDatabase عبر jsDelivr (cdn.jsdelivr.net)'],
     ['https://www.mp3quran.net/','إذاعة القرآن الكريم: MP3Quran (mp3quran.net) عبر RadioJar']]},
   {title:'الطقس',links:[['https://open-meteo.com/','Open-Meteo (api.open-meteo.com)']]},
@@ -67,8 +67,8 @@ const PLAY_FEATURE_SOURCES=[
     note:'النسخ الأقدم من التطبيق كانت بتعرض أسعار الصرف من exchangerate.dev.'},
   {title:'الخرائط والأماكن',links:[
     ['https://www.openstreetmap.org/','بيانات الخرائط: OpenStreetMap (رخصة ODbL)'],
-    ['https://nominatim.openstreetmap.org/','تحديد اسم المدينة: Nominatim'],
-    ['https://router.project-osrm.org/','حساب المسافة بالسيارة: OSRM']],
+    ['https://nominatim.org/','تحديد اسم المدينة: Nominatim'],
+    ['https://project-osrm.org/','حساب المسافة بالسيارة: OSRM']],
     note:'الإحداثيات التقريبية لأماكن المكاتب مكتوب مصدرها جوه سجل كل مكان.'},
   {title:'المنتجات والحملات الشعبية',links:[
     ['https://world.openfoodfacts.org/','بيانات المنتجات: Open Food Facts وOpen Beauty Facts وOpen Products Facts (رخصة ODbL)'],
@@ -79,8 +79,8 @@ const PLAY_FEATURE_SOURCES=[
     note:'كل منتج بيعرض تصنيفه وتاريخ مراجعته ومصدره، ومصادر كتير منها مواقع الشركات نفسها وصحف ومقالات.'},
   {title:'السفر والتأشيرات',links:[
     ['https://www.mfa.gov.eg/','وزارة الخارجية المصرية (mfa.gov.eg)'],
-    ['https://www.gov.uk/','المواقع الرسمية لحكومات كل وجهة (مثال: gov.uk)'],['https://travel.state.gov/','travel.state.gov'],['https://u.ae/','u.ae'],['https://www.canada.ca/','canada.ca'],['https://www.gdrfad.gov.ae/','gdrfad.gov.ae'],
-    ['https://visa.vfsglobal.com/','منصات التأشيرة الرسمية: VFS Global'],['https://www.tlscontact.com/','TLScontact'],['https://wafid.com/','وافد (wafid.com)']],
+    ['https://www.gov.uk/','المواقع الرسمية لحكومات كل وجهة (مثال: gov.uk)'],['https://travel.state.gov/','travel.state.gov'],['https://u.ae/','u.ae'],['https://www.gdrfad.gov.ae/','gdrfad.gov.ae'],
+    ['https://www.vfsglobal.com/','منصات التأشيرة الرسمية: VFS Global'],['https://www.tlscontact.com/','TLScontact'],['https://wafid.com/','وافد (wafid.com)']],
     note:'كل دليل سفر بيعرض مصادره وتاريخ قراءتها جوه التطبيق.'},
   {title:'المساعد الذكي',links:[['https://ai.google.dev/','نموذج Google Gemini من جوجل']],
     note:'المساعد ممكن يخطئ، ورده مش مرجع رسمي.'},
@@ -132,7 +132,7 @@ function render(play){
   const intro=play
     ?'دي قائمة المصادر الرئيسية لكل ميزة في نسخة Google Play من رفيق. كل سجل جوه التطبيق بيعرض مصدره جنبه، والسجلات المضافة عن بعد بتعرض مراجعها بنفس الطريقة. القائمة مش إثبات إن الروابط شغالة أو إن الرسوم محدثة؛ الروابط والمعلومات ممكن تتغير. راجع الجهة الرسمية قبل أي إجراء.'
     :'هذه قائمة مراجع البيانات المدمجة في نسخة الموقع الكاملة، وليست إثباتًا لصلاحية الروابط أو حداثة الرسوم. قد تتغير الروابط والمعلومات. راجع الجهة الرسمية قبل أي إجراء. السجلات المضافة عن بعد قد تحتوي مراجع أخرى تظهر داخل التطبيق.'
-  const govSection=`<h2 class="sec">المعاملات والخدمات الحكومية</h2><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}h3{font-size:.92rem;margin:1rem 0 .3rem;color:#0f3a3f}.src-host{margin:.1rem 0 .2rem;font-size:.85rem;color:#5b6b6e}.src-note{color:#5b6b6e}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>${play?playNote:''}<p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`}</main></body></html>`
+  const govSection=`<h2 class="sec">المعاملات والخدمات الحكومية</h2><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}h3{font-size:.92rem;margin:1rem 0 .3rem;color:#0f3a3f}.src-host{margin:.1rem 0 .2rem;font-size:.85rem;color:#5b6b6e}.src-note{color:#5b6b6e}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>${play?playNote:''}<p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`}</main></body></html>`
 }
 for(const play of [false,true])fs.writeFileSync(`public/official-sources${play?'-play':''}.html`,render(play))

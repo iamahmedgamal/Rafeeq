@@ -269,7 +269,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
         </h3>
         <div className="flex items-center gap-1.5">
           {isPro && <span className="inline-flex items-center gap-1 rounded-full bg-brass/20 px-2.5 py-0.5 text-xs font-bold text-nile dark:text-brass"><Crown size={11} /> Pro عائلي</span>}
-          {family && <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-bold text-brand dark:text-mint">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
+          {family && <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-bold text-brand-ink dark:text-mint">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
         </div>
       </summary>
 
@@ -280,7 +280,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
 
       {!hasFamilyPro&&family&&<p role="status" className="rounded-xl bg-paper p-3 text-xs dark:bg-night">الأسرة المشتركة محفوظة للقراءة. تسجيل الجرعات المشتركة والدعوات يحتاجوا اشتراك صاحب الأسرة.</p>}
       {syncErr && <p role="status" className="rounded-xl bg-amber-50 p-3 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-100">تعذرت مزامنة الأسرة. تحقق من الاتصال والحساب المستخدم؛ بياناتك المحفوظة لم تُحذف.</p>}
-      {localMsg && <p role="status" className="rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint">{localMsg}</p>}
+      {localMsg && <p role="status" className="rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand-ink dark:text-mint">{localMsg}</p>}
       {!family ? (
         <div className="space-y-3 text-xs">
           <div className="flex flex-wrap gap-2">

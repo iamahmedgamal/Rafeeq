@@ -81,6 +81,9 @@ export default function AdminHealth(){
   const dataQuality=useMemo(()=>runAllDataValidations({placesByService:PLACES_BY_SERVICE,publicStations:PUBLIC_HOSPITALS_AND_STATIONS,schools:SCHOOLS,portals:SCHOOL_PORTALS,builtinServices:BUILTIN,emergencyServices:EMERGENCY,transit:{METRO_STATIONS,BRT_ROUTE,LRT_AND_MONORAIL,TRAINS,TRAIN_STATIONS,TRANSIT_SOURCES}}),[])
   const dataIssues=[...dataQuality.places.errors,...dataQuality.schools.errors,...dataQuality.services.errors,...dataQuality.transit.errors]
   const dataWarnings=[...dataQuality.places.warnings,...dataQuality.schools.warnings,...dataQuality.services.warnings,...dataQuality.transit.warnings]
+  // A value the official source does not publish, recorded on the row with its source and check date, is not a defect.
+  // It used to be added to dataWarnings, so the card said 722 warnings where 553 of them were recorded omissions.
+  const dataOmissions=[...dataQuality.places.omissions,...dataQuality.schools.omissions,...dataQuality.services.omissions,...dataQuality.transit.omissions]
   const rows=BUILTIN.map(service=>({id:service.id,name:service.name,...serviceReviewStatus(service)})).sort((a,b)=>b.days-a.days)
   return <div className="space-y-3">
     <div className={card+' space-y-2'}>
@@ -94,7 +97,7 @@ export default function AdminHealth(){
     <div className={card+' space-y-2'}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-bold">جودة بيانات التطبيق</h2>
-        <span className={'rounded-full px-2.5 py-1 text-xs font-bold '+(dataIssues.length?'bg-red-100 text-red-700':dataWarnings.length?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800')}>{dataIssues.length?`${dataIssues.length} خطأ${dataWarnings.length?` · ${dataWarnings.length} تحذير`:''}`:dataWarnings.length?`مفيش أخطاء · ${dataWarnings.length} تحذير`:'مفيش أخطاء ولا تحذيرات'}</span>
+        <span className={'rounded-full px-2.5 py-1 text-xs font-bold '+(dataIssues.length?'bg-red-100 text-red-700':dataWarnings.length?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800')}>{dataIssues.length?`${dataIssues.length} خطأ${dataWarnings.length?` · ${dataWarnings.length} تحذير`:''}`:dataWarnings.length?`مفيش أخطاء · ${dataWarnings.length} تحذير`:'مفيش أخطاء ولا تحذيرات'}{dataOmissions.length?` · ${dataOmissions.length} موثق`:''}</span>
       </div>
       <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.places.stats.totalPlaces}</strong><p className="text-slate-500">مواقع وخدمات مكانية</p></div>
@@ -102,12 +105,13 @@ export default function AdminHealth(){
         <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.services.stats.builtin}</strong><p className="text-slate-500">خدمات حكومية</p></div>
         <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.transit.stats.metroStations+dataQuality.transit.stats.trainStations+dataQuality.transit.stats.brtStations}</strong><p className="text-slate-500">محطات نقل مدرجة</p></div>
       </div>
-      <p className="text-[11px] text-slate-500">الفحص يتحقق من البنية والإحداثيات والروابط والحقول المطلوبة؛ لا يثبت وحده أن السعر أو الموعد ما زال سارياً لدى الجهة الرسمية.</p>
+      <p className="text-xs text-slate-500">الفحص يتحقق من البنية والإحداثيات والروابط والحقول المطلوبة؛ لا يثبت وحده أن السعر أو الموعد ما زال سارياً لدى الجهة الرسمية.</p>
       {dataIssues.length>0&&<p className="text-xs font-semibold text-red-700">{dataIssues.length} ملاحظة هيكلية محتاجة معالجة في بيانات التطبيق.</p>}
       {dataWarnings.length>0&&<p className="text-xs font-semibold text-amber-700">{dataWarnings.length} تحذير هيكلي في بيانات التطبيق.</p>}
-      {(dataIssues.length>0||dataWarnings.length>0)&&<button type="button" onClick={()=>setShowDataDetail(v=>!v)} className="text-xs font-bold text-brand">{showDataDetail?'إخفاء تفاصيل الفحص ▲':`عرض تفاصيل الفحص (${dataIssues.length+dataWarnings.length}) ▼`}</button>}
-      {showDataDetail&&<div className="space-y-1" dir="ltr">{dataIssues.map((x,i)=><p key={'e'+i} className="break-words text-[11px] text-red-700">• {x}</p>)}{dataWarnings.map((x,i)=><p key={'w'+i} className="break-words text-[11px] text-amber-700">• {x}</p>)}</div>}
-      {!dataIssues.length&&!dataWarnings.length&&<p className="text-xs font-semibold text-emerald-700">لا توجد ملاحظات هيكلية في مجموعات البيانات المحلية.</p>}
+      {dataOmissions.length>0&&<p className="text-xs font-semibold text-slate-500">{dataOmissions.length} قيمة المصدر الرسمي مش بينشرها، وكل واحدة مسجلة على السجل بتاعها بمصدرها وتاريخ الفحص.</p>}
+      {(dataIssues.length>0||dataWarnings.length>0||dataOmissions.length>0)&&<button type="button" onClick={()=>setShowDataDetail(v=>!v)} className="text-xs font-bold text-brand">{showDataDetail?'إخفاء تفاصيل الفحص ▲':`عرض تفاصيل الفحص (${dataIssues.length+dataWarnings.length+dataOmissions.length}) ▼`}</button>}
+      {showDataDetail&&<div className="space-y-1" dir="ltr">{dataIssues.map((x,i)=><p key={'e'+i} className="break-words text-xs text-red-700">• {x}</p>)}{dataWarnings.map((x,i)=><p key={'w'+i} className="break-words text-xs text-amber-700">• {x}</p>)}{dataOmissions.map((x,i)=><p key={'o'+i} className="break-words text-xs text-slate-500">• {x}</p>)}</div>}
+      {!dataIssues.length&&!dataWarnings.length&&!dataOmissions.length&&<p className="text-xs font-semibold text-emerald-700">لا توجد ملاحظات هيكلية في مجموعات البيانات المحلية.</p>}
     </div>
     <div className={card+' space-y-2'}>
       <button type="button" onClick={()=>setShowSvcDates(v=>!v)} className="flex w-full items-center justify-between font-bold text-right">

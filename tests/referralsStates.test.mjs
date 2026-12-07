@@ -51,6 +51,6 @@ test('no raw field identifier or handle syntax is left in the copy', () => {
   assert.match(referrals, /للدعوات المسجّلة في السجل المحمّل بس/, 'the chart says which referrals it counts, in Arabic')
   assert.ok(!referrals.includes('@username'), 'no handle syntax in the search hint')
   assert.match(referrals, /أو الاسم أو اسم المستخدم/, 'the hint says اسم المستخدم')
-  assert.match(referrals, /r\.status \? <span className="font-mono text-\[11px\]" dir="ltr">\{r\.status\}<\/span>/, 'an unknown status is shown as a value, not as a word in a sentence')
+  assert.match(referrals, /r\.status \? <span className="font-mono text-xs" dir="ltr">\{r\.status\}<\/span>/, 'an unknown status is shown as a value, not as a word in a sentence')
   assert.match(referrals, /مفيش حالة مسجلة/, 'a row with no status says so')
 })

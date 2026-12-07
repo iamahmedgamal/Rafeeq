@@ -252,7 +252,7 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
         <Compass size={16} aria-hidden="true" className="text-brand dark:text-mint" />
         {en ? 'Qibla' : 'القبلة'}
       </h3>
-      <span data-testid="qibla-state" className={'rounded-full border px-2 py-0.5 text-[11px] font-bold ' + (aligned
+      <span data-testid="qibla-state" className={'rounded-full border px-2 py-0.5 text-xs font-bold ' + (aligned
         ? 'border-mint/60 bg-mint/10 text-brand dark:text-mint'
         : calibrating || rough ? 'border-amber-300/70 bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300'
           : 'border-line text-slate-500 dark:border-night-line dark:text-slate-400')}>

@@ -1045,7 +1045,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             tafsirData.map((item, idx) => (
               <div key={`${item.sura}_${item.n}_${idx}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-extrabold text-brand dark:text-mint">{item.surahName} · آية {item.n}</span>
+                  <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-extrabold text-brand-ink dark:text-mint">{item.surahName} · آية {item.n}</span>
                   <button
                     type="button"
                     onClick={() => playSpecificAyah({ sura: item.sura, n: item.n, surah: item.surahName }, idx, 'ayah')}
@@ -1317,7 +1317,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <p className="mt-0.5 text-xs text-slate-400">{cachedCount > 0 ? `${cachedCount} صفحة محفوظة أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
+                <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand-ink dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
                 <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-night-line dark:bg-night dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
                 {cachedCount === 0 && !dlState.busy
                   ? <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl border border-brand/40 bg-white px-5 py-2.5 text-sm font-extrabold text-brand shadow-sm dark:border-mint/30 dark:bg-night dark:text-mint">كمّل من هنا</button>
@@ -1446,7 +1446,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
               </div>
               <div className="flex min-w-0 max-w-[62%] shrink flex-col gap-1">
-                <label htmlFor="rfq-prayer-country" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">الدولة</label>
+                <label htmlFor="rfq-prayer-country" className="text-xs font-bold text-slate-500 dark:text-slate-400">الدولة</label>
                 <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={shownCountry} onChange={e => {
                   const value = e.target.value
                   setCountry(value)
@@ -1462,7 +1462,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </select>
                 {shownCountry && shownCountry !== 'EG' && prayerCountryCities(shownCountry).length > 0 && (
                   <>
-                    <label htmlFor="rfq-prayer-country-city" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>
+                    <label htmlFor="rfq-prayer-country-city" className="text-xs font-bold text-slate-500 dark:text-slate-400">المدينة</label>
                     <select id="rfq-prayer-country-city" aria-label="مدينة مواقيت الصلاة جوه الدولة" value={shownCountryCity} onChange={e => {const value=e.target.value;setCountryCity(value);ls.set('rafeeq_prayer_country_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                       <option value="">{PRAYER_COUNTRIES.find(c => c.code === shownCountry)?.city || ''}</option>
                       {prayerCountryCities(shownCountry).map(c => (
@@ -1472,11 +1472,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   </>
                 )}
                 {shownCountry && shownCountry !== 'EG' && prayerCountryCities(shownCountry).length === 0 && (
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">البلد دي معروضة بمدينتها الأكبر، مفيش قايمة مدن ليها.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">البلد دي معروضة بمدينتها الأكبر، مفيش قايمة مدن ليها.</p>
                 )}
                 {(!shownCountry || shownCountry === 'EG') && (
                   <>
-                    <label htmlFor="rfq-prayer-gov" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
+                    <label htmlFor="rfq-prayer-gov" className="text-xs font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
                     <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={shownCountry && shownCountry !== 'EG' ? '' : cityGov} onChange={e => {const value=e.target.value;setCountry('');ls.set('rafeeq_prayer_country','');setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                       <option value="">{usingFallbackLocation(prayers, country, city) ? `${prayers.gov || 'القاهرة'} (افتراضي)` : 'حسب موقعي'}</option>
                       {PRAYER_CITIES.map(([v, l]) => (
@@ -1489,7 +1489,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </div>
             {cityTowns.length > 0 && (
               <div className="mb-2 flex flex-col gap-1">
-                <label htmlFor="rfq-prayer-town" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>
+                <label htmlFor="rfq-prayer-town" className="text-xs font-bold text-slate-500 dark:text-slate-400">المدينة</label>
                 <select id="rfq-prayer-town" aria-label="مدينة المواقيت جوه المحافظة" value={prayerTownGov(city)?city:''} onChange={e => {const value=e.target.value||cityGov;setCity(value);ls.set('rafeeq_prayer_city_mode','manual');ls.set('rafeeq_prayer_city',value)}} className="w-full truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                   <option value="">{prayerCityLabel(cityGov)}</option>
                   {cityTowns.map(([v, l]) => (
@@ -1500,10 +1500,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             )}
             {prayers?.gov&&!(city===''&&!prayers?.locationIsGps)&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov}</p>}
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {methodPhrase}</p>
-            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {fallbackPlace}{zoneHint}، ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {fallbackPlace}{zoneHint}، ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<div role="alert" data-testid="prayer-gps-fallback" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><p className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مش متاحة، فبنعرض مواقيت {fallbackPlace}{zoneHint}.</p><button type="button" onClick={useMyLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">استخدم موقعي الحالي</button></div>}
             {city!==''&&prayers&&!prayers.locationIsGps&&locPerm!=='granted'&&!gpsPromptOff&&<div data-testid="prayer-switch-to-gps" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><div className="flex items-start justify-between gap-2"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">المواقيت على {prayers.gov||prayerCityLabel(city)||countryCity}. تحب تخلّيها حسب موقعك؟</p><button type="button" aria-label="إغلاق" onClick={dismissGpsPrompt} className="shrink-0 rounded-full p-1 text-amber-700 dark:text-amber-300"><X size={15}/></button></div><button type="button" onClick={switchToGps} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()&&locPerm==='denied'?'افتح الإعدادات وفعّل الموقع':'حسب موقعي'}</button></div>}
-            {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.</p>}</div>}
+            {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}
             {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}
             {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت محتاجة نت عشان تتحمّل. وصّل النت وافتح رافِق مرة واحدة وهتتحمّل لوحدها. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}
@@ -1610,7 +1610,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </button>
               ))}
             </div>
-            <p className="text-[11px] leading-5 text-slate-500 dark:text-slate-400">كل ذكر هنا مصدره معه، ولم يُدرج إلا ما صحّ أو حَسُن.</p>
+            <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">كل ذكر هنا مصدره معه، ولم يُدرج إلا ما صحّ أو حَسُن.</p>
           </div>
 
           {catCompleted && (
@@ -1675,7 +1675,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <span className="grid h-full w-full place-items-center rounded-full bg-brand text-white">
                   <span>
                     <span className="block text-4xl font-extrabold leading-none tabular-nums">{tasbeeh}</span>
-                    <span className="mt-1 block text-[11px] font-bold text-mint">{pct}% من {tasbeehTarget}</span>
+                    <span className="mt-1 block text-xs font-bold text-mint">{pct}% من {tasbeehTarget}</span>
                     <span className="mt-1 block text-xs font-bold text-mint">اضغط للتسبيح</span>
                   </span>
                 </span>

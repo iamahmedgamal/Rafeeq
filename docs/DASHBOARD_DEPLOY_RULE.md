@@ -2,7 +2,7 @@
 
 Cloudflare Pages projects `ijimmy` and `rafeeq-panel` are both connected to GitHub `iamahmedgamal/Rafeeq`,
 build command `npm run build`, production branch `main`. Every push to `main` rebuilds production on BOTH,
-from main's tree. Pushes to other branches (dash1) only make previews.
+from main's tree. Pushes to other branches (dash1) only make previews. During a held release, the named staging branch `staging/held-native-release-2026-12-07` is the source of truth for the build; `main` remains production and does not receive the staging work until release approval. The shipped v2.10.56 catalog contains 118 rows recorded in `src/data/servicesRemoved.js` as deliberately retired; subtract those retired IDs before treating any shipped-build versus main count difference as missing data.
 
 What happened on 05/12/2026: main e263c50 was pushed at 18:05 UTC and replaced the dash1 ad_hoc dashboard
 (946fdce) with main's older dashboard (chunk index-v0SxUTfd.js) on both projects.

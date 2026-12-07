@@ -583,6 +583,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش صفحة جهة رسمية مربوطة بالقناة دي، والرسم والمدة مش متسجلين.",
      "channel": "office",
      "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%88%D9%81%D8%A7%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9-%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9-%D9%85%D8%B3%D8%A8%D9%82%D8%A7",
      "checkedAt": "2026-11-30",
@@ -1130,6 +1131,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "دليل المصلحة بيقول مفيش رسوم للخدمة، ومفيش مدة إصدار منشورة؛ بس 15 يوم لاستكمال البيانات الناقصة.",
      "channel": "both",
      "source": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
      "checkedAt": "2026-12-07",
@@ -1478,7 +1480,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "خاصة (24 ساعة)",
+     "label": "خاصة",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1504,7 +1506,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "فوري (سيارة نموذجية)",
+     "label": "سيارة نموذجية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1563,7 +1565,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "خاصة (24 ساعة)",
+     "label": "خاصة",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1589,7 +1591,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "فوري (سيارة نموذجية)",
+     "label": "سيارة نموذجية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1648,7 +1650,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "خاصة (24 ساعة)",
+     "label": "خاصة",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1674,7 +1676,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "فوري (سيارة نموذجية)",
+     "label": "سيارة نموذجية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1733,7 +1735,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "خاصة (24 ساعة)",
+     "label": "خاصة",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1759,7 +1761,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "فوري (سيارة نموذجية)",
+     "label": "سيارة نموذجية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1818,7 +1820,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "خاصة (24 ساعة)",
+     "label": "خاصة",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1844,7 +1846,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "فوري (سيارة نموذجية)",
+     "label": "سيارة نموذجية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1905,7 +1907,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
-     "label": "فوري (من مكتب الأدلة الجنائية)",
+     "label": "من مكتب الأدلة الجنائية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -1962,7 +1964,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
-     "label": "فوري (من مكتب الأدلة الجنائية)",
+     "label": "من مكتب الأدلة الجنائية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -2019,7 +2021,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
-     "label": "فوري (من مكتب الأدلة الجنائية)",
+     "label": "من مكتب الأدلة الجنائية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -2076,7 +2078,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
-     "label": "فوري (من مكتب الأدلة الجنائية)",
+     "label": "من مكتب الأدلة الجنائية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -2205,6 +2207,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش رابط رسمي مؤكد للتقديم الإلكتروني، والرسم والمدة مش متسجلين.",
      "channel": "both",
      "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF",
      "checkedAt": "2026-11-30",
@@ -2238,6 +2241,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش رابط رسمي مؤكد للتقديم الإلكتروني، والرسم والمدة مش متسجلين.",
      "channel": "both",
      "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF",
      "checkedAt": "2026-11-30",
@@ -2273,6 +2277,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش صفحة جهة رسمية مربوطة بالخدمة، والرسم والمدة مش متسجلين.",
      "channel": "both",
      "verdictSource": "https://www.moi.gov.eg/home/directoryservices",
      "checkedAt": "2026-11-30",
@@ -2285,6 +2290,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش صفحة جهة رسمية مربوطة بالخدمة، والرسم والمدة مش متسجلين.",
      "channel": "both",
      "verdictSource": "https://www.moi.gov.eg/home/directoryservices",
      "checkedAt": "2026-11-30",
@@ -2319,6 +2325,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش تعريفة منشورة على صفحة جهة، والرسم والمدة مش متسجلين.",
      "channel": "online",
      "verdictSource": "https://eservices.eehc.gov.eg/",
      "checkedAt": "2026-11-30",
@@ -2353,6 +2360,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش صفحة جهة رسمية مربوطة بالتقسيط، والرسم والمدة مش متسجلين.",
      "channel": "both",
      "verdictSource": "https://eehc.gov.eg/cMSeehc/services/all.pdf",
      "checkedAt": "2026-11-30",
@@ -2384,6 +2392,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش صفحة جهة رسمية مربوطة بالشكوى، والرسم والمدة مش متسجلين.",
      "channel": "both",
      "verdictSource": "https://eehc.gov.eg/cMSeehc/services/all.pdf",
      "checkedAt": "2026-11-30",
@@ -2416,6 +2425,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش صفحة جهة رسمية مربوطة بالبرنت، والرسم والمدة مش متسجلين.",
      "channel": "online",
      "verdictSource": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx",
      "checkedAt": "2026-11-30",
@@ -2428,6 +2438,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش صفحة جهة رسمية مربوطة بالبرنت، والرسم والمدة مش متسجلين.",
      "channel": "office",
      "verdictSource": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx",
      "checkedAt": "2026-11-30",
@@ -2460,6 +2471,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "دليل أماكن، مفيش خدمة بتتقدم هنا فمفيش مدة.",
      "channel": "office",
      "verdictText": "السطر ده دليل أماكن مش خدمة مدفوعة: مفيش رسم منشور ليه، والاختصاص المكاني بيتحدد حسب محل الإقامة. اختار أقرب مكتب من القائمة."
     }
@@ -2489,6 +2501,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش صفحة جهة رسمية مربوطة بالتوثيق، والرسم والمدة مش متسجلين.",
      "channel": "both",
      "verdictSource": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D9%85%D9%88%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D9%8A%D8%A9-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87",
      "checkedAt": "2026-11-30",
@@ -2522,6 +2535,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "الرقم من آي سكور نفسها وموقعها مش بينشره، ومفيش مدة متسجلة.",
      "channel": "online",
      "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%A7%D8%A6%D8%AA%D9%85%D8%A7%D9%86%D9%8A",
      "checkedAt": "2026-11-30",
@@ -2534,6 +2548,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "الرقم من آي سكور نفسها وموقعها مش بينشره، ومفيش مدة متسجلة.",
      "channel": "office",
      "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%A7%D8%A6%D8%AA%D9%85%D8%A7%D9%86%D9%8A",
      "checkedAt": "2026-11-30",
@@ -2566,6 +2581,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش صفحة جهة رسمية مربوطة بالاستعلام، والرسم والمدة مش متسجلين.",
      "channel": "online",
      "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D9%8A",
      "checkedAt": "2026-11-30",
@@ -2598,6 +2614,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "مفيش صفحة جهة رسمية مربوطة بالإقرار، والرسم والمدة مش متسجلين.",
      "channel": "office",
      "verdictSource": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%A7%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D8%B3%D9%85%D9%8A-%D8%A8%D8%B3%D9%81%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D8%A9",
      "checkedAt": "2026-11-30",
@@ -3042,7 +3059,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجلة»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "خاصة (24 ساعة)",
+     "label": "خاصة",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -3068,7 +3085,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "فورية (من السيارة النموذجية)",
+     "label": "من السيارة النموذجية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -3160,7 +3177,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجلة»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "خاصة (24 ساعة)",
+     "label": "خاصة",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -3186,7 +3203,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "فورية (من السيارة النموذجية)",
+     "label": "من السيارة النموذجية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -3277,7 +3294,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«مستعجلة»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "خاصة (24 ساعة)",
+     "label": "خاصة",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -3303,7 +3320,7 @@ export const SERVICE_RESEARCH = {
      "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
-     "label": "فورية (من السيارة النموذجية)",
+     "label": "من السيارة النموذجية",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
@@ -3542,6 +3559,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "الأسئلة الشائعة فيها الشروط والأوراق، ومفيش مدة منشورة للتقديم.",
      "channel": "office",
      "source": "https://www.moss.gov.eg/%D8%A7%D9%84%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9/",
      "checkedAt": "2026-11-30"
@@ -3836,6 +3854,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "صفحة المصلحة عن التسجيل في منظومة الفاتورة الإلكترونية، ومفيش مدة منشورة.",
      "channel": "online",
      "source": "https://eta.gov.eg/ar/content/altsjyl-ly-mnzwmt-alfatwrt-alalktrwnyt",
      "checkedAt": "2026-11-30",
@@ -3848,6 +3867,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "دليل الهيئة فيه مزودي التوقيع الإلكتروني وفروعهم، ومفيش مدة إصدار.",
      "channel": "online",
      "source": "https://itida.gov.eg/Arabic/Documents/Digital-signature-companies-nov2024.pdf",
      "checkedAt": "2026-11-30",
@@ -4066,6 +4086,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "الرسم النسبي مفيش له رقم حالي منشور نقدر نضمنه: النص المتاح للمادة 1 من قانون 90 لسنة 1944 بيقول إن تعديل 2009 مش مطبّق عليه.",
      "channel": "office",
      "source": "https://lawegypt.net/%d8%a7%d9%84%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%b1%d9%82%d9%85-%db%b9%db%b0-%d9%84%d8%b3%d9%86%d8%a9-%db%b1%db%b9%d9%a4%d9%a4-%d8%a8%d8%a7%d9%84%d8%b1%d8%b3%d9%88%d9%85-%d8%a7%d9%84%d9%82%d8%b6%d8%a7/",
      "checkedAt": "2026-11-30",
@@ -5289,6 +5310,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "صفحة مصر الرقمية فيها وصف الخدمة وشروطها، ومفيش مدة ولا رسم منشور.",
      "channel": "online",
      "source": "https://digital.gov.eg/categories/terms/حجز-ميعاد-توثيق",
      "checkedAt": "2026-11-30"
@@ -5325,6 +5347,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "المقال عن الخدمات الإلكترونية الأربعة، ومفيش مدة استعلام فيه.",
      "channel": "online",
      "source": "https://egyls.com/4-خدمات-إلكترونية-للاستعلام-عن-رول-الجل/",
      "checkedAt": "2026-11-30",
@@ -5718,6 +5741,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "دليل المصلحة بيقول التسجيل المبسط خلال 5 أيام والتسجيل المعتمد خلال 10 أيام عمل من الطلب المستوفي.",
      "channel": "both",
      "source": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
      "checkedAt": "2026-12-07",
@@ -5958,14 +5982,15 @@ export const SERVICE_RESEARCH = {
      "verdictText": "مفيش تعريفة رسمية منشورة لـ«بطاقة رقم قومي - استمارة خاصة (VIP)» على صفحة مركز خدمات مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مركز الخدمة نفسه."
     },
     {
-     "label": "وثائق مميكنة (ميلاد/زواج/طلاق/قيد) فورية",
+     "label": "وثائق مميكنة (ميلاد/زواج/طلاق/قيد)",
      "feeEgp": null,
      "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "الخبر عن استخراج وثائق الأحوال المدنية المميكنة، ومفيش مدة ولا رسم منشور.",
      "channel": "office",
-     "source": "https://www.youm7.com/story/2026/10/19/7585112",
+     "source": "https://www.vetogate.com/5756380",
      "checkedAt": "2026-11-30",
      "verdictText": "مفيش تعريفة رسمية منشورة لـ«وثائق مميكنة (ميلاد/زواج/طلاق/قيد) فورية» على صفحة مركز خدمات مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مركز الخدمة نفسه."
     }
@@ -5976,16 +6001,12 @@ export const SERVICE_RESEARCH = {
    ],
    "steps": [
     "توجه للمركز داخل المول واسحب نموذج الخدمة",
-    "قدم البيانات وسدد الرسوم واستلم الوثيقة فورًا أو خلال 24 ساعة"
+    "قدم البيانات وسدد الرسوم واستلم الوثيقة من المركز"
    ],
    "sources": [
     {
      "label": "مصدر 1",
      "url": "https://www.vetogate.com/5756380"
-    },
-    {
-     "label": "مصدر 2",
-     "url": "https://www.youm7.com/story/2026/10/19/7585112"
     }
    ]
   }
@@ -6005,6 +6026,7 @@ export const SERVICE_RESEARCH = {
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "الخبر عن الرسوم، ومفيش مدة استخراج فيه.",
      "channel": "office",
      "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-",
      "checkedAt": "2026-11-30",
@@ -6044,6 +6066,7 @@ export const SERVICE_RESEARCH = {
      "sourceDate": "2026-10-24",
      "duration": "",
      "durationState": "unconfirmed",
+     "durationNote": "الخبر عن الرسوم، ومفيش مدة استخراج فيه.",
      "channel": "office",
      "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-",
      "checkedAt": "2026-11-30"

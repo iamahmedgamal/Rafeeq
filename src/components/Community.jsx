@@ -41,7 +41,7 @@ const REPORT_REASONS = [
 function renderMentionText(text = '', onMentionClick = null) {
   return usernameMentions(text).parts.map((part, i) =>
     part.handle
-      ? <button type="button" key={i} onClick={e => { e.stopPropagation(); onMentionClick?.(part.handle) }} className="mx-0.5 inline-block max-w-full break-all rounded bg-brand/15 px-1 font-bold text-brand hover:underline dark:text-mint" dir="ltr">{part.text}</button>
+      ? <button type="button" key={i} onClick={e => { e.stopPropagation(); onMentionClick?.(part.handle) }} className="mx-0.5 inline-block max-w-full break-all rounded bg-brand/15 px-1 font-bold text-brand-ink hover:underline dark:text-mint" dir="ltr">{part.text}</button>
       : <span key={i}>{part.text}</span>
   )
 }
@@ -855,7 +855,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
             {savedError && <p>{savedError}</p>}
             {(savedMore || savedError) && <button type="button" disabled={savedLoading} className="font-bold text-brand dark:text-mint" onClick={() => loadSaved(false)}>{savedError ? (en ? 'Retry saved posts' : 'إعادة محاولة المحفوظات') : (en ? 'Load more saved posts' : 'تحميل محفوظات أكتر')}</button>}
           </div>}
-          {!(tagFilter === 'saved' ? savedLoading || savedError || savedMore : loading || feedError) && !visiblePosts.length && <div role="status" className="flex flex-col items-center gap-1 rounded-3xl bg-white p-6 text-center dark:bg-night-2"><span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-brand dark:bg-mint/10 dark:text-mint">{tagFilter==='saved'?<Bookmark size={22} />:<MessageSquare size={22} />}</span><p className="text-sm font-extrabold text-ink dark:text-white">{tagFilter==='saved'?'مفيش محفوظات لسه':'لسه مفيش مشاركات هنا'}</p><p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tagFilter==='saved'?'احفظ أي مشاركة بعلامة الحفظ وهتلاقيها هنا.':'ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.'}</p><button type="button" onClick={()=>tagFilter!=='all'?setTagFilter('all'):setShowNew(true)} className="mt-2 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{tagFilter!=='all'?'اعرض كل المشاركات':'اكتب أول مشاركة'}</button></div>}
+          {!(tagFilter === 'saved' ? savedLoading || savedError || savedMore : loading || feedError) && !visiblePosts.length && <div role="status" className="flex flex-col items-center gap-1 rounded-3xl bg-white p-6 text-center dark:bg-night-2"><span className="mb-1 grid h-12 w-12 place-items-center rounded-2xl bg-brand/10 text-brand-ink dark:bg-mint/10 dark:text-mint">{tagFilter==='saved'?<Bookmark size={22} />:<MessageSquare size={22} />}</span><p className="text-sm font-extrabold text-ink dark:text-white">{tagFilter==='saved'?'مفيش محفوظات لسه':'لسه مفيش مشاركات هنا'}</p><p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tagFilter==='saved'?'احفظ أي مشاركة بعلامة الحفظ وهتلاقيها هنا.':'ابدأ بأول سؤال أو نصيحة، أو جرّب قسم تاني.'}</p><button type="button" onClick={()=>tagFilter!=='all'?setTagFilter('all'):setShowNew(true)} className="mt-2 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{tagFilter!=='all'?'اعرض كل المشاركات':'اكتب أول مشاركة'}</button></div>}
           {visiblePosts.map(rawP => { const p = resolveAuthor(rawP)
             const tr = getTierForPoints(p.authorPoints || 0)
             const tagObj = activeTags.find(t => t.id === (p.tag || 'question')) || POST_TAGS.find(t => t.id === (p.tag || 'question')) || activeTags[0] || POST_TAGS[0]
@@ -944,7 +944,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                   <button onClick={() => toggleComments(p.id)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-paper px-3.5 font-bold text-nile dark:bg-night dark:text-white">
                     <MessageSquare size={13} />{(p.commentsCount || 0) > 0 ? `${p.commentsCount} تعليق` : 'اكتب أول تعليق'}
                   </button>
-                  {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand"><Award size={12} />محلولة ✓</span>}
+                  {p.acceptedCommentId && <span className="inline-flex items-center gap-1 rounded-full bg-emerald/15 px-2.5 py-1 text-xs font-bold text-brand-ink"><Award size={12} />محلولة ✓</span>}
                 </div>
 
                 {openPostId === p.id && (
@@ -974,7 +974,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 {c.authorUsername && <span className="max-w-full break-all text-xs text-slate-400" dir="ltr">@{c.authorUsername}</span>}
                                 {HEALTH_FEATURES && !c.isOfficialRafeeq && c.authorIsPro && <span className={`rf-pro-shimmer rounded-full bg-nile font-bold text-brass ${badgeCls}`}>PRO</span>}
                                 {c.authorCustomTag?.label && (
-                                  <span className="rounded-full px-1.5 py-0.5 text-[8px] font-bold" style={{ backgroundColor: c.authorCustomTag.bg || '#123F46', color: c.authorCustomTag.text || '#F4B942' }}>
+                                  <span className="rounded-full px-1.5 py-0.5 text-xs font-bold" style={{ backgroundColor: c.authorCustomTag.bg || '#123F46', color: c.authorCustomTag.text || '#F4B942' }}>
                                     {c.authorCustomTag.label}
                                   </span>
                                 )}

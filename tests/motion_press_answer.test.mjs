@@ -193,3 +193,14 @@ test('a non-native row answers with the fill and does not scale', () => {
   const ui = read('src/admin/ui.jsx')
   assert.match(ui, /onRowClick && 'rf-press-row/, 'the admin table row lost the class the rule matches')
 })
+
+
+test('the gradient button scales on press like the rest of the app', () => {
+  const c = read('src/motion/motion.css')
+  const group = c.slice(c.indexOf('.rf-tap, .rf-press, .rf-service-card'), c.indexOf('}', c.indexOf('.rf-tap, .rf-press, .rf-service-card')))
+  assert.match(group, /\.rf-grad-btn/, 'the gradient button has no release ramp')
+  const press = c.slice(c.indexOf('.rf-tap:active, .rf-press:active'), c.indexOf('}', c.indexOf('.rf-tap:active, .rf-press:active')))
+  assert.match(press, /\.rf-grad-btn:active/, 'the gradient button does not scale on press')
+  assert.match(press, /scale\(\.97\)/, 'the gradient button press scale is not the app value')
+  assert.match(read('src/index.css'), /\.rf-grad-btn:active, \[data-m-press\] \{ transform: none !important; \}/, 'reduce-motion still scales the gradient button')
+})

@@ -17,3 +17,5 @@ import {summarizeServiceFreshness} from '../api/automation.js'
 test('server watchdog preserves missing, malformed and old service verification dates without inventing a shared date',()=>{
  assert.deepEqual(summarizeServiceFreshness([{}, {verifiedAt:'invalid'}, {verifiedAt:'2025-01-01'}, {verifiedAt:'2026-11-20'}],new Date('2026-11-24T00:00:00Z')),{staleServicesCount:1,unverifiedServicesCount:2})
 })
+
+test('normalizePlace preserves documented opening-hours omissions through admin edits',()=>{const row=normalizePlace({id:'omission',name:'Fictional place',lat:30,lng:31,hoursStatus:'not-published',hoursSource:'https://example.test/hours',hoursCheckedAt:'2026-12-07',hoursOmissionNote:'General hours only'});assert.equal(row.hoursOmissionNote,'General hours only');assert.equal(row.hoursStatus,'not-published');assert.equal(row.hoursSource,'https://example.test/hours');assert.equal(row.hoursCheckedAt,'2026-12-07')})

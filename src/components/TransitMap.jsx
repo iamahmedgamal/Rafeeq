@@ -53,7 +53,7 @@ export default function TransitMap({ mode = 'metro', includeLine4 = false }) {
           <div className="flex items-center gap-1">
             <button type="button" onClick={() => setZoom(z => Math.max(1, Number((z - 0.25).toFixed(2))))} aria-label="تصغير" className="rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-slate-200"><ZoomOut size={13} /></button>
             <button type="button" onClick={() => setZoom(z => Math.min(3, Number((z + 0.3).toFixed(2))))} aria-label="تكبير" className="rounded-lg bg-paper p-1.5 text-nile dark:bg-night dark:text-slate-200"><ZoomIn size={13} /></button>
-            <button type="button" onClick={() => { setFull(true); setZoom(1.2); setPan({ x: 0, y: 0 }) }} aria-label="ملء الشاشة" className="rounded-lg bg-brand/15 p-1.5 text-brand"><Maximize2 size={13} /></button>
+            <button type="button" onClick={() => { setFull(true); setZoom(1.2); setPan({ x: 0, y: 0 }) }} aria-label="ملء الشاشة" className="rounded-lg bg-brand/15 p-1.5 text-brand-ink"><Maximize2 size={13} /></button>
           </div>
         )}
       </div>

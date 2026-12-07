@@ -159,6 +159,17 @@ for (const rel of (corpus.policy_relationships || [])) {
   if (key && !relByKey.has(key)) relByKey.set(key, { source: rel.source || '', checkedAt: rel.checkedAt || '' })
 }
 
+// A product row inherits its brand's tier but carries its own name, so the relationship must be
+// resolvable from the brand row it names. Without this a product row on the family-policy tier
+// ("Lays stax", brand_row BX119-005) has no relationship of its own and would render as "Not ruled".
+const liveById = new Map(live.map((r) => [String(r.id), r]))
+function relationshipFor(r, brand) {
+  return r.relationship
+    || relByKey.get(nameKey(brand))
+    || relByKey.get(nameKey(r.name || ''))
+    || relByKey.get(nameKey((liveById.get(String(r.brand_row || '')) || {}).name || ''))
+}
+
 // ---------------------------------------------------------------- brand rows
 
 const disp = new Map()
@@ -194,10 +205,26 @@ for (const r of live) {
   for (const key of ['identityNoteAr', 'identityNoteEn']) if (r[key]) fields.push([key, q(r[key])])
   if (r.card_line) fields.push(['cardLine', q(r.card_line)])
   if (r.card_line_ar) fields.push(['cardLineAr', q(r.card_line_ar)])
-  const rel = r.relationship || relByKey.get(nameKey(brand)) || relByKey.get(nameKey(r.name || ''))
+  const rel = relationshipFor(r, brand)
   if (rel && rel.source) fields.push(['relationship', `{ source: ${q(rel.source)}, checkedAt: ${q(rel.checkedAt || '')} }`])
   const ordered = [['id', q(r.id)], ...fields]
   blocks.push('  {\n' + ordered.map(([k, v]) => `    ${k}: ${v}`).join(',\n') + '\n  }')
+}
+
+// GUARD: a family-policy row is a brand of a boycotted group, and the app's presentation for that
+// tier needs the relationship record. Without one the row falls through to «مش عارف» / "Not ruled",
+// which is the worst output this feature can give: confidently wrong about a boycotted brand.
+// Warn is not enough here, so generation stops instead of shipping a row that reads as cleared.
+const orphanFamilyPolicy = []
+for (const r of live) {
+  if (r.tier !== 'rafeeq-verified-family-policy') continue
+  const brand = r.app_brand || r.display || brandOf(r)
+  const rel = relationshipFor(r, brand)
+  if (!rel || !rel.source) orphanFamilyPolicy.push(`${r.id} (${brand})`)
+}
+if (orphanFamilyPolicy.length) {
+  console.error(`GUARD FAILED: ${orphanFamilyPolicy.length} rows carry rafeeq-verified-family-policy with no policy relationship, so the app would show them as "Not ruled": ${orphanFamilyPolicy.slice(0, 20).join(', ')}`)
+  process.exit(1)
 }
 
 // GUARD: a display name is what users read. A backslash in one is a stray escape that shows on

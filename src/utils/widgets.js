@@ -6,6 +6,7 @@ import { expensesWidgetData } from './expensesStore'
 import { HEALTH_FEATURES } from './features'
 import { drainWidgetExpenses } from './widgetExpenseQueue'
 import { widgetHijriRows } from './hijriEgypt'
+import { dhikrFor } from './dhikrRotation'
 
 export const WIDGET_DEFS = [
   { id: 'prayer', title: '🕌 الصلاة القادمة', desc: 'يعرض اسم ووقت الصلاة القادمة والمحافظة على الشاشة الرئيسية' },
@@ -29,7 +30,7 @@ function safeExpenses() {
   try { return expensesWidgetData() } catch { return {} }
 }
 
-export function buildWidgetSnapshot() {
+export function buildWidgetSnapshot({ now = new Date() } = {}) {
   let prayerMain = 'مواقيت الصلاة'
   let prayerSub = 'افتح رفيق للتحديث'
   let prayerGov = ''
@@ -38,7 +39,7 @@ export function buildWidgetSnapshot() {
   try {
     const {snapshot:cached,calendar:days}=readCachedPrayerSchedule()
     prayerCalendar = JSON.stringify(Array.isArray(days)?days:[])
-    const { today: parsed, next: nxt } = getDatedPrayerState(cached, days)
+    const { today: parsed, next: nxt } = getDatedPrayerState(cached, days, now)
     prayerDate = parsed?.dateKey || ''
     prayerTimezone = cached?.timezone || (Array.isArray(days) ? (days.find(d => d?.timezone)?.timezone || '') : '')
     prayerGov = cached?.gov || 'افتح رفيق لتحديث الموقع'
@@ -55,10 +56,11 @@ export function buildWidgetSnapshot() {
     }
   } catch {}
 
-  const dayIdx = Math.floor(Date.now() / 86400000) % Math.max(1, ADHKAR.length)
-  const dItem = ADHKAR[dayIdx] || { cat: 'أذكار رفيق', text: 'سبحان الله وبحمده، سبحان الله العظيم' }
-  const dhikrMain = String(dItem.text || '').slice(0, 72)
-  const dhikrSub = dItem.cat || 'أذكار المسلم'
+  // The dhikr rotates on the place's own date, the same rule the native widget uses, so the two
+  // widgets agree and neither flips at midnight UTC. No place, no dhikr: never a UTC day count.
+  const dItem = dhikrFor(prayerTimezone, now, ADHKAR)
+  const dhikrMain = dItem ? String(dItem.text || '').slice(0, 72) : ''
+  const dhikrSub = dItem ? (dItem.cat || 'أذكار المسلم') : ''
 
   let medMain = ''
   let medSub = ''

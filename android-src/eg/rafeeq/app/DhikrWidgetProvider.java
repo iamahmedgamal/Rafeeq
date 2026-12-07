@@ -26,15 +26,24 @@ public class DhikrWidgetProvider extends AppWidgetProvider {
     "اللهم إنك عفو تحب العفو فاعف عني"
   };
 
-  // A new dhikr every 6 hours, plus the user's "التالي" taps, which reset when the day changes.
+  /**
+   * The phone's own day as one number. The card's slots run on the phone's hour, so the day they sit in has to be
+   * the phone's day too. A UTC day under a device hour made the index jump a whole day's worth of dhikr at 03:00 in
+   * Riyadh and reset the user's taps at the wrong midnight.
+   */
+  private static long localDay(Calendar c) {
+    return c.get(Calendar.YEAR) * 1000L + c.get(Calendar.DAY_OF_YEAR);
+  }
+
+  // A new dhikr every 6 hours, plus the user's "التالي" taps, which reset when the phone's day changes.
   private static int currentIndex(SharedPreferences sp, boolean advance) {
     Calendar c = Calendar.getInstance();
-    long epochDay = c.getTimeInMillis() / 86400000L;
+    long day = localDay(c);
     long storedDay = sp.getLong("wgDhikrDay", -1);
-    int off = storedDay == epochDay ? sp.getInt("wgDhikrOff", 0) : 0;
+    int off = storedDay == day ? sp.getInt("wgDhikrOff", 0) : 0;
     if (advance) off++;
-    sp.edit().putLong("wgDhikrDay", epochDay).putInt("wgDhikrOff", off).apply();
-    long slot = epochDay * 4 + c.get(Calendar.HOUR_OF_DAY) / 6;
+    sp.edit().putLong("wgDhikrDay", day).putInt("wgDhikrOff", off).apply();
+    long slot = day * 4 + c.get(Calendar.HOUR_OF_DAY) / 6;
     return (int) ((slot + off) % ADHKAR.length);
   }
 

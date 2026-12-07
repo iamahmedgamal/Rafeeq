@@ -49,8 +49,12 @@ export default function VitalsLog({ member, adult, ageMonths = null, vitals, set
       <div className="flex items-center gap-2 text-sm font-extrabold"><Activity size={18} aria-hidden="true"/> قراءات {member.name}</div>
       <p className="mt-1 text-xs leading-5 text-white/85">{VITAL_DISCLAIMER} القراءات محفوظة على موبايلك بس.</p>
     </div>
-    <div className="grid grid-cols-2 gap-2.5">
-      {VITAL_TYPES.map(t => {
+    <div className="flex flex-wrap gap-1.5">
+      {VITAL_TYPES.map(t => { const active = t.id === typeId; return <button key={t.id} type="button" onClick={() => { setTypeId(t.id); setForm({}); setError('') }} aria-pressed={active} className={'rounded-xl px-2.5 py-1.5 text-xs font-bold ' + (active ? 'bg-brand text-white' : 'border border-line bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}>{t.label}</button> })}
+    </div>
+    {!mine.length && <p className="rounded-2xl border border-line bg-paper p-3 text-xs leading-6 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">لسه مفيش قراءات. اختار اللي عايز تسجله فوق، وأول قراءة هتظهر هنا كبطاقة.</p>}
+    {!!mine.length && <div className="grid grid-cols-2 gap-2.5">
+      {VITAL_TYPES.filter(t => latestOf(t.id)).map(t => {
         const last = latestOf(t.id), v = last ? classifyReading(last, { adult, ageMonths }) : null, Icon = ICONS[t.id], tone = TONE[v?.level || 'none'], active = t.id === typeId
         return <button key={t.id} type="button" onClick={() => { setTypeId(t.id); setForm({}); setError('') }} aria-pressed={active}
           className={'rounded-2xl border p-3 text-start shadow-sm transition ' + (active ? 'border-brand bg-mint-wash ring-2 ring-brand/30 dark:bg-brand/15' : 'border-line bg-white dark:border-night-line dark:bg-night-2')}>
@@ -60,7 +64,7 @@ export default function VitalsLog({ member, adult, ageMonths = null, vitals, set
           {v?.label ? <span className={'mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-bold ' + tone.chip}>{v.label}</span> : <span className="mt-1 inline-block text-xs text-slate-400">{last ? '' : 'مفيش قراءات'}</span>}
         </button>
       })}
-    </div>
+    </div>}
     {verdict?.level === 'red' && <div role="alert" className="flex gap-2 rounded-2xl border border-red-300 bg-red-50 p-3 text-xs leading-6 text-red-900 dark:border-red-500/40 dark:bg-red-950/40 dark:text-red-100">
       <AlertTriangle size={18} className="mt-0.5 shrink-0" aria-hidden="true"/><div><b>{verdict.label}.</b> {verdict.note} <b>{verdict.red}</b></div>
     </div>}

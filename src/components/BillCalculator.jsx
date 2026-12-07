@@ -26,7 +26,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
   const waterRes=calcWaterBill(m3,sewage,waterSlabs)
   const gasRes=calcGasBill(gasM3)
 
-  useEffect(()=>{try{localStorage.setItem('rfq_bill_calc_last',JSON.stringify({elec:elecRes.total,water:waterRes.total,gas:gasRes.total,kwh,m3,gasM3}))}catch{}},[elecRes.total,waterRes.total,gasRes.total,kwh,m3,gasM3])
+  useEffect(()=>{try{localStorage.setItem('rfq_bill_calc_last',JSON.stringify({elec:elecRes.total,water:waterRes.total,gas:gasRes.total,kwh,m3,gasM3,at:Date.now()}))}catch{}},[elecRes.total,waterRes.total,gasRes.total,kwh,m3,gasM3])
   const switchMode=next=>{haptic(8);setMode(next)}
 
   return <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4">
@@ -119,7 +119,7 @@ export default function BillCalculator({remoteCfg={},lang='ar'}){ const en=lang=
       <summary className="cursor-pointer select-none font-extrabold text-nile dark:text-mint">أسعار تانية: الأنبوبة والإنترنت وتعريفة المياه</summary>
       <div className="mt-2 space-y-3">
         {UTILITY_RATES.map(r=><div key={r.id}>
-          <p className="font-bold">{r.title}{r.state==='estimate'&&<span className="mr-1 rounded-md bg-amber-100 px-1.5 text-[11px] text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">تقدير</span>}</p>
+          <p className="font-bold">{r.title}{r.state==='estimate'&&<span className="mr-1 rounded-md bg-amber-100 px-1.5 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">تقدير</span>}</p>
           <ul className="list-disc pr-4">{r.lines.map((l,i)=><li key={i}>{l}</li>)}</ul>
           <p className="text-slate-500 dark:text-slate-400">{r.note} آخر مراجعة <bdi dir="ltr">{r.checkedAt.split('-').reverse().join('/')}</bdi>.{r.source&&<> <a href={r.source} target="_blank" rel="noreferrer" className="underline">المصدر</a></>}</p>
         </div>)}

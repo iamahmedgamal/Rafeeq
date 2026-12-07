@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Owner-consistency invariant: rows sharing an owner must agree on the verdict.
 
-A single owner cannot be boycotted and not boycotted at the same time. When the
-corpus says both, one of the rows is stale, and the app shows whichever one a
-product resolves to.
+An inferred owner-consistency heuristic cannot decide a conflict with an explicit user
+ruling. Rows carrying `owner-ruling` are excluded because group and market scope can be
+broader than the normalized owner string. Other rows sharing an owner must agree on the
+verdict, or one may be stale and the app can show either result depending on resolution.
 
 Usage: python3 check_owner_consistency.py FILE [FILE ...]
 Exit 0 = consistent, 1 = conflicting owners (each named with its row ids and
@@ -47,12 +48,28 @@ def main(paths):
 
     owners = defaultdict(list)
     skipped = 0
+    missing_bo = []
     for rid, r in rows.items():
         if 'bo' not in r and 'verdict' not in r:
+            # overlay shape: no verdict field by design.
             skipped += 1
             continue
-        bo = str(r.get('bo', r.get('verdict')) or '').strip().lower()
+        if 'bo' not in r:
+            # A row with a verdict and no bo is invisible to the brand-reference
+            # generator (scripts/generate-brand-reference.mjs reads r.bo with no
+            # fallback), so it cannot take part in this check. Fail rather than
+            # skip: a fallback here would hide the very gap this script exists
+            # to catch.
+            missing_bo.append(rid)
+            continue
+        bo = str(r.get('bo') or '').strip().lower()
         if bo not in ('yes', 'no'):
+            skipped += 1
+            continue
+        if str(r.get('tier') or '').strip() == 'owner-ruling':
+            # The user's recorded decision is authoritative. Group and market scope can
+            # be broader than the normalized owner string, so this heuristic must not
+            # reject an explicit ruling.
             skipped += 1
             continue
         key = norm_owner(r.get('owner'))
@@ -67,15 +84,20 @@ def main(paths):
         if len(verdicts) > 1:
             conflicts.append((key, items))
 
-    print('%s corpus rows=%d owners=%d conflicting=%d skipped=%d' % (
-        'FAIL' if conflicts else 'PASS', len(rows), len(owners), len(conflicts), skipped))
+    print('%s corpus rows=%d owners=%d conflicting=%d missing_bo=%d skipped=%d' % (
+        'FAIL' if (conflicts or missing_bo) else 'PASS',
+        len(rows), len(owners), len(conflicts), len(missing_bo), skipped))
+    for rid in missing_bo[:MAX_PRINT]:
+        print('   %-12s has verdict but no bo: the generator will not see this row' % rid)
+    if len(missing_bo) > MAX_PRINT:
+        print('   ... %d more rows without bo not printed' % (len(missing_bo) - MAX_PRINT))
     for key, items in conflicts[:MAX_PRINT]:
         print('   OWNER "%s" - %d rows disagree:' % (key, len(items)))
         for rid, bo, name, owner in sorted(items, key=lambda x: (x[1], x[0])):
             print('      %-12s bo=%-3s %s' % (rid, bo, (name or '')[:52]))
     if len(conflicts) > MAX_PRINT:
         print('   ... %d more conflicting owners not printed' % (len(conflicts) - MAX_PRINT))
-    return 0 if not conflicts else 1
+    return 0 if not (conflicts or missing_bo) else 1
 
 
 if __name__ == '__main__':

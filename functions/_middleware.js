@@ -267,6 +267,14 @@ const SERVICE_REDIRECTS = new Map([
 
 
 const ASSET_EXTENSION = /\.[a-zA-Z0-9]{1,8}$/;
+// The Play listing's own description carries /official-sources-play.html, and a link checker reads the 308
+// Pages sends for a .html path as a link that does not open the page (a Rafeeq release was rejected once over
+// a source link). Serve the page at the .html address too; the clean address is untouched, so no old link breaks.
+const HTML_ALIASES = new Map([
+  ["/official-sources.html", "/official-sources"],
+  ["/official-sources-play.html", "/official-sources-play"],
+]);
+
 
 export async function onRequest(context) {
   const { request, next } = context;
@@ -278,6 +286,20 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   let path = url.pathname;
   if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+
+  const alias = HTML_ALIASES.get(path);
+  if (alias) {
+    const page = await context.env.ASSETS.fetch(new URL(alias, url));
+    if (page.ok) {
+      return new Response(request.method === "HEAD" ? null : page.body, {
+        status: 200,
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          "cache-control": "public, max-age=0, must-revalidate",
+        },
+      });
+    }
+  }
 
   if (
     PAGE_ROUTES.has(path) ||

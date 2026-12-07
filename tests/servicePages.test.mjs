@@ -28,8 +28,11 @@ test('the electricity page states the published tariff instead of saying it show
   assert.match(html, /68 قرشًا للك\.و\.س/, 'the first residential tier is missing')
   assert.match(html, /قرأناه في \d{2}\/\d{2}\/\d{4}/, 'the fees slot does not carry the read date')
   assert.match(html, /egyptera\.org/, 'the fees slot does not link its source')
-  // The page states the tariff now; what it must still say is that the source page itself carries no date.
-  assert.match(html, /الصفحة نفسها مش مؤرخة/, 'the fees slot no longer says the source page is undated')
+  // The page states the tariff now, and states the day it came into force. An effective date is a fact about the
+  // tariff, not about the page: the source page still carries no update stamp, and the page says both.
+  assert.match(html, /سارية من \d{1,2}\/\d{1,2}\/\d{4}/, 'the fees slot no longer says which day the tariff came into force')
+  assert.match(html, /مش منزّلة تاريخ تحديث/, 'the fees slot no longer says the source page carries no update date')
+  assert.doesNotMatch(html, /تاريخ تحديث \d{1,2}\/\d{1,2}\/\d{4}/, 'the page claims an update stamp the source never published')
   // every one of the sixteen lines reaches the generated page, not only the two spot-checked
   const feesStart = html.indexOf('<h2>الرسوم</h2>')
   const feeItems = html.slice(feesStart, html.indexOf('</ul>', feesStart)).split('<li>').length - 1

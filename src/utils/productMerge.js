@@ -5,15 +5,17 @@
 // empty fields are filled from the catalogue - and different gtins are different products, with
 // the catalogue's ids namespaced so they can never collide with a seed id.
 export function mergeProductSources(seedRows = [], catalogRows = []) {
+  const normalizeGtin = value => value ? String(value).padStart(14, '0') : ''
   const byGtin = new Map()
   const out = []
   for (const row of seedRows) {
-    const copy = { ...row }
+    const gtin = normalizeGtin(row.gtin)
+    const copy = { ...row, ...(gtin ? { gtin } : {}) }
     out.push(copy)
-    if (copy.gtin) byGtin.set(String(copy.gtin), copy)
+    if (gtin) byGtin.set(gtin, copy)
   }
   for (const row of catalogRows) {
-    const gtin = row.gtin ? String(row.gtin) : ''
+    const gtin = normalizeGtin(row.gtin)
     const existing = gtin ? byGtin.get(gtin) : null
     if (existing) {
       for (const [key, value] of Object.entries(row)) {
@@ -22,7 +24,7 @@ export function mergeProductSources(seedRows = [], catalogRows = []) {
       }
       continue
     }
-    const copy = { ...row, id: 'off:' + row.id }
+    const copy = { ...row, ...(gtin ? { gtin } : {}), id: 'off:' + row.id }
     out.push(copy)
     if (gtin) byGtin.set(gtin, copy)
   }

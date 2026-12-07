@@ -223,7 +223,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
     <section className="rf-home-intro space-y-3">
       <div className="px-0.5">
-        <div className="flex items-center justify-between gap-2"><p className="text-[12px] font-medium text-slate-500/80 dark:text-slate-400/80">{todayStr}</p>{hijriToday&&<p data-testid="home-hijri-date" className="text-[12px] font-medium text-slate-500/80 dark:text-slate-400/80">{hijriToday}</p>}</div>
+        <div className="flex items-center justify-between gap-2"><p className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{todayStr}</p>{hijriToday&&<p data-testid="home-hijri-date" className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriToday}</p>}</div>
         <h2 className="overflow-hidden whitespace-nowrap text-[clamp(15px,5.2vw,18px)] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
         <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك.'}</p>
       </div>
@@ -309,7 +309,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             const e=(()=>{try{return expensesWidgetData(localStorage)}catch{return {}}})()
             const spent=String(e.expMain||'').trim()
             const noSpend=!spent||/^0(0+)?\s*(ج\.م)?$/.test(spent)
-            const bill=(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_bill_calc_last')||'null');if(!v)return null;const t=(Number(v.elec)||0)+(Number(v.water)||0)+(Number(v.gas)||0);return t>0?t:null}catch{return null}})()
+            const bill=(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_bill_calc_last')||'null');if(!v)return null;const t=(Number(v.elec)||0)+(Number(v.water)||0)+(Number(v.gas)||0);if(!(t>0))return null;const at=Number(v.at)||0;return {total:t,at:at>0?at:0}}catch{return null}})()
             const byId=id=>items.find(c=>c.id===id)
             const card=(id)=>byId(id)
             const ex=card('expenses'),day=card('cards'),prod=card('products'),ask=card('community'),billCard=card('bills')
@@ -344,7 +344,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 </div>}
               </div>
               {billCard&&bill&&<button type="button" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex min-h-[70px] w-full items-center justify-between gap-3 bg-mint-wash dark:bg-brand/15 '+shell}>
-                <span className="min-w-0"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">آخر حساب · {bill} ج.م</span></span>
+                <span className="min-w-0"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{bill.at?'آخر حساب للفواتير · '+dmyTime(bill.at,{time:false}):'حساب الفواتير'} · {bill.total} ج.م</span></span>
                 <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
               </button>}
               {(()=>{const tiles=showFamily?rest.filter(c=>c.id!=='family'):rest;return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">

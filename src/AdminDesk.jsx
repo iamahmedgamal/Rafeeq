@@ -140,8 +140,8 @@ export default function AdminDesk({onOpenUser}){
   const toggleEscalate=()=>proposeState('escalated',!cur.escalated)
   const Bubble=({by,text,ts,staff,message})=><div className={'flex max-w-[85%] flex-col gap-0.5 '+(by==='staff'?'self-end':'self-start')}>
     <div className={'rounded-2xl px-3 py-2 text-sm leading-6 '+(by==='staff'?'bg-brand text-white':'bg-slate-100 text-navy dark:bg-night-2 dark:text-line')}>{text}</div>
-    <span className="px-1 text-[10px] text-slate-500 dark:text-slate-400">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span>
-    {message?.id&&by==='staff'&&staff?.toLowerCase()===auth.currentUser?.email?.toLowerCase()&&<button type="button" disabled={busy} onClick={()=>{if(editing&&editing.text!==editing.expectedText&&!window.confirm('فيه تعديل رد غير محفوظ. تتجاهله وتعدل رد تاني؟'))return;setEditing({id:message.id,text,expectedText:text});setMsg('')}} className="self-end px-1 text-[11px] font-bold text-brand underline">تعديل الرد</button>}</div>
+    <span className="px-1 text-xs text-slate-500 dark:text-slate-400">{by==='staff'?(staff||'الفريق'):'العميل'} · {when(ts)}</span>
+    {message?.id&&by==='staff'&&staff?.toLowerCase()===auth.currentUser?.email?.toLowerCase()&&<button type="button" disabled={busy} onClick={()=>{if(editing&&editing.text!==editing.expectedText&&!window.confirm('فيه تعديل رد غير محفوظ. تتجاهله وتعدل رد تاني؟'))return;setEditing({id:message.id,text,expectedText:text});setMsg('')}} className="self-end px-1 text-xs font-bold text-brand underline">تعديل الرد</button>}</div>
 
   return <div><PageHeader title="الدعم الفني" subtitle="تابع تذاكر الدعم ورد عليها."/>
     <details className="mb-3 rounded-xl border border-line px-4 py-2.5 text-xs text-slate-600 dark:border-night-line dark:text-slate-300"><summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary><p className="mt-2 leading-6">اختار الأحدث المؤرّخ بتحديث مباشر أو كل الهويات في دفعات 100 تشمل بدون تاريخ. العدادات والبحث في المحمّل فقط، مش كل تاريخ الدعم. الدفعات مش لقطة ثابتة.</p></details>
@@ -155,28 +155,28 @@ export default function AdminDesk({onOpenUser}){
       {pageMore&&<Button disabled={busy||pageBusy} onClick={older}>{scope==='all'?'تحميل 100 تذكرة بالهوية':'تحميل 100 تذكرة أقدم'}</Button>}
       <div className="max-h-[70vh] space-y-1.5 overflow-y-auto">
         {list.map(x=>{const st=ST[x.status||'open']||ST.open;return <button key={x.id} disabled={busy} onClick={()=>selectTicket(x.id)} className={'w-full rounded-2xl p-3 text-right shadow-sm '+(sel===x.id?'bg-emerald/10 ring-1 ring-brand dark:bg-brand/20':'bg-white dark:bg-night-2')}>
-          <div className="flex items-center justify-between gap-2"><span className="truncate text-sm font-bold">{x.name||x.email||'زائر'}</span><span className="shrink-0 text-[10px] text-slate-500 dark:text-slate-400">{when(x.updatedAt||x.ts)}</span></div>
+          <div className="flex items-center justify-between gap-2"><span className="truncate text-sm font-bold">{x.name||x.email||'زائر'}</span><span className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{when(x.updatedAt||x.ts)}</span></div>
           <p className="truncate text-xs text-slate-500 dark:text-slate-400">{subj(x)}</p>
           <p className="truncate text-xs">{x.lastBy==='staff'?'أنت: ':''}{x.lastReply&&x.lastBy==='staff'?x.lastReply:x.text}</p>
-          <span className={'mt-1 inline-block rounded-lg px-2 py-0.5 text-[10px] font-bold '+st[1]}>{st[0]}</span></button>})}
+          <span className={'mt-1 inline-block rounded-lg px-2 py-0.5 text-xs font-bold '+st[1]}>{st[0]}</span></button>})}
               {listState==='loading'&&<p role="status" className="p-3 text-sm">جاري تحميل التذاكر…</p>}
         {listState==='error'&&<p role="alert" className="p-3 text-sm text-rose-700 dark:text-rose-300">التذاكر ما اتحمّلتش. اتأكد من الاتصال والصلاحيات.</p>}
         {listState==='ready'&&!list.length&&<Card><Empty title={ticketEmptyTitle(f,q)} body={ticketEmptyBody(f,q,datedCount)}/></Card>}
       </div>
     </div>
     <div className={sel?'':'hidden md:block'}>
-      {!cur?<p className="rounded-2xl bg-white p-6 text-sm text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">{list.length?'اختار محادثة من القائمة.':'مفيش تذاكر في الفلتر الحالي، فمفيش محادثة تتفتح. غيّر الفلتر أو امسح البحث.'}</p>:
+      {!cur?<p className="rounded-2xl bg-white p-6 text-sm text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">{list.length?'اختار محادثة من القائمة.':listState==='ready'?'مفيش تذاكر في الفلتر الحالي، فمفيش محادثة تتفتح. غيّر الفلتر أو امسح البحث.':listState==='loading'?'التذاكر لسه بتتحمل، فما فيش محادثة تتفتح دلوقتي.':'التذاكر ما اتحمّلتش، فما فيش محادثة تتفتح. جرّب تحديث القائمة.'}</p>:
       <div className="space-y-3 rounded-2xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div><button className="mb-1 text-xs underline md:hidden" disabled={busy||!!replyReview} onClick={()=>{if(abandonReply()){setDraft('');setEditing(null);setSel(null)}}}>رجوع للقائمة</button>
-            <h2 className="font-bold flex flex-wrap items-center gap-2"><span>{cur.name||'زائر'}</span><span className="text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{cur.email}</span>{onOpenUser&&cur.uid&&<button type="button" onClick={()=>{if(abandonReply())onOpenUser(cur.uid)}} className="rounded-lg bg-brand/15 px-2 py-0.5 text-[11px] font-bold text-brand hover:bg-brand/25">ملف المستخدم ↗</button>}</h2>
-            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+            <h2 className="font-bold flex flex-wrap items-center gap-2"><span>{cur.name||'زائر'}</span><span className="text-xs font-normal text-slate-500 dark:text-slate-400" dir="ltr">{cur.email}</span>{onOpenUser&&cur.uid&&<button type="button" onClick={()=>{if(abandonReply())onOpenUser(cur.uid)}} className="rounded-lg bg-brand/15 px-2 py-0.5 text-xs font-bold text-brand hover:bg-brand/25">ملف المستخدم ↗</button>}</h2>
+            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
               <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">{cur.appType || (/Capacitor|wv/i.test(cur.device||'') ? '📱 تطبيق أندرويد (APK)' : '🌐 نسخة الويب')}</span>
               {cur.appVersion && <span className="rounded-lg bg-brand/10 px-2 py-0.5 text-brand" dir="ltr">{cur.appVersion}</span>}
               <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">{(cur.deviceModel || cur.device) ? (cur.deviceModel || (/Android/i.test(cur.device) ? '📱 أندرويد' : /iPhone|iPad/i.test(cur.device) ? '🍎 آيفون' : /Windows/i.test(cur.device) ? '💻 كمبيوتر (Windows)' : '🌐 متصفح')) : null}</span>
               {(cur.countryName || cur.country || cur.city) && <span className="rounded-lg bg-emerald-50 px-2 py-0.5 text-emerald-800 dark:bg-emerald-950/40 dark:text-mint">{cur.countryName || cur.country}{cur.city ? ` · ${cur.city}` : ''}</span>}
-              {cur.ip && <span className="rounded-lg bg-paper px-2 py-0.5 font-mono text-[10px] text-slate-500 dark:bg-night" dir="ltr">IP: {cur.ip}</span>}
-              {cur.screenRes && <span className="rounded-lg bg-paper px-2 py-0.5 text-[10px] text-slate-500 dark:bg-night" dir="ltr">{cur.screenRes}</span>}
+              {cur.ip && <span className="rounded-lg bg-paper px-2 py-0.5 font-mono text-xs text-slate-500 dark:bg-night" dir="ltr">IP: {cur.ip}</span>}
+              {cur.screenRes && <span className="rounded-lg bg-paper px-2 py-0.5 text-xs text-slate-500 dark:bg-night" dir="ltr">{cur.screenRes}</span>}
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">{subj(cur)} · تذاكر العميل في القائمة: {history.length} · {slaBadge(cur)}</p></div>
           <div className="flex shrink-0 flex-wrap gap-1.5"><Button size="sm" disabled={busy} onClick={toggleEscalate}>{cur.escalated?'إلغاء التصعيد':'تصعيد'}</Button>{cur.status==='closed'?<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" disabled={busy} onClick={()=>setStatus('open')}>إعادة فتح</button>:<button className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night dark:text-line" disabled={busy} onClick={()=>setStatus('closed')}>إغلاق</button>}</div>
@@ -195,7 +195,7 @@ export default function AdminDesk({onOpenUser}){
           <textarea aria-label="تعديل الرد المرسل" className={inp} rows={3} maxLength={900} disabled={busy||!!editReview} value={editing.text} onChange={e=>setEditing(previous=>({...previous,text:e.target.value}))}/>
           <div className="flex gap-2"><Button variant="primary" disabled={busy||!editing.text.trim()||editing.text.trim()===editing.expectedText} onClick={()=>setEditReview({...editing,text:editing.text.trim(),ticketId:cur.id,name:cur.name||cur.email||'زائر'})}>حفظ تعديل الرد</Button><Button disabled={busy} onClick={()=>{if(editing.text===editing.expectedText||window.confirm('تتجاهل تعديل الرد غير المحفوظ؟'))setEditing(null)}}>إلغاء التعديل</Button></div>
         </div>}
-        <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} disabled={busy||!!editing||!!replyReview} onClick={()=>{if(!draft.trim()||window.confirm('تستبدل مسودة الرد بالنص الجاهز؟'))setDraft(c)}} className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] dark:bg-night dark:text-line">{c.slice(0,26)}...</button>)}</div>
+        <div className="flex flex-wrap gap-1.5">{CANNED.map((c,i)=><button key={i} disabled={busy||!!editing||!!replyReview} onClick={()=>{if(!draft.trim()||window.confirm('تستبدل مسودة الرد بالنص الجاهز؟'))setDraft(c)}} className="rounded-lg bg-slate-100 px-2 py-1 text-xs dark:bg-night dark:text-line">{c.slice(0,26)}...</button>)}</div>
         <textarea aria-label="نص الرد" disabled={busy||!!editing} maxLength={900} className={inp} rows={3} placeholder="اكتب ردك (بيوصل للعميل جوه التطبيق لحظياً)..." value={draft} onChange={e=>setDraft(e.target.value)}/>
         <Button variant="primary" disabled={busy||!!editing||!draft.trim()} onClick={proposeReply}>{busy?'جاري الحفظ…':'إرسال الرد'}</Button>
       </div>}

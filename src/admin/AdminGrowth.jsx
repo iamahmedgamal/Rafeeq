@@ -138,7 +138,7 @@ export function AdminReferrals({ d, openUser360 }) {
               { key: 'inviterUid', label: 'الداعي', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviterUid) }}>{nameOf(r.inviterUid)}</button> },
               { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{nameOf(r.inviteeUid)}</button> },
               { key: 'code', label: 'الكود', render: r => <span className="rf-num" dir="ltr">{r.code}</span> },
-              { key: 'status', label: 'الحالة', render: r => r.status === 'registered' ? <Badge tone="good">اتسجّل</Badge> : r.status ? <span className="font-mono text-[11px]" dir="ltr">{r.status}</span> : <span className="text-xs text-slate-500">مفيش حالة مسجلة</span> },
+              { key: 'status', label: 'الحالة', render: r => r.status === 'registered' ? <Badge tone="good">اتسجّل</Badge> : r.status ? <span className="font-mono text-xs" dir="ltr">{r.status}</span> : <span className="text-xs text-slate-500">مفيش حالة مسجلة</span> },
               { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{dmyTime(toDate(r.ts),{time:false}) || 'مفيش تاريخ مسجل'}</span> }
             ]} />}
       </Card>

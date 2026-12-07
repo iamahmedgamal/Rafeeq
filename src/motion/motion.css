@@ -39,7 +39,7 @@
      Down in 140 ms on the same curve as everything else, back in 220 ms with
      no spring. The response starts on touch-down, which is inside the 100 ms
      the finger is watching for. */
-  .rf-tap, .rf-press, .rf-service-card{
+  .rf-tap, .rf-press, .rf-service-card, .rf-grad-btn{
     transition:
       transform var(--m-press-back) var(--m-ease-out),
       box-shadow var(--m-state) linear,
@@ -47,7 +47,7 @@
       border-color var(--m-state) linear,
       color var(--m-state) linear;
   }
-  .rf-tap:active, .rf-press:active{
+  .rf-tap:active, .rf-press:active, .rf-grad-btn:active{
     transform: scale(.97);
     transition-duration: var(--m-press);
     transition-timing-function: var(--m-ease-press);

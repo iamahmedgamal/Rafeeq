@@ -68,7 +68,7 @@ function ServiceAnswer({ data, isEn, onOpen }) {
           <dd className="min-w-0 text-ink dark:text-slate-100">{fact.value}</dd>
         </div>)}
       </dl>}
-      {data.checkedAt && <p className="mt-2 text-[11px] leading-4 text-slate-400">
+      {data.checkedAt && <p className="mt-2 text-xs leading-4 text-slate-400">
         {isEn ? 'Last checked ' : 'آخر مراجعة '}{dmy(data.checkedAt)}{data.sourceTitle ? ' · ' + data.sourceTitle : ''}
       </p>}
       <button type="button" onClick={onOpen} className="mt-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-[12px] font-bold text-white transition active:scale-95">
@@ -279,7 +279,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                 ))}
                 {busy && <div className="flex items-end gap-2"><Avatar size={28} /><div className="rounded-[20px] rounded-es-md bg-white px-4 py-3 dark:bg-night-2" aria-label={isEn ? 'Typing' : tx('ai-typing')}>
                           <span className="rf-typing"><i /><i /><i /></span>
-                          <span className="mt-1.5 block text-[11px] leading-4 text-slate-400">{waitLabel(lang, waited, tx)}{waited >= 3200 ? (isEn ? ` · ${Math.round(waited / 1000)}s` : ` · ${Math.round(waited / 1000)} ث`) : ''}</span>
+                          <span className="mt-1.5 block text-xs leading-4 text-slate-400">{waitLabel(lang, waited, tx)}{waited >= 3200 ? (isEn ? ` · ${Math.round(waited / 1000)}s` : ` · ${Math.round(waited / 1000)} ث`) : ''}</span>
                         </div></div>}
                 {messages.length <= 1 && !busy && <div className="flex flex-wrap gap-2 pt-1">{chips.map(chip => <button key={chip} type="button" onClick={() => ask(chip)} className="rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-semibold text-nile hover:border-brand/40 dark:border-night-line dark:bg-night-2 dark:text-slate-100">{chip}</button>)}</div>}
               </div>

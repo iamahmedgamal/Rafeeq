@@ -10,10 +10,11 @@ const CATALOG = JSON.parse(fs.readFileSync(new URL('../src/data/productsOpenFood
 
 test('every barcode in either source is in the merged directory', () => {
   const merged = mergeProductSources(EGYPT_PRODUCTS_SEED, CATALOG)
-  const have = new Set(merged.map(r => String(r.gtin || '')).filter(Boolean))
+  const key = value => String(value || '').padStart(14, '0')
+  const have = new Set(merged.map(r => key(r.gtin)).filter(Boolean))
   const missing = []
   for (const row of [...EGYPT_PRODUCTS_SEED, ...CATALOG]) {
-    const g = String(row.gtin || '')
+    const g = key(row.gtin)
     if (g && !have.has(g)) missing.push(g)
   }
   assert.deepEqual(missing, [], 'barcodes dropped: ' + missing.slice(0, 5).join(', '))
@@ -35,4 +36,21 @@ test('a different barcode stays a separate product even when the ids collide', (
   const out = mergeProductSources(seed, catalog)
   assert.equal(out.length, 2)
   assert.notEqual(out[0].id, out[1].id)
+})
+
+
+test('a 13-digit seed GTIN and its 14-digit zero-padded catalog form merge', () => {
+  const seed = [{ id: 'seed-13', gtin: '6221031490675', name: 'Lay’s Chilli & Lemon' }]
+  const catalog = [{ id: 'off-14', gtin: '06221031490675', nameEn: 'Lay’s Chilli & Lemon' }]
+  const out = mergeProductSources(seed, catalog)
+  assert.equal(out.length, 1)
+  assert.equal(out[0].gtin, '06221031490675')
+  assert.equal(out[0].name, 'Lay’s Chilli & Lemon')
+  assert.equal(out[0].nameEn, 'Lay’s Chilli & Lemon')
+})
+
+test('the merged catalog has no duplicate normalized GTINs', () => {
+  const merged = mergeProductSources(EGYPT_PRODUCTS_SEED, CATALOG)
+  const gtins = merged.filter(row => row.gtin).map(row => String(row.gtin).padStart(14, '0'))
+  assert.deepEqual([...new Set(gtins)].sort(), gtins.slice().sort())
 })

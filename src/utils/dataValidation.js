@@ -35,9 +35,18 @@ export function isValidIsoDate(value) {
   return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
 }
 
+// A missing value is a gap only when nothing records why it is missing. A row that names the source it was checked
+// against and the date of that check has an answer: the official source does not publish the value. The two states
+// were counted as one, so a documented omission read on the health screen as a defect in the data.
+export function hoursOmissionRecorded(place) {
+  return place?.hoursStatus === 'not-published' && Boolean(place?.hoursSource) && Boolean(place?.hoursCheckedAt)
+}
+
 export function validatePlacesDataset(placesByService = {}, publicStations = []) {
   const errors = []
   const warnings = []
+  const omissions = []
+  const hoursGaps = new Map()
   let totalPlaces = 0
 
   for (const [serviceId, list] of Object.entries(placesByService)) {
@@ -58,8 +67,20 @@ export function validatePlacesDataset(placesByService = {}, publicStations = [])
       if (p?.url && !isValidHttpUrl(p.url)) {
         errors.push(`Invalid URL for "${p?.name}" in ${serviceId}: ${p.url}`)
       }
-      if (!p?.hours) warnings.push(`Missing hours for "${p?.name}" in ${serviceId}`)
+      // One place is one gap however many service lists carry it: the same traffic unit is a row in driving and in
+      // driving-renew, and counting it once per list reported 722 problems where the data held 553.
+      if (!String(p?.hours || '').trim()) {
+        const key = p?.id || p?.name || `place-${totalPlaces}`
+        const gap = hoursGaps.get(key) || { name: p?.name, services: [], documented: hoursOmissionRecorded(p), note: p?.hoursOmissionNote || '', source: p?.hoursSource || '', checkedAt: p?.hoursCheckedAt || '' }
+        if (!gap.services.includes(serviceId)) gap.services.push(serviceId)
+        hoursGaps.set(key, gap)
+      }
     }
+  }
+
+  for (const gap of hoursGaps.values()) {
+    if (gap.documented) omissions.push(`Hours not published by the official source for "${gap.name}" in ${gap.services.join(', ')}${gap.note ? `: ${gap.note}` : ''} (checked ${gap.checkedAt}; source ${gap.source})`)
+    else warnings.push(`Missing hours for "${gap.name}" in ${gap.services.join(', ')}`)
   }
 
   for (const st of publicStations) {
@@ -70,12 +91,13 @@ export function validatePlacesDataset(placesByService = {}, publicStations = [])
     }
   }
 
-  return { ok: errors.length === 0, errors, warnings, stats: { totalPlaces, serviceCategories: Object.keys(placesByService).length } }
+  return { ok: errors.length === 0, errors, warnings, omissions, stats: { totalPlaces, serviceCategories: Object.keys(placesByService).length } }
 }
 
 export function validateSchoolsDataset(schools = [], portals = []) {
   const errors = []
   const warnings = []
+  const omissions = []
   const seenNames = new Set()
 
   for (const s of schools) {
@@ -85,7 +107,11 @@ export function validateSchoolsDataset(schools = [], portals = []) {
 
     const noCoordinates = (s?.lat == null || s.lat === '') && (s?.lng == null || s.lng === '')
     if (noCoordinates && s?.coordinatesUnavailable === true) {
-      warnings.push(`School coordinates explicitly unavailable: "${s?.name}"`)
+      // The flag alone says nothing a reader can check. With the note beside it, it is a recorded answer rather than a
+      // hole in the data, and the health screen can count it as one without calling it a defect.
+      const line = `School coordinates explicitly unavailable: "${s?.name}"`
+      if (String(s?.coordinatesNote || '').trim()) omissions.push(line)
+      else warnings.push(line)
     } else if (!isValidEgyptCoord(s?.lat, s?.lng)) {
       errors.push(`Invalid Egypt coordinates for school "${s?.name}": (${s?.lat}, ${s?.lng})`)
     }
@@ -101,7 +127,7 @@ export function validateSchoolsDataset(schools = [], portals = []) {
     }
   }
 
-  return { ok: errors.length === 0, errors, warnings, stats: { schools: schools.length, portals: portals.length } }
+  return { ok: errors.length === 0, errors, warnings, omissions, stats: { schools: schools.length, portals: portals.length } }
 }
 
 export function validateServicesDataset(builtin = [], emergency = []) {
@@ -129,7 +155,7 @@ export function validateServicesDataset(builtin = [], emergency = []) {
     if (!name || !num) errors.push(`Emergency entry missing name or num: ${JSON.stringify(em)}`)
   }
 
-  return { ok: errors.length === 0, errors, warnings, stats: { builtin: builtin.length, emergency: emergency.length } }
+  return { ok: errors.length === 0, errors, warnings, omissions: [], stats: { builtin: builtin.length, emergency: emergency.length } }
 }
 
 export function validateTransitDataset({ METRO_STATIONS = [], BRT_ROUTE = {}, LRT_AND_MONORAIL = [], TRAINS = [], TRAIN_STATIONS = [], TRANSIT_SOURCES = {} } = {}) {
@@ -170,6 +196,7 @@ export function validateTransitDataset({ METRO_STATIONS = [], BRT_ROUTE = {}, LR
     ok: errors.length === 0,
     errors,
     warnings,
+    omissions: [],
     stats: {
       metroStations: METRO_STATIONS.length,
       brtStations: brtStations.length,

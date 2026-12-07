@@ -340,7 +340,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       {!!readErrors.length&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">تعذر تحميل {readErrors.join('، ')}.</p>}
       <ConfirmModal open={!!rollbackReview} danger title="مراجعة استرجاع نسخة الخدمة" confirmText="تأكيد استرجاع الخدمة" confirmDisabled={reviewBusy||!!rollbackError} cancelDisabled={reviewBusy} error={rollbackError} onCancel={()=>{if(!reviewBusy){setRollbackReview(null);setRollbackError('')}}} onConfirm={()=>review(rollbackSnapshot)} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{rollbackReview?.expectedVersion.serviceId}</bdi><b className="block">{rollbackReview?.expectedVersion.serviceName}</b><span className="block">الاسترجاع يعيد السجل السابق بالكامل، أو يزيل التجاوز السحابي لو الخدمة كانت مدمجة فقط. أي تعديل أحدث يوقف العملية. النسخ القديمة غير المسجلة بالمقارنة الآمنة لا تُسترجع تلقائيًا.</span><span className="block whitespace-pre-wrap" dir="auto">{rollbackReview&&JSON.stringify(rollbackReview.expectedVersion.previousCloud,null,2)}</span></span>}/>
       <ConfirmModal open={!!decisionReview} title="مراجعة قرار تحديث الخدمة" confirmText="تأكيد قرار التحديث" confirmDisabled={reviewBusy||!!decisionError} cancelDisabled={reviewBusy} error={decisionError} onCancel={()=>{if(!reviewBusy){setDecisionReview(null);setDecisionError('')}}} onConfirm={()=>review(decide)} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{decisionReview?.id}</bdi><b className="block">{decisionReview?.expectedChange.serviceName}</b><span className="block">القرار: {RADAR_REVIEW_STATUSES[decisionReview?.status]?.label}</span><span className="block">قبل: {decisionReview?.expectedChange.previousInfo||'غير مسجل'}</span><span className="block">المقترح: {decisionReview?.expectedChange.newInfo}</span><bdi className="block">{decisionReview?.expectedChange.officialSourceUrl}</bdi><span className="block">الاعتماد ينشر ملاحظة مصدرية فقط، مش تعديل تلقائي للرسوم أو الأوراق أو الخطوات، ومش توثيق جديد لكل حقول الخدمة. استخدم محرر الخدمة للتعديل المنظم. أي تغيير متزامن في التحديث أو الخدمة يوقف الحفظ.</span></span>}/>
-      <ConfirmModal open={!!topicReview} title="اعتماد موضوع كامل" confirmText="تأكيد اعتماد الموضوع" cancelText="إلغاء" confirmDisabled={reviewBusy||!topicReview?.items?.length} cancelDisabled={reviewBusy} onCancel={()=>{if(!reviewBusy)setTopicReview(null)}} onConfirm={()=>approveTopic(topicReview)} message={topicReview?<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><b className="block">{topicReview.label}</b><span className="block">{topicReview.items.length} مصدر تحت الموضوع ده:</span><ul className="list-disc space-y-1 ps-5">{topicReview.items.map(item=><li key={item.id}><span className="block">{item.title||'بدون عنوان'}</span><bdi className="block text-[11px]">{item.id}</bdi></li>)}</ul><span className="block font-bold">الاعتماد ده بيغطي المصادر زي ما هي دلوقتي. أي مصدر يتعدّل بعد الاعتماد بيرجع للطابور لوحده، والاعتماد ما بيغطيهوش.</span><span className="block">كل مصدر بيتحفظ لوحده بنفس فحص المحتوى المراجَع، فالمصدر اللي اتغيّر بينهم ما بيتنشرش. النشر يضيف سجلات ظاهرة للمستخدمين، والنتيجة وسجل التدقيق بيتحفظوا مع بعض.</span></span>:''}/>
+      <ConfirmModal open={!!topicReview} title="اعتماد موضوع كامل" confirmText="تأكيد اعتماد الموضوع" cancelText="إلغاء" confirmDisabled={reviewBusy||!topicReview?.items?.length} cancelDisabled={reviewBusy} onCancel={()=>{if(!reviewBusy)setTopicReview(null)}} onConfirm={()=>approveTopic(topicReview)} message={topicReview?<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><b className="block">{topicReview.label}</b><span className="block">{topicReview.items.length} مصدر تحت الموضوع ده:</span><ul className="list-disc space-y-1 ps-5">{topicReview.items.map(item=><li key={item.id}><span className="block">{item.title||'بدون عنوان'}</span><bdi className="block text-xs">{item.id}</bdi></li>)}</ul><span className="block font-bold">الاعتماد ده بيغطي المصادر زي ما هي دلوقتي. أي مصدر يتعدّل بعد الاعتماد بيرجع للطابور لوحده، والاعتماد ما بيغطيهوش.</span><span className="block">كل مصدر بيتحفظ لوحده بنفس فحص المحتوى المراجَع، فالمصدر اللي اتغيّر بينهم ما بيتنشرش. النشر يضيف سجلات ظاهرة للمستخدمين، والنتيجة وسجل التدقيق بيتحفظوا مع بعض.</span></span>:''}/>
             <ConfirmModal open={!!queueReview} title="مراجعة نشر نتيجة الرادار" confirmText="تأكيد نشر النتيجة" confirmDisabled={reviewBusy||!!queueReviewError} cancelDisabled={reviewBusy} error={queueReviewError} onCancel={()=>{if(!reviewBusy){setQueueReview(null);setQueueReviewError('')}}} onConfirm={()=>review(()=>approveQueueItem(queueReview))} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><bdi className="block">{queueReview?.id}</bdi><span className="block">الوجهة: {RADAR_QUEUE_DESTINATIONS[queueReview?.mode]||'غير مدعومة'}</span><b className="block">{queueReview?.title}</b><span className="block">{queueReview?.summary||queueReview?.description||'مفيش ملخص مسجل'}</span>{queueReview?.route&&<span className="block">المسار: {queueReview.route}</span>}{queueReview?.fare&&<span className="block">نص السعر في النتيجة: {queueReview.fare}</span>}<bdi className="block">{queueReview?.sourceUrl||'مفيش رابط مصدر مسجل'}</bdi><span className="block whitespace-pre-wrap" dir="auto">{queueReview&&JSON.stringify(Object.fromEntries(Object.entries(queueReview).filter(([key])=>key!=='id')),null,2)}</span><span className="block">النشر يضيف سجلات ظاهرة للمستخدمين، مش مجرد نقل لطابور تاني. اسم الجهة أو نطاقها مش تحقق من كل التفاصيل. راجع النص والمصدر وهوية الهدف قبل التأكيد. أي تغيير في النتيجة بعد فتح المراجعة يوقف الحفظ.</span></span>}/>
       <ConfirmModal open={!!confirmRemove} danger title={'حذف نتيجة الطابور: '+(confirmRemove?.title||'')} message={<span className="block break-words"><bdi className="block">{confirmRemove?.id}</bdi><span className="block">{confirmRemove?.summary||confirmRemove?.description||''}</span><span className="block">الإزالة من طابور المراجعة فقط، مش حذف سجلات منشورة أو سجل التدقيق. أي تغيير في النتيجة بعد فتح التأكيد يوقف الإزالة.</span></span>} error={removeError} confirmDisabled={reviewBusy||!!removeError} cancelDisabled={reviewBusy}
         onCancel={()=>{if(!reviewBusy){setConfirmRemove(null);setRemoveError('')}}} onConfirm={()=>review(()=>removeQueueItem(confirmRemove))}/>
@@ -413,19 +413,19 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
             <div key={item.id} className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-slate-200 p-3 text-xs dark:border-night-line">
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-full bg-brand/15 px-2 py-0.5 text-[10px] font-extrabold text-brand dark:text-mint">{item.description || SECTION_LABELS[item.mode] || item.mode}</span>
-                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">{({detected:'مرصود',needs_verification:'مراجعة',approved:'معتمد',published:'منشور'})[item.workflowStage||'detected']||<bdi dir="ltr" className="font-mono">{item.workflowStage}</bdi>}</span>
+                  <span className="rounded-full bg-brand/15 px-2 py-0.5 text-xs font-extrabold text-brand dark:text-mint">{item.description || SECTION_LABELS[item.mode] || item.mode}</span>
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900">{({detected:'مرصود',needs_verification:'مراجعة',approved:'معتمد',published:'منشور'})[item.workflowStage||'detected']||<bdi dir="ltr" className="font-mono">{item.workflowStage}</bdi>}</span>
                   <p className="font-bold text-sm">{item.title}</p>
                 </div>
                 {item.sourcePostId&&<p dir="auto">مرجع مشاركة المجتمع: {item.sourcePostId}</p>}
                 {item.summary && <p className="text-slate-600 dark:text-slate-300 leading-5">{item.summary}</p>}
-                {(item.route || item.fare) && <p className="text-[11px] font-bold text-nile dark:text-mint">{item.route ? `المسار: ${item.route}` : ''} {item.fare ? `· السعر: ${item.fare}` : ''}</p>}
-                <p className="text-[11px] text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر رسمي موثق' : 'يحتاج تحقق المشرف'}</p>
+                {(item.route || item.fare) && <p className="text-xs font-bold text-nile dark:text-mint">{item.route ? `المسار: ${item.route}` : ''} {item.fare ? `· السعر: ${item.fare}` : ''}</p>}
+                <p className="text-xs text-slate-500">{item.ageGroup ? `الفئة: ${item.ageGroup} · ` : ''}{item.sourceName} · {item.isVerifiedSource ? '✓ مصدر رسمي موثق' : 'يحتاج تحقق المشرف'}</p>
               </div>
               <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">
                 <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(item.mode==='family'&&!canPublishFamily)||(item.mode==='tips'&&!canPublishTips)} onClick={() => {if(item.knowledgeCandidate)review(()=>approveQueueItem(item));else{setQueueReview(item);try{radarQueuePayload(item,{reviewer:'',timestamp:null});setQueueReviewError('')}catch(e){setQueueReviewError(e.message)}}}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
-                {item.mode==='family'&&!canPublishFamily&&<p className="w-full text-[11px] text-slate-500">النشر لده محتاج صلاحية «المدارس والمواصلات» أو «إعدادات التطبيق».</p>}
-                {item.mode==='tips'&&!canPublishTips&&<p className="w-full text-[11px] text-slate-500">النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات».</p>}
+                {item.mode==='family'&&!canPublishFamily&&<p className="w-full text-xs text-slate-500">النشر لده محتاج صلاحية «المدارس والمواصلات» أو «إعدادات التطبيق».</p>}
+                {item.mode==='tips'&&!canPublishTips&&<p className="w-full text-xs text-slate-500">النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات».</p>}
                 {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">مقارنة قبل/بعد</button>}
                 <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={() => {setConfirmRemove(item);setRemoveError('')}} className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
               </div>
@@ -469,22 +469,22 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
               <div key={item.id} className="space-y-2 rounded-xl border border-slate-200 dark:border-night-line p-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-bold">{item.serviceName} · {RADAR_CATEGORIES.find(c => c.id === item.category)?.label}</span>
-                  <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-[11px] font-bold text-brand dark:bg-brand/20 dark:text-mint">
+                  <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/20 dark:text-mint">
                     {RADAR_REVIEW_STATUSES[item.reviewStatus]?.label || <bdi dir="ltr" className="font-mono">{item.reviewStatus}</bdi>}
                   </span>
                 </div>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <div className="rounded-lg bg-rose-50/70 p-2 dark:bg-rose-950/20">
-                    <span className="block text-[10px] font-bold text-rose-700 dark:text-rose-300">السابق:</span>
+                    <span className="block text-xs font-bold text-rose-700 dark:text-rose-300">السابق:</span>
                     <p className="text-slate-600 dark:text-slate-300">{item.previousInfo || 'مفيش معلومات سابقة مسجلة'}</p>
                   </div>
                   <div className="rounded-lg bg-emerald/10 p-2 dark:bg-emerald/15">
-                    <span className="block text-[10px] font-bold text-brand dark:text-mint">الجديد:</span>
+                    <span className="block text-xs font-bold text-brand dark:text-mint">الجديد:</span>
                     <p className="font-bold text-nile dark:text-white">{item.newInfo}</p>
                   </div>
                 </div>
                 {item.reviewerEmail && (
-                  <p className="text-[10px] text-slate-400">آخر مراجع: {item.reviewerEmail}{item.lastVerified ? ' · ' + item.lastVerified : ''}</p>
+                  <p className="text-xs text-slate-400">آخر مراجع: {item.reviewerEmail}{item.lastVerified ? ' · ' + item.lastVerified : ''}</p>
                 )}
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   <button disabled={reviewBusy||pageState.radarChanges?.state!=='ready'} onClick={() => review(()=>openDecision(item, 'needs_verification'))} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">طلب تحقق</button>
@@ -503,7 +503,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
               <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
                 <div>
                   <p className="font-bold text-nile dark:text-white">{s.serviceName || s.serviceId}</p>
-                  <p className="text-[10px] text-slate-500">بواسطة: {s.by || 'مش مسجل'} · التعديل: {s.newInfo || 'نسخة مؤرشفة'}</p>
+                  <p className="text-xs text-slate-500">بواسطة: {s.by || 'مش مسجل'} · التعديل: {s.newInfo || 'نسخة مؤرشفة'}</p>
                 </div>
                 <button
                   type="button"

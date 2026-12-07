@@ -54,6 +54,7 @@ import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
 import {feeEstimate,feeIsUnconfirmed,feeStateTag,formatFeeRange,tripFeeTotals,tripFeeLine,feeShareLine} from './utils/fees'
 import {PLAY_LISTING_URL,UPDATE_FALLBACK_URL,decideUpdateUi,releaseNotes,settleOfferedBuild,shouldShowWhatsNew} from './utils/releases'
+import {isPlayListing} from './site/settings.js'
 import OfficialSources from './components/OfficialSources'
 import IndependenceBanner from './components/IndependenceBanner'
 import {serviceOfficialLinks} from './utils/officialLinks'
@@ -106,6 +107,7 @@ import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnR
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,EARNED_BADGE_IDS,EARNED_BADGE_PROGRESS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername,computeEarnedBadges} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
 import SectionTutorial,{hasTutorial} from './components/SectionTutorial'
+import { liftForDark, nileHex } from './utils/nameColor'
 import {pushRecentSection} from './utils/recentSections'
 import { normalizePlace, haversineKm } from './utils/placesSchema'
 import { fillInviteCode } from './utils/inviteMessage'
@@ -203,7 +205,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(t,s.id)
     return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-night-line">
       <button onClick={()=>setDocHave(p=>({...p,[key]:!p[key]}))} className="flex items-center gap-2 text-right">{docHave[key]?<CheckSquare size={18} className="text-emerald"/>:<Square size={18}/>}<span className={docHave[key]?'line-through opacity-60':''}>{t}</span></button>
-      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand dark:text-mint">إزاي أطلعها؟</button>}
+      {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">إزاي أطلعها؟</button>}
     </div>}
 
   if(view==='trips'){
@@ -223,7 +225,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         return <div key={t.k} className={cardCls+' space-y-1.5 text-sm'}>
           <p className="font-bold">{s.name}{v?` — ${v.name}`:''}</p>
           <p className="text-xs text-slate-500">الأوراق: {v?.removedVariant?'غير متاحة':`${done} من ${ds.length}`}{tripFeeLine(f,t.feePicked===false&&feesOf(s,v).length>1)}</p>
-          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand dark:text-mint">افتح</button><button onClick={()=>setTrips(x=>x.filter(y=>y.k!==t.k))} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
+          <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand-ink dark:text-mint">افتح</button><button onClick={()=>setTrips(x=>x.filter(y=>y.k!==t.k))} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
         </div>})}
       {!!rows.length&&<div className={cardCls+' space-y-2 text-xs'}>
         <p className="text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'إجمالي الرسوم المتوقعة: غير متاح لوجود حالة محذوفة':<>إجمالي الرسوم المتوقعة: {total} ج{unknown?` + ${arCount(unknown,UNPUBLISHED_TRIPS_FORMS)}`:''}</>}</p>
@@ -231,7 +233,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         <button onClick={()=>{haptic(10);const txt='مشاويري من تطبيق رفيق:\n'+rows.map(r=>'• '+r.s.name+(r.v?' ('+r.v.name+')':'')).join('\n')+'\nإجمالي الرسوم التقديرية: '+(rows.some(r=>r.v?.removedVariant)?'غير متاح':total+' ج')+'\nالأوراق الناقصة: '+(rows.some(r=>r.v?.removedVariant)?'غير متاحة للحالة المحذوفة':Object.keys(missing).length?Object.keys(missing).join('، '):'كل الأوراق جاهزة')+'\n'+withReferral(SHARE_SITE,ownReferral());if(isNative()){import('@capacitor/share').then(({Share})=>Share.share({title:'مشاويري من رفيق',text:txt})).catch(()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'))}else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Share2 size={14}/>مشاركة مشواري واتساب</button>
         <div><p className="mb-1 text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'الأوراق الناقصة: غير متاحة للحالة المحذوفة':`الأوراق الناقصة (${Object.keys(missing).length})`}</p>
           {Object.keys(missing).length?<ul className="space-y-1.5">{Object.entries(missing).map(([d,ss])=>{const dep=findDep(d,'')
-            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{` (مطلوبة في ${arCount(ss.length,REQUIRED_TRIPS_FORMS)})`}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand dark:text-mint">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?'قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.':'كل الأوراق جاهزة معاك.'}</p>}
+            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{` (مطلوبة في ${arCount(ss.length,REQUIRED_TRIPS_FORMS)})`}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?'قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.':'كل الأوراق جاهزة معاك.'}</p>}
         </div></div>}
     </div>}
 
@@ -245,8 +247,9 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?'مش متحققة':null)||'اسأل المكتب'
     const office=(v&&v.office)||cur.office||(cur.checkedAt?'راجع أقرب مكتب في الدليل':cur.source)||'راجع أقرب مكتب في الدليل'
     return <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2">
-        <div className="w-full text-center">
+      <div className="relative flex items-center justify-between gap-2">
+        <button type="button" onClick={back} className="absolute start-0 top-1/2 -translate-y-1/2 rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button>
+        <div className="w-full px-14 text-center">
           <h2 className="text-lg font-extrabold text-nile dark:text-white">{lang==='en'?'Prepare your papers':'جهّز ورقك'}</h2>
           <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?pickLang(cur,'name',lang):cur.name}</p>
         </div>
@@ -274,11 +277,11 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}{extraDocsFee===0&&feeTagNow&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{feeTagNow}</span>}</span>
               </div>}
               {(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration||o.verdict),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
-                if(opts.length>=2&&known.length)return <div className="space-y-1"><div data-testid="service-options" className="grid grid-cols-2 gap-2">{opts.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex flex-col items-start gap-1 rounded-2xl border px-3 py-2 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile dark:text-white':'border-slate-200 bg-white dark:border-night-line dark:bg-night-2')}><span className="font-extrabold">{o.label}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span>}{(o.duration||o.durationNote)&&<span className="text-slate-500 dark:text-slate-400">{o.duration}{o.durationTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.durationTag}</span>}{o.durationNote&&<span className="block text-[11px] leading-4">{o.durationNote}</span>}</span>}{!o.fee&&o.verdict&&<span className="text-slate-500 dark:text-slate-400">{o.verdict}</span>}{channelBadge(o.channel)&&<span className="rounded-full bg-mint-wash px-2 py-0.5 font-bold text-nile dark:bg-brand/20 dark:text-mint">{channelBadge(o.channel)}</span>}</button>})}</div>{(()=>{const raw=fs[feePick[cur.id]||0]||{},src=/^https:\/\//.test(raw.sourceUrl||'')?raw.sourceUrl:'',dt=/^\d{4}-\d{2}-\d{2}$/.test(raw.sourceDate||'')?raw.sourceDate:'';return (src||dt)?<p data-testid="service-option-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{'مصدر الرسم المختار: '}{src&&<a href={src} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,src)}</bdi></a>}{src&&dt&&' · '}{dt&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}</p>:null})()}</div>
+                if(opts.length>=2&&known.length)return <div className="space-y-1"><div data-testid="service-options" className="grid grid-cols-2 gap-2">{opts.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex flex-col items-start gap-1 rounded-2xl border px-3 py-2 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile dark:text-white':'border-slate-200 bg-white dark:border-night-line dark:bg-night-2')}><span className="font-extrabold">{o.label}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span>}{(o.duration||o.durationNote)&&<span className="text-slate-500 dark:text-slate-400">{o.duration}{o.durationTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.durationTag}</span>}{o.durationNote&&<span className="block text-xs leading-4">{o.durationNote}</span>}</span>}{!o.fee&&o.verdict&&<span className="text-slate-500 dark:text-slate-400">{o.verdict}</span>}{channelBadge(o.channel)&&<span className="rounded-full bg-mint-wash px-2 py-0.5 font-bold text-nile dark:bg-brand/20 dark:text-mint">{channelBadge(o.channel)}</span>}</button>})}</div>{(()=>{const raw=fs[feePick[cur.id]||0]||{},src=/^https:\/\//.test(raw.sourceUrl||'')?raw.sourceUrl:'',dt=/^\d{4}-\d{2}-\d{2}$/.test(raw.sourceDate||'')?raw.sourceDate:'';return (src||dt)?<p data-testid="service-option-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{'مصدر الرسم المختار: '}{src&&<a href={src} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,src)}</bdi></a>}{src&&dt&&' · '}{dt&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}</p>:null})()}</div>
                 // A price names its own source. The tariff block above is the estimate's basis, not this row's, so the
                 // row carries the fee's date and the link the record holds instead of leaving the reader to guess which
                 // of the links below belongs to the number.
-                if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=/^https:\/\//.test(rawFee.sourceUrl||'')?rawFee.sourceUrl:'',feeDate=/^\d{4}-\d{2}-\d{2}$/.test(rawFee.sourceDate||'')?rawFee.sourceDate:'';return <p data-testid="service-options" className="rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{[o.label,channelBadge(o.channel)||channelBadge(chan),o.fee,o.duration,o.fee?'':o.verdict].filter(Boolean).join(' · ')}{o.feeTag&&<span className="ms-1 text-amber-700 dark:text-gold">({o.feeTag})</span>}{o.durationTag&&<span className="ms-1 text-amber-700 dark:text-gold">({o.durationTag})</span>}{o.durationNote&&<span className="block text-[11px] leading-4">{o.durationNote}</span>}{(feeSrc||feeDate)&&<span className="whitespace-nowrap">{'\u00A0·\u00A0'}{feeSrc&&<a href={feeSrc} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,feeSrc)}</bdi></a>}{feeSrc&&feeDate&&'\u00A0·\u00A0'}{feeDate&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(feeDate))}</bdi></>}</span>}</p>}
+                if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=/^https:\/\//.test(rawFee.sourceUrl||'')?rawFee.sourceUrl:'',feeDate=/^\d{4}-\d{2}-\d{2}$/.test(rawFee.sourceDate||'')?rawFee.sourceDate:'';return <p data-testid="service-options" className="rounded-2xl border border-slate-200/80 bg-white px-3 py-2.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white">{[o.label,channelBadge(o.channel)||channelBadge(chan),o.fee,o.duration,o.fee?'':o.verdict].filter(Boolean).join(' · ')}{o.feeTag&&<span className="ms-1 text-amber-700 dark:text-gold">({o.feeTag})</span>}{o.durationTag&&<span className="ms-1 text-amber-700 dark:text-gold">({o.durationTag})</span>}{o.durationNote&&<span className="block text-xs leading-4">{o.durationNote}</span>}{(feeSrc||feeDate)&&<span className="whitespace-nowrap">{'\u00A0·\u00A0'}{feeSrc&&<a href={feeSrc} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,feeSrc)}</bdi></a>}{feeSrc&&feeDate&&'\u00A0·\u00A0'}{feeDate&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(feeDate))}</bdi></>}</span>}</p>}
                 // A chosen request type with no price of its own must not erase the tariff the service publishes.
                 // Only rows that open with an amount and a currency word count as prices: real-estate-tax publishes
                 // percentages and exemption thresholds, and those in a two-column fee grid read as fees.
@@ -300,7 +303,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                   <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">الرسوم النهائية بتختلف حسب حالتك، فاسأل المكتب قبل ما تدفع.{where&&(' · المكان: '+where)}</p>
                 </div>
                 // A request type a service publishes without a price is still a real choice: id-card's عادي، مستعجل،
-                // خاصة (24 ساعة)، VIP، فوري are exactly what a person is choosing between, and «اسأل المكتب» alone
+                // خاصة، VIP إكسبريس، سيارة نموذجية are exactly what a person is choosing between, and «اسأل المكتب» alone
                 // says none of it. A label that is itself a fee statement (رسم البطاقة، الرسوم مش منشورة…) adds nothing
                 // to the caveat and stays out, so those cases keep today's line.
                 const askLine=[channelBadge(chan)&&(channelBadge(chan)+(chanNote?': '+chanNote:'')),'الرسوم والمدة: اسأل المكتب',where&&('المكان: '+where)].filter(Boolean).join(' · ')
@@ -328,7 +331,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         {!tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');const longT=t&&(String(t).length>140||/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/.test(String(t)));return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{longT?'التقديم: في المكتب. الأونلاين غير مؤكد.':t}</p>:null})()}
           {!!ds.length&&<div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-xl bg-brand/15 text-brand"><FileText size={15}/></span><h3 className="text-sm font-extrabold text-nile dark:text-white">راجع المستندات</h3></div>
+              <div className="flex items-center gap-2"><span className="grid h-7 w-7 place-items-center rounded-xl bg-brand/15 text-brand-ink"><FileText size={15}/></span><h3 className="text-sm font-extrabold text-nile dark:text-white">راجع المستندات</h3></div>
               <span className="rounded-full bg-paper px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-night rf-num">{doneDocs} من {ds.length}</span>
             </div>
             <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200/70 dark:divide-night-line dark:border-night-line">
@@ -342,7 +345,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                       ?<span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand px-2.5 py-0.5 text-xs font-extrabold text-white"><CheckCircle2 size={11}/>معايا</span>
                       :<span className="h-4 w-4 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
                   </button>
-                  {dep&&!checked&&<button type="button" onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand">إزاي أطلعها؟</button>}
+                  {dep&&!checked&&<button type="button" onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink">إزاي أطلعها؟</button>}
                 </div>})}
             </div>
           </div>}
@@ -391,7 +394,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             <Report s={cur}/>
           </div>
           <div className="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand">شارك المصلحة على واتساب</button>
+            <button type="button" data-testid="service-share-card" onClick={()=>{shareTextCard(buildServiceShareCard(cur),'خلاصة '+cur.name)}} className="inline-flex items-center justify-center gap-1 rounded-xl bg-emerald/15 px-3 py-2 text-xs font-bold text-brand-ink">شارك المصلحة على واتساب</button>
             <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur,v);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white"><Camera size={14} aria-hidden="true"/>بطاقة المصلحة</button>
           </div>
       </div>
@@ -403,7 +406,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       <div className="space-y-2">
         <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
         <div className="flex flex-wrap items-center gap-2">
-          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>{trips.length?`مشاويري (${trips.length})`:'مشاويري'}</button>
+          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand-ink dark:text-mint"><ShoppingBag size={14}/>{trips.length?`مشاويري (${trips.length})`:'مشاويري'}</button>
           {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-paper px-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>اسأل مجرب</button>}
           <NearestOffice lang={lang} inline/>
         </div>
@@ -413,10 +416,11 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     {(()=>{
       const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' rf-tap flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
       <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-xs font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</span>}</button>
-      <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-2.5 '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
+      <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'grid min-h-11 min-w-11 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
       <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-nile dark:text-mint">افتح</span>
     </div>}
       const favFirst=a=>(favs.includes(a.id)?0:1)
+      if(nq&&!filtered.length)return <p className={cardCls+' text-sm text-slate-500'}>{`مفيش نتايج لـ «${q.trim()}». جرّب كلمة أقصر زي «بطاقة» أو «جواز».`}</p>
       if(nq||cat!=='الكل')return [...filtered].sort((a,b)=>favFirst(a)-favFirst(b)).map(renderRow)
       const favRows=filtered.filter(x=>favs.includes(x.id)),seen=new Set(favRows.map(x=>x.id)),secs=[...(favRows.length?[{name:'المفضلة',rows:favRows}]:[]),...Object.keys(SVC_CATS).map(name=>{const ids=SVC_CATS[name];const rows=ids.map(id=>filtered.find(x=>x.id===id)).filter(x=>x&&!seen.has(x.id));rows.forEach(x=>seen.add(x.id));return {name,rows}})]
       const other=filtered.filter(x=>!seen.has(x.id))
@@ -435,8 +439,8 @@ function Emergency({lang='ar',extra=[]}){
   const rest=all.filter(r=>!big.includes(r))
   const label=(n,p)=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return enE?enE.n:n}
   return <div className="space-y-3">
-    {big.length>0&&<div className="grid grid-cols-3 gap-2" data-testid="emergency-big">{big.map(([n,p])=><a key={p} href={'tel:'+p} aria-label={label(n,p)+' '+p} className="rf-press flex min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-white p-3 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><span className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand dark:text-mint"><Phone size={20}/></span><span className="text-sm font-bold">{label(n,p)}</span><span className="text-lg font-black text-brand dark:text-mint" dir="ltr">{p}</span></a>)}</div>}
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{rest.map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
+    {big.length>0&&<div className="grid grid-cols-3 gap-2" data-testid="emergency-big">{big.map(([n,p])=><a key={p} href={'tel:'+p} aria-label={label(n,p)+' '+p} className="rf-press flex min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-white p-3 text-center shadow-sm ring-1 ring-emerald/20 dark:bg-night-2"><span className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint"><Phone size={20}/></span><span className="text-sm font-bold">{label(n,p)}</span><span className="text-lg font-black text-brand dark:text-mint" dir="ltr">{p}</span></a>)}</div>}
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{rest.map(([n,p,d])=>{const enE=lang==='en'?EN_EMERGENCY[p]:null;return <a key={p} href={'tel:'+p} className="flex items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2"><div><p className="font-bold text-sm">{enE?enE.n:n}</p>{(enE?.d||d)&&<p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{enE?enE.d:d}</p>}</div><span className="flex shrink-0 items-center gap-1 rounded-xl bg-emerald/10 px-3 py-1.5 text-xs font-bold text-brand-ink dark:text-mint" dir="ltr"><Phone size={14}/>{p}</span></a>})}</div>
   </div>
 }
 
@@ -553,7 +557,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const myRefCode=cStats.referralCode||(au?.uid&&au?.email?referralCodeForUid(au.uid):'')
   const shareBase=fillInviteCode(remoteCfg?.shareMessage||'أنا بستخدم تطبيق رفيق — تطبيق مصري شامل للمصالح الحكومية، المواصلات، المصحف أوفلاين بعد أول تحميل، ورعاية الأسرة! نزّله من هنا واستخدم كود الدعوة بتاعي {CODE} عشان تاخد نقاط هدية فوراً:')
   useEffect(()=>{rememberOwnReferral(myRefCode)},[myRefCode])
-  const shareLink=withReferral(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&remoteCfg?.playStoreUrl)||SHARE_SITE,myRefCode)
+  const shareLink=withReferral(remoteCfg?.shareUrl||(remoteCfg?.playStoreEnabled&&isPlayListing(remoteCfg?.playStoreUrl)&&remoteCfg?.playStoreUrl)||SHARE_SITE,myRefCode)
   const shareApp=async()=>{try{if(window?.Capacitor?.isNativePlatform?.()){const {Share}=await import('@capacitor/share');await Share.share({title:'تطبيق رفيق',text:shareBase,url:shareLink,dialogTitle:'مشاركة تطبيق رفيق'});return}}catch{}try{if(navigator.share){await navigator.share({title:'تطبيق رفيق',text:shareBase,url:shareLink});return}}catch{}navigator.clipboard?.writeText(`${shareBase}\n${shareLink}`);setCMsg('تم نسخ رسالة المشاركة والرابط ✓')}
   const prayersOn=Object.values(nprefs.prayers||{}).filter(v=>v!=='off').length
   const frameOwned=frame=>rewardGrants.some(item=>item.kind==='frame'&&item.target===frame)
@@ -579,7 +583,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <div className="relative flex items-center gap-3.5">
             <div className="shrink-0 rounded-full ring-4 ring-white/15"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} studioAvatar={studioAvatar} studioFrame={studioFrame} isPro={profIsPro} size="md"/></div>
             <div className="min-w-0 flex-1">
-              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||cColor):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
+              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||liftForDark(cColor,nileHex())):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
               {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" title={'@'+cUsername} style={{textAlign:'start'}}>@{cUsername}</p>}
               <p className="truncate text-xs leading-5 text-white/60" dir="ltr" title={au.email} style={{textAlign:'start'}}>{au.email}</p>
             </div>
@@ -602,17 +606,17 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           // earned set is now the rule the server awards from, computed here from the stats on the doc, and every
           // earnable badge that is not earned yet renders in one locked state showing how far along it is.
           const earned=computeEarnedBadges(cStats).filter(b=>b!=='pro_supporter'&&BADGE_DEFS[b])
-          const locked=EARNED_BADGE_IDS.filter(b=>!earned.includes(b))
+          const locked=EARNED_BADGE_IDS.filter(b=>!earned.includes(b)&&BADGE_DEFS[b])
           const progressOf=b=>{const rule=EARNED_BADGE_PROGRESS[b];if(!rule)return'';return Math.min(Number(cStats[rule.stat]||0),rule.target)+'/'+rule.target}
           // With nothing earned yet the row would be five counters at zero, which reads as a scoreboard rather than an
           // invitation. It shows the one badge the member is closest to instead, so the first thing they read is the
           // next thing they can do.
-          const nextUp=locked.slice().sort((a,b)=>{const ra=Number(cStats[EARNED_BADGE_PROGRESS[a].stat]||0)/EARNED_BADGE_PROGRESS[a].target,rb=Number(cStats[EARNED_BADGE_PROGRESS[b].stat]||0)/EARNED_BADGE_PROGRESS[b].target;return rb-ra})[0]
+          const nextUp=locked.slice().sort((a,b)=>{const pa=EARNED_BADGE_PROGRESS[a]||{},pb=EARNED_BADGE_PROGRESS[b]||{};const ra=Number(cStats[pa.stat]||0)/(pa.target||1),rb=Number(cStats[pb.stat]||0)/(pb.target||1);return rb-ra})[0]
           const proUntil=profIsPro&&profProUntil?dmyOf(Date.parse(profProUntil)):''
           const proLabel=/تجريب|trial/i.test(String(profPackage||''))?`تجربة حتى ${proUntil}`:`رفيق برو · حتى ${proUntil}`
           return <div className="border-b border-line px-4 py-3 dark:border-night-line">
             <p className="mb-1.5 text-[12px] font-bold text-slate-500 dark:text-slate-400">{en?'Badges':'الشارات'}</p>
-            {!earned.length&&<p className="mb-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">الشارة الجاية: {BADGE_DEFS[nextUp].label} · <span dir="ltr">{progressOf(nextUp)}</span></p>}
+            {!earned.length&&BADGE_DEFS[nextUp]&&<p className="mb-1.5 text-xs font-bold text-slate-500 dark:text-slate-400">الشارة الجاية: {BADGE_DEFS[nextUp].label} · <span dir="ltr">{progressOf(nextUp)}</span></p>}
             <div className="flex flex-wrap gap-1.5">{earned.map(b=><span key={b} className={'rounded-full px-2 py-0.5 text-xs font-bold '+BADGE_DEFS[b].color}>{BADGE_DEFS[b].label}</span>)}{!!earned.length&&locked.map(b=><span key={b} title={BADGE_DEFS[b].label+' — لسه'} className="rounded-full border border-dashed border-line px-2 py-0.5 text-xs font-bold text-slate-500 dark:border-night-line dark:text-slate-400">{BADGE_DEFS[b].label} · <span dir="ltr">{progressOf(b)}</span></span>)}{proUntil&&<span className="rounded-full bg-nile px-2 py-0.5 text-xs font-bold text-brass dark:bg-brass dark:text-nile">{proLabel}</span>}</div>
           </div>
         })()}
@@ -716,7 +720,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-xs text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
-          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv||avatarOwned(a.id)),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg still avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 inline-flex items-center gap-0.5 rounded bg-nile px-1 text-[8px] font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
+          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv||avatarOwned(a.id)),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg still avatarId={a.id} frameId={cFrame} isPro={a.proOnly} size="sm"/>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 inline-flex items-center gap-0.5 rounded bg-nile px-1 text-xs font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
         </div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)}} className={'rounded-xl px-2.5 py-1.5 text-xs font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
         {studioAssets.length>0&&<div className="space-y-3">
@@ -1679,7 +1683,7 @@ export default function SuperApp({theme,setTheme}){
         </div>
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{t('fbBody')}</p>
         <div className="grid grid-cols-1 gap-2">
-          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);if(remoteCfg?.playStoreUrl)window.open(remoteCfg.playStoreUrl,'_blank','noreferrer');else openPortal('suggest')}} className="rf-press w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{t('fbRate')}</button>
+          <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);if(isPlayListing(remoteCfg?.playStoreUrl))window.open(remoteCfg.playStoreUrl,'_blank','noreferrer');else openPortal('suggest')}} className="rf-press w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{t('fbRate')}</button>
           <button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);openPortal('suggest')}} className="rf-press w-full rounded-2xl border border-softgray bg-cream py-2.5 text-xs font-bold text-nile dark:border-night-line dark:bg-night dark:text-mint">{t('fbContact')}</button>
           {!IS_PLAY_BUILD&&<button onClick={()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(true)}} className="rf-press w-full rounded-2xl border border-brass/40 bg-brass/10 py-2.5 text-xs font-bold text-amber-900 dark:text-brass">{t('fbSupport')}</button>}
         </div>

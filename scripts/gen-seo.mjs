@@ -109,9 +109,20 @@ function feesSection(s) {
     : basisText && rows.every(f => f.state === 'current')
       ? `<p class="note">الأرقام دي من ${esc(basisText)} على موقع ${esc(authority)}${readOn}${sourceLink}</p>`
       : `<p class="note">الأرقام دي من صفحة ${esc(String(s.source || '').trim())}${readOn}${sourceLink}</p>`
-  const caveat = rows.some(f => f.state !== 'current')
-    ? 'الأرقام دي منشورة على صفحة الجهة، والصفحة نفسها مش مؤرخة، فاتأكد من الرسم عند الجهة قبل الدفع.'
-    : 'كل الأرقام دي منشورة على الجهة الرسمية، وأي تغيير معلن بعد كده ومش منشور على موقعها مش داخل فيها.'
+  // A tariff that came into force on a day is a third case, and the page names it rather than filing it under one of
+  // the other two. «سارية من» is a claim about the tariff; it says nothing about when the page was edited, and the
+  // sentence keeps saying the page carries no update stamp so a reader is not left to assume one. Only a set of rows
+  // that all carry the same effective date earns the sentence: two different dates would mean two tariffs.
+  const effectiveDates = [...new Set(rows.filter(f => f.state === 'current' && f.sourceDateKind === 'effective')
+    .map(f => String(f.sourceDate || '').trim()).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)))]
+  const inForceFrom = effectiveDates.length === 1 && rows.every(f => f.state === 'current' && f.sourceDateKind === 'effective' && String(f.sourceDate || '').trim() === effectiveDates[0])
+    ? effectiveDates[0]
+    : ''
+  const caveat = inForceFrom
+    ? `التعريفة دي سارية من ${esc(dmy(inForceFrom))}، والصفحة نفسها مش منزّلة تاريخ تحديث، فاتأكد من الرسم عند الجهة قبل الدفع.`
+    : rows.some(f => f.state !== 'current')
+      ? 'الأرقام دي منشورة على صفحة الجهة، والصفحة نفسها مش مؤرخة، فاتأكد من الرسم عند الجهة قبل الدفع.'
+      : 'كل الأرقام دي منشورة على الجهة الرسمية، وأي تغيير معلن بعد كده ومش منشور على موقعها مش داخل فيها.'
   const withheld = all.length > rows.length ? '<p class="note">فيه بنود تانية على الصفحة من غير رقم منشور، فسأل الجهة عنها.</p>' : ''
   return `<h2>الرسوم</h2><ul>${rows.map(f => `<li>${esc(f.label)}: ${esc(f.price)}</li>`).join('')}</ul>${provenance}<p class="note">${caveat}</p>${withheld}`
 }

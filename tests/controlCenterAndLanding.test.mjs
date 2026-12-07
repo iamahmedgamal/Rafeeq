@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { dashboardReport, publicPaymentRow, publicTicketRow, publicUserRow } from '../src/admin/reportExport.js'
 import { resolveLandingSettings } from '../src/site/settings.js'
+import { PLAY_LISTING_URL } from '../src/utils/releases.js'
 
 const apk = 'https://downloads.example.test/rafeeq.apk'
 const play = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
@@ -13,6 +14,22 @@ test('landing uses the approved download configuration with an HTTPS fallback', 
   const legacy = resolveLandingSettings({ apkUrl: apk, playStoreUrl: play }, null, 'en', '')
   assert.equal(legacy.playStoreUrl, play)
   assert.equal(resolveLandingSettings({ apkUrl: 'javascript:alert(1)' }, null, 'ar', 'http://example.test/file').apkUrl, undefined)
+})
+
+test("the Play badge only links to this app's own listing, and falls back to the soon line for anything else", () => {
+  const listing = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
+  const playUrlFor = url => resolveLandingSettings({ apkUrl: apk, playStoreUrl: url }, null, 'ar', apk).playStoreUrl
+  assert.equal(listing, PLAY_LISTING_URL, 'the listing releases.js names and the one settings.js accepts have drifted apart')
+  assert.equal(playUrlFor(listing), listing)
+  assert.equal(playUrlFor(listing + '&hl=ar'), listing + '&hl=ar')
+  for (const wrong of [
+    'https://example.com/rafeeq',
+    'https://play.google.com/store/apps/details?id=com.someone.else',
+    'https://play.google.com.evil.test/store/apps/details?id=eg.rafeeq.app',
+    'https://play.google.com/store/search?q=rafeeq',
+    'https://evil.test/?next=https://play.google.com/store/apps/details?id=eg.rafeeq.app',
+    'http://play.google.com/store/apps/details?id=eg.rafeeq.app',
+  ]) assert.equal(playUrlFor(wrong), '', 'the store button must not open ' + wrong)
 })
 
 test('landing reflects languages, complete FAQ translations and the mockup switch', () => {

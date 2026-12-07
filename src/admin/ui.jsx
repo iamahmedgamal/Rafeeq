@@ -55,7 +55,7 @@ const TONES = {
   pro: 'bg-brass/15 text-brass-deep dark:text-brass'
 }
 export function Badge({ tone = 'neutral', children, className = '' }) {
-  return <span className={cx('inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold', TONES[tone], className)}>{children}</span>
+  return <span className={cx('inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold', TONES[tone], className)}>{children}</span>
 }
 
 const nf = new Intl.NumberFormat('en-US')
@@ -183,7 +183,7 @@ export function ColumnChart({ data, height = 168, label = '', valueLabel = '', e
   return (
     <figure className="relative" aria-label={label}>
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" dir="ltr">
-        {[...new Set(ticks)].map(t => <g key={t}><line x1={padL} x2={W} y1={y(t)} y2={y(t)} className="stroke-line dark:stroke-night-line" strokeWidth="1" /><text x={padL - 6} y={y(t) + 3} textAnchor="end" className="fill-slate-400 text-[10px]">{fmtNum(t)}</text></g>)}
+        {[...new Set(ticks)].map(t => <g key={t}><line x1={padL} x2={W} y1={y(t)} y2={y(t)} className="stroke-line dark:stroke-night-line" strokeWidth="1" /><text x={padL - 6} y={y(t) + 3} textAnchor="end" className="fill-slate-400 text-xs">{fmtNum(t)}</text></g>)}
         {data.map((d, i) => {
           const h = Math.max(d.y ? 2 : 0, H - padB - y(d.y))
           const x = padL + i * bw + gap / 2
@@ -194,7 +194,7 @@ export function ColumnChart({ data, height = 168, label = '', valueLabel = '', e
             </g>
           )
         })}
-        {data.map((d, i) => (i % Math.ceil(data.length / 6) === 0 || i === data.length - 1) && <text key={'l' + d.x} x={padL + i * bw + bw / 2} y={H - 6} textAnchor="middle" className="fill-slate-400 text-[10px]">{String(d.x).slice(5)}</text>)}
+        {data.map((d, i) => (i % Math.ceil(data.length / 6) === 0 || i === data.length - 1) && <text key={'l' + d.x} x={padL + i * bw + bw / 2} y={H - 6} textAnchor="middle" className="fill-slate-400 text-xs">{String(d.x).slice(5)}</text>)}
       </svg>
       {hover !== null && (
         <div className="pointer-events-none absolute top-0 z-10 rounded-lg border border-line bg-white px-2.5 py-1.5 text-xs shadow-lg dark:border-night-line dark:bg-night" style={{ left: `${Math.min(78, Math.max(4, (hover / data.length) * 100))}%` }}>
@@ -233,7 +233,7 @@ export function Field({ label, hint, children }) {
     <label className="block">
       <span className="mb-1.5 block text-xs font-semibold text-nile dark:text-slate-200">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-[11px] leading-5 text-slate-500 dark:text-slate-400">{hint}</span>}
+      {hint && <span className="mt-1 block text-xs leading-5 text-slate-500 dark:text-slate-400">{hint}</span>}
     </label>
   )
 }

@@ -149,7 +149,11 @@ test('electricity rows carry the regulator page and are undated, and the dead Ar
   const r=row('electricity-tariff')
   assert(r.fees.length>=16,'the sixteen tariff rows are missing')
   for(const f of r.fees){
-    assert.equal(f.state,'undated','the tariff page carries no update date, so no row is marked current')
+    // The page publishes the month its tariff took effect, so the rows are current and dated by that. What it does
+    // not carry is an update stamp, and no row may claim one: the date is the tariff's, not the page's.
+    assert.equal(f.state,'current','the tariff page publishes an effective date, so its rows are current')
+    assert.equal(f.sourceDate,'2026-04-01','the row lost the day the tariff took effect')
+    assert.equal(f.sourceDateKind,'effective','the row is dated by the tariff taking effect, not by a page update')
     assert(/egyptera\.org\/en\/TarrifApril2026\.aspx/.test(f.source||''),'the row does not open the regulator page: '+f.price)
     assert.equal(f.sourceKind,'official','the regulator page is the source kind')
   }
@@ -163,7 +167,10 @@ test('water rows carry the regulator calculator, are undated, and the record say
   assert(r.fees.length>=13,'the thirteen water rows are missing')
   for(const f of r.fees){
     assert.equal(f.state,'undated','the calculator has no update date, so no row is marked current')
-    assert(/sys\.ewra\.gov\.eg\/bill-calc/.test(f.source||''),'the row does not open the calculator: '+f.price)
+    // The calculator prints no tariff, so the row no longer offers it as a tariff page: a link that opens an empty
+    // calculator spends the reader's trust to prove nothing. The row says in words where the numbers came from.
+    assert.equal(f.source||'','','the row still cites the calculator as a tariff page: '+f.price)
+    assert(/حاسبة الجهاز الرسمية/.test(f.verdictText||''),'the row does not say the figures come from the calculator: '+f.price)
     assert.equal(f.sourceKind,'official','the regulator calculator is the source kind')
   }
   assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
