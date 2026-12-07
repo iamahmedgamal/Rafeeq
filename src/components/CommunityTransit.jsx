@@ -330,7 +330,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           <div className="space-y-1">
             <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">{isEn ? 'Service class (optional):' : 'فئة الخدمة (اختياري):'}</label>
             <select className={inp} value={form.serviceClass} onChange={e => setForm({ ...form, serviceClass: e.target.value })}>
-              <option value="">{isEn ? 'Not specified' : 'غير محددة'}</option>
+              <option value="">{isEn ? 'No preference' : 'بدون تحديد'}</option>
               {(selectedMode === 'intercity' ? ['اقتصادي','مكيف','سياحي','VIP','رجال أعمال','مميز'] : selectedMode === 'train' ? ['ثالثة تهوية','ثالثة مكيفة','ثانية مكيفة','أولى مكيفة','VIP','نوم'] : selectedMode === 'bus' ? ['عادي','مكيف','ميني باص','مميز'] : ['عادي','مكيف','مميز']).map(x => <option key={x} value={x}>{x}</option>)}
             </select>
           </div>

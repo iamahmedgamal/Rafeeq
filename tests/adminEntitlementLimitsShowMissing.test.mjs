@@ -5,31 +5,34 @@ import {entitlementIssues} from '../src/utils/entitlements.js'
 
 // A stored entitlement policy can be missing one of the eleven keys. The preview printed the label, a separator and
 // nothing, and the confirmation the owner approves printed the label, a colon and nothing, which reads as zero or as
-// a field still to be filled. The screen now names that state, and it does it in both places from one formatter.
+// a field still to be filled. A missing limit is neither: it renders no row at all, in both places, from one formatter,
+// and a real zero still prints as 0.
 const source=readFileSync(new URL('../src/admin/AdminLiveSettings.jsx',import.meta.url),'utf8')
 
-test('one formatter decides what a missing limit reads as',()=>{
-  assert.match(source,/const shownLimit=v=>v===''\|\|v===null\|\|v===undefined\|\|!Number\.isFinite\(Number\(v\)\)\?'غير محدد':String\(v\)/,'an empty string is not a zero')
+test('one formatter decides that a missing limit is not text and not a zero',()=>{
+  assert.match(source,/const shownLimit=v=>v===''\|\|v===null\|\|v===undefined\|\|!Number\.isFinite\(Number\(v\)\)\?null:String\(v\)/,'an empty string is not a zero, and a missing limit is not a placeholder word')
+  assert.ok(!source.includes('غير محدد'),'the screen no longer prints a placeholder for a missing limit')
 })
 
-test('the preview names a missing limit instead of leaving the separator bare',()=>{
-  assert.match(source,/<li key=\{key\}>\{fields\[key\]\} · \{shownLimit\(draft\[key\]\)\}<\/li>/)
+test('the preview drops the row for a missing limit instead of leaving the separator bare',()=>{
+  assert.match(source,/Object\.keys\(fields\)\.filter\(key=>shownLimit\(draft\[key\]\)!==null\)\.map\(key=><li key=\{key\}>\{fields\[key\]\} · \{shownLimit\(draft\[key\]\)\}<\/li>\)/,'a missing limit renders no row')
   assert.ok(!source.includes('{fields[key]} · {draft[key]}'),'the bare value is gone from the preview')
 })
 
-test('the publish confirmation names a missing limit too',()=>{
-  assert.match(source,/\{label\}: \{shownLimit\(review\?\.value\?\.\[key\]\)\}/)
+test('the publish confirmation drops the row for a missing limit too',()=>{
+  assert.match(source,/Object\.entries\(fields\)\.filter\(\(\[key\]\)=>shownLimit\(review\?\.value\?\.\[key\]\)!==null\)\.map\(\(\[key,label\]\)=><span className="block" key=\{key\}>\{label\}: \{shownLimit\(review\?\.value\?\.\[key\]\)\}<\/span>\)/,'a missing limit renders no row in the confirmation')
   assert.ok(!source.includes('{label}: {review?.value?.[key]}'),'the bare value is gone from the confirmation')
 })
 
-test('a zero is still shown as zero, not as missing',()=>{
-  const shownLimit=v=>v===''||v===null||v===undefined||!Number.isFinite(Number(v))?'غير محدد':String(v)
+test('a zero is still shown as zero, and a missing value is never read as one',()=>{
+  const shownLimit=v=>v===''||v===null||v===undefined||!Number.isFinite(Number(v))?null:String(v)
   assert.equal(shownLimit(0),'0','0 is a real limit')
   assert.equal(shownLimit('0'),'0')
   assert.equal(shownLimit(12),'12')
-  assert.equal(shownLimit(undefined),'غير محدد')
-  assert.equal(shownLimit(null),'غير محدد','null is not zero')
-  assert.equal(shownLimit(''),'غير محدد','an empty string is not zero')
+  assert.equal(shownLimit(undefined),null)
+  assert.equal(shownLimit(null),null,'null is not zero')
+  assert.equal(shownLimit(''),null,'an empty string is not zero')
+  assert.notEqual(shownLimit(0),null,'a real zero is never dropped')
 })
 
 test('the versions count line reads as a sentence',()=>{

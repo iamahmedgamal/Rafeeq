@@ -445,13 +445,13 @@ function FeeBlock({ f }) {
         {f.unsure && <span data-testid="school-fee-unsure" className="inline-flex items-center gap-1 rounded-lg bg-amber-200/70 px-1.5 py-0.5 text-xs text-amber-950 dark:bg-amber-900/60 dark:text-amber-100"><AlertTriangle size={11} aria-hidden="true" />{UNCONFIRMED_LABEL}{f.date ? <> · <bdi dir="ltr">{dmy(f.date)}</bdi></> : null}</span>}
       </p>
       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs opacity-90">
-        <CalendarDays size={12} className="shrink-0" aria-hidden="true" />
-        <span>{f.year ? <>العام الدراسي <bdi dir="ltr">{f.year}</bdi></> : 'العام الدراسي غير محدد'}</span>
+        {f.year && <><CalendarDays size={12} className="shrink-0" aria-hidden="true" />
+        <span>العام الدراسي <bdi dir="ltr">{f.year}</bdi></span></>}
         {f.stale && <span className="font-bold text-red-700 dark:text-red-300">قديمة</span>}
         {f.date && <span>· آخر تحديث للصفحة <bdi dir="ltr">{dmy(f.date)}</bdi></span>}
       </p>
       <p className="mt-1 text-xs">
-        المصدر: {f.sourceUrl ? <a href={f.sourceUrl} target="_blank" rel="noreferrer" className="font-bold underline">{f.source || 'المصدر'}</a> : (f.source || 'غير محدد')} · آخر مصروفات معروفة، <b>راجع المدرسة</b> للتأكيد
+        المصدر: {f.sourceUrl ? <a href={f.sourceUrl} target="_blank" rel="noreferrer" className="font-bold underline">{f.source || 'المصدر'}</a> : 'الرقم ده من رصد رفيق، والمدرسة مش ناشرة مصدر على صفحتها'} · آخر مصروفات معروفة، <b>راجع المدرسة</b> للتأكيد
       </p>
       {(f.byGrade.length > 0 || f.notes.length > 0) && (
         <details className="mt-1.5 text-xs">

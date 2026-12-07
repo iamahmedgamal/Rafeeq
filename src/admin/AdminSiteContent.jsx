@@ -24,7 +24,7 @@ function changes(before, after) {
 function Value({ value, kind }) {
   if (!value) return <p className="text-xs">{kind === 'feature' ? 'بدون تعديل. النص الأصلي هو اللي بيظهر.' : 'بدون ملاحظة إضافية.'}</p>
   if (kind === 'feature') return <div className="space-y-2 text-xs leading-5">{Object.entries(COPY_FIELDS).map(([key, label]) => <p key={key}><b>{label}: </b><span dir={key.endsWith('En') ? 'ltr' : undefined}>{value[key] || 'النص الأصلي'}</span></p>)}</div>
-  return <div className="space-y-2 text-xs leading-5"><p>{value.note}</p><p>تاريخ المراجعة: <bdi>{dmy(value.reviewedAt)}</bdi></p>{value.source ? <a href={value.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a> : <p>المصدر غير محدد.</p>}</div>
+  return <div className="space-y-2 text-xs leading-5"><p>{value.note}</p><p>تاريخ المراجعة: <bdi>{dmy(value.reviewedAt)}</bdi></p>{value.source ? <a href={value.source} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a> : <p>المراجعة دي مش مسجلة بمصدر.</p>}</div>
 }
 function Review({ proposal, current, busy, ready, message, close, confirm }) {
   const ref = useModal(!!proposal, close)

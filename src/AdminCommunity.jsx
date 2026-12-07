@@ -391,7 +391,7 @@ export default function AdminCommunity({ onInspectUser }) {
               {commentHistory[p.id]?.open&&<section aria-label="سجل تعليقات المنشور" className="space-y-2 rounded-xl border border-line p-3">
                 <p className="text-slate-500">سجل للإدارة فقط.50 تعليق في الدفعة بترتيب الهوية، مش الأحدث، بما فيها اللي من غير تاريخ. العرض ده مش بيعيد نشر أي تعليق.</p>
                 {(commentHistory[p.id].rows||[]).map(c=><article key={c.id} className="rounded-lg bg-slate-50 p-3 dark:bg-night">
-                  <p className="font-bold"><bdi>{c.authorName||c.authorUsername||c.uid}</bdi> · <span title={c.status||''}>{c.status?codeLabel(COMMUNITY_STATUS_LABELS,c.status):'غير محدد'}</span>{c.deletedByUser&&<span> · حذفه المستخدم</span>}</p>
+                  <p className="font-bold"><bdi>{c.authorName||c.authorUsername||c.uid}</bdi> · <span title={c.status||''}>{c.status?codeLabel(COMMUNITY_STATUS_LABELS,c.status):null}</span>{c.deletedByUser&&<span> · حذفه المستخدم</span>}</p>
                   {c.parentCommentId&&<p className="text-slate-500">رد على تعليق: <bdi>{c.parentCommentId}</bdi></p>}
                   <p dir="auto" className="whitespace-pre-wrap break-words">{c.body}</p>
                   {!['deleted','deleted_by_user'].includes(c.status)&&!c.deletedByUser&&<button type="button" className="mt-2 font-bold text-brand underline" disabled={commentSaving} onClick={()=>setEditComment({postId:p.id,id:c.id,body:c.body,expectedBody:c.body})}>تعديل التعليق</button>}
@@ -433,7 +433,7 @@ export default function AdminCommunity({ onInspectUser }) {
               </div>
             </div>
           ))}
-          <details className={card+' space-y-2 text-xs'}><summary className="cursor-pointer font-bold">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30 ({legacyReports.length})</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'} · منشور: {r.postId||'غير محدد'}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
+          <details className={card+' space-y-2 text-xs'}><summary className="cursor-pointer font-bold">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30 ({legacyReports.length})</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'}{r.postId?' · منشور: '+r.postId:''}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
           {dataLoaded&&!reports.length && <p className={card + ' text-xs text-slate-500'}>مفيش بلاغات محتوى في القراءة المؤكدة دي.</p>}
         </div>
       )}
