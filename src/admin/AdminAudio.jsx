@@ -3,13 +3,16 @@
 // path still live in Admin.jsx: this receives the values and setters the section already used, and
 // calls saveAllSettings, which opens the same review dialog as before. No behaviour change.
 import {ADHKAR_CATS} from '../data/worship'
+import { AUDIO_SETTINGS_UNREAD, AUDIO_SUMMARY_UNREAD, audioSettingsKnown } from './audioSettingsState.js'
 import {APP_TONES,ADHAN_STYLES,PRAYER_VOICES,SMART_NOTIF_CATEGORIES,DEFAULT_SMART_TEMPLATES,pickAdviceTemplates,previewAdhanSound,previewRafeeqChime} from '../utils/notificationPrefs'
 
-export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,setAdvEnabled,advMax,setAdvMax,advQuietOn,setAdvQuietOn,advQuietFrom,setAdvQuietFrom,advQuietTo,setAdvQuietTo,advCats,setAdvCats,defaultPrayerStyle,setDefaultPrayerStyle,defaultAppTone,setDefaultAppTone,prayerAudioOverrides,setPrayerAudioOverrides,disabledTones,setDisabledTones,radioOverride,setRadioOverride,customAdhkar,setCustomAdhkar,newDhikrCat,setNewDhikrCat,newDhikrText,setNewDhikrText,newDhikrRef,setNewDhikrRef,newDhikrCount,setNewDhikrCount,newTplTitle,setNewTplTitle,newTplCat,setNewTplCat,newTplHour,setNewTplHour,newTplMin,setNewTplMin,newTplWeekday,setNewTplWeekday,newTplTab,setNewTplTab,newTplBody,setNewTplBody,updNoticeOn,setUpdNoticeOn,updText,setUpdText,saveAllSettings,inp,btn,card}){
+export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,setAdvEnabled,advMax,setAdvMax,advQuietOn,setAdvQuietOn,advQuietFrom,setAdvQuietFrom,advQuietTo,setAdvQuietTo,advCats,setAdvCats,defaultPrayerStyle,setDefaultPrayerStyle,defaultAppTone,setDefaultAppTone,prayerAudioOverrides,setPrayerAudioOverrides,disabledTones,setDisabledTones,radioOverride,setRadioOverride,customAdhkar,setCustomAdhkar,newDhikrCat,setNewDhikrCat,newDhikrText,setNewDhikrText,newDhikrRef,setNewDhikrRef,newDhikrCount,setNewDhikrCount,newTplTitle,setNewTplTitle,newTplCat,setNewTplCat,newTplHour,setNewTplHour,newTplMin,setNewTplMin,newTplWeekday,setNewTplWeekday,newTplTab,setNewTplTab,newTplBody,setNewTplBody,updNoticeOn,setUpdNoticeOn,updText,setUpdText,saveAllSettings,inp,btn,card,settingsState}){
+  const known = audioSettingsKnown(settingsState)
   return (<div className="space-y-4">
+            {!known && <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs font-bold leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">{AUDIO_SETTINGS_UNREAD}</p>}
             <div className={card+' space-y-3'}>
               <h2 className="font-bold text-sm">إدارة أصوات الأذان ونغمات الإشعارات</h2>
-              <p className="rounded-xl bg-paper p-2.5 text-xs leading-6 dark:bg-night" role="status">ملخص: {smartTemplates.filter(t=>t.enabled!==false).length} قالب مفعّل من {smartTemplates.length} · الحد {advEnabled?advMax:0} نصيحة يوميًا{advQuietOn?` · ساعات الهدوء ${advQuietFrom} إلى ${advQuietTo}`:''}. دي إعدادات القوالب، والجدولة الفعلية بتحصل على كل جهاز، ومش بتظهر هنا.</p>
+              <p className="rounded-xl bg-paper p-2.5 text-xs leading-6 dark:bg-night" role="status">{known ? <>ملخص: {smartTemplates.filter(t=>t.enabled!==false).length} قالب مفعّل من {smartTemplates.length} · الحد {advEnabled?advMax:0} نصيحة يوميًا{advQuietOn?` · ساعات الهدوء ${advQuietFrom} إلى ${advQuietTo}`:''}. دي إعدادات القوالب، والجدولة الفعلية بتحصل على كل جهاز، ومش بتظهر هنا.</> : AUDIO_SUMMARY_UNREAD}</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-bold">نمط تنبيه الصلاة الافتراضي للمستخدمين الجدد:</label>
@@ -46,7 +49,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                 </div>
               </div>
               <div><label className="mb-1 block text-xs font-bold">رابط إذاعة القرآن البديل (اختياري):</label><input className={inp} dir="ltr" value={radioOverride} onChange={e=>setRadioOverride(e.target.value)} placeholder="https://..."/></div>
-              <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('إعدادات الأصوات والإشعارات')}>حفظ إعدادات الأصوات والإشعارات</button>
+              <button className={btn+' bg-brand text-white'} disabled={!known} onClick={()=>saveAllSettings('إعدادات الأصوات والإشعارات')}>حفظ إعدادات الأصوات والإشعارات</button>
             </div>
 
             <div className={card+' space-y-3'}>
@@ -139,7 +142,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   setNewTplTitle('');setNewTplBody('')
                 }} className={btn+' bg-nile text-white text-xs'}>+ إضافة للقوالب الذكية</button>
               </div>
-              <button className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('قوالب الإشعارات الذكية')}>حفظ ومزامنة قوالب الإشعارات الذكية</button>
+              <button className={btn+' bg-brand text-white'} disabled={!known} onClick={()=>saveAllSettings('قوالب الإشعارات الذكية')}>حفظ ومزامنة قوالب الإشعارات الذكية</button>
             </div>
 
             <div className={card+' space-y-3'}>
@@ -159,7 +162,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   setCustomAdhkar(p=>[...p,{id:'dhk_'+Date.now(),cat:newDhikrCat,text:newDhikrText.trim(),count:Math.max(1,Number(newDhikrCount)||1),ref:newDhikrRef.trim()||'أذكار رفيق'}])
                   setNewDhikrText('');setNewDhikrRef('');setNewDhikrCount('1')
                 }} className={btn+' bg-nile text-white text-xs'}>+ إضافة الذكر للقائمة</button>
-                <button type="button" onClick={()=>saveAllSettings('الأذكار السحابية')} className={btn+' bg-brand text-white text-xs'}>حفظ ونشر الأذكار السحابية ({customAdhkar.length})</button>
+                <button type="button" disabled={!known} onClick={()=>saveAllSettings('الأذكار السحابية')} className={btn+' bg-brand text-white text-xs'}>حفظ ونشر الأذكار السحابية ({customAdhkar.length})</button>
               </div>
               {customAdhkar.length>0&&<div className="max-h-48 space-y-1.5 overflow-y-auto pt-1">
                 {customAdhkar.map(item=>(
