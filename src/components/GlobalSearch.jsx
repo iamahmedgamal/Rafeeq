@@ -21,7 +21,7 @@ const GROUP_ICONS = {
 const lsGet = (k, f) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? f } catch { return f } }
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
 
-const PER_GROUP = 6
+const PER_GROUP = 5
 
 import { answerRouteQuery } from '../utils/routePlanner'
 import RouteAnswerCard from './RouteAnswerCard'
@@ -62,7 +62,35 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
   const routeAnswer = useMemo(
     () => (queryKey.length >= 4 ? answerRouteQuery(q, { originPoint }) : null),
     [q, queryKey, originPoint])
-  const groups = useMemo(() => groupGlobalResults(results, { perGroup: PER_GROUP }), [results])
+  // The same record often arrives twice from two sources, and a section that matched on one weak word
+  // should not sit above one that matched the query exactly. Rank on the title, merge duplicates on the
+  // title plus where the row goes, then order the sections by their best row.
+  const rankOf = record => {
+    const title = foldSearchText(record.title || '')
+    if (!queryKey) return 3
+    if (title === queryKey) return 0
+    if (title.startsWith(queryKey)) return 1
+    if (title.includes(queryKey)) return 2
+    return 3
+  }
+  const dedupeKey = record => [foldSearchText(record.title || ''), record.tab || '', (record.intent && (record.intent.serviceId || record.intent.sub || record.intent.query)) || ''].join('|')
+  const ranked = useMemo(() => {
+    const seen = new Set(), out = []
+    for (const record of results) { const key = dedupeKey(record); if (seen.has(key)) continue; seen.add(key); out.push(record) }
+    return out
+  }, [results])
+  const [expanded, setExpanded] = useState(() => new Set())
+  useEffect(() => { setExpanded(new Set()) }, [queryKey])
+  const groups = useMemo(() => {
+    const sortItems = g => ({ ...g, items: g.items.slice().sort((a, b) => rankOf(a) - rankOf(b)) })
+    const base = groupGlobalResults(ranked, { perGroup: PER_GROUP }).map(sortItems)
+    const wide = groupGlobalResults(ranked, { perGroup: 200 }).map(sortItems)
+    const byGroup = new Map(wide.map(g => [g.group, g]))
+    const best = g => g.items.reduce((min, record) => Math.min(min, rankOf(record)), 3)
+    return base
+      .map(g => expanded.has(g.group) && byGroup.get(g.group) ? { ...byGroup.get(g.group), overflow: 0 } : g)
+      .sort((a, b) => best(a) - best(b) || b.items.length - a.items.length)
+  }, [ranked, queryKey, expanded])
   // Flattened display order for keyboard navigation and Enter-picks-first.
   const flat = useMemo(() => groups.flatMap(g => g.items), [groups])
   // A query that finds nothing gets a way forward instead of a wall: rows that do exist once the weakest
@@ -124,7 +152,7 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
     {searching && <div className="rounded-2xl border border-line bg-white p-2 dark:border-night-line dark:bg-night-2">
       {routeAnswer && <div className="px-1 pb-2"><RouteAnswerCard answer={routeAnswer} onPickCandidate={name => { setQ(name); input.current?.focus() }} /></div>}
       <p role="status" className={results.length ? 'sr-only' : 'px-3 py-2 text-sm text-slate-600 dark:text-slate-300'}>
-        {results.length ? countLine(results.length, groups.length, lang) : egyptSchools === null && egyptRequested.current ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : t('noResults')}</p>
+        {results.length ? countLine(ranked.length, groups.length, lang) : egyptSchools === null && egyptRequested.current ? (en ? 'One moment, loading the school directory…' : 'ثانية واحدة، بيحمّل دليل المدارس…') : t('noResults')}</p>
       {!!fallback && (fallback.suggestions.length > 0 || fallback.action) && <div className="px-1 pb-2">
         {fallback.suggestions.length > 0 && <>
           <p className="px-2 pb-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{en ? `Did you mean «${fallback.label || fallback.query}»?` : `تقصد «${fallback.label || fallback.query}»؟`}</p>
@@ -152,6 +180,7 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
             <p className="flex items-center gap-1.5 px-3 pt-2 text-xs font-extrabold text-slate-500 dark:text-slate-400">
               <Icon size={12} aria-hidden="true" />{searchGroupLabel(g.group, lang)}
               {g.overflow > 0 && <span className="font-bold text-slate-400">· {countOthers(g.overflow, lang)}</span>}
+              {g.overflow > 0 && <button type="button" onMouseDown={e => e.preventDefault()} onClick={() => setExpanded(prev => { const next = new Set(prev); next.add(g.group); return next })} className="ms-auto min-h-9 shrink-0 rounded-lg px-2 text-xs font-bold text-brand dark:text-mint">{en ? 'See all results' : 'شوف كل النتائج'}</button>}
             </p>
             <ul>{g.items.map(record => {
               optionIdx++
