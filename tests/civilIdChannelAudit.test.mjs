@@ -230,3 +230,9 @@ test('universal-health rows open the contribution page, stay undated, and the no
   assert(/مش بيحسب المبلغ/.test(r.note),'the note does not say the app shows the rate and does not compute the amount')
   assert.equal(r.checkedAt,'2026-12-07')
 })
+test('gafi note carries the percentage fees the list will not show',()=>{
+  const r=row('gafi-company')
+  for(const line of ['• تصديق نقابة المحامين للشركات: ١٪','• توثيق عقد الشركة: ٠٫٢٥٪','• إصدار أسهم للمساهمة والتوصية بالأسهم: ٠٫٠٥٪','• شهادة مزاولة النشاط: ٠٫٢٪'])
+    assert(r.note.includes(line),'the note is missing the ladder line: '+line)
+  assert(/مش بيحسب إجمالي/.test(r.note),'the note does not say the app shows the fees and does not compute a total')
+})
