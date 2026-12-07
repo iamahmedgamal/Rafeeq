@@ -33,7 +33,7 @@ test('changing a fee or an option price is refused without an openable link, and
     serviceDraft({ ...form, source: 'من الموقع' }, null)
     assert.fail('should have thrown')
   } catch (error) {
-    assert.match(error.message, /حط لينك السعر في المصدر/)
+    assert.match(error.message, /حطه في قائمة المصادر أو في خانة المصدر/)
     assert.match(error.message, /أو سيب السعر زي ما هو/)
   }
 })
@@ -78,12 +78,13 @@ test('the screen opens the source instead of printing a link as text', () => {
   assert.match(line, /:cur\.contentEdit\.source\}/)
 })
 
-test('a fee edit with the link in the sources list passes, exactly as one typed in the source field', () => {
-  // His ruling: the rule protects provenance, not which input the link arrived in.
-  const draft = serviceDraft({ ...form, source: 'من الموقع', sources: 'بوابة مصر الرقمية|https://www.gov.eg/passport', fees: 'تجديد:600' }, null)
-  assert.ok(draft.changed.includes('fees'))
-  assert.equal(draft.patch.fees[0].price, '600')
-  // And a sources line that is not a link does not open the door: the sources list is validated first, so the
-  // refusal arrives from there - either way no fee edit goes through on a link nobody can open.
-  assert.throws(() => serviceDraft({ ...form, source: 'من الموقع', sources: 'بوابة مصر الرقمية|www.gov.eg', fees: 'تجديد:600' }, null), /رابط HTTPS/)
+test('a link in the service source list counts for a fee change, and the list is preferred', () => {
+  const draft = serviceDraft({ ...form, source: 'ملاحظة من الموظف', sources: 'بوابة رسمية|https://www.gov.eg/fees' }, null)
+  assert.equal(draft.patch.fees[0].price, '500')
+  assert.equal(draft.patch.contentEdit.sourceUrl, 'https://www.gov.eg/fees')
+  assert.equal(draft.patch.contentEdit.source, 'ملاحظة من الموظف')
+})
+
+test('a source list line that is not a link is still refused on its own', () => {
+  assert.throws(() => serviceDraft({ ...form, sources: 'بوابة|www.gov.eg' }, null), /كل مصدر لازم رابط HTTPS صحيح/)
 })

@@ -66,10 +66,11 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString()){
  // than guessed, so setting or changing a fee - in the fee rows or in an option's price - needs a link someone can
  // open. This is the same refusal the verified tariff path already makes. A note that is not a link stays text: a dead
  // link built from prose is worse than no link, and a non-money edit is not blocked by this.
- // A link is a link: the rule protects provenance, not which input it arrived in, so an https URL in the
- // sources list counts the same as one typed in the free-text source field. Prefer sources[], never refuse it there.
- const openableSource=()=>isValidHttpsUrl(value.source)||String(value.sources||'').split('\n').some(line=>{const at=line.lastIndexOf('|');return isValidHttpsUrl((at<0?line:line.slice(at+1)).trim())})
- if((changed.includes('fees')||changed.includes('options'))&&!openableSource())throw Error('تعديل سعر أو رسم محتاج رابط HTTPS للمصدر تقدر تفتحه. حط لينك السعر في المصدر، أو سيب السعر زي ما هو.')
+ // The link counts in either place a staff member would put it: the service's own source list, which is preferred
+ // because it is the list the screen shows, or the source field on this edit. A source list line that is not a link
+ // is refused by sourceLines before this runs. Neither place holding a link means the price has nothing behind it.
+ const linkedSource=sources.map(entry=>entry&&entry.url).find(url=>isValidHttpsUrl(url))||(isValidHttpsUrl(value.source)?value.source:'')
+ if((changed.includes('fees')||changed.includes('options'))&&!linkedSource)throw Error('تعديل سعر أو رسم محتاج رابط HTTPS للمصدر. حطه في قائمة المصادر أو في خانة المصدر، أو سيب السعر زي ما هو.')
  const scopes={fees:['fees','current-tariff'],docs:['docs','general-passport-documents','renewal-specific-documents','in-person-docs','online-docs'],steps:['steps','notary-steps','online-process','in-person-route'],online:['online','online-conditions','online-copy-conditions'],link:['online'],name:[],source:[],note:[],nameEn:['nameEn'],channel:['channel','online-conditions'],channelNote:['channelNote'],where:['where'],office:['office'],duration:['duration'],warning:['warning'],sourceNote:['sourceNote'],sources:['sources'],options:['options']}
  // A broad form edit cannot claim to verify any previously scoped content. Preserve
  // old provenance but invalidate its scope, including specialized field labels.
@@ -81,7 +82,7 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString()){
  // The other manual-edit editors (family guide, transit hubs, buses, intercity) record their source as sourceUrl and
  // render it as a link. Writing only free text here meant a source nobody downstream could open, and reopening this
  // editor read back an empty field. A real link goes in sourceUrl; a note that is not a link stays text only.
- patch.contentEdit={recordedAt:now,source:value.source,...(isValidHttpsUrl(value.source)?{sourceUrl:value.source}:{}),verification:'unconfirmed',fields:changed}
+ patch.contentEdit={recordedAt:now,source:value.source,...(linkedSource?{sourceUrl:linkedSource}:{}),verification:'unconfirmed',fields:changed}
  return {patch,changed}
 }
 
