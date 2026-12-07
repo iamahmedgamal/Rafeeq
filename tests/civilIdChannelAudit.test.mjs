@@ -204,3 +204,15 @@ test('fuel rows open the ministry page or statement, with a read date, and keros
   assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
 })
+test('gafi rows open the 2026 guide, stay undated, and carry today read date',()=>{
+  const r=row('gafi-company')
+  assert(r.fees.length>=7,'the seven gafi rows are missing')
+  for(const f of r.fees){
+    assert.equal(f.state,'undated','the guide has no per-figure update date, so no row is promoted')
+    assert(/ISC%20Guide%20Gafi%202026\.pdf/.test(f.source||''),'the row does not open the guide: '+f.price)
+    assert.equal(f.sourceKind,'official','the authority guide is the source kind')
+  }
+  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/٢٦١/.test(r.fieldProvenance['current-fees']||''),'the branch fee is not in the provenance')
+  assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
+})
