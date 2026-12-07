@@ -158,3 +158,15 @@ test('electricity rows carry the regulator page and are undated, and the dead Ar
   assert(/سعر الكيلووات مش الفاتورة/.test(r.note),'the note does not say the figure is a rate and not a bill')
   assert(/404/.test(r.fieldProvenance['current-fees']||''),'the dead Arabic path is not recorded')
 })
+test('water rows carry the regulator calculator, are undated, and the record says a rate is not a bill',()=>{
+  const r=row('water-tariff')
+  assert(r.fees.length>=13,'the thirteen water rows are missing')
+  for(const f of r.fees){
+    assert.equal(f.state,'undated','the calculator has no update date, so no row is marked current')
+    assert(/sys\.ewra\.gov\.eg\/bill-calc/.test(f.source||''),'the row does not open the calculator: '+f.price)
+    assert.equal(f.sourceKind,'official','the regulator calculator is the source kind')
+  }
+  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/مش فاتورة جاهزة/.test(r.note),'the note does not say the figures are rates and not a bill')
+  assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
+})
