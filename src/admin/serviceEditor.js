@@ -1,8 +1,39 @@
 import { serviceReviewStatus } from './serviceReviewStatus.js'
 import { isValidHttpsUrl } from '../utils/dataValidation.js'
-export const EMPTY_SERVICE_FORM={name:'',online:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
-export const validServiceEditorRow=row=>!row||typeof row==='object'&&!Array.isArray(row)&&['docs','steps','fees'].every(key=>row[key]===undefined||Array.isArray(row[key])&&(key==='fees'?row[key].every(f=>f&&typeof f==='object'&&typeof f.label==='string'&&['string','number'].includes(typeof f.price)):row[key].every(v=>typeof v==='string')))&&(row.documentKeys===undefined||Array.isArray(row.documentKeys)&&row.documentKeys.every(k=>typeof k==='string'))&&['name','online','link','source','note'].every(key=>row[key]===undefined||typeof row[key]==='string')
-export const serviceForm=row=>Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,key==='fees'?(row?.fees||[]).map(f=>`${f.label}:${f.price}`).join('\n'):['docs','steps'].includes(key)?(row?.[key]||[]).join('\n'):key==='source'?row?.contentEdit?.source||row?.source||'':row?.[key]||'']))
+import { channelBadge } from '../utils/serviceTemplate.js'
+export const EMPTY_SERVICE_FORM={name:'',nameEn:'',online:'',channel:'',channelNote:'',where:'',office:'',duration:'',warning:'',sourceNote:'',sources:'',options:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
+// The researched fields used to be a bundled layer the dashboard could not touch. They are catalogue fields now, and
+// they are edited as text in the same shape the fee rows already use. Nothing is invented: a row whose label, amount,
+// duration and channel are unchanged keeps the source and the state it already carried; a row that changed drops to
+// unconfirmed and shows no price until it is sourced again.
+const CHANNEL_IDS=['online','office','both']
+export const channelCode=word=>CHANNEL_IDS.find(id=>channelBadge(id)===String(word||'').trim())||''
+export const optionsText=options=>(Array.isArray(options)?options:[]).map(o=>[o&&o.label||'',o&&o.feeEgp==null?'':o.feeEgp,o&&o.duration||'',o&&channelBadge(o.channel)||''].join('|')).join('\n')
+export const sourcesText=sources=>(Array.isArray(sources)?sources:[]).map(s=>[s&&s.label||'',s&&s.url||''].join('|')).join('\n')
+export function optionLines(text,baseline=[]){
+ const kept=Array.isArray(baseline)?baseline:[]
+ return String(text||'').split('\n').map(v=>v.trim()).filter(Boolean).map(line=>{
+  const [label,price,duration,channel]=line.split('|').map(v=>String(v??'').trim())
+  if(!label)throw Error('كل نوع خدمة لازم يبدأ بالاسم.')
+  const fee=price===''?null:Number(price)
+  if(price!==''&&!Number.isFinite(fee))throw Error('سعر نوع الخدمة لازم يكون رقم أو فاضي.')
+  const id=channelCode(channel)
+  const old=kept.find(o=>o&&o.label===label&&(o.feeEgp??null)===fee&&String(o.duration||'')===(duration||'')&&(o.channel||'')===(id||''))
+  return old?{...old}:{label,feeEgp:fee,duration:duration||'',...(id?{channel:id}:{}),feeState:'unconfirmed'}
+ })
+}
+export function sourceLines(text,baseline=[]){
+ const kept=Array.isArray(baseline)?baseline:[]
+ return String(text||'').split('\n').map(v=>v.trim()).filter(Boolean).map(line=>{
+  const at=line.indexOf('|')
+  const label=(at<0?'':line.slice(0,at)).trim(),url=(at<0?line:line.slice(at+1)).trim()
+  if(!isValidHttpsUrl(url))throw Error('كل مصدر لازم رابط HTTPS صحيح.')
+  const old=kept.find(s=>s&&s.url===url)
+  return old?{...old}:{label,url}
+ })
+}
+export const validServiceEditorRow=row=>!row||typeof row==='object'&&!Array.isArray(row)&&['docs','steps','fees'].every(key=>row[key]===undefined||Array.isArray(row[key])&&(key==='fees'?row[key].every(f=>f&&typeof f==='object'&&typeof f.label==='string'&&['string','number'].includes(typeof f.price)):row[key].every(v=>typeof v==='string')))&&(row.documentKeys===undefined||Array.isArray(row.documentKeys)&&row.documentKeys.every(k=>typeof k==='string'))&&(row.options===undefined||Array.isArray(row.options)&&row.options.every(o=>o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.label==='string'))&&(row.sources===undefined||Array.isArray(row.sources)&&row.sources.every(s=>s&&typeof s==='object'&&!Array.isArray(s)&&typeof s.url==='string'))&&(row.channel===undefined||['','online','office','both'].includes(row.channel))&&['name','nameEn','online','channel','channelNote','where','office','duration','warning','sourceNote','link','source','note'].every(key=>row[key]===undefined||typeof row[key]==='string')
+export const serviceForm=row=>Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,key==='fees'?(row?.fees||[]).map(f=>`${f.label}:${f.price}`).join('\n'):key==='options'?optionsText(row?.options):key==='sources'?sourcesText(row?.sources):['docs','steps'].includes(key)?(row?.[key]||[]).join('\n'):key==='source'?row?.contentEdit?.source||row?.source||'':row?.[key]||'']))
 // Firestore returns map fields in a different order from one read to the next (a plain read and a transaction read
 // of the same unchanged doc differ), so compare with sorted keys. Arrays keep their order.
 const stable=value=>JSON.stringify(value,(_key,item)=>item&&typeof item==='object'&&!Array.isArray(item)?Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])):item)
@@ -10,19 +41,28 @@ export const sameService=(a,b)=>stable(a)===stable(b)
 export function serviceDraft(form,baseline=null,now=new Date().toISOString()){
  if(!validServiceEditorRow(baseline))throw Error('السجل القديم فيه بيانات غير مدعومة. الحفظ مقفول بدل فقدها.')
  const value=Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,String(form[key]??'').trim()]))
- if(!value.name||!value.source||value.name.length>300||value.source.length>600||value.note.length>2000||value.online.length>2000)throw Error('اكتب اسم الخدمة ومصدرها، وراجع طول النصوص.')
+ if(!value.name||!value.source||value.name.length>300||value.nameEn.length>300||value.source.length>600||value.note.length>2000||value.online.length>2000||[value.channelNote,value.where,value.office,value.duration,value.warning,value.sourceNote].some(v=>v.length>600))throw Error('اكتب اسم الخدمة ومصدرها، وراجع طول النصوص.')
  if(value.link&&!isValidHttpsUrl(value.link))throw Error('الرابط لازم يبقى HTTPS صح، أو سيبه فاضي.')
  const lines=text=>text.split('\n').map(v=>v.trim()).filter(Boolean)
  const docs=lines(value.docs),steps=lines(value.steps),feeLines=lines(value.fees)
- if([...docs,...steps,...feeLines].some(v=>v.length>1000)||Math.max(docs.length,steps.length,feeLines.length)>60)throw Error('كل قائمة لحد60سطر، والسطر لحد1000حرف.')
+ if([...docs,...steps,...feeLines,...lines(value.options),...lines(value.sources)].some(v=>v.length>1000)||Math.max(docs.length,steps.length,feeLines.length,lines(value.options).length,lines(value.sources).length)>60)throw Error('كل قائمة لحد60سطر، والسطر لحد1000حرف.')
  const fees=feeLines.map((line,index)=>{const split=line.indexOf(':');if(split<1||!line.slice(split+1).trim())throw Error('كل رسم لازم يكون البند:السعر، من غير سطر ناقص.')
  const label=line.slice(0,split).trim(),price=line.slice(split+1).trim(),old=baseline?.fees?.[index]
  return old&&old.label===label&&String(old.price)===price?{...old}:{...(old?.label===label?old:{}),label,price,state:'unconfirmed'} })
- const patch={...value,docs,steps,fees},changed=Object.keys(patch).filter(k=>!sameService(patch[k],k==='source'?(baseline?.contentEdit?.source||baseline?.source||''):baseline?.[k]??(['docs','steps','fees'].includes(k)?[]:'')))
+ const options=optionLines(value.options,baseline?.options),sources=sourceLines(value.sources,baseline?.sources)
+ const patch={...value,docs,steps,fees}
+ delete patch.options
+ delete patch.sources
+ if(value.options||Array.isArray(baseline?.options))patch.options=options
+ if(value.sources||Array.isArray(baseline?.sources))patch.sources=sources
+ // A field the row never had and the editor left empty is not written at all, so an empty box never becomes a
+ // dashboard value that hides the sourced research underneath it.
+ ;['nameEn','channel','channelNote','where','office','duration','warning','sourceNote'].forEach(k=>{if(value[k]===''&&baseline?.[k]===undefined)delete patch[k]})
+ const changed=Object.keys(patch).filter(k=>!sameService(patch[k],k==='source'?(baseline?.contentEdit?.source||baseline?.source||''):baseline?.[k]??(['docs','steps','fees','options','sources'].includes(k)?[]:'')))
  if(baseline)delete patch.source
  if(changed.includes('docs'))patch.documentKeys=serviceDocumentKeys(baseline,docs)
  if(!changed.length)return null
- const scopes={fees:['fees','current-tariff'],docs:['docs','general-passport-documents','renewal-specific-documents','in-person-docs','online-docs'],steps:['steps','notary-steps','online-process','in-person-route'],online:['online','online-conditions','online-copy-conditions'],link:['online'],name:[],source:[],note:[]}
+ const scopes={fees:['fees','current-tariff'],docs:['docs','general-passport-documents','renewal-specific-documents','in-person-docs','online-docs'],steps:['steps','notary-steps','online-process','in-person-route'],online:['online','online-conditions','online-copy-conditions'],link:['online'],name:[],source:[],note:[],nameEn:['nameEn'],channel:['channel','online-conditions'],channelNote:['channelNote'],where:['where'],office:['office'],duration:['duration'],warning:['warning'],sourceNote:['sourceNote'],sources:['sources'],options:['options']}
  // A broad form edit cannot claim to verify any previously scoped content. Preserve
  // old provenance but invalidate its scope, including specialized field labels.
  const oldChecked=Array.isArray(baseline?.checkedFields)?baseline.checkedFields:[]
