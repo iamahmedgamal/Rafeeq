@@ -40,7 +40,7 @@ export default function AdminLiveSettings({ kind }) {
   const abandon=()=>!busy&&!loading&&(!dirty||window.confirm('فيه مسودة إعدادات غير منشورة. تستبدلها بالنسخة من الخادم؟'))
   const refresh=async()=>{
     const request=++epoch.current
-    setLoading(true);setVersion(null);setPreview(false);setHistoryState('loading')
+    setLoading(true);setVersion(null);setPreview(false);setHistoryState('loading');setMessage('')
     try {
       const result=await getDocFromServer(doc(db,'settings',kind))
       const head=result.data()?.version||''
@@ -95,7 +95,8 @@ export default function AdminLiveSettings({ kind }) {
   const edit=(index,patch)=>setDraft(old=>({...old,cards:old.cards.map((row,i)=>i===index?{...row,...patch}:row)}))
   return <div className="space-y-4">
     <PageHeader title={kind==='entitlements'?'حدود \u2066Free\u2069 و\u2066Pro\u2069':'التحكم المباشر'} actions={<Button disabled={busy||loading||!!review} onClick={()=>{if(abandon()){try{localStorage.removeItem(draftKey)}catch{};refresh()}}}>تحديث من السيرفر</Button>}/>
-    <fieldset disabled={busy||loading||!!review} className="min-w-0 space-y-4">
+    {!loading&&version===null&&<p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">الإعدادات المنشورة ما اتقرتش، فالقيم تحت مش القيم الحالية في التطبيق. الخانات مقفولة. اضغط «تحديث من السيرفر».</p>}
+    <fieldset disabled={busy||loading||version===null||!!review} className="min-w-0 space-y-4">
     <Card title="مسودة على الجهاز">
       {kind==='entitlements'?<div className="grid gap-3 sm:grid-cols-2">
         {Object.entries(ENTITLEMENT_BOUNDS).map(([key,[min,max]])=><label key={key} className="grid gap-1 text-sm">{fields[key]}<input className={inputCls} type="number" min={min} max={max} value={draft[key]} onChange={e=>setDraft(old=>({...old,[key]:Number(e.target.value)}))}/></label>)}
