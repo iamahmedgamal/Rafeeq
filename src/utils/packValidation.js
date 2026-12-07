@@ -14,21 +14,29 @@ export const MAX_ROW_STRING = 600
 export const MAX_ROW_DEPTH = 3
 const BAD_TEXT = /<[^>]*>|javascript:|data:text/i
 
-export function usableValue(value, depth = 0) {
+// Blank is a finding only where it says "we have no value here". The default is required: a value with no key, an
+// unknown key, or any key not listed here must carry something, so a field added later is safe until someone opts it
+// out on purpose. An allowlist of required fields fails open; this fails closed.
+export const OPTIONAL_BLANK = Object.freeze(['link', 'sourceUrl', 'sourceDate', 'source', 'notes'])
+
+export function usableValue(value, depth = 0, key = '') {
   if (value === null || value === undefined) return false
-  if (typeof value === 'string') return value.trim().length > 0 && value.length <= MAX_ROW_STRING && !BAD_TEXT.test(value)
+  if (typeof value === 'string') {
+    if (value.length > MAX_ROW_STRING || BAD_TEXT.test(value)) return false
+    return value.trim().length > 0 || OPTIONAL_BLANK.includes(key)
+  }
   if (typeof value === 'number') return Number.isFinite(value)
   if (typeof value === 'boolean') return true
   if (typeof value !== 'object') return false
   if (depth >= MAX_ROW_DEPTH) return false
-  if (Array.isArray(value)) return value.every(v => usableValue(v, depth + 1))
-  return Object.values(value).every(v => usableValue(v, depth + 1))
+  if (Array.isArray(value)) return value.every(v => usableValue(v, depth + 1, key))
+  return Object.entries(value).every(([k, v]) => usableValue(v, depth + 1, k))
 }
 
 export function rowUsable(row) {
   if (!row || typeof row !== 'object' || Array.isArray(row)) return false
   if (typeof row.id !== 'string' || !row.id) return false
-  return Object.values(row).every(value => usableValue(value, 0))
+  return Object.entries(row).every(([key, value]) => usableValue(value, 0, key))
 }
 
 // What the transit screen actually switches on (Transit.jsx): a hub, a managed train, a metro entry. Anything else
