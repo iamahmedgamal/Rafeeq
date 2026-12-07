@@ -39,7 +39,24 @@ function readTheme() {
 }
 
 function LoadingScreen({ admin = false }) {
-  return <p role="status" dir="rtl" className="p-8 text-center text-sm">{admin ? 'جاري تحميل لوحة الإدارة…' : 'جاري فتح رفيق…'}</p>
+  const [slow, setSlow] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 8000)
+    return () => clearTimeout(timer)
+  }, [])
+  // The theme class lands in an effect after the first paint, so the loader reads the saved theme itself
+  // instead of waiting for it: a dark-mode user must not get a white flash before the first screen.
+  const savedTheme = readTheme()
+  const dark = savedTheme === 'dark' || savedTheme === 'amoled' ? true : savedTheme === 'light' ? false : !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches
+  return <div role="status" dir="rtl" className="flex min-h-[100dvh] flex-col items-center justify-center gap-4 px-6 text-center" style={{ background: dark ? '#091D20' : '#F4F7F5' }}>
+    <style>{'@keyframes rf-open-sweep{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}'}</style>
+    <img src="/icon.svg" alt="" width="64" height="64" className="h-16 w-16"/>
+    <span aria-hidden="true" className="block h-[3px] w-24 overflow-hidden rounded-full" style={{ background: dark ? 'rgba(255,255,255,0.15)' : 'rgba(18,63,70,0.15)' }}>
+      <span className="block h-full w-1/2 rounded-full" style={{ background: dark ? '#BDE5D9' : '#123F46', animation: 'rf-open-sweep 1.4s ease-in-out infinite' }} />
+    </span>
+    <p className="text-sm" style={{ color: dark ? '#94a3b8' : '#64748b' }}>{admin ? 'جاري تحميل لوحة الإدارة…' : 'جاري فتح رفيق…'}</p>
+    {slow && !admin && <p className="text-xs" style={{ color: dark ? '#64748b' : '#94a3b8' }}>لسه بنفتح رفيق… ممكن تكون الشبكة بطيئة.</p>}
+  </div>
 }
 
 function Landing(props) {
