@@ -15,7 +15,7 @@ export const cachedSeriesInfo = (storage = typeof localStorage === 'undefined' ?
   try {
     const raw = storage?.getItem(SUMMARY_CACHE_KEY)
     const parsed = raw ? readCache(raw) : null
-    return parsed?.series ? { rows: parsed.series, prod: parsed.seriesEnv === 'prod' } : null
+    return parsed?.series ? { rows: parsed.series, prod: parsed.seriesEnv === 'prod', asOf: parsed.asOf || null } : null
   } catch { return null }
 }
 
