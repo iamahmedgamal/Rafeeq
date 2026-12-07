@@ -786,8 +786,8 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     {tab==='qa'&&<div className="space-y-3">
       <RefStatus names={['familyGuides']} onRefreshed={out=>{setRemoteGuides(previous=>refreshedOverrides(previous,out[0]))}}/>
       <div className="flex flex-wrap gap-2">{qaAges.map(a=><button key={a} onClick={()=>setQaAge(a)} className={'shrink-0 rounded-xl px-3 py-1.5 text-xs font-bold '+(qaAge===a?'bg-navy text-white dark:bg-emerald':'bg-white dark:bg-night-2')}>{a}</button>)}</div>
-      <input type="search" value={qaQ} onChange={e=>setQaQ(e.target.value)} placeholder="دوّر في الأسئلة (مثال: نوم، سخونية، تخاطب)" aria-label="بحث في الأسئلة التربوية" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
-      {!filteredQa.length&&<p role="status" className="rounded-xl bg-paper p-3 text-xs text-slate-600 dark:bg-night dark:text-slate-300">مفيش سؤال مطابق. جرّب كلمة تانية أو اختار «الكل».</p>}
+      <input type="search" value={qaQ} onChange={e=>setQaQ(e.target.value)} placeholder={tx('family-qa-search-placeholder')} aria-label={tx('family-qa-search-aria')} className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
+      {!filteredQa.length&&<p role="status" className="rounded-xl bg-paper p-3 text-xs text-slate-600 dark:bg-night dark:text-slate-300">{tx('family-qa-empty')}</p>}
       {filteredQa.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
         <span className="inline-block rounded-full bg-emerald/15 px-2.5 py-0.5 font-bold text-brand">{item.age}</span>
         <h3 className="font-bold text-sm">{item.q}</h3>
@@ -800,11 +800,11 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
 
     <div className="space-y-2 rounded-3xl bg-white p-4 text-xs shadow-sm dark:bg-night-2">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="flex min-w-0 flex-1 items-center gap-2 text-[13px] font-bold leading-snug"><Bell size={16} className="shrink-0 text-emerald"/><span>تذكيرات الأدوية والتطعيمات والحرارة</span></h3>
-        <button onClick={toggleRem} className={'shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold '+(remOn?'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-white':'bg-brand text-white')}>{remOn?'إيقاف':'تفعيل'}</button>
+        <h3 className="flex min-w-0 flex-1 items-center gap-2 text-[13px] font-bold leading-snug"><Bell size={16} className="shrink-0 text-emerald"/><span>{tx('family-rem-heading')}</span></h3>
+        <button onClick={toggleRem} className={'shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold '+(remOn?'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-white':'bg-brand text-white')}>{remOn?tx('family-rem-off'):tx('family-rem-on')}</button>
       </div>
       <p className="leading-6 text-slate-500 dark:text-slate-400">{isNative()?'التذكيرات بتتجدول على جهازك وبتشتغل حتى لو التطبيق مقفول والنت مقفول.':'التذكيرات هنا بتشتغل طول ما التطبيق مفتوح. عشان توصلك والموبايل مقفول، استخدم نسخة التطبيق (APK).'}</p>
-      {remOn&&<details className="rounded-xl border border-line px-3 py-2 dark:border-night-line"><summary className="cursor-pointer select-none font-bold">تفاصيل التذكيرات والتجربة</summary><div className="mt-2 space-y-2">
+      {remOn&&<details className="rounded-xl border border-line px-3 py-2 dark:border-night-line"><summary className="cursor-pointer select-none font-bold">{tx('family-rem-details')}</summary><div className="mt-2 space-y-2">
         <p className="font-bold">تذكيرات مجدولة: {remCount} (أدوية وتطعيمات وحرارة){dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
         <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>اظهر اسم الدواء والطفل في الإشعار (مش مفضّل لو الموبايل بيشوفه غيرك)</label>
         <button onClick={async()=>setRemMsg(await testReminder())} className="rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">جرّب إشعار بعد 5 ثواني</button>

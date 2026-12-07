@@ -170,7 +170,14 @@ export const UI_TEXT = Object.freeze({
   'family-lab-max': 'أعلى معدل طبيعي (اختياري)',
   'family-lab-note': 'ملاحظة الطبيب (اختياري)',
   'family-lab-photo-attach': 'إرفاق صورة التقرير محلياً (اختياري)',
-  'family-lab-save': 'حفظ النتيجة في السجل'
+  'family-lab-save': 'حفظ النتيجة في السجل',
+  'family-qa-search-placeholder': 'دوّر في الأسئلة (مثال: نوم، سخونية، تخاطب)',
+  'family-qa-search-aria': 'بحث في الأسئلة التربوية',
+  'family-qa-empty': 'مفيش سؤال مطابق. جرّب كلمة تانية أو اختار «الكل».',
+  'family-rem-heading': 'تذكيرات الأدوية والتطعيمات والحرارة',
+  'family-rem-off': 'إيقاف',
+  'family-rem-on': 'تفعيل',
+  'family-rem-details': 'تفاصيل التذكيرات والتجربة'
 })
 export const uiTextKeys = Object.keys(UI_TEXT)
 export const uiTextMax = key => Object.hasOwn(UI_TEXT, key) ? UI_TEXT[key].length : 0
