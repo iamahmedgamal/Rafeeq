@@ -59,6 +59,18 @@ const urls = ['/']
 const list = BUILTIN.filter(s => s && s.id && s.name)
 
 const reviewDate = s => s.checkedAt || s.verifiedAt || s.legacyVerifiedAt || ''
+// A date the record states as a fact rather than as the day we read the page: the day the ministry
+// statement was issued, the day a trial window opened, or the day a set of rates or steps was read.
+// It gets its own line so it cannot drift from a field, and so the prose does not have to carry it.
+const dateFacts = s => {
+  const parts = [
+    s.sourceDate ? `البيان الرسمي صادر في ${esc(dmy(s.sourceDate))}` : '',
+    s.effectiveFrom ? `ساري من ${esc(dmy(s.effectiveFrom))}` : '',
+    s.ratesAsOf ? `نسب الاشتراك دي قرأناها في ${esc(dmy(s.ratesAsOf))}` : '',
+    s.stepsAsOf ? `خطوات التسجيل دي قرأناها في ${esc(dmy(s.stepsAsOf))}` : ''
+  ].filter(Boolean)
+  return parts.length ? `<p class="note">${parts.join(' · ')}</p>` : ''
+}
 
 // The fees slot states only what the page can stand behind, and never prints "we show no numbers" above
 // numbers it does show. Two cases, in order: a fee the source publishes row by row; then the published
@@ -121,6 +133,7 @@ for (const s of list) {
   const feesHasSource = feesSectionStatesSource(s)
   const body = `<h1>${esc(s.name)}</h1>
 <p class="note">آخر مراجعة: ${reviewDate(s) ? esc(dmy(reviewDate(s))) : 'مش مسجلة على الصفحة دي'}</p>
+${dateFacts(s)}
 <p class="card"><strong>مرجع أولي، مش تأكيد حالي:</strong> بعض الأوراق والخطوات من بيانات قديمة أو جزئية. تأكد من الجهة المختصة قبل تجهيز الأوراق أو دفع أي مبلغ. تاريخ إنشاء الصفحة مش تاريخ تحقق جديد من كل بند.</p>
 ${s.online ? `<p>${esc(s.online)}</p>` : ''}
 ${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : `<p>لم تُدرج الجهة الأوراق المطلوبة في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
