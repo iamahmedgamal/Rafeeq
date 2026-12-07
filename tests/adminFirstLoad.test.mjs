@@ -20,8 +20,10 @@ test('these sections read their data when they mount, not when a button is found
 test('a count is never printed before its read has settled', () => {
   // The count sentence lives inside the ready branch; outside it the section shows its loading or error line only.
   const gate = "(historyState==='ready'||history.length>0)&&"
-  assert.ok(live.includes(`${gate}<p className="text-xs">محمّل {history.length} إصدار`), 'live settings count waits for the read, and survives a failed refresh that leaves rows standing')
-  assert.ok(studio.includes(`${gate}<p className="text-xs">محمّل {history.length} إصدار`), 'studio count waits for the read')
+  assert.ok(live.includes(`${gate}<p className="text-xs" title="15 في الدفعة`), 'live settings count waits for the read, and survives a failed refresh that leaves rows standing')
+  assert.ok(studio.includes(`${gate}<p className="text-xs" title="15 في الدفعة`), 'studio count waits for the read')
+  assert.match(live, /title="15 في الدفعة[^"]*">محمّل \{history\.length\} إصدار\./, 'the paging rules ride on the count line as a tooltip, the line itself says the count')
+  assert.match(studio, /title="15 في الدفعة[^"]*">محمّل \{history\.length\} إصدار\./, 'same on the studio screen')
   assert.ok(staff.includes("(state==='ready'||rows.length>0)&&<p className=\"mt-2 text-xs\""), 'staff count waits for the read')
   assert.match(staff, /محمّل \{rows\.length\} حساب/, 'and once the read lands it is one short count line, not a paragraph')
   assert.ok(!live.includes('</Button><p className="text-xs">محمّل'), 'the live count no longer renders straight after the button, before any read')

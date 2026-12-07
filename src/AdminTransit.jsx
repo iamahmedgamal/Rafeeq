@@ -127,10 +127,9 @@ export default function AdminTransit({go}) {
       <AdminTransitRecords canEdit bundled collectionName="transitData" label="سجلات المواصلات الداخلية"/>
       <AdminTransitRecords canEdit bundled collectionName="intercityData" label="سجلات السفر وسوبر جيت"/>
       <div className={card + ' space-y-2'}>
-        <h2 className="font-bold">اقتراحات الخطوط ({loadedCount(pages.routes,routes.length)})</h2>
-        <p className="text-xs">ترتيب ثابت بالهوية، مش بالأحدث. 50 سجل في الدفعة، البحث في المحمّل فقط. يشمل السجلات القديمة من غير تاريخ.</p>
+        <h2 className="font-bold" title="ترتيب ثابت بالهوية، مش بالأحدث. 50 سجل في الدفعة، البحث في المحمّل فقط. يشمل السجلات القديمة من غير تاريخ.">اقتراحات الخطوط ({loadedCount(pages.routes,routes.length)})</h2>
         <label className="grid gap-1 text-xs">بحث الاقتراحات المحمّلة<input aria-label="بحث الاقتراحات المحمّلة" className="rounded-xl border p-2 dark:bg-night" value={routeSearch} onChange={e=>setRouteSearch(e.target.value)}/></label>
-        {pages.routes.state==='loading'&&<p role="status">جاري تحميل اقتراحات الخطوط…</p>}
+        {pages.routes.state==='loading'&&<p role="status">لسه ما اتقرأتش: اقتراحات الخطوط.</p>}
         {pages.routes.state==='error'&&<p role="alert">قراءة اقتراحات الخطوط فشلت. القرارات مقفولة لحد تحديث ناجح.</p>}
         <Button disabled={!!reviewing||pages.routes.state==='loading'} onClick={()=>loadPage('routes')}>تحديث الاقتراحات</Button>
         {pages.routes.state==='ready'&&!shownRoutes.length&&<p>مفيش اقتراحات مطابقة في السجلات المحمّلة.</p>}
@@ -166,10 +165,9 @@ export default function AdminTransit({go}) {
 
       <ConfirmModal open={!!reportDecision} title={reportDecision?.kind==='apply'?'تطبيق تصحيح من بلاغ: '+(reportDecision?.report.routeName||''):'رفض بلاغ: '+(reportDecision?.report.routeName||'')} message={reportDecision?`البلاغ: ${reportDecision.report.id}. ${REPORT_REASONS.find(x=>x.id===reportDecision.report.reason)?.label||reportDecision.report.reason}. ${reportDecision.kind==='apply'?'هيظهر للمستخدمين بعد الحفظ: '+(reportDecision.field==='fare'?`أجرة «${reportDecision.value}» مع مراجعة مصدرها «${reportEvidence[reportDecision.report.id]||''}»`:`محطات «${(reportDecision.value||[]).join(' · ')}»`)+'. أي تغيير في بيانات الخط من حد تاني هيوقف القرار.':'الخط مش هيتغير، والبلاغ هيتقفل كمرفوض.'}`:''} confirmDisabled={!!reviewing||!!reportError} cancelDisabled={!!reviewing} error={reportError} onCancel={()=>{if(!reviewing)setReportDecision(null)}} onConfirm={()=>decideReport(reportDecision)}/>
       <div className={card + ' space-y-2'}>
-        <h3 className="text-sm font-bold">بلاغات الخطوط ({loadedCount(pages.reports,reports.length)})</h3>
-        <p className="text-xs">ترتيب ثابت بالهوية. 40 سجل في الدفعة، البحث في المحمّل فقط، مش عدد البلاغات الكلي.</p>
+        <h3 className="text-sm font-bold" title="ترتيب ثابت بالهوية. 40 سجل في الدفعة، البحث في المحمّل فقط، مش عدد البلاغات الكلي.">بلاغات الخطوط ({loadedCount(pages.reports,reports.length)})</h3>
         <label className="grid gap-1 text-xs">بحث البلاغات المحمّلة<input aria-label="بحث البلاغات المحمّلة" className="rounded-xl border p-2 dark:bg-night" value={reportSearch} onChange={e=>setReportSearch(e.target.value)}/></label>
-        {pages.reports.state==='loading'&&<p role="status">جاري تحميل بلاغات الخطوط…</p>}
+        {pages.reports.state==='loading'&&<p role="status">لسه ما اتقرأتش: بلاغات الخطوط.</p>}
         {pages.reports.state==='error'&&<p role="alert">قراءة بلاغات الخطوط فشلت. القائمة المحفوظة ممكن تكون قديمة.</p>}
         <Button disabled={!!reviewing||pages.reports.state==='loading'} onClick={()=>loadPage('reports')}>تحديث البلاغات</Button>
         {pages.reports.state==='ready'&&!shownReports.length&&<p>مفيش بلاغات مطابقة في السجلات المحمّلة.</p>}

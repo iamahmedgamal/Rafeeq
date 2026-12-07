@@ -36,8 +36,10 @@ test('a zero is still shown as zero, and a missing value is never read as one',(
 })
 
 test('the versions count line reads as a sentence',()=>{
-  assert.match(source,/محمّل \{history\.length\} إصدار، 15 في الدفعة\./)
+  // The line a person reads is the count and nothing else; the batch size and the ordering ride on its tooltip.
+  assert.match(source,/title="15 في الدفعة[^"]*">محمّل \{history\.length\} إصدار\./)
   assert.ok(!source.includes('إصدار،15في الدفعة'),'the run-together batch size is gone')
+  assert.ok(!/محمّل \{history\.length\} إصدار، 15 في الدفعة/.test(source),'the batch size no longer sits in the visible sentence')
 })
 test('a limit the server would clamp away is reported before publishing',()=>{
   assert.equal(entitlementIssues({}).length,14,'every missing limit is reported, never assumed')
