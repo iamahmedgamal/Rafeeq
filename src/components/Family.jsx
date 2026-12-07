@@ -168,7 +168,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       ls.set('rfq_med_grace_end',end);setLegacyGrace(end)
     }
     const items=reminderEntitlements({items:buildFamilyItems(members,meds,fevers,showNames,vaccines),members,meds,selected:freeChildren,pro:famPro,expiresAt,graceEndsAt:end,policy})
-    syncGroup('fam',remOn?items:[]).then(n=>{setRemCount(n);setRemMsg(remOn?`تمت جدولة ${n} تذكير على الجهاز.`:'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})
+    syncGroup('fam',remOn?items:[]).then(n=>{setRemCount(n);setRemMsg(remOn?(n?`تمت جدولة ${n} تذكير على الجهاز.`:'مفيش تذكيرات مجدولة. أول ما تسجل موعد، هيظهر هنا.'):'')}).catch(e=>{setRemMsg(e.message||'تعذر جدولة التذكيرات. راجع إعدادات الإشعارات.')})
   },[members,meds,fevers,remOn,showNames,freeChildren,famPro,expiresAt,loading,policy,legacyGrace])
   useEffect(()=>{const m=takeMissed('fam');if(m.length)setNotice(`فاتك ${m.length} تذكير والتطبيق كان مقفول. راجع الأدوية والتطعيمات.`)},[])
   const toggleRem=async()=>{if(remOn){setRemOn(false);setRemMsg('التذكيرات اتوقفت.');return}const r=await ensurePermission();setRemMsg(r.msg);if(r.ok)setRemOn(true)}
@@ -593,6 +593,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         </div>
         <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{tx('family-med-save')}</button>
       </form>}
+      {!mMeds.length&&<p className="rounded-2xl bg-white p-4 text-xs leading-5 text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">مفيش أدوية مسجلة. سجّل اللي بتاخده بانتظام، وهيفضل على الجهاز.</p>}
       <div className="space-y-2.5">
         {mMeds.map(m=>{
           const pct=m.ongoing?100:Math.min(100,Math.round((m.taken/m.total)*100))
@@ -681,7 +682,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
           </div>
         ) : (
           <>
-            <p className="py-4 text-center text-slate-400">لا توجد قراءات حرارة أو جرعات مسجلة بعد لهذا الفرد.</p>
+            <p className="py-4 text-center text-slate-400">مفيش قراءات. أول قراءة من الفورم اللي فوق، وهتتحفظ بتاريخها.</p>
             {(()=>{const g=(FIRST_AID_GUIDES||[]).find(x=>x.id==='fa_fever');const rule=g?((g.steps||[]).find(s=>String(s).indexOf('39')>-1)||''):'';return rule?<p className="rounded-xl bg-paper p-3 text-xs leading-6 text-slate-600 dark:bg-night dark:text-slate-300">{rule} <span className="text-slate-400">المصدر: {g.source}</span></p>:null})()}
           </>
         )}
@@ -748,6 +749,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         </div>
         <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{tx('family-lab-save')}</button>
       </form>
+      {!mLabs.length&&<p className="rounded-2xl bg-white p-4 text-xs leading-5 text-slate-500 shadow-sm dark:bg-night-2 dark:text-slate-400">مفيش تحاليل محفوظة. اللي بتكتبه بيتحفظ على جهازك زي ما هو، مش تفسير طبي.</p>}
       <div className="space-y-2">{mLabs.map(l=><div key={l.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3.5 text-xs dark:bg-night-2">
         {(()=>{const n=parseFloat(l.val),mn=parseFloat(l.min),mx=parseFloat(l.max);const flag=!isNaN(n)&&((!isNaN(mn)&&n<mn)?'أقل من المرجع':(!isNaN(mx)&&n>mx)?'أعلى من المرجع':'');return <div className="flex items-center gap-3 min-w-0">
           {l.photo&&<a href={l.photo} target="_blank" rel="noreferrer" className="shrink-0"><img src={l.photo} alt={l.name} className="h-12 w-12 rounded-xl border object-cover"/></a>}
@@ -806,7 +808,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         <h3 className="flex min-w-0 flex-1 items-center gap-2 text-[13px] font-bold leading-snug"><Bell size={16} className="shrink-0 text-emerald"/><span>{tx('family-rem-heading')}</span></h3>
         <button onClick={toggleRem} className={'shrink-0 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-extrabold '+(remOn?'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-white':'bg-brand text-white')}>{remOn?tx('family-rem-off'):tx('family-rem-on')}</button>
       </div>
-      <p className="leading-6 text-slate-500 dark:text-slate-400">{isNative()?'التذكيرات بتتجدول على جهازك وبتشتغل حتى لو التطبيق مقفول والنت مقفول.':'التذكيرات هنا بتشتغل طول ما التطبيق مفتوح. عشان توصلك والموبايل مقفول، استخدم نسخة التطبيق (APK).'}</p>
+      <p className="leading-6 text-slate-500 dark:text-slate-400">{isNative()?'التذكيرات بتتجدول على جهازك وبتشتغل حتى لو التطبيق مقفول والنت مقفول.':'التذكيرات هنا بتشتغل طول ما التطبيق مفتوح. عشان توصلك والموبايل مقفول، استخدم نسخة الأندرويد (APK).'}</p>
       {remOn&&<details className="rounded-xl border border-line px-3 py-2 dark:border-night-line"><summary className="cursor-pointer select-none font-bold">{tx('family-rem-details')}</summary><div className="mt-2 space-y-2">
         <p className="font-bold">تذكيرات مجدولة: {remCount} (أدوية وتطعيمات وحرارة){dueVaccines>0?` · تطعيمات مستحقة: ${dueVaccines}`:''}</p>
         <label className="flex items-center gap-2 font-semibold"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>اظهر اسم الدواء والطفل في الإشعار (مش مفضّل لو الموبايل بيشوفه غيرك)</label>

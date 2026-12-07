@@ -135,6 +135,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }, [])
   const [lastPage, setLastPage] = useState(() => { const n = Number(ls.get('rafeeq_last_mushaf_page')); return n >= 1 && n <= 604 ? n : 1 })
   const [lastSurah, setLastSurah] = useState(() => ls.get('rafeeq_last_mushaf_surah') || { num: 1, name: 'الفاتحة' })
+  const hasMushafPos = (() => { const n = Number(ls.get('rafeeq_last_mushaf_page')); return n >= 1 && n <= 604 })()
   const [bookmarks, setBookmarks] = useState(() => { const b = ls.get('rafeeq_mushaf_bookmarks'); return Array.isArray(b) ? b : [] })
   const [readingOpen, setReadingOpen] = useState(false)
   const [readerControls, setReaderControls] = useState(true)
@@ -1319,9 +1320,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <div className="flex flex-wrap gap-2">
                 <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand-ink dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
                 <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-night-line dark:bg-night dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
-                {cachedCount === 0 && !dlState.busy
+                {!hasMushafPos && <button onClick={() => openPageFullScreen(1)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">افتح المصحف</button>}
+                {hasMushafPos && (cachedCount === 0 && !dlState.busy
                   ? <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl border border-brand/40 bg-white px-5 py-2.5 text-sm font-extrabold text-brand shadow-sm dark:border-mint/30 dark:bg-night dark:text-mint">كمّل من هنا</button>
-                  : <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">كمّل من هنا</button>}
+                  : <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">كمّل من هنا</button>)}
               </div>
             </div>
             <MushafLinkNote lang={lang} show={mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })} />
