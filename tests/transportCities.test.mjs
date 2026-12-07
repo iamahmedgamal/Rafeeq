@@ -41,3 +41,12 @@ test('every station the table places is a station the price data actually carrie
   const inData = new Set(rows.flatMap(r => [r.originAr, r.destinationAr]).filter(Boolean))
   for (const station of Object.keys(table.stations)) assert.ok(inData.has(station), station)
 })
+
+test('an English station name resolves to a city only through its own operator row', () => {
+  const en = table.stationsEn
+  const names = new Set(cityNames(table))
+  assert.ok(Object.keys(en).length > 100, 'the bridge must be built from the rows: ' + Object.keys(en).length)
+  for (const [station, city] of Object.entries(en)) assert.ok(names.has(city), station + ' -> ' + city)
+  // A name the rows never paired with a placed Arabic station stays out, never translated by hand.
+  assert.equal(en['El Tor Al-Mansheya Street'] ?? '', '')
+})
