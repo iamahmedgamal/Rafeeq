@@ -94,7 +94,7 @@ export function qiblaHeadingQuality({ accuracy = null } = {}) {
 // One calculation drives both the needle and the sentence, so the arrow and the words can never disagree.
 // No heading means no needle, always: not a still one, not a spinning one, and not the last heading the
 // device happened to report before it stopped. A heading older than staleMs counts as no heading.
-export function qiblaCardState({ coordTag = '', heading = null, headingAt = null, now = Date.now(), staleMs = 4000, declinationDeg = 0, awaitingTap = false, headingQuality = 'good' } = {}) {
+export function qiblaCardState({ coordTag = '', heading = null, headingAt = null, now = Date.now(), staleMs = 4000, declinationDeg = 0, awaitingTap = false, headingQuality = 'good', permission = 'granted', everHeard = false } = {}) {
   const m = String(coordTag || '').match(/^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/)
   const lat = m ? Number(m[1]) : NaN
   const lng = m ? Number(m[2]) : NaN
@@ -115,29 +115,65 @@ export function qiblaCardState({ coordTag = '', heading = null, headingAt = null
   const northRef = knownDeclination ? 'true' : 'magnetic'
   const trueHeading = fresh ? ((heading + declination) % 360 + 360) % 360 : null
   const northWordsAr = northRef === 'true' ? 'من الشمال' : 'من الشمال المغناطيسي'
+  const northWordsEn = northRef === 'true' ? 'from north' : 'from magnetic north'
+  // Which of the four real states the card is in. Every one of them is a state of the device, not a mood:
+  //   live / rough   the sensor is reporting and the number on the card is being followed
+  //   calibrate      the sensor reports its own reading as unusable
+  //   permission     the platform has not been asked yet, and only a tap can ask it
+  //   denied         the person (or the browser) said no
+  //   no-sensor      there is no orientation API at all
+  //   silent         the API exists and the permission is on, but nothing has ever arrived
+  //   stalled        it was reporting and it stopped, which is a different fact from never having started
+  // The order matters: a fresh heading outranks everything, and a refusal outranks silence.
+  const reason = fresh
+    ? (rough ? 'rough' : 'live')
+    : hasHeading && !calibrated
+      ? 'calibrate'
+      : permission === 'unsupported'
+        ? 'no-sensor'
+        : awaitingTap
+          ? 'permission'
+          : permission === 'denied'
+            ? 'denied'
+            : everHeard
+              ? 'stalled'
+              : 'silent'
+  // The one action that leaves the state, and only where an action exists. There is no button that re-asks a
+  // sensor that is not there, and no button that fixes a figure-eight.
+  const action = reason === 'permission' ? 'enable' : reason === 'denied' || reason === 'stalled' ? 'retry' : null
+  const tailAr = {
+    live: ' لفّ الموبايل لحد ما السهم يطلع لفوق.',
+    rough: ' لفّ الموبايل لحد ما السهم يطلع لفوق. البوصلة مش مضبوطة، حرّك الموبايل في الهوا على شكل ٨.',
+    calibrate: ' البوصلة مش مضبوطة، فمفيش سهم دلوقتي. حرّك الموبايل في الهوا على شكل ٨ وبعدها هيرجع.',
+    permission: ' دوس «فعّل البوصلة» عشان يظهر السهم.',
+    denied: ' صلاحية البوصلة مقفولة، فمفيش سهم. افتحها من إعدادات المتصفح للموقع، وبعدين دوس «جرّب تاني».',
+    'no-sensor': ' الموبايل ده مفيهوش بوصلة، فمفيش سهم هنا، والدرجة اللي فوق هي اتجاه القبلة من الشمال.',
+    silent: ' البوصلة ساكتة، مفيش قراءة واصلة منها، فمفيش سهم هنا.',
+    stalled: ' قراءة البوصلة وقفت، فشلت السهم. جرّب تاني، ولو ما اشتغلتش قرّب الموبايل من شباك أو مكان مفتوح.'
+  }
+  const tailEn = {
+    live: ' Turn the phone until the arrow points up.',
+    rough: ' Turn the phone until the arrow points up. The compass is not calibrated: move the phone in a figure eight.',
+    calibrate: ' The compass is not calibrated, so there is no arrow right now. Move the phone in a figure eight and it comes back.',
+    permission: ' Turn the compass on to show the arrow.',
+    denied: ' The compass permission is off, so there is no arrow. Allow it in the browser settings for this site, then try again.',
+    'no-sensor': ' This device has no compass, so there is no arrow here. The figure above is the qibla bearing from north.',
+    silent: ' The compass is silent: nothing is arriving from it, so there is no arrow here.',
+    stalled: ' The compass stopped reporting, so the arrow is gone. Try again, and if it stays silent move the phone to an open spot.'
+  }
   return {
     ok: true,
     bearing: degrees,
     dirLabel,
     distanceKm: distanceToKaabaKm(lat, lng),
     mode: fresh ? 'needle' : 'no-heading',
+    reason,
+    action,
     trueHeading,
     northRef,
     rotationDeg: fresh ? ((degrees - trueHeading) % 360 + 360) % 360 : null,
-    sentenceAr: fresh
-      ? `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. لفّ الموبايل لحد ما السهم يطلع لفوق.${rough ? ' البوصلة مش مضبوطة، حرّك الموبايل في الهوا على شكل ٨.' : ''}`
-      : hasHeading && !calibrated
-        ? `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. البوصلة مش مضبوطة، حرّك الموبايل في الهوا على شكل ٨.`
-        : awaitingTap
-        ? `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. دوس «فعّل البوصلة» عشان يظهر السهم.`
-        : `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}. جهازك مش بيبعت اتجاه، فمفيش سهم بيتحرك هنا.`,
-    sentenceEn: fresh
-      ? `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. Turn the phone until the arrow points up.${rough ? ' The compass is not calibrated: move the phone in a figure eight.' : ''}`
-      : hasHeading && !calibrated
-        ? `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. The compass is not calibrated: move the phone in a figure eight.`
-        : awaitingTap
-        ? `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. Turn the compass on to show the arrow.`
-        : `The qibla is ${degrees} degrees ${northRef === 'true' ? 'from north' : 'from magnetic north'}. This device does not report a heading, so there is no moving needle here.`
+    sentenceAr: `القبلة على ${degrees}° ${northWordsAr}، يعني ناحية ${dirLabel}.${tailAr[reason]}`,
+    sentenceEn: `The qibla is ${degrees} degrees ${northWordsEn}.${tailEn[reason]}`
   }
 }
 

@@ -29,7 +29,16 @@ test('without a heading there is no needle, and the card says why', () => {
   const s = qiblaCardState({ coordTag: CAIRO })
   assert.equal(s.mode, 'no-heading')
   assert.equal(s.rotationDeg, null)
-  assert.ok(s.sentenceAr.includes('جهازك مش بيبعت اتجاه'), 'it names the reason, not just the absence')
+  // Inverted with the state machine, not loosened: a sensor that never spoke and one that stopped are different
+  // facts and now get different sentences. The old single sentence called both a phone with no compass, which was
+  // false for the second and was how a phone that had been working a second ago got described as a phone with no
+  // compass. The old sentence is rejected here so it cannot come back.
+  assert.ok(s.sentenceAr.includes('البوصلة ساكتة، مفيش قراءة واصلة منها'), 'a sensor that never spoke says so')
+  assert.ok(!s.sentenceAr.includes('جهازك مش بيبعت اتجاه'), 'the one sentence that described both cases is gone')
+  const stopped = qiblaCardState({ coordTag: CAIRO, heading: 100, headingAt: 1000, now: 9000, everHeard: true })
+  assert.equal(stopped.reason, 'stalled')
+  assert.ok(stopped.sentenceAr.includes('قراءة البوصلة وقفت'), 'a sensor that stopped says it stopped')
+  assert.ok(!stopped.sentenceAr.includes('البوصلة ساكتة'), 'stopped is not the same fact as never having spoken')
   assert.ok(s.sentenceAr.includes(`${s.bearing}°`), 'the angle is still readable without a needle')
 })
 

@@ -44,10 +44,12 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
     }))
     const onAbsolute = e => read(e, true)
     const onRelative = e => read(e, false)
+    // Kept reachable rather than cleared after the first attach: a sensor that goes quiet after the app came
+    // back from the background has to be re-attached from a tap, and that tap has nothing else to call.
     const attach = () => {
       if (detachRef.current) detachRef.current()
       detachRef.current = attachOrientationListeners({ target: window, onAbsolute, onRelative })
-      attachRef.current = null
+      attachRef.current = attach
     }
     // iOS suspends orientation events while the app is in the background, so on the way back nothing would
     // re-attach and the last heading ages past the staleness window: the needle is gone until a remount. The
@@ -61,7 +63,7 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
     const plan = qiblaPermissionPlan({ hasApi: hasOrientationApi, needsGesture })
     if (plan === 'unsupported') setPermission('unsupported')
     else if (plan === 'listen') { setPermission('granted'); attach() }
-    else attachRef.current = attach // ask-on-tap: nothing is listened to until the button is pressed
+    else attachRef.current = attach // ask-on-tap: nothing is listened to until the person taps
     // A heading that stops arriving must stop drawing a needle, so the card re-renders once a second and the
     // staleness rule in qiblaCardState decides. Nothing here keeps the last heading alive.
     timer.current = setInterval(() => { if (alive) tick(n => n + 1) }, 1000)
@@ -75,6 +77,11 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
   }, [hasOrientationApi, needsGesture])
 
   useEffect(() => { permissionRef.current = permission }, [permission])
+  // "Never started" and "stopped" are different facts and get different words, so the card has to remember
+  // whether anything ever arrived. It is set once and never cleared, because a heading that arrived once is
+  // evidence that the device can report one.
+  const [everHeard, setEverHeard] = useState(false)
+  useEffect(() => { if (sample && Number.isFinite(sample.heading)) setEverHeard(true) }, [sample])
 
   const enableCompass = async () => {
     try {
@@ -97,13 +104,24 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
     return Number.isFinite(d) ? d : null
   }, [placeTag])
 
+  // The action offered by the denied and stalled states. Where the platform only answers a gesture it is asked
+  // again; everywhere else the listeners are attached again and the stale sample is dropped.
+  const retryCompass = () => {
+    setSample(null)
+    if (needsGesture && permission !== 'granted') { enableCompass(); return }
+    setPermission('granted')
+    if (attachRef.current) attachRef.current()
+  }
+
   const state = qiblaCardState({
     coordTag: placeTag,
     heading: permission === 'granted' && sample ? sample.heading : null,
     headingAt: permission === 'granted' && sample ? sample.at : null,
     declinationDeg: declination,
     awaitingTap: permission === 'unknown',
-    headingQuality: sample ? sample.quality : 'good'
+    headingQuality: sample ? sample.quality : 'good',
+    permission,
+    everHeard
   })
   if (!state.ok) return null
   const sentence = en ? state.sentenceEn : state.sentenceAr
@@ -123,11 +141,13 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
       {String(state.distanceKm ?? '').replace(/\B(?=(\d{3})+(?!\d))/g, ',')} {en ? 'km to the Kaaba' : 'كم للكعبة'}
     </p>
     <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{sentence}</p>
-    {permission === 'unknown' &&
+    {state.action === 'enable' &&
       <button type="button" onClick={enableCompass} data-testid="qibla-enable" className="w-full rounded-2xl bg-brand px-4 py-2 text-sm font-extrabold text-white dark:bg-mint dark:text-night">
         {enableLabel}
       </button>}
-    {permission === 'denied' &&
-      <p className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">{en ? 'The compass permission is off. You can turn it on from the browser settings for this site.' : 'صلاحية البوصلة مقفولة. تقدر تفتحها من إعدادات المتصفح للموقع.'}</p>}
-  </section>
+    {state.action === 'retry' &&
+      <button type="button" onClick={retryCompass} data-testid="qibla-retry" className="w-full rounded-2xl bg-brand px-4 py-2 text-sm font-extrabold text-white dark:bg-mint dark:text-night">
+        {en ? 'Try again' : 'جرّب تاني'}
+      </button>}
+      </section>
 }
