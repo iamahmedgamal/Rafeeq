@@ -423,6 +423,8 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
               </div>
               <div className="flex min-w-0 max-w-full flex-wrap gap-1.5">
                 <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'||(item.mode==='family'&&!canPublishFamily)||(item.mode==='tips'&&!canPublishTips)} onClick={() => {if(item.knowledgeCandidate)review(()=>approveQueueItem(item));else{setQueueReview(item);try{radarQueuePayload(item,{reviewer:'',timestamp:null});setQueueReviewError('')}catch(e){setQueueReviewError(e.message)}}}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">اعتماد وإضافة للتطبيق</button>
+                {item.mode==='family'&&!canPublishFamily&&<p className="w-full text-[11px] text-slate-500">النشر لده محتاج صلاحية «المدارس والمواصلات» أو «إعدادات التطبيق».</p>}
+                {item.mode==='tips'&&!canPublishTips&&<p className="w-full text-[11px] text-slate-500">النشر لصندوق الرسائل محتاج صلاحية «الرسائل والإشعارات».</p>}
                 {section === 'gov' && <button onClick={() => setForm(f => ({ ...f, newInfo: item.title || f.newInfo, officialSourceUrl: item.sourceUrl || f.officialSourceUrl, sourceAuthority: item.sourceName || f.sourceAuthority }))} className="rounded-lg bg-slate-100 px-2.5 py-1.5 font-bold text-nile dark:bg-night dark:text-slate-200">مقارنة قبل/بعد</button>}
                 <button disabled={reviewBusy||pageState.radarQueue?.state!=='ready'} onClick={() => {setConfirmRemove(item);setRemoveError('')}} className="rounded-lg bg-rose-50 px-2.5 py-1.5 font-bold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">تجاهل</button>
               </div>

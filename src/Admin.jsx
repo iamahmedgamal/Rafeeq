@@ -1015,7 +1015,7 @@ function AdminSession({s}){
 
           {tab==='rewards'&&role==='owner'&&<AdminRewards/>}
           {tab==='data'&&<><Suspense fallback={null}><AdminCoverage/></Suspense><AdminCatalogImport services={can(s,'services')} settings={can(s,'settings')}/></> }
-          {tab==='products'&&<AdminProducts canSetCriteria={can(s,'settings')}/>}
+          {tab==='products'&&<AdminProducts canSetCriteria={can(s,'settings')} canClearWatchers={can(s,'outbound')||can(s,'catalog')}/>}
           {tab==='cards'&&<AdminCardsStudio/>}
           {tab==='profileAssets'&&<AdminProfileAssets/>}
           {tab==='siteContent'&&<AdminSiteContent/>}

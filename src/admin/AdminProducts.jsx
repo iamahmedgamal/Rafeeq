@@ -19,7 +19,7 @@ import { dmy } from '../utils/dateFormat.js'
 const fields = {name:'اسم عربي',nameEn:'اسم إنجليزي',gtin:'الباركود',brand:'العلامة التجارية',parent:'الشركة الأم',origin:'بلد المنشأ',manufacture:'بلد التصنيع',ownership:'بلد الملكية',source:'مصدر بيانات المنتج HTTPS',verifiedAt:'تاريخ التحقق',campaign:'الحملة أو قائمة الحملات المراجعة',campaignSource:'مصدر الحملة HTTPS',reason:'السبب أو نطاق المراجعة'}
 const clean = () => ({classification:'unknown',alternatives:[]})
 
-export default function AdminProducts({ canSetCriteria=false }) {
+export default function AdminProducts({ canSetCriteria=false, canClearWatchers = false }) {
   const imageRequest=useRef(null),imageEpoch=useRef(0)
   const [imageBusy,setImageBusy]=useState(false),[imageMessage,setImageMessage]=useState('')
   const cancelImage=()=>{imageEpoch.current++;imageRequest.current?.abort();imageRequest.current=null;setImageBusy(false);setImageMessage('')}
@@ -248,6 +248,6 @@ export default function AdminProducts({ canSetCriteria=false }) {
       </div>:<p className="mt-2 text-sm" role="alert">راجع الاسم والمصدر والتاريخ والباركود. التصنيف المؤكد محتاج حملة ومصدر وسبب.</p>)}
       {message&&<p className="mt-2 text-sm" role="status">{message}</p>}
     </Card>
-    <BarcodeMissesPanel/>
+    <BarcodeMissesPanel canClearWatchers={canClearWatchers}/>
   </div>
 }
