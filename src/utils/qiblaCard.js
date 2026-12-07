@@ -116,7 +116,7 @@ export function qiblaCardState({ coordTag = '', heading = null, headingAt = null
   const trueHeading = fresh ? ((heading + declination) % 360 + 360) % 360 : null
   const northWordsAr = northRef === 'true' ? 'من الشمال' : 'من الشمال المغناطيسي'
   const northWordsEn = northRef === 'true' ? 'from north' : 'from magnetic north'
-  // Which of the real states the card is in. Every one of them is a state of the device, not a mood:
+  // The card can report eight reasons, each a state of the device rather than a mood:
   //   live / rough   the sensor is reporting and the number on the card is being followed
   //   calibrate      the sensor reports its own reading as unusable
   //   permission     the platform has not been asked yet, and only a tap can ask it
