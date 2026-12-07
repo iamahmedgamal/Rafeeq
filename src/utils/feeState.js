@@ -72,7 +72,10 @@ export function feeSourceHref(row) {
   if (!row || row.sourceReachable === false) return null
   // The corpus puts a row's own page in source; sourceUrl is the older spelling and stays as the fallback so a row
   // that already worked keeps working. A row whose source cannot be opened offers nothing rather than a dead link.
-  for (const candidate of [row.source, row.sourceUrl]) {
+  // verdictSource is where a row's sentence puts the page it rests on when the citation belongs to the verdict
+  // rather than to the fee. It is read last, so a real source still wins, and it is a key the repair and
+  // overlayVariants both leave alone.
+  for (const candidate of [row.source, row.sourceUrl, row.verdictSource]) {
     const url = typeof candidate === 'string' ? candidate.trim() : ''
     if (/^https:\/\//.test(url)) return url
   }

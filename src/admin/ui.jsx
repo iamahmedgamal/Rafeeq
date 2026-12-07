@@ -147,7 +147,7 @@ export function DataTable({ label = 'جدول البيانات', columns, rows, 
           </thead>
           <tbody>
             {view.map(r => (
-              <tr key={rowKey(r)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={cx('border-b border-line/70 last:border-0 dark:border-night-line/70', onRowClick && 'cursor-pointer hover:bg-paper dark:hover:bg-night')}>
+              <tr key={rowKey(r)} onClick={onRowClick ? () => onRowClick(r) : undefined} className={cx('border-b border-line/70 last:border-0 dark:border-night-line/70', onRowClick && 'rf-press-row cursor-pointer hover:bg-paper dark:hover:bg-night')}>
                 {columns.map(c => <td key={c.key} className={cx('px-4 text-nile dark:text-slate-200', dense ? 'py-2' : 'py-3', c.align === 'end' && 'text-end')}>{c.render ? c.render(r) : (r[c.key] ?? '—')}</td>)}
               </tr>
             ))}

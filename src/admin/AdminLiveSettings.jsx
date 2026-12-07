@@ -107,7 +107,7 @@ export default function AdminLiveSettings({ kind }) {
           <label className="flex items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={!!draft.banner.showOnSite} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,showOnSite:e.target.checked}}))}/> اعرض البنر في الموقع كمان</label>
           <label className="grid gap-1 text-sm">يفتح قسم<select className={inputCls} value={draft.banner.target||''} onChange={e=>setDraft(old=>({...old,banner:{...old.banner,target:e.target.value}}))}><option value="">بدون إجراء</option>{draft.cards.map(row=><option key={row.id} value={row.id}>{labels[row.id]}</option>)}</select></label>
         </div>
-        <p className="text-xs font-extrabold text-nile dark:text-mint">أقسام التطبيق بالترتيب ({draft.cards.length} قسم)</p>
+        <p className="text-xs font-extrabold text-nile dark:text-mint">أقسام التطبيق بالترتيب {version===null?<span className="font-normal">الترتيب ده مش مقروء من السيرفر، فمفيش عدد</span>:`(${draft.cards.length} قسم)`}</p>
         {draft.cards.map((row,index)=><details key={row.id} className="rounded-xl border border-line p-3 dark:border-night-line">
           <summary className="cursor-pointer font-bold">{index+1}. {labels[row.id]} {row.state ? '· '+stateLabels[row.state] : row.hidden?'· البطاقة مخفية':''}</summary>
           <div className="mt-2 flex flex-wrap items-center gap-2">

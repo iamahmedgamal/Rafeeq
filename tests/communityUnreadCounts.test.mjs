@@ -8,3 +8,9 @@ test('community tab labels and list counts print a number only after the data wa
   assert.match(src, /dataLoaded\?posts\.length:'لسه ما اتقرأتش'/)
   assert.match(src, /البلاغات لسه ما اتقرأتش/)
 })
+
+test('the legacy report count waits for the read and a profile without a post counter prints no number', () => {
+  assert.match(src, /المعروض بحد أقصى 30\{dataLoaded\?` \(\$\{legacyReports\.length\}\)`:''\}/)
+  assert.doesNotMatch(src, /pr\.postsCount \|\| 0/)
+  assert.match(src, /Number\.isFinite\(pr\.postsCount\)/)
+})

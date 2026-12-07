@@ -176,7 +176,7 @@ test('V1.1.0 Visual Identity 2.0, ConfirmModal, SWR sw.js, PNG og:image, Family 
   const ca = fs.readFileSync('api/community.js', 'utf8')
   assert.ok(sw.includes('/assets/') && sw.includes('rafeeq-v1_680-app'))
   assert.ok(ih.includes('icon-512.png') && ih.includes('apple-touch-icon'))
-  assert.ok(css.includes('#168B78') && css.includes('12px'))
+  assert.ok(css.includes('--c-brand: 15 118 110') && css.includes('12px'))
   assert.ok(cm.includes('ConfirmModal'))
   assert.ok(np.includes('rafeeq_family_v1'))
   assert.ok(cp.includes('AVATAR_FRAMES') && cp.includes('SPECIAL_EMOTES'))

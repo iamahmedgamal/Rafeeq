@@ -10,7 +10,7 @@ export async function adminApi(path, body = {}, timeoutMs = 20000) {
     const tok = auth.currentUser ? await auth.currentUser.getIdToken() : ''
     const r = await fetch(apiUrl(path), { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) }, body: JSON.stringify(body) })
     const j = await r.json().catch(() => ({}))
-    if (!r.ok) return { ok: false, status: r.status, configured: j.configured, error: j.error || (r.status === 404 ? 'الخدمة غير متاحة على هذا الخادم' : `خطأ ${r.status}`) }
+    if (!r.ok) return { ok: false, status: r.status, configured: j.configured, code: j.code, error: j.error || (r.status === 404 ? 'الخدمة غير متاحة على هذا الخادم' : `خطأ ${r.status}`) }
     return { ok: true, ...j }
   } catch (e) {
     return { ok: false, code: e?.name === 'AbortError' ? 'deadline-exceeded' : 'unavailable', error: e?.name === 'AbortError' ? 'انتهت مهلة الاتصال بالخادم' : 'تعذر الاتصال بالخادم' }

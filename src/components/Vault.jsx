@@ -652,7 +652,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
           <button onClick={()=>{if(confirm('حذف المستند من الجهاز؟'))deleteDoc(d.id)}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
         {locked&&<button type="button" onClick={()=>chooseActive(d.id)} className="rounded-lg border border-line px-3 py-2 text-xs">{en?'Keep active on Free':'اختار كمستند نشط'}</button>}
-        {!locked&&<div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-night-line"/>)}</div>}
+        {!locked&&<div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-night-line transition-opacity active:opacity-[.88]"/>)}</div>}
         <div className="flex flex-wrap gap-2 text-xs">
           <button type="button" disabled={locked||loading||saving} onClick={()=>{setEditDoc(d);setCat(d.cat);setTitle(d.title);setExpiry(d.expiry||'');setImgs(list);setAdding(true)}} className="rounded-xl border border-line px-3 py-1.5 font-bold">{en?'Edit':'تعديل'}</button>
           <button disabled={locked} onClick={()=>setView(d)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700"><Eye size={13}/>عرض</button>

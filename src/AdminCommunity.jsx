@@ -6,6 +6,7 @@ import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import ConfirmModal from './components/ui/ConfirmModal'
 import { RESERVED_USERNAMES } from './utils/usernames'
 import { useModal } from './utils/useModal'
+import { adminApi } from './admin/api'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
 import { collection, documentId, disableNetwork, enableNetwork, doc, getDocFromServer as getDoc, getDocsFromServer as getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
@@ -20,6 +21,9 @@ const COMMUNITY_STATUS_LABELS = { active: 'منشور', hold: 'معلّق للم
 const REPORT_REASON_LABELS = { spam: 'إعلان أو سبام', abuse: 'ألفاظ غير لائقة أو إساءة', misleading: 'معلومة مضللة أو غير صحيحة', personal_info: 'نشر أرقام هواتف أو بيانات شخصية' }
 const REPORT_STATUS_LABELS = { open: 'مفتوح', resolved: 'اتحل' }
 const codeLabel = (map, code) => map[code] || code
+// A badge is shown the way the member sees it, with the stored id beside it, so the person fixing a counter can
+// tell which chip on the phone screen they are about to change.
+const badgeNames = ids => { const list = Array.isArray(ids) ? ids : []; return list.length ? list.map(id => BADGE_DEFS[id] ? `${BADGE_DEFS[id].label} (${id})` : id).join(' · ') : 'مفيش' }
 
 export default function AdminCommunity({ onInspectUser }) {
   const [sub, setSub] = useState('posts')
@@ -32,6 +36,8 @@ export default function AdminCommunity({ onInspectUser }) {
   const controlLock=useRef(false)
   const [purgeReview,setPurgeReview]=useState(null),[purgeReason,setPurgeReason]=useState(''),[purgeSaving,setPurgeSaving]=useState(false),[purgeError,setPurgeError]=useState('')
   const purgeLock=useRef(false)
+  const [counterFix,setCounterFix]=useState(null),[counterSaving,setCounterSaving]=useState(false),[counterError,setCounterError]=useState('')
+  const counterLock=useRef(false)
   const planControl=(post,key)=>{setControlError('');setControlReview({post:{...post},key,value:!post[key],accountUid:auth.currentUser?.uid})}
   const [memberReview,setMemberReview]=useState(null),[memberSaving,setMemberSaving]=useState(false),[memberError,setMemberError]=useState('')
   const memberLock=useRef(false)
@@ -228,6 +234,53 @@ export default function AdminCommunity({ onInspectUser }) {
     try{const plan=purgeReview;if(!plan.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.');const ok=await callAdmin({action:'admin_purge_community_row',kind:plan.kind,id:plan.id,reason:purgeReason.trim()});if(!ok)throw Error('الحذف ما اتأكدش. حدّث وراجع قبل محاولة جديدة.');setPurgeReview(null);setMsg('السجل اتحذف نهائي وسجل التدقيق اتحفظ معه.')}
     catch(error){setPurgeError(error.message)}finally{purgeLock.current=false;setPurgeSaving(false)}
   }
+  // The counter correction repairs a counter that no longer matches the rows. It reads the stored counters and the
+  // rows behind them from the server, and the confirm stays locked until a preview of the exact numbers it would
+  // write has come back, so the badges are seen changing before anything is saved.
+  const counterKey=fix=>`${String(fix.posts).trim()}|${String(fix.comments).trim()}|${String(fix.reason).trim()}`
+  // Two refusals arrive as the same 409 and mean different things, so the person fixing a badge is told which one it
+  // was and what to do next instead of being shown a sentence that could be either.
+  const counterRefusal=r=>r.code==='counters_moved'
+    ?'العدّادات اتغيّرت بعد ما قرأتها، ومفيش حاجة اتحفظت. اقفل النافذة وافتحها من جديد واقرأ الأرقام الجديدة قبل أي محاولة.'
+    :r.code==='commit_refused'
+    ?'قاعدة البيانات رفضت الحفظ، ومفيش أي تغيير اتحفظ. جرّب مرة واحدة كمان، ولو اتكرر بلّغ المهندس بالوقت والرقم اللي كنت بتحفظه.'
+    :(r.error||'التصحيح ما اتأكدش. مفيش تغيير اتحفظ.')
+  const openCounterFix=async uid=>{
+    if(counterLock.current)return
+    counterLock.current=true;setCounterError('')
+    setCounterFix({uid,current:null,recount:null,posts:'',comments:'',reason:'',preview:null,previewKey:'',loading:true})
+    try{
+      const r=await adminApi('/api/community',{action:'admin_correct_counters',targetUid:uid,counters:{postsCount:0,commentsCount:0},reason:'مراجعة قبل التصحيح',dryRun:true})
+      if(!r.ok)throw Error(r.error||'تعذّرت قراءة العدّادات من الخادم.')
+      const cur=r.current||{}
+      setCounterFix({uid,current:cur,recount:r.recount||null,posts:String(cur.postsCount??0),comments:String(cur.commentsCount??0),reason:'',preview:null,previewKey:'',loading:false})
+    }catch(error){setCounterFix(x=>x?{...x,loading:false}:null);setCounterError(error.message)}
+    finally{counterLock.current=false}
+  }
+  const previewCounterFix=async()=>{
+    if(counterLock.current||!counterFix)return
+    const fix=counterFix,key=counterKey(fix)
+    counterLock.current=true;setCounterSaving(true);setCounterError('')
+    try{
+      const r=await adminApi('/api/community',{action:'admin_correct_counters',targetUid:fix.uid,counters:{postsCount:Number(fix.posts),commentsCount:Number(fix.comments)},reason:fix.reason,dryRun:true})
+      if(!r.ok)throw Error(r.error||'المعاينة ما رجعتش من الخادم.')
+      if(!r.patch)throw Error(r.patchError||'مفيش تغيير في العدّادات. عدّل رقم الأول.')
+      setCounterFix({...fix,preview:r.patch,previewKey:key})
+    }catch(error){setCounterError(error.message)}
+    finally{counterLock.current=false;setCounterSaving(false)}
+  }
+  const commitCounterFix=async()=>{
+    if(counterLock.current||!counterFix?.preview||counterFix.previewKey!==counterKey(counterFix))return
+    const fix=counterFix
+    counterLock.current=true;setCounterSaving(true);setCounterError('')
+    try{
+      const r=await adminApi('/api/community',{action:'admin_correct_counters',targetUid:fix.uid,counters:{postsCount:Number(fix.posts),commentsCount:Number(fix.comments)},expectedCounters:{postsCount:fix.current?.postsCount??0,commentsCount:fix.current?.commentsCount??0},reason:fix.reason.trim()})
+      if(!r.ok)throw Error(counterRefusal(r))
+      setCounterFix(null);setMsg('العدّادات اتصححت والشارات اتحسبت من جديد، وسجل التدقيق اتحفظ مع السبب.')
+      await openMemberEditor(fix.uid).catch(()=>{})
+    }catch(error){setCounterError(error.message)}
+    finally{counterLock.current=false;setCounterSaving(false)}
+  }
   const saveControlReview=async()=>{
     if(controlLock.current||!controlReview||controlError)return
     controlLock.current=true;setControlSaving(true)
@@ -307,6 +360,32 @@ export default function AdminCommunity({ onInspectUser }) {
       <ConfirmModal open={!!profileReview} title="مراجعة تعديل عضو المجتمع" confirmText="تأكيد تعديل العضو" cancelText="رجوع للمسودة" confirmDisabled={profileSaving||!!profileError} cancelDisabled={profileSaving} error={profileError} onCancel={()=>{if(!profileSaving){setProfileReview(null);setProfileError('')}}} onConfirm={commitUserEdit} message={profileReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{profileReview.name}</b><span className="block" dir="ltr">{profileReview.uid}</span><span className="block">الحقول المتغيرة فقط. غيرها، زي الإطار والنقاط غير المعدلة، يفضل زي ما هو. لو قيمة اتغيرت بعد القراءة الحفظ يترفض. الإلغاء يحتفظ بالمسودة.</span>{Object.keys(profileReview.patch.after).map(key=><span key={key} className="block"><b>{({displayName:'الاسم',username:'اسم المستخدم',points:'النقاط',avatarId:'الأفاتار',manualBadges:'البادجات',customTag:'التاج وألوانه',nameColor:'لون الاسم'})[key]||key}</b><span className="block whitespace-pre-wrap" dir="auto">{JSON.stringify(profileReview.patch.expected[key].value??'غير مسجل')} ← {JSON.stringify(profileReview.patch.after[key])}</span></span>)}</span>:''}/>
 
       <ConfirmModal open={!!listsReview} title="مراجعة قوائم المجتمع" confirmText="تأكيد حفظ القوائم" cancelText="إلغاء المراجعة" confirmDisabled={listsSaving||!!listsError} cancelDisabled={listsSaving} error={listsError} onCancel={()=>{if(!listsSaving){setListsReview(null);setListsError('')}}} onConfirm={saveModerationWords} message={listsReview?<span className="block space-y-3 break-words [overflow-wrap:anywhere]">{[['blockedWords','ألفاظ المراجعة'],['whitelistWords','الاستثناءات'],['reservedUsernames','الأسماء المحجوزة']].map(([key,label])=><span key={key} className="block"><b className="block">{label}: {listsReview.baseline[key]?.length??'غير مسجلة'} ← {listsReview.draft[key].length}</b><span className="block">المضاف، أول 8 فقط: {listsReview.draft[key].filter(value=>!(listsReview.baseline[key]||[]).includes(value)).slice(0,8).join('، ')||'مفيش'}</span><span className="block">المحذوف، أول 8 فقط: {(listsReview.baseline[key]||[]).filter(value=>!listsReview.draft[key].includes(value)).slice(0,8).join('، ')||'مفيش'}</span><details><summary>القائمة السابقة كاملة</summary><span className="block">{listsReview.baseline[key]?.join('، ')||'غير مسجلة'}</span></details><details><summary>القائمة النهائية كاملة</summary><span className="block">{listsReview.draft[key].join('، ')||'قائمة فاضية'}</span></details></span>)}<span className="block">القوائم وسجل المراجعة يتحفظوا مع بعض. مفيش إعادة تقييم أو عقوبة أو سحب أسماء لحسابات قديمة. الإلغاء يحتفظ بالمسودة.</span></span>:''}/>
+      <ConfirmModal open={!!counterFix} title="تصحيح عدّادات عضو" confirmText="تأكيد التصحيح" cancelText="إلغاء" confirmDisabled={counterSaving||!counterFix?.preview||counterFix.previewKey!==counterKey(counterFix)} cancelDisabled={counterSaving} error={counterError} onCancel={()=>{if(!counterSaving){setCounterFix(null);setCounterError('')}}} onConfirm={commitCounterFix} message={counterFix?(()=>{
+        const cur=counterFix.current||{},rec=counterFix.recount||{},pv=counterFix.preview
+        const badgesAfter=pv&&pv.fields&&pv.fields.badges!==undefined?pv.fields.badges:(cur.badges||[])
+        return <span className="block space-y-2 break-words [overflow-wrap:anywhere]">
+          <b className="block">عدّادات العضو</b>
+          <span className="block" dir="ltr">{counterFix.uid}</span>
+          {counterFix.loading?<span className="block">جاري قراءة العدّادات والسجلات…</span>:<>
+            <span className="block">المخزّن الآن: منشورات {cur.postsCount??0} · تعليقات {cur.commentsCount??0} · إعجابات {cur.likesReceived??0}</span>
+            <span className="block">موجود فعلًا في القاعدة: منشورات {rec.postsCount??'تعذّر العد'} · سجلات تعليقات {rec.commentRows??'تعذّر العد'}</span>
+            <span className="block text-slate-500">سجلات التعليقات صفوف في القاعدة، مش تعليقات حد يقدر يفتحها. الرقم اللي هيتكتب تحت قرارك انت، مش رقم بيتحسب لوحده.</span>
+            <span className="block">الشارات الآن: {badgeNames(cur.badges)}</span>
+            <label className="block font-bold">منشورات<input type="number" min="0" className={inp} value={counterFix.posts} disabled={counterSaving} onChange={event=>setCounterFix(x=>({...x,posts:event.target.value,preview:null,previewKey:''}))}/></label>
+            <label className="block font-bold">تعليقات<input type="number" min="0" className={inp} value={counterFix.comments} disabled={counterSaving} onChange={event=>setCounterFix(x=>({...x,comments:event.target.value,preview:null,previewKey:''}))}/></label>
+            <label className="block font-bold">سبب التصحيح<input className={inp} maxLength={200} value={counterFix.reason} disabled={counterSaving} onChange={event=>setCounterFix(x=>({...x,reason:event.target.value,preview:null,previewKey:''}))}/></label>
+            <button type="button" disabled={counterSaving||String(counterFix.reason).trim().length<3} onClick={previewCounterFix} className="rounded-xl border border-brand px-3 py-1.5 font-bold text-brand">معاينة قبل الحفظ</button>
+            {pv&&<span className="block rounded-xl bg-white p-2 dark:bg-night">
+              <b className="block">هيتكتب كده:</b>
+              {String(pv.audit.before.postsCount)!==String(pv.audit.after.postsCount)&&<span className="block">منشورات: {pv.audit.before.postsCount} ← {pv.audit.after.postsCount}</span>}
+              {String(pv.audit.before.commentsCount)!==String(pv.audit.after.commentsCount)&&<span className="block">تعليقات: {pv.audit.before.commentsCount} ← {pv.audit.after.commentsCount}</span>}
+              <span className="block">الشارات بعد التصحيح: {badgeNames(badgesAfter)}</span>
+              <span className="block text-slate-500">لو غيّرت أي رقم بعد المعاينة، التأكيد بيقفل لحد ما تعمل معاينة تانية.</span>
+            </span>}
+            {!pv&&<span className="block text-slate-500">التأكيد مقفول لحد ما تعمل معاينة بالأرقام دي بالظبط.</span>}
+          </>}
+        </span>
+      })():''}/>
       <ConfirmModal open={!!purgeReview} danger title={purgeReview?.kind==='profile'?'مسح ملف عضو نهائي':'مسح منشور نهائي'} confirmText="تأكيد المسح النهائي" cancelText="إلغاء" confirmDisabled={purgeSaving||purgeReason.trim().length<5||!!purgeReview?.plan?.blockers?.length} cancelDisabled={purgeSaving} error={purgeError} onCancel={()=>{if(!purgeSaving){setPurgeReview(null);setPurgeError('')}}} onConfirm={commitPurge} message={purgeReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{purgeReview.plan?.before?.displayName||'سجل بدون اسم'}</b><span className="block" dir="ltr">{purgeReview.id}</span><span className="block">نتيجة المراجعة قبل الحذف، ومفيش حاجة اتحذفت لحد الآن:</span><span className="block">{purgeReview.kind==='post'?'منشور':'ملف عضو'}{purgeReview.plan?.before?.status?' · الحالة: '+purgeReview.plan.before.status:''}{purgeReview.plan?.before?.deletedByUser?' · حذفه المستخدم':''}{purgeReview.plan?.before?.pinned?' · مثبّت':''}{purgeReview.plan?.before?.reportCount?` · بلاغات: ${purgeReview.plan.before.reportCount}`:''}{purgeReview.plan?.before?.points?` · نقاط: ${purgeReview.plan.before.points}`:''}{purgeReview.plan?.before?.uid?' · '+purgeReview.plan.before.uid:''}</span>{purgeReview.plan?.counts&&<span className="block">العدادات المقروءة قبل الحذف: منشورات {purgeReview.plan.counts.posts} · ملفات {purgeReview.plan.counts.profiles}</span>}{purgeReview.plan?.blockers?.length>0&&<span className="block text-rose-700 dark:text-rose-300">مرفوض: {purgeReview.plan.blockers.join(' · ')}</span>}<span className="block">السجل يختفي نهائي وسجل التدقيق فيه السبب والقراءة دي يتحفظوا مع بعض. مش فيه استرجاع بعد التأكيد.</span><label className="block font-bold">سبب الحذف<input className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs dark:border-night-line dark:bg-night" value={purgeReason} maxLength={200} disabled={purgeSaving} onChange={event=>setPurgeReason(event.target.value)}/></label></span>:''}/>
       <ConfirmModal open={!!controlReview} title="مراجعة إعداد المنشور" confirmText="تأكيد إعداد المنشور" cancelText="إلغاء المراجعة" confirmDisabled={controlSaving||!!controlError} cancelDisabled={controlSaving} error={controlError} onCancel={()=>{if(!controlSaving){setControlReview(null);setControlError('')}}} onConfirm={saveControlReview} message={controlReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{controlReview.key==='pinned'?(controlReview.value?'تثبيت المنشور':'إلغاء التثبيت'):(controlReview.value?'قفل التعليقات':'فتح التعليقات')}</b><span className="block" dir="ltr">{controlReview.post.id}</span><span className="block">{controlReview.post.title||'بدون عنوان'}</span><span className="block">الحالة المقروءة: {controlReview.post.status} · التثبيت: {controlReview.post.pinned?'نعم':'لا'} · التعليقات: {controlReview.post.locked?'مقفولة':'مفتوحة'}</span><span className="block">بيتغيّر الإعداد ده بس، مش حالة النشر أو النص أو النقاط. القرار وسجل المراجعة يتحفظوا مع بعض.</span></span>:''}/>
       <ConfirmModal open={!!memberReview} danger={memberReview?.mode!=='unban'} title="مراجعة إجراء العضو" confirmText="تأكيد إجراء العضو" cancelText="إلغاء المراجعة" confirmDisabled={memberSaving||!!memberError} cancelDisabled={memberSaving} error={memberError} onCancel={()=>{if(!memberSaving){setMemberReview(null);setMemberError('')}}} onConfirm={saveMemberReview} message={memberReview?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{({ban:'حظر العضو',unban:'فك الحظر والكتم',mute_24h:'كتم 24 ساعة',mute_7d:'كتم 7 أيام'})[memberReview.mode]}</b><span className="block">{memberReview.profile.displayName||memberReview.profile.username||'بدون اسم'}</span><span className="block" dir="ltr">{memberReview.uid}</span><span className="block">الحالة المقروءة: {memberReview.profile.banned?'محظور':'مش محظور'} · نهاية الكتم المسجلة: {memberReview.profile.mutedUntil||'غير مسجلة'}</span><span className="block">السبب: {memberReview.reason||'فك إجراء سابق'}</span><span className="block">{memberReview.mode.startsWith('mute')?'الكتم يبدأ من وقت الحفظ. الإجراء يستبدل حالة الحظر والكتم الحالية.':memberReview.mode==='ban'?'الحظر يستبدل الكتم الحالي.':'بيتشال الحظر والكتم الحاليين.'} مفيش حذف للمحتوى أو تغيير للنقاط. الحالة وسجل المراجعة يتحفظوا مع بعض، والسبب للمشرفين فقط.</span></span>:''}/>
@@ -433,7 +512,7 @@ export default function AdminCommunity({ onInspectUser }) {
               </div>
             </div>
           ))}
-          <details className={card+' space-y-2 text-xs'}><summary className="cursor-pointer font-bold">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30 ({legacyReports.length})</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'}{r.postId?' · منشور: '+r.postId:''}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
+          <details className={card+' space-y-2 text-xs'}><summary className="cursor-pointer font-bold">نسخ سجل بلاغات الأعضاء، المعروض بحد أقصى 30{dataLoaded?` (${legacyReports.length})`:''}</summary><p>سجل إضافي للاطلاع فقط، مش بديل لقائمة بلاغات المحتوى فوق. حالة المراجعة والأفعال بتعتمد على بلاغ المحتوى، مش النسخة دي.</p>{legacyReports.map(r=><p key={r.id} className="break-words" dir="auto">{r.reason||'بلاغ بدون سبب مسجل'}{r.postId?' · منشور: '+r.postId:''}{r.commentId?' · تعليق: '+r.commentId:''}</p>)}</details>
           {dataLoaded&&!reports.length && <p className={card + ' text-xs text-slate-500'}>مفيش بلاغات محتوى في القراءة المؤكدة دي.</p>}
         </div>
       )}
@@ -464,7 +543,7 @@ export default function AdminCommunity({ onInspectUser }) {
                     <button onClick={() => openMemberEditor(uid)} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">تعديل كامل / VIP</button>
                     <button disabled={grantSaving} onClick={() => planGrant(uid)} className="rounded-lg bg-nile px-2.5 py-1 font-bold text-brass">تفعيل Pro 30ي</button>
                     <button onClick={() => setDmTarget({ uid, email: u.email || '', name: pr.displayName || '', body: '' })} className="rounded-lg bg-sky-100 px-2.5 py-1 font-bold text-sky-900 dark:bg-sky-900/40 dark:text-sky-200">رسالة للعضو</button>
-                    <button onClick={() => { setSelectedUid(uid); setSub('posts') }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">مشاركاته ({pr.postsCount || 0})</button>
+                    <button onClick={() => { setSelectedUid(uid); setSub('posts') }} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold dark:bg-night">مشاركاته{Number.isFinite(pr.postsCount)?` (${pr.postsCount})`:''}</button>
                     {pr.banned || pr.mutedUntil ? (
                       <button disabled={memberSaving} onClick={() => planMember(uid,'unban','')} className="rounded-lg bg-emerald/15 px-2.5 py-1 font-bold text-brand">فك الحظر</button>
                     ) : (
@@ -549,6 +628,12 @@ export default function AdminCommunity({ onInspectUser }) {
                 <input type="color" className="h-9 w-full rounded-xl" value={editUser.customTag?.bg || '#123F46'} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), bg: e.target.value } }))} title="لون الخلفية" />
                 <input type="color" className="h-9 w-full rounded-xl" value={editUser.customTag?.text || '#F4B942'} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), text: e.target.value } }))} title="لون الخط" />
               </div>
+            </div>
+
+            <div className="rounded-2xl border border-amber-400 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950/30">
+              <p className="mb-1 font-bold">تصحيح العدّادات</p>
+              <p className="mb-2 text-[11px]">العدّادات هي اللي الشارات بتتكسب منها، والتصحيح بيعيد حسابها. مفيش رقم بيتحفظ قبل ما تشوف قبل وبعد، والشارات معاهم.</p>
+              <button type="button" disabled={counterSaving} onClick={()=>openCounterFix(editUser.uid)} className="rounded-xl border border-amber-600 px-3 py-1.5 font-bold text-amber-800 dark:text-amber-200">مراجعة تصحيح العدّادات</button>
             </div>
 
             <div>

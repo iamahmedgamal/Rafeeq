@@ -411,7 +411,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       <div role="group" aria-label="تصنيف الخدمات" className={CHIP_ROW_CLS}>{['الكل',...Object.keys(SVC_CATS).filter(c=>HEALTH_FEATURES?true:c!=='صحة')].map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>setCat(c)} className={'rf-tap min-h-10 shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {(()=>{
-      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
+      const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' rf-tap flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
       <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex-1 text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-xs font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</span>}</button>
       <button onClick={e=>toggleFav(e,s.id)} aria-label="تثبيت في المفضلة" className={'rounded-lg p-2.5 '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
       <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-nile dark:text-mint">افتح</span>

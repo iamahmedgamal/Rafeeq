@@ -104,36 +104,39 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "لفرد واحد",
-     "feeEgp": 31,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "0 إلى 1 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=132",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«لفرد واحد»: مفيش تعريفة منشورة على صفحة التوثيق في مصر الرقمية؛ الغرفة التجارية للقاهرة عندها جدول بأرقام لمكتب الشهر العقاري المميكن، بس الجدول مش جدول مصلحة الشهر العقاري ومفيش عليه تاريخ تحديث، فمش بنعرضه كرسم الخدمة. الرسم بيتحدد في مكتب التوثيق حسب نوع الورقة."
     },
     {
      "label": "لفردين",
-     "feeEgp": 41,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "0 إلى 1 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=132",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«لفردين»: مفيش تعريفة منشورة على صفحة التوثيق في مصر الرقمية؛ الغرفة التجارية للقاهرة عندها جدول بأرقام لمكتب الشهر العقاري المميكن، بس الجدول مش جدول مصلحة الشهر العقاري ومفيش عليه تاريخ تحديث، فمش بنعرضه كرسم الخدمة. الرسم بيتحدد في مكتب التوثيق حسب نوع الورقة."
     },
     {
      "label": "لثلاثة أفراد",
-     "feeEgp": 61,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "0 إلى 1 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=132",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«لثلاثة أفراد»: مفيش تعريفة منشورة على صفحة التوثيق في مصر الرقمية؛ الغرفة التجارية للقاهرة عندها جدول بأرقام لمكتب الشهر العقاري المميكن، بس الجدول مش جدول مصلحة الشهر العقاري ومفيش عليه تاريخ تحديث، فمش بنعرضه كرسم الخدمة. الرسم بيتحدد في مكتب التوثيق حسب نوع الورقة."
     }
    ],
    "docs": [
@@ -161,36 +164,39 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "لفرد",
-     "feeEgp": 10,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "0 إلى 1 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=132",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«لفرد»: مفيش تعريفة منشورة على صفحة التوثيق في مصر الرقمية؛ الغرفة التجارية للقاهرة عندها جدول بأرقام لمكتب الشهر العقاري المميكن، بس الجدول مش جدول مصلحة الشهر العقاري ومفيش عليه تاريخ تحديث، فمش بنعرضه كرسم الخدمة. الرسم بيتحدد في مكتب التوثيق حسب نوع الورقة."
     },
     {
      "label": "لفردين",
-     "feeEgp": 20,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "0 إلى 1 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=132",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«لفردين»: مفيش تعريفة منشورة على صفحة التوثيق في مصر الرقمية؛ الغرفة التجارية للقاهرة عندها جدول بأرقام لمكتب الشهر العقاري المميكن، بس الجدول مش جدول مصلحة الشهر العقاري ومفيش عليه تاريخ تحديث، فمش بنعرضه كرسم الخدمة. الرسم بيتحدد في مكتب التوثيق حسب نوع الورقة."
     },
     {
      "label": "لثلاثة أفراد",
-     "feeEgp": 40,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "0 إلى 1 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=132",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«لثلاثة أفراد»: مفيش تعريفة منشورة على صفحة التوثيق في مصر الرقمية؛ الغرفة التجارية للقاهرة عندها جدول بأرقام لمكتب الشهر العقاري المميكن، بس الجدول مش جدول مصلحة الشهر العقاري ومفيش عليه تاريخ تحديث، فمش بنعرضه كرسم الخدمة. الرسم بيتحدد في مكتب التوثيق حسب نوع الورقة."
     }
    ],
    "docs": [
@@ -252,13 +258,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%B9%D8%A7%D9%85-%D8%B1%D8%B3%D9%85%D9%8A-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: مفيش تعريفة منشورة على صفحة التوثيق في مصر الرقمية؛ الغرفة التجارية للقاهرة عندها جدول بأرقام لمكتب الشهر العقاري المميكن، بس الجدول مش جدول مصلحة الشهر العقاري ومفيش عليه تاريخ تحديث، فمش بنعرضه كرسم الخدمة. الرسم بيتحدد في مكتب التوثيق حسب نوع الورقة."
     }
    ],
    "docs": [
@@ -276,7 +283,7 @@ export const SERVICE_RESEARCH = {
    "channel": "both",
    "where": "سيارات التوثيق المتنقلة (بعض المحافظات)",
    "warning": "",
-   "sourceNote": "الفروع المسائية: 13 فرعا من 5 إلى 9 مساء (cairo24.com/2533169 تاريخ 2026-11-21). رسم الفرع المسائي: رقم واحد غير مؤكد (نحو 161 جنيه، egyptke.com/51923)، لم يتأكد.",
+   "sourceNote": "الفروع المسائية: 13 فرعا من 5 إلى 9 مساء (cairo24.com/2533169 تاريخ 2026-11-21). رسم الفرع المسائي مش منشور على صفحة المصلحة؛ رقم واحد متداول في تقرير (egyptke.com/51923) ومش مثبت من مصدر تاني، فمش بنعرضه.",
    "options": [
     {
      "label": "سيارة توثيق تصلك في مكانك",
@@ -316,38 +323,38 @@ export const SERVICE_RESEARCH = {
     {
      "label": "من مكتب السجل المدني",
      "feeEgp": null,
-     "feeState": "estimate",
-     "feeRangeEgp": [
-      25,
-      45
-     ],
+     "feeState": "not_published",
+     "feeRangeEgp": null,
      "duration": "نفس اليوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://madamafaf.com/services/birth-certificate-mechanized/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«من مكتب السجل المدني»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر حسب القناة."
     },
     {
      "label": "ماكينة السجل الذكي",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "0 إلى 5 دقيقة (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://speednews.org/%d8%b7%d8%b1%d9%82-%d8%a7%d8%b3%d8%aa%d8%ae%d8%b1%d8%a7%d8%ac-%d8%b4%d9%87%d8%a7%d8%af%d8%a9-%d8%a7%d9%84%d9%85%d9%8a%d9%84%d8%a7%d8%af-2026/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«ماكينة السجل الذكي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر حسب القناة."
     },
     {
      "label": "طلب إلكتروني مع توصيل (أول مرة)",
-     "feeEgp": 80,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "48 إلى 72 ساعة (تقدير)",
      "durationState": "estimate",
      "channel": "online",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«طلب إلكتروني مع توصيل (أول مرة)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر حسب القناة."
     }
    ],
    "docs": [
@@ -384,41 +391,38 @@ export const SERVICE_RESEARCH = {
     {
      "label": "من مكتب السجل المدني",
      "feeEgp": null,
-     "feeState": "estimate",
-     "feeRangeEgp": [
-      25,
-      45
-     ],
+     "feeState": "not_published",
+     "feeRangeEgp": null,
      "duration": "نفس اليوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://madamafaf.com/services/birth-certificate-mechanized/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«من مكتب السجل المدني»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر حسب القناة."
     },
     {
      "label": "ماكينة السجل الذكي",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "0 إلى 5 دقيقة (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://speednews.org/%d8%b7%d8%b1%d9%82-%d8%a7%d8%b3%d8%aa%d8%ae%d8%b1%d8%a7%d8%ac-%d8%b4%d9%87%d8%a7%d8%af%d8%a9-%d8%a7%d9%84%d9%85%d9%8a%d9%84%d8%a7%d8%af-2026/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«ماكينة السجل الذكي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر حسب القناة."
     },
     {
      "label": "طلب إلكتروني مع توصيل",
-     "feeEgp": 65,
-     "feeState": "estimate",
-     "feeRangeEgp": [
-      65,
-      80
-     ],
+     "feeEgp": null,
+     "feeState": "not_published",
+     "feeRangeEgp": null,
      "duration": "48 إلى 72 ساعة (تقدير)",
      "durationState": "estimate",
      "channel": "online",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«طلب إلكتروني مع توصيل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر حسب القناة."
     }
    ],
    "docs": [
@@ -455,13 +459,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مركز خدمات مصر",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.khadamatmisr.gov.eg/node/29",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مركز خدمات مصر»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر حسب القناة."
     }
    ],
    "docs": [
@@ -488,13 +493,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "من السجل المدني",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://cso.moi.gov.eg/questions",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«من السجل المدني»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر حسب القناة."
     }
    ],
    "docs": [
@@ -522,14 +528,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "طلب إلكتروني مع توصيل",
-     "feeEgp": 65,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "48 إلى 72 ساعة (تقدير)",
      "durationState": "estimate",
      "channel": "online",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«طلب إلكتروني مع توصيل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني."
     }
    ],
    "docs": [
@@ -558,13 +565,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "من مكتب السجل المدني أو الماكينة",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%88%D9%81%D8%A7%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9-%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9-%D9%85%D8%B3%D8%A8%D9%82%D8%A7",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«من مكتب السجل المدني أو الماكينة»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني."
     }
    ],
    "docs": [
@@ -590,16 +598,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "تصريح فردي (الرسم يظهر بعد دراسة الطلب)",
      "feeEgp": null,
-     "feeState": "estimate",
-     "feeRangeEgp": [
-      150,
-      300
-     ],
+     "feeState": "not_published",
+     "feeRangeEgp": null,
      "duration": "2 إلى 72 ساعة (تقدير)",
      "durationState": "estimate",
      "channel": "online",
      "source": "https://www.goegypia.com/17998",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«تصريح فردي (الرسم يظهر بعد دراسة الطلب)» على صفحة تصريح السفر من إدارة التجنيد؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في إدارة التجنيد."
     }
    ],
    "docs": [
@@ -629,14 +635,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "رسم قيد فردي",
-     "feeEgp": 40.5,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=126",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«رسم قيد فردي»: مفيش تعريفة منشورة على صفحة السجل التجاري في مصر الرقمية؛ جدول الغرفة التجارية للقاهرة فيه أرقام بس من غير تاريخ تحديث، فمش بنعرضه كتعريفة سارية. الرسم بيتحدد في مكتب السجل التجاري حسب نوع القيد."
     }
    ],
    "docs": [
@@ -665,25 +672,27 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "رأس مال أقل من 10 آلاف",
-     "feeEgp": 84,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=126",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«رأس مال أقل من 10 آلاف»: مفيش تعريفة منشورة على صفحة السجل التجاري في مصر الرقمية؛ جدول الغرفة التجارية للقاهرة فيه أرقام بس من غير تاريخ تحديث، فمش بنعرضه كتعريفة سارية. الرسم بيتحدد في مكتب السجل التجاري حسب نوع القيد."
     },
     {
      "label": "رأس مال أكثر من 10 آلاف",
-     "feeEgp": 109,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=126",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«رأس مال أكثر من 10 آلاف»: مفيش تعريفة منشورة على صفحة السجل التجاري في مصر الرقمية؛ جدول الغرفة التجارية للقاهرة فيه أرقام بس من غير تاريخ تحديث، فمش بنعرضه كتعريفة سارية. الرسم بيتحدد في مكتب السجل التجاري حسب نوع القيد."
     }
    ],
    "docs": [
@@ -712,47 +721,51 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "تعديل فردي",
-     "feeEgp": 18.5,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=126",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«تعديل فردي»: مفيش تعريفة منشورة على صفحة السجل التجاري في مصر الرقمية؛ جدول الغرفة التجارية للقاهرة فيه أرقام بس من غير تاريخ تحديث، فمش بنعرضه كتعريفة سارية. الرسم بيتحدد في مكتب السجل التجاري حسب نوع القيد."
     },
     {
      "label": "تعديل شركة",
-     "feeEgp": 22,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=126",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«تعديل شركة»: مفيش تعريفة منشورة على صفحة السجل التجاري في مصر الرقمية؛ جدول الغرفة التجارية للقاهرة فيه أرقام بس من غير تاريخ تحديث، فمش بنعرضه كتعريفة سارية. الرسم بيتحدد في مكتب السجل التجاري حسب نوع القيد."
     },
     {
      "label": "محو فردي",
-     "feeEgp": 6,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=126",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«محو فردي»: مفيش تعريفة منشورة على صفحة السجل التجاري في مصر الرقمية؛ جدول الغرفة التجارية للقاهرة فيه أرقام بس من غير تاريخ تحديث، فمش بنعرضه كتعريفة سارية. الرسم بيتحدد في مكتب السجل التجاري حسب نوع القيد."
     },
     {
      "label": "محو شركة",
-     "feeEgp": 24,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=126",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«محو شركة»: مفيش تعريفة منشورة على صفحة السجل التجاري في مصر الرقمية؛ جدول الغرفة التجارية للقاهرة فيه أرقام بس من غير تاريخ تحديث، فمش بنعرضه كتعريفة سارية. الرسم بيتحدد في مكتب السجل التجاري حسب نوع القيد."
     }
    ],
    "docs": [
@@ -779,14 +792,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "مستخرج رسمي",
-     "feeEgp": 27,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "48 ساعة (تقدير)",
      "durationState": "estimate",
      "channel": "online",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=126",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستخرج رسمي»: مفيش تعريفة منشورة على صفحة السجل التجاري في مصر الرقمية؛ جدول الغرفة التجارية للقاهرة فيه أرقام بس من غير تاريخ تحديث، فمش بنعرضه كتعريفة سارية. الرسم بيتحدد في مكتب السجل التجاري حسب نوع القيد."
     }
    ],
    "docs": [
@@ -813,13 +827,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "تجديد كل 5 سنوات",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://ektesad.com/mag/article/commercial-register-renewal-egypt",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«تجديد كل 5 سنوات»: مفيش تعريفة منشورة على صفحة السجل التجاري في مصر الرقمية؛ جدول الغرفة التجارية للقاهرة فيه أرقام بس من غير تاريخ تحديث، فمش بنعرضه كتعريفة سارية. الرسم بيتحدد في مكتب السجل التجاري حسب نوع القيد."
     }
    ],
    "docs": [
@@ -848,14 +863,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "استعلام عن المخالفات",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "فوري (تقدير)",
      "durationState": "estimate",
      "channel": "online",
      "source": "https://www.algomhor.com/351316",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة للاستعلام عن المخالفات على بوابة المرور، والصفر اللي كان هنا جاي من تقرير مش من الجهة."
     }
    ],
    "docs": [
@@ -883,13 +899,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "سداد قيمة المخالفة",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "0 إلى 4 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "both",
      "source": "https://www.elbalad.news/6640168",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«سداد قيمة المخالفة» على بوابة مرور مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور."
     }
    ],
    "docs": [
@@ -916,14 +933,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "تظلم على مخالفة",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "3 إلى 7 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "online",
      "source": "https://www.algomhor.com/351316",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة للتظلم على مخالفة على بوابة المرور، والصفر اللي كان هنا جاي من تقرير مش من الجهة."
     }
    ],
    "docs": [
@@ -954,13 +972,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "رسم التسجيل نفسه",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://uhia.gov.eg/%d8%a7%d9%84%d8%aa%d8%b3%d8%ac%d9%8a%d9%84-%d8%a8%d8%a7%d9%84%d9%86%d8%b8%d8%a7%d9%85/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«رسم التسجيل نفسه»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد حسب فئة الاشتراك في الهيئة."
     },
     {
      "label": "اشتراك موظف أعزب",
@@ -1075,14 +1094,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "تجديد أو بدل",
-     "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeEgp": 0,
+     "feeState": "official",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-12-07",
+     "verdictText": "دليل خدمات مصلحة الضرائب (الطبعة التانية، منشور على بوابة المصلحة) بيقول في بند التجديد أو بدل الفاقد أو التالف: رسوم الخدمة لا توجد رسوم."
     }
    ],
    "docs": [
@@ -1112,13 +1132,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "رسم الملصق",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://www.elbalad.news/7192823",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«رسم الملصق» على صفحة مركز خدمات مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور."
     }
    ],
    "docs": [
@@ -1146,13 +1167,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "بدل ملصق",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.khadamatmisr.gov.eg/node/48",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«بدل ملصق» على صفحة مركز خدمات مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور."
     }
    ],
    "docs": [
@@ -1182,25 +1204,27 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "طلب إلكتروني مع توصيل",
-     "feeEgp": 70,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "48 إلى 168 ساعة (تقدير)",
      "durationState": "estimate",
      "channel": "online",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«طلب إلكتروني مع توصيل» على صفحة مركز خدمات مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مركز الخدمة."
     },
     {
      "label": "مركز خدمات مصر",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.khadamatmisr.gov.eg/node/30",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«مركز خدمات مصر» على صفحة مركز خدمات مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مركز الخدمة."
     }
    ],
    "docs": [
@@ -1228,18 +1252,19 @@ export const SERVICE_RESEARCH = {
    "channel": "online",
    "where": "مصر الرقمية (digital.gov.eg)",
    "warning": "",
-   "sourceNote": "النتيجة صالحة 15 يوما ويمكن الرجوع إليها في طلباتي (مصراوي وعدة صحف 2026-11-07). المدة لحظية غير مؤكدة.",
+   "sourceNote": "النتيجة صالحة 15 يوما ويمكن الرجوع إليها في طلباتي (مصراوي وعدة صحف 2026-11-07). المدة لحظية على صفحة المنصة، ومفيش مدة منشورة بتفصيل.",
    "options": [
     {
      "label": "استعلام بالرقم القومي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.masrawy.com/news/news-banking/details/2026/11/7/3075116/%D8%A2%D9%8A%D8%B3%D9%83%D9%88%D8%B1-%D8%AA%D8%B7%D9%84%D9%82-%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%B4%D9%8A%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%AF%D8%A9-%D9%84%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF-%D8%B9%D8%A8%D8%B1-%D9%85%D9%86%D8%B5%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«استعلام بالرقم القومي» على صفحة آيسكور للاستعلام عن الشيكات المرتجعة؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد على المنصة حسب نوع الاستعلام."
     }
    ],
    "docs": [
@@ -1269,13 +1294,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "التحقق بالباركود",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.npa-ar.com/news/egypt/304325/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«التحقق بالباركود» على صفحة التحقق من شهادة قيد في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد الخدمة تحقق أونلاين، مفيش رسم منشور."
     }
    ],
    "docs": [
@@ -1304,13 +1330,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مركز خدمات مصر (وثيقة زواج أو طلاق أو تصادق)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.khadamatmisr.gov.eg/node/176",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«مركز خدمات مصر (وثيقة زواج أو طلاق أو تصادق)» على صفحة مركز خدمات مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مركز الخدمة."
     }
    ],
    "docs": [
@@ -1341,13 +1368,12 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية على صفحة جهة، والرسم النهائي بيتحدد في وحدة المرور وقت التقديم."
     }
    ],
    "docs": [],
@@ -1364,13 +1390,12 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية على صفحة جهة، والرسم النهائي بيتحدد في وحدة المرور وقت التقديم."
     }
    ],
    "docs": [],
@@ -1389,57 +1414,62 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "مستعجل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "خاصة (24 ساعة)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«خاصة (24 ساعة)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "VIP إكسبريس",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "فوري (سيارة نموذجية)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فوري (سيارة نموذجية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     }
    ],
    "docs": [
@@ -1464,57 +1494,62 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "مستعجل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "خاصة (24 ساعة)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«خاصة (24 ساعة)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "VIP إكسبريس",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "فوري (سيارة نموذجية)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فوري (سيارة نموذجية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     }
    ],
    "docs": [
@@ -1539,57 +1574,62 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "مستعجل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "خاصة (24 ساعة)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«خاصة (24 ساعة)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "VIP إكسبريس",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "فوري (سيارة نموذجية)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فوري (سيارة نموذجية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     }
    ],
    "docs": [
@@ -1614,57 +1654,62 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "مستعجل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "خاصة (24 ساعة)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«خاصة (24 ساعة)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "VIP إكسبريس",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "فوري (سيارة نموذجية)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فوري (سيارة نموذجية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     }
    ],
    "docs": [
@@ -1689,57 +1734,62 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "مستعجل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "خاصة (24 ساعة)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«خاصة (24 ساعة)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "VIP إكسبريس",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "فوري (سيارة نموذجية)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/63",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فوري (سيارة نموذجية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     }
    ],
    "docs": [
@@ -1766,35 +1816,38 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
      "label": "مستعجل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
      "label": "فوري (من مكتب الأدلة الجنائية)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فوري (من مكتب الأدلة الجنائية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     }
    ],
    "docs": [
@@ -1817,35 +1870,38 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
      "label": "مستعجل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
      "label": "فوري (من مكتب الأدلة الجنائية)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فوري (من مكتب الأدلة الجنائية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     }
    ],
    "docs": [
@@ -1868,35 +1924,38 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
      "label": "مستعجل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
      "label": "فوري (من مكتب الأدلة الجنائية)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فوري (من مكتب الأدلة الجنائية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     }
    ],
    "docs": [
@@ -1919,35 +1978,38 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
      "label": "مستعجل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     },
     {
      "label": "فوري (من مكتب الأدلة الجنائية)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "unknown",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/PublicSecurity/Home/Department1",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فوري (من مكتب الأدلة الجنائية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة الإصدار."
     }
    ],
    "docs": [
@@ -1972,35 +2034,38 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/66",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني."
     },
     {
      "label": "مميكن / ماكينة السجل الذكي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/66",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مميكن / ماكينة السجل الذكي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني."
     },
     {
      "label": "مستعجل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/66",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجل»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني."
     }
    ],
    "docs": [
@@ -2022,13 +2087,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مميكن / ماكينة السجل الذكي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.khadamatmisr.gov.eg/node/66",
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مميكن / ماكينة السجل الذكي»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني."
     }
    ],
    "docs": [
@@ -2054,13 +2120,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«عادي» على صفحة شهادة القيد في مصر الرقمية، والرسم بيتحدد في مكتب العمل."
     }
    ],
    "docs": [
@@ -2086,13 +2153,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«عادي» على صفحة شهادة القيد في مصر الرقمية، والرسم بيتحدد في مكتب العمل."
     }
    ],
    "docs": [
@@ -2120,24 +2188,26 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عالي المؤهل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/home/directoryservices",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«عالي المؤهل» على صفحة تصريح العمل، والرسم بيتحدد في مكتب العمل أو القنصلية."
     },
     {
      "label": "متوسط وأقل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.moi.gov.eg/home/directoryservices",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«متوسط وأقل» على صفحة تصريح العمل، والرسم بيتحدد في مكتب العمل أو القنصلية."
     }
    ],
    "docs": [
@@ -2158,30 +2228,20 @@ export const SERVICE_RESEARCH = {
    "type": "تركيب عداد كودي",
    "channel": "online",
    "where": "المنصة الموحدة لخدمات الكهرباء أو شركة التوزيع",
-   "warning": "العداد الكودي مؤقت ولا يثبت ملكية ولا يقنن الوضع",
-   "sourceNote": "سعر المقايسة ورسم المعاينة الحاليان: صفحة الأسئلة الشائعة الرسمية تعرض السؤال لكن النص لا يظهر في الصفحة التي جلبتها | فرق العداد الذكي عن الكودي",
+   "warning": "العداد الكودي مؤقت ولا يثبت ملكية ولا يقنن الوضع. وأسعاره المتداولة غير رسمية",
+   "sourceNote": "سعر المقايسة ورسم المعاينة الحاليان: صفحة الأسئلة الشائعة الرسمية تعرض السؤال لكن النص لا يظهر في الصفحة التي جلبتها | فرق العداد الذكي عن الكودي | الأسعار المتداولة للعداد الكودي تقديرات غير رسمية، ومش تعريفة منشورة على صفحة جهة؛ الرسم بيتحدد حسب نوع العداد والشركة.",
    "options": [
     {
      "label": "عداد كودي (مسبق الدفع)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
-     "source": "",
-     "checkedAt": "2026-11-30"
-    },
-    {
-     "label": "تقديرات الأسعار الشائعة (غير رسمية)",
-     "feeEgp": null,
-     "feeState": "unconfirmed",
-     "feeRangeEgp": null,
-     "duration": "",
-     "durationState": "unconfirmed",
-     "channel": "online",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://eservices.eehc.gov.eg/",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«عداد كودي (مسبق الدفع)» على صفحة شركة الكهرباء، والرسم بيتحدد في شركة التوزيع."
     }
    ],
    "docs": [
@@ -2208,13 +2268,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "جدولة على أقساط",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://eehc.gov.eg/cMSeehc/services/all.pdf",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«جدولة على أقساط» على صفحة شركة الكهرباء، والرسم بيتحدد في شركة التوزيع."
     }
    ],
    "docs": [
@@ -2238,13 +2299,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "شكوى على الفاتورة",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://eehc.gov.eg/cMSeehc/services/all.pdf",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«شكوى على الفاتورة» على صفحة شركة الكهرباء، والرسم بيتحدد في شركة التوزيع."
     }
    ],
    "docs": [
@@ -2269,24 +2331,26 @@ export const SERVICE_RESEARCH = {
     {
      "label": "استعلام / بيان إلكتروني",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«استعلام / بيان إلكتروني» على صفحة التأمينات، والرسم بيتحدد في مكتب التأمينات."
     },
     {
      "label": "برنت مختوم من المكتب",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«برنت مختوم من المكتب» على صفحة التأمينات، والرسم بيتحدد في مكتب التأمينات."
     }
    ],
    "docs": [
@@ -2311,13 +2375,12 @@ export const SERVICE_RESEARCH = {
     {
      "label": "لا رسوم (دليل أماكن)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictText": "السطر ده دليل أماكن مش خدمة مدفوعة: مفيش رسم منشور ليه، والاختصاص المكاني بيتحدد حسب محل الإقامة. اختار أقرب مكتب من القائمة."
     }
    ],
    "docs": [
@@ -2336,18 +2399,19 @@ export const SERVICE_RESEARCH = {
    "channel": "online",
    "where": "مكتب الشهر العقاري / مركز خدمات مصر",
    "warning": "",
-   "sourceNote": "المدة | هل ينجز أونلاين بالكامل: الخدمة مدرجة على خدمات مصر لكن القناة النهائية غير مؤكدة",
+   "sourceNote": "المدة | هل ينجز أونلاين بالكامل: الخدمة مدرجة على خدمات مصر لكن القناة النهائية مش مثبتة",
    "options": [
     {
      "label": "توثيق في الشهر العقاري",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D9%85%D9%88%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D9%8A%D8%A9-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«توثيق في الشهر العقاري» على صفحة توكيل في الأمور الزوجية في مصر الرقمية، والرسم بيتحدد في مكتب التوثيق أو مركز خدمات مصر."
     }
    ],
    "docs": [
@@ -2373,24 +2437,26 @@ export const SERVICE_RESEARCH = {
     {
      "label": "مصر الرقمية (أونلاين)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%A7%D8%A6%D8%AA%D9%85%D8%A7%D9%86%D9%8A",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«مصر الرقمية (أونلاين)» على صفحة آيسكور للتقرير الائتماني، والرسم بيتحدد على المنصة أو من البنك."
     },
     {
      "label": "استعلام ذاتي من البنك",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%A7%D8%A6%D8%AA%D9%85%D8%A7%D9%86%D9%8A",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«استعلام ذاتي من البنك» على صفحة آيسكور للتقرير الائتماني، والرسم بيتحدد على المنصة أو من البنك."
     }
    ],
    "docs": [
@@ -2415,13 +2481,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "استعلام عن موعد الجلسة / رول",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D9%8A",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«استعلام عن موعد الجلسة / رول» على صفحة الاستعلام عن بيانات دعوى في مصر الرقمية، والرسم بيتحدد في المكتب أو على البوابة وقت الطلب."
     }
    ],
    "docs": [
@@ -2446,13 +2513,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "توثيق إقرار رسمي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "",
-     "checkedAt": "2026-11-30"
+     "verdictSource": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%A7%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D8%B3%D9%85%D9%8A-%D8%A8%D8%B3%D9%81%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D8%A9",
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لـ«توثيق إقرار رسمي» على صفحة إقرار بسفر الزوجة أو الابن في مصر الرقمية، والرسم بيتحدد في مكتب التوثيق."
     }
    ],
    "docs": [
@@ -2473,7 +2541,7 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "مكتب الجوازات التابع لمحل الإقامة في البطاقة، أو مجمع التحر…",
    "warning": "أرقام الصحافة الإجمالية (1110 عادي / 1300 مستعجل / 1600 فوري، وتقرير 1000/1850)…",
-   "sourceNote": "الأرقام الرسمية من صفحة وزارة الداخلية: 705 أساسي و1155 بدل فاقد أو تالف و+100 يوم العمل التالي و+500 نفس اليوم. أرقام صحفية مختلفة (1110/1300/1600) اتساب. إجمالي ما يُدفع فعليا على الشباك غير مؤكد رسميا تقارير ناس في جروبات (مش رسمية): العادي اتقال 1150 إلى 1370 (حوالي 9 أشخاص) وده بيشمل مصاريف زيادة، والرسمي 705.",
+   "sourceNote": "الأرقام الرسمية من صفحة وزارة الداخلية: 705 أساسي و1155 بدل فاقد أو تالف و+100 يوم العمل التالي و+500 نفس اليوم. أرقام صحفية مختلفة (1110/1300/1600) اتساب. إجمالي ما يُدفع فعليا على الشباك مش منشور رسميا تقارير ناس في جروبات (مش رسمية): العادي اتقال 1150 إلى 1370 (حوالي 9 أشخاص) وده بيشمل مصاريف زيادة، والرسمي 705.",
    "options": [
     {
      "label": "عادي",
@@ -2545,7 +2613,7 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "مكتب الجوازات التابع لمحل الإقامة في البطاقة، أو مجمع التحر…",
    "warning": "أرقام الصحافة الإجمالية (1110 عادي / 1300 مستعجل / 1600 فوري، وتقرير 1000/1850)…",
-   "sourceNote": "الأرقام الرسمية من صفحة وزارة الداخلية: 705 أساسي و1155 بدل فاقد أو تالف و+100 يوم العمل التالي و+500 نفس اليوم. أرقام صحفية مختلفة (1110/1300/1600) اتساب. إجمالي ما يُدفع فعليا على الشباك غير مؤكد رسميا تقارير ناس في جروبات (مش رسمية): العادي اتقال 1150 إلى 1370 (حوالي 9 أشخاص) وده بيشمل مصاريف زيادة، والرسمي 705.",
+   "sourceNote": "الأرقام الرسمية من صفحة وزارة الداخلية: 705 أساسي و1155 بدل فاقد أو تالف و+100 يوم العمل التالي و+500 نفس اليوم. أرقام صحفية مختلفة (1110/1300/1600) اتساب. إجمالي ما يُدفع فعليا على الشباك مش منشور رسميا تقارير ناس في جروبات (مش رسمية): العادي اتقال 1150 إلى 1370 (حوالي 9 أشخاص) وده بيشمل مصاريف زيادة، والرسمي 705.",
    "options": [
     {
      "label": "عادي",
@@ -2616,7 +2684,7 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "مكتب الجوازات التابع لمحل الإقامة في البطاقة، أو مجمع التحر…",
    "warning": "أرقام الصحافة الإجمالية (1110 عادي / 1300 مستعجل / 1600 فوري، وتقرير 1000/1850)…",
-   "sourceNote": "الأرقام الرسمية من صفحة وزارة الداخلية: 705 أساسي و1155 بدل فاقد أو تالف و+100 يوم العمل التالي و+500 نفس اليوم. أرقام صحفية مختلفة (1110/1300/1600) اتساب. إجمالي ما يُدفع فعليا على الشباك غير مؤكد رسميا تقارير ناس في جروبات (مش رسمية): العادي اتقال 1150 إلى 1370 (حوالي 9 أشخاص) وده بيشمل مصاريف زيادة، والرسمي 705.",
+   "sourceNote": "الأرقام الرسمية من صفحة وزارة الداخلية: 705 أساسي و1155 بدل فاقد أو تالف و+100 يوم العمل التالي و+500 نفس اليوم. أرقام صحفية مختلفة (1110/1300/1600) اتساب. إجمالي ما يُدفع فعليا على الشباك مش منشور رسميا تقارير ناس في جروبات (مش رسمية): العادي اتقال 1150 إلى 1370 (حوالي 9 أشخاص) وده بيشمل مصاريف زيادة، والرسمي 705.",
    "options": [
     {
      "label": "عادي",
@@ -2687,7 +2755,7 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "مكتب الجوازات التابع لمحل الإقامة في البطاقة، أو مجمع التحر…",
    "warning": "أرقام الصحافة الإجمالية (1110 عادي / 1300 مستعجل / 1600 فوري، وتقرير 1000/1850)…",
-   "sourceNote": "الأرقام الرسمية من صفحة وزارة الداخلية: 705 أساسي و1155 بدل فاقد أو تالف و+100 يوم العمل التالي و+500 نفس اليوم. أرقام صحفية مختلفة (1110/1300/1600) اتساب. إجمالي ما يُدفع فعليا على الشباك غير مؤكد رسميا | لم نجد رسما مختلفا للأطفال، الصفحة الرسمية لا تفرق تقارير ناس في جروبات (مش رسمية): العادي اتقال 1150 إلى 1370 (حوالي 9 أشخاص) وده بيشمل مصاريف زيادة، والرسمي 705.",
+   "sourceNote": "الأرقام الرسمية من صفحة وزارة الداخلية: 705 أساسي و1155 بدل فاقد أو تالف و+100 يوم العمل التالي و+500 نفس اليوم. أرقام صحفية مختلفة (1110/1300/1600) اتساب. إجمالي ما يُدفع فعليا على الشباك مش منشور رسميا | لم نجد رسما مختلفا للأطفال، الصفحة الرسمية لا تفرق تقارير ناس في جروبات (مش رسمية): العادي اتقال 1150 إلى 1370 (حوالي 9 أشخاص) وده بيشمل مصاريف زيادة، والرسمي 705.",
    "options": [
     {
      "label": "عادي",
@@ -2764,13 +2832,13 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور اللي بتقدم فيها.",
+     "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-"
     }
    ],
    "docs": [],
@@ -2796,13 +2864,13 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور اللي بتقدم فيها.",
+     "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-"
     }
    ],
    "docs": [],
@@ -2828,13 +2896,13 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور اللي بتقدم فيها.",
+     "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-"
     }
    ],
    "docs": [],
@@ -2861,69 +2929,75 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "عادية",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "15 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادية»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "مستعجلة",
-     "feeEgp": 125,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "3 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجلة»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "خاصة (24 ساعة)",
-     "feeEgp": 175,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "24 ساعة (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«خاصة (24 ساعة)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "VIP إكسبريس",
-     "feeEgp": 515,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "30 إلى 120 دقيقة (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "فورية (من السيارة النموذجية)",
-     "feeEgp": 800,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "فوري (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فورية (من السيارة النموذجية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "أونلاين (توصيل)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "48 إلى 72 ساعة",
      "durationState": "official",
      "channel": "online",
      "source": "https://cso.moi.gov.eg/questions",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«أونلاين (توصيل)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     }
    ],
    "docs": [
@@ -2968,69 +3042,75 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "عادية",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "15 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادية»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "مستعجلة",
-     "feeEgp": 125,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "3 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجلة»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "خاصة (24 ساعة)",
-     "feeEgp": 175,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "24 ساعة (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«خاصة (24 ساعة)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "VIP إكسبريس",
-     "feeEgp": 515,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "30 إلى 120 دقيقة (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "فورية (من السيارة النموذجية)",
-     "feeEgp": 800,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "فوري (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فورية (من السيارة النموذجية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "أونلاين (توصيل)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "48 إلى 72 ساعة",
      "durationState": "official",
      "channel": "online",
      "source": "https://cso.moi.gov.eg/questions",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«أونلاين (توصيل)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     }
    ],
    "docs": [
@@ -3074,69 +3154,75 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "عادية",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "15 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«عادية»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "مستعجلة",
-     "feeEgp": 125,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "3 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«مستعجلة»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "خاصة (24 ساعة)",
-     "feeEgp": 175,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "24 ساعة (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«خاصة (24 ساعة)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "VIP إكسبريس",
-     "feeEgp": 515,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "30 إلى 120 دقيقة (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«VIP إكسبريس»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "فورية (من السيارة النموذجية)",
-     "feeEgp": 800,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "فوري (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فورية (من السيارة النموذجية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     },
     {
      "label": "أونلاين (توصيل)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "48 إلى 72 ساعة",
      "durationState": "official",
      "channel": "online",
      "source": "https://cso.moi.gov.eg/questions",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«أونلاين (توصيل)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في السجل المدني أو مركز خدمات مصر وقت التقديم."
     }
    ],
    "docs": [
@@ -3182,14 +3268,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "أونلاين أو مكتب التموين",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "14 إلى 21 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "both",
      "source": "https://shbabbek.com/show/217235",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أونلاين أو مكتب التموين» على صفحة التموين؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب التموين أو أونلاين."
     }
    ],
    "docs": [
@@ -3219,19 +3306,20 @@ export const SERVICE_RESEARCH = {
    "type": "بدل تالف",
    "channel": "both",
    "where": "منصة مصر الرقمية قسم التموين، أو مكتب التموين",
-   "warning": "الرسوم من 2023 وغير مؤكدة لـ2026.",
+   "warning": "الرسوم متداولة من 2023 ومش مثبتة لـ2026.",
    "sourceNote": "تأكيد رسمي لرسوم 2026",
    "options": [
     {
      "label": "أونلاين أو مكتب التموين",
-     "feeEgp": 40,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "14 إلى 21 يوم (تقدير)",
      "durationState": "estimate",
      "channel": "both",
      "source": "https://shbabbek.com/show/217235",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أونلاين أو مكتب التموين» على صفحة التموين؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب التموين أو أونلاين."
     }
    ],
    "docs": [
@@ -3267,13 +3355,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "أونلاين",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.horusvalley.com/transfer-ration-card-between-governorates/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أونلاين» على صفحة التموين؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب التموين أو أونلاين."
     }
    ],
    "docs": [
@@ -3301,13 +3390,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "أونلاين",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.almasryalyoum.com/news/details/4375679",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أونلاين» على صفحة التموين؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب التموين أو أونلاين."
     }
    ],
    "docs": [
@@ -3382,36 +3472,39 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "من السجل المدني",
-     "feeEgp": 70,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«من السجل المدني» على صفحة قيد الزواج في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في السجل المدني."
     },
     {
      "label": "أونلاين (بالبريد)",
-     "feeEgp": 70,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "7 يوم عمل (تقدير)",
      "durationState": "estimate",
      "channel": "online",
      "source": "https://gate.ahram.org.eg/News/5811893.aspx",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أونلاين (بالبريد)» على صفحة قيد الزواج في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في السجل المدني."
     },
     {
      "label": "ماكينة السجل الذكي",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "فوري (تقدير)",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://cso.moi.gov.eg/smartrecords",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«ماكينة السجل الذكي» على صفحة قيد الزواج في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في السجل المدني."
     }
    ],
    "docs": [
@@ -3465,36 +3558,39 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "تجديد رخصة التسيير (ملاكي)",
-     "feeEgp": 310,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«تجديد رخصة التسيير (ملاكي)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة المرور حسب فئة الرخصة."
     },
     {
      "label": "الفحص الفني (محطة آلية)",
-     "feeEgp": 200,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.gomhuriaonline.com/1797620",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«الفحص الفني (محطة آلية)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة المرور حسب فئة الرخصة."
     },
     {
      "label": "تجديد أونلاين مع توصيل الرخصة",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://traffic.moi.gov.eg/Arabic/Pages/terms-vehicleslicense-renewal.aspx",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«تجديد أونلاين مع توصيل الرخصة»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في وحدة المرور حسب فئة الرخصة."
     }
    ],
    "docs": [
@@ -3541,36 +3637,39 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "تجديد رخصة التسيير (ملاكي)",
-     "feeEgp": 310,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«تجديد رخصة التسيير (ملاكي)» على بوابة مرور مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في محطة الفحص ووحدة المرور."
     },
     {
      "label": "الفحص الفني (محطة آلية)",
-     "feeEgp": 200,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.gomhuriaonline.com/1797620",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«الفحص الفني (محطة آلية)» على بوابة مرور مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في محطة الفحص ووحدة المرور."
     },
     {
      "label": "تجديد أونلاين مع توصيل الرخصة",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://traffic.moi.gov.eg/Arabic/Pages/terms-vehicleslicense-renewal.aspx",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«تجديد أونلاين مع توصيل الرخصة» على بوابة مرور مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في محطة الفحص ووحدة المرور."
     }
    ],
    "docs": [
@@ -3617,25 +3716,27 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "التسجيل في المنظومة",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://eta.gov.eg/ar/content/altsjyl-ly-mnzwmt-alfatwrt-alalktrwnyt",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "صفحة المصلحة مش بتنشر رسم للتسجيل في المنظومة، فالصفر اللي كان هنا مش منشور على صفحة رسمية."
     },
     {
      "label": "شهادة التوقيع الإلكتروني (مزود معتمد)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://itida.gov.eg/Arabic/Documents/Digital-signature-companies-nov2024.pdf",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«شهادة التوقيع الإلكتروني (مزود معتمد)» على صفحة مصلحة الضرائب للتسجيل في المنظومة؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد عند مزود خدمة التوقيع الإلكتروني."
     }
    ],
    "docs": [
@@ -3696,13 +3797,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عن طريق مكتب البريد",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.mfa.gov.eg/ar/Ministers/Details/MinistryNews/3928",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لخدمة التصديق عن طريق مكتب البريد: صفحة الوزارة بتنشر رسم التصديق نفسه (115 عادي و410 تجاري) بس مش بتنشر زيادة البريد، فمش بنجمع رقم من عندنا."
     }
    ],
    "docs": [
@@ -3740,14 +3842,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 100,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "estimate",
      "channel": "office",
      "source": "https://almalnews.com/2118844/%D9%85%D9%82%D8%A7%D8%A8%D9%84-100-%D8%AC%D9%86%D9%8A%D9%87-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D8%AA%D8%AA%D9%8A%D8%AD-%D8%AE%D8%AF%D9%85%D8%A9/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة شهادة قياس مستوى مهارة في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب العمل."
     }
    ],
    "docs": [
@@ -3784,25 +3887,27 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 2.5,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "estimate",
      "channel": "both",
      "source": "https://www.propertyfinder.eg/blog/%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%AA%D8%B5%D8%B1%D9%81%D8%A7%D8%AA-%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة شهادة تصرفات عقارية في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في الشهر العقاري."
     },
     {
      "label": "سريع",
-     "feeEgp": 5,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "estimate",
      "channel": "both",
      "source": "https://www.propertyfinder.eg/blog/%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%AA%D8%B5%D8%B1%D9%81%D8%A7%D8%AA-%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«سريع» على صفحة شهادة تصرفات عقارية في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في الشهر العقاري."
     }
    ],
    "docs": [
@@ -3837,13 +3942,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "دعوى معلومة القيمة (رسم نسبي)",
      "feeEgp": null,
-     "feeState": "estimate",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://lawegypt.net/%d8%a7%d9%84%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%b1%d9%82%d9%85-%db%b9%db%b0-%d9%84%d8%b3%d9%86%d8%a9-%db%b1%db%b9%d9%a4%d9%a4-%d8%a8%d8%a7%d9%84%d8%b1%d8%b3%d9%88%d9%85-%d8%a7%d9%84%d9%82%d8%b6%d8%a7/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«دعوى معلومة القيمة (رسم نسبي)» على صفحة إقامة دعوى مدنية في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في المحكمة حسب قيمة الدعوى، لأنه رسم نسبي."
     }
    ],
    "docs": [
@@ -3882,14 +3988,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "توكيل لمحام واحد",
-     "feeEgp": 31,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.cairochamber.org.eg/Page.aspx?Id=132",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«توكيل لمحام واحد» على صفحة توكيل عام في القضايا في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب التوثيق."
     }
    ],
    "docs": [
@@ -3923,18 +4030,19 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "أي مكتب بريد مصري",
    "warning": "",
-   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (تقدير غير مؤكد).",
+   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (مدة مش منشورة).",
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 45,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5607423",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة البريد المصري؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد حسب نوع الخدمة ومكتب البريد."
     }
    ],
    "docs": [
@@ -3957,18 +4065,19 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "أي مكتب بريد مصري",
    "warning": "",
-   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (تقدير غير مؤكد).",
+   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (مدة مش منشورة).",
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 25,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5607423",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة البريد المصري؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد حسب نوع الخدمة ومكتب البريد."
     }
    ],
    "docs": [
@@ -3990,18 +4099,19 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "أي مكتب بريد مصري",
    "warning": "",
-   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (تقدير غير مؤكد).",
+   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (مدة مش منشورة).",
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 25,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5607423",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة البريد المصري؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد حسب نوع الخدمة ومكتب البريد."
     }
    ],
    "docs": [
@@ -4023,18 +4133,19 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "أي مكتب بريد مصري",
    "warning": "",
-   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (تقدير غير مؤكد).",
+   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (مدة مش منشورة).",
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 40,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5607423",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة البريد المصري؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد حسب نوع الخدمة ومكتب البريد."
     }
    ],
    "docs": [
@@ -4056,18 +4167,19 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "أي مكتب بريد مصري",
    "warning": "",
-   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (تقدير غير مؤكد).",
+   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (مدة مش منشورة).",
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 40,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5607423",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة البريد المصري؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد حسب نوع الخدمة ومكتب البريد."
     }
    ],
    "docs": [
@@ -4089,18 +4201,19 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "أي مكتب بريد مصري",
    "warning": "",
-   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (تقدير غير مؤكد).",
+   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (مدة مش منشورة).",
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 35,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5607423",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة البريد المصري؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد حسب نوع الخدمة ومكتب البريد."
     }
    ],
    "docs": [
@@ -4122,18 +4235,19 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "أي مكتب بريد مصري",
    "warning": "",
-   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (تقدير غير مؤكد).",
+   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (مدة مش منشورة).",
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 7,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5607423",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة البريد المصري؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد حسب نوع الخدمة ومكتب البريد."
     }
    ],
    "docs": [
@@ -4155,29 +4269,31 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "أي مكتب بريد مصري",
    "warning": "",
-   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (تقدير غير مؤكد).",
+   "sourceNote": "مصاريف التوصيل البريدي حوالي 10 جنيهات تُضاف لبعض الخدمات. مدة التسليم غير منشورة رسميًا؛ عمليًا أيام قليلة (مدة مش منشورة).",
    "options": [
     {
      "label": "استلام من مكتب البريد",
-     "feeEgp": 105,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://gate.ahram.org.eg/News/4958465.aspx",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«استلام من مكتب البريد» على صفحة البريد المصري؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد حسب نوع الخدمة ومكتب البريد."
     },
     {
      "label": "تسليم بمحل الإقامة",
-     "feeEgp": 115,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://gate.ahram.org.eg/News/4958465.aspx",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«تسليم بمحل الإقامة» على صفحة البريد المصري؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد حسب نوع الخدمة ومكتب البريد."
     }
    ],
    "docs": [
@@ -4207,24 +4323,24 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي (إجمالي تقريبي)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://gate.ahram.org.eg/News/5849712.aspx",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور حسب الحالة.",
+     "source": "https://gate.ahram.org.eg/News/5849712.aspx"
     },
     {
      "label": "إجمالي متداول 2025",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.elbalad.news/6583316",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور حسب الحالة.",
+     "source": "https://www.elbalad.news/6583316"
     }
    ],
    "docs": [],
@@ -4250,13 +4366,13 @@ export const SERVICE_RESEARCH = {
     {
      "label": "عادي (إجمالي تقريبي)",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.elbalad.news/6617654",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور حسب الحالة.",
+     "source": "https://www.elbalad.news/6617654"
     }
    ],
    "docs": [],
@@ -4278,35 +4394,35 @@ export const SERVICE_RESEARCH = {
     {
      "label": "سارية سنتين",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.elbalad.news/6534580",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور حسب الحالة.",
+     "source": "https://www.elbalad.news/6534580"
     },
     {
      "label": "سارية 3 سنوات",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.elbalad.news/6534580",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور حسب الحالة.",
+     "source": "https://www.elbalad.news/6534580"
     },
     {
      "label": "سارية 5 سنوات",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.elbalad.news/6534580",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور حسب الحالة.",
+     "source": "https://www.elbalad.news/6534580"
     }
    ],
    "docs": [],
@@ -4328,35 +4444,35 @@ export const SERVICE_RESEARCH = {
     {
      "label": "سارية سنتين",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.elbalad.news/6534580",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور حسب الحالة.",
+     "source": "https://www.elbalad.news/6534580"
     },
     {
      "label": "سارية 3 سنوات",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.elbalad.news/6534580",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور حسب الحالة.",
+     "source": "https://www.elbalad.news/6534580"
     },
     {
      "label": "سارية 5 سنوات",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.elbalad.news/6534580",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الرسم مش منشور كتعريفة رسمية. الأرقام اللي بتتداول في الأخبار إجماليات تقريبية مش تعريفة، والرسم النهائي بيتحدد في وحدة المرور حسب الحالة.",
+     "source": "https://www.elbalad.news/6534580"
     }
    ],
    "docs": [],
@@ -4379,25 +4495,27 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "شهادة ورقية",
-     "feeEgp": 100,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://www.elbalad.news/6830584",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«شهادة ورقية» على صفحة شهادة الموقف من التجنيد؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في إدارة السجلات العسكرية."
     },
     {
      "label": "شهادة مصغرة",
-     "feeEgp": 150,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://www.elbalad.news/6830584",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«شهادة مصغرة» على صفحة شهادة الموقف من التجنيد؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في إدارة السجلات العسكرية."
     }
    ],
    "docs": [
@@ -4427,25 +4545,27 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "رسوم التقديم",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.almasryalyoum.com/news/details/4212892",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«رسوم التقديم»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في المكتب أو مركز الخدمة."
     },
     {
      "label": "رسوم إصدار وتسليم البطاقة",
-     "feeEgp": 110,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.almasryalyoum.com/news/details/4212892",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«رسوم إصدار وتسليم البطاقة»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في المكتب أو مركز الخدمة."
     }
    ],
    "docs": [
@@ -4476,14 +4596,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "مجانًا",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://gate.ahram.org.eg/News/5643370.aspx",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "العلاج على نفقة الدولة من غير رسم على المريض، ومفيش تعريفة منشورة للخدمة دي."
     }
    ],
    "docs": [
@@ -4515,25 +4636,25 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "سعر تقديم الخدمة",
-     "feeEgp": 20,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://gate.ahram.org.eg/News/5262763.aspx",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة لسعر تقديم الخدمة على صفحة مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير مش من الجهة، والرسم بيتحدد في مكتب التوثيق."
     },
     {
      "label": "الإجمالي الفعلي المتداول",
-     "feeEgp": 500,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
-     "source": "https://www.dostor.org/5219962",
-     "checkedAt": "2026-11-30"
+     "verdictText": "الإجمالي اللي بيتداول بين الناس مش تعريفة منشورة على صفحة جهة، فمش بنعرضه كسعر. الرسم بيتحدد في مكتب الشهر العقاري حسب نوع التوكيل."
     }
    ],
    "docs": [
@@ -4567,14 +4688,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 20,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://ahlmasrnews.com/news/services/13353701/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة التموين؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب التموين أو أونلاين."
     }
    ],
    "docs": [
@@ -4601,14 +4723,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://ahlmasrnews.com/news/services/13353701/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة التموين؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب التموين أو أونلاين."
     }
    ],
    "docs": [
@@ -4634,14 +4757,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "عادي",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://www.masrawy.com/news/news_egypt/details/2023/2/17/2371784/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«عادي» على صفحة التموين؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب التموين أو أونلاين."
     }
    ],
    "docs": [
@@ -4666,18 +4790,19 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "فرع شركة مياه الشرب والصرف الصحي التابع لمحل إقامتك",
    "warning": "",
-   "sourceNote": "لا يوجد سعر موحد منشور رسميًا؛ القيم من تغطية صحفية أكتوبر 2025 وتختلف باختلاف شركة المياه بالمحافظة ونوع العداد، ومدة التركيب تقديرية (معاينة ثم تركيب خلال أسابيع)",
+   "sourceNote": "لا يوجد سعر موحد منشور رسميًا؛ القيم من تغطية صحفية أكتوبر 2025 وتختلف باختلاف شركة المياه بالمحافظة ونوع العداد، ومدة التركيب مش منشورة (معاينة ثم تركيب خلال أسابيع)",
    "options": [
     {
      "label": "مقايسة عداد منزلي ميكانيكي (شاملة التركيب)",
-     "feeEgp": 1800,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.elbalad.news/6730494",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«مقايسة عداد منزلي ميكانيكي (شاملة التركيب)» على صفحة شركة المياه؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في شركة المياه حسب المقايسة."
     }
    ],
    "docs": [
@@ -4702,29 +4827,31 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "فرع شركة مياه الشرب والصرف الصحي التابع له النشاط",
    "warning": "",
-   "sourceNote": "لا يوجد سعر موحد منشور رسميًا؛ القيم من تغطية صحفية أكتوبر 2025 وتختلف باختلاف شركة المياه بالمحافظة ونوع العداد، ومدة التركيب تقديرية (معاينة ثم تركيب خلال أسابيع)",
+   "sourceNote": "لا يوجد سعر موحد منشور رسميًا؛ القيم من تغطية صحفية أكتوبر 2025 وتختلف باختلاف شركة المياه بالمحافظة ونوع العداد، ومدة التركيب مش منشورة (معاينة ثم تركيب خلال أسابيع)",
    "options": [
     {
      "label": "مقايسة تجاري ميكانيكي",
-     "feeEgp": 5000,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.elbalad.news/6730494",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«مقايسة تجاري ميكانيكي» على صفحة شركة المياه؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في شركة المياه حسب المقايسة."
     },
     {
      "label": "مقايسة تجاري بعداد إلكتروني",
-     "feeEgp": 7500,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.elbalad.news/6730494",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«مقايسة تجاري بعداد إلكتروني» على صفحة شركة المياه؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في شركة المياه حسب المقايسة."
     }
    ],
    "docs": [
@@ -4754,36 +4881,39 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "أقل من 1300 سي سي (رسوم سنوية)",
-     "feeEgp": 250,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://sayaratelyoum.com/نقل-ملكية-السيارة-في-مصر-2025/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أقل من 1300 سي سي (رسوم سنوية)» على صفحة نقل ملكية مركبة في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور حسب سعة المحرك."
     },
     {
      "label": "من 1300 إلى 1600 سي سي (رسوم سنوية)",
-     "feeEgp": 750,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://sayaratelyoum.com/نقل-ملكية-السيارة-في-مصر-2025/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«من 1300 إلى 1600 سي سي (رسوم سنوية)» على صفحة نقل ملكية مركبة في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور حسب سعة المحرك."
     },
     {
      "label": "أعلى من 2000 سي سي",
      "feeEgp": null,
-     "feeState": "estimate",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://sayaratelyoum.com/نقل-ملكية-السيارة-في-مصر-2025/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أعلى من 2000 سي سي» على صفحة نقل ملكية مركبة في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور حسب سعة المحرك."
     }
    ],
    "docs": [
@@ -4814,58 +4944,63 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "حتى 1330 سي سي",
-     "feeEgp": 350,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.egyin.com/article/150600/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«حتى 1330 سي سي» على صفحة ترخيص سيارة أول مرة؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور حسب سعة المحرك."
     },
     {
      "label": "من 1330 حتى 1630 سي سي",
-     "feeEgp": 750,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.egyin.com/article/150600/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«من 1330 حتى 1630 سي سي» على صفحة ترخيص سيارة أول مرة؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور حسب سعة المحرك."
     },
     {
      "label": "من 1630 حتى 2030 سي سي",
-     "feeEgp": 3000,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.egyin.com/article/150600/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«من 1630 حتى 2030 سي سي» على صفحة ترخيص سيارة أول مرة؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور حسب سعة المحرك."
     },
     {
      "label": "أعلى من 2030 سي سي",
      "feeEgp": null,
-     "feeState": "estimate",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.egyin.com/article/150600/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أعلى من 2030 سي سي» على صفحة ترخيص سيارة أول مرة؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور حسب سعة المحرك."
     },
     {
      "label": "سيارة كهربائية",
      "feeEgp": null,
-     "feeState": "estimate",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.egyin.com/article/150600/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«سيارة كهربائية» على صفحة ترخيص سيارة أول مرة؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور حسب سعة المحرك."
     }
    ],
    "docs": [
@@ -4896,25 +5031,27 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "رسم الترخيص بحد أقصى قانوني",
-     "feeEgp": 500,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.klyoum.com/egypt-news/ar/40-500-",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«رسم الترخيص بحد أقصى قانوني» على صفحة ترخيص مزاولة مهنة في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في المديرية."
     },
     {
      "label": "ترخيص مزاولة الحرفة المتداول",
-     "feeEgp": 100,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://almalnews.com/2116519/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«ترخيص مزاولة الحرفة المتداول» على صفحة ترخيص مزاولة مهنة في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في المديرية."
     }
    ],
    "docs": [
@@ -4947,14 +5084,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "حوالة بريدية + رسوم مديرية",
-     "feeEgp": 70,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.banker.news/99080",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«حوالة بريدية + رسوم مديرية» على صفحة ترخيص مزاولة مهنة في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في المديرية."
     }
    ],
    "docs": [
@@ -5019,14 +5157,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "مجانًا",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://egyls.com/4-خدمات-إلكترونية-للاستعلام-عن-رول-الجل/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة للاستعلام عن الرول على صفحة الجهة، والصفر اللي كان هنا مش منشور على صفحة رسمية."
     }
    ],
    "docs": [
@@ -5054,47 +5193,51 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "إسعاف هيئة الإسعاف المصرية - اتصل 123",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://www.elwatannews.com/news/details/7610436",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«إسعاف هيئة الإسعاف المصرية - اتصل 123»: أرقام الطوارئ والخط الساخن مجانية، ومفيش صفحة جهة بتنشر تعريفة ليهم، فمفيش رقم بنعرضه."
     },
     {
      "label": "الخط الساخن لطوارئ وزارة الصحة 137",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.elwatannews.com/news/details/8264509",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«الخط الساخن لطوارئ وزارة الصحة 137»: أرقام الطوارئ والخط الساخن مجانية، ومفيش صفحة جهة بتنشر تعريفة ليهم، فمفيش رقم بنعرضه."
     },
     {
      "label": "خط مراكز السموم والتسمم الغذائي 16474",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.elwatannews.com/news/details/8264509",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«خط مراكز السموم والتسمم الغذائي 16474»: أرقام الطوارئ والخط الساخن مجانية، ومفيش صفحة جهة بتنشر تعريفة ليهم، فمفيش رقم بنعرضه."
     },
     {
      "label": "علاج الطوارئ ومراكز السموم بالمستشفيات الحكومية",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.elnabaa.net/1049389",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«علاج الطوارئ ومراكز السموم بالمستشفيات الحكومية»: أرقام الطوارئ والخط الساخن مجانية، ومفيش صفحة جهة بتنشر تعريفة ليهم، فمفيش رقم بنعرضه."
     }
    ],
    "docs": [
@@ -5181,13 +5324,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "من أقرب مكتب تأمينات",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.nosi.gov.eg/ar/Services/Pages/Info/%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%B1%D9%82%D9%85-%D8%AA%D8%A3%D9%85%D9%8A%D9%86%D9%89.aspx",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«من أقرب مكتب تأمينات» على صفحة الهيئة القومية للتأمين الاجتماعي؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب التأمينات."
     }
    ],
    "docs": [
@@ -5214,25 +5358,27 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "أونلاين من موقع الهيئة",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.egypttelegraph.com/article/211467/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "صفحة الهيئة مش بتنشر رسم للاستعلام أونلاين، والصفر اللي كان هنا جاي من تقرير مش من الجهة."
     },
     {
      "label": "نسخة ورقية مختومة من المكتب",
-     "feeEgp": 10,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.egypttelegraph.com/article/211467/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«نسخة ورقية مختومة من المكتب» على صفحة الهيئة القومية للتأمين الاجتماعي؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مكتب التأمينات."
     }
    ],
    "docs": [
@@ -5261,36 +5407,39 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "من مكتب السجل المدني",
-     "feeEgp": 70,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«من مكتب السجل المدني» على صفحة مستخرج وثيقة الزواج في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في السجل المدني."
     },
     {
      "label": "أونلاين مع توصيل للمنزل",
-     "feeEgp": 75,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.egypttelegraph.com/article/284981/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أونلاين مع توصيل للمنزل» على صفحة مستخرج وثيقة الزواج في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في السجل المدني."
     },
     {
      "label": "ماكينات السجل المدني الذكية",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.egypttelegraph.com/article/284981/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«ماكينات السجل المدني الذكية» على صفحة مستخرج وثيقة الزواج في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في السجل المدني."
     }
    ],
    "docs": [
@@ -5323,36 +5472,39 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "استمارة عادية",
-     "feeEgp": 50,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«استمارة عادية» على صفحة تغيير محل الإقامة في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في السجل المدني حسب نوع الاستمارة."
     },
     {
      "label": "استمارة مستعجلة",
-     "feeEgp": 125,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«استمارة مستعجلة» على صفحة تغيير محل الإقامة في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في السجل المدني حسب نوع الاستمارة."
     },
     {
      "label": "استمارة خاصة (VIP بالمولات والمراكز النموذجية)",
-     "feeEgp": 175,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«استمارة خاصة (VIP بالمولات والمراكز النموذجية)» على صفحة تغيير محل الإقامة في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في السجل المدني حسب نوع الاستمارة."
     }
    ],
    "docs": [
@@ -5384,13 +5536,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "تسجيل إلكتروني أو من المأمورية",
      "feeEgp": 0,
-     "feeState": "estimate",
+     "feeState": "official",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
-     "source": "https://almaal.org/the-method-of-extracting-the-tax-card",
-     "checkedAt": "2026-11-30"
+     "source": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
+     "checkedAt": "2026-12-07",
+     "verdictText": "دليل خدمات مصلحة الضرائب (الطبعة التانية) بيقول في بند التسجيل: رسوم الخدمة لا توجد رسوم."
     }
    ],
    "docs": [
@@ -5421,47 +5574,51 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "شهادة عدم الالتباس (اسم الشركة)",
-     "feeEgp": 100,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://legalin.law/%d8%aa%d9%83%d9%84%d9%81%d8%a9-%d8%aa%d8%a3%d8%b3%d9%8a%d8%b3-%d8%b4%d8%b1%d9%83%d8%a9-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-2026/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«شهادة عدم الالتباس (اسم الشركة)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد حسب بند التأسيس ورأس المال."
     },
     {
      "label": "القيد في السجل التجاري",
-     "feeEgp": 56,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://legalin.law/%d8%aa%d9%83%d9%84%d9%81%d8%a9-%d8%aa%d8%a3%d8%b3%d9%8a%d8%b3-%d8%b4%d8%b1%d9%83%d8%a9-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-2026/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«القيد في السجل التجاري»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد حسب بند التأسيس ورأس المال."
     },
     {
      "label": "تصديق نقابة المحامين على العقد",
      "feeEgp": null,
-     "feeState": "estimate",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://legalin.law/%d8%aa%d9%83%d9%84%d9%81%d8%a9-%d8%aa%d8%a3%d8%b3%d9%8a%d8%b3-%d8%b4%d8%b1%d9%83%d8%a9-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-2026/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش رقم ثابت منشور للبند ده؛ دليل مركز خدمات المستثمرين بيقول النسبة من رأس المال، مش المبلغ، فمش بنحولها لرقم."
     },
     {
      "label": "رسم إيداع قانون الشركات (مساهمة وتوصية بالأسهم)",
      "feeEgp": null,
-     "feeState": "estimate",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://legalin.law/%d8%aa%d9%83%d9%84%d9%81%d8%a9-%d8%aa%d8%a3%d8%b3%d9%8a%d8%b3-%d8%b4%d8%b1%d9%83%d8%a9-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-2026/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش رقم منشور للبند ده في دليل مركز خدمات المستثمرين؛ الرسم بيتحدد حسب بند التأسيس ورأس المال."
     }
    ],
    "docs": [
@@ -5493,14 +5650,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "استعلام أونلاين من موقع المصلحة أو التطبيق",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.masrtimes.com/773707",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«استعلام أونلاين من موقع المصلحة أو التطبيق»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في المأمورية."
     }
    ],
    "docs": [
@@ -5528,13 +5686,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "سداد إلكتروني أو بالمأمورية",
      "feeEgp": null,
-     "feeState": "estimate",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "both",
      "source": "https://www.masrtimes.com/773707",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة منشورة للسداد نفسه؛ المصلحة بتنشر شرائح الضريبة بس، والرسم بيتحدد في المأمورية."
     }
    ],
    "docs": [
@@ -5563,14 +5722,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "فحص شامل بمراكز المبادرة (للفرد)",
-     "feeEgp": 220,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.egypttelegraph.com/article/236998/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "«فحص شامل بمراكز المبادرة (للفرد)»: الرقم المنشور للخدمة دي مش تعريفة رسمية مؤرخة، فمش بنعرضه هنا كسعر؛ التعريفة المنشورة ظاهرة في صف التعريفة، والرسم بيتحدد في مركز الفحص."
     }
    ],
    "docs": [
@@ -5601,25 +5761,27 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "بطاقة رقم قومي - استمارة خاصة (VIP)",
-     "feeEgp": 175,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.vetogate.com/5756380",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«بطاقة رقم قومي - استمارة خاصة (VIP)» على صفحة مركز خدمات مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مركز الخدمة نفسه."
     },
     {
      "label": "وثائق مميكنة (ميلاد/زواج/طلاق/قيد) فورية",
-     "feeEgp": 70,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.youm7.com/story/2026/10/19/7585112",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«وثائق مميكنة (ميلاد/زواج/طلاق/قيد) فورية» على صفحة مركز خدمات مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في مركز الخدمة نفسه."
     }
    ],
    "docs": [
@@ -5652,14 +5814,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "من وحدة المرور (الشباك الواحد)",
-     "feeEgp": 260,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.contactcars.com/ar/media/articles/1808ab5f7071-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D9%88%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«من وحدة المرور (الشباك الواحد)» على بوابة مرور مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور."
     }
    ],
    "docs": [
@@ -5685,13 +5848,14 @@ export const SERVICE_RESEARCH = {
    "channel": "both",
    "where": "وحدة المرور المختصة أو بوابة مرور مصر",
    "warning": "",
-   "sourceNote": "الرسم 260 جنيه حسب المصدر الرسمي (أكتوبر 2026). الرقم القديم 26 اتساب.",
+   "sourceNote": "الرسم 260 جنيه منقول من تقرير contactcars بتاريخ 24 أكتوبر 2026، مش من صفحة رسمية. الرقم القديم 26 اتساب.",
    "options": [
     {
      "label": "من وحدة المرور",
      "feeEgp": 260,
-     "feeState": "estimate",
+     "feeState": "reported",
      "feeRangeEgp": null,
+     "sourceDate": "2026-10-24",
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
@@ -5701,13 +5865,14 @@ export const SERVICE_RESEARCH = {
     {
      "label": "أونلاين من بوابة مرور مصر مع توصيل",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://akhbarelyom.com/news/newdetails/4691634/1/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أونلاين من بوابة مرور مصر مع توصيل» على بوابة مرور مصر؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في وحدة المرور."
     }
    ],
    "docs": [
@@ -5741,14 +5906,15 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "من مكتب التشغيل التابع لمديرية العمل",
-     "feeEgp": 0,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://almalnews.com/2147082/",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "صفحة تغيير المهنة مش بتنشر رسم، والصفر اللي كان هنا جاي من تقرير مش من الجهة؛ الرسم بيتحدد في مكتب العمل."
     }
    ],
    "docs": [
@@ -5778,25 +5944,27 @@ export const SERVICE_RESEARCH = {
    "options": [
     {
      "label": "من قلم الحفظ/الجهة المختصة",
-     "feeEgp": 25,
-     "feeState": "estimate",
+     "feeEgp": null,
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "office",
      "source": "https://www.dostor.org/5049661",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«من قلم الحفظ/الجهة المختصة» على صفحة مستخرج صورة وثيقة زواج في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في قلم الحفظ أو مركز الخدمة."
     },
     {
      "label": "أونلاين عبر البوابة الحكومية",
      "feeEgp": null,
-     "feeState": "unconfirmed",
+     "feeState": "not_published",
      "feeRangeEgp": null,
      "duration": "",
      "durationState": "unconfirmed",
      "channel": "online",
      "source": "https://www.dostor.org/5049661",
-     "checkedAt": "2026-11-30"
+     "checkedAt": "2026-11-30",
+     "verdictText": "مفيش تعريفة رسمية منشورة لـ«أونلاين عبر البوابة الحكومية» على صفحة مستخرج صورة وثيقة زواج في مصر الرقمية؛ الرقم اللي كان هنا جاي من تقرير منشور مش من الجهة، والرسم بيتحدد في قلم الحفظ أو مركز الخدمة."
     }
    ],
    "docs": [
@@ -5822,7 +5990,7 @@ export const SERVICE_RESEARCH = {
    "channel": "office",
    "where": "مكتب الجوازات التابع لمحل الإقامة في البطاقة، أو مجمع التحر…",
    "warning": "أرقام الصحافة الإجمالية (1110 عادي / 1300 مستعجل / 1600 فوري، وتقرير 1000/1850)…",
-   "sourceNote": "الأرقام الرسمية من صفحة وزارة الداخلية للتجديد: 705 أساسي و+100 يوم العمل التالي و+500 نفس اليوم. أرقام صحفية مختلفة (1110/1300/1600) اتساب. إجمالي ما يُدفع فعليا على الشباك غير مؤكد رسميا تقارير ناس في جروبات (مش رسمية): 1150 إلى 1370 للعادي (حوالي 9 أشخاص) بمصاريف زيادة، والرسمي 705.",
+   "sourceNote": "الأرقام الرسمية من صفحة وزارة الداخلية للتجديد: 705 أساسي و+100 يوم العمل التالي و+500 نفس اليوم. أرقام صحفية مختلفة (1110/1300/1600) اتساب. إجمالي ما يُدفع فعليا على الشباك مش منشور رسميا تقارير ناس في جروبات (مش رسمية): 1150 إلى 1370 للعادي (حوالي 9 أشخاص) بمصاريف زيادة، والرسمي 705.",
    "options": [
     {
      "label": "عادي",

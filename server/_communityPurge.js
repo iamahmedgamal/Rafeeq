@@ -6,6 +6,8 @@
 //   profile — an empty member shell: no name, no username, no points, no counters, no authored posts.
 // Guest records and records with no provider are visitor records, not test rows, and are not reachable from here.
 
+import { computeEarnedBadges } from '../src/utils/communityProfile.js'
+
 const DELETED_POST_STATES = new Set(['deleted', 'deleted_by_user'])
 
 export function purgePostBlockers(post = {}) {
@@ -48,4 +50,26 @@ export function purgePlan({ kind = 'post', before = {}, authoredPosts = 0, count
     },
     counts
   }
+}
+
+// A purged post leaves the collection, but the author's postsCount has only ever been incremented - on create in
+// api/community.js, and by an explicit correction in server/_profileCounters.js - so a hard delete used to leave the
+// counter, and the badge earned from it, claiming a post nobody can open. This is the withdrawal half of the award:
+// the caller recounts the author's remaining posts from the collection (never from the stored counter, which is the
+// thing that is wrong) and writes the corrected counter and badges in the same commit as the delete.
+export function purgeAuthorCounterPatch({ profile = {}, remainingPosts = 0 } = {}) {
+  const current = Math.max(0, Math.floor(Number(profile.postsCount) || 0))
+  const next = Math.max(0, Math.floor(Number(remainingPosts) || 0))
+  if (next === current) return null
+  const fields = { postsCount: next }
+  const before = { postsCount: current }
+  const after = { postsCount: next }
+  const currentBadges = Array.isArray(profile.badges) ? profile.badges : []
+  const nextBadges = computeEarnedBadges({ ...profile, postsCount: next })
+  if (JSON.stringify(nextBadges) !== JSON.stringify(currentBadges)) {
+    fields.badges = nextBadges
+    before.badges = currentBadges
+    after.badges = nextBadges
+  }
+  return { fields, audit: { before, after } }
 }

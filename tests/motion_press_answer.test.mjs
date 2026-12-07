@@ -111,3 +111,83 @@ test('a reduce-motion user still gets the ring and the buzz, and إيقاف stil
     }
   }
 })
+
+// Measured the same way, pressed, in the three themes: the gradient button did not move at all
+// (dE 0.0) because index.css paints it with `background: var(--rf-grad) !important`. Stacking the
+// overlay in front of the gradient inside the same declaration moves it dE 2.3-7.3 and keeps the
+// gradient (span 21.6 -> 19.3-19.7), with no contrast cost: both layers sit under the label.
+test('a control that paints its own background still answers, and keeps its gradient', () => {
+  const c = read('src/motion/motion.css')
+  const i = c.indexOf('.rf-grad-btn:not(:disabled):active')
+  assert.ok(i > -1, 'the gradient button, which paints over the press answer, has none of its own')
+  const rule = c.slice(i, c.indexOf('}', i))
+  assert.match(rule, /linear-gradient\(rgba\(0,0,0,\.\d+\)/, 'the press answer on the gradient button is not a fill change')
+  assert.match(rule, /var\(--rf-grad\)/, 'the press answer replaces the gradient instead of stacking over it')
+  assert.match(rule, /!important/, 'index.css sets the gradient with !important, so the press answer has to outrank it')
+
+  const d = c.indexOf('.dark .rf-grad-btn:not(:disabled):active')
+  assert.ok(d > -1, 'dark themes have no press answer on the gradient button')
+  const darkRule = c.slice(d, c.indexOf('}', d))
+  assert.match(darkRule, /rgba\(255,255,255,\.\d+\)/, 'dark themes need a light overlay; a dark one is invisible on the gradient')
+  assert.match(darkRule, /var\(--rf-grad\)/, 'the dark press answer drops the gradient')
+
+  // Eleven sites use it. If the class is renamed the rules above stop matching silently.
+  const used = ['src/App.jsx', 'src/components/Community.jsx'].map(read).join('\n')
+  assert.equal((used.match(/rf-grad-btn/g) || []).length, 11, 'the gradient button class moved or was renamed, so its press answer no longer applies')
+})
+
+// Pressed with a real mouse press in Chrome, three themes, current main against this rule:
+// a bg-brand action link 0.0 -> 3.3 (light) and 4.6 (dark, AMOLED); a bordered bg-paper link
+// 0.0 -> 6.1-8.3; the service row div 0.1 -> 6.4-7.7; the plain button unchanged at 3.4-4.6,
+// which is what shows the harness measures at all. An inline text link in a sentence stays at
+// 0.0 on purpose: a link inside a paragraph that dims under the thumb reads as a bug.
+// 27 of the 111 anchors in the app paint a background; none of them is an underlined inline link.
+test('an action link answers on press, and an inline text link does not', () => {
+  const c = read('src/motion/motion.css')
+  const i = c.indexOf('button:not(:disabled):active')
+  const rule = c.slice(i, c.indexOf('{', i))
+  assert.match(rule, /a\[href\]\[class\*="bg-"\]/, 'a link styled as a control (it paints a background) has no press answer')
+  assert.ok(!/(^|,\s*)a\[href\]:active/.test(rule), 'the press answer reaches every anchor, inline links in a sentence included')
+  assert.match(rule, /\.rf-tap:active/, '.rf-tap on anything that is not a button has no press answer')
+  assert.match(rule, /\.rf-press:active/, '.rf-press on anything that is not a button has no press answer')
+  const d = c.indexOf('.dark button:not(:disabled):active')
+  const darkRule = c.slice(d, c.indexOf('{', d))
+  assert.match(darkRule, /\.dark a\[href\]\[class\*="bg-"\]/, 'dark themes have no press answer for action links')
+  assert.match(darkRule, /\.dark \.rf-tap:active/, 'dark themes have no press answer for .rf-tap elements')
+
+  // The one genuinely silent control the classification found: a div row that opens a service,
+  // with no press class of its own, so no selector above can reach it.
+  assert.match(read('src/App.jsx'), /className=\{cardCls\+'[^']*rf-tap/,
+    'the service row that opens a service on tap has no press class, and it is a div, so the press answer never reaches it')
+})
+
+// Pressed with no rule at all, the vault thumbnail is dE 0.0 in all three themes. The fill answer
+// cannot reach it: an overlay painted behind an <img> is invisible. A dim on the image itself reads
+// at dE 5.1 light / 5.3 dark / 5.3 AMOLED at .88, inside the 3.7-10.9 band the fill moves every
+// other control by, and there is no label to cost contrast to.
+test('the document thumbnail answers on press too', () => {
+  const v = read('src/components/Vault.jsx')
+  const i = v.indexOf('onClick={()=>setView(d)}')
+  assert.ok(i > -1, 'the vault thumbnail no longer opens the document')
+  const tag = v.slice(v.lastIndexOf('<img', i), v.indexOf('/>', i))
+  assert.match(tag, /active:opacity-/, 'the thumbnail is an image, so the fill rule never reaches it and it has no press answer')
+})
+
+// The admin data table opens a record when the row is tapped, and the row is a <tr>: no role, no
+// press class, so every rule above walked past it. Pressed with no rule it is dE 0.0 in the three
+// themes (background-image: none); with the fill it moves 6.8 light / 8.5 dark / 8.5 AMOLED, the
+// same numbers the mobile card and the buttons get. Fill only, no scale: a row that shrinks inside
+// a bordered table reads as a layout bug, because the cells around it do not move with it. That
+// difference is deliberate and recorded here.
+test('a non-native row answers with the fill and does not scale', () => {
+  const c = read('src/motion/motion.css')
+  const i = c.indexOf('button:not(:disabled):active')
+  const rule = c.slice(i, c.indexOf('{', i))
+  assert.match(rule, /\.rf-press-row:active/, 'a table row that opens a record has no press answer')
+  const d = c.indexOf('.dark button:not(:disabled):active')
+  assert.match(c.slice(d, c.indexOf('{', d)), /\.dark \.rf-press-row:active/, 'dark themes have no press answer for the row')
+  const scale = c.slice(0, c.indexOf('The press answer that is always there'))
+  assert.ok(!/\.rf-press-row/.test(scale), 'the row was put in the scale block; it has to answer with the fill only')
+  const ui = read('src/admin/ui.jsx')
+  assert.match(ui, /onRowClick && 'rf-press-row/, 'the admin table row lost the class the rule matches')
+})

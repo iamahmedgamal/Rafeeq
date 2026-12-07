@@ -286,6 +286,22 @@ async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, post
   return notified
 }
 
+// The counters are what the badges are earned from, so a correction has to be able to show the rows behind them
+// before it writes. Posts are a plain count of the author's rows. Comments are counted as documents, which is not the
+// same as comments a person can open: a comment under a purged post still exists as a row. The two come back apart so
+// the dashboard can never print one as if it were the other.
+async function counterRecount(base, fsHeaders, uid) {
+  const count = async (collectionId, allDescendants = false) => {
+    const structuredQuery = { from: [{ collectionId, ...(allDescendants ? { allDescendants: true } : {}) }], where: { fieldPath: 'uid', op: 'EQUAL', value: { stringValue: uid } } }
+    const r = await fetch(`${base}:runAggregationQuery`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ structuredAggregationQuery: { structuredQuery, aggregations: [{ alias: 'n', count: {} }] } }) })
+    if (!r.ok) return null
+    const j = await r.json().catch(() => null)
+    const n = j?.[0]?.result?.aggregateFields?.n?.integerValue
+    return n === undefined ? null : Number(n)
+  }
+  return { postsCount: await count('communityPosts'), commentRows: await count('comments', true) }
+}
+
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
@@ -1117,16 +1133,27 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       const cRes = await fetch(`${base}/communityProfiles/${encodeURIComponent(targetUid)}`, { headers: fsHeaders })
       if (!cRes.ok) return res.status(404).json({ error: 'ملف العضو غير موجود في القراءة الحالية.' })
       const currentRaw = await cRes.json(), cur = fromFsDoc(currentRaw)
-      let patch
+      const dryRun = req.body?.dryRun === true
+      let patch = null, patchError = ''
       try { patch = profileCounterPatch({ current: cur, next: counters, reason, actor: staff.email }) }
-      catch (error) { return res.status(400).json({ error: error.message }) }
-      if (expectedCounters && Object.keys(patch.audit.before).some(key => key !== 'badges' && Number(expectedCounters[key]) !== patch.audit.before[key])) return res.status(409).json({ error: 'العدّادات اتغيّرت بعد المراجعة. اقرأ الملف تاني.' })
+      catch (error) { if (!dryRun) return res.status(400).json({ error: error.message }); patchError = error.message }
+      if (patch && expectedCounters && Object.keys(patch.audit.before).some(key => key !== 'badges' && Number(expectedCounters[key]) !== patch.audit.before[key])) return res.status(409).json({ error: 'العدّادات اتغيّرت بعد المراجعة. اقرأ الملف تاني.', code: 'counters_moved' })
+      // The preview answers with the same numbers the commit would write, plus the rows behind them, so the person
+      // correcting a badge sees the badges change before anything is saved.
+      if (dryRun) return res.status(200).json({
+        ok: true,
+        dryRun: true,
+        current: { postsCount: Number(cur.postsCount) || 0, commentsCount: Number(cur.commentsCount) || 0, likesReceived: Number(cur.likesReceived) || 0, badges: Array.isArray(cur.badges) ? cur.badges : [] },
+        recount: await counterRecount(base, fsHeaders, targetUid),
+        patch,
+        patchError
+      })
       const writes = [
         partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { ...patch.fields, updatedAt: nowIso }, { updateTime: currentRaw.updateTime }),
         { currentDocument: { exists: false }, update: { name: docName(`auditLog/${crypto.randomUUID()}`), fields: { ...toFsDoc({ ...patch.audit, targetUid }) }, ts: { timestampValue: nowIso } } }
       ]
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
-      if (!r.ok) return res.status(409).json({ error: 'الملف اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.' })
+      if (!r.ok) return res.status(409).json({ error: 'الملف اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.', code: 'commit_refused' })
       return res.status(200).json({ ok: true, ...patch.fields })
     }
 

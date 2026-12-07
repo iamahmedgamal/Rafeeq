@@ -66,6 +66,6 @@ test('hand mappings: criminal-record gets speed options on every purpose variant
   const o = overlayVariants(V, SERVICE_RESEARCH)
   for (const v of o['criminal-record']) assert.ok(v.options.length >= 2)
   assert.deepEqual(o['criminal-record'][0].docs, ['x'])
-  assert.ok(o.driving[0].options.every(x => x.feeEgp === null && x.feeState === 'unconfirmed'))
-  assert.ok(o.driving[1].options.every(x => x.feeEgp === null && x.feeState === 'unconfirmed'))
+  assert.ok(o.driving[0].options.every(x => x.feeEgp === null && x.feeState === 'not_published'))
+  assert.ok(o.driving[1].options.every(x => x.feeEgp === null && x.feeState === 'not_published'))
 })

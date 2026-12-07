@@ -1,9 +1,15 @@
+// The record a service gets when nobody has entered one. It carries no source label, no source, no date and no
+// review promise, because a service that has not been looked at has none of those, and a fallthrough row that
+// inherited them would print evidence nobody earned: the card would name the Digital Egypt portal as the source of
+// a page no one opened, and the source block would print 2026-11-01 as the day it was reviewed. Every field the
+// screens read off governance is deliberately empty here, so an unentered service shows nothing rather than a
+// plausible claim. status says what is true of it: it needs a review.
 export const GOV_META_DEFAULT = {
-  sourceLabel: 'بوابة مصر الرقمية والجهات الرسمية',
-  sourceUrl: 'https://digital.gov.eg/',
-  lastVerified: '2026-11-01',
-  nextReview: '2027-02-01',
-  status: 'published',
+  sourceLabel: '',
+  sourceUrl: '',
+  lastVerified: null,
+  nextReview: null,
+  status: 'needs-review',
   feeType: 'estimate',
 }
 
@@ -38,7 +44,7 @@ export const SERVICE_GOVERNANCE = {
     status: 'published',
     feeType: 'unconfirmed'
   },
-  'criminal-record': {"sourceLabel": "مصر الرقمية: شروط الأونلاين فقط؛ تفاصيل الفرع والرسوم غير مؤكدة", "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B5%D8%AD%D9%8A%D9%81%D8%A9-%D8%AD%D8%A7%D9%84%D8%A9-%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9", "lastVerified": null, "nextReview": null, "status": "needs-review", "feeType": "unconfirmed"},
+  'criminal-record': {"sourceLabel": "مصر الرقمية: شروط الأونلاين فقط؛ تفاصيل الفرع والرسوم غير مؤكدة", "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B5%D8%AD%D9%8A%D9%81%D8%A9-%D8%AD%D8%A7%D9%84%D8%A9-%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9", "lastVerified": null, "nextReview": null, "status": "needs-review", "feeType": "undated"},
   'driving-license': {
     sourceLabel: 'بوابة مرور مصر — وزارة الداخلية',
     sourceUrl: 'https://traffic.moi.gov.eg/',

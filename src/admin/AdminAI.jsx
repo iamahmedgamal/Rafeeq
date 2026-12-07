@@ -75,7 +75,7 @@ function Thread({ conv, who, onClose, onUser, onAllForUser }) {
   )
 }
 
-export default function AdminAI({ users = [], profiles = [], openUser360 = () => {}, exportCsv, aiOn, setAiOn, aiFreeLim, setAiFreeLim, aiProLim, setAiProLim, onSave, runDiagnostic, aiDiag }) {
+export default function AdminAI({ users = [], profiles = [], openUser360 = () => {}, exportCsv, aiOn, setAiOn, aiFreeLim, setAiFreeLim, aiProLim, setAiProLim, onSave, runDiagnostic, aiDiag, settingsReady = false, reloadSettings = () => {} }) {
   const metricNow = useMetricClock()
   const statsRevision = useRef(0)
   const [statsState, setStatsState] = useState('loading')
@@ -182,6 +182,8 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
 
   const shown = (convs || []).filter(c => (convScope!=='all'||matchesConversation(c,activeQ))&&(seg === 'all' || (seg === 'members' && c.anonymous === false) || (seg === 'guests' && c.anonymous === true) || (seg === 'fallback' && c.fallbacks > 0)))
   const conversationCounts = loadedConversationMetrics(convs)
+  // Three states again: the list was never read, it was read and no row carries a confirmed counter, or a number.
+  const convCount = field => conversationCounts == null ? '\u2014' : conversationCounts[field] == null ? 'مفيش عدّاد مؤكد' : fmtNum(conversationCounts[field])
 
   const usage = useMemo(() => stats || (logs ? { ...summarizeAiWindow(logs, metricNow), source: 'browser-sample', sampleLimit: 1000, partial: logs.length >= 1000 } : null), [stats, logs, metricNow])
   const perDay = useMemo(() => dailySeries(logs || [], row => row.ts, 14, metricNow), [logs, metricNow])
@@ -202,10 +204,10 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
 
       {view === 'chats' && <>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat label="محادثات محمّلة" value={fmtNum(conversationCounts?.conversations)} icon={MessageSquare} foot="العينة المحمّلة فقط، مش إجمالي السجل" />
-          <Stat label="معرّفات في العينة" value={fmtNum(conversationCounts?.identifiers)} icon={User} foot="معرّفات مختلفة، مش أشخاص فريدين" />
-          <Stat label="رسائل مستخدم محفوظة" value={fmtNum(conversationCounts?.questions)} icon={Bot} foot={conversationCounts?.unknownQuestions ? `مجموع المتاح؛ ${conversationCounts.unknownQuestions} محادثة من غير عدّاد مؤكد` : 'من نافذة الرسائل المحفوظة، من غير تقدير'} />
-          <Stat label="محادثات باحتياطي مسجّل" value={fmtNum(conversationCounts?.fallbackConversations)} tone="warn" foot={conversationCounts?.unknownFallbacks ? `${conversationCounts.unknownFallbacks} محادثة من غير عدّاد مؤكد` : 'السبب مش مؤكد من العدّاد وحده'} />
+          <Stat label="محادثات محمّلة" value={convCount('conversations')} icon={MessageSquare} foot="العينة المحمّلة فقط، مش إجمالي السجل" />
+          <Stat label="معرّفات في العينة" value={convCount('identifiers')} icon={User} foot="معرّفات مختلفة، مش أشخاص فريدين" />
+          <Stat label="رسائل مستخدم محفوظة" value={convCount('questions')} icon={Bot} foot={conversationCounts?.unknownQuestions ? `مجموع المتاح؛ ${conversationCounts.unknownQuestions} محادثة من غير عدّاد مؤكد` : 'من نافذة الرسائل المحفوظة، من غير تقدير'} />
+          <Stat label="محادثات باحتياطي مسجّل" value={convCount('fallbackConversations')} tone="warn" foot={conversationCounts?.unknownFallbacks ? `${conversationCounts.unknownFallbacks} محادثة من غير عدّاد مؤكد` : 'السبب مش مؤكد من العدّاد وحده'} />
         </div>
         <p className="mt-3 rounded-xl border border-line p-3 text-xs leading-6" role="status">{convs === null ? 'المصدر غير مؤكد؛ الأرقام مش صفر.' : convScope==='all'?'المصدر: قراءة مؤكدة مباشرة من قاعدة البيانات.':direct ? 'المصدر: قراءة مؤكدة من قاعدة البيانات بعد تعذر الخادم.' : 'المصدر: استجابة الخادم.'} {convScope==='all'?'نطاق كل السجلات بالهوية، يشمل اللي بدون تاريخ تحديث.150 في الدفعة. البحث في المحمّل فقط، مش بحث شامل. تصفية المعرّف ليها دفعات مستقلة.':'القائمة العادية بترجع حتى 150 محادثة في الصفحة. البحث بيفحص حتى 500 محادثة حديثة، أو 200 للمعرّف.'} كل محادثة بتحتفظ بآخر 60 رسالة فقط، مش كل تاريخها. {conversationCounts?.unknownIdentity > 0 ? `${conversationCounts.unknownIdentity} محادثة نوع الحساب فيها غير معروف، ومش محسوبة كمسجلين أو زوار.` : ''}</p>
         {convErr && <p className="mt-2 rounded-xl border border-amber-300 p-3 text-xs" role="alert">تعذر تأكيد آخر قراءة: {convErr}. أي أرقام باقية هي من العينة المحمّلة قبل المحاولة.<button type="button" disabled={busy} onClick={()=>convRetry.current&&loadConvs(convRetry.current)} className="ms-2 underline">إعادة محاولة المحادثات</button></p>}
@@ -237,7 +239,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-2"><span className="truncate text-[13px] font-bold text-nile dark:text-white">{w.name}</span><span className="ms-auto shrink-0 text-[11px] text-slate-400">{openingId === c.docId ? '…' : ago(c.updatedAt)}</span></span>
                           <span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">{c.match || c.lastQuestion || c.title}</span>
-                          <span className="mt-1 flex items-center gap-1.5 text-[10px] text-slate-400"><span className="rf-num">{Number.isSafeInteger(c.questions) && c.questions >= 0 ? fmtNum(c.questions) : '—'} رسالة مستخدم محفوظة</span>{c.fallbacks > 0 && <Badge tone="warn">احتياطي {c.fallbacks}</Badge>}{c.anonymous && <span>· زائر</span>}</span>
+                          <span className="mt-1 flex items-center gap-1.5 text-[10px] text-slate-400"><span className="rf-num">{Number.isSafeInteger(c.questions) && c.questions >= 0 ? `${fmtNum(c.questions)} رسالة مستخدم محفوظة` : 'عدد رسائلها مش مسجل'}</span>{c.fallbacks > 0 && <Badge tone="warn">احتياطي {c.fallbacks}</Badge>}{c.anonymous && <span>· زائر</span>}</span>
                         </span>
                       </button>
                     </li>) })}
@@ -261,9 +263,9 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="طلبات مسجلة خلال 7 أيام" value={fmtNum(usage?.total)} foot="في مصدر البيانات الموضح، مش كل تاريخ الأشخاص" />
-          <Stat label="ردود Gemini المؤكدة" value={usageRate(usage?.geminiCount)} foot={`${fmtNum(usage?.geminiCount)} سجل، ويشمل ردود الكاش`} />
+          <Stat label="ردود Gemini المؤكدة" value={usageRate(usage?.geminiCount)} foot={usage == null ? 'العدد لسه ما اتقرأش' : `${fmtNum(usage.geminiCount)} سجل، ويشمل ردود الكاش`} />
           <Stat label="ردود احتياطية مسجلة" value={usageRate(usage?.fallback)} tone={pct(usage?.fallback, usage?.total) > 30 ? 'bad' : 'brand'} foot="الردود اللي رجعت للرد البديل في السجلات المحمّلة" />
-          <Stat label="متوسط زمن مسجّل صالح" value={latencyValue} foot={`${usage == null ? 'مش مقروء' : fmtNum(usage.latencySamples)} قياس صالح · ${fmtNum(usage?.cache)} من الكاش`} />
+          <Stat label="متوسط زمن مسجّل صالح" value={latencyValue} foot={usage == null ? 'القياس والكاش لسه ما اتقرأوش' : `${fmtNum(usage.latencySamples)} قياس صالح · ${fmtNum(usage.cache)} من الكاش`} />
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
           <Card className="xl:col-span-2" title="طلبات مسجلة يومياً" subtitle="آخر 14 يوم بتوقيت القاهرة، من أحدث 1000 سجل محمّل">{logs === null ? <Empty title={sourceMessage(logsState)} /> : <ColumnChart data={perDay} label="طلبات مسجلة يومياً" valueLabel="طلب مسجّل" />}</Card>
@@ -271,13 +273,16 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
         </div>
       </>}
 
-      {view === 'settings' && <Card title="إعدادات المساعد" actions={<Button variant="primary" onClick={onSave}>حفظ</Button>}>
+      {view === 'settings' && <Card title="إعدادات المساعد" actions={<Button variant="primary" disabled={!settingsReady} onClick={onSave}>حفظ</Button>}>
+        {!settingsReady&&<p role="alert" className="mb-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm font-bold text-rose-900 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200">إعدادات المساعد ما اتقرتش من الخادم، فالأرقام تحت مش القيم الحالية. الخانات مقفولة والحفظ متوقف. <Button size="sm" onClick={reloadSettings}>إعادة القراءة</Button></p>}
+        <fieldset disabled={!settingsReady} className="min-w-0">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="md:col-span-3"><Toggle checked={aiOn} onChange={setAiOn} label="تشغيل المساعد الذكي" hint="لو اتقفل، زرار «اسأل رفيق» بيختفي من التطبيق." /></div>
           <Field label="حد الأسئلة اليومي (مجاني)"><input className={inputCls} type="number" min="1" value={aiFreeLim} onChange={e => setAiFreeLim(e.target.value)} /></Field>
           <Field label="حد الأسئلة اليومي (Pro)"><input className={inputCls} type="number" min="1" value={aiProLim} onChange={e => setAiProLim(e.target.value)} /></Field>
-          <Field label="فحص الاتصال بـ Gemini" hint={aiDiag || 'بيجرب سؤال حقيقي ويعرض الموديل والزمن أو سبب الفشل.'}><Button onClick={runDiagnostic} className="w-full">تشغيل الفحص</Button></Field>
         </div>
+        </fieldset>
+        <div className="mt-3"><Field label="فحص الاتصال بـ Gemini" hint={aiDiag || 'بيجرب سؤال حقيقي ويعرض الموديل والزمن أو سبب الفشل.'}><Button onClick={runDiagnostic} className="w-full">تشغيل الفحص</Button></Field></div>
       </Card>}
       {view === 'settings' && <Card title="النماذج وفحص المصادر (للقراءة فقط)">
         <div className="grid grid-cols-1 gap-4 text-sm md:grid-cols-2">

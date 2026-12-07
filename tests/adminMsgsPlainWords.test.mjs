@@ -16,8 +16,10 @@ test('no raw field names in the Arabic explanation', () => {
 })
 
 test('an unread count names its state instead of a dash', () => {
-  assert.match(audience, /sources\.tokens==='ready'\?pushCount:'مش متاح'/, 'the push count says it is unavailable')
-  assert.match(audience, /sources\.users==='ready'\?users\.length:'مش متاحة'/, 'so does the loaded-users count')
+  // changed on purpose: «مش متاح» covered a read that failed and a read that had not run with the
+  // same words. The screen now names each state, so the assertion checks that both counts stay gated.
+  assert.match(audience, /sources\.tokens==='ready'\?pushCount:\(sources\.tokens==='error'\?'القراءة فشلت':'لسه ما اتقرأتش'\)/, 'the push count names its state')
+  assert.match(audience, /sources\.users==='ready'\?users\.length:\(sources\.users==='error'\?'القراءة فشلت':'لسه ما اتقرأتش'\)/, 'so does the loaded-users count')
   assert.ok(!audience.includes("'—'"), 'and no bare dash stands in for a value anywhere on the screen')
 })
 

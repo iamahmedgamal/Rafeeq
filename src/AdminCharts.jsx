@@ -1,4 +1,4 @@
-function SvgLineChart({title,data=[],labels=[],stroke='#168B78',fill='rgba(22,139,120,0.14)'}){
+function SvgLineChart({title,data=[],labels=[],stroke='#4F8D71',fill='rgba(79,141,113,0.14)'}){
   const w=300,h=104,padX=18,padY=18
   const max=Math.max(1,...data)
   const stepX=data.length>1?(w-padX*2)/(data.length-1):0
@@ -59,8 +59,8 @@ export default function AdminCharts({ users = [], tickets = [], events = [], red
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <SvgLineChart title={isEn ? 'User Growth (Last 7 Days)' : 'نمو المستخدمين (آخر 7 أيام)'} data={dailyUsers} labels={labels} stroke="#168B78" fill="rgba(22,139,120,0.16)" />
-      <SvgLineChart title={isEn ? 'Daily App Activity (Last 7 Days)' : 'النشاط اليومي (آخر 7 أيام)'} data={dailyEvents} labels={labels} stroke="#6488B9" fill="rgba(100,136,185,0.16)" />
+      <SvgLineChart title={isEn ? 'User Growth (Last 7 Days)' : 'نمو المستخدمين (آخر 7 أيام)'} data={dailyUsers} labels={labels} stroke="#4F8D71" fill="rgba(79,141,113,0.16)" />
+      <SvgLineChart title={isEn ? 'Daily App Activity (Last 7 Days)' : 'النشاط اليومي (آخر 7 أيام)'} data={dailyEvents} labels={labels} stroke="#6083B2" fill="rgba(96,131,178,0.16)" />
 
       <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
         <p className="mb-3 text-xs font-bold text-nile dark:text-line">{isEn ? `Tickets & Pro Activations (${redemptions.length})` : `حالة التذاكر وتفعيلات Pro (${redemptions.length})`}</p>

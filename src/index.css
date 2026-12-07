@@ -474,7 +474,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rf-admin-sidebar button:hover { background: rgb(255 255 255 / .11) !important; }
 .rf-admin-sidebar button[aria-current="page"],
 .rf-admin-sidebar button[data-active="true"] {
-  background: #168B78 !important;
+  background: rgb(var(--c-brand)) !important;
   color: #fff !important;
 }
 .rf-admin-main { min-width: 0; }
@@ -599,13 +599,13 @@ html .text-\[9px\] { font-size: 10.5px; }
 }
 .rf-admin-sidebar button[aria-current="page"],
 .rf-admin-sidebar button[data-active="true"] {
-  background: linear-gradient(90deg, rgb(22 139 120 / .95), rgb(30 160 139 / .95)) !important;
+  background: rgb(var(--c-brand)) !important;
   color: #fff !important;
-  box-shadow: 0 8px 20px -8px rgb(22 139 120 / .65), inset -3px 0 0 0 #7fd6c6;
+  box-shadow: 0 8px 20px -8px rgb(var(--c-brand) / .55), inset -3px 0 0 0 rgb(var(--c-brand-light));
 }
 [dir="ltr"] .rf-admin-sidebar button[aria-current="page"],
 [dir="ltr"] .rf-admin-sidebar button[data-active="true"] {
-  box-shadow: 0 8px 20px -8px rgb(22 139 120 / .65), inset 3px 0 0 0 #7fd6c6;
+  box-shadow: 0 8px 20px -8px rgb(var(--c-brand) / .55), inset 3px 0 0 0 rgb(var(--c-brand-light));
 }
 /* Sidebar group labels: quieter, tracked */
 .rf-admin-sidebar p[class*="text-white/45"] {
@@ -804,8 +804,7 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
    Scoped to the dark admin shell so the public site and the app are untouched. */
 html.dark .rf-admin-shell.rf-admin-shell, .rf-admin-shell.dark.rf-admin-shell {
   background:
-    radial-gradient(ellipse 60% 40% at 0% 0%, rgb(34 211 238 / .10), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 100% 8%, rgb(139 92 246 / .10), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgb(var(--c-brand) / .10), transparent 70%),
     #070B14 !important;
 }
 html.dark:has(.rf-admin-shell) { background-color: #070B14; }
@@ -820,8 +819,8 @@ html.dark:has(.rf-admin-shell) { background-color: #070B14; }
 }
 .dark .rf-admin-shell button.rf-a-card:hover,
 .dark .rf-admin-shell .rf-a-card:hover {
-  border-color: rgb(34 211 238 / .35) !important;
-  box-shadow: 0 0 0 1px rgb(34 211 238 / .18), 0 14px 34px -16px rgb(34 211 238 / .25) !important;
+  border-color: rgb(var(--c-brand) / .38) !important;
+  box-shadow: 0 0 0 1px rgb(var(--c-brand) / .18), 0 14px 34px -16px rgb(var(--c-brand) / .30) !important;
 }
 .dark .rf-admin-shell .rf-a-card > header { border-color: rgb(255 255 255 / .07) !important; }
 .dark .rf-admin-shell .rf-admin-header {
@@ -838,21 +837,26 @@ html.dark:has(.rf-admin-shell) { background-color: #070B14; }
 }
 .dark .rf-admin-shell .rf-admin-sidebar button[aria-current="page"],
 .dark .rf-admin-shell .rf-admin-sidebar button[data-active="true"] {
-  background: linear-gradient(135deg, #22D3EE, #8B5CF6) !important;
-  color: #04101f !important;
+  background: rgb(var(--c-brand) / .30) !important;
+  color: #fff !important;
+  box-shadow: inset -3px 0 0 0 rgb(var(--c-brand-light)) !important;
+}
+[dir="ltr"] .dark .rf-admin-shell .rf-admin-sidebar button[aria-current="page"],
+[dir="ltr"] .dark .rf-admin-shell .rf-admin-sidebar button[data-active="true"] {
+  box-shadow: inset 3px 0 0 0 rgb(var(--c-brand-light)) !important;
 }
 /* KPI tiles: gradient number and a thin accent bar at the bottom, as in the concept. */
 .dark .rf-admin-shell .rf-a-stat { position: relative; overflow: hidden; }
 .dark .rf-admin-shell .rf-a-stat::after {
   content: ''; position: absolute; inset-inline: 16px; bottom: 10px; height: 3px; border-radius: 3px;
-  background: linear-gradient(90deg, #22D3EE, #8B5CF6, #D946EF); opacity: .85;
+  background: rgb(var(--c-brand)); opacity: .9;
 }
 .dark .rf-admin-shell .rf-a-stat { padding-bottom: 26px; }
+/* A card whose value was never read carries no accent bar: the bar belongs to a number. */
+.dark .rf-admin-shell .rf-a-stat-empty::after { display: none; }
 .dark .rf-admin-shell .rf-a-stat .rf-a-stat-num bdi {
   display: inline-block;
-  background: linear-gradient(90deg, #67E8F9, #C4B5FD);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: transparent;
+  color: rgb(var(--c-brand-light));
 }
 @media (forced-colors: active) {
   .dark .rf-admin-shell .rf-a-stat .rf-a-stat-num bdi { -webkit-text-fill-color: currentColor; color: CanvasText; background: none; }
@@ -864,7 +868,7 @@ html.dark .rf-admin-shell header.sticky {
 }
 html.dark .rf-admin-shell .rf-admin-page-header {
   background:
-    linear-gradient(120deg, rgb(34 211 238 / .10), rgb(139 92 246 / .08)),
+    rgb(var(--c-brand) / .12),
     rgb(255 255 255 / .03) !important;
   border-color: rgb(255 255 255 / .08) !important;
   border-radius: 20px;
