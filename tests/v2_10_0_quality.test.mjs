@@ -135,9 +135,9 @@ test('privacy page keeps free-tier Gemini and limited staff review disclosures a
   const html = fs.readFileSync('public/privacy.html', 'utf8')
   assert.ok(html.includes('في الفئة المجانية، جوجل قد تستخدم المحتوى لتحسين منتجاتها. ما تبعتش معلومات حساسة.'))
   assert.ok(html.includes('فريق رفيق قد يراجع المحادثات بصلاحيات محددة وتسجيل للمراجعة'))
-  assert.ok(html.includes('03/12/2026'))
+  assert.ok(html.includes('04/12/2026'))
   assert.ok(html.includes('تسجيل الدخول بيكون بحساب جوجل عن طريق Firebase Authentication'))
-  assert.ok(html.includes('كل الاتصال بين التطبيق أو الموقع وخوادمنا مشفّر (HTTPS). لا نبيع بياناتك لجهات إعلانية.'))
+  assert.ok(html.includes('وكل الاتصال بين التطبيق أو الموقع وخوادمنا مشفّر (HTTPS). ومش بنبيع بياناتك لجهات إعلانية.'))
 })
 
 test('advice policy: quiet hours, category defaults and update text are sanitized; user choice wins over admin defaults', async () => {
