@@ -208,6 +208,11 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   const guestsCount = sampleCount('anonymous')
   const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
   const visibleQueue = queue.filter(item => { const c = overviewQueueRowCount(queueCounts, ticketCount, item.tab); return c?.value == null || c.value > 0 })
+  // One sentence for the whole card: when every visible row is waiting on the same read, it is said once above the
+  // list instead of five identical lines. Computed here, where the queue state is already resolved — the list
+  // itself asks no source for anything.
+  const queueAllPending = visibleQueue.length > 0 && visibleQueue.every(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value == null)
+  const queueNote = queueAllPending ? sourceMessage(queueStateLabel(visibleQueue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)).find(c => c?.state)?.state, familyStates.queues?.state)) : ''
   const openTickets = overviewTicketCount(queueCounts, ticketCount)
   const openTicketState = overviewTicketState(queueCounts, ticketCount)
   const queueNeeds = (() => { const vals = queue.map(item => queueCounts[item.tab]?.value).filter(v => typeof v === 'number'); return vals.length ? vals.reduce((a, b) => a + b, 0) : null })()
@@ -249,13 +254,14 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       </div>
       <div className="mb-4">
         {visibleQueue.length > 0 && <Card title="محتاج انتباهك" pad={false}>
+          {queueNote && <p className="px-5 pt-3 text-xs text-slate-500 dark:text-slate-400">{queueNote}</p>}
           <ul className="divide-y divide-line dark:divide-night-line">
             {visibleQueue.map(item => {
               const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
               return <li key={item.tab}>
                 <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-start hover:bg-paper dark:hover:bg-night">
                   <span className="min-w-0 text-[13px] font-semibold text-nile dark:text-white">{item.label}</span>
-                  <span className="text-end text-xs font-bold text-brand dark:text-mint">{count?.value == null ? sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state)) : fmtNum(count.value)}</span>
+                  <span className="text-end text-xs font-bold text-brand dark:text-mint">{count?.value == null ? (queueAllPending ? 'لسه' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
                 </button>
               </li>
             })}
@@ -315,7 +321,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             { label: 'الطريقة المسجلة Google', value: googleAccountsCount },
             { label: 'سجلات ربط إشعارات (الكل، مش مفلترة بالإطلاق)', value: d.tokensCount },
             { label: 'علامة Pro ضمن عينة الملفات', value: d.profilesLoaded?proUsersCount:null }
-          ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{item.text || fmtNum(item.value)}</dd></div>)}</dl>
+          ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{item.text || (item.value == null ? 'مش متاح' : fmtNum(item.value))}</dd></div>)}</dl>
           <p className="mt-2 text-[11px] leading-5 text-slate-500 dark:text-slate-400" data-testid="download-click-note">{DOWNLOAD_CLICK_NOTE}</p>
         </Card>
       </div>
