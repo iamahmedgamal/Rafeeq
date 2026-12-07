@@ -1515,12 +1515,16 @@ export const BUILTIN=[
       {
         "label": "رسوم إدارية لمسار الاستخراج (تُدفع بالرقم القومي: بنك ناصر الاجتماعي حساب 2/20912 أو فوري كود 8888)",
         "price": "50 جنيهًا",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://www.moss.gov.eg/%D8%A7%D9%84%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9/",
+        "sourceKind": "official"
       },
       {
         "label": "مقابل عند الاستلام حسب أسئلة الوزارة",
         "price": "110 جنيهات",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://www.moss.gov.eg/%D8%A7%D9%84%D8%A7%D8%B3%D8%A6%D9%84%D8%A9-%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9/",
+        "sourceKind": "official"
       }
     ],
     "link": "https://rdis.moss.gov.eg/EDR/OnlineRegistration/OnlineRegistrationHome",
@@ -1529,6 +1533,7 @@ export const BUILTIN=[
     "sourceUrl": "https://rdis.moss.gov.eg/EDR/OnlineRegistration/OnlineRegistrationHome",
     "sourceTitle": "وزارة التضامن: خطوات التقديم للخدمات المتكاملة",
     "checkedAt": "2026-11-26",
+    "feesReadAt": "2026-12-07",
     "checkedFields": [
       "registration-follow-up",
       "functional-evaluation",
@@ -1573,7 +1578,9 @@ export const BUILTIN=[
       {
         "label": "رسم إصدار البطاقة الضريبية أو شهادة التسجيل لأول مرة: الدليل بيقول مفيش رسوم (دليل مصلحة الضرائب، الطبعة الثانية، ملف أغسطس 2025، خدمة 1/1)",
         "price": "بدون رسوم",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
+        "sourceKind": "official"
       }
     ],
     "link": "https://portal.eta.gov.eg/ar/home",
@@ -1581,6 +1588,7 @@ export const BUILTIN=[
     "legacyVerifiedAt": "2026-11-16",
     "duration": "الدليل يذكر 5 أيام عمل للطلب المستوفي؛ المدة الحالية غير مؤكدة",
     "checkedAt": "2026-12-01",
+    "feesReadAt": "2026-12-07",
     "sourceUrl": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
     "sourceTitle": "دليل الخدمات الضريبية: 1/1 إصدار بطاقة ضريبية / شهادة تسجيل",
     "checkedFields": [
@@ -1626,7 +1634,9 @@ export const BUILTIN=[
       {
         "label": "قيد شركة في السجل التجاري",
         "price": "56 جنيهًا + 261 جنيهًا للفرع",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://gafiadmin.gafi.gov.eg/style-library/ExtractedVirtualLibraries/7128/78ccc877976242ddb554fed4e6497e96/isc/ISC%20Guide%20Gafi%202026.pdf",
+        "sourceKind": "official"
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B3%D8%AC%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A",
@@ -1654,6 +1664,7 @@ export const BUILTIN=[
     ],
     "office": "مكتب السجل صاحب القيد للتعارض أو النقص؛ مصر الرقمية للمسار المحدد بشروطه",
     "checkedAt": "2026-11-27",
+    "feesReadAt": "2026-12-07",
     "extraSources": [
       "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D8%B3%D8%AC%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A",
       "https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%82%D9%8A%D8%AF-%D8%A3%D9%81%D8%B1%D8%A7%D8%AF",
@@ -3125,12 +3136,16 @@ export const BUILTIN=[
       {
         "label": "فحص ما قبل الزواج (للفرد، يُدفع قبل الفحص داخل الوحدة)",
         "price": "350 جنيهًا",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://100millionseha.eg/marriage/question-answer",
+        "sourceKind": "official"
       },
       {
         "label": "طباعة الشهادة",
         "price": "100 جنيه",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://100millionseha.eg/marriage/question-answer",
+        "sourceKind": "official"
       }
     ],
     "link": "https://www.100millionseha.eg/marriage",
@@ -3139,6 +3154,7 @@ export const BUILTIN=[
     "sourceUrl": "https://100millionseha.eg/marriage/question-answer",
     "sourceTitle": "مبادرة فحص المقبلين على الزواج: الأسئلة والأجوبة",
     "checkedAt": "2026-11-26",
+    "feesReadAt": "2026-12-07",
     "checkedFields": [
       "application-channel",
       "published-fee-text",
@@ -3177,7 +3193,9 @@ export const BUILTIN=[
       {
         "label": "رسم إصدار البطاقة الضريبية أو شهادة التسجيل لأول مرة: الدليل بيقول مفيش رسوم (دليل مصلحة الضرائب، الطبعة الثانية، ملف أغسطس 2025، خدمة 1/1)",
         "price": "بدون رسوم",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
+        "sourceKind": "official"
       }
     ],
     "link": "https://portal.eta.gov.eg/ar/home",
@@ -3186,6 +3204,7 @@ export const BUILTIN=[
     "sourceUrl": "https://portal.eta.gov.eg/sites/default/files/2025-08/guide.of_.the_.egyptian.tax_.authority.services.second%20edition.pdf",
     "sourceTitle": "دليل مصلحة الضرائب، الطبعة الثانية، الصفحات 11 إلى 13، خدمة 1/1 ",
     "checkedAt": "2026-12-01",
+    "feesReadAt": "2026-12-07",
     "checkedFields": [
       "service-scope",
       "published-docs"
@@ -3817,12 +3836,16 @@ export const BUILTIN=[
       {
         "label": "التصديق العادي",
         "price": "115 جنيهًا",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure",
+        "sourceKind": "official"
       },
       {
         "label": "التصديق التجاري",
         "price": "410 جنيهات",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure",
+        "sourceKind": "official"
       }
     ],
     "link": "https://www.mfa.gov.eg/ar/RatificationOffices/Details",
@@ -3834,6 +3857,7 @@ export const BUILTIN=[
       "https://sis.gov.eg/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D8%AA%D8%B7%D9%84%D9%82-%D8%A7%D9%84%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A-%D9%84%D9%84%D9%85%D9%86%D8%B5%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%D8%A9-%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D9%86%D8%B5%D9%84%D9%8A%D8%A9-%D9%84%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC/"
     ],
     "checkedAt": "2026-11-27",
+    "feesReadAt": "2026-12-07",
     "checkedFields": [
       "required-prior-approvals-by-document-type",
       "translation-rule",
