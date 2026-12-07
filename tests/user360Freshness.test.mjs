@@ -7,5 +7,5 @@ test('all User360 entry points default to fresh server source and late/account-s
  assert.match(open,/getDocFromServer/);assert.match(open,/\['users','communityProfiles'\]/);assert.match(open,/epoch!==u360OpenEpoch.current/);assert.match(open,/auth.currentUser\?\.uid!==accountUid/);assert.doesNotMatch(open,/d\.users|d\.cProfs/);assert.match(open,/if\(user360\)/)
 })
 test('User360 missing community source stays unknown and linked metrics stay sample-scoped',()=>{
- assert.ok(source.includes("!user360.cp?'غير معروف'"));assert.ok(source.includes("user360.cp?.points??'—'"));assert.ok(source.includes('دعوات مطابقة في العينة'));assert.ok(source.includes('الأرقام المرتبطة أدناه من العينات الموضحة'));assert.ok(source.includes('إعادة قراءة الملف من الخادم هتستبدل مسودة الملف الحالية'))
+ assert.ok(source.includes("!user360.cp?'غير معروف'"));assert.ok(source.includes("user360.cp?.points??'مش معروفة'"));/* missing points say they are unknown; the exact word may change, a bare dash may not */assert.doesNotMatch(source,/user360\.cp\?\.points\?\?'—'/);assert.ok(source.includes('دعوات مطابقة في العينة'));assert.ok(source.includes('الأرقام المرتبطة أدناه من العينات الموضحة'));assert.ok(source.includes('إعادة قراءة الملف من الخادم هتستبدل مسودة الملف الحالية'))
 })
