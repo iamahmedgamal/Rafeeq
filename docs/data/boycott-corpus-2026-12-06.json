@@ -189,7 +189,8 @@
     "سودو كريم"
    ],
    "tierSource": "transcript",
-   "display": "Sudocrem"
+   "display": "Sudocrem",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX103-002",
@@ -428,7 +429,8 @@
    "checkedAt": "2026-12-05",
    "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
    "tierSource": "transcript",
-   "display": "MAM"
+   "display": "MAM",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX107-001",
@@ -582,7 +584,8 @@
    "checkedAt": "2026-12-05",
    "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Boycotted parent (Henkel, established in BX65 with its own 2025 Information on Shares PDF) flips the brand: Dac is Henkel's disinfectant brand (Henkel's own brand pages, read live). NOTE: DAC is NOT an Egyptian bran ... (basis continues in the row's own note)",
    "tierSource": "transcript",
-   "display": "DAC"
+   "display": "DAC",
+   "evidence_strength_class": "title-sourced"
   },
   {
    "id": "BX109-001",
@@ -1155,7 +1158,8 @@
    "checkedAt": "2026-12-05",
    "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
    "tierSource": "transcript",
-   "display": "Vileda"
+   "display": "Vileda",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX113-001",
@@ -9012,7 +9016,8 @@
    "checkedAt": "2026-12-05",
    "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. (BX511-ALIAS-02: bare هيرو restored 6 Dec 2026 on main ruling - tests/brandAliasSingleClaim.test.mjs deliberately shares it between Hero Delicia BX309-002 and Hero Baby BX169-003 so a Hero honey jar gets no verdict rather than a wrong one.)",
    "tierSource": "transcript",
-   "display": "Hero Baby"
+   "display": "Hero Baby",
+   "evidence_strength_class": "title-sourced"
   },
   {
    "id": "BX169-004",
@@ -10054,7 +10059,8 @@
    "tierSource": "transcript",
    "display": "Vodafone Egypt",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is vodafone.com. Grade: company own page."
+   "sourceGradeBasis": "Only source is vodafone.com. Grade: company own page.",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX176-002",
@@ -10450,7 +10456,8 @@
    "card_line": "group",
    "card_line_ar": "الشركة الأم لها شركة مسجلة في إسرائيل",
    "tierSource": "transcript",
-   "display": "Balay"
+   "display": "Balay",
+   "evidence_strength_class": "list-sourced"
   },
   {
    "id": "BX178-007",
@@ -10474,7 +10481,8 @@
    "card_line": "group",
    "card_line_ar": "الشركة الأم لها شركة مسجلة في إسرائيل",
    "tierSource": "transcript",
-   "display": "Constructa"
+   "display": "Constructa",
+   "evidence_strength_class": "list-sourced"
   },
   {
    "id": "BX178-008",
@@ -10498,7 +10506,8 @@
    "card_line": "group",
    "card_line_ar": "الشركة الأم لها شركة مسجلة في إسرائيل",
    "tierSource": "transcript",
-   "display": "Pitsos"
+   "display": "Pitsos",
+   "evidence_strength_class": "list-sourced"
   },
   {
    "id": "BX178-009",
@@ -10522,7 +10531,8 @@
    "card_line": "group",
    "card_line_ar": "الشركة الأم لها شركة مسجلة في إسرائيل",
    "tierSource": "transcript",
-   "display": "Profilo"
+   "display": "Profilo",
+   "evidence_strength_class": "list-sourced"
   },
   {
    "id": "BX178-010",
@@ -10546,7 +10556,8 @@
    "card_line": "group",
    "card_line_ar": "الشركة الأم لها شركة مسجلة في إسرائيل",
    "tierSource": "transcript",
-   "display": "Junker"
+   "display": "Junker",
+   "evidence_strength_class": "list-sourced"
   },
   {
    "id": "BX179-001",
@@ -11502,7 +11513,8 @@
    "tierSource": "transcript",
    "display": "Jetour",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is jetouregypt.com. Grade: company own page."
+   "sourceGradeBasis": "Only source is jetouregypt.com. Grade: company own page.",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX181-001",
@@ -12711,7 +12723,8 @@
    "checkedAt": "2026-12-05",
    "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
    "tierSource": "transcript",
-   "display": "Anker"
+   "display": "Anker",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX187-001",
@@ -13627,7 +13640,8 @@
    "tierSource": "transcript",
    "display": "Emirates NBD",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is emiratesnbd.com. Grade: company own page."
+   "sourceGradeBasis": "Only source is emiratesnbd.com. Grade: company own page.",
+   "evidence_strength_class": "title-sourced"
   },
   {
    "id": "BX189-016",
@@ -13871,7 +13885,8 @@
    "tierSource": "transcript",
    "display": "Fawry",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is fawry.com. Grade: company own page."
+   "sourceGradeBasis": "Only source is fawry.com. Grade: company own page.",
+   "evidence_strength_class": "title-sourced"
   },
   {
    "id": "BX189-027",
@@ -13981,7 +13996,8 @@
    "tierSource": "transcript",
    "display": "Pizza King",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is pizzaking-eg.com. Grade: company own page."
+   "sourceGradeBasis": "Only source is pizzaking-eg.com. Grade: company own page.",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX190-005",
@@ -14371,7 +14387,8 @@
    "checkedAt": "2026-12-05",
    "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.",
    "tierSource": "transcript",
-   "display": "Dar Al Fouad"
+   "display": "Dar Al Fouad",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX191-018",
@@ -14879,7 +14896,8 @@
    "checkedAt": "2026-12-05",
    "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
    "tierSource": "transcript",
-   "display": "arena"
+   "display": "arena",
+   "evidence_strength_class": "title-sourced"
   },
   {
    "id": "BX193-010",
@@ -15441,7 +15459,8 @@
    "checkedAt": "2026-12-05",
    "note": "Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner's established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited.",
    "tierSource": "transcript",
-   "display": "Bref"
+   "display": "Bref",
+   "evidence_strength_class": "title-sourced"
   },
   {
    "id": "BX197-003",
@@ -15484,7 +15503,8 @@
    "checkedAt": "2026-12-05",
    "note": "Tier only, verdict unchanged (YES). The row already carried the owner in its owner field but no basis line; the basis is the owner's established Israeli entity or American nationality, cited here, and the rule that makes it sufficient. No verdict was revisited.",
    "tierSource": "transcript",
-   "display": "tesa"
+   "display": "tesa",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX197-005",
@@ -15729,7 +15749,8 @@
    "checkedAt": "2026-12-05",
    "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
    "tierSource": "transcript",
-   "display": "Carex"
+   "display": "Carex",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX198-004",
@@ -15751,7 +15772,8 @@
    "tierSource": "transcript",
    "display": "Imperial Leather",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is pzcussons.com. Grade: company own page."
+   "sourceGradeBasis": "Only source is pzcussons.com. Grade: company own page.",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX199-001",
@@ -38303,7 +38325,8 @@
    "checkedAt": "2026-12-05",
    "note": "Source moved to https after the same page was read live over TLS on 5 December 2026. Duplicate row BX201-020 retired into this one and its sources merged (5 December 2026).",
    "tierSource": "transcript",
-   "display": "Eva"
+   "display": "Eva",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX60-002",
@@ -38357,7 +38380,8 @@
    "note": "Owner upgraded from the earlier thin basis (own site plus a Made in Egypt factory listing) to the company's own about page, which names the legal entity, the Sadat City headquarters and the INDEVCO membership. The brand was also found on the Carrefour makeup-pad shelf, so a price is now attached: EGP 82.50 for the 80-piece makeup pad pack, read on the product page today. Verdict unchanged (NO).",
    "type": "brand",
    "tierSource": "transcript",
-   "display": "Sanita"
+   "display": "Sanita",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX60-004",
@@ -40956,7 +40980,8 @@
     "سن توب"
    ],
    "tierSource": "transcript",
-   "display": "SunTop"
+   "display": "SunTop",
+   "evidence_strength_class": "sentence-sourced"
   },
   {
    "id": "BX78-001",
