@@ -9,7 +9,9 @@ state={'page':'home','started':False,'checks':0,'dumps':0,'starts':0}
 repo=Path(script).resolve().parent.parent
 def _app_source(rel):return (repo/rel).read_text(encoding='utf-8')
 _products_card=re.search(r"\{id:'products',t:'([^']*)'",_app_source('src/App.jsx')).group(1)
-_products_screen=re.search(r"tr\('([^']+)',\s*'Products & alternatives'\)",_app_source('src/components/ProductsDirectory.jsx')).group(1)
+_title_match=re.search(r"tr\((?:tx\('([^']+)'\)|'([^']+)'),\s*'Products & alternatives'\)",_app_source('src/components/ProductsDirectory.jsx'))
+_products_screen=(_title_match.group(2) if _title_match and _title_match.group(2) else
+  re.search(r"'"+re.escape(_title_match.group(1))+r"':\s*'([^']*)'",_app_source('src/utils/uiText.js')).group(1))
 markers={'home':'الأقسام الرئيسية','services':'خلّص ورقك','transit':'أروح إزاي؟','family':'بيتك وولادك','worship':'صلاتك ومصحفك','bills':'فواتيرك بكام؟','products':_products_screen}
 labels=['حسابي','بيتك','صلاتك','مواصلات','ورقك','الرئيسية']
 def tree():

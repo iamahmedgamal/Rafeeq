@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { UI_TEXT } from '../src/utils/uiText.js'
 import { readFileSync } from 'node:fs'
 import { brandForBarcode } from '../src/utils/brandPrefix.js'
 import { brandPrefixConflicts, brandOverlayRow, normalizeBrandOverlay, cleanPrefixes } from '../src/utils/brandOverlay.js'
@@ -51,6 +52,8 @@ test('screen shows one message for an unknown barcode', () => {
   const s = readFileSync(new URL('../src/components/ProductsDirectory.jsx', import.meta.url), 'utf8')
   assert.ok(!s.includes("الباركود ده مش عندنا. ابلّغ عنه"))
   assert.ok(!s.includes("مش في بياناتنا"))
-  assert.match(s, /المنتج ده لسه مضافش/)
+  // The empty-state sentence is a نصوص key now; assert the key renders and the text it ships.
+  assert.match(s, /tx\('products-not-added'\)/)
+  assert.equal(UI_TEXT['products-not-added'], 'المنتج ده لسه مضافش')
   assert.match(s, /brandForBarcode\(exact, brandRows\)/)
 })

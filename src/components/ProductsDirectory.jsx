@@ -35,6 +35,8 @@ import { useBrandReference } from '../utils/useBrandReference'
 import { brandCardPresentation, brandProminenceRank, findBrandReference, brandReferenceMatches, getBrandReferenceRows } from '../utils/brandPresentation'
 import { brandForBarcode } from '../utils/brandPrefix'
 import { usePublishedConfig } from '../utils/publishedConfig'
+import { normalizeAppContent } from '../utils/appContent'
+import { uiTextMap } from '../utils/uiText'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { dmy } from '../utils/dateFormat.js'
 
@@ -108,6 +110,7 @@ function mergeWithSeed(remoteRows, term, browseKey, exact) {
 const CATEGORY_ICONS = { drinks: CupSoda, food: Wheat, restaurants: UtensilsCrossed, personal: Sparkles, cleaning: SprayCan, home: Package, other: Package }
 
 export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '', onConsumeInitialQuery }) {
+  const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const BOYCOTT_BRAND_REFERENCE = useBrandReference()
   const en = lang === 'en'
   const criteria=usePublishedConfig('productCriteria',productCriteria)
@@ -164,7 +167,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     try{
       const value=await prepareProductImage(picked,{signal:controller.signal})
       if(epoch!==suggestEpoch.current)return
-      setSuggestImg(value);setSuggestDirty(true);setSuggestImageMessage(tr('الصورة جاهزة للاقتراح. لسه ما اتبعتتش.','Photo ready. Not sent yet.'))
+      setSuggestImg(value);setSuggestDirty(true);setSuggestImageMessage(tr(tx('products-draft-photo-ready'),'Photo ready. Not sent yet.'))
     }catch{if(epoch===suggestEpoch.current)setSuggestImageMessage(tr('اختار صورة JPG أو PNG أو WebP أو GIF سليمة، بحد أقصى 10 ميجابايت وأبعاد 8192 بكسل. الصورة السابقة محفوظة.','Use a valid JPG, PNG, WebP or GIF up to 10 MiB and 8192 pixels per edge. Previous photo kept.'))}
     finally{if(epoch===suggestEpoch.current){suggestRequest.current=null;setSuggestImageBusy(false)}}
   }
@@ -305,10 +308,10 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
   const empty = !pending && !failed && !shortSearch && !visible.length && !independentRefs.length
   const narrowed = Boolean(exact || term || browseKey !== '[]')
   const errorText = state === 'index' && !exact
-    ? tr('فهرس البحث لسه مش جاهز. جرّب إدخال الباركود كامل.', 'The search index is not ready. Try the full barcode.')
+    ? tr(tx('products-index-not-ready'), 'The search index is not ready. Try the full barcode.')
     : state === 'denied' && !exact
-      ? tr('الدليل العام مش متاح حاليًا.', 'The public directory is currently unavailable.')
-      : tr('الدليل ما اتحمّلش. اتأكد من الاتصال وجرّب تاني.', 'Could not load the directory. Check your connection and try again.')
+      ? tr(tx('products-directory-unavailable'), 'The public directory is currently unavailable.')
+      : tr(tx('products-directory-failed'), 'Could not load the directory. Check your connection and try again.')
   useEffect(()=>{
     if(!camera)return
     let active=true
@@ -319,7 +322,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       setScanMessage(message)
       setCamera(false)
     }
-    const timer=setTimeout(()=>finish('ملقيناش باركود. جرّب صورة أو اكتب الرقم.'),45000)
+    const timer=setTimeout(()=>finish(tx('products-no-barcode')),45000)
     ;(async()=>{
       const cap=window.Capacitor
       if(cap?.isNativePlatform?.()&&cap?.Plugins?.RafeeqSystem?.ensureCameraPermission){
@@ -329,17 +332,17 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       }
       const {scanProductVideo}=await import('../utils/productScanner')
       if(!active)return
-      const controls=await scanProductVideo(video.current,code=>finish(code?'':'الرمز ده مفيهوش رقم منتج معروف.',code),message=>{if(active)setScanMessage(message)})
+      const controls=await scanProductVideo(video.current,code=>finish(code?'':tx('products-code-unknown'),code),message=>{if(active)setScanMessage(message)})
       if(active)scanner=controls
       else controls.stop()
-    })().catch(()=>finish('الكاميرا ما اتفتحتش. اختار صورة أو اكتب الباركود.'))
+    })().catch(()=>finish(tx('products-camera-failed')))
     return ()=>{active=false;clearTimeout(timer);scanner?.stop()}
   },[camera])
   const scan = async event => {
     const image=event.target.files?.[0]
     event.target.value=''
     if(!image)return
-    setScanMessage('جاري قراءة الصورة…')
+    setScanMessage(tx('products-reading-image'))
     try {
       if(image.size>12*1024*1024)throw new Error('large image')
       const {scanProductImage}=await import('../utils/productScanner')
@@ -347,7 +350,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       if(!code)throw new Error('missing code')
       setSearch(code)
       setScanMessage('')
-    }catch{setScanMessage('الباركود ما اتقراش. جرّب صورة أوضح أو اكتب الرقم.')}
+    }catch{setScanMessage(tx('products-barcode-unread'))}
   }
   const suggest = async event => {
     event.preventDefault()
@@ -364,7 +367,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const result = await response.json()
       if (!response.ok) throw new Error(result.error)
       cancelSuggestImage();setShowSuggest(false);setSuggestTarget(null);setSuggestDirty(false); setSuggestImg(''); setStatus(tr('الاقتراح وصل لرادار للمراجعة.', 'Suggestion sent to Radar for review.'))
-    } catch (error) { setStatus(error.message || tr('الاقتراح ما اتبعتش.', 'Could not send the suggestion.')) }
+    } catch (error) { setStatus(error.message || tr(tx('products-suggestion-failed'), 'Could not send the suggestion.')) }
     finally { suggestLock.current=false;setBusy(false) }
   }
 
@@ -389,39 +392,39 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         body:facts.join('\n').slice(0,650),attribution:tr('آخر مراجعة: ','Reviewed: ')+dmy(row.verifiedAt)+' · '+new URL(row.source).hostname},'portrait')
       if(!image)throw new Error('empty card')
       await shareOrDownloadPngBlob(image,'rafeeq-product.png',name,{preview:true})
-    }catch{setStatus(tr('بطاقة المنتج ما اتجهّزتش.','The product card could not be generated.'))}
+    }catch{setStatus(tr(tx('products-card-failed'),'The product card could not be generated.'))}
     finally{setSharing('')}
   }
 
   return <div className="w-full min-w-0 space-y-3 pb-24">
-    <div className="rf-field flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr('اسم المنتج أو الشركة أو الباركود', 'Product, company or barcode')} placeholder={tr('اسم المنتج أو الشركة أو الباركود','Product, company or barcode')}/></div>
+    <div className="rf-field flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr(tx('products-search-placeholder'), 'Product, company or barcode')} placeholder={tr(tx('products-search-placeholder'),'Product, company or barcode')}/></div>
     {browsing&&<div className="space-y-3 rounded-2xl border border-line p-4 dark:border-night-line">
       <div className="flex flex-wrap gap-2">
         <button type="button" aria-pressed={!filters.classification&&!filters.alternatives} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-nile aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({})}>{tr('الكل','All')}</button>
         <button type="button" aria-pressed={filters.classification==='listed'} className="rf-tap rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-sm font-bold text-rose-900 aria-pressed:bg-rose-600 aria-pressed:text-white dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200" onClick={()=>setFilters({classification:'listed'})}>{tr('مقاطعة','Boycott')}</button>
-        <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({alternatives:'yes'})}>{tr('منتجات لها بدائل','With alternatives')}</button>
+        <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({alternatives:'yes'})}>{tr(tx('products-with-alternatives'),'With alternatives')}</button>
       </div>
-      <div className="flex gap-1.5 overflow-x-auto px-1 pe-14 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={tr('التصنيفات','Categories')}>
-        {[['',tr('كل الأقسام','All categories')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>
+      <div className="flex gap-1.5 overflow-x-auto px-1 pe-14 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={tr(tx('products-categories'),'Categories')}>
+        {[['',tr(tx('products-all-sections'),'All categories')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>
           <button key={key} type="button" aria-pressed={(filters.category||'')===key} className="rf-tap shrink-0 whitespace-nowrap rounded-full border border-line px-3 py-1 text-xs font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters(current=>({...current,category:key}))}>{name}</button>)}
       </div>
       <details>
-        <summary className="cursor-pointer text-sm font-bold">{tr('فلترة السجلات','Filter records')}</summary>
+        <summary className="cursor-pointer text-sm font-bold">{tr(tx('products-filter-heading'),'Filter records')}</summary>
         <form key={Object.keys(filters).length===0?'empty':'filtered'} className="mt-3 grid gap-2 sm:grid-cols-2" onSubmit={event=>{
           event.preventDefault()
           const entries=Object.fromEntries(new FormData(event.currentTarget))
           setFilters(current=>({...entries,category:current.category,alternatives:current.alternatives}))
         }}>
-          {[['origin',tr('بلد المنشأ','Country of origin')],['company',tr('العلامة أو الشركة','Brand or company')],['campaign',tr('اسم الحملة','Campaign name')]].map(([key,name])=><label key={key} className="grid gap-1 text-sm">{name}<input name={key} maxLength={90} defaultValue={filters[key]||''} className={input}/></label>)}
-          <label className="grid gap-1 text-sm">{tr('نتيجة المراجعة','Review result')}<select name="classification" defaultValue={filters.classification||''} className={input}>
+          {[['origin',tr(tx('products-field-origin'),'Country of origin')],['company',tr(tx('products-field-brand'),'Brand or company')],['campaign',tr(tx('products-field-campaign'),'Campaign name')]].map(([key,name])=><label key={key} className="grid gap-1 text-sm">{name}<input name={key} maxLength={90} defaultValue={filters[key]||''} className={input}/></label>)}
+          <label className="grid gap-1 text-sm">{tr(tx('products-review-result'),'Review result')}<select name="classification" defaultValue={filters.classification||''} className={input}>
             <option value="">{tr('الكل','All')}</option><option value="listed">{tr('مدرج ضمن حملة','Listed by a campaign')}</option>
           </select></label>
-          <div className="flex flex-wrap gap-2"><button className={action}>{tr('طبّق الفلاتر','Apply filters')}</button><button type="button" className={link} onClick={()=>setFilters({})}>{tr('امسح الفلاتر','Clear filters')}</button></div>
+          <div className="flex flex-wrap gap-2"><button className={action}>{tr(tx('products-apply-filters'),'Apply filters')}</button><button type="button" className={link} onClick={()=>setFilters({})}>{tr(tx('products-clear-filters'),'Clear filters')}</button></div>
         </form>
       </details>
     </div>}
         <div className="flex flex-wrap gap-2">
-      <button className={action} type="button" onClick={()=>{setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><Camera className="me-1 inline" size={16} aria-hidden="true"/>{camera?'اقفل الكاميرا':'امسح باركود المنتج'}</button>
+      <button className={action} type="button" onClick={()=>{setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><Camera className="me-1 inline" size={16} aria-hidden="true"/>{camera?tx('products-close-camera'):tx('products-scan-barcode')}</button>
       <input hidden ref={file} type="file" accept="image/*" onChange={scan}/>
       <button className="rounded-xl border border-line px-3 py-2 text-sm font-bold text-brand dark:border-night-line dark:text-mint" type="button" onClick={()=>{setCamera(false);file.current?.click()}}>اختار صورة باركود</button>
     </div>
@@ -431,41 +434,41 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     </div>}
     {scanMessage&&<p role="status" className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-100"><Info className="mt-0.5 shrink-0" size={16} aria-hidden="true"/><span className="min-w-0">{scanMessage}</span></p>}
     {!exact&&<header className="space-y-1.5 rounded-3xl border border-line bg-white p-3 sm:p-5 dark:border-night-line dark:bg-night-2">
-      <h1 className="sr-only">{title || tr('بدّل منتجك', 'Products & alternatives')}</h1>
+      <h1 className="sr-only">{title || tr(tx('products-switch-product'), 'Products & alternatives')}</h1>
       <p className="max-w-prose text-xs leading-5 text-slate-600 dark:text-slate-300">{tr('«معندناش معلومات كفاية» معناها مفيش حكم عندنا، مش إن المنتج مش مقاطعة.','"Not enough information" means we have no judgement, not that a product is not boycotted.')}</p>
       <details className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{tr('عن البيانات والمصادر والرخصة','About the data, sources and licence')}</summary><p className="mt-1">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ','Browse sourced products, review dates and documented alternatives. Not being listed as boycotted does not mean a product is not boycotted. ')}{tr('منتجات «معندناش معلومات كفاية لتحديد موقفها» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked as not having enough information to determine their boycott status (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr(' (ومعاه مشروعيه الشقيقين: ',' (and its sister projects: ')}<bdi className="whitespace-nowrap">Open Beauty Facts</bdi>{tr(' و ',' and ')}<bdi className="whitespace-nowrap">Open Products Facts</bdi>{tr(')',')')}{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('.','.')}</p><p className="mt-2">{tr('الإضافات اختيرت عبر مرشح مصر في المصدر، ومش تحقق مستقل من بلد التصنيع أو توافر المنتج حاليًا. التغطية جزئية، والتصنيف غير المؤكد مش حكم بالمقاطعة أو عدمها.', 'Additions were selected with the source Egypt filter, not independent verification of manufacturing origin or current availability. Coverage is partial; unknown status is not a boycott or no-boycott verdict.')}</p></details>
     </header>}
-    {pending&&<p className="text-sm" role="status">{tr('جاري تحميل السجلات…', 'Loading listings…')}</p>}
-    {shortSearch&&<p className="text-sm" role="status">{tr('اكتب حرفين على الأقل.', 'Enter at least two characters.')}</p>}
+    {pending&&<p className="text-sm" role="status">{tr(tx('products-loading-records'), 'Loading listings…')}</p>}
+    {shortSearch&&<p className="text-sm" role="status">{tr(tx('products-min-two-chars'), 'Enter at least two characters.')}</p>}
     {failed&&<div className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
       <p role="alert" className="text-sm">{errorText}</p>
-      <button type="button" className={link} onClick={()=>setReload(value=>value+1)}>{tr('جرّب تاني','Retry')}</button>
+      <button type="button" className={link} onClick={()=>setReload(value=>value+1)}>{tr(tx('products-retry'),'Retry')}</button>
     </div>}
     {empty&&<section className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" role="status">
       <PackageSearch size={24} className="text-brand dark:text-mint" aria-hidden="true"/>
-      <h2 dir="auto" className="text-base font-bold text-nile dark:text-white">{exact?(brandHit?brandHit.brand:exact):narrowed?tr('مفيش نتائج مطابقة','No matching products'):tr('لسه مفيش منتجات منشورة','No products published yet')}</h2>
+      <h2 dir="auto" className="text-base font-bold text-nile dark:text-white">{exact?(brandHit?brandHit.brand:exact):narrowed?tr(tx('products-no-match'),'No matching products'):tr(tx('products-none-published'),'No products published yet')}</h2>
       {exact&&<span className={'inline-block rounded-full px-2.5 py-0.5 text-xs font-bold '+(brandHit?BRAND_STATUS_TONES[brandHitVerdict.tone]:label.unknown[2])}>{brandHit?(en?brandHitVerdict.en:brandHitVerdict.ar):(en?label.unknown[1]:label.unknown[0])}</span>}
-      {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('المنتج ده لسه مضافش','This product is not added yet')}</p>}
+      {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr(tx('products-not-added'),'This product is not added yet')}</p>}
       {exact&&<p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{brandHit?tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.'):tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
       {!exact&&<p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>}
-      {!exact&&narrowed&&<button type="button" className={btnSoft} onClick={()=>{setFilters({});setSearch('')}}>{tr('امسح البحث والفلاتر','Clear search and filters')}</button>}
+      {!exact&&narrowed&&<button type="button" className={btnSoft} onClick={()=>{setFilters({});setSearch('')}}>{tr(tx('products-clear-search'),'Clear search and filters')}</button>}
       {exact&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('اتبعت رقم الباركود بس للمراجعة، من غير أي بيانات عنك.','Only the barcode number was sent for review, with no personal data.')}</p>}
-      {exact&&<button type="button" className={btnMain} disabled={busy} onClick={openSuggest}>{tr('ضيف بيانات المنتج','Add the product details')}</button>}
+      {exact&&<button type="button" className={btnMain} disabled={busy} onClick={openSuggest}>{tr(tx('products-add-data'),'Add the product details')}</button>}
     </section>}
-    {!exact&&<button type="button" className={action} disabled={busy} onClick={toggleSuggest}>{tr('اقترح منتج أو تصحيح', 'Suggest a product or correction')}</button>}
+    {!exact&&<button type="button" className={action} disabled={busy} onClick={toggleSuggest}>{tr(tx('products-suggest'), 'Suggest a product or correction')}</button>}
     {showSuggest&&<form onSubmit={suggest} onChange={()=>setSuggestDirty(true)} className="grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-line p-3 dark:border-night-line">
       <p className="text-xs break-words">{suggestTarget?.productId?tr('تصحيح للسجل: ','Correction for record: ')+suggestTarget.productId:tr('اقتراح للمراجعة، مش تعديل مباشر على سجل منشور.','Suggestion for review, not a direct edit to a published record.')}{tr(' تغيير البحث لا يغير هدف المسودة المفتوحة.',' Changing search does not change this draft target.')}</p>
       <input type="hidden" name="productId" value={suggestTarget?.productId||''}/>
-      <label className="min-w-0">{tr('اسم المنتج','Product name')}<input className={input} name="name" maxLength={100} required defaultValue={suggestTarget?.name||''}/></label>
-      <label className="min-w-0">{suggestTarget?.sourceOptional?tr('المصدر (اختياري مع الباركود)','Source (optional with barcode)'):tr('المصدر','Source')}<input className={input} name="source" type="url" maxLength={500} required={!suggestTarget?.sourceOptional} dir="ltr"/></label>
-      <label className="min-w-0">{tr('الباركود لو متاح','Barcode if available')}<input className={input} name="gtin" inputMode="numeric" maxLength={14} defaultValue={suggestTarget?.gtin||''} dir="ltr"/></label>
-      <label className="grid min-w-0 gap-1 text-sm">{tr('صورة المنتج أو لوجو الشركة (اختياري)','Product photo or brand logo (optional)')}
+      <label className="min-w-0">{tr(tx('products-name-label'),'Product name')}<input className={input} name="name" maxLength={100} required defaultValue={suggestTarget?.name||''}/></label>
+      <label className="min-w-0">{suggestTarget?.sourceOptional?tr(tx('products-source-optional'),'Source (optional with barcode)'):tr('المصدر','Source')}<input className={input} name="source" type="url" maxLength={500} required={!suggestTarget?.sourceOptional} dir="ltr"/></label>
+      <label className="min-w-0">{tr(tx('products-barcode-optional'),'Barcode if available')}<input className={input} name="gtin" inputMode="numeric" maxLength={14} defaultValue={suggestTarget?.gtin||''} dir="ltr"/></label>
+      <label className="grid min-w-0 gap-1 text-sm">{tr(tx('products-image-optional'),'Product photo or brand logo (optional)')}
         <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={busy} className="min-w-0 w-full max-w-full text-xs" onChange={uploadSuggestImage}/>
         {suggestImageMessage&&<span role="status" className="text-sm break-words">{suggestImageMessage}</span>}
-        {suggestImageBusy&&<span role="status">{tr('جاري تجهيز الصورة…','Preparing photo…')} <button type="button" onClick={cancelSuggestImage} className={link}>{tr('إلغاء تجهيز الصورة','Cancel photo preparation')}</button></span>}
-        {suggestImg&&<span className="flex items-center gap-2"><img src={suggestImg} alt={tr('صورة الاقتراح','Suggestion photo')} className="h-14 w-14 rounded-xl border border-line object-contain bg-white p-1"/><button type="button" disabled={busy} className={link} onClick={()=>{cancelSuggestImage();setSuggestImg('');setSuggestDirty(true)}}>{tr('حذف الصورة','Remove photo')}</button></span>}
+        {suggestImageBusy&&<span role="status">{tr(tx('products-image-preparing'),'Preparing photo…')} <button type="button" onClick={cancelSuggestImage} className={link}>{tr(tx('products-image-cancel'),'Cancel photo preparation')}</button></span>}
+        {suggestImg&&<span className="flex items-center gap-2"><img src={suggestImg} alt={tr(tx('products-suggestion-image-alt'),'Suggestion photo')} className="h-14 w-14 rounded-xl border border-line object-contain bg-white p-1"/><button type="button" disabled={busy} className={link} onClick={()=>{cancelSuggestImage();setSuggestImg('');setSuggestDirty(true)}}>{tr('حذف الصورة','Remove photo')}</button></span>}
       </label>
-      <button className={action} type="submit" disabled={busy||suggestImageBusy}>{tr('ابعته للمراجعة','Send for review')}</button>
+      <button className={action} type="submit" disabled={busy||suggestImageBusy}>{tr(tx('products-send-review'),'Send for review')}</button>
     </form>}
     {status&&<p role="status" className="text-sm">{status}</p>}
     <div className="grid gap-3 lg:grid-cols-2">
@@ -488,7 +491,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
       const nameKey=displayName.toLowerCase()
       const repeatedName=!exact&&!!barcodeDigits&&visible.some(item=>item.id!==row.id&&((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim().toLowerCase()===nameKey&&canonicalBrandKey(item.brand||'')===canonicalBrandKey(row.brand||''))
       const variants=brandLevel&&exact?seedProductsList.filter(item=>item.id!==row.id&&canonicalBrandKey(item.brand||'')===canonicalBrandKey(row.brand||'')).slice(0,6):[]
-      const facts=[[tr('العلامة التجارية','Brand'),row.brand],[tr('الشركة الأم (من السجل)','Parent company (from record)'),row.parent],[tr('المنشأ (من السجل)','Origin (from record)'),row.origin],[tr('التصنيع (من السجل، مش متحقق)','Manufacture (from record, unverified)'),row.manufacture],[tr('الملكية (من السجل)','Ownership (from record, unverified)'),row.ownership]].filter(([,value])=>value)
+      const facts=[[tr(tx('products-brand-label'),'Brand'),row.brand],[tr('الشركة الأم (من السجل)','Parent company (from record)'),row.parent],[tr('المنشأ (من السجل)','Origin (from record)'),row.origin],[tr('التصنيع (من السجل، مش متحقق)','Manufacture (from record, unverified)'),row.manufacture],[tr('الملكية (من السجل)','Ownership (from record, unverified)'),row.ownership]].filter(([,value])=>value)
       const scanView=exact
       return <article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night">
         <button type="button" onClick={()=>setSheetRow(row)} className="flex w-full items-center gap-3 text-start">
@@ -511,31 +514,31 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
         </div>
         {scanView&&classification==='unknown'&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
         {!scanView&&!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-2.5 text-xs dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
-        {classification!=='unknown'&&!!alternativesFor(row).items.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-mint">{alternativesFor(row).categoryLevel?tr('بدائل مصرية في نفس القسم:','Egyptian alternatives in the same category:'):tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{alternativesFor(row).items.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
-        {!scanView&&variants.length>0&&<div className="rounded-xl bg-paper p-2.5 text-xs dark:bg-night"><p className="font-bold">{tr('منتجات من نفس العلامة عندنا بتفاصيل أكتر:','More products from this brand, with more detail:')}</p><ul className="mt-1 space-y-1">{variants.map(item=><li key={item.id}><button type="button" className={link} onClick={()=>setSearch(item.gtin||item.id)}>{((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim()}</button>{item.gtin&&<bdi className="text-slate-500 dark:text-slate-400"> · {item.gtin}</bdi>}</li>)}</ul></div>}
+        {classification!=='unknown'&&!!alternativesFor(row).items.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-mint">{alternativesFor(row).categoryLevel?tr(tx('products-egyptian-alternatives'),'Egyptian alternatives in the same category:'):tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{alternativesFor(row).items.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
+        {!scanView&&variants.length>0&&<div className="rounded-xl bg-paper p-2.5 text-xs dark:bg-night"><p className="font-bold">{tr(tx('products-same-brand'),'More products from this brand, with more detail:')}</p><ul className="mt-1 space-y-1">{variants.map(item=><li key={item.id}><button type="button" className={link} onClick={()=>setSearch(item.gtin||item.id)}>{((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim()}</button>{item.gtin&&<bdi className="text-slate-500 dark:text-slate-400"> · {item.gtin}</bdi>}</li>)}</ul></div>}
         {!scanView&&<details className="text-xs" open={Boolean(exact)}>
-          <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr('التفاصيل والمصادر','Details & sources')}</summary>
+          <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr(tx('products-details-sources'),'Details & sources')}</summary>
           <div className="mt-2 space-y-2">
-            <p>{row.verifiedAt?<>{tr('آخر مراجعة','Last reviewed')} <bdi>{dmy(row.verifiedAt)}</bdi></>:tr('تاريخ المراجعة غير مسجّل','Review date unavailable')}</p>
-            {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('مصدر بيانات المنتج','Product source')}</a>}
+            <p>{row.verifiedAt?<>{tr(tx('products-last-review'),'Last reviewed')} <bdi>{dmy(row.verifiedAt)}</bdi></>:tr(tx('products-review-date-missing'),'Review date unavailable')}</p>
+            {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr(tx('products-data-source'),'Product source')}</a>}
             {rawClass==='reviewed'&&row.campaign&&<div><p className="font-semibold">{tr('سجل مراجعة قديم (مش حكم):','Earlier review note (not a verdict):')}</p><p>{row.campaign} · {row.reason} · <bdi>{dmy(row.verifiedAt)}</bdi></p>{isValidHttpsUrl(row.campaignSource)&&<a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a>}</div>}
             {!row.brand&&<p>{tr('هوية العلامة التجارية مش متحققة في السجل ده. تشابه اسم المنتج وحده مش دليل إنه تابع لشركة بنفس الاسم.','This record has no verified brand identity. A matching product name alone does not prove ownership.')}</p>}
             {classification==='unknown'&&<p>{tr('التصنيف محتاج مراجعة حسب المعايير الحالية.','Classification needs review under the current criteria.')}</p>}
             {inherited&&<BrandSourceDetails row={policyReference} tr={tr}/>}
             {classification==='listed'&&!inherited&&<p className="font-semibold">{tr('الذكر ده على مستوى العلامة أو الشركة في المصدر، مش حكم على المنتج ده بالذات.','The source names the brand or company, not this specific product.')}</p>}
-            {classification!=='unknown'&&row.campaign&&<div><p>{row.campaign} · {row.reason}</p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر الحملة','Campaign source')}</a></div>}
+            {classification!=='unknown'&&row.campaign&&<div><p>{row.campaign} · {row.reason}</p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr(tx('products-campaign-source'),'Campaign source')}</a></div>}
             {classification!=='unknown'&&Object.entries(row.evidence||{}).filter(([key])=>key!=='campaign').map(([key,item])=>
               <p className="break-words" key={key}>{PRODUCT_REVIEW_DIMENSIONS[key]} · {item.reason} · <bdi>{item.date}</bdi> · <a className={link} target="_blank" rel="noreferrer" href={item.source}>{tr('المصدر','Source')}</a></p>)}
             <div className="flex flex-wrap gap-3 pt-1">
-              <button type="button" className={link} onClick={()=>setHistory(current=>current===row.id?null:row.id)}>{tr('عرض سجل التصنيف','Show classification history')}</button>
-              {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr('جاري تجهيز البطاقة…','Generating card…'):tr('شارك بطاقة المنتج','Share product card')}</button>}
+              <button type="button" className={link} onClick={()=>setHistory(current=>current===row.id?null:row.id)}>{tr(tx('products-view-record'),'Show classification history')}</button>
+              {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr(tx('products-card-preparing'),'Generating card…'):tr(tx('products-card-share'),'Share product card')}</button>}
             </div>
           </div>
         </details>}
         {history===row.id&&<PublicProductHistory key={row.id} productId={row.id} lang={lang}/>}
         {scanView&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs">
           {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر','Source')}</a>}
-          {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr('جاري تجهيز البطاقة…','Generating card…'):tr('شارك بطاقة المنتج','Share product card')}</button>}
+          {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr(tx('products-card-preparing'),'Generating card…'):tr(tx('products-card-share'),'Share product card')}</button>}
         </div>}
       </article>
     }
@@ -559,12 +562,12 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
             <BrandMark brand={group.brand}/>
             <span className="min-w-0 flex-1">
               <span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{!en&&alias?alias:oneLanguageBrand(group.brand)}</span>
-              {group.rows.length>0&&<span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{group.rows.length===1?tr('سجل منتج واحد','1 product record'):tr(group.rows.length+' سجلات منتجات',group.rows.length+' product records')}</span>}
+              {group.rows.length>0&&<span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{group.rows.length===1?tr(tx('products-one-record'),'1 product record'):tr(group.rows.length+' سجلات منتجات',group.rows.length+' product records')}</span>}
             </span>
             <span className={'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current"/>{tr(status.ar,status.en)}</span>
             <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-slate-400 transition-transform group-open:rotate-180"/>
           </summary>
-          <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/>{group.rows.length>0&&<details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr('المنتجات المتاحة للشركة','Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details>}</div>
+          <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/>{group.rows.length>0&&<details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr(tx('products-available-for-brand'),'Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details>}</div>
         </details>
       })}
       {browsing?(loose.length>0&&<p className="text-xs leading-5 text-slate-500 lg:col-span-2">{tr(loose.length+' سجل بدون علامة تجارية معروفة بيظهر بالبحث بالاسم أو الباركود بس.',loose.length+' records without a known brand appear only in name or barcode search.')}</p>):loose.map(renderRow)}
@@ -574,7 +577,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     {hiddenCount>0&&<button type="button" className={link} onClick={()=>setShowUnconfirmed(true)}>{tr('اعرض '+hiddenCount+' منتج معندناش معلومات عن موقفه (من Open Food Facts)','Show '+hiddenCount+' items with no boycott status information (from Open Food Facts)')}</button>}
     {(hasLocalMore||(!term&&!exact&&independentRefs.length>seedLimit))&&<button type="button" className={action} onClick={()=>setSeedLimit(n=>n+25)}>{tr('نتائج أكتر','More results')}</button>}
     {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
-      {state==='loadingMore'?tr('جاري التحميل…','Loading…'):state==='errorMore'?tr('جرّب تحميل المزيد تاني','Retry loading more'):tr('نتائج أكتر','More results')}
+      {state==='loadingMore'?tr(tx('products-loading'),'Loading…'):state==='errorMore'?tr(tx('products-load-more-retry'),'Retry loading more'):tr(tx('products-more-results'),'More results')}
     </button>}
     {sheetRow&&<ProductSheet row={sheetRow} criteria={criteria} lang={lang} onClose={()=>setSheetRow(null)} onShare={shareProduct} sharing={sharing}/>}
   </div>

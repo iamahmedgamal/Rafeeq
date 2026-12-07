@@ -57,8 +57,14 @@ def card_label(card_id):
 def products_title():
  """The products screen names itself in ProductsDirectory.jsx; read that name from source."""
  src=(REPO/'src'/'components'/'ProductsDirectory.jsx').read_text(encoding='utf-8')
- m=re.search(r"tr\('([^']+)',\s*'Products & alternatives'\)",src)
- return m.group(1) if m else card_label('products')
+ # The label is a نصوص key now: tr(tx('key'), 'English'). Resolve the key to its shipped Arabic so a
+ # copy change still travels from source to the simulated screen.
+ m=re.search(r"tr\((?:tx\('([^']+)'\)|'([^']+)'),\s*'Products & alternatives'\)",src)
+ if not m: return card_label('products')
+ if m.group(2): return m.group(2)
+ ui=(REPO/'src'/'utils'/'uiText.js').read_text(encoding='utf-8')
+ k=re.search(r"'"+re.escape(m.group(1))+r"':\s*'([^']*)'",ui)
+ return k.group(1) if k else card_label('products')
 
 def dump_tree(name):
  """Unique, fresh XML only. Exhausted accessibility degrades to unverified pixels."""
