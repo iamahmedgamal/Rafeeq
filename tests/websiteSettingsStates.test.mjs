@@ -12,8 +12,18 @@ test('an empty stored copy is not described as an unfinished read', () => {
   assert.match(admin, /settingsReady&&!\[landingTitle/, 'the notice only shows after a landed read')
   assert.match(admin, /!staticLoading&&!settingsReady&&<p role="alert"[^>]*>إعدادات الموقع ما اتحمّلتش/, 'a failed read keeps its own alert')
 })
-test('empty site copy fields say the site shows its default text', () => {
-  assert.equal((admin.match(/placeholder=\{settingsReady\?'مفيش نص مخزّن، الموقع بيعرض النص الافتراضي'/g) || []).length, 2)
+test('empty site copy fields show the live default text and say it is inherited', () => {
+  // The old placeholder said a default existed without saying what it was. Both fields now show the text the
+  // site is actually rendering, from the same map the landing page reads, and mark it as inherited.
+  assert.equal((admin.match(/placeholder=\{settingsReady\?/g) || []).length, 2)
+  assert.match(admin, /placeholder=\{settingsReady\?arDefault:''\}/)
+  assert.match(admin, /placeholder=\{settingsReady\?enDefault:''\}/)
+  assert.match(admin, /موروث: الموقع بيعرض النص الافتراضي المكتوب فوق دلوقتي\./)
+  assert.match(admin, /موروث بالإنجليزي: الموقع بيعرض النص الافتراضي المكتوب فوق دلوقتي\./)
+  assert.match(admin, /مفيش نص مخزّن، والموقع مش بيعرض حاجة هنا\./, 'a key with no default says so instead of promising one')
+  const landing = readFileSync(new URL('../src/site/SiteLanding.jsx', import.meta.url), 'utf8')
+  assert.match(landing, /landingCopyDefault\('landingSubtitle', lang\)/, 'the site reads the same map, not an inline copy')
+  assert.ok(!landing.includes("tx('كل مشاويرك ومصالحك'"), 'the hero copy is no longer written inline in the page')
 })
 test('disabled primary buttons are grey, hover included', () => {
   for (const variant of ['primary', 'dark']) {

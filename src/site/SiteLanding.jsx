@@ -12,6 +12,7 @@ import { downloadOnce, eventMeta } from '../utils/eventMeta.js'
 import { APK_URL, INSTAPAY, PAYPAL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { resolveLandingSettings } from './settings'
+import { landingCopyDefault, landingCopyLines } from './landingCopy'
 import { PLAN_PRICES } from '../utils/planPricing.js'
 import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
 import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
@@ -184,7 +185,8 @@ export default function SiteLanding() {
 
   const { showMockups, copy, customFaqs, playStoreUrl } = resolveLandingSettings(cfg, pricing, lang, APK_URL)
   const dlUrl = androidRelease?.apkUrl || APK_URL
-  const dlLabel = copy.landingCta || tx('حمّل التطبيق لأندرويد', 'Download for Android')
+  const dlLabel = copy.landingCta || landingCopyDefault('landingCta', lang)
+  const [titleLine1, titleLine2] = landingCopyLines('landingTitle', lang)
   // «نقرات تحميل» (download clicks, not downloads or installs): at most one per version per browser session.
   // Fire-and-forget and only for a visitor who already has a session: no sign-in is started here, so it never delays the download and adds no reads.
   const trackDl = event => { lastDownload.current = event.currentTarget; logDownloadClick(androidRelease?.version); setInstallHelp(true) }
@@ -296,8 +298,8 @@ export default function SiteLanding() {
         <div className={'rs-wrap rs-hero-grid'+(showMockups?'':' rs-hero-centered')}>
           <div className="rs-hero-copy">
             <span className="rs-pill"><Sparkles size={14} aria-hidden="true" />{tx('رفيق لأندرويد','Rafeeq for Android')}</span>
-            <h1 className="rs-h1">{copy.landingTitle || <>{tx('كل مشاويرك ومصالحك', 'Every errand and service')}<br /><span className="rs-accent">{tx('في تطبيق واحد', 'in one app')}</span></>}</h1>
-            <p className="rs-sub">{copy.landingSubtitle || tx('ورق المصالح الحكومية ورسومها، المترو والمواصلات، مواقيت الصلاة والمصحف. رفيق بيوفّر عليك اللف والسؤال.', 'Government papers and fees, metro and transit, prayer times and the Mushaf. Rafeeq saves you the running around.')}</p>
+            <h1 className="rs-h1">{copy.landingTitle || <>{titleLine1}<br /><span className="rs-accent">{titleLine2}</span></>}</h1>
+            <p className="rs-sub">{copy.landingSubtitle || landingCopyDefault('landingSubtitle', lang)}</p>
             <div className="rs-cta-row">
               <DownloadLink {...download} big />
               <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />

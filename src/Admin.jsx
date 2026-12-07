@@ -36,6 +36,7 @@ import { customTagText, customTagPatch } from './admin/userProfileEditor'
 import { validAvatarImage } from './utils/cosmetics'
 import { Button, Card, DataTable, PageHeader, Segmented } from './admin/ui'
 import { LANDING_COPY_KEYS } from './site/settings'
+import { landingCopyDefault } from './site/landingCopy'
 import { dashboardReport, publicPaymentRow, publicTicketRow, publicUserRow } from './admin/reportExport'
 import { isValidHttpsUrl } from './utils/dataValidation'
 import { SHARE_SITE } from './utils/shareCard'
@@ -984,10 +985,15 @@ function AdminSession({s}){
                   ['landingNotice','شريط الإعلان',landingNotice,setLandingNotice],
                   ['landingBadge','شارة الإصدار',landingBadge,setLandingBadge],
                   ['landingCta','زر التحميل',landingCta,setLandingCta]
-                ].map(([key,label,value,setValue])=><div key={key} className="grid gap-2 rounded-xl bg-paper p-3 dark:bg-night">
-                  <label className="grid gap-1 text-xs font-bold">{label} بالعربي<input className={inp} value={value} placeholder={settingsReady?'مفيش نص مخزّن، الموقع بيعرض النص الافتراضي':''} onChange={e=>setValue(e.target.value)} /></label>
-                  <label className="grid gap-1 text-xs font-bold">{label} بالإنجليزي<input className={inp} dir="ltr" lang="en" value={landingEnglish[key]||''} placeholder={settingsReady?'مفيش نص مخزّن، الموقع بيعرض النص الافتراضي':''} onChange={e=>setLandingEnglish(old=>({...old,[key]:e.target.value}))} /></label>
-                </div>)}
+                ].map(([key,label,value,setValue])=>{
+                  const arDefault = landingCopyDefault(key,'ar')
+                  const enDefault = landingCopyDefault(key,'en')
+                  return <div key={key} className="grid gap-2 rounded-xl bg-paper p-3 dark:bg-night">
+                  <label className="grid gap-1 text-xs font-bold">{label} بالعربي<input className={inp} value={value} placeholder={settingsReady?arDefault:''} onChange={e=>setValue(e.target.value)} /></label>
+                  {settingsReady&&!String(value||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400">{arDefault?'موروث: الموقع بيعرض النص الافتراضي المكتوب فوق دلوقتي.':'مفيش نص مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
+                  <label className="grid gap-1 text-xs font-bold">{label} بالإنجليزي<input className={inp} dir="ltr" lang="en" value={landingEnglish[key]||''} placeholder={settingsReady?enDefault:''} onChange={e=>setLandingEnglish(old=>({...old,[key]:e.target.value}))} /></label>
+                  {settingsReady&&!String(landingEnglish[key]||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400">{enDefault?'موروث بالإنجليزي: الموقع بيعرض النص الافتراضي المكتوب فوق دلوقتي.':'مفيش نص إنجليزي مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
+                </div>})}
               </div>
             </Card>}
             {websiteSection==='sections'&&<Card title="الأقسام والأسئلة الشائعة">
