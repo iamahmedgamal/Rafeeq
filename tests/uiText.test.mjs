@@ -18,9 +18,24 @@ test('every shipped string is a real sentence with a key the dashboard can addre
   assert.equal(uiTextMax('no-such-key'), 0)
 })
 
-test('every key the dashboard can edit is a string the report screen actually shows', () => {
-  const source = readFileSync(new URL('../src/components/RateReport.jsx', import.meta.url), 'utf8')
-  for (const key of uiTextKeys) assert.ok(source.includes(`'${key}'`), `${key} is not used by the screen`)
+// Which screen owns each key, by prefix. A key whose screen does not read it is a key nobody can see change.
+const OWNERS = { report: 'src/components/RateReport.jsx', tour: 'src/components/SectionTutorial.jsx' }
+test('every key the dashboard can edit is a string its own screen actually reads', () => {
+  const sources = {}
+  for (const key of uiTextKeys) {
+    const prefix = key.split('-')[0]
+    const owner = OWNERS[prefix]
+    assert.ok(owner, `${key} has no owning screen`)
+    sources[owner] ??= readFileSync(new URL('../' + owner, import.meta.url), 'utf8')
+    assert.ok(sources[owner].includes(`'${key}'`), `${key} is not read by ${owner}`)
+  }
+})
+
+test('nothing that carries a figure or an identifier is rewritable from the dashboard', () => {
+  for (const key of uiTextKeys) {
+    assert.doesNotMatch(UI_TEXT[key], /[0-9\u0660-\u0669]/, `${key} carries a number`)
+    assert.doesNotMatch(UI_TEXT[key], /[A-Za-z]{3,}/, `${key} carries a word of Latin text`)
+  }
 })
 
 test('a shorter value is accepted and keeps the rest of the document', () => {

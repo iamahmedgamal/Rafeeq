@@ -3,30 +3,36 @@ import { createPortal } from 'react-dom'
 import { HelpCircle, X } from 'lucide-react'
 import { useModal } from '../utils/useModal'
 import { HEALTH_FEATURES } from '../utils/features'
+import { usePublishedConfig } from '../utils/publishedConfig'
+import { normalizeAppContent } from '../utils/appContent'
+import { UI_TEXT, uiTextMap } from '../utils/uiText'
 
+// The heading, the summary line and the card label of each guide are dashboard strings (see uiText.js). The
+// numbered steps below stay in code: a step that carries a figure, a plan name or a promise must not be rewritable.
+const T = key => UI_TEXT[key] || ''
 export const SECTION_TUTORIALS = {
   expenses: {
-    about: 'سجّل مصروفك في ثواني',
-    title: 'مصروفاتك',
-    subtitle: 'سجّل مصروفك في ثواني',
+    about: T('tour-expenses-about'),
+    title: T('tour-expenses-title'),
+    subtitle: T('tour-expenses-subtitle'),
     steps: ['اضغط إضافة، اكتب المبلغ واختار التصنيف.', 'الميزانية والمعاملات والتسجيل بالصوت كلهم في نفس الصفحة.']
   },
   cards: {
-    about: 'بطاقة جديدة كل يوم، احفظها وابعتها',
-    title: 'بطاقة اليوم',
-    subtitle: 'بطاقة جديدة كل يوم، احفظها وابعتها',
+    about: T('tour-cards-about'),
+    title: T('tour-cards-title'),
+    subtitle: T('tour-cards-subtitle'),
     steps: ['اختار بطاقة اليوم أو اتصفح اللي فاتت.', 'احفظها أو ابعتها لحد من زر المشاركة.']
   },
   products: {
-    about: 'ابحث بالاسم أو الباركود',
-    title: 'بدّل منتجك',
-    subtitle: 'ابحث بالاسم أو الباركود',
+    about: T('tour-products-about'),
+    title: T('tour-products-title'),
+    subtitle: T('tour-products-subtitle'),
     steps: ['اكتب اسم المنتج أو امسح الباركود.', 'هتشوف حالة المقاطعة والبدائل المصرية لو موجودة.']
   },
   services: {
-    about: 'الأوراق والرسوم وأقرب مكتب',
-    title: 'دليل المصالح والأوراق',
-    subtitle: 'جهّز ورقك ومشوارك قبل ما تنزل',
+    about: T('tour-services-about'),
+    title: T('tour-services-title'),
+    subtitle: T('tour-services-subtitle'),
     steps: [
       'ابحث باسم المصلحة أو اختار الفئة، وعلّم على الأوراق اللي معاك.',
       'اضغط «ضيف لمشاويري» لتجميع أكتر من مصلحة وحساب إجمالي الرسوم والأوراق الناقصة.',
@@ -34,8 +40,8 @@ export const SECTION_TUTORIALS = {
     ]
   },
   transit: {
-    about: 'مترو، ترددي، وقطارات',
-    title: 'دليل المواصلات والخطوط',
+    about: T('tour-transit-about'),
+    title: T('tour-transit-title'),
     subtitle: 'المترو والترددي BRT والقطار الخفيف والقطارات',
     steps: [
       'اضغط «أقرب محطة ليا» لتحديد أقرب محطة مترو لموقعك تلقائياً.',
@@ -45,9 +51,9 @@ export const SECTION_TUTORIALS = {
   },
   ...(HEALTH_FEATURES ? {
   family: {
-    about: 'تطعيمات، أدوية، ونمو',
-    title: 'قسم الأسرة والأطفال',
-    subtitle: 'تطعيمات، أدوية أوفلاين، ومتابعة النمو',
+    about: T('tour-family-about'),
+    title: T('tour-family-title'),
+    subtitle: T('tour-family-subtitle'),
     steps: [
       'اختار ملف الشخص أو الطفل من فوق (أو أضف طفل جديد — متاح أكثر من طفل مع رفيق برو).',
       'فعّل التذكيرات لتنبيهات مواعيد التطعيمات وجرعات الأدوية حتى بدون إنترنت.',
@@ -56,9 +62,9 @@ export const SECTION_TUTORIALS = {
   }
   } : {}),
   worship: {
-    about: 'مصحف أوفلاين، مواقيت، وأذكار',
-    title: 'العبادات والمصحف أوفلاين',
-    subtitle: 'المصحف، مواقيت الصلاة، المسبحة، والإذاعة',
+    about: T('tour-worship-about'),
+    title: T('tour-worship-title'),
+    subtitle: T('tour-worship-subtitle'),
     steps: [
       'حمّل صفحات المصحف (604 صفحة) للقراءة أوفلاين بوضع ملء الشاشة، واضغط على الصفحة لإظهار التحكم.',
       'اختار محافظتك من 27 محافظة مصرية وظبّط صوت الأذان والتنبيهات من تبويب «حسابي».',
@@ -66,9 +72,9 @@ export const SECTION_TUTORIALS = {
     ]
   },
   community: {
-    about: 'غرف نقاش ونقاط وبادجات',
-    title: 'مجتمع رفيق والنقاط',
-    subtitle: 'اسأل، ساعد غيرك، واكسب رتب وبادجات',
+    about: T('tour-community-about'),
+    title: T('tour-community-title'),
+    subtitle: T('tour-community-subtitle'),
     steps: [
       'عدّل اسمك الظاهر والأفاتار والنوع من تبويب «حسابي» في أي وقت.',
       'اختار الغرفة المناسبة واكتب سؤالك أو تجربتك مباشرة (العنوان اختياري تماماً).',
@@ -76,9 +82,9 @@ export const SECTION_TUTORIALS = {
     ]
   },
   abroad: {
-    about: 'عملات ودهب وتأشيرات وسفارات',
-    title: 'سفر وفلوس',
-    subtitle: 'العملات أولًا، والتأشيرات والسفارات في تبويبات مستقلة',
+    about: T('tour-abroad-about'),
+    title: T('tour-abroad-title'),
+    subtitle: T('tour-abroad-subtitle'),
     steps: [
       'تابع أسعار الصرف الرسمية وحوّل من الدولار أو الريال للجنيه من الحاسبة في أعلى الصفحة.',
       'ابحث باسم الدولة أو المدينة للوصول لعنوان وأرقام وخدمات السفارة أو القنصلية.',
@@ -86,9 +92,9 @@ export const SECTION_TUTORIALS = {
     ]
   },
   schools: {
-    about: 'بوابات ومواقع',
-    title: 'دليل المدارس والمصروفات',
-    subtitle: 'تصفية حسب المحافظة والمنطقة والنوع',
+    about: T('tour-schools-about'),
+    title: T('tour-schools-title'),
+    subtitle: T('tour-schools-subtitle'),
     steps: [
       'فلتر المدارس بالمحافظة والمنطقة ونوع التعليم (حكومي، لغات، دولي، أزهري...).',
       'اضغط «أوراق التقديم» داخل أي مدرسة للانتقال مباشرة لمتطلبات التقديم.',
@@ -96,8 +102,8 @@ export const SECTION_TUTORIALS = {
     ]
   },
   vault: {
-    about: 'مستنداتك بقفل',
-    title: 'الخزنة المحلية المشفّرة',
+    about: T('tour-vault-about'),
+    title: T('tour-vault-title'),
     subtitle: 'مستنداتك على جهازك فقط',
     steps: [
       'احفظ صور البطاقة، الباسبور، أو عقودك محلياً برقم سري أو بصمة الموبايل.',
@@ -106,8 +112,8 @@ export const SECTION_TUTORIALS = {
     ]
   },
   bills: {
-    about: 'حاسبة شرائح الكهرباء والمياه',
-    title: 'حاسبة الكهرباء والمياه',
+    about: T('tour-bills-about'),
+    title: T('tour-bills-title'),
     subtitle: 'حساب الشرائح وفق أحدث تعريفة',
     steps: [
       'ادخل قراءة العداد أو الاستهلاك بالكيلوواط / المتر المكعب.',
@@ -115,17 +121,17 @@ export const SECTION_TUTORIALS = {
     ]
   },
   goals: {
-    title: 'الأهداف والالتزامات',
-    subtitle: 'خطط لمشاويرك ومدخراتك بوضوح',
+    title: T('tour-goals-title'),
+    subtitle: T('tour-goals-subtitle'),
     steps: [
       'أضف أهدافك المالية أو الشخصية وحدد التقدم أولاً بأول.',
       'كل بياناتك محفوظة محلياً على جهازك.'
     ]
   },
   emergency: {
-    about: 'أرقام ساخنة',
-    title: 'أرقام الطوارئ السريعة',
-    subtitle: 'اتصال مباشر بضغطة واحدة',
+    about: T('tour-emergency-about'),
+    title: T('tour-emergency-title'),
+    subtitle: T('tour-emergency-subtitle'),
     steps: [
       'اضغط على أي رقم (النجدة، الإسعاف، المطافئ، السموم، الكهرباء، الغاز) للاتصال فوراً.'
     ]
@@ -137,7 +143,10 @@ export const hasTutorial = tab => !!SECTION_TUTORIALS[tab]
 // The guide opens automatically on the first visit to a section, and again whenever the
 // help button in the app bar is pressed (openSignal changes). No in-page button any more.
 export default function SectionTutorial({ tab, openSignal = 0 }) {
-  const data = SECTION_TUTORIALS[tab]
+  const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
+  const base = SECTION_TUTORIALS[tab]
+  // Only the fields this section actually carries are resolved, so a section without an about line keeps not having one.
+  const data = base && { ...base, ...Object.fromEntries(['about', 'title', 'subtitle'].filter(f => base[f] !== undefined).map(f => [f, tx(`tour-${tab}-${f}`)])) }
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
