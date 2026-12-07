@@ -24,9 +24,10 @@
     "android:local": "bash scripts/build-local-release.sh",
     "notify:update": "node scripts/notify-update-push.mjs",
     "brand:agreement": "node scripts/check-brand-tables.mjs",
-    "prebuild": "npm run brand:check && npm run brand:agreement && npm run release:check",
+    "prebuild": "npm run brand:check && npm run brand:agreement && npm run release:check && npm run check:generated",
     "licences": "node licences/build.mjs",
-    "licences:check": "node licences/build.mjs --check"
+    "licences:check": "node licences/build.mjs --check",
+    "check:generated": "node scripts/check-generated.mjs"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^7.0.0",
