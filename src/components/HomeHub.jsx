@@ -350,6 +350,15 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       <span className="flex w-full items-start justify-between"><span className="grid h-9 w-9 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><Ic size={17}/></span></span>
       <span className="mt-2 block min-w-0 break-words text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
     </div>})(),document.body)}
-    <button onClick={openTour} className="mx-auto flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-semibold text-brand"><HelpCircle size={14}/>{t('tourBtn')}</button>
+    <div data-testid="home-tour-card" className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+      <div className="flex items-start gap-3">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><HelpCircle size={18}/></span>
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-extrabold leading-snug text-nile dark:text-white">{t('tourTitle')}</p>
+          <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{t('tourCopy')}</p>
+        </div>
+      </div>
+      <button onClick={openTour} className="rf-press mt-3 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-white">{t('tourBtn')}</button>
+    </div>
   </div>
 }
