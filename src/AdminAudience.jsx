@@ -16,7 +16,7 @@ import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const days=(t,now=Date.now())=>{const date=toDate(t);const age=date?(now-date.getTime())/DAY:Infinity;return age<0?Infinity:age}
-const ago=t=>{const d=days(t);return d<1?'اليوم':d<2?'امبارح':d<999?Math.floor(d)+' يوم':'—'}
+const ago=t=>{const d=days(t);return d<1?'اليوم':d<2?'امبارح':d<999?Math.floor(d)+' يوم':'أقدم من 999 يوم'}
 const Sel=({v,set,opts})=><select className={inp} value={v} onChange={e=>set(e.target.value)}>{opts.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
 
 export default function AdminAudience({ canReadTickets }){
@@ -122,23 +122,23 @@ export default function AdminAudience({ canReadTickets }){
       cancelDisabled={sending} confirmDisabled={sending||!!sendError} error={sendError} cancelText="إلغاء المراجعة" confirmText="تأكيد الإرسال" onCancel={()=>{if(!sending){setConfirmation(null);setSendError('')}}} onConfirm={()=>send(confirmation)}/>
     <fieldset disabled={sending||!!confirmation} className="space-y-3">
     <div className={card+' space-y-2'}>
-      <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="min-w-0 font-bold">سجلات المستخدمين المحمّلة ({sources.users==='ready'?users.length:'—'})</h2><button className="shrink-0 whitespace-nowrap text-xs underline" disabled={audienceBusy} onClick={load}>تحديث</button></div>
-      <p className="text-xs text-slate-500 dark:text-slate-400">{audienceScope==='all'?'كل سجلات التطبيق بترتيب الهوية، يشمل اللي بدون lastSeen، مش كل حسابات Auth.':'الأحدث بس من السجلات اللي عندها lastSeen.'}{audienceScope==='all'?100:1000} في الدفعة، والمعروض حتى60 نتيجة من المحمّل، مش بحث شامل. تغيير النطاق يبدّل السجلات المحمّلة، وإضافة دفعات ممكن تغيّر جمهور الفلتر اللي بيتثبت عند المراجعة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات تحت بيكمل بدفعات 25 بترتيب الهوية، مش ترتيب زمني. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
+      <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="min-w-0 font-bold">سجلات المستخدمين المحمّلة ({sources.users==='ready'?users.length:'مش متاحة'})</h2><button className="shrink-0 whitespace-nowrap text-xs underline" disabled={audienceBusy} onClick={load}>تحديث</button></div>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{audienceScope==='all'?'كل سجلات التطبيق بترتيب الهوية، ومعاها السجلات اللي ما اتسجلش لها آخر ظهور، مش كل حسابات الدخول.':'الأحدث بس من السجلات اللي ليها آخر ظهور مسجل.'}{audienceScope==='all'?100:1000} في الدفعة، والمعروض حتى60 نتيجة من المحمّل، مش بحث شامل. تغيير النطاق يبدّل السجلات المحمّلة، وإضافة دفعات ممكن تغيّر جمهور الفلتر اللي بيتثبت عند المراجعة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات تحت بيكمل بدفعات 25 بترتيب الهوية، مش ترتيب زمني. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
       <label className="block text-xs font-bold">نطاق جمهور التطبيق<select aria-label="نطاق جمهور التطبيق" className={inp} disabled={audienceBusy} value={audienceScope} onChange={e=>loadAudience(e.target.value)}><option value="recent">الأحدث بآخر ظهور</option><option value="all">كل السجلات بالهوية</option></select></label>
-      <p className="text-xs">محمّل {users.length} سجل جمهور. المجموعة القصوى{CAMPAIGN_GROUP_LIMIT}، وهوياتها بتتراجع قبل الإرسال.</p>
+      <p className="text-xs">محمّل {users.length} سجل جمهور. أقصى حجم للمجموعة {CAMPAIGN_GROUP_LIMIT}، والهويات بتتراجع قبل الإرسال.</p>
       {audienceError&&<p role="alert" className="text-xs text-rose-600">{audienceError}<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceRetry.current.scope,audienceRetry.current.append)} className="ms-2 underline">إعادة محاولة الجمهور</button></p>}
       {audienceMore&&<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceScope,true)} className="rounded-xl border border-line p-2 text-xs">تحميل{audienceScope==='all'?100:1000} سجل جمهور إضافي</button>}
       <div className="flex flex-wrap gap-1.5">{[['all','الكل'],['google','مسجلين بجوجل'],['guest','زوار']].map(([k,l])=><button type="button" key={k} onClick={()=>setAuthFlt(k)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold '+(authFlt===k?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
       <input className={inp} placeholder="ابحث بالاسم أو البريد أو الجهاز..." value={q} onChange={e=>setQ(e.target.value)}/>
       <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.id} onClick={()=>setOpen(u.id===open?null:u.id)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.id?'border-brand bg-emerald/10':'border-slate-200 dark:border-night-line')}>
         <div className="flex justify-between gap-2"><span className="font-bold">{u.name||'زائر'} <span className="font-normal text-slate-500 dark:text-slate-400" dir="ltr">{u.email}</span></span><span className="text-slate-500 dark:text-slate-400">{ago(u.lastSeen)}</span></div>
-        <p className="text-slate-500 dark:text-slate-400">{u.platform||'—'}{u.standalone?' · مثبّت':''}{tokens[u.uid]?' · سجل ربط إشعارات موجود':''}{sources.tickets==='ready'&&` · تذاكر في العينة: ${tickets.filter(t=>t.uid===u.uid).length}`}</p></button>)}
+        <p className="text-slate-500 dark:text-slate-400">{u.platform||'منصة مش مسجلة'}{u.standalone?' · مثبّت':''}{tokens[u.uid]?' · سجل ربط إشعارات موجود':''}{sources.tickets==='ready'&&` · تذاكر في العينة: ${tickets.filter(t=>t.uid===u.uid).length}`}</p></button>)}
         {sources.users==='error'&&<p role="alert" className="text-xs">قائمة المستخدمين ما اتحمّلتش.</p>}
         {!sources.users&&<p role="status" className="text-xs">جاري تحميل المستخدمين…</p>}
         {sources.users==='ready'&&!shown.length&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش مستخدمين مطابقين للبحث.</p>}</div>
       {o&&<div className="space-y-1.5 rounded-xl bg-slate-50 dark:bg-night p-3 text-xs">
         <p className="text-sm font-bold">{o.name||'زائر'}</p>
-        <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {dmyTime(toDate(o.firstSeen),{time:false})||'—'} · آخر ظهور {ago(o.lastSeen)}</p>
+        <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {dmyTime(toDate(o.firstSeen),{time:false})||'مش مسجلة'} · آخر ظهور {ago(o.lastSeen)}</p>
         {sources.tickets==='ready'&&<p className="font-bold">تاريخ الدعم في العينة ({oT.length})</p>}
         {oT.map(t=><p key={t.id} className="rounded-lg bg-white p-2">{(t.status||'open')==='open'?'[مفتوحة] ':(t.status==='answered'?'[تم الرد] ':'[مغلقة] ')}{(t.text||'').slice(0,120)}</p>)}
         <button className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand" onClick={()=>{setMode('selected');setPicked(p=>p.includes(o.id)?p:[...p,o.id])}}>ضيفه لمجموعة الإرسال</button></div>}
@@ -153,8 +153,8 @@ export default function AdminAudience({ canReadTickets }){
         <Sel v={flt.active} set={v=>setFlt({...flt,active:v})} opts={[['any','النشاط: أي وقت'],['1','آخر يوم'],['7','آخر 7 أيام'],['30','آخر 30 يوم']]}/>
         <Sel v={flt.installed} set={v=>setFlt({...flt,installed:v})} opts={[['any','التثبيت: الكل'],['yes','مثبّت كتطبيق']]}/></div>}
       {mode==='selected'&&<p className="text-xs text-slate-500 dark:text-slate-400">اختار عملاء من القائمة فوق بزرار "ضيفه لمجموعة الإرسال". {picked.length>0&&<button className="underline" onClick={()=>setPicked([])}>مسح الكل</button>}</p>}
-      <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">الجمهور: {mode==='all'?'كل المستخدمين':targets.length+' من العينة'} · سجلات ربط إشعارات، مش إذن أو وصول مؤكد: {sources.tokens==='ready'?pushCount:'—'}{matches.length>CAMPAIGN_GROUP_LIMIT?` · الحد الأقصى للمجموعة ${CAMPAIGN_GROUP_LIMIT}.`:''}</p>
-      <p className="text-xs text-slate-500 dark:text-slate-400">علامة التثبيت جاية من standalone وقت تسجيل الزيارة، مش كشف حالي بكل التطبيقات المثبتة. عداد الربط من مستندات fcmTokens، مش عدد أجهزة فريدة أو توكنات صالحة.</p>
+      <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">الجمهور: {mode==='all'?'كل المستخدمين':targets.length+' من العينة'} · سجلات ربط إشعارات، مش إذن أو وصول مؤكد: {sources.tokens==='ready'?pushCount:'مش متاح'}{matches.length>CAMPAIGN_GROUP_LIMIT?` · الحد الأقصى للمجموعة ${CAMPAIGN_GROUP_LIMIT}.`:''}</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">علامة التثبيت بتتسجل وقت الزيارة لما تكون من تطبيق مثبّت، مش كشف حالي بكل التطبيقات المثبتة. وعداد الربط بيعدّ سجلات ربط الإشعارات، مش أجهزة فريدة ولا توكنات صالحة.</p>
       <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
         {[['push','Push عبر FCM للمتصفحات المدعومة','inbox',true],['popup','تنبيه شاشة داخل التطبيق','popup',false],['silent','صامت في صندوق الوارد','inbox',false]].map(([id,lbl,kd,ps])=>{
           const active=(m.kind===kd&&m.push===ps)
