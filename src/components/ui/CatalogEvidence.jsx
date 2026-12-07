@@ -7,9 +7,12 @@ const labels={
   unknown:['المصدر أو تاريخ المراجعة غير مؤكد','Source or review date unconfirmed']
 }
 
-export default function CatalogEvidence({record,lang='ar'}) {
+export default function CatalogEvidence({record,lang='ar',suppressUnknown=false}) {
   const {state,date,source}=catalogEvidence(record)
   const en=lang==='en'
+  // One hedge per screen. When the caller already says in its own words that this record was edited by hand and is
+  // unconfirmed, repeating "source or review date unconfirmed" next to it reads as boilerplate, not as information.
+  if (suppressUnknown && state === 'unknown') return null
   return <p className={'text-xs leading-5 '+'text-slate-500 dark:text-slate-400'}>
     {labels[state][en?1:0]} {date&&<>· <bdi dir="ltr" className="whitespace-nowrap">{dmy(date)}</bdi></>} {source&&<>· <a href={source} target="_blank" rel="noreferrer" className="font-semibold underline">{en?'Source':'المصدر'}</a></>}
   </p>
