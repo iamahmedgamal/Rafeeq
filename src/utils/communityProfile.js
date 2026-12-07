@@ -177,6 +177,13 @@ export const EARNED_BADGE_PROGRESS = {
   top_expert: { stat: 'points', target: 200 }
 }
 
+// A badge that has a rule to earn it is never granted by hand, and رفيق برو comes from the subscription, so neither may
+// arrive as a manual grant. Everything else in BADGE_DEFS exists only to be given, and those are the only ids a manual
+// grant may carry: the award rule starts from manualBadges, so anything left there stays earned for good.
+export function canGrantBadgeManually(id) {
+  return !!BADGE_DEFS[id] && id !== 'pro_supporter' && !EARNED_BADGE_IDS.includes(id)
+}
+
 export function computeEarnedBadges(stats = {}) {
   const out = Array.isArray(stats.manualBadges) ? [...stats.manualBadges] : []
   if ((stats.postsCount || 0) >= 1 && !out.includes('first_post')) out.push('first_post')

@@ -11,7 +11,7 @@ import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
 import { collection, documentId, disableNetwork, enableNetwork, doc, getDocFromServer as getDoc, getDocsFromServer as getDocs, limit, orderBy, query, setDoc, startAfter, where } from 'firebase/firestore'
 import { auth, db } from './firebase'
-import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, getTierForPoints, PRO_NAME_COLORS, SPECIAL_EMOTES, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
+import { AVATAR_FRAMES, AVATARS, BADGE_DEFS, canGrantBadgeManually, getTierForPoints, PRO_NAME_COLORS, SPECIAL_EMOTES, STAFF_TAG_SUGGESTIONS } from './utils/communityProfile'
 import { DEFAULT_BLOCKED_WORDS, REVIEW_WORD_ADDITIONS } from './utils/profanityFilter'
 import AvatarSvg from './components/AvatarSvg'
 
@@ -641,8 +641,10 @@ export default function AdminCommunity({ onInspectUser }) {
 
             <div>
               <p className="mb-1 font-bold">البادجات اليدوية:</p>
+              {/* Only the badges with no rule to earn them. The rest are earned from counters or come with رفيق برو, and
+                  the server refuses them here anyway, so offering them would only produce a save that fails. */}
               <div className="flex flex-wrap gap-1.5">
-                {Object.values(BADGE_DEFS).map(b => {
+                {Object.values(BADGE_DEFS).filter(b => canGrantBadgeManually(b.id)).map(b => {
                   const has = (editUser.manualBadges || []).includes(b.id)
                   return (
                     <button key={b.id} type="button" onClick={() => setEditUser(x => ({ ...x, manualBadges: has ? x.manualBadges.filter(i => i !== b.id) : [...(x.manualBadges || []), b.id] }))} className={'rounded-full px-2.5 py-1 text-[10px] font-bold border ' + (has ? 'border-brand ring-2 ring-brand/40 ' + b.color : 'border-slate-300 opacity-60')}>

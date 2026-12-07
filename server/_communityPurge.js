@@ -57,19 +57,29 @@ export function purgePlan({ kind = 'post', before = {}, authoredPosts = 0, count
 // counter, and the badge earned from it, claiming a post nobody can open. This is the withdrawal half of the award:
 // the caller recounts the author's remaining posts from the collection (never from the stored counter, which is the
 // thing that is wrong) and writes the corrected counter and badges in the same commit as the delete.
-export function purgeAuthorCounterPatch({ profile = {}, remainingPosts = 0 } = {}) {
-  const current = Math.max(0, Math.floor(Number(profile.postsCount) || 0))
-  const next = Math.max(0, Math.floor(Number(remainingPosts) || 0))
-  if (next === current) return null
-  const fields = { postsCount: next }
-  const before = { postsCount: current }
-  const after = { postsCount: next }
+export function purgeAuthorCounterPatch({ profile = {}, remainingPosts = 0, remainingLikes } = {}) {
+  const fields = {}, before = {}, after = {}
+  const setCount = (field, next) => {
+    const current = Math.max(0, Math.floor(Number(profile[field]) || 0))
+    const value = Math.max(0, Math.floor(Number(next) || 0))
+    if (value === current) return
+    fields[field] = value
+    before[field] = current
+    after[field] = value
+  }
+  setCount('postsCount', remainingPosts)
+  // remainingLikes is undefined when the caller is not correcting likes at all, and null when it asked for the recount and
+  // could not read it. Only the second is an unverified value worth recording, and neither one writes a number: a
+  // correction taken from the number it is correcting is not a correction.
+  const likesUnverified = remainingLikes === null
+  if (remainingLikes !== undefined && !likesUnverified) setCount('likesReceived', remainingLikes)
   const currentBadges = Array.isArray(profile.badges) ? profile.badges : []
-  const nextBadges = computeEarnedBadges({ ...profile, postsCount: next })
-  if (JSON.stringify(nextBadges) !== JSON.stringify(currentBadges)) {
+  const nextBadges = computeEarnedBadges({ ...profile, ...fields })
+  if (Object.keys(fields).length && JSON.stringify(nextBadges) !== JSON.stringify(currentBadges)) {
     fields.badges = nextBadges
     before.badges = currentBadges
     after.badges = nextBadges
   }
-  return { fields, audit: { before, after } }
+  if (!Object.keys(fields).length && !likesUnverified) return null
+  return { fields, audit: { before, after, likesUnverified } }
 }
