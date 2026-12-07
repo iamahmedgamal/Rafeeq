@@ -587,7 +587,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             {run.rows.map(b=>(
             <div key={b.id||`${b.no}|${b.from}|${b.to}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                <span className="flex min-w-0 shrink-0 items-center gap-1.5">
+                <span className="flex min-w-0 flex-1 items-center gap-1.5">
                   <BusBadge row={b}/>
                   <BusOperator row={b}/>
                 </span>

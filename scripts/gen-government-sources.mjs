@@ -1,3 +1,7 @@
+// Regenerating re-emits both HTML files from the bundled data, and two things drift from what is
+// committed unless they are carried over by hand: the petroleum row (أسعار البنزين والسولار) comes out
+// with its two links in the opposite order, and the file loses its trailing newline. Keep that row
+// byte-for-byte when you regenerate, or the diff reads as a data change hidden inside a layout patch.
 // No network, no Firebase reads: render the exact bundled references, not fresh verification.
 import fs from 'node:fs'
 import { BUILTIN } from '../src/data/services.js'

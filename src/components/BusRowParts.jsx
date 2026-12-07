@@ -53,7 +53,7 @@ export function BusOperator({ row }) {
   // same words reads as a stutter. The operator appears once on every card either way.
   if (String(busBadgeNumber(row)).includes(operator)) return null
   return (
-    <span data-testid="bus-operator" className="shrink-0 whitespace-nowrap text-xs font-semibold leading-4 text-slate-500 dark:text-slate-400">
+    <span data-testid="bus-operator" className="min-w-0 truncate text-xs font-semibold leading-4 text-slate-500 dark:text-slate-400">
       {operator}
     </span>
   )
