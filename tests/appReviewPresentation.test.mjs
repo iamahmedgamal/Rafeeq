@@ -7,7 +7,9 @@ test('assistant entry is a floating button above the tab bar and is named اسأ
  const s=read('components/AiAssistant.jsx')
  const entry=s.slice(s.indexOf('data-testid="assistant-floating-entry"'),s.indexOf('{visible && createPortal'))
  assert.match(entry,/fixed bottom-\[calc\(env\(safe-area-inset-bottom,0px\)\+84px\)\]/)
- assert.match(entry,/اسأل رفيق/)
+ // The label is a نصوص key now; the guard checks the key the button renders and the text it ships.
+ assert.match(entry,/tx\('ai-ask'\)/)
+ assert.equal(UI_TEXT['ai-ask'], 'اسأل رفيق')
  assert.match(entry,/rf-ai-entry/)
 })
 test('visa citations are available once at the bottom and detailed cost evidence is collapsed',()=>{

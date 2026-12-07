@@ -1,5 +1,6 @@
 import test from 'node:test';
-import assert from 'node:assert/strict';
+import assert from 'node:assert/strict'
+import { UI_TEXT } from '../src/utils/uiText.js';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -145,7 +146,8 @@ test('v1.4.4: authStateReady persistence, Isalak transit calc/subs/timeline, Joj
   assert.match(fam, /vacFilter/);
   assert.match(fam, /متابعة الجرعات اليومية/);
   assert.match(aiApi, /aiDailyFreeLimit/);
-  assert.match(aiCmp, /اسأل رفيق/);
+  assert.match(aiCmp, /tx\('ai-ask'\)/);
+  assert.equal(UI_TEXT['ai-ask'], 'اسأل رفيق');
   assert.match(wf, /bundleRelease/);
 });
 
