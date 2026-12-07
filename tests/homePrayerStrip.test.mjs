@@ -57,6 +57,16 @@ test('every ink on the card clears 4.5:1 on the fill it sits on, in all three mo
   }
 })
 
+test('the body wash is 30% by day and 20% at night, and the strip keeps its own fill', () => {
+  assert.ok(/--rf-card-wash:\s*\.30/.test(css))
+  const values = css.match(/--rf-card-wash:\s*\.\d+/g)
+  assert.equal(values.length, 3, 'one wash per mode')
+  assert.equal(values[1].includes('.20'), true, 'dark drops to 20%')
+  assert.equal(values[2].includes('.20'), true, 'black drops to 20%')
+  assert.ok(/\.rf-prayer-body\s*\{[^}]*background:\s*rgb\(var\(--c-mint-wash\) \/ var\(--rf-card-wash\)\)/.test(css))
+  assert.ok(/\.rf-prayer-strip\s*\{[^}]*background:\s*var\(--rf-strip\)/.test(css), 'the strip is not the body wash')
+})
+
 test('the amber is its own token per mode, and the bar has a track to read against', () => {
   assert.ok(token('rf-card-amber'))
   assert.ok(/--rf-card-amber-track:\s*rgba\(122,78,18,\.20\)/.test(css))

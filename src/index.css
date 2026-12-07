@@ -315,21 +315,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    The strip is the one light surface on a dark page, so it carries its own token: --rf-surface is the dark
    surface in dark mode and would turn the strip into a dark band with 2:1 text, and the spec keeps the strip
    at #F0F4F2 in all three modes. One token, defined once, never overridden by mode. */
-/* Every ink on this card was measured against the fill it sits on (the mint body), not against the navy card
+/* The body's wash is 30% on the light page and 20% at night. At 30% the dark card measured 2.50:1 against a page
+   whose every other card sits at 1.15:1 — not a distinct card but a lamp on a night screen. The lighter ink floor
+   only improves as the wash drops (the fasting line goes 4.91 -> 6.83), so nothing on the card depends on 30%.
+   The strip keeps its own fill and the join stays square: only the body's alpha changes.
+   Every ink on this card was measured against the fill it sits on (the mint body), not against the navy card
    it replaced: --rf-card-ink 17.40 / 6.21 / 7.33, --rf-card-2nd-ink 5.22 / 4.71 / 5.49, --rf-fasting-ink
    5.23 / 4.91 / 6.49, and the amber that used to be #F4B942 (1.67:1 on the light body) is now per mode. */
 :root {
   --rf-strip: #F0F4F2; --rf-strip-ink: #5B6B68;
+  --rf-card-wash: .30;
   --rf-card-ink: #101514; --rf-card-2nd-ink: #5C6C66;
   --rf-card-amber: #7A4E12; --rf-card-amber-track: rgba(122,78,18,.20); --rf-card-amber-halo: rgba(122,78,18,.14);
   --rf-fasting-ink: #7A5C15;
 }
 .dark {
+  --rf-card-wash: .20;
   --rf-card-ink: #F2F5F3; --rf-card-2nd-ink: #CFD9D5;
   --rf-card-amber: #E8B87A; --rf-card-amber-track: rgba(232,184,122,.20); --rf-card-amber-halo: rgba(232,184,122,.14);
   --rf-fasting-ink: #FFD37A;
 }
 html.amoled {
+  --rf-card-wash: .20;
   --rf-card-ink: #F4F7F5; --rf-card-2nd-ink: #CFD9D5;
   --rf-card-amber: #E0AE6E; --rf-card-amber-track: rgba(224,174,110,.20); --rf-card-amber-halo: rgba(224,174,110,.14);
   --rf-fasting-ink: #FFD37A;
@@ -337,7 +344,7 @@ html.amoled {
 .rf-prayer-card { display: block; }
 .rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; height: 134px; flex-direction: column;
   padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 0; border-radius: 20px 20px 0 0;
-  background: rgb(var(--c-mint-wash) / .30); color: var(--rf-card-ink); }
+  background: rgb(var(--c-mint-wash) / var(--rf-card-wash)); color: var(--rf-card-ink); }
 .dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); }
 .rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom: 1px solid rgb(var(--c-line)); border-radius: 20px; }
 .dark .rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom-color: rgb(var(--c-night-line)); }
