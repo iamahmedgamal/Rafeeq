@@ -468,7 +468,7 @@ export default function AdminCommunity({ onInspectUser }) {
               )}
               <button type="button" aria-expanded={!!commentHistory[p.id]?.open} className="rounded-xl border border-line px-3 py-2 font-bold text-brand dark:text-mint" onClick={()=>commentHistory[p.id]?.open?setCommentHistory(old=>({...old,[p.id]:{...old[p.id],open:false}})):loadCommentHistory(p.id)}>سجل التعليقات، بما فيها المحذوفة</button>
               {commentHistory[p.id]?.open&&<section aria-label="سجل تعليقات المنشور" className="space-y-2 rounded-xl border border-line p-3">
-                <p className="text-slate-500">سجل للإدارة فقط.50 تعليق في الدفعة بترتيب الهوية، مش الأحدث، بما فيها اللي من غير تاريخ. العرض ده مش بيعيد نشر أي تعليق.</p>
+                <p className="text-slate-500" title="50 تعليق في الدفعة بترتيب الهوية، مش الأحدث، بما فيها اللي من غير تاريخ.">سجل للإدارة فقط، والعرض ده مش بيعيد نشر أي تعليق.</p>
                 {(commentHistory[p.id].rows||[]).map(c=><article key={c.id} className="rounded-lg bg-slate-50 p-3 dark:bg-night">
                   <p className="font-bold"><bdi>{c.authorName||c.authorUsername||c.uid}</bdi> · <span title={c.status||''}>{c.status?codeLabel(COMMUNITY_STATUS_LABELS,c.status):null}</span>{c.deletedByUser&&<span> · حذفه المستخدم</span>}</p>
                   {c.parentCommentId&&<p className="text-slate-500">رد على تعليق: <bdi>{c.parentCommentId}</bdi></p>}
@@ -519,7 +519,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
       {sub === 'users' && (
         <div className="space-y-2.5">
-          <div className={card+' space-y-2 text-xs'}><label className="block font-bold">نطاق ملفات الأعضاء<select aria-label="نطاق ملفات الأعضاء" disabled={profileBusy||dataLoading} value={profileScope} className={inp} onChange={e=>readProfiles(e.target.value)}><option value="points">الأعلى بالنقاط المسجلة</option><option value="all">كل الملفات بالهوية</option></select></label><p>{profileScope==='all'?'ترتيب بالهوية مش بالنقاط، يشمل الملفات اللي بدون نقاط مسجلة.':'الأعلى بالنقاط، الملفات اللي بدون حقل نقاط مش ضمن النطاق ده.'}150 ملف في الدفعة، مش إجمالي الحسابات أو قائمة Firebase Auth.</p><p>ملفات الأعضاء المحمّلة: {profiles.length}</p>{profilePageError&&<p role="alert">{profilePageError}</p>}</div>
+          <div className={card+' space-y-2 text-xs'}><label className="block font-bold">نطاق ملفات الأعضاء<select aria-label="نطاق ملفات الأعضاء" disabled={profileBusy||dataLoading} value={profileScope} className={inp} onChange={e=>readProfiles(e.target.value)}><option value="points">الأعلى بالنقاط المسجلة</option><option value="all">كل الملفات بالهوية</option></select></label><p title="150 ملف في الدفعة، مش إجمالي الحسابات أو قائمة Firebase Auth.">{profileScope==='all'?'كل الملفات بترتيب الهوية، يشمل اللي بدون نقاط مسجلة.':'الأعلى بالنقاط، والملفات اللي بدون حقل نقاط مش ضمن النطاق ده.'}</p><p>ملفات الأعضاء المحمّلة: {profiles.length}</p>{profilePageError&&<p role="alert">{profilePageError}</p>}</div>
           {filteredProfiles.map(pr => {
             const uid = pr.id || pr.uid
             const u = usersMap[uid] || {}
@@ -584,7 +584,7 @@ export default function AdminCommunity({ onInspectUser }) {
             <h3 className="font-bold text-sm">نصوص محتاجة مراجعة وسجل الفلتر{dataLoaded?`، المعروض (${modLogs.length})`:''}</h3>
             <p className="text-slate-500">التشابه اللفظي مش مخالفة مؤكدة. النصوص المقترحة مش ظاهرة للناس، وتعديلات المنشورات ما بتبدلش النسخة المنشورة إلا بعد الموافقة. القرار يدوي، من غير حظر أو إنذار عقابي أو نقاط تلقائية.</p>
             <label className="block font-bold">نطاق سجل الفلتر<select aria-label="نطاق سجل الفلتر" className={inp} value={reviewScope} disabled={reviewLoading||dataLoading} onChange={e=>readReviews(e.target.value)}><option value="pending">المعلق، مع أحدث سجل عند التحديث</option><option value="all">كل الحالات بالهوية، يشمل بدون تاريخ</option></select></label>
-            <p className="text-slate-500">{reviewScope==='all'?'كل الحالات بترتيب الهوية، مش الأحدث. يشمل السجلات بدون تاريخ.':'دفعات المعلق بترتيب الهوية، والتحديث يضيف أحدث40 سجل مؤرخ من باقي الحالات.'}50 في الدفعة. العدد للمعروض بس، مش إجمالي السجل.</p>
+            <p className="text-slate-500" title="50 في الدفعة. العدد للمعروض بس، مش إجمالي السجل.">{reviewScope==='all'?'كل الحالات بترتيب الهوية، مش الأحدث، ويشمل السجلات بدون تاريخ.':'دفعات المعلق بترتيب الهوية، والتحديث يضيف أحدث 40 سجل مؤرخ من باقي الحالات.'}</p>
             {reviewError&&<p role="alert" className="text-rose-600">{reviewError}<button type="button" disabled={reviewLoading||dataLoading} onClick={()=>readReviews(reviewRetryRef.current.scope,reviewRetryRef.current.append)} className="ms-2 underline">إعادة المحاولة</button></p>}
             {modLogs.map(ml => (
               <div key={ml.id} className="rounded-xl bg-slate-50 p-2.5 dark:bg-night">

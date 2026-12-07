@@ -515,8 +515,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         </div>
         <label className="block text-xs font-bold">نطاق مخزون الأكواد والتفعيلات<select aria-label="نطاق مخزون الأكواد والتفعيلات" className={inp} value={inventoryScope} disabled={inventoryScopeBusy||promoBusy||updatingCode||!!flagReview||!!promoReview||codesLoad==='loading'||redemptionsLoad==='loading'||codesMore==='loading'||redemptionsMore==='loading'} onChange={e=>resetInventoryScope(e.target.value)}><option value="dated">المؤرخ بالأحدث</option><option value="all">كل السجلات بالهوية، يشمل بدون تاريخ</option></select></label>
         {inventoryScopeError&&<p role="alert" className="text-xs text-rose-600">{inventoryScopeError}</p>}
-        <p className="text-xs text-slate-500">{inventoryScope==='all'?'ترتيب الهوية، مش ترتيب زمني. يشمل الأكواد والتفعيلات بدون تاريخ.80 كود و40 تفعيل في الدفعة.':'نطاق السجلات المؤرخة فقط.'}</p>
-        <p className="text-xs text-slate-500 dark:text-slate-400">المعروض أكواد محمّلة على صفحات، مش إحصاء لكل الأكواد. البحث والتصدير في المحمّل فقط. {inventoryScope==='dated'?'الأكواد بلا تاريخ إنشاء لا تظهر في الترتيب ده.':''} إلغاء الكود بيوقف استخدامه من دلوقتي. لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.</p>
+        <p className="text-xs text-slate-500" title={inventoryScope==='all'?'ترتيب الهوية، مش ترتيب زمني. يشمل الأكواد والتفعيلات بدون تاريخ. 80 كود و40 تفعيل في الدفعة.':'نطاق السجلات المؤرخة فقط. 80 كود و40 تفعيل في الدفعة.'}>{inventoryScope==='all'?'كل السجلات بترتيب الهوية.':'السجلات المؤرخة بس.'}</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400" title={`البحث والتصدير في المحمّل فقط. ${inventoryScope==='dated'?'الأكواد بلا تاريخ إنشاء لا تظهر في الترتيب ده. ':''}لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.`}>المعروض أكواد محمّلة، مش إحصاء لكل الأكواد. إلغاء الكود بيوقف استخدامه من دلوقتي.</p>
         {filteredCodes.map(c => (
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line dark:bg-night">
             <div>
