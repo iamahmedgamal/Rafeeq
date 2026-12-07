@@ -192,3 +192,15 @@ test('income-tax note carries the bracket ladder and says the app does not compu
   const short=r.note.split('\n').filter(l=>l.trim()).filter(l=>l.trim().length<=140)
   assert(short.length>=13,'the ladder lines are too long to render as their own lines')
 })
+test('fuel rows open the ministry page or statement, with a read date, and kerosene stays undated',()=>{
+  const r=row('fuel-prices')
+  assert(r.fees.length>=8,'the eight fuel rows are missing')
+  for(const f of r.fees){
+    assert(/petroleum\.gov\.eg/.test(f.source||''),'the row does not open a ministry page: '+f.price)
+    assert.equal(f.sourceKind,'official','the ministry is the source kind')
+    if(/الكيروسين/.test(f.label)){assert.equal(f.state,'undated','kerosene has no dated statement');assert(/HomePage/.test(f.source),'kerosene should open the homepage table')}
+    else assert.equal(f.state,'current','the dated statement makes the row current')
+  }
+  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
+})
