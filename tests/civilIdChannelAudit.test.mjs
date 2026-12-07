@@ -89,3 +89,19 @@ test('the notary family states no published fee, names the page it read, and car
     assert(/7\/12\/2026/.test(r.fieldProvenance['current-tariff']||''),id+': the read date is not recorded')
   }
 })
+test('the real-estate-tax rates open the ministry article that publishes them, and the date is the read date',()=>{
+  const r=row('real-estate-tax')
+  assert(r.fees.length>=5,'the published rates are missing')
+  for(const f of r.fees){
+    assert.equal(f.state,'current',r.id+': a published rate is not marked as published')
+    assert(/^https:\/\/mof\.gov\.eg\//.test(f.source||''),r.id+': a rate does not open the page that publishes it: '+f.price)
+    assert.equal(f.sourceKind,'official',r.id+': the source kind is missing')
+  }
+  assert(/وزارة المالية/.test(r.feesBasis||''),'the basis is not recorded')
+  assert.equal(r.feesReadAt,'2026-12-07','the read date is not recorded')
+  assert(/6 أكتوبر 2026/.test(r.fieldProvenance['current-tariff']||''),'the provenance does not name the article and its date')
+  // a rate is a figure, so a range or a bracket stays exactly as published: no midpoint, no single number invented
+  const rates=r.fees.map(f=>f.label+' = '+f.price).join(' | ')
+  assert(/10% من وعاء الضريبة/.test(rates)&&/60%/.test(rates)&&/3%/.test(rates),'the published rates were altered')
+  assert(/25% للسكني، 10% لغير السكني/.test(rates),'the incentive is not recorded as published, both rates')
+})
