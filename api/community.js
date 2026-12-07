@@ -1123,7 +1123,7 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (expectedCounters && Object.keys(patch.audit.before).some(key => key !== 'badges' && Number(expectedCounters[key]) !== patch.audit.before[key])) return res.status(409).json({ error: 'العدّادات اتغيّرت بعد المراجعة. اقرأ الملف تاني.' })
       const writes = [
         partialUpdateWrite(docName(`communityProfiles/${targetUid}`), { ...patch.fields, updatedAt: nowIso }, { updateTime: currentRaw.updateTime }),
-        { currentDocument: { exists: false }, update: { name: docName(`auditLog/${crypto.randomUUID()}`), fields: { ...toFsDoc(patch.audit), targetUid }, ts: { timestampValue: nowIso } } }
+        { currentDocument: { exists: false }, update: { name: docName(`auditLog/${crypto.randomUUID()}`), fields: { ...toFsDoc({ ...patch.audit, targetUid }) }, ts: { timestampValue: nowIso } } }
       ]
       const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!r.ok) return res.status(409).json({ error: 'الملف اتغيّر أو الحفظ ما اكتملش. مفيش تغيير جزئي.' })
