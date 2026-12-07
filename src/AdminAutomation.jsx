@@ -112,6 +112,12 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
     operationLock.current=true;setBusyJob(job.id)
     try {
       const response = await adminApi('/api/automation', { action: 'run_job', jobId: job.id })
+      // A disabled job is refused by the flag, not by the account: say which one so nobody goes looking for a role.
+      if (!response.ok && response.status === 409 && response.error === 'job_disabled') {
+        setMsg?.('المهمة متوقفة من إعدادات الخدمة، فالطلب ما اتنفذش. ده مش رفض صلاحية. الحالة اللي عندك ممكن تكون قديمة، اضغط «إعادة قراءة مفاتيح التشغيل».')
+        loadJobs()
+        return
+      }
       if (!response.ok && (response.status === 401 || response.status === 403)) {
         setMsg?.('حسابك معندوش صلاحية لتشغيل المهمة.')
         return

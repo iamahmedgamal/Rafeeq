@@ -46,6 +46,30 @@ export function runDeterministicWatchdog() {
   }
 }
 
+// A manual run is refused only when settings/automationJobs says so explicitly. A missing document, a missing jobs
+// map, a missing row or a value we cannot read all mean the job runs: a scheduled job that silently stops doing its
+// work because a document was never written is the failure we cannot afford.
+export function jobExplicitlyDisabled(jobs, jobId) {
+  if (!jobs || typeof jobs !== 'object' || Array.isArray(jobs)) return false
+  const row = jobs[jobId]
+  return Boolean(row && typeof row === 'object' && !Array.isArray(row) && row.enabled === false)
+}
+
+export function jobDisabledFromDoc(data, jobId) {
+  return jobExplicitlyDisabled(data && typeof data === 'object' ? data.jobs : null, jobId)
+}
+
+export async function jobDisabledBySettings(jobId, sa = getServiceAccount(), fetchImpl = fetch) {
+  if (!sa || !jobId) return false
+  try {
+    const token = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+    const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+    const r = await fetchImpl(`${base}/settings/automationJobs`, { headers: { Authorization: `Bearer ${token}` } })
+    if (!r.ok) return false
+    return jobDisabledFromDoc(fromFsDoc(await r.json()), jobId)
+  } catch { return false }
+}
+
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
@@ -63,6 +87,12 @@ export default async function handler(req, res) {
   }
 
   const sa = getServiceAccount()
+
+  // Cron runs are not gated by the dashboard flag: the screen says it is not a switch for the server schedule, and a
+  // scheduled job that quietly stops is worse than one that keeps running. Only a manual run asks the flag.
+  if (!isCron && action !== 'list_jobs' && await jobDisabledBySettings(jobId, sa)) {
+    return res.status(409).json({ ok: false, error: 'job_disabled', message: 'المهمة متوقفة من إعدادات الخدمة، والطلب ما اتنفذش. ده مش رفض صلاحية.' })
+  }
 
   if (action === 'list_jobs') {
     return res.status(200).json({ ok: true, jobs: AUTOMATION_JOBS })
