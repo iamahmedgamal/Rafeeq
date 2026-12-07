@@ -938,7 +938,7 @@ function AdminSession({s}){
               actions={<>{can(s,'services')&&<Button variant="primary" disabled={saving} onClick={()=>run(async()=>{
                 const result=await adminApi('/api/sync-schools',{},60000)
                 if(!result.ok||!Number.isInteger(result.count))throw new Error(result.error||'فشلت مزامنة دليل المدارس.')
-                return `تمت مزامنة ${result.count} مدرسة من EgyptSchools.info.`
+                return `تمت مزامنة ${result.count} مدرسة من المصدر الخارجي.`
               })}>مزامنة دليل المدارس</Button>}
               {can(s,'settings')&&<Button onClick={()=>{setSetSub('app');setOpenSet(old=>({...old,patcher:true}));go('set')}}>فتح مستورد JSON</Button>}</>}/>
             <AdminSchools canEdit={can(s,'catalog')||can(s,'services')}/>
