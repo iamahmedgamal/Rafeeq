@@ -67,3 +67,13 @@ test('a fee row with no figure states why, and no row is left blank on the scree
     }
   }
 })
+test('the traffic-fine certificate row says no fee is published and names the page that publishes none',()=>{
+  const r=row('traffic-fines')
+  assert(!r.fees.some(f=>/[0-9\u0660-\u0669]/.test(f.price)),'a fine figure appeared without a source that publishes it')
+  const f=r.fees[0]
+  assert.equal(f.state,'not_published','the certificate fee is not recorded as unpublished')
+  assert(/^https:\/\/digital\.gov\.eg\//.test(f.source||''),'the row does not open the official page it was checked against')
+  assert(/شهادة/.test(f.verdictText||'')&&/تظلم/.test(f.verdictText||''),'the sentence does not cover both the certificate and the grievance')
+  assert(/7\/12\/2026/.test(r.fieldProvenance['current-tariff']||''),'the read date is not recorded in the tariff provenance')
+  assert(r.fieldProvenance['payment-title-description'],'the conflict between the payment page title and its description is not recorded')
+})

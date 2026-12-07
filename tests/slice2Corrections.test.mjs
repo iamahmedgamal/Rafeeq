@@ -32,7 +32,11 @@ test('slice 2: delivery wording only where the row channel says delivery; fees s
         assert.ok(/\d{4}-\d{2}-\d{2}/.test(f.sourceDate || ''), id + ': a news figure carries its date')
       }
     } else {
-      assert.ok(((f.price || '') + ' ' + (f.verdictText || '')).includes(WHERE[id]), id + ': price must name ' + WHERE[id] + ', got ' + (f.price || f.verdictText))
+      const words = (f.price || '') + ' ' + (f.verdictText || '')
+      // Where the fee appears, in the words the record uses: the payment page says the delivery cost
+      // shows while the order is being made, which is the same fact as «جوه الطلب».
+      const names = id === 'traffic-fines' ? ['جوه الطلب', 'أثناء إنشاء الطلب'] : [WHERE[id]]
+      assert.ok(names.some(w => words.includes(w)), id + ': price must name where the fee appears, got ' + (f.price || f.verdictText))
     }
   }
 })
