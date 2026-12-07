@@ -155,7 +155,7 @@ test('electricity rows carry the regulator page and are undated, and the dead Ar
   }
   assert(!(r.extraSources||[]).some(u=>/\/ar\/TarrifApril2026\.aspx/.test(u)),'a dead Arabic path is still listed as a source')
   assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
-  assert(/سعر الكيلووات مش الفاتورة/.test(r.note),'the note does not say the figure is a rate and not a bill')
+  assert(/الشرائح دي هي الأسعار الرسمية لكل كيلووات/.test(r.note),'the note does not say the tiers are the official rates')
   assert(/404/.test(r.fieldProvenance['current-fees']||''),'the dead Arabic path is not recorded')
 })
 test('water rows carry the regulator calculator, are undated, and the record says a rate is not a bill',()=>{
@@ -167,7 +167,7 @@ test('water rows carry the regulator calculator, are undated, and the record say
     assert.equal(f.sourceKind,'official','the regulator calculator is the source kind')
   }
   assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
-  assert(/مش فاتورة جاهزة/.test(r.note),'the note does not say the figures are rates and not a bill')
+  assert(/مش بيحسب فاتورة/.test(r.note),'the note does not say the app computes no bill')
   assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
 })
 test('income-tax rows open the Gazette law, carry a read date, and the collapse table is stated',()=>{
@@ -235,4 +235,20 @@ test('gafi note carries the percentage fees the list will not show',()=>{
   for(const line of ['• تصديق نقابة المحامين للشركات: ١٪','• توثيق عقد الشركة: ٠٫٢٥٪','• إصدار أسهم للمساهمة والتوصية بالأسهم: ٠٫٠٥٪','• شهادة مزاولة النشاط: ٠٫٢٪'])
     assert(r.note.includes(line),'the note is missing the ladder line: '+line)
   assert(/مش بيحسب إجمالي/.test(r.note),'the note does not say the app shows the fees and does not compute a total')
+})
+test('electricity note carries the tier ladder and does not claim the app shows a price',()=>{
+  const r=row('electricity-tariff')
+  for(const line of ['• من 0 إلى 50: ٦٨ قرشًا','• من 51 إلى 100: ٧٨ قرشًا','• استهلاك من 101 إلى 1000: أول 200 ك.و.س بـ٩٥ قرشًا (الصفحة: FROM 0-200)','• والجزء من 201 إلى 350 بـ١٥٥ قرشًا','• والجزء من 351 إلى 650 بـ١٩٥ قرشًا','• استهلاك أكتر من 650: من صفر إلى 1000 بـ٢١٠ قروش (الصفحة: FROM ZERO TO 1000)','• استهلاك أكتر من 1000: بـ٢٥٨ قرشًا (الصفحة: FROM ZERO TO MORE THAN 1000)','• العداد الكودي: ٢٧٤ قرشًا'])
+    assert(r.note.includes(line),'the note is missing the ladder line: '+line)
+  assert(!/فالتطبيق بيعرض السعر/.test(r.note),'the note still claims the app shows the price, which the tariff list does not render')
+  assert(/والتطبيق مش بيحسب فاتورة ولا إجمالي/.test(r.note),'the note does not say the app computes no bill')
+  assert(/اشتراك شهري ثابت/.test(r.note),'the note does not say the customer-service charge is a monthly subscription')
+})
+test('water note carries the bill components the tariff list hides',()=>{
+  const r=row('water-tariff')
+  for(const line of ['• الصرف الصحي: ٨٠٪ من قيمة المياه','• مقابل خدمات الجهاز التنظيمي: قرش واحد لكل متر مكعب','• ضريبة القيمة المضافة: ١٤٪','• جبر كسر الجنيه','• أمثلة الإجمالي لو الوحدة مخدومة'])
+    assert(r.note.includes(line),'the note is missing the component line: '+line)
+  assert(/مش بيحسب فاتورة/.test(r.note),'the note does not say the app computes no bill')
+  const long=r.note.split('\n').filter(l=>l.trim()).filter(l=>l.trim().length>140)
+  assert(long.length<=1,'a component line is too long to render as its own line')
 })
