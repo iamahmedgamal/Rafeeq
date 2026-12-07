@@ -89,9 +89,15 @@ h1, h2, .font-display {
   font-family: 'Alexandria', system-ui, sans-serif;
 }
 
+/* Reduced motion means less movement, not less feedback. Nothing transforms and
+   nothing loops, but a screen still arrives as a fade and a "done" moment still
+   shows as a ring of colour, because the user asked for calm, not for silence. */
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+  .rf-page-enter, .rf-sheet-panel, .rf-sheet-up { animation: rf-fade .18s linear !important; }
+  .rf-tap:active, .rf-press:active, [data-m-press] { transform: none !important; }
 }
+@keyframes rf-fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Metro route steps appear one after another so the trip reads as a path. Reduced motion shows them at once. */
 @keyframes rf-route-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -222,7 +228,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   50% { transform: scale(1.03); }
   100% { transform: scale(1); }
 }
-.rf-sheet-panel, .rf-sheet-up { animation: rf-sheet-up .22s cubic-bezier(.22,1,.36,1) both; }
+.rf-sheet-panel, .rf-sheet-up { animation: rf-sheet-up .4s cubic-bezier(.05,.7,.1,1) both; }
 .rf-pop { animation: rf-pop .28s ease-out both; }
 .rf-skeleton {
   background: linear-gradient(90deg, rgba(18,63,70,.06) 25%, rgba(22,139,120,.12) 50%, rgba(18,63,70,.06) 75%);
@@ -239,17 +245,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   to { opacity: 1; transform: none; }
 }
 .rf-page-enter {
-  animation: rf-page-enter .22s cubic-bezier(.22,1,.36,1) both;
+  animation: rf-page-enter .3s cubic-bezier(.23,1,.32,1) both;
 }
 .rf-tap {
-  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+  transition: transform .14s cubic-bezier(.23,1,.32,1), box-shadow .18s linear, background-color .18s linear;
 }
 .rf-tap:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .rf-press {
-  transition: transform .15s ease, background-color .15s ease;
+  transition: transform .14s cubic-bezier(.23,1,.32,1), background-color .18s linear;
 }
 .rf-press:active {
   transform: scale(0.97);

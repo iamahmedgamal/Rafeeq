@@ -2,6 +2,7 @@ import { hijriApiToWords, remainingAr } from '../utils/dateFormat'
 import { PRAYER_CITIES, prayerCityLabel, prayerTownGov, prayerTownsFor } from '../utils/prayerCities'
 import { adhkarPeriodFor } from '../utils/adhkarPeriod'
 import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
+import { motion } from '../motion/motion.js'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
@@ -1541,7 +1542,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               {fardNames.map(([k, label]) => {
                 const done = !!todayPrayers[k]
                 return (
-                  <button key={k} type="button" aria-pressed={done} data-m-haptic="self" onClick={() => togglePrayerDone(k)} className={'flex flex-col items-center gap-1 rounded-2xl border px-0.5 py-2 text-xs font-bold whitespace-nowrap transition-all active:scale-95 ' + (done ? 'border-brand bg-brand text-white' : 'border-softgray bg-cream text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300')}>
+                  <button key={k} type="button" aria-pressed={done} onClick={(e) => { motion.done(e.currentTarget, { haptic: false }); togglePrayerDone(k) }} className={'flex flex-col items-center gap-1 rounded-2xl border px-0.5 py-2 text-xs font-bold whitespace-nowrap transition-all active:scale-95 ' + (done ? 'border-brand bg-brand text-white' : 'border-softgray bg-cream text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300')}>
                     {done ? <CheckCircle2 size={16} /> : <Circle size={16} />}
                     <span>{label}</span>
                   </button>

@@ -36,6 +36,10 @@ import { readCachedPrayerSchedule } from './utils/prayerSchedule'
 import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
+import { motion } from './motion/motion.js'
+// Explicit tab order for arrival direction: the screen compares the tab it is
+// entering against the one it left, instead of sniffing the tab bar's classes.
+const TAB_ORDER=['home','services','transit','worship','family','profile']
 import {createPortal} from 'react-dom'
 import {addDoc,collection,deleteDoc,doc,getDoc,getDocs,onSnapshot,limit,orderBy,query,serverTimestamp,setDoc,updateDoc,where,writeBatch} from 'firebase/firestore'
 import {onAuthStateChanged} from 'firebase/auth'
@@ -1083,6 +1087,18 @@ export default function SuperApp({theme,setTheme}){
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [expenseAdd,setExpenseAdd]=useState(false)
   const [tab,setTab]=useState('home')
+  // Arrival direction and tab pop are told, not inferred. The ref holds the tab
+  // that was on screen during the previous render, so the new pane reads the
+  // direction on its very first paint, which is when the animation starts.
+  const prevTabRef=useRef(tab)
+  const pageDir=TAB_ORDER.indexOf(tab)>=0&&TAB_ORDER.indexOf(tab)<TAB_ORDER.indexOf(prevTabRef.current)?'back':'forward'
+  useEffect(()=>{prevTabRef.current=tab},[tab])
+  const firstTabRef=useRef(true)
+  useEffect(()=>{
+    if(firstTabRef.current){firstTabRef.current=false;return}
+    const b=document.querySelector('.rf-tabbar button[data-tab="'+tab+'"]')
+    if(b)motion.pop(b)
+  },[tab])
   const keyboardOpen=useKeyboardOpen()
   const section=liveSection(live,tab,lang)
   const visible=id=>liveSection(live,id).state!=='hidden'
@@ -1626,7 +1642,7 @@ export default function SuperApp({theme,setTheme}){
       <button type="button" onClick={closeThemeIntro} className="w-full rounded-2xl bg-brand px-4 py-3 text-sm font-bold text-white">تمام</button>
     </PfSheet>
     <main id="app-content" tabIndex={-1} className="pb-[calc(env(safe-area-inset-bottom,0px)+172px)]">
-    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter">{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
+    <ErrorBoundary resetKey={tab} lang={lang} onHome={()=>{setTab('home');ls.set('rfq_last_tab','home')}}><div key={tab} className="rf-page-enter" data-m-dir={pageDir}>{activePane&&tab!=='home'&&tab!=='inbox'&&tab!=='suggest'&&tab!=='profile'&&<SectionTutorial tab={tab} openSignal={helpSignal}/>}<Suspense fallback={<LoadingState text={lang==='en'?'Loading...':'جاري تحميل القسم...'}/>}>
       {!activePane&&<section className="space-y-3 rounded-2xl border border-line bg-white p-5 dark:border-night-line dark:bg-night-2" aria-live="polite">
         <h1 className="text-xl font-extrabold">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):(section.title||(lang==='en'?'Under maintenance':'القسم تحت الصيانة'))}</h1>
         {section.state==='maintenance'&&<p>{section.message||(lang==='en'?'Please try again later.':'جرّب تاني بعد شوية.')}</p>}
@@ -1663,7 +1679,7 @@ export default function SuperApp({theme,setTheme}){
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
           const active=tab===k
-          return <button key={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-start gap-1 px-0.5 pb-2 pt-2.5 text-center text-xs leading-tight '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
+          return <button key={k} data-tab={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-start gap-1 px-0.5 pb-2 pt-2.5 text-center text-xs leading-tight '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
             <span className={'absolute top-0 h-[3px] w-7 rounded-b-full transition-colors '+(active?'bg-brand':'bg-transparent')}/>
             <I size={19} aria-hidden="true" strokeWidth={active?2.3:1.8}/><span className="whitespace-nowrap">{l}</span>
           </button>
