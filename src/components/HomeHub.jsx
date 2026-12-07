@@ -4,7 +4,7 @@ import { dmyTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr } from '..
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, MessageCircle, Plus, ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, RotateCcw, Syringe } from 'lucide-react'
+import { Check, Plus, ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, RotateCcw, Syringe } from 'lucide-react'
 import { fetchLocalWeather } from '../utils/freeApis'
 import { useExchangeRates } from '../utils/useExchangeRates'
 import { exchangeRateLabel } from '../utils/exchangeDisplay'
@@ -88,10 +88,14 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const cardTitle=c=>c.id==='cards'?(lang==='en'?'Rafeeq cards':c.t):c.id==='products'?(lang==='en'?'Products & alternatives':c.t):(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
   const cardDesc=c=>c.id==='cards'?(lang==='en'?'Preview and share public cards':c.d):c.id==='products'?(lang==='en'?'Search by name or barcode':c.d):t('card_'+c.id+'_d')||c.d
   const orderedCards=cards
+  // The order lives in localStorage under 'rfq_home_order' and nowhere else. It does not survive a
+  // reinstall, a cleared browser or a new device, and it is not part of the profile that follows the
+  // account. Do not read this key as a synced user preference: moving it to the profile is an open
+  // decision, not a missing line.
   const [userOrder,setUserOrder]=useState(()=>{const v=ls.getJson('rfq_home_order',null);return Array.isArray(v)?v.filter(x=>typeof x==='string'):null})
   const [editOrder,setEditOrder]=useState(false)
   const saveOrder=next=>{setUserOrder(next);if(next)ls.setJson('rfq_home_order',next);else{try{localStorage.removeItem('rfq_home_order')}catch{}}}
-  const baseItems=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):['community','expenses','cards','products','services','transit','worship','family','bills','vault','schools','goals','emergency','abroad'].map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
+  const baseItems=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):['expenses','products','community','bills','cards','services','transit','worship','family','vault','schools','goals','emergency','abroad'].map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
   const userOrderedCards=userOrder?[...userOrder.map(id=>baseItems.find(c=>c.id===id)).filter(Boolean),...baseItems.filter(c=>!userOrder.includes(c.id))]:baseItems
   const moveCard=(id,dir)=>{const ids=userOrderedCards.map(c=>c.id),i=ids.indexOf(id),j=i+dir;if(i<0||j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];saveOrder(ids)}
   // Long-press drag reordering (pointer events; no dependency). Arrows stay as the keyboard fallback.
@@ -233,9 +237,9 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             </div>
             :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
           {fr&&<p data-testid="home-fasting-reminder" className="mt-2 text-[11px] font-bold text-brass">{fr.title} · {fr.detail}</p>}
-          {np&&prayerProgress&&<div className="mt-3" role="progressbar" aria-label={`الوقت المنقضي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={prayerProgress.pct}>
+          {np&&prayerProgress&&<div className="mt-3" role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct}>
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
-              <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{width:`${prayerProgress.pct}%`}}/>
+              <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{width:`${100-prayerProgress.pct}%`}}/>
             </div>
           </div>}
         </button>}
@@ -257,12 +261,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           </button>}
         </div>}
       </section>}
-
-      {(()=>{const cm=(cards||[]).find(c=>c.id==='community');if(!cm||editOrder||(disabledTabs||[]).includes('community')||liveSection(live,'community').state==='hidden')return null
-        return <section aria-label="اسأل مجرب" data-testid="home-ask-banner" className="rounded-[20px] bg-gradient-to-br from-brand to-nile p-3 text-white">
-          <h2 className="text-lg font-extrabold">اسأل مجرب</h2>
-          <button type="button" onClick={()=>openPortal('community')} className="rf-tap mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-brass px-4 py-2.5 text-sm font-extrabold text-nile"><MessageCircle size={16}/>اسأل سؤالك دلوقتي</button>
-        </section>})()}
 
       {/* Weather and clearly sourced indicative exchange snapshot. */}
       {(abroadActive&&fx?.rates?.USD)&&<div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-xs font-bold shadow-sm dark:border-night-line dark:bg-night-2">
@@ -292,41 +290,45 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         <h2 className="text-[14px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
         <span className="flex items-center gap-2">
           {userOrder&&!editOrder&&<button type="button" onClick={()=>{saveOrder(null);setEditOrder(false)}} className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><RotateCcw size={12}/>{lang==='en'?'Reset order':'رجّع الترتيب الأصلي'}</button>}
-          <button type="button" onClick={()=>{haptic(8);setEditOrder(v=>!v)}} className="inline-flex min-h-9 items-center rounded-full bg-mint-wash px-3 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">{editOrder?(lang==='en'?'Done':'تم'):(lang==='en'?'Arrange cards':'رتّب الأقسام')}</button>
+          <button type="button" onClick={()=>{haptic(8);setEditOrder(v=>!v)}} className="inline-flex min-h-9 items-center rounded-full bg-mint-wash px-3 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">{editOrder?(lang==='en'?'Done':'تم'):(lang==='en'?'Arrange':'ترتيب')}</button>
           {editOrder&&<button type="button" onClick={()=>saveOrder(null)} disabled={!userOrder} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-xs font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{lang==='en'?'Reset to default':'رجّع الترتيب الأصلي'}</button>}
         </span>
       </div>
       {editOrder&&<p className="rf-page-enter px-0.5 pb-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'Press and hold a card, then drag it where you want.':'اضغط مطوّل على أي قسم واسحبه للمكان اللي تحبه.'}</p>}
       {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
-        { title: '', ids: ['services','worship','transit','family','expenses','community','bills','vault','cards','products','schools','goals','emergency','abroad'] }
+        { title: '', ids: ['expenses','products','community','bills','cards','services','transit','worship','family','vault','schools','goals','emergency','abroad'] }
       ]).map(grp=>{
         const items=(userOrder?userOrderedCards:live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
         if(!items.length)return null
         return <div key={grp.title} className="space-y-1.5 pt-0.5">
           {grp.title&&<p className="px-0.5 text-xs font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>}
           {!editOrder?(
-          (()=>{const core=items.filter(c=>c.id!=='community'&&c.id!=='expenses'),big=core.slice(0,4),rest=core.slice(4),ex=items.find(c=>c.id==='expenses')
+          (()=>{const lead=items.slice(0,5),rest=items.slice(5)
             const e=(()=>{try{return expensesWidgetData(localStorage)}catch{return {}}})()
+            const spent=String(e.expMain||'').trim()
+            const noSpend=!spent||/^0(\.0+)?\s*(ج\.م)?$/.test(spent)
             return <>
-              <div className="grid auto-rows-fr grid-cols-2 gap-3">{big.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex flex-col items-start gap-2 rounded-[18px] border border-line bg-white p-3 text-start dark:border-night-line dark:bg-night-2">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={28}/></span>
-                <span className="block min-w-0"><span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>{(c.liveDescription||cardDesc(c))&&<span className="mt-0.5 block text-xs leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>}</span>
-              </button>})}</div>
-              {ex&&<div data-testid="home-expenses-row" className="flex items-center justify-between gap-3 rounded-[18px] border border-line bg-white p-3 dark:border-night-line dark:bg-night-2">
-                <button type="button" onClick={()=>openPortal('expenses')} className="rf-tap min-w-0 flex-1 text-start"><span className="block text-sm font-bold text-nile dark:text-white">{ex.liveTitle||cardTitle(ex)}</span>{(()=>{const spent=String(e.expMain||'').trim();const empty=!spent||/^0(\.0+)?\s*(ج\.م)?$/.test(spent)
-                  return <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{empty?'لسه مسجلتش مصروف الشهر ده':<>الشهر ده: <span className="rf-num font-bold">{spent}</span></>}</span>})()}</button>
-                <button type="button" onClick={onAddExpense} className="rf-tap inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl bg-brand px-3.5 text-xs font-bold text-white"><Plus size={15}/>سجّل مصروف</button>
-              </div>}
-              {rest.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-6 gap-2">{rest.map((c,i)=>{const Icon=c.I;const left=rest.length%3,last=i>=rest.length-left;const span=left===1&&last?'col-span-6 flex-row justify-center gap-3':left===2&&last?'col-span-3':'col-span-2';return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className={"rf-service-card rf-tap flex "+(left===1&&last?'':'flex-col ')+"items-center gap-1.5 rounded-[16px] border border-line bg-white px-1.5 py-3 text-center dark:border-night-line dark:bg-night-2 "+span}>
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><Icon size={20}/></span>
+              <div data-testid="home-lead-cards" className="grid auto-rows-fr grid-cols-2 gap-3">{lead.map((c,i)=>{const Icon=c.I;const wide=lead.length%2===1&&i===lead.length-1;return <div key={c.id} data-testid={c.id==='expenses'?'home-expenses-row':undefined} className={'flex flex-col rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(wide?'col-span-2':'')}>
+                <button type="button" onClick={()=>openPortal(c.id)} className={'rf-tap flex flex-1 gap-2.5 p-3 text-start '+(wide?'flex-row items-center':'flex-col items-start')}>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={28}/></span>
+                  <span className="block min-w-0">
+                    <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+                    {(c.liveDescription||cardDesc(c))&&<span className="mt-0.5 block text-xs leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>}
+                    {c.id==='expenses'&&<span className="mt-1 block text-xs font-bold text-brand dark:text-mint">{noSpend?'لسه مسجلتش مصروف الشهر ده':<>الشهر ده: <span className="rf-num">{spent}</span></>}</span>}
+                  </span>
+                </button>
+                {c.id==='expenses'&&<div className="px-3 pb-3"><button type="button" onClick={onAddExpense} className="rf-tap inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 text-xs font-bold text-white"><Plus size={15}/>سجّل مصروف</button></div>}
+              </div>})}</div>
+              {rest.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{rest.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[86px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-3 text-center dark:border-night-line dark:bg-night-2">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={22}/></span>
                 <span className="text-xs font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
               </button>})}</div>}
             </>})()
           ):(
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
             {items.map((c,cardIdx)=>{
-              const Icon=c.I,big=cardIdx<4
-              const tone=big?'bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint':'bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint'
+              const Icon=c.I,big=cardIdx<5
+              const tone='bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint'
               const isDragged=drag&&drag.id===c.id
               const isTarget=drag&&drag.to===cardIdx&&drag.id!==c.id
               return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,items,e)} onClick={()=>{if(!editOrder)openPortal(c.id)}} onKeyDown={e=>{if(editOrder&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveCard(c.id,e.key==='ArrowUp'?-1:1)}}} className={'rf-service-card rf-tap flex min-w-0 rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(big?'min-h-[96px] flex-col gap-2.5 p-3 ':'min-h-[56px] flex-row items-center gap-2.5 p-2.5 ')+align+(editOrder?' select-none border-brand ring-1 ring-brand/50 ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>

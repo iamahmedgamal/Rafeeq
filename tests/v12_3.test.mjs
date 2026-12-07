@@ -13,7 +13,9 @@ test('V12.3 enforces Google-only login without email/password form', () => {
 
 test('V12.3 uses 5-tab bottom bar (home, services, worship, family, profile) and unified account hub', () => {
   const app = readFileSync('src/App.jsx', 'utf8')
-  assert.ok(app.includes("['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['transit',lbl('transit',t('transit')),Train],['worship',lbl('worship',t('worship')),BookOpen],...(HEALTH_FEATURES?[['family',lbl('family',t('family')),Baby]]:[]),['profile',lbl('profile',t('profile')),User]"))
+  // The bar icons come from the home icon family (src/components/homeIcons.jsx) since 7 Dec 2026, when the
+  // owner approved the icon set for the home screen and the bar together. Same five tabs, same order.
+  assert.ok(app.includes("['home',lbl('home',t('home')),IcHome],['services',lbl('services',t('services')),IcPapers],['transit',lbl('transit',t('transit')),IcTransit],['worship',lbl('worship',t('worship')),IcWorship],...(HEALTH_FEATURES?[['family',lbl('family',t('family')),IcFamily]]:[]),['profile',lbl('profile',t('profile')),IcProfile]"))
   assert.ok(app.includes('تواصل معانا والرسائل'))
 })
 
