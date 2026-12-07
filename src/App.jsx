@@ -546,9 +546,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
           <div className="relative flex items-center gap-3.5">
             <div className="shrink-0 rounded-full ring-4 ring-white/15"><AvatarSvg avatarId={shownAvatar} frameId={shownFrame} studioAvatar={studioAvatar} studioFrame={studioFrame} isPro={profIsPro} size="md"/></div>
             <div className="min-w-0 flex-1">
-              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||cColor):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
-              {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" style={{textAlign:'start'}}>@{cUsername}</p>}
-              <p className="break-all text-xs leading-5 text-white/60" dir="ltr" style={{textAlign:'start'}}>{au.email}</p>
+              <p className={'truncate text-lg font-extrabold '+(profIsPro&&cColor?'rf-glow-name':'')} title={cName||au.displayName||''} style={{color:profIsPro&&cColor?(NAME_ON_DARK[cColor.toUpperCase()]||cColor):'#fff'}}>{cName||au.displayName||'ملفك الشخصي'}</p>
+              {cUsername&&<p className="truncate text-[12px] font-semibold text-mint" dir="ltr" title={'@'+cUsername} style={{textAlign:'start'}}>@{cUsername}</p>}
+              <p className="truncate text-xs leading-5 text-white/60" dir="ltr" title={au.email} style={{textAlign:'start'}}>{au.email}</p>
             </div>
             <button type="button" onClick={()=>setSheet('edit')} className="shrink-0 rounded-xl bg-white/12 px-3 py-2 text-[12px] font-bold text-white ring-1 ring-white/20 hover:bg-white/20">{en?'Edit':'تعديل'}</button>
           </div>
@@ -1659,7 +1659,7 @@ export default function SuperApp({theme,setTheme}){
     </main>
 
     {exitToast&&<div className="fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 pointer-events-none"><div className="rounded-full bg-nile/95 px-4 py-2 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">اضغط رجوع مرة تانية لإغلاق التطبيق</div></div>}
-    <nav className={'rf-tabbar fixed inset-x-0 bottom-0 z-30 transition-transform duration-200 md:inset-x-auto md:left-1/2 md:w-[36rem] md:-translate-x-1/2 md:rounded-t-2xl md:border-x border-t border-line bg-white pb-[env(safe-area-inset-bottom,0px)] dark:border-night-line dark:bg-night-2 '+(keyboardOpen?'translate-y-full opacity-0 pointer-events-none':'')} aria-label={lang==='en'?'Main':'التنقل الرئيسي'} aria-hidden={keyboardOpen||undefined}>
+    <nav className={'rf-tabbar fixed inset-x-0 bottom-0 z-30 transition-transform duration-200 md:inset-x-auto md:left-1/2 md:w-[36rem] md:-translate-x-1/2 md:rounded-t-2xl md:border-x border-t border-line bg-white pb-[max(env(safe-area-inset-bottom,0px),24px)] dark:border-night-line dark:bg-night-2 '+(keyboardOpen?'translate-y-full opacity-0 pointer-events-none':'')} aria-label={lang==='en'?'Main':'التنقل الرئيسي'} aria-hidden={keyboardOpen||undefined}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
           const active=tab===k
