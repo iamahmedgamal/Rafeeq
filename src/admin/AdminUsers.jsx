@@ -1,4 +1,5 @@
-import {sourceMessage} from './sourceStatus'
+import {sourceHasData, sourceMessage} from './sourceStatus'
+import { loadedShareFoot, totalFoot } from './userStatsFoot.js'
 import {dmyTime} from '../utils/dateFormat.js'
 import UserDirectory from './UserDirectory.jsx'
 import { publicUserRow } from './reportExport'
@@ -104,8 +105,8 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">أحدث 1000 سجل له آخر ظهور. الطريقة المحفوظة مش كل طرق حسابات الدخول ولا تاريخ التسجيل. اضغط على أي صف لعرض ملفه.</p></details>
       <div className="mt-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={`من ${fmtNum(d.st?.usersTotal)} إجمالي`} />
-        <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={`${rows.length ? Math.round((google / rows.length) * 100) : 0}% من المحمّل`} />
+        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />
+        <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={loadedShareFoot(rows.length, google, fmtNum)} />
         <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)} · آخر ظهور مسجل في العينة`} />
         <Stat label="Pro" value={fmtNum(d.profilesLoaded ? rows.filter(r => r.isPro).length : null)} foot="من الملفات المطابقة" />
       </div>
