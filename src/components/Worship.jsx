@@ -1584,12 +1584,16 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 <button onClick={() => { setTasbeeh(0); ls.set('rfq_tasbeeh_count', 0) }} className="rounded-xl bg-slate-100 p-1.5 text-slate-500 dark:bg-night" aria-label="تصفير"><RotateCcw size={14} /></button>
               </div>
             </div>
-            <button onClick={bumpTasbeeh} className="mt-8 mb-4 grid h-44 w-44 place-items-center rounded-full border-4 border-mint bg-brand text-white shadow-lg transition-transform active:scale-95">
-              <div>
-                <span className="block text-2xl font-extrabold tabular-nums">{tasbeeh}</span>
-                <span className="text-xs font-bold text-mint">اضغط للتسبيح</span>
-              </div>
-            </button>
+            {(()=>{const pct=Math.max(0,Math.min(100,Math.round(((Number(tasbeeh)||0)/Math.max(1,Number(tasbeehTarget)||33))*100)))
+              return <button onClick={bumpTasbeeh} aria-label={`المسبحة: ${tasbeeh} من ${tasbeehTarget}`} className="mt-8 mb-4 grid h-44 w-44 place-items-center rounded-full p-1.5 shadow-lg transition-transform active:scale-95" style={{background:`conic-gradient(rgb(var(--c-brand)) ${pct}%, rgb(var(--c-line)) ${pct}% 100%)`}}>
+                <span className="grid h-full w-full place-items-center rounded-full bg-brand text-white">
+                  <span>
+                    <span className="block text-4xl font-extrabold leading-none tabular-nums">{tasbeeh}</span>
+                    <span className="mt-1 block text-[11px] font-bold text-mint">{pct}% من {tasbeehTarget}</span>
+                    <span className="mt-1 block text-xs font-bold text-mint">اضغط للتسبيح</span>
+                  </span>
+                </span>
+              </button>})()}
             <p className="text-xs text-slate-500">الهدف الحالي: {tasbeehTarget} تسبيحة</p>
           </div>
         </div>
