@@ -20,7 +20,7 @@ export function releaseSample(d, minimum) {
   return { state: 'ready', count: users.length, knownBuilds: known.length, missingBuilds: users.length - known.length, unversioned, outdated: validBuild(minimum) ? known.filter(user => Number(user.appBuild) < Number(minimum)).length : null, versions: [...versions].map(([label, value]) => ({ label, value })) }
 }
 
-export function releaseFormError(r) {
+export function releaseFormError(r, published) {
   if (!validReleaseManifest({ version: r.latestVersion, build: Number(r.latestBuild), apkUrl: r.apkUrl })) return 'اكتب رقم إصدار من تلات أرقام مفصولة بنقط، ورقم بناء صحيح أكبر من صفر، ورابط تحميل آمن.'
   const minimum = r.minSupportedBuild
   if (minimum !== '' && minimum !== 0 && minimum !== '0' && (!validBuild(minimum) || Number(minimum) > Number(r.latestBuild))) return 'أقل بناء مدعوم لازم يكون صفراً أو عدداً صحيحاً لا يتجاوز بناء الإصدار.'
@@ -28,6 +28,12 @@ export function releaseFormError(r) {
   if (typeof r.showWhatsNew !== 'boolean') return 'إعداد عرض الجديد غير صالح.'
   if (r.apkSha256 && !/^[a-fA-F0-9]{64}$/.test(r.apkSha256)) return 'بصمة الملف لازم تكون 64 خانة سداسية عشرية.'
   if (typeof r.releaseNotesAr !== 'string' || typeof r.releaseNotesEn !== 'string') return 'ملاحظات الإصدار لازم تكون نصاً.'
+  // The save writes a build the published release has to have. An unread published release is a refusal of its
+  // own: comparing the draft against a number nobody read would write a build that does not exist.
+  if (published) {
+    if (published.state !== 'ready' || !published.build) return 'الحفظ متوقف لحد ما يتقرا الإصدار المنشور: مش هنقارن بناء المسودة بإصدار مش معروف.'
+    if (Number(r.latestBuild) !== Number(published.build)) return `بناء المسودة ${Number(r.latestBuild)}، والبناء المنشور ${Number(published.build)}. الحفظ متوقف لحد ما الرقمين يتفقوا: اللي بيتنشر هو المنشور، فمسودة برقم تاني بتكتب رقم مش مطابق.`
+  }
   return ''
 }
 
