@@ -22,8 +22,9 @@ h1{font-size:26px;margin:.2em 0}h2{font-size:18px;margin-top:1.4em}li{margin:.3e
 .svc-filter{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #dfe8e5;border-radius:12px;font:inherit;background:#fff;color:inherit;margin:0 0 12px}`
 
 // The push says what the app adds that the page cannot, in one sentence, then the button. Every page
-// carries it; the service pages put it at the end of the answer, above the source line, so the call to
-// action is not sitting in the footer behind the provenance.
+// carries it, and it closes the page: after the source line and after the disclaimer, never between the
+// numbers and the line that vouches for them. A card wedged there breaks the one association the site
+// is built on, and a download card above the answer reads as an ad on a government service page.
 // Only claims the shipped app delivers today (checked against the released APK v2.10.56):
 // the service data and every other service ship inside the APK, so they work with no connection.
 // The sentence stays fixed rather than growing: the steps truncation that once kept "the complete
@@ -43,8 +44,8 @@ function page({ path, title, desc, body, push }) {
 <link rel="icon" href="/icon.svg"><style>${css}</style><script type="application/ld+json">${ld}</script></head><body><main>
 <nav><a href="/">رفيق</a><a href="/services/">الخدمات الحكومية</a><a href="/transit/">المواصلات</a><a href="/schools/">المدارس</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a></nav>
 ${body}
-${push === null ? '' : (push || installPush(PUSH_SERVICE))}
 <p class="note">رفيق تطبيق مصري مستقل وغير رسمي ولا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.</p>
+${push === null ? '' : (push || installPush(PUSH_SERVICE))}
 </main></body></html>`
 }
 
@@ -126,9 +127,8 @@ ${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs
 ${(s.steps || []).length ? `<h2>الخطوات</h2><ol>${(s.steps || []).map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : `<p>لم تُدرج الجهة الخطوات في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
 ${feesSection(s)}
 ${s.note ? `<p class="card">${esc(s.note)}</p>` : ''}
-${installPush(PUSH_SERVICE)}
 ${feesHasSource ? '' : `<p class="note">المصدر: ${esc(s.source || '')}${s.checkedAt || s.verifiedAt ? ` · المرجع ده اتقرأ في ${esc(dmy(s.checkedAt || s.verifiedAt))}، والأرقام اللي جواه ممكن تكون أقدم` : ''}${isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''}</p>`}`
-  write(p, page({ path: p, title: s.name, desc: `مرجع أولي لأوراق وخطوات ${s.name} في مصر. تأكد من المتطلبات والرسوم من الجهة المختصة قبل أي إجراء.`.slice(0, 160), body, push: null }))
+  write(p, page({ path: p, title: s.name, desc: `مرجع أولي لأوراق وخطوات ${s.name} في مصر. تأكد من المتطلبات والرسوم من الجهة المختصة قبل أي إجراء.`.slice(0, 160), body }))
   urls.push(p)
 }
 
@@ -140,7 +140,8 @@ ${installPush(PUSH_DIRECTORY)}
 <input class="svc-filter" id="svc-filter" type="search" inputmode="search" autocomplete="off" placeholder="فلتر الخدمات بالاسم" aria-label="فلتر الخدمات بالاسم">
 <ul id="svc-list">${list.map(s => `<li><a href="/services/${slug(s)}/">${esc(s.name)}</a></li>`).join('')}</ul>
 <p class="note" id="svc-none" hidden>مفيش خدمة بالاسم ده.</p>
-<script src="/services/filter.js" defer></script>`
+<script src="/services/filter.js" defer></script>`,
+  push: null
 }))
 urls.push('/services/')
 

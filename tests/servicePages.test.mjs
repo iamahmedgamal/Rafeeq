@@ -93,7 +93,7 @@ test('the footer names the source and says the read date is not the date of the 
   }
 })
 
-test('the install push closes the answer, above the source line, and says what the app adds', () => {
+test('the install push closes the page, below the source line and the disclaimer, and says what the app adds', () => {
   for (const s of services) {
     const html = page(slug(s))
     const card = html.indexOf('حمّل تطبيق رفيق مجاناً')
@@ -106,7 +106,10 @@ test('the install push closes the answer, above the source line, and says what t
     assert.doesNotMatch(html, /الخطوات كاملة/, s.id + ': the push promises complete steps the app does not show')
     assert.doesNotMatch(html, /مكاتب الخدمة وأرقامها/, s.id + ': the push promises office numbers most services do not have')
     const src = html.indexOf('المصدر: ')
-    if (src >= 0) assert.ok(card < src, s.id + ': the push sits below the source line, back in the footer')
+    if (src >= 0) assert.ok(src < card, s.id + ': the push sits above the source line, between the numbers and their source')
+    const disclaimer = html.indexOf('رفيق تطبيق مصري مستقل وغير رسمي')
+    assert.ok(disclaimer > 0 && disclaimer < card, s.id + ': the push sits above the disclaimer')
+    assert.ok(html.indexOf('</main>') > card, s.id + ': the push escaped the page body')
     assert.doesNotMatch(html.split('<main>')[1].split('</main>')[0], /<(input|select|textarea|form|button)\b/, s.id + ': the page carries a control, so it starts being the app')
   }
 })
@@ -119,6 +122,9 @@ test('the directory keeps its filter and shows the push above the list', () => {
   assert.ok(card > 0 && card < firstItem, 'the install push is not above the service list')
   assert.match(html, /الدليل هنا بيوصلك للخدمة\. التطبيق فيه نفس الخدمات/, 'the directory push does not say what the app adds beyond the list')
   assert.doesNotMatch(html, /الخطوات كاملة|مكاتب الخدمة وأرقامها/, 'the directory push promises what the app does not deliver')
+  // One card per page: the directory already carries its own above the list, so the page footer must not
+  // add the service card as well.
+  assert.equal(html.split('حمّل تطبيق رفيق مجاناً').length - 1, 1, 'the directory carries the push twice')
 })
 
 test('the directory carries a filter field and keeps every service link', () => {
