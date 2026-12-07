@@ -105,3 +105,17 @@ test('the real-estate-tax rates open the ministry article that publishes them, a
   assert(/10% من وعاء الضريبة/.test(rates)&&/60%/.test(rates)&&/3%/.test(rates),'the published rates were altered')
   assert(/25% للسكني، 10% لغير السكني/.test(rates),'the incentive is not recorded as published, both rates')
 })
+test('the criminal-record fee table opens the ministry page it was read from, and an undated page stays undated',()=>{
+  const r=row('criminal-record')
+  const priced=r.fees.filter(f=>/[0-9\u0660-\u0669]/.test(f.price))
+  assert(priced.length>=4,'the four published types are missing')
+  for(const f of priced){
+    assert.equal(f.state,'undated','a figure from a page with no update date is not marked current')
+    assert(/moi\.gov\.eg\/PublicSecurity\/Home\/Department1/.test(f.source||''),'the row does not open the page it was read from: '+f.price)
+    assert.equal(f.sourceKind,'official','the ministry page is the source kind')
+    assert(/طابع الشهيد/.test(f.price),'the stamp fee is part of the published figure and stays in the text')
+  }
+  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/مش منزّلة تاريخ/.test(r.fieldProvenance['current-fees']||''),'the provenance does not record that the page is undated')
+  assert(/7 ديسمبر 2026/.test(r.note),'the note does not carry the read date')
+})
