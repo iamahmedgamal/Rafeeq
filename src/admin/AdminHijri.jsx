@@ -5,6 +5,7 @@ import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
 import { dmy, dmyTime, dmyToIso, maskDmy } from '../utils/dateFormat.js'
 import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths.js'
+import { REVISION_UNREAD, saveBlockedReason } from './hijriSaveGate.js'
 
 // بداية الشهر الهجري: the month file, set by hand when the watcher missed or a statement is late. Every row
 // says who set it and on what, and a month set by hand can always be given back to the announcement.
@@ -36,7 +37,6 @@ export default function AdminHijri() {
       const head = await adminApi('/api/account', { action: 'hijri_month_revision' })
       setRevision(head.ok ? head.revision || null : null)
       setWatch(head.ok ? head.watch || null : null)
-      if (!head.ok) setError('رقم نسخة الشهور مش مقروء من الخادم. الحفظ موقوف لحد ما يتقرأ.')
       const last = loaded[loaded.length - 1]
       const next = last ? NEXT(last.hy, last.hm) : { hy: 1448, hm: 7 }
       setForm(current => (current.hy ? current : { ...current, hy: String(next.hy), hm: String(next.hm) }))
@@ -56,9 +56,12 @@ export default function AdminHijri() {
 
   const startIso = dmyToIso(form.start)
 
+  const gate = saveBlockedReason(revision, startIso)
+
   const save = async () => {
     if (busy) return
-    if (!startIso) { setError('أول يوم لازم يكون تاريخ صحيح بصيغة يوم/شهر/سنة.'); return }
+    // The amber line under the form already states the unread revision, so the click path adds no second copy.
+    if (gate) { if (gate !== REVISION_UNREAD) setError(gate); return }
     if (replacing && !window.confirm('فيه بيان منشور للشهر ده. الحفظ اليدوي هيحل محله.')) return
     setBusy(true); setError(''); setMessage('')
     const result = await adminApi('/api/account', { action: 'hijri_month_save', hy: Number(form.hy), hm: Number(form.hm), start: startIso, source: form.source.trim(), baseRevision: revision })
@@ -124,10 +127,11 @@ export default function AdminHijri() {
           <label className="text-sm sm:col-span-2">لينك البيان<input className={inputCls} inputMode="url" placeholder="https://www.dar-alifta.org/ar/articles/details/…" value={form.source} onChange={event => setForm({ ...form, source: event.target.value })} /></label>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Button onClick={save} disabled={busy || !startIso}>احفظ الشهر</Button>
+          <Button onClick={save} disabled={busy || !!gate}>احفظ الشهر</Button>
           {selected && selected.sourceKind === 'manual' && <Button variant="secondary" onClick={revert} disabled={busy}>رجّع لبيان دار الإفتاء</Button>}
         </div>
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{form.hm && form.hy ? `هتحفظ شهر ${form.hm} سنة ${form.hy}.` : 'الشهر والسنة لسه مش متحددين.'}</p>
+        {loadState === 'ready' && !revision && <p className="mt-1 text-xs font-bold text-amber-700 dark:text-amber-300">{REVISION_UNREAD}</p>}
         {message && <p className="mt-3 text-sm text-emerald-700">{message}</p>}
         {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
       </Card>
