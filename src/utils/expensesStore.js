@@ -14,7 +14,7 @@ export const EXPENSE_CATS = [
   { id: 'home', label: 'البيت', icon: 'Home' },
   { id: 'health', label: 'صحة', icon: 'Pill' },
   { id: 'kids', label: 'الأولاد', icon: 'Baby' },
-  { id: 'fun', label: 'خروج وترفيه', icon: 'PartyPopper' },
+  { id: 'fun', label: 'ترفيه', icon: 'PartyPopper' },
   { id: 'other', label: 'أخرى', icon: 'Package' }
 ]
 const CAT_IDS = new Set(EXPENSE_CATS.map(c => c.id))
