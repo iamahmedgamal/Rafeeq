@@ -90,8 +90,9 @@ export function matchService(question) {
 // Drops the source citations that the data carries in brackets; they belong at the bottom, not in a chat bubble.
 const plain = value => String(value || '').replace(/\([^()]*\)/g, '').replace(/\s{2,}/g, ' ').replace(/\s+([،.؛:!؟])/g, '$1').replace(/[.،]\s*$/, '').trim()
 
-// Research voice («لم نثبت», «غير متحقق») belongs in the source notes, never in a chat bubble.
-const RESEARCH_VOICE = /(لم نثبت|لم نقدم|لم نتحقق|لم تتأكد|لم يتأكد|غير متحقق|غير محسوم|غير مؤكد|مش إثبات|متحققين|قائمة موحدة حالية)/
+// Research voice («لم نثبت», «غير متحقق») and the page's own boundary sentence («الصفحة دي فيها الأوراق
+// واللينك الرسمي…») belong in the source notes, never in a chat bubble: an answer must not open with a disclaimer.
+const RESEARCH_VOICE = /(لم نثبت|لم نقدم|لم نتحقق|لم تتأكد|لم يتأكد|غير متحقق|غير محسوم|غير مؤكد|مش إثبات|متحققين|قائمة موحدة حالية|الصفحة دي فيها الأوراق واللينك الرسمي|الرسوم والخطوات مش منشورة على البوابة|الرسوم مش منشورة على البوابة|الخطوات التفصيلية مش منشورة)/
 const userFacing = value => {
   const text = plain(value)
   return text && !RESEARCH_VOICE.test(text) ? text : ''
@@ -121,7 +122,7 @@ export function buildServiceAnswer(service, { lang = 'ar', question = '' } = {})
   const online = onlineAll.filter(line => !RESEARCH_VOICE.test(line))
   const delivery = online.find(line => /التسليم|ساعه|ساعات/.test(line))
   if (delivery && delivery !== online[0]) facts.push({ label: en ? 'Delivery' : 'التسليم', value: delivery })
-  const intro = (online.length ? online : onlineAll).slice(0, 2).join(' ')
+  const intro = (online.length ? online : onlineAll.filter(line => !RESEARCH_VOICE.test(line))).slice(0, 2).join(' ')
   const text = [intro, ...steps.map(step => '• ' + step)].filter(Boolean).join('\n')
   return {
     serviceId: service.id,
