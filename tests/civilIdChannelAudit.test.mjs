@@ -77,3 +77,15 @@ test('the traffic-fine certificate row says no fee is published and names the pa
   assert(/7\/12\/2026/.test(r.fieldProvenance['current-tariff']||''),'the read date is not recorded in the tariff provenance')
   assert(r.fieldProvenance['payment-title-description'],'the conflict between the payment page title and its description is not recorded')
 })
+test('the notary family states no published fee, names the page it read, and carries no invented figure',()=>{
+  for(const id of ['notary','legal-aid-notary','car-poa','marital-affairs-poa','notary-appointment-booking']){
+    const r=row(id)
+    assert.equal(r.fees.length,1,id+': the fee rows changed shape')
+    const f=r.fees[0]
+    assert(!/[0-9\u0660-\u0669]/.test(f.price||''),id+': a notary figure appeared without a page that publishes one')
+    assert.equal(f.state,'not_published',id+': the fee is not recorded as unpublished')
+    assert(/^https:\/\/digital\.gov\.eg\//.test(f.source||''),id+': the row does not open the page it was checked against')
+    assert((f.verdictText||'').length>40&&!/غير مؤكد/.test(f.verdictText||''),id+': the row does not say what the page actually holds')
+    assert(/7\/12\/2026/.test(r.fieldProvenance['current-tariff']||''),id+': the read date is not recorded')
+  }
+})

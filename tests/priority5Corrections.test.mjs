@@ -28,7 +28,10 @@ test('priority5 corrections: online claims match the official pages, fees stay u
         assert.ok(['official', 'news'].includes(f.sourceKind), id + ': sourced fee must say what kind of source')
         if (f.sourceKind === 'news') { assert.ok(['reported', 'unofficial'].includes(f.state), id + ': news number must be labelled غير رسمي'); assert.match(String(f.sourceDate), /^\d{4}-\d{2}-\d{2}$/) }
       } else if (f.state === 'not_published') { assert.equal(f.price, '', id + ': a stated absence carries no price'); assert.ok((f.verdictText || '').trim() !== '', id + ': a stated absence says so in verdictText') } else noDigit(f.price, id)
-      if (REWRITTEN[id] && f.label === REWRITTEN[id][0]) { assert.ok(((f.price || '') + ' ' + (f.verdictText || '')).includes(REWRITTEN[id][1]), id + ': price must name ' + REWRITTEN[id][1] + ', got ' + (f.price || f.verdictText)) }
+      // Where the fee is paid, in the record's own words: the notarisation happens at the office that
+      // does it, whether the row calls that الفرع or مكتب التوثيق.
+      const WHERE_ALT = { 'marital-affairs-poa': ['في الفرع', 'مكتب التوثيق', 'وقت التقديم'], 'divorce-doc-mechanized': ['في الفرع', 'مكتب التوثيق'] }
+      if (REWRITTEN[id] && f.label === REWRITTEN[id][0]) { const names = WHERE_ALT[id] || [REWRITTEN[id][1]]; const words = (f.price || '') + ' ' + (f.verdictText || ''); assert.ok(names.some(w => words.includes(w)), id + ': price must name where the fee is paid, got ' + (f.price || f.verdictText)) }
       else if (NOT_REWRITTEN.includes(id)) { assert.ok(f.price === 'غير مؤكد' || f.state === 'not_published', id + ': regressed from the bare word'); assert.equal(f.label, 'ماقدرناش نتأكد من الرسوم', id + ': label') }
       else if (!sourced) assert.fail(id + ': an unsourced extra fee row appeared: ' + f.label)
     }

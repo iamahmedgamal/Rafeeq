@@ -35,7 +35,8 @@ test('slice 2: delivery wording only where the row channel says delivery; fees s
       const words = (f.price || '') + ' ' + (f.verdictText || '')
       // Where the fee appears, in the words the record uses: the payment page says the delivery cost
       // shows while the order is being made, which is the same fact as «جوه الطلب».
-      const names = id === 'traffic-fines' ? ['جوه الطلب', 'أثناء إنشاء الطلب'] : [WHERE[id]]
+      const ALT = { 'traffic-fines': ['جوه الطلب', 'أثناء إنشاء الطلب'], notary: ['في المكتب', 'مكتب التوثيق'], 'car-poa': ['في المكتب', 'مكتب التوثيق'] }
+      const names = ALT[id] || [WHERE[id]]
       assert.ok(names.some(w => words.includes(w)), id + ': price must name where the fee appears, got ' + (f.price || f.verdictText))
     }
   }
