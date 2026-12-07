@@ -8,7 +8,7 @@ import {mergeServiceRequestCases} from './utils/serviceRequestCases'
 import Places from './components/Places'
 import OfficesDirectory from './components/OfficesDirectory'
 import {serviceVisible} from './utils/playContent.js'
-import {mergeServiceCatalog} from './utils/serviceCatalog'
+import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
 import {normalizeOptions,channelBadge,docText,docCondition,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import CatalogEvidence from './components/ui/CatalogEvidence'
@@ -147,19 +147,20 @@ const SVC_GROUPS={'id-card':['id-lost','address-change','cairo-giza-civil-malls'
 const SVC_GROUPED=new Set(Object.values(SVC_GROUPS).flat())
 function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='ar'}){
   const [itemsBase,setItems]=useState(BUILTIN),[research,setResearch]=useState(null),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
+  const [cloudFields,setCloudFields]=useState({})
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل')
   const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
   const [feePick,setFeePick]=useState({})
   const toggleFav=(e,id)=>{e?.stopPropagation?.();haptic(8);const next=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];setFavs(next);ls.set('rafeeq_fav_services',JSON.stringify(next))}
   const [varPick,setVarPick]=useState(()=>lsJ('rfq_svc_var',{})),[docHave,setDocHave]=useState(()=>lsJ('rfq_svc_have',{})),[trips,setTrips]=useState(()=>{const v=lsJ('rfq_trips',[]);return Array.isArray(v)?v:[]})
   useEffect(()=>{if(initialId){setOpenId(initialId);setStack([]);setView('list');onClearInitial?.()}},[initialId])
-  useEffect(()=>{loadRefCollection('services').then(fs=>{const merged=mergeServiceCatalog(BUILTIN,fs);if(merged)setItems(merged)}).catch(()=>{})},[])
+  useEffect(()=>{loadRefCollection('services').then(fs=>{const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged);setCloudFields(remoteServiceFields(fs))}}).catch(()=>{})},[])
   useEffect(()=>lsS('rfq_svc_var',varPick),[varPick]);useEffect(()=>lsS('rfq_svc_have',docHave),[docHave]);useEffect(()=>lsS('rfq_trips',trips),[trips])
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const VARIANTS0=useMemo(()=>mergeServiceRequestCases(mergeVariantOverrides(BUILTIN_VARIANTS,appContent.items),itemsBase),[appContent,itemsBase])
   useEffect(()=>{let live=true;import('./data/serviceResearch').then(m=>{if(live)setResearch(m.SERVICE_RESEARCH)}).catch(()=>{});return()=>{live=false}},[])
   const VARIANTS=useMemo(()=>overlayVariants(VARIANTS0,research),[VARIANTS0,research])
-  const items=useMemo(()=>overlayServices(itemsBase,VARIANTS0,research).filter(row=>serviceVisible(row,HEALTH_FEATURES)),[itemsBase,VARIANTS0,research])
+  const items=useMemo(()=>overlayServices(itemsBase,VARIANTS0,research,cloudFields).filter(row=>serviceVisible(row,HEALTH_FEATURES)),[itemsBase,VARIANTS0,research,cloudFields])
   const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>serviceSortKey(a.id)-serviceSortKey(b.id))
   const nq=searchKey(q)
@@ -389,7 +390,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       if(other.length)secs.push({name:'أخرى',rows:other})
       return secs.filter(g=>g.rows.length).map(g=><section key={g.name} data-testid="svc-family" aria-label={g.name} className="space-y-2"><h2 className="px-1 pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{g.name}</h2>{g.rows.map(renderRow)}</section>)
     })()}
-    <div data-testid="services-ref-status"><RefStatus compact names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged)setItems(merged)}}/></div>
+    <div data-testid="services-ref-status"><RefStatus compact names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged);setCloudFields(remoteServiceFields(fs))}}}/></div>
   </div>
 }
 

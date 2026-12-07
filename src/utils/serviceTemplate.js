@@ -73,6 +73,36 @@ export const researchFields = type => {
   for (const k of FIELDS) { const val = type[k]; if (Array.isArray(val) ? val.length : (val && val !== 'unknown')) f[k] = val }
   return f
 }
+// The dashboard owns the catalogue. Research only fills what the dashboard left empty, so an edited record can no
+// longer be overwritten by the bundled file. An empty dashboard value is not a value: it falls back to the researched
+// row, which carries its own source, and never to a guess and never to an unconfirmed figure.
+export const hasServiceValue = value => Array.isArray(value) ? value.length > 0 : typeof value === 'string' ? value.trim() !== '' : value !== undefined && value !== null
+const fieldSet = fields => fields instanceof Set ? fields : new Set(Array.isArray(fields) ? fields : [])
+export function resolveServiceField(field, merged, research, dashboardFields) {
+  if (fieldSet(dashboardFields).has(field) && hasServiceValue(merged?.[field])) return merged[field]
+  if (hasServiceValue(research?.[field])) return research[field]
+  return merged?.[field]
+}
+// A variant the dashboard edited keeps its own values and takes research only for the fields it does not carry.
+const dashboardKept = (fields, variant) => {
+  const set = fieldSet(variant?.dashboardFields)
+  if (!set.size) return fields
+  const out = {}
+  for (const [key, value] of Object.entries(fields)) if (!(set.has(key) && hasServiceValue(variant[key]))) out[key] = value
+  return out
+}
+// The researched row as catalogue data the dashboard owns, used to move the bundled file into the catalogue once.
+// A row without a cited https source is not moved: a researched claim with no source is not a verdict.
+export function researchServiceRecord(types) {
+  const list = Array.isArray(types) ? types : []
+  const type = list.length === 1 ? list[0] : null
+  if (!type || typeof type !== 'object') return null
+  const sources = (Array.isArray(type.sources) ? type.sources : []).filter(s => s && typeof s.url === 'string' && /^https:\/\//.test(s.url))
+  if (!sources.length) return null
+  const fields = researchFields(type)
+  if (!Object.keys(fields).length) return null
+  return { ...fields, sources: sources.map(s => ({ label: String(s.label || ''), url: s.url })) }
+}
 // Hand-made mappings (parent ruling 30/11): criminal-record fees are by speed, so every purpose variant gets the speed options and keeps its own docs/steps/where.
 const MANUAL = {
   'criminal-record': { all: ['options', 'sourceNote', 'sources'] },
@@ -90,10 +120,10 @@ export function overlayVariants(variants, research) {
     const man = MANUAL[id]
     out[id] = variants[id].map(v => {
       if (man) {
-        if (man.all) { const t = types[0]; if (!t) return v; const f = researchFields(t); const g = {}; for (const k of man.all) if (f[k] !== undefined) g[k] = f[k]; return { ...v, ...g } }
-        if (man.byName && man.byName[v.name]) { const t = types.find(x => x.type === man.byName[v.name]); if (t) return { ...v, ...researchFields(t) } }
+        if (man.all) { const t = types[0]; if (!t) return v; const f = dashboardKept(researchFields(t), v); const g = {}; for (const k of man.all) if (f[k] !== undefined) g[k] = f[k]; return { ...v, ...g } }
+        if (man.byName && man.byName[v.name]) { const t = types.find(x => x.type === man.byName[v.name]); if (t) return { ...v, ...dashboardKept(researchFields(t), v) } }
       }
-      const t = matchType(types, v.name, variants[id]); return t ? { ...v, ...researchFields(t) } : v
+      const t = matchType(types, v.name, variants[id]); return t ? { ...v, ...dashboardKept(researchFields(t), v) } : v
     })
   }
   // Services with no hand-made variants but several researched request types: one variant per type that has a cited source.
@@ -106,14 +136,21 @@ export function overlayVariants(variants, research) {
   }
   return out
 }
-export function overlayServices(items, variants, research) {
+export function overlayServices(items, variants, research, dashboardFields = {}) {
   if (!research) return items
   return items.map(s => {
     const types = research[s.id]
     if (!types || (variants?.[s.id] || []).length) return s
-    if (types.length === 1) return { ...s, ...researchFields(types[0]) }
     // two types (lost / damaged) with identical fee rows: same single option set
-    if (s.id === 'lost-driving-license') return { ...s, ...researchFields(types[0]) }
-    return s
+    const type = types.length === 1 ? types[0] : s.id === 'lost-driving-license' ? types[0] : null
+    if (!type) return s
+    const set = dashboardFields[s.id]
+    const next = { ...s }
+    for (const [key, value] of Object.entries(researchFields(type))) {
+      const chosen = resolveServiceField(key, s, { [key]: value }, set)
+      if (chosen === undefined) delete next[key]
+      else next[key] = chosen
+    }
+    return next
   })
 }

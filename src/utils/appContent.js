@@ -211,7 +211,7 @@ export function mergeVariantOverrides(base, items) {
   for(const hit of additions){
     if(!BUILTIN_SERVICES.some(service=>service.id===hit.serviceId) || (base[hit.serviceId]||[]).some(v=>v.id===hit.variantId) || (merged[hit.serviceId]||[]).some(v=>v.id===hit.variantId))continue
     if(merged===base)merged={...base}
-    merged[hit.serviceId]=[...(merged[hit.serviceId]||[]),{id:hit.variantId,...hit.patch,customVariant:true,documentKeys:hit.patch.docs.map(text=>'custom-'+Array.from(text).map(c=>c.codePointAt(0).toString(16)).join('-')),fees:[{label:'رسوم الحالة الجديدة غير مؤكدة',price:'غير مؤكد',state:'unconfirmed'}],online:'طريقة التقديم للحالة الجديدة غير مؤكدة؛ راجع المصدر الرسمي.',duration:'غير مؤكدة',contentSource:{url:hit.sourceUrl,date:hit.sourceDate}}]
+    merged[hit.serviceId]=[...(merged[hit.serviceId]||[]),{id:hit.variantId,...hit.patch,customVariant:true,dashboardFields:Object.keys(hit.patch),documentKeys:hit.patch.docs.map(text=>'custom-'+Array.from(text).map(c=>c.codePointAt(0).toString(16)).join('-')),fees:[{label:'رسوم الحالة الجديدة غير مؤكدة',price:'غير مؤكد',state:'unconfirmed'}],online:'طريقة التقديم للحالة الجديدة غير مؤكدة؛ راجع المصدر الرسمي.',duration:'غير مؤكدة',contentSource:{url:hit.sourceUrl,date:hit.sourceDate}}]
   }
   base=merged
   const hits = (items || []).filter(i => ['variants', 'variantLogistics'].includes(i.kind)).map(validateOverrideItem).filter(Boolean)
@@ -224,7 +224,7 @@ export function mergeVariantOverrides(base, items) {
     const next = list.map(v => {
       if (v.id !== hit.variantId || v.goto) return v
       changed = true
-      return { ...v, ...hit.patch, [hit.kind === 'variantLogistics' ? 'logisticsSource' : 'contentSource']: { url: hit.sourceUrl, date: hit.sourceDate } }
+      return { ...v, ...hit.patch, dashboardFields: [...new Set([...(v.dashboardFields || []), ...Object.keys(hit.patch)])], [hit.kind === 'variantLogistics' ? 'logisticsSource' : 'contentSource']: { url: hit.sourceUrl, date: hit.sourceDate } }
     })
     if (changed) out[hit.serviceId] = next
   }

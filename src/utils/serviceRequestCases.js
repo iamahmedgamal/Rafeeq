@@ -25,7 +25,7 @@ export function mergeServiceRequestCases(base,services){
  const result={...base}
  for(const service of services||[]){
   if(!service?.id||BUILTIN.some(row=>row.id===service.id)||!validServiceRequestCases(service.requestCases,service.id))continue
-  result[service.id]=service.requestCases.map(row=>({id:row.id,name:row.name,docs:row.docs,steps:row.steps,note:row.note,customVariant:true,documentKeys:row.docs.map(text=>'cloud-'+Array.from(JSON.stringify([row.sourceUrl,row.sourceDate,text])).map(c=>c.codePointAt(0).toString(16)).join('-')),fees:[{label:'رسوم الحالة الجديدة غير مؤكدة',price:'غير مؤكد',state:'unconfirmed'}],online:'طريقة تقديم الحالة غير مؤكدة؛ راجع المصدر الرسمي.',duration:'غير مؤكدة',...(row.logistics?{online:row.logistics.online,duration:row.logistics.duration,fees:row.logistics.fees,logisticsSource:{url:row.logistics.sourceUrl,date:row.logistics.sourceDate}}:{}),contentSource:{url:row.sourceUrl,date:row.sourceDate}}))
+  result[service.id]=service.requestCases.map(row=>({id:row.id,name:row.name,docs:row.docs,steps:row.steps,note:row.note,customVariant:true,dashboardFields:['name','docs','steps','note'],documentKeys:row.docs.map(text=>'cloud-'+Array.from(JSON.stringify([row.sourceUrl,row.sourceDate,text])).map(c=>c.codePointAt(0).toString(16)).join('-')),fees:[{label:'رسوم الحالة الجديدة غير مؤكدة',price:'غير مؤكد',state:'unconfirmed'}],online:'طريقة تقديم الحالة غير مؤكدة؛ راجع المصدر الرسمي.',duration:'غير مؤكدة',...(row.logistics?{online:row.logistics.online,duration:row.logistics.duration,fees:row.logistics.fees,logisticsSource:{url:row.logistics.sourceUrl,date:row.logistics.sourceDate}}:{}),contentSource:{url:row.sourceUrl,date:row.sourceDate}}))
  }
  return result
 }
