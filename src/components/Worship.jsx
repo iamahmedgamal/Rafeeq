@@ -1680,7 +1680,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   </span>
                 </span>
               </button>})()}
-            <p className="text-xs text-slate-500">الهدف الحالي: {tasbeehTarget} تسبيحة</p>
           </div>
         </div>
       )}
