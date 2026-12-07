@@ -14,5 +14,7 @@ test('a usage metric with no number names its state', () => {
 test('the queue card says the shared state once, not once per row', () => {
   assert.match(source, /const queueAllPending = visibleQueue\.length > 0 && visibleQueue\.every/, 'the shared state is computed where the data is resolved')
   assert.match(source, /\{queueNote && <p className="px-5 pt-3/, 'and printed once above the list')
-  assert.match(source, /count\?\.value == null \? \(queueAllPending \? 'لسه' : sourceMessage/, 'a pending row carries a short word, not the whole sentence again')
+  // Changed on purpose: the pending marker went from the bare word 'لسه' to the short phrase 'لسه ما اتقرأش' in a dashed
+  // pill, so five pending rows read as placeholders rather than as counts. It must stay short, never the whole sentence.
+  assert.match(source, /count\?\.value == null \? \(queueAllPending \? 'لسه ما اتقرأش' : sourceMessage/, 'a pending row carries a short phrase, not the whole sentence again')
 })

@@ -58,6 +58,7 @@ import OfficialSources from './components/OfficialSources'
 import IndependenceBanner from './components/IndependenceBanner'
 import {serviceOfficialLinks} from './utils/officialLinks'
 import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera} from 'lucide-react'
+import {IcWallet,IcBag,IcCard,IcAsk,IcBolt,IcPapers,IcTransit,IcWorship,IcFamily,IcVault,IcSchool,IcEmergency,IcGoals,IcAbroad,IcHome,IcProfile} from './components/homeIcons'
 import {loadRefCollection} from './utils/refCache'
 import {runUserDataSync} from './utils/userDataSyncRunner'
 import RankInsignia from './components/RankInsignia'
@@ -1079,20 +1080,20 @@ function Tour({onClose}){
 const CardsGallery=lazy(()=>import('./components/CardsGallery'))
 const ProductsDirectory=lazy(()=>import('./components/ProductsDirectory'))
 const HOME_CARDS=[
-  {id:'community',t:'اسأل مجرب',d:'غرف نقاش ونقاط وبادجات',I:Users,core:false},
-  {id:'expenses',t:'مصروفاتك',d:'سجّل مصروفك في ثواني',I:Wallet,core:false},
-  {id:'cards',t:'بطاقة اليوم',d:'بطاقة جديدة كل يوم، احفظها وابعتها',I:Share2,core:false},
-  {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:ShoppingBag,core:false},
-  {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:Landmark,core:true},
-  {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:Train,core:true},
-  {id:'worship',t:'صلاتك ومصحفك',d:'مصحف أوفلاين بعد أول تحميل، مواقيت، وأذكار',I:BookOpen,core:true},
-  ...(HEALTH_FEATURES?[{id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:Baby,core:true}]:[]),
-  {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:Zap,core:false},
-  {id:'vault',t:'الخزنة',d:'مستنداتك بقفل',I:Lock,core:false},
-  {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:GraduationCap,core:false},
-  {id:'emergency',t:'النجدة',d:'أرقام ساخنة',I:Siren,core:false},
-  {id:'goals',t:'أهدافك',d:'أهدافك وتقدّمك وإنجازاتك',I:Target,core:false},
-  {id:'abroad',t:'سفر وفلوس',d:'عملات ودهب وتأشيرات وسفارات',I:Globe,core:false}
+  {id:'community',t:'اسأل مجرب',d:'غرف نقاش ونقاط وبادجات',I:IcAsk,core:false},
+  {id:'expenses',t:'مصروفاتك',d:'سجّل مصروفك في ثواني',I:IcWallet,core:false},
+  {id:'cards',t:'بطاقة اليوم',d:'بطاقة جديدة كل يوم، احفظها وابعتها',I:IcCard,core:false},
+  {id:'products',t:'بدّل منتجك',d:'ابحث بالاسم أو الباركود',I:IcBag,core:false},
+  {id:'services',t:'خلّص ورقك',d:'الأوراق والرسوم وأقرب مكتب',I:IcPapers,core:true},
+  {id:'transit',t:'أروح إزاي؟',d:'مترو، ترددي، وقطارات',I:IcTransit,core:true},
+  {id:'worship',t:'صلاتك ومصحفك',d:'مصحف أوفلاين بعد أول تحميل، مواقيت، وأذكار',I:IcWorship,core:true},
+  ...(HEALTH_FEATURES?[{id:'family',t:'بيتك وولادك',d:'تطعيمات، أدوية، ونمو',I:IcFamily,core:true}]:[]),
+  {id:'bills',t:'فاتورتك بكام؟',d:'حاسبة شرائح الكهرباء والمياه',I:IcBolt,core:false},
+  {id:'vault',t:'الخزنة',d:'مستنداتك بقفل',I:IcVault,core:false},
+  {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:IcSchool,core:false},
+  {id:'emergency',t:'النجدة',d:'أرقام ساخنة',I:IcEmergency,core:false},
+  {id:'goals',t:'أهدافك',d:'أهدافك وتقدّمك وإنجازاتك',I:IcGoals,core:false},
+  {id:'abroad',t:'سفر وفلوس',d:'عملات ودهب وتأشيرات وسفارات',I:IcAbroad,core:false}
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
 
@@ -1422,7 +1423,7 @@ export default function SuperApp({theme,setTheme}){
   useEffect(()=>{window.scrollTo(0,0)},[tab])
   const [abroadSection,setAbroadSection]=useState('currency')
   useEffect(()=>{const h=()=>openPortal('profile');window.addEventListener('rfq_open_pro',h);return()=>window.removeEventListener('rfq_open_pro',h)})
-  const openPortal=(id,worshipIntent)=>{if(!VALID_TABS.includes(id))return;haptic(6);if(id==='expenses')setExpenseAdd(false);if(id!==tab){try{history.pushState({rfqTab:id},'')}catch{}}
+  const openPortal=(id,worshipIntent,opts)=>{if(!VALID_TABS.includes(id))return;haptic(6);if(id==='expenses')setExpenseAdd(false);if(id!==tab){try{if(opts?.replace)history.replaceState({rfqTab:id},'');else history.pushState({rfqTab:id},'')}catch{}}
     if(id==='abroad'){setAbroadSection(worshipIntent?.section||'currency');setVisaCountry(worshipIntent?.section==='visas'?worshipIntent?.country||'':'')}
     if(id==='products')setProductQuery(worshipIntent?.query||'')
     if(id==='schools')setSchoolQuery(worshipIntent?.query||'')
@@ -1473,7 +1474,7 @@ export default function SuperApp({theme,setTheme}){
   }
 
   const lbl=(k,fb)=>liveSection(live,k,lang).title||(lang==='ar'&&remoteCfg?.labels?.[k]?.trim())||fb
-  const tabs=[['home',lbl('home',t('home')),Home],['services',lbl('services',t('services')),Landmark],['transit',lbl('transit',t('transit')),Train],['worship',lbl('worship',t('worship')),BookOpen],...(HEALTH_FEATURES?[['family',lbl('family',t('family')),Baby]]:[]),['profile',lbl('profile',t('profile')),User]].filter(([id])=>visible(id))
+  const tabs=[['home',lbl('home',t('home')),IcHome],['services',lbl('services',t('services')),IcPapers],['transit',lbl('transit',t('transit')),IcTransit],['worship',lbl('worship',t('worship')),IcWorship],...(HEALTH_FEATURES?[['family',lbl('family',t('family')),IcFamily]]:[]),['profile',lbl('profile',t('profile')),IcProfile]].filter(([id])=>visible(id))
   const isHome=tab==='home'
   const [topToast,setTopToast]=useState(null)
   const seenToastIdsRef=useRef(null)
@@ -1500,6 +1501,10 @@ export default function SuperApp({theme,setTheme}){
     return {profile:t('profile'),inbox:lang==='en'?'Notifications':'الإشعارات',suggest:lang==='en'?'Contact us':'تواصل معانا',goals:lang==='en'?'Goals':'أهدافك'}[k]||''
   }
   const goHome=()=>openPortal('home')
+  // The wordmark is the way home from anywhere. It replaces the section in the history instead of
+  // pushing home on top of it, so the back gesture goes back to what came before the section and
+  // never lands on the screen you just left.
+  const goHomeReplace=()=>openPortal('home',null,{replace:true})
 
   if(!ok){
     const slides=[
@@ -1550,6 +1555,7 @@ export default function SuperApp({theme,setTheme}){
         </div>
         :<div className="flex min-w-0 flex-1 items-center gap-1.5">
           <button onClick={goHome} className="rf-icon-btn" aria-label={t('backHome')}>{lang==='en'?<ArrowLeft size={19}/>:<ArrowRight size={19}/>}</button>
+          <button onClick={goHomeReplace} className="flex shrink-0 items-center gap-1.5" aria-label={lang==='en'?'Rafeeq, back to home':'رفيق، رجوع للرئيسية'}><Logo s={22}/><span className="text-sm font-bold text-nile dark:text-white">{t('appName')}</span></button>
           <h1 className="min-w-0 break-words text-[15px] font-bold leading-6 text-nile sm:text-[17px] dark:text-white">{section.state==='hidden'?(lang==='en'?'Section unavailable':'القسم غير متاح'):section.title||sectionTitle(tab)}</h1>
         </div>}
       <div className="flex shrink-0 items-center gap-1">
@@ -1721,7 +1727,7 @@ export default function SuperApp({theme,setTheme}){
           const active=tab===k
           return <button key={k} data-tab={k} onClick={()=>openPortal(k)} aria-current={active?'page':undefined} className={'rf-press relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-start gap-1 px-0.5 pb-2 pt-2.5 text-center text-xs leading-tight '+(active?'font-bold text-brand':'font-medium text-slate-500 dark:text-slate-400')}>
             <span className={'absolute top-0 h-[3px] w-7 rounded-b-full transition-colors '+(active?'bg-brand':'bg-transparent')}/>
-            <I size={19} aria-hidden="true" strokeWidth={active?2.3:1.8}/><span className="whitespace-nowrap">{l}</span>
+            <I size={19} aria-hidden="true"/><span className="whitespace-nowrap">{l}</span>
           </button>
         })}
       </div>

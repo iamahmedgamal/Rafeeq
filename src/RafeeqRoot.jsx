@@ -16,8 +16,11 @@ const ProductsDirectory = LANDING_ONLY ? null : lazy(() => import('./components/
 const PLAY_BUILD = import.meta.env.VITE_PLAY_BUILD === '1'
 const Admin = LANDING_ONLY || PLAY_BUILD ? null : lazy(() => import('./Admin'))
 
+// The admin preview shows the app as a user first sees it: the app's own default (follow the device), never the
+// dashboard's saved theme. It also never writes the shared 'theme' key, or opening the preview would change the dashboard.
+const isAdminPreview=()=>{try{return new URLSearchParams(location.search).get('admin_preview')==='1'}catch{return false}}
 function useTheme(){
-  const [theme,setTheme]=useState(()=>{const t=readTheme();if(t)return t;try{if(!localStorage.getItem('rfq_theme_intro_done'))localStorage.setItem('rfq_theme_intro_pending','1')}catch{}return 'system'})
+  const [theme,setTheme]=useState(()=>{if(isAdminPreview())return 'system';const t=readTheme();if(t)return t;try{if(!localStorage.getItem('rfq_theme_intro_done'))localStorage.setItem('rfq_theme_intro_pending','1')}catch{}return 'system'})
   useEffect(()=>{
     const mq=window.matchMedia?.('(prefers-color-scheme: dark)')
     const apply=()=>{
@@ -28,7 +31,7 @@ function useTheme(){
       // status bar / browser chrome follows the surface
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='amoled'?'#000000':dark?'#091D20':'#F4F7F5')
     }
-    apply();try{localStorage.setItem('theme',theme)}catch{}
+    apply();if(!isAdminPreview()){try{localStorage.setItem('theme',theme)}catch{}}
     if(theme==='system'&&mq){mq.addEventListener?.('change',apply);return()=>mq.removeEventListener?.('change',apply)}
   },[theme])
   return {theme,setTheme}

@@ -261,7 +261,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               return <li key={item.tab}>
                 <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-start hover:bg-paper dark:hover:bg-night">
                   <span className="min-w-0 text-[13px] font-semibold text-nile dark:text-white">{item.label}</span>
-                  <span className="text-end text-xs font-bold text-brand dark:text-mint">{count?.value == null ? (queueAllPending ? 'لسه' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
+                  <span className={count?.value == null ? 'rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300' : 'text-end text-xs font-bold text-brand dark:text-mint'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
                 </button>
               </li>
             })}

@@ -16,7 +16,7 @@ function Cell({ label, value, why, foot }) {
       {st
         ? <p title={st.detail || undefined} className={'text-sm font-bold ' + (st.warn ? 'text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400')}>{st.text}</p>
         : <p className="rf-num text-xl font-bold">{fmt(value)}</p>}
-      {foot && !st && <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">{foot}</p>}
+      {foot && !st && <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">{foot}</p>}
     </div>)
 }
 
@@ -43,7 +43,7 @@ export default function SummaryStrip({ summary, state, onRetry }) {
   const opens = nullState(shownOpens, prodOpens ? '' : whyOf('installs'))
   return (
     <Card className="mb-4">
-      <p className="mb-1.5 text-[11px] font-bold text-slate-400 dark:text-slate-500">الاستخدام</p>
+      <p className="mb-1.5 text-xs font-bold text-slate-600 dark:text-slate-400">الاستخدام</p>
       <div className="mb-3">
         {/* The number is the count of account records - 5 Google, 527 anonymous, 0 password, 51 unmarked on the live
             panel - so calling it app opens made the tile disagree with the «أول فتح» cell two lines below it. */}
@@ -52,7 +52,7 @@ export default function SummaryStrip({ summary, state, onRetry }) {
           ? <p title={total.detail || undefined} className={'text-sm font-bold ' + (total.warn ? 'text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400')}>{total.text}</p>
           : <p className="rf-num text-2xl font-bold">{fmt(s.usersTotal)}</p>}
       </div>
-      <p className="mb-2 text-[11px] leading-5 text-slate-400 dark:text-slate-500">كل سجل حساب في قاعدة البيانات، مسجّل أو بدون تسجيل. مش فتحات تطبيق ومش أشخاص فريدين.</p>
+      <p className="mb-2 text-xs leading-5 text-slate-600 dark:text-slate-400">كل سجل حساب في قاعدة البيانات، مسجّل أو بدون تسجيل. مش فتحات تطبيق ومش أشخاص فريدين.</p>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         <Cell label="حساب Google" value={s.usersGoogle} why={whyOf('usersGoogle')} />
         <Cell label="زوار بدون حساب" value={s.usersAnonymous} why={whyOf('usersAnonymous')} />
@@ -70,21 +70,21 @@ export default function SummaryStrip({ summary, state, onRetry }) {
             <span className="text-xs text-slate-500 dark:text-slate-400">منها</span>
             <span className="rf-num text-sm font-bold">{fmt(s.usersUnsplit)}</span>
             <span className="text-xs text-slate-500 dark:text-slate-400">مش محدد</span>
-            <span className="text-[11px] text-slate-400 dark:text-slate-500">سجلات قديمة قبل ما يتسجل نوع الحساب</span>
+            <span className="text-xs text-slate-600 dark:text-slate-400">سجلات قديمة قبل ما يتسجل نوع الحساب</span>
           </>}
       </div>
-      <p className="mb-1.5 mt-4 text-[11px] font-bold text-slate-400 dark:text-slate-500">التطبيق</p>
+      <p className="mb-1.5 mt-4 text-xs font-bold text-slate-600 dark:text-slate-400">التطبيق</p>
       <div>
         <p className="text-xs text-slate-500 dark:text-slate-400">أول فتح</p>
         {opens
           ? <p title={opens.detail || undefined} className={'text-sm font-bold ' + (opens.warn ? 'text-amber-700 dark:text-amber-300' : 'text-slate-500 dark:text-slate-400')}>{opens.text}</p>
           : <p className="rf-num text-xl font-bold">{fmt(shownOpens)}</p>}
-        <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">أول مرة يفتح فيها المتصفح التطبيق. مش تثبيت من المتجر، ومش عدّاد نشاط.</p>
+        <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">أول مرة يفتح فيها المتصفح التطبيق. مش تثبيت من المتجر، ومش عدّاد نشاط.</p>
         {opens ? null : prodOpens
-          ? <p className="text-[11px] leading-5 text-slate-400 dark:text-slate-500">العدّ من أول نسخة بتسجّل بيئتها، وبيئة الإنتاج بس. اللي اتسجّل قبلها مش داخل.</p>
-          : <p role="status" className="text-[11px] leading-5 text-amber-700 dark:text-amber-300">الرقم ده مش محدّث: بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.</p>}
+          ? <p className="text-xs leading-5 text-slate-600 dark:text-slate-400">العدّ من أول نسخة بتسجّل بيئتها، وبيئة الإنتاج بس. اللي اتسجّل قبلها مش داخل.</p>
+          : <p role="status" className="text-xs leading-5 text-amber-700 dark:text-amber-300">الرقم ده مش محدّث: بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.</p>}
       </div>
-      <p className="mt-3 text-[11px] leading-5 text-slate-400 dark:text-slate-500">{windowLine(s)}</p>
+      <p className="mt-3 text-xs leading-5 text-slate-600 dark:text-slate-400">{windowLine(s)}</p>
       <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
         <span>{live ? 'آخر تحديث ' + ageLabel(summary) : 'أرقام محفوظة من قراءة سابقة، آخر تحديث ' + ageLabel(summary)}</span>
         {!live && isStale(summary) && <Badge tone="warn">قديم</Badge>}
