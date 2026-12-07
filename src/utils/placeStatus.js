@@ -49,6 +49,32 @@ const governorateOf=text=>{
   for(const [gov,re] of GOVERNORATE_RULES)if(re.test(s))return gov
   return null
 }
+// The catalogue rows carry the governorate the official list gave them (gov): the insurance rows come from the
+// nosi.gov.eg list and the traffic rows from the traffic.moi.gov.eg map, and 498 of the 605 rows have one. The
+// chip used to be read off the name only, so a row whose name is «وسط القاهره - قطاع حكومي و3 أقسام أخرى في نفس
+// المبني» landed where the name pointed while the row itself said القاهرة, and a row from المنوفية's list with no
+// place name in it fell to أخرى. The row's own field is read first; the name is only the fallback.
+const CHIP_BY_GOVERNORATE={
+  'القاهرة':'القاهرة',
+  'الجيزة':'الجيزة و6 أكتوبر',
+  'الإسكندرية':'الإسكندرية',
+  'القليوبية':'الدلتا والقناة','الدقهلية':'الدلتا والقناة','الشرقية':'الدلتا والقناة','الغربية':'الدلتا والقناة',
+  'المنوفية':'الدلتا والقناة','البحيرة':'الدلتا والقناة','كفر الشيخ':'الدلتا والقناة','دمياط':'الدلتا والقناة',
+  'الإسماعيلية':'الدلتا والقناة','بورسعيد':'الدلتا والقناة','السويس':'الدلتا والقناة',
+  'أسيوط':'الصعيد','سوهاج':'الصعيد','المنيا':'الصعيد','أسوان':'الصعيد','قنا':'الصعيد','بني سويف':'الصعيد',
+  'الفيوم':'الصعيد','الأقصر':'الصعيد',
+  // البحر الأحمر، جنوب سيناء، شمال سيناء، مطروح، الوادي الجديد have no chip, and none is invented for them: a row
+  // that names one of them belongs in أخرى, which says «elsewhere» instead of naming a governorate it is not in.
+}
+export function chipForGovernorate(gov){
+  const g=String(gov||'').trim()
+  return g?(CHIP_BY_GOVERNORATE[g]||'أخرى'):''
+}
+// A row's own governorate wins over its name. A gov the chips do not cover stays أخرى; only a row with no gov at
+// all is classified from its name.
+export function placeGovernorate(place){
+  return chipForGovernorate(place?.gov)||getGovernorate(place?.name)
+}
 export function getGovernorate(name=''){
   const s=String(name||'')
   return governorateOf(s.split(/[(（]/)[0])||governorateOf(s)||'أخرى'

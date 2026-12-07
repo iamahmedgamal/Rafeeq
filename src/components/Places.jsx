@@ -6,7 +6,7 @@ import {mergePlaceOverrides} from '../utils/placeContent'
 import {useEffect,useState,useMemo} from 'react'
 import {PLACES_BY_SERVICE} from '../data/places'
 import {getCurrentCoords} from '../utils/location'
-import {getGovernorate,getPlaceStatus} from '../utils/placeStatus'
+import {getPlaceStatus,placeGovernorate} from '../utils/placeStatus'
 import {haptic} from '../utils/haptics'
 import {placeMapUrl,placePinVerified,nearestPlace,officesToggleLabel} from '../utils/placeDiscovery'
 import {isValidHttpsUrl} from '../utils/dataValidation'
@@ -61,9 +61,9 @@ export default function Places({id}){
   }
 
   const textEvidence=record=><>{record?.placeServiceSource&&<p data-testid="place-service-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">ربط المكتب بالخدمة تعديل إداري غير مؤكد رسميًا · <bdi>{record.placeServiceSource.date}</bdi> · <a href={record.placeServiceSource.url} target="_blank" rel="noreferrer" className="underline">مصدر ربط الخدمة</a></p>}{record?.placeTextSource&&<p data-testid="place-text-source" className="text-xs leading-5 text-amber-800 dark:text-amber-200">تعديل إداري بمصدر للحقول: {record.placeTextSource.fields.map(key=>({name:'الاسم',lat:'خط العرض التقريبي',lng:'خط الطول التقريبي',address:'العنوان',hours:'المواعيد',phone:'الهاتف',url:'الموقع'}[key])).join('، ')} · <bdi>{record.placeTextSource.date}</bdi> · <a href={record.placeTextSource.url} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد رسمي أو توثيق للإحداثيات.</p>}</>
-  const govs=['الكل',...Array.from(new Set(list.map(p=>getGovernorate(p.name))))]
+  const govs=['الكل',...Array.from(new Set(list.map(p=>placeGovernorate(p))))]
   const filteredList=list.filter(p=>{
-    if(gov!=='الكل'&&getGovernorate(p.name)!==gov)return false
+    if(gov!=='الكل'&&placeGovernorate(p)!==gov)return false
     if(eveOnly&&!getPlaceStatus(p.hours).isEvening)return false
     if(favOnly&&!placeIsFavorite(p))return false
     return true
@@ -116,7 +116,7 @@ export default function Places({id}){
         <div className="mx-auto h-1 w-10 rounded-full bg-slate-300 dark:bg-slate-600 sm:hidden"/>
         <div className="flex items-start justify-between gap-2">
           <div>
-            <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{getGovernorate(sheet.name)}</span>
+            <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{placeGovernorate(sheet)}</span>
             <h4 className="mt-1.5 text-sm font-extrabold text-nile dark:text-white">{sheet.name}</h4>
           </div>
           <button onClick={()=>setSheet(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700" aria-label={tx('places-close')}><X size={16}/></button>
