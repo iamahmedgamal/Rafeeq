@@ -187,6 +187,9 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const hrs=np?Math.floor(np.minsLeft/60):0
   const mins=np?np.minsLeft%60:0
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
+  // The tour card is for someone who has not taken the tour. App marks tour_done when it closes, whether the
+  // person finished it or skipped it, so the card does not come back to a person who has already been through it.
+  const tourPending=(()=>{try{return localStorage.getItem('tour_done')!=='1'}catch{return true}})()
   const Chev=lang==='en'?ChevronRight:ChevronLeft
   // The two runs that must not reorder inside an Arabic line: the temperature and the rate's number. Written
   // as escapes so the pair is readable in the source, U+2066 (LRI) opening and U+2069 (PDI) closing, and
@@ -272,6 +275,18 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className={'rf-tap '+TAP+' inline-flex min-h-11 max-w-full items-center gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-start text-[13px] font-bold text-brand dark:border-night-line dark:bg-night-2 dark:text-mint'}>{lang==='en'?live.banner.textEn:live.banner.text}<Chev size={15} className="shrink-0"/></button>:<p className="rounded-2xl border border-line bg-white px-3.5 py-2 text-sm dark:border-night-line dark:bg-night-2">{lang==='en'?live.banner.textEn:live.banner.text}</p>}
     </div>}
 
+    {tourPending&&<>
+      <div data-testid="home-tour-card" className="rounded-2xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2">
+        <div className="flex items-start gap-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><HelpCircle size={18}/></span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-extrabold leading-snug text-nile dark:text-white">{t('tourTitle')}</p>
+            <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{t('tourCopy')}</p>
+          </div>
+        </div>
+        <button onClick={openTour} className="rf-press mt-3 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-white">{t('tourBtn')}</button>
+      </div>
+    </>}
     <section className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
         <h2 className="text-[14px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
@@ -378,16 +393,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       <span className="flex w-full items-start justify-between"><span className="grid h-9 w-9 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><Ic size={17}/></span></span>
       <span className="mt-2 block min-w-0 break-words text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
     </div>})(),document.body)}
-    <div data-testid="home-tour-card" className="rounded-2xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2">
-      <div className="flex items-start gap-3">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><HelpCircle size={18}/></span>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-extrabold leading-snug text-nile dark:text-white">{t('tourTitle')}</p>
-          <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{t('tourCopy')}</p>
-        </div>
-      </div>
-      <button onClick={openTour} className="rf-press mt-3 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-white">{t('tourBtn')}</button>
-    </div>
   </div>
 }
 
