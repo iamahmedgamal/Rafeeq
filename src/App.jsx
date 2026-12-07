@@ -401,7 +401,6 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     </div>}
 
   return <div className="space-y-3">
-    <HolidaysCard/>
     <div className={cardCls+' space-y-2.5'}>
       <div className="space-y-2">
         <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
@@ -426,6 +425,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       if(other.length)secs.push({name:'أخرى',rows:other})
       return secs.filter(g=>g.rows.length).map(g=><section key={g.name} data-testid="svc-family" aria-label={g.name} className="space-y-2"><h2 className="px-1 pt-1 text-xs font-extrabold text-slate-500 dark:text-slate-400">{g.name}</h2>{g.rows.map(renderRow)}</section>)
     })()}
+    <HolidaysCard/>
     <div data-testid="services-ref-status"><RefStatus compact names={['services']} onRefreshed={out=>{const fs=out[0]&&out[0].docs;const merged=mergeServiceCatalog(BUILTIN,fs);if(merged){setItems(merged);setCloudFields(remoteServiceFields(fs))}}}/></div>
   </div>
 }
