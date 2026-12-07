@@ -1,15 +1,13 @@
 import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
-import { isVerifiedVaccine } from '../utils/familyDates'
 import { dmyTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, Plus, ChevronLeft, ChevronRight, CloudSun, DollarSign, FileText, HelpCircle, Pill, RotateCcw, Syringe } from 'lucide-react'
+import { Check, Plus, ChevronLeft, ChevronRight, FileText, HelpCircle, MapPin, RotateCcw } from 'lucide-react'
 import { fetchLocalWeather } from '../utils/freeApis'
 import { useExchangeRates } from '../utils/useExchangeRates'
 import { exchangeRateLabel } from '../utils/exchangeDisplay'
 import { getDatedPrayerState, getFastingReminder, prayerDayLabel } from '../utils/worshipHelpers'
-import { FAMILY_VACCINES } from '../data/family'
 import { HEALTH_FEATURES } from '../utils/features'
 import { getCoordsIfAllowed } from '../utils/location'
 import { haptic } from '../utils/haptics'
@@ -175,17 +173,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const wird=worshipActive?readWirdResume():null
   const savedTrips=ls.getJson('rfq_trips',[])
   const nextTrip=sectionActive('services')&&Array.isArray(savedTrips)&&savedTrips.length?savedTrips[0]:null
-  const nextVac=!HEALTH_FEATURES?null:(()=>{
-    if(!sectionActive('family')||!Array.isArray(famMembers))return null
-    for(const mm of famMembers){
-      if(!mm?.birthDate)continue
-      const b=new Date(mm.birthDate);if(isNaN(b.getTime()))continue
-      const months=Math.max(0,(new Date().getFullYear()-b.getFullYear())*12+(new Date().getMonth()-b.getMonth()))
-      const due=FAMILY_VACCINES.find(st=>st.months>=months&&st.mandatory.filter(v=>!v.supplement&&isVerifiedVaccine(v)).some(v=>!(mm.vaccines||[]).includes(v.id)))
-      if(due)return {member:mm.name,stage:due.label,monthsLeft:Math.max(0,due.months-months)}
-    }
-    return null
-  })()
 
   const calendar=schedule.calendar
   const {next:np,progress:prayerProgress}=getDatedPrayerState(pt,calendar)
@@ -201,6 +188,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const mins=np?np.minsLeft%60:0
   const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
   const Chev=lang==='en'?ChevronRight:ChevronLeft
+  // The two runs that must not reorder inside an Arabic line: the temperature and the rate's number. Written
+  // as escapes so the pair is readable in the source, U+2066 (LRI) opening and U+2069 (PDI) closing, and
+  // nothing else on the card is isolated.
+  const LRI='\u2066', PDI='\u2069'
 
   // Home dates follow the prayer location; with no cached schedule they follow the phone's own zone, never Cairo.
   const homeZone=pt?.timezone||(typeof Intl!=='undefined'?Intl.DateTimeFormat().resolvedOptions().timeZone:'')
@@ -210,6 +201,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // first-run case only, before any schedule has ever loaded.
   const todayHijri=calendar?.find?.(d=>d?.dateKey===todayKey)?.hijri||(pt?.dateKey===todayKey?pt?.hijri:'')
   const hijriToday=todayHijri?hijriApiToWords(todayHijri):hijriWords(new Date(),homeZone)
+  // The strip's two ends, and whether there is a strip at all: with neither value the card keeps its own
+  // bottom corners instead of ending on an empty band.
+  const stripPlace=worshipActive?prayerPlace:''
+  const stripRate=abroadActive&&fx?.rates?.USD?exchangeRateLabel(fx.rates.USD):''
+  const showStrip=Boolean(stripPlace||stripRate)
   const align=lang==='en'?'text-left':'text-right'
   // Every control on this screen answers a press with the same named answer: 120ms on
   // cubic-bezier(.2,.7,.3,1), a small press-in. Written at the element that uses it so the duration and the
@@ -230,52 +226,41 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       <SearchComponent openPortal={openPortal} openService={openService} sections={searchSections} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
     </section>
 
-    {/* Compact Today Card */}
+    {/* The prayer card, 7 Dec: a 134dp body with the 28dp strip fused to its bottom edge, then the trip as a
+        bare 34dp row 8dp under it. Nothing else lives on this block: the two pills are gone, and the weather
+        condition left the home with them (the temperature stayed, in the strip). */}
     <div className="space-y-2">
-      {(sectionActive('worship')||nextVac||nextMed||nextTrip)&&<section aria-label="النهارده" className="rf-today overflow-hidden rounded-[20px] bg-nile text-white shadow-sm">
-        {sectionActive('worship')&&<button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-tap '+TAP+' block w-full px-4 py-3.5 '+align}>
-          <div className="flex items-center gap-2 text-[13px] text-white/75">
-            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-brass"/>
-            <span className="min-w-0 truncate font-medium">{np?'الصلاة الجاية':'مواقيت الصلاة'}{prayerPlace?` · ${prayerPlace}`:''}</span>
+      {sectionActive('worship')&&<section aria-label="النهارده" className={'rf-prayer-card'+(showStrip?'':' rf-no-strip')}>
+        <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-prayer-body rf-tap '+TAP+' '+align}>
+          <div className="flex items-center gap-2 text-[14px] font-normal leading-[18px]">
+            <span aria-hidden="true" className="rf-prayer-dot shrink-0"/>
+            <span className="min-w-0 truncate">{np?'الصلاة الجاية':'مواقيت الصلاة'}</span>
           </div>
           {np
-            ?<div className="mt-1.5 flex items-end justify-between gap-3">
-              <div className="min-w-0 pb-1">
-                <p className="text-[15px] font-bold leading-tight text-white/90">{np.label}{npDay?<span className="ms-1 text-[13px] font-normal text-white/65">{npDay}</span>:null}</p>
-                <p className="mt-0.5 truncate text-[13px] leading-tight text-white/70">{remainingAr((hrs||0)*60+mins)}</p>
+            ?<div className="mt-2 flex items-end justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[18px] font-bold leading-[22px]">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</p>
+                <p className="mt-0.5 truncate text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{remainingAr((hrs||0)*60+mins)}</p>
               </div>
-              <p className="shrink-0 whitespace-nowrap text-[40px] font-bold leading-[44px] rf-num">{formatPrayerTime(np.time,lang)}</p>
+              <p className="rf-num shrink-0 whitespace-nowrap text-[34px] font-bold leading-[34px]">{formatPrayerTime(np.time,lang)}</p>
             </div>
-            :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
-          {fr&&<p data-testid="home-fasting-reminder" className="mt-2 text-[12px] font-bold text-brass">{fr.title} · {fr.detail}</p>}
-          {np&&prayerProgress&&<div className="mt-2.5" role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct}>
-            <div className="h-1 w-full overflow-hidden rounded-full bg-white/25">
-              <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{width:`${100-prayerProgress.pct}%`}}/>
-            </div>
+            :<p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>}
+          {fr&&<p data-testid="home-fasting-reminder" className="mt-2 whitespace-nowrap text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-fasting-ink)'}}>{fr.title} · {fr.detail}</p>}
+          {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-auto h-1 w-full overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
+            <div className="h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
           </div>}
-        </button>}
-        {(()=>{const notes=[]
-          if(HEALTH_FEATURES&&nextVac)notes.push({k:'vac',icon:<Syringe size={13} className="shrink-0 text-brass"/>,label:nextVac.monthsLeft<=1?'تطعيم قرّب ميعاده':`تطعيم بعد ${nextVac.monthsLeft} شهور`,sub:nextVac.member,go:()=>openPortal('family')})
-          if(HEALTH_FEATURES&&nextMed)notes.push({k:'med',icon:<Pill size={13} className="shrink-0 text-mint"/>,label:'ميعاد دوا',sub:nextMed.name,go:()=>openPortal('family')})
-          if(nextTrip)notes.push({k:'trip',icon:<FileText size={13} className="shrink-0 text-brass"/>,label:'مشوار قادم',sub:nextTrip.name||'',go:()=>openPortal('services')})
-          if(!notes.length)return null
-          return <div className="flex flex-wrap gap-1.5 border-t border-white/10 bg-black/15 px-3 py-2.5">{notes.map(n=><button key={n.k} type="button" onClick={n.go} className={'rf-tap '+TAP+' inline-flex min-h-[32px] min-w-0 items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-semibold text-white/90'}><span className="flex shrink-0">{n.icon}</span><span className="truncate">{n.label}</span>{n.sub?<span className="truncate text-white/55">· {n.sub}</span>:null}</button>)}</div>})()}
-      </section>}
-
-      {/* Weather and clearly sourced indicative exchange snapshot. */}
-      {(abroadActive&&fx?.rates?.USD)&&<div className="flex flex-wrap items-center gap-2">
-        {weather&&<div className="flex items-center gap-2 rounded-2xl border border-line bg-white px-3 py-1.5 dark:border-night-line dark:bg-night-2">
-          <CloudSun size={15} className="shrink-0 text-brand"/>
-          <span className="rf-num text-[19px] font-bold leading-none text-nile dark:text-white" dir="ltr">{weather.temp}°</span>
-          <span className="min-w-0"><span className="block truncate text-[13px] font-bold leading-tight text-nile dark:text-slate-200">{weather.city}</span><span className="block truncate text-[12px] leading-tight text-slate-500 dark:text-slate-400">{weather.label}</span></span>
+        </button>
+        {showStrip&&<div data-testid="home-prayer-strip" className="rf-prayer-strip">
+          {stripPlace&&<span className="rf-prayer-strip-end"><MapPin size={12} className="shrink-0" aria-hidden="true"/><span>{weather?.temp!=null?`${stripPlace} ${LRI}${weather.temp}°${PDI}`:stripPlace}</span></span>}
+          {stripRate&&<span className="rf-prayer-strip-end">{`دولار = ${LRI}${stripRate}${PDI} ج.م`}</span>}
         </div>}
-        {sectionActive('abroad')&&fx?.rates?.USD&&<button data-testid="home-fx-original" type="button" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-tap '+TAP+' flex items-center gap-1.5 rounded-2xl border border-line bg-white px-3 py-1.5 dark:border-night-line dark:bg-night-2'} dir="ltr">
-          <DollarSign size={12} className="shrink-0 text-brand"/>
-          <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400">الدولار يساوي</span>
-          <span className="rf-num text-[15px] font-bold leading-none text-nile dark:text-white">{exchangeRateLabel(fx.rates.USD)}</span>
-          <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400">ج.م</span>
-        </button>}
-      </div>}
+      </section>}
+      {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
+        <FileText size={16} className="shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
+        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>مشوار قادم</span>
+        {nextTrip.name&&<span className="min-w-0 truncate text-[12.5px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>· {nextTrip.name}</span>}
+        <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
+      </button>}
     </div>
 
     {wird&&!editOrder&&<button type="button" data-testid="wird-resume" onClick={()=>openPortal('worship',{sub:'quran',page:wird.page})} className={'rf-tap '+TAP+' flex w-full items-center gap-3 rounded-[20px] border border-line bg-white px-3 py-2.5 text-start dark:border-night-line dark:bg-night-2'}>

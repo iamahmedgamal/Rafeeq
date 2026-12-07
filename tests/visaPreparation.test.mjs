@@ -11,4 +11,7 @@ test('assistant entry is outside header and available from named floating host',
 
 test('compound source rows split into individually checkable papers without claiming source completeness',()=>{const ae=VISA_GUIDES.find(g=>g.id==='ae');const p=visaPreparation('ae',ae.types.find(t=>t.id==='tourist-multi-5y'));assert.equal(p.documents.length,5);assert.match(p.documents[0].text,/صورة شخصية/);assert.match(p.documents[1].text,/جواز/);assert.equal(p.documents[0].issuer,null);assert.ok(p.documents[1].issuer);const tr=VISA_GUIDES.find(g=>g.id==='tr');const w=visaPreparation('tr',tr.types.find(t=>t.id==='work'));assert.equal(w.documents.length,3);assert.equal(w.guidance.length,1)})
 
-test('Home dollar opens the currency panel, while ordinary Travel entry starts with currencies and gold',()=>{const h=fs.readFileSync('src/components/HomeHub.jsx','utf8');assert.ok(h.includes("openPortal('abroad',{section:'currency'})"));const a=fs.readFileSync('src/components/Abroad.jsx','utf8');assert.match(a,/initialSection = 'currency'/)})
+// The dollar pill under the card is gone (7 Dec): the rate is the left end of the card's strip, and the card is
+// one object that opens the prayer section, so the home no longer carries its own route into the currency panel.
+// Travel still opens on currencies and gold.
+test('the home rate is a line on the prayer card, and Travel still opens on currencies and gold',()=>{const h=fs.readFileSync('src/components/HomeHub.jsx','utf8');assert.ok(h.includes('data-testid="home-prayer-strip"'));assert.equal(h.includes("openPortal('abroad',{section:'currency'})"),false);const a=fs.readFileSync('src/components/Abroad.jsx','utf8');assert.match(a,/initialSection = 'currency'/)})

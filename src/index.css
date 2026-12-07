@@ -309,11 +309,49 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .rf-icon-btn:hover, .rf-icon-btn:active { background: rgb(var(--c-nile) / .07); }
 .dark .rf-icon-btn { color: #E4ECEA; }
 .dark .rf-icon-btn:hover, .dark .rf-icon-btn:active { background: rgb(255 255 255 / .07); }
-/* Today card: a quiet geometric line pattern (mashrabiya-like) is the one decorative flourish */
-.rf-today { position: relative; background-color: rgb(var(--c-nile)); background-image:
-  radial-gradient(circle at 100% 0%, rgb(var(--c-brand) / .55), transparent 55%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 2 L42 22 L22 42 L2 22 Z M22 12 L32 22 L22 32 L12 22 Z' fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1'/%3E%3C/svg%3E"); }
-.dark .rf-today { background-color: rgb(var(--c-night-2)); outline: 1px solid rgb(var(--c-night-line)); }
+/* The home prayer card, 7 Dec. One object: a 134dp body and a 28dp strip fused to its bottom edge, then the
+   trip as a bare 34dp row 8dp under it. Numbers are the spec's dp at the 390dp frame, where 1dp is 1px; type
+   sizes are the spec's sp, which the app draws at the same px at its own scale.
+   The strip is the one light surface on a dark page, so it carries its own token: --rf-surface is the dark
+   surface in dark mode and would turn the strip into a dark band with 2:1 text, and the spec keeps the strip
+   at #F0F4F2 in all three modes. One token, defined once, never overridden by mode. */
+/* Every ink on this card was measured against the fill it sits on (the mint body), not against the navy card
+   it replaced: --rf-card-ink 17.40 / 6.21 / 7.33, --rf-card-2nd-ink 5.22 / 4.71 / 5.49, --rf-fasting-ink
+   5.23 / 4.91 / 6.49, and the amber that used to be #F4B942 (1.67:1 on the light body) is now per mode. */
+:root {
+  --rf-strip: #F0F4F2; --rf-strip-ink: #5B6B68;
+  --rf-card-ink: #101514; --rf-card-2nd-ink: #5C6C66;
+  --rf-card-amber: #7A4E12; --rf-card-amber-track: rgba(122,78,18,.20); --rf-card-amber-halo: rgba(122,78,18,.14);
+  --rf-fasting-ink: #7A5C15;
+}
+.dark {
+  --rf-card-ink: #F2F5F3; --rf-card-2nd-ink: #CFD9D5;
+  --rf-card-amber: #E8B87A; --rf-card-amber-track: rgba(232,184,122,.20); --rf-card-amber-halo: rgba(232,184,122,.14);
+  --rf-fasting-ink: #FFD37A;
+}
+html.amoled {
+  --rf-card-ink: #F4F7F5; --rf-card-2nd-ink: #CFD9D5;
+  --rf-card-amber: #E0AE6E; --rf-card-amber-track: rgba(224,174,110,.20); --rf-card-amber-halo: rgba(224,174,110,.14);
+  --rf-fasting-ink: #FFD37A;
+}
+.rf-prayer-card { display: block; }
+.rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; height: 134px; flex-direction: column;
+  padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 0; border-radius: 20px 20px 0 0;
+  background: rgb(var(--c-mint-wash) / .30); color: var(--rf-card-ink); }
+.dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); }
+.rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom: 1px solid rgb(var(--c-line)); border-radius: 20px; }
+.dark .rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom-color: rgb(var(--c-night-line)); }
+/* The 7dp dot with its 5dp halo at 14% of the same amber, the card's one accent mark. */
+.rf-prayer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rf-card-amber); box-shadow: 0 0 0 5px var(--rf-card-amber-halo); }
+.rf-prayer-strip { box-sizing: border-box; display: flex; height: 28px; align-items: center;
+  justify-content: space-between; gap: 12px; padding: 0 15px; border: 1px solid rgb(var(--c-line));
+  border-top: 0; border-radius: 0 0 20px 20px; background: var(--rf-strip); color: var(--rf-strip-ink);
+  font-size: 12px; font-weight: 600; }
+.dark .rf-prayer-strip { border-color: rgb(var(--c-night-line)); }
+/* Each end is one unbroken run: a currency label never separates from its number, at any width. */
+.rf-prayer-strip-end { display: inline-flex; min-width: 0; align-items: center; gap: 4px; white-space: nowrap; }
+.rf-trip-row { display: flex; box-sizing: border-box; width: 100%; height: 34px; align-items: center;
+  gap: 8px; margin-top: 8px; padding: 0; text-align: start; }
 .rf-tabbar button:focus-visible { outline-offset: -4px; }
 .rf-seg { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .rf-seg::-webkit-scrollbar { display: none; }
@@ -540,7 +578,6 @@ button, a {
 html.amoled { --c-night: 0 0 0; --c-night-2: 10 10 10; --c-night-line: 38 38 38; --rf-bg: #000; --rf-surface: #0a0a0a; --rf-border: #262626; }
 html.amoled body { background: #000 !important; }
 html.amoled .rf-appbar { background: rgb(0 0 0); }
-html.amoled .rf-today { background-color: #0a0a0a; outline: 1px solid #262626; background-image: radial-gradient(circle at 100% 0%, rgb(var(--c-brand) / .35), transparent 55%); }
 
 html, body { touch-action: pan-x pan-y; overscroll-behavior-y: contain; }
 
@@ -704,7 +741,6 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 .rf-home .rf-service-card { position: relative; min-width: 0; box-shadow: 0 2px 7px rgb(var(--c-nile) / .045); }
 .rf-home .rf-service-card > span:first-child { flex-shrink: 0; }
 .rf-home .rf-service-card:active { transform: scale(.985); }
-.rf-home .rf-today { border-radius: 24px; box-shadow: 0 10px 24px -14px rgb(var(--c-nile) / .6); }
 .rf-appbar { border-bottom: 1px solid rgb(var(--c-line) / .7); }
 .dark .rf-appbar { border-color: rgb(var(--c-night-line) / .75); }
 .rf-admin-page-header { padding: 20px; border-radius: 22px; background: linear-gradient(120deg,rgb(var(--c-mint-wash) / .8),rgb(var(--c-paper))); border:1px solid rgb(var(--c-line)); }
