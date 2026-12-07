@@ -1,8 +1,8 @@
-import {REMOVED_SERVICES} from '../data/servicesRemoved.js'
+import {RETIRED_SERVICE_IDS} from '../data/servicesRetiredIds.js'
 // A retired id has to stay retired. This merge appends any remote document whose id the built-in list does
 // not have, so a single stray document under a retired id puts the page back in the app and undoes the
-// removal. servicesRemoved.js is the list of those ids, and both merge paths come through here.
-const RETIRED_IDS=new Set(REMOVED_SERVICES.map(row=>row&&row.id).filter(Boolean))
+// removal. servicesRetiredIds.js is the list of those ids, and both merge paths come through here.
+const RETIRED_IDS=new Set(RETIRED_SERVICE_IDS)
 export const isRetiredService=id=>RETIRED_IDS.has(id)
 // A dashboard value that is only «غير محدد» or «غير متوفر» is a word standing where a fact belongs, not data.
 // The source scan in tests/placeholderValues.test.mjs cannot see a value typed into the dashboard, so a word

@@ -15,7 +15,7 @@ const BADGE = {
 const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
 const productLogo = value => /^\/product-logos\/[A-Za-z0-9._-]+\.(?:webp|png|jpe?g)$/i.test(String(value || '').trim()) ? String(value).trim() : ''
 
-export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onShare, sharing }) {
+export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onShare, sharing, scan = false }) {
   const en = lang === 'en'
   const tr = (ar, english) => en ? english : ar
   const [reportState, setReportState] = useState('')
@@ -38,14 +38,6 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
   const category = PRODUCT_CATEGORIES[row.category] ? PRODUCT_CATEGORIES[row.category][en ? 1 : 0] : ''
   const brandLevel = Boolean(row.brand) && displayName.toLowerCase() === String(row.brand).trim().toLowerCase()
   const barcodeText = String(row.gtin || '').replace(/^0(?=\d{13}$)/, '')
-  const facts = [
-    [tr('العلامة التجارية', 'Brand'), row.brand],
-    [tr('الشركة الأم', 'Parent company'), row.parent],
-    [tr('بلد المنشأ', 'Country of origin'), row.origin],
-    [tr('التصنيع', 'Manufacture'), row.manufacture],
-    [tr('الملكية', 'Ownership'), row.ownership],
-    [tr('الباركود', 'Barcode'), barcodeText]
-  ].filter(([, value]) => String(value || '').trim())
   const hasSource = isValidHttpsUrl(row.source)
   const hasCampaignSource = isValidHttpsUrl(row.campaignSource)
   return <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50" role="presentation" onClick={onClose}>
@@ -59,6 +51,7 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
         <div className="min-w-0 flex-1">
           <h2 id="product-sheet-title" dir="auto" className="text-xl font-extrabold leading-snug text-nile dark:text-white">{displayName}</h2>
           {secondaryName && secondaryName !== displayName && <p dir="auto" className="mt-0.5 text-sm font-medium text-slate-500 dark:text-slate-400">{secondaryName}</p>}
+          {scan && barcodeText && <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{barcodeText}</bdi></p>}
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
             <span className={'rounded-full px-2.5 py-0.5 font-bold ' + tone}>{en ? badgeEn : badgeAr}</span>
           </div>
@@ -67,13 +60,13 @@ export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onSh
         <button type="button" onClick={onClose} aria-label={tr('إغلاق', 'Close')} className="rf-tap -me-1 grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={18}/></button>
       </div>
       {brandLevel && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">{tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.')}</p>}
-      {classification !== 'unknown' && (row.campaign || row.reason) && <div className="mt-3 rounded-2xl border border-rose-100 bg-rose-50/70 p-3 text-xs dark:border-rose-900/40 dark:bg-rose-950/20">
+      {!scan && classification !== 'unknown' && (row.campaign || row.reason) && <div className="mt-3 rounded-2xl border border-rose-100 bg-rose-50/70 p-3 text-xs dark:border-rose-900/40 dark:bg-rose-950/20">
         <p className="font-bold text-rose-900 dark:text-rose-200">{tr('سبب التصنيف', 'Why it is listed')}</p>
         {row.reason && <p className="mt-1 leading-6 text-slate-700 dark:text-slate-200">{row.reason}</p>}
         {row.campaign && <p className="mt-1 text-slate-600 dark:text-slate-300">{row.campaign}</p>}
         {hasCampaignSource && <a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر الحملة', 'Campaign source')}</a>}
       </div>}
-      {classification !== 'unknown' && !!alternativesFor(row).items.length && <div className="mt-3 rounded-2xl bg-emerald-50/70 p-3 text-xs dark:bg-emerald-950/20">
+      {!scan && classification !== 'unknown' && !!alternativesFor(row).items.length && <div className="mt-3 rounded-2xl bg-emerald-50/70 p-3 text-xs dark:bg-emerald-950/20">
         <p className="font-bold text-emerald-900 dark:text-emerald-200">{alternativesFor(row).categoryLevel ? tr('بدائل مصرية في نفس القسم:', 'Egyptian alternatives in the same category:') : tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):', 'Alternatives named in the review record (not a current assessment):')}</p>
         <ul className="mt-1.5 space-y-1.5">{alternativesFor(row).items.map(item => <li key={item.name + item.source}>
           <a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>
