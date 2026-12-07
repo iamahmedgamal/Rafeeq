@@ -80,3 +80,17 @@ test('a current price prints the date it holds and names which kind of date it i
   assert.ok(bad.includes(FEE_STATES.current.line), 'a malformed date prints no date rather than a borrowed one')
   assert.ok(!bad.includes('2026'))
 })
+
+test('a row with a source renders a tappable link to that page, and keeps working on the old spelling', async () => {
+  const [own, legacy, dead, none] = await renderRows([
+    { label: 'رسم', fee: '25 جنيه', state: 'undated', source: 'https://example.test/own' },
+    { label: 'رسم', fee: '25 جنيه', state: 'undated', sourceUrl: 'https://example.test/legacy' },
+    { label: 'رسم', fee: '25 جنيه', state: 'undated', source: 'https://example.test/dead', sourceReachable: false },
+    { label: 'رسم', fee: '25 جنيه', state: 'undated' }
+  ])
+  assert.match(own, /<a data-testid="fee-state-source" href="https:\/\/example\.test\/own"/, 'the row links its own page')
+  assert.match(legacy, /href="https:\/\/example\.test\/legacy"/, 'the old spelling still links')
+  assert.ok(!dead.includes('<a'), 'a source that could not be opened offers no link')
+  assert.ok(!none.includes('<a'), 'a row with no source offers no link')
+  assert.ok(own.includes(FEE_STATES.undated.line), 'the sentence stays')
+})

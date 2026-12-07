@@ -70,6 +70,11 @@ export function feeStateOf(row) {
 // it as something to tap: a dead link is a promise the row cannot keep.
 export function feeSourceHref(row) {
   if (!row || row.sourceReachable === false) return null
-  const url = typeof row.sourceUrl === 'string' ? row.sourceUrl.trim() : ''
-  return /^https:\/\//.test(url) ? url : null
+  // The corpus puts a row's own page in source; sourceUrl is the older spelling and stays as the fallback so a row
+  // that already worked keeps working. A row whose source cannot be opened offers nothing rather than a dead link.
+  for (const candidate of [row.source, row.sourceUrl]) {
+    const url = typeof candidate === 'string' ? candidate.trim() : ''
+    if (/^https:\/\//.test(url)) return url
+  }
+  return null
 }
