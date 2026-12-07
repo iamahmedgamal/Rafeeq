@@ -54,7 +54,29 @@ export const UI_TEXT = Object.freeze({
   'tour-goals-subtitle': 'خطط لمشاويرك ومدخراتك بوضوح',
   'tour-emergency-about': 'أرقام ساخنة',
   'tour-emergency-title': 'أرقام الطوارئ السريعة',
-  'tour-emergency-subtitle': 'اتصال مباشر بضغطة واحدة'
+  'tour-emergency-subtitle': 'اتصال مباشر بضغطة واحدة',
+  // The goals screen. Its milestone cards and its category picker stay in code: the milestones are tied to counts,
+  // and the category option text is the value that gets stored with every goal, not just a label.
+  'goals-kicker': 'رحلتك خطوة بخطوة',
+  'goals-title': 'أهدافك وإنجازاتك',
+  'goals-subtitle': 'حوّل اللي في بالك لخطوات صغيرة تقدر تتابعها وتحتفل بإنجازها.',
+  'goals-done-label': 'هدف تم إنجازه',
+  'goals-progress-label': 'نسبة التقدم',
+  'goals-all-done': 'كل أهدافك الحالية خلصت — برافو عليك',
+  'goals-add-title': 'ضيف هدف جديد',
+  'goals-add-button': 'إضافة الهدف',
+  'goals-list-title': 'قائمة أهدافك',
+  'goals-filter-all': 'الكل',
+  'goals-filter-active': 'لسه',
+  'goals-filter-done': 'اتعملت',
+  'goals-due-label': 'الموعد المستهدف',
+  'goals-mark-undone': 'إلغاء الإنجاز',
+  'goals-mark-done': 'تحديد كمنجز',
+  'goals-delete': 'حذف الهدف',
+  'goals-empty-filter': 'مفيش أهداف في الفلتر ده',
+  'goals-empty-none': 'لسه مفيش أهداف',
+  'goals-empty-hint': 'ابدأ بهدف صغير، وكل خطوة هتفرق.',
+  'goals-achievements': 'إنجازاتك'
 })
 export const uiTextKeys = Object.keys(UI_TEXT)
 export const uiTextMax = key => Object.hasOwn(UI_TEXT, key) ? UI_TEXT[key].length : 0
