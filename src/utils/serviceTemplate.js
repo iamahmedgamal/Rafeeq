@@ -33,7 +33,10 @@ export function normalizeOptions(rec, v, fees) {
   })
   return (fees || []).map((f, idx) => {
     const unconfirmed = f.state === 'unconfirmed' || /غير مؤكد/.test(String(f.price || ''))
-    return { idx, label: shortSpeedLabel(f.label), fee: unconfirmed ? '' : (p => (/^\s*[+]?\d[\d.,]*(\s*[-–]\s*\d[\d.,]*)?\s*$/.test(p) ? p.trim().replace(/\s*[-–]\s*/, ' إلى ') + ' جنيه' : p))(String(f.price || '')), feeTag: f.state === 'estimate' ? 'تقدير' : '', duration: durationFromLabel(f.label), channel: /أونلاين/.test(`${f.label} ${f.price}`) ? 'online' : 'unknown' }
+    // A fee row with no price is a verdict («مفيش تعريفة منشورة») and its sentence is the whole row. The options grid
+    // draws a verdict in the slot where an amount would go, so dropping it here left the row as a label with an empty
+    // box under it: the screen showed a price-shaped hole where the record's own sentence should have been.
+    return { idx, label: shortSpeedLabel(f.label), fee: unconfirmed ? '' : (p => (/^\s*[+]?\d[\d.,]*(\s*[-–]\s*\d[\d.,]*)?\s*$/.test(p) ? p.trim().replace(/\s*[-–]\s*/, ' إلى ') + ' جنيه' : p))(String(f.price || '')), feeTag: f.state === 'estimate' ? 'تقدير' : '', verdict: String(f.verdictText || '').trim(), duration: durationFromLabel(f.label), channel: /أونلاين/.test(`${f.label} ${f.price}`) ? 'online' : 'unknown' }
   })
 }
 // A document entry is either a plain string or {text, condition}. Some research rows carry the condition inside
