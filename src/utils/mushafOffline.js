@@ -178,6 +178,15 @@ export function createMushafRunner(deps = {}) {
   return { getState: snapshot, subscribe, start, stop, watch, autoAllowed, setAutoAllowed }
 }
 
+// The download screen explains itself when the device cannot report a link type: nothing will
+// start by itself, so the person is told why and points at the button. Silent once it is known,
+// and silent when there is nothing left to download.
+export function mushafLinkNoteShown({ known, cachedPages, busy } = {}) {
+  if (known) return false
+  if (busy) return false
+  return !(Number(cachedPages) >= MUSHAF_PAGES)
+}
+
 let singleton = null
 export function mushafRunner() {
   if (!singleton) singleton = createMushafRunner()

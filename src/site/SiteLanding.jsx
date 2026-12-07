@@ -1,8 +1,9 @@
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { HEALTH_FEATURES } from '../utils/features'
 import { liveConfiguration, liveSection } from '../utils/liveControl'
-// Public marketing site (rafeeq web root). Real app screenshots live in /public/landing/screens and
-// are regenerated from the running app, so the site always shows the actual product.
+// Public marketing site (rafeeq web root). App screenshots live in /public/landing/screens. The build does
+// not re-capture them: each one is a single moment, so a screen showing the date, the exchange rate or a
+// countdown is stale the day after it was taken.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark, Lock, ShieldCheck, Share2, ShoppingBag, Sparkles, Star, Train, Users, X } from 'lucide-react'
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
@@ -311,8 +312,9 @@ export default function SiteLanding() {
             <div className="rs-hero-art" aria-hidden="true">
               <div className="rs-hero-glow" />
               <Phone src={heroShot} alt="" className="rs-phone-main" eager />
-              {HEALTH_FEATURES&&liveSection(live,'family').state==='active'?<Phone src={SHOTS.family} alt="" className="rs-phone-back" />:
-                liveSection(live,'worship').state==='active'&&<Phone src={SHOTS.worship} alt="" className="rs-phone-back" />}
+              {/* family.webp is pruned from the landing bundle and worship.webp carries the capture date, so the
+                  back phone is the card screen, which carries neither. */}
+              <Phone src={SHOTS.cards} alt="" className="rs-phone-back" />
             </div>
           </>}
         </div>

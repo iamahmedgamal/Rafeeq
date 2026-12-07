@@ -27,7 +27,9 @@ import {
   mushafDirectImageCandidates,
   surahForPage
 } from '../utils/mushafCache'
-import { allowMushafAutoDownload, getMushafRunState, startMushafRun, stopMushafRun, subscribeMushafRun } from '../utils/mushafOffline'
+import { allowMushafAutoDownload, getMushafRunState, mushafLinkNoteShown, startMushafRun, stopMushafRun, subscribeMushafRun } from '../utils/mushafOffline'
+import { canTellLinkType, subscribeConnection } from '../utils/mushafWifi'
+import MushafLinkNote from './MushafLinkNote'
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import QiblaCard from './QiblaCard'
 import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, getNotificationPermissionState, requestAllNotificationPermissions, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
@@ -187,6 +189,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [cachedCount, setCachedCount] = useState(0)
   const [dlState, setDlState] = useState({ busy: false, done: 0, total: 0, failed: 0 })
   const [runAuto, setRunAuto] = useState(() => getMushafRunState().auto)
+  // Whether this device can say what kind of connection it is on. When it cannot, the download
+  // screen explains itself instead of showing a download that never starts.
+  const [linkKnown, setLinkKnown] = useState(() => canTellLinkType())
+  useEffect(() => subscribeConnection(info => setLinkKnown(info.tells)), [])
 
   // Audio playback state: 'page' = Ayah-by-Ayah starting from current page, 'surah' = Full Surah
   const [reciter, setReciter] = useState(() => ls.get('rafeeq_reciter') || RECITERS[0].id)
@@ -1298,6 +1304,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   : <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">كمّل من هنا</button>}
               </div>
             </div>
+            <MushafLinkNote lang={lang} show={mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })} />
             {cachedCount === 0 && !dlState.busy && (
               <>
                 <p className="mt-2 text-xs leading-5 text-slate-400">حمّل الـ604 صفحة مرة واحدة (يُفضل على واي فاي) واقرأ بعدها من غير نت. لو التحميل اتقطع، دوس نفس الزرار وهيكمّل من حيث وقف — المحفوظ مش بيضيع.</p>

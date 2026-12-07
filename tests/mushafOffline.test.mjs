@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { isOnWifi, readConnection, subscribeConnection } from '../src/utils/mushafWifi.js'
-import { AUTO_OFF_KEY, MUSHAF_PAGES, createMushafRunner } from '../src/utils/mushafOffline.js'
+import { canTellLinkType, isOnWifi, readConnection, subscribeConnection } from '../src/utils/mushafWifi.js'
+import { AUTO_OFF_KEY, MUSHAF_PAGES, createMushafRunner, mushafLinkNoteShown } from '../src/utils/mushafOffline.js'
 import { downloadMushafRange } from '../src/utils/mushafCache.js'
 
 const settle = async (n = 6) => {
@@ -250,4 +250,41 @@ test('the app reads the gate in one place and shows the run', () => {
   const bar = fs.readFileSync(new URL('../src/components/MushafOfflineBar.jsx', import.meta.url), 'utf8')
   assert.ok(bar.includes('run.done') && bar.includes('run.total') && bar.includes('stopMushafRun'))
   assert.equal(MUSHAF_PAGES, 604)
+})
+
+
+test('a device that cannot report a link type is told apart from one that can', () => {
+  for (const type of ['wifi', 'cellular', 'ethernet', 'none', 'bluetooth', 'wimax', 'other']) {
+    assert.equal(canTellLinkType(fakeNav(type)), true, `type ${type} is a real answer`)
+  }
+  // 'unknown' is a reported value that says nothing, and iOS Safari and Firefox report nothing.
+  assert.equal(canTellLinkType(fakeNav('unknown')), false)
+  assert.equal(canTellLinkType(fakeNav('')), false)
+  assert.equal(canTellLinkType({ onLine: true, connection: {} }), false)
+  assert.equal(canTellLinkType({ onLine: true }), false)
+  assert.equal(canTellLinkType(null), false)
+})
+
+test('the "cannot tell" sentence appears only when the device cannot tell and pages are missing', () => {
+  const shown = (known, cachedPages, busy = false) => mushafLinkNoteShown({ known, cachedPages, busy })
+  assert.equal(shown(false, 0), true, 'cannot tell and nothing stored: explain it')
+  assert.equal(shown(false, 120), true, 'cannot tell and a part stored: still explain it')
+  assert.equal(shown(true, 0), false, 'the device can tell: say nothing')
+  assert.equal(shown(true, 120), false)
+  assert.equal(shown(false, MUSHAF_PAGES), false, 'nothing left to download: say nothing')
+  assert.equal(shown(false, 0, true), false, 'a run is in flight: the bar speaks instead')
+})
+
+test('the download card renders that sentence and it is silent when the type is known', () => {
+  const w = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
+  assert.ok(w.includes("import MushafLinkNote from './MushafLinkNote'"))
+  assert.ok(w.includes('mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })'))
+  assert.ok(w.includes('useState(() => canTellLinkType())'), 'the first render already knows')
+  assert.ok(w.includes("subscribeConnection(info => setLinkKnown(info.tells))"), 'and it follows the connection')
+  const note = fs.readFileSync(new URL('../src/components/MushafLinkNote.jsx', import.meta.url), 'utf8')
+  assert.ok(note.includes('if (!show) return null'), 'renders nothing unless it is shown')
+  assert.ok(note.includes('زرار التحميل'), 'points at the download control without naming a technical thing')
+  for (const word of ['connection.type', 'navigator', 'WebView', 'Wi-Fi API']) {
+    assert.ok(!note.includes(word), `the sentence stays free of ${word}`)
+  }
 })

@@ -11,6 +11,14 @@ test('landing hero subtitle has no health or vaccine wording and no build-flag b
   assert.ok(!/HEALTH_FEATURES/.test(line),'hero subtitle must not branch on HEALTH_FEATURES')
   assert.ok(!/تطعيم|ولادك|vaccin|medicine|دواء/i.test(line),'hero subtitle must not mention vaccines or medicine')
 })
+// The hero's back phone used to pick family.webp or worship.webp: the landing bundle prunes family.webp, so it
+// was a broken image, and worship.webp carries the capture date. Neither may come back.
+test('the hero back phone uses no screenshot that is dated or pruned from the landing bundle',()=>{
+  const back=landing.split('\n').find(l=>l.includes('rs-phone-back'))
+  assert.ok(back,'hero back phone present')
+  assert.ok(!/SHOTS\.(family|worship)\b/.test(back),'the back phone must not use a dated screenshot, or one the landing bundle prunes')
+  assert.ok(/SHOTS\.cards\b/.test(back),'the back phone uses the card screen, which carries no live figure')
+})
 test('landing-only build strips family wording from the page head like the Play build',()=>{
   assert.match(vite,/if\(playBuild\|\|landingOnly\)out=out\.replace\('، رعاية الأسرة',''\)/)
 })

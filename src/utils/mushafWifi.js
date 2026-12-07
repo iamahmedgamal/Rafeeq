@@ -14,12 +14,19 @@ export function readConnection(nav) {
     type,
     // Some browsers expose the interface and never fill in the link type. That is not Wi-Fi.
     reported: type !== '',
+    // 'unknown' is a reported value that still says nothing about the link, so it counts as
+    // cannot tell: iOS Safari and Firefox report nothing at all, and a WebView that cannot reach
+    // the platform answers 'unknown'.
+    tells: type !== '' && type !== 'unknown',
     wifi: type === WIFI,
     online: !n || n.onLine !== false
   }
 }
 
 export const isOnWifi = nav => readConnection(nav).wifi
+// False when the device cannot say what kind of connection it is on, which is the case the
+// download screen has to explain instead of looking broken.
+export const canTellLinkType = nav => readConnection(nav).tells
 
 // Fires on every change the platform reports: connection.onchange plus the window
 // online/offline pair. Returns an unsubscribe function.
