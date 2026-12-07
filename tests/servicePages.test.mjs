@@ -14,7 +14,10 @@ execFileSync(process.execPath, [path.join(repo, 'scripts/gen-seo.mjs')], { cwd: 
 const page = id => fs.readFileSync(path.join(out, 'public/services', id, 'index.html'), 'utf8')
 const simple = id => fs.readFileSync(path.join(out, 'public', id, 'index.html'), 'utf8')
 const ids = fs.readdirSync(path.join(out, 'public/services'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name)
-const NO_NUMBERS = 'لم نعرض أرقام المرجع القديم'
+// Two ways a fees slot can carry no figure, and they are not the same page: one says a press report has figures
+// the app shows with their date, the other says no tariff is published anywhere.
+const NO_NUMBERS = 'مفيش تعريفة رسمية منشورة على صفحة الجهة'
+const PRESS_NOTE = 'من تقرير صحفي'
 const services = BUILTIN.filter(s => s && s.id && s.name)
 const slug = s => String(s.id).replace(/[^a-zA-Z0-9-_]/g, '-')
 
@@ -49,17 +52,21 @@ test('the passport page prints the ministry fee rows with the page they were rea
   assert.ok(!fs.readFileSync(path.join(repo, 'src/data/services.js'), 'utf8').includes('الرسم المنشور 705 جنيه'), 'the one-line summary is back in the data and would suppress the rows')
 })
 
-test('a service with no published figure still says why it has none', () => {
+test('a service whose only figures come from a press report says that, with the report date', () => {
   const html = page('id-card')
-  assert.match(html, new RegExp(NO_NUMBERS))
+  assert.match(html, new RegExp(PRESS_NOTE), 'the page does not say where its figures come from')
+  assert.match(html, /بتاريخ \d\d\/\d\d\/\d{4}/, 'the page does not carry the date of the report')
+  assert.doesNotMatch(html, new RegExp(NO_NUMBERS), 'the page claims no tariff exists while the app shows a dated figure')
 })
 
 test('no page both disclaims its numbers and shows them', () => {
   for (const s of services) {
     const html = page(slug(s))
     const publishable = (Array.isArray(s.fees) ? s.fees : []).some(f => f && (f.state === 'current' || f.state === 'undated') && String(f.price || '').trim())
+    const pressRows = (Array.isArray(s.fees) ? s.fees : []).filter(f => f && String(f.price || '').trim() && (f.state === 'reported' || f.state === 'unofficial' || f.sourceKind === 'news'))
     const showsNumbers = publishable || String(s.feesLine || '').trim()
-    assert.equal(html.includes(NO_NUMBERS), !showsNumbers, s.id + ': disclaimer and published figures disagree')
+    assert.equal(html.includes(NO_NUMBERS) || html.includes(PRESS_NOTE), !showsNumbers, s.id + ': the fees slot and the published figures disagree')
+    if (!showsNumbers) assert.equal(html.includes(PRESS_NOTE), pressRows.length > 0, s.id + ': the page does not say what its fees slot actually holds')
   }
 })
 

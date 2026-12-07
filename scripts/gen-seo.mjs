@@ -80,7 +80,16 @@ function feesSection(s) {
   const rows = publishedFeeRows(s)
   const line = String(s.feesLine || '').trim()
   if (!rows.length && line) return `<h2>الرسوم</h2><p>${esc(line)}</p>`
-  if (!rows.length) return '<h2>الرسوم</h2><p>غير مؤكدة في هذه الصفحة. لم نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية.</p>'
+  // A page with no publishable row must not read as "we have nothing": when the app carries figures from a press
+  // report, this page says that, with the report's date, instead of disclaiming the work. The number itself stays
+  // off the public page, because a press figure printed here would read as a tariff.
+  const press = all.filter(f => f && String(f.price || '').trim() && (f.state === 'reported' || f.state === 'unofficial' || f.sourceKind === 'news'))
+  if (!rows.length && press.length) {
+    const dates = [...new Set(press.map(f => String(f.sourceDate || '').trim()).filter(Boolean))].sort()
+    const when = dates.length ? ` بتاريخ ${dates.map(dmy).join(' و')}` : ''
+    return `<h2>الرسوم</h2><p>مفيش أرقام رسمية منشورة على صفحة الجهة. اللي في التطبيق أرقام من تقرير صحفي${when}، ومكتوب عليها إنها غير رسمية، ومش بنعرضها هنا كتعريفة. راجع الجهة الرسمية قبل الدفع.</p>`
+  }
+  if (!rows.length) return '<h2>الرسوم</h2><p>مفيش تعريفة رسمية منشورة على صفحة الجهة، وملناش نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية قبل الدفع.</p>'
   // A row can name the page it was read from. When it does, that page is the one the slot links and the one the
   // read date belongs to: the record's own review date can be older than the reading of the fee page.
   const feeSource = rows.map(f => String((f && f.source) || '')).find(u => isValidHttpsUrl(u)) || ''

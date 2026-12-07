@@ -21,7 +21,11 @@ test('all generated service guides print only published figures and keep referen
     const line=String(service.feesLine||'').trim()
     const published=(service.fees||[]).filter(f=>f&&(f.state==='current'||f.state==='undated')&&String(f.price||'').trim())
     // The fees slot prints figures only where a published reference names them, and otherwise says it has none.
-    assert.equal(html.includes('غير مؤكدة في هذه الصفحة'),!line&&!published.length,service.id)
+    // The no-figure sentence changed shape: it now names what is missing (no official tariff on the
+    // authority's page) instead of disclaiming the slot. The guarantee is the same one, so the
+    // assertion names the meaning rather than one wording.
+    const saysNoFigure=html.includes('مفيش تعريفة رسمية منشورة على صفحة الجهة')||html.includes('مفيش أرقام رسمية منشورة على صفحة الجهة')
+    assert.equal(saysNoFigure,!line&&!published.length,service.id)
     for(const fee of service.fees||[]){
       const row=`<li>${fee.label}: ${fee.price}</li>`
       if(line)continue
