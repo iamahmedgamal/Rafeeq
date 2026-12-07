@@ -813,6 +813,10 @@ html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
 @keyframes chew{0%,100%{transform:translateX(-.8px)}50%{transform:translateX(.8px)}}
 /* Dashboard: dark page edge and scrollbar, no white strip at the corner. */
 :root:has(.rf-admin-shell) { color-scheme: dark; background-color: #0a1a1c; }
+/* The public website is a dark surface end to end. Declaring it here keeps the browser's own
+   chrome (scrollbars, overscroll, native controls) dark instead of light under a dark page. */
+:root:has(.rs-site) { color-scheme: dark; background-color: #061418; }
+:root:has(.rs-site) body { background-color: #061418; }
 
 /* Admin dark restyle (concept approved by Ahmed, Dec 3 19:36 preview, "نفذ"): deep navy,
    glass cards, 20px corners, cyan/violet glow. Style only: no data, layout or logic changes.

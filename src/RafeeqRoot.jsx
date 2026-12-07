@@ -29,7 +29,7 @@ function useTheme(){
       root.classList.toggle('dark',dark)
       root.classList.toggle('amoled',theme==='amoled')
       // status bar / browser chrome follows the surface
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='amoled'?'#000000':dark?'#091D20':'#F4F7F5')
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content',document.querySelector('.rs-site')?'#061418':theme==='amoled'?'#000000':dark?'#091D20':'#F4F7F5')
     }
     apply();if(!isAdminPreview()){try{localStorage.setItem('theme',theme)}catch{}}
     if(theme==='system'&&mq){mq.addEventListener?.('change',apply);return()=>mq.removeEventListener?.('change',apply)}
