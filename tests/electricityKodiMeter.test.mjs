@@ -40,12 +40,24 @@ test('electricity-tariff keeps every household fee line and appends the code met
   assert.ok(last.label.includes('عداد كودي'))
   assert.ok(last.price.includes('2.74'))
   assert.ok(last.price.includes('274'))
-  assert.equal(last.state,'current')
+  // The April 2026 table carries no update date, so the code-meter row is a dated read, not a current figure.
+  assert.equal(last.state,'undated','a figure from a page with no update date must not be marked current')
+  // Every household tier and every customer-service line must still be there, not merely the two spot-checked above.
+  for(const tier of ['0 إلى 50','51 إلى 100','101 إلى 200','201 إلى 350','351 إلى 650','650 وحتى 1000','أكثر من 1000'])assert.ok(row.fees.some(f=>f.label.includes(tier)),'the tier is missing from the fee table: '+tier)
+  assert.equal(row.fees.filter(f=>f.label.includes('رسم خدمة العملاء')).length,8,'the customer-service ladder lost a band')
 })
 
-test('the electricity note carries no published rate and the fees slot carries the flat price',()=>{
-  // One place for a number: the note states no price at all, and the fees slot states the flat one.
-  for(const rate of ['68','78','95','155','195','210','258','274','2.74'])assert.ok(!row.note.includes(rate),'the note repeats the published figure '+rate)
+test('the electricity note carries all sixteen rates as a ladder and still says the app computes no bill',()=>{
+  // Inverted with the ladder: the note now carries the published rates in the page's own block wording, because
+  // the tariff list hides any row that does not open with a pound amount. The guard protects the ladder and the limit.
+  const ladder=row.note.split('\n').filter(l=>l.trim().startsWith('•'))
+  assert.ok(ladder.length>=11,'the note lost its rate ladder: '+ladder.length+' bullet lines')
+  for(const ar of ['٦٨','٧٨','٩٥','١٥٥','١٩٥','٢١٠','٢٥٨','٢٧٤'])assert.ok(row.note.includes(ar),'the ladder lost the published rate '+ar)
+  // the block structure is what a band label would destroy: a rate on a slice, not on the whole band
+  assert.ok(/أول 200 ك\.و\.س/.test(row.note),'the ladder lost the wording that 95 piastres applies to the first 200, not the whole band')
+  assert.ok(/من صفر إلى 1000/.test(row.note),'the ladder lost the above-650 block wording')
+  assert.ok(/مش بيحسب فاتورة ولا إجمالي/.test(row.note),'the note no longer says the app computes no bill and no total')
+  assert.ok(/اشتراك شهري ثابت مش رسم خدمة/.test(row.note),'the note no longer says the customer-service charge is a subscription, not a fee')
   const html=readFileSync(new URL('../public/services/electricity-tariff/index.html',import.meta.url),'utf8')
   const start=html.indexOf('<h2>الرسوم</h2>'),slot=html.slice(start,html.indexOf('</ul>',start))
   assert.ok(start>-1&&slot.length,'the fees slot is missing from the generated page')
@@ -59,7 +71,9 @@ test('the electricity note carries no published rate and the fees slot carries t
   assert.ok(row.unresolvedFields.includes('november-2026-kodi-reduction'))
   assert.ok(row.unresolvedFields.includes('august-2026-increase'))
   assert.equal(row.checkedAt,'2026-12-05')
-  assert.ok(row.extraSources.includes('https://egyptera.org/ar/TarrifApril2026.aspx'))
+  // The Arabic tariff path returns 404 today; it stays out of the sources and the note records why.
+  assert.ok(!row.extraSources.includes('https://egyptera.org/ar/TarrifApril2026.aspx'),'the removed arabic path is back in the sources')
+  assert.ok(/404/.test(row.note),'the note does not record that the arabic path returns 404')
   assert.ok(row.extraSources.includes('https://egyptera.org/ar/FAQ.aspx'))
 })
 

@@ -26,16 +26,21 @@ test('the electricity page states the published tariff instead of saying it show
   assert.doesNotMatch(html, new RegExp(NO_NUMBERS), 'the fees slot still claims it shows no figures')
   assert.match(html, /تعريفة أبريل 2026/)
   assert.match(html, /68 قرشًا للك\.و\.س/, 'the first residential tier is missing')
-  assert.match(html, /قرأناه في 05\/12\/2026/, 'the fees slot does not carry the read date')
+  assert.match(html, /قرأناه في \d{2}\/\d{2}\/\d{4}/, 'the fees slot does not carry the read date')
   assert.match(html, /egyptera\.org/, 'the fees slot does not link its source')
-  assert.match(html, /مش منشور على موقعها/, 'the fees slot does not say later changes are unpublished')
+  // The page states the tariff now; what it must still say is that the source page itself carries no date.
+  assert.match(html, /الصفحة نفسها مش مؤرخة/, 'the fees slot no longer says the source page is undated')
+  // every one of the sixteen lines reaches the generated page, not only the two spot-checked
+  const feesStart = html.indexOf('<h2>الرسوم</h2>')
+  const feeItems = html.slice(feesStart, html.indexOf('</ul>', feesStart)).split('<li>').length - 1
+  assert.equal(feeItems, 16, 'the generated page lost fee lines: ' + feeItems)
 })
 
 test('the fees source line closes the list, under the numbers it vouches for', () => {
   const html = page('electricity-tariff')
   const fees = html.indexOf('<h2>الرسوم</h2>')
   const listEnd = html.indexOf('</ul>', fees)
-  const source = html.indexOf('قرأناه في 05/12/2026', fees)
+  const source = html.indexOf('قرأناه في ', fees)
   assert.ok(listEnd > fees && source > listEnd, 'the source line is not below the fee list')
   assert.doesNotMatch(html.slice(fees, listEnd), /قرأناه في/, 'the source line is still above the numbers')
   assert.doesNotMatch(html, /مسجلة في/, 'the page still says the source was «مسجلة في», which reads as the page being saved')
