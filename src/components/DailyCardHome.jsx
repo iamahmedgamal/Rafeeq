@@ -73,8 +73,8 @@ export default function DailyCardHome({config,lang='ar',openCard,titleHidden=fal
   return <section className={wrap}>
     <h2 dir="auto" className={titleHidden?'sr-only':'mb-2 text-lg font-extrabold'}>{card.title}</h2>
     <div className="flex flex-wrap items-center gap-3">
-      {openCard?<button type="button" onClick={()=>openCard(card.id)} className="rf-tap rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white">{label}</button>:
-        <a href={`?card=${encodeURIComponent(card.id)}&lang=${lang}`} className="rf-tap rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white">{label}</a>}
+      {openCard?<button type="button" onClick={()=>openCard(card.id)} className="rf-tap rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white dark:border dark:border-brand-light">{label}</button>:
+        <a href={`?card=${encodeURIComponent(card.id)}&lang=${lang}`} className="rf-tap rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white dark:border dark:border-brand-light">{label}</a>}
       {openCard&&isNative()&&config?.daily?.notices&&<button type="button" disabled={working} aria-pressed={enabled} onClick={toggle} className="text-sm underline">{enabled?(en?'Turn off reminder':'اقفل تذكير البطاقة'):(en?'Remind me':'فكّرني بالبطاقة')}</button>}
     </div>
     {openCard&&enabled&&config?.daily?.notices&&<details className="mt-3 text-sm">
