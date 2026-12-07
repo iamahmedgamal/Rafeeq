@@ -11,25 +11,42 @@ const str = v => (v == null ? '' : String(v))
 const pair = s => ({ travelDate: str(s && s.travelDate), fetchedAt: str(s && s.fetchedAt), fetchedFrom: str(s && s.fetchedFrom), fetchedTo: str(s && s.fetchedTo) })
 const same = (a, b) => a.travelDate === b.travelDate && a.fetchedAt === b.fetchedAt
 
+// The bus side is not one set any more: it is one set per travel date, and the picker chooses the
+// date before the origin. This reads them in the index's own order and never invents a set.
+export function busSets (index) {
+  const b = (index && index.buses) || {}
+  const dates = Array.isArray(b.dates) ? b.dates : []
+  const sets = b.sets || {}
+  return dates
+    .filter(d => sets[d] && sets[d].travelDate)
+    .map(d => ({ ...pair(sets[d]), date: d, total: Number(sets[d].total) || 0 }))
+}
+
 export function priceSets (index) {
   const meta = (index && index.meta) || {}
   const sets = meta.sets || {}
-  // Buses fall back to the scalar pair: the scalar pair IS the bus pair.
-  const buses = pair(sets.buses).travelDate
-    ? pair(sets.buses)
-    : { travelDate: str(meta.travelDateBuses || meta.travelDate), fetchedAt: str(meta.fetchedAtBuses || meta.fetchedAt), fetchedFrom: '', fetchedTo: '' }
+  const dated = busSets(index)
+  // Buses fall back to the scalar pair: the scalar pair IS the first bus set's pair.
+  const buses = dated.length
+    ? { travelDate: dated[0].travelDate, fetchedAt: dated[0].fetchedAt, fetchedFrom: dated[0].fetchedFrom, fetchedTo: dated[0].fetchedTo }
+    : pair(sets.buses).travelDate
+      ? pair(sets.buses)
+      : { travelDate: str(meta.travelDateBuses || meta.travelDate), fetchedAt: str(meta.fetchedAtBuses || meta.fetchedAt), fetchedFrom: '', fetchedTo: '' }
   // Trains never fall back to the scalar pair. An empty pair means "not dated", and the
   // component then makes no date claim rather than an untrue one.
   const trains = pair(sets.trains).travelDate
     ? pair(sets.trains)
     : { travelDate: str(meta.travelDateTrains), fetchedAt: str(meta.fetchedAtTrains), fetchedFrom: '', fetchedTo: '' }
-  return { buses, trains, disagree: !same(buses, trains) }
+  return { buses, trains, disagree: !same(buses, trains), busesDates: dated }
 }
 
-export function priceDatesFor (index, kind) {
+// travelDate picks one of the bus sets. Without it the first set is the answer, so every existing
+// caller keeps working; a date the index does not carry is ignored rather than rendered as blank.
+export function priceDatesFor (index, kind, travelDate) {
   const sets = priceSets(index)
-  const own = kind === 'train' ? sets.trains : sets.buses
-  return { ...own, kind: kind === 'train' ? 'train' : 'bus', disagree: sets.disagree, buses: sets.buses, trains: sets.trains }
+  const picked = kind === 'train' ? null : sets.busesDates.find(x => x.date === travelDate)
+  const own = kind === 'train' ? sets.trains : (picked || sets.buses)
+  return { ...own, kind: kind === 'train' ? 'train' : 'bus', disagree: sets.disagree, buses: sets.buses, trains: sets.trains, dates: sets.busesDates }
 }
 
 // The read date(s) a section may print. from/to fall back to fetchedAt when a set does not carry a
@@ -43,7 +60,7 @@ export function readRange (dates) {
 
 // The localStorage version key. It must differ between two sets that carry different dates,
 // otherwise one set's cached rows can be served under the other set's date line.
-export function snapshotKey (index, kind) {
-  const d = priceDatesFor(index, kind)
+export function snapshotKey (index, kind, travelDate) {
+  const d = priceDatesFor(index, kind, travelDate)
   return d.travelDate + '|' + readRange(d).from + '|' + readRange(d).to
 }

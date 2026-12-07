@@ -24,27 +24,43 @@ test('the two sets really do disagree in this snapshot, so the rule has teeth', 
 
 test('every set the index carries is covered by priceSets', () => {
   const s = priceSets(idx)
-  for (const key of Object.keys(idx.meta.sets)) {
+  for (const key of ['buses', 'trains']) {
     assert.equal(s[key].travelDate, idx.meta.sets[key].travelDate, key)
     assert.equal(s[key].fetchedAt, idx.meta.sets[key].fetchedAt, key)
   }
+  // the per-date bus pairs are the same pairs the sets themselves carry
+  for (const d of idx.buses.dates) {
+    const pair = s.busesDates.find(x => x.date === d)
+    assert.ok(pair, d)
+    assert.equal(pair.travelDate, idx.meta.sets.busesByDate[d].travelDate, d)
+    assert.equal(pair.fetchedAt, idx.meta.sets.busesByDate[d].fetchedAt, d)
+  }
 })
 
-test('the read range matches the read dates actually in the chunks', () => {
-  for (const [mode, key] of [['train', 'trains'], ['bus', 'buses']]) {
-    const rows = load(mode, idx[key].origins)
-    const dates = [...new Set(rows.map(r => String(r.priceFetchedAt)))].sort()
-    const rr = readRange(priceDatesFor(idx, mode === 'train' ? 'train' : 'bus'))
-    assert.equal(rr.from, dates[0], mode + ' first read date')
-    assert.equal(rr.to, dates[dates.length - 1], mode + ' last read date')
-    assert.equal(rr.single, dates.length === 1, mode + ' single vs range')
+test('the read range matches the read dates actually in each set\'s own chunks', () => {
+  const sets = [['train', idx.trains.origins, priceDatesFor(idx, 'train')], ...idx.buses.dates.map(d => ['bus', idx.buses.sets[d].origins, priceDatesFor(idx, 'bus', d)])]
+  for (const [mode, origins, dates] of sets) {
+    const rows = load(mode, origins)
+    const read = [...new Set(rows.map(r => String(r.priceFetchedAt)))].sort()
+    const rr = readRange(dates)
+    assert.equal(rr.from, read[0], mode + ' first read date')
+    assert.equal(rr.to, read[read.length - 1], mode + ' last read date')
+    assert.equal(rr.single, read.length === 1, mode + ' single vs range')
   }
 })
 
 test('a single-dated set prints one date, never a range of one', () => {
-  const rr = readRange(priceDatesFor(idx, 'bus'))
+  const one = { meta: { sets: { buses: { travelDate: '2026-12-02', fetchedAt: '2026-11-30' } } } }
+  const rr = readRange(priceDatesFor(one, 'bus'))
   assert.equal(rr.single, true)
   assert.equal(rr.from, rr.to)
+})
+
+test('the 07/12 bus set is read across two days, so it says a range and not one date', () => {
+  const rr = readRange(priceDatesFor(idx, 'bus'))
+  assert.equal(rr.single, false)
+  assert.equal(rr.from, '2026-12-05')
+  assert.equal(rr.to, '2026-12-06')
 })
 
 test('a set read on three or more dates reports a range covering all of them', () => {

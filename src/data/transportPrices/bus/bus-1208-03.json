@@ -1,0 +1,32 @@
+[
+ {
+  "id": "egypt-bus-x-x-x-2026-12-08-61c14f",
+  "operator": "Egypt Bus",
+  "origin": "سفاجا / سفاجا",
+  "originAr": "سفاجا",
+  "destination": "الغردقة",
+  "destinationAr": "الغردقة",
+  "serviceClass": "فرست كلاس",
+  "startFrom": 120.0,
+  "departureCount": 1,
+  "earliestDeparture": "02:00 صباحًا",
+  "priceTravelDate": "2026-12-08",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://eg-bus.com/master/tripcity?from_city_id=38&to_city_id=36&trip_date=2026-12-07"
+ },
+ {
+  "id": "egypt-bus-x-x-x-2026-12-08-18fc7a",
+  "operator": "Egypt Bus",
+  "origin": "سفاجا / سفاجا",
+  "originAr": "سفاجا",
+  "destination": "السويس",
+  "destinationAr": "السويس",
+  "serviceClass": "فرست كلاس",
+  "startFrom": 400.0,
+  "departureCount": 1,
+  "earliestDeparture": "02:00 صباحًا",
+  "priceTravelDate": "2026-12-08",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://eg-bus.com/master/tripcity?from_city_id=38&to_city_id=135&trip_date=2026-12-07"
+ }
+]

@@ -858,5 +858,61 @@
   "startFrom": 400,
   "earliestDeparture": "08:00",
   "departureCount": 1
+ },
+ {
+  "id": "on-time-bus-x-x-noclass-2026-12-07-5c447d",
+  "operator": "On Time Bus",
+  "origin": "الجيزة / الجيزة",
+  "originAr": "الجيزة",
+  "destination": "الاقصر / الاقصر",
+  "destinationAr": "الاقصر",
+  "startFrom": 350.0,
+  "departureCount": 1,
+  "earliestDeparture": "21:45 مساء",
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://ontime-bus.com/search?stFrom=105&stTo=151&findDate=07-12-2026&radio=one"
+ },
+ {
+  "id": "on-time-bus-x-x-noclass-2026-12-07-ddfabd",
+  "operator": "On Time Bus",
+  "origin": "الجيزة / الجيزة",
+  "originAr": "الجيزة",
+  "destination": "قفط / قفط",
+  "destinationAr": "قفط",
+  "startFrom": 350.0,
+  "departureCount": 1,
+  "earliestDeparture": "21:45 مساء",
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://ontime-bus.com/search?stFrom=105&stTo=153&findDate=07-12-2026&radio=one"
+ },
+ {
+  "id": "on-time-bus-x-x-noclass-2026-12-07-602e28",
+  "operator": "On Time Bus",
+  "origin": "الجيزة / الجيزة",
+  "originAr": "الجيزة",
+  "destination": "قنا / قنا",
+  "destinationAr": "قنا",
+  "startFrom": 350.0,
+  "departureCount": 1,
+  "earliestDeparture": "21:45 مساء",
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://ontime-bus.com/search?stFrom=105&stTo=152&findDate=07-12-2026&radio=one"
+ },
+ {
+  "id": "on-time-bus-x-x-noclass-2026-12-07-bdfeac",
+  "operator": "On Time Bus",
+  "origin": "الجيزة / الجيزة",
+  "originAr": "الجيزة",
+  "destination": "قوص(كوبرى المخزن ) / قوص",
+  "destinationAr": "قوص(كوبرى المخزن )",
+  "startFrom": 350.0,
+  "departureCount": 1,
+  "earliestDeparture": "21:45 مساء",
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://ontime-bus.com/search?stFrom=105&stTo=154&findDate=07-12-2026&radio=one"
  }
 ]

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "egypt-bus-x-x-x-2026-12-08-889fcc",
+  "operator": "Egypt Bus",
+  "origin": "الغردقة / الفيروز",
+  "originAr": "الغردقة",
+  "destination": "بني سويف",
+  "destinationAr": "بني سويف",
+  "serviceClass": "بولمان",
+  "startFrom": 305.0,
+  "departureCount": 1,
+  "earliestDeparture": "12:10 صباحًا",
+  "priceTravelDate": "2026-12-08",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://eg-bus.com/master/tripcity?from_city_id=36&to_city_id=60&trip_date=2026-12-07"
+ },
+ {
+  "id": "egypt-bus-x-x-x-2026-12-08-d8fefe",
+  "operator": "Egypt Bus",
+  "origin": "الغردقة / الغردقة",
+  "originAr": "الغردقة",
+  "destination": "السويس",
+  "destinationAr": "السويس",
+  "serviceClass": "فرست كلاس",
+  "startFrom": 330.0,
+  "departureCount": 1,
+  "earliestDeparture": "03:00 صباحًا",
+  "priceTravelDate": "2026-12-08",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://eg-bus.com/master/tripcity?from_city_id=36&to_city_id=135&trip_date=2026-12-07"
+ },
+ {
+  "id": "egypt-bus-x-x-x-2026-12-08-ab4e02",
+  "operator": "Egypt Bus",
+  "origin": "الغردقة / الغردقة",
+  "originAr": "الغردقة",
+  "destination": "مرسي علم",
+  "destinationAr": "مرسي علم",
+  "serviceClass": "فرست كلاس",
+  "startFrom": 260.0,
+  "departureCount": 1,
+  "earliestDeparture": "06:00 صباحًا",
+  "priceTravelDate": "2026-12-08",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://eg-bus.com/master/tripcity?from_city_id=36&to_city_id=39&trip_date=2026-12-07"
+ },
+ {
+  "id": "egypt-bus-x-x-x-2026-12-08-48571f",
+  "operator": "Egypt Bus",
+  "origin": "الغردقة / الفيروز",
+  "originAr": "الغردقة",
+  "destination": "مرسي علم",
+  "destinationAr": "مرسي علم",
+  "serviceClass": "فرست كلاس",
+  "startFrom": 260.0,
+  "departureCount": 1,
+  "earliestDeparture": "05:45 صباحًا",
+  "priceTravelDate": "2026-12-08",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://eg-bus.com/master/tripcity?from_city_id=36&to_city_id=39&trip_date=2026-12-07"
+ }
+]

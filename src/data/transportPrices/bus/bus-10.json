@@ -518,5 +518,35 @@
   "startFrom": 360,
   "earliestDeparture": "22:41",
   "departureCount": 1
+ },
+ {
+  "id": "horus-x-x-premium-2026-12-07-0c6964",
+  "operator": "Horus",
+  "origin": "السادس من اكتوبر",
+  "originAr": "السادس من اكتوبر",
+  "destination": "القاهرة",
+  "destinationAr": "القاهرة",
+  "serviceClass": "Premium",
+  "startFrom": 420.0,
+  "departureCount": 1,
+  "earliestDeparture": "07:00 صباحا",
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://horustrans.com/BookingSearch?from=82&to=1&travelDate=2026-12-07&travelBackDate="
+ },
+ {
+  "id": "horus-x-x-smart-2026-12-07-f24488",
+  "operator": "Horus",
+  "origin": "السادس من اكتوبر",
+  "originAr": "السادس من اكتوبر",
+  "destination": "سوهاج",
+  "destinationAr": "سوهاج",
+  "serviceClass": "Smart",
+  "startFrom": 375.0,
+  "departureCount": 1,
+  "earliestDeparture": "11:00 مساء",
+  "priceTravelDate": "2026-12-07",
+  "priceFetchedAt": "2026-12-06",
+  "sourceUrl": "https://horustrans.com/BookingSearch?from=82&to=44&travelDate=2026-12-07&travelBackDate="
  }
 ]
