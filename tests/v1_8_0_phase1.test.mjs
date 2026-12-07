@@ -117,7 +117,13 @@ test('V1.8.0 Full Suite: Automation Center (8 jobs), Controlled Radar Workflow, 
   assert.ok(commAdminSrc.includes('points_knowledge_stage') && !commAdminSrc.includes("collection(db, 'familyTips')") && !commAdminSrc.includes('customFaqs'))
 
   const radarSrc = fs.readFileSync(new URL('../src/AdminRadar.jsx', import.meta.url), 'utf8')
-  assert.ok(radarSrc.includes('rollbackSnapshot') && radarSrc.includes('تسجيل ومقارنة تحديث على مصلحة قائمة'),'the before/after comparison form is on the radar screen, in Arabic')
+  // What the form has to do, not the words of its heading: a heading is copy someone may reword, and a test that
+  // pins it turns a wording change into a red suite. The gov section carries a before/after form whose two fields
+  // hold the old and the new value and whose submit stages the change for review.
+  assert.ok(radarSrc.includes('rollbackSnapshot'))
+  assert.match(radarSrc, /onSubmit=\{stageChange\}/, 'the before/after form submits a staged change')
+  assert.match(radarSrc, /previousInfo: e\.target\.value/, 'and it holds the before value')
+  assert.match(radarSrc, /newInfo: e\.target\.value/, 'and the after value')
 
   const transitSrc = fs.readFileSync(new URL('../src/components/Transit.jsx', import.meta.url), 'utf8')
   const metroSummarySrc = fs.readFileSync(new URL('../src/components/MetroRouteSummary.jsx', import.meta.url), 'utf8')
