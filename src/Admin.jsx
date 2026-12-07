@@ -1,5 +1,6 @@
 import AdminAudio from './admin/AdminAudio'
 import {LAUNCH_CUTOFF_DATE,LAUNCH_CUTOFF_ISO,sinceLaunch} from './admin/launchCutoff.js'
+import { inviteCodeText, matchedInvitesText } from './admin/user360Copy.js'
 import {requireMetricCount} from './admin/metricCounts'
 import { readAdminApp } from './admin/adminApps'
 import { dmyTime } from './utils/dateFormat.js'
@@ -713,7 +714,7 @@ function AdminSession({s}){
         {user360&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4" onClick={closeUserPanel}>
       <div ref={userPanelRef} role="dialog" aria-modal="true" aria-label="ملف المستخدم" className="w-full max-w-4xl max-h-[92vh] overflow-y-auto space-y-4 rounded-3xl bg-white p-3 sm:p-5 text-right shadow-2xl dark:bg-night-2" onClick={e=>e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3 border-b border-softgray pb-2 dark:border-night-line">
-          <div className="min-w-0"><h3 className="font-extrabold text-base">ملف المستخدم: {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="break-all text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {user360.cp?.referralCode||'—'} · مدعو من: {user360.cp?.referredBy||'مباشر'} · دعوات مطابقة في العينة: {d.profilesLoaded?(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length:'—'}</p>
+          <div className="min-w-0"><h3 className="font-extrabold text-base">ملف المستخدم: {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="break-all text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {inviteCodeText(user360.cp)} · مدعو من: {user360.cp?.referredBy||'مباشر'} · دعوات مطابقة في العينة: {matchedInvitesText(d.profilesLoaded,(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length)}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
             <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">النقاط: {user360.cp?.points??'—'}</span>
             <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المشاركات في العينة: {postsStatus==='ready'?u360Posts.length:'—'}</span>

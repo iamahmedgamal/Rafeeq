@@ -82,6 +82,6 @@ export function breakdown(items, keyFn, labels = {}) {
   return [...m].map(([k, value]) => ({ key: k, label: labels[k] || k, value })).sort((a, b) => b.value - a.value)
 }
 
-export const PLATFORM_LABELS = { android: 'Android', ios: 'iPhone', desktop: 'كمبيوتر', web: 'متصفح' }
+export const PLATFORM_LABELS = { android: 'Android', ios: 'iPhone', desktop: 'كمبيوتر', web: 'متصفح', pwa: 'متصفح مثبّت', unknown: 'غير معروف' }
 
 export function pct(a, b) { return b ? Math.round((a / b) * 100) : 0 }

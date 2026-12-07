@@ -57,8 +57,10 @@ test('report exports include aggregate totals and exclude personal fields', () =
 })
 
 test('summary CSV rows allowlist attributes and discard free text and identifiers', () => {
-  assert.deepEqual(publicUserRow({ provider: 'anonymous', platform: 'web', appVersion: '2.8.0', uid: 'secret' }), ['anonymous', 'web', '2.8.0'])
-  assert.deepEqual(publicUserRow({ provider: 'email@example.test', platform: 'custom platform', appVersion: 'secret' }), ['', '', ''])
+  // The provider and platform ids now have their own columns beside the readable words (see USER_EXPORT_HEADERS); the
+  // rule this test protects is unchanged: free text and anything off the allowlist is still discarded.
+  assert.deepEqual(publicUserRow({ provider: 'anonymous', platform: 'web', appVersion: '2.8.0', uid: 'secret' }), ['زائر بدون حساب', 'anonymous', 'متصفح', 'web', '2.8.0'])
+  assert.deepEqual(publicUserRow({ provider: 'email@example.test', platform: 'custom platform', appVersion: 'secret' }), ['', '', '', '', ''])
   assert.deepEqual(publicPaymentRow({ plan: 'شهري', method: 'instapay', amount: 50, currency: 'EGP', status: 'activated', txRef: 'private' }), ['شهري', 'instapay', 50, 'EGP', 'activated'])
   assert.deepEqual(publicTicketRow({ status: 'closed', text: 'private' }), ['closed'])
 })

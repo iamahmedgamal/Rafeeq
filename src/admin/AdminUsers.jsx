@@ -2,7 +2,7 @@ import {sourceHasData, sourceMessage} from './sourceStatus'
 import { loadedShareFoot, totalFoot } from './userStatsFoot.js'
 import {dmyTime} from '../utils/dateFormat.js'
 import UserDirectory from './UserDirectory.jsx'
-import { publicUserRow } from './reportExport'
+import { USER_EXPORT_HEADERS, publicUserRow } from './reportExport'
 import { catalogSearchKey } from '../utils/catalogBrowse'
 import { useMemo, useState } from 'react'
 import { Download, Search } from 'lucide-react'
@@ -75,7 +75,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   return (
     <div>
       <PageHeader title="المستخدمون" subtitle="كل سجلات الحساب: المسجّلين والزوار بدون حساب. اضغط على أي صف لعرض ملفه."
-        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, ['طريقة التسجيل','نظام جهاز آخر دخول','الإصدار'], filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
+        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS, filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
       <div className="mt-4"><SummaryStrip summary={summary} state={summaryState} onRetry={reloadSummary} /></div>
       <Card className="mt-4" pad={false}>
         <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
@@ -102,7 +102,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
             </div>
           </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} />}
       </Card>
-      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">أحدث 1000 سجل له آخر ظهور. الطريقة المحفوظة مش كل طرق حسابات الدخول ولا تاريخ التسجيل. اضغط على أي صف لعرض ملفه.</p></details>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">أحدث 1000 سجل بأول ظهور بعد تاريخ الإطلاق؛ السجلات الأقدم من الإطلاق مش في الجدول. الطريقة المحفوظة مش كل طرق حسابات الدخول. اضغط على أي صف لعرض ملفه.</p></details>
       <div className="mt-4">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />
