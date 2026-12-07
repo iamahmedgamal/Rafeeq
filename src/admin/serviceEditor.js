@@ -2,7 +2,7 @@ import { serviceReviewStatus } from './serviceReviewStatus.js'
 import { isValidHttpsUrl } from '../utils/dataValidation.js'
 import { channelBadge } from '../utils/serviceTemplate.js'
 import { mergeServiceCatalog } from '../utils/serviceCatalog.js'
-export const EMPTY_SERVICE_FORM={name:'',nameEn:'',online:'',channel:'',channelNote:'',where:'',office:'',duration:'',warning:'',sourceNote:'',sources:'',options:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
+export const EMPTY_SERVICE_FORM={name:'',nameEn:'',online:'',channel:'',channelNote:'',where:'',office:'',duration:'',warning:'',sourceNote:'',sources:'',options:'',docs:'',steps:'',fees:'',link:'',note:'',source:'',verdictLabel:'',verdictText:'',verdictSource:''}
 // The researched fields used to be a bundled layer the dashboard could not touch. They are catalogue fields now, and
 // they are edited as text in the same shape the fee rows already use. Nothing is invented: a row whose label, amount,
 // duration and channel are unchanged keeps the source and the state it already carried; a row that changed drops to
@@ -71,7 +71,10 @@ export function serviceEditorBaseline(builtinRow,remoteData){
  return mergeServiceCatalog([builtinRow],[remoteData])[0]||{...builtinRow}
 }
 
-export const serviceForm=row=>Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,key==='fees'?pricedFees(row).map(f=>`${f.label}:${f.price}`).join('\n'):key==='options'?optionsText(row?.options):key==='sources'?sourcesText(row?.sources):['docs','steps'].includes(key)?(row?.[key]||[]).join('\n'):key==='source'?row?.contentEdit?.sourceUrl||row?.contentEdit?.source||row?.source||'':row?.[key]||'']))
+// A verdict row («مفيش تعريفة منشورة») is edited in its own three fields, not in the priced box, so the form loads it
+// from the row the record already carries. Only the first one is loaded: the editor writes one verdict per save.
+const firstVerdict=row=>(Array.isArray(row?.fees)?row.fees:[]).find(entry=>entry&&typeof entry==='object'&&!Array.isArray(entry)&&String(entry.price??'').trim()==='')||null
+export const serviceForm=row=>{const verdict=firstVerdict(row);return Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,key==='fees'?pricedFees(row).map(f=>`${f.label}:${f.price}`).join('\n'):key==='verdictLabel'?verdict?.label||'':key==='verdictText'?verdict?.verdictText||'':key==='verdictSource'?verdict?.source||verdict?.sourceUrl||verdict?.verdictSource||'':key==='options'?optionsText(row?.options):key==='sources'?sourcesText(row?.sources):['docs','steps'].includes(key)?(row?.[key]||[]).join('\n'):key==='source'?row?.contentEdit?.sourceUrl||row?.contentEdit?.source||row?.source||'':row?.[key]||'']))}
 // Firestore returns map fields in a different order from one read to the next (a plain read and a transaction read
 // of the same unchanged doc differ), so compare with sorted keys. Arrays keep their order.
 const stable=value=>JSON.stringify(value,(_key,item)=>item&&typeof item==='object'&&!Array.isArray(item)?Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])):item)
@@ -95,25 +98,54 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString(),pas
  const fees=feeLines.map((line,index)=>{const split=line.lastIndexOf(':');if(split<1||!line.slice(split+1).trim())throw Error('كل رسم لازم يكون البند:السعر، من غير سطر ناقص.')
  const label=line.slice(0,split).trim(),price=line.slice(split+1).trim(),old=pricedBaseline[index]
  return old&&old.label===label&&String(old.price)===price?{...old}:{...(old?.label===label?old:{}),label,price,state:'unconfirmed'} })
- // A verdict row is not editable in this box, so a save must not lose it either: it goes after the priced rows exactly
- // as it arrived, with its state, its sentence and its source.
- const keptVerdicts=(Array.isArray(passThrough)?passThrough:[]).filter(entry=>entry&&!feeHasPrice(entry))
- const feesWithVerdicts=[...fees,...keptVerdicts]
+ // A verdict row is a claim, so it is authored here in its own fields: a label, the sentence a person will read, and a
+ // source someone can open. Without all three it is not written at all - a verdict with no source is an opinion, and a
+ // verdict with no sentence is a blank where the user expects an answer.
+ const verdictLabel=value.verdictLabel,verdictText=value.verdictText,verdictSource=value.verdictSource
+ // The rows the record already holds. A caller that hands them in names them; otherwise the baseline is the record, so
+ // its own verdict rows stand in and an untouched save stays untouched.
+ const verdictPool=(Array.isArray(passThrough)&&passThrough.some(entry=>entry&&!feeHasPrice(entry)))?passThrough:(Array.isArray(baseline?.fees)?baseline.fees:[])
+ let authoredVerdict=null
+ if(verdictLabel||verdictText||verdictSource){
+  if(!verdictLabel)throw Error('الحكم لازم يبقى له بند، زي «رسم البطاقة».')
+  if(!verdictText)throw Error('اكتب الجملة اللي المستخدم هيقراها في الحكم.')
+  if(verdictText.length>600)throw Error('جملة الحكم طويلة؛ خليها أقل من 600 حرف.')
+  if(!isValidHttpsUrl(verdictSource))throw Error('الحكم من غير مصدر مش حكم: لازم رابط HTTPS تقدر تفتحه.')
+  const previousVerdict=verdictPool.find(entry=>entry&&!feeHasPrice(entry)&&String(entry.label||'')===verdictLabel)
+  // A row nobody edited is the row that was already stored, kept as it is: re-shaping it here would drop the fields the
+  // record carries (when it was read, whether the page answered) and turn an untouched save into an edit.
+  // The screen reads a row's page from source first, so that is where the link goes: sourceUrl is the older spelling.
+  const untouched=previousVerdict&&String(previousVerdict.verdictText||'')===verdictText&&String(previousVerdict.source||previousVerdict.sourceUrl||'')===verdictSource
+  authoredVerdict=untouched?{...previousVerdict}:{...(previousVerdict||{}),label:verdictLabel,price:'',state:'not_published',verdictText,source:verdictSource}
+ }
+ // Verdict rows the form did not author are carried through untouched, exactly as they arrived.
+ const keptVerdicts=verdictPool.filter(entry=>entry&&!feeHasPrice(entry)&&(!authoredVerdict||String(entry.label||'')!==authoredVerdict.label))
+ const feesWithVerdicts=[...fees,...keptVerdicts,...(authoredVerdict?[authoredVerdict]:[])]
  const options=optionLines(value.options,baseline?.options),sources=sourceLines(value.sources,baseline?.sources)
  const patch={...value,docs,steps,fees:feesWithVerdicts}
  delete patch.options
  delete patch.sources
+ // The verdict fields are the editor's way of writing one fee row, not fields of the service.
+ delete patch.verdictLabel
+ delete patch.verdictText
+ delete patch.verdictSource
  if(value.options||Array.isArray(baseline?.options))patch.options=options
  if(value.sources||Array.isArray(baseline?.sources))patch.sources=sources
  // The marker is a person's decision to replace priced rows the merge would otherwise protect. It never counts as a
  // substantive edit by itself, so ticking it without changing a row is not a change.
+ // Taking every price away is a replacement, and the merge refuses a record that swaps prices for a verdict unless a
+ // person said so. Saying it here, beside the box, beats a refused record after the save.
+ if(baseline&&servicePricedFeeCount(baseline.fees)>0&&!fees.length&&form.feesReplaced!==true)throw Error('مسحت كل الصفوف المسعّرة. لو الحكم هو اللي المفروض يظهر بدلها، علّم على «استبدال الصفوف المسعّرة»؛ لو مش قاصد، رجّع الصفوف.')
  if(form.feesReplaced===true)patch.feesReplaced=true
  // A field the row never had and the editor left empty is not written at all, so an empty box never becomes a
  // dashboard value that hides the sourced research underneath it.
  ;['nameEn','channel','channelNote','where','office','duration','warning','sourceNote'].forEach(k=>{if(value[k]===''&&baseline?.[k]===undefined)delete patch[k]})
  // Fees are compared on the priced rows alone, because the verdict rows are carried and not edited here.
- const changed=Object.keys(patch).filter(k=>k!=='fees'&&k!=='feesReplaced'&&!sameService(patch[k],k==='source'?(baseline?.contentEdit?.sourceUrl||baseline?.contentEdit?.source||baseline?.source||''):baseline?.[k]??(['docs','steps','options','sources'].includes(k)?[]:'')))
+ const changed=Object.keys(patch).filter(k=>k!=='fees'&&k!=='feesReplaced'&&k!=='verdictLabel'&&k!=='verdictText'&&k!=='verdictSource'&&!sameService(patch[k],k==='source'?(baseline?.contentEdit?.sourceUrl||baseline?.contentEdit?.source||baseline?.source||''):baseline?.[k]??(['docs','steps','options','sources'].includes(k)?[]:'')))
  if(!sameService(fees,pricedBaseline))changed.push('fees')
+ // A verdict that is the same as the one already stored is not an edit, so ticking nothing and saving nothing stays a no-op.
+ const storedVerdict=verdictPool.find(entry=>entry&&!feeHasPrice(entry)&&authoredVerdict&&String(entry.label||'')===authoredVerdict.label)||null
+ if(!sameService(authoredVerdict||null,storedVerdict))changed.push('fees')
  if(baseline)delete patch.source
  if(changed.includes('docs'))patch.documentKeys=serviceDocumentKeys(baseline,docs)
  if(!changed.length)return null
@@ -124,7 +156,9 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString(),pas
  // The link counts in either place a staff member would put it: the service's own source list, which is preferred
  // because it is the list the screen shows, or the source field on this edit. A source list line that is not a link
  // is refused by sourceLines before this runs. Neither place holding a link means the price has nothing behind it.
- const linkedSource=sources.map(entry=>entry&&entry.url).find(url=>isValidHttpsUrl(url))||(isValidHttpsUrl(value.source)?value.source:'')
+ // A verdict row carries its own source on the row, so that link counts too: it is the link the user will see under
+ // the sentence, and requiring a second one elsewhere would be asking for the same thing twice.
+ const linkedSource=sources.map(entry=>entry&&entry.url).find(url=>isValidHttpsUrl(url))||(isValidHttpsUrl(value.source)?value.source:'')||(authoredVerdict?authoredVerdict.source:'')
  if((changed.includes('fees')||changed.includes('options'))&&!linkedSource)throw Error('تعديل سعر أو رسم محتاج رابط HTTPS للمصدر. حطه في قائمة المصادر أو في خانة المصدر، أو سيب السعر زي ما هو.')
  const scopes={fees:['fees','current-tariff'],docs:['docs','general-passport-documents','renewal-specific-documents','in-person-docs','online-docs'],steps:['steps','notary-steps','online-process','in-person-route'],online:['online','online-conditions','online-copy-conditions'],link:['online'],name:[],source:[],note:[],nameEn:['nameEn'],channel:['channel','online-conditions'],channelNote:['channelNote'],where:['where'],office:['office'],duration:['duration'],warning:['warning'],sourceNote:['sourceNote'],sources:['sources'],options:['options']}
  // A broad form edit cannot claim to verify any previously scoped content. Preserve
