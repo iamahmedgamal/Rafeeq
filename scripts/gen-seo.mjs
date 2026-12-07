@@ -21,7 +21,20 @@ h1{font-size:26px;margin:.2em 0}h2{font-size:18px;margin-top:1.4em}li{margin:.3e
 .note{font-size:12px;color:#5b6b6e}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
 .svc-filter{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #dfe8e5;border-radius:12px;font:inherit;background:#fff;color:inherit;margin:0 0 12px}`
 
-function page({ path, title, desc, body }) {
+// The push says what the app adds that the page cannot, in one sentence, then the button. Every page
+// carries it; the service pages put it at the end of the answer, above the source line, so the call to
+// action is not sitting in the footer behind the provenance.
+// Only claims the shipped app delivers today (checked against the released APK v2.10.56):
+// the service data and every other service ship inside the APK, so they work with no connection.
+// The sentence stays fixed rather than growing: the steps truncation that once kept "the complete
+// steps" out of it is fixed in 2.10.56 (the list now renders whole), but the offices directory is
+// still partial - 19 service ids (8 civil, 8 traffic, 3 tax; courts excluded), no phone numbers at
+// all for passport or traffic offices - so the line keeps to what every service page can promise.
+const PUSH_SERVICE = 'في التطبيق باقي الخدمات، وبيشتغل من غير إنترنت.'
+const PUSH_DIRECTORY = 'الدليل هنا بيوصلك للخدمة. التطبيق فيه نفس الخدمات، وبيشتغل من غير إنترنت.'
+const installPush = line => `<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p>${line}</p><a class="cta" href="${APK_DOWNLOAD}" rel="noopener">حمّل التطبيق</a></div>`
+
+function page({ path, title, desc, body, push }) {
   const url = `${ORIGIN}${path}`
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -30,7 +43,7 @@ function page({ path, title, desc, body }) {
 <link rel="icon" href="/icon.svg"><style>${css}</style><script type="application/ld+json">${ld}</script></head><body><main>
 <nav><a href="/">رفيق</a><a href="/services/">الخدمات الحكومية</a><a href="/transit/">المواصلات</a><a href="/schools/">المدارس</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a></nav>
 ${body}
-<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p class="note">الخدمات الحكومية والمواصلات والمصحف في تطبيق واحد.</p><a class="cta" href="${APK_DOWNLOAD}" rel="noopener">حمّل التطبيق</a></div>
+${push === null ? '' : (push || installPush(PUSH_SERVICE))}
 <p class="note">رفيق تطبيق مصري مستقل وغير رسمي ولا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.</p>
 </main></body></html>`
 }
@@ -104,8 +117,9 @@ ${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs
 ${(s.steps || []).length ? `<h2>الخطوات</h2><ol>${(s.steps || []).map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : `<p>لم تُدرج الجهة الخطوات في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
 ${feesSection(s)}
 ${s.note ? `<p class="card">${esc(s.note)}</p>` : ''}
+${installPush(PUSH_SERVICE)}
 ${feesHasSource ? '' : `<p class="note">المصدر: ${esc(s.source || '')}${s.checkedAt || s.verifiedAt ? ` · المرجع ده اتقرأ في ${esc(dmy(s.checkedAt || s.verifiedAt))}، والأرقام اللي جواه ممكن تكون أقدم` : ''}${isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''}</p>`}`
-  write(p, page({ path: p, title: s.name, desc: `مرجع أولي لأوراق وخطوات ${s.name} في مصر. تأكد من المتطلبات والرسوم من الجهة المختصة قبل أي إجراء.`.slice(0, 160), body }))
+  write(p, page({ path: p, title: s.name, desc: `مرجع أولي لأوراق وخطوات ${s.name} في مصر. تأكد من المتطلبات والرسوم من الجهة المختصة قبل أي إجراء.`.slice(0, 160), body, push: null }))
   urls.push(p)
 }
 
@@ -113,6 +127,7 @@ write('/services/', page({
   path: '/services/', title: 'دليل الخدمات الحكومية في مصر',
   desc: 'مرجع أولي لأوراق وخطوات خدمات مصر: البطاقة، جواز السفر، رخصة القيادة، الفيش، والمزيد. الرسوم والمتطلبات تحتاج تأكيد الجهة المختصة.',
   body: `<h1>دليل الخدمات الحكومية في مصر</h1>
+${installPush(PUSH_DIRECTORY)}
 <input class="svc-filter" id="svc-filter" type="search" inputmode="search" autocomplete="off" placeholder="فلتر الخدمات بالاسم" aria-label="فلتر الخدمات بالاسم">
 <ul id="svc-list">${list.map(s => `<li><a href="/services/${slug(s)}/">${esc(s.name)}</a></li>`).join('')}</ul>
 <p class="note" id="svc-none" hidden>مفيش خدمة بالاسم ده.</p>

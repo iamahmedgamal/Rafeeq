@@ -81,6 +81,34 @@ test('the footer names the source and says the read date is not the date of the 
   }
 })
 
+test('the install push closes the answer, above the source line, and says what the app adds', () => {
+  for (const s of services) {
+    const html = page(slug(s))
+    const card = html.indexOf('حمّل تطبيق رفيق مجاناً')
+    assert.ok(card > 0, s.id + ': no install push')
+    assert.match(html, /في التطبيق باقي الخدمات، وبيشتغل من غير إنترنت/, s.id + ': the push does not say what the app adds')
+    // Both of these were on the old card and neither is a promise the app keeps across every service:
+    // the offices directory exists for 19 service ids with no phone numbers on passport or traffic
+    // offices, and the steps half only became true in 2.10.56. The approved line stays as it is, so
+    // the guard keeps the old pair from creeping back rather than tracking what the app can now do.
+    assert.doesNotMatch(html, /الخطوات كاملة/, s.id + ': the push promises complete steps the app does not show')
+    assert.doesNotMatch(html, /مكاتب الخدمة وأرقامها/, s.id + ': the push promises office numbers most services do not have')
+    const src = html.indexOf('المصدر: ')
+    if (src >= 0) assert.ok(card < src, s.id + ': the push sits below the source line, back in the footer')
+    assert.doesNotMatch(html.split('<main>')[1].split('</main>')[0], /<(input|select|textarea|form|button)\b/, s.id + ': the page carries a control, so it starts being the app')
+  }
+})
+
+test('the directory keeps its filter and shows the push above the list', () => {
+  const html = simple('services')
+  assert.match(html, /<input class="svc-filter"/, 'the directory filter is gone')
+  const card = html.indexOf('حمّل تطبيق رفيق مجاناً')
+  const firstItem = html.indexOf('<li>')
+  assert.ok(card > 0 && card < firstItem, 'the install push is not above the service list')
+  assert.match(html, /الدليل هنا بيوصلك للخدمة\. التطبيق فيه نفس الخدمات/, 'the directory push does not say what the app adds beyond the list')
+  assert.doesNotMatch(html, /الخطوات كاملة|مكاتب الخدمة وأرقامها/, 'the directory push promises what the app does not deliver')
+})
+
 test('the directory carries a filter field and keeps every service link', () => {
   const html = fs.readFileSync(path.join(out, 'public/services/index.html'), 'utf8')
   assert.match(html, /<input class="svc-filter" id="svc-filter" type="search"[^>]*aria-label="فلتر الخدمات بالاسم">/)
