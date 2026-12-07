@@ -3,14 +3,14 @@ import {profilePatchMatches} from '../src/admin/userProfilePatch.js'
 import {validBestAnswerPolicy} from '../src/utils/bestAnswerPolicy.js'
 import {planBestAnswerReward,bestAnswerDeletionWrites} from '../server/_bestAnswerRewards.js'
 import { adminPointsLedgerWrite } from '../server/_pointsLedger.js'
-import { profileCounterPatch } from '../server/_profileCounters.js'
+import { profileCounterPatch, withdrawalPatch } from '../server/_profileCounters.js'
 import {displayNameValue,hasProfileIdentity} from '../src/utils/profileIdentity.js'
 import { prepareOwnPostEdit } from '../server/_postEdits.js'
 import { filterReviewWrite, FILTER_REVIEW_WARNING, resolveFilterReview } from '../server/_filterReview.js'
 import { usernameClaimWrites } from '../server/_usernameClaims.js'
 import { adminUsername, isReservedUsername, isStoredUsername, profileUsername, RESERVED_USERNAMES, usernameMentions } from '../src/utils/usernames.js'
 import { editSupportReply } from '../server/_supportReplies.js'
-import { purgePlan } from '../server/_communityPurge.js'
+import { purgeAuthorCounterPatch, purgePlan } from '../server/_communityPurge.js'
 import { storedNotification } from '../server/_notificationTemplatesStore.js'
 import { isStudioAssetId, profileAssets, visibleProfileAsset } from '../src/utils/profileAssets.js'
 import { liveSection } from '../src/utils/liveControl.js'
@@ -95,6 +95,78 @@ export function targetPathOf(targetType, postId, commentId) {
   if (targetType === 'post') return docPath('communityPosts', postId)
   if (targetType === 'comment') return docPath('communityPosts', postId, 'comments', commentId)
   throw Object.assign(new Error('Invalid target'), { status: 400 })
+}
+
+// What the member still has, read from the collection rather than from the stored counter, because the stored counter is
+// the field that can be wrong. Comments live under each post, so their count is a collection-group count.
+async function countAuthored(base, fsHeaders, { collectionId, uid, allDescendants = false }) {
+  const filters = [
+    { fieldPath: 'uid', op: 'EQUAL', value: { stringValue: uid } },
+    { fieldPath: 'status', op: 'NOT_IN', value: { arrayValue: { values: [{ stringValue: 'deleted' }, { stringValue: 'deleted_by_user' }] } } }
+  ]
+  const structuredQuery = { from: [{ collectionId, ...(allDescendants ? { allDescendants: true } : {}) }], where: { compositeFilter: { op: 'AND', filters } } }
+  const r = await fetch(`${base}:runAggregationQuery`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ structuredAggregationQuery: { structuredQuery, aggregations: [{ alias: 'n', count: {} }] } }) })
+  if (!r.ok) throw new Error('count failed')
+  const j = await r.json()
+  return Number(j?.[0]?.result?.aggregateFields?.n?.integerValue ?? 0)
+}
+
+// The likes a member actually has, summed from the rows that still exist rather than read off the deleted row's own
+// counter. Returns null when the recount cannot be read, so the caller leaves the stored value alone instead of inventing
+// one: a correction taken from the number it is correcting is not a correction.
+async function sumAuthoredLikes(base, fsHeaders, uid) {
+  const sumOf = async (collectionId, allDescendants) => {
+    const filters = [
+      { fieldPath: 'uid', op: 'EQUAL', value: { stringValue: uid } },
+      { fieldPath: 'status', op: 'NOT_IN', value: { arrayValue: { values: [{ stringValue: 'deleted' }, { stringValue: 'deleted_by_user' }] } } }
+    ]
+    const structuredQuery = { from: [{ collectionId, ...(allDescendants ? { allDescendants: true } : {}) }], where: { compositeFilter: { op: 'AND', filters } } }
+    const r = await fetch(`${base}:runAggregationQuery`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ structuredAggregationQuery: { structuredQuery, aggregations: [{ alias: 'n', sum: { field: { fieldPath: 'likesCount' } } }] } }) })
+    if (!r.ok) throw new Error('sum failed')
+    const j = await r.json()
+    const v = j?.[0]?.result?.aggregateFields?.n
+    return Number(v?.integerValue ?? v?.doubleValue ?? 0)
+  }
+  try {
+    return (await sumOf('communityPosts', false)) + (await sumOf('comments', true))
+  } catch { return null }
+}
+
+// The withdrawal for a deleted post or comment: the write that moves the author's counter and their badges, to go in the
+// same commit as the deletion. A delete never raises a counter, so a stored count already below the recount is left for
+// the dashboard's correction path instead of being bumped up by a deletion. If the count cannot be read, the counter still
+// goes down by the one row being deleted, so the delete never fails. Losing a badge here is silent by design: no dialog
+// and no error, the member deletes, and the next profile read has fewer badges.
+async function withdrawalWriteFor({ base, fsHeaders, read, targetType, target, alsoFields = null }) {
+  const alreadyDeleted = target?.status === 'deleted' || target?.status === 'deleted_by_user' || target?.deletedByUser === true
+  if (alreadyDeleted || !target?.uid) return null
+  const authorRaw = await read(`communityProfiles/${target.uid}`)
+  if (!authorRaw) return null
+  // alsoFields is the same profile write that a best-answer withdrawal already wants to make. One commit cannot carry two
+  // writes to one document, so that write is merged into this one instead of colliding with it.
+  const author = { ...fromFsDoc(authorRaw), ...(alsoFields || {}) }
+  const next = {}
+  const field = targetType === 'post' ? 'postsCount' : 'commentsCount'
+  const stored = Math.max(0, Math.floor(Number(author[field]) || 0))
+  if (stored) {
+    let remaining = stored - 1
+    try {
+      const recounted = targetType === 'post'
+        ? await countAuthored(base, fsHeaders, { collectionId: 'communityPosts', uid: target.uid })
+        : await countAuthored(base, fsHeaders, { collectionId: 'comments', uid: target.uid, allDescendants: true })
+      remaining = Math.min(recounted, remaining)
+    } catch { /* keep the one-less fallback */ }
+    next[field] = remaining
+  }
+  // The likes the deleted content carried stop counting with it: a vote on something that no longer exists describes
+  // nothing. Points are untouched by this, because points are a ledger of what was awarded and not a live count of what
+  // exists, and rewriting a ledger is how it stops being one.
+  const likes = Math.max(0, Math.floor(Number(target.likesCount) || 0))
+  if (likes) next.likesReceived = Math.max(0, Math.floor(Number(author.likesReceived) || 0) - likes)
+  if (!Object.keys(next).length) return null
+  const patch = withdrawalPatch({ profile: author, next })
+  if (!patch) return null
+  return { name: authorRaw.name, fields: { ...(alsoFields || {}), ...patch.fields }, updateTime: authorRaw.updateTime }
 }
 
 // A reporter only counts toward auto-hide when the account is established (age + username).
@@ -898,8 +970,13 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if(!deletionPost)return res.status(404).json({error:'المشاركة غير موجودة'})
       const rewardWrites=targetType==='post'&&isUserSelfDelete?[]:await bestAnswerDeletionWrites({root,read:readRewardDoc,postId,targetType,commentId,postRaw:deletionPost,actor:user.uid,at:nowIso})
       const deletionChanges={status:delStatus,deletedByUser:isUserSelfDelete,deletedAt: nowIso,updatedAt:nowIso,...(rewardWrites.length?(targetType==='post'?{acceptedCommentId:''}:{isAccepted:false}):{})}
-      const r = await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[partialUpdateWrite(deletionRaw.name,deletionChanges,{updateTime:deletionRaw.updateTime}),...rewardWrites]})})
-      if (!r.ok) return res.status(409).json({ error: 'تعذر الحذف' })
+      // A best-answer withdrawal writes the same profile document, and one commit cannot carry two writes to one document.
+      // When that happens the two are merged into a single profile write rather than one of them being dropped.
+      const authorPath=`communityProfiles/${target.uid}`
+      const rewardIdx=rewardWrites.findIndex(w=>w?.update?.name===authorPath)
+      const withdrawal=await withdrawalWriteFor({ base, fsHeaders, read: readRewardDoc, targetType, target, alsoFields: rewardIdx===-1?null:fromFsDoc(rewardWrites[rewardIdx].update) })
+      const mergedRewards=rewardIdx!==-1&&withdrawal?rewardWrites.map((w,i)=>i===rewardIdx?partialUpdateWrite(withdrawal.name,withdrawal.fields,{updateTime:withdrawal.updateTime}):w):rewardWrites
+      const r = await fetch(`${base}:commit`,{method:'POST',headers:fsHeaders,body:JSON.stringify({writes:[partialUpdateWrite(deletionRaw.name,deletionChanges,{updateTime:deletionRaw.updateTime}),...mergedRewards,...(withdrawal&&rewardIdx===-1?[partialUpdateWrite(withdrawal.name,withdrawal.fields,{updateTime:withdrawal.updateTime})]:[])]})})
       await removeInboxForTarget(base, fsHeaders, targetType === 'post' ? 'postId' : 'commentId', targetType === 'post' ? postId : commentId)
       return res.status(200).json({ ok: true })
     }
@@ -1041,9 +1118,27 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       // first real delete of a row nobody can restore has been read on screen before it happens.
       if (req.body?.dryRun === true) return res.status(200).json({ ok: true, dryRun: true, kind, id, plan })
       if (plan.blockers.length) return res.status(409).json({ error: plan.blockers[0], blockers: plan.blockers })
+      // A post deleted before the withdrawal existed can still be holding its author's counter, and the badge earned
+      // from it. The purge recounts what the author still has and writes that correction in the same commit as the
+      // delete, so the row and the counter cannot disagree even for a moment.
+      let authorWrite = null
+      let authorAudit = null
+      if (kind === 'post' && before.uid) {
+        try {
+          const authorRaw = await readRewardDoc(`communityProfiles/${before.uid}`)
+          if (authorRaw) {
+            const remaining = await countAuthored(base, fsHeaders, { collectionId: 'communityPosts', uid: before.uid })
+            const remainingLikes = await sumAuthoredLikes(base, fsHeaders, before.uid)
+            const patch = purgeAuthorCounterPatch({ profile: fromFsDoc(authorRaw), remainingPosts: remaining, remainingLikes })
+            if (Object.keys(patch.fields).length) authorWrite = partialUpdateWrite(authorRaw.name, patch.fields, { updateTime: authorRaw.updateTime })
+            authorAudit = patch.audit
+          }
+        } catch { authorWrite = null }
+      }
       const writes = [
         { delete: beforeRaw.name, currentDocument: { updateTime: beforeRaw.updateTime } },
-        { currentDocument: { exists: false }, update: { name: docName(`auditLog/${crypto.randomUUID()}`), fields: { ...toFsDoc({ by: staff.email, action: 'purge_community_row', kind, id, reason: reasonText, before: plan.before, countsBefore }), ts: { timestampValue: nowIso } } } }
+        { currentDocument: { exists: false }, update: { name: docName(`auditLog/${crypto.randomUUID()}`), fields: { ...toFsDoc({ by: staff.email, action: 'purge_community_row', kind, id, reason: reasonText, before: plan.before, countsBefore, ...(authorAudit ? { authorCounters: authorAudit } : {}) }), ts: { timestampValue: nowIso } } },
+        ...(authorWrite ? [authorWrite] : [])
       ]
       const purgeRes = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
       if (!purgeRes.ok) return res.status(409).json({ error: 'السجل اتغيّر أو الحذف ما اكتملش. مفيش تغيير اتحفظ.' })
@@ -1258,6 +1353,9 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
         if(report.status!=='open'||report.targetType!==targetType||report.postId!==postId||(targetType==='comment'&&report.commentId!==commentId))return res.status(409).json({error:'البلاغ اتغيّر أو مش لنفس المحتوى. حدّث وراجع تاني.'})
       }
       const moderationPost=targetType==='post'?moderationRaw:await readRewardDoc('communityPosts/'+postId)
+      // Deliberate exception to the withdrawal rule: a moderation delete takes no counter and no badge back from the
+      // author. Moderation is an action the member did not choose and it is reversible, so stripping an award for it
+      // would create a state we cannot cleanly restore. If moderation ever becomes permanent, this is where that changes.
       const rewardWrites=nextStatus==='deleted'&&moderationPost?await bestAnswerDeletionWrites({root,read:readRewardDoc,postId,targetType,commentId,postRaw:moderationPost,actor:user.uid,at:nowIso}):[]
       const changes={status:nextStatus,updatedAt:nowIso,moderatedBy:staff.email,...(rewardWrites.length?(targetType==='post'?{acceptedCommentId:''}:{isAccepted:false}):{})}
       const writes=[partialUpdateWrite(moderationRaw.name,changes,{updateTime:moderationRaw.updateTime}),...rewardWrites]
