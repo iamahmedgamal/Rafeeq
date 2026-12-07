@@ -24,7 +24,7 @@ import { nearestAcross, distanceLabel } from '../utils/nearest'
 import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod, trainLeg } from '../utils/catalogBrowse'
 import {enrSampleFor,enrSampleNote,enrRecordFlag,enrSampleDateLine,enrSampleSetSpan} from '../utils/enrSample'
 import {ENR_SAMPLE} from '../data/enrSampleFares'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { buildRouteShareCard, shareTextCard } from '../utils/shareCard'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,Bus,X,Plus,MessageCircle,TramFront,Calculator,Route,Map as MapIcon, BookText, Coins } from 'lucide-react'
 import {SUPERJET_SAMPLE} from '../data/superjetSample'
@@ -167,7 +167,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   }
 
   const allHubs=[...MICROBUS_HUBS,...remoteTransit.filter(x=>x.type==='hub')].map(normalizeTransitHub)
-  const allBuses=[...mergeBusCatalog(PUBLIC_BUSES,remoteTransit),...gizaBusRows()].filter(b=>!b.hidden)
+  const allBuses=useMemo(()=>[...mergeBusCatalog(PUBLIC_BUSES,remoteTransit),...gizaBusRows()].filter(b=>!b.hidden),[remoteTransit])
+  const busQn=busQ.trim().toLowerCase()
+  const busMatches=useMemo(()=>allBuses.filter(b=>!busQn||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQn)),[allBuses,busQn])
+  const busRuns=useMemo(()=>groupBusRuns(busMatches),[busMatches])
   const trainNumber=no=>catalogSearchKey(no).split(' ')[0]
   const managedTrains=remoteTransit.filter(item=>item.type==='train'&&item.no)
   const managedNumbers=new Set(managedTrains.map(item=>trainNumber(item.no)))
@@ -582,8 +585,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <input value={busQ} onChange={e=>setBusQ(e.target.value)} placeholder="ابحث برقم الأتوبيس أو المنطقة..." className="w-full sm:w-56 rounded-xl border border-line bg-paper px-3 py-1.5 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {allBuses.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase())).length===0&&<p data-testid="bus-search-empty" className="rounded-2xl border border-softgray bg-paper p-3 text-xs leading-5 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">مفيش خط بالرقم أو المنطقة دي. جرّب رقم تاني، أو امسح البحث وشوف كل الخطوط.</p>}
-          {groupBusRuns(allBuses.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase()))).map(run=><Fragment key={`run:${run.key}:${run.rows[0].id||run.rows[0].no}`}>
+          {busMatches.length===0&&<p data-testid="bus-search-empty" className="rounded-2xl border border-softgray bg-paper p-3 text-xs leading-5 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">مفيش خط بالرقم أو المنطقة دي. جرّب رقم تاني، أو امسح البحث وشوف كل الخطوط.</p>}
+          {busRuns.map(run=><Fragment key={`run:${run.key}:${run.rows[0].id||run.rows[0].no}`}>
             <BusProvenanceGroup note={run.groupNote}/>
             {run.rows.map(b=>(
             <div key={b.id||`${b.no}|${b.from}|${b.to}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1 dark:border-night-line dark:bg-night">
