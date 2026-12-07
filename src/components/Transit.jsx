@@ -259,12 +259,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
 
   return <div className="space-y-4">
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
-    <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} scroll
+    <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} wrap
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الأتوبيس الترددي',lang),Bus],['lrt',trEn('قطار العاصمة',lang),Train],['monorail',trEn('المونوريل',lang),Train]] } />
     <div className="space-y-2 px-1">
-      <div data-testid="transit-mini-actions" className="flex items-center gap-1.5">
-        <button onClick={locateAnyTransit} aria-label="الأقرب ليا من كل المواصلات" disabled={nearAllBusy} className={"inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 rounded-full px-2 text-xs font-bold disabled:opacity-60 "+(nearAll?.hits?"bg-brand text-white":"border border-line bg-transparent text-nile dark:border-night-line dark:text-slate-200")}><Compass size={15}/>{nearAllBusy?'بنحدد...':'الأقرب ليا'}</button>
+      <div data-testid="transit-mini-actions" className="flex flex-wrap items-center gap-1.5">
+        <button onClick={locateAnyTransit} aria-label="الأقرب ليا من كل المواصلات" disabled={nearAllBusy} className={"inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-0.375rem)] whitespace-nowrap min-[380px]:basis-0 items-center justify-center gap-1 rounded-full px-2 text-xs font-bold disabled:opacity-60 "+(nearAll?.hits?"bg-brand text-white":"border border-line bg-transparent text-nile dark:border-night-line dark:text-slate-200")}><Compass size={15}/>{nearAllBusy?'بنحدد...':'الأقرب ليا'}</button>
         {['community','trains','lrt','monorail','metro'].includes(sub)&&<button onClick={()=>{
           haptic(10)
           setNearest(null)
@@ -280,9 +280,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                     ? visibleStations
                     : []
           findNearest(pool,r=>{setNearest(r);if(r.item&&sub==='metro')setFromSt(r.item.name)})
-        }} className="inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 rounded-full border border-line bg-transparent px-2 text-xs font-bold text-nile dark:border-night-line dark:text-slate-200"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة'}</button>}
-        {sub!=='community'&&<button aria-label="اقترح خط مواصلات" onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 px-1 text-xs font-bold text-slate-600 dark:text-slate-300"><Plus size={12}/>اقترح خط</button>}
-        {onOpenCommunity&&<button onClick={onOpenCommunity} className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap px-1 text-xs font-bold text-slate-600 dark:text-slate-300"><MessageCircle size={12} aria-hidden="true"/> اسأل مجرب</button>}
+        }} className="inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-0.375rem)] whitespace-nowrap min-[380px]:basis-0 items-center justify-center gap-1 rounded-full border border-line bg-transparent px-2 text-xs font-bold text-nile dark:border-night-line dark:text-slate-200"><Compass size={15}/>{sub==='community'?'أقرب موقف ليا':'أقرب محطة'}</button>}
+        {sub!=='community'&&<button aria-label="اقترح خط مواصلات" onClick={()=>{haptic(8);setSub('community');setSuggestSignal(x=>x+1)}} className="inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-0.375rem)] whitespace-nowrap min-[380px]:basis-0 items-center justify-center gap-1 px-1 text-xs font-bold text-slate-600 dark:text-slate-300"><Plus size={12}/>اقترح خط</button>}
+        {onOpenCommunity&&<button onClick={onOpenCommunity} className="inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-0.375rem)] items-center justify-center gap-1 whitespace-nowrap px-1 text-xs font-bold text-slate-600 dark:text-slate-300 min-[380px]:basis-0"><MessageCircle size={12} aria-hidden="true"/> اسأل مجرب</button>}
       </div>
     </div>
 
