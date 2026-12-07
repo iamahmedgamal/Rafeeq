@@ -958,6 +958,27 @@ function Support({tickets,listState='loading',retryTickets}){
   </div>
 }
 
+// The Android keyboard opens over the page: the WebView shrinks, so a fixed bottom-0 tab bar lands in the
+// middle of the screen above the keyboard. Track a focused field plus the visual viewport shrinking, and take
+// the bar out of the way while typing.
+function useKeyboardOpen(){
+  const [open,setOpen]=useState(false)
+  useEffect(()=>{
+    if(typeof window==='undefined')return
+    const isField=el=>!!el&&(el.tagName==='INPUT'||el.tagName==='TEXTAREA'||el.tagName==='SELECT'||el.isContentEditable)
+    const baseH=window.innerHeight
+    const settle=()=>{const vv=window.visualViewport;const visible=vv?vv.height:window.innerHeight;setOpen(isField(document.activeElement)&&visible<baseH-120)}
+    const onFocus=()=>{if(!isField(document.activeElement))return;setOpen(true);setTimeout(settle,300)}
+    const onBlur=()=>{setTimeout(()=>{if(!isField(document.activeElement))setOpen(false)},80)}
+    document.addEventListener('focusin',onFocus,true)
+    document.addEventListener('focusout',onBlur,true)
+    window.visualViewport?.addEventListener('resize',settle)
+    window.addEventListener('resize',settle)
+    return()=>{document.removeEventListener('focusin',onFocus,true);document.removeEventListener('focusout',onBlur,true);window.visualViewport?.removeEventListener('resize',settle);window.removeEventListener('resize',settle)}
+  },[])
+  return open
+}
+
 function Inbox({msgs,onOpenMsg}){
   return <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
     <h2 className="mb-3 text-sm font-extrabold text-nile dark:text-white">رسائل وإشعارات من رفيق</h2>
@@ -1055,6 +1076,7 @@ export default function SuperApp({theme,setTheme}){
   const [worshipSub,setWorshipSub]=useState('prayers')
   const [expenseAdd,setExpenseAdd]=useState(false)
   const [tab,setTab]=useState('home')
+  const keyboardOpen=useKeyboardOpen()
   const section=liveSection(live,tab,lang)
   const visible=id=>liveSection(live,id).state!=='hidden'
   const activePane=section.state==='active'
@@ -1630,7 +1652,7 @@ export default function SuperApp({theme,setTheme}){
     </main>
 
     {exitToast&&<div className="fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 pointer-events-none"><div className="rounded-full bg-nile/95 px-4 py-2 text-xs font-bold text-white shadow-xl ring-1 ring-white/15">اضغط رجوع مرة تانية لإغلاق التطبيق</div></div>}
-    <nav className="rf-tabbar fixed inset-x-0 bottom-0 z-30 md:inset-x-auto md:left-1/2 md:w-[36rem] md:-translate-x-1/2 md:rounded-t-2xl md:border-x border-t border-line bg-white pb-[env(safe-area-inset-bottom,0px)] dark:border-night-line dark:bg-night-2" aria-label={lang==='en'?'Main':'التنقل الرئيسي'}>
+    <nav className={'rf-tabbar fixed inset-x-0 bottom-0 z-30 transition-transform duration-200 md:inset-x-auto md:left-1/2 md:w-[36rem] md:-translate-x-1/2 md:rounded-t-2xl md:border-x border-t border-line bg-white pb-[env(safe-area-inset-bottom,0px)] dark:border-night-line dark:bg-night-2 '+(keyboardOpen?'translate-y-full opacity-0 pointer-events-none':'')} aria-label={lang==='en'?'Main':'التنقل الرئيسي'} aria-hidden={keyboardOpen||undefined}>
       <div className="mx-auto flex max-w-xl">
         {tabs.map(([k,l,I])=>{
           const active=tab===k
