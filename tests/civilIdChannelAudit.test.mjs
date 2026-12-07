@@ -145,3 +145,16 @@ test('social-insurance limits carry the dated official announcement, not a bare 
   assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert(/7 ديسمبر 2026/.test(r.note),'the note does not carry the read date')
 })
+test('electricity rows carry the regulator page and are undated, and the dead Arabic path is out of the sources',()=>{
+  const r=row('electricity-tariff')
+  assert(r.fees.length>=16,'the sixteen tariff rows are missing')
+  for(const f of r.fees){
+    assert.equal(f.state,'undated','the tariff page carries no update date, so no row is marked current')
+    assert(/egyptera\.org\/en\/TarrifApril2026\.aspx/.test(f.source||''),'the row does not open the regulator page: '+f.price)
+    assert.equal(f.sourceKind,'official','the regulator page is the source kind')
+  }
+  assert(!(r.extraSources||[]).some(u=>/\/ar\/TarrifApril2026\.aspx/.test(u)),'a dead Arabic path is still listed as a source')
+  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/سعر الكيلووات مش الفاتورة/.test(r.note),'the note does not say the figure is a rate and not a bill')
+  assert(/404/.test(r.fieldProvenance['current-fees']||''),'the dead Arabic path is not recorded')
+})

@@ -2465,95 +2465,132 @@ export const BUILTIN=[
       "حدد الشريحة اللي استهلاكك وقع فيها واضرب الاستهلاك في سعر الكيلوواط بتاعها، مع مراعاة إن فوق 200 ك.و.س الزيادة بتتحسب بسعر الشريحة الأعلى.",
       "زود رسم خدمة العملاء الشهري بتاع الشريحة. حاسبة الجهاز الرسمية بتطلع نفس الإجمالي."
     ],
-    "feesBasis": "تعريفة أبريل 2026",
     "fees": [
       {
         "label": "الشريحة الأولى: من 0 إلى 50 ك.و.س في الشهر",
         "price": "68 قرشًا للك.و.س (50 ك.و.س = 34 جنيهًا قبل الرسوم)",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "الشريحة الثانية: من 51 إلى 100 ك.و.س في الشهر",
         "price": "78 قرشًا للك.و.س للجزء من 51 إلى 100 (100 ك.و.س = 73 جنيهًا قبل الرسوم)",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "استهلاك من 101 إلى 200 ك.و.س في الشهر",
         "price": "95 قرشًا للك.و.س على كامل الاستهلاك (150 ك.و.س = 142.5 جنيهًا، 200 ك.و.س = 190 جنيهًا قبل الرسوم)",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "استهلاك من 201 إلى 350 ك.و.س في الشهر",
         "price": "155 قرشًا للك.و.س للجزء اللي فوق 200 (350 ك.و.س = 422.5 جنيهًا قبل الرسوم)",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "استهلاك من 351 إلى 650 ك.و.س في الشهر",
         "price": "195 قرشًا للك.و.س للجزء اللي فوق 350 (650 ك.و.س = 1007.5 جنيهًا قبل الرسوم)",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "استهلاك أكثر من 650 وحتى 1000 ك.و.س في الشهر",
         "price": "210 قروش للك.و.س على كامل الاستهلاك (1000 ك.و.س = 2100 جنيه قبل الرسوم)",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "استهلاك أكثر من 1000 ك.و.س في الشهر",
         "price": "258 قرشًا للك.و.س على كامل الاستهلاك (1200 ك.و.س = 3096 جنيهًا قبل الرسوم)",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "رسم خدمة العملاء الشهري لاستهلاك من 0 إلى 50 ك.و.س",
         "price": "1 جنيه في الشهر",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "رسم خدمة العملاء الشهري لاستهلاك من 51 إلى 100 ك.و.س",
         "price": "2 جنيه في الشهر",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "رسم خدمة العملاء الشهري لاستهلاك من 101 إلى 200 ك.و.س",
         "price": "6 جنيهات في الشهر",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "رسم خدمة العملاء الشهري لاستهلاك من 201 إلى 350 ك.و.س",
         "price": "11 جنيهًا في الشهر",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "رسم خدمة العملاء الشهري لاستهلاك من 351 إلى 650 ك.و.س",
         "price": "15 جنيهًا في الشهر",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "رسم خدمة العملاء الشهري لاستهلاك من 651 إلى 1000 ك.و.س",
         "price": "25 جنيهًا في الشهر",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "رسم خدمة العملاء الشهري لاستهلاك أكثر من 1000 ك.و.س",
         "price": "40 جنيهًا في الشهر",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "رسم خدمة العملاء الشهري لعداد صفر أو مقفول",
         "price": "9 جنيهات في الشهر",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       },
       {
         "label": "عداد كودي (سعر موحد للكيلووات، بدون شرائح)",
         "price": "2.74 جنيه/ك.و.س (274 قرشًا)",
-        "state": "current"
+        "state": "undated",
+        "source": "https://egyptera.org/en/TarrifApril2026.aspx",
+        "sourceKind": "official"
       }
     ],
     "link": "https://egyptera.org/en/TarrifApril2026.aspx",
-    "note": "شرائح الاستخدام المنزلي واحدة لكل أنواع العدادات، تقليدي أو مسبوق الدفع، حسب جهاز تنظيم مرفق الكهرباء وحماية المستهلك. العداد الكودي مختلف: تعريفة أبريل 2026 المنشورة على موقع الجهاز فيها بند منفصل للعدادات الكودية بسعر موحد للكيلووات من غير شرائح. وفي بيان الشركة القابضة لكهرباء مصر بتاريخ 6 سبتمبر 2026 إن شركات التوزيع اتنبهت إن العداد الكودي اللي صاحبه معاه شهادة موافقة على توصيل المرافق بيتحاسب بنظام الشرائح لحد ما يتحول لعداد قانوني، فاسأل شركة التوزيع عن حالتك. جدول الجهاز المنشور لسه تعريفة أبريل 2026. فيه كلام في الصحافة عن زيادة أغسطس 2026 وعن تخفيض سعر العداد الكودي في نوفمبر 2026، ومفيش حاجة منهم منشورة على موقع الجهاز ولا الشركة القابضة، فالأرقام اللي فوق هي المنشور الرسمي بس.",
+    "note": "شرائح الاستخدام المنزلي واحدة لكل أنواع العدادات، تقليدي أو مسبوق الدفع، حسب جهاز تنظيم مرفق الكهرباء وحماية المستهلك. العداد الكودي مختلف: تعريفة أبريل 2026 المنشورة على موقع الجهاز فيها بند منفصل للعدادات الكودية بسعر موحد للكيلووات من غير شرائح. وفي بيان الشركة القابضة لكهرباء مصر بتاريخ 6 سبتمبر 2026 إن شركات التوزيع اتنبهت إن العداد الكودي اللي صاحبه معاه شهادة موافقة على توصيل المرافق بيتحاسب بنظام الشرائح لحد ما يتحول لعداد قانوني، فاسأل شركة التوزيع عن حالتك. جدول الجهاز المنشور لسه تعريفة أبريل 2026. فيه كلام في الصحافة عن زيادة أغسطس 2026 وعن تخفيض سعر العداد الكودي في نوفمبر 2026، ومفيش حاجة منهم منشورة على موقع الجهاز ولا الشركة القابضة، فالأرقام اللي فوق هي المنشور الرسمي بس. تحديث 7 ديسمبر 2026: أعدنا قراءة جداول الجهاز بالإنجليزي (المسار العربي بيرجع 404) والأرقام زي ما هي. الأسعار دي سعر الكيلووات مش الفاتورة: فاتورتك بتتحدد على استهلاكك الشهري وشرائحه، ورسم خدمة العملاء اشتراك شهري ثابت مش رسم خدمة، فالتطبيق بيعرض السعر ومش بيحسب فاتورة ولا إجمالي.",
     "office": "شركة توزيع الكهرباء التابعة للعقار؛ التعريفة نفسها معلنة من جهاز تنظيم مرفق الكهرباء وحماية المستهلك",
     "sourceUrl": "https://egyptera.org/en/TarrifApril2026.aspx",
     "sourceTitle": "EgyptERA: Electricity Tariff Starting From April 2026",
     "checkedAt": "2026-12-05",
+    "feesReadAt": "2026-12-07",
+    "feesBasis": "جهاز تنظيم مرفق الكهرباء وحماية المستهلك: صفحة التعريفة السارية من أبريل 2026 (الصفحة الإنجليزية، جداول جوه لوحات لكل فئة استهلاك، ومافيش تاريخ تحديث ظاهر)",
+    "fieldProvenance": {
+      "current-fees": "الصفحة الإنجليزية egyptera.org/en/TarrifApril2026.aspx اتقرأت 7/12/2026 في المتصفح. جدول المنازل (Pt/kWh): 0-50 = 68، و51-100 = 78، وجوه شريحة 101-1000: 0-200 = 95 و201-350 = 155 و351-650 = 195، وفوق 650: 0-1000 = 210، وفوق 1000: 258. العداد الكودي 274 قرشًا/ك.و.س. رسم خدمة العملاء (جنيه/مشترك/شهر) للمنازل: 1 و2 و6 و11 و15 و25 و40، ولعداد صفر أو مقفول 9. الأرقام مطابقة للسطور. الصفحة معليهاش تاريخ تحديث، وعنوانها «starting from April 2026» وهو تاريخ سريان مش تاريخ تحديث، فالحالة «بدون تاريخ». مسار اللغة العربية لنفس الصفحة (ar/TarrifApril2026.aspx) بيرجع 404 النهارده، فالسطر بيشاور على الصفحة الإنجليزية اللي فيها الجداول فعلاً، وشيلنا المسار الميت من المصادر."
+    },
+
     "checkedFields": [
       "kodi-meter-tariff",
       "household-tiers",
@@ -2570,7 +2607,6 @@ export const BUILTIN=[
       "consumption-stamp-in-monthly-bill"
     ],
     "extraSources": [
-      "https://egyptera.org/ar/TarrifApril2026.aspx",
       "https://egyptera.org/ar/TarrifArchive.aspx",
       "https://egyptera.org/ar/BillCalcApp1/billcalc1.aspx",
       "https://egyptera.org/ar/FAQ.aspx"
