@@ -304,7 +304,12 @@ export const UI_TEXT = Object.freeze({
   'ct-empty-first': 'كن أول من يضيف خط مواصلات ليساعد غيره.',
   'ct-empty-none': 'لا توجد خطوط مجتمعية مضافة بعد',
   'ct-correct-verdict': 'الصحيح في رأيك',
-  'ct-details-optional': 'تفاصيل أو مصدر (اختياري)'
+  'ct-details-optional': 'تفاصيل أو مصدر (اختياري)',
+  'logo-alt': 'شعار رفيق',
+  'walkthrough-skip': 'تخطي',
+  'walkthrough-back': 'اللي فات',
+  'walkthrough-next': 'التالي',
+  'walkthrough-start': 'يلا نبدأ'
 })
 export const uiTextKeys = Object.keys(UI_TEXT)
 export const uiTextMax = key => Object.hasOwn(UI_TEXT, key) ? UI_TEXT[key].length : 0

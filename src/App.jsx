@@ -20,6 +20,7 @@ import { loadLocalFamilySchedule,syncProExpiryNotices } from './utils/familyRemi
 import { HEALTH_FEATURES } from './utils/features'
 import { useRewardGrants } from './utils/rewardGrants'
 import { usePublishedConfig } from './utils/publishedConfig'
+import { uiTextMap } from './utils/uiText'
 import { readCommunityProfile } from './utils/communityProfileRead'
 import { publicCardsStudio } from './utils/cardsStudio'
 import { useDailyCardNotifications } from './components/DailyCardHome'
@@ -125,7 +126,7 @@ function queueWorshipIntent(intent){
 
 // Pro name colours are picked for white cards. The profile header is dark, so use lighter tints of the same hue there.
 const NAME_ON_DARK={'#D97706':'#FBBF24','#0D9488':'#5EEAD4','#0284C7':'#7DD3FC','#BE123C':'#FDA4AF','#7C3AED':'#C4B5FD'}
-function Logo({s=56}){return <img src="/icon.svg" width={s} height={s} alt="شعار رفيق" className="shrink-0 rounded-[28%] border border-transparent dark:border-night-line"/>}
+function Logo({s=56}){const tx=uiTextMap(usePublishedConfig('appContent',normalizeAppContent));return <img src="/icon.svg" width={s} height={s} alt={tx('logo-alt')} className="shrink-0 rounded-[28%] border border-transparent dark:border-night-line"/>}
 
 // Legacy list kept for tests/serviceGroups.test.mjs; display order now comes from data/serviceOrder.js
 export const SVC_PRIORITY=['id-card','birth-cert','passport','driving','car-license-renewal','criminal-record','marriage-doc','military-cert','ration-card','insurance','work-stub','tax-card','notary','case-data-inquiry','smart-electricity-meter','takaful','traffic-fines','poison-centers']
@@ -1030,18 +1031,19 @@ const TOUR_STEPS=[
 
 function Tour({onClose}){
   const [step,setStep]=useState(0),cur=TOUR_STEPS[step]
+  const tx=uiTextMap(usePublishedConfig('appContent',normalizeAppContent))
   return <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5">
     <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-right shadow-xl dark:bg-night-2">
       <p className="mb-1 text-xs font-bold text-emerald">جولة سريعة ({step+1} / {TOUR_STEPS.length})</p>
       <h3 className="mb-2 text-lg font-bold">{cur.t}</h3>
       <p className="mb-5 text-sm leading-7 text-slate-600 dark:text-slate-300">{cur.d}</p>
       <div className="flex items-center justify-between gap-2">
-        <button onClick={onClose} className="text-xs font-semibold text-slate-500">تخطي</button>
+        <button onClick={onClose} className="text-xs font-semibold text-slate-500">{tx('walkthrough-skip')}</button>
         <div className="flex gap-2">
-          {step>0&&<button onClick={()=>setStep(s=>s-1)} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">اللي فات</button>}
+          {step>0&&<button onClick={()=>setStep(s=>s-1)} className="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold dark:bg-slate-700">{tx('walkthrough-back')}</button>}
           {step<TOUR_STEPS.length-1
-            ?<button onClick={()=>setStep(s=>s+1)} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">التالي</button>
-            :<button onClick={onClose} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">يلا نبدأ</button>}
+            ?<button onClick={()=>setStep(s=>s+1)} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{tx('walkthrough-next')}</button>
+            :<button onClick={onClose} className="rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{tx('walkthrough-start')}</button>}
         </div>
       </div>
     </div>
