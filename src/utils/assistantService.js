@@ -111,7 +111,11 @@ export function buildServiceAnswer(service, { lang = 'ar', question = '' } = {})
   const fee = (service.fees || [])[0]
   const facts = []
   if (docs.length) facts.push({ label: en ? 'Papers' : 'الأوراق', value: docs.join(' · ') })
-  if (fee?.price) facts.push({ label: en ? 'Fee' : 'الرسوم', value: plain(fee.price) })
+  if (fee?.price) {
+    // A second, unofficial row is shown as such: the number stays, the label says where it came from.
+    const extra = (service.fees || []).find(row => row.state === 'unofficial' && row.price)
+    facts.push({ label: en ? 'Fee' : 'الرسوم', value: plain(fee.price) + (extra ? (en ? ' · Unofficial: ' : ' · غير رسمي: ') + plain(extra.price) : '') })
+  }
   if (service.office) facts.push({ label: en ? 'Where' : 'المكتب', value: plain(service.office) })
   const onlineAll = service.online ? sentences(service.online) : []
   const online = onlineAll.filter(line => !RESEARCH_VOICE.test(line))
