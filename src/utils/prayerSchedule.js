@@ -3,6 +3,7 @@ import { resolveDeviceCity } from './freeApis.js'
 import { PRAYER_CITY_COORDS, prayerCityLabel } from './prayerCities.js'
 import { prayerCountry } from '../data/prayerCountries.js'
 import { prayerCountryCities } from '../data/prayerCountryCities.js'
+import { countryForTimeZone } from '../data/timeZoneCountries.js'
 
 const snapshotKey = 'rafeeq_prayer_times'
 const calendarKey = 'rfq_prayer_calendar'
@@ -21,6 +22,25 @@ export function prayerCityPreference() {
 export function prayerCountryCityPreference() {
   const key = read('rafeeq_prayer_country_city', '')
   return typeof key === 'string' ? key : ''
+}
+
+// A phone's own time zone names the country it is in when there is no fix and no country was
+// picked, so a user in Riyadh is not shown Cairo times under a banner naming Cairo. Egypt is left to
+// the city path below, and a zone the app does not know leaves the Cairo fallback exactly as it was.
+export function inferredCountryCode(zone = deviceTimeZone()) {
+  const code = countryForTimeZone(zone)
+  return code && code !== 'EG' && prayerCountry(code) ? code : ''
+}
+
+// The zone names a city as well as a country (Asia/Riyadh). Where that country ships a city list
+// and the zone's own city is in it, the times are computed for that city, so a phone in Riyadh does
+// not get Jeddah's times. The country's own row stays the fallback when the city is not in the list.
+export function inferredPlace(zone = deviceTimeZone()) {
+  const code = inferredCountryCode(zone)
+  if (!code) return { code: '', city: '' }
+  const cityPart = String(zone || '').split('/').pop().replace(/_/g, ' ').trim()
+  const match = cityPart ? prayerCountryCities(code).find(entry => entry.en === cityPart || entry.ar === cityPart) : null
+  return { code, city: match ? match.ar : '' }
 }
 
 export function prayerLocation(city, pos, country = '', countryCity = '') {

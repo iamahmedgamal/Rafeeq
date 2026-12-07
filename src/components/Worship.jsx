@@ -6,7 +6,7 @@ import { motion } from '../motion/motion.js'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
 import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
-import { loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
+import { inferredPlace, loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { PRAYER_COUNTRIES, prayerCityNameNote } from '../data/prayerCountries'
 import { prayerCountryCities } from '../data/prayerCountryCities'
 import { syncAllWidgets } from '../utils/widgets'
@@ -221,6 +221,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   // location is not granted. Dismissing it hides the card, not the «حسب موقعي» option in the select above.
   const [gpsPromptOff,setGpsPromptOff]=useState(() => ls.get('rafeeq_prayer_gps_prompt_off') === '1')
   const [prayerError,setPrayerError]=useState(false)
+  // The country the phone's own time zone points at, used when nothing was picked and there is no
+  // fix. It is shown as the chosen country so the pickers and the times cannot disagree, and it is
+  // never written to storage: a real pick or a real fix always wins over it.
+  const [zoneCountry,setZoneCountry]=useState('')
+  // The city the zone named, when the country ships a city list that carries it. Empty means the
+  // country's own row is being used.
+  const [zoneCity,setZoneCity]=useState('')
   const [prayers, setPrayers] = useState(() => readCachedPrayerSchedule().snapshot)
   // The coordinates of the place the times on this screen were just computed for. The cached snapshot can be a day
   // old and carry no qibla coordinate, so the freshly computed location wins over it for the card.
@@ -229,6 +236,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [prayerMigrationError,setPrayerMigrationError]=useState(false)
   const [prayerClock, setPrayerClock] = useState(() => new Date())
   const prayerDateKey = localDateKey(prayerClock, prayers?.timezone || deviceTimeZone())
+  const shownCountry = country || zoneCountry
+  const shownCountryCity = country ? countryCity : zoneCity
+  // Where the times are computed when the fix is missing, and why: the place that was chosen, the
+  // country the phone's time zone points at, or Cairo. The banner names it, so nothing on the screen
+  // claims a location the user never gave.
+  const fallbackPlace = prayers?.gov || 'القاهرة'
+  const zoneHint = !country && zoneCountry ? ' حسب توقيت الموبايل' : ''
   // One source of truth for "which method is this": the provider's own method for the person's place,
   // named when we know it. The Egyptian authority is only right for a manually chosen Egyptian city.
   const methodPhrase = prayerMethodLabel(prayers?.method) || (prayers?.locationIsGps ? 'الحساب المعتمد في منطقتك' : 'الهيئة المصرية العامة للمساحة')
@@ -702,7 +716,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       if(readCachedPrayerSchedule().rejectedLegacyGps)await syncAllWidgets()
       if(cancelled)return
       // «مصر» in the country list means the governorate and town picker, not the country point.
-      const location=prayerLocation(city,pos,country==='EG'?'':country,country==='EG'?'':countryCity)
+      // No fix and nothing picked: the country the phone's own time zone points at, so the times are
+      // the user's country instead of Cairo. A pick or a fix always wins over this.
+      const inferred = !country && !city && !pos?.ok ? inferredPlace() : { code: '', city: '' }
+      if (!cancelled) { setZoneCountry(inferred.code); setZoneCity(inferred.city) }
+      const place = country || inferred.code
+      const placeCity = country ? (country !== 'EG' ? countryCity : '') : inferred.city
+      const location=prayerLocation(city,pos,place==='EG'?'':place,placeCity)
       if(!cancelled)setQiblaTag(location.qiblaCoordTag||'')
       const cache=readPrayerSchedule(location)
       apply(cache)
@@ -1427,7 +1447,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
               <div className="flex min-w-0 max-w-[62%] shrink flex-col gap-1">
                 <label htmlFor="rfq-prayer-country" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">الدولة</label>
-                <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={country} onChange={e => {
+                <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={shownCountry} onChange={e => {
                   const value = e.target.value
                   setCountry(value)
                   setCountryCity(''); ls.set('rafeeq_prayer_country_city', '')
@@ -1440,24 +1460,24 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                     <option key={c.code} value={c.code}>{c.name}</option>
                   ))}
                 </select>
-                {country && country !== 'EG' && prayerCountryCities(country).length > 0 && (
+                {shownCountry && shownCountry !== 'EG' && prayerCountryCities(shownCountry).length > 0 && (
                   <>
                     <label htmlFor="rfq-prayer-country-city" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>
-                    <select id="rfq-prayer-country-city" aria-label="مدينة مواقيت الصلاة جوه الدولة" value={countryCity} onChange={e => {const value=e.target.value;setCountryCity(value);ls.set('rafeeq_prayer_country_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
-                      <option value="">{PRAYER_COUNTRIES.find(c => c.code === country)?.city || ''}</option>
-                      {prayerCountryCities(country).map(c => (
+                    <select id="rfq-prayer-country-city" aria-label="مدينة مواقيت الصلاة جوه الدولة" value={shownCountryCity} onChange={e => {const value=e.target.value;setCountryCity(value);ls.set('rafeeq_prayer_country_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                      <option value="">{PRAYER_COUNTRIES.find(c => c.code === shownCountry)?.city || ''}</option>
+                      {prayerCountryCities(shownCountry).map(c => (
                         <option key={c.ar} value={c.ar}>{c.ar}</option>
                       ))}
                     </select>
                   </>
                 )}
-                {country && country !== 'EG' && prayerCountryCities(country).length === 0 && (
+                {shownCountry && shownCountry !== 'EG' && prayerCountryCities(shownCountry).length === 0 && (
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">البلد دي معروضة بمدينتها الأكبر، مفيش قايمة مدن ليها.</p>
                 )}
-                {(!country || country === 'EG') && (
+                {(!shownCountry || shownCountry === 'EG') && (
                   <>
                     <label htmlFor="rfq-prayer-gov" className="text-[11px] font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
-                    <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={country && country !== 'EG' ? '' : cityGov} onChange={e => {const value=e.target.value;setCountry('');ls.set('rafeeq_prayer_country','');setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                    <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={shownCountry && shownCountry !== 'EG' ? '' : cityGov} onChange={e => {const value=e.target.value;setCountry('');ls.set('rafeeq_prayer_country','');setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
                       <option value="">{usingFallbackLocation(prayers, country, city) ? `${prayers.gov || 'القاهرة'} (افتراضي)` : 'حسب موقعي'}</option>
                       {PRAYER_CITIES.map(([v, l]) => (
                         <option key={v} value={v}>{l}</option>
@@ -1480,8 +1500,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             )}
             {prayers?.gov&&!(city===''&&!prayers?.locationIsGps)&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov}</p>}
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {methodPhrase}</p>
-            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {prayers.gov||'القاهرة'} ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
-            {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<div role="alert" data-testid="prayer-gps-fallback" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><p className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مش متاحة، فبنعرض مواقيت {prayers.gov||'القاهرة'}.</p><button type="button" onClick={useMyLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">استخدم موقعي الحالي</button></div>}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {fallbackPlace}{zoneHint}، ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<div role="alert" data-testid="prayer-gps-fallback" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><p className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مش متاحة، فبنعرض مواقيت {fallbackPlace}{zoneHint}.</p><button type="button" onClick={useMyLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">استخدم موقعي الحالي</button></div>}
             {city!==''&&prayers&&!prayers.locationIsGps&&locPerm!=='granted'&&!gpsPromptOff&&<div data-testid="prayer-switch-to-gps" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><div className="flex items-start justify-between gap-2"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">المواقيت على {prayers.gov||prayerCityLabel(city)||countryCity}. تحب تخلّيها حسب موقعك؟</p><button type="button" aria-label="إغلاق" onClick={dismissGpsPrompt} className="shrink-0 rounded-full p-1 text-amber-700 dark:text-amber-300"><X size={15}/></button></div><button type="button" onClick={switchToGps} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()&&locPerm==='denied'?'افتح الإعدادات وفعّل الموقع':'حسب موقعي'}</button></div>}
             {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}
@@ -1503,7 +1523,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             )}
             <details data-testid="prayer-travel-note" className="mt-3 rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
               <summary className="cursor-pointer font-bold text-nile dark:text-white">الصلاة في السفر</summary>
-              <p>المواقيت دي محسوبة على: {prayers?.gov||prayerCityLabel(city)||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):deviceTimeZone()}. لو انت مش في مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.</p>
+              <p>المواقيت دي محسوبة على: {prayers?.gov||prayerCityLabel(city)||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):deviceTimeZone()}. {zoneCountry&&!country?'المدينة دي جاية من توقيت الموبايل مش من موقعك. لو مش مكانك، اسمح بصلاحية الموقع أو اختار مدينتك من القايمة فوق.':'لو انت مش في مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.'}</p>
               <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
             </details>
             <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة {methodPhrase}. قارن المواقيت بأذان مسجدك المحلي.</p><p className="mt-2" data-testid="prayer-single-method">كل المواقيت الخمسة محسوبة بطريقة واحدة للبلد اللي انت فيه، والعصر مش محسوب بطريقة مختلفة عن الفجر والظهر والمغرب والعشاء.</p>{prayerCityNameNote(country)&&<p className="mt-2" data-testid="prayer-city-name-note">{prayerCityNameNote(country)}</p>}</details>
