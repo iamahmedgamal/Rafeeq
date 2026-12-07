@@ -11,6 +11,7 @@ test('assistant entry is a floating button above the tab bar and is named اسأ
  assert.match(entry,/tx\('ai-ask'\)/)
  assert.equal(UI_TEXT['ai-ask'], 'اسأل رفيق')
  assert.match(entry,/rf-ai-entry/)
+ assert.doesNotMatch(entry,/transition-all|active:scale/); assert.match(entry,/translate-y-16 opacity-0/)
 })
 test('visa citations are available once at the bottom and detailed cost evidence is collapsed',()=>{
  const s=read('components/VisaGuide.jsx')

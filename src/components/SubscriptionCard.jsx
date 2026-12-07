@@ -1,6 +1,6 @@
 import { ENTITLEMENT_DEFAULTS } from '../utils/entitlements'
 import { dmyTime } from '../utils/dateFormat'
-import { cleanPaymentReference, isReceiptImage, isReceiptPdf, MAX_RECEIPT_PDF_BYTES } from '../utils/receiptImage'
+import { isReceiptImage, isReceiptPdf, MAX_RECEIPT_PDF_BYTES } from '../utils/receiptImage'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 import { getProPlans, PLAN_PRICES } from '../utils/planPricing'
 import { trEn } from '../utils/i18nContent'
@@ -142,7 +142,6 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   const [selPlan, setSelPlan] = useState('monthly')
   const [selMethod, setSelMethod] = useState('instapay')
   const [payerAccount, setPayerAccount] = useState('')
-  const [txRef, setTxRef] = useState('')
   const [receiptData, setReceiptData] = useState('')
   const [proofBusy, setProofBusy] = useState(false)
   const pendingProof = useRef(null)
@@ -297,7 +296,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       setMsg({ type: 'err', text: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه.' })
       return
     }
-    if (!cleanPaymentReference(txRef) || !receiptData) { setMsg({type:'err',text:'اكتب رقم العملية وارفق صورة الإيصال أو PDF.'});return }
+    if (!receiptData) { setMsg({type:'err',text:'ارفق صورة إيصال أو PDF قبل إرسال الطلب.'});return }
     if (proofLock.current) return
     proofLock.current = true
     setProofBusy(true)
@@ -307,7 +306,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       const methodLabel = selMethod === 'paypal' ? 'PayPal (USD)' : 'InstaPay (EGP)'
       const amountVal = selMethod === 'paypal' ? planDetails.usd : planDetails.egp
       const currencyVal = selMethod === 'paypal' ? 'USD' : 'EGP'
-      const fingerprint = JSON.stringify([u.uid, planDetails.days, methodLabel, amountVal, payerAccount.trim(), txRef.trim()])
+      const fingerprint = JSON.stringify([u.uid, planDetails.days, methodLabel, amountVal, payerAccount.trim()])
       if (pendingProof.current?.fingerprint !== fingerprint) {
         pendingProof.current = { fingerprint, id: crypto.randomUUID?.() || Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('') }
       }
@@ -321,7 +320,6 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
           method: methodLabel,
           amount: amountVal,
           payerAccount: payerAccount.trim(),
-          txRef: txRef.trim(),
           receiptData
         })
       })
@@ -333,7 +331,6 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       const bodyText = `رقم الطلب: ${j.requestId}\nالحساب المحول منه: ${payerAccount.trim()}\nالباقة: ${planDetails.label} (${amountVal} ${currencyVal})`
       setLastProofText(bodyText)
       setPayerAccount('')
-      setTxRef('')
       setReceiptData('')
       setMsg({ type: 'ok', text: j.duplicate ? `الطلب (${j.requestId}) متسجل بالفعل. تابع حالته من طلباتي.` : `اتسجل طلب الدفع (${j.requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص. إيميل الدعم: ${recipients}` })
     } catch (err) {
@@ -355,7 +352,6 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     const bodyText = lastProofText || [
       `الحساب المحول منه (${methodLabel}): ${accountLine}`,
       `الباقة المطلوبة: ${planDetails.label} (${amountVal})`,
-      txRef.trim() ? `رقم العملية المرجعي: ${txRef.trim()}` : '',
       u?.email ? `إيميل حسابي في تطبيق رفيق: ${u.email}` : '',
       u?.uid ? `معرف الحساب (UID): ${u.uid}` : '',
       'مرفق صورة إيصال التحويل للتفعيل.'
@@ -487,12 +483,6 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
                   value={payerAccount}
                   onChange={e => setPayerAccount(e.target.value)}
                   placeholder={selMethod === 'paypal' ? 'إيميل PayPal اللي حوّلت منه' : 'حساب/رقم InstaPay اللي حوّلت منه (مثال: name@instapay)'}
-                  className="w-full rounded-xl border border-slate-200 bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"
-                />
-                <input
-                  value={txRef}
-                  onChange={e => setTxRef(e.target.value)}
-                  aria-label="رقم عملية التحويل" placeholder="رقم عملية التحويل" maxLength={80}
                   className="w-full rounded-xl border border-slate-200 bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"
                 />
                 <label className="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-brand/50 bg-paper px-3 py-2 text-xs font-bold text-brand dark:bg-night">

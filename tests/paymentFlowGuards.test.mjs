@@ -29,6 +29,18 @@ test('a request with no receipt is marked before it is activated, not after', ()
   assert.match(src, /هتفعّله على المرجع اللي هتكتبه/)
 })
 
+test('receipt-only Pro form sends no transaction-number field and keeps a required receipt', () => {
+  const src = read('src/components/SubscriptionCard.jsx')
+  const promo = read('api/promo.js')
+  assert.doesNotMatch(src, /txRef|setTxRef|رقم عملية التحويل|رقم العملية المرجعي/)
+  assert.match(src, /if \(!receiptData\)/)
+  assert.match(src, /حجم صورة الإيصال لازم يكون أقل من 1 ميجا/)
+  assert.match(promo, /if \(!cleanReceipt\).*ارفق صورة إيصال أو PDF صالح/)
+  assert.doesNotMatch(promo, /اكتب رقم عملية صحيح من الإيصال/)
+  assert.match(src, /لا تنس كتابة حساب إنستا باي المحول منه وإرفاق الإيصال/)
+  assert.doesNotMatch(src, /لا تنس كتابة حساب إنستا باي المحول منه وإرفاق الإيصال.*رقم/)
+})
+
 test('the user is told review is manual and that they will be told when it is done', () => {
   const src = read('src/components/SubscriptionCard.jsx')
   assert.match(src, /المراجعة يدوية، وهنبعتلك أول ما تخلص/)

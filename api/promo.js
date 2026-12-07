@@ -3,7 +3,7 @@ import { grantRenewalGrace } from '../server/_renewalGrace.js'
 import { submitPaymentReply } from '../server/_paymentReply.js'
 import { randomUUID } from 'node:crypto'
 import { PLAY_SCOPE, acknowledgePlaySubscription, allowedPlayProducts, cleanPlayToken, entitlementFromSubscriptionV2, fetchPlaySubscription, mergedExpiry, playTokenId } from '../server/_playVerify.js'
-import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
+import { isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
 import { getProPlans } from '../src/utils/planPricing.js'
 import { savePaymentSubmission } from '../server/_paymentSubmission.js'
 import { reviewPayment } from '../server/_paymentReview.js'
@@ -248,7 +248,7 @@ export default async function handler(req, res) {
       const user = await verifyUserToken(req)
       if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
       if (user.isAnonymous || !user.email || !user.emailVerified) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول لإرسال إثبات الدفع' })
-      const { days, method, amount, payerAccount = '', txRef = '', receiptData = '', submissionId = '' } = req.body || {}
+      const { days, method, amount, payerAccount = '', receiptData = '', submissionId = '' } = req.body || {}
       const pricesRes = await fetch(`${base}/settings/pricing`, { headers: fsHeaders })
       if (!pricesRes.ok) {
         return res.status(pricesRes.status === 404 ? 409 : 503).json({ error: 'خطط الدفع غير متاحة حالياً' })
@@ -268,8 +268,6 @@ export default async function handler(req, res) {
       }
       const cleanPayer = String(payerAccount || '').trim().slice(0, 120)
       if (cleanPayer.length < 2) return res.status(400).json({ error: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه' })
-      const reference = cleanPaymentReference(txRef)
-      if (!reference) return res.status(400).json({ error:'اكتب رقم عملية صحيح من الإيصال.' })
       const cleanReceipt = isReceiptImage(receiptData) || isReceiptPdf(receiptData) ? receiptData : ''
       if (!cleanReceipt) return res.status(400).json({ error:'ارفق صورة إيصال أو PDF صالح في حدود الحجم المسموح.' })
       if (submissionId && !isSafeId(submissionId)) return res.status(400).json({ error: 'معرّف محاولة الدفع غير صالح' })
@@ -280,7 +278,7 @@ export default async function handler(req, res) {
       const result = await savePaymentSubmission({ base, headers: fsHeaders, projectId:sa.project_id, proof: {
         submissionId, uid: user.uid, email: user.email, displayName: String(prof.displayName || user.name || ''),
         username: String(prof.username || ''), plan: plan.label, planLabel: plan.label, days: plan.days,
-        method, amount: price, currency, payerAccount: cleanPayer, txRef: reference,
+        method, amount: price, currency, payerAccount: cleanPayer, txRef: '',
         receiptData: cleanReceipt, createdAt: nowIso
       } })
       if (result.error) return res.status(result.status).json({ error: result.error })
