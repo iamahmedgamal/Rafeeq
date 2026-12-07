@@ -216,3 +216,17 @@ test('gafi rows open the 2026 guide, stay undated, and carry today read date',()
   assert(/٢٦١/.test(r.fieldProvenance['current-fees']||''),'the branch fee is not in the provenance')
   assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
 })
+test('universal-health rows open the contribution page, stay undated, and the note carries the percentages',()=>{
+  const r=row('universal-health')
+  assert(r.fees.length>=7,'the seven contribution rows are missing')
+  for(const f of r.fees){
+    assert.equal(f.state,'undated','the page has no update date, so no row is promoted')
+    assert(/uhia\.gov\.eg/.test(f.source||''),'the row does not open the authority page: '+f.price)
+    assert.equal(f.sourceKind,'official')
+  }
+  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  for(const line of ['• الموظف والعامل المنتظم: ١٪','• الزوجة غير العاملة: ٣٪','• كل معال أو ابن: ١٪','• أصحاب الأعمال والمهن الحرة: ٥٪','• العمالة غير المنتظمة: ٥٪'])
+    assert(r.note.includes(line),'the note is missing the ladder line: '+line)
+  assert(/مش بيحسب المبلغ/.test(r.note),'the note does not say the app shows the rate and does not compute the amount')
+  assert.equal(r.checkedAt,'2026-12-07')
+})
