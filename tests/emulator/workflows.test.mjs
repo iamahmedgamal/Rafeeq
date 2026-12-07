@@ -68,7 +68,7 @@ test('manual payment: protected receipt, owner-only approval, concurrent duplica
   await write('settings/pricing',{showPlans:true,monthlyEgp:39,paypalEnabled:false})
   await write('admins/reviewer@example.test',{role:'admin',perms:{payments:true}})
   await write('subscriptions/user_1',{uid:'user_1',tier:'pro',status:'active',expiresAt:'2099-01-01T00:00:00.000Z'})
-  const body={action:'submit_payment_proof',days:30,method:'InstaPay (EGP)',amount:39,payerAccount:'fixture',txRef:'R-12345',receiptData:'data:image/jpeg;base64,YQ=='}
+  const body={action:'submit_payment_proof',days:30,method:'InstaPay (EGP)',amount:39,payerAccount:'fixture',receiptData:'data:image/jpeg;base64,YQ==',submissionId:'attempt-user-one'}
   assert.equal((await call(promo,'one@example.test',{...body,method:'PayPal (USD)'})).code,409)
   const one=await call(promo,'one@example.test',body)
   const retry=await call(promo,'one@example.test',body)
@@ -76,7 +76,7 @@ test('manual payment: protected receipt, owner-only approval, concurrent duplica
   assert.equal(one.code,200,JSON.stringify(one));assert.equal(retry.data.duplicate,true);assert.equal(two.code,200)
   assert.equal((await get('paymentRequests/'+one.data.requestId)).receiptData,undefined)
   assert.equal((await get('paymentReceipts/'+one.data.requestId)).uid,'user_1')
-  const approval=requestId=>({action:'admin_review_payment',requestId,decision:'activate',confirmedTransfer:true,verifiedReference:'R12345'})
+  const approval=requestId=>({action:'admin_review_payment',requestId,decision:'activate',confirmedTransfer:true,verifiedReference:''})
   assert.equal((await call(promo,'reviewer@example.test',approval(one.data.requestId))).code,403)
   const renewed=await call(promo,owner,approval(one.data.requestId))
   assert.equal(renewed.code,200,JSON.stringify(renewed))
@@ -84,10 +84,10 @@ test('manual payment: protected receipt, owner-only approval, concurrent duplica
   assert.equal((await get('messages/payment_'+one.data.requestId)).targetTab,'profile')
   assert.equal((await call(promo,owner,approval(two.data.requestId))).code,409)
   assert.equal(await get('subscriptions/user_2'),null)
-  const secondProof={...body,txRef:'R-67890'}
+  const secondProof={...body,receiptData:'data:image/jpeg;base64,Yg==',submissionId:'attempt-second-receipt'}
   const attempts=await Promise.all(['one@example.test','two@example.test'].map(email=>call(promo,email,secondProof)))
   assert.ok(attempts.every(attempt=>attempt.code===200))
-  const reviewed=await Promise.all(attempts.map(attempt=>call(promo,owner,{...approval(attempt.data.requestId),verifiedReference:'R67890'})))
+  const reviewed=await Promise.all(attempts.map(attempt=>call(promo,owner,approval(attempt.data.requestId))))
   assert.deepEqual(reviewed.map(attempt=>attempt.code).sort(),[200,409])
 })
 

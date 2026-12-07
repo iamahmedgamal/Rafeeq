@@ -5,6 +5,16 @@ import { notifyOwnersOfProof } from './_paymentAlerts.js'
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const DAILY_RECEIPTS = 5
 
+export function paymentReceiptDigest(receiptData) {
+  if (typeof receiptData !== 'string') return ''
+  const comma = receiptData.indexOf(',')
+  if (comma < 0) return ''
+  try {
+    const bytes = Buffer.from(receiptData.slice(comma + 1), 'base64')
+    return bytes.length ? createHash('sha256').update(bytes).digest('hex') : ''
+  } catch { return '' }
+}
+
 export function paymentSubmissionKey(proof) {
   // Account scope avoids disclosing whether another user has submitted the same reference.
   const ref = proof.txRef.trim().toLowerCase()
@@ -17,7 +27,7 @@ export async function savePaymentSubmission({ base, headers, proof, fetcher = fe
   const requestId = paymentSubmissionKey(proof)
   const path = `${base}/paymentRequests/${requestId}`
   const { receiptData, submissionId, ...details } = proof
-  const payload = { ...details, requestId, status: 'pending', delivered: false, hasReceipt: Boolean(receiptData) }
+  const payload = { ...details, ...(receiptData ? { receiptDigest: paymentReceiptDigest(receiptData) } : {}), requestId, status: 'pending', delivered: false, hasReceipt: Boolean(receiptData) }
   const unavailable = { status:503, error:'حفظ طلب الدفع ما اتأكدش. جرّب تاني بنفس البيانات.' }
   const previousRequest = async () => {
     const previous = await fetcher(path, { headers })
