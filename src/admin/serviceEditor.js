@@ -1,6 +1,7 @@
 import { serviceReviewStatus } from './serviceReviewStatus.js'
 import { isValidHttpsUrl } from '../utils/dataValidation.js'
 import { channelBadge } from '../utils/serviceTemplate.js'
+import { mergeServiceCatalog } from '../utils/serviceCatalog.js'
 export const EMPTY_SERVICE_FORM={name:'',nameEn:'',online:'',channel:'',channelNote:'',where:'',office:'',duration:'',warning:'',sourceNote:'',sources:'',options:'',docs:'',steps:'',fees:'',link:'',note:'',source:''}
 // The researched fields used to be a bundled layer the dashboard could not touch. They are catalogue fields now, and
 // they are edited as text in the same shape the fee rows already use. Nothing is invented: a row whose label, amount,
@@ -33,32 +34,81 @@ export function sourceLines(text,baseline=[]){
  })
 }
 export const validServiceEditorRow=row=>!row||typeof row==='object'&&!Array.isArray(row)&&['docs','steps','fees'].every(key=>row[key]===undefined||Array.isArray(row[key])&&(key==='fees'?row[key].every(f=>f&&typeof f==='object'&&typeof f.label==='string'&&['string','number'].includes(typeof f.price)):row[key].every(v=>typeof v==='string')))&&(row.documentKeys===undefined||Array.isArray(row.documentKeys)&&row.documentKeys.every(k=>typeof k==='string'))&&(row.options===undefined||Array.isArray(row.options)&&row.options.every(o=>o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.label==='string'))&&(row.sources===undefined||Array.isArray(row.sources)&&row.sources.every(s=>s&&typeof s==='object'&&!Array.isArray(s)&&typeof s.url==='string'))&&(row.channel===undefined||['','online','office','both'].includes(row.channel))&&['name','nameEn','online','channel','channelNote','where','office','duration','warning','sourceNote','link','source','note'].every(key=>row[key]===undefined||typeof row[key]==='string')
-export const serviceForm=row=>Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,key==='fees'?(row?.fees||[]).map(f=>`${f.label}:${f.price}`).join('\n'):key==='options'?optionsText(row?.options):key==='sources'?sourcesText(row?.sources):['docs','steps'].includes(key)?(row?.[key]||[]).join('\n'):key==='source'?row?.contentEdit?.sourceUrl||row?.contentEdit?.source||row?.source||'':row?.[key]||'']))
+// The fees box holds priced rows, one «label:price» per line. A row with no price is a verdict - «مفيش تعريفة منشورة»
+// and the source it came from - and it is not editable here: it is shown read-only beside the box and carried through
+// a save untouched. feeHasPrice is the one place that distinction is made, so the form, the draft and the safety check
+// cannot disagree about which rows a person is editing.
+const feeHasPrice=row=>Boolean(row)&&typeof row==='object'&&!Array.isArray(row)&&String(row.price??'').trim()!==''
+const pricedFees=row=>Array.isArray(row?.fees)?row.fees.filter(feeHasPrice):[]
+export const serviceVerdictFees=row=>Array.isArray(row?.fees)?row.fees.filter(entry=>!feeHasPrice(entry)):[]
+export const servicePricedFeeCount=fees=>Array.isArray(fees)?fees.filter(feeHasPrice).length:0
+// A verdict row the editor can name carries both a state and the sentence it stands for. Anything else that lacks a
+// price is a shape nobody has taught this editor, so the record is refused rather than guessed at.
+const nameableVerdict=row=>Boolean(row)&&typeof row==='object'&&typeof row.state==='string'&&row.state.trim()!==''&&typeof row.verdictText==='string'&&row.verdictText.trim()!==''
+// validServiceEditorRow stays exactly as it was. This asks the narrower question the form actually needs answered:
+// every row it will load must be editable, and every row it will not load must be a verdict it can name. A third
+// shape is refused with the row's own label and what it was missing.
+export function serviceEditorProblem(row){
+ const fees=row?.fees
+ const priced=Array.isArray(fees)?fees.filter(feeHasPrice):fees
+ if(!validServiceEditorRow({...row,fees:priced}))return 'السجل فيه بيانات غير مدعومة. مفيش تعديل قبل مراجعة البنية، علشان ما نفقدش بيانات.'
+ const unknown=(Array.isArray(fees)?fees:[]).filter(entry=>!feeHasPrice(entry)&&!nameableVerdict(entry))
+ if(!unknown.length)return ''
+ const bad=unknown[0]||{}
+ const missing=[typeof bad.state!=='string'||!bad.state.trim()?'حالة':'',typeof bad.verdictText!=='string'||!bad.verdictText.trim()?'نص حكم':''].filter(Boolean).join(' و')
+ return `صف رسم من غير سعر ومش حكم معروف: «${String(bad.label||'')}» ناقص ${missing||'بيانات'}. مفيش تعديل قبل ما يتصلح.`
+}
+// What the editor shows is what the screen shows: the row it edits is the merged row, so a fees replacement the merge
+// refused cannot be invisible here while the built-in prices are what a reader sees.
+export function serviceEditorBaseline(builtinRow,remoteData){
+ if(!builtinRow)return null
+ if(!remoteData||typeof remoteData!=='object'||Array.isArray(remoteData))return {...builtinRow}
+ return mergeServiceCatalog([builtinRow],[remoteData])[0]||{...builtinRow}
+}
+
+export const serviceForm=row=>Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,key==='fees'?pricedFees(row).map(f=>`${f.label}:${f.price}`).join('\n'):key==='options'?optionsText(row?.options):key==='sources'?sourcesText(row?.sources):['docs','steps'].includes(key)?(row?.[key]||[]).join('\n'):key==='source'?row?.contentEdit?.sourceUrl||row?.contentEdit?.source||row?.source||'':row?.[key]||'']))
 // Firestore returns map fields in a different order from one read to the next (a plain read and a transaction read
 // of the same unchanged doc differ), so compare with sorted keys. Arrays keep their order.
 const stable=value=>JSON.stringify(value,(_key,item)=>item&&typeof item==='object'&&!Array.isArray(item)?Object.fromEntries(Object.keys(item).sort().map(key=>[key,item[key]])):item)
 export const sameService=(a,b)=>stable(a)===stable(b)
-export function serviceDraft(form,baseline=null,now=new Date().toISOString()){
- if(!validServiceEditorRow(baseline))throw Error('السجل القديم فيه بيانات غير مدعومة. الحفظ مقفول بدل فقدها.')
+export function serviceDraft(form,baseline=null,now=new Date().toISOString(),passThrough=[]){
+ // The baseline is the merged row, so it can hold a verdict row the box does not edit. The narrower question is the
+ // one to ask here too: everything the save will load must be editable, and everything it will not load must be a
+ // verdict it can name. validServiceEditorRow itself is unchanged.
+ const baselineProblem=serviceEditorProblem(baseline)
+ if(baselineProblem)throw Error(baselineProblem)
  const value=Object.fromEntries(Object.keys(EMPTY_SERVICE_FORM).map(key=>[key,String(form[key]??'').trim()]))
  if(!value.name||!value.source||value.name.length>300||value.nameEn.length>300||value.source.length>600||value.note.length>2000||value.online.length>2000||[value.channelNote,value.where,value.office,value.duration,value.warning,value.sourceNote].some(v=>v.length>600))throw Error('اكتب اسم الخدمة ومصدرها، وراجع طول النصوص.')
  if(value.link&&!isValidHttpsUrl(value.link))throw Error('الرابط لازم يبقى HTTPS صح، أو سيبه فاضي.')
  const lines=text=>text.split('\n').map(v=>v.trim()).filter(Boolean)
  const docs=lines(value.docs),steps=lines(value.steps),feeLines=lines(value.fees)
  if([...docs,...steps,...feeLines,...lines(value.options),...lines(value.sources)].some(v=>v.length>1000)||Math.max(docs.length,steps.length,feeLines.length,lines(value.options).length,lines(value.sources).length)>60)throw Error('كل قائمة لحد60سطر، والسطر لحد1000حرف.')
- const fees=feeLines.map((line,index)=>{const split=line.indexOf(':');if(split<1||!line.slice(split+1).trim())throw Error('كل رسم لازم يكون البند:السعر، من غير سطر ناقص.')
- const label=line.slice(0,split).trim(),price=line.slice(split+1).trim(),old=baseline?.fees?.[index]
+ const pricedBaseline=pricedFees(baseline)
+ // The split is on the last colon, because a label can carry one: the built-in income-tax row «... جنيه: الضريبة ٢٥٪ ...»
+ // would otherwise be read as a shorter label with the rest of its own text for a price, and saving an untouched record
+ // would rewrite a sourced row. The price is the last segment, the label is everything before it.
+ const fees=feeLines.map((line,index)=>{const split=line.lastIndexOf(':');if(split<1||!line.slice(split+1).trim())throw Error('كل رسم لازم يكون البند:السعر، من غير سطر ناقص.')
+ const label=line.slice(0,split).trim(),price=line.slice(split+1).trim(),old=pricedBaseline[index]
  return old&&old.label===label&&String(old.price)===price?{...old}:{...(old?.label===label?old:{}),label,price,state:'unconfirmed'} })
+ // A verdict row is not editable in this box, so a save must not lose it either: it goes after the priced rows exactly
+ // as it arrived, with its state, its sentence and its source.
+ const keptVerdicts=(Array.isArray(passThrough)?passThrough:[]).filter(entry=>entry&&!feeHasPrice(entry))
+ const feesWithVerdicts=[...fees,...keptVerdicts]
  const options=optionLines(value.options,baseline?.options),sources=sourceLines(value.sources,baseline?.sources)
- const patch={...value,docs,steps,fees}
+ const patch={...value,docs,steps,fees:feesWithVerdicts}
  delete patch.options
  delete patch.sources
  if(value.options||Array.isArray(baseline?.options))patch.options=options
  if(value.sources||Array.isArray(baseline?.sources))patch.sources=sources
+ // The marker is a person's decision to replace priced rows the merge would otherwise protect. It never counts as a
+ // substantive edit by itself, so ticking it without changing a row is not a change.
+ if(form.feesReplaced===true)patch.feesReplaced=true
  // A field the row never had and the editor left empty is not written at all, so an empty box never becomes a
  // dashboard value that hides the sourced research underneath it.
  ;['nameEn','channel','channelNote','where','office','duration','warning','sourceNote'].forEach(k=>{if(value[k]===''&&baseline?.[k]===undefined)delete patch[k]})
- const changed=Object.keys(patch).filter(k=>!sameService(patch[k],k==='source'?(baseline?.contentEdit?.sourceUrl||baseline?.contentEdit?.source||baseline?.source||''):baseline?.[k]??(['docs','steps','fees','options','sources'].includes(k)?[]:'')))
+ // Fees are compared on the priced rows alone, because the verdict rows are carried and not edited here.
+ const changed=Object.keys(patch).filter(k=>k!=='fees'&&k!=='feesReplaced'&&!sameService(patch[k],k==='source'?(baseline?.contentEdit?.sourceUrl||baseline?.contentEdit?.source||baseline?.source||''):baseline?.[k]??(['docs','steps','options','sources'].includes(k)?[]:'')))
+ if(!sameService(fees,pricedBaseline))changed.push('fees')
  if(baseline)delete patch.source
  if(changed.includes('docs'))patch.documentKeys=serviceDocumentKeys(baseline,docs)
  if(!changed.length)return null

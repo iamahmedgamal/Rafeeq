@@ -34,7 +34,7 @@ export function feesRefusalMessage(hiddenRows,verdictRows){
  const verdictText=verdict.verdict||verdict.label||'حكم من غير سعر'
  return `التعديل المنشور بيستبدل ${hiddenRows.length} صف مسعّر بـ ${verdictRows.length} حكم من غير سعر. الصف اللي كان هيختفي: ${hiddenText}. الحكم اللي كان هيتكتب: «${verdictText}». الأسعار المدمجة ظاهرة زي ما هي، والحكم لسه محفوظ في السجل.`
 }
-function feesRefusal(builtinRow,remoteRow){
+export function feeReplacementRefusal(builtinRow,remoteRow){
  if(!Object.hasOwn(remoteRow,'fees'))return null
  if(remoteRow.feesReplaced===true)return null
  const hiddenRows=pricedFeeRows(builtinRow.fees).map(feeRowSummary)
@@ -58,7 +58,7 @@ export function refusedFeeReplacements(builtin,remote){
   if(!remoteRow||RETIRED_IDS.has(remoteRow.id))continue
   const builtinRow=(Array.isArray(builtin)?builtin:[]).find(row=>row&&row.id===remoteRow.id)
   if(!builtinRow)continue
-  const refusal=feesRefusal(builtinRow,withoutPlaceholders(remoteRow))
+  const refusal=feeReplacementRefusal(builtinRow,withoutPlaceholders(remoteRow))
   if(refusal)out.push({id:remoteRow.id,name:String(remoteRow.name||builtinRow.name||''),...refusal})
  }
  return out
@@ -75,7 +75,7 @@ export function mergeServiceCatalog(builtin,remote){
   const merged={...row,...hit}
   // The marker is an instruction to this merge, not content: it never reaches a screen or the next merge.
   delete merged.feesReplaced
-  const refusal=feesRefusal(row,hit)
+  const refusal=feeReplacementRefusal(row,hit)
   return refusal?{...merged,fees:row.fees,feesRefused:refusal}:merged
  }),...live.filter(row=>!builtin.some(base=>base.id===row.id))]
 }
