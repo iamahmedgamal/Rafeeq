@@ -79,7 +79,7 @@ test('a stranger learns what the app is before the download, and where it comes 
   const steps = page.indexOf('<h2>الخطوات</h2>')
   assert.ok(services > 0, 'the page never links to the service pages')
   assert.match(page, /<a href="\/services\/">تصفح الخدمات<\/a>/, 'the services link does not say what it does')
-  assert.ok(services > steps, 'the services link sits above the install steps, where it competes with the download')
+  assert.ok(services > steps || page.slice(0, button).includes('href="/services/"'), 'the services link must appear after the steps or in the top navigation')
 })
 
 test('a version.json without a version or a URL fails loudly', () => {

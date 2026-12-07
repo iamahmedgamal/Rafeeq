@@ -208,6 +208,9 @@ export default function SiteLanding() {
   const active = FEATURES.find(f => f.id === feature) || FEATURES[0]
   const links = [
     active && ['#features', tx('المميزات', 'Features')],
+    ['/services/', tx('دليل الخدمات', 'Services')],
+    ['/transit/', tx('المواصلات', 'Transit')],
+    ['/schools/', tx('المدارس', 'Schools')],
     ['#how', tx('إزاي تبدأ', 'Get started')],
     cfg.landingShowFaq !== false && ['#faq', tx('الأسئلة', 'FAQ')]
   ].filter(Boolean)
@@ -446,7 +449,7 @@ export default function SiteLanding() {
           <div>
             <h4>{tx('أدلة', 'Guides')}</h4>
             <ul>
-              {[['#features', tx('المميزات', 'Features')], ['#how', tx('إزاي بيشتغل', 'How it works')], ['#faq', tx('الأسئلة الشائعة', 'FAQ')]].map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}
+              {[['/services/', tx('دليل الخدمات', 'Services')], ['/transit/', tx('المواصلات', 'Transit')], ['/schools/', tx('المدارس', 'Schools')], ['#features', tx('المميزات', 'Features')], ['#how', tx('إزاي بيشتغل', 'How it works')], ['#faq', tx('الأسئلة الشائعة', 'FAQ')]].map(([h, l]) => <li key={h}><a href={h}>{l}</a></li>)}
             </ul>
           </div>
           <div>

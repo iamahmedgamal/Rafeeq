@@ -87,7 +87,8 @@ test('the footer names the source and says the read date is not the date of the 
     if (publishable || String(s.feesLine || '').trim()) continue
     const html = page(slug(s))
     assert.match(html, /<p class="note">المصدر: /, s.id + ': the footer no longer names the source')
-    assert.match(html, /المرجع ده اتقرأ في \d{2}\/\d{2}\/\d{4}، والأرقام اللي جواه ممكن تكون أقدم/, s.id + ': the footer does not say what the date is and what it is not')
+    assert.doesNotMatch(html, /المرجع ده اتقرأ في \d{2}\/\d{2}\/\d{4}/, s.id + ': the source footer repeats the review date')
+    assert.match(html, /الأرقام اللي جوه المرجع ممكن تكون أقدم من تاريخ المراجعة اللي فوق/, s.id + ': the footer does not say the figures may predate the review date')
     assert.doesNotMatch(html, /المصدر المسجل|تاريخ مسجل/, s.id + ': the footer still says «مسجل», which reads as the page being saved')
   }
 })

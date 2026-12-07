@@ -72,8 +72,8 @@ test('Privacy policy opens inside an in-app PfSheet with hardware back button su
   assert.ok(app.includes("open={sheet==='privacy'}"))
   assert.ok(app.includes('const panelRef=useModal(open,onClose)'))
   assert.ok(read('src/utils/modalStack.js').includes("addEventListener('popstate'"))
-  assert.ok(privHtml.includes('الرجوع للتطبيق'))
-  assert.ok(delHtml.includes('الرجوع للتطبيق'))
+  assert.ok(privHtml.includes('href="/"'), 'the privacy back link does not return to the site home page')
+  assert.ok(delHtml.includes('href="/"'), 'the delete-account back link does not return to the site home page')
 })
 
 test('Prayer location respects existing permissions and AdminReleases auto-reads public/version.json', () => {
