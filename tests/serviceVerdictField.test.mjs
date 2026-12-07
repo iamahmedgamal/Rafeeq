@@ -54,3 +54,22 @@ test('taking every price away needs the replace confirmation, and the stored row
   assert.equal(serviceDraft(loaded,stored),null)
   assert.deepEqual(serviceVerdictFees(stored).map(entry=>entry.label),['رسم البطاقة'])
 })
+
+test('a record that needs two verdicts can be written from the panel', () => {
+  const row=base()
+  const form=filled(serviceForm(row))
+  const second='حكم الأونلاين | مفيش تعريفة منشورة للطلب أونلاين، والرسم بيظهر جوه الطلب. | https://digital.gov.eg/x'
+  const draft=serviceDraft({...form,verdictsMore:second},row)
+  const verdicts=draft.patch.fees.filter(fee=>!String(fee.price||'').trim())
+  assert.deepEqual(verdicts.map(row=>row.label),['رسم البطاقة','حكم الأونلاين'])
+  assert.equal(verdicts[1].source,'https://digital.gov.eg/x')
+  assert.equal(verdicts[1].state,'not_published')
+  // it round-trips: reopening the record puts the second verdict back in the box, one line, same three parts
+  const reopened=serviceForm({...row,fees:draft.patch.fees})
+  assert.equal(reopened.verdictsMore,second)
+  assert.equal(serviceDraft(reopened,{...row,fees:draft.patch.fees}),null)
+  // each extra verdict carries the same three-part rule as the first
+  assert.throws(()=>serviceDraft({...form,verdictsMore:'حكم بلا رابط | جملة'},row),/بند \| جملة \| رابط/)
+  assert.throws(()=>serviceDraft({...form,verdictsMore:'حكم | جملة | مثال'},row),/رقم 2.*مصدر/)
+  assert.throws(()=>serviceDraft({...form,verdictsMore:'رسم البطاقة | جملة | https://digital.gov.eg/x'},row),/مرتين/)
+})
