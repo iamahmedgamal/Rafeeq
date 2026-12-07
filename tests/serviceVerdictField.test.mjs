@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {serviceForm,serviceDraft,serviceEditorProblem,serviceEditorBaseline,serviceVerdictFees} from '../src/admin/serviceEditor.js'
+import {serviceForm,serviceDraft,serviceEditorProblem,serviceEditorBaseline,serviceVerdictFees,validServiceEditorRow} from '../src/admin/serviceEditor.js'
+import {serviceHistoryEntry} from '../src/admin/serviceHistory.js'
 import {mergeServiceCatalog} from '../src/utils/serviceCatalog.js'
 import {BUILTIN} from '../src/data/services.js'
 
@@ -72,4 +73,15 @@ test('a record that needs two verdicts can be written from the panel', () => {
   assert.throws(()=>serviceDraft({...form,verdictsMore:'حكم بلا رابط | جملة'},row),/بند \| جملة \| رابط/)
   assert.throws(()=>serviceDraft({...form,verdictsMore:'حكم | جملة | مثال'},row),/رقم 2.*مصدر/)
   assert.throws(()=>serviceDraft({...form,verdictsMore:'رسم البطاقة | جملة | https://digital.gov.eg/x'},row),/مرتين/)
+})
+
+test('a record that already holds a verdict row can still be saved or deleted', () => {
+  // The save and the delete path both validate the record as it is stored. A verdict row is a fee row this editor
+  // writes, so it has to pass that check - otherwise the record is stuck: no edit, no delete, only a red banner.
+  const stored={...base(),fees:[{label:'رسم البطاقة',verdictText:'مفيش تعريفة رسمية منشورة.',sourceUrl:'https://www.khadamatmisr.gov.eg/node/63',state:'not_published'}]}
+  assert.equal(validServiceEditorRow(stored),true)
+  assert.equal(serviceHistoryEntry({serviceId:'id-card',before:stored,after:null,action:'delete',by:'owner'}).action,'delete')
+  assert.equal(validServiceEditorRow({...stored,fees:[{label:'رسم',price:'42 جنيهًا'},{label:'حكم',verdictText:'مفيش تعريفة منشورة.'}]}),true)
+  assert.equal(validServiceEditorRow({...stored,fees:[{label:'بلا سعر وبلا حكم'}]}),false)
+  assert.equal(validServiceEditorRow({...stored,fees:[{price:'42'}]}),false)
 })

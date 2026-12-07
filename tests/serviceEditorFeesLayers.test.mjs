@@ -19,9 +19,13 @@ test('the fees box holds the priced rows only, and the verdict rows are named se
   assert.deepEqual(serviceVerdictFees({fees:'غير متاح'}),[])
 })
 
-test('the validator is unchanged: a row with no price is still refused by it', () => {
+test('the validator takes the two fee shapes this editor writes, and refuses anything else', () => {
+  // It used to refuse every price-less row while the editor went on writing verdict rows, so a record that held one
+  // could not be saved or deleted: the history entry validates the record as stored and threw. Both shapes now pass,
+  // and a price-less row with no sentence is still refused.
   assert.equal(validServiceEditorRow({fees:[{label:'أ',price:'1 ج'}]}),true)
-  assert.equal(validServiceEditorRow({fees:[{label:'أ',state:'not_published',verdictText:'مفيش'}]}),false)
+  assert.equal(validServiceEditorRow({fees:[{label:'أ',state:'not_published',verdictText:'مفيش'}]}),true)
+  assert.equal(validServiceEditorRow({fees:[{label:'أ',state:'not_published'}]}),false)
 })
 
 test('a record is editable when every row it will not load is a verdict it can name', () => {
