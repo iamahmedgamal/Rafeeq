@@ -31,8 +31,12 @@ test('a partially known points total says it is partial, not a dash above the ex
 
 test('the loaded count waits for the read instead of claiming zero', () => {
   assert.ok(!referrals.includes('محمّل {ledger?.length||0}'), 'no zero for an unread ledger')
-  assert.match(referrals, /السجل لسه ما اتقراش، فمفيش عدد محمّل/, 'an unread ledger says so')
-  assert.match(referrals, /محمّل \$\{fmtNum\(ledger\.length\)\} سجل دعوة/, 'and a read one counts what it holds')
+  // The unread state is still named, but once: the read-state line under the scope picker, not a second paragraph
+  // explaining paging. The count appears only after the read has landed.
+  assert.match(referrals, /ledger === null && <p role=\{ledgerState==='loading'\?'status':'alert'\}/, 'an unread ledger still names its state')
+  assert.match(referrals, /\{ledger!==null&&<p className="mb-2 text-xs" title=\{/, 'the count renders only after the read has landed')
+  assert.match(referrals, /محمّل \{fmtNum\(ledger\.length\)\} سجل دعوة/, 'and a read one counts what it holds')
+  assert.ok(!/في الدفعة\. `\}>محمّل/.test(referrals), 'the paging sentence moved out of the visible line')
 })
 
 test('no cell in the referral tables renders a bare dash', () => {

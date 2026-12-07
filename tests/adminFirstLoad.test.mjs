@@ -22,7 +22,8 @@ test('a count is never printed before its read has settled', () => {
   const gate = "(historyState==='ready'||history.length>0)&&"
   assert.ok(live.includes(`${gate}<p className="text-xs">محمّل {history.length} إصدار`), 'live settings count waits for the read, and survives a failed refresh that leaves rows standing')
   assert.ok(studio.includes(`${gate}<p className="text-xs">محمّل {history.length} إصدار`), 'studio count waits for the read')
-  assert.ok(staff.includes("(state==='ready'||rows.length>0)&&<p className=\"mt-2 text-xs\">القائمة المحمّلة ({rows.length})"), 'staff count waits for the read')
+  assert.ok(staff.includes("(state==='ready'||rows.length>0)&&<p className=\"mt-2 text-xs\""), 'staff count waits for the read')
+  assert.match(staff, /محمّل \{rows\.length\} حساب/, 'and once the read lands it is one short count line, not a paragraph')
   assert.ok(!live.includes('</Button><p className="text-xs">محمّل'), 'the live count no longer renders straight after the button, before any read')
   assert.ok(!staff.includes('</Button><p className="mt-2 text-xs">القائمة المحمّلة'), 'the staff count no longer renders straight after the button, before any read')
 })
