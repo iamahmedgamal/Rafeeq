@@ -38,12 +38,15 @@ test('the fees source line closes the list, under the numbers it vouches for', (
   assert.doesNotMatch(html, /مسجلة في/, 'the page still says the source was «مسجلة في», which reads as the page being saved')
 })
 
-test('the passport page prints the one fee line the app prints', () => {
-  const line = 'الرسم المنشور 705 جنيه، و1155 لبدل الفاقد أو التالف. العاجل +100 ونفس اليوم +500. راجع الجوازات قبل الدفع.'
-  assert.match(page('passport'), new RegExp(line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
-  // One wording, two surfaces: the app's own sentence must be the same string, not a copy that drifted.
-  assert.ok(fs.readFileSync(path.join(repo, 'src/App.jsx'), 'utf8').includes(line), 'App.jsx no longer prints this sentence')
-  assert.equal(fs.readFileSync(path.join(repo, 'src/data/services.js'), 'utf8').split(line).length - 1, 1, 'the sentence must exist once in the data')
+test('the passport page prints the ministry fee rows with the page they were read from', () => {
+  const html = page('passport')
+  assert.match(html, /<li>رسم استخراج جواز السفر المميكن: 705 جنيه<\/li>/, 'the machine-readable passport row is missing')
+  assert.match(html, /<li>بدل فاقد أو تالف: 1,155 جنيه<\/li>/, 'the lost or damaged row is missing')
+  assert.match(html, /moi\.gov\.eg\/passports\/home\/getpassport\/1/, 'the fees slot does not link the ministry page')
+  assert.match(html, /قرأناه في \d{2}\/\d{2}\/\d{4}/, 'the source line does not carry the read date')
+  assert.match(html, /الصفحة نفسها مش مؤرخة/, 'the undated-source caveat is missing')
+  // A row that carries its own provenance must not be replaced by one sentence with nothing to open.
+  assert.ok(!fs.readFileSync(path.join(repo, 'src/data/services.js'), 'utf8').includes('الرسم المنشور 705 جنيه'), 'the one-line summary is back in the data and would suppress the rows')
 })
 
 test('a service with no published figure still says why it has none', () => {

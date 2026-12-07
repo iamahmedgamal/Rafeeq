@@ -47,36 +47,45 @@ const list = BUILTIN.filter(s => s && s.id && s.name)
 const reviewDate = s => s.checkedAt || s.verifiedAt || s.legacyVerifiedAt || ''
 
 // The fees slot states only what the page can stand behind, and never prints "we show no numbers" above
-// numbers it does show. Three cases, in order: a fee the source publishes row by row; one published line
-// that the app prints too (feesLine), so both surfaces give one answer; the published figures with the
-// reference they came from. A page with nothing publishable keeps the sentence that says so.
+// numbers it does show. Two cases, in order: a fee the source publishes row by row; then the published
+// figures with the reference they came from. Rows win over feesLine: a single summary sentence prints a
+// figure with nothing to open, which is the one thing this slot exists to prevent. feesLine survives only
+// on pages with no publishable row, where it is the only thing there is, and a page with neither keeps the
+// sentence that says so.
 const publishedFeeRows = s => (Array.isArray(s.fees) ? s.fees : []).filter(f => f && (f.state === 'current' || f.state === 'undated') && String(f.label || '').trim() && String(f.price || '').trim())
 
 // A page whose fees slot already prints the source, the read date and the link does not need the
 // footer to say the same thing a third time; a page whose fees slot carries no provenance keeps it.
 function feesSectionStatesSource(s) {
-  return !verifiedGuideFees(s).length && !String(s.feesLine || '').trim() && publishedFeeRows(s).length > 0
+  return !verifiedGuideFees(s).length && publishedFeeRows(s).length > 0
 }
 
 function feesSection(s) {
   const verified = verifiedGuideFees(s)
   if (verified.length) return `<h2>رسوم لها دليل مستقل</h2><ul>${verified.map(f => `<li>${esc(f.label)}: ${esc(f.price)} · <a href="${esc(f.sourceUrl)}" rel="nofollow noopener">مصدر الرسم</a> · ${esc(f.sourceDate)}</li>`).join('')}</ul>`
-  const line = String(s.feesLine || '').trim()
-  if (line) return `<h2>الرسوم</h2><p>${esc(line)}</p>`
   const all = Array.isArray(s.fees) ? s.fees : []
   const rows = publishedFeeRows(s)
+  const line = String(s.feesLine || '').trim()
+  if (!rows.length && line) return `<h2>الرسوم</h2><p>${esc(line)}</p>`
   if (!rows.length) return '<h2>الرسوم</h2><p>غير مؤكدة في هذه الصفحة. لم نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية.</p>'
-  const date = reviewDate(s)
-  const sourceLink = isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''
+  // A row can name the page it was read from. When it does, that page is the one the slot links and the one the
+  // read date belongs to: the record's own review date can be older than the reading of the fee page.
+  const feeSource = rows.map(f => String((f && f.source) || '')).find(u => isValidHttpsUrl(u)) || ''
+  const date = s.feesReadAt || reviewDate(s)
+  const linkUrl = feeSource || s.sourceUrl || s.link
+  const sourceLink = isValidHttpsUrl(linkUrl) ? ` · <a href="${esc(linkUrl)}" rel="nofollow noopener">افتح المصدر</a>` : ''
   // The source line closes the list instead of opening it: a citation placed above the claim has nothing
   // to attach to, and in the small grey note style it reads as a condition on the section. It also says
   // «قرأناه في», not «مسجلة في»: a reader hears the second as "the page was saved that day".
   const readOn = date ? `، قرأناه في ${esc(dmy(date))}` : ''
   const basisText = String(s.feesBasis || '').trim()
   const authority = String(s.source || '').split(':')[0].trim() || String(s.source || '').trim()
-  const provenance = basisText && rows.every(f => f.state === 'current')
-    ? `<p class="note">الأرقام دي من ${esc(basisText)} على موقع ${esc(authority)}${readOn}${sourceLink}</p>`
-    : `<p class="note">الأرقام دي من صفحة ${esc(String(s.source || '').trim())}${readOn}${sourceLink}</p>`
+  const feeHost = (() => { try { return feeSource ? ` (${new URL(feeSource).host})` : '' } catch { return '' } })()
+  const provenance = feeSource
+    ? `<p class="note">الأرقام دي من صفحة الجهة الرسمية${esc(feeHost)}${readOn}${sourceLink}</p>`
+    : basisText && rows.every(f => f.state === 'current')
+      ? `<p class="note">الأرقام دي من ${esc(basisText)} على موقع ${esc(authority)}${readOn}${sourceLink}</p>`
+      : `<p class="note">الأرقام دي من صفحة ${esc(String(s.source || '').trim())}${readOn}${sourceLink}</p>`
   const caveat = rows.some(f => f.state !== 'current')
     ? 'الأرقام دي منشورة على صفحة الجهة، والصفحة نفسها مش مؤرخة، فاتأكد من الرسم عند الجهة قبل الدفع.'
     : 'كل الأرقام دي منشورة على الجهة الرسمية، وأي تغيير معلن بعد كده ومش منشور على موقعها مش داخل فيها.'
