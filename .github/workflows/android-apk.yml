@@ -20,7 +20,7 @@ on:
         type: string
         default: '45044142745'
 concurrency:
-  group: android-release-${{ github.ref }}
+  group: android-release-${{ github.ref }}-${{ github.run_id }}
   cancel-in-progress: false
 permissions:
   contents: read
