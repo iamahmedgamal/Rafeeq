@@ -25,6 +25,13 @@ export function stepsFor(service, variant) {
   return papersOf(service, variant).steps.filter(step => !BOILERPLATE.test(String(step)))
 }
 
+// The PNG card prints the same two lists the screen shows. It used to read service.docs and service.steps raw, so a
+// printed card carried the two boilerplate openers the screen filters out and ran longer than the screen it came from.
+export function cardLists(service, variant) {
+  const { docs } = papersOf(service, variant)
+  return { docs, steps: stepsFor(service, variant) }
+}
+
 export function stepsNotice(service, variant) {
   return stepsFor(service, variant).length ? null : NO_STEPS_SENTENCE
 }

@@ -1,4 +1,5 @@
 import { toLatinDigits } from './fees.js'
+import { cardLists } from './servicePapers.js'
 import { SITE_HOST } from './apiBase.js'
 import { generateStudioCardPng } from './studioCardImage.js'
 export { generateStudioCardPng } from './studioCardImage.js'
@@ -271,8 +272,9 @@ export function isAdultFamilyMember(member = {}, calcAge = null) {
 
 
 // 2. Government Service Summary Card (قسم ورقك — مشاركة خلاصة المصلحة كصورة)
-export async function generateServiceSummaryCardPng(service = {}) {
+export async function generateServiceSummaryCardPng(service = {}, variant = null) {
   await ensureFontsReady()
+  const { docs, steps } = cardLists(service, variant)
   const w = 960
   const canvas = document.createElement('canvas')
   canvas.width = w
@@ -281,8 +283,8 @@ export async function generateServiceSummaryCardPng(service = {}) {
   const rowFont = `600 20px ${RAFEEQ_FONT_FAMILY}`
   ctx.font = rowFont
   const groups = [
-    { title: service.detailsTitle || 'الأوراق والمستندات المطلوبة', items: service.docs, limit: 7 },
-    { title: service.stepsTitle || 'خطوات التنفيذ', items: service.steps, limit: 5 },
+    { title: service.detailsTitle || 'الأوراق والمستندات المطلوبة', items: docs, limit: 7 },
+    { title: service.stepsTitle || 'خطوات التنفيذ', items: steps, limit: 5 },
   ].filter(group => Array.isArray(group.items) && group.items.some(Boolean)).map(group => {
     const rows = group.items.filter(Boolean).slice(0, group.limit).map(item => wrapRtlLines(ctx, item, w - 144))
     return { title: group.title, rows, height: 60 + rows.reduce((total, lines) => total + lines.length * 31 + 10, 0) }
