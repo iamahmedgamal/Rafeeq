@@ -132,3 +132,16 @@ test('travel-movements figures open the passports page they were read from, and 
   assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
   assert(/7 ديسمبر 2026/.test(r.note),'the note does not carry the read date')
 })
+test('social-insurance limits carry the dated official announcement, not a bare number',()=>{
+  const r=row('social-insurance-limits')
+  assert(r.fees.length>=4,'the four limits are missing')
+  for(const f of r.fees){
+    assert.equal(f.state,'current','the limits come from a dated official announcement')
+    assert(/nosi\.gov\.eg\/ar\/News\/Pages\/2025-11-30\.aspx/.test(f.source||''),'the row does not open the announcement: '+f.price)
+    assert.equal(f.sourceKind,'official','the authority announcement is the source kind')
+    assert(/2025-11-30/.test(f.sourceDate||''),'the announcement date is not recorded on the row')
+  }
+  assert(/2700/.test(r.fees[0].price)&&/2300/.test(r.fees[0].price),'the previous value is part of what the page states')
+  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/7 ديسمبر 2026/.test(r.note),'the note does not carry the read date')
+})
