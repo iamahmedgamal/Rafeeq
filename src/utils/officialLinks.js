@@ -17,7 +17,7 @@ const AUTHORITY_NAMES = {
   'alexandria.gov.eg': 'محافظة الإسكندرية',
   'cairo.gov.eg': 'محافظة القاهرة',
   'manpower.gov.eg': 'وزارة العمل',
-  'rta.gov.eg': 'هيئة تنمية الاستثمار الرقمي والنقل',
+  'rta.gov.eg': 'مصلحة الضرائب العقارية',
   'eao.gov.eg': 'جهة حكومية (eao.gov.eg)',
   'eservices.eehc.gov.eg': 'الشركة القابضة لكهرباء مصر',
   'uhia.gov.eg': 'هيئة التأمين الصحي الشامل',
