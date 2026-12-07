@@ -22,3 +22,8 @@ test('disabled primary buttons are grey, hover included', () => {
     assert.match(line, /disabled:hover:bg-slate-200/)
   }
 })
+
+test('the website screen has its own button that forces the settings read', () => {
+  const src = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
+  assert.match(src, /loadStatic\(false,\['settings'\],true\)\}>\{staticLoading\?'جاري القراءة…':'تحديث من السيرفر'/)
+})
