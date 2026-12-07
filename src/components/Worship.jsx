@@ -1288,13 +1288,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   : <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">{readResume ? 'كمّل من هنا' : 'افتح المصحف'}</button>}
               </div>
             </div>
-            <MushafLinkNote lang={lang} show={mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })} />
             {cachedCount === 0 && !dlState.busy && (
               <>
                 <p className="mt-2 text-xs leading-5 text-slate-400">حمّل الـ604 صفحة مرة واحدة (يُفضل على واي فاي) واقرأ بعدها من غير نت. لو التحميل اتقطع، دوس نفس الزرار وهيكمّل من حيث وقف — المحفوظ مش بيضيع.</p>
                 <button onClick={() => startDownload(1, 604)} className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-extrabold text-white"><Download size={14} aria-hidden="true"/> تحميل المصحف كاملاً</button>
               </>
             )}
+            <MushafLinkNote lang={lang} show={mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })} />
             <p className="mt-2 text-xs leading-5 text-slate-400">المصدر: مصحف المدينة المنورة برسم عثماني وتلاوة آية بآية من الصفحة الحالية + التفسير الميسر والجلالين.</p>
             {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-night-line">
               <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
