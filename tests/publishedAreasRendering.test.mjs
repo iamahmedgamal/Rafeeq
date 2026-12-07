@@ -44,6 +44,8 @@ export const frames={n:render(<N/>),v:render(<V itemId="v_r1"/>),h:render(<H/>),
   assert.match(frames.i,/TEST INDEPENDENCE/)
   assert.match(frames.s,/https:\/\/example.test\/profile-proof/)
   assert.match(frames.o,/TEST PORTAL/)
+  assert.match(frames.o,/مصدر التعديل/)
+  assert.match(frames.o,/01\/12\/2026/)
   if(process.env.RFQ_RENDER_EVIDENCE){fs.writeFileSync(process.env.RFQ_RENDER_EVIDENCE,`<!doctype html><html dir="rtl" class="dark"><head><meta charset="utf-8"><style>${fs.readFileSync('/tmp/render/app.css','utf8')}</style></head><body style="background:#0c1722;color:white;padding:24px"><h1>TEST FIXTURES, NOT LIVE DATA</h1><div style="display:grid;gap:24px">${Object.values(frames).join('').replace(/<details/g,'<details open')}</div></body></html>`)}
  }finally{fs.rmSync(dir,{recursive:true,force:true})}
 })

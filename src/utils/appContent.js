@@ -404,6 +404,9 @@ export function mergeIndependenceOverrides(base, items) {
 }
 
 // A published official source is keyed by its domain, which is also what the list is sorted and de-duplicated by.
+// A row that carries a published override also carries where it came from, as a fourth element {url,date}: a list of
+// official sources that hides its own source is the one screen where a reader most needs to see it. Built-in rows stay
+// three elements and claim no source, because there is nothing to cite for text that ships with the app.
 export function mergeOfficialSourceOverrides(base, items) {
   const hits = (items || []).map(validateOverrideItem).filter(Boolean).filter(item => item.kind === 'officialSource')
   if (!hits.length) return base
@@ -412,7 +415,7 @@ export function mergeOfficialSourceOverrides(base, items) {
   for (const hit of hits) {
     const domain = hit.patch.domain || hit.itemId
     if (!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(domain)) continue
-    const row = [domain, hit.patch.name || out[index.get(domain)]?.[1] || domain, hit.patch.nameEn || out[index.get(domain)]?.[2] || domain]
+    const row = [domain, hit.patch.name || out[index.get(domain)]?.[1] || domain, hit.patch.nameEn || out[index.get(domain)]?.[2] || domain, { url: hit.sourceUrl, date: hit.sourceDate }]
     if (index.has(domain)) out[index.get(domain)] = row
     else { index.set(domain, out.length); out.push(row) }
   }

@@ -36,7 +36,12 @@ test('an official source can be renamed, repointed and added without a release',
   assert.equal(merged.length, 3)
   assert.equal(merged[0][1], 'بوابة رقمية')
   assert.equal(merged[0][2], 'Digital Egypt')
-  assert.deepEqual(merged[2], ['new.gov.eg', 'هيئة جديدة', 'New body'])
+  // A row that carries a published override also shows where it came from, so the list never hides its own source.
+  assert.deepEqual(merged[0][3], { url: 'https://digital.gov.eg/', date: '2026-12-01' })
+  assert.deepEqual(merged[2].slice(0, 3), ['new.gov.eg', 'هيئة جديدة', 'New body'])
+  assert.deepEqual(merged[2][3], { url: 'https://digital.gov.eg/', date: '2026-12-01' })
+  // A row nobody edited keeps the shipped three elements and claims no source.
+  assert.equal(merged[1].length, 3)
   // The base list is never mutated by a merge.
   assert.equal(base.length, 2)
 })
