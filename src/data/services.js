@@ -92,8 +92,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "رسوم البدل (الصفحة الرسمية مش بتذكرها)",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx",
@@ -163,8 +164,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم التوكيل",
-        "price": "مفيش رسم منشور على صفحة التوثيق، والرسم بيتحسب في المكتب حسب نوع التوكيل",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش رسم منشور على صفحة التوثيق، والرسم بيتحسب في المكتب حسب نوع التوكيل."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%B9%D8%A7%D9%85-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D9%8A%D8%A7-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87",
@@ -211,8 +213,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "رسوم الوثيقة وخدمة البريد أو التوصيل الحالية غير منشورة في الصفحة المقروءة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://egyptpost.gov.eg/ar-eg/home/information-services/%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D9%84%D8%A7%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9/",
@@ -254,8 +257,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "رسوم المركز أو النقل حسب الخدمة؛ لم نتحقق من تعريفة أو إعفاء ينطبق على كل الحالات",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://eao.gov.eg/home",
@@ -305,8 +309,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم التوثيق",
-        "price": "مفيش رسم منشور على صفحة الشهر العقاري، والرسم بيتحسب في المكتب حسب نوع الورقة",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش رسم منشور على صفحة الشهر العقاري، والرسم بيتحسب في المكتب حسب نوع الورقة."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%B9%D8%A7%D9%85-%D8%B1%D8%B3%D9%85%D9%8A-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87",
@@ -569,8 +574,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "لم تذكر الصفحات المقروءة تعريفة؛ مجانية الاستعلام أو البرنت المختوم غير محسومة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx",
@@ -964,8 +970,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم الوثيقة",
-        "price": "مفيش رسم منشور على صفحة الوثيقة، والرسم بيظهر جوه الطلب",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش رسم منشور على صفحة الوثيقة، والرسم بيظهر جوه الطلب."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%82%D8%B3%D9%8A%D9%85%D8%A9-%D8%B2%D9%88%D8%A7%D8%AC-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9-%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9-%D9%85%D8%B3%D8%A8%D9%82%D8%A7",
@@ -1213,8 +1220,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم الشهادة",
-        "price": "الرسوم حسب نوع الشهادة، والرسم بيتحدد في مكتب التجنيد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم حسب نوع الشهادة، والرسم بيتحدد في مكتب التجنيد."
       }
     ],
     "link": "https://seglat.mod.gov.eg/Application.aspx",
@@ -1261,8 +1269,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الرسوم والغرامات الحالية لم تُحسم من المصدر الرسمي المقروء",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://psm.gov.eg/services/17",
@@ -1305,8 +1314,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم التصريح",
-        "price": "مفيش مبلغ منشور على صفحة التجنيد، والرسم بيتحدد في مكتب التجنيد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش مبلغ منشور على صفحة التجنيد، والرسم بيتحدد في مكتب التجنيد."
       }
     ],
     "link": "https://tagned.mod.gov.eg/18militaryServiceTravelPermissionC.aspx",
@@ -1353,8 +1363,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم كعب العمل",
-        "price": "مفيش رسم منشور على صفحة الخدمة، والرسم بيظهر جوه الطلب",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش رسم منشور على صفحة الخدمة، والرسم بيظهر جوه الطلب."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF",
@@ -1405,8 +1416,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم البدل والنقل",
-        "price": "مفيش رسم منشور على صفحة الخدمة، والرسم بيظهر جوه الطلب",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش رسم منشور على صفحة الخدمة، والرسم بيظهر جوه الطلب."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A8%D8%AF%D9%84-%D8%AA%D8%A7%D9%84%D9%81-%D8%A3%D9%88-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%AA%D9%85%D9%88%D9%8A%D9%86",
@@ -1634,8 +1646,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "لم نثبت السعر الحالي للخدمة المحددة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://www.mfa.gov.eg/ar/ConsularServicesAndTransactions/Details/84",
@@ -1738,8 +1751,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "رسوم التقديم أو نطاق تحمل القرار للتكلفة لم تُحسم من المصدر المقروء",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://www.smcegy.com/site/Services/Details.aspx?id=860",
@@ -1878,8 +1892,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم شهادة السداد أو التظلم",
-        "price": "الصفحات الرسمية مش بتنشر رسم الشهادة ولا التظلم، والتكلفة بتظهر جوه الطلب نفسه",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الصفحات الرسمية مش بتنشر رسم الشهادة ولا التظلم، والتكلفة بتظهر جوه الطلب نفسه."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D8%B1%D8%AE%D8%B5-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9",
@@ -1936,8 +1951,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "لم نثبت السعر الحالي للخدمة المحددة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://eservices.eehc.gov.eg/",
@@ -1978,8 +1994,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم المستخرج",
-        "price": "مفيش رسم منشور على صفحة المستخرج، والرسم بيظهر جوه الطلب",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش رسم منشور على صفحة المستخرج، والرسم بيظهر جوه الطلب."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B5%D9%88%D8%B1%D8%A9-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%B2%D9%88%D8%A7%D8%AC",
@@ -2043,8 +2060,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم التوكيل",
-        "price": "مفيش رسم منشور على صفحة الشهر العقاري، والرسم بيتحسب في المكتب حسب نوع التوكيل",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش رسم منشور على صفحة الشهر العقاري، والرسم بيتحسب في المكتب حسب نوع التوكيل."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%A8%D9%8A%D8%B9-%D9%85%D8%B1%D9%83%D8%A8%D8%A9",
@@ -2326,8 +2344,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "لم نثبت السعر الحالي للخدمة المحددة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://www.moere.gov.eg/cmp/IncreaseBills.aspx",
@@ -2800,8 +2819,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم البدل والفصل والنقل",
-        "price": "مفيش رسم منشور على صفحة الخدمة، والرسم بيظهر جوه الطلب",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش رسم منشور على صفحة الخدمة، والرسم بيظهر جوه الطلب."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A8%D8%AF%D9%84-%D8%AA%D8%A7%D9%84%D9%81-%D8%A3%D9%88-%D9%81%D8%A7%D9%82%D8%AF-%D9%84%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%AA%D9%85%D9%88%D9%8A%D9%86",
@@ -2950,8 +2970,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "لم تذكر الصفحات المقروءة تعريفة؛ مجانية الاستعلام أو البرنت المختوم غير محسومة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://www.nosi.gov.eg/ar/Services/Pages/Info/GetInsuredDetails.aspx",
@@ -3105,8 +3126,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "قيمة العداد والمقايسة والرسوم حسب الطلب والشركة، غير متحققة هنا",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://dsp.hcww.com.eg/",
@@ -3149,8 +3171,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "لم نثبت السعر الحالي للخدمة المحددة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://cso.moi.gov.eg/news1",
@@ -3192,8 +3215,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "لم نثبت السعر الحالي للخدمة المحددة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/Pages/default.aspx",
@@ -3240,8 +3264,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "لم نثبت السعر الحالي للخدمة المحددة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://moi.gov.eg/passports/home/index",
@@ -3287,8 +3312,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "لم نجد تعريفة في الصفحة المقروءة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://eta.gov.eg/ar/node/1381",
@@ -3335,8 +3361,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الصفحة الرسمية لا تذكر مبلغًا للنقل غير سداد رسوم النماذج؛ المبلغ الحالي غير مؤكد",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2",
@@ -3385,8 +3412,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "ماقدرناش نتأكد من الرسوم",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%85%D8%B1%D9%83%D8%A8%D8%A9",
@@ -3435,8 +3463,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم الوثيقة",
-        "price": "قوائم مركز خدمات مصر مش منشورة برسم، والرسم بيتحدد في الفرع وقت التقديم",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "قوائم مركز خدمات مصر مش منشورة برسم، والرسم بيتحدد في الفرع وقت التقديم."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D9%82%D8%B3%D9%8A%D9%85%D8%A9-%D8%B7%D9%84%D8%A7%D9%82-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9-%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9-%D9%85%D8%B3%D8%A8%D9%82%D8%A7",
@@ -3486,8 +3515,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم التوكيل",
-        "price": "قوائم مركز خدمات مصر مش منشورة برسم، والرسم بيتحدد في الفرع وقت التقديم",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "قوائم مركز خدمات مصر مش منشورة برسم، والرسم بيتحدد في الفرع وقت التقديم."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D9%85%D9%88%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D9%8A%D8%A9-%D8%B9%D9%86-%D9%86%D9%81%D8%B3%D9%87",
@@ -3592,8 +3622,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الضرائب والرسوم حسب قانون المرور ولائحته (الملاكي حسب سعة المحرك)؛ المبلغ غير منشور في الصفحة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3",
@@ -3641,8 +3672,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الرسوم حسب قانون المرور ولائحته؛ المبلغ غير منشور في الصفحة",
-        "price": "الرسوم مش منشورة على الموقع الرسمي",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7",
@@ -3684,8 +3716,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الرسم غير معلن بالصفحة العامة؛ يظهر داخل الطلب بعد تسجيل الدخول",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%B4%D9%8A%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D8%AF%D8%A9",
@@ -3730,8 +3763,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الرسم غير معلن بالصفحة العامة؛ يظهر داخل الطلب بعد تسجيل الدخول",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%A7%D8%A6%D8%AA%D9%85%D8%A7%D9%86%D9%8A",
@@ -3778,8 +3812,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الرسم الحالي ومكان وموعد القياس غير متحققين من الصفحة العامة",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "extraSources": [
@@ -3824,8 +3859,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الرسم الحالي ومدة الاستخراج غير متحققين من الصفحة العامة",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D9%85%D8%B2%D8%A7%D9%88%D9%84%D8%A9-%D9%85%D9%87%D9%86%D8%A9",
@@ -3871,8 +3907,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الرسم الحالي والمدة غير متحققين",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%87%D9%86%D8%A9-%D9%81%D9%8A-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%82%D9%8A%D8%AF",
@@ -3913,8 +3950,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "وجود رسم غير مذكور في الصفحة العامة؛ لم نتحقق",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82-%D9%85%D9%86-%D8%B5%D8%AD%D8%A9-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%82%D9%8A%D8%AF",
@@ -3954,8 +3992,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "ماقدرناش نتأكد من الرسوم",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D9%8A",
@@ -3995,8 +4034,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الرسم الحالي والمدة وطريقة الاستلام غير متحققة",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%AA%D8%B5%D8%B1%D9%81%D8%A7%D8%AA-%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9",
@@ -4037,8 +4077,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "ماقدرناش نتأكد من الرسوم",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%AD%D8%AC%D8%B2-%D9%85%D9%8A%D8%B9%D8%A7%D8%AF-%D8%AA%D9%88%D8%AB%D9%8A%D9%82",
@@ -4082,8 +4123,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "ماقدرناش نتأكد من الرسوم",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B5%D9%88%D8%B1%D8%A9-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%B2%D9%88%D8%A7%D8%AC",
@@ -4129,8 +4171,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "ماقدرناش نتأكد من الرسوم",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B5%D9%88%D8%B1%D8%A9-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%B7%D9%84%D8%A7%D9%82",
@@ -4172,8 +4215,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الرسم غير مذكور في الصفحة",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%A7%D9%82%D8%B1%D8%A7%D8%B1-%D8%B1%D8%B3%D9%85%D9%8A-%D8%A8%D8%B3%D9%81%D8%B1-%D8%A7%D9%84%D8%B2%D9%88%D8%AC%D8%A9",
@@ -4219,8 +4263,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "ماقدرناش نتأكد من الرسوم",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A5%D9%82%D8%A7%D9%85%D8%A9-%D8%AF%D8%B9%D9%88%D9%89-%D9%85%D8%AF%D9%86%D9%8A%D8%A9",
@@ -4261,8 +4306,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "ماقدرناش نتأكد من الرسوم",
-        "price": "غير مؤكد",
-        "state": "unconfirmed"
+        "price": "",
+        "state": "not_published",
+        "verdictText": "غير مؤكد."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%B1%D9%88%D9%84-%D8%AF%D8%B9%D9%88%D9%89",

@@ -51,3 +51,19 @@ test('a figure from a press report and a figure that does not exist are drawn as
     }
   }
 })
+test('a fee row with no figure states why, and no row is left blank on the screen',()=>{
+  for(const s of BUILTIN){
+    // takaful's only row says the ministry charges nothing to apply; it is a claim about a page we have not read
+    // tonight, so it keeps its sentence in unconfirmed rather than being turned into a "no tariff" row.
+    if(s.id==='takaful')continue
+    for(const f of s.fees||[]){
+      const price=String(f.price||'').trim()
+      if(!price){
+        assert.equal(f.state,'not_published',s.id+': a row with no figure is not marked as having none published')
+        assert(/\S/.test(String(f.verdictText||'')),s.id+': a row with no figure must still say something a person can read')
+        continue
+      }
+      if(f.state==='unconfirmed') assert(/[0-9\u0660-\u0669]/.test(price),s.id+': a row in state unconfirmed carries prose instead of a figure: '+price)
+    }
+  }
+})

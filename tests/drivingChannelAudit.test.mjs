@@ -18,7 +18,7 @@ test('driving replacement separates online declaration and electronic-unit polic
   assert(!row.steps.some(text=>text.includes('شروط الخدمة: لا يوجد')));
  }
  assert(lost.unresolvedFields.includes('ordinary-unit-requirements'));
- assert(lost.fees.every(row=>row.state==='unconfirmed'));
+ assert(lost.fees.every(row=>row.state==='unconfirmed'||(row.state==='not_published'&&row.price===''&&row.verdictText)));
 });
 test('vehicle licence delivery has three exclusions without conflating delivery with renewal',()=>{
  const row=service('car-license-renewal');
