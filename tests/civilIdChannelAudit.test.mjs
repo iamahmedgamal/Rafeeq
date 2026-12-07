@@ -9,3 +9,30 @@ test('birth certificate figures are labelled by the kind of source they came fro
 test('family record keeps the official no-tariff row sourced and labels the news figure',()=>{const r=row('family-record');const priced=r.fees.filter(f=>/[0-9\u0660-\u0669]/.test(f.price));assert(priced.length,'no family-record figure recorded');for(const f of priced){assert(/^https:\/\//.test(f.source||''),'a family-record figure needs an openable source: '+f.price);assert.equal(f.state,'unofficial','a news family-record figure is labelled غير رسمي');assert.equal(f.sourceKind,'news');assert(/\d{4}-\d{2}-\d{2}/.test(f.sourceDate||''));}const noTariff=r.fees.find(f=>f.state==='unconfirmed');assert(noTariff&&/^https:\/\//.test(noTariff.source||''),'the no-tariff row must name the page that publishes none');assert(/cso\.moi\.gov\.eg/.test(r.fieldProvenance['smart-kiosk-support']),'the kiosk check is not recorded');assert(r.unresolvedFields.includes('current-tariff'));});
 test('death certificate figures carry their source and the machine channel is recorded',()=>{const r=row('death-cert');const priced=r.fees.filter(f=>/[0-9\u0660-\u0669]/.test(f.price));assert(priced.length,'no death-cert figure recorded');for(const f of priced){assert(/^https:\/\//.test(f.source||''),'a death-cert figure needs an openable source: '+f.price);assert.equal(f.state,'unofficial','a news death-cert figure is labelled غير رسمي');assert.equal(f.sourceKind,'news');assert(/\d{4}-\d{2}-\d{2}/.test(f.sourceDate||''));}const noTariff=r.fees.find(f=>f.state==='unconfirmed');assert(noTariff&&/^https:\/\//.test(noTariff.source||''),'the no-tariff row must name the page that publishes none');assert(/cso\.moi\.gov\.eg/.test(r.fieldProvenance['smart-kiosk-support']));assert(r.unresolvedFields.includes('current-tariff'));});
 test('driving licence figures are labelled by source kind and the no-tariff row names the official entry point',()=>{for(const id of['driving','driving-renew']){const r=row(id);const priced=r.fees.filter(f=>/[0-9\u0660-\u0669]/.test(f.price));for(const f of priced){assert(/^https:\/\//.test(f.source||''),id+': a driving figure needs an openable source: '+f.price);assert(['official','news'].includes(f.sourceKind),id+': the source kind is missing');if(f.sourceKind==='news'){assert.equal(f.state,'reported',id+': a news figure carries the state the screen draws a badge for');assert(/مصدر صحفي غير رسمي/.test(f.label),id+': the label itself says غير رسمي, because the badge alone does not say it');assert(/\d{4}-\d{2}-\d{2}/.test(f.sourceDate||''),id+': a news figure carries its date');}}const noTariff=r.fees.find(f=>f.state==='not_published');assert(noTariff&&/^https:\/\//.test(noTariff.source||''),id+': the no-tariff row must name the page that publishes none');assert.equal(String(noTariff.price||'').trim(),'',id+': a row with no published figure carries no price, the sentence goes in verdictText');assert(/\./.test(noTariff.verdictText||''),id+': the no-tariff row states the absence in words');assert(r.fieldProvenance&&r.fieldProvenance['current-tariff'],id+': the tariff provenance is not recorded');}const renew=row('driving-renew');assert(renew.fees.filter(f=>f.sourceKind==='news').length>=5,'the renewal breakdown rows are missing');assert(/2,210/.test(renew.fieldProvenance['renewal-fee-components']),'the component total is not recorded');});
+test('the private-car licence page carries the official fee table, and a row with no figure says why',()=>{
+  const r=row('car-license-renewal')
+  const priced=r.fees.filter(f=>/[0-9]/.test(f.price))
+  assert(priced.length>=5,'the official fee table rows are missing')
+  for(const f of priced){
+    assert.equal(f.state,'undated','a fee from a page with no update date is not marked current')
+    assert(/traffic\.moi\.gov\.eg/.test(f.source||''),'the fee table row does not open the ministry page it came from')
+  }
+  assert(/التأمين الإجباري/.test(priced[0].label),'the row does not say it includes the compulsory insurance')
+  const varies=r.fees.filter(f=>f.state==='not_published')
+  assert(varies.length>=2,'the capacity bands the page leaves to the tax authority are missing')
+  for(const f of varies){
+    assert.equal(String(f.price||'').trim(),'','a band with no published figure must carry no price')
+    assert(/بتختلف/.test(f.verdictText||''),'the row does not repeat the page\'s own reason the figure varies')
+    assert(/^https:\/\//.test(f.source||''),'the row does not open the page it was read from')
+  }
+  assert(/مش منزّلة تاريخ تحديث|بدون تاريخ/.test(r.fieldProvenance['current-tariff']),'the provenance does not record that the page is undated')
+})
+test('the technical inspection states no published fee instead of an unconfirmed one',()=>{
+  const r=row('vehicle-inspection-renew')
+  assert(!r.fees.some(f=>/[0-9]/.test(f.price)),'an inspection figure appeared without a source that publishes it')
+  const row0=r.fees[0]
+  assert.equal(row0.state,'not_published','the inspection fee is still recorded as merely unconfirmed')
+  assert(/^https:\/\//.test(row0.source||''),'the no-fee statement does not name the official page it was checked against')
+  assert(/مش بتنشر/.test(row0.verdictText||''),'the row does not say the pages publish no inspection fee')
+  assert(r.fieldProvenance&&r.fieldProvenance['current-tariff'],'the tariff provenance is not recorded')
+})

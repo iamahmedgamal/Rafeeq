@@ -27,7 +27,10 @@ test('vehicle licence delivery has three exclusions without conflating delivery 
  assert.match(row.online,/2030/);assert(!row.office.includes('مصر الرقمية'));assert.match(row.office,/بوابة مرور مصر/);
  assert(row.checkedFields.includes('delivery-exclusions-inspection-ban-no-sticker'));
  assert(row.unresolvedFields.includes('inspection-requirements'));
- assert(row.fees.every(item=>item.state==='unconfirmed'));
+ // A fee row either carries a figure with its own source, or states the absence in its own
+ // sentence. It never carries an empty amount and no words.
+ assert(row.fees.some(item=>item.state==='not_published'&&item.price===''&&item.verdictText));
+ for(const item of row.fees) assert(item.state==='not_published'?item.price===''&&item.verdictText:item.price&&item.source);
 });
 test('unresolved first licence and professional cases are not recertified by replacement audit',()=>{
  for(const id of ['driving','driving-renew']){
