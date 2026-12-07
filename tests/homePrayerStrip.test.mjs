@@ -70,6 +70,8 @@ test('the two runs are isolated and the currency label cannot separate from its 
   assert.ok(home.includes('const LRI=\'\\u2066\', PDI=\'\\u2069\''), 'the isolate pair is written as escapes, not invisible characters')
   assert.ok(home.includes('`${stripPlace} ${LRI}${weather.temp}°${PDI}`'), 'the temperature is isolated, degree sign U+00B0')
   assert.ok(home.includes('`دولار = ${LRI}${stripRate}${PDI} ج.م`'), 'the rate is isolated and stays one unit')
+  assert.ok(home.includes('data-testid="home-rate-link"'), 'the rate end is its own tap target')
+  assert.ok(/home-rate-link[\s\S]{0,200}openPortal\('abroad',\{section:'currency'\}\)/.test(home), 'and it opens العملات')
   assert.ok(/\.rf-prayer-strip-end\s*\{[^}]*white-space:\s*nowrap/.test(css), 'neither end may wrap mid-number')
 })
 

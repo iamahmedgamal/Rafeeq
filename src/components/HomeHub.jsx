@@ -252,7 +252,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         </button>
         {showStrip&&<div data-testid="home-prayer-strip" className="rf-prayer-strip">
           {stripPlace&&<span className="rf-prayer-strip-end"><MapPin size={12} className="shrink-0" aria-hidden="true"/><span>{weather?.temp!=null?`${stripPlace} ${LRI}${weather.temp}°${PDI}`:stripPlace}</span></span>}
-          {stripRate&&<span className="rf-prayer-strip-end">{`دولار = ${LRI}${stripRate}${PDI} ج.م`}</span>}
+          {stripRate&&<button type="button" data-testid="home-rate-link" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-prayer-strip-end rf-tap '+TAP}>{`دولار = ${LRI}${stripRate}${PDI} ج.م`}</button>}
         </div>}
       </section>}
       {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
