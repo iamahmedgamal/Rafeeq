@@ -66,7 +66,7 @@ test('the profile can reopen the same rows at any time — the overlay copy must
 
 test('back closes the overlay only while it is actually visible, and before the tour', () => {
   assert.ok(app.includes('modalRef.current={needUname,tour,permsIntro,rateOpen,popup,seenPop,ok,themeIntro}'))
-  assert.ok(app.includes('if(m.permsIntro&&m.ok&&!m.themeIntro){closePermsIntro();return true}'))
+  assert.ok(app.includes("if(m.permsIntro&&m.ok&&!m.themeIntro){closePermsIntro('back');return true}"))
   assert.ok(app.indexOf('if(m.permsIntro&&m.ok&&!m.themeIntro)') < app.indexOf('if(m.tour)'))
 })
 

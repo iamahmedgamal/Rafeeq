@@ -1122,7 +1122,7 @@ export default function SuperApp({theme,setTheme}){
   const [tour,setTour]=useState(false)
   // First-open permissions ask: once-forever flag, skippable, re-settable any time from the profile
   const [permsIntro,setPermsIntro]=useState(()=>{try{return localStorage.getItem('rfq_perms_done')!=='1'}catch{return false}})
-  const closePermsIntro=reason=>{try{localStorage.setItem('rfq_perms_done','1')}catch{}if(reason!=='start'){ls.set('push_prompt_shown','1');setPushPrompt(false)}setPermsIntro(false)}
+  const closePermsIntro=reason=>{try{localStorage.setItem('rfq_perms_done','1')}catch{}if(reason==='skip'){ls.set('push_prompt_shown','1');setPushPrompt(false)}setPermsIntro(false)}
   const [notice,setNotice]=useState('')
   useEffect(()=>{
     if(entitlementLoading)return
@@ -1359,7 +1359,7 @@ export default function SuperApp({theme,setTheme}){
       const m=modalRef.current
       if(m.needUname){dismissNeedUname();return true}
       if(m.rateOpen){ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);return true}
-      if(m.permsIntro&&m.ok&&!m.themeIntro){closePermsIntro();return true}
+      if(m.permsIntro&&m.ok&&!m.themeIntro){closePermsIntro('back');return true}
       if(m.tour){ls.set('tour_done','1');setTour(false);return true}
       if(m.popup){const n=[...m.seenPop,m.popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n));return true}
       if(isCap){
