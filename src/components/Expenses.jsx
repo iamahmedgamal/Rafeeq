@@ -159,7 +159,7 @@ export default function Expenses({ focusAdd = false }){
   const visible=sum.rows.slice(0,shown)
   let lastDate=''
 
-  return <div className="space-y-4 break-words pb-28" dir="rtl">
+  return <div className="space-y-4 break-words" dir="rtl">
     <section aria-label="ملخص الشهر" className="rounded-[20px] bg-nile p-4 text-white shadow-sm">
       <div className="flex items-start justify-between gap-2">
         <p className="text-[12px] font-semibold text-white/75">صرفت الشهر ده</p>

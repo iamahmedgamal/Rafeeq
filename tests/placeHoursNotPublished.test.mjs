@@ -1,0 +1,41 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { PLACES_BY_SERVICE } from '../src/data/places.js'
+
+// The list row printed the raw hours field, so the 478 rows whose hours were never published rendered an empty
+// line where the hours belong, and the sheet printed a sentence that ended in a colon with nothing after it. A row
+// whose hours were never published is a different state from a row whose hours are merely unconfirmed: it must not
+// borrow the unconfirmed sentence, and the badge must not sit on it claiming uncertainty about nothing.
+const seen = new Map()
+for (const list of Object.values(PLACES_BY_SERVICE)) for (const p of list) if (!seen.has(p.id)) seen.set(p.id, p)
+const rows = [...seen.values()]
+const SENTENCE = 'المواعيد مش منشورة في الدليل، اتصل قبل الزيارة'
+
+test('no row prints an empty hours line: the list row, the nearest card and the sheet read one source', () => {
+  const src = readFileSync('src/components/Places.jsx', 'utf8')
+  assert.ok(!src.includes('{p.hours}'), 'the list row still prints the raw hours field, so a row with none renders a blank line')
+  assert.ok(!src.includes('{nearest.p.hours}'), 'the nearest card still prints the raw hours field')
+  assert.ok(!src.includes('حالة تشغيل حية: {latinDigits(sheet.hours)}'), 'the sheet still ends its hours sentence with an empty value')
+  assert.ok(src.includes('placeHoursText(p)'), 'the list row does not read the shared hours text')
+  assert.ok(src.includes('placeHoursText(nearest.p)'), 'the nearest card does not read the shared hours text')
+  assert.ok(src.includes('placeHoursText(sheet)'), 'the sheet does not read the shared hours text')
+  assert.ok(src.includes('{hasHours&&'), 'the unconfirmed-hours badge is not conditional on the row carrying hours')
+  assert.ok(!src.includes('غير محدد'), 'the screen must not print غير محدد')
+})
+
+test('a row with no hours reads as not published, and a row with hours reads as itself', async () => {
+  const { placeHoursText, placeHoursPublished, HOURS_NOT_PUBLISHED } = await import('../src/utils/placeHours.js')
+  assert.equal(HOURS_NOT_PUBLISHED, SENTENCE, 'the sentence is the one the screen was told to print')
+  assert.equal(placeHoursText({}), SENTENCE)
+  assert.equal(placeHoursText({ hours: '   ' }), SENTENCE)
+  assert.equal(placeHoursPublished({}), false)
+  assert.equal(placeHoursPublished({ hours: 'السبت إلى الخميس 8 ص - 3 م' }), true)
+  const published = rows.filter(p => placeHoursPublished(p))
+  const unpublished = rows.filter(p => !placeHoursPublished(p))
+  assert.equal(published.length + unpublished.length, rows.length)
+  assert.ok(published.length > 0 && unpublished.length > 0, 'the catalogue still holds both states')
+  for (const p of published) assert.equal(placeHoursText(p), p.hours, `${p.id} prints its own hours unchanged`)
+  for (const p of unpublished) assert.equal(placeHoursText(p), SENTENCE, `${p.id} ${p.name} reads as not published`)
+  assert.deepEqual(rows.filter(p => !String(placeHoursText(p)).trim()).map(p => p.id), [], 'no row renders nothing where the hours belong')
+})

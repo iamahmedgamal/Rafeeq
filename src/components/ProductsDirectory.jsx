@@ -396,7 +396,7 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     finally{setSharing('')}
   }
 
-  return <div className="w-full min-w-0 space-y-3 pb-24">
+  return <div className="w-full min-w-0 space-y-3">
     <div className="rf-field flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr(tx('products-search-placeholder'), 'Product, company or barcode')} placeholder={tr(tx('products-search-placeholder'),'Product, company or barcode')}/></div>
     {browsing&&<div className="space-y-3 rounded-2xl border border-line p-4 dark:border-night-line">
       <div className="flex flex-wrap gap-2">

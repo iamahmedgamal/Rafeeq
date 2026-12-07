@@ -321,10 +321,10 @@ export default function AdminCommunity({ onInspectUser }) {
         </div>
         <div className="flex flex-wrap gap-1.5">
           {[
-            ['posts', `البوستات (${dataLoaded?posts.length:'...'})`],
-            ['reports', `البلاغات (${dataLoaded?reports.filter(r => r.status === 'open').length:'...'})`],
-            ['users', `الأعضاء (${dataLoaded?profiles.length:'...'})`],
-            ['moderation', `الفلاتر والمحجوز (${dataLoaded?modLogs.length:'...'})`]
+            ['posts', `البوستات${dataLoaded?` (${posts.length})`:''}`],
+            ['reports', `البلاغات${dataLoaded?` (${reports.filter(r => r.status === 'open').length})`:''}`],
+            ['users', `الأعضاء${dataLoaded?` (${profiles.length})`:''}`],
+            ['moderation', `الفلاتر والمحجوز${dataLoaded?` (${modLogs.length})`:''}`]
           ].map(([k, l]) => (
             <button key={k} onClick={() => setSub(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold ' + (sub === k ? 'bg-brand text-white' : 'bg-slate-100 dark:bg-night')}>{l}</button>
           ))}
@@ -404,14 +404,14 @@ export default function AdminCommunity({ onInspectUser }) {
               </section>}
             </div>
           ))}
-          <p className="text-xs text-slate-500">البحث والفلاتر في المنشورات المحمّلة: {posts.length}. {postScope==='all'?'بترتيب الهوية، يشمل بدون تاريخ والمحذوف.':'الأحدث أولًا للسجلات المؤرخة، بما فيها المحذوفة.'}</p>
+          <p className="text-xs text-slate-500">البحث والفلاتر في المنشورات المحمّلة: {dataLoaded?posts.length:'لسه ما اتقرأتش'}. {postScope==='all'?'بترتيب الهوية، يشمل بدون تاريخ والمحذوف.':'الأحدث أولًا للسجلات المؤرخة، بما فيها المحذوفة.'}</p>
           {postMore&&<button type="button" disabled={postBusy} onClick={loadOlderPosts} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{postBusy?'جاري التحميل…':(postScope==='all'?'تحميل80 منشور تالي بالهوية':'تحميل منشورات أقدم')}</button>}
         </div>
       )}
 
       {sub === 'reports' && (
         <div className="space-y-2.5">
-          <div className={card+' space-y-2 text-xs'}><p>محمّل {reports.length} بلاغ محتوى، 80 في الدفعة بترتيب الهوية مش الأحدث، بما فيها السجلات بدون تاريخ. العدد فوق للمفتوح في المحمّل فقط. الدفعات مش لقطة ثابتة.</p>{reportMore&&<button type="button" disabled={reportBusy||dataLoading} onClick={loadMoreReports} className="rounded-xl border border-line px-3 py-2 font-bold">تحميل 80 بلاغ تالي</button>}{reportBusy&&<p role="status">جاري قراءة دفعة البلاغات…</p>}{reportError&&<p role="alert">{reportError}</p>}</div>
+          <div className={card+' space-y-2 text-xs'}><p>{dataLoaded?`محمّل ${reports.length} بلاغ محتوى`:'البلاغات لسه ما اتقرأتش'}، 80 في الدفعة بترتيب الهوية مش الأحدث، بما فيها السجلات بدون تاريخ. العدد فوق للمفتوح في المحمّل فقط. الدفعات مش لقطة ثابتة.</p>{reportMore&&<button type="button" disabled={reportBusy||dataLoading} onClick={loadMoreReports} className="rounded-xl border border-line px-3 py-2 font-bold">تحميل 80 بلاغ تالي</button>}{reportBusy&&<p role="status">جاري قراءة دفعة البلاغات…</p>}{reportError&&<p role="alert">{reportError}</p>}</div>
           {reports.map(r => (
             <div key={r.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex items-center justify-between">
@@ -499,7 +499,7 @@ export default function AdminCommunity({ onInspectUser }) {
             <button disabled={listsSaving||!!listsReview||!listsBaseline} onClick={planModerationWords} className="rounded-xl bg-brand px-4 py-2 font-bold text-white">حفظ القوائم</button>
           </div>
           <div className={card + ' space-y-2 text-xs'}>
-            <h3 className="font-bold text-sm">نصوص محتاجة مراجعة وسجل الفلتر، المعروض ({dataLoaded?modLogs.length:'...'})</h3>
+            <h3 className="font-bold text-sm">نصوص محتاجة مراجعة وسجل الفلتر{dataLoaded?`، المعروض (${modLogs.length})`:''}</h3>
             <p className="text-slate-500">التشابه اللفظي مش مخالفة مؤكدة. النصوص المقترحة مش ظاهرة للناس، وتعديلات المنشورات ما بتبدلش النسخة المنشورة إلا بعد الموافقة. القرار يدوي، من غير حظر أو إنذار عقابي أو نقاط تلقائية.</p>
             <label className="block font-bold">نطاق سجل الفلتر<select aria-label="نطاق سجل الفلتر" className={inp} value={reviewScope} disabled={reviewLoading||dataLoading} onChange={e=>readReviews(e.target.value)}><option value="pending">المعلق، مع أحدث سجل عند التحديث</option><option value="all">كل الحالات بالهوية، يشمل بدون تاريخ</option></select></label>
             <p className="text-slate-500">{reviewScope==='all'?'كل الحالات بترتيب الهوية، مش الأحدث. يشمل السجلات بدون تاريخ.':'دفعات المعلق بترتيب الهوية، والتحديث يضيف أحدث40 سجل مؤرخ من باقي الحالات.'}50 في الدفعة. العدد للمعروض بس، مش إجمالي السجل.</p>

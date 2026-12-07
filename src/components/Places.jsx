@@ -7,6 +7,7 @@ import {useEffect,useState,useMemo} from 'react'
 import {PLACES_BY_SERVICE} from '../data/places'
 import {getCurrentCoords} from '../utils/location'
 import {getPlaceStatus,placeGovernorate} from '../utils/placeStatus'
+import {placeHoursPublished,placeHoursText} from '../utils/placeHours'
 import {haptic} from '../utils/haptics'
 import {placeMapUrl,placePinVerified,nearestPlace,officesToggleLabel} from '../utils/placeDiscovery'
 import {isValidHttpsUrl} from '../utils/dataValidation'
@@ -77,7 +78,7 @@ export default function Places({id}){
     </div>
     {locErr&&<p className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{locErr}</p>}
     {nearest&&<div className="flex flex-col items-stretch gap-2 rounded-xl border border-emerald/40 sm:flex-row sm:items-center sm:justify-between bg-emerald/10 p-2.5 text-xs">
-      <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)} كم خط مستقيم تقريبًا)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours} · <span className="text-amber-700 dark:text-amber-200">دبوس المكتب ومواعيده محتاجين تأكيد، مش تقدير لوقت القيادة</span></p>{textEvidence(nearest.p)}</div>
+      <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)} كم خط مستقيم تقريبًا)</p><p className="text-slate-600 dark:text-slate-300">{placeHoursText(nearest.p)} · <span className="text-amber-700 dark:text-amber-200">{placeHoursPublished(nearest.p)?'دبوس المكتب ومواعيده محتاجين تأكيد، مش تقدير لوقت القيادة':'دبوس المكتب محتاج تأكيد، مش تقدير لوقت القيادة'}</span></p>{textEvidence(nearest.p)}</div>
       <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{placePinVerified(nearest.p)?tx('places-route'):tx('places-search-map')}</a>
     </div>}
     {list.length>1&&<button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?tx('places-hide-branches'):officesToggleLabel(filteredList.length,list.length)}</button>}
@@ -92,14 +93,15 @@ export default function Places({id}){
       <div className="space-y-1.5">
         {(showAll?filteredList:filteredList.slice(0,1)).map((p,i)=>{
           const st=getPlaceStatus(p.hours)
+          const hasHours=placeHoursPublished(p)
           return <div key={i} onClick={()=>{haptic(8);setSheet(p)}} className="flex cursor-pointer items-start justify-between gap-3 rounded-2xl border border-softgray bg-white p-2.5 transition-all active:scale-[0.99] dark:border-night-line dark:bg-night-2">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <p className="text-xs font-bold">{p.name}</p>
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">المواعيد غير مؤكدة، اتصل قبل الزيارة</span>
+                {hasHours&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">المواعيد غير مؤكدة، اتصل قبل الزيارة</span>}
                 {st.isEvening&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">{tx('places-evening-badge')}</span>}
               </div>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate">{p.hours}</p>
+              <p className={'mt-0.5 text-xs text-slate-500 dark:text-slate-400'+(hasHours?' truncate':'')}>{placeHoursText(p)}</p>
             </div>
             <span className="mt-0.5 shrink-0 self-start rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-night dark:text-mint">{tx('places-details')}</span>
           </div>
@@ -123,7 +125,7 @@ export default function Places({id}){
         </div>
         {sheet.address&&<p className="text-xs">العنوان: {sheet.address}</p>}
         {sheet.coordinateNote&&<p data-testid="place-coordinate-note" className="text-xs leading-5 text-amber-800 dark:text-amber-200">{sheet.coordinateNote}</p>}
-        <p className="text-xs text-slate-600 dark:text-slate-300">المواعيد الواردة في الدليل، مش حالة تشغيل حية: {latinDigits(sheet.hours)}</p><p className="text-xs text-amber-800 dark:text-amber-200">{placePinVerified(sheet)?'دبوس الإحداثيات له مصدر وتاريخ مستقلان. باقي الحقول مش مؤكدة تلقائيًا.':'الإحداثيات تقريبية وغير مؤكدة. البحث بالاسم والعنوان، مش توجيه مباشر للدبوس.'}</p>
+        <p className="text-xs text-slate-600 dark:text-slate-300">{placeHoursPublished(sheet)?'المواعيد الواردة في الدليل، مش حالة تشغيل حية: '+latinDigits(sheet.hours):placeHoursText(sheet)}</p><p className="text-xs text-amber-800 dark:text-amber-200">{placePinVerified(sheet)?'دبوس الإحداثيات له مصدر وتاريخ مستقلان. باقي الحقول مش مؤكدة تلقائيًا.':'الإحداثيات تقريبية وغير مؤكدة. البحث بالاسم والعنوان، مش توجيه مباشر للدبوس.'}</p>
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
           <div><CatalogEvidence record={sheet}/>{textEvidence(sheet)}</div>
           <button type="button" onClick={e=>toggleFavPlace(e,sheet)} className="font-extrabold text-amber-600 dark:text-brass">{placeIsFavorite(sheet)?tx('places-fav-on'):tx('places-fav-off')}</button>
