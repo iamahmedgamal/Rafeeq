@@ -13,15 +13,20 @@ import { readMonthDocument, readWatchState, saveMonthRows, saveWatchState, withA
 
 const MAX_ROWS = 60
 
-async function watch(req, res) {
+// fetchPage is a seam for tests only: the route passes nothing and the reader reads the real authority.
+async function watch(req, res, fetchPage) {
   res.setHeader('Cache-Control', 'no-store')
   const secret = process.env.CRON_SECRET
   if (req.method !== 'POST' || !secret || req.headers.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: 'auth' })
   const months = await readMonthDocument()
   if (!months.available) return res.status(503).json({ error: 'store_unavailable' })
   const watchState = await readWatchState()
+  // The panel owns the switch. A paused watcher answers honestly instead of looking like a silent failure.
+  if (watchState.state && watchState.state.enabled === false) {
+    return res.status(200).json({ skipped: true, reason: 'paused', note: 'الفحص متوقف من الداشبورد.', missed: null })
+  }
   const now = Date.now()
-  const look = await readStatement({ now, state: watchState.state, rows: months.rows })
+  const look = await readStatement({ now, state: watchState.state, rows: months.rows, ...(fetchPage ? { fetchPage } : {}) })
   const next = { ...watchState.state }
   if (look.checked) next.lastCheckMs = now
   if (look.lastSeenId) next.lastSeenId = look.lastSeenId
@@ -44,9 +49,13 @@ async function watch(req, res) {
     next.missedReportedFor = missed.key
     next.missed = { hy: missed.hy, hm: missed.hm, night: missed.days[0], closedAt: missed.closedAt }
   }
+  // The last run is written whatever it found, so the screen can say when the watcher last looked instead of
+  // leaving the owner to guess from a missed night.
+  next.lastRunAt = new Date(now).toISOString()
+  next.lastRunReason = look.reason || null
   await saveWatchState(next)
   return res.status(200).json({
-    checked: look.checked, reason: look.reason, wrote, conflict,
+    checked: look.checked, reason: look.reason, wrote, conflict, lastRunAt: next.lastRunAt,
     window: look.window ? { open: look.window.open, hy: look.window.hy, hm: look.window.hm, days: look.window.days } : null,
     requests: look.checked ? 1 + (look.idsTried ? look.idsTried.length : look.id ? 1 : 0) : 0,
     note: look.note || null,
@@ -61,6 +70,21 @@ export function revisionMatches(current, base) {
   return (current || null) === (base || null)
 }
 
+// Pause and resume the watcher from the panel. The worker keeps calling; the route answers «متوقف» instead of
+// looking at the authority, so a pause is visible in the cron log rather than an absence of runs.
+async function watchToggle(req, res) {
+  res.setHeader('Cache-Control', 'no-store')
+  const staff = await requireStaff(req, 'settings')
+  if (!staff.ok) return res.status(staff.status).json({ error: 'تحتاج صلاحية تعديل الإعدادات.' })
+  const enabled = req.body?.enabled
+  if (typeof enabled !== 'boolean') return res.status(400).json({ error: 'لازم تحدد تشغيل أو إيقاف.' })
+  const watch = await readWatchState()
+  if (!watch.available) return res.status(503).json({ error: 'حالة الفحص مش متاحة حاليًا.' })
+  const saved = await saveWatchState({ ...watch.state, enabled, enabledBy: staff.email, enabledAt: new Date().toISOString() })
+  if (!saved) return res.status(503).json({ error: 'الحفظ ما اتأكدش. جرّب تاني.' })
+  return res.status(200).json({ ok: true, enabled })
+}
+
 // The one place the screen can read the revision as a string, so the write path is not guessing at it.
 async function revisionOf(req, res) {
   res.setHeader('Cache-Control', 'no-store')
@@ -68,7 +92,12 @@ async function revisionOf(req, res) {
   if (!staff.ok) return res.status(staff.status).json({ error: 'تحتاج صلاحية تعديل الإعدادات.' })
   const months = await readMonthDocument()
   if (!months.available) return res.status(503).json({ error: 'حفظ الشهر مش متاح حاليًا.' })
-  return res.status(200).json({ ok: true, revision: months.revision || null })
+  const watch = await readWatchState()
+  return res.status(200).json({
+    ok: true,
+    revision: months.revision || null,
+    watch: { enabled: watch.state?.enabled !== false, lastRunAt: watch.state?.lastRunAt || null, missed: watch.state?.missed || null }
+  })
 }
 
 async function byHand(req, res) {
@@ -108,7 +137,7 @@ export function hijriReadPlan(revision, ifNoneMatch) {
   }
 }
 
-export async function handleHijriMonths(req, res) {
+export async function handleHijriMonths(req, res, deps = {}) {
   const action = String(req.query?.action || req.body?.action || '')
   if (action === 'hijri_months') {
     if (applyCors(req, res)) return
@@ -121,7 +150,8 @@ export async function handleHijriMonths(req, res) {
     if (plan.notModified) return res.status(304).end()
     return res.status(200).json({ schemaVersion: 1, rows: months.rows, updatedAt: months.updatedAt })
   }
-  if (action === 'hijri_watch_cron') return watch(req, res)
+  if (action === 'hijri_watch_cron') return watch(req, res, deps.fetchPage)
   if (action === 'hijri_month_revision') return revisionOf(req, res)
+  if (action === 'hijri_watch_toggle') return watchToggle(req, res)
   return byHand(req, res)
 }

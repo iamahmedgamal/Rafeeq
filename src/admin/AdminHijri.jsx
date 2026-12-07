@@ -3,7 +3,7 @@ import { doc, getDocFromServer } from 'firebase/firestore'
 import { db } from '../firebase'
 import { adminApi } from './api'
 import { Button, Card, PageHeader, inputCls } from './ui'
-import { dmy, dmyToIso, maskDmy } from '../utils/dateFormat.js'
+import { dmy, dmyTime, dmyToIso, maskDmy } from '../utils/dateFormat.js'
 import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths.js'
 
 // بداية الشهر الهجري: the month file, set by hand when the watcher missed or a statement is late. Every row
@@ -17,6 +17,8 @@ export default function AdminHijri() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [missed, setMissed] = useState(null)
+  // What the nightly watcher is doing, read with the revision so the screen needs one round trip.
+  const [watch, setWatch] = useState(null)
   const [form, setForm] = useState({ hy: '', hm: '', start: '', source: '' })
   // An empty list is not the same as a list that has not been read yet, and it is not the same as a read that failed.
   const [loadState, setLoadState] = useState('loading')
@@ -33,6 +35,7 @@ export default function AdminHijri() {
       setRevision(null)
       const head = await adminApi('/api/account', { action: 'hijri_month_revision' })
       setRevision(head.ok ? head.revision || null : null)
+      setWatch(head.ok ? head.watch || null : null)
       if (!head.ok) setError('رقم نسخة الشهور مش مقروء من الخادم. الحفظ موقوف لحد ما يتقرأ.')
       const last = loaded[loaded.length - 1]
       const next = last ? NEXT(last.hy, last.hm) : { hy: 1448, hm: 7 }
@@ -75,9 +78,29 @@ export default function AdminHijri() {
     await load()
   }
 
+  const toggleWatch = async () => {
+    if (busy || !watch) return
+    setBusy(true); setError('')
+    const result = await adminApi('/api/account', { action: 'hijri_watch_toggle', enabled: watch.enabled === false })
+    setBusy(false)
+    if (!result.ok) { setError(result.error || 'تعذر تغيير حالة الفحص.'); return }
+    setWatch(current => ({ ...current, enabled: result.enabled }))
+    setMessage(result.enabled ? 'الفحص الليلي شغال تاني.' : 'الفحص الليلي متوقف من الداشبورد.')
+  }
+
   return (
     <div className="space-y-4">
       <PageHeader title="بداية الشهر الهجري" subtitle="الشهر اللي بيتحفظ هنا هو اللي التطبيقات بتقراه، من غير تحديث." />
+      <Card title="الفحص الليلي">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <p>
+            {!watch ? 'حالة الفحص مش مقروءة من الخادم.' : watch.enabled === false ? 'الفحص الليلي متوقف من هنا، فمفيش بيان بيتقرا.' : 'الفحص الليلي شغال كل عشرين دقيقة في نافذة الليل.'}
+            {' '}
+            {watch?.lastRunAt ? `آخر فحص: ${dmyTime(new Date(watch.lastRunAt))}.` : 'لسه مفيش فحص مسجل.'}
+          </p>
+          <Button disabled={busy || !watch} onClick={toggleWatch}>{watch?.enabled === false ? 'تشغيل الفحص' : 'إيقاف الفحص'}</Button>
+        </div>
+      </Card>
       {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{`البيان ماجاش في ليلة ${dmy(missed.night)}. الشهر لسه مش محدد.`}</div>}
       <Card title="الشهور المحفوظة">
         <div className="divide-y">
