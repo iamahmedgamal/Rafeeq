@@ -121,6 +121,9 @@ function render(play){
         const label=esc(names.join('، '))
         // The source is already listed on the parent above: name the document, do not link the same URL twice.
         if(own.has(url))return `<li>${label} <span class="src-note">— نفس المرجع المذكور فوق</span></li>`
+        // A merged document whose page is also cited by other records belongs in the shared section too:
+        // name it here and point at that entry rather than opening the same page a second time.
+        if(sharedId.has(url))return `<li><a href="#${sharedId.get(url)}">${label}</a> <span class="src-note">— مستند مشترك، مذكور في المستندات المشتركة فوق</span></li>`
         return `<li><a href="${esc(url)}" rel="noopener noreferrer" target="_blank">${label}</a></li>`
       }).join('')
       return `<p class="src-host"><bdi dir="ltr">${esc(host)}</bdi></p><ul>${items}</ul>`
@@ -137,12 +140,30 @@ function render(play){
     const label=host+path
     return label.length>90?label.slice(0,89)+'…':label
   }
-  const article=rows.map(row=>`<article><h2>${esc(row.name)}</h2>${row.urls.length?`<ul>${row.urls.map(u=>`<li><a href="${esc(u)}" rel="noopener noreferrer" target="_blank"><bdi dir="ltr">${esc(refLabel(u))}</bdi> — فتح المرجع</a></li>`).join('')}</ul>`:'<p>لا يوجد رابط مباشر في البيانات المدمجة؛ راجع الجهة المختصة.</p>'}${mergedBlock(row,new Set(row.urls))}</article>`).join('\n')
+  // One published statement can be the ground under several records. Printing its link once per record
+  // turns one document into eight identical lines and hides the fact that it supports eight things, so a
+  // document cited by more than one record is listed once, with the records that rest on it, and each
+  // record points at that entry instead of opening the same page again.
+  const citeCount=new Map()
+  const bump=u=>citeCount.set(u,(citeCount.get(u)||0)+1)
+  for(const row of rows){
+    for(const u of row.urls)bump(u)
+    // A merged document counts as a citation of the same page: one record plus one merged document
+    // is still the same link printed twice, so it belongs in the shared section like any other.
+    for(const d of (MERGED_SOURCES[row.id]||[]))bump(play&&d.url.startsWith('https://moj.gov.eg/press-release/')?'https://moj.gov.eg/':d.url)
+  }
+  const shared=[...citeCount].filter(([,n])=>n>1).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))
+  const sharedId=new Map(shared.map(([u],k)=>[u,`shared-${k+1}`]))
+  const sharedSection=shared.length?`<h2 class="sec">المستندات المشتركة</h2><p class="src-note">المستندات دي بتدعم أكتر من سجل، فكل واحد منها مذكور هنا مرة واحدة، والسجلات اللي بتعتمد عليه بتشاور عليه.</p>`+shared.map(([u,n])=>{
+    const names=rows.filter(r=>r.urls.includes(u)).map(r=>r.name)
+    return `<article id="${sharedId.get(u)}"><h2><a href="${esc(u)}" rel="noopener noreferrer" target="_blank"><bdi dir="ltr">${esc(refLabel(u))}</bdi> — فتح المرجع</a></h2><p class="src-note">يدعم ${n} سجل: ${esc(names.join('، '))}</p></article>`
+  }).join('\n'):''
+  const article=rows.map(row=>`<article><h2>${esc(row.name)}</h2>${row.urls.length?`<ul>${row.urls.map(u=>sharedId.has(u)?`<li><a href="#${sharedId.get(u)}"><bdi dir="ltr">${esc(refLabel(u))}</bdi></a> <span class="src-note">— مستند مشترك، مذكور في المستندات المشتركة فوق</span></li>`:`<li><a href="${esc(u)}" rel="noopener noreferrer" target="_blank"><bdi dir="ltr">${esc(refLabel(u))}</bdi> — فتح المرجع</a></li>`).join('')}</ul>`:'<p>لا يوجد رابط مباشر في البيانات المدمجة؛ راجع الجهة المختصة.</p>'}${mergedBlock(row,new Set(row.urls))}</article>`).join('\n')
   const title=play?'مصادر المعلومات في رفيق':'مصادر المعلومات الحكومية'
   const intro=play
     ?'دي قائمة المصادر الرئيسية لكل ميزة في نسخة Google Play من رفيق. كل سجل جوه التطبيق بيعرض مصدره جنبه، والسجلات المضافة عن بعد بتعرض مراجعها بنفس الطريقة. القائمة مش إثبات إن الروابط شغالة أو إن الرسوم محدثة؛ الروابط والمعلومات ممكن تتغير. راجع الجهة الرسمية قبل أي إجراء.'
     :'هذه قائمة مراجع البيانات المدمجة في نسخة الموقع الكاملة، وليست إثباتًا لصلاحية الروابط أو حداثة الرسوم. قد تتغير الروابط والمعلومات. راجع الجهة الرسمية قبل أي إجراء. السجلات المضافة عن بعد قد تحتوي مراجع أخرى تظهر داخل التطبيق.'
-  const govSection=`<h2 class="sec">المعاملات والخدمات الحكومية</h2><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}h3{font-size:.92rem;margin:1rem 0 .3rem;color:#0f3a3f}.src-host{margin:.1rem 0 .2rem;font-size:.85rem;color:#5b6b6e}.src-note{color:#5b6b6e}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>${play?playNote:''}<p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`}</main></body></html>`
+  const govSection=`<h2 class="sec">المعاملات والخدمات الحكومية</h2><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${sharedSection}${article}`
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}h3{font-size:.92rem;margin:1rem 0 .3rem;color:#0f3a3f}.src-host{margin:.1rem 0 .2rem;font-size:.85rem;color:#5b6b6e}.src-note{color:#5b6b6e}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>${play?playNote:''}<p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${sharedSection}${article}`}</main></body></html>`
 }
 for(const play of [false,true])fs.writeFileSync(`public/official-sources${play?'-play':''}.html`,render(play))
