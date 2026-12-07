@@ -4,7 +4,7 @@
 // forbids the direct battery-exemption system dialog.
 import { useEffect, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
-import { BatteryCharging, BellRing, CheckCircle2, MapPin, User } from 'lucide-react'
+import { BatteryCharging, BellRing, CheckCircle2, Loader2, MapPin, User } from 'lucide-react'
 import { getCurrentCoords, getLocationPermissionState } from '../utils/location'
 import { getNotificationPermissionState, requestAllNotificationPermissions } from '../utils/notificationPrefs'
 import { getDeviceNotificationInfo, isNativeApp, openAppSettings, openNotificationSettings } from '../utils/nativeSystem'
@@ -19,7 +19,7 @@ function Row({ icon: I, title, note, state, busy, actionLabel, onAction }) {
       <div className="min-w-0 flex-1">
         <p className="text-[14px] font-bold text-nile dark:text-white">{title}</p>
         <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>
-        {!granted && state !== 'checking' && <button type="button" disabled={busy} onClick={onAction} className="mt-2 min-h-10 w-full rounded-xl bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{busy ? 'جاري…' : actionLabel}</button>}
+        {!granted && state !== 'checking' && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAction} className="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{busy ? <><Loader2 size={14} className="motion-safe:animate-spin" aria-hidden="true"/>{actionLabel}</> : actionLabel}</button>}
       </div>
       {granted && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand" />}
     </li>
