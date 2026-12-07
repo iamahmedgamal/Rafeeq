@@ -117,7 +117,7 @@ test('V1.8.0 Full Suite: Automation Center (8 jobs), Controlled Radar Workflow, 
   assert.ok(commAdminSrc.includes('points_knowledge_stage') && !commAdminSrc.includes("collection(db, 'familyTips')") && !commAdminSrc.includes('customFaqs'))
 
   const radarSrc = fs.readFileSync(new URL('../src/AdminRadar.jsx', import.meta.url), 'utf8')
-  assert.ok(radarSrc.includes('rollbackSnapshot') && radarSrc.includes('Before / After Comparison'))
+  assert.ok(radarSrc.includes('rollbackSnapshot') && radarSrc.includes('تسجيل ومقارنة تحديث على مصلحة قائمة'),'the before/after comparison form is on the radar screen, in Arabic')
 
   const transitSrc = fs.readFileSync(new URL('../src/components/Transit.jsx', import.meta.url), 'utf8')
   const metroSummarySrc = fs.readFileSync(new URL('../src/components/MetroRouteSummary.jsx', import.meta.url), 'utf8')
