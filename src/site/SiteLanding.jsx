@@ -15,9 +15,9 @@ import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
 import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
 import './site.css'
 
-const SITE_PLAY_URL = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
-// Flip to true the day the Play listing is public; the badge then becomes a real link. While false it renders as a non-link «قريبًا على Google Play» chip.
-const SITE_PLAY_LIVE = false
+// The Play state is not a constant in this file: it comes from settings/app, which the dashboard writes,
+// and resolveLandingSettings has already reduced it to playStoreUrl - empty unless the listing is enabled
+// and the URL is HTTPS. A listing that goes live, or goes back into review, changes without a build.
 
 const SHOTS = {
   home: '/landing/screens/home.webp',
@@ -256,8 +256,8 @@ export default function SiteLanding() {
   const playTop = tx('احصل عليه على', 'GET IT ON')
   const playName = tx('Google Play', 'Google Play')
   // The APK download always renders; the Play badge sits beside it - a real link once the listing is live, a «soon» chip until then.
-  const playHref = SITE_PLAY_LIVE ? (playStoreUrl || SITE_PLAY_URL) : ''
-  const playSoonTop = SITE_PLAY_LIVE ? playTop : tx('قريبًا على', 'SOON ON')
+  const playHref = playStoreUrl
+  const playSoonTop = playStoreUrl ? playTop : tx('قريبًا على', 'SOON ON')
   const heroShot = SHOTS.dark || SHOTS.home
 
   return (
