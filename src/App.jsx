@@ -1022,6 +1022,7 @@ const HOME_CARDS=[
   {id:'vault',t:'الخزنة',d:'مستنداتك بقفل',I:Lock,core:false},
   {id:'schools',t:'مدارس ولادك',d:'بوابات ومواقع',I:GraduationCap,core:false},
   {id:'emergency',t:'النجدة',d:'أرقام ساخنة',I:Siren,core:false},
+  {id:'goals',t:'أهدافك',d:'أهدافك وتقدّمك وإنجازاتك',I:Target,core:false},
   {id:'abroad',t:'سفر وفلوس',d:'عملات ودهب وتأشيرات وسفارات',I:Globe,core:false}
 ]
 const DEFAULT_ORDER=HOME_CARDS.map(c=>c.id)
