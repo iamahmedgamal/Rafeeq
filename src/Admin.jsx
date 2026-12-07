@@ -717,9 +717,9 @@ function AdminSession({s}){
           <div className="min-w-0"><h3 className="font-extrabold text-base">ملف المستخدم: {user360.cp?.displayName||user360.u.name||'زائر'}</h3><p className="break-all text-xs text-slate-400" dir="ltr">{user360.u.email||'—'} · @{user360.cp?.username||'بدون يوزرنيم'} · كود الدعوة: {inviteCodeText(user360.cp)} · مدعو من: {user360.cp?.referredBy||'مباشر'} · دعوات مطابقة في العينة: {matchedInvitesText(d.profilesLoaded,(d.cProfs||[]).filter(x=>x.referredBy&&x.referredBy===user360.cp?.referralCode).length)}</p>
           <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] font-bold">
             <span className="rounded-full bg-brand/10 px-2.5 py-0.5 text-brand">النقاط: {user360.cp?.points??'—'}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المشاركات في العينة: {postsStatus==='ready'?u360Posts.length:'—'}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المدفوعات في العينة: {d.paymentsLoaded?(d.payReqs||[]).filter(p=>p.uid===user360.u.uid).length:'—'}</span>
-            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">التذاكر في العينة: {d.ticketsLoaded?(d.tickets||[]).filter(t=>t.uid===user360.u.uid).length:'—'}</span>
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المشاركات في العينة: {postsStatus==='ready'?u360Posts.length:'مش مقروءة'}</span>
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">المدفوعات في العينة: {d.paymentsLoaded?(d.payReqs||[]).filter(p=>p.uid===user360.u.uid).length:'مش مقروءة'}</span>
+            <span className="rounded-full bg-paper px-2.5 py-0.5 text-nile dark:bg-night dark:text-slate-200">التذاكر في العينة: {d.ticketsLoaded?(d.tickets||[]).filter(t=>t.uid===user360.u.uid).length:'مش مقروءة'}</span>
           </div></div>
           <button onClick={closeUserPanel} className="shrink-0 whitespace-nowrap rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-night">إغلاق</button>
         </div>
