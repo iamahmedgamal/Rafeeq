@@ -8,7 +8,7 @@
 export const FEE_STATES = {
   current: {
     badge: 'سعر منشور',
-    line: 'السعر ده منشور على صفحة الجهة نفسها بتاريخ تحديث ظاهر.'
+    line: 'السعر ده منشور على صفحة الجهة نفسها، ومفيش تاريخ نقدر نعرضه معاه.'
   },
   reported: {
     badge: 'منقول من تقرير',
@@ -32,6 +32,25 @@ export const FEE_STATES = {
   }
 }
 
+// A date the row can actually print, and which kind of date it is. A price may be dated by the page's own update
+// stamp, or by the statement or document it was published in; those are not the same claim, so the sentence names
+// the one it holds. A date that is missing or malformed prints nothing: the row says it has no date rather than
+// borrowing one.
+function printedSourceDate(row) {
+  const raw = row && typeof row.sourceDate === 'string' ? row.sourceDate.trim() : ''
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw)
+  if (!m) return null
+  const month = Number(m[2])
+  const day = Number(m[3])
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null
+  return { text: `${day}/${month}/${m[1]}`, kind: row.sourceDateKind === 'update' ? 'update' : 'statement' }
+}
+
+const CURRENT_LINE = {
+  update: d => `السعر ده منشور على صفحة الجهة نفسها، والصفحة منزّلة تاريخ تحديث ${d}.`,
+  statement: d => `السعر ده منشور في بيان أو مستند بتاريخ ${d}، مش تاريخ تحديث الصفحة.`
+}
+
 // A state the map does not know is treated as no state at all: an unknown key must never render a wrong badge.
 // The row still shows its amount and label, exactly as it does today.
 export function feeStateOf(row) {
@@ -39,7 +58,12 @@ export function feeStateOf(row) {
   const entry = key && Object.hasOwn(FEE_STATES, key) ? FEE_STATES[key] : null
   if (!entry) return null
   const verdict = typeof row.verdictText === 'string' ? row.verdictText.trim() : ''
-  return { badge: entry.badge, line: verdict || entry.line }
+  if (verdict) return { badge: entry.badge, line: verdict }
+  if (key === 'current') {
+    const dated = printedSourceDate(row)
+    if (dated) return { badge: entry.badge, line: CURRENT_LINE[dated.kind](dated.text) }
+  }
+  return { badge: entry.badge, line: entry.line }
 }
 
 // A row whose source could not be reached keeps its URL in the data for the audit, but the screen must not offer

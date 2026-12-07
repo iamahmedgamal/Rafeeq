@@ -62,3 +62,21 @@ test('a row whose source was not reachable offers no link, and a reachable https
   assert.equal(feeSourceHref({ sourceUrl: '' }), null)
   assert.equal(feeSourceHref(null), null)
 })
+
+test('a current price prints the date it holds and names which kind of date it is', async () => {
+  const [statement, update, none, bad] = await renderRows([
+    { label: 'رسم', fee: '25 جنيه', state: 'current', sourceDate: '2026-03-10' },
+    { label: 'رسم', fee: '25 جنيه', state: 'current', sourceDate: '2026-10-06', sourceDateKind: 'update' },
+    { label: 'رسم', fee: '25 جنيه', state: 'current' },
+    { label: 'رسم', fee: '25 جنيه', state: 'current', sourceDate: '2026-13-40' }
+  ])
+  assert.ok(statement.includes('10/3/2026'), 'the statement date is printed')
+  assert.ok(statement.includes('مش تاريخ تحديث الصفحة'), 'a statement date is named as a statement')
+  assert.ok(update.includes('6/10/2026'), 'the update date is printed')
+  assert.ok(update.includes('منزّلة تاريخ تحديث'), 'an update date is named as the page stamp')
+  assert.ok(!update.includes('مش تاريخ تحديث الصفحة'), 'an update date is not called a statement')
+  assert.ok(!none.includes('بتاريخ تحديث ظاهر'), 'no row claims a visible update date it does not have')
+  assert.ok(none.includes(FEE_STATES.current.line), 'a current row with no date says it has none')
+  assert.ok(bad.includes(FEE_STATES.current.line), 'a malformed date prints no date rather than a borrowed one')
+  assert.ok(!bad.includes('2026'))
+})

@@ -265,7 +265,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 // its own label to الإصدار لأول مرة, so it is not the fee for تجديد أو بدل فاقد أو تالف and stays out.
                 const priceOf=o=>/^\s*[+]?\d[\d.,]*\s*(جنيه|جنيهًا|جنيهات)/.test(o.fee)&&!o.fee.includes('%')
                 const rawFees=feesOf(cur,null)
-                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).map(o=>{const raw=rawFees[o.idx]||{};return {...o,label:String(raw.label||o.label),state:raw.state,verdictText:raw.verdictText,sourceUrl:raw.sourceUrl,sourceReachable:raw.sourceReachable}}).filter(o=>priceOf(o)||(o.state&&!o.fee))
+                const tariff=['integrated-card.renew'].includes(`${cur.id}.${v?.id||''}`)?[]:normalizeOptions({...cur,options:null},null,rawFees).map(o=>{const raw=rawFees[o.idx]||{};return {...o,label:String(raw.label||o.label),state:raw.state,verdictText:raw.verdictText,sourceUrl:raw.sourceUrl,sourceDate:raw.sourceDate,sourceDateKind:raw.sourceDateKind,sourceReachable:raw.sourceReachable}}).filter(o=>priceOf(o)||(o.state&&!o.fee))
                 if(tariff.length)return <div data-testid="service-options-tariff" className="space-y-2">
                   <p className="text-xs font-bold text-nile dark:text-white">التعريفة الرسمية للخدمة</p>
                   {(()=>{const states=tariff.map(o=>feeStateOf(o))
