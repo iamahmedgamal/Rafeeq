@@ -1,6 +1,7 @@
 import {BUILTIN as BUILTIN_SERVICES} from '../data/services.js'
 import { hasArabicIndicDigits, isValidIsoDate } from './dataValidation.js'
 import { contentContradictions } from './contentContradictions.js'
+import { uiTextIssue } from './uiText.js'
 
 // Pure logic for dashboard content overrides and strict server publication validation.
 // Overrides are validated on read. Anything invalid is skipped and the built-in content is used.
@@ -48,7 +49,10 @@ export const CONTENT_KINDS = Object.freeze({
   vaccineEvidenceNote: { fields: { summary: 'string', limit: 'string' }, key: ['itemId'] },
   // A holiday row is keyed by its date. Only a row that already exists can be corrected: adding a holiday is a
   // cabinet decision, not a content edit, and an invented date is the one thing this card must never show.
-  holidayRow: { fields: { name: 'string', note: 'string', closes: 'holidayStatus' }, key: ['itemId'] }
+  holidayRow: { fields: { name: 'string', note: 'string', closes: 'holidayStatus' }, key: ['itemId'] },
+  // A string a screen shows. The key must be one the app ships (see uiText.js), and the value may only be shorter
+  // than the sentence it replaces, so the layout it was measured against cannot be broken from the dashboard.
+  uiText: { fields: { text: 'string' }, key: ['itemId'], ownCopy: true }
 })
 const MAX_STR = 600
 const MAX_LIST = 20
@@ -162,6 +166,7 @@ export function validateOverrideItem(item) {
   if (item.kind === 'holidayRow' && (!isValidIsoDate(item.itemId) || !officialHost(url.hostname) || !patch.closes)) return null
   if (item.kind === 'vaccineEvidenceNote' && !(url.hostname === 'edaegypt.gov.eg' || url.hostname.endsWith('.edaegypt.gov.eg'))) return null
   if (!Object.keys(patch).length) return null
+  if (item.kind === 'uiText' && uiTextIssue(ids.itemId, patch.text)) return null
   if (Object.keys(item.patch || {}).some(f => !(f in spec.fields))) return null
   // Our own copy carries no invented source: it is a statement about us, not a claim about the world.
   return { kind: item.kind, ...ids, patch, ...(url ? { sourceUrl: url.href } : {}), ...(item.sourceDate ? { sourceDate: item.sourceDate } : {}) }
