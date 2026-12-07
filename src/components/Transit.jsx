@@ -41,6 +41,11 @@ import {normalizeAppContent,mergeMetroSubscriptionOverrides,mergeMetroLineOverri
 import {normalizeSiteContent} from '../utils/siteContent'
 import { dmy } from '../utils/dateFormat.js'
 
+// «الكل» is the sentinel every filter in this file starts on and compares against: the state seeds, the
+// option lists and the predicates all use it. It is a value, not copy, so it is named once here. The chips
+// and options that display it render this constant, so the filter and the label cannot drift apart.
+const ALL = 'الكل'
+
 function distKm(lat1,lng1,lat2,lng2){
   const r=d=>(d*Math.PI)/180,dLat=r(lat2-lat1),dLng=r(lng2-lng1)
   const a=Math.sin(dLat/2)**2+Math.cos(r(lat1))*Math.cos(r(lat2))*Math.sin(dLng/2)**2
@@ -104,20 +109,20 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [remoteTransit,setRemoteTransit]=useState([])
   const [remoteIntercity,setRemoteIntercity]=useState([])
   const [icQ,setIcQ]=useState('')
-  const [icCompany,setIcCompany]=useState('الكل')
+  const [icCompany,setIcCompany]=useState(ALL)
   useEffect(()=>{loadRefCollection('transitData').then(r=>{if(r&&r.length)setRemoteTransit(r)});loadRefCollection('intercityData').then(r=>{if(r&&r.length)setRemoteIntercity(r)})},[])
   const [metroPanel,setMetroPanel]=useState(null)
   const [metroMapSlide,setMetroMapSlide]=useState(false)
   const [metroMapOpen,setMetroMapOpen]=useState(false)
-  const [trainFrom,setTrainFrom]=useState('الكل')
-  const [trainTo,setTrainTo]=useState('الكل')
+  const [trainFrom,setTrainFrom]=useState(ALL)
+  const [trainTo,setTrainTo]=useState(ALL)
   const [metroZoom,setMetroZoom]=useState(1)
   const [metroPan,setMetroPan]=useState({x:0,y:0})
   const [touchState,setTouchState]=useState(null)
-  const [hubCity,setHubCity]=useState('الكل')
+  const [hubCity,setHubCity]=useState(ALL)
   // The Delta's unit is the centre: a governorate chip can hold 28 terminals across 16 centres, so the
   // centre is the second level of navigation rather than a label on a 28-card scroll.
-  const [hubCentre,setHubCentre]=useState('الكل')
+  const [hubCentre,setHubCentre]=useState(ALL)
   // Deep link from the global search: open the right sub-tab and pre-fill its own search/route field.
   useEffect(()=>{
     if(!focus||typeof focus!=='object')return
@@ -129,8 +134,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     onConsumeFocus?.()
   },[focus])
   const [hubQ,setHubQ]=useState('')
-  const [icFrom,setIcFrom]=useState('الكل')
-  const [icTo,setIcTo]=useState('الكل')
+  const [icFrom,setIcFrom]=useState(ALL)
+  const [icTo,setIcTo]=useState(ALL)
   const [tlLine,setTlLine]=useState('line1')
   const [paxReg,setPaxReg]=useState(1)
   const [paxSen,setPaxSen]=useState(0)
@@ -523,9 +528,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     {sub==='community'&&(()=>{
       // A governorate chip appears when that governorate has at least one SOURCED hub, not when it has
       // a hub: a chip over an unsourced card would advertise coverage the app does not have.
-      const hubCities=['الكل',...[...new Set(allHubs.filter(h=>h.verification&&h.verification.source).map(h=>h.city).filter(Boolean))]]
+      const hubCities=[ALL,...[...new Set(allHubs.filter(h=>h.verification&&h.verification.source).map(h=>h.city).filter(Boolean))]]
       const centreList=(()=>{const seen=[];for(const h of allHubs){if(!hubMatchesCity(h,hubCity)||!h.centre)continue;if(!seen.includes(h.centre))seen.push(h.centre)}return seen})()
-      const fHubs=allHubs.filter(h=>hubMatchesCity(h,hubCity)&&hubMatchesSearch(h,hubQ)&&(hubCentre==='الكل'||h.centre===hubCentre)).slice().sort((a,b)=>(a.centreOrder??999)-(b.centreOrder??999))
+      const fHubs=allHubs.filter(h=>hubMatchesCity(h,hubCity)&&hubMatchesSearch(h,hubQ)&&(hubCentre===ALL||h.centre===hubCentre)).slice().sort((a,b)=>(a.centreOrder??999)-(b.centreOrder??999))
       // The Delta's unit is the CENTRE, not the city: Zagazig has eight terminals and every other
       // centre has one or two, so a flat list of 28 is grouped by the centre the directory files them under.
       const centreCount=(()=>{const m={};for(const h of fHubs){const k=h.centre||'';m[k]=(m[k]||0)+1}return m})()
@@ -546,10 +551,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">سجلات مرجعية قد تتكرر فيها أسماء المواقف، ومش ضمان لتشغيل الخطوط حاليًا. راجع المكان والخط قبل التحرك.</p>
           <input value={hubQ} onChange={e=>setHubQ(e.target.value)} placeholder="ابحث باسم الموقف أو الوجهة..." className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
           <div className="flex flex-wrap gap-1.5">
-            {hubCities.map(c=><button key={c} type="button" onClick={()=>{setHubCity(c);setHubCentre('الكل')}} className={'rounded-full px-3 py-1 text-xs font-bold '+(hubCity===c?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{c==='الكل'?c:`${c} · ${citySourced[c]||0}`}</button>)}
+            {hubCities.map(c=><button key={c} type="button" onClick={()=>{setHubCity(c);setHubCentre(ALL)}} className={'rounded-full px-3 py-1 text-xs font-bold '+(hubCity===c?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{c===ALL?c:`${c} · ${citySourced[c]||0}`}</button>)}
           </div>
           {centreList.length>1&&<select aria-label="اختار المركز" value={hubCentre} onChange={e=>setHubCentre(e.target.value)} className="w-full rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold outline-none focus:border-brand dark:border-night-line dark:bg-night">
-            <option value="الكل">كل المراكز ({centreList.length})</option>
+            <option value={ALL}>كل المراكز ({centreList.length})</option>
             {centreList.map(c=><option key={c} value={c}>{c}</option>)}
           </select>}
           {sharedSource&&<p data-testid="hub-group-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">كل المواقف دي من مصدر واحد: {sharedSource.detail} {sharedSource.sourceUrl&&<a href={sharedSource.sourceUrl} target="_blank" rel="noreferrer" className="font-bold text-brand underline">المصدر</a>}</p>}
@@ -644,10 +649,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </div>
         <div className="grid grid-cols-2 gap-2">
           <select aria-label="محطة قيام القطار" value={trainFrom} onChange={e=>setTrainFrom(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
-            {['الكل',...railStations].map(f=><option key={f} value={f}>{f==='الكل'?'من: الكل':`من: ${f}`}</option>)}
+            {[ALL,...railStations].map(f=><option key={f} value={f}>{f===ALL?'من: الكل':`من: ${f}`}</option>)}
           </select>
           <select aria-label="محطة وصول القطار" value={trainTo} onChange={e=>setTrainTo(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
-            {['الكل',...railStations].map(t=><option key={t} value={t}>{t==='الكل'?'إلى: الكل':`إلى: ${t}`}</option>)}
+            {[ALL,...railStations].map(t=><option key={t} value={t}>{t===ALL?'إلى: الكل':`إلى: ${t}`}</option>)}
           </select>
         </div>
         <input type="search" aria-label="ابحث عن قطار" value={trainQ} onChange={e=>setTrainQ(e.target.value)} placeholder="ابحث برقم القطار أو المحطة أو الدرجة (مثال: 2023، تالجو، بشتيل، أسيوط)..." className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
@@ -727,13 +732,13 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
 
     {sub==='intercity'&&(()=>{
       const allIc=[...INTERCITY_BUSES,...remoteIntercity]
-      const companies=['الكل',...Array.from(new Set(allIc.map(x=>x.company).filter(Boolean)))]
-      const froms=['الكل',...Array.from(new Set(allIc.map(x=>x.from).filter(Boolean)))]
-      const tos=['الكل',...Array.from(new Set(allIc.map(x=>x.to).filter(Boolean)))]
+      const companies=[ALL,...Array.from(new Set(allIc.map(x=>x.company).filter(Boolean)))]
+      const froms=[ALL,...Array.from(new Set(allIc.map(x=>x.from).filter(Boolean)))]
+      const tos=[ALL,...Array.from(new Set(allIc.map(x=>x.to).filter(Boolean)))]
       const filtered=allIc.filter(x=>{
-        if(icCompany!=='الكل'&&x.company!==icCompany)return false
-        if(icFrom!=='الكل'&&x.from!==icFrom)return false
-        if(icTo!=='الكل'&&x.to!==icTo)return false
+        if(icCompany!==ALL&&x.company!==icCompany)return false
+        if(icFrom!==ALL&&x.from!==icFrom)return false
+        if(icTo!==ALL&&x.to!==icTo)return false
         const q=icQ.trim().toLowerCase()
         return !q||String(x.company||'').toLowerCase().includes(q)||String(x.route||'').toLowerCase().includes(q)||String(x.to||'').toLowerCase().includes(q)
       })
@@ -748,13 +753,13 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <select value={icFrom} onChange={e=>setIcFrom(e.target.value)} className="rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
-              {froms.map(f=><option key={f} value={f}>{f==='الكل'?'من: الكل':`من: ${f}`}</option>)}
+              {froms.map(f=><option key={f} value={f}>{f===ALL?'من: الكل':`من: ${f}`}</option>)}
             </select>
             <select value={icTo} onChange={e=>setIcTo(e.target.value)} className="rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
-              {tos.map(t=><option key={t} value={t}>{t==='الكل'?'إلى: الكل':`إلى: ${t}`}</option>)}
+              {tos.map(t=><option key={t} value={t}>{t===ALL?'إلى: الكل':`إلى: ${t}`}</option>)}
             </select>
             <select value={icCompany} onChange={e=>setIcCompany(e.target.value)} className="rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
-              {companies.map(c=><option key={c} value={c}>{c==='الكل'?'الشركة: الكل':c}</option>)}
+              {companies.map(c=><option key={c} value={c}>{c===ALL?'الشركة: الكل':c}</option>)}
             </select>
           </div>
           <div className="relative">
