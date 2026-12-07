@@ -308,7 +308,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
           (()=>{const rest=items.slice(5)
             const e=(()=>{try{return expensesWidgetData(localStorage)}catch{return {}}})()
             const spent=String(e.expMain||'').trim()
-            const noSpend=!spent||/^0(0+)?\s*(ج\.م)?$/.test(spent)
+            const noSpend=!spent||/^0([.,]0+)?\s*(ج\.م)?$/.test(spent)
             const bill=(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_bill_calc_last')||'null');if(!v)return null;const t=(Number(v.elec)||0)+(Number(v.water)||0)+(Number(v.gas)||0);return t>0?t:null}catch{return null}})()
             const byId=id=>items.find(c=>c.id===id)
             const card=(id)=>byId(id)
@@ -316,6 +316,12 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             const shell='rounded-[18px] border border-line p-3 text-start dark:border-night-line'
             return <>
               <div data-testid="home-lead-cards" className="grid grid-cols-2 gap-3">
+                {day&&<div className={'flex min-h-[116px] flex-col justify-between bg-amber-50 dark:bg-amber-500/10 '+shell}>
+                  <button type="button" onClick={()=>openPortal('cards')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="block text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span>
+                  </button>
+                  <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">بطاقة اليوم</button>
+                </div>}
                 {ex&&<div data-testid="home-expenses-row" className={'col-span-1 flex min-h-[116px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
                   <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block w-full text-start'}>
                     <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
@@ -323,12 +329,6 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                     <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{noSpend?'مصروفات الشهر':'إجمالي المصروفات، والتفاصيل في برو'}</span>
                   </button>
                   <button type="button" onClick={onAddExpense} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-brand px-2 text-[12px] font-bold text-white">سجّل مصروف</button>
-                </div>}
-                {day&&<div className={'flex min-h-[116px] flex-col justify-between bg-amber-50 dark:bg-amber-500/10 '+shell}>
-                  <button type="button" onClick={()=>openPortal('cards')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="block text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span>
-                  </button>
-                  <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">بطاقة اليوم</button>
                 </div>}
                 {ask&&<div className={'flex min-h-[94px] flex-col justify-between bg-violet-50 dark:bg-violet-500/10 '+shell}>
                   <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
