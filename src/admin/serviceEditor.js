@@ -42,6 +42,11 @@ const feeHasPrice=row=>Boolean(row)&&typeof row==='object'&&!Array.isArray(row)&
 const pricedFees=row=>Array.isArray(row?.fees)?row.fees.filter(feeHasPrice):[]
 export const serviceVerdictFees=row=>Array.isArray(row?.fees)?row.fees.filter(entry=>!feeHasPrice(entry)):[]
 export const servicePricedFeeCount=fees=>Array.isArray(fees)?fees.filter(feeHasPrice).length:0
+const FEES_BOX_ROWS_MIN=3,FEES_BOX_ROWS_MAX=14
+export const serviceFeesRows=text=>{
+ const lines=String(text??'').split('\n').filter(line=>line.trim()!=='').length
+ return Math.min(FEES_BOX_ROWS_MAX,Math.max(FEES_BOX_ROWS_MIN,lines))
+}
 // A verdict row the editor can name carries both a state and the sentence it stands for. Anything else that lacks a
 // price is a shape nobody has taught this editor, so the record is refused rather than guessed at.
 const nameableVerdict=row=>Boolean(row)&&typeof row==='object'&&typeof row.state==='string'&&row.state.trim()!==''&&typeof row.verdictText==='string'&&row.verdictText.trim()!==''
