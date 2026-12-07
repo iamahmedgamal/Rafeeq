@@ -38,7 +38,7 @@ function readTheme() {
   try { return localStorage.getItem('theme') } catch { return null }
 }
 
-function LoadingScreen({ admin = false }) {
+function LoadingScreen({ admin = false, inline = false }) {
   const [slow, setSlow] = useState(false)
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 8000)
@@ -48,6 +48,13 @@ function LoadingScreen({ admin = false }) {
   // instead of waiting for it: a dark-mode user must not get a white flash before the first screen.
   const savedTheme = readTheme()
   const dark = savedTheme === 'dark' || savedTheme === 'amoled' ? true : savedTheme === 'light' ? false : !!window.matchMedia?.('(prefers-color-scheme: dark)')?.matches
+  // Inline: a chunk loading inside a screen that already painted gets one line and a small mark,
+  // never the viewport, so opening a lazy screen does not look like the app restarting.
+  if (inline) return <div role="status" dir="rtl" className="flex flex-col items-center justify-center gap-2 px-6 py-8 text-center" style={{ color: dark ? '#94a3b8' : '#64748b' }}>
+    <img src="/icon.svg" alt="" width="24" height="24" className="h-6 w-6"/>
+    <p className="text-sm">{admin ? 'جاري تحميل لوحة الإدارة…' : 'جاري فتح رفيق…'}</p>
+    {slow && !admin && <p className="text-xs" style={{ color: dark ? '#64748b' : '#94a3b8' }}>لسه بنفتح رفيق… ممكن تكون الشبكة بطيئة.</p>}
+  </div>
   return <div role="status" dir="rtl" className="flex min-h-[100dvh] flex-col items-center justify-center gap-4 px-6 text-center" style={{ background: dark ? '#091D20' : '#F4F7F5' }}>
     <style>{'@keyframes rf-open-sweep{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}'}</style>
     <img src="/icon.svg" alt="" width="64" height="64" className="h-16 w-16"/>
@@ -98,7 +105,7 @@ export default function RafeeqRoot() {
     const params=new URLSearchParams(location.search)
     if (params.get('directory')==='products'||params.has('card')) {
       const kind=params.has('card')?'cards':'products'
-      return <Suspense fallback={<LoadingScreen/>}><PublicDirectoryPage kind={kind} initialId={params.get('card')||''}/></Suspense>
+      return <Suspense fallback={<LoadingScreen inline/>}><PublicDirectoryPage kind={kind} initialId={params.get('card')||''}/></Suspense>
     }
     return <Landing theme={theme} setTheme={setTheme}/>
   }
