@@ -26,9 +26,9 @@ test('priority5 corrections: online claims match the official pages, fees stay u
       const sourced = /^https:\/\//.test(f.source || '')
       if (sourced) {
         assert.ok(['official', 'news'].includes(f.sourceKind), id + ': sourced fee must say what kind of source')
-        if (f.sourceKind === 'news') { assert.equal(f.state, 'unofficial', id + ': news number must be labelled غير رسمي'); assert.match(String(f.sourceDate), /^\d{4}-\d{2}-\d{2}$/) }
-      } else noDigit(f.price, id)
-      if (REWRITTEN[id] && f.label === REWRITTEN[id][0]) { assert.ok(f.price.includes(REWRITTEN[id][1]), id + ': price must name ' + REWRITTEN[id][1] + ', got ' + f.price) }
+        if (f.sourceKind === 'news') { assert.ok(['reported', 'unofficial'].includes(f.state), id + ': news number must be labelled غير رسمي'); assert.match(String(f.sourceDate), /^\d{4}-\d{2}-\d{2}$/) }
+      } else if (f.state === 'not_published') { assert.equal(f.price, '', id + ': a stated absence carries no price'); assert.ok((f.verdictText || '').trim() !== '', id + ': a stated absence says so in verdictText') } else noDigit(f.price, id)
+      if (REWRITTEN[id] && f.label === REWRITTEN[id][0]) { assert.ok(((f.price || '') + ' ' + (f.verdictText || '')).includes(REWRITTEN[id][1]), id + ': price must name ' + REWRITTEN[id][1] + ', got ' + (f.price || f.verdictText)) }
       else if (NOT_REWRITTEN.includes(id)) { assert.equal(f.price, 'غير مؤكد', id + ': regressed from the bare word'); assert.equal(f.label, 'ماقدرناش نتأكد من الرسوم', id + ': label') }
       else if (!sourced) assert.fail(id + ': an unsourced extra fee row appeared: ' + f.label)
     }

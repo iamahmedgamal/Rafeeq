@@ -109,13 +109,24 @@ export function buildServiceAnswer(service, { lang = 'ar', question = '' } = {})
   const forCase = value => !lostOnly || !/تالف/.test(value) || /فاقد|مسروق/.test(value)
   const steps = (service.steps || []).map(userFacing).filter(Boolean).filter(forCase).slice(0, 3)
   const docs = (service.docs || []).map(userFacing).filter(Boolean).filter(forCase).slice(0, 1)
-  const fee = (service.fees || [])[0]
+  // A service's rows are not all prices: a row can state that no tariff is published, and a figure can come from
+  // a press report. The answer takes the first row that carries a figure, and never prints that figure bare.
+  const feeRows = (service.fees || []).filter(row => row && String(row.price || '').trim())
+  const priced = feeRows[0]
+  const pressRow = feeRows.find(row => row.state === 'reported' || row.state === 'unofficial' || row.sourceKind === 'news')
+  const absent = (service.fees || []).find(row => row && row.state === 'not_published' && String(row.verdictText || '').trim())
   const facts = []
   if (docs.length) facts.push({ label: en ? 'Papers' : 'الأوراق', value: docs.join(' · ') })
-  if (fee?.price) {
-    // A second, unofficial row is shown as such: the number stays, the label says where it came from.
-    const extra = (service.fees || []).find(row => row.state === 'unofficial' && row.price)
-    facts.push({ label: en ? 'Fee' : 'الرسوم', value: plain(fee.price) + (extra ? (en ? ' · Unofficial: ' : ' · غير رسمي: ') + plain(extra.price) : '') })
+  if (priced) {
+    // The badge the screen draws for a row travels with the number here too: a press figure says so, and a figure
+    // from a page with no update date does not read as today's price.
+    const tag = priced === pressRow || priced.state === 'unofficial'
+      ? (en ? ' (unofficial)' : ' (غير رسمي)')
+      : priced.state === 'undated' ? (en ? ' (page undated)' : ' (صفحة بلا تاريخ)') : ''
+    const extra = priced !== pressRow && pressRow ? (en ? ' · Unofficial: ' : ' · غير رسمي: ') + plain(pressRow.price) : ''
+    facts.push({ label: en ? 'Fee' : 'الرسوم', value: plain(priced.price) + tag + extra })
+  } else if (absent) {
+    facts.push({ label: en ? 'Fee' : 'الرسوم', value: plain(absent.verdictText) })
   }
   if (service.office) facts.push({ label: en ? 'Where' : 'المكتب', value: plain(service.office) })
   const onlineAll = service.online ? sentences(service.online) : []

@@ -18,7 +18,11 @@ test('the answer is built from that service data and says nothing the data does 
   assert.equal(answer.serviceId, 'id-lost')
   for (const step of (service.steps || []).slice(0, 1)) assert.ok(answer.text.includes(step.replace(/\([^()]*\)/g, '').trim().slice(0, 40)))
   const fee = answer.facts.find(fact => fact.label === 'الرسوم')
-  assert.ok(fee && fee.value.includes(service.fees[0].price))
+  // The first row on this service states that no tariff is published, so the answer carries the figure from the
+  // press row that does have one, and says where it came from in the same line.
+  const priced = service.fees.find(row => String(row.price || '').trim())
+  assert.ok(fee && fee.value.includes(priced.price), 'the answer lost the fee line')
+  assert.match(fee.value, /غير رسمي/, 'the answer prints a press figure without saying it is not official')
   assert.ok(answer.facts.some(fact => fact.label === 'المكتب' && fact.value.includes('السجل المدني')))
   assert.equal(answer.sourceUrl, service.sourceUrl)
   assert.ok(answer.checkedAt)
@@ -49,4 +53,12 @@ test('every curated rule points at a service that exists in the dataset', () => 
 test('research notes in the source data never become chat copy', () => {
   const answer = buildServiceAnswer(BUILTIN.find(row => row.id === 'criminal-record'), { question: 'الفيش الجنائي' })
   assert.doesNotMatch(answer.text, /لم نثبت|لم نتحقق|غير متحقق/)
+})
+
+test('a figure from a page with no update date is not printed as a current price', () => {
+  const service = BUILTIN.find(row => row.id === 'car-license-renewal')
+  const answer = buildServiceAnswer(service, { question: 'تجديد رخصة العربية' })
+  const fee = answer.facts.find(fact => fact.label === 'الرسوم')
+  assert.match(fee.value, /صفحة بلا تاريخ/, 'the answer prints an undated figure with nothing said about its date')
+  assert.ok(fee.value.includes('225'), 'the answer lost the published figure')
 })

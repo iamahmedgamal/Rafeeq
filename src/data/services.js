@@ -355,8 +355,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم البطاقة",
-        "price": "مفيش تعريفة رسمية منشورة. الرسم بيتحدد في الفرع حسب الحالة والقناة، وبيظهر جوه الطلب على مصر الرقمية",
-        "state": "unconfirmed",
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش تعريفة رسمية منشورة. الرسم بيتحدد في الفرع حسب الحالة والقناة، وبيظهر جوه الطلب على مصر الرقمية.",
         "source": "https://www.khadamatmisr.gov.eg/node/63",
         "sourceKind": "official",
         "note": "مركز خدمات مصر ينشر الأوراق المطلوبة، مش جدول رسوم."
@@ -364,7 +365,7 @@ export const BUILTIN=[
       {
         "label": "أسعار الاستمارات حسب السرعة (مصدر صحفي غير رسمي)",
         "price": "عادية 50 جنيهًا / عاجلة 125 / خاصة 175 / VIP إكسبريس 515 / فورية 800",
-        "state": "unofficial",
+        "state": "reported",
         "source": "https://www.vetogate.com/5503733",
         "sourceKind": "news",
         "sourceDate": "2025-10-02",
@@ -624,8 +625,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم الشهادة المميكنة",
-        "price": "مفيش تعريفة رسمية منشورة، والرسم بيظهر جوه الطلب",
-        "state": "unconfirmed",
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش تعريفة رسمية منشورة، والرسم بيظهر جوه الطلب.",
         "source": "https://cso.moi.gov.eg/smartrecords",
         "sourceKind": "official",
         "note": "صفحة قطاع الأحوال المدنية عن السجل المدني الذكي بتقول إن الماكينة بتصدر شهادات الميلاد والوفاة والزواج والطلاق وبتحصّل نقدًا، ومش ناشرة أي رسم."
@@ -633,7 +635,7 @@ export const BUILTIN=[
       {
         "label": "رسم الشهادة من ماكينة السجل المدني الذكي (مصدر صحفي غير رسمي)",
         "price": "50 جنيه",
-        "state": "unofficial",
+        "state": "reported",
         "source": "https://www.cairo.gov.eg/ar/news/2026/734b2fc1caf44c9f87cdcbcf80afc57f",
         "sourceKind": "news",
         "sourceDate": "2026-02-18",
@@ -642,7 +644,7 @@ export const BUILTIN=[
       {
         "label": "الشهادة أونلاين مع التوصيل (مصدر صحفي غير رسمي)",
         "price": "من 65 إلى 80 جنيهًا حسب الخدمة ورسوم الشحن",
-        "state": "unofficial",
+        "state": "reported",
         "source": "https://www.dostor.org/5666240",
         "sourceKind": "news",
         "sourceDate": "2026-08-13",
@@ -1015,8 +1017,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم الشهادة",
-        "price": "مفيش رسم منشور على صفحة الشهادة، والرسم بيظهر جوه الطلب",
-        "state": "unconfirmed",
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش رسم منشور على صفحة الشهادة، والرسم بيظهر جوه الطلب.",
         "source": "https://digital.gov.eg/categories/terms/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%88%D9%81%D8%A7%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9-%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9-%D9%85%D8%B3%D8%A8%D9%82%D8%A7",
         "sourceKind": "official",
         "note": "صفحة الخدمة على مصر الرقمية بتنشر الشروط والتوصيل، ومش ناشرة أي رسم."
@@ -1024,7 +1027,7 @@ export const BUILTIN=[
       {
         "label": "رسم الشهادة من ماكينة السجل المدني الذكي (مصدر صحفي غير رسمي)",
         "price": "50 جنيه",
-        "state": "unofficial",
+        "state": "reported",
         "source": "https://www.cairo.gov.eg/ar/news/2026/734b2fc1caf44c9f87cdcbcf80afc57f",
         "sourceKind": "news",
         "sourceDate": "2026-02-18",
@@ -1075,8 +1078,9 @@ export const BUILTIN=[
     "fees": [
       {
         "label": "الرسم الرسمي ومصاريف الخدمة أو التوصيل",
-        "price": "مفيش تعريفة رسمية منشورة، والرسم بيتحدد حسب القناة والحالة",
-        "state": "unconfirmed",
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش تعريفة رسمية منشورة، والرسم بيتحدد حسب القناة والحالة.",
         "source": "https://www.khadamatmisr.gov.eg/node/66",
         "sourceKind": "official",
         "note": "صفحة مركز خدمات مصر للقيد العائلي المطبوع مسبقًا بتنشر الأوراق المطلوبة بس، من غير أي رسم، والأسئلة الشائعة للقطاع كمان من غير رسم."
@@ -1084,7 +1088,7 @@ export const BUILTIN=[
       {
         "label": "القيد العائلي المستعجل أو الفوري (مصدر صحفي غير رسمي)",
         "price": "نحو 65 جنيهًا",
-        "state": "unofficial",
+        "state": "reported",
         "source": "https://www.dostor.org/5666240",
         "sourceKind": "news",
         "sourceDate": "2026-08-13",
@@ -1144,8 +1148,9 @@ export const BUILTIN=[
 "fees": [
       {
         "label": "رسم بدل الفاقد",
-        "price": "مفيش تعريفة رسمية منشورة للبدل. الرسم بيظهر جوه الطلب على مصر الرقمية",
-        "state": "unconfirmed",
+        "price": "",
+        "state": "not_published",
+        "verdictText": "مفيش تعريفة رسمية منشورة للبدل. الرسم بيظهر جوه الطلب على مصر الرقمية.",
         "source": "https://digital.gov.eg/categories/terms/بدل-فاقد-بطاقة-الرقم-القومي",
         "sourceKind": "official",
         "note": "صفحة مصر الرقمية لا تنشر جدول رسوم؛ الرقم بيظهر عند إتمام الطلب."
@@ -1153,7 +1158,7 @@ export const BUILTIN=[
       {
         "label": "أسعار الاستمارات حسب السرعة (مصدر صحفي غير رسمي)",
         "price": "عادية 50 جنيهًا / عاجلة 125 / خاصة 175 / VIP إكسبريس 515 / فورية 800",
-        "state": "unofficial",
+        "state": "reported",
         "source": "https://www.dostor.org/5667467",
         "sourceKind": "news",
         "sourceDate": "2026-08-14",

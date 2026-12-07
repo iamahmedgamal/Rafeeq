@@ -21,18 +21,18 @@ test('slice 2: delivery wording only where the row channel says delivery; fees s
   // all six were rewritten by the fee rebase; each must name where its fee appears (exact phrase per id)
   const WHERE = { 'death-cert': 'جوه الطلب', 'birth-cert': 'جوه الطلب', 'traffic-fines': 'جوه الطلب', 'marriage-doc': 'جوه الطلب', 'notary': 'في المكتب', 'car-poa': 'في المكتب' }
   for (const id of Object.keys(WHERE)) for (const f of by(id).fees) {
-    assert(typeof f.price === 'string' && f.price.trim() !== '', id + ': fee price must be non-empty')
+    if (f.state === 'not_published') { assert.equal(f.price, '', id + ': a stated absence carries no price'); assert.ok((f.verdictText || '').trim() !== '', id + ': a stated absence says so in verdictText') } else assert(typeof f.price === 'string' && f.price.trim() !== '', id + ': fee price must be non-empty')
     // A row that publishes a figure names the page it came from and the kind of page it is; a row that
     // does not publish one names where the fee appears instead, and never carries a number.
     if (/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(f.price)) {
       assert.ok(/^https:\/\//.test(f.source || ''), id + ': a figure with a number carries an openable source, got ' + f.price)
       assert.ok(['official', 'news'].includes(f.sourceKind), id + ': a figure with a number says what kind of source it has')
       if (f.sourceKind === 'news') {
-        assert.equal(f.state, 'unofficial', id + ': a news figure is labelled غير رسمي')
+        assert.ok(['reported', 'unofficial'].includes(f.state), id + ': a news figure is labelled غير رسمي')
         assert.ok(/\d{4}-\d{2}-\d{2}/.test(f.sourceDate || ''), id + ': a news figure carries its date')
       }
     } else {
-      assert.ok(f.price.includes(WHERE[id]), id + ': price must name ' + WHERE[id] + ', got ' + f.price)
+      assert.ok(((f.price || '') + ' ' + (f.verdictText || '')).includes(WHERE[id]), id + ': price must name ' + WHERE[id] + ', got ' + (f.price || f.verdictText))
     }
   }
 })
