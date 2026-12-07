@@ -8,7 +8,9 @@ import {readFileSync} from 'node:fs'
 const source = readFileSync(new URL('../src/admin/AdminRewards.jsx', import.meta.url), 'utf8')
 
 test('the locked forms say why they are locked, at the top', () => {
-  assert.match(source, /source==='loading'&&<p role="status"[^>]*>جاري تحميل المكافآت من الخادم… الفورمين مقفولين/)
+  // Changed on purpose: the line used to narrate the load («جاري تحميل المكافآت من الخادم…»). It now names the
+  // state in the house wording and still says why the forms are closed.
+  assert.match(source, /source==='loading'&&<p role="status"[^>]*>لسه ما اتقرأش: مكافآت المتجر\. الفورمين مقفولين/)
   assert.match(source, /source==='error'&&<p role="status"[^>]*>المكافآت مش مقروءة من الخادم، فالفورمين مقفولين/)
 })
 

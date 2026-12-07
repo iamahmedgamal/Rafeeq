@@ -78,7 +78,7 @@ export default function AdminNotifications() {
   return (
     <div className="space-y-4">
       <PageHeader title="نصوص الرسائل" subtitle="النص اللي المستخدم بيقراه في صندوقه. لو مفيش نص محفوظ، بيتبعت نص الكود زي ما هو." />
-      {loadState === 'loading' && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">جاري تحميل النصوص من الخادم…</p>}
+      {loadState === 'loading' && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">لسه ما اتقرأش: نصوص الرسائل.</p>}
       {loadState === 'error' && (
         <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
           <p>{error}</p>

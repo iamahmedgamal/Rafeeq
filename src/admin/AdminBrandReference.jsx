@@ -55,7 +55,7 @@ export default function AdminBrandReference() {
   return <div className="space-y-4">
     <PageHeader title="قائمة المقاطعة (من غير تحديث للتطبيق)" actions={<Button disabled={busy||loading} onClick={load}>تحديث</Button>} />
     <Card title="إضافة أو تصحيح علامات">
-      <p className="text-xs leading-6">الصف بيحل محل نفس العلامة في قائمة التطبيق المدمجة. الحقول: brand, company, tier, source (https), checkedAt (yyyy-mm-dd), note. الشرائح الخضرا (مش مقاطعة) لازم ملاحظة فيها الأساس. المحذوف من هنا بيرجّع الصف المدمج.</p>
+      <p className="text-xs leading-6">الصف بيحل محل نفس العلامة في قائمة التطبيق المدمجة. الحقول: العلامة، الشركة، الحكم، المصدر (رابط https)، تاريخ المراجعة (سنة-شهر-يوم)، وملاحظة. الشرائح الخضرا (مش مقاطعة) لازم ملاحظة فيها الأساس. المحذوف من هنا بيرجّع الصف المدمج.</p>
       <textarea className={inputCls + ' mt-2 min-h-40 font-mono text-xs'} dir="ltr" value={text} onChange={e => { setText(e.target.value); setParsed(null) }} placeholder='[{"brand":"…","company":"…","tier":"israeli-registered-subsidiary","source":"https://…","checkedAt":"2026-12-02","note":"…"}]' />
       <div className="mt-2 flex gap-2"><Button disabled={!text.trim()||busy} onClick={preview}>معاينة</Button><Button variant="primary" disabled={!canPropose} onClick={propose}>مراجعة ونشر</Button></div>
       {parsed?.errors.length > 0 && <ul role="alert" className="mt-3 list-disc space-y-1 pr-5 text-sm text-rose-800">{parsed.errors.map(error => <li key={error}>{error}</li>)}</ul>}

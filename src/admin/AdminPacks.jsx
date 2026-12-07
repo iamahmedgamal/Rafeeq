@@ -109,7 +109,7 @@ export default function AdminPacks() {
   return <div className="space-y-4">
     <PageHeader title="نشر الباكدجات" subtitle="الباكدجات هي اللي بتخلي بيانات رفيق تتغير من غير تحديث التطبيق. النشر بيقرا البيانات الحية ويكتبها، مش بيبني ولا بيدبلوي." actions={<Button disabled={busy} onClick={read}>تحديث الحالة</Button>} />
     <Card title="اللي هيتنشر">
-      {previewState === 'loading' && <p role="status" className="text-sm">جاري قراءة أعداد السجلات…</p>}
+      {previewState === 'loading' && <p role="status" className="text-sm">لسه ما اتقرأش: أعداد السجلات.</p>}
       {previewState === 'error' && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">أعداد السجلات ما اتقرأتش، فمش عارفين حجم اللي هيتنشر. النشر مقفول لحد ما القراءة تنجح.</p>}
       {previewState === 'ready' && <>
         <div className="overflow-x-auto">
