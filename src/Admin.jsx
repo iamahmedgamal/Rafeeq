@@ -69,6 +69,7 @@ const AdminCharts=lazy(()=>import('./AdminCharts'))
 const AdminCommunity=lazy(()=>import('./AdminCommunity'))
 const AdminAutomation=lazy(()=>import('./AdminAutomation'))
 const AdminHijri=lazy(()=>import('./admin/AdminHijri'))
+const AdminNotifications=lazy(()=>import('./admin/AdminNotifications'))
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import {audit} from './audit'
@@ -84,7 +85,7 @@ const AdminReleases=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.A
 const NotifyTools=lazy(()=>import('./admin/AdminGrowth').then(m=>({default:m.NotifyTools})))
 import {adminApi} from './admin/api'
 import {Bot,Download,ChevronsUpDown,LogOut,Menu,Moon,Rocket,Search,Share2,Sun,UserRound,X as XIcon} from 'lucide-react'
-import {CalendarDays,LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,Baby,Globe,Volume2} from 'lucide-react'
+import {CalendarDays,LayoutDashboard,Landmark,BadgeDollarSign,Radio,LifeBuoy,Users,Bell,Activity,Shield,Train,Ticket,Settings,PanelRightClose,PanelRightOpen,GraduationCap,Baby,Globe,Volume2,MessageSquareText} from 'lucide-react'
 
 export const PERMS={
   services:'تعديل الخدمات والأسعار',
@@ -564,6 +565,7 @@ function AdminSession({s}){
     ['community','المجتمع','community',canUseCommunityAdmin(s)],
     ['tickets',`الدعم الفني`,'community',can(s,'tickets'),openCount],
     ['msgs','الإشعارات والحملات','community',can(s,'outbound')],
+    ['notifs','نصوص الرسائل','community',can(s,'settings')],
     ['ai','المساعد الذكي','community',can(s,'ai')||can(s,'settings')],
     ['services','الخدمات الحكومية','content',true],
     ['prices','أسعار الخدمات','content',can(s,'services')],
@@ -594,7 +596,7 @@ function AdminSession({s}){
   ].filter(x=>x[3])
   const NAV_GROUPS=[['today','النهارده'],['people','الناس'],['community','المجتمع والدعم'],['content','المحتوى'],['product','المنتج والموقع'],['revenue','الإيرادات'],['system','النظام']]
   const tabs=NAV.map(([k,l])=>[k,l])
-  const TAB_ICONS={hijri:CalendarDays,export:Download,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
+  const TAB_ICONS={hijri:CalendarDays,export:Download,users:UserRound,ai:Bot,referrals:Share2,releases:Rocket,home:LayoutDashboard,services:Landmark,prices:BadgeDollarSign,radar:Radio,automation:Activity,tickets:LifeBuoy,community:Users,msgs:Bell,notifs:MessageSquareText,health:Activity,staff:Shield,transit:Train,schools:GraduationCap,family:Baby,promos:Ticket,website:Globe,social:Share2,audio:Volume2,set:Settings}
   const groups=[
     [lang==='ar'?'نظرة عامة':'Overview',['home']],
     [lang==='ar'?'المستخدمون والمجتمع':'Users & Community',['tickets','community']],
@@ -1022,6 +1024,7 @@ function AdminSession({s}){
           {tab==='live'&&<AdminLiveSettings key="liveControl" kind="liveControl"/>}
           {tab==='entitlements'&&<AdminLiveSettings key="entitlements" kind="entitlements"/>}
           {tab==='hijri'&&can(s,'settings')&&<AdminHijri/>}
+          {tab==='notifs'&&can(s,'settings')&&<AdminNotifications/>}
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
               <div className="flex flex-wrap items-center justify-between gap-2">

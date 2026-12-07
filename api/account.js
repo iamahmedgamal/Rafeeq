@@ -10,6 +10,7 @@ import { handleStatsSnapshot, handleStatsSummary } from '../server/_statsSnapsho
 import { handleAndroidRelease } from '../server/_androidRelease.js'
 import { createFirestoreAccess, handlePackManifest, handlePack, handleLiveControl, handlePublishPacks } from '../server/_packs.js'
 import { handleHijriMonths } from '../server/_hijriMonthsApi.js'
+import { handleNotificationTemplates } from '../server/_notificationTemplatesApi.js'
 import { docPath, fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, verifyUserToken } from '../server/_firebaseAdmin.js'
 
 export const config = { maxDuration: 60 }
@@ -134,10 +135,12 @@ return async function handler(req, res) {
     return handleLiveControl(req, res, access)
   }
   if (req.method === 'GET' && typeof req.query?.action === 'string' && req.query.action.startsWith('hijri_')) return handleHijriMonths(req, res)
+  if (typeof req.query?.action === 'string' && req.query.action.startsWith('notification_templates_')) return handleNotificationTemplates(req, res)
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('catalog_')) return handleCatalogImport(req,res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('product_')) return handleProducts(req, res)
   if (typeof req.body?.action === 'string' && req.body.action.startsWith('hijri_')) return handleHijriMonths(req, res)
+  if (typeof req.body?.action === 'string' && req.body.action.startsWith('notification_templates_')) return handleNotificationTemplates(req, res)
   if (req.body?.action === 'publish_settings') return handlePublishedSettings(req, res)
   if (req.body?.action === 'publish_packs') {
     const access = packAccess(serviceAccount, accessToken)

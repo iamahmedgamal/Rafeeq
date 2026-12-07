@@ -76,7 +76,7 @@ test('server publication path knows the kind, and rules keep it staff-write-only
   assert.match(src, /'profileAssets','brandReference'\]\.includes\(kind\)/)
   const rules = fs.readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8')
   assert.match(rules, /allow read: if can\('settings'\) \|\| \(id in \[[^\]]*'brandReference'/)
-  assert.match(rules, /allow write: if !\(id in \[[^\]]*'brandReference'\]\) && can\('settings'\)/)
+  assert.match(rules, /allow write: if !\(id in \[[^\]]*'brandReference'[^\]]*\]\) && can\('settings'\)/)
   assert.match(rules, /settings\/\{id\}\/versions\/\{version\} \{ allow read: if id in \[[^\]]*'brandReference'/)
 })
 test('app screens read the merged list, not the raw bundle; the one-shot config cache includes the kind', () => {

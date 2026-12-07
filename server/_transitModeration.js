@@ -5,6 +5,7 @@ import { ROUTE_STATUSES, REPORT_FIELD, proposalValue, fareReviewed, lineNumberKe
 // never imports src/data/transit.js. Regenerate with: node scripts/buildTransitBundleIndex.mjs
 import { TRANSIT_BUNDLE_INDEX } from './transitBundleIndex.js'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { storedNotification } from './_notificationTemplatesStore.js'
 
 export async function moderateTransitRoute({ base, path, headers, routeId, status, staff, expected }) {
   if (!Object.hasOwn(ROUTE_STATUSES, status)) return { status: 400, error: 'حالة الخط غير صالحة' }
@@ -41,9 +42,10 @@ export async function moderateTransitRoute({ base, path, headers, routeId, statu
   if (rewardedPts > 0) {
     const profile = partialUpdateWrite(`${path}/communityProfiles/${author}`, { uid: author, updatedAt: now })
     profile.updateTransforms = [{ fieldPath: 'points', increment: { integerValue: String(rewardedPts) } }]
+    const reward = await storedNotification('transit_reward', { points: rewardedPts, route: route.name || '' })
     const message = partialUpdateWrite(`${path}/messages/${randomUUID()}`, {
-      title: `مكافأة مساهمة (+${rewardedPts} نقطة)`,
-      body: `تم اعتماد خط المواصلات «${route.name || ''}» وإضافة النقاط لحسابك.`,
+      title: reward.title,
+      body: reward.body,
       kind: 'inbox', to: 'group', toUids: [author], targetTab: 'transit', from: 'transit_reward'
     }, { exists: false })
     message.updateTransforms = [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }]

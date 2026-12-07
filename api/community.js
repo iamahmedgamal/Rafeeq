@@ -11,6 +11,7 @@ import { usernameClaimWrites } from '../server/_usernameClaims.js'
 import { adminUsername, isReservedUsername, isStoredUsername, profileUsername, RESERVED_USERNAMES, usernameMentions } from '../src/utils/usernames.js'
 import { editSupportReply } from '../server/_supportReplies.js'
 import { purgePlan } from '../server/_communityPurge.js'
+import { storedNotification } from '../server/_notificationTemplatesStore.js'
 import { isStudioAssetId, profileAssets, visibleProfileAsset } from '../src/utils/profileAssets.js'
 import { liveSection } from '../src/utils/liveControl.js'
 import { validAvatarImage } from '../src/utils/cosmetics.js'
@@ -278,7 +279,8 @@ async function notifyMentions(sa, base, fsHeaders, text, fromName, fromUid, post
       const uDoc = fromFsDoc(await uRes.json())
       if (!uDoc?.uid || uDoc.uid === fromUid || notified.has(uDoc.uid)) continue
       notified.add(uDoc.uid)
-      await notifyUserInboxAndPush(sa, base, fsHeaders, uDoc.uid, `منشن جديد في المجتمع من ${fromName || 'عضو'}`, String(text || '').slice(0, 160), postId, 'community_mention', commentId)
+      const mention = await storedNotification('community_mention', { name: fromName || 'عضو', text: String(text || '').slice(0, 160) })
+      await notifyUserInboxAndPush(sa, base, fsHeaders, uDoc.uid, mention.title, mention.body, postId, 'community_mention', commentId)
     } catch {}
   }
   return notified
@@ -707,13 +709,15 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
             const pc = fromFsDoc(await pcRes.json())
             if (pc?.uid && pc.uid !== user.uid && !mentionedUids.has(pc.uid)) {
               mentionedUids.add(pc.uid)
-              await notifyUserInboxAndPush(sa, base, fsHeaders, pc.uid, `رد جديد من ${cFields.authorName}`, cleanBody, postId, 'community_reply', commentId)
+              const reply = await storedNotification('community_reply', { name: cFields.authorName || 'عضو', text: cleanBody })
+              await notifyUserInboxAndPush(sa, base, fsHeaders, pc.uid, reply.title, reply.body, postId, 'community_reply', commentId)
             }
           }
         } catch {}
       }
       if (post.uid && post.uid !== user.uid && !mentionedUids.has(post.uid)) {
-        await notifyUserInboxAndPush(sa, base, fsHeaders, post.uid, `تعليق جديد على مشاركتك من ${cFields.authorName}`, cleanBody, postId, 'community_reply', commentId)
+        const onPost = await storedNotification('community_comment', { name: cFields.authorName || 'عضو', text: cleanBody })
+        await notifyUserInboxAndPush(sa, base, fsHeaders, post.uid, onPost.title, onPost.body, postId, 'community_reply', commentId)
       }
       const cDelta = nextPoints - (Number(curProf.points) || 0)
       if (cDelta) await writePointsLedger(base, fsHeaders, { uid: user.uid, delta: cDelta, category: 'interaction', reason: 'إضافة تعليق في المجتمع', refId: postId, actor: user.uid })
@@ -785,7 +789,8 @@ function calcDailyCappedPoints(prof, addPts, rules = POINTS) {
       if (evalVote.nextVote === 1 && evalVote.likeDelta > 0 && target.uid && target.uid !== user.uid) {
         const profDisp = curProf?.displayName && !curProf.displayName.startsWith('عضو رفيق ') ? curProf.displayName : ''
         const likerName = String(profDisp || (curProf?.username ? `@${curProf.username}` : '') || user.name || 'عضو في رفيق')
-        await notifyUserInboxAndPush(sa, base, fsHeaders, target.uid, `إعجاب جديد من ${likerName}`, targetType === 'post' ? `أعجب بمشاركتك: ${String(target.title || target.body || '').slice(0, 60)}` : `أعجب بتعليقك: ${String(target.body || '').slice(0, 60)}`, postId, 'community_like', commentId || '').catch(() => {})
+        const like = await storedNotification(targetType === 'post' ? 'community_like_post' : 'community_like_comment', { name: likerName, text: targetType === 'post' ? String(target.title || target.body || '').slice(0, 60) : String(target.body || '').slice(0, 60) })
+        await notifyUserInboxAndPush(sa, base, fsHeaders, target.uid, like.title, like.body, postId, 'community_like', commentId || '').catch(() => {})
       }
       return res.status(200).json({ ok: true, myVote: evalVote.nextVote, likesCount: nextLikes, dislikesCount: nextDislikes })
     }

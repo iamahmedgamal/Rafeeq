@@ -1,6 +1,7 @@
 import { cleanPaymentReference } from '../src/utils/receiptImage.js'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { fromFsDoc, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { storedNotification } from './_notificationTemplatesStore.js'
 
 const reviewable = new Set(['pending', 'processing', 'approved'])
 
@@ -59,9 +60,10 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
       startsAt: (active && sub.startsAt) || nowIso, expiresAt, updatedAt: nowIso
     }, rawSub ? { updateTime: rawSub.updateTime } : { exists: false }))
     writes.push(partialUpdateWrite(path('communityProfiles', uid), { isPro: true, proAppearanceUntil:expiresAt, updatedAt: nowIso }))
-    const notice = `تم تأكيد طلب الدفع (${requestId}) وتفعيل رفيق برو لحد ${expiresAt.slice(0, 10)}.`
+    // The copy comes from the panel when it has one, and from the repo otherwise.
+    const notice = await storedNotification('payment_activated', { requestId, until: expiresAt.slice(0, 10) })
     writes.push(partialUpdateWrite(path('messages', `payment_${requestId}`), {
-      toUids:[uid], title:'تم تفعيل رفيق برو', body:notice, kind:'notification', targetTab:'profile',
+      toUids:[uid], title:notice.title, body:notice.body, kind:'notification', targetTab:'profile',
       from:'payment', ts:nowIso
     }, { exists:false }))
     patch.subscriptionExpiresAt = expiresAt

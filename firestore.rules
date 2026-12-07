@@ -103,7 +103,9 @@ service cloud.firestore {
     match /radarChanges/{id} { allow read, write: if can('services'); }
     match /settings/{id} {
       allow read: if can('settings') || (id in ['app','pricing','entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference'] && (id != 'cardTemplates' || sectionActive('cards')));
-      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference']) && can('settings');
+      // The hijri documents are written by the API only: it checks the revision and validates the row, and a direct
+      // write here would skip both, which is how a wrong month becomes the watcher's baseline.
+      allow write: if !(id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','appContent','siteContent','brandReference','hijriMonths','hijriWatch']) && can('settings');
     }
 
     match /settings/{id}/versions/{version} { allow read: if id in ['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference'] && can('settings'); allow write: if false; }
