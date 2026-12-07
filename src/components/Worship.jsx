@@ -14,7 +14,7 @@ import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCar
 import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera } from 'lucide-react'
+import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera } from 'lucide-react'
 import { ADHKAR, ADHKAR_CATS, buildEveryAyahUrls, RECITER_URLS, RECITERS, SURAH_START_PAGES, SURAHS, TAFSIR_EDITIONS, WORSHIP_META } from '../data/worship'
 import {
   clearMushafCache,
@@ -155,6 +155,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [imgCandidateIdx, setImgCandidateIdx] = useState(0)
   const [showAyahOverlay, setShowAyahOverlay] = useState(false)
   const longPressTimerRef = useRef(null)
+  const stopAudioRef = useRef(() => {})
   const [loadingPage, setLoadingPage] = useState(false)
   const [pageRetry, setPageRetry] = useState(0)
   const [searchQ, setSearchQ] = useState('')
@@ -275,7 +276,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   useEffect(() => { countCachedMushafPages().then(setCachedCount) }, [dlState.busy])
 
-  const readerDialog = useModal(readingOpen, () => setReadingOpen(false))
+  const readerDialog = useModal(readingOpen, () => { setReadingOpen(false); stopAudioRef.current?.() })
   const tafsirDialog = useModal(tafsirOpen, () => setTafsirOpen(false))
 
   const ensurePageMeta = async (pNum, signal) => {
@@ -521,11 +522,24 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         webRadioCtl.current.pause?.()
         return
       }
+      // The service is the source of truth for what is audible, whichever screen started it.
+      if (ev?.action === 'playing') { setPlayingAudio(true); return }
+      if (ev?.action === 'paused' || ev?.action === 'stopped') {
+        playingModeRef.current = null
+        setPlayingAudio(false)
+        setAutoAdvancePage(false)
+        return
+      }
+      if (ev?.action === 'stopQuran') { stopAudioRef.current?.(); return }
       if (ev?.action === 'stop' || ev?.action === 'toggle' || ev?.action === 'pause') {
         radioWebPaused.current = false
         radioRef.current?.pause()
         quranAudioRef.current?.pause()
+        // The sound comes from the foreground service, not from the WebView element: the service has to be told.
+        if (playingModeRef.current) { try { Promise.resolve(mn.stopNative?.()).catch(()=>{}) } catch {} }
+        playingModeRef.current = null
         setPlayingAudio(false)
+        setAutoAdvancePage(false)
         setRadioOn(false)
         mn.hide?.().catch(()=>{})
       }
@@ -597,6 +611,19 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     }).catch(() => { setPlayingAudio(false); syncMediaPlaybackNotif(false); setAudioErr('مقدرتش أشغّل التلاوة. اتأكد من اتصالك بالنت وحاول تاني.') })
   }
 
+  // The one stop path for the recitation: in-app control, the shade, leaving the reader, backgrounding.
+  const stopQuranAudio = () => {
+    const mn = nativeMedia()
+    if (mn?.stopNative) { try { Promise.resolve(mn.stopNative()).catch(() => {}) } catch {} }
+    const a = quranAudioRef.current
+    if (a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
+    playingModeRef.current = null
+    setPlayingAudio(false)
+    setAutoAdvancePage(false)
+    syncMediaPlaybackNotif(false)
+  }
+  stopAudioRef.current = stopQuranAudio
+
   const handleAudioEnded = () => {
     if (playingModeRef.current === 'page' && pageMeta?.page === page && pageMeta?.ayahs?.length) {
       const nextIdx = activeAyahIdx + 1
@@ -616,6 +643,26 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   // Kept current on every render so the mount-time mediaAction listener always calls the latest one.
   endedRef.current = handleAudioEnded
+
+  // A recitation stops the moment the app leaves the foreground; the radio is a live stream and keeps playing.
+  useEffect(() => {
+    if (!playingAudio) return undefined
+    const stopOnHide = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') stopAudioRef.current?.()
+    }
+    document.addEventListener('visibilitychange', stopOnHide)
+    let handle = null
+    let active = true
+    import('@capacitor/app')
+      .then(({ App }) => App.addListener('appStateChange', ({ isActive }) => { if (!isActive) stopAudioRef.current?.() }))
+      .then(h => { if (active) handle = h; else h?.remove?.() })
+      .catch(() => {})
+    return () => {
+      active = false
+      document.removeEventListener('visibilitychange', stopOnHide)
+      handle?.remove?.()
+    }
+  }, [playingAudio])
 
   useEffect(() => {
     if (sub !== 'prayers') return
@@ -1017,7 +1064,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       <div ref={readerDialog} role="dialog" aria-modal="true" aria-label={en?'Mushaf reader':'قارئ المصحف'} tabIndex={-1} className={'fixed inset-0 z-[9999] flex flex-col ' + bgClass} dir="rtl">
         {readerControls && (
           <div className={'fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-xs font-bold backdrop-blur-md ' + (darkShell ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
-            <button onClick={() => setReadingOpen(false)} className={'inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
+            <button onClick={() => { setReadingOpen(false); stopAudioRef.current?.() }} className={'inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
               <ArrowRight size={14} />رجوع
             </button>
             <div className="min-w-0 flex-1 text-center truncate px-1">
@@ -1196,7 +1243,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </button>
             </div>
             <button type="button" onClick={toggleSurahAudio} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-extrabold text-white shadow-sm">
-              {playingAudio ? <Pause size={18} /> : <Play size={18} />}
+              {playingAudio ? <Square size={18} fill="currentColor" /> : <Play size={18} />}
               {playingAudio ? 'إيقاف التلاوة' : 'استماع للتلاوة'}
             </button>
           </div>
@@ -1210,6 +1257,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   return <>
     {audioErr && <p role="status" className="mb-2 text-center text-xs font-bold text-amber-600">{audioErr}</p>}
+    {playingAudio && !readingOpen && (
+      <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] z-40 flex justify-center px-4">
+        <button type="button" onClick={stopQuranAudio} className="inline-flex items-center gap-2 rounded-full bg-night px-4 py-2 text-xs font-extrabold text-white shadow-lg ring-1 ring-white/10">
+          <Square size={12} fill="currentColor" /> إيقاف التلاوة
+        </button>
+      </div>
+    )}
     <audio ref={quranAudioRef} preload="none" onEnded={handleAudioEnded} />
         <audio ref={radioRef} preload="none" onError={() => {
           if (!radioLoading && radioOn) {
