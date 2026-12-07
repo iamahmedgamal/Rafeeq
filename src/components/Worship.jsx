@@ -137,6 +137,16 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [readerControls, setReaderControls] = useState(true)
   const [readerMode, setReaderMode] = useState(() => ls.get('rafeeq_mushaf_mode') || (ls.get('rafeeq_mushaf_night') === '1' ? 'night' : 'day'))
   const readerNight = readerMode === 'night'
+  const [appDark, setAppDark] = useState(() => typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined
+    const root = document.documentElement
+    const read = () => setAppDark(root.classList.contains('dark'))
+    read()
+    const mo = new MutationObserver(read)
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] })
+    return () => mo.disconnect()
+  }, [])
   const [page, setPage] = useState(() => { const n = Number(ls.get('rafeeq_last_mushaf_page')); return n >= 1 && n <= 604 ? n : 1 })
   const [pageMeta, setPageMeta] = useState(null)
   const [topSurah, setTopSurah] = useState(0)
@@ -982,7 +992,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const renderReader = () => {
     const night = readerNight
     const sepia = readerMode === 'sepia'
-    const bgClass = night ? 'bg-[#091A1D] text-[#E8F0EE]' : sepia ? 'bg-[#F5E9D3] text-[#2B1E12]' : 'bg-[#FFFDF7] text-[#1A1A1A]'
+    const dim = appDark && !night
+    const darkShell = night || appDark
+    const bgClass = darkShell ? 'bg-[#091A1D] text-[#E8F0EE]' : sepia ? 'bg-[#F5E9D3] text-[#2B1E12]' : 'bg-[#FFFDF7] text-[#1A1A1A]'
     const directCandidates = mushafDirectImageCandidates(page)
     const activeImgSrc = blobUrl || directCandidates[imgCandidateIdx] || directCandidates[0]
 
@@ -1004,34 +1016,34 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     const readerEl = (
       <div ref={readerDialog} role="dialog" aria-modal="true" aria-label={en?'Mushaf reader':'قارئ المصحف'} tabIndex={-1} className={'fixed inset-0 z-[9999] flex flex-col ' + bgClass} dir="rtl">
         {readerControls && (
-          <div className={'fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-xs font-bold backdrop-blur-md ' + (night ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
-            <button onClick={() => setReadingOpen(false)} className={'inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold ' + (night ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
+          <div className={'fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-xs font-bold backdrop-blur-md ' + (darkShell ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
+            <button onClick={() => setReadingOpen(false)} className={'inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
               <ArrowRight size={14} />رجوع
             </button>
             <div className="min-w-0 flex-1 text-center truncate px-1">
-              <span className={'text-xs font-extrabold ' + (night ? 'text-mint' : 'text-nile')}>{curSurahName}</span>
-              <span className={'mx-1 text-xs ' + (night ? 'text-white/60' : 'text-slate-500')}>· ص {page} · ج {curJuz}</span>
+              <span className={'text-xs font-extrabold ' + (darkShell ? 'text-mint' : 'text-nile')}>{curSurahName}</span>
+              <span className={'mx-1 text-xs ' + (darkShell ? 'text-white/60' : 'text-slate-500')}>· ص {page} · ج {curJuz}</span>
             </div>
             <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 onClick={() => setShowAyahOverlay(v => !v)}
-                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-extrabold ' + (showAyahOverlay ? 'border-brand bg-brand text-white' : (night ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile'))}
+                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-extrabold ' + (showAyahOverlay ? 'border-brand bg-brand text-white' : (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile'))}
               >
                 {showAyahOverlay ? 'صورة المصحف' : 'آيات الصفحة'}
               </button>
               <button
                 type="button"
                 onClick={() => setTafsirOpen(true)}
-                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-extrabold ' + (night ? 'border-mint/30 bg-mint/15 text-mint' : 'border-brand/30 bg-brand/10 text-brand')}
+                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-extrabold ' + (darkShell ? 'border-mint/30 bg-mint/15 text-mint' : 'border-brand/30 bg-brand/10 text-brand')}
               ><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> التفسير</button>
               <button
                 type="button"
                 onClick={cycleReaderMode}
                 aria-label="وضع القراءة"
-                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-bold ' + (night ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-slate-700')}
+                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-slate-700')}
               >{night ? 'ليلي' : sepia ? 'ورقي' : 'نهاري'}</button>
-              <button type="button" onClick={() => toggleBookmark(page)} aria-label="علامة مرجعية" className={'rounded-lg border p-1 ' + (isBookmarked ? 'border-brass-deep bg-brass-deep/15 text-brass-deep' : (night ? 'border-white/20 bg-white/10 text-white/70' : 'border-amber-200 bg-white text-slate-500'))}>
+              <button type="button" onClick={() => toggleBookmark(page)} aria-label="علامة مرجعية" className={'rounded-lg border p-1 ' + (isBookmarked ? 'border-brass-deep bg-brass-deep/15 text-brass-deep' : (darkShell ? 'border-white/20 bg-white/10 text-white/70' : 'border-amber-200 bg-white text-slate-500'))}>
                 <Bookmark size={13} fill={isBookmarked ? 'currentColor' : 'none'} />
               </button>
             </div>
@@ -1053,10 +1065,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
           {loadingPage && !activeImgSrc ? (
             <div className="text-center space-y-2">
               <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-brand border-t-transparent" />
-              <p className="text-xs font-bold text-slate-500">جاري تحميل صفحة {page} من مصحف المدينة...</p>
+              <p className={'text-xs font-bold ' + (darkShell ? 'text-white/70' : 'text-slate-500')}>جاري تحميل صفحة {page} من مصحف المدينة...</p>
             </div>
           ) : !svgFailed && !showAyahOverlay && activeImgSrc ? (
-            <div className={'mx-auto flex h-full w-full max-w-[540px] flex-col items-center justify-between rounded-2xl border p-1.5 sm:p-2.5 shadow-sm ' + (night ? 'border-white/10 bg-[#0D2226]' : sepia ? 'border-amber-700/25 bg-[#FBF3E4]' : 'border-amber-200/80 bg-[#FFFDF9]')}>
+            <div className={'mx-auto flex h-full w-full max-w-[540px] flex-col items-center justify-between rounded-2xl border p-1.5 sm:p-2.5 shadow-sm ' + (night ? 'border-white/10 bg-[#0D2226]' : dim ? 'border-brass-deep/25 bg-[#E7DCC4]' : sepia ? 'border-amber-700/25 bg-[#FBF3E4]' : 'border-amber-200/80 bg-[#FFFDF9]')}>
               <div className="relative flex flex-1 min-h-0 w-full items-center justify-center overflow-hidden">
                 <img
                   src={activeImgSrc}
@@ -1078,14 +1090,14 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   }}
                   alt={`صفحة ${page} من مصحف المدينة`}
                   draggable={false}
-                  className={'max-h-full max-w-full h-full w-full object-contain mx-auto ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : '')}
+                  className={'max-h-full max-w-full h-full w-full object-contain mx-auto ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : dim ? 'brightness-[0.84] contrast-[0.94] sepia-[0.18]' : '')}
                 />
               </div>
 
             </div>
           ) : pageMeta?.ayahs?.length ? (
-            <div className={'mx-auto max-h-full overflow-y-auto max-w-xl rounded-2xl border-2 p-4 text-right leading-10 shadow-sm ' + (night ? 'border-mint/30 bg-[#132226]' : 'border-brass-deep/50 bg-[#FFFDF7]')} style={{ fontFamily: "'Amiri', serif" }}>
-              <div className={'mb-2 flex items-center justify-between rounded-xl border px-3 py-1 text-xs font-bold ' + (night ? 'border-mint/20 bg-white/5 text-mint' : 'border-brass-deep/40 bg-[#FBF6E9] text-nile')}>
+            <div className={'mx-auto max-h-full overflow-y-auto max-w-xl rounded-2xl border-2 p-4 text-right leading-10 shadow-sm ' + (night ? 'border-mint/30 bg-[#132226]' : dim ? 'border-brass-deep/50 bg-[#E7DCC4]' : 'border-brass-deep/50 bg-[#FFFDF7]')} style={{ fontFamily: "'Amiri', serif" }}>
+              <div className={'mb-2 flex items-center justify-between rounded-xl border px-3 py-1 text-xs font-bold ' + (night ? 'border-mint/20 bg-white/5 text-mint' : dim ? 'border-brass-deep/40 bg-[#EFE3C8] text-nile' : 'border-brass-deep/40 bg-[#FBF6E9] text-nile')}>
                 <span>{curSurahName} (اضغط مطولاً على أي آية لتشغيل تلاوتها)</span>
                 <span>ص {page}</span>
               </div>
@@ -1108,20 +1120,20 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </p>
             </div>
           ) : (
-            <div className={'max-w-sm rounded-2xl border p-5 text-center ' + (night ? 'border-white/15 bg-white/5' : 'border-amber-200 bg-white/80')}>
-              <BookOpen size={25} className={'mx-auto ' + (night ? 'text-mint' : 'text-brass-deep')} />
-              <p className={'mt-2 text-sm font-bold ' + (night ? 'text-mint' : 'text-nile')}>تعذر تحميل الصفحة بدون إنترنت</p>
-              <p className={'mt-1 text-xs leading-6 ' + (night ? 'text-white/60' : 'text-slate-500')}>تأكد من الاتصال بالإنترنت أو نزّل الصفحات من قائمة المصحف.</p>
+            <div className={'max-w-sm rounded-2xl border p-5 text-center ' + (darkShell ? 'border-white/15 bg-white/5' : 'border-amber-200 bg-white/80')}>
+              <BookOpen size={25} className={'mx-auto ' + (darkShell ? 'text-mint' : 'text-brass-deep')} />
+              <p className={'mt-2 text-sm font-bold ' + (darkShell ? 'text-mint' : 'text-nile')}>تعذر تحميل الصفحة بدون إنترنت</p>
+              <p className={'mt-1 text-xs leading-6 ' + (darkShell ? 'text-white/60' : 'text-slate-500')}>تأكد من الاتصال بالإنترنت أو نزّل الصفحات من قائمة المصحف.</p>
               <button onClick={e => { e.stopPropagation(); setSvgFailed(false); setImgCandidateIdx(0); setPageRetry(v => v + 1) }} className="mt-3 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">إعادة المحاولة</button>
             </div>
           )}
         </div>
 
         {readerControls && (
-          <div className={'fixed inset-x-0 bottom-0 z-20 space-y-1 border-t px-2.5 py-1.5 text-xs backdrop-blur-md ' + (night ? 'border-white/10 bg-[#091A1D]/90 text-white' : 'border-amber-200/70 bg-white/90 text-slate-800')}>
+          <div className={'fixed inset-x-0 bottom-0 z-20 space-y-1 border-t px-2.5 py-1.5 text-xs backdrop-blur-md ' + (darkShell ? 'border-white/10 bg-[#091A1D]/90 text-white' : 'border-amber-200/70 bg-white/90 text-slate-800')}>
             {pageMeta?.ayahs?.length > 0 && (
               <div onClick={e => e.stopPropagation()} className="flex items-center gap-1.5 overflow-x-auto pb-1">
-                <span className={'shrink-0 text-xs font-bold ' + (night ? 'text-mint' : 'text-slate-500')}>تلاوة آية:</span>
+                <span className={'shrink-0 text-xs font-bold ' + (darkShell ? 'text-mint' : 'text-slate-500')}>تلاوة آية:</span>
                 {pageMeta.ayahs.map((a, idx) => {
                   const isPlayingThis = playingAudio && playMode === 'page' && activeAyahIdx === idx
                   return (
@@ -1129,7 +1141,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                       key={idx}
                       type="button"
                       onClick={() => { haptic(12); setActiveAyahIdx(idx); setPlayMode('page'); playSpecificAyah(a, idx) }}
-                      className={'shrink-0 rounded-full border px-2 py-0.5 text-xs font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (night ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile'))}
+                      className={'shrink-0 rounded-full border px-2 py-0.5 text-xs font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (darkShell ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile'))}
                       title={`تلاوة الآية ${a.n}`}
                     >
                       ﴿{a.n}﴾
@@ -1154,7 +1166,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                         playSpecificAyah(pageMeta.ayahs[idx], idx)
                       }
                     }}
-                    className={'rounded-lg border px-2 py-0.5 text-xs font-bold ' + (night ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-amber-50/70 text-nile')}
+                    className={'rounded-lg border px-2 py-0.5 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-amber-50/70 text-nile')}
                   >
                     {pageMeta.ayahs.map((a, idx) => (
                       <option key={idx} value={idx}>آية {a.n} ({a.surah || curSurahName})</option>
@@ -1163,7 +1175,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   <button
                     type="button"
                     onClick={() => { const next = playMode === 'page' ? 'surah' : 'page'; setPlayMode(next); ls.set('rafeeq_quran_play_mode', next) }}
-                    className={'whitespace-nowrap rounded-lg border px-2 py-0.5 text-xs font-bold ' + (night ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile')}
+                    className={'whitespace-nowrap rounded-lg border px-2 py-0.5 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile')}
                   >
                     {playMode === 'page' ? 'تلاوة الصفحة' : 'تلاوة السورة'}
                   </button>
@@ -1171,15 +1183,15 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               </div>
             )}
             <div className="flex items-center justify-between gap-1.5">
-              <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className={'inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2.5 py-1 font-bold shadow-sm disabled:opacity-40 ' + (night ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-800')}>
+              <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className={'inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2.5 py-1 font-bold shadow-sm disabled:opacity-40 ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-800')}>
                 <ChevronRight size={13} />السابقة
               </button>
               <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5">
-                <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className={'min-w-0 max-w-[130px] truncate rounded-lg border px-2 py-1 text-xs font-bold ' + (night ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-white text-slate-800')}>
+                <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className={'min-w-0 max-w-[130px] truncate rounded-lg border px-2 py-1 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-white text-slate-800')}>
                   {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
                 </select>
               </div>
-              <button disabled={page >= 604} onClick={() => setPage(p => Math.min(604, p + 1))} className={'inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2.5 py-1 font-bold shadow-sm disabled:opacity-40 ' + (night ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-800')}>
+              <button disabled={page >= 604} onClick={() => setPage(p => Math.min(604, p + 1))} className={'inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2.5 py-1 font-bold shadow-sm disabled:opacity-40 ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-800')}>
                 التالية<ChevronLeft size={13} />
               </button>
             </div>
@@ -1212,26 +1224,27 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
       {sub === 'quran' && (
         <div className="space-y-3">
-          {cachedCount === 0 && !dlState.busy && (
-            <div className="rounded-3xl border border-brand/25 bg-brand/5 p-4 dark:border-brand/30">
-              <p className="text-sm font-extrabold text-nile dark:text-white">المصحف كامل، أوفلاين بعد أول تحميل</p>
-              <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">حمّل الـ604 صفحة مرة واحدة (يُفضل على واي فاي) واقرأ بعدها من غير نت. لو التحميل اتقطع، دوس نفس الزرار وهيكمّل من حيث وقف — المحفوظ مش بيضيع.</p>
-              <button onClick={() => startDownload(1, 604)} className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-extrabold text-white"><Download size={14} aria-hidden="true"/> تحميل المصحف كاملاً</button>
-            </div>
-          )}
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs text-slate-500">استكمال القراءة والتدبر</p>
+                <p className="text-xs text-slate-500">{cachedCount === 0 && !dlState.busy ? 'المصحف كامل، أوفلاين بعد أول تحميل' : 'استكمال القراءة والتدبر'}</p>
                 <p className="text-sm font-bold">{lastSurah?.name || 'الفاتحة'} · صفحة {lastPage}</p>
                 <p className="mt-0.5 text-xs text-slate-400">{cachedCount > 0 ? `${cachedCount} صفحة محفوظة أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
                 <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-night-line dark:bg-night dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
-                <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">كمّل من هنا</button>
+                {cachedCount === 0 && !dlState.busy
+                  ? <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl border border-brand/40 bg-white px-5 py-2.5 text-sm font-extrabold text-brand shadow-sm dark:border-mint/30 dark:bg-night dark:text-mint">كمّل من هنا</button>
+                  : <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">كمّل من هنا</button>}
               </div>
             </div>
+            {cachedCount === 0 && !dlState.busy && (
+              <>
+                <p className="mt-2 text-xs leading-5 text-slate-400">حمّل الـ604 صفحة مرة واحدة (يُفضل على واي فاي) واقرأ بعدها من غير نت. لو التحميل اتقطع، دوس نفس الزرار وهيكمّل من حيث وقف — المحفوظ مش بيضيع.</p>
+                <button onClick={() => startDownload(1, 604)} className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-extrabold text-white"><Download size={14} aria-hidden="true"/> تحميل المصحف كاملاً</button>
+              </>
+            )}
             <p className="mt-2 text-xs leading-5 text-slate-400">المصدر: مصحف المدينة المنورة برسم عثماني وتلاوة آية بآية من الصفحة الحالية + التفسير الميسر والجلالين.</p>
             {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-night-line">
               <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
