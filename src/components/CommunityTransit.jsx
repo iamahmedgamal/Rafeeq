@@ -5,6 +5,9 @@ import { Flag, Plus, ThumbsUp, Bus, Train, Navigation, MapPin } from 'lucide-rea
 import { db, ensureAuth } from '../firebase'
 import { canSubmitTransitAction, fareReviewed, REPORT_REASONS, ROUTE_STATUSES } from '../utils/transitModeration'
 import { EmptyState, StatusBadge } from './ui/StateViews'
+import { usePublishedConfig } from '../utils/publishedConfig'
+import { normalizeAppContent } from '../utils/appContent'
+import { uiTextMap } from '../utils/uiText'
 import { MICROBUS_HUBS, PUBLIC_BUSES, INTERCITY_BUSES, TRAIN_STATIONS, TRAIN_CLASSES, METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL } from '../data/transit'
 import { dmy } from '../utils/dateFormat'
 import { intercityCompanies, busOperators, egyptCities } from '../utils/transitOptions'
@@ -60,6 +63,7 @@ const EGYPT_CITIES = egyptCities(EXTRA_CITIES)
 
 
 export default function CommunityTransit({ openSignal = 0, activeMode = 'community', lang = 'ar' }) {
+  const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const isEn = lang === 'en'
   const [routes, setRoutes] = useState([])
   const [showForm, setShowForm] = useState(false)
@@ -143,7 +147,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
     ].filter(Boolean).join(' ')
 
     if (!autoName || !originClean || !destClean) {
-      setMsg(isEn ? 'Please select or enter the origin and destination' : 'اختر أو اكتب نقطة البداية ونقطة الوصول')
+      setMsg(isEn ? 'Please select or enter the origin and destination' : tx('ct-hint-pick-points'))
       return
     }
     if (!canSubmitTransitAction(lastActionMs, 30000)) {
@@ -183,7 +187,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       setShowForm(false)
       setMsg(isEn ? 'Route submitted as unconfirmed until community/admin verification.' : 'تمت إضافة الخط بحالة "غير مؤكد" لحين تأكيد المجتمع أو مراجعة الإدارة.')
     } catch {
-      setMsg(isEn ? 'Failed to save route. Check your connection.' : 'تعذر حفظ الخط، تأكد من الاتصال بالإنترنت.')
+      setMsg(isEn ? 'Failed to save route. Check your connection.' : tx('ct-save-failed'))
     }
   }
 
@@ -202,19 +206,19 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.ok) {
-        setMsg(data.error || 'تعذر الاتصال بالسيرفر، جرّب تاني.')
+        setMsg(data.error || tx('ct-connect-failed'))
         return
       }
       setLastActionMs(Date.now())
-      setMsg('تم تسجيل تأكيدك للخط.')
+      setMsg(tx('ct-confirm-saved'))
     } catch {
-      setMsg('تعذر الاتصال بالخادم لتسجيل التأكيد.')
+      setMsg(tx('ct-confirm-failed'))
     }
   }
 
   const sendReport = async r => {
     if (!canSubmitTransitAction(lastActionMs, 10000)) {
-      setMsg('انتظر قليلاً قبل إرسال بلاغ آخر')
+      setMsg(tx('ct-report-cooldown'))
       return
     }
     try {
@@ -236,7 +240,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.ok) {
-        setMsg(data.error || 'تعذر إرسال البلاغ.')
+        setMsg(data.error || tx('ct-report-failed'))
         return
       }
       setLastActionMs(Date.now())
@@ -245,7 +249,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       setReportProposed('')
       setMsg('تم إرسال البلاغ للمراجعة دون حذف البيانات السابقة.')
     } catch {
-      setMsg('تعذر الاتصال بالخادم لإرسال البلاغ.')
+      setMsg(tx('ct-report-connect-failed'))
     }
   }
 
@@ -258,11 +262,11 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
         <div>
-          <h3 className="flex items-center gap-2 text-sm font-bold"><Bus size={17} className="text-brand" />{isEn ? 'Community Transit Routes & Suggestions' : 'خطوط المواصلات المجتمعية واقتراح الخطوط'}</h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">{isEn ? 'Pick the transport type, company or hub, origin & destination in seconds.' : 'اختر نوع المواصلة (ميكروباص، نقل عام، سوبر جيت، قطار) وحدد البداية والوصول والأجرة بضغطة زر.'}</p>
+          <h3 className="flex items-center gap-2 text-sm font-bold"><Bus size={17} className="text-brand" />{isEn ? 'Community Transit Routes & Suggestions' : tx('ct-heading')}</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{isEn ? 'Pick the transport type, company or hub, origin & destination in seconds.' : tx('ct-intro')}</p>
         </div>
         <button onClick={() => setShowForm(v => !v)} className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm">
-          <Plus size={14} />{showForm ? (isEn ? 'Cancel' : 'إلغاء') : (isEn ? 'Add / Suggest Route' : 'أضف خط مواصلات')}
+          <Plus size={14} />{showForm ? (isEn ? 'Cancel' : tx('ct-cancel')) : (isEn ? 'Add / Suggest Route' : tx('ct-add-line'))}
         </button>
       </div>
 
@@ -302,7 +306,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                   : (isEn ? '2. Select Network:' : '2. اختر الشبكة:')}
               </label>
               <select className={inp} value={selectedProvider} onChange={e => setSelectedProvider(e.target.value)}>
-                <option value="">{isEn ? '— Optional —' : '— اختياري —'}</option>
+                <option value="">{isEn ? '— Optional —' : tx('ct-optional')}</option>
                 {providerOptions.map(opt => <option key={opt} value={opt}>{opt}</option>)}
               </select>
             </div>}
@@ -313,7 +317,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                   ? (isEn ? 'Bus / Line Number (e.g. M5, 111):' : 'رقم الأتوبيس / الخط (مثال: M5 أو 111):')
                   : selectedMode === 'train'
                   ? (isEn ? 'Train Number (Optional, e.g. 980):' : 'رقم القطار إن وجد (مثال: 980):')
-                  : (isEn ? 'Custom Route / Line Name (Optional):' : 'اسم إضافي للخط أو الشركة (اختياري):')}
+                  : (isEn ? 'Custom Route / Line Name (Optional):' : tx('ct-extra-name'))}
               </label>
               <input
                 className={inp}
@@ -328,9 +332,9 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">{isEn ? 'Service class (optional):' : 'فئة الخدمة (اختياري):'}</label>
+            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">{isEn ? 'Service class (optional):' : tx('ct-service-class')}</label>
             <select className={inp} value={form.serviceClass} onChange={e => setForm({ ...form, serviceClass: e.target.value })}>
-              <option value="">{isEn ? 'No preference' : 'بدون تحديد'}</option>
+              <option value="">{isEn ? 'No preference' : tx('ct-no-class')}</option>
               {(selectedMode === 'intercity' ? ['اقتصادي','مكيف','سياحي','VIP','رجال أعمال','مميز'] : selectedMode === 'train' ? ['ثالثة تهوية','ثالثة مكيفة','ثانية مكيفة','أولى مكيفة','VIP','نوم'] : selectedMode === 'bus' ? ['عادي','مكيف','ميني باص','مميز'] : ['عادي','مكيف','مميز']).map(x => <option key={x} value={x}>{x}</option>)}
             </select>
           </div>
@@ -348,21 +352,21 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
               <input
                 list="rfq-transit-places-list"
                 className={inp}
-                placeholder={isEn ? 'From (Origin station / hub / city)...' : 'من: نقطة البداية (اختر أو اكتب)...'}
+                placeholder={isEn ? 'From (Origin station / hub / city)...' : tx('ct-from-placeholder')}
                 value={form.origin}
                 onChange={e => setForm({ ...form, origin: e.target.value })}
               />
               <input
                 list="rfq-transit-places-list"
                 className={inp}
-                placeholder={isEn ? 'To (Destination station / hub / city)...' : 'إلى: نقطة النهاية / الوصول (اختر أو اكتب)...'}
+                placeholder={isEn ? 'To (Destination station / hub / city)...' : tx('ct-to-placeholder')}
                 value={form.destination}
                 onChange={e => setForm({ ...form, destination: e.target.value })}
               />
             </div>
             {/* Quick-pick popular origin/destination chips */}
             <div className="flex flex-wrap items-center gap-1 text-xs">
-              <span className="shrink-0 font-bold text-slate-400">{isEn ? 'Quick pick:' : 'اختيار سريع:'}</span>
+              <span className="shrink-0 font-bold text-slate-400">{isEn ? 'Quick pick:' : tx('ct-quick-pick')}</span>
               {placeSuggestions.slice(0, 8).map(pl => (
                 <button
                   key={pl}
@@ -387,14 +391,14 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
             </label>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <input className={inp} placeholder={isEn ? 'Fare paid / confirmed (optional)' : 'الأجرة لو متأكد (اختياري، بتتراجع قبل ما تظهر)'} value={form.fare} onChange={e => setForm({ ...form, fare: e.target.value })} />
-              <input className={inp} placeholder={isEn ? 'Operating Hours / Schedule (Optional)' : 'مواعيد العمل أو القيام (اختياري)'} value={form.schedule} onChange={e => setForm({ ...form, schedule: e.target.value })} />
+              <input className={inp} placeholder={isEn ? 'Operating Hours / Schedule (Optional)' : tx('ct-hours')} value={form.schedule} onChange={e => setForm({ ...form, schedule: e.target.value })} />
             </div>
           </div>
 
-          <input className={inp} placeholder={isEn ? 'Intermediate stops separated by comma (Optional)' : 'المحطات أو المناطق الوسيطة في الطريق (اختياري — افصل بفاصلة ،)'} value={form.stops} onChange={e => setForm({ ...form, stops: e.target.value })} />
-          <textarea className={inp} rows={2} placeholder={isEn ? 'Helpful notes for passengers (e.g. where exactly it stands)...' : 'ملاحظة تساعد الركاب (مثال: بيقف قدام مخرج مترو كذا أو بياخد الدائري)...'} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
+          <input className={inp} placeholder={isEn ? 'Intermediate stops separated by comma (Optional)' : tx('ct-stops')} value={form.stops} onChange={e => setForm({ ...form, stops: e.target.value })} />
+          <textarea className={inp} rows={2} placeholder={isEn ? 'Helpful notes for passengers (e.g. where exactly it stands)...' : tx('ct-note-placeholder')} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
           <button type="submit" className="w-full rounded-xl bg-brand py-2.5 text-xs font-extrabold text-white shadow-sm">
-            {isEn ? 'Submit Route Suggestion' : 'نشر خط المواصلات لمساعدة الناس ✓'}
+            {isEn ? 'Submit Route Suggestion' : tx('ct-publish')}
           </button>
         </form>
       )}
@@ -403,7 +407,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       {routes.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           <button type="button" onClick={() => setModeFilter('all')} className={'rounded-full px-3 py-1 text-xs font-bold ' + (modeFilter === 'all' ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>
-            {isEn ? 'All Routes' : 'كل الخطوط المضافة'}
+            {isEn ? 'All Routes' : tx('ct-all-lines')}
           </button>
           {TRANSPORT_MODES.map(m => (
             <button key={m.id} type="button" onClick={() => setModeFilter(m.id)} className={'rounded-full px-3 py-1 text-xs font-bold ' + (modeFilter === m.id ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>
@@ -445,8 +449,8 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                 <select className={inp} value={reportReason} onChange={e => setReportReason(e.target.value)}>
                   {REPORT_REASONS.map(x => <option key={x.id} value={x.id}>{x.label}</option>)}
                 </select>
-                {(reportReason === 'fare_change' || reportReason === 'stops_changed') && <input className={inp} aria-label="الصحيح في رأيك" placeholder={reportReason === 'fare_change' ? 'الأجرة الصحيحة في رأيك' : 'المحطات أو المسار الصحيح'} value={reportProposed} onChange={e => setReportProposed(e.target.value)} />}
-                <input className={inp} placeholder="تفاصيل أو مصدر (اختياري)" value={reportNote} onChange={e => setReportNote(e.target.value)} />
+                {(reportReason === 'fare_change' || reportReason === 'stops_changed') && <input className={inp} aria-label={tx('ct-correct-verdict')} placeholder={reportReason === 'fare_change' ? tx('ct-correct-fare') : tx('ct-correct-route')} value={reportProposed} onChange={e => setReportProposed(e.target.value)} />}
+                <input className={inp} placeholder={tx('ct-details-optional')} value={reportNote} onChange={e => setReportNote(e.target.value)} />
                 <p className="text-xs text-slate-500">اقتراحك بيروح للمراجعة. المعروض دلوقتي مش بيتغير لحد ما يتراجع.</p>
                 <button onClick={() => sendReport(r)} className="rounded-xl bg-coral px-4 py-1.5 text-xs font-bold text-white">إرسال البلاغ</button>
               </div>
@@ -455,7 +459,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
         )
       })}
 
-      {!visibleRoutes.length && <EmptyState title={isEn ? 'No community routes added yet' : 'لا توجد خطوط مجتمعية مضافة بعد'} description={isEn ? 'Be the first to suggest a route to help others.' : 'كن أول من يضيف خط مواصلات ليساعد غيره.'} action={<button type="button" onClick={() => setShowForm(true)} className="mt-1 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{isEn ? 'Add a route' : 'ضيف خط'}</button>} />}
+      {!visibleRoutes.length && <EmptyState title={isEn ? 'No community routes added yet' : tx('ct-empty-none')} description={isEn ? 'Be the first to suggest a route to help others.' : tx('ct-empty-first')} action={<button type="button" onClick={() => setShowForm(true)} className="mt-1 min-h-11 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{isEn ? 'Add a route' : tx('ct-empty-add')}</button>} />}
     </div>
   )
 }
