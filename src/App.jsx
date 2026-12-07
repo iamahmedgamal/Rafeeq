@@ -363,7 +363,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       <div className="space-y-2">
         <input className="w-full rounded-2xl border border-slate-200 bg-paper px-3.5 py-2.5 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night" placeholder="ابحث عن خدمة أو ورقة" value={q} onChange={e=>setQ(e.target.value)}/>
         <div className="flex flex-wrap items-center gap-2">
-          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>مشاويري ({trips.length})</button>
+          <button onClick={()=>setView('trips')} className="inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-brand/15 px-2 text-xs font-bold text-brand dark:text-mint"><ShoppingBag size={14}/>{trips.length?`مشاويري (${trips.length})`:'مشاويري'}</button>
           {onOpenCommunity&&<button onClick={onOpenCommunity} className='inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-paper px-2 text-xs font-bold text-nile dark:bg-night dark:text-mint'>اسأل مجرب</button>}
           <NearestOffice lang={lang} inline/>
         </div>
