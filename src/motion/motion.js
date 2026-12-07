@@ -21,10 +21,19 @@
      1. Animate only what changes by itself: a countdown, a counter, a tick.
      2. A tap gets its response inside 100 ms, before any transition starts.
 
+   And two about what the runtime is allowed to decide:
+     - It sets an attribute whether or not the system asks for reduced motion. motion.css
+       decides whether that means a transform or a ring that only fades. A motionOn() gate
+       in here made the reduce-motion branches of motion.css unreachable.
+     - It never fires the actuator itself: src/utils/haptics.js owns the one haptic path,
+       so the level the user chose (including إيقاف) applies to every buzz in the app.
+
    Usage, two lines on a screen:
      import { motion } from '../motion/motion.js'
      onClick={(e) => { motion.done(e.currentTarget, { haptic: false }); doTheThing() }}
    ========================================================================== */
+
+import { haptic as deviceHaptic } from '../utils/haptics.js';
 
 const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)');
 const motionOn = () => !REDUCE.matches;
@@ -32,17 +41,14 @@ const motionOn = () => !REDUCE.matches;
 const HAPTIC_MIN = 10;
 const HAPTIC_MAX = 20;
 
-/* One short shot. Anything under 10 ms the actuator swallows; anything over 20 ms
-   it rings into the next one and two taps read as mush. */
+/* One short shot, through the app's one haptic path, so the level the user picked
+   (خفيف/متوسط/قوي/إيقاف), the native actuator on Android and the "already buzzed"
+   throttle all apply. Anything under 10 ms the actuator swallows; anything over 20 ms
+   it rings into the next one and two taps read as mush.
+   Not gated on reduce-motion: that setting is about what moves on screen, and a hand
+   still wants to know the tap landed. */
 function haptic(ms = 12) {
-  // Not gated on reduce-motion: that setting is about what moves on screen.
-  // A hand still wants to know the tap landed, and iOS keeps haptics on too.
-  const d = Math.max(HAPTIC_MIN, Math.min(HAPTIC_MAX, Math.round(ms)));
-  try {
-    navigator.vibrate && navigator.vibrate(d);
-  } catch (e) {
-    /* no vibrator */
-  }
+  deviceHaptic(Math.max(HAPTIC_MIN, Math.min(HAPTIC_MAX, Math.round(ms))));
 }
 
 function mark(el, attr, ms) {
@@ -57,32 +63,32 @@ export const motion = {
   /* A control acknowledged the press itself. Rarely needed: :active already
      covers the press. Use it when the control is not a button. */
   press(el) {
-    if (motionOn()) mark(el, 'data-m-press', 160);
+    mark(el, 'data-m-press', 160);
   },
 
   /* The screen did what the tap asked. opts.haptic:false when the screen
      already vibrates, so the phone does not buzz twice. */
   done(el, opts = {}) {
-    if (!motionOn() || !el) return;
+    if (!el) return;
     mark(el, 'data-m-done', 700);
-    if (opts.haptic !== false) haptic(opts.haptic || 12);
+    if (opts && opts.haptic !== false) haptic(opts.haptic || 12);
   },
 
   /* A number that changed value in place. */
   roll(el) {
-    if (motionOn()) mark(el, 'data-m-roll', 420);
+    mark(el, 'data-m-roll', 420);
   },
 
   /* A counter that changes by itself (a countdown, a total). Same animation as
      roll, named for the reason it is being called. */
   count(el) {
-    if (motionOn()) mark(el, 'data-m-roll', 420);
+    mark(el, 'data-m-roll', 420);
   },
 
   /* The selected tab's icon lifts once. Called when selection changes, not
      derived from a class name. */
   pop(el) {
-    if (motionOn()) mark(el, 'data-m-tab-pop', 320);
+    mark(el, 'data-m-tab-pop', 320);
   },
 
   /* A screen arriving. dir: 'forward' | 'back' | undefined (rise). */
@@ -104,13 +110,13 @@ export const motion = {
 
   /* A refreshed surface: one thin sweep, no loop. */
   sweep(el) {
-    if (motionOn()) mark(el, 'data-m-sweep', 460);
+    mark(el, 'data-m-sweep', 460);
   },
 
   /* Opt-in entrance for a short row of chips or tiles. Decorative only: never
      put this on a list of cards the user came to read. */
   stagger(el) {
-    if (motionOn() && el && el.classList) el.classList.add('rf-stagger');
+    if (el && el.classList) el.classList.add('rf-stagger');
   },
 
   /* True when the system asks for reduced motion. Transforms are already off

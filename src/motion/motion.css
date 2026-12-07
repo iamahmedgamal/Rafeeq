@@ -143,6 +143,38 @@
 }
 
 /* --------------------------------------------------------------------------
+   The press answer that is always there.
+   Most controls in the tree never opted into .rf-tap/.rf-press, and under
+   reduce-motion index.css turns the transform off for the ones that did:
+     @media (prefers-reduced-motion: reduce){ .rf-tap:active, .rf-press:active,
+       [data-m-press] { transform: none !important; } }
+   So this is the answer nothing can take away: a fill overlay painted over the
+   background and under the label. No transform, no animation, nothing for a
+   reduce-motion rule to remove, and the label keeps the contrast it was designed
+   with.
+   Why an overlay and not an opacity fade. Measured on the three themes, fading
+   the whole control (opacity .72) takes a white label on the brand fill to
+   3.3:1 (light), 4.2:1 (dark) and 4.4:1 (AMOLED), under the 4.5:1 the app holds
+   its action labels to, and it moves a fill that already sits near the page by
+   almost nothing (white card on paper dE 1.0, night-2 card on AMOLED dE 1.4), so
+   there the press reads as the label greying out - a disabled state, not a
+   pressed one. The overlay leaves every label where it was and moves every fill
+   by dE 3.7-10.9, the two near-page fills included.
+   Light takes 8% black; dark and AMOLED take 9% white, because at 10% a white
+   label on the brand fill is down to 4.54:1.
+   -------------------------------------------------------------------------- */
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active,
+[data-m-press]{
+  background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08));
+}
+.dark button:not(:disabled):active,
+.dark [role="button"]:not([aria-disabled="true"]):active,
+.dark [data-m-press]{
+  background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09));
+}
+
+/* --------------------------------------------------------------------------
    Keyframes live outside the media query so they can be referenced by name
    from inline styles, but they are only attached above when motion is on.
    -------------------------------------------------------------------------- */

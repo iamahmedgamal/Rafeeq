@@ -127,7 +127,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       dragState.current={id:c.id,ids,to:ids.indexOf(c.id)}
       setGhost(r?{x:r.left,y:r.top,w:r.width,h:r.height,dx:p.x-r.left,dy:p.y-r.top}:null)
       setDrag({id:c.id,to:ids.indexOf(c.id),card:c})
-      try{if(navigator.vibrate)navigator.vibrate(12)}catch{}
+      haptic(12)
     },220)
   }
 

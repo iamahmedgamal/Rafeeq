@@ -31,7 +31,9 @@ export function setHapticLevel(level,preview=false){
 
 export function haptic(ms=10,force=false){
   try{
-    if(!force&&typeof window!=='undefined'&&window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+    // The shake is its own setting, not a part of reduce-motion. The level the user picked
+    // (خفيف/متوسط/قوي/إيقاف) is what governs it: someone who asked for less movement on screen
+    // still wants to feel that a tap landed. reduce-motion is handled in CSS, where it belongs.
     const level=getHapticLevel()
     if(level==='off')return
     // Avoid a vibration burst when multiple nested UI handlers fire together.

@@ -109,7 +109,7 @@ export default function Expenses({ focusAdd = false }){
       cancelEdit()
       setSaved('edit');setTimeout(()=>setSaved(''),1600)
       haptic(10)
-      motion.done(submitRef.current, null, { haptic:false })
+      motion.done(submitRef.current, { haptic:false })
       motion.roll(totalRef.current)
       return
     }
@@ -124,7 +124,7 @@ export default function Expenses({ focusAdd = false }){
     setAmount('');setNote('')
     setSaved('add');setTimeout(()=>setSaved(''),1600)
     haptic(10)
-    motion.done(submitRef.current, null, { haptic:false })
+    motion.done(submitRef.current, { haptic:false })
     motion.roll(totalRef.current)
     amountRef.current?.focus()
   }
