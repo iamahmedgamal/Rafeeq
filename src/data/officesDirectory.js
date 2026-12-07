@@ -56830,7 +56830,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5078",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى 15 مايو",
     "address": "مجاورة 3 حى رجال الاعمال مدينة 15 مايو حلوان",
     "hours": "",
@@ -56866,7 +56866,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5080",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى ابو سمبل",
     "address": "مدينة ابوسمبل السياحية",
     "hours": "",
@@ -56992,7 +56992,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5087",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفي العجمي",
     "address": "بوابة 8 – طريق ام زغيو",
     "hours": "",
@@ -57028,7 +57028,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5089",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى العلمين النموذجى",
     "address": "طريق الاسكندرية - مطروح الكيلو 107 امام فندق الماسة العلمين الجديدة",
     "hours": "",
@@ -57046,7 +57046,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5090",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى القاهرة الجديدة",
     "address": "المحلية الرابعه التجمع الثالث",
     "hours": "",
@@ -57082,7 +57082,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5092",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى القبارى",
     "address": "1 شارع الامير لؤلؤ",
     "hours": "",
@@ -57154,7 +57154,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5096",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفي بئر العبد",
     "address": "حي الغاز- بجوار كمين بئر العبد",
     "hours": "",
@@ -57190,7 +57190,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5098",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى بنى سويف التخصصى",
     "address": "شارع كورنيش النيل بجوار المحافظه",
     "hours": "",
@@ -57244,7 +57244,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5101",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى زايد ال نهيان",
     "address": "مزلقان الدويقه - الاوتوستراد",
     "hours": "",
@@ -57280,7 +57280,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5103",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى قليوب التخصصى",
     "address": "ميدان العاشر من رمضان",
     "hours": "",
@@ -57334,7 +57334,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5106",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفي محلة مرحوم",
     "address": "جوار سكه الوسط محله مرحوم مركز طنطا",
     "hours": "",
@@ -57370,7 +57370,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5108",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفي ملوي التخصصى",
     "address": "الطريق الدائراي شارع الترعه الديروطية",
     "hours": "",
@@ -57388,7 +57388,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5109",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى ناصر التخصصى",
     "address": "شبرا الخيمة غرب",
     "hours": "",
@@ -57460,7 +57460,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5113",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "المركز القومى للرمد بروض الفرج",
     "address": "51 شارع عبد القادرة طه ـ ساحل روض الفرج",
     "hours": "",
@@ -57478,7 +57478,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5114",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "المعهد القومى لامراض الصدر",
     "address": "2 ش طلعت حرب امبابه",
     "hours": "",
@@ -57532,7 +57532,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5117",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مركز القلب والقسطرة التداخلية بمرسى مطروح",
     "address": "شارع الاسكندرية – مستشفى مطروح العام",
     "hours": "",
@@ -57568,7 +57568,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5119",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مركز المحلة لأمراض القلب",
     "address": "ش 6 اكتوبر خلف المستشفى العام - المحلة الكبرى",
     "hours": "",
@@ -57586,7 +57586,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5120",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مركز طب الاسنان التخصصى",
     "address": "الحى العاشر - اول شارع السلاب - مدينة نصر",
     "hours": "",
@@ -57622,7 +57622,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5122",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مركز علاج وتأهيل المسنين بحلوان",
     "address": "شارع برهان - ثابت مركز حلوان",
     "hours": "",
@@ -57676,7 +57676,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5125",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى الاطفال ببنها",
     "address": "بنها – امام التامين الصحي – بجوار استاد بنها الرياضي",
     "hours": "",
@@ -57694,7 +57694,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5126",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى طب وجراحة العيون بالمحلة",
     "address": "شارع محب أمام مدرسة الشهيد خالد دبور الثانوية الزخرفية ومول الشيشينى",
     "hours": "",
@@ -57712,7 +57712,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5127",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى جراحات اليوم الواحد بالبساتين",
     "address": "شارع 500 المساكن الكويتتة بجوار مدرسة الهلال الاحمر التجربيية",
     "hours": "",
@@ -57730,7 +57730,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5128",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى جراحات اليوم الواحد بالمرج",
     "address": "35 ش مؤسسة الزكاة بالمرج",
     "hours": "",
@@ -57766,7 +57766,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5130",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى جراحات اليوم الواحد مدينه نصر",
     "address": "مدينة نصر الحي السادس ش الصحة أمام سكن طلاب جامعة الأزهر بجوار المجالس الطبية المتخصصة",
     "hours": "",
@@ -57784,7 +57784,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5131",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مستشفى جراحات اليوم بالزاوية الحمراء",
     "address": "شارع كسارات البلدية - القصيرين - الزواية الحمراء",
     "hours": "",
@@ -57856,7 +57856,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5135",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مركز اورام السلام",
     "address": "مدينه السلام – خلف مستشفى السلام – اول طريق بلبيس",
     "hours": "",
@@ -57892,7 +57892,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5137",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مركز اورام دمنهور",
     "address": "دمنهور مجمع دمنهور الثقافى ش الكورنيش",
     "hours": "",
@@ -57964,7 +57964,7 @@ export const OFFICES_DIRECTORY = [
   {
     "id": "office-5141",
     "cat": "health",
-    "group": "غير محدد",
+    "group": null,
     "name": "مركز اورام كفر الشيخ",
     "address": "مزلقان السالخانه – ش. اللواء جمال حماد - الازهر",
     "hours": "",
@@ -77094,7 +77094,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الدقي",
     "address": "ش نوال بجوار قسط شرطة العجوزة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77148,7 +77148,7 @@ export const OFFICES_DIRECTORY = [
     "name": "كفر حكيم",
     "address": "كفر حكيم",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77454,7 +77454,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الزاوية",
     "address": "كورنيش النيل اسفل كوبري الساحل - روض الفرج",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77472,7 +77472,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الشرابية",
     "address": "كورنيش النيل اسفل كوبري الساحل - روض الفرج",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77490,7 +77490,7 @@ export const OFFICES_DIRECTORY = [
     "name": "روض الفرج",
     "address": "كورنيش النيل اسفل كوبري الساحل - روض الفرج",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77508,7 +77508,7 @@ export const OFFICES_DIRECTORY = [
     "name": "شبرا الخيمة",
     "address": "أسفل كوبري عرابي - شبرا الخيمة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77526,7 +77526,7 @@ export const OFFICES_DIRECTORY = [
     "name": "بيجام",
     "address": "أسفل كوبري عرابي - شبرا الخيمة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77544,7 +77544,7 @@ export const OFFICES_DIRECTORY = [
     "name": "بهتيم",
     "address": "نهاية شارع 135 امام عزبة إبراهيم بك - شبرا الخيمة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77562,7 +77562,7 @@ export const OFFICES_DIRECTORY = [
     "name": "مسطرد",
     "address": "نهاية شارع 135 امام عزبة إبراهيم بك - شبرا الخيمة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77580,7 +77580,7 @@ export const OFFICES_DIRECTORY = [
     "name": "منشية عبد المنعم رياض",
     "address": "أسفل كوبري عرابي - شبرا الخيمة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77598,7 +77598,7 @@ export const OFFICES_DIRECTORY = [
     "name": "منشية الحرية",
     "address": "أسفل كوبري عرابي - شبرا الخيمة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77616,7 +77616,7 @@ export const OFFICES_DIRECTORY = [
     "name": "شروق مدينة نصر",
     "address": "طريق النصر - بجوار قسم اول مدينة نصر",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77634,7 +77634,7 @@ export const OFFICES_DIRECTORY = [
     "name": "القناطر",
     "address": "التقسيم السياحي بجوار مدرسة تجارة بنات",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77652,7 +77652,7 @@ export const OFFICES_DIRECTORY = [
     "name": "مصر الجديدة",
     "address": "شارع نبيل الوقاد - مصر الجديدة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77670,7 +77670,7 @@ export const OFFICES_DIRECTORY = [
     "name": "النزهة",
     "address": "شارع نبيل الوقاد - مصر الجديدة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77688,7 +77688,7 @@ export const OFFICES_DIRECTORY = [
     "name": "السلام",
     "address": "مساكن الصعيد بجوار مدرسة bbc",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77706,7 +77706,7 @@ export const OFFICES_DIRECTORY = [
     "name": "النهضة",
     "address": "بلوك 6 شارع سوق السنترال امام النقطة القديمة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77724,7 +77724,7 @@ export const OFFICES_DIRECTORY = [
     "name": "العبور",
     "address": "الحي الثامن - بجوار المرور",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77742,7 +77742,7 @@ export const OFFICES_DIRECTORY = [
     "name": "احمد عرابي",
     "address": "جمعية احمد عرابي",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77760,7 +77760,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الزيتون",
     "address": "22 ابن الحكم - بجوار نادي 6 أكتوبر",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77778,7 +77778,7 @@ export const OFFICES_DIRECTORY = [
     "name": "زهراء مدينة نصر",
     "address": "طريق النصر - بجوار قسم اول مدينة نصر",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77796,7 +77796,7 @@ export const OFFICES_DIRECTORY = [
     "name": "عين شمس",
     "address": "22 ابن الحكم - بجوار نادي 6 أكتوبر",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77814,7 +77814,7 @@ export const OFFICES_DIRECTORY = [
     "name": "المطرية",
     "address": "22 ابن الحكم - بجوار نادي 6 أكتوبر",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77832,7 +77832,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الحدائق",
     "address": "22 ابن الحكم - بجوار نادي 6 أكتوبر",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77850,7 +77850,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الاميرية",
     "address": "22 ابن الحكم - بجوار نادي 6 أكتوبر",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77868,7 +77868,7 @@ export const OFFICES_DIRECTORY = [
     "name": "المرج",
     "address": "امام مستشفي جراحة اليوم الواحد - المرج",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77886,7 +77886,7 @@ export const OFFICES_DIRECTORY = [
     "name": "عزبة النخل",
     "address": "امام مستشفي جراحة اليوم الواحد - المرج",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77904,7 +77904,7 @@ export const OFFICES_DIRECTORY = [
     "name": "قباء",
     "address": "امام مستشفي جراحة اليوم الواحد - المرج",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77922,7 +77922,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الخصوص",
     "address": "امام مساكن الامل بجوار نادي المساعيد",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77940,7 +77940,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الخانكة",
     "address": "الخانكة بجوار مستشفي الأمراض النفسية",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77958,7 +77958,7 @@ export const OFFICES_DIRECTORY = [
     "name": "قري الخانكة",
     "address": "أبو زعبل البلد - بجوار الوحدة المحلية",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77976,7 +77976,7 @@ export const OFFICES_DIRECTORY = [
     "name": "العباسية",
     "address": "1 ميدان الظاهر امام مسجد الظاهر بيبرس",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -77994,7 +77994,7 @@ export const OFFICES_DIRECTORY = [
     "name": "القلج",
     "address": "الخانكة بجوار مستشفي الأمراض النفسية",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78012,7 +78012,7 @@ export const OFFICES_DIRECTORY = [
     "name": "التجمع الخامس",
     "address": "ش التسعين الحي الثاني امام المستشفي الجوي",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78030,7 +78030,7 @@ export const OFFICES_DIRECTORY = [
     "name": "التجمع الأول",
     "address": "ش التسعين الحي الثاني امام المستشفي الجوي",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78048,7 +78048,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الرحاب",
     "address": "المرحلة الرابعة خلف المدرسة الفرنسية الألمانية",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78066,7 +78066,7 @@ export const OFFICES_DIRECTORY = [
     "name": "شبرا مصر",
     "address": "كورنيش النيل اسفل كوبري الساحل - روض الفرج",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78084,7 +78084,7 @@ export const OFFICES_DIRECTORY = [
     "name": "مدينة نصر",
     "address": "طريق النصر - بجوار قسم اول مدينة نصر",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78102,7 +78102,7 @@ export const OFFICES_DIRECTORY = [
     "name": "القطامية",
     "address": "عمارة 32 سابقة التجهيز امام مدرسة الحرمين",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78120,7 +78120,7 @@ export const OFFICES_DIRECTORY = [
     "name": "مرغم",
     "address": "ك 26 الطريق الصحراوى أمام شركة العامرية للأدوية",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78138,7 +78138,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الدخيلة",
     "address": "طريق مطروح بجوار الحزب الوطنى الديموقراطى",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78156,7 +78156,7 @@ export const OFFICES_DIRECTORY = [
     "name": "القبارى",
     "address": "ش الأمان الورديان",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78174,7 +78174,7 @@ export const OFFICES_DIRECTORY = [
     "name": "سموحة",
     "address": "ش النور أدمون فريمون بجوار المركز الأوليمبى",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78192,7 +78192,7 @@ export const OFFICES_DIRECTORY = [
     "name": "النصر",
     "address": "داخل عماير ش النصر",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78210,7 +78210,7 @@ export const OFFICES_DIRECTORY = [
     "name": "وسط المدينة",
     "address": "9 ش سيدى المتولى",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78228,7 +78228,7 @@ export const OFFICES_DIRECTORY = [
     "name": "الهانوفيل",
     "address": "الهانوفيل طريق مطروح",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78246,7 +78246,7 @@ export const OFFICES_DIRECTORY = [
     "name": "أبيس",
     "address": "26 عمارات تعاونيات سموحة",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78282,7 +78282,7 @@ export const OFFICES_DIRECTORY = [
     "name": "أبو قير",
     "address": "بجوارقسم شرطة أبو قير - ابوقير",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78300,7 +78300,7 @@ export const OFFICES_DIRECTORY = [
     "name": "\"خورشيد القبلية ( الرأس السوداء )\"",
     "address": "ش أبيدوس من شارع القاهرة أرض فضالى",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {
@@ -78319,7 +78319,7 @@ export const OFFICES_DIRECTORY = [
     "name": "بيانكى",
     "address": "ش خليفة متفرع من ش الحنفية",
     "hours": "",
-    "phone": "غير محدد",
+    "phone": null,
     "official": true,
     "sources": [
       {

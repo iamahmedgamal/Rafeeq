@@ -7,8 +7,13 @@ import { BUILTIN } from '../src/data/services.js'
 
 test('offices directory: unique ids, no coordinates, every row has a dated or official source', () => {
   assert.equal(new Set(R.map(r => r.id)).size, R.length)
+  // A row that can appear in the directory must carry a group. A row in a category no service mounts (health,
+  // electricity, courts) may carry none, and a group is never an empty string or a placeholder word.
+  const renders = r => !r.hidden && ['civil', 'traffic', 'tax'].includes(r.cat)
   for (const r of R) {
-    assert.ok(r.name && r.group, r.id)
+    assert.ok(r.name, r.id)
+    assert.ok(r.group === null || (typeof r.group === 'string' && r.group.trim() !== ''), r.id + ': group is neither a name nor null')
+    assert.ok(!renders(r) || !!r.group, r.id + ': a row the directory can render needs its group')
     assert.ok(!('lat' in r) && !('lng' in r), r.id)
     assert.ok(r.sources.length >= 1 && r.sources.every(s => /^https:\/\//.test(s.url) || /^http:\/\/(www\.giza\.gov\.eg|www\.gcsdc\.com\.eg|www\.alexandria\.gov\.eg|www\.northsinai\.gov\.eg|www\.sharkia\.gov\.eg|www\.sohag\.gov\.eg|www\.qaliobia\.gov\.eg|www\.luxor\.gov\.eg|luxor\.gov\.eg|www\.minia\.gov\.eg|minia\.gov\.eg)\//.test(s.url)), r.id) // http allowed only for official governorate/MOJ-booklet/sewage hosts that serve no https
     assert.ok(r.official ? r.sources.some(s => /^official:/.test(s.kind)) : r.sources.length >= 2, r.id)

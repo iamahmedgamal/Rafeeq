@@ -19,7 +19,9 @@ export default function OfficesDirectory({id}){
   const [showAll,setShowAll]=useState(false)
   const load=e=>{if(!e.target.open||rows||err)return;import('../data/officesDirectory').then(m=>setRows(m.OFFICES_DIRECTORY)).catch(()=>setErr(true))}
   const mine=useMemo(()=>(rows||[]).filter(r=>r.cat===cat&&!r.hidden),[rows,cat])
-  const groups=useMemo(()=>[...new Set(mine.map(r=>r.group))].sort((a,b)=>a.localeCompare(b,'ar')),[mine])
+  // A row may carry no group at all: the health and electricity office lists are kept for a future fill, and their
+  // rows have no governorate or region. A missing group prints nothing rather than a dash or a placeholder word.
+  const groups=useMemo(()=>[...new Set(mine.map(r=>r.group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')),[mine])
   const shown=useMemo(()=>{const t=q.trim();return mine.filter(r=>(!group||r.group===group)&&(!t||(r.name+' '+r.address).includes(t)))},[mine,group,q])
   if(!cat)return null
   return <details data-testid="offices-directory" onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
@@ -36,7 +38,7 @@ export default function OfficesDirectory({id}){
       <ul className="max-h-[60vh] space-y-2 overflow-y-auto">
         {(showAll?shown:shown.slice(0,60)).map(r=><li key={r.id} className="rounded-xl border border-slate-200/80 p-2.5 dark:border-night-line">
           <div className="flex items-start justify-between gap-2"><b className="min-w-0 break-words text-[13px]">{r.name}</b><span className={'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold '+(r.official?'bg-brand/15 text-brand':'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300')}>{r.official?'مصدر رسمي':'مصدران'}</span></div>
-          <p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>
+          {r.group&&<p className="mt-0.5 text-slate-500 dark:text-slate-400">{r.group}</p>}
           {r.address&&<p className="mt-1 break-words">{r.address}</p>}
           {r.hours&&<p className="mt-1">المواعيد: {r.hours}</p>}
           {r.phone&&<p className="mt-1">تليفون: <bdi dir="ltr">{r.phone}</bdi></p>}
