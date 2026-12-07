@@ -127,7 +127,17 @@ function render(play){
     }).join('')
     return `<h3>مستندات الخدمة ومصادرها</h3>${parts}`
   }
-  const article=rows.map(row=>`<article><h2>${esc(row.name)}</h2>${row.urls.length?`<ul>${row.urls.map(u=>`<li><a href="${esc(u)}" rel="noopener noreferrer" target="_blank"><bdi dir="ltr">${esc(hostOf(u))}</bdi> — فتح المرجع</a></li>`).join('')}</ul>`:'<p>لا يوجد رابط مباشر في البيانات المدمجة؛ راجع الجهة المختصة.</p>'}${mergedBlock(row,new Set(row.urls))}</article>`).join('\n')
+  // One service often cites three pages on the same domain. Three identical «host — فتح المرجع» lines
+  // tell a reader nothing about which one to open, so the label carries the address itself: host plus
+  // the decoded path, which is also what turns a percent-encoded Arabic slug back into words.
+  const refLabel=u=>{
+    const host=hostOf(u)
+    let path=''
+    try{path=new URL(u).pathname.split('/').map(seg=>{try{return decodeURIComponent(seg)}catch{return seg}}).join('/').replace(/\/+$/,'')}catch{}
+    const label=host+path
+    return label.length>90?label.slice(0,89)+'…':label
+  }
+  const article=rows.map(row=>`<article><h2>${esc(row.name)}</h2>${row.urls.length?`<ul>${row.urls.map(u=>`<li><a href="${esc(u)}" rel="noopener noreferrer" target="_blank"><bdi dir="ltr">${esc(refLabel(u))}</bdi> — فتح المرجع</a></li>`).join('')}</ul>`:'<p>لا يوجد رابط مباشر في البيانات المدمجة؛ راجع الجهة المختصة.</p>'}${mergedBlock(row,new Set(row.urls))}</article>`).join('\n')
   const title=play?'مصادر المعلومات في رفيق':'مصادر المعلومات الحكومية'
   const intro=play
     ?'دي قائمة المصادر الرئيسية لكل ميزة في نسخة Google Play من رفيق. كل سجل جوه التطبيق بيعرض مصدره جنبه، والسجلات المضافة عن بعد بتعرض مراجعها بنفس الطريقة. القائمة مش إثبات إن الروابط شغالة أو إن الرسوم محدثة؛ الروابط والمعلومات ممكن تتغير. راجع الجهة الرسمية قبل أي إجراء.'

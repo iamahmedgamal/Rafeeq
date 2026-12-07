@@ -26,14 +26,14 @@ test('the steps point at the button on this page, not at a page the reader is no
   assert.match(steps, /حمّل رفيق/, 'the step does not name the button that is actually on the page')
 })
 
-// Re-pinned 06/12/2026 on the parent's ruling: the page now carries two numbers with two labels.
-// The site line names what the site is running (public/version.json); the download block names the
-// published release, because the site ships before the APK and one shared number promised a build
-// nobody could download. Before: the button label and the meta line both read version.json's version.
-test('the site line names the site version, and the download block names the published release', () => {
+// Re-pinned 07/12/2026 on Ahmed's defect list (item 2): the page carries one number, the published
+// release's, because it is the download page and a second number beside it (the site's own build)
+// reads as a contradiction. The site's version still lives in public/version.json, which /version.json
+// serves. Before this the page carried two numbers with two labels, on the 06/12/2026 ruling.
+test('the install page names the published release and no other build', () => {
   const html = renderInstallPage(page, installMeta({ version: version.version, apkUrl: version.apkUrl, release: RELEASE }))
   assert.ok(html.includes(`href="${version.apkUrl}"`), 'download button does not point at version.json apkUrl')
-  assert.ok(html.includes(`إصدار الموقع ${version.version}`), 'the site line does not name the version.json version')
+  assert.ok(!html.includes('إصدار الموقع'), 'the page still names the site build beside the release')
   assert.ok(html.includes(`آخر إصدار منشور للتحميل: ${RELEASE.version}`), 'the download block does not name the published release')
   assert.ok(html.includes(`حمّل رفيق ${RELEASE.version}`), 'button label does not name the published release')
   assert.ok(html.includes(sizeLabel(RELEASE.size)) && html.includes(dateLabel(RELEASE.publishedAt)))
@@ -42,7 +42,6 @@ test('the site line names the site version, and the download block names the pub
 
 test('a missing release leaves the size, date and download version out instead of inventing them', () => {
   const meta = installMeta({ version: version.version, apkUrl: version.apkUrl, release: null })
-  assert.equal(meta.meta, `إصدار الموقع ${version.version}`)
   assert.equal(meta.label, 'حمّل رفيق')
   assert.equal(meta.sizeNote, '')
   assert.equal(meta.url, version.apkUrl)

@@ -1,5 +1,5 @@
-// The install page must never name a build that is not the one on the wire, so nothing about the
-// release is typed into public/install.html. The version and the download URL come from
+// The install page names one build, the one the button hands over, and it must never name a build
+// that is not on the wire, so nothing about the release is typed into public/install.html. The version and the download URL come from
 // public/version.json; the size and the date come from the published release for that exact tag,
 // read at build time. A field that cannot be resolved is left out, never guessed.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -10,7 +10,6 @@ const RELEASE_API = `https://api.github.com/repos/${RELEASE_REPO}/releases`
 
 // Placeholders that public/install.html carries instead of the numbers.
 export const APK_URL_TOKEN = '<!--APK_URL-->'
-export const APK_META_TOKEN = '<!--APK_META-->'
 export const APK_LABEL_TOKEN = '<!--APK_LABEL-->'
 export const APK_SIZE_NOTE_TOKEN = '<!--APK_SIZE_NOTE-->'
 // The whole verification section, so a release without a published hash renders no section at all
@@ -19,7 +18,7 @@ export const APK_HASH_TOKEN = '<!--APK_HASH-->'
 // The download block names the published release, never the site's own number: the site can be ahead
 // of the release, and a page that carries one number for both promises a build nobody can download.
 export const APK_RELEASE_TOKEN = '<!--APK_RELEASE-->'
-export const TOKENS = [APK_URL_TOKEN, APK_META_TOKEN, APK_RELEASE_TOKEN, APK_LABEL_TOKEN, APK_SIZE_NOTE_TOKEN, APK_HASH_TOKEN]
+export const TOKENS = [APK_URL_TOKEN, APK_RELEASE_TOKEN, APK_LABEL_TOKEN, APK_SIZE_NOTE_TOKEN, APK_HASH_TOKEN]
 // Read by the prebuild release gate: an ahead site is only honest while this says the download block
 // takes its version from the release manifest rather than from public/version.json.
 export const DOWNLOAD_VERSION_SOURCE = 'release-manifest'
@@ -109,8 +108,6 @@ export function installMeta({ version, apkUrl, release } = {}) {
   const size = sizeLabel(release?.size)
   const date = dateLabel(release?.publishedAt)
   const releaseVersion = String(release?.version || '')
-  // The site's own line says what the site is running and nothing about the file.
-  const line = `إصدار الموقع ${version}`
   // The download block says what the button hands over, and only the published release can say that.
   const releaseLine = releaseVersion
     ? [`آخر إصدار منشور للتحميل: ${releaseVersion}`, size, date && `نُشر في ${date}`].filter(Boolean).join(' · ')
@@ -121,7 +118,6 @@ export function installMeta({ version, apkUrl, release } = {}) {
     : ''
   return {
     url: apkUrl,
-    meta: line,
     release: releaseLine,
     label,
     sizeNote: size ? ` (الملف حوالي ${size})` : '',
@@ -133,7 +129,6 @@ export function installMeta({ version, apkUrl, release } = {}) {
 export function renderInstallPage(html, meta) {
   const out = String(html)
     .split(APK_URL_TOKEN).join(meta.url)
-    .split(APK_META_TOKEN).join(meta.meta)
     .split(APK_RELEASE_TOKEN).join(meta.release || '')
     .split(APK_LABEL_TOKEN).join(meta.label)
     .split(APK_SIZE_NOTE_TOKEN).join(meta.sizeNote)
