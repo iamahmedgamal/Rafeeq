@@ -25,12 +25,17 @@ test('the thenable trap is real: awaiting a Capacitor-style proxy never settles'
   assert.equal(settled, 'hung')
 })
 
-test('notification card: real Android state, one-tap fixes, and an immediate test that skips AlarmManager', () => {
+test('notification card: real Android state and one-tap fixes, with no test buttons on the card', () => {
   const card = read('src/components/NotificationHealth.jsx')
-  for (const s of ['openNotificationSettings', 'openExactAlarmSettings', 'getDeviceNotificationInfo', 'showNativeNow', 'تفاصيل للدعم الفني']) assert.ok(card.includes(s), s)
-  assert.ok(/schedule\(\{ notifications: \[\{ \.\.\.ANDROID_NOTIFICATION_BRAND, id: 9998, title: 'رفيق', body: '[^']+' \}\] \}\)/.test(card), 'instant test has no schedule')
+  // What the card is for: the real Android state and a fix for each broken link.
+  for (const s of ['openNotificationSettings', 'openExactAlarmSettings', 'getDeviceNotificationInfo']) assert.ok(card.includes(s), s)
+  // The ordinary test notification remains available from the notification sheet; the instant test and
+  // diagnostics dump were removed. The instant test no longer exists anywhere.
+  assert.ok(!card.includes('instantNotification'), 'the instant test is still on the card')
+  assert.ok(!card.includes('id: 9998'), 'the immediate-notification schedule is still on the card')
+  assert.ok(!card.includes('تفاصيل للدعم الفني'), 'the support diagnostics dump is still on the card')
   const np = read('src/utils/notificationPrefs.js')
-  assert.ok(np.includes('getPending') && np.includes('needsExact'), 'prayer test confirms the alarm is queued and reports exact-alarm state')
+  assert.ok(np.includes('getPending') && np.includes('needsExact'), 'the alarm state is still read and reported')
 })
 
 test('native RafeeqSystem plugin ships with the APK and the APK version follows version.json', () => {

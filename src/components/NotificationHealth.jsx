@@ -1,38 +1,13 @@
-import { ANDROID_NOTIFICATION_BRAND } from '../utils/notificationBrand'
 // "Are notifications working?" card at the top of the profile. It checks every link in the chain on
-// Android (permission, exact alarms, battery restrictions, blocked channels), offers a one-tap fix
-// for each broken link, and runs three separate tests. Every test reports success or the exact reason.
+// Android (permission, exact alarms, battery restrictions, blocked channels) and offers a one-tap fix
+// for each broken link. Profile-card test buttons and the diagnostics dump were removed, not moved.
+// The ordinary test notification still runs from the notifications sheet; the instant test no longer exists.
 import { useEffect, useState } from 'react'
-import { AlarmClock, BatteryCharging, BellRing, CheckCircle2, ChevronDown, Pill, Settings2, Timer, XCircle, Zap } from 'lucide-react'
-import { getNotificationPermissionState, requestAllNotificationPermissions, scheduleTestNotification } from '../utils/notificationPrefs'
-import { testReminder } from '../utils/reminders'
-import { getDeviceNotificationInfo, isAggressiveOem, isNativeApp, openAppSettings, openExactAlarmSettings, openNotificationSettings, showNativeNow } from '../utils/nativeSystem'
-import { APP_BUILD, APP_VERSION } from '../utils/updater'
+import { AlarmClock, BatteryCharging, BellRing, CheckCircle2, Settings2, XCircle } from 'lucide-react'
+import { getNotificationPermissionState, requestAllNotificationPermissions } from '../utils/notificationPrefs'
+import { getDeviceNotificationInfo, isAggressiveOem, isNativeApp, openAppSettings, openExactAlarmSettings, openNotificationSettings } from '../utils/nativeSystem'
 import { HEALTH_FEATURES } from '../utils/features'
 import { registerNativePushToken } from '../firebase'
-
-async function instantNotification() {
-  if (isNativeApp()) {
-    // the native plugin posts straight to the tray; the Capacitor path is the fallback for older APKs
-    if (await showNativeNow('رفيق', 'الإشعار الفوري وصل ✓')) return { ok: true, msg: 'اتبعت إشعار فوري. لو مظهرش فوق، «رفيق» مكتوم من إعدادات الموبايل.' }
-    try {
-      const { LocalNotifications } = await import('@capacitor/local-notifications')
-      // no `schedule` → Android shows it immediately, without going through AlarmManager
-      await LocalNotifications.schedule({ notifications: [{ ...ANDROID_NOTIFICATION_BRAND, id: 9998, title: 'رفيق', body: 'الإشعار الفوري وصل ✓' }] })
-      return { ok: true, msg: 'اتبعت إشعار فوري. لو مظهرش فوق، الإشعارات مقفولة أو «رفيق» مكتوم من إعدادات الموبايل.' }
-    } catch {
-      return { ok: false, msg: 'أندرويد رفض يعرض الإشعار. افتح إعدادات الإشعارات وفعّلها.' }
-    }
-  }
-  if (!('Notification' in window)) return { ok: false, msg: 'المتصفح ده مش بيدعم الإشعارات.' }
-  if (Notification.permission !== 'granted') return { ok: false, msg: 'لازم تسمح بالإشعارات الأول.' }
-  try {
-    const reg = await navigator.serviceWorker?.getRegistration?.()
-    if (reg?.showNotification) await reg.showNotification('رفيق', { body: 'الإشعار الفوري وصل ✓', icon: '/icon-192.png', dir: 'rtl', lang: 'ar' })
-    else new Notification('رفيق', { body: 'الإشعار الفوري وصل ✓', dir: 'rtl', lang: 'ar' })
-    return { ok: true, msg: 'اتبعت إشعار فوري.' }
-  } catch (e) { return { ok: false, msg: 'تعذر عرض الإشعار: ' + (e?.message || '') } }
-}
 
 function Row({ ok, warn, icon: I, title, note, action, onAction }) {
   const tone = ok ? 'text-brand dark:text-brand-light' : warn ? 'text-amber-600 dark:text-amber-300' : 'text-rose-600 dark:text-rose-300'
@@ -63,7 +38,6 @@ export default function NotificationHealth() {
   const [info, setInfo] = useState(null)
   const [busy, setBusy] = useState('')
   const [result, setResult] = useState(null)
-  const [showDetails, setShowDetails] = useState(false)
   const native = isNativeApp()
 
   const refresh = async () => {
@@ -122,7 +96,7 @@ export default function NotificationHealth() {
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-bold text-nile dark:text-white">أذونات الإشعار <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>{label}</span></p>
           {(granted||denied)&&<p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-            {allGood ? 'كل حاجة جاهزة. جرّب كل نوع لوحده عشان تتأكد إنه بيوصلك.' : (HEALTH_FEATURES?'عشان توصلك أوقات الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.':'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.')}
+            {allGood ? 'كل حاجة جاهزة، والتنبيهات هتوصلك زي ما هي مضبوطة.' : (HEALTH_FEATURES?'عشان توصلك أوقات الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.':'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.')}
           </p>}
         </div>
       </div>
@@ -146,9 +120,6 @@ export default function NotificationHealth() {
         </ul>
       )}
 
-      <button type="button" onClick={() => setShowDetails(v => !v)} className="mt-3 flex w-full items-center justify-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
-        اختبار الإشعارات وتفاصيل للدعم الفني <ChevronDown size={13} className={showDetails ? 'rotate-180' : ''} />
-      </button>
       {result && (
         <div role="status" className={'mt-3 rounded-xl px-3 py-2.5 text-xs leading-5 ' + (result.ok ? 'bg-mint-wash text-nile dark:bg-brand/15 dark:text-white' : 'bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200')}>
           <p className="flex items-start gap-2">{result.ok ? <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-brand" /> : <XCircle size={15} className="mt-0.5 shrink-0" />}{result.msg}</p>
@@ -156,28 +127,6 @@ export default function NotificationHealth() {
         </div>
       )}
 
-      {showDetails && (
-        <>
-      {state !== 'unsupported' && (
-        <div className="mt-2 grid grid-cols-2 gap-2 min-[380px]:grid-cols-4">
-          {[['prayer', 'تنبيه صلاة', Timer, () => scheduleTestNotification(5), 'بعد 5 ثواني'], ['prayer1', 'أذان بعد دقيقة', AlarmClock, () => scheduleTestNotification(60), 'اقفل الشاشة'], ...(HEALTH_FEATURES ? [['family', 'تذكير دوا', Pill, testReminder, 'بعد 5 ثواني']] : []), ['now', 'إشعار فوري', Zap, instantNotification, 'دلوقتي']].map(([k, l, I, fn, when]) => (
-            <button key={k} type="button" disabled={!!busy || !granted} onClick={() => run(k, fn)} className="flex flex-col items-center gap-1.5 rounded-xl border border-line px-2 py-3 text-xs font-semibold text-nile transition-colors hover:border-brand/40 disabled:opacity-45 dark:border-night-line dark:text-slate-100">
-              <I size={18} className="text-brand dark:text-brand-light" />{busy === k ? 'جاري…' : l}
-              <span className="text-xs font-normal text-slate-600 dark:text-slate-400">{when}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      {!granted && state !== 'unsupported' && <p className="mt-2 text-center text-xs text-slate-600 dark:text-slate-400">أزرار التجربة بتشتغل بعد ما تسمح بالإشعارات.</p>}
-
-        <pre dir="ltr" className="mt-2 overflow-x-auto rounded-lg bg-paper p-2.5 text-xs leading-4 text-slate-600 dark:bg-night dark:text-slate-300">{[
-          `app ${APP_VERSION} (${APP_BUILD}) · ${native ? 'android app' : 'web'}`,
-          `permission: ${state}`,
-          info ? `android ${info.release} (sdk ${info.sdk}) · ${info.manufacturer} ${info.model}` : native ? 'native info: unavailable (update the APK)' : '',
-          info ? `enabled=${info.notificationsEnabled} exact=${info.exactAlarms} battery=${info.batteryUnrestricted} channels=${info.channelCount} blocked=${(info.blockedChannels || []).join(',') || '-'}` : ''
-        ].filter(Boolean).join('\n')}</pre>
-        </>
-      )}
     </section>
   )
 }

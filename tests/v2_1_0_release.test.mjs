@@ -85,9 +85,12 @@ test('popups open where the user is: page transition ends with no transform', ()
   assert.ok(kf.includes('transform: none'))
 })
 
-test('notifications: visible status card with prayer, family and instant tests on the profile', () => {
+test('notifications: the profile card shows the real state and offers no test entries', () => {
   const card = read('src/components/NotificationHealth.jsx')
-  for (const s of ['scheduleTestNotification', 'testReminder', 'instantNotification', 'requestAllNotificationPermissions']) assert.ok(card.includes(s), s)
+  // An ordinary person gets the state of their notifications and the one-tap fixes, not a row of test
+  // buttons. The tests live behind the notifications sheet now, not on the profile card.
+  for (const gone of ['scheduleTestNotification', 'testReminder', 'instantNotification']) assert.ok(!card.includes(gone), gone + ' is still on the profile card')
+  assert.ok(card.includes('requestAllNotificationPermissions'), 'the permission request is still offered')
   assert.ok(read('src/App.jsx').includes('<NotificationHealth/>'))
 })
 
