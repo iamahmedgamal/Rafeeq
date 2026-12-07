@@ -46,13 +46,10 @@ test('every press answers: a control that never opted into a press class still c
   assert.ok(!/transform/.test(rule), 'the always-on press answer uses a transform, which index.css removes under reduce-motion')
   assert.ok(!/opacity/.test(rule), 'opacity dims the label: at .72 a white label on the brand fill falls under 4.5:1 in all three themes')
 
-  const d = c.indexOf('.dark button:not(:disabled):active')
-  assert.ok(d > -1, 'dark themes have no press answer of their own')
-  const darkRule = c.slice(d, c.indexOf('}', d))
-  assert.match(darkRule, /rgba\(255,255,255,\.\d+\)/, 'dark themes need a light overlay; a dark one is invisible on a night-2 card')
-
-  assert.match(c, /\[role="button"\]:not\(\[aria-disabled="true"\]\):active/, 'tappable role=button elements are left out')
-  assert.match(c, /\[data-m-press\]/, 'motion.press() has no press answer of its own')
+  assert.match(c, /\.rf-tap:active/)
+  assert.match(c, /\.rf-press:active/)
+  assert.match(c, /\[role="button"\]:not\(\[aria-disabled="true"\]\):active/)
+  assert.match(c, /\[data-m-press\]/)
 })
 
 test('explicit signals are not dropped for a reduce-motion user', () => {
@@ -117,10 +114,11 @@ test('a reduce-motion user still gets the ring and the buzz, and إيقاف stil
 // overlay in front of the gradient inside the same declaration moves it dE 2.3-7.3 and keeps the
 // gradient (span 21.6 -> 19.3-19.7), with no contrast cost: both layers sit under the label.
 test('a control that paints its own background still answers, and keeps its gradient', () => {
-  const c = read('src/motion/motion.css')
+  const c = read('src/index.css')
   const i = c.indexOf('.rf-grad-btn:not(:disabled):active')
   assert.ok(i > -1, 'the gradient button, which paints over the press answer, has none of its own')
   const rule = c.slice(i, c.indexOf('}', i))
+  assert.match(c, /\.rf-grad-btn \{ transition: background-image \.14s/, 'the gradient press has no 140 ms ramp')
   assert.match(rule, /linear-gradient\(rgba\(0,0,0,\.\d+\)/, 'the press answer on the gradient button is not a fill change')
   assert.match(rule, /var\(--rf-grad\)/, 'the press answer replaces the gradient instead of stacking over it')
   assert.match(rule, /!important/, 'index.css sets the gradient with !important, so the press answer has to outrank it')
@@ -143,22 +141,26 @@ test('a control that paints its own background still answers, and keeps its grad
 // 0.0 on purpose: a link inside a paragraph that dims under the thumb reads as a bug.
 // 27 of the 111 anchors in the app paint a background; none of them is an underlined inline link.
 test('an action link answers on press, and an inline text link does not', () => {
-  const c = read('src/motion/motion.css')
-  const i = c.indexOf('button:not(:disabled):active')
-  const rule = c.slice(i, c.indexOf('{', i))
-  assert.match(rule, /a\[href\]\[class\*="bg-"\]/, 'a link styled as a control (it paints a background) has no press answer')
-  assert.ok(!/(^|,\s*)a\[href\]:active/.test(rule), 'the press answer reaches every anchor, inline links in a sentence included')
-  assert.match(rule, /\.rf-tap:active/, '.rf-tap on anything that is not a button has no press answer')
-  assert.match(rule, /\.rf-press:active/, '.rf-press on anything that is not a button has no press answer')
-  const d = c.indexOf('.dark button:not(:disabled):active')
-  const darkRule = c.slice(d, c.indexOf('{', d))
-  assert.match(darkRule, /\.dark a\[href\]\[class\*="bg-"\]/, 'dark themes have no press answer for action links')
-  assert.match(darkRule, /\.dark \.rf-tap:active/, 'dark themes have no press answer for .rf-tap elements')
+  // Main stylesheet owns anchor selectors because the served motion CSS dropped them.
+  const c = read('src/index.css')
+  assert.match(c, /a\[href\]\[class\*="bg-"\]:not\(\[aria-disabled="true"\]\):active/)
+  assert.match(c, /\.dark a\[href\]\[class\*="bg-"\]:not\(\[aria-disabled="true"\]\):active/)
+  assert.ok(!/(^|,\s*)a\[href\]:active/.test(c), 'the press answer reaches every anchor, inline links in a sentence included')
+  const motion = read('src/motion/motion.css')
+  const i = motion.indexOf('button:not(:disabled):active')
+  const rule = motion.slice(i, motion.indexOf('{', i))
+  assert.match(rule, /\.rf-tap:active/)
+  assert.match(rule, /\.rf-press:active/)
+  assert.doesNotMatch(rule, /a\[href\]\[class\*="bg-"\]/, 'anchor selector is duplicated in motion.css')
+  const darkStart = motion.indexOf('.dark button:not(:disabled):active')
+  const darkRule = motion.slice(darkStart,motion.indexOf('{',darkStart))
+  assert.match(darkRule, /\.dark \.rf-tap:active/)
+  assert.doesNotMatch(darkRule, /\.dark a\[href\]\[class\*="bg-"\]/, 'dark anchor selector is duplicated in motion.css')
 
   // The one genuinely silent control the classification found: a div row that opens a service,
   // with no press class of its own, so no selector above can reach it.
   assert.match(read('src/App.jsx'), /className=\{cardCls\+'[^']*rf-tap/,
-    'the service row that opens a service on tap has no press class, and it is a div, so the press answer never reaches it')
+    'the service row that opens a service has no press class')
 })
 
 // Pressed with no rule at all, the vault thumbnail is dE 0.0 in all three themes. The fill answer

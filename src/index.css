@@ -115,6 +115,21 @@ h1, h2, .font-display {
 }
 .dark { color-scheme: dark; --rf-shadow: 0 12px 34px rgba(0, 0, 0, .18); }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+/* Keep the anchor press overlay available in the main stylesheet too: these bg-filled anchors are not buttons. */
+a[href][class*="bg-"]:not([aria-disabled="true"]):active {
+  background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08));
+}
+.dark a[href][class*="bg-"]:not([aria-disabled="true"]):active {
+  background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09));
+}
+/* Give branded gradient actions the same short press ramp as the other controls. */
+.rf-grad-btn { transition: background-image .14s cubic-bezier(.23,1,.32,1); }
+.rf-grad-btn:not(:disabled):active {
+  background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08)), var(--rf-grad) !important;
+}
+.dark .rf-grad-btn:not(:disabled):active {
+  background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09)), var(--rf-grad) !important;
+}
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--rf-emerald); outline-offset: 3px; }
 ::selection { background: var(--rf-mint); color: var(--rf-teal); }
 

@@ -165,7 +165,6 @@
    -------------------------------------------------------------------------- */
 button:not(:disabled):active,
 [role="button"]:not([aria-disabled="true"]):active,
-a[href][class*="bg-"]:not([aria-disabled="true"]):active,
 .rf-tap:active,
 .rf-press:active,
 .rf-press-row:active,
@@ -174,31 +173,11 @@ a[href][class*="bg-"]:not([aria-disabled="true"]):active,
 }
 .dark button:not(:disabled):active,
 .dark [role="button"]:not([aria-disabled="true"]):active,
-.dark a[href][class*="bg-"]:not([aria-disabled="true"]):active,
 .dark .rf-tap:active,
 .dark .rf-press:active,
 .dark .rf-press-row:active,
 .dark [data-m-press]{
   background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09));
-}
-
-/* A control that paints its own background still answers.
-   .rf-grad-btn sets `background: var(--rf-grad) !important`, which beats the
-   overlay above: pressed in all three themes it did not move at all (dE 0.0),
-   and it is 11 primary actions - the Google sign-in, the post and comment
-   submits and the selected filter chips in Community, and the username confirm
-   in the account screen. --rf-grad is itself a background-image, so the overlay
-   is stacked in front of it inside the same declaration instead of replacing
-   it: the gradient survives (span 21.6 before, 19.3-19.7 pressed) and the
-   label, which sits above both layers, keeps exactly the contrast it had.
-   Same numbers as the rest of the app: 8% black in light, 9% white in dark and
-   AMOLED. The !important is not decoration: index.css sets the gradient with
-   !important, so a rule without it loses. */
-.rf-grad-btn:not(:disabled):active{
-  background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08)), var(--rf-grad) !important;
-}
-.dark .rf-grad-btn:not(:disabled):active{
-  background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09)), var(--rf-grad) !important;
 }
 
 /* --------------------------------------------------------------------------

@@ -71,4 +71,5 @@ test('the staff action needs the settings permission and writes its audit row in
   assert.ok(block.indexOf('auditLog/')<block.indexOf('`${base}:commit`'))
   assert.ok(block.includes('updateTime: currentRaw.updateTime'))
   assert.ok(!block.includes('adminPointsLedgerWrite'))
+  assert.match(block, /fields: \{ \.\.\.toFsDoc\(\{ \.\.\.patch\.audit, targetUid \}\), ts: \{ timestampValue: nowIso \} \} \} \}/, 'Firestore audit timestamp must be a document field, not a sibling write property')
 })
