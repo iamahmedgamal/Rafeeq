@@ -17,6 +17,7 @@ import { getCurrentCoords } from '../utils/location'
 import { haversineKm } from '../utils/placesSchema'
 import { cachedSchoolPayload, readSchoolSource, schoolBulkPayload, mergeManagedSchoolPage, SCHOOL_MANAGED_LIMIT } from '../utils/schoolSourceRead'
 import { dmy } from '../utils/dateFormat.js'
+import { schoolPortalLabel } from '../utils/officialGovernmentHost'
 
 const SCHOOLS_CACHE_KEY = 'rfq_schools_sync_cache_v1'
 const PAGE_SIZE = 25
@@ -423,7 +424,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
               <ul className="list-disc pr-4 space-y-1 text-slate-600 dark:text-slate-300">
                 {g.points.map((pt, i) => <li key={i}>{pt}</li>)}
               </ul>
-              <a href={g.url} target="_blank" rel="noreferrer" className="inline-block pt-1 text-xs font-bold text-brand hover:underline">البوابة الرسمية ←</a>
+              {(() => { let host = ''; try { host = new URL(g.url).hostname } catch {} return <a href={g.url} target="_blank" rel="noreferrer" className="inline-block pt-1 text-xs font-bold text-brand hover:underline">{schoolPortalLabel(host)}</a> })()}
             </div>
           ))}
         </div>
