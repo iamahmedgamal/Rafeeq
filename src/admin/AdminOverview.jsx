@@ -234,7 +234,6 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       />
       <div className="mb-4">
         <Card title="محتاج انتباهك" pad={false}>
-          {queueNote && <p className="px-5 pt-3 text-xs text-slate-500 dark:text-slate-400">{queueNote}</p>}
           <ul className="divide-y divide-line dark:divide-night-line">
             {queueRows.map(item => {
               const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
