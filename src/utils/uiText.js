@@ -161,7 +161,16 @@ export const UI_TEXT = Object.freeze({
   'family-med-diag-placeholder': 'سبب الزيارة أو التشخيص (اختياري)',
   'family-med-save': 'حفظ الدواء في الروشتة',
   'family-med-status-stopped': 'مكمل متوقف',
-  'family-med-status-ongoing': 'مستمر يومياً (فيتامين/مكمل)'
+  'family-med-status-ongoing': 'مستمر يومياً (فيتامين/مكمل)',
+  'family-growth-add-second': 'أضف قياساً ثانياً لعرض منحنى التطور البياني.',
+  'family-growth-weight': 'الوزن (كجم)',
+  'family-growth-height': 'الطول (سم)',
+  'family-growth-save': 'تسجيل القياس',
+  'family-lab-min': 'أقل معدل طبيعي (اختياري)',
+  'family-lab-max': 'أعلى معدل طبيعي (اختياري)',
+  'family-lab-note': 'ملاحظة الطبيب (اختياري)',
+  'family-lab-photo-attach': 'إرفاق صورة التقرير محلياً (اختياري)',
+  'family-lab-save': 'حفظ النتيجة في السجل'
 })
 export const uiTextKeys = Object.keys(UI_TEXT)
 export const uiTextMax = key => Object.hasOwn(UI_TEXT, key) ? UI_TEXT[key].length : 0

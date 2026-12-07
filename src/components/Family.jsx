@@ -700,7 +700,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
             <polyline fill="none" stroke="#168B78" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" points={coords}/>
             {pts.map((p,i)=>{const cx=20+(i*(260/Math.max(1,pts.length-1)));const cy=78-(((Number(p.w)||0)-minW)/span)*56;const wNum=Number(p.w)||0;const wLbl=wNum<2?`${Math.round(wNum*1000)}جم`:`${wNum}ك`;return <g key={p.id}><circle cx={cx} cy={cy} r="4.5" fill="#F4B942" stroke="#123F46" strokeWidth="1.2"/><text x={cx} y={cy-8} textAnchor="middle" fontSize="9" fill="#168B78" fontWeight="bold">{wLbl}</text><text x={cx} y="94" textAnchor="middle" fontSize="8" fill="#94A3B8">{String(p.date||'').slice(5)}</text></g>})}
           </>})()}
-        </svg>:<p className="text-xs text-slate-500">أضف قياساً ثانياً لعرض منحنى التطور البياني.</p>}
+        </svg>:<p className="text-xs text-slate-500">{tx('family-growth-add-second')}</p>}
       </div>}
       {age.months<=36
         ?<div className="rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
@@ -709,9 +709,9 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         :<p className="rounded-2xl bg-white p-3 text-xs leading-5 text-slate-600 dark:bg-night-2 dark:text-slate-300">النطاقات الاسترشادية في رفيق مسجّلة من الولادة لحد 3 سنين بس، فمش بنعرض نطاق لعمر أكبر.</p>}
       <form onSubmit={addGrowth} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
         <DateInput  value={gDate} onChange={e=>setGDate(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
-        <input type="number" step="0.1" value={gW} onChange={e=>setGW(e.target.value)} placeholder="الوزن (كجم)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
-        <input type="number" step="0.5" value={gH} onChange={e=>setGH(e.target.value)} placeholder="الطول (سم)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
-        <button type="submit" className="rounded-xl bg-brand p-2 text-xs font-bold text-white">تسجيل القياس</button>
+        <input type="number" step="0.1" value={gW} onChange={e=>setGW(e.target.value)} placeholder={tx('family-growth-weight')} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        <input type="number" step="0.5" value={gH} onChange={e=>setGH(e.target.value)} placeholder={tx('family-growth-height')} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        <button type="submit" className="rounded-xl bg-brand p-2 text-xs font-bold text-white">{tx('family-growth-save')}</button>
       </form>
       <div className="space-y-2">{mGrowth.map(g=><div key={g.id} className="flex justify-between rounded-2xl bg-white p-3 text-xs dark:bg-night-2">
         <span className="font-bold">{g.date}</span><span>الوزن: {g.w} كجم · الطول: {g.h} سم</span>
@@ -728,22 +728,22 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
           <DateInput  value={labDate} onChange={e=>setLabDate(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         </div>
         <div className="grid grid-cols-2 gap-2">
-          <input type="number" step="any" value={labMin} onChange={e=>setLabMin(e.target.value)} placeholder="أقل معدل طبيعي (اختياري)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
-          <input type="number" step="any" value={labMax} onChange={e=>setLabMax(e.target.value)} placeholder="أعلى معدل طبيعي (اختياري)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+          <input type="number" step="any" value={labMin} onChange={e=>setLabMin(e.target.value)} placeholder={tx('family-lab-min')} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+          <input type="number" step="any" value={labMax} onChange={e=>setLabMax(e.target.value)} placeholder={tx('family-lab-max')} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <input type="text" list="rfq_labs_list" value={labCenter} onChange={e=>setLabCenter(e.target.value)} placeholder="اسم المعمل (اختياري — يُحفظ للإكمال التلقائي)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
           <datalist id="rfq_labs_list">{knownLabs.map(lb=><option key={lb} value={lb}/>)}</datalist>
-          <input type="text" value={labNote} onChange={e=>setLabNote(e.target.value)} placeholder="ملاحظة الطبيب (اختياري)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+          <input type="text" value={labNote} onChange={e=>setLabNote(e.target.value)} placeholder={tx('family-lab-note')} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-paper px-3 py-2 text-xs font-bold text-brand dark:bg-night">
-            <Camera size={14}/> {labPhoto?'تم إرفاق صورة التقرير ✓':'إرفاق صورة التقرير محلياً (اختياري)'}
+            <Camera size={14}/> {labPhoto?'تم إرفاق صورة التقرير ✓':tx('family-lab-photo-attach')}
             <input type="file" accept="image/*" className="hidden" onChange={handleLabPhotoPick}/>
           </label>
           {labPhoto&&<button type="button" onClick={()=>setLabPhoto('')} className="text-xs font-bold text-rose-600">إزالة الصورة</button>}
         </div>
-        <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ النتيجة في السجل</button>
+        <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{tx('family-lab-save')}</button>
       </form>
       <div className="space-y-2">{mLabs.map(l=><div key={l.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3.5 text-xs dark:bg-night-2">
         {(()=>{const n=parseFloat(l.val),mn=parseFloat(l.min),mx=parseFloat(l.max);const flag=!isNaN(n)&&((!isNaN(mn)&&n<mn)?'أقل من المرجع':(!isNaN(mx)&&n>mx)?'أعلى من المرجع':'');return <div className="flex items-center gap-3 min-w-0">
