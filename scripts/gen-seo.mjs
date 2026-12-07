@@ -69,7 +69,7 @@ const dateFacts = s => {
     s.ratesAsOf ? `نسب الاشتراك دي قرأناها في ${esc(dmy(s.ratesAsOf))}` : '',
     s.stepsAsOf ? `خطوات التسجيل دي قرأناها في ${esc(dmy(s.stepsAsOf))}` : ''
   ].filter(Boolean)
-  return parts.length ? `<p class="note">${parts.join(' · ')}</p>` : ''
+  return parts.length ? `\n<p class="note">${parts.join(' · ')}</p>` : ''
 }
 
 // The fees slot states only what the page can stand behind, and never prints "we show no numbers" above
@@ -132,8 +132,7 @@ for (const s of list) {
   const p = `/services/${slug(s)}/`
   const feesHasSource = feesSectionStatesSource(s)
   const body = `<h1>${esc(s.name)}</h1>
-<p class="note">آخر مراجعة: ${reviewDate(s) ? esc(dmy(reviewDate(s))) : 'مش مسجلة على الصفحة دي'}</p>
-${dateFacts(s)}
+<p class="note">آخر مراجعة: ${reviewDate(s) ? esc(dmy(reviewDate(s))) : 'مش مسجلة على الصفحة دي'}</p>${dateFacts(s)}
 <p class="card"><strong>مرجع أولي، مش تأكيد حالي:</strong> بعض الأوراق والخطوات من بيانات قديمة أو جزئية. تأكد من الجهة المختصة قبل تجهيز الأوراق أو دفع أي مبلغ. تاريخ إنشاء الصفحة مش تاريخ تحقق جديد من كل بند.</p>
 ${s.online ? `<p>${esc(s.online)}</p>` : ''}
 ${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : `<p>لم تُدرج الجهة الأوراق المطلوبة في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
