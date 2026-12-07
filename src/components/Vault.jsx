@@ -663,7 +663,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       </div>
     })}
 
-    {!docs.length&&!adding&&<div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">{en?'Vault is empty. Tap "Add Document" to safely store your ID or papers on this device.':'الخزنة فاضية. اضغط "إضافة مستند" لحفظ بطاقتك أو أوراقك على جهازك بأمان.'}</div>}
+    {!docs.length&&!adding&&<div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">{en?'Vault is empty. Tap "Add Document" to safely store your ID or papers on this device.':'الخزنة فاضية. اضغط «إضافة مستند» لحفظ بطاقتك أو أوراقك على جهازك بأمان.'}</div>}
 
     {view&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={()=>setView(null)}>
       <div ref={viewPanelRef} role="dialog" aria-modal="true" aria-label="عرض المستند" tabIndex={-1} className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3" onClick={e=>e.stopPropagation()}>

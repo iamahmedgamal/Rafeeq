@@ -21,6 +21,12 @@ const outDir = path.join(here, 'out')
 const pagePath = path.resolve(root, arg('--out', 'public/licences/index.html'))
 const check = process.argv.includes('--check')
 
+// The install push closes the page, after the last attribution: same card, same sentence and the
+// same button as the generated service pages (scripts/gen-seo.mjs), so the one page a reader reaches
+// from a credit link still offers the app without interrupting the list of credits.
+const APK_URL = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk'
+const PUSH_LINE = 'في التطبيق باقي الخدمات، وبيشتغل من غير إنترنت.'
+
 const STATUSES = ['trademark', 'public-domain']
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
@@ -106,6 +112,7 @@ ul.files li{margin:2px 0;word-break:break-all}
 a{color:#0B6B63}
 h2.sec{font-size:18px;margin:34px 0 10px}
 pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:12px;direction:ltr;text-align:left;max-height:320px;overflow:auto}
+.cta{display:inline-block;background:#168B78;color:#fff;border-radius:14px;padding:10px 22px;text-decoration:none;font-weight:700}
 .foot{margin-top:30px;font-size:12px;color:#6B7C7A}
 </style>
 </head>
@@ -145,7 +152,11 @@ ${files}
 <p class="credit">${esc(s.text.ar)}<span class="en">${esc(s.text.en)}</span></p>
 </div>`)
   }
-  p.push(`<p class="foot">${esc(data.app.nameAr || data.app.name)} ${esc(data.app.version)} (build ${esc(data.app.build)}) · تم التوليد في ${esc(data.generated)} من ${esc(path.basename(dataPath))}</p>
+  p.push(`<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p>${PUSH_LINE}</p><a class="cta" href="${APK_URL}" rel="noopener">حمّل التطبيق</a></div>`)
+  // No stored date in this line: it would be true on the day it was written and quietly false after,
+  // and a wall-clock date here would turn `--check` red every day after generation. The version and
+  // build above are the ones this page was actually generated against.
+  if (stamp) p.push(`<p class="foot">${stamp}</p>
 </div>
 </body>
 </html>
@@ -176,6 +187,17 @@ function renderMd(data) {
 }
 
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'))
+
+// The page names the build it was generated against, read from public/version.json at generation time.
+// A version stored in licences.json goes stale the day after it is written and the page keeps printing
+// it as fact; this page is public, so the number has to come from the file the build itself uses.
+// A field that cannot be resolved is left out, never guessed: no version.json, no version in the line.
+const versionPath = path.resolve(root, 'public/version.json')
+const buildInfo = (() => { try { return JSON.parse(fs.readFileSync(versionPath, 'utf8')) } catch { return {} } })()
+if (buildInfo.version) data.app.version = buildInfo.version
+if (buildInfo.build) data.app.build = buildInfo.build
+else if (buildInfo.version) data.app.build = ''
+const stamp = buildInfo.version ? `${esc(data.app.nameAr || data.app.name)} ${esc(buildInfo.version)}${buildInfo.build ? ` (build ${esc(buildInfo.build)})` : ''}` : ''
 validate(data, path.relative(root, dataPath))
 const html = renderHtml(data)
 const md = renderMd(data)
