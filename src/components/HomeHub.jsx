@@ -168,6 +168,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const famMeds=HEALTH_FEATURES?ls.getJson('rfq_fam_meds',[]):[]
   const famMembers=HEALTH_FEATURES?ls.getJson('rfq_fam_members',[]):[]
   const nextMed=HEALTH_FEATURES&&sectionActive('family')&&Array.isArray(famMeds)?famMeds.find(m=>(m.taken||0)<(m.total||1)):null
+  // بيتك: the members the app actually holds. With no members there is no face stack, and the family tile
+  // stays in the grid instead, so the section is never an empty decoration.
+  const famList=(HEALTH_FEATURES&&Array.isArray(famMembers)?famMembers:[]).filter(m=>m&&String(m.name||'').trim())
+  const showFamily=HEALTH_FEATURES&&sectionActive('family')&&famList.length>0&&!editOrder
   const wird=worshipActive?readWirdResume():null
   const savedTrips=ls.getJson('rfq_trips',[])
   const nextTrip=sectionActive('services')&&Array.isArray(savedTrips)&&savedTrips.length?savedTrips[0]:null
@@ -207,12 +211,19 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const todayHijri=calendar?.find?.(d=>d?.dateKey===todayKey)?.hijri||(pt?.dateKey===todayKey?pt?.hijri:'')
   const hijriToday=todayHijri?hijriApiToWords(todayHijri):hijriWords(new Date(),homeZone)
   const align=lang==='en'?'text-left':'text-right'
+  // Every control on this screen answers a press with the same named answer: 120ms on
+  // cubic-bezier(.2,.7,.3,1), a small press-in. Written at the element that uses it so the duration and the
+  // curve are readable in the code and not only inside a stylesheet class name.
+  const TAP='transition-[transform,background-color,border-color,color] duration-[120ms] ease-[cubic-bezier(.2,.7,.3,1)] active:scale-[.97]'
+  // The screen is not still: the dot beside «الصلاة الجاية» pulses on its own, and the countdown and the bar
+  // under it move with the minute tick this component already runs. Nothing new is scheduled here; the only
+  // thing added is the pulse, and it is an animation, so the reduced-motion rules in index.css switch it off.
 
   return <div className="rf-home space-y-4">
     {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
     <section className="rf-home-intro space-y-3">
       <div className="px-0.5">
-        <div className="flex items-center justify-between gap-2"><p className="text-[11px] font-medium text-slate-500/80 dark:text-slate-400/80">{todayStr}</p>{hijriToday&&<p data-testid="home-hijri-date" className="text-[11px] font-medium text-slate-500/80 dark:text-slate-400/80">{hijriToday}</p>}</div>
+        <div className="flex items-center justify-between gap-2"><p className="text-[12px] font-medium text-slate-500/80 dark:text-slate-400/80">{todayStr}</p>{hijriToday&&<p data-testid="home-hijri-date" className="text-[12px] font-medium text-slate-500/80 dark:text-slate-400/80">{hijriToday}</p>}</div>
         <h2 className="overflow-hidden whitespace-nowrap text-[clamp(15px,5.2vw,18px)] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
         <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك.'}</p>
       </div>
@@ -222,68 +233,59 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     {/* Compact Today Card */}
     <div className="space-y-2">
       {(sectionActive('worship')||nextVac||nextMed||nextTrip)&&<section aria-label="النهارده" className="rf-today overflow-hidden rounded-[20px] bg-nile text-white shadow-sm">
-        {sectionActive('worship')&&<button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-tap block w-full px-4 py-3 '+align}>
-          <div className="flex items-center justify-between gap-2 text-xs text-white/75">
-            <span className="font-medium">{np?'الصلاة الجاية':'مواقيت الصلاة'}{prayerPlace?` · ${prayerPlace}`:''}</span>
-            <span className="flex items-center gap-1">
-              <Chev size={14} className="text-white/60"/>
-            </span>
+        {sectionActive('worship')&&<button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-tap '+TAP+' block w-full px-4 py-3.5 '+align}>
+          <div className="flex items-center gap-2 text-[13px] text-white/75">
+            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-brass"/>
+            <span className="min-w-0 truncate font-medium">{np?'الصلاة الجاية':'مواقيت الصلاة'}{prayerPlace?` · ${prayerPlace}`:''}</span>
           </div>
           {np
-            ?<div className="mt-1 flex items-baseline justify-between gap-2">
-              <p className="shrink-0 whitespace-nowrap text-[19px] font-extrabold leading-none min-[360px]:text-[21px]">{np.label}{npDay?<span className="ms-1 align-baseline text-[11px] font-normal text-white/80">{npDay}</span>:null}</p>
-              <span className="shrink-0 whitespace-nowrap text-[11px] text-white/80 rf-num min-[360px]:text-xs">{remainingAr((hrs||0)*60+mins)}</span>
-              <p className="shrink-0 text-[19px] font-extrabold leading-none rf-num whitespace-nowrap min-[360px]:text-[21px]">{formatPrayerTime(np.time,lang)}</p>
+            ?<div className="mt-1.5 flex items-end justify-between gap-3">
+              <div className="min-w-0 pb-1">
+                <p className="text-[15px] font-bold leading-tight text-white/90">{np.label}{npDay?<span className="ms-1 text-[13px] font-normal text-white/65">{npDay}</span>:null}</p>
+                <p className="mt-0.5 truncate text-[13px] leading-tight text-white/70">{remainingAr((hrs||0)*60+mins)}</p>
+              </div>
+              <p className="shrink-0 whitespace-nowrap text-[40px] font-bold leading-[44px] rf-num">{formatPrayerTime(np.time,lang)}</p>
             </div>
             :<p className="mt-1 text-[15px] font-bold">{t('tapForPrayer')}</p>}
-          {fr&&<p data-testid="home-fasting-reminder" className="mt-2 text-[11px] font-bold text-brass">{fr.title} · {fr.detail}</p>}
-          {np&&prayerProgress&&<div className="mt-3" role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct}>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
+          {fr&&<p data-testid="home-fasting-reminder" className="mt-2 text-[12px] font-bold text-brass">{fr.title} · {fr.detail}</p>}
+          {np&&prayerProgress&&<div className="mt-2.5" role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct}>
+            <div className="h-1 w-full overflow-hidden rounded-full bg-white/25">
               <div className="h-full rounded-full bg-brass transition-[width] duration-500" style={{width:`${100-prayerProgress.pct}%`}}/>
             </div>
           </div>}
         </button>}
-        {((HEALTH_FEATURES&&(nextVac||nextMed))||nextTrip)&&<div className="divide-y divide-white/10 border-t border-white/10 bg-black/15">
-          {HEALTH_FEATURES&&nextVac&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
-            <Syringe size={14} className="shrink-0 text-brass"/>
-            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">{nextVac.monthsLeft<=1?'تطعيم قرّب ميعاده':`التطعيم القادم (بعد ${nextVac.monthsLeft} شهور)`} <span className="text-xs font-normal text-white/70">· {nextVac.member}</span></span>
-            <Chev size={13} className="shrink-0 text-white/50"/>
-          </button>}
-          {HEALTH_FEATURES&&nextMed&&<button onClick={()=>openPortal('family')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
-            <Pill size={14} className="shrink-0 text-mint"/>
-            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">ميعاد دوا <span className="text-xs font-normal text-white/70">· {nextMed.name} ({nextMed.dose})</span></span>
-            <Chev size={13} className="shrink-0 text-white/50"/>
-          </button>}
-          {nextTrip&&<button onClick={()=>openPortal('services')} className={'rf-tap flex w-full items-center gap-2.5 px-4 py-2 '+align}>
-            <FileText size={14} className="shrink-0 text-brass"/>
-            <span className="min-w-0 flex-1 truncate text-[12px] font-semibold">مشوار قادم{nextTrip.name?<span className="text-xs font-normal text-white/70"> · {nextTrip.name}</span>:''}</span>
-            <Chev size={13} className="shrink-0 text-white/50"/>
-          </button>}
-        </div>}
+        {(()=>{const notes=[]
+          if(HEALTH_FEATURES&&nextVac)notes.push({k:'vac',icon:<Syringe size={13} className="shrink-0 text-brass"/>,label:nextVac.monthsLeft<=1?'تطعيم قرّب ميعاده':`تطعيم بعد ${nextVac.monthsLeft} شهور`,sub:nextVac.member,go:()=>openPortal('family')})
+          if(HEALTH_FEATURES&&nextMed)notes.push({k:'med',icon:<Pill size={13} className="shrink-0 text-mint"/>,label:'ميعاد دوا',sub:nextMed.name,go:()=>openPortal('family')})
+          if(nextTrip)notes.push({k:'trip',icon:<FileText size={13} className="shrink-0 text-brass"/>,label:'مشوار قادم',sub:nextTrip.name||'',go:()=>openPortal('services')})
+          if(!notes.length)return null
+          return <div className="flex flex-wrap gap-1.5 border-t border-white/10 bg-black/15 px-3 py-2.5">{notes.map(n=><button key={n.k} type="button" onClick={n.go} className={'rf-tap '+TAP+' inline-flex min-h-[32px] min-w-0 items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[12px] font-semibold text-white/90'}><span className="flex shrink-0">{n.icon}</span><span className="truncate">{n.label}</span>{n.sub?<span className="truncate text-white/55">· {n.sub}</span>:null}</button>)}</div>})()}
       </section>}
 
       {/* Weather and clearly sourced indicative exchange snapshot. */}
-      {(abroadActive&&fx?.rates?.USD)&&<div className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-xs font-bold shadow-sm dark:border-night-line dark:bg-night-2">
-        {weather
-          ?<span className="flex min-w-0 items-center gap-1.5 text-nile dark:text-slate-200">
-            <CloudSun size={14} className="shrink-0 text-brand"/>
-            <span className="truncate">{weather.city}: <span className="rf-num" dir="ltr">{weather.temp}°C</span><span className="hidden min-[400px]:inline"> · {weather.label}</span></span>
-          </span>
-          :<span/>}
-        {sectionActive('abroad')&&fx?.rates?.USD&&<button data-testid="home-fx-original" type="button" onClick={()=>openPortal('abroad',{section:'currency'})} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-mint-wash px-2 py-0.5 text-brand dark:bg-brand/20 dark:text-mint" dir="ltr">
-          <DollarSign size={11}/>1 USD = {exchangeRateLabel(fx.rates.USD)} ج.م
+      {(abroadActive&&fx?.rates?.USD)&&<div className="flex flex-wrap items-center gap-2">
+        {weather&&<div className="flex items-center gap-2 rounded-2xl border border-line bg-white px-3 py-1.5 dark:border-night-line dark:bg-night-2">
+          <CloudSun size={15} className="shrink-0 text-brand"/>
+          <span className="rf-num text-[19px] font-bold leading-none text-nile dark:text-white" dir="ltr">{weather.temp}°</span>
+          <span className="min-w-0"><span className="block truncate text-[13px] font-bold leading-tight text-nile dark:text-slate-200">{weather.city}</span><span className="block truncate text-[12px] leading-tight text-slate-500 dark:text-slate-400">{weather.label}</span></span>
+        </div>}
+        {sectionActive('abroad')&&fx?.rates?.USD&&<button data-testid="home-fx-original" type="button" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-tap '+TAP+' flex items-center gap-1.5 rounded-2xl border border-line bg-white px-3 py-1.5 dark:border-night-line dark:bg-night-2'} dir="ltr">
+          <DollarSign size={12} className="shrink-0 text-brand"/>
+          <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400">1 USD =</span>
+          <span className="rf-num text-[15px] font-bold leading-none text-nile dark:text-white">{exchangeRateLabel(fx.rates.USD)}</span>
+          <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400">ج.م</span>
         </button>}
       </div>}
     </div>
 
-    {wird&&!editOrder&&<button type="button" data-testid="wird-resume" onClick={()=>openPortal('worship',{sub:'quran',page:wird.page})} className="rf-tap flex w-full items-center justify-between gap-2 rounded-2xl border border-line bg-white px-3.5 py-3 text-right dark:border-night-line dark:bg-night-2">
-      <span className="min-w-0"><span className="block text-sm font-extrabold text-nile dark:text-white">كمّل وردك</span><span className="block truncate text-xs text-slate-500 dark:text-slate-400">{wirdResumeLabel(wird)}{wird.audio&&wird.audio.page===wird.page?` · آخر تلاوة آية ${wird.audio.ayah}`:''}</span></span>
-      <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
+    {wird&&!editOrder&&<button type="button" data-testid="wird-resume" onClick={()=>openPortal('worship',{sub:'quran',page:wird.page})} className={'rf-tap '+TAP+' flex w-full items-center gap-3 rounded-[20px] border border-line bg-white px-3 py-2.5 text-start dark:border-night-line dark:bg-night-2'}>
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><span className="rf-num text-[19px] font-bold leading-none">{wird.page}</span></span>
+      <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold leading-tight text-nile dark:text-white">كمّل وردك</span><span className="mt-0.5 block truncate text-[12px] leading-tight text-slate-500 dark:text-slate-400">{wirdResumeLabel(wird)}{wird.audio&&wird.audio.page===wird.page?` · آخر تلاوة آية ${wird.audio.ayah}`:''}</span></span>
     </button>}
 
-    {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<section className="rounded-2xl border border-line bg-white p-3 text-sm dark:bg-night-2">
-      {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className="min-h-11 w-full text-start font-bold text-brand dark:text-mint">{lang==='en'?live.banner.textEn:live.banner.text}</button>:<p>{lang==='en'?live.banner.textEn:live.banner.text}</p>}
-    </section>}
+    {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<div className="flex">
+      {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className={'rf-tap '+TAP+' inline-flex min-h-11 max-w-full items-center gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-start text-[13px] font-bold text-brand dark:border-night-line dark:bg-night-2 dark:text-mint'}>{lang==='en'?live.banner.textEn:live.banner.text}<Chev size={15} className="shrink-0"/></button>:<p className="rounded-2xl border border-line bg-white px-3.5 py-2 text-sm dark:border-night-line dark:bg-night-2">{lang==='en'?live.banner.textEn:live.banner.text}</p>}
+    </div>}
 
     <section className="space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
@@ -319,10 +321,23 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 </button>
                 {c.id==='expenses'&&<div className="px-3 pb-3"><button type="button" onClick={onAddExpense} className="rf-tap inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 text-xs font-bold text-white"><Plus size={15}/>سجّل مصروف</button></div>}
               </div>})}</div>
-              {rest.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{rest.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[86px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-3 text-center dark:border-night-line dark:bg-night-2">
+              {(()=>{const tiles=showFamily?rest.filter(c=>c.id!=='family'):rest;return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[86px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-3 text-center dark:border-night-line dark:bg-night-2">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={22}/></span>
-                <span className="text-xs font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
-              </button>})}</div>}
+                <span className="text-[12px] font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+              </button>})}</div>})()}
+              {showFamily&&<section aria-label="بيتك" className="rounded-[20px] border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h2 className="text-[15px] font-bold text-nile dark:text-white">بيتك</h2>
+                  <span className="text-[13px] text-slate-500 dark:text-slate-400">{famList.length} أفراد</span>
+                </div>
+                <div className="mt-2.5 flex items-end justify-between gap-3">
+                  <div className="flex items-center">
+                    {famList.slice(0,3).map((m,i)=><span key={i} className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-mint-wash text-[13px] font-bold text-brand dark:border-night-2 dark:bg-brand/20 dark:text-mint" style={{marginInlineStart:i?-8:0}}>{String(m.name).trim().charAt(0)}</span>)}
+                    {famList.length>3&&<span className="grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-slate-100 text-[13px] font-bold text-slate-500 dark:border-night-2 dark:bg-night-line dark:text-slate-300" style={{marginInlineStart:-8}}>+{famList.length-3}</span>}
+                  </div>
+                  {nextMed&&<button type="button" onClick={()=>openPortal('family')} className={'rf-tap '+TAP+' flex min-w-0 items-center gap-2 rounded-full bg-mint-wash px-3 py-1.5 text-[15px] font-bold text-brand dark:bg-brand/15 dark:text-mint'}><span className="truncate">جرعة · {nextMed.name}</span></button>}
+                </div>
+              </section>}
             </>})()
           ):(
           <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
