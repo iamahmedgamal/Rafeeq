@@ -50,10 +50,16 @@ function isPrayerTile(el) {
   return !!grid && grid.querySelectorAll('button').length >= 5;
 }
 
+// A control that fires its own haptic sets data-m-haptic="self". One press must not
+// buzz twice, so this runtime leaves the haptic to the screen that owns the action.
+function ownsHaptic(el) {
+  return !!(el && el.closest && el.closest('[data-m-haptic="self"]'));
+}
+
 function prayerDone(el) {
   if (!motionOn() || el.hasAttribute('data-m-done')) return;
   mark(el, 'data-m-done', 700);
-  vibrate(12);
+  if (!ownsHaptic(el)) vibrate(12);
   const counter = findCounter(el);
   if (counter) mark(counter, 'data-m-roll', 700);
 }
@@ -95,7 +101,7 @@ function afterAction(el) {
     prayerDone(el);
   } else if (el.getAttribute && el.getAttribute('aria-pressed') === 'true') {
     mark(el, 'data-m-done', 700);
-    vibrate(10);
+    if (!ownsHaptic(el)) vibrate(10);
   }
   tagNumbers(document);
 }
