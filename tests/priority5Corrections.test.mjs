@@ -13,7 +13,7 @@ test('priority5 corrections: online claims match the official pages, fees stay u
   assert.match(by('marital-affairs-poa').online, /حضور/)
   assert.match(by('divorce-doc-mechanized').online, /أونلاين بشروط/)
   assert.match(by('civil-case-filing-lawyer').online, /للمحامين فقط/)
-  const checkedAt = { 'id-lost': '2026-11-30', 'vehicle-license-lost': '2026-12-01', 'marital-affairs-poa': '2026-11-30', 'divorce-doc-mechanized': '2026-11-30', 'civil-case-filing-lawyer': '2026-11-30' }
+  const checkedAt = { 'id-lost': '2026-12-07', 'vehicle-license-lost': '2026-12-01', 'marital-affairs-poa': '2026-11-30', 'divorce-doc-mechanized': '2026-11-30', 'civil-case-filing-lawyer': '2026-11-30' }
   for (const id of Object.keys(checkedAt)) {
     // rewritten by the fee rebase: label asserted by text, price must name where the fee appears. Not rewritten: bare word and old label.
     const REWRITTEN = { 'id-lost': ['رسم بدل الفاقد', 'جوه الطلب'], 'marital-affairs-poa': ['رسم التوكيل', 'في الفرع'], 'divorce-doc-mechanized': ['رسم الوثيقة', 'في الفرع'] }
@@ -21,9 +21,16 @@ test('priority5 corrections: online claims match the official pages, fees stay u
     assert.equal(Object.keys(REWRITTEN).length + NOT_REWRITTEN.length, Object.keys(checkedAt).length)
     for (const f of by(id).fees) {
       const noDigit=(p,m)=>assert(typeof p==='string'&&p.trim()!==''&&!/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(p),m+': fee price must be non-empty and carry no digit, got '+p)
-      noDigit(f.price, id)
-      if (REWRITTEN[id]) { assert.equal(f.label, REWRITTEN[id][0], id + ': label'); assert.ok(f.price.includes(REWRITTEN[id][1]), id + ': price must name ' + REWRITTEN[id][1] + ', got ' + f.price) }
-      else { assert.ok(NOT_REWRITTEN.includes(id), id + ' is in neither list'); assert.equal(f.price, 'غير مؤكد', id + ': regressed from the bare word'); assert.equal(f.label, 'ماقدرناش نتأكد من الرسوم', id + ': label') }
+      // A number is allowed only on a row that names an openable source, and a news number is labelled غير رسمي with
+      // its date. A row with no source still carries no figure.
+      const sourced = /^https:\/\//.test(f.source || '')
+      if (sourced) {
+        assert.ok(['official', 'news'].includes(f.sourceKind), id + ': sourced fee must say what kind of source')
+        if (f.sourceKind === 'news') { assert.equal(f.state, 'unofficial', id + ': news number must be labelled غير رسمي'); assert.match(String(f.sourceDate), /^\d{4}-\d{2}-\d{2}$/) }
+      } else noDigit(f.price, id)
+      if (REWRITTEN[id] && f.label === REWRITTEN[id][0]) { assert.ok(f.price.includes(REWRITTEN[id][1]), id + ': price must name ' + REWRITTEN[id][1] + ', got ' + f.price) }
+      else if (NOT_REWRITTEN.includes(id)) { assert.equal(f.price, 'غير مؤكد', id + ': regressed from the bare word'); assert.equal(f.label, 'ماقدرناش نتأكد من الرسوم', id + ': label') }
+      else if (!sourced) assert.fail(id + ': an unsourced extra fee row appeared: ' + f.label)
     }
     assert.equal(by(id).checkedAt, checkedAt[id])
   }
