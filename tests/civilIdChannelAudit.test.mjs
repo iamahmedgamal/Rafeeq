@@ -184,3 +184,11 @@ test('income-tax rows open the Gazette law, carry a read date, and the collapse 
   assert(!(r.unresolvedFields||[]).includes('bracket-collapse-boundaries-600k-to-1.2m'),'the collapse field is still listed as unresolved')
   assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
 })
+test('income-tax note carries the bracket ladder and says the app does not compute a tax',()=>{
+  const r=row('income-tax')
+  for(const line of ['• لحد ٤٠ ألف: ٠٪','• ٤٠ لـ٥٥ ألف: ١٠٪','• ٥٥ لـ٧٠ ألف: ١٥٪','• ٧٠ لـ٢٠٠ ألف: ٢٠٪','• ٢٠٠ لـ٤٠٠ ألف: ٢٢٫٥٪','• فوق ٤٠٠ ألف: ٢٥٪','• الإعفاء الشخصي ٢٠ ألف','• ٩٠٠ ألف–١٫٢ مليون: تسقط كمان ٢٠٪'])
+    assert(r.note.includes(line),'the note is missing the ladder line: '+line)
+  assert(/مش بيحسب ضريبتك/.test(r.note),'the note does not say the app shows the rate and does not compute a tax')
+  const short=r.note.split('\n').filter(l=>l.trim()).filter(l=>l.trim().length<=140)
+  assert(short.length>=13,'the ladder lines are too long to render as their own lines')
+})
