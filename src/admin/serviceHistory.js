@@ -1,7 +1,12 @@
 import {validServiceRequestCases} from '../utils/serviceRequestCases.js'
 import {sameService,validServiceEditorRow} from './serviceEditor.js'
 export function serviceHistoryEntry({serviceId,before,after,action,by,archivedAt}){
- if(!serviceId||!['save','delete','restore'].includes(action)||!validServiceEditorRow(before)||!validServiceEditorRow(after))throw Error('Invalid service history')
+ if(!serviceId||!['save','delete','restore'].includes(action))throw Error('Invalid service history')
+ // A delete archives the record as it stands, so it must not demand that the record be editable. The records that most
+ // need discarding are the ones the editor already refuses - a price-less row with no sentence, an older shape - and
+ // refusing to archive those is what left two drafts stuck in the panel with nothing able to remove them.
+ const ok=action==='delete'?(before===null||typeof before==='object'&&!Array.isArray(before)):validServiceEditorRow(before)&&validServiceEditorRow(after)
+ if(!ok)throw Error('Invalid service history')
  return {schemaVersion:1,serviceId,before:before??null,after:after??null,action,by,archivedAt}
 }
 export function serviceRestoreSnapshot(entry){

@@ -85,3 +85,13 @@ test('a record that already holds a verdict row can still be saved or deleted', 
   assert.equal(validServiceEditorRow({...stored,fees:[{label:'بلا سعر وبلا حكم'}]}),false)
   assert.equal(validServiceEditorRow({...stored,fees:[{price:'42'}]}),false)
 })
+
+test('a record the editor cannot read can still be discarded', () => {
+  // The two records that had to be discarded held price-less rows with a note and no sentence - a shape the editor
+  // refuses to edit on purpose. Discarding must still work: it archives the record as it stands.
+  const odd={id:'criminal-record',name:'صحيفة الحالة الجنائية',fees:[{label:'مميكنة',price:'70'},{label:'ورقية عاجلة',state:'conflict',sourceNote:'تعارض في المصادر'}]}
+  assert.equal(validServiceEditorRow(odd),false)
+  assert.equal(serviceHistoryEntry({serviceId:'criminal-record',before:odd,after:null,action:'delete',by:'owner'}).before,odd)
+  assert.throws(()=>serviceHistoryEntry({serviceId:'criminal-record',before:odd,after:odd,action:'save',by:'owner'}),/Invalid service history/)
+  assert.throws(()=>serviceHistoryEntry({serviceId:'',before:odd,after:null,action:'delete',by:'owner'}),/Invalid service history/)
+})
