@@ -2,8 +2,10 @@ import { dmyTime } from './utils/dateFormat.js'
 import OsmSourceReview from './admin/OsmSourceReview'
 import { useEffect, useRef, useState } from 'react'
 import { Activity, AlertTriangle, Clock, Play, ShieldCheck, ToggleLeft, ToggleRight } from 'lucide-react'
-import { collection, getDocsFromServer, limit, orderBy, query, startAfter, documentId } from 'firebase/firestore'
-import { db } from './firebase'
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, setDoc, startAfter, documentId, serverTimestamp } from 'firebase/firestore'
+import { auth, db } from './firebase'
+import { readAdminSource, sourceMessage } from './admin/sourceStatus'
+import { AUTOMATION_JOBS_CACHE_KEY, jobsKnown, jobsMapFrom, jobsPayload } from './admin/automationJobsStore'
 import { adminApi } from './admin/api'
 import { Button, Empty, PageHeader } from './admin/ui'
 import {IMPLEMENTED_AUTOMATION_JOBS,MANUAL_ONLY_AUTOMATION_JOBS} from './utils/automationJobs'
@@ -13,13 +15,17 @@ import { AUTOMATION_JOBS, runDeterministicWatchdog, VERIFIED_PORTAL_SOURCES as V
 import { dmy } from './utils/dateFormat.js'
 
 export default function AdminAutomation({ setMsg,canReviewCommunity=false,canReviewSchools=false }) {
+  // The server copy under settings/automationJobs is the truth. This local value is only the last thing this browser
+  // saw: it fills the cards while the read is in flight, and it is labelled as unconfirmed once the read fails.
   const [jobsState, setJobsState] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('rfq_admin_auto_jobs') || '{}')
+      return JSON.parse(localStorage.getItem(AUTOMATION_JOBS_CACHE_KEY) || '{}')
     } catch {
       return {}
     }
   })
+  const [jobsSource, setJobsSource] = useState('loading')
+  const [jobsSave, setJobsSave] = useState('idle')
   const [runs, setRuns] = useState([])
   const [historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false)
   const [historyState, setHistoryState] = useState('loading')
@@ -52,19 +58,57 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
     return()=>{historyRevision.current++}
   }, [])
 
-  const toggleJob = id => {
+  const jobsReads=useRef(0)
+  const loadJobs = () => {
+    const ticket=++jobsReads.current
+    setJobsSource('loading')
+    readAdminSource(async()=>{
+      const snap=await getDocFromServer(doc(db,'settings','automationJobs'))
+      return jobsMapFrom(snap.exists()?snap.data():null)
+    }).then(result=>{
+      if(ticket!==jobsReads.current)return
+      setJobsSource(result.state)
+      // An empty answer is a real answer: no flags stored means every job is on, not that the cache should win.
+      const value = result.state==='ready' ? result.value : result.state==='empty' ? {} : null
+      if(value){setJobsState(value);try{localStorage.setItem(AUTOMATION_JOBS_CACHE_KEY,JSON.stringify(value))}catch{}}
+    })
+  }
+
+  useEffect(()=>{
+    loadJobs()
+    return()=>{jobsReads.current++}
+  },[])
+
+  const toggleJob = async id => {
     if(operationLock.current)return
+    if(!jobsKnown(jobsSource)){
+      setMsg?.('مفاتيح التشغيل ما اتحمّلتش من الخادم، فمينفعش تتغيّر من هنا دلوقتي. اضغط «إعادة قراءة مفاتيح التشغيل».')
+      return
+    }
     const cur = jobsState[id]?.enabled !== false
     const next = {
       ...jobsState,
       [id]: { ...(jobsState[id] || {}), enabled: !cur }
     }
+    // Optimistic: the card flips now, the server copy is written behind it, and a refused write flips it back.
     setJobsState(next)
-    try { localStorage.setItem('rfq_admin_auto_jobs', JSON.stringify(next)) } catch {}
+    try { localStorage.setItem(AUTOMATION_JOBS_CACHE_KEY, JSON.stringify(next)) } catch {}
+    setJobsSave('saving')
+    try {
+      await setDoc(doc(db,'settings','automationJobs'),{...jobsPayload(next),updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||''},{merge:true})
+      setJobsSave('saved')
+      setMsg?.(`اتحفظ «${AUTOMATION_JOBS.find(job=>job.id===id)?.name||id}» ${next[id].enabled?'مفعّل':'متوقف'} في إعدادات الخادم.`)
+    } catch {
+      const reverted = { ...next, [id]: { ...(next[id] || {}), enabled: cur } }
+      setJobsState(reverted)
+      try { localStorage.setItem(AUTOMATION_JOBS_CACHE_KEY, JSON.stringify(reverted)) } catch {}
+      setJobsSave('error')
+      setMsg?.('التغيير ما اتحفظش في إعدادات الخادم، فرجعنا للحالة الأخيرة المعروفة. جرّب تاني، ولو اتكرر راجع صلاحية الإعدادات.')
+    }
   }
 
   const executeJobNow = async job => {
-    if(operationLock.current||(job.id==='community_moderation'&&!canReviewCommunity)||(job.id==='school_sync'&&!canReviewSchools)||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)||jobsState[job.id]?.enabled===false)return
+    if(operationLock.current||(job.id==='community_moderation'&&!canReviewCommunity)||(job.id==='school_sync'&&!canReviewSchools)||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)||!jobsKnown(jobsSource)||jobsState[job.id]?.enabled===false)return
     operationLock.current=true;setBusyJob(job.id)
     try {
       const response = await adminApi('/api/automation', { action: 'run_job', jobId: job.id })
@@ -90,7 +134,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
         }
       }
       setJobsState(next)
-      try { localStorage.setItem('rfq_admin_auto_jobs', JSON.stringify(next)) } catch {}
+      try { localStorage.setItem(AUTOMATION_JOBS_CACHE_KEY, JSON.stringify(next)) } catch {}
 
       if (response.logged) await loadRuns()
 
@@ -109,8 +153,8 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
 
   return (
     <div className="space-y-4">
-      <PageHeader title="الأتمتة" subtitle="المدعوم: فحص البيانات المحلية وإعدادات المنظومة، وعينة استخدام المساعد والمجتمع والمدارس، وفحص يدوي محدود لوصول ثلاث صفحات عامة. الباقي غير منفّذ. مفاتيح التشغيل تخص المتصفح ده، مش تعطيل جدول الخادم."
-        actions={<Button onClick={() => executeJobNow(AUTOMATION_JOBS[0])} disabled={!!busyJob || jobsState.data_watchdog?.enabled===false}>تشغيل فحص جودة البيانات</Button>} />
+      <PageHeader title="الأتمتة" subtitle="المدعوم: فحص البيانات المحلية وإعدادات المنظومة، وعينة استخدام المساعد والمجتمع والمدارس، وفحص يدوي محدود لوصول ثلاث صفحات عامة. الباقي غير منفّذ. مفاتيح التشغيل بتتحفظ في إعدادات الخادم (settings/automationJobs) وبتظهر بنفس الحالة على كل الأجهزة، مش تعطيل لجدول الخادم."
+        actions={<Button onClick={() => executeJobNow(AUTOMATION_JOBS[0])} disabled={!!busyJob || !jobsKnown(jobsSource) || jobsState.data_watchdog?.enabled===false}>تشغيل فحص جودة البيانات</Button>} />
       <OsmSourceReview/>
       {lastReport && <section className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-live="polite">
         <h2 className="text-sm font-bold">{AUTOMATION_JOBS.find(job=>job.id===lastReport.jobId)?.name}</h2>
@@ -126,9 +170,17 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
       </section>}
 
       {/* Manual job controls */}
+      <section data-testid="automation-jobs-source" aria-live="polite" className="rounded-2xl border border-line bg-white p-4 text-xs dark:border-night-line dark:bg-night-2">
+        {jobsKnown(jobsSource)
+          ? <p className="text-slate-600 dark:text-slate-300">مفاتيح التشغيل محمّلة من إعدادات الخادم (settings/automationJobs)، وأي تغيير بيتحفظ فيها.{jobsSave==='saving'?' جاري الحفظ…':jobsSave==='saved'?' آخر تغيير اتحفظ.':jobsSave==='error'?' آخر تغيير ما اتحفظش.':''}</p>
+          : jobsSource==='loading'
+            ? <p role="status" className="text-slate-600 dark:text-slate-300">جاري تحميل مفاتيح التشغيل من الخادم… الحالة الظاهرة تحت من ذاكرة المتصفح ولسه مش مؤكدة.</p>
+            : <div role="alert" className="space-y-1"><p className="font-bold text-amber-900 dark:text-amber-100">تعذر تحميل مفاتيح التشغيل من الخادم: {sourceMessage(jobsSource)}. الحالة الظاهرة تحت محفوظة على المتصفح ده ومش مؤكدة، والتغيير متوقف لحد ما القراءة تنجح.</p><button type="button" className="font-bold text-brand underline" onClick={loadJobs}>إعادة قراءة مفاتيح التشغيل</button></div>}
+      </section>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {AUTOMATION_JOBS.map(job => {
           const st = jobsState[job.id] || {}
+          const known = jobsKnown(jobsSource)
           const enabled = st.enabled !== false
           const isRunning = busyJob === job.id
           const denied=job.id==='community_moderation'&&!canReviewCommunity||job.id==='school_sync'&&!canReviewSchools
@@ -139,14 +191,14 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                   <h3 className="text-sm font-extrabold text-nile dark:text-white">{job.name}</h3>
                   <button
                     type="button"
-                    disabled={!!busyJob||denied||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
+                    disabled={!!busyJob||denied||!known||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
                     onClick={() => toggleJob(job.id)}
                     className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                      enabled ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-600 dark:bg-night dark:text-slate-400'
+                      known && enabled ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-600 dark:bg-night dark:text-slate-400'
                     }`}
                   >
-                    {enabled ? <ToggleRight size={14} /> : <ToggleLeft size={14} />}
-                    <span>{!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?(MANUAL_ONLY_AUTOMATION_JOBS.has(job.id)?'يدوي فقط':'غير منفّذ'):enabled ? 'الزر متاح' : 'الزر متوقف'}</span>
+                    {known && enabled ? <ToggleRight size={14} /> : <ToggleLeft size={14} />}
+                    <span>{!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)?(MANUAL_ONLY_AUTOMATION_JOBS.has(job.id)?'يدوي فقط':'غير منفّذ'):!known?'الحالة غير معروفة':enabled ? 'الزر متاح' : 'الزر متوقف'}</span>
                   </button>
                 </div>
                 <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{job.description}</p>
@@ -167,7 +219,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                 </span>
                 <button
                   type="button"
-                  disabled={!enabled || !!busyJob||denied||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
+                  disabled={!known || !enabled || !!busyJob||denied||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
                   onClick={() => executeJobNow(job)}
                   className="inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 sm:min-h-9"
                 >
