@@ -310,7 +310,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             const spent=String(e.expMain||'').trim()
             const noSpend=!spent||/^0(\.0+)?\s*(ج\.م)?$/.test(spent)
             return <>
-              <div data-testid="home-lead-cards" className="grid auto-rows-fr grid-cols-2 gap-3">{lead.map((c,i)=>{const Icon=c.I;const wide=lead.length%2===1&&i===lead.length-1;return <div key={c.id} data-testid={c.id==='expenses'?'home-expenses-row':undefined} className={'flex flex-col rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(wide?'col-span-2':'')}>
+              <div data-testid="home-lead-cards" className="grid grid-cols-2 items-stretch gap-3">{lead.map((c,i)=>{const Icon=c.I;const wide=lead.length%2===1&&i===lead.length-1;return <div key={c.id} data-testid={c.id==='expenses'?'home-expenses-row':undefined} className={'flex min-h-[96px] flex-col rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(wide?'col-span-2':'')}>
                 <button type="button" onClick={()=>openPortal(c.id)} className={'rf-tap flex flex-1 gap-2.5 p-3 text-start '+(wide?'flex-row items-center':'flex-col items-start')}>
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={28}/></span>
                   <span className="block min-w-0">
