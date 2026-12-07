@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { BUILTIN } from '../src/data/services.js'
+import { latestProvenanceDate } from './helpers/recordDates.mjs'
 
 const by = id => BUILTIN.find(s => s.id === id)
 
@@ -13,7 +14,7 @@ test('priority5 corrections: online claims match the official pages, fees stay u
   assert.match(by('marital-affairs-poa').online, /حضور/)
   assert.match(by('divorce-doc-mechanized').online, /أونلاين بشروط/)
   assert.match(by('civil-case-filing-lawyer').online, /للمحامين فقط/)
-  const checkedAt = { 'id-lost': '2026-12-07', 'vehicle-license-lost': '2026-12-01', 'marital-affairs-poa': '2026-11-30', 'divorce-doc-mechanized': '2026-11-30', 'civil-case-filing-lawyer': '2026-11-30' }
+  const checkedAt = Object.fromEntries(['id-lost', 'vehicle-license-lost', 'marital-affairs-poa', 'divorce-doc-mechanized', 'civil-case-filing-lawyer'].map(id => [id, latestProvenanceDate(id)]))
   for (const id of Object.keys(checkedAt)) {
     // rewritten by the fee rebase: label asserted by text, price must name where the fee appears. Not rewritten: bare word and old label.
     const REWRITTEN = { 'id-lost': ['رسم بدل الفاقد', 'جوه الطلب'], 'marital-affairs-poa': ['رسم التوكيل', 'في الفرع'], 'divorce-doc-mechanized': ['رسم الوثيقة', 'في الفرع'] }
