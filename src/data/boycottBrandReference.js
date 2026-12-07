@@ -722,8 +722,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Coty (US - Wella is Coty\'s professional hair brand; Coty boycotted per its own 10-K cover)',
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
+    checkedAt: '2026-12-07',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 2026-12-07: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.',
     tierSource: 'transcript'
   },
   {
@@ -905,8 +905,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Monster Beverage Corporation (US)',
     tier: 'us-parent-rule',
     source: 'https://www.monsterbevcorp.com/our-brands',
-    checkedAt: '2026-12-05',
-    note: 'Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Monster Beverage is an American company (Corona, California). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.monsterbevcorp.com/our-brands, read live, names Monster, so the row no longer rests on a marketplace listing alone. Brand-name alias added 2026-12-06 (BX495): the duplicate row carried this brand as its display name, so the name has to keep answering after the duplicate is retired. 2026-12-07: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -1025,8 +1025,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Coty (US - Clairol is a Coty brand; Coty boycotted per its own 10-K cover)',
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm',
-    checkedAt: '2026-12-05',
-    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
+    checkedAt: '2026-12-07',
+    note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 2026-12-07: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.',
     tierSource: 'transcript'
   },
   {
@@ -1445,8 +1445,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Google LLC / Alphabet Inc. (US)',
     tier: 'us-parent-rule',
     source: 'https://about.google/company-info/',
-    checkedAt: '2026-12-05',
-    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Google LLC / Alphabet Inc. (US). Verdict untouched.',
+    checkedAt: '2026-12-07',
+    note: 'Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read "US company / registered Israeli subsidiary", which named no company; it now names Google LLC / Alphabet Inc. (US). Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -1605,10 +1605,10 @@ export const BOYCOTT_BRAND_REFERENCE = [
     id: 'BX148-004',
     brand: 'Skechers',
     company: 'Skechers U.S.A., Inc. (US)',
-    tier: 'us-parent-rule',
+    tier: 'not-ruled',
     source: 'https://about.skechers.com/',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads "Skechers U.S.A., Inc. (US)". The URL is kept in sources. Verdict untouched.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads "Skechers U.S.A., Inc. (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parked as not-ruled (lane-A pass 25). The registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds and the record does not state their nationality, so the \'American company\' line no longer describes the brand\'s owner. The row keeps its place so a search still answers, and the park is not a clearance.',
     tierSource: 'transcript'
   },
   {
@@ -1637,8 +1637,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'VF Corporation (US)',
     tier: 'us-parent-rule',
     source: 'https://www.vfc.com/brands',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Vans is a VF Corporation brand; VF is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Vans is a VF Corporation brand; VF is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -1647,8 +1647,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'VF Corporation (US)',
     tier: 'us-parent-rule',
     source: 'https://www.vfc.com/brands',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Timberland is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Timberland is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -1657,8 +1657,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'VF Corporation (US)',
     tier: 'us-parent-rule',
     source: 'https://www.vfc.com/brands',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. The North Face is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. The North Face is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads "VF Corporation (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -1667,8 +1667,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Crocs, Inc. (US)',
     tier: 'us-parent-rule',
     source: 'https://investors.crocs.com/overview/',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Crocs, Inc. is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://investors.crocs.com/overview/ instead of a company name, so the row sat outside its owner group; it now reads "Crocs, Inc. (US)". The URL is kept in sources. Verdict untouched.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Crocs, Inc. is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://investors.crocs.com/overview/ instead of a company name, so the row sat outside its owner group; it now reads "Crocs, Inc. (US)". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -2649,8 +2649,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Merck & Co. / MSD (US)',
     tier: 'us-parent-rule',
     source: 'https://www.msd.com/company-overview/',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Merck & Co. (MSD) is an American company - US-nationality rule.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Merck & Co. (MSD) is an American company - US-nationality rule. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -3743,8 +3743,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'General Motors (US)',
     tier: 'us-parent-rule',
     source: 'https://www.chevroletarabia.com/eg-en',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Chevrolet is a GM brand; General Motors is American - US-nationality rule. Official Egypt site chevroletarabia.com/eg-en.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Chevrolet is a GM brand; General Motors is American - US-nationality rule. Official Egypt site chevroletarabia.com/eg-en. 2026-12-07: parent filing written into the row (lane-A pass 24). The parent\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -3753,8 +3753,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'General Motors (US)',
     tier: 'us-parent-rule',
     source: 'https://www.cadillacarabia.com/eg-en/',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Cadillac is a GM brand; GM is American - US-nationality rule. Official Egypt site cadillacarabia.com/eg-en.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Cadillac is a GM brand; GM is American - US-nationality rule. Official Egypt site cadillacarabia.com/eg-en. 2026-12-07: parent filing written into the row (lane-A pass 24). The parent\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -4713,8 +4713,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'PayPal Holdings (US)',
     tier: 'us-parent-rule',
     source: 'https://www.paypal.com/us/home',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. PayPal is American - US-nationality rule.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. PayPal is American - US-nationality rule. 2026-12-07: parent filing written into the row (lane-A pass 24). The company\'s own 10-K cover is cited with its page, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -5429,8 +5429,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Graco / Newell Brands (US)',
     tier: 'us-parent-rule',
     source: 'https://www.newellbrands.com/our-brands/graco',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Graco is a Newell Brands (American) brand - US-nationality rule. Note: Graco the baby-gear brand is unrelated to Graco Inc., the US fluid-handling company.',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Graco is a Newell Brands (American) brand - US-nationality rule. Note: Graco the baby-gear brand is unrelated to Graco Inc., the US fluid-handling company. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent\'s own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic \'American company\' line.',
     tierSource: 'transcript'
   },
   {
@@ -16007,8 +16007,8 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Coty Inc (US - New York NY HQ, per its own 10-K cover)',
     tier: 'us-parent-rule',
     source: 'https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm',
-    checkedAt: '2026-12-05',
-    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES under Ahmed\'s nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company\'s own SEC 10-K cover, read live. Coty 10-K cover (FY2026, period ended Ju ... (basis continues in the row\'s own note) Arabic alias added (ماكس فاكتور): Arabic product name read on an Egyptian retail or brand page (Max Factor) - https://www.jumia.com.eg/ar/max-factor/',
+    checkedAt: '2026-12-07',
+    note: 'Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES under Ahmed\'s nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company\'s own SEC 10-K cover, read live. Coty 10-K cover (FY2026, period ended Ju ... (basis continues in the row\'s own note) Arabic alias added (ماكس فاكتور): Arabic product name read on an Egyptian retail or brand page (Max Factor) - https://www.jumia.com.eg/ar/max-factor/ 2026-12-07: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.',
     tierSource: 'transcript'
   },
   {

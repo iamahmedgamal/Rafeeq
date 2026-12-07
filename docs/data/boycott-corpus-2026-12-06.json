@@ -2290,10 +2290,10 @@
     "https://www.amazon.eg/-/en/WELLA-KOLESTON-Color-Creme-Brown/dp/B07N7CV6HC",
     "https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 2026-12-07: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.",
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Boycotted parent: Wella is a Coty brand; Coty is boycotted (US incorporation per its own 10-K cover, read live in BX79). Egyptian retail on amazon.eg. Parent tier: Coty is boycotted under the US-nationality rule (US incorporation, per the row’s own note).",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Boycotted parent: Wella is a Coty brand and Coty is boycotted on its own filing: Coty Inc., SEC CIK 0001024305, Form 10-K for the fiscal year ended 2026-06-30 filed 2026-08-20, cover page 1: 'Delaware (State or other jurisdiction of incorporation or organization)', 350 Fifth Avenue, New York, NY (https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm, read 2026-12-07). Egyptian retail on amazon.eg.",
+   "checkedAt": "2026-12-07",
    "aliases": [
     "Wella",
     "ويلا"
@@ -3094,13 +3094,14 @@
    "action": "correct",
    "sources": [
     "https://www.amazon.eg/-/en/Monster-Energy-Drink-500ml/dp/B00570UZ76",
-    "https://www.monsterbevcorp.com/our-brands"
+    "https://www.monsterbevcorp.com/our-brands",
+    "https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/mnst-20251231x10k.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. US nationality: Monster Beverage is an American company (Corona, California). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg.",
-   "checkedAt": "2026-12-05",
-   "note": "Reason page pinned 2026-12-06 (BX-PIN-06). Verdict unchanged.",
+   "tier_basis": "YES. Monster Beverage is American on its own filing: Monster Beverage Corporation, SEC CIK 0000865752, Form 10-K for the year ended 2025-12-31 filed 2026-02-27, cover page 1: 'Delaware (State or other jurisdiction of incorporation or organization)', 1 Monster Way, Corona, California (https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/mnst-20251231x10k.htm, read 2026-12-07). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. US nationality: Monster Beverage is an American company (Corona, California). Boycotted under the US-nationality rule. Egyptian retail on amazon.eg. Ownership citation added (BX389-OWNER-CITE-3, 2026-12-05): https://www.monsterbevcorp.com/our-brands, read live, names Monster, so the row no longer rests on a marketplace listing alone. Brand-name alias added 2026-12-06 (BX495): the duplicate row carried this brand as its display name, so the name has to keep answering after the duplicate is retired. 2026-12-07: parent filing written into the row (lane-A pass 24). The company's own 10-K cover is cited with its page, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "Monster Energy",
    "rulingSource": "https://albadeel.org/monster-energy-%d9%85%d9%88%d9%86%d8%b3%d8%aa%d8%b1-%d8%a7%d9%86%d8%b1%d8%ac%d9%8a/",
@@ -3472,10 +3473,10 @@
     "https://www.amazon.eg/-/en/Clairol-Permanent-Blonde-Color-Count/dp/B078Y219FC",
     "https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm"
    ],
-   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.",
+   "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types. 2026-12-07: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.",
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Boycotted parent: Clairol is a Coty brand; Coty is boycotted (US incorporation per its own 10-K cover, read live in BX79). Egyptian retail on amazon.eg. Parent tier: Coty is boycotted under the US-nationality rule (US incorporation, per the row’s own note).",
-   "checkedAt": "2026-12-05",
+   "tier_basis": "YES. Boycotted parent: Clairol is a Coty brand and Coty is boycotted on its own filing: Coty Inc., SEC CIK 0001024305, Form 10-K for the fiscal year ended 2026-06-30 filed 2026-08-20, cover page 1: 'Delaware (State or other jurisdiction of incorporation or organization)', 350 Fifth Avenue, New York, NY (https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm, read 2026-12-07). Egyptian retail on amazon.eg.",
+   "checkedAt": "2026-12-07",
    "aliases": [
     "Clairol",
     "كليرول"
@@ -5000,13 +5001,14 @@
    "owner": "Google LLC / Alphabet Inc. (US)",
    "action": "correct",
    "sources": [
-    "https://about.google/company-info/"
+    "https://about.google/company-info/",
+    "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Owned by Google, an American company - US-nationality rule. Tier set to us-parent-rule (BX392-TIER-LABELS, 2026-12-05): the evidence on this row is the owner’s US nationality alone. No registered Israeli entity was established for this brand, so the row no longer claims a subsidiary tier; the verdict is unchanged.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read \"US company / registered Israeli subsidiary\", which named no company; it now names Google LLC / Alphabet Inc. (US). Verdict untouched.",
+   "tier_basis": "YES. YouTube is Google's, and the group's live registrant record is American: Alphabet Inc., SEC CIK 0001652044, Form 10-K for the year ended 2025-12-31 filed 2026-02-05, cover page 1: 'Delaware (State or other jurisdiction of incorporation or organization)', 1600 Amphitheatre Parkway, Mountain View, CA (https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm, read 2026-12-07). This replaces the pre-2015 Google Inc. registrant (SEC CIK 0001288776, last annual report FY2015 filed 2016-02-11) as the parent proof, the same way BX186-001 was re-sourced.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier refresh only, verdict unchanged (YES): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited. Owner field corrected (BX392-TIER-LABELS, 2026-12-05): it read \"US company / registered Israeli subsidiary\", which named no company; it now names Google LLC / Alphabet Inc. (US). Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent's own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "YouTube",
    "sourceGrade": "company-own-page",
@@ -5369,20 +5371,22 @@
     "سكيتشرز",
     "سكيتشيرز"
    ],
-   "bo": "yes",
+   "bo": "not_ruled",
    "owner": "Skechers U.S.A., Inc. (US)",
    "action": "correct",
    "sources": [
     "https://about.skechers.com/",
-    "https://www.citystars-heliopolis.com.eg/en/directory/store/skechers"
+    "https://www.citystars-heliopolis.com.eg/en/directory/store/skechers",
+    "https://www.sec.gov/Archives/edgar/data/1065837/000119312525201846/d41926d8k.htm"
    ],
    "price_source": null,
-   "tier": "us-parent-rule",
-   "tier_basis": "YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory).",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads \"Skechers U.S.A., Inc. (US)\". The URL is kept in sources. Verdict untouched.",
+   "tier": "not-ruled",
+   "tier_basis": "NOT RULED. The row's basis said 'Skechers U.S.A., Inc. is an American company'. The company is no longer the brand's owner: Skechers U.S.A., Inc. (SEC CIK 0001065837, Delaware) filed an 8-K on 2025-09-12 reporting that the merger closed that day under the Agreement and Plan of Merger dated 2025-05-04, with Merger Sub merging into the Company and the Company continuing as an indirect subsidiary of Beach Acquisition Co Parent, LLC, a Delaware limited liability company, and stating that 'The Buyer Parties are affiliates of investment funds managed by 3G Capital Partners L.P.' (page 1, Introductory Note; https://www.sec.gov/Archives/edgar/data/1065837/000119312525201846/d41926d8k.htm, read 2026-12-07). The same day the company filed a Form 25-NSE delisting notice and on 2025-09-23 a Form 15-12G, and its last annual report is the FY2024 10-K filed 2025-02-28. The acquiring entity is Delaware-formed but is managed by 3G Capital funds, and the filing does not state 3G Capital's nationality, so this record does not support a us-parent verdict for the brand. This is a holding position: not ruled, and not a clearance. What would settle it: a source for 3G Capital's nationality, or a ruling on an owner formed in the United States but managed from outside it.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Skechers U.S.A., Inc. is an American company - US-nationality rule. Has Egyptian retail (City Stars store directory). Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://about.skechers.com/ instead of a company name, so the row sat outside its owner group; it now reads \"Skechers U.S.A., Inc. (US)\". The URL is kept in sources. Verdict untouched. 2026-12-07: parked as not-ruled (lane-A pass 25). The registrant was taken private on 2025-09-12 by an entity managed by 3G Capital funds and the record does not state their nationality, so the 'American company' line no longer describes the brand's owner. The row keeps its place so a search still answers, and the park is not a clearance.",
    "tierSource": "transcript",
-   "display": "Skechers"
+   "display": "Skechers",
+   "not_ruled_reason": "NOT RULED. The row's basis said 'Skechers U.S.A., Inc. is an American company'. The company is no longer the brand's owner: Skechers U.S.A., Inc. (SEC CIK 0001065837, Delaware) filed an 8-K on 2025-09-12 reporting that the merger closed that day under the Agreement and Plan of Merger dated 2025-05-04, with Merger Sub merging into the Company and the Company continuing as an indirect subsidiary of Beach Acquisition Co Parent, LLC, a Delaware limited liability company, and stating that 'The Buyer Parties are affiliates of investment funds managed by 3G Capital Partners L.P.' (page 1, Introductory Note; https://www.sec.gov/Archives/edgar/data/1065837/000119312525201846/d41926d8k.htm, read 2026-12-07). The same day the company filed a Form 25-NSE delisting notice and on 2025-09-23 a Form 15-12G, and its last annual report is the FY2024 10-K filed 2025-02-28. The acquiring entity is Delaware-formed but is managed by 3G Capital funds, and the filing does not state 3G Capital's nationality, so this record does not support a us-parent verdict for the brand. This is a holding position: not ruled, and not a clearance. What would settle it: a source for 3G Capital's nationality, or a ruling on an owner formed in the United States but managed from outside it."
   },
   {
    "id": "BX148-005",
@@ -5437,13 +5441,14 @@
    "action": "correct",
    "sources": [
     "https://www.vfc.com/brands",
-    "https://www.amazon.eg/-/en/Vans-VN000EYEBWW109500M-Classic-Slip-Whtchckerboard/dp/B000E7VPI0"
+    "https://www.amazon.eg/-/en/Vans-VN000EYEBWW109500M-Classic-Slip-Whtchckerboard/dp/B000E7VPI0",
+    "https://www.sec.gov/Archives/edgar/data/103379/000010337926000030/vfc-20260328.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Vans is a VF Corporation brand; VF is an American company - US-nationality rule. Retails in Egypt on amazon.eg.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Vans is a VF Corporation brand; VF is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads \"VF Corporation (US)\". The URL is kept in sources. Verdict untouched.",
+   "tier_basis": "YES. Vans is a VF Corporation brand, and the parent's own filing puts it in the United States: V. F. Corporation, SEC CIK 0000103379, Form 10-K for the fiscal year ended 2026-03-28 filed 2026-05-20, cover page 1: 'Pennsylvania (State or other jurisdiction of incorporation or organization)', 1551 Wewatta Street, Denver, Colorado (https://www.sec.gov/Archives/edgar/data/103379/000010337926000030/vfc-20260328.htm, read 2026-12-07). Boycotted under the US-nationality rule. Retails in Egypt on amazon.eg.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Vans is a VF Corporation brand; VF is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads \"VF Corporation (US)\". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent's own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "Vans"
   },
@@ -5458,13 +5463,14 @@
    "action": "correct",
    "sources": [
     "https://www.vfc.com/brands",
-    "https://www.amazon.eg/-/en/Timberland-Premium-Waterproof-Boots-Nubuck/dp/B000VX6YRE"
+    "https://www.amazon.eg/-/en/Timberland-Premium-Waterproof-Boots-Nubuck/dp/B000VX6YRE",
+    "https://www.sec.gov/Archives/edgar/data/103379/000010337926000030/vfc-20260328.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Timberland is a VF Corporation brand (American). Retails in Egypt on amazon.eg.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Timberland is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads \"VF Corporation (US)\". The URL is kept in sources. Verdict untouched.",
+   "tier_basis": "YES. Timberland is a VF Corporation brand, and the parent's own filing puts it in the United States: V. F. Corporation, SEC CIK 0000103379, Form 10-K for the fiscal year ended 2026-03-28 filed 2026-05-20, cover page 1: 'Pennsylvania (State or other jurisdiction of incorporation or organization)', 1551 Wewatta Street, Denver, Colorado (https://www.sec.gov/Archives/edgar/data/103379/000010337926000030/vfc-20260328.htm, read 2026-12-07). Boycotted under the US-nationality rule. Retails in Egypt on amazon.eg.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Timberland is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads \"VF Corporation (US)\". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent's own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "Timberland"
   },
@@ -5479,13 +5485,14 @@
    "action": "correct",
    "sources": [
     "https://www.vfc.com/brands",
-    "https://www.amazon.eg/-/en/NORTH-FACE-Canyonlands-Shady-Heather-NPF/dp/B0CNC4NJYT"
+    "https://www.amazon.eg/-/en/NORTH-FACE-Canyonlands-Shady-Heather-NPF/dp/B0CNC4NJYT",
+    "https://www.sec.gov/Archives/edgar/data/103379/000010337926000030/vfc-20260328.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. The North Face is a VF Corporation brand (American). Retails in Egypt on amazon.eg.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. The North Face is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads \"VF Corporation (US)\". The URL is kept in sources. Verdict untouched.",
+   "tier_basis": "YES. The North Face is a VF Corporation brand, and the parent's own filing puts it in the United States: V. F. Corporation, SEC CIK 0000103379, Form 10-K for the fiscal year ended 2026-03-28 filed 2026-05-20, cover page 1: 'Pennsylvania (State or other jurisdiction of incorporation or organization)', 1551 Wewatta Street, Denver, Colorado (https://www.sec.gov/Archives/edgar/data/103379/000010337926000030/vfc-20260328.htm, read 2026-12-07). Boycotted under the US-nationality rule. Retails in Egypt on amazon.eg.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. The North Face is a VF Corporation brand (American). Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://www.vfc.com/brands instead of a company name, so the row sat outside its owner group; it now reads \"VF Corporation (US)\". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent's own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "The North Face"
   },
@@ -5501,13 +5508,14 @@
    "action": "correct",
    "sources": [
     "https://investors.crocs.com/overview/",
-    "https://www.amazon.eg/-/en/Crocs-Classic-Unisex-Adult-Clogs/dp/B0C3C8RS5G"
+    "https://www.amazon.eg/-/en/Crocs-Classic-Unisex-Adult-Clogs/dp/B0C3C8RS5G",
+    "https://www.sec.gov/Archives/edgar/data/1334036/000133403626000006/crox-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Crocs, Inc. is an American company - US-nationality rule. Retails in Egypt on amazon.eg.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Crocs, Inc. is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://investors.crocs.com/overview/ instead of a company name, so the row sat outside its owner group; it now reads \"Crocs, Inc. (US)\". The URL is kept in sources. Verdict untouched.",
+   "tier_basis": "YES. Crocs, Inc. is American on its own filing: Crocs, Inc., SEC CIK 0001334036, Form 10-K for the year ended 2025-12-31 filed 2026-02-12, cover page 1: 'Delaware (State or other jurisdiction of incorporation or organization)', 500 Eldorado Boulevard, Broomfield, Colorado (https://www.sec.gov/Archives/edgar/data/1334036/000133403626000006/crox-20251231.htm, read 2026-12-07). Boycotted under the US-nationality rule. Retails in Egypt on amazon.eg.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Crocs, Inc. is an American company - US-nationality rule. Retails in Egypt on amazon.eg. Owner field corrected (BX394-OWNER-NAMES, 2026-12-05): it held the citation URL https://investors.crocs.com/overview/ instead of a company name, so the row sat outside its owner group; it now reads \"Crocs, Inc. (US)\". The URL is kept in sources. Verdict untouched. 2026-12-07: parent filing written into the row (lane-A pass 24). The company's own 10-K cover is cited with its page, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "Crocs"
   },
@@ -8254,13 +8262,14 @@
    "owner": "Merck & Co. / MSD (US)",
    "action": "refresh",
    "sources": [
-    "https://www.msd.com/company-overview/"
+    "https://www.msd.com/company-overview/",
+    "https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Merck & Co. (MSD) is an American company - US-nationality rule.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Merck & Co. (MSD) is an American company - US-nationality rule.",
+   "tier_basis": "YES. Merck & Co. (MSD) is American on its own filing: Merck & Co., Inc., SEC CIK 0000310158, Form 10-K for the year ended 2025-12-31 filed 2026-02-24, cover page 1: 'New Jersey (State or other jurisdiction of incorporation)', 126 East Lincoln Avenue, Rahway, New Jersey (https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm, read 2026-12-07). Boycotted under the US-nationality rule. Retails in Egypt as MSD.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Merck & Co. (MSD) is an American company - US-nationality rule. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent's own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "MSD",
    "sourceGrade": "company-own-page",
@@ -11235,13 +11244,14 @@
    "owner": "General Motors (US)",
    "action": "refresh",
    "sources": [
-    "https://www.chevroletarabia.com/eg-en"
+    "https://www.chevroletarabia.com/eg-en",
+    "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Chevrolet is a GM brand; General Motors is American - US-nationality rule. Official Egypt site chevroletarabia.com/eg-en.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Chevrolet is a GM brand; General Motors is American - US-nationality rule. Official Egypt site chevroletarabia.com/eg-en.",
+   "tier_basis": "YES. Chevrolet is a GM brand, and the parent's own filing puts it in the United States: General Motors Company, SEC CIK 0001467858, Form 10-K for the year ended 2025-12-31 filed 2026-01-27, cover page 1: 'Delaware (State or other jurisdiction of incorporation or organization)', 1240 Woodward Avenue, Detroit, Michigan (https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm, read 2026-12-07). Boycotted under the US-nationality rule. Official Egypt site chevroletarabia.com/eg-en.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Chevrolet is a GM brand; General Motors is American - US-nationality rule. Official Egypt site chevroletarabia.com/eg-en. 2026-12-07: parent filing written into the row (lane-A pass 24). The parent's own 10-K cover is cited with its page, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "Chevrolet",
    "sourceGrade": "company-own-page",
@@ -11257,13 +11267,14 @@
    "owner": "General Motors (US)",
    "action": "refresh",
    "sources": [
-    "https://www.cadillacarabia.com/eg-en/"
+    "https://www.cadillacarabia.com/eg-en/",
+    "https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Cadillac is a GM brand; GM is American - US-nationality rule. Official Egypt site cadillacarabia.com/eg-en.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Cadillac is a GM brand; GM is American - US-nationality rule. Official Egypt site cadillacarabia.com/eg-en.",
+   "tier_basis": "YES. Cadillac is a GM brand, and the parent's own filing puts it in the United States: General Motors Company, SEC CIK 0001467858, Form 10-K for the year ended 2025-12-31 filed 2026-01-27, cover page 1: 'Delaware (State or other jurisdiction of incorporation or organization)', 1240 Woodward Avenue, Detroit, Michigan (https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm, read 2026-12-07). Boycotted under the US-nationality rule. Official Egypt site cadillacarabia.com/eg-en.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Cadillac is a GM brand; GM is American - US-nationality rule. Official Egypt site cadillacarabia.com/eg-en. 2026-12-07: parent filing written into the row (lane-A pass 24). The parent's own 10-K cover is cited with its page, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "Cadillac",
    "sourceGrade": "company-own-page",
@@ -13622,13 +13633,14 @@
    "owner": "PayPal Holdings (US)",
    "action": "refresh",
    "sources": [
-    "https://www.paypal.com/us/home"
+    "https://www.paypal.com/us/home",
+    "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. PayPal is American - US-nationality rule.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. PayPal is American - US-nationality rule.",
+   "tier_basis": "YES. PayPal is American on its own filing: PayPal Holdings, Inc., SEC CIK 0001633917, Form 10-K for the year ended 2025-12-31 filed 2026-02-03, cover page 1: 'Delaware (State or other jurisdiction of incorporation or organization)', 2211 North First Street, San Jose, California (https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm, read 2026-12-07). Boycotted under the US-nationality rule.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. PayPal is American - US-nationality rule. 2026-12-07: parent filing written into the row (lane-A pass 24). The company's own 10-K cover is cited with its page, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "PayPal",
    "sourceGrade": "company-own-page",
@@ -15266,13 +15278,14 @@
    "action": "refresh",
    "sources": [
     "https://www.newellbrands.com/our-brands/graco",
-    "https://www.gracobaby.com/"
+    "https://www.gracobaby.com/",
+    "https://www.sec.gov/Archives/edgar/data/814453/000081445326000008/nwl-20251231.htm"
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES. Graco is a Newell Brands (American) brand - US-nationality rule. Note: Graco the baby-gear brand is unrelated to Graco Inc., the US fluid-handling company.",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Graco is a Newell Brands (American) brand - US-nationality rule. Note: Graco the baby-gear brand is unrelated to Graco Inc., the US fluid-handling company.",
+   "tier_basis": "YES. Graco is a Newell Brands brand, and the parent's own filing puts it in the United States: Newell Brands Inc., SEC CIK 0000814453, Form 10-K for the year ended 2025-12-31 filed 2026-02-13, cover page 1: 'Delaware (State or other jurisdiction of incorporation or organization)', 5 Concourse Parkway NE, Atlanta, Georgia (https://www.sec.gov/Archives/edgar/data/814453/000081445326000008/nwl-20251231.htm, read 2026-12-07). Boycotted under the US-nationality rule. Retails in Egypt on amazon.eg.",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES. Graco is a Newell Brands (American) brand - US-nationality rule. Note: Graco the baby-gear brand is unrelated to Graco Inc., the US fluid-handling company. 2026-12-07: parent filing written into the row (lane-A pass 25). The parent's own 10-K cover is cited with its page and jurisdiction line, so the verdict no longer rests on a generic 'American company' line.",
    "tierSource": "transcript",
    "display": "Graco"
   },
@@ -41583,9 +41596,9 @@
    ],
    "price_source": null,
    "tier": "us-parent-rule",
-   "tier_basis": "YES under Ahmed's nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company's own SEC 10-K cover, read live. Coty 10-K cover (FY2026, period ended Jun 30 2026): principal executive offices New York, NY. Boycotted parent flips the brand (also covers Rimmel, Bourjois, Sally Hansen).",
-   "checkedAt": "2026-12-05",
-   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES under Ahmed's nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company's own SEC 10-K cover, read live. Coty 10-K cover (FY2026, period ended Ju ... (basis continues in the row's own note) Arabic alias added (ماكس فاكتور): Arabic product name read on an Egyptian retail or brand page (Max Factor) - https://www.jumia.com.eg/ar/max-factor/",
+   "tier_basis": "YES under Ahmed's nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source, the company's own SEC filing: Coty Inc., SEC CIK 0001024305, Form 10-K for the fiscal year ended 2026-06-30 filed 2026-08-20, cover page 1: 'Delaware (State or other jurisdiction of incorporation or organization)', 350 Fifth Avenue, New York, NY (https://www.sec.gov/Archives/edgar/data/1024305/000102430526000048/coty-20260630.htm, read 2026-12-07). Boycotted parent flips the brand (also covers Rimmel, Bourjois, Sally Hansen).",
+   "checkedAt": "2026-12-07",
+   "note": "Tier only, verdict unchanged (YES). The tier records the basis this row already carries: YES under Ahmed's nationality criterion (an American company is boycotted - «الشركة أمريكية ... فهي مقاطعة», Nov 27). Official source: the company's own SEC 10-K cover, read live. Coty 10-K cover (FY2026, period ended Ju ... (basis continues in the row's own note) Arabic alias added (ماكس فاكتور): Arabic product name read on an Egyptian retail or brand page (Max Factor) - https://www.jumia.com.eg/ar/max-factor/ 2026-12-07: parent filing written into the row (lane-A pass 24). The Coty 10-K cover is cited here with its page and jurisdiction line, so the row no longer points at BX79 for the parent proof.",
    "tierSource": "transcript",
    "display": "Max Factor"
   },
