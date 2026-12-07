@@ -9,7 +9,10 @@ import { haptic } from '../utils/haptics'
 // the top mark stays still, so the mark is the direction the phone is pointing and the Kaaba on the rim is
 // where the qibla is. The states below are the states the state machine returns: the card never invents one.
 // No state ever shows a needle that is not backed by a heading the device reported in the last four seconds.
-const CARDINALS = [[0, 'ش'], [90, 'ق'], [180, 'ج'], [270, 'غ']]
+// The four directions, spelled out. Single letters do not work in Arabic here: شمال and شرق both begin with
+// ش, so a two-letter rose reads as two norths, and there is no conventional single letter for east at all.
+// A compass is the one place where a label may not be ambiguous, so the words are printed in full.
+const CARDINALS = [[0, 'شمال'], [90, 'شرق'], [180, 'جنوب'], [270, 'غرب']]
 const ALIGNED_WITHIN = 3 // degrees: close enough to call it aligned
 const R = 92
 const C = 100
@@ -47,15 +50,17 @@ function dialNumbers() {
   return out
 }
 
-function dialCardinals() {
+// The words are counter-rotated against the card so they stay level on the screen at every heading: a
+// direction word that turns upside down as the phone turns is a word the reader has to solve, and these four
+// are the only labels on the dial that are read as words rather than as angles.
+function dialCardinals(shown) {
   return CARDINALS.map(([d, label]) => {
     const a = (d * Math.PI) / 180
     const r = R - 24
     const x = C + r * Math.sin(a)
     const y = C - r * Math.cos(a)
-    // the four letters stay upright on the card: they are read as directions, not as degrees
-    return <text key={d} x={x} y={y} textAnchor="middle" dominantBaseline="central"
-      fontSize="13" fontWeight="700" fill="currentColor" fillOpacity={d === 0 ? 1 : 0.8}>{label}</text>
+    return <text key={d} x={x} y={y} transform={`rotate(${-shown} ${x} ${y})`} textAnchor="middle" dominantBaseline="central"
+      fontSize="9" fontWeight="700" fill="currentColor" fillOpacity={d === 0 ? 1 : 0.75}>{label}</text>
   })
 }
 
@@ -264,7 +269,7 @@ export default function QiblaCard({ coordTag = '', city = '', country = '', lang
         <svg viewBox="0 0 200 200" className="h-full w-full" aria-hidden="true">
           {dialMarks()}
           {dialNumbers()}
-          {dialCardinals()}
+          {dialCardinals(shown)}
           {/* the Kaaba sits just inside the rim at the qibla bearing, so turning the phone walks it round to
               the top mark; inside the rim because the mark above it would otherwise cover it at the moment it
               matters most */}
