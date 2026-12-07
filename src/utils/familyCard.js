@@ -162,8 +162,8 @@ function openPngPreviewOverlay(dataUrl, blob, filename, title) {
         <strong style="min-width:0;overflow-wrap:anywhere;font-size:13px;color:#0B2529;">${String(title || 'بطاقة رفيق').replace(/</g, '&lt;')}</strong>
         <button id="rfq-png-close" style="flex:none;white-space:nowrap;min-height:40px;background:#f1f5f9;border:none;border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;color:#0B2529;cursor:pointer;">إغلاق</button>
       </div>
-      <div style="padding:12px;min-height:0;overflow:auto;background:#F7F8F4;">
-        <img src="${dataUrl}" alt="Rafeeq Card" style="max-width:100%;width:auto;height:auto;max-height:60dvh;object-fit:contain;margin:auto;border-radius:12px;display:block;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
+      <div style="padding:12px;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#F7F8F4;">
+        <img src="${dataUrl}" alt="Rafeeq Card" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;display:block;box-shadow:0 4px 16px rgba(0,0,0,0.08);" />
       </div>
       <div style="display:flex;gap:8px;padding:12px 16px;border-top:1px solid #e2e8f0;font-family:Alexandria,sans-serif;">
         <a id="rfq-png-dl" href="${dataUrl}" download="${String(filename || 'rafeeq-card.png').replace(/"/g, '')}" style="flex:1;text-align:center;background:#168B78;color:#fff;text-decoration:none;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:700;">حفظ الصورة</a>
