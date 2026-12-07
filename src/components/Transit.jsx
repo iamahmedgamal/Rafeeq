@@ -582,6 +582,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <input value={busQ} onChange={e=>setBusQ(e.target.value)} placeholder="ابحث برقم الأتوبيس أو المنطقة..." className="w-full sm:w-56 rounded-xl border border-line bg-paper px-3 py-1.5 text-xs outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {allBuses.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase())).length===0&&<p data-testid="bus-search-empty" className="rounded-2xl border border-softgray bg-paper p-3 text-xs leading-5 text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300">مفيش خط بالرقم أو المنطقة دي. جرّب رقم تاني، أو امسح البحث وشوف كل الخطوط.</p>}
           {groupBusRuns(allBuses.filter(b=>!busQ.trim()||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQ.trim().toLowerCase()))).map(run=><Fragment key={`run:${run.key}:${run.rows[0].id||run.rows[0].no}`}>
             <BusProvenanceGroup note={run.groupNote}/>
             {run.rows.map(b=>(
