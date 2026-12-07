@@ -85,7 +85,7 @@ export default function Places({id}){
       <div className="space-y-1.5">
         {(showAll?filteredList:filteredList.slice(0,1)).map((p,i)=>{
           const st=getPlaceStatus(p.hours)
-          return <div key={i} onClick={()=>{haptic(8);setSheet(p)}} className="flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-softgray bg-white p-2.5 transition-all active:scale-[0.99] dark:border-night-line dark:bg-night-2">
+          return <div key={i} onClick={()=>{haptic(8);setSheet(p)}} className="flex cursor-pointer items-start justify-between gap-3 rounded-2xl border border-softgray bg-white p-2.5 transition-all active:scale-[0.99] dark:border-night-line dark:bg-night-2">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <p className="text-xs font-bold">{p.name}</p>
@@ -94,7 +94,7 @@ export default function Places({id}){
               </div>
               <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate">{p.hours}</p>
             </div>
-            <span className="shrink-0 rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-night dark:text-mint">التفاصيل</span>
+            <span className="mt-0.5 shrink-0 self-start rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-night dark:text-mint">التفاصيل</span>
           </div>
         })}
         {!filteredList.length&&<p className="text-xs text-slate-500 py-2">لا توجد فروع مطابقة للفلتر الحالي.</p>}
