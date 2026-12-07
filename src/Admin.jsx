@@ -304,7 +304,10 @@ function AdminSession({s}){
     metroLine4Enabled:metroLine4On,
     minUsernameLen:Math.max(3,Math.min(10,Number(minUnameLen)||5)),
     vaultAlertDays:vaultDays.split(',').map(x=>Number(x.trim())).filter(n=>Number.isFinite(n)&&n>=0),
-    customAvatars,
+    // customAvatars is deliberately not written. The settings read never seeds it, so this screen never sees the
+    // stored list, and writing would replace stored avatars with this session's additions. The local list still
+    // drives the preview on the settings screen. Seeding the read so the screen can show the published list is
+    // a separate job.
     aiEnabled:aiOn,
     aiDailyFreeLimit:Math.max(1,Number(aiFreeLim)||5),
     aiDailyProLimit:Math.max(1,Number(aiProLim)||30),
@@ -1159,11 +1162,12 @@ function AdminSession({s}){
                 </div>
                 <div className="pt-1 border-t border-softgray/60 dark:border-night-line/60 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-[11px] font-extrabold text-nile dark:text-mint">أفاتارات مخصصة من الداشبورد ({customAvatars.length})</p>
+                    <p className="text-[11px] font-extrabold text-nile dark:text-mint">أفاتارات مخصصة من الداشبورد ({customAvatars.length} في الجلسة دي)</p>
                     <label className="cursor-pointer rounded-xl bg-brand px-2.5 py-1 text-[10px] font-bold text-white">+ إضافة صورة أفاتار
                       <input type="file" accept="image/*" className="hidden" onChange={e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=128;c.height=128;c.getContext('2d').drawImage(img,0,0,128,128);const url=c.toDataURL('image/jpeg',0.75);setCustomAvatars(prev=>[...prev,{id:'ca_'+Date.now(),url,public:true}])};img.src=r.result};r.readAsDataURL(f)}}/>
                     </label>
                   </div>
+                  {!customAvatars.length&&<p className="text-xs leading-6 text-slate-500 dark:text-slate-400">مفيش أفاتار في الجلسة دي. القائمة المنشورة على الخادم مش بتتحمّل في الشاشة دي، فالفاضي هنا مش معناه إن مفيش أفاتار منشور.</p>}
                   {!!customAvatars.length&&<div className="flex flex-wrap gap-2">{customAvatars.map(ca=><div key={ca.id} className="flex items-center gap-1 rounded-xl bg-white p-1.5 border border-softgray dark:bg-night-2 dark:border-night-line">
                     <AvatarSvg avatarId={ca.url} size="sm"/>
                     <button type="button" onClick={()=>setCustomAvatars(prev=>prev.map(x=>x.id===ca.id?{...x,public:!x.public}:x))} className="rounded-lg bg-slate-100 px-1.5 py-0.5 text-[9px] font-bold dark:bg-night">{ca.public?'ظاهر في الاختيارات':'مخفي من الاختيارات'}</button>
