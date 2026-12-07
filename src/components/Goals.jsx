@@ -57,14 +57,10 @@ export default function Goals() {
 
     <form onSubmit={add} className="space-y-3 rounded-3xl border border-line bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
       <h3 className="flex items-center gap-2 text-sm font-bold"><Plus size={17} className="text-brand"/>{tx('goals-add-title')}</h3>
-  // The empty-state button in this file finds this input by matching the start of the placeholder below,
-  // so the placeholder is a selector anchor rather than copy. It stays in code: a dashboard edit here
-  // would change what the button looks for and the button would quietly stop focusing the field.
+      {/* The empty-state button finds this input by matching the placeholder prefix, so keep that anchor stable. */}
       <input value={title} onChange={e => setTitle(e.target.value)} placeholder="مثلاً: أخلص ورق تجديد الرخصة" maxLength={100} className="w-full rounded-xl border border-[#DDE5E0] bg-paper px-3 py-3 text-sm outline-none focus:border-brand dark:border-night-line dark:bg-night"/>
       <div className="grid grid-cols-2 gap-2">
-        // These six strings are not labels. The chosen option's text is the value stored on every goal,
-        // so a dashboard edit would rewrite the stored key of each new goal and orphan the ones already saved.
-        // They stay in code, and this picker stays the only place those values are written.
+        {/* These option strings are stored as each goal's category, so keep their values stable. */}
         <select value={category} onChange={e => setCategory(e.target.value)} className="min-w-0 rounded-xl border border-[#DDE5E0] bg-paper px-2 py-2.5 text-xs dark:border-night-line dark:bg-night"><option>شخصي</option><option>الأسرة</option><option>المستندات</option><option>التعليم</option><option>الشغل</option><option>الصحة</option></select>
         <DateInput  value={due} onChange={e => setDue(e.target.value)} className="min-w-0 rounded-xl border border-[#DDE5E0] bg-paper px-2 py-2.5 text-xs dark:border-night-line dark:bg-night" aria-label={tx('goals-due-label')}/>
       </div>
