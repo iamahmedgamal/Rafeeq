@@ -14,6 +14,7 @@ import { ENTITLEMENT_DEFAULTS, isChildMember, isPersonalMember, reminderEntitlem
 import { SectionSwitch } from './ui/StateViews'
 import { syncAllWidgets } from '../utils/widgets'
 import { trEn } from '../utils/i18nContent'
+import { uiTextMap } from '../utils/uiText'
 import ConfirmModal from './ui/ConfirmModal'
 import {useEffect,useState} from 'react'
 import {Plus,Trash2,Syringe,Pill,TrendingUp,FlaskConical,BookOpen,Bell,Check,Thermometer,Camera,ShieldCheck, Stethoscope, ClipboardList, AlertTriangle, Phone, Clock, Activity } from 'lucide-react'
@@ -83,6 +84,7 @@ const hm=d=>d.toLocaleString('ar-EG-u-nu-latn',{weekday:'short',hour:'numeric',m
 
 export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=ENTITLEMENT_DEFAULTS}){
   const content = usePublishedConfig('appContent', normalizeAppContent)
+  const tx = uiTextMap(content)
   const vaccines = mergeFamilyVaccineOverrides(FAMILY_VACCINES, content.items)
   const {isPro,hasFamilyPro,ownExpiresAt:expiresAt,loading}=useSubscription()
   const famPro=isPro
@@ -120,6 +122,10 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
 
   // Add member
   const [showAddMem,setShowAddMem]=useState(false),[editId,setEditId]=useState(null)
+  // The relation strings below are values, not copy. They are stored on every member and compared in code
+  // (mRel==='شخص بالغ', active.relation!=='شخصي'), and the same strings are the options in the self-role list
+  // and in the relation select. A dashboard edit would change what the form saves and the comparisons would
+  // stop matching, so they stay in code.
   const [mName,setMName]=useState(''),[mRel,setMRel]=useState('طفل'),[mBirth,setMBirth]=useState('')
 
   // Medications (manual input only — with Jojo-inspired Doctor, Diagnosis, Autocomplete & Ongoing Daily Supplement mode)
@@ -142,6 +148,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   const [labName,setLabName]=useState(''),[labVal,setLabVal]=useState(''),[labDate,setLabDate]=useState(new Date().toISOString().slice(0,10)),[labNote,setLabNote]=useState('')
 
   // Parenting Q&A
+  // «الكل» is a sentinel: the age filter starts on it and compares against it. It stays in code.
   const [qaAge,setQaAge]=useState('الكل'),[qaQ,setQaQ]=useState('')
   const [remoteGuides,setRemoteGuides]=useState([])
   useEffect(()=>{loadRefCollection('familyGuides').then(r=>{if(Array.isArray(r))setRemoteGuides(r)})},[])
@@ -392,11 +399,11 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-[160px] flex-1">
-          <h2 className="font-bold text-base text-nile dark:text-white">{trEn('بيتك وأسرتك', lang)}</h2>
+          <h2 className="font-bold text-base text-nile dark:text-white">{trEn(tx('family-home-title'), lang)}</h2>
         </div>
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm"><Plus size={15}/>إضافة فرد</button>
       </div>
-      <div className="space-y-1"><div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400"><span>أفراد الأسرة</span><span>{arCount(members.length,MEMBERS_FORMS)}</span></div><div className="flex flex-wrap gap-2">
+      <div className="space-y-1"><div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400"><span>{tx('family-members-label')}</span><span>{arCount(members.length,MEMBERS_FORMS)}</span></div><div className="flex flex-wrap gap-2">
         {members.map(m=><button key={m.id} onClick={()=>{setIncludeVaccines(false);setSelId(m.id)}} className={'shrink-0 rounded-2xl px-4 py-2 text-xs font-bold border '+(m.id===active?.id?'bg-navy text-white border-navy dark:bg-emerald dark:border-emerald':'bg-paper border-slate-200 dark:bg-night dark:border-night-line')}>
           {m.name}{calcAge(m.birthDate).label?` · ${calcAge(m.birthDate).label}`:''}
         </button>)}
@@ -405,14 +412,14 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       {budgetLine&&<div className="flex items-center gap-2 rounded-2xl border border-line bg-paper px-3 py-2.5 text-xs dark:border-night-line dark:bg-night-2">
         <span className="min-w-0 text-slate-600 dark:text-slate-300">{budgetLine.label}</span>
         <b className="shrink-0 whitespace-nowrap font-extrabold tabular-nums text-nile dark:text-mint">{budgetLine.amountText} ج.م</b>
-        {onOpenExpenses&&<button type="button" onClick={onOpenExpenses} className="ms-auto shrink-0 whitespace-nowrap font-bold text-brand dark:text-mint">مصروفاتك ←</button>}
+        {onOpenExpenses&&<button type="button" onClick={onOpenExpenses} className="ms-auto shrink-0 whitespace-nowrap font-bold text-brand dark:text-mint">{tx('family-expenses-link')}</button>}
       </div>}
 
       {active&&<div className="flex flex-wrap gap-2 text-xs">
-        <button type="button" aria-expanded={cardOptions} onClick={()=>{setIncludeVaccines(false);setCardOptions(value=>!value)}} className="whitespace-nowrap rounded-xl border border-line bg-transparent text-slate-700 dark:border-night-line dark:text-slate-200 px-3 py-1.5 font-bold">بطاقة متابعة الأدوية</button>
+        <button type="button" aria-expanded={cardOptions} onClick={()=>{setIncludeVaccines(false);setCardOptions(value=>!value)}} className="whitespace-nowrap rounded-xl border border-line bg-transparent text-slate-700 dark:border-night-line dark:text-slate-200 px-3 py-1.5 font-bold">{tx('family-card-menu')}</button>
         {cardOptions&&<div className="flex flex-wrap items-center gap-2">
-          {!isAdultMem(active)&&<label className="flex items-center gap-1"><input type="checkbox" checked={includeVaccines} onChange={event=>setIncludeVaccines(event.target.checked)}/> تضمين التطعيمات</label>}
-          <button type="button" disabled={cardWorking} onClick={shareHealthCard} className="rounded-xl border border-line px-3 py-1.5 font-bold disabled:opacity-60">{cardWorking?'جاري تجهيز الصورة…':'معاينة الصورة'}</button>
+          {!isAdultMem(active)&&<label className="flex items-center gap-1"><input type="checkbox" checked={includeVaccines} onChange={event=>setIncludeVaccines(event.target.checked)}/> {tx('family-include-vaccines')}</label>}
+          <button type="button" disabled={cardWorking} onClick={shareHealthCard} className="rounded-xl border border-line px-3 py-1.5 font-bold disabled:opacity-60">{cardWorking?tx('family-card-busy'):tx('family-card-preview')}</button>
           <button type="button" disabled={!mMeds.length} onClick={exportMedsXlsx} className="rounded-xl border border-line px-3 py-1.5 font-bold text-slate-600 disabled:opacity-60 dark:text-slate-300">ملف Excel (اختياري)</button>
           <p className="basis-full text-xs leading-5 text-slate-600 dark:text-slate-400">ملف Excel فيه أدوية <bdi className="font-bold">{active.name}</bdi> بس (مش كل الأسرة) زي ما اتسجلت، وبيتحفظ على جهازك من غير مشاركة. ده بيانات صحية حساسة، فاحفظه في مكان آمن.</p>
         </div>}
@@ -428,14 +435,15 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       </details>
 
       {showAddMem&&<form onSubmit={addMember} className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-night-line">
-        <input type="text" value={mName} onChange={e=>setMName(e.target.value)} placeholder="اللقب العائلي (مثال: الطفل الثاني)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
+        <input type="text" value={mName} onChange={e=>setMName(e.target.value)} placeholder={tx('family-nickname-placeholder')} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
         <select value={mRel} onChange={e=>setMRel(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night">
+          {/* The option values are what the member record stores. They stay in code with the state above. */}
           <option value="طفل">طفل</option><option value="طفلة">طفلة</option><option value="الزوجة">الزوجة</option><option value="الزوج">الزوج</option><option value="أب">أب</option><option value="أم">أم</option><option value="شخص بالغ">شخص بالغ / قريب</option><option value="أخرى">أخرى</option>
         </select>
-        {(mRel==='شخص بالغ'||mRel==='أخرى')&&<input type="text" value={mCustomRel} onChange={e=>setMCustomRel(e.target.value)} placeholder="اكتب الصفة (مثلاً: جدي، أختي)" className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>}
+        {(mRel==='شخص بالغ'||mRel==='أخرى')&&<input type="text" value={mCustomRel} onChange={e=>setMCustomRel(e.target.value)} placeholder={tx('family-custom-rel-placeholder')} className="rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>}
         <div className="flex flex-wrap gap-2">
           <DateInput  value={mBirth} onChange={e=>setMBirth(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-paper p-2 text-xs dark:border-night-line dark:bg-night"/>
-          <button type="submit" className="w-full sm:w-auto shrink-0 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{editId?'حفظ التعديل':'حفظ'}</button>
+          <button type="submit" className="w-full sm:w-auto shrink-0 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">{editId?tx('family-save-edit'):tx('family-save')}</button>
         </div>
       </form>}
     </div>
@@ -444,8 +452,8 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         the last thing on a screen holding someone's medications and lab results. */}
     <FamilyHousehold activeChild={locked?null:active} meds={locked?[]:mMeds} isPro={isPro} hasFamilyPro={hasFamilyPro} onNotice={setNotice}/>
 
-    <div className="min-w-0"><SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab} scroll
-      options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['vitals','قراءاتي',Activity],['emergency','طوارئ',ShieldCheck],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||!['vaccines','growth'].includes(key)) } /></div>
+    <div className="min-w-0"><SectionSwitch label={tx('family-sections-label')} value={tab} onChange={setTab} scroll
+      options={ [['vaccines',tx('family-tab-vaccines'),Syringe],['meds',tx('family-tab-meds'),Pill],['vitals',tx('family-tab-vitals'),Activity],['emergency',tx('family-tab-emergency'),ShieldCheck],['fever',tx('family-tab-fever'),Thermometer],['growth',tx('family-tab-growth'),TrendingUp],['labs',tx('family-tab-labs'),FlaskConical],['qa',tx('family-tab-qa'),BookOpen],['firstaid',tx('family-tab-firstaid'),ShieldCheck]].filter(([key])=>!isAdultMem(active)||!['vaccines','growth'].includes(key)) } /></div>
 
     {!FAMILY_TOOL_TABS.includes(tab)&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night dark:text-slate-200">القسم ده مش متاح في النسخة الحالية. اختار قسم تاني من فوق، أو ارجع لأقسام الأسرة.</p>}
     {locked&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night">الملف محفوظ للقراءة. اختار الطفل المجاني أو جدّد Pro عشان تعدّل بياناته.</p>}

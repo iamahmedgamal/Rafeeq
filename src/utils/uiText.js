@@ -117,7 +117,28 @@ export const UI_TEXT = Object.freeze({
   'offices-all-governorates': 'المحافظة',
   'offices-search-label': 'ابحث بالاسم أو العنوان',
   'offices-search-placeholder': 'ابحث',
-  'offices-no-results': 'مفيش نتائج.'
+  'offices-no-results': 'مفيش نتائج.',
+  'family-home-title': 'بيتك وأسرتك',
+  'family-members-label': 'أفراد الأسرة',
+  'family-expenses-link': 'مصروفاتك ←',
+  'family-card-menu': 'بطاقة متابعة الأدوية',
+  'family-include-vaccines': 'تضمين التطعيمات',
+  'family-card-busy': 'جاري تجهيز الصورة…',
+  'family-card-preview': 'معاينة الصورة',
+  'family-save-edit': 'حفظ التعديل',
+  'family-save': 'حفظ',
+  'family-nickname-placeholder': 'اللقب العائلي (مثال: الطفل الثاني)',
+  'family-custom-rel-placeholder': 'اكتب الصفة (مثلاً: جدي، أختي)',
+  'family-sections-label': 'أقسام متابعة الأسرة',
+  'family-tab-vaccines': 'التطعيمات',
+  'family-tab-meds': 'الأدوية والجرعات',
+  'family-tab-vitals': 'قراءاتي',
+  'family-tab-emergency': 'طوارئ',
+  'family-tab-fever': 'سجل الحرارة',
+  'family-tab-growth': 'النمو',
+  'family-tab-labs': 'التحاليل',
+  'family-tab-qa': 'أسئلة تربوية',
+  'family-tab-firstaid': 'إسعافات وطوارئ'
 })
 export const uiTextKeys = Object.keys(UI_TEXT)
 export const uiTextMax = key => Object.hasOwn(UI_TEXT, key) ? UI_TEXT[key].length : 0

@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { UI_TEXT } from '../src/utils/uiText.js'
 
 const source = fs.readFileSync(new URL('../src/components/Family.jsx', import.meta.url), 'utf8')
 
@@ -30,7 +31,10 @@ test('the medications tab opens with the add action as its empty state', () => {
 
 test('the Pro sharing card sits above the records, not under them', () => {
   const card = source.indexOf('<FamilyHousehold')
-  const grid = source.indexOf('أقسام متابعة الأسرة')
-  assert.ok(card > 0 && grid > 0)
+  // The switch label is a kind key now, so the position is found by the key the component reads.
+  // The shipped text of that key is still the heading the card has to sit above.
+  const grid = source.indexOf("tx('family-sections-label')")
+  assert.ok(card > 0 && grid > 0, 'the household card and the section switch must both be in the component')
+  assert.equal(UI_TEXT['family-sections-label'], 'أقسام متابعة الأسرة', 'the switch label keeps its heading')
   assert.ok(card < grid, 'the upsell must come before the family records')
 })
