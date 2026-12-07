@@ -2188,35 +2188,40 @@ export const BUILTIN=[
         "price": "10% من وعاء الضريبة",
         "state": "current",
         "source": "https://mof.gov.eg/ar/media/learn-more/news-2",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-10-06"
       },
       {
         "label": "طريقة الحساب: القيمة الرأسمالية = 60% من القيمة السوقية، القيمة الإيجارية = 3% من القيمة الرأسمالية، يُخصم 30% مصاريف صيانة للسكني (32% لغير السكني) ثم حد الإعفاء (وزارة المالية، 6 أكتوبر 2026)",
         "price": "100 ألف جنيه إعفاء للسكن الخاص، 1200 جنيه لغير السكني",
         "state": "current",
         "source": "https://mof.gov.eg/ar/media/learn-more/news-2",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-10-06"
       },
       {
         "label": "إعفاء السكن الخاص الرئيسي للأسرة (وحدة واحدة للزوج والزوجة والأولاد القصر) بحد قيمة سوقية (وزارة المالية، 6 أكتوبر 2026)",
         "price": "حتى 8 ملايين جنيه",
         "state": "current",
         "source": "https://mof.gov.eg/ar/media/learn-more/news-2",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-10-06"
       },
       {
         "label": "حافز تقديم الإقرار صح وفي الميعاد: خصم سنوي مستمر (وزارة المالية، 6 أكتوبر 2026)",
         "price": "25% للسكني، 10% لغير السكني (+5% لو سددت تحت الحساب: 30% و15%)",
         "state": "current",
         "source": "https://mof.gov.eg/ar/media/learn-more/news-2",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-10-06"
       },
       {
         "label": "السداد: بيستحق أول يناير كل سنة، قسطين متساويين (يناير لآخر يونيو، ويوليو لآخر ديسمبر) ويجوز السداد الشهري (وزارة المالية، 6 أكتوبر 2026)",
         "price": "سنوي، قسطين",
         "state": "current",
         "source": "https://mof.gov.eg/ar/media/learn-more/news-2",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-10-06"
       }
     ],
     "feesBasis": "وزارة المالية: الضرائب العقارية ببساطة (6 أكتوبر 2026)",
@@ -2271,56 +2276,64 @@ export const BUILTIN=[
         "price": "0%",
         "state": "current",
         "source": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2024-02-21"
       },
       {
         "label": "أكثر من ٤٠ ألف حتى ٥٥ ألف جنيه",
         "price": "10%",
         "state": "current",
         "source": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2024-02-21"
       },
       {
         "label": "أكثر من ٥٥ ألف حتى ٧٠ ألف جنيه",
         "price": "15%",
         "state": "current",
         "source": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2024-02-21"
       },
       {
         "label": "أكثر من ٧٠ ألف حتى ٢٠٠ ألف جنيه",
         "price": "20%",
         "state": "current",
         "source": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2024-02-21"
       },
       {
         "label": "أكثر من ٢٠٠ ألف حتى ٤٠٠ ألف جنيه",
         "price": "22.5%",
         "state": "current",
         "source": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2024-02-21"
       },
       {
         "label": "صافي الدخل السنوي أكثر من 400 ألف جنيه",
         "price": "25%",
         "state": "current",
         "source": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2024-02-21"
       },
       {
         "label": "الإعفاء الشخصي السنوي للممول",
         "price": "20,000 جنيه",
         "state": "current",
         "source": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2024-02-21"
       },
       {
         "label": "لصافي الدخل فوق مليون و٢٠٠ ألف جنيه: الضريبة ٢٥٪ على أول مليون و٢٠٠ ألف، والزيادة عليها",
         "price": "27.5%",
         "state": "current",
         "source": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2024-02-21"
       }
     ],
     "link": "https://eta.gov.eg/sites/default/files/2024-03/law_no.7-2024.pdf",
@@ -2843,28 +2856,32 @@ export const BUILTIN=[
         "price": "24 جنيهًا",
         "state": "current",
         "source": "https://www.petroleum.gov.eg/ar-eg/media-center/news/news-pages/Pages/mop_10032026_02.aspx",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-03-10"
       },
       {
         "label": "بنزين 92 (لتر)",
         "price": "22.25 جنيه",
         "state": "current",
         "source": "https://www.petroleum.gov.eg/ar-eg/media-center/news/news-pages/Pages/mop_10032026_02.aspx",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-03-10"
       },
       {
         "label": "بنزين 80 (لتر)",
         "price": "20.75 جنيه",
         "state": "current",
         "source": "https://www.petroleum.gov.eg/ar-eg/media-center/news/news-pages/Pages/mop_10032026_02.aspx",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-03-10"
       },
       {
         "label": "السولار (لتر)",
         "price": "20.5 جنيه",
         "state": "current",
         "source": "https://www.petroleum.gov.eg/ar-eg/media-center/news/news-pages/Pages/mop_10032026_02.aspx",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-03-10"
       },
       {
         "label": "الكيروسين (لتر)",
@@ -2878,21 +2895,24 @@ export const BUILTIN=[
         "price": "275 جنيهًا للأسطوانة",
         "state": "current",
         "source": "https://www.petroleum.gov.eg/ar-eg/media-center/news/news-pages/Pages/mop_10032026_02.aspx",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-03-10"
       },
       {
         "label": "أنبوبة البوتاجاز 25 كجم",
         "price": "550 جنيهًا للأسطوانة",
         "state": "current",
         "source": "https://www.petroleum.gov.eg/ar-eg/media-center/news/news-pages/Pages/mop_10032026_02.aspx",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-03-10"
       },
       {
         "label": "غاز تموين السيارات (المتر المكعب)",
         "price": "13 جنيهًا",
         "state": "current",
         "source": "https://www.petroleum.gov.eg/ar-eg/media-center/news/news-pages/Pages/mop_10032026_02.aspx",
-        "sourceKind": "official"
+        "sourceKind": "official",
+        "sourceDate": "2026-03-10"
       }
     ],
     "link": "https://www.petroleum.gov.eg/ar-eg/Pages/HomePage.aspx",
