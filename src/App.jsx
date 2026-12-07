@@ -4,7 +4,8 @@ import HolidaysCard from './components/HolidaysCard'
 import SupportChoiceDialog from './components/SupportChoiceDialog'
 import {feedbackDue} from './utils/feedbackTiming.js'
 import SocialLinks from './components/SocialLinks'
-import {mergeServiceRequestCases} from './utils/serviceRequestCases'
+import {mergeServiceRequestCases,mergeBundledRequestCases} from './utils/serviceRequestCases'
+import {SERVICE_REQUEST_CASES} from './data/serviceRequestCases'
 import Places from './components/Places'
 import OfficesDirectory from './components/OfficesDirectory'
 import {serviceVisible} from './utils/playContent.js'
@@ -150,6 +151,14 @@ const cardCls='rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2'
 
 const SVC_GROUPS={'id-card':['id-lost','address-change','cairo-giza-civil-malls'],'birth-cert':['family-record','death-cert','post-services'],passport:['passport-renew','cairo-giza-passport-offices','travel-movements-cert'],driving:['driving-renew','lost-driving-license','cairo-giza-traffic-units'],'car-license-renewal':['vehicle-inspection-renew','vehicle-license-lost','vehicle-first-license','vehicle-ownership-transfer','vehicle-data-certificate','car-poa'],'marriage-doc':['marriage-health-cert','marriage-cert','marriage-doc-copy','divorce-doc-mechanized','divorce-doc-copy','marital-affairs-poa'],'military-cert':['travel-permit'],'ration-card':['ration-card-service'],insurance:['social-insurance-print','universal-health'],'work-stub':['work-stub-profession-change','work-stub-verify','work-permit','skill-measure-cert','practice-license'],'tax-card':['tax-card-extract','e-invoice-receipt','commercial-reg','gafi-company','real-estate-tax'],notary:['legal-aid-notary','notary-appointment-booking','property-dispositions-cert','travel-declaration-family','mfa-attestation'],'case-data-inquiry':['civil-case-filing-lawyer','case-inquiries-lawyer'],'smart-electricity-meter':['power-bill-installment','water-meter-install'],takaful:['state-treatment','integrated-card']}
 const SVC_GROUPED=new Set(Object.values(SVC_GROUPS).flat())
+// The authority's conditions text can run to several thousand characters. The screen shows its opening and
+// lets the reader open the rest, rather than printing a wall of text in the conditions block or the source panel.
+function ClampText({text,limit=220}){
+  const [open,setOpen]=useState(false)
+  const full=String(text==null?'':text)
+  if(full.length<=limit)return <>{full}</>
+  return <>{open?full:full.slice(0,limit).trimEnd()+'… '}<button type="button" onClick={()=>setOpen(v=>!v)} className="font-bold text-brand dark:text-mint">{open?'اقفل':'اقرا الباقي'}</button></>
+}
 function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='ar'}){
   const [itemsBase,setItems]=useState(BUILTIN),[research,setResearch]=useState(null),[openId,setOpenId]=useState(initialId||null),[stack,setStack]=useState([]),[view,setView]=useState('list')
   const [cloudFields,setCloudFields]=useState({})
@@ -164,7 +173,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const VARIANTS0=useMemo(()=>mergeServiceRequestCases(mergeVariantOverrides(BUILTIN_VARIANTS,appContent.items),itemsBase),[appContent,itemsBase])
   useEffect(()=>{let live=true;import('./data/serviceResearch').then(m=>{if(live)setResearch(m.SERVICE_RESEARCH)}).catch(()=>{});return()=>{live=false}},[])
-  const VARIANTS=useMemo(()=>overlayVariants(VARIANTS0,research),[VARIANTS0,research])
+  const VARIANTS=useMemo(()=>mergeBundledRequestCases(overlayVariants(VARIANTS0,research),SERVICE_REQUEST_CASES),[VARIANTS0,research])
   const items=useMemo(()=>overlayServices(itemsBase,VARIANTS0,research,cloudFields).filter(row=>serviceVisible(row,HEALTH_FEATURES)),[itemsBase,VARIANTS0,research,cloudFields])
   const byId=id=>items.find(x=>x.id===id)
   const sorted=[...items].sort((a,b)=>serviceSortKey(a.id)-serviceSortKey(b.id))
@@ -325,7 +334,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           </div>}
 
           {<div><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الخطوات</h3>{st.length?<ol className="list-decimal pr-5 text-xs leading-6 text-slate-600 dark:text-slate-300">{stepsFor(cur,v).map((d,i)=><li key={i}>{d}</li>)}</ol>:<p data-testid="steps-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{stepsNotice(cur,v)}</p>}</div>}
-        {visibleNote(cur)&&<div data-testid="service-conditions"><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الشروط والتفاصيل من الجهة</h3><p className="rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint">{visibleNote(cur)}</p></div>}
+        {visibleNote(cur)&&<div data-testid="service-conditions"><h3 className="mb-1 text-xs font-extrabold text-nile dark:text-white">الشروط والتفاصيل من الجهة</h3><p className="rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint"><ClampText text={visibleNote(cur)}/></p></div>}
 
 
           <div id="svc-places"><Places id={cur.id}/><OfficesDirectory id={cur.id}/></div>
@@ -345,13 +354,13 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
                 <div className="mt-2 space-y-2 leading-5 text-slate-600 dark:text-slate-300">
                   <p className="font-bold">المصدر: {cur.source||g.sourceLabel}</p>
                   {short&&<p>{short}</p>}
-                  {keep.map((line,i)=><p key={i}>{line}</p>)}
+                  {keep.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');return t?<p>{t}</p>:null})()}
                   {((v&&v.sourceNote)||cur.sourceNote)&&<p>{(v&&v.sourceNote)||cur.sourceNote}</p>}
                   {((v&&v.checkedAt)||cur.checkedAt)&&<p>آخر مراجعة: {String((v&&v.checkedAt)||cur.checkedAt)}</p>}
                   <CatalogEvidence record={cur} lang={lang} suppressUnknown={cur.contentEdit?.verification==='unconfirmed'}/>
                   {cur.contentEdit?.verification==='unconfirmed'&&<p data-testid="service-manual-edit-detail">التعديل اليدوي مسجّل بتاريخ <bdi dir="ltr">{String(cur.contentEdit.recordedAt||'').slice(0,10)}</bdi>، ومش مراجعة رسمية أو اعتماد للرسوم، والمصدر القديم يخص النسخة السابقة أو الحقول غير المعدّلة.</p>}
-                  {sn.map((line,i)=><p key={i}>{line}</p>)}
+                  {sn.map((line,i)=><p key={i}><ClampText text={line}/></p>)}
                   {vs.length>0&&<p>{VARIANTS_NOTE}</p>}
             {Array.isArray(v?.sources)&&<div className="flex flex-col gap-1 text-xs">{v.sources.filter(source=>/^https:\/\//.test(source.url)).map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{source.label}</a>)}</div>}
             {cur.radarNote?.verification==='unconfirmed'&&<p data-testid="service-radar-note" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة لسه ما اتأكدتش من مصدر رسمي: {cur.radarNote.text}. <a href={/^https:\/\//.test(cur.radarNote.sourceUrl||'')?cur.radarNote.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر الملاحظة</a>. الملاحظة مش استبدال للرسوم أو الأوراق المعروضة، ومش مراجعة جديدة لكل حقول الخدمة.</p>}
@@ -1699,3 +1708,4 @@ export default function SuperApp({theme,setTheme}){
     </nav>
   </div>
         }
+

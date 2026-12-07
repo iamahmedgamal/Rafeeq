@@ -3,7 +3,8 @@
 import { phraseHash, normalizeTitle } from './playHash.js'
 import { MEDICAL_LENGTHS, MEDICAL_HASHES } from './playMedicalHashes.js'
 const MEDICAL_SET = new Set(MEDICAL_HASHES)
-export const PLAY_MEDICAL_IDS = ['universal-health','state-treatment','marriage-health-cert','poison-centers','dg-986907c4','dg-47fd7d19']
+// The two dg- pages that used to be listed here were removed from the catalogue, so there is nothing left to hide.
+export const PLAY_MEDICAL_IDS = ['universal-health','state-treatment','marriage-health-cert','poison-centers']
 export function isMedicalGuide(row = {}) {
   if (PLAY_MEDICAL_IDS.includes(row.id)) return true
   // Title check by hash: the medical words are not shipped in the Play bundle (see scripts/play-medical-phrases.mjs).
@@ -14,3 +15,4 @@ export function isMedicalGuide(row = {}) {
   return false
 }
 export function serviceVisible(row, healthFeatures = true) { return healthFeatures || !isMedicalGuide(row) }
+

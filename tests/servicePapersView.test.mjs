@@ -15,7 +15,10 @@ test('a service with no published step list gets the honest sentence, never a bl
     else{without++;assert.equal(notice,NO_STEPS_SENTENCE,s.id+' has no steps and no sentence')}
   }
   assert.equal(withSteps+without,BUILTIN.length)
-  assert.ok(without>100,'most of the catalogue publishes no steps; the sentence is the normal case')
+  // The 78 generated pages were removed from the catalogue, so an absolute floor of 100 no longer describes the
+  // same thing: 74 of the 108 remaining services publish steps and 34 do not. The per-service assertion above is
+  // the guard; this is only a sanity floor so the loop cannot pass on an empty set.
+  assert.ok(without>0&&withSteps>0,'the catalogue should have services on both sides of the sentence')
 })
 test('the sentence is the one the website prints, word for word',()=>{
   const seo=fs.readFileSync(new URL('../scripts/gen-seo.mjs',import.meta.url),'utf8')
@@ -72,3 +75,4 @@ test('the app does not slice the steps list',()=>{
   assert.ok(!app.includes('.slice(0,2)'),'a two-step cap is back in the app')
   assert.ok(app.includes('stepsFor(cur,v)'),'the app does not render the full step list')
 })
+
