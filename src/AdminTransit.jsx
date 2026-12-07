@@ -10,6 +10,9 @@ import { collection, getDocsFromServer, limit, orderBy, query,startAfter } from 
 import { db } from './firebase'
 import { ROUTE_STATUSES, REPORT_REASONS, REPORT_STATUSES, canApplyReport, fareEvidenceValid, proposalValue, promoteBlockedReason } from './utils/transitModeration'
 
+// A count in a heading is a claim about a read. Before the read lands, or after it fails, the heading says so
+// instead of printing a zero nobody fetched. A failed refresh keeps the rows it already had, so those still count.
+export const loadedCount=(page,rows)=>page.state==='ready'||(page.state==='error'&&rows>0)?`${rows} محمّل`:page.state==='error'?'ما اتقرتش':'بتتقرا'
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 
 export default function AdminTransit({go}) {
@@ -124,7 +127,7 @@ export default function AdminTransit({go}) {
       <AdminTransitRecords canEdit bundled collectionName="transitData" label="سجلات المواصلات الداخلية"/>
       <AdminTransitRecords canEdit bundled collectionName="intercityData" label="سجلات السفر وسوبر جيت"/>
       <div className={card + ' space-y-2'}>
-        <h2 className="font-bold">اقتراحات الخطوط ({routes.length} محمّل)</h2>
+        <h2 className="font-bold">اقتراحات الخطوط ({loadedCount(pages.routes,routes.length)})</h2>
         <p className="text-xs">ترتيب ثابت بالهوية، مش بالأحدث. 50 سجل في الدفعة، البحث في المحمّل فقط. يشمل السجلات القديمة من غير تاريخ.</p>
         <label className="grid gap-1 text-xs">بحث الاقتراحات المحمّلة<input aria-label="بحث الاقتراحات المحمّلة" className="rounded-xl border p-2 dark:bg-night" value={routeSearch} onChange={e=>setRouteSearch(e.target.value)}/></label>
         {pages.routes.state==='loading'&&<p role="status">جاري تحميل اقتراحات الخطوط…</p>}
@@ -163,7 +166,7 @@ export default function AdminTransit({go}) {
 
       <ConfirmModal open={!!reportDecision} title={reportDecision?.kind==='apply'?'تطبيق تصحيح من بلاغ: '+(reportDecision?.report.routeName||''):'رفض بلاغ: '+(reportDecision?.report.routeName||'')} message={reportDecision?`البلاغ: ${reportDecision.report.id}. ${REPORT_REASONS.find(x=>x.id===reportDecision.report.reason)?.label||reportDecision.report.reason}. ${reportDecision.kind==='apply'?'هيظهر للمستخدمين بعد الحفظ: '+(reportDecision.field==='fare'?`أجرة «${reportDecision.value}» مع مراجعة مصدرها «${reportEvidence[reportDecision.report.id]||''}»`:`محطات «${(reportDecision.value||[]).join(' · ')}»`)+'. أي تغيير في بيانات الخط من حد تاني هيوقف القرار.':'الخط مش هيتغير، والبلاغ هيتقفل كمرفوض.'}`:''} confirmDisabled={!!reviewing||!!reportError} cancelDisabled={!!reviewing} error={reportError} onCancel={()=>{if(!reviewing)setReportDecision(null)}} onConfirm={()=>decideReport(reportDecision)}/>
       <div className={card + ' space-y-2'}>
-        <h3 className="text-sm font-bold">بلاغات الخطوط ({reports.length} محمّل)</h3>
+        <h3 className="text-sm font-bold">بلاغات الخطوط ({loadedCount(pages.reports,reports.length)})</h3>
         <p className="text-xs">ترتيب ثابت بالهوية. 40 سجل في الدفعة، البحث في المحمّل فقط، مش عدد البلاغات الكلي.</p>
         <label className="grid gap-1 text-xs">بحث البلاغات المحمّلة<input aria-label="بحث البلاغات المحمّلة" className="rounded-xl border p-2 dark:bg-night" value={reportSearch} onChange={e=>setReportSearch(e.target.value)}/></label>
         {pages.reports.state==='loading'&&<p role="status">جاري تحميل بلاغات الخطوط…</p>}
