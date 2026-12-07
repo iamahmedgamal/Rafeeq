@@ -1,6 +1,7 @@
 import test from 'node:test'
 import { REL, SW_CACHE } from './_release.mjs'
 import assert from 'node:assert/strict'
+import { UI_TEXT } from '../src/utils/uiText.js'
 import fs from 'node:fs'
 import { APP_THEMES, AVATARS, normalizeUsername, PRO_NAME_COLORS, STAFF_TAG_SUGGESTIONS } from '../src/utils/communityProfile.js'
 import { BUILTIN } from '../src/data/services.js'
@@ -192,7 +193,11 @@ test('V1.1.0 Complete Polish: InstaPay PNG, Quran Fit-Screen & Audio, Tasbih Tab
   const ca = fs.readFileSync('api/community.js', 'utf8')
   assert.ok(cm.includes('commentOfficial') && ca.includes('deleted_by_user') && ca.includes('isOfficialRafeeq'))
   const fm = fs.readFileSync('src/components/Family.jsx', 'utf8')
-  assert.ok(fm.includes('isAdultMem(active)') && fm.includes('منحنى تطور الوزن') && fm.includes('مدة التذكير بالأيام'))
+  assert.ok(fm.includes('isAdultMem(active)') && fm.includes('منحنى تطور الوزن'))
+  // The medication duration label is a kind key now; the guard follows the key and checks the
+  // shipped text of it, rather than requiring the sentence to sit in the component source.
+  assert.ok(fm.includes("tx('family-med-duration-label')"), 'the duration field must read its label from the kind')
+  assert.equal(UI_TEXT['family-med-duration-label'], 'مدة التذكير بالأيام')
   const rd = fs.readFileSync('api/radar.js', 'utf8')
   assert.ok(rd.includes('CURATED_FAMILY_TIPS') && rd.includes('egyptschools.info/wp-json/wp/v2/school'))
   const ad = fs.readFileSync('src/Admin.jsx', 'utf8')

@@ -567,22 +567,22 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       {!medFormOpen&&<button type="button" onClick={()=>setMedFormOpen(true)} className="rf-tap flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-2xl bg-brand text-sm font-extrabold text-white"><Plus size={16}/> إضافة دواء أو مكمل</button>}
       {medFormOpen&&<form onSubmit={addMed} className="space-y-4 rounded-3xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-bold text-base text-nile dark:text-white">إضافة دواء أو مكمل</h3>
-          <button type="button" onClick={()=>setMedFormOpen(false)} className="rf-tap min-h-[40px] rounded-xl px-3 text-xs font-bold text-slate-600 dark:text-slate-300">إخفاء</button>
+          <h3 className="font-bold text-base text-nile dark:text-white">{tx('family-med-form-title')}</h3>
+          <button type="button" onClick={()=>setMedFormOpen(false)} className="rf-tap min-h-[40px] rounded-xl px-3 text-xs font-bold text-slate-600 dark:text-slate-300">{tx('family-med-hide')}</button>
         </div>
         <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">سجّل اسم الدواء والجرعة والفاصل والمدة كما وصفهم الطبيب أو الصيدلي. رفيق بينظم التذكيرات بس، ومش بيختار علاج أو جرعة أو مدة.</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <label className="grid min-w-0 gap-1.5 text-xs font-bold">اسم الدواء<input type="text" value={medName} onChange={e=>setMedName(e.target.value)} placeholder="اسم الدواء كما في الروشتة" className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
-          <label className="grid min-w-0 gap-1.5 text-xs font-bold">الجرعة<input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة كما في الوصفة، من غير اقتراح من رفيق" className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
-          <label className="grid gap-1.5 text-xs font-bold sm:col-span-2">الفاصل بين التذكيرات بالساعات<input aria-label="الفاصل بين التذكيرات بالساعات" required type="number" min="1" max="24" step="1" value={medHrs} onChange={e=>setMedHrs(e.target.value)} placeholder="حسب التعليمات المسجلة عندك" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
-          {!medOngoing&&<label className="grid gap-1.5 text-xs font-bold sm:col-span-2">مدة التذكير بالأيام<input aria-label="مدة التذكير بالأيام" required type="number" min="1" max="90" step="1" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="المدة اللي حددها الطبيب أو الصيدلي" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>}
-          <label className="grid gap-1.5 text-xs font-bold sm:col-span-2">ميعاد أول تذكير<DateTimeInput aria-label="ميعاد أول تذكير" required value={medStart} onChange={e=>setMedStart(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
+          <label className="grid min-w-0 gap-1.5 text-xs font-bold">{tx('family-med-name-label')}<input type="text" value={medName} onChange={e=>setMedName(e.target.value)} placeholder="اسم الدواء كما في الروشتة" className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
+          <label className="grid min-w-0 gap-1.5 text-xs font-bold">{tx('family-med-dose-label')}<input type="text" value={medDose} onChange={e=>setMedDose(e.target.value)} placeholder="الجرعة كما في الوصفة، من غير اقتراح من رفيق" className="min-h-11 min-w-0 w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
+          <label className="grid gap-1.5 text-xs font-bold sm:col-span-2">{tx('family-med-interval-label')}<input aria-label={tx('family-med-interval-aria')} required type="number" min="1" max="24" step="1" value={medHrs} onChange={e=>setMedHrs(e.target.value)} placeholder="حسب التعليمات المسجلة عندك" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
+          {!medOngoing&&<label className="grid gap-1.5 text-xs font-bold sm:col-span-2">{tx('family-med-duration-label')}<input aria-label={tx('family-med-duration-aria')} required type="number" min="1" max="90" step="1" value={medDays} onChange={e=>setMedDays(e.target.value)} placeholder="المدة اللي حددها الطبيب أو الصيدلي" className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>}
+          <label className="grid gap-1.5 text-xs font-bold sm:col-span-2">{tx('family-med-start-label')}<DateTimeInput aria-label={tx('family-med-start-aria')} required value={medStart} onChange={e=>setMedStart(e.target.value)} className="rounded-xl border border-slate-300 bg-paper p-2.5 text-xs font-normal dark:border-night-line dark:bg-night"/></label>
           <details className="sm:col-span-2 rounded-2xl border border-softgray bg-paper p-2.5 dark:border-night-line dark:bg-night">
-            <summary className="cursor-pointer text-xs font-bold text-brand dark:text-mint">خيارات إضافية (الطبيب، التشخيص، تذكير مستمر)</summary>
+            <summary className="cursor-pointer text-xs font-bold text-brand dark:text-mint">{tx('family-med-more-options')}</summary>
             <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input type="text" list="rfq_doctors_list" value={medDoctor} onChange={e=>setMedDoctor(e.target.value)} placeholder="اسم الطبيب المعالج (اختياري)" className="rounded-xl border border-slate-300 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
+              <input type="text" list="rfq_doctors_list" value={medDoctor} onChange={e=>setMedDoctor(e.target.value)} placeholder={tx('family-med-doctor-placeholder')} className="rounded-xl border border-slate-300 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
               <datalist id="rfq_doctors_list">{knownDoctors.map(d=><option key={d} value={d}/>)}</datalist>
-              <input type="text" value={medDiag} onChange={e=>setMedDiag(e.target.value)} placeholder="سبب الزيارة أو التشخيص (اختياري)" className="rounded-xl border border-slate-300 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
+              <input type="text" value={medDiag} onChange={e=>setMedDiag(e.target.value)} placeholder={tx('family-med-diag-placeholder')} className="rounded-xl border border-slate-300 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night-2"/>
               <label className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white p-2.5 text-xs font-bold cursor-pointer dark:border-night-line dark:bg-night-2 sm:col-span-2">
                 <input type="checkbox" checked={medOngoing} onChange={e=>setMedOngoing(e.target.checked)} className="accent-brand h-4 w-4"/>
                 <span>تذكير مستمر بدون تاريخ انتهاء، حسب التعليمات المسجلة</span>
@@ -591,7 +591,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
             </div>
           </details>
         </div>
-        <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">حفظ الدواء في الروشتة</button>
+        <button type="submit" className="w-full rounded-2xl bg-brand py-2.5 text-xs font-bold text-white">{tx('family-med-save')}</button>
       </form>}
       <div className="space-y-2.5">
         {mMeds.map(m=>{
@@ -601,7 +601,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
               <div>
                 <span className="font-bold text-sm">{m.name} — {m.dose}</span>
                 <div className="mt-0.5 flex flex-wrap gap-1.5 text-xs">
-                  {m.ongoing&&<span className="rounded-full bg-brand/15 px-2 py-0.5 font-extrabold text-brand dark:text-mint">{m.stopped?'مكمل متوقف':'مستمر يومياً (فيتامين/مكمل)'}</span>}
+                  {m.ongoing&&<span className="rounded-full bg-brand/15 px-2 py-0.5 font-extrabold text-brand dark:text-mint">{m.stopped?tx('family-med-status-stopped'):tx('family-med-status-ongoing')}</span>}
                   {m.doctor&&<span className="rounded-full bg-paper px-2 py-0.5 font-bold text-nile dark:bg-night dark:text-slate-300"><Stethoscope size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> د. {m.doctor}</span>}
                   {m.diagnosis&&<span className="rounded-full bg-amber-50 px-2 py-0.5 font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"><ClipboardList size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> {m.diagnosis}</span>}
                 </div>

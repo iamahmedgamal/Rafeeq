@@ -145,7 +145,23 @@ export const UI_TEXT = Object.freeze({
   'family-vac-past-none': 'مفيش جرعات إجبارية محتاجة تعليم.',
   'family-vac-note-placeholder': 'ملاحظة / مكتب الصحة / رقم التشغيلة',
   'family-vac-note-faxera': 'ملاحظة / فرع فاكسيرا',
-  'family-vac-optional-badge': 'اختياري'
+  'family-vac-optional-badge': 'اختياري',
+  'family-med-form-title': 'إضافة دواء أو مكمل',
+  'family-med-hide': 'إخفاء',
+  'family-med-name-label': 'اسم الدواء',
+  'family-med-dose-label': 'الجرعة',
+  'family-med-interval-label': 'الفاصل بين التذكيرات بالساعات',
+  'family-med-interval-aria': 'الفاصل بين التذكيرات بالساعات',
+  'family-med-duration-label': 'مدة التذكير بالأيام',
+  'family-med-duration-aria': 'مدة التذكير بالأيام',
+  'family-med-start-label': 'ميعاد أول تذكير',
+  'family-med-start-aria': 'ميعاد أول تذكير',
+  'family-med-more-options': 'خيارات إضافية (الطبيب، التشخيص، تذكير مستمر)',
+  'family-med-doctor-placeholder': 'اسم الطبيب المعالج (اختياري)',
+  'family-med-diag-placeholder': 'سبب الزيارة أو التشخيص (اختياري)',
+  'family-med-save': 'حفظ الدواء في الروشتة',
+  'family-med-status-stopped': 'مكمل متوقف',
+  'family-med-status-ongoing': 'مستمر يومياً (فيتامين/مكمل)'
 })
 export const uiTextKeys = Object.keys(UI_TEXT)
 export const uiTextMax = key => Object.hasOwn(UI_TEXT, key) ? UI_TEXT[key].length : 0
