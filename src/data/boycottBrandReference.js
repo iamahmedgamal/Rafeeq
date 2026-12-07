@@ -109,9 +109,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Hayat Kimya (Hayat Holding, Turkey) - Molfix on Hayat\'s own brands page',
     tier: 'not-boycotted-verified',
     source: 'https://www.hayat.com/en-tr/our-brands/',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 4'
   },
   {
     id: 'BX101-001',
@@ -1507,9 +1507,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Telegram FZ-LLC (Dubai) / Pavel Durov',
     tier: 'not-boycotted-verified',
     source: 'https://www.telegram.org/faq',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 3'
   },
   {
     id: 'BX146-012',
@@ -2947,9 +2947,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Hero Group (Switzerland)',
     tier: 'not-boycotted-verified',
     source: 'https://www.hero-group.ch/en/hero-baby',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-06',
     note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. (BX511-ALIAS-02: bare هيرو restored 6 Dec 2026 on main ruling - tests/brandAliasSingleClaim.test.mjs deliberately shares it between Hero Delicia BX309-002 and Hero Baby BX169-003 so a Hero honey jar gets no verdict rather than a wrong one.)',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 2'
   },
   {
     id: 'BX169-004',
@@ -3883,9 +3883,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'GWM - Great Wall Motor (China)',
     tier: 'not-boycotted-verified',
     source: 'https://greatwall.eg/en/',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 3'
   },
   {
     id: 'BX180-022',
@@ -4063,9 +4063,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Etihad Airways (UAE, state-owned)',
     tier: 'not-boycotted-verified',
     source: 'https://www.etihad.com/en-us/',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 3'
   },
   {
     id: 'BX181-017',
@@ -4093,9 +4093,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'InterContinental Hotels Group (UK)',
     tier: 'not-boycotted-verified',
     source: 'https://www.ihg.com/hotels/us/en/reservation',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 3'
   },
   {
     id: 'BX181-021',
@@ -4753,9 +4753,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Emirates NBD (UAE)',
     tier: 'not-boycotted-verified',
     source: 'https://www.emiratesnbd.com/en',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-06',
     note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 2'
   },
   {
     id: 'BX189-016',
@@ -4863,9 +4863,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Fawry (Egypt)',
     tier: 'egypt-local-verified',
     source: 'https://www.fawry.com/',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-06',
     note: 'Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 2'
   },
   {
     id: 'BX189-027',
@@ -5297,9 +5297,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'arena S.p.A. (Italy, Societa Benefit)',
     tier: 'not-boycotted-verified',
     source: 'https://about.arenasport.com/en/headquarter-local-offices/',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-06',
     note: 'Tier correction (BX338-CORR). The BX332 pass pulled the string \'israeli-registered-subsidiary\' out of this row\'s own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 2'
   },
   {
     id: 'BX193-010',
@@ -5307,9 +5307,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'BasicNet S.p.A. (Italy, Turin)',
     tier: 'not-boycotted-verified',
     source: 'https://www.kappa.com/pages/about',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 3'
   },
   {
     id: 'BX193-011',
@@ -5459,9 +5459,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Spin Master Corp. (Canada, Toronto)',
     tier: 'not-boycotted-verified',
     source: 'https://www.spinmaster.com/en-US/corporate',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Tier correction (BX338-CORR). The BX332 pass pulled the string \'israeli-registered-subsidiary\' out of this row\'s own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table\'s basis line. No new ownership research was done for this row and no verdict was revisited.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 3'
   },
   {
     id: 'BX195-006',
@@ -14768,9 +14768,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Dabur India Ltd (Indian, Burman family)',
     tier: 'not-boycotted-verified',
     source: 'https://www.zawya.com/en/projects/industry/dabur-egypt-plans-to-open-first-phase-of-new-50000-sqm-factory-in-q1-2023-436159',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Duplicate row BX107-002 retired into this one and its sources merged (5 December 2026).',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 3'
   },
   {
     id: 'BX59-002',
@@ -15728,9 +15728,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Capri Sun Group (Baar, Switzerland) - owner Dr. Hans-Peter Wild, per the group\'s own newsroom',
     tier: 'not-boycotted-verified',
     source: 'https://www.capri-sun.com/en/our-company/',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 3'
   },
   {
     id: 'BX89-001',
@@ -15891,9 +15891,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Kuwaiti Danish Dairy Co KCSC (Kuwait - head office Sabhan, Kuwait, per the company\'s own site)',
     tier: 'not-boycotted-verified',
     source: 'https://www.kddc.com/about-kdd/',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 3'
   },
   {
     id: 'BX98-002',
@@ -15901,9 +15901,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Hayat Kimya (Hayat Holding, Turkey)',
     tier: 'not-boycotted-verified',
     source: 'https://www.hayat.com/ar-eg/%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%86%D8%A7-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 4'
   },
   {
     id: 'BX98-003',
@@ -15911,9 +15911,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Hayat Kimya (Hayat Holding, Turkey)',
     tier: 'not-boycotted-verified',
     source: 'https://www.hayat.com/ar-eg/%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%86%D8%A7-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 4'
   },
   {
     id: 'BX98-004',
@@ -15921,9 +15921,9 @@ export const BOYCOTT_BRAND_REFERENCE = [
     company: 'Hayat Kimya (Hayat Holding, Turkey)',
     tier: 'not-boycotted-verified',
     source: 'https://www.hayat.com/ar-eg/%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%86%D8%A7-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/',
-    checkedAt: '2026-12-05',
+    checkedAt: '2026-12-07',
     note: 'Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.',
-    tierSource: 'transcript'
+    tierSource: 'lane-A pass 4'
   },
   {
     id: 'MIG462-002',

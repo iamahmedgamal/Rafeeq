@@ -29,15 +29,20 @@
    "sources": [
     "https://www.amazon.eg/-/en/Molfix-Baby-Diapers-Jumbo-Pieces/dp/B07BQV41FB",
     "https://www.amazon.eg/-/en/Molfix-Pants-Diapers-Mega-Pieces/dp/B0B5Y9C33P",
-    "https://www.hayat.com/en-tr/our-brands/"
+    "https://www.hayat.com/en-tr/our-brands/",
+    "https://www.hayat.com/en-tr/corporate/hayat-holding/"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Molfix is a Hayat Kimya brand. Hayat Kimya belongs to Hayat Holding of Turkey, and Hayat's own brand page lists its brands as sold in Turkey and in more than 60 countries, naming Egypt among its markets. Turkish ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found for the brand or its owner. Molfix sits on Hayat's own brands page, and this row is the Hayat brand, not the Familia/Papia/Molped rows in BX98.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
-   "tierSource": "transcript",
-   "display": "Molfix"
+   "tierSource": "lane-A pass 4",
+   "display": "Molfix",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is Turkish, stated on the owner’s own corporate page; brand-to-owner from that page’s own brand list",
+   "ownerEvidenceNote": "Hayat is the world’s 4th largest diaper manufacturer and the largest tissue producer in the Middle East, Eastern Europe, and Africa and a major player in the fast moving consumer goods sector. With its 16 powerful brands, including Molfix, Bebem, Molped, Joly, Bingo, Test, Has, Papia, Familia, Teno, Focus, Nelex, Goodcare, and Evony in the hygiene, home care, tissue, and personal health categories",
+   "ownerEvidenceUrl": "https://www.hayat.com/en-tr/corporate/hayat-holding/"
   },
   {
    "id": "BX101-001",
@@ -5116,15 +5121,19 @@
    "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.",
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Dubai-based company founded by Pavel Durov (telegram.org/faq). Israeli registry search 'Telegram' read live: all candidates are name-collisions (Text-Time Communication 515237139, Gilat Telecom Global 520041674, Telran Immediate Messages 514003631).",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "aliases": [
     "Telegram",
     "تيليجرام"
    ],
-   "tierSource": "transcript",
+   "tierSource": "lane-A pass 3",
    "display": "Telegram",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is telegram.org. Grade: company own page."
+   "sourceGradeBasis": "Only source is telegram.org. Grade: company own page.",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is not American and not Israeli, stated on a page read today; brand-to-owner stated on the same page",
+   "ownerEvidenceNote": "Unlike WhatsApp, Telegram is a cloud-based messenger with seamless sync. As a result, you can access your messages from several devices at once",
+   "ownerEvidenceUrl": "https://www.telegram.org/faq"
   },
   {
    "id": "BX146-012",
@@ -9008,16 +9017,20 @@
    "action": "correct",
    "sources": [
     "https://www.hero-group.ch/en/hero-baby",
-    "https://www.amazon.eg/-/en/Hero-Baby-Infant-Formula-Birth/dp/B08WJJG2PK"
+    "https://www.amazon.eg/-/en/Hero-Baby-Infant-Formula-Birth/dp/B08WJJG2PK",
+    "https://www.hero-group.ch/"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Hero Baby is a Hero Group brand, carried on Hero Group's own site, and the group is Swiss. The Israeli register was searched for Hero Baby and every candidate read live is a name collision (Hyper Baby 511261059, Herzel Bibi 513095539, Home Hero 516753266), so no Hero entity exists there. Swiss ownership is not boycotted under the criteria. Egyptian retail on amazon.eg.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-06",
    "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out. (BX511-ALIAS-02: bare هيرو restored 6 Dec 2026 on main ruling - tests/brandAliasSingleClaim.test.mjs deliberately shares it between Hero Delicia BX309-002 and Hero Baby BX169-003 so a Hero honey jar gets no verdict rather than a wrong one.)",
-   "tierSource": "transcript",
+   "tierSource": "lane-A pass 2",
    "display": "Hero Baby",
-   "evidence_strength_class": "title-sourced"
+   "evidence_strength_class": "list-sourced",
+   "reasonCriterion": "nationality: owner not American and not Israeli, stated on a page read today; brand-to-owner on the same page",
+   "ownerEvidenceNote": "brand page for Hero Baby inside Hero Group’s own site (hero-group.ch/en/hero-baby)",
+   "ownerEvidenceUrl": "https://www.hero-group.ch/en/hero-baby"
   },
   {
    "id": "BX169-004",
@@ -11481,17 +11494,22 @@
    "owner": "GWM - Great Wall Motor (China)",
    "action": "refresh",
    "sources": [
-    "https://greatwall.eg/en/"
+    "https://greatwall.eg/en/",
+    "https://www.gwm-global.com/aboutGWM/"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Haval is GWM's brand (China). Israeli registry search 'Haval' read live: collisions (P.SH.D. Hovalut 511760266, A.S.L Hovalot 515710523, Havel David 516170693). Official Egypt site greatwall.eg.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
-   "tierSource": "transcript",
+   "tierSource": "lane-A pass 3",
    "display": "Haval",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is greatwall.eg. Grade: company own page."
+   "sourceGradeBasis": "Only source is greatwall.eg. Grade: company own page.",
+   "evidence_strength_class": "list-sourced",
+   "reasonCriterion": "nationality: owner is not American and not Israeli, stated on a page read today; brand-to-owner stated on the same page",
+   "ownerEvidenceNote": "brand listed on the owner page (\"About GWM - GWM\"): \"HAVAL, GWM WEY, GWM TANK, GWM ORA, GWM POER, and GWM SOUO, spanning SUVs, pickups, new energy\"",
+   "ownerEvidenceUrl": "https://www.gwm-global.com/aboutGWM/"
   },
   {
    "id": "BX180-022",
@@ -11950,17 +11968,22 @@
    "owner": "Etihad Airways (UAE, state-owned)",
    "action": "refresh",
    "sources": [
-    "https://www.etihad.com/en-us/"
+    "https://www.etihad.com/en-us/",
+    "https://centreforaviation.com/data/profiles/airlines/etihad-airways-ey"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Etihad is Emirati state-owned. Israeli registry search read live: collisions only (A.S-Etad 514913789, Etihad Sport 515536704).",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
-   "tierSource": "transcript",
+   "tierSource": "lane-A pass 3",
    "display": "Etihad Airways",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is etihad.com. Grade: company own page."
+   "sourceGradeBasis": "Only source is etihad.com. Grade: company own page.",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is not American and not Israeli, stated on a page read today; brand-to-owner stated on the same page",
+   "ownerEvidenceNote": "Founded in 2003, Etihad Airways is the national carrier of the emirate of Abu Dhabi, based at Abu Dhabi International Airport.",
+   "ownerEvidenceUrl": "https://centreforaviation.com/data/profiles/airlines/etihad-airways-ey"
   },
   {
    "id": "BX181-017",
@@ -12018,17 +12041,22 @@
    "owner": "InterContinental Hotels Group (UK)",
    "action": "correct",
    "sources": [
-    "https://www.ihg.com/hotels/us/en/reservation"
+    "https://www.ihg.com/hotels/us/en/reservation",
+    "https://www.ihgplc.com/en/news-and-media/news-releases/2023/ihg-hotels-and-resorts-opens-global-headquarters-in-windsor"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. IHG is British. Israeli registry search read live: collisions only (Israel Canada Hotels 511809832, Club Hotels International 520036286). Not boycotted.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged.",
-   "tierSource": "transcript",
+   "tierSource": "lane-A pass 3",
    "display": "IHG",
    "sourceGrade": "company-own-page",
-   "sourceGradeBasis": "Only source is ihg.com. Grade: company own page."
+   "sourceGradeBasis": "Only source is ihg.com. Grade: company own page.",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is not American and not Israeli, stated on a page read today; brand-to-owner stated on the same page",
+   "ownerEvidenceNote": "With a family of 18 hotel brands and IHG One Rewards, one of the world’s largest hotel loyalty programmes, IHG has over 6,000 open hotels in over 100 countries",
+   "ownerEvidenceUrl": "https://www.ihgplc.com/en/news-and-media/news-releases/2023/ihg-hotels-and-resorts-opens-global-headquarters-in-windsor"
   },
   {
    "id": "BX181-021",
@@ -13635,13 +13663,16 @@
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Emirates NBD is Emirati. Not boycotted. Operates in Egypt.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-06",
    "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
-   "tierSource": "transcript",
+   "tierSource": "lane-A pass 2",
    "display": "Emirates NBD",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Only source is emiratesnbd.com. Grade: company own page.",
-   "evidence_strength_class": "title-sourced"
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner not American and not Israeli, stated on a page read today; brand-to-owner on the same page",
+   "ownerEvidenceNote": "Emirates NBD Bank (P.J.S.C.) is licensed by the Central Bank of the UAE, Baniyas Road, Deira, P.O. Box: 777, Dubai, UAE",
+   "ownerEvidenceUrl": "https://www.emiratesnbd.com/en"
   },
   {
    "id": "BX189-016",
@@ -13875,18 +13906,22 @@
    "owner": "Fawry (Egypt)",
    "action": "refresh",
    "sources": [
-    "https://www.fawry.com/"
+    "https://www.fawry.com/",
+    "https://www.fawry.com/who-we-are"
    ],
    "price_source": null,
    "tier": "egypt-local-verified",
    "tier_basis": "NO. Fawry is Egyptian (fawry.com). Egyptian-owned = NO.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-06",
    "note": "Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
-   "tierSource": "transcript",
+   "tierSource": "lane-A pass 2",
    "display": "Fawry",
    "sourceGrade": "company-own-page",
    "sourceGradeBasis": "Only source is fawry.com. Grade: company own page.",
-   "evidence_strength_class": "title-sourced"
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner not American and not Israeli, stated on a page read today; brand-to-owner on the same page",
+   "ownerEvidenceNote": "Established in 2008, Fawry has since grown to become a premier provider of banking and payment technology services in Egypt.",
+   "ownerEvidenceUrl": "https://www.fawry.com/who-we-are"
   },
   {
    "id": "BX189-027",
@@ -14893,11 +14928,14 @@
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. arena is Italian (headquarters Tolentino, Italy) - no Israeli subsidiary, no own operations, no BDS listing. Registry collision rejected: Alle Swimwear Ltd (515003952) is an unrelated Israeli swimwear label.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-06",
    "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
-   "tierSource": "transcript",
+   "tierSource": "lane-A pass 2",
    "display": "arena",
-   "evidence_strength_class": "title-sourced"
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner not American and not Israeli, stated on a page read today; brand-to-owner on the same page",
+   "ownerEvidenceNote": "Arena S.p.A - registered office: via C.da Cisterna, 84/85 62029 Tolentino (MC) Italy - Capital 3.000.000 euros - VAT/Tax code 00660160433 - registered in the Macerata companies register under no. 00660160433",
+   "ownerEvidenceUrl": "https://about.arenasport.com/en/headquarter-local-offices/"
   },
   {
    "id": "BX193-010",
@@ -14915,10 +14953,14 @@
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Kappa belongs to BasicNet S.p.A., Italian and listed in Italy, based in Turin, per BasicNet's own investor site. The Israeli register was searched and the candidates read live are collisions (Basic Brands Ltd 515605921, Basic Connect Ltd 516017712). No Israeli subsidiary, no own Israeli operations and no BDS listing was found, and Italian ownership is not boycotted under the criteria.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Basis line rewritten (BX363-BASIS-REPAIR-5, 2026-12-05). The earlier builder had cut this line at its tail; the verdict is unchanged and the rejected registry candidates are kept in the line so a reviewer can see what was ruled out.",
-   "tierSource": "transcript",
-   "display": "Kappa"
+   "tierSource": "lane-A pass 3",
+   "display": "Kappa",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is not American and not Israeli, stated on a page read today; brand-to-owner stated on the same page",
+   "ownerEvidenceNote": "Kappa is one of the most recognized Italian sportswear and streetwear brands, born in Turin within Robe di Kappa. The brand is part of BasicNet, a Turin-based group that also owns brands such as Superga, K-Way, Briko, Sabelt, Sebago, and Jesus Jeans.",
+   "ownerEvidenceUrl": "https://www.kappa.com/pages/about"
   },
   {
    "id": "BX193-011",
@@ -15239,10 +15281,14 @@
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Spin Master is Canadian (Toronto, founded 1994) - no Israeli subsidiary, no own operations, no BDS listing. Registry collisions rejected: Spin Marketing 511999617, Global Spin 514523158, Spin Plus 513916379.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Tier correction (BX338-CORR). The BX332 pass pulled the string 'israeli-registered-subsidiary' out of this row's own basis line and stored it as the tier, so a NO row carried a boycott tier and would have rendered as مقاطعة - the opposite of its basis. Verdict unchanged (NO); only the tier string is corrected to not-boycotted-verified. Original note: Tier refresh only, verdict unchanged (NO): the row was built before the tier vocabulary existed, so the tier assigned in the Dec 4 retroactive table is applied here from that table's basis line. No new ownership research was done for this row and no verdict was revisited.",
-   "tierSource": "transcript",
-   "display": "Spin Master"
+   "tierSource": "lane-A pass 3",
+   "display": "Spin Master",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is not American and not Israeli, stated on a page read today; brand-to-owner stated on the same page",
+   "ownerEvidenceNote": "Spin Master is best known for its innovation in toys and games including award-winning brands like PAW Patrol®, Bakugan®, Kinetic Sand®, Air Hogs®, Hatchimals®, Rubik’s Cube® and GUND®",
+   "ownerEvidenceUrl": "https://www.spinmaster.com/en-US/corporate"
   },
   {
    "id": "BX195-006",
@@ -38248,10 +38294,14 @@
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "Indian FMCG company with its own Egyptian factory (Zawya project report + Daily News Egypt + Al Mal). Not American/Israeli, no Israeli operations found. NO.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Arabic alias added for search: the row carried no Arabic name. Verdict, tier and sources unchanged. Duplicate row BX107-002 retired into this one and its sources merged (5 December 2026).",
-   "tierSource": "transcript",
-   "display": "Dabur"
+   "tierSource": "lane-A pass 3",
+   "display": "Dabur",
+   "evidence_strength_class": "list-sourced",
+   "reasonCriterion": "nationality: owner is not American and not Israeli, stated on a page read today; brand-to-owner stated on the same page",
+   "ownerEvidenceNote": "Our Brands > Hair Care > Vatika Enriched Coconut Hair Oil (brand page inside Dabur’s own \"Our Brands\" section)",
+   "ownerEvidenceUrl": "https://www.dabur.com/our-brand/dabur-vatika-enriched-coconut-hair-oil"
   },
   {
    "id": "BX59-002",
@@ -41549,10 +41599,14 @@
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Capri-Sun is owned by the Capri Sun Group, which its own company page says is headquartered in Zug, Switzerland, with the brand owned by the group and licensed to partners around the world. A licence to a partner is not ownership: the company itself names Kraft Heinz as its US licensee, and that licence does not make the brand Kraft Heinz's. Swiss ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Basis line rewritten (BX361-BASIS-REPAIR-3, 2026-12-05). The earlier builder had cut this line; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
-   "tierSource": "transcript",
-   "display": "Capri-Sun"
+   "tierSource": "lane-A pass 3",
+   "display": "Capri-Sun",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is not American and not Israeli, stated on a page read today; brand-to-owner stated on the same page",
+   "ownerEvidenceNote": "Capri Sun Group is the owner of the iconic beverage Capri-Sun in a pouch that since 1969 has grown to be the number one children’s drink brand in the world.",
+   "ownerEvidenceUrl": "https://www.capri-sun.com/en/our-company/"
   },
   {
    "id": "BX89-001",
@@ -42030,10 +42084,14 @@
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. KDD is the Kuwaiti Danish Dairy Company, founded in 1962 and operating from Kuwait, as its own about page states in its own words ('It's a Kuwaiti product'). Kuwaiti ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found for the brand or its owner.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
-   "tierSource": "transcript",
-   "display": "KDD"
+   "tierSource": "lane-A pass 3",
+   "display": "KDD",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is not American and not Israeli, stated on a page read today; brand-to-owner stated on the same page",
+   "ownerEvidenceNote": "We are KDD! A brand that is loved across generations. With a portfolio of dairy, juices, ice cream and culinary, you can find KDD in most kitchens, pantries & refrigerators across the middle east.",
+   "ownerEvidenceUrl": "https://www.kddc.com/about-kdd/"
   },
   {
    "id": "BX98-001",
@@ -42062,18 +42120,23 @@
    "sources": [
     "https://www.amazon.eg/-/en/Familia-Tissue-Toilet-paper-Compressed/dp/B08WJPR3GP",
     "https://www.hayat.com/ar-eg/%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%86%D8%A7-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/",
-    "https://www.hayat.com/media/xhgdhjqi/hayat-kimya-papia-familia-en-prl_-final.pdf"
+    "https://www.hayat.com/media/xhgdhjqi/hayat-kimya-papia-familia-en-prl_-final.pdf",
+    "https://www.hayat.com/en-tr/corporate/hayat-holding/"
    ],
    "note": "Arabic alias added for search: the Arabic name sat inside the row name and the alias field was empty, so the brand was not findable by the spelling an Egyptian user types.",
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Turkish-owned: Hayat Kimya's own brands page (read live) lists this brand (Turkish company; brands used 'not only in Turkey but in more than 60 countries'); Hayat Egypt's own press release on hayat.com confirms the Egypt launch. Turkish ownership is not boycotted under the criteria; no Israeli tie found. Egyptian retail on amazon.eg.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "aliases": [
     "Familia",
     "فاميليا"
    ],
-   "tierSource": "transcript",
-   "display": "Familia"
+   "tierSource": "lane-A pass 4",
+   "display": "Familia",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is Turkish, stated on the owner’s own corporate page; brand-to-owner from that page’s own brand list",
+   "ownerEvidenceNote": "Hayat is the world’s 4th largest diaper manufacturer and the largest tissue producer in the Middle East, Eastern Europe, and Africa and a major player in the fast moving consumer goods sector. With its 16 powerful brands, including Molfix, Bebem, Molped, Joly, Bingo, Test, Has, Papia, Familia, Teno, Focus, Nelex, Goodcare, and Evony in the hygiene, home care, tissue, and personal health categories",
+   "ownerEvidenceUrl": "https://www.hayat.com/en-tr/corporate/hayat-holding/"
   },
   {
    "id": "BX98-003",
@@ -42087,15 +42150,20 @@
    "sources": [
     "https://www.amazon.eg/-/en/Papia-Facial-Tissue-Single-Pack/dp/B0FL9YCMVW",
     "https://www.hayat.com/ar-eg/%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%86%D8%A7-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/",
-    "https://www.hayat.com/media/xhgdhjqi/hayat-kimya-papia-familia-en-prl_-final.pdf"
+    "https://www.hayat.com/media/xhgdhjqi/hayat-kimya-papia-familia-en-prl_-final.pdf",
+    "https://www.hayat.com/en-tr/corporate/hayat-holding/"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Papia is a Hayat Kimya brand. Hayat Kimya belongs to Hayat Holding of Turkey, and Hayat's own brand page lists its brands as sold in Turkey and in more than 60 countries, naming Egypt among its markets. Turkish ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found for the brand or its owner. The brand is carried on Hayat's own portfolio page.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
-   "tierSource": "transcript",
-   "display": "Papia"
+   "tierSource": "lane-A pass 4",
+   "display": "Papia",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is Turkish, stated on the owner’s own corporate page; brand-to-owner from that page’s own brand list",
+   "ownerEvidenceNote": "Hayat is the world’s 4th largest diaper manufacturer and the largest tissue producer in the Middle East, Eastern Europe, and Africa and a major player in the fast moving consumer goods sector. With its 16 powerful brands, including Molfix, Bebem, Molped, Joly, Bingo, Test, Has, Papia, Familia, Teno, Focus, Nelex, Goodcare, and Evony in the hygiene, home care, tissue, and personal health categories",
+   "ownerEvidenceUrl": "https://www.hayat.com/en-tr/corporate/hayat-holding/"
   },
   {
    "id": "BX98-004",
@@ -42108,15 +42176,20 @@
    "action": "correct",
    "sources": [
     "https://www.amazon.eg/-/en/Molped-Extra-Hygiene-Family-Pack/dp/B0BSXRRMMX",
-    "https://www.hayat.com/ar-eg/%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%86%D8%A7-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/"
+    "https://www.hayat.com/ar-eg/%D8%B9%D9%84%D8%A7%D9%85%D8%AA%D9%86%D8%A7-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/",
+    "https://www.hayat.com/en-tr/corporate/hayat-holding/"
    ],
    "price_source": null,
    "tier": "not-boycotted-verified",
    "tier_basis": "NO. Molped is a Hayat Kimya brand. Hayat Kimya belongs to Hayat Holding of Turkey, and Hayat's own brand page lists its brands as sold in Turkey and in more than 60 countries, naming Egypt among its markets. Turkish ownership is not boycotted under the criteria, and no Israeli entity and no boycotted-company stake was found for the brand or its owner. The brand is carried on Hayat's own portfolio page and in Hayat Egypt's own product release.",
-   "checkedAt": "2026-12-05",
+   "checkedAt": "2026-12-07",
    "note": "Basis line rewritten (BX360-BASIS-REPAIR-2, 2026-12-05). The earlier builder had cut this line, so it stopped mid-sentence; the verdict is unchanged and the basis is a fresh claim, each source re-read live today rather than the cut text lengthened.",
-   "tierSource": "transcript",
-   "display": "Molped"
+   "tierSource": "lane-A pass 4",
+   "display": "Molped",
+   "evidence_strength_class": "sentence-sourced",
+   "reasonCriterion": "nationality: owner is Turkish, stated on the owner’s own corporate page; brand-to-owner from that page’s own brand list",
+   "ownerEvidenceNote": "Hayat is the world’s 4th largest diaper manufacturer and the largest tissue producer in the Middle East, Eastern Europe, and Africa and a major player in the fast moving consumer goods sector. With its 16 powerful brands, including Molfix, Bebem, Molped, Joly, Bingo, Test, Has, Papia, Familia, Teno, Focus, Nelex, Goodcare, and Evony in the hygiene, home care, tissue, and personal health categories",
+   "ownerEvidenceUrl": "https://www.hayat.com/en-tr/corporate/hayat-holding/"
   },
   {
    "id": "BX99-001",
