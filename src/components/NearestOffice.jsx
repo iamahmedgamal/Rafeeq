@@ -33,10 +33,10 @@ export default function NearestOffice({ lang = 'ar', inline = false }) {
       className={'rf-tap ' + (inline ? 'inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-paper px-2 text-xs font-bold text-nile disabled:opacity-60 dark:bg-night dark:text-mint' : 'inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3 py-2.5 text-xs font-bold text-brand disabled:opacity-60 dark:border-night-line dark:bg-night-2 dark:text-mint')}>
       <Compass size={15} aria-hidden="true" />{busy ? (en ? 'Locating you…' : 'بنحدد موقعك...') : inline ? (en ? 'Nearest office' : 'أقرب مكتب') : (en ? 'Nearest offices to me' : 'أقرب مكتب لموقعي دلوقتي')}
     </button>
-    {result?.error && <p className={(inline ? 'w-full ' : '') + "rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"}>{result.error}</p>}
+    {result?.error && <p role="status" className={'rf-page-enter ' + (inline ? 'w-full ' : '') + "rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200"}>{result.error}</p>}
     {result?.hits && <div className={'rf-page-enter ' + (inline ? 'w-full ' : '') + "space-y-1.5 rounded-2xl border border-emerald/30 bg-emerald/10 p-2.5"}>
       <p className="text-xs font-extrabold text-nile dark:text-white">{en ? 'Closest offices' : 'أقرب المكاتب'} <span className="font-semibold text-slate-500 dark:text-slate-400">{en ? '(approximate straight-line distance)' : '(مسافة خط مستقيم تقريبية)'}</span></p>
-      <ul className="space-y-1.5">{result.hits.map(h => <li key={h.item.id || h.name} className="flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs dark:bg-night-2/80">
+      <ul className="space-y-1.5">{result.hits.map((h,hi) => <li key={h.item.id || h.name} {...(hi===0?{'data-m-done':''}:{})} className="flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2 text-xs dark:bg-night-2/80">
         <span className="min-w-0">
           <span className="block break-words font-bold">{h.name}</span>
           <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{SERVICE_NAMES[h.item.serviceId] || ''} · <span dir="ltr">{distanceLabel(h.km, lang)}</span></span>

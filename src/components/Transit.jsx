@@ -281,16 +281,16 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       </div>
     </div>
 
-    {nearest&&nearest.error&&<div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{nearest.error}</div>}
-    {nearest&&nearest.item&&<div className="rounded-2xl bg-emerald/10 border border-emerald/30 p-3 text-xs flex items-center justify-between flex-wrap gap-2">
+    {nearest&&nearest.error&&<div className="rf-page-enter rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{nearest.error}</div>}
+    {nearest&&nearest.item&&<div data-m-done="" className="rf-page-enter rounded-2xl bg-emerald/10 border border-emerald/30 p-3 text-xs flex items-center justify-between flex-wrap gap-2">
       <span className="font-bold">أقرب مكان مناسب لموقعك: {nearest.item.name} ({nearest.km} كم)</span>
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>
     </div>}
 
     {(geoDenied||nearAll?.error||(!fromSt&&!nearAll))&&<div data-testid="transit-location-notice" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">{geoDenied||nearAll?.error?<><p className="font-bold">تعذر تحديد موقعك. فعّل الـ GPS واسمح للمتصفح بالموقع.</p><p className="mt-1">وتقدر تختار الموقف أو المحطة بنفسك من القوائم تحت، وكل حاجة على الشاشة شغالة من غير الموقع.</p>{nearAll?.error&&<p className="mt-1 opacity-80">{nearAll.error}</p>}<button type="button" onClick={grantTransitLocation} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</>:<><p className="font-bold">محتاجين نعرف مكانك نبدأ منه.</p><p className="mt-1">هنجيب أقرب موقف أو محطة ليك، وتقدر كمان تختار بنفسك من القوائم تحت.</p><button type="button" onClick={locateAnyTransit} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{nearAllBusy?'بنحدد...':'حدّد موقعي'}</button></>}</div>}
-    {nearAll?.hits&&<div className="space-y-2 rounded-2xl border border-emerald/30 bg-emerald/10 p-3" data-testid="nearest-any-transit">
+    {nearAll?.hits&&<div className="rf-page-enter space-y-2 rounded-2xl border border-emerald/30 bg-emerald/10 p-3" data-testid="nearest-any-transit">
       <p className="text-xs font-extrabold text-nile dark:text-white">أقرب مواصلات لموقعك دلوقتي <span className="font-semibold text-slate-500 dark:text-slate-400">(مسافة خط مستقيم تقريبية)</span></p>
-      <ul className="space-y-1.5">{nearAll.hits.map(h=><li key={h.kind+':'+h.name} className="flex h-12 items-center justify-between gap-2 rounded-xl bg-white/80 px-3 text-xs dark:bg-night-2/80">
+      <ul className="space-y-1.5">{nearAll.hits.map((h,hi)=><li key={h.kind+':'+h.name} {...(hi===0?{"data-m-done":""}:{})} className="flex h-12 items-center justify-between gap-2 rounded-xl bg-white/80 px-3 text-xs dark:bg-night-2/80">
         <span className="flex min-w-0 items-center gap-2"><span className="shrink-0 rounded-full bg-mint-wash px-2 py-0.5 text-xs font-extrabold text-brand dark:bg-brand/15 dark:text-mint">{h.label}</span><span className="min-w-0 flex-1 truncate font-bold" title={h.name}>{h.name}</span><span className="shrink-0 font-semibold text-slate-500 dark:text-slate-400" dir="ltr">{distanceLabel(h.km,lang)}</span></span>
         <a href={h.url} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني</a>
       </li>)}</ul>

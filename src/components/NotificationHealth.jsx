@@ -149,6 +149,13 @@ export default function NotificationHealth() {
       <button type="button" onClick={() => setShowDetails(v => !v)} className="mt-3 flex w-full items-center justify-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400">
         اختبار الإشعارات وتفاصيل للدعم الفني <ChevronDown size={13} className={showDetails ? 'rotate-180' : ''} />
       </button>
+      {result && (
+        <div role="status" className={'mt-3 rounded-xl px-3 py-2.5 text-xs leading-5 ' + (result.ok ? 'bg-mint-wash text-nile dark:bg-brand/15 dark:text-white' : 'bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200')}>
+          <p className="flex items-start gap-2">{result.ok ? <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-brand" /> : <XCircle size={15} className="mt-0.5 shrink-0" />}{result.msg}</p>
+          {result.needsExact && native && <button type="button" onClick={openExactAlarmSettings} className="mt-2 rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">فعّل المنبهات والتذكيرات</button>}
+        </div>
+      )}
+
       {showDetails && (
         <>
       {state !== 'unsupported' && (
@@ -162,13 +169,6 @@ export default function NotificationHealth() {
         </div>
       )}
       {!granted && state !== 'unsupported' && <p className="mt-2 text-center text-xs text-slate-600 dark:text-slate-400">أزرار التجربة بتشتغل بعد ما تسمح بالإشعارات.</p>}
-
-      {result && (
-        <div role="status" className={'mt-3 rounded-xl px-3 py-2.5 text-xs leading-5 ' + (result.ok ? 'bg-mint-wash text-nile dark:bg-brand/15 dark:text-white' : 'bg-rose-50 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200')}>
-          <p className="flex items-start gap-2">{result.ok ? <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-brand" /> : <XCircle size={15} className="mt-0.5 shrink-0" />}{result.msg}</p>
-          {result.needsExact && native && <button type="button" onClick={openExactAlarmSettings} className="mt-2 rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white dark:bg-brand">فعّل المنبهات والتذكيرات</button>}
-        </div>
-      )}
 
         <pre dir="ltr" className="mt-2 overflow-x-auto rounded-lg bg-paper p-2.5 text-xs leading-4 text-slate-600 dark:bg-night dark:text-slate-300">{[
           `app ${APP_VERSION} (${APP_BUILD}) · ${native ? 'android app' : 'web'}`,
