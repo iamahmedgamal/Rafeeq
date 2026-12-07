@@ -40,6 +40,8 @@ import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
 import { motion } from './motion/motion.js'
+const UNPUBLISHED_TRIPS_FORMS = { one: 'مشوار واحد رسومه مش معلنة', two: 'مشوارين رسومهم مش معلنة', few: 'مشاوير رسومها مش معلنة', many: 'مشوار رسومها مش معلنة' }
+const REQUIRED_TRIPS_FORMS = { one: 'مشوار واحد', two: 'مشوارين', few: 'مشاوير', many: 'مشوار' }
 // Explicit tab order for arrival direction: the screen compares the tab it is
 // entering against the one it left, instead of sniffing the tab bar's classes.
 const TAB_ORDER=['home','services','transit','worship','family','profile']
@@ -223,12 +225,12 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand dark:text-mint">افتح</button><button onClick={()=>setTrips(x=>x.filter(y=>y.k!==t.k))} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
         </div>})}
       {!!rows.length&&<div className={cardCls+' space-y-2 text-xs'}>
-        <p className="text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'إجمالي الرسوم المتوقعة: غير متاح لوجود حالة محذوفة':<>إجمالي الرسوم المتوقعة: {total} ج{unknown?` + ${unknown} مشاوير رسومها مش معلنة`:''}</>}</p>
+        <p className="text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'إجمالي الرسوم المتوقعة: غير متاح لوجود حالة محذوفة':<>إجمالي الرسوم المتوقعة: {total} ج{unknown?` + ${arCount(unknown,UNPUBLISHED_TRIPS_FORMS)}`:''}</>}</p>
         <p className="text-slate-500">{rows.some(r=>r.feePicked)?'الرقم تقديري حسب الفئة اللي اخترتها، والأسعار بتتغير فراجعها قبل الدفع.':'الرقم تقديري على الفئة الافتراضية، والأسعار بتتغير فراجعها قبل الدفع.'}</p>
         <button onClick={()=>{haptic(10);const txt='مشاويري من تطبيق رفيق:\n'+rows.map(r=>'• '+r.s.name+(r.v?' ('+r.v.name+')':'')).join('\n')+'\nإجمالي الرسوم التقديرية: '+(rows.some(r=>r.v?.removedVariant)?'غير متاح':total+' ج')+'\nالأوراق الناقصة: '+(rows.some(r=>r.v?.removedVariant)?'غير متاحة للحالة المحذوفة':Object.keys(missing).length?Object.keys(missing).join('، '):'كل الأوراق جاهزة')+'\n'+withReferral(SHARE_SITE,ownReferral());if(isNative()){import('@capacitor/share').then(({Share})=>Share.share({title:'مشاويري من رفيق',text:txt})).catch(()=>window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'))}else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white"><Share2 size={14}/>مشاركة مشواري واتساب</button>
         <div><p className="mb-1 text-sm font-bold">{rows.some(r=>r.v?.removedVariant)?'الأوراق الناقصة: غير متاحة للحالة المحذوفة':`الأوراق الناقصة (${Object.keys(missing).length})`}</p>
           {Object.keys(missing).length?<ul className="space-y-1.5">{Object.entries(missing).map(([d,ss])=>{const dep=findDep(d,'')
-            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{ss.length>1?` (مطلوبة في ${ss.length} مشاوير)`:''}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand dark:text-mint">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?'قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.':'كل الأوراق جاهزة معاك.'}</p>}
+            return <li key={d} className="flex items-center justify-between gap-2"><span>{d}{` (مطلوبة في ${arCount(ss.length,REQUIRED_TRIPS_FORMS)})`}</span>{dep&&<button onClick={()=>goSvc(dep.id)} className="shrink-0 rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand dark:text-mint">إزاي أطلعها؟</button>}</li>})}</ul>:<p className="font-bold text-emerald">{rows.some(r=>r.v?.removedVariant)?'قائمة أوراق الحالة المحذوفة غير متاحة؛ لا يعني ذلك اكتمال الأوراق. راجع المصدر الرسمي.':'كل الأوراق جاهزة معاك.'}</p>}
         </div></div>}
     </div>}
 
