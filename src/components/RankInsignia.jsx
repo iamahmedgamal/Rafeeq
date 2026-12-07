@@ -4,10 +4,10 @@ import './rank-insignia.css'
 // Keep these current rules untouched. Rendering fallback never awards a rank.
 export const RANK_VISUALS = {
   new: { label: 'عضو جديد', min: 0 },
-  active: { label: 'مشارك نشط', min: 25 },
-  guide: { label: 'دليل مجتمعي', min: 75 },
-  expert: { label: 'خبير رفيق', min: 200 },
-  ambassador: { label: 'سفير رفيق', min: 500 }
+  active: { label: 'مشارك', min: 25 },
+  guide: { label: 'مساهم', min: 75 },
+  expert: { label: 'مرشد', min: 200 },
+  ambassador: { label: 'قدوة', min: 500 }
 }
 
 // Illustrated rank medal. rankId must come from the app's existing getTierForPoints or a verified
@@ -50,7 +50,10 @@ export default function RankInsignia({ rankId = 'new', size = 24,
         if (!box) return
         const half = 78
         const left = Math.min(Math.max(box.left + box.width / 2, half + 8), (window.innerWidth || 360) - half - 8)
-        setTip({ left, top: box.top - 8 })
+        // Above the badge unless the badge sits too near the top of the screen, where the tip would be
+        // clipped; then it opens below instead.
+        const below = box.top < 44
+        setTip({ left, top: below ? box.bottom + 8 : box.top - 8, below })
       }}>
       <img src={`${assetBase}/rank-${key}.svg`} alt="" aria-hidden="true"
         className="rf-rank-art" width={size} height={size}/>
@@ -72,7 +75,8 @@ export default function RankInsignia({ rankId = 'new', size = 24,
         </g>
       </svg>
     </button>
-    {tip && <span className="rf-rank-tip" role="status" aria-live="polite"
+    {tip && <span className={'rf-rank-tip rf-rank-tip-fixed' + (tip.below ? ' is-below' : '')} role="status" aria-live="polite"
       style={{ position: 'fixed', left: tip.left, top: tip.top }}>{`${rank.label} · ${rank.min}+ نقطة`}</span>}
   </span>
 }
+

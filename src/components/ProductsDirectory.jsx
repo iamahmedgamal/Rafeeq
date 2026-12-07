@@ -2,6 +2,7 @@ import PublicProductHistory from './PublicProductHistory'
 import ProductSheet from './ProductSheet'
 import { prepareProductImage } from '../utils/productImageUpload'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { askConfirm } from '../utils/askConfirm'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { Camera, ChevronDown, CupSoda, ExternalLink, Info, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
 import { auth, db } from '../firebase'
@@ -152,10 +153,10 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     setSuggestTarget({productId:target?.__bundled?'':target?.id||'',name:target?.name||'',gtin:exact||'',sourceOptional:!!exact})
     setShowSuggest(true)
   }
-  const toggleSuggest=()=>{
+  const toggleSuggest=async()=>{
     if(busy)return
     if(!showSuggest){openSuggest();return}
-    if((suggestDirty||suggestImg||suggestImageBusy)&&!window.confirm(tr('فيه اقتراح أو صورة غير مبعوتة. تتجاهل المسودة وتقفل؟','Discard this unsent suggestion and photo?')))return
+    if((suggestDirty||suggestImg||suggestImageBusy)&&!(await askConfirm({message:tr('فيه اقتراح أو صورة غير مبعوتة. تتجاهل المسودة وتقفل؟','Discard this unsent suggestion and photo?'),confirmText:tr('تجاهل','Discard')})))return
     cancelSuggestImage();setSuggestImg('');setSuggestTarget(null);setSuggestDirty(false);setShowSuggest(false)
   }
   useEffect(()=>()=>{suggestEpoch.current++;suggestRequest.current?.abort()},[])
@@ -585,3 +586,4 @@ export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '
     {sheetRow&&<ProductSheet row={sheetRow} criteria={criteria} lang={lang} onClose={()=>setSheetRow(null)} onShare={shareProduct} sharing={sharing} scan={Boolean(exact)}/>}
   </div>
 }
+

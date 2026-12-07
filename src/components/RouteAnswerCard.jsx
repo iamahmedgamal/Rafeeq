@@ -89,13 +89,13 @@ export default function RouteAnswerCard({ answer, onPickCandidate }) {
 
     {/* اسم ينفع أكتر من حاجة مش «مش عارف»: إحنا عارفين المكانين، بس محتاجين اختيار.
         فالسطر بيتقال تحت الأزرار كنبرة عادية، مش في الصندوق الكهرماني. */}
-    {!!unknowns.length && answer.status === 'ambiguous' && <p className="mt-2 text-[11px] leading-5 text-slate-500 dark:text-slate-400">
+    {!!unknowns.length && answer.status === 'ambiguous' && <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">
       {unknowns.join(' ')}
     </p>}
 
     {!!unknowns.length && answer.status !== 'ambiguous' && <div className="mt-2 rounded-xl bg-amber-50 p-2 dark:bg-amber-950/40">
-      <p className="text-[11px] font-extrabold text-amber-900 dark:text-amber-200">مش عارف</p>
-      <ul className="mt-0.5 list-inside list-disc text-[11px] leading-5 text-amber-900 dark:text-amber-200">
+      <p className="text-xs font-extrabold text-amber-900 dark:text-amber-200">مش عارف</p>
+      <ul className="mt-0.5 list-inside list-disc text-xs leading-5 text-amber-900 dark:text-amber-200">
         {unknowns.map(text => <li key={text}>{text}</li>)}
       </ul>
     </div>}

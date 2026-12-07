@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { askConfirm } from '../utils/askConfirm'
 import { adminApi } from '../admin/api'
 import { auth } from '../firebase'
 import { onAuthStateChanged } from 'firebase/auth'
@@ -85,7 +86,7 @@ export default function RewardsCenter({ lang='ar' }) {
           return <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-paper p-3 dark:bg-night">
             <div>{row.kind==='avatar'&&<AvatarSvg avatarId={row.target} size="sm"/>}{row.kind==='frame'&&<AvatarSvg avatarId="av_1" frameId={row.target} size="sm"/>}{preview?.icon||preview?.symbol||''}{preview?.preview&&<span aria-hidden="true" style={{background:preview.preview}} className="me-2 inline-block h-4 w-4 rounded-full"/>}<b>{(en&&row.titleEn)||row.title}</b><p>{preview?.label} · {row.days} {t('يوم','days')} · {row.cost} {t('نقطة','points')}</p></div>
             <button type="button" disabled={busy||data.balance<row.cost||data.xp<row.minXp} onClick={async()=>{
-              if(!window.confirm(t('تأكد استبدال النقاط بالمكافأة؟','Spend points on this reward?')))return
+              if(!(await askConfirm({message:t('تأكد استبدال النقاط بالمكافأة؟','Spend points on this reward?'),confirmText:t('استبدال','Redeem')})))return
               if(!retry.current||retry.current.rewardId!==row.id)retry.current={rewardId:row.id,requestId:crypto.randomUUID()}
               if(await submit({action:'points_redeem',...retry.current}))retry.current=null
             }} className="rounded-xl bg-brand px-3 py-2 font-bold text-white disabled:opacity-50">{t('استبدال','Redeem')}</button>
@@ -100,3 +101,4 @@ export default function RewardsCenter({ lang='ar' }) {
     {message&&<p role="status" className="text-sm">{message}</p>}
   </section>
 }
+

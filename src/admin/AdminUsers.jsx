@@ -1,6 +1,7 @@
 import {sourceHasData, sourceMessage} from './sourceStatus'
 import { loadedShareFoot, totalFoot } from './userStatsFoot.js'
 import {dmyTime} from '../utils/dateFormat.js'
+import {computeSubscriptionStatus} from '../utils/proLogic.js'
 import UserDirectory from './UserDirectory.jsx'
 import { USER_EXPORT_HEADERS, publicUserRow } from './reportExport'
 import { catalogSearchKey } from '../utils/catalogBrowse'
@@ -35,20 +36,23 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
   const { summary, state: summaryState, reload: reloadSummary } = useAdminSummary()
   const [seg, setSeg] = useState('all')
   const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
+  // Pro comes from the subscription record. The profile's isPro flag is written on grant and never cleared on
+  // expiry, so counting it would show lapsed accounts as Pro.
+  const subs = useMemo(() => new Map((d.subs || []).map(s => [s.uid, s])), [d.subs])
   const rows = useMemo(() => (d.users || []).map(u => {
     const cp = profiles.get(u.uid) || {}
-    return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', isPro: !!cp.isPro, points: Number(cp.points || 0), referrals: Number(cp.referralsCount || 0), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
-  }), [d.users, profiles])
+    return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', sub: subs.get(u.uid) || null, pro: computeSubscriptionStatus(subs.get(u.uid)), points: Number(cp.points || 0), referrals: Number(cp.referralsCount || 0), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
+  }), [d.users, profiles, subs])
 
   const needle = catalogSearchKey(q)
   const filtered = rows.filter(r => {
     if (prov !== 'all' && r.provider !== prov) return false
     if (['active','dormant'].includes(seg) && userActivitySegment(r, metricNow) !== seg) return false
-    if (seg === 'pro' && !r.isPro) return false
+    if (seg === 'pro' && !r.pro.isPro) return false
     if (!needle) return true
     return [r.displayName, r.username, r.email, r.uid, r.device].some(x => catalogSearchKey(x).includes(needle))
   })
-  const proFilterUnavailable = seg === 'pro' && !d.profilesLoaded
+  const proFilterUnavailable = seg === 'pro' && !d.subsLoaded
   const act = activeUsers(d.users || [], metricNow)
   const google = rows.filter(r => r.provider === 'google.com').length
 
@@ -60,7 +64,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
       </div>) },
     { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
     { key: 'platform', label: 'نظام جهاز آخر دخول', render: r => <span className="text-sm">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{r.appVersion}</span>}</span> },
-    { key: 'isPro', label: 'الباقة', sort: r => (r.isPro ? 1 : 0), render: r => (r.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{profiles.has(r.uid)?'مجاني':'—'}</span>) },
+    { key: 'isPro', label: 'الباقة', sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{d.subsLoaded ? (r.sub ? (r.pro.tier === 'expired' ? `منتهي${r.pro.expiresAt ? ' ' + dmyTime(r.pro.expiresAt, { time: false, timeZone: 'Africa/Cairo' }) : ''}` : 'مجاني') : 'مفيش سجل اشتراك') : 'مش مقروء'}</span>) },
     { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
     { key: 'firstAt', label: 'أول دخول', render: r => <span className="text-sm text-slate-500">{rel(r.firstSeen)}</span> },
     { key: 'lastAt', label: 'آخر ظهور', render: r => <span className="text-sm">{rel(r.lastSeen || r.firstSeen)}</span> }
@@ -98,7 +102,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
             </div>
             <div className="flex shrink-0 flex-col items-end gap-1">
               <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge>
-              {r.isPro && <Badge tone="pro">Pro</Badge>}
+              {r.pro.isPro && <Badge tone="pro">Pro</Badge>}
             </div>
           </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} />}
       </Card>
@@ -108,7 +112,7 @@ export default function AdminUsers({ d, loading, reload, openUser360, exportCsv,
         <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />
         <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={loadedShareFoot(rows.length, google, fmtNum)} />
         <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)} · آخر ظهور مسجل في العينة`} />
-        <Stat label="Pro" value={fmtNum(d.profilesLoaded ? rows.filter(r => r.isPro).length : null)} foot="من الملفات المطابقة" />
+        <Stat label="Pro" value={fmtNum(d.subsLoaded ? rows.filter(r => r.pro.isPro).length : null)} foot={d.subsLoaded ? 'من سجلات الاشتراكات المطابقة، مش من علم الملف' : 'سجلات الاشتراكات مش مقروءة'} />
       </div>
       </div>
       {isOwner&&<details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="users-advanced"><summary className="cursor-pointer font-bold">أدوات متقدمة</summary><div className="mt-3"><UserDirectory onOpen={openUser360}/></div></details>}

@@ -1,4 +1,5 @@
 import {readSettingsVersionPage} from './settingsVersionPages'
+import { versionPublishedAt, versionIdText } from './versionRowText'
 import { useEffect, useRef, useState } from 'react'
 import { doc, getDocFromServer } from 'firebase/firestore'
 import { auth, db } from '../firebase'
@@ -129,7 +130,7 @@ export default function AdminLiveSettings({ kind }) {
     </Card>
     <Card title="النسخ المنشورة">{historyState==='ready'&&!history.length&&<p className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">مفيش إصدارات منشورة لسه · التطبيق شغال بالحدود الافتراضية. أول حفظ أو نشر هيظهر هنا.</p>}{(historyState==='ready'||history.length>0)&&<p className="text-xs">محمّل {history.length} إصدار، 15 في الدفعة. ترتيب تاريخ النشر والهوية، والسجلات بدون تاريخ نشر مش ضمن القراءة. الدفعات مش لقطة ثابتة، وتحميل السجل مش بيستبدل المسودة.</p>}<div className="my-2 flex flex-wrap gap-2"><Button disabled={historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الإعدادات</Button>{historyMore&&<Button disabled={historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 15 إصدار إضافي</Button>}</div>
       {historyState==='loading'&&<p role="status">جاري تحميل سجل الإصدارات…</p>}{historyState==='error'&&<p role="alert">سجل الإصدارات ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.</p>}
-      {history.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"><span className="min-w-0"><bdi className="block">{row.publishedAt}</bdi><bdi className="block break-all text-xs">{row.id}</bdi></span><Button disabled={busy||historyState!=='ready'||row.id===version||version===null} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
+      {history.map(row=><div key={row.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm"><span className="min-w-0"><bdi className="block">{versionPublishedAt(row.publishedAt)}</bdi><span className="block text-xs text-slate-600 dark:text-slate-300">معرّف النسخة <bdi className="break-all">{versionIdText(row.id)}</bdi></span></span><Button disabled={busy||historyState!=='ready'||row.id===version||version===null} onClick={()=>propose(row.id)}>استرجاع</Button></div>)}
     </Card>
     </fieldset>
     {loading&&<p role="status">جاري تحميل الإعدادات من الخادم…</p>}

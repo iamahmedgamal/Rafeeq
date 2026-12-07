@@ -87,8 +87,8 @@ test('the electricity note carries all sixteen rates as a ladder and still says 
 
 test('calculator offers household and code meter as separate choices',()=>{
   const src=readFileSync('src/components/BillCalculator.jsx','utf8')
-  assert.ok(src.includes("['regular','منزلي عادي']"))
-  assert.ok(src.includes("['kodi','عداد كودي']"))
+  assert.ok(src.includes("['regular','منزلي عادي']") || src.includes("['regular',trEn('منزلي عادي', lang)]"))
+  assert.ok(src.includes("['kodi','عداد كودي']") || src.includes("['kodi',trEn('عداد كودي', lang)]"))
   assert.equal(src.includes('منزلي عادي / كودي'),false)
   assert.ok(src.includes('calcKodiMeterBill(kwh,kodiRate)'))
   assert.ok(src.includes('شهادة موافقة على توصيل المرافق'))

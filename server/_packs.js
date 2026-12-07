@@ -24,6 +24,11 @@ export const PACK_CACHE_SECONDS = 31536000
 export const LIVE_CONTROL_CACHE_SECONDS = 60
 // The index document is what the manifest is rendered from.
 export const PACK_INDEX_PATH = 'settings/packIndex'
+// The device reader accepts at most this many rows per class, so a collection larger than this cannot be published
+// whole. A truncated pack is worse than no pack: it looks complete and silently drops rows, so the cap blocks.
+export const PACK_ROW_CAP = 600
+export const PACK_COLLECTIONS = ['services', 'transitData', 'intercityData', 'familyGuides']
+export const PACK_DOCUMENTS = ['appContent', 'brandReference']
 export const packDocPath = (name, version) => `packs/${name}_${version}`
 
 const VERSION = /^[a-f0-9]{16,64}$/i
@@ -161,15 +166,60 @@ export function renderPacks({ collections = {}, documents = {}, now = () => new 
   return { manifest, writes }
 }
 
+// A count that could not be read is not a count under the cap: unreadable blocks the publish just as a large one does.
+export function packSizeGate(counts = {}, cap = PACK_ROW_CAP) {
+  const over = []
+  const unread = []
+  for (const name of PACK_COLLECTIONS) {
+    const value = counts[name]
+    if (value === null || value === undefined || !Number.isFinite(Number(value))) unread.push(name)
+    else if (Number(value) > cap) over.push({ name, rows: Number(value) })
+  }
+  return { ok: !over.length && !unread.length, over, unread }
+}
+
+// The index document is the only record of who published. The public manifest must not carry a staff email, so the
+// publisher goes on the stored index and on the response the dashboard reads back, never into what a device fetches.
+export function stampPublisher(manifest, writes, email) {
+  const by = typeof email === 'string' ? email.trim() : ''
+  const index = writes.find(write => write.path === PACK_INDEX_PATH)
+  if (index && by) index.data = { ...index.data, publishedBy: by }
+  return by ? { ...manifest, publishedBy: by } : manifest
+}
+
+// What the publish would read, before it writes anything: the row count of every collection class and whether each
+// document class exists. The screen blocks on this, and the publish path checks the same gate again.
+export async function handlePackPreview(req, res, access) {
+  const auth = await requireStaff(req, ['settings', 'catalog'])
+  if (!auth || auth.ok !== true) return res.status(auth?.status || 403).json({ error: auth?.error || 'Forbidden' })
+  if (!access || !access.countCollection || !access.readDoc) return readFailure(res)
+  const counts = {}
+  for (const name of PACK_COLLECTIONS) counts[name] = await access.countCollection(name)
+  const gate = packSizeGate(counts)
+  const documents = []
+  for (const name of PACK_DOCUMENTS) {
+    const doc = await access.readDoc('settings/' + name).catch(() => null)
+    documents.push({ name, present: Boolean(doc && doc.ok === true && doc.data) })
+  }
+  return res.status(200).json({ ok: true, cap: PACK_ROW_CAP, collections: PACK_COLLECTIONS.map(name => ({ name, rows: counts[name] })), documents, gate })
+}
+
 // Staff only. Renders every pack from the live collections and stores it keyed by its own content hash, then points
 // the manifest at them. Running it twice with unchanged data writes the same versions, so no device re-downloads.
 export async function handlePublishPacks(req, res, access, { now = () => new Date().toISOString() } = {}) {
   const auth = await requireStaff(req, ['settings', 'catalog'])
   if (!auth || auth.ok !== true) return res.status(auth?.status || 403).json({ error: auth?.error || 'Forbidden' })
   if (!access || !access.readCollection || !access.readDoc || !access.writeDoc) return readFailure(res)
+  // A pack that would be cut at the cap is never written: the whole data or none of it.
+  if (typeof access.countCollection === 'function') {
+    const counts = {}
+    for (const name of PACK_COLLECTIONS) counts[name] = await access.countCollection(name)
+    const gate = packSizeGate(counts)
+    if (!gate.ok) return res.status(409).json({ error: 'pack_too_large', cap: PACK_ROW_CAP, over: gate.over, unread: gate.unread })
+  }
   const collections = {}
-  for (const name of ['services', 'transitData', 'intercityData', 'familyGuides']) {
-    const rows = await access.readCollection(name)
+  for (const name of PACK_COLLECTIONS) {
+    const rows = await access.readCollection(name, { limit: PACK_ROW_CAP })
     if (rows === null) return readFailure(res)
     collections[name] = rows
   }
@@ -179,11 +229,12 @@ export async function handlePublishPacks(req, res, access, { now = () => new Dat
     if (doc && doc.ok === true && doc.data) documents[kind] = doc.data
   }
   const { manifest, writes } = renderPacks({ collections, documents, now })
+  const stamped = stampPublisher(manifest, writes, auth.email)
   for (const write of writes) {
     const result = await access.writeDoc(write.path, write.data)
     if (!result || result.ok !== true) return res.status(503).json({ error: 'write_failed', path: write.path })
   }
-  return res.status(200).json({ ok: true, manifest, written: writes.length })
+  return res.status(200).json({ ok: true, manifest: stamped, written: writes.length })
 }
 
 // ---------- Firestore adapter ----------
@@ -211,6 +262,21 @@ export function createFirestoreAccess(sa, { fetchImpl = (...args) => globalThis.
     return { ok: res.ok, status: res.status }
   }
 
+  // An aggregate count costs one document read per thousand rows, so asking «how many» before publishing is cheap.
+  // A null answer means the count itself failed, which the gate treats as a reason not to publish.
+  async function countCollection(name) {
+    const body = { structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: name }] }, aggregations: [{ alias: 'n', count: {} }] } }
+    try {
+      const res = await fetchImpl(`${base}:runAggregationQuery`, { method: 'POST', headers: await headers(), body: JSON.stringify(body), signal: AbortSignal.timeout(9000) })
+      if (!res.ok) return null
+      const rows = await res.json()
+      const first = Array.isArray(rows) ? rows.find(row => row && row.result) : null
+      const value = first?.result?.aggregateFields?.n?.integerValue
+      const n = Number(value)
+      return Number.isFinite(n) && n >= 0 ? n : null
+    } catch { return null }
+  }
+
   // Bounded like the device read is: the pack is rendered from at most the number of rows the client would accept.
   async function readCollection(name, { limit = 600 } = {}) {
     const structuredQuery = { from: [{ collectionId: name }], limit }
@@ -220,5 +286,5 @@ export function createFirestoreAccess(sa, { fetchImpl = (...args) => globalThis.
     return (Array.isArray(rows) ? rows : []).filter(row => row && row.document).map(row => ({ id: String(row.document.name || '').split('/').pop(), ...fromFsDoc(row.document) }))
   }
 
-  return { readDoc, writeDoc, readCollection, base }
+  return { readDoc, writeDoc, readCollection, countCollection, base }
 }

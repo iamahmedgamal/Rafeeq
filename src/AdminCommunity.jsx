@@ -426,16 +426,16 @@ export default function AdminCommunity({ onInspectUser }) {
           <div className={card+' space-y-2 text-xs'}><label className="block font-bold">نطاق سجل المنشورات<select aria-label="نطاق سجل المنشورات" disabled={postBusy||dataLoading} className={inp} value={postScope} onChange={e=>resetPostScope(e.target.value)}><option value="recent">الأحدث بتاريخ مسجل</option><option value="all">كل السجلات بترتيب الهوية، يشمل بدون تاريخ</option></select></label><p>{postScope==='all'?'الترتيب هنا بالهوية مش الأحدث، يشمل المحذوف واللي بدون تاريخ.':'الأحدث أولًا للسجلات اللي عندها تاريخ فقط. اختر كل السجلات لو محتاج السجلات القديمة أو بدون تاريخ.'} تحميل80 في الدفعة، مش كل قاعدة البيانات مرة واحدة.</p>{postError&&<p role="alert">{postError}</p>}</div>
           <div className="flex flex-wrap gap-1.5">
             {[['all', 'كل البوستات'], ['hold', 'معلّق للمراجعة (' + posts.filter(p => p.status === 'hold').length + ')'], ['active', 'منشور'], ['hidden', 'مخفي']].map(([fk, fl]) => (
-              <button key={fk} onClick={() => setPostFilter(fk)} className={'rounded-xl px-2.5 py-1 text-[11px] font-bold ' + (postFilter === fk ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{fl}</button>
+              <button key={fk} onClick={() => setPostFilter(fk)} className={'rounded-xl px-2.5 py-1 text-xs font-bold ' + (postFilter === fk ? 'bg-nile text-white dark:bg-brand' : 'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{fl}</button>
             ))}
           </div>
           {filteredPosts.map(p => (
             <div key={p.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <button type="button" onClick={() => onInspectUser?.(p.uid)} className="font-bold text-brand hover:underline">{p.authorName}</button> {p.authorUsername && <span className="text-slate-400" dir="ltr">@{p.authorUsername}</span>} · <span className="text-slate-500" title={p.room}>{({services:'ورقك ومصالحك',transit:'مواصلاتك',family:'بيتك وأسرتك'})[p.room]||p.room}</span> · <span title={p.status} className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] dark:bg-night">{({published:'منشور',hidden:'مخفي',deleted:'محذوف',deleted_by_user:'حذفه المستخدم',pending:'معلّق للمراجعة'})[p.status]||p.status}</span>
-                  {p.pinned && <span className="mr-1 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">مثبت</span>}
-                  {p.locked && <span className="mr-1 rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">مغلق</span>}
+                  <button type="button" onClick={() => onInspectUser?.(p.uid)} className="font-bold text-brand hover:underline">{p.authorName}</button> {p.authorUsername && <span className="text-slate-400" dir="ltr">@{p.authorUsername}</span>} · <span className="text-slate-500" title={p.room}>{({services:'ورقك ومصالحك',transit:'مواصلاتك',family:'بيتك وأسرتك'})[p.room]||p.room}</span> · <span title={p.status} className="rounded bg-slate-100 px-1.5 py-0.5 text-xs dark:bg-night">{({published:'منشور',hidden:'مخفي',deleted:'محذوف',deleted_by_user:'حذفه المستخدم',pending:'معلّق للمراجعة'})[p.status]||p.status}</span>
+                  {p.pinned && <span className="mr-1 rounded bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-900">مثبت</span>}
+                  {p.locked && <span className="mr-1 rounded bg-slate-200 px-1.5 py-0.5 text-xs font-bold text-slate-700">مغلق</span>}
                 </div>
                 <div className="flex flex-wrap gap-1">
                   <button disabled={controlSaving} onClick={() => planControl(p,'pinned')} className="rounded-lg bg-amber-100 px-2.5 py-1 font-bold text-amber-900">{p.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
@@ -462,7 +462,7 @@ export default function AdminCommunity({ onInspectUser }) {
                 </div>
               ) : (
                 <>
-                  <p className="font-bold text-sm">{p.deletedByUser && <span className="ml-1 rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-700">حذفه المستخدم ({String(p.deletedAt||"").slice(0,10)})</span>}{p.title}</p>
+                  <p className="font-bold text-sm">{p.deletedByUser && <span className="ml-1 rounded bg-rose-100 px-1.5 py-0.5 text-xs font-bold text-rose-700">حذفه المستخدم ({String(p.deletedAt||"").slice(0,10)})</span>}{p.title}</p>
                   <p className="text-slate-600 dark:text-slate-300">{p.body}</p>
                 </>
               )}
@@ -495,9 +495,9 @@ export default function AdminCommunity({ onInspectUser }) {
             <div key={r.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex items-center justify-between">
                 <span className="font-bold text-red-600"><span title={r.reason||''}>{r.reason?codeLabel(REPORT_REASON_LABELS,r.reason):'بلاغ'}</span> · ({r.targetType==='comment'?'تعليق':r.targetType==='post'?'منشور':r.targetType})</span>
-                <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] dark:bg-night" title={r.status||''}>{r.status?codeLabel(REPORT_STATUS_LABELS,r.status):'—'}</span>
+                <span className="rounded bg-slate-100 px-2 py-0.5 text-xs dark:bg-night" title={r.status||''}>{r.status?codeLabel(REPORT_STATUS_LABELS,r.status):'—'}</span>
               </div>
-              <p className="break-all text-[10px] text-slate-500 dark:text-slate-400" dir="ltr">{r.id}</p>
+              <p className="break-all text-xs text-slate-500 dark:text-slate-400" dir="ltr">{r.id}</p>
               <p className="rounded-xl bg-slate-50 p-2 dark:bg-night">{r.preview}</p>
               <div className="flex flex-wrap gap-1.5">
                 {r.reason==='misleading'&&r.status==='open'&&<button type="button" onClick={()=>{if(window.confirm('تأكيد إن البلاغ كشف معلومة غلط؟'))callAdmin({action:'points_report_award',reference:r.id})}} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اعتماد البلاغ</button>}
@@ -531,12 +531,12 @@ export default function AdminCommunity({ onInspectUser }) {
                     <AvatarSvg still avatarId={pr.avatarId} isPro={pr.isPro} size="sm" />
                     <div>
                       <p className="font-bold">
-                        {pr.displayName || u.name || 'مستخدم'} {pr.username && <span className="text-slate-400 font-normal" dir="ltr">@{pr.username}</span>} {pr.isPro && <span className="rounded bg-nile px-1.5 py-0.5 text-[9px] text-brass">PRO</span>}
-                        {pr.customTag?.label && <span className="mr-1 rounded-full px-2 py-0.5 text-[9px]" style={{ backgroundColor: pr.customTag.bg, color: pr.customTag.text }}>{pr.customTag.label}</span>}
+                        {pr.displayName || u.name || 'مستخدم'} {pr.username && <span className="text-slate-400 font-normal" dir="ltr">@{pr.username}</span>} {pr.isPro && <span className="rounded bg-nile px-1.5 py-0.5 text-xs text-brass">PRO</span>}
+                        {pr.customTag?.label && <span className="mr-1 rounded-full px-2 py-0.5 text-xs" style={{ backgroundColor: pr.customTag.bg, color: pr.customTag.text }}>{pr.customTag.label}</span>}
                         {' · '}
-                        <span className={`rounded-full px-2 py-0.5 text-[10px] ${tr.bg} ${tr.text}`}>{tr.label} ({pr.points || 0} ن)</span>
+                        <span className={`rounded-full px-2 py-0.5 text-xs ${tr.bg} ${tr.text}`}>{tr.label} ({pr.points || 0} ن)</span>
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">{u.email || uid} · انضم: {memberRecordedDate(u,pr)}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{u.email || uid} · انضم: {memberRecordedDate(u,pr)}</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-1">
@@ -555,8 +555,8 @@ export default function AdminCommunity({ onInspectUser }) {
                   <div className="flex flex-wrap items-center gap-1">
                     {/* The ids stored on the profile doc, which is what a correction writes. They are not the earned set,
                         so a stale badge and an earned one look the same here on purpose: this panel shows the data. */}
-                    <span className="text-[10px] font-bold text-slate-400">مخزّنة:</span>
-                    {pr.badges.map(b => BADGE_DEFS[b] && <span key={b} className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
+                    <span className="text-xs font-bold text-slate-400">مخزّنة:</span>
+                    {pr.badges.map(b => BADGE_DEFS[b] && <span key={b} className={`rounded-full px-2 py-0.5 text-xs font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
                   </div>
                 )}
               </div>
@@ -577,7 +577,7 @@ export default function AdminCommunity({ onInspectUser }) {
             <textarea aria-label="استثناءات مراجعة المجتمع" disabled={listsSaving||!!listsReview||!listsBaseline} rows={2} className={inp} placeholder="كلمات مسموحة حتى لو تشابهت..." value={whitelistText} onChange={e => setWhitelistText(e.target.value)} />
             <h3 className="font-bold text-sm">اليوزرات المحجوزة للإدارة فقط (Reserved Usernames)</h3>
             <textarea aria-label="أسماء المجتمع المحجوزة" disabled={listsSaving||!!listsReview||!listsBaseline} rows={4} className={inp} dir="ltr" placeholder="أسماء إضافية محجوزة..." value={reservedText} onChange={e => setReservedText(e.target.value)} />
-            <p className="mt-1 text-[10px] text-slate-500">أسماء الإدارة والدعم ورفيق الأساسية محمية دائماً، ومعاها الأسماء المكررة والمتسلسلة جداً. الحجز يمنع المطالبة الجديدة، مش بيسحب أسماء حسابات موجودة. الإدارة تقدر تخصّص اسماً محجوزاً من ملف المستخدم.</p>
+            <p className="mt-1 text-xs text-slate-500">أسماء الإدارة والدعم ورفيق الأساسية محمية دائماً، ومعاها الأسماء المكررة والمتسلسلة جداً. الحجز يمنع المطالبة الجديدة، مش بيسحب أسماء حسابات موجودة. الإدارة تقدر تخصّص اسماً محجوزاً من ملف المستخدم.</p>
             <button disabled={listsSaving||!!listsReview||!listsBaseline} onClick={planModerationWords} className="rounded-xl bg-brand px-4 py-2 font-bold text-white">حفظ القوائم</button>
           </div>
           <div className={card + ' space-y-2 text-xs'}>
@@ -593,7 +593,7 @@ export default function AdminCommunity({ onInspectUser }) {
                 {ml.title&&<p className="font-bold" dir="auto">{ml.title}</p>}
                 <p dir="auto" className="whitespace-pre-wrap break-words text-slate-600 dark:text-slate-300">{ml.fullText||ml.preview}</p>
                 {ml.status==='pending'&&ml.source==='automatic_filter'&&<div className="mt-2 flex flex-wrap gap-2"><button type="button" disabled={reviewSaving} onClick={()=>planFilterReview(ml,'approve')} className="rounded-xl bg-brand px-3 py-2 font-bold text-white">{ml.operation==='edit_post'?'اعتماد التعديل مع وسم الشفافية':'السماح بالنشر بعد المراجعة'}</button><button type="button" disabled={reviewSaving} onClick={()=>planFilterReview(ml,'reject')} className="rounded-xl bg-slate-200 px-3 py-2 font-bold text-slate-800">{ml.operation==='edit_post'?'قفل طلب التعديل من غير تغيير المنشور':'عدم النشر مع حفظ النص'}</button></div>}
-                <p className="text-[10px] text-slate-400" dir="ltr">{ml.email} · {memberRecordedDate({firstSeen:ml.ts})}</p>
+                <p className="text-xs text-slate-400" dir="ltr">{ml.email} · {memberRecordedDate({firstSeen:ml.ts})}</p>
               </div>
             ))}
             {reviewMore&&<button type="button" disabled={reviewLoading||dataLoading} onClick={()=>readReviews(reviewScope,true)} className="rounded-xl border border-line px-3 py-2 font-bold text-brand">{reviewLoading?'تحميل المراجعات...':'تحميل50 سجل فلتر إضافي'}</button>}
@@ -622,9 +622,9 @@ export default function AdminCommunity({ onInspectUser }) {
               <p className="mb-1 font-bold">تاج مخصص (بألوان مثل رتب ديسكورد):</p>
               <div className="mb-1.5 flex flex-wrap gap-1">
                 {STAFF_TAG_SUGGESTIONS.map(tg => (
-                  <button key={tg.label} type="button" onClick={() => setEditUser(x => ({ ...x, customTag: { ...tg } }))} className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ backgroundColor: tg.bg, color: tg.text }}>{tg.label}</button>
+                  <button key={tg.label} type="button" onClick={() => setEditUser(x => ({ ...x, customTag: { ...tg } }))} className="rounded-full px-2 py-0.5 text-xs font-bold" style={{ backgroundColor: tg.bg, color: tg.text }}>{tg.label}</button>
                 ))}
-                <button type="button" onClick={() => setEditUser(x => ({ ...x, customTag: { label: '', bg: '#123F46', text: '#F4B942' } }))} className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold dark:bg-slate-700">مسح التاج</button>
+                <button type="button" onClick={() => setEditUser(x => ({ ...x, customTag: { label: '', bg: '#123F46', text: '#F4B942' } }))} className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-bold dark:bg-slate-700">مسح التاج</button>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 <input className={inp} placeholder="نص التاج (مثلاً: فريق رفيق)" value={editUser.customTag?.label || ''} onChange={e => setEditUser(x => ({ ...x, customTag: { ...(x.customTag || {}), label: e.target.value } }))} />
@@ -635,7 +635,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
             <div className="rounded-2xl border border-amber-400 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950/30">
               <p className="mb-1 font-bold">تصحيح العدّادات</p>
-              <p className="mb-2 text-[11px]">العدّادات هي اللي الشارات بتتكسب منها، والتصحيح بيعيد حسابها. مفيش رقم بيتحفظ قبل ما تشوف قبل وبعد، والشارات معاهم.</p>
+              <p className="mb-2 text-xs">العدّادات هي اللي الشارات بتتكسب منها، والتصحيح بيعيد حسابها. مفيش رقم بيتحفظ قبل ما تشوف قبل وبعد، والشارات معاهم.</p>
               <button type="button" disabled={counterSaving} onClick={()=>openCounterFix(editUser.uid)} className="rounded-xl border border-amber-600 px-3 py-1.5 font-bold text-amber-800 dark:text-amber-200">مراجعة تصحيح العدّادات</button>
             </div>
 
@@ -647,7 +647,7 @@ export default function AdminCommunity({ onInspectUser }) {
                 {Object.values(BADGE_DEFS).filter(b => canGrantBadgeManually(b.id)).map(b => {
                   const has = (editUser.manualBadges || []).includes(b.id)
                   return (
-                    <button key={b.id} type="button" onClick={() => setEditUser(x => ({ ...x, manualBadges: has ? x.manualBadges.filter(i => i !== b.id) : [...(x.manualBadges || []), b.id] }))} className={'rounded-full px-2.5 py-1 text-[10px] font-bold border ' + (has ? 'border-brand ring-2 ring-brand/40 ' + b.color : 'border-slate-300 opacity-60')}>
+                    <button key={b.id} type="button" onClick={() => setEditUser(x => ({ ...x, manualBadges: has ? x.manualBadges.filter(i => i !== b.id) : [...(x.manualBadges || []), b.id] }))} className={'rounded-full px-2.5 py-1 text-xs font-bold border ' + (has ? 'border-brand ring-2 ring-brand/40 ' + b.color : 'border-slate-300 opacity-60')}>
                       {has ? '✓ ' : '+ '}{b.label}
                     </button>
                   )
@@ -661,7 +661,7 @@ export default function AdminCommunity({ onInspectUser }) {
                 {AVATARS.map(a => (
                   <button key={a.id} type="button" onClick={() => setEditUser(x => ({ ...x, avatarId: a.id }))} className={'flex flex-col items-center rounded-xl p-1 ' + (editUser.avatarId === a.id ? 'ring-2 ring-brand bg-emerald/10' : '')}>
                     <AvatarSvg still avatarId={a.id} isPro={a.proOnly} size="sm" />
-                    {a.vipOnly && <span className="mt-0.5 rounded bg-fuchsia-700 px-1 text-[8px] font-bold text-white">VIP</span>}
+                    {a.vipOnly && <span className="mt-0.5 rounded bg-fuchsia-700 px-1 text-xs font-bold text-white">VIP</span>}
                   </button>
                 ))}
               </div>

@@ -62,7 +62,7 @@ export default function BarcodeMissesPanel({ canClearWatchers = false }) {
           <input className="min-w-0 rounded-lg border border-line px-2 py-1 text-xs dark:border-night-line dark:bg-night" placeholder="اسم المنتج للإشعار (اختياري)" maxLength={60} value={names[row.gtin] || ''} onChange={e => setNames(n => ({ ...n, [row.gtin]: e.target.value }))} />
           <Button size="sm" variant="primary" onClick={() => thank(row)} disabled={!!busy}>ابعت شكر</Button>
         </>}
-        {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-[11px] text-slate-500">إرسال الشكر وشطب المنتظرين محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».</p>}
+        {!!(watchers[row.gtin] || []).length && !canClearWatchers && <p className="w-full text-xs text-slate-500">إرسال الشكر وشطب المنتظرين محتاج صلاحية «الرسائل والإشعارات» أو «المدارس والمواصلات».</p>}
         <Button size="sm" variant="ghost" onClick={() => done(row)} disabled={!!busy || !!(watchers[row.gtin] || []).length}>اتضاف، اشطبه</Button>
       </li>)}
     </ul>

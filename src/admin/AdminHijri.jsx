@@ -27,27 +27,38 @@ export default function AdminHijri() {
   const load = async () => {
     setError('')
     setLoadState('loading')
+    // The months and the revision are two separate reads. One flag for both used to print «الشهور مش مقروءة من
+    // الخادم» over a list that had been read fine, whenever only the revision call failed. The list now follows
+    // the list, and an unread revision already blocks the save and says so in the amber line under the form.
+    let loaded = null
     try {
       const snapshot = await getDocFromServer(doc(db, 'settings', HIJRI_MONTHS_DOC))
       const data = snapshot.exists() ? snapshot.data() : {}
-      const loaded = mergeMonthRows(data.rows || [])
+      loaded = mergeMonthRows(data.rows || [])
       setRows(loaded)
-      // The revision is the store's own string, read from the server, not the SDK's Timestamp object.
-      setRevision(null)
-      const head = await adminApi('/api/account', { action: 'hijri_month_revision' })
-      setRevision(head.ok ? head.revision || null : null)
-      setWatch(head.ok ? head.watch || null : null)
-      const last = loaded[loaded.length - 1]
-      const next = last ? NEXT(last.hy, last.hm) : { hy: 1448, hm: 7 }
-      setForm(current => (current.hy ? current : { ...current, hy: String(next.hy), hm: String(next.hm) }))
-      const watch = await getDocFromServer(doc(db, 'settings', 'hijriWatch')).catch(() => null)
-      const missedRow = watch && watch.exists() ? watch.data().missed : null
-      setMissed(missedRow && Number(missedRow.hy) === next.hy && Number(missedRow.hm) === next.hm ? missedRow : null)
       setLoadState('ready')
     } catch {
       setError('تعذر قراءة الشهور من الخادم. حدّث الصفحة.')
       setLoadState('error')
     }
+    // The revision is the store's own string, read from the server, not the SDK's Timestamp object.
+    try {
+      const head = await adminApi('/api/account', { action: 'hijri_month_revision' })
+      setRevision(head.ok ? head.revision || null : null)
+      setWatch(head.ok ? head.watch || null : null)
+    } catch {
+      setRevision(null)
+      setWatch(null)
+    }
+    if (!loaded) return
+    const last = loaded[loaded.length - 1]
+    const next = last ? NEXT(last.hy, last.hm) : { hy: 1448, hm: 7 }
+    setForm(current => (current.hy ? current : { ...current, hy: String(next.hy), hm: String(next.hm) }))
+    try {
+      const watch = await getDocFromServer(doc(db, 'settings', 'hijriWatch')).catch(() => null)
+      const missedRow = watch && watch.exists() ? watch.data().missed : null
+      setMissed(missedRow && Number(missedRow.hy) === next.hy && Number(missedRow.hm) === next.hm ? missedRow : null)
+    } catch { setMissed(null) }
   }
   useEffect(() => { load() }, [])
 
@@ -108,14 +119,14 @@ export default function AdminHijri() {
       <Card title="الشهور المحفوظة">
         <div className="divide-y">
           {loadState === 'loading' && <p role="status" className="py-3 text-sm text-slate-500 dark:text-slate-400">جاري تحميل الشهور من الخادم…</p>}
-          {loadState === 'error' && <p className="py-3 text-sm text-slate-500 dark:text-slate-400">الشهور مش مقروءة من الخادم. القائمة فاضية لأن القراءة فشلت، مش لأن مفيش شهور.</p>}
+          {loadState === 'error' && <p role="alert" className="py-3 text-sm font-bold text-amber-800 dark:text-amber-200">الشهور مش مقروءة من الخادم. القائمة فاضية لأن القراءة فشلت، مش لأن مفيش شهور.</p>}
           {loadState === 'ready' && rows.length === 0 && <p className="py-3 text-sm text-slate-500">مفيش شهور محفوظة لحد الآن.</p>}
           {rows.map(row => (
             <div key={`${row.hy}-${row.hm}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
               <span>{`${row.hm}/${row.hy}`}{row.monthName ? ` — ${row.monthName}` : ''}</span>
               <span>{dmy(row.start)}</span>
               <span className="text-slate-500">{row.sourceKind === 'manual' ? 'تحديد يدوي' : 'بيان دار الإفتاء'}</span>
-              <span className="text-slate-400">{row.confirmedBy}</span>
+              <span className="text-slate-500 dark:text-slate-400">بواسطة <bdi>{row.confirmedBy || 'مش مسجّل'}</bdi></span>
             </div>
           ))}
         </div>

@@ -199,7 +199,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                     type="button"
                     disabled={!!busyJob||denied||!known||!IMPLEMENTED_AUTOMATION_JOBS.has(job.id)}
                     onClick={() => toggleJob(job.id)}
-                    className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                    className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-bold ${
                       known && enabled ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-mint' : 'bg-slate-200 text-slate-600 dark:bg-night dark:text-slate-400'
                     }`}
                   >
@@ -208,7 +208,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                   </button>
                 </div>
                 <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{job.description}</p>
-                <div className="flex flex-wrap items-center gap-2 pt-1 text-[10px] text-slate-500 dark:text-slate-400">
+                <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-slate-500 dark:text-slate-400">
                   <span className="rounded-lg bg-paper px-2 py-0.5 font-mono dark:bg-night">تشغيل يدوي من هنا</span>
                   <span className="rounded-lg bg-paper px-2 py-0.5 dark:bg-night">مفيش إعادة تلقائية من الشاشة</span>
                   {st.lastRunAt && (
@@ -220,7 +220,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-2.5 dark:border-night-line">
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald">
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald">
                   <ShieldCheck size={13} /> لا ينشر أي تعديل بدون مراجعة المشرف
                 </span>
                 <button
@@ -246,16 +246,16 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
             <h3 className="text-sm font-extrabold text-nile dark:text-white">🌐 قائمة روابط مراجع الدليل ({VERIFIED_SOURCES.length} بوابة)</h3>
             <p className="text-xs text-slate-500">قائمة مراجع، فيها مواقع جهات ومصادر تجميعية. فتح الرابط مش إثبات مراجعة أو توفر حالي.</p>
           </div>
-          <span className="rounded-full bg-mint-wash px-3 py-1 text-[11px] font-extrabold text-brand dark:bg-brand/20 dark:text-mint">قائمة مراجع للبوابات المسجّلة</span>
+          <span className="rounded-full bg-mint-wash px-3 py-1 text-xs font-extrabold text-brand dark:bg-brand/20 dark:text-mint">قائمة مراجع للبوابات المسجّلة</span>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 text-xs">
           {VERIFIED_SOURCES.map((src, i) => (
             <div key={src.sourceId || src.id || i} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
               <div className="min-w-0">
                 <p className="truncate font-bold text-nile dark:text-white">{src.label}</p>
-                <p className="truncate text-[10px] text-slate-500" dir="ltr">{src.domain} · بدون فحص حي هنا</p>
+                <p className="truncate text-xs text-slate-500" dir="ltr">{src.domain} · بدون فحص حي هنا</p>
               </div>
-              <a href={src.url} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-brand/15 px-2.5 py-1 text-[10px] font-bold text-brand dark:text-mint">فتح المصدر ↗</a>
+              <a href={src.url} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-brand/15 px-2.5 py-1 text-xs font-bold text-brand dark:text-mint">فتح المصدر ↗</a>
             </div>
           ))}
         </div>
@@ -277,7 +277,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
                 <span className="font-bold text-nile dark:text-mint">{r.jobId}</span>
                 <span className="text-slate-500">عولج {r.processedCount ?? '—'} سجل في {r.durationMs ?? '—'}ms</span>
               </div>
-              <span className="text-[10px] text-slate-400" dir="ltr">{formatRunDate(r.executedAt)}</span>
+              <span className="text-xs text-slate-400" dir="ltr">{formatRunDate(r.executedAt)}</span>
             </div>
           ))}
           {historyState==='loading'&&<p role="status">جاري تحميل السجل…</p>}

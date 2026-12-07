@@ -15,13 +15,13 @@ test('assistant entry is a floating button above the tab bar and is named اسأ
 test('visa citations are available once at the bottom and detailed cost evidence is collapsed',()=>{
  const s=read('components/VisaGuide.jsx')
  assert.match(s,/function Srcs\(\) \{ return null \}/)
- assert.match(s,/المصادر \(\{g.sources.length\}\)/)
+ assert.match(s,/\{trEn\('المصادر', lang\)\} \(\{g.sources.length\}\)/)
  assert.match(s,/الأرقام والشروط بتتغير/)
  assert.match(s,/تفاصيل الرسم ومصدره/)
  assert.match(s,/عن علامة التجهيز/)
 })
 test('school source audit stays available but not in the default reading flow',()=>{
- const s=read('components/Schools.jsx');assert.match(s,/المواعيد بتتغير كل سنة/);assert.match(s,/<summary[^>]*>عن مصادر دليل المدارس<\/summary>/)
+ const s=read('components/Schools.jsx');assert.match(s,/المواعيد بتتغير كل سنة/);assert.match(s,/<summary[^>]*>\{trEn\('عن مصادر دليل المدارس', lang\)\}<\/summary>/)
 })
 test('family emergency tab has a short readable label and standalone service tile has no developer label',()=>{
  // The label comes from the editable kind now, so the guard is about what the tab shows, not about

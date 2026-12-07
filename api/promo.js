@@ -355,6 +355,9 @@ export default async function handler(req, res) {
     }
 
     if (action === 'admin_extend') {
+      // Handing out Pro is the owner's call. Reviewing a payment is owner-only (see _paymentReview), so granting
+      // the same entitlement through a permission must not be a way around that check.
+      if (staff.role !== 'owner') return res.status(403).json({ error: 'منح Pro أو تمديده محتاج المالك.' })
       const { uid, addDays, days } = req.body
       const daysNum = Number(addDays ?? days ?? 30)
       if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })

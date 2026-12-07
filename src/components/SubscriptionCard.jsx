@@ -7,10 +7,10 @@ import { trEn } from '../utils/i18nContent'
 import { apiUrl } from '../utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
-import { collection, doc, getDoc, getDocsFromServer, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
+import { collection, doc, getDocFromServer, getDocsFromServer, limit, onSnapshot, orderBy, query, where } from 'firebase/firestore'
 import { Crown, CheckCircle2, Clock, AlertTriangle, Mail, Ticket, ExternalLink, ChevronDown, ChevronUp, Copy, Upload, Send } from 'lucide-react'
 import { auth, db, ensureAuth } from '../firebase'
-import { INSTAPAY, PAYPAL } from '../config'
+import { instapayUrlFor, paypalUrlFor } from '../utils/paymentLinks.js'
 import { redeemPromoCode, useSubscription } from '../utils/pro'
 import { proComparisonRows, proBenefits, proDataNote, shouldShowPayment } from '../utils/proCopy'
 import { InstaPayLogo, PayPalLogo } from './PayBrandLogos'
@@ -54,19 +54,20 @@ function compressReceiptImage(file) {
   })
 }
 
-async function readReceipt(file) {
+async function readReceipt(file, lang = 'ar') {
+  const en = lang === 'en'
   let data
   if (file.type === 'application/pdf' || /\.pdf$/i.test(file.name)) {
-    if (file.size > MAX_RECEIPT_PDF_BYTES) throw new Error('حجم ملف PDF أكبر من 480 كيلوبايت.')
+    if (file.size > MAX_RECEIPT_PDF_BYTES) throw new Error(en ? 'The PDF is larger than 1 MB. Compress it and try again.' : 'حجم ملف الـPDF أكبر من 1 ميجا. صغّره وجرّب تاني.')
     const bytes = new Uint8Array(await file.arrayBuffer())
     let binary = ''
     for (const chunk of bytes) binary += String.fromCharCode(chunk)
     data = 'data:application/pdf;base64,'+btoa(binary)
   } else {
-    if (file.size > 10000000 || !/^image\/(?:jpeg|png|webp|gif|avif|bmp)$/.test(file.type)) throw new Error('اختار صورة إيصال صالحة أقل من 10 ميجابايت.')
+    if (file.size > 1000000 || !/^image\/(?:jpeg|png|webp|gif|avif|bmp)$/.test(file.type)) throw new Error(en ? 'The receipt image must be under 1 MB. Shrink it and try again.' : 'حجم صورة الإيصال لازم يكون أقل من 1 ميجا. صغّرها وجرّب تاني.')
     data = await compressReceiptImage(file)
   }
-  if (!isReceiptImage(data) && !isReceiptPdf(data)) throw new Error('الإيصال ما اتقراش أو حجمه أكبر من الحد.')
+  if (!isReceiptImage(data) && !isReceiptPdf(data)) throw new Error(en ? 'The receipt could not be read, or it is over the 1 MB limit.' : 'الإيصال ما اتقراش أو حجمه أكبر من 1 ميجا.')
   return data
 }
 
@@ -84,7 +85,7 @@ function PaymentReply({ payment, lang }) {
     try{
       const user=auth.currentUser
       if(!user?.emailVerified)throw new Error(en?'Sign in with a verified email.':'سجّل الدخول ببريد مؤكد.')
-      const attachment=file?await readReceipt(file):''
+      const attachment=file?await readReceipt(file, lang):''
       const response=await fetch(apiUrl('/api/promo'),{method:'POST',headers:{
         'Content-Type':'application/json',Authorization:'Bearer '+await user.getIdToken()
       },body:JSON.stringify({action:'reply_payment_request',requestId:payment.id,round:payment.infoRequestId||'legacy',text,attachment})})
@@ -222,7 +223,8 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
   }, [showPayment, expanded, lang])
 
   useEffect(() => {
-    getDoc(doc(db, 'settings', 'pricing')).then(s => {
+    // A stale payment address costs someone money, so this one read always goes to the server.
+    getDocFromServer(doc(db, 'settings', 'pricing')).then(s => {
       if (s.exists()) setPricing(p => ({ ...p, ...s.data() }))
     }).catch(() => {})
   }, [])
@@ -265,16 +267,9 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     if (selMethod==='paypal' && pricing.paypalEnabled===false && pricing.instapayEnabled!==false) setSelMethod('instapay')
   },[selMethod,pricing.instapayEnabled,pricing.paypalEnabled])
 
-  const resolveInstaUrl = () => {
-    const raw = String(pricing.instapayHandle || '').trim()
-    if (!raw || raw === 'instapay.me/rafeeq') return INSTAPAY
-    return raw.startsWith('http') ? raw : `https://${raw}`
-  }
-
-  const resolvePaypalUrl = () => {
-    const raw = String(pricing.paypalUrl || '').trim()
-    return raw || PAYPAL
-  }
+  // Both links come from settings/pricing through the shared resolver, so the app and the approval screen agree.
+  const resolveInstaUrl = () => instapayUrlFor(pricing)
+  const resolvePaypalUrl = () => paypalUrlFor(pricing)
 
   const openPaymentLink = () => {
     const url = selMethod === 'paypal' ? resolvePaypalUrl() : resolveInstaUrl()
@@ -287,7 +282,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     if (!f) return
     setReceiptData('')
     try {
-      const data=await readReceipt(f)
+      const data=await readReceipt(f, lang)
       setReceiptData(data);setMsg({type:'',text:''})
     } catch (error) { setMsg({type:'err',text:error.message}) }
   }
@@ -340,7 +335,7 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
       setPayerAccount('')
       setTxRef('')
       setReceiptData('')
-      setMsg({ type: 'ok', text: j.duplicate ? `الطلب (${j.requestId}) متسجل بالفعل. تابع حالته من طلباتي.` : `اتسجل طلب الدفع (${j.requestId}) للمراجعة. إيميل الدعم: ${recipients}` })
+      setMsg({ type: 'ok', text: j.duplicate ? `الطلب (${j.requestId}) متسجل بالفعل. تابع حالته من طلباتي.` : `اتسجل طلب الدفع (${j.requestId}) للمراجعة. المراجعة يدوية، وهنبعتلك أول ما تخلص. إيميل الدعم: ${recipients}` })
     } catch (err) {
       setMsg({ type: 'err', text: err.message || 'تعذر تسجيل الطلب' })
     } finally {
@@ -561,3 +556,4 @@ export default function SubscriptionCard({ lang = 'ar', policy = ENTITLEMENT_DEF
     </div>
   )
 }
+

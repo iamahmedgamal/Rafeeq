@@ -6,6 +6,7 @@ import { cosmeticTargets, COSMETIC_KINDS } from '../utils/cosmetics'
 import { adminApi } from './api'
 import { Button, Card, inputCls, PageHeader } from './ui'
 import DateInput from '../components/ui/DateInput.jsx'
+import { rewardTitleFor, redemptionCost, redemptionAt } from './rewardRowText'
 
 const empty={title:'',titleEn:'',kind:'theme',target:'royal_gold',cost:20,days:7,stock:0,perUser:1,minXp:0,enabled:false}
 const fields={cost:'تكلفة النقاط',days:'مدة التفعيل بالأيام',stock:'الكمية الكلية (صفر بدون حد)',perUser:'حد مرات الاستبدال لكل حساب',minXp:'الحد الأدنى للسمعة'}
@@ -79,6 +80,6 @@ export default function AdminRewards(){
     <Card title="المكافآت" subtitle="أحدث 100 مكافأة و25 عملية استبدال، مش كل التاريخ." actions={<Button disabled={busy||!!review||source==='loading'} onClick={load}>تحديث المكافآت</Button>}>{source==='loading'&&<p role="status">جاري القراءة من الخادم…</p>}{source==='error'&&<p role="alert">القراءة فشلت. الحفظ مقفول، حدّث القائمة للمحاولة.</p>}{source==='stale'&&<p>اتحفظت العملية. حدّث القائمة قبل تعديل تاني.</p>}{source==='ready'&&!rows.length&&<p className="py-1 text-sm text-slate-500">مفيش مكافآت متسجلة لحد الآن.</p>}
     {rows.map(row=><div className="flex items-center justify-between gap-2 py-1 text-sm" key={row.id}><span>{row.title} · {row.enabled?'متاحة':'مخفية'} · {Number.isFinite(row.redeemed)?row.redeemed+' استبدال':'عدد الاستبدال مش مسجّل'}</span><Button disabled={locked} onClick={()=>choose(row)}>تعديل</Button></div>)}</Card>
     <ConfirmModal open={!!review} title={review?.kind==='save'?'مراجعة حفظ المكافأة':'مراجعة المنحة الحصرية'} message={message} confirmText="تأكيد العملية" cancelText="إلغاء المراجعة" confirmDisabled={busy||!!reviewError} cancelDisabled={busy} error={reviewError} onConfirm={confirm} onCancel={cancel}/>
-    <Card title="آخر عمليات الاستبدال">{source==='ready'&&!redemptions.length&&<p className="py-1 text-sm text-slate-500">مفيش عمليات استبدال مسجلة لحد الآن.</p>}{redemptions.map(row=><p className="break-all py-1 text-sm" key={row.id}><bdi>{row.rewardId}</bdi> · {row.cost} نقطة · <bdi>{row.at}</bdi></p>)}</Card>
+    <Card title="آخر عمليات الاستبدال">{source==='ready'&&!redemptions.length&&<p className="py-1 text-sm text-slate-500">مفيش عمليات استبدال مسجلة لحد الآن.</p>}{redemptions.map(row=><p className="break-all py-1 text-sm" key={row.id}>{rewardTitleFor(row.rewardId,rows)} · {redemptionCost(row.cost)} · <bdi>{redemptionAt(row.at)}</bdi></p>)}</Card>
   </div>
 }

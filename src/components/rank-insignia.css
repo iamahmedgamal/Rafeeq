@@ -37,5 +37,12 @@
 }
 .rf-rank-insignia.is-open .rf-rank-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
 @media (prefers-reduced-motion: reduce) { .rf-rank-tip { transition: none; } }
-.rf-rank-tip { max-width: 190px; transform: translate(-50%, -100%); }
-.rf-rank-insignia.is-open .rf-rank-tip { transform: translate(-50%, -100%); }
+.rf-rank-tip { max-width: 190px; }
+/* The tip is placed with fixed coordinates measured from the badge (RankInsignia.jsx), so the
+   absolute-positioning offsets must not apply to it: `bottom: 100%` on a fixed element is 100% of the
+   viewport, which combined with the inline top collapsed the box and threw it off the top of the screen. */
+.rf-rank-tip.rf-rank-tip-fixed,
+.rf-rank-insignia.is-open .rf-rank-tip.rf-rank-tip-fixed { position: fixed; bottom: auto; transform: translate(-50%, -100%); }
+.rf-rank-tip.rf-rank-tip-fixed.is-below,
+.rf-rank-insignia.is-open .rf-rank-tip.rf-rank-tip-fixed.is-below { transform: translate(-50%, 0); }
+

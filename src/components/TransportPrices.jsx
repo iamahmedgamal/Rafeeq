@@ -112,7 +112,7 @@ export default function TransportPrices({kind}){
       {shown.slice(0,limit).map(r=><div key={r.id} data-testid="transport-price-row" className="rounded-xl border border-slate-200 p-2 dark:border-night-line">
         <p className="font-bold text-nile dark:text-white">{mode==='train'?<>قطار <bdi>{r.trainNumber}</bdi>{r.trainTypeAr?' · '+r.trainTypeAr:''}{r.serviceClassAr?' · '+r.serviceClassAr:''}</>:<>{r.operator}{r.serviceClass?<> · <bdi>{r.serviceClass}</bdi></>:null}</>}</p>
         <p className="text-slate-600 dark:text-slate-300">{(r.originAr||r.origin)}{r.originStationAr?` (${r.originStationAr})`:''} ← {(r.destinationAr||r.destination)}{r.destinationStationAr?` (${r.destinationStationAr})`:''}{mode==='train'&&r.departAr&&r.arriveAr?<> · <bdi>{r.departAr}</bdi> ← <bdi>{r.arriveAr}</bdi></>:null}{r.durationMinutes?<> · <bdi>{r.durationMinutes}</bdi> دقيقة</>:null}</p>
-        {mode==='bus'&&r.origin&&(r.originAr||r.destinationAr)&&<p data-testid="superjet-station-en" dir="ltr" className="text-right text-[11px] text-slate-400 dark:text-slate-500">{r.origin} ← {r.destination}</p>}
+        {mode==='bus'&&r.origin&&(r.originAr||r.destinationAr)&&<p data-testid="superjet-station-en" dir="ltr" className="text-right text-xs text-slate-400 dark:text-slate-500">{r.origin} ← {r.destination}</p>}
         <p data-testid="route-start-price" className="font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(r)}</p>
       </div>)}
       {shown.length>limit&&<button type="button" onClick={()=>setLimit(l=>l+PAGE)} className="min-h-11 w-full rounded-xl bg-brand/10 font-bold text-brand">اعرض أكتر ({shown.length-limit})</button>}

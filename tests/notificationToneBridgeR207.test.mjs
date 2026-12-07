@@ -56,7 +56,7 @@ test('the default app tone creates a sound-less channel, removed tones fall back
 test('native prayer test queues matching raw sound and checks pending result; family test uses the phone default sound',async()=>{
  reset();store.set('rfq_notif_prefs',JSON.stringify({appTone:'tone6',vibration:false,adhanStyle:'voice'}))
  const result=await prefs.scheduleTestNotification();assert.equal(result.ok,true)
- const prayer=calls.scheduled.at(-1).notifications[0];assert.equal(prayer.channelId,'rafeeq_prayer_voice_fajr_v6_novib');assert.equal(prayer.sound,'prayer_fajr');assert.equal(prayer.schedule.allowWhileIdle,true)
+ const prayer=calls.scheduled.at(-1).notifications[0];assert.equal(prayer.channelId,'rafeeq_prayer_voice_fajr_v7_novib');assert.equal(prayer.sound,'prayer_fajr');assert.equal(prayer.schedule.allowWhileIdle,true)
  await reminders.testReminder();const family=calls.scheduled.at(-1).notifications[0];assert.equal(family.channelId,'rafeeq_family_default_v2_novib')
  assert.ok(calls.channels.some(c=>c.id===family.channelId&&!c.sound))
 })

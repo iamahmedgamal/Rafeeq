@@ -974,7 +974,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
                                 {c.authorUsername && <span className="max-w-full break-all text-xs text-slate-400" dir="ltr">@{c.authorUsername}</span>}
                                 {HEALTH_FEATURES && !c.isOfficialRafeeq && c.authorIsPro && <span className={`rf-pro-shimmer rounded-full bg-nile font-bold text-brass ${badgeCls}`}>PRO</span>}
                                 {c.authorCustomTag?.label && (
-                                  <span className="rounded-full px-1.5 py-0.5 text-[8px] font-bold" style={{ backgroundColor: c.authorCustomTag.bg || '#123F46', color: c.authorCustomTag.text || '#F4B942' }}>
+                                  <span className="rounded-full px-1.5 py-0.5 text-xs font-bold" style={{ backgroundColor: c.authorCustomTag.bg || '#123F46', color: c.authorCustomTag.text || '#F4B942' }}>
                                     {c.authorCustomTag.label}
                                   </span>
                                 )}

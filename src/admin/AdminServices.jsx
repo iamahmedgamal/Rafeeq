@@ -91,5 +91,5 @@ function RestoreReview({review,busy,error,cancel,confirm}){
 }
 
 function HistoryValue({label,value}){
- return <div className="mt-2 space-y-1"><p className="font-bold">{label}:</p>{value==null?<p>الحقل غير موجود</p>:Array.isArray(value)&&value.every(x=>typeof x==='string')?<ul className="list-inside list-disc space-y-1">{value.map((x,i)=><li key={i} className="whitespace-pre-wrap break-words">{x}</li>)}</ul>:typeof value==='string'?<p className="whitespace-pre-wrap break-words">{value||'فارغ'}</p>:<pre dir="ltr" className="text-left whitespace-pre-wrap break-all text-[11px] leading-5">{JSON.stringify(value,null,2)}</pre>}</div>
+ return <div className="mt-2 space-y-1"><p className="font-bold">{label}:</p>{value==null?<p>الحقل غير موجود</p>:Array.isArray(value)&&value.every(x=>typeof x==='string')?<ul className="list-inside list-disc space-y-1">{value.map((x,i)=><li key={i} className="whitespace-pre-wrap break-words">{x}</li>)}</ul>:typeof value==='string'?<p className="whitespace-pre-wrap break-words">{value||'فارغ'}</p>:<pre dir="ltr" className="text-left whitespace-pre-wrap break-all text-xs leading-5">{JSON.stringify(value,null,2)}</pre>}</div>
 }

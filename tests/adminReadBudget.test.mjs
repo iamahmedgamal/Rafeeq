@@ -7,7 +7,7 @@ test('cold non-metric tab requests only settings; users avoids events/payment/AI
  assert.deepEqual(Object.keys(selectAdminReaders(readers,'website')),['settings'])
  assert.deepEqual(new Set(Object.keys(selectAdminReaders(readers,'users'))),new Set(['settings','users','profiles','usersTotal']))
  assert.equal(SOURCE_LIMITS.users+SOURCE_LIMITS.profiles+SOURCE_LIMITS.settings,2001)
- assert.deepEqual(adminSourcesForTab('home'),['settings'])
+ assert.deepEqual(adminSourcesForTab('home'),['settings','subs'])
 })
 test('targeted refresh preserves independent source freshness and quota failure is never zero',()=>{
  const previous={sources:{settings:'ready',users:'quota',profiles:'ready'},usersLoaded:false,profilesLoaded:true,paymentsLoaded:true,st:{events:12,installs:4,usersTotal:99},tokensCount:9}

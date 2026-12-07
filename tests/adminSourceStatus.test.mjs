@@ -62,7 +62,8 @@ test('Users exposes its guarded shared refresh action after successful loading t
 
 test('Users Pro filtering and export require the matching profile source, not only user rows',()=>{
   const src=fs.readFileSync(new URL('../src/admin/AdminUsers.jsx',import.meta.url),'utf8')
-  assert.ok(src.includes("const proFilterUnavailable = seg === 'pro' && !d.profilesLoaded"))
+  // Pro is derived from the subscription now, so the filter needs the subscription source, not the profile source.
+  assert.ok(src.includes("const proFilterUnavailable = seg === 'pro' && !d.subsLoaded"))
   assert.ok(src.includes('<Button disabled={proFilterUnavailable} onClick={() => exportCsv('))
   assert.ok(src.includes('{proFilterUnavailable ? <p role="alert"'))
   assert.ok(src.includes(': <DataTable label="جدول المستخدمين"'))

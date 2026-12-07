@@ -13,7 +13,7 @@ function SvgLineChart({title,data=[],labels=[],stroke='#4F8D71',fill='rgba(79,14
   return <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
     <div className="mb-2 flex items-center justify-between gap-2">
       <p className="text-xs font-bold text-nile dark:text-line">{title}</p>
-      <span className="rounded-full bg-mint-wash px-2 py-0.5 text-[10px] font-bold text-brand dark:bg-brand/20 dark:text-mint">{data.reduce((a,b)=>a+b,0)}</span>
+      <span className="rounded-full bg-mint-wash px-2 py-0.5 text-xs font-bold text-brand dark:bg-brand/20 dark:text-mint">{data.reduce((a,b)=>a+b,0)}</span>
     </div>
     <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-28 overflow-visible" role="img" aria-label={title}>
       {[0.25,0.5,0.75,1].map(r=>{

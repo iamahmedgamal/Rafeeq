@@ -13,7 +13,7 @@ test('suggestion captures target once instead of binding hidden id to changing v
 })
 test('suggestion discard is explicit and resets fields only after accepted close or successful send',()=>{
  assert.match(s,/suggestDirty\|\|suggestImg\|\|suggestImageBusy/)
- assert.match(s,/!window.confirm\(tr\('فيه اقتراح/)
+ assert.match(s,/askConfirm\(\{message:tr\('فيه اقتراح/)
  assert.match(s,/setSuggestTarget\(null\);setSuggestDirty\(false\)/)
  assert.match(s,/onChange=\{\(\)=>setSuggestDirty\(true\)\}/)
 })

@@ -1,0 +1,124 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { packLabel, packVersionText, publishedAtText, publisherText, packRows, packDiffers, publishResultText, PACK_LABELS, countText, sizeBlockText, PACK_ROW_CAP } from '../src/admin/packPublishText.js'
+import { stampPublisher, renderPacks, PACK_INDEX_PATH, packSizeGate, PACK_COLLECTIONS } from '../server/_packs.js'
+import { PACK_CLASSES } from '../src/utils/packManifest.js'
+
+const now = () => '2026-12-07T00:00:00.000Z'
+
+test('every pack class the server can publish has an Arabic name', () => {
+  for (const name of PACK_CLASSES) {
+    assert.equal(typeof PACK_LABELS[name], 'string', name)
+    assert.notEqual(packLabel(name), name)
+  }
+  assert.equal(packLabel('legacyClass'), 'legacyClass')
+})
+
+test('a published version reads as a short hash, an unpublished one says so', () => {
+  assert.equal(packVersionText('a1b2c3d4e5f60718'), 'a1b2c3d4')
+  assert.equal(packVersionText(''), 'لسه ما اتنشرتش')
+  assert.equal(packVersionText(undefined), 'لسه ما اتنشرتش')
+  assert.equal(packVersionText('short'), 'لسه ما اتنشرتش')
+})
+
+test('the publish record names its time and its publisher, or says which is missing', () => {
+  assert.equal(publishedAtText('2026-12-07T12:30:00.000Z'), '07/12/2026 2:30 م')
+  assert.equal(publishedAtText(null), 'وقت النشر مش مسجّل')
+  assert.equal(publisherText('owner@rafeeq.example'), 'owner@rafeeq.example')
+  assert.equal(publisherText(''), 'الناشر مش مسجّل')
+  assert.equal(publisherText(undefined), 'الناشر مش مسجّل')
+})
+
+test('rows carry both what was published and what the server serves, and only disagree when both exist', () => {
+  const rows = packRows({ packs: { services: 'a1b2c3d4e5f60718' } }, { packs: { services: 'ffff0000aaaa1111', transitData: 'b' } })
+  assert.equal(rows.length, PACK_CLASSES.length)
+  const services = rows.find(r => r.name === 'services')
+  assert.equal(services.published, 'a1b2c3d4e5f60718')
+  assert.equal(services.served, 'ffff0000aaaa1111')
+  assert.equal(packDiffers(services), true)
+  assert.equal(packDiffers(rows.find(r => r.name === 'transitData')), false)
+  assert.equal(packDiffers(rows.find(r => r.name === 'familyGuides')), false)
+  assert.deepEqual(packRows(null, null).map(r => r.published), PACK_CLASSES.map(() => ''))
+})
+
+test('a publish result counts the classes it wrote, and refuses to claim a publish that wrote none', () => {
+  const { manifest } = renderPacks({ collections: {}, documents: {}, now })
+  const text = publishResultText({ manifest })
+  assert.match(text, /اتنشر 4 باكدج من 6/)
+  assert.match(publishResultText({ manifest: { packs: {} } }), /بدون أي باكدج/)
+})
+
+test('the publisher is stamped on the stored index and on the response, never inside the public manifest body', () => {
+  const { manifest, writes } = renderPacks({ collections: {}, documents: {}, now })
+  const stamped = stampPublisher(manifest, writes, 'Owner@Rafeeq.example ')
+  assert.equal(stamped.publishedBy, 'Owner@Rafeeq.example')
+  assert.equal(stamped.packs.services, manifest.packs.services)
+  const index = writes.find(w => w.path === PACK_INDEX_PATH)
+  assert.equal(index.data.publishedBy, 'Owner@Rafeeq.example')
+  assert.equal(index.data.packs.services, manifest.packs.services)
+  // no email anywhere in what a device fetches
+  const bodies = writes.filter(w => w.path !== PACK_INDEX_PATH).map(w => w.data.body)
+  assert.ok(bodies.every(body => !body.includes('Rafeeq.example')))
+  // an unauthenticated publish leaves no key at all rather than an empty one
+  const { manifest: m2, writes: w2 } = renderPacks({ collections: {}, documents: {}, now })
+  assert.equal('publishedBy' in stampPublisher(m2, w2, ''), false)
+  assert.equal('publishedBy' in w2.find(w => w.path === PACK_INDEX_PATH).data, false)
+})
+
+test('the publish action records the staff email it authenticated, and the screen posts to it', () => {
+  const server = readFileSync(new URL('../server/_packs.js', import.meta.url), 'utf8')
+  assert.match(server, /stampPublisher\(manifest, writes, auth\.email\)/)
+  assert.match(server, /manifest: stamped/)
+  const screen = readFileSync(new URL('../src/admin/AdminPacks.jsx', import.meta.url), 'utf8')
+  assert.match(screen, /action: 'publish_packs'/)
+  assert.match(screen, /pack_manifest/)
+})
+
+test('a class at the cap publishes, one row over blocks, and an unreadable count blocks too', () => {
+  const under = packSizeGate({ services: 600, transitData: 12, intercityData: 0, familyGuides: 3 })
+  assert.equal(under.ok, true)
+  assert.deepEqual(under.over, [])
+  const over = packSizeGate({ services: 640, transitData: 12, intercityData: 0, familyGuides: 3 })
+  assert.equal(over.ok, false)
+  assert.deepEqual(over.over, [{ name: 'services', rows: 640 }])
+  const unread = packSizeGate({ services: 10, transitData: null, intercityData: 0, familyGuides: 3 })
+  assert.equal(unread.ok, false)
+  assert.deepEqual(unread.unread, ['transitData'])
+  assert.equal(PACK_ROW_CAP, 600)
+  assert.equal(PACK_COLLECTIONS.length, 4)
+})
+
+test('the block says which class and exactly how many, and says nothing when the publish is open', () => {
+  const text = sizeBlockText(packSizeGate({ services: 640, transitData: 612, intercityData: 0, familyGuides: 3 }))
+  assert.match(text, /الخدمات الحكومية فيها 640 سجل/)
+  assert.match(text, /بيانات المواصلات فيها 612 سجل/)
+  assert.match(text, /الحد 600 سجل للقسم/)
+  assert.match(text, /الباكدج الناقصة مش بتتنشر/)
+  assert.match(sizeBlockText(packSizeGate({ services: 1, transitData: 1, intercityData: 1, familyGuides: 1 })), /^$/)
+  assert.match(sizeBlockText(packSizeGate({ services: 1, transitData: null, intercityData: 1, familyGuides: 1 })), /عدد سجلات بيانات المواصلات مش مقروء/)
+  assert.match(countText(640), /^640$/)
+  assert.match(countText(null), /مش مقروء/)
+})
+
+test('the server refuses to publish an over-cap class instead of writing a truncated pack', () => {
+  const server = readFileSync(new URL('../server/_packs.js', import.meta.url), 'utf8')
+  assert.match(server, /if \(!gate\.ok\) return res\.status\(409\)\.json\(\{ error: 'pack_too_large'/)
+  assert.match(server, /readCollection\(name, \{ limit: PACK_ROW_CAP \}\)/)
+  assert.match(server, /export async function handlePackPreview/)
+  const api = readFileSync(new URL('../api/account.js', import.meta.url), 'utf8')
+  assert.match(api, /req\.body\?\.action === 'pack_preview'/)
+})
+
+test('the screen never shows a publish state before the read that produces it', () => {
+  const screen = readFileSync(new URL('../src/admin/AdminPacks.jsx', import.meta.url), 'utf8')
+  // the count and the table only exist inside the ready branch
+  const ready = screen.slice(screen.indexOf("indexState === 'ready'"))
+  assert.match(ready, /منشور \{publishedCount\} من \{rows\.length\}/)
+  assert.ok(screen.indexOf('منشور {publishedCount}') > screen.indexOf("indexState === 'ready'"))
+  // publishing is closed until the index and the sizes have been read, and closed while any class is over the cap
+  assert.match(screen, /disabled=\{busy \|\| indexState !== 'ready' \|\| blocked\}/)
+  const admin = readFileSync(new URL('../src/Admin.jsx', import.meta.url), 'utf8')
+  assert.match(admin, /\['packs','نشر الباكدجات','product'/)
+  assert.match(admin, /tab==='packs'/)
+})

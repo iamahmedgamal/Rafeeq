@@ -259,7 +259,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
 
   return <div className="space-y-4">
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
-    <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} wrap
+    <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} scroll
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
     <div className="space-y-2 px-1">
@@ -292,7 +292,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       <a href={nearest.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-1.5 font-bold text-white"><MapPin size={13}/>ودّيني للمحطة</a>
     </div>}
 
-    {(geoDenied||nearAll?.error)&&<div data-testid="transit-location-notice" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">{geoDenied||nearAll?.error?<><p className="font-bold">تعذر تحديد موقعك. فعّل الـ GPS واسمح للمتصفح بالموقع.</p><p className="mt-1">وتقدر تختار الموقف أو المحطة بنفسك من القوائم تحت، وكل حاجة على الشاشة شغالة من غير الموقع.</p>{nearAll?.error&&<p className="mt-1 opacity-80">{nearAll.error}</p>}<button type="button" onClick={grantTransitLocation} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</>:<><p className="font-bold">محتاجين نعرف مكانك نبدأ منه.</p><p className="mt-1">هنجيب أقرب موقف أو محطة ليك، وتقدر كمان تختار بنفسك من القوائم تحت.</p><button type="button" onClick={locateAnyTransit} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{nearAllBusy?'بنحدد...':'حدّد موقعي'}</button></>}</div>}
+    {(geoDenied||nearAll?.error)&&<div data-testid="transit-location-notice" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200">{geoDenied||nearAll?.error?<><p className="font-bold">تعذر تحديد موقعك. فعّل الـ GPS واسمح للمتصفح بالموقع.</p><p className="mt-1">وتقدر تختار الموقف أو المحطة بنفسك من القوائم تحت، وكل حاجة على الشاشة شغالة من غير الموقع.</p>{nearAll?.error&&<p className="mt-1 opacity-80">{nearAll.error}</p>}<button type="button" onClick={grantTransitLocation} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</>:<><p className="font-bold">محتاجين نعرف مكانك نبدأ منه.</p><p className="mt-1">هنجيب أقرب موقف أو محطة ليك، وتقدر كمان تختار بنفسك من القوائم تحت.</p><button type="button" onClick={locateAnyTransit} disabled={nearAllBusy} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white disabled:opacity-60">{nearAllBusy?'بنحدد...':'حدّد موقعي'}</button></>}</div>}
     {nearAll?.hits&&<div className="rf-page-enter space-y-2 rounded-2xl border border-emerald/30 bg-emerald/10 p-3" data-testid="nearest-any-transit">
       <p className="text-xs font-extrabold text-nile dark:text-white">أقرب مواصلات لموقعك دلوقتي <span className="font-semibold text-slate-500 dark:text-slate-400">(مسافة خط مستقيم تقريبية)</span></p>
       <ul className="space-y-1.5">{nearAll.hits.map((h,hi)=><li key={h.kind+':'+h.name} {...(hi===0?{"data-m-done":""}:{})} className="flex h-12 items-center justify-between gap-2 rounded-xl bg-white/80 px-3 text-xs dark:bg-night-2/80">
@@ -353,9 +353,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               <div key={lbl} className="rounded-2xl bg-paper p-2 text-center dark:bg-night space-y-1">
                 <p className="font-bold text-xs">{lbl} ({unit} ج)</p>
                 <div className="flex items-center justify-center gap-2">
-                  <button type="button" onClick={() => fn(Math.max(0, val - 1))} className="h-6 w-6 rounded-full bg-white font-bold shadow-sm dark:bg-night-2">-</button>
+                  <button type="button" onClick={() => fn(Math.max(0, val - 1))} className="h-11 w-11 rounded-full bg-white text-base font-bold shadow-sm dark:bg-night-2">-</button>
                   <span className="font-extrabold tabular-nums">{val}</span>
-                  <button type="button" onClick={() => fn(val + 1)} className="h-6 w-6 rounded-full bg-brand font-bold text-white">+</button>
+                  <button type="button" onClick={() => fn(val + 1)} className="h-11 w-11 rounded-full bg-brand text-base font-bold text-white">+</button>
                 </div>
               </div>
             ))}
@@ -860,3 +860,4 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     <p className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">مصادر البيانات: الهيئة القومية للأنفاق وسكك حديد مصر. الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.</p>
   </div>
 }
+

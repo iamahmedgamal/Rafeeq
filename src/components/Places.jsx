@@ -98,7 +98,7 @@ export default function Places({id}){
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-1.5">
                 <p className="text-xs font-bold">{p.name}</p>
-                {hasHours&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">المواعيد غير مؤكدة، اتصل قبل الزيارة</span>}
+                {hasHours&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">المواعيد غير مؤكدة</span>}
                 {st.isEvening&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">{tx('places-evening-badge')}</span>}
               </div>
               <p className={'mt-0.5 text-xs text-slate-500 dark:text-slate-400'+(hasHours?' truncate':'')}>{placeHoursText(p)}</p>

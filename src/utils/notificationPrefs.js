@@ -20,6 +20,11 @@ export const LEGACY_NOTIFICATION_CHANNELS=[
   'rafeeq_prayer_voice_asr_v4',
   'rafeeq_prayer_voice_maghrib_v4',
   'rafeeq_prayer_voice_isha_v4',
+  'rafeeq_prayer_voice_fajr_v6',
+  'rafeeq_prayer_voice_dhuhr_v6',
+  'rafeeq_prayer_voice_asr_v6',
+  'rafeeq_prayer_voice_maghrib_v6',
+  'rafeeq_prayer_voice_isha_v6',
   'rafeeq_prayer_voice_fajr_v5',
   'rafeeq_prayer_voice_dhuhr_v5',
   'rafeeq_prayer_voice_asr_v5',
@@ -38,11 +43,11 @@ export const LEGACY_NOTIFICATION_CHANNELS=[
 export const MUEZZINS=[]  // no adhan ships (Ahmed, 05/12/2026): prayer alerts use PRAYER_VOICES only
 
 export const PRAYER_VOICES={
-  Fajr:{label:'الفجر',url:'/audio/prayer_fajr.mp3',raw:'prayer_fajr.mp3',channelId:'rafeeq_prayer_voice_fajr_v6'},
-  Dhuhr:{label:'الظهر',url:'/audio/prayer_dhuhr.mp3',raw:'prayer_dhuhr.mp3',channelId:'rafeeq_prayer_voice_dhuhr_v6'},
-  Asr:{label:'العصر',url:'/audio/prayer_asr.mp3',raw:'prayer_asr.mp3',channelId:'rafeeq_prayer_voice_asr_v6'},
-  Maghrib:{label:'المغرب',url:'/audio/prayer_maghrib.mp3',raw:'prayer_maghrib.mp3',channelId:'rafeeq_prayer_voice_maghrib_v6'},
-  Isha:{label:'العشاء',url:'/audio/prayer_isha.mp3',raw:'prayer_isha.mp3',channelId:'rafeeq_prayer_voice_isha_v6'}
+  Fajr:{label:'الفجر',url:'/audio/prayer_fajr.mp3',raw:'prayer_fajr.mp3',channelId:'rafeeq_prayer_voice_fajr_v7'},
+  Dhuhr:{label:'الظهر',url:'/audio/prayer_dhuhr.mp3',raw:'prayer_dhuhr.mp3',channelId:'rafeeq_prayer_voice_dhuhr_v7'},
+  Asr:{label:'العصر',url:'/audio/prayer_asr.mp3',raw:'prayer_asr.mp3',channelId:'rafeeq_prayer_voice_asr_v7'},
+  Maghrib:{label:'المغرب',url:'/audio/prayer_maghrib.mp3',raw:'prayer_maghrib.mp3',channelId:'rafeeq_prayer_voice_maghrib_v7'},
+  Isha:{label:'العشاء',url:'/audio/prayer_isha.mp3',raw:'prayer_isha.mp3',channelId:'rafeeq_prayer_voice_isha_v7'}
 }
 
 export const APP_TONES=[
@@ -101,14 +106,16 @@ const withVibSuffix=(id,vib=true)=>vib?id:`${id}_novib`
 export function adhanChannelFor(muezzinId,style='voice',prayerKey='Fajr',vib=true){
   if(style==='silent')return {id:withVibSuffix('rafeeq_adhan_silent_v3',vib),sound:undefined}
   const pv=PRAYER_VOICES[prayerKey]||PRAYER_VOICES.Fajr
-  return {id:withVibSuffix(pv.channelId,vib),sound:pv.raw}
+  // The channel id carries the version; the sound field must be a bare resource name: on API 24-25 there are
+  // no channels, so this string is what the notification itself uses, and 'prayer_fajr.mp3' is not a resource.
+  return {id:withVibSuffix(pv.channelId,vib),sound:String(pv.raw||'').replace(/\.mp3$/i,'')}
 }
 
 /** Channel for general/family app notifications; respects default system tone. */
 export function appToneChannelFor(toneId='default',vib=true){
   const t=APP_TONES.find(x=>x.id===toneId)||APP_TONES.find(x=>x.id==='default')||APP_TONES[0]
   if(!t||t.id==='default'||!t.raw)return {id:withVibSuffix('rafeeq_family_default_v2',vib),sound:undefined}
-  return {id:withVibSuffix(t.channelId,vib),sound:t.raw}
+  return {id:withVibSuffix(t.channelId,vib),sound:String(t.raw||'').replace(/\.mp3$/i,'')}
 }
 
 export const ADHAN_STYLES=[
@@ -679,4 +686,5 @@ export async function notifyAppUpdate(update){
     return true
   }catch{return false}
 }
+
 

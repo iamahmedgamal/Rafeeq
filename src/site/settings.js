@@ -19,7 +19,7 @@ export function resolveLandingSettings(config, pricing, lang, fallbackApk) {
   const customFaqs = Array.isArray(config.customFaqs) ? config.customFaqs
     .map(faq => [clean(faq?.[english ? 'qEn' : 'q']), clean(faq?.[english ? 'aEn' : 'a'])])
     .filter(([question, answer]) => question && answer) : []
-  const [monthly, , yearly] = getProPlans(pricing || { monthlyEgp: config.proPriceMonthly, yearlyEgp: config.proPriceYearly })
+  const [monthly, , yearly] = getProPlans(pricing || { monthlyEgp: config.proPriceMonthly, quarterlyEgp: config.proPriceQuarterly, yearlyEgp: config.proPriceYearly })
   return {
     copy, customFaqs, monthly, yearly,
     showMockups: config.landingShowMockups !== false,
@@ -27,3 +27,4 @@ export function resolveLandingSettings(config, pricing, lang, fallbackApk) {
     apkUrl: [config.apkUrl, fallbackApk].find(isValidHttpsUrl)
   }
 }
+

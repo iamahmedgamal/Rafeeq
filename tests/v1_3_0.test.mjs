@@ -54,7 +54,8 @@ test('v1.3.0 fixes Worship SURAH_START_PAGES import, currency-isolated Subscript
   const rad = fs.readFileSync('api/radar.js', 'utf8')
   const adm = fs.readFileSync('src/Admin.jsx', 'utf8')
   assert.match(w, /import \{[^}]*\bSURAH_START_PAGES\b[^}]*\} from '\.\.\/data\/worship'/)
-  assert.ok(sub.includes('INSTAPAY') && sub.includes('PAYPAL') && sub.includes("selMethod === 'paypal'"))
+  // the two currencies keep their own destination; both links now resolve through one shared helper
+  assert.ok(sub.includes('instapayUrlFor(pricing)') && sub.includes('paypalUrlFor(pricing)') && sub.includes("selMethod === 'paypal'"))
   // Home bottom padding intentionally changed from pb-40 to clear the nav bar plus assistant button with safe-area inset.
   assert.match(app, /pb-\[calc\(env\(safe-area-inset-bottom,0px\)\+138px\)\]/)
   assert.ok(!app.includes('dark:bg-[#111C21]/92') && app.includes('playNotificationChime'))

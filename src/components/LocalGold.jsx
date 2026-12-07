@@ -3,8 +3,10 @@ import { exchangeUpdatedLabel } from '../utils/exchangeDisplay'
 import {useEffect,useState} from 'react'
 import {apiUrl} from '../utils/apiBase'
 import {validLocalGold,LOCAL_GOLD_SOURCE} from '../utils/localGoldPreparation'
-const labels={'gold-24k':'عيار 24','gold-21k':'عيار 21','gold-18k':'عيار 18','gold-pound':'الجنيه الدهب'}
-export default function LocalGold({active=true,onData}){
+import { trEn } from '../utils/i18nContent'
+const labels=lang=>({'gold-24k':trEn('عيار 24', lang),'gold-21k':trEn('عيار 21', lang),'gold-18k':trEn('عيار 18', lang),'gold-pound':trEn('الجنيه الدهب', lang)})
+export default function LocalGold({active=true,onData,lang='ar'}){
+  const en=lang==='en'
  const[value,setValue]=useState(null),[loading,setLoading]=useState(false)
  useEffect(()=>{
   if(!active)return
@@ -18,22 +20,23 @@ export default function LocalGold({active=true,onData}){
  const snapshot=candidate?.rows.some(row=>row.sellers.some(s=>s.name==='iSagha'))?candidate:null
  // lets the parent (Abroad) build the share card from the same snapshot the screen shows
  useEffect(()=>{onData?.({snapshot,stale:!!value?.stale})},[snapshot,value?.stale]) // eslint-disable-line react-hooks/exhaustive-deps
- return <section aria-label="أسعار الدهب المحلي" className="space-y-3 rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2">
-  <h3 className="text-sm font-bold text-nile dark:text-white">الدهب في السوق المصري</h3>
-  {loading&&<p role="status">جاري قراءة أسعار الدهب…</p>}
-  {!loading&&!snapshot&&<p role="status">أسعار الدهب المحلي غير متاحة حاليًا.</p>}
+ return <section aria-label={trEn('أسعار الدهب المحلي', lang)} className="space-y-3 rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2">
+  <h3 className="text-sm font-bold text-nile dark:text-white">{trEn('الدهب في السوق المصري', lang)}</h3>
+  {loading&&<p role="status">{trEn('جاري قراءة أسعار الدهب…', lang)}</p>}
+  {!loading&&!snapshot&&<p role="status">{trEn('أسعار الدهب المحلي غير متاحة حاليًا.', lang)}</p>}
   {snapshot&&<>
-   {value.lastSuccessMs&&Date.now()-value.lastSuccessMs>2*3600000&&<p role="status" className="text-amber-700 dark:text-amber-300">الأسعار ممكن تكون قديمة، بنحاول نحدّث. المعروض آخر بيانات متاحة.</p>}
-   <p>سعر بيع استرشادي للمشتري بالجنيه المصري.</p>
+   {value.lastSuccessMs&&Date.now()-value.lastSuccessMs>2*3600000&&<p role="status" className="text-amber-700 dark:text-amber-300">{trEn('الأسعار ممكن تكون قديمة، بنحاول نحدّث. المعروض آخر بيانات متاحة.', lang)}</p>}
+   <p>{trEn('سعر بيع استرشادي للمشتري بالجنيه المصري.', lang)}</p>
    <div className="grid grid-cols-2 gap-2">{snapshot.rows.filter(row=>row.sellers.some(s=>s.name==='iSagha')).map(row=><div key={row.slug} className="min-w-0 space-y-2 rounded-xl border border-softgray p-3 dark:border-night-line">
-    <h4 className="font-bold">{labels[row.slug]}</h4><p className="text-xs">{row.unit==='EGP/g'?'للجرام':'للجنيه'}</p>
+    <h4 className="font-bold">{labels(lang)[row.slug]}</h4><p className="text-xs">{row.unit==='EGP/g'?trEn('للجرام', lang):trEn('للجنيه', lang)}</p>
 
-    <p className="text-lg font-extrabold text-brand">{row.sellers.find(s=>s.name==='iSagha').sell.toLocaleString('ar-EG-u-nu-latn',{maximumFractionDigits:2})} ج.م</p>
+    <p className="text-lg font-extrabold text-brand">{row.sellers.find(s=>s.name==='iSagha').sell.toLocaleString('ar-EG-u-nu-latn',{maximumFractionDigits:2})} {trEn('ج.م', lang)}</p>
    </div>)}</div>
-   <p className="text-xs text-slate-500 dark:text-slate-400">لا تشمل المصنعية والدمغة. اتأكد من التاجر قبل التعامل، وليست نصيحة استثمارية.</p>
-   <p className="text-xs text-slate-500 dark:text-slate-400">آي صاغة عبر دليلك<br/>آخر تغيير في السعر: {exchangeUpdatedLabel(snapshot.generatedAt)}<br/>آخر فحص: {value.lastSuccessMs?exchangeUpdatedLabel(value.lastSuccessMs):'غير متاح'}</p>
+   <p className="text-xs text-slate-500 dark:text-slate-400">{trEn('لا تشمل المصنعية والدمغة. اتأكد من التاجر قبل التعامل، وليست نصيحة استثمارية.', lang)}</p>
+   <p className="text-xs text-slate-500 dark:text-slate-400">{trEn('آي صاغة عبر دليلك', lang)}<br/>{trEn('آخر تغيير في السعر', lang)}: {exchangeUpdatedLabel(snapshot.generatedAt)}<br/>{trEn('آخر فحص', lang)}: {value.lastSuccessMs?exchangeUpdatedLabel(value.lastSuccessMs):'غير متاح'}</p>
   </>}
-  <a href={LOCAL_GOLD_SOURCE} target="_blank" rel="noreferrer" className="inline-block text-xs text-slate-500 underline dark:text-slate-400">المصدر: دليلك</a>
+  <a href={LOCAL_GOLD_SOURCE} target="_blank" rel="noreferrer" className="inline-block text-xs text-slate-500 underline dark:text-slate-400">{trEn('المصدر: دليلك', lang)}</a>
   <DailyGoldAlerts/>
  </section>
 }
+

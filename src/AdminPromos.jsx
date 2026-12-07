@@ -6,6 +6,7 @@ import ConfirmModal from './components/ui/ConfirmModal'
 import { isValidHttpsUrl } from './utils/dataValidation'
 import { csvCell } from './utils/csvCell'
 import { PLAN_PRICES } from './utils/planPricing'
+import { paymentAmount, usageText } from './admin/paymentRowText'
 import { useModal } from './utils/useModal'
 import { apiUrl } from './utils/apiBase'
 import { useEffect, useRef, useState } from 'react'
@@ -20,7 +21,16 @@ import { REVIEW_STATES } from './admin/paymentMetrics'
 import {promoInventoryPage,appendPromoInventory} from './admin/promoInventoryPage'
 import {readPromoSource} from './admin/promoSourceRead'
 import DateInput from './components/ui/DateInput.jsx'
-import { dmy } from './utils/dateFormat.js'
+import { dmyTime, dmy } from './utils/dateFormat.js'
+import { paymentDestination } from './utils/paymentLinks.js'
+import { INSTAPAY, PAYPAL } from './config'
+
+// The day a request arrived, in Ahmed's order (dd/mm/yyyy). The record stores a Firestore timestamp, and the
+// row used to show the user, the plan and the amount without ever showing when it came in.
+const paymentDay = value => {
+  const date = typeof value?.toDate === 'function' ? value.toDate() : value ? new Date(value) : null
+  return date && Number.isFinite(date.getTime()) ? dmyTime(date, { time: false, timeZone: 'Africa/Cairo' }) : ''
+}
 // One formatter for every date on this screen: an ISO timestamp with milliseconds next to a human date reads as the
 // database leaking into the page.
 const dayText = value => {
@@ -36,7 +46,7 @@ const PAYMENT_TABS = [
   ['pending', 'مستنية المراجعة'], ['activated', 'اتفعّلت'], ['code_sent', 'الكود اتبعت'],
   ['rejected', 'مرفوضة'], ['refunded', 'مستردة'], ['all', 'الكل']
 ]
-const lbl = 'mb-1 block text-[11px] font-bold text-slate-600 dark:text-slate-300'
+const lbl = 'mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300'
 
 function randCode(prefix = 'RFQ') {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -97,8 +107,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
   const [pricing, setPricing] = useState({
     showPlans: false,
     ...PLAN_PRICES,
-    instapayHandle: 'instapay.me/rafeeq',
-    paypalUrl: '',
+    instapayHandle: INSTAPAY,
+    paypalUrl: PAYPAL,
     paymentEmails: 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',
     note: 'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.'
   })
@@ -145,7 +155,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         if(skipPricing)return
         const pSnap=await readPromoSource(()=>getDocFromServer(doc(db,'settings','pricing')))
         if(revision!==loadRevision.current)return
-        const next={showPlans:false,...PLAN_PRICES,instapayHandle:'instapay.me/rafeeq',paypalUrl:'',paymentEmails:'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',note:'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.',...(pSnap.data()||{})}
+        const next={showPlans:false,...PLAN_PRICES,instapayHandle:INSTAPAY,paypalUrl:PAYPAL,paymentEmails:'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',note:'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.',...(pSnap.data()||{})}
         setPricingBaseline(pSnap.exists()?pSnap.data():null);setPricing(next);setPricingLoaded(next)
         setPricingLoad('ready')
       }catch{if(revision===loadRevision.current)setPricingLoad('error')}})()
@@ -349,6 +359,9 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
         confirmText={decision?.value==='reject'?'تأكيد الرفض':decision?.value==='grace'?'منح مهلة مؤقتة':'أكدت وصول التحويل'}
         confirmDisabled={!!decision&&decision.value!=='reject'&&!cleanPaymentReference(reviewReference)}
         message={decision?.value==='reject'?'الطلب هيتسجل كمرفوض.':<span className="block space-y-2">
+          <span className="block">تاريخ الطلب: <bdi>{paymentDay(decision?.item?.createdAt) || 'مش مسجّل'}</bdi> · {decision?.item?.plan} ({decision?.item?.days} يوم) · {paymentAmount(decision?.item)}</span>
+          <span className="block">الوجهة اللي المستخدم اتبعتلها: <bdi dir="ltr">{paymentDestination(decision?.item?.method, pricing)}</bdi></span>
+          {decision?.value!=='reject'&&!decision?.item?.hasReceipt&&!isReceiptImage(decision?.item?.receiptData)&&<span className="block font-bold text-amber-800 dark:text-amber-200">الطلب ده من غير إيصال مرفق. هتفعّله على المرجع اللي هتكتبه، والتفعيل هيتسجل كده.</span>}
           <span className="block">راجع التحويل الفعلي في حساب الاستلام وطابق المبلغ والعملة. اكتب رقم العملية من حساب الاستلام.</span>
           <label className="block">مرجع العملية اللي اتأكدت منها<input value={reviewReference} onChange={event=>setReviewReference(event.target.value)} className={inp} dir="ltr" maxLength={80}/></label>
         </span>}
@@ -360,7 +373,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
           <h2 className="font-bold">طلبات الدفع والتفعيل</h2>
           <div className="flex flex-wrap gap-1">
             {PAYMENT_TABS.map(([k, l]) => (
-              <button key={k} type="button" onClick={() => { if(k!==reqFilter){setPaymentLoad('loading');setCursors([]);setReqFilter(k)} }} aria-pressed={reqFilter === k} className={'rounded-lg px-2.5 py-1 text-[11px] font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
+              <button key={k} type="button" onClick={() => { if(k!==reqFilter){setPaymentLoad('loading');setCursors([]);setReqFilter(k)} }} aria-pressed={reqFilter === k} className={'rounded-lg px-2.5 py-1 text-xs font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
             ))}
           </div>
         </div>
@@ -373,15 +386,17 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
                 <span className="font-bold">{rq.displayName || 'مستخدم'}</span>
                 {rq.username && <span className="mr-1 text-slate-400" dir="ltr">@{rq.username}</span>}
               </div>
-              <span className={'rounded-full px-2.5 py-0.5 text-[10px] font-bold ' + (rq.delivered ? 'bg-emerald/15 text-brand' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
+              <span className={'rounded-full px-2.5 py-0.5 text-xs font-bold ' + (rq.delivered ? 'bg-emerald/15 text-brand' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
                 {rq.status === 'refunded' ? 'مسترد' : rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : rq.status==='needs_info'?'مطلوب استكمال':rq.status==='processing'?'قيد المراجعة':'جديد'}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">
-              {rq.email} · UID: {rq.uid} · {rq.plan} ({rq.days}d) · {rq.method} ({rq.amount})
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              <bdi dir="ltr">{rq.email}</bdi> · معرّف الحساب: <bdi dir="ltr">{rq.uid || 'مش مسجّل'}</bdi> · {rq.plan} ({rq.days} يوم) · {rq.method} ({paymentAmount(rq)})
             </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">تاريخ إرسال الإثبات: <bdi>{paymentDay(rq.createdAt) || 'مش مسجّل'}</bdi></p>
+            {(rq.handledBy || rq.reviewedBy) && <p className="text-xs text-slate-500 dark:text-slate-400">آخر قرار من: <bdi dir="ltr">{rq.handledBy || rq.reviewedBy}</bdi>{paymentDay(rq.handledAt || rq.reviewedAt) ? <> · <bdi>{paymentDay(rq.handledAt || rq.reviewedAt)}</bdi></> : null}</p>}
             {(rq.payerAccount || rq.txRef) && (
-              <p className="text-[11px] font-bold text-brand">
+              <p className="text-xs font-bold text-brand">
                 {rq.payerAccount && <span>الحساب المحوّل منه: {rq.payerAccount}</span>}
                 {rq.txRef && <span className="mr-2 text-slate-500">· مرجع: {rq.txRef}</span>}
               </p>
@@ -391,7 +406,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
               <p className="whitespace-pre-wrap break-words">{reply.text}</p>
               {reply.attachmentId&&<Button onClick={()=>openReceipt({id:reply.attachmentId,hasReceipt:true})}>فتح إثبات الاستكمال</Button>}
             </div>)}
-            {(rq.hasReceipt||isReceiptImage(rq.receiptData))&&<Button onClick={()=>openReceipt(rq)}>فتح الإيصال أو تنزيل PDF</Button>}
+            {(rq.hasReceipt||isReceiptImage(rq.receiptData))?<Button onClick={()=>openReceipt(rq)}>فتح الإيصال أو تنزيل PDF</Button>
+              :<p role="note" className="text-xs font-bold text-amber-800 dark:text-amber-200">مفيش إيصال مرفق على الطلب ده — التفعيل هيتسجل على المرجع المكتوب بس.</p>}
             <div className="flex flex-wrap gap-1.5">
               {!rq.delivered && REVIEW_STATES.includes(rq.status || 'pending') && <>
               <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'activate' })}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
@@ -402,8 +418,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
               {rq.status!=='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'needs_info'})}>اطلب استكمال</Button>}
               {rq.status==='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>رجّع للمراجعة</Button>}
               </>}
-                    {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
-                    <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
+                    {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
+                    <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
             </div>
           </div>
         ))}
@@ -440,8 +456,8 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
           <div><label className={lbl}>سنوي PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="سنوي PayPal" required min="0.01" value={pricing.yearlyUsd} onChange={e => setPricing(p => ({ ...p, yearlyUsd: e.target.value }))} /></div>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <div><label className={lbl}>رابط / حساب InstaPay</label><input className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /></div>
-          <div><label className={lbl}>رابط PayPal للدفع بالدولار</label><input className={inp} dir="ltr" value={pricing.paypalUrl} onChange={e => setPricing(p => ({ ...p, paypalUrl: e.target.value }))} placeholder="https://paypal.me/..." /></div>
+          <div><label className={lbl}>رابط / حساب InstaPay</label><input className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">الوجهة الفعلية للمستخدم: <bdi dir="ltr">{paymentDestination('InstaPay', pricing)}</bdi></p></div>
+          <div><label className={lbl}>رابط PayPal للدفع بالدولار</label><input className={inp} dir="ltr" value={pricing.paypalUrl} onChange={e => setPricing(p => ({ ...p, paypalUrl: e.target.value }))} placeholder="https://paypal.me/..." /><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">الوجهة الفعلية للمستخدم: <bdi dir="ltr">{paymentDestination('PayPal', pricing)}</bdi></p></div>
         </div>
         <div><label className={lbl}>إيميلات استلام إثباتات الدفع (افصل بفاصلة)</label><input className={inp} dir="ltr" value={pricing.paymentEmails} onChange={e => setPricing(p => ({ ...p, paymentEmails: e.target.value }))} placeholder="billing@rafeeq.eg, iamahmedgamal.ag@gmail.com" /></div>
         <div><label className={lbl}>تعليمات الدفع للمستخدم</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
@@ -468,9 +484,9 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       </fieldset></form>
 
       <form onSubmit={extendSub} className={card + ' space-y-2'}><fieldset disabled={promoBusy||!!promoReview} className="min-w-0 space-y-2">
-        <h3 className="text-sm font-bold">تفعيل / تمديد اشتراك مستخدم (UID)</h3>
+        <h3 className="text-sm font-bold">تفعيل / تمديد اشتراك مستخدم</h3>
         <div className="flex flex-wrap items-end gap-2">
-          <div className="flex-1 min-w-[200px]"><label className={lbl}>معرّف المستخدم (UID)</label><input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="User UID" /></div>
+          <div className="flex-1 min-w-[200px]"><label className={lbl}>معرّف المستخدم</label><input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="معرّف المستخدم من شاشة المستخدمين" /></div>
           <div className="w-28"><label className={lbl}>أيام إضافية</label><input className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} /></div>
           <button type="submit" className="rounded-xl bg-nile px-4 py-2.5 text-xs font-bold text-white dark:bg-brand">مراجعة التمديد</button>
         </div>
@@ -479,7 +495,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
 
       <div className={card + ' space-y-2.5'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="text-sm font-bold">الأكواد المطابقة في السجلات المحمّلة ({codesLoad==='ready'?filteredCodes.length:'—'})</h3><Button disabled={inventoryScopeBusy||updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>تحديث الأكواد والتفعيلات</Button>
+          <h3 className="text-sm font-bold">الأكواد المطابقة في السجلات المحمّلة ({codesLoad==='ready'?filteredCodes.length:codesLoad==='error'?'ما اتقرأتش':'بتتحمّل…'})</h3><Button disabled={inventoryScopeBusy||updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>تحديث الأكواد والتفعيلات</Button>
           <div className="flex flex-wrap gap-2">
             <input className={inp + ' max-w-xs'} placeholder="بحث بالكود أو الباقة..." value={searchQ} onChange={e => setSearchQ(e.target.value)} />
             <button type="button" disabled={codesLoad!=='ready'||updatingCode||promoBusy||!!flagReview||!!promoReview} onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
@@ -493,7 +509,7 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
           <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line dark:bg-night">
             <div>
               <span className="font-bold" dir="ltr">{c.code}</span>
-              <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {c.usedCount || 0}/{c.maxUses}</span>
+              <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {usageText(c)}</span>
               <p className="mt-1 font-bold">الحالة: {promoAvailability(c).label}</p>
               <p className="mt-1 break-all text-slate-500 dark:text-slate-400">بداية الاستخدام: <bdi>{dayText(c.startsAt) || 'من غير موعد بداية'}</bdi> · آخر صلاحية: <bdi>{dayText(c.expiresAt) || 'من غير تاريخ انتهاء'}</bdi></p>
             </div>
@@ -512,10 +528,10 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
       </div>
 
       <div className={card + ' space-y-2'}>
-        <h3 className="text-sm font-bold">التفعيلات المحمّلة ({redemptionsLoad==='ready'?redemptions.length:'—'} سجل)</h3>
+        <h3 className="text-sm font-bold">التفعيلات المحمّلة ({redemptionsLoad==='ready'?`${redemptions.length} سجل`:redemptionsLoad==='error'?'ما اتقرأتش':'بتتحمّل…'})</h3>
         {redemptions.map(r => (
           <div key={r.id} className="flex flex-wrap justify-between gap-x-3 gap-y-1 rounded-xl border border-slate-200 p-2 text-xs dark:border-night-line dark:bg-night">
-            <span className="min-w-0 break-all" dir="ltr">{r.code} · {r.email || r.uid}</span>
+            <span className="min-w-0 break-all"><bdi dir="ltr">{r.code}</bdi> · {r.email ? <bdi dir="ltr">{r.email}</bdi> : <>معرّف الحساب: <bdi dir="ltr">{r.uid || 'مش مسجّل'}</bdi></>}</span>
             <span className="text-slate-500 dark:text-slate-400">{String(r.redeemedAt?.toDate?.()?.toISOString()||r.redeemedAt||'').slice(0,10)}</span>
           </div>
         ))}

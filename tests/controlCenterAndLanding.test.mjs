@@ -70,7 +70,7 @@ test('payment receipts accept raster data URLs and reject active or external con
   assert.equal(isReceiptImage('data:image/jpeg;base64,YQ=='), true)
   assert.equal(isReceiptImage('data:image/svg+xml;base64,YQ=='), false)
   assert.equal(isReceiptImage('https://example.test/receipt.png'), false)
-  assert.equal(isReceiptImage('data:image/png;base64,' + 'a'.repeat(220000)), false)
+  assert.equal(isReceiptImage('data:image/png;base64,' + 'a'.repeat(1400000)), false)
 })
 
 test('dashboard activity skips invalid dates and timestamps ahead of the measurement window', async () => {

@@ -76,7 +76,7 @@ export const AVATARS = [
   { id: 'av_25', label: 'مركب النيل (فلوكة)', gender: 'unspecified', bg: '#E0F2FE', fg: '#0C4A6E', accent: '#0284C7', shape: 'nile_felucca', proOnly: true },
   { id: 'av_26', label: 'فانوس التراث', gender: 'unspecified', bg: '#FEF3C7', fg: '#78350F', accent: '#F59E0B', shape: 'islamic_lantern', proOnly: true },
   { id: 'av_27', label: 'واحة النخيل', gender: 'unspecified', bg: '#DCFCE7', fg: '#14532D', accent: '#16A34A', shape: 'palm_oasis', proOnly: true },
-  { id: 'av_28', label: 'تاج الحضارة', gender: 'unspecified', bg: '#FEF9C3', fg: '#713F12', accent: '#D97706', shape: 'pharaoh_crown', proOnly: true },
+  { id: 'av_28', label: 'ذهبي الشمس', gender: 'unspecified', bg: '#FEF9C3', fg: '#713F12', accent: '#D97706', shape: 'pharaoh_crown', proOnly: true },
   { id: 'av_29', label: 'طبيب العائلة', gender: 'unspecified', bg: '#CCFBF1', fg: '#115E59', accent: '#0D9488', shape: 'doctor_care', proOnly: true },
   { id: 'av_30', label: 'مهندس البناء', gender: 'unspecified', bg: '#FFEDD5', fg: '#9A3412', accent: '#EA580C', shape: 'engineer_helmet', proOnly: true },
   // 8 Animated Pro-exclusive avatars — own art since Dec 5 2026 (royal/glow accessories, their own motion)
@@ -97,7 +97,7 @@ export const AVATARS = [
   // 6 Hidden Admin-only VIP avatars
   { id: 'av_vip_1', label: 'تنين الزمرد (VIP)', gender: 'unspecified', bg: '#022C22', fg: '#34D399', accent: '#F4B942', shape: 'flame', anim: 'flame', proOnly: true, vipOnly: true },
   { id: 'av_vip_2', label: 'نجم المجرة (VIP)', gender: 'unspecified', bg: '#0F172A', fg: '#E879F9', accent: '#38BDF8', shape: 'star', anim: 'float', proOnly: true, vipOnly: true },
-  { id: 'av_vip_3', label: 'تاج السفير (VIP)', gender: 'unspecified', bg: '#450A0A', fg: '#FDE047', accent: '#FB7185', shape: 'crown', anim: 'flame', proOnly: true, vipOnly: true },
+  { id: 'av_vip_3', label: 'ذهبي اللهب (VIP)', gender: 'unspecified', bg: '#450A0A', fg: '#FDE047', accent: '#FB7185', shape: 'crown', anim: 'flame', proOnly: true, vipOnly: true },
   { id: 'av_vip_4', label: 'سيف العدالة (VIP)', gender: 'unspecified', bg: '#172554', fg: '#93C5FD', accent: '#F4B942', shape: 'shield', anim: 'pulse', proOnly: true, vipOnly: true },
   { id: 'av_vip_5', label: 'جوهرة القمر (VIP)', gender: 'unspecified', bg: '#2E1065', fg: '#F0ABFC', accent: '#FDE68A', shape: 'gem', anim: 'float', proOnly: true, vipOnly: true },
   { id: 'av_vip_6', label: 'شعار رفيق الذهبي (VIP)', gender: 'unspecified', bg: '#123F46', fg: '#F4B942', accent: '#FFFFFF', shape: 'star', anim: 'pulse', proOnly: true, vipOnly: true }
@@ -111,10 +111,10 @@ export const GENDERS = [
 
 export const TIERS = [
   { id: 'new', min: 0, label: 'عضو جديد', en: 'New', bg: 'bg-slate-100 dark:bg-slate-700', text: 'text-slate-700 dark:text-slate-200' },
-  { id: 'active', min: 25, label: 'مشارك نشط', en: 'Active', bg: 'bg-emerald/15', text: 'text-brand dark:text-mint' },
-  { id: 'guide', min: 75, label: 'دليل مجتمعي', en: 'Guide', bg: 'bg-purple-100 dark:bg-purple-900/40', text: 'text-purple-800 dark:text-purple-200' },
-  { id: 'expert', min: 200, label: 'خبير رفيق', en: 'Expert', bg: 'bg-amber-100 dark:bg-amber-900/40', text: 'text-amber-900 dark:text-amber-200' },
-  { id: 'ambassador', min: 500, label: 'سفير رفيق', en: 'Ambassador', bg: 'bg-nile dark:bg-brass', text: 'text-brass dark:text-nile' }
+  { id: 'active', min: 25, label: 'مشارك', en: 'Active', bg: 'bg-emerald/15', text: 'text-brand dark:text-mint' },
+  { id: 'guide', min: 75, label: 'مساهم', en: 'Guide', bg: 'bg-purple-100 dark:bg-purple-900/40', text: 'text-purple-800 dark:text-purple-200' },
+  { id: 'expert', min: 200, label: 'مرشد', en: 'Expert', bg: 'bg-amber-100 dark:bg-amber-900/40', text: 'text-amber-900 dark:text-amber-200' },
+  { id: 'ambassador', min: 500, label: 'قدوة', en: 'Ambassador', bg: 'bg-nile dark:bg-brass', text: 'text-brass dark:text-nile' }
 ]
 
 export const BADGE_DEFS = {
@@ -122,7 +122,7 @@ export const BADGE_DEFS = {
   helper_5: { id: 'helper_5', label: 'مساعد نشط', color: 'bg-emerald/15 text-brand dark:text-mint' },
   best_answer: { id: 'best_answer', label: 'إجابة معتمدة', color: 'bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200' },
   liked_10: { id: 'liked_10', label: 'محبوب المجتمع', color: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200' },
-  top_expert: { id: 'top_expert', label: 'خبير 200+', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200' },
+  top_expert: { id: 'top_expert', label: 'مرشد 200+', color: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-200' },
   pro_supporter: { id: 'pro_supporter', label: HEALTH_FEATURES ? 'رفيق برو' : 'عضو مميز', color: 'bg-nile text-brass dark:bg-brass dark:text-nile' },
   vip_founder: { id: 'vip_founder', label: 'VIP مميز', color: 'bg-gradient-to-r from-amber-500 to-rose-500 text-white' },
   organized: { id: 'organized', label: 'منظم', color: 'bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-200' },
@@ -209,9 +209,9 @@ export const AVATAR_FRAMES = [
   { id: 'default', label: 'كلاسيكي', ring: 'ring-1 ring-slate-200 dark:ring-night-line', proOnly: false, vipOnly: false },
   { id: 'emerald', label: 'زمردي', ring: 'ring-2 ring-brand', proOnly: false, vipOnly: false },
   { id: 'achievement', label: 'إطار الإنجاز', ring: 'ring-2 ring-[#4F46E5] ring-offset-2 ring-offset-white dark:ring-offset-[#103238]', proOnly: false, vipOnly: false },
-  { id: 'gold', label: HEALTH_FEATURES ? 'ذهبي Pro' : 'ذهبي', ring: 'ring-2 ring-brass', proOnly: true, vipOnly: false },
+  { id: 'gold', label: HEALTH_FEATURES ? 'إطار ذهبي Pro' : 'إطار ذهبي', ring: 'ring-2 ring-brass', proOnly: true, vipOnly: false },
   { id: 'flame', label: HEALTH_FEATURES ? 'متوهج Pro' : 'متوهج', ring: 'ring-2 ring-amber-500 rf-av-pulse', proOnly: true, vipOnly: false },
-  { id: 'vip_royal', label: 'تاج VIP مخفي', ring: 'ring-2 ring-violet-500 rf-av-flame', proOnly: true, vipOnly: true }
+  { id: 'vip_royal', label: 'إطار VIP مخفي', ring: 'ring-2 ring-violet-500 rf-av-flame', proOnly: true, vipOnly: true }
 ]
 
 export function getFrameById(id) {
@@ -221,7 +221,7 @@ export function getFrameById(id) {
 export const SPECIAL_EMOTES = [
   { id: 'none', label: 'بدون إيموت', icon: '', proOnly: false, vipOnly: false },
   { id: 'star', label: 'نجمة', icon: '★', proOnly: false, vipOnly: false },
-  { id: 'crown', label: HEALTH_FEATURES ? 'تاج Pro' : 'تاج', icon: '♛', proOnly: true, vipOnly: false },
+  { id: 'crown', label: 'ذهبي Pro', icon: '♛', proOnly: true, vipOnly: false },
   { id: 'flame', label: HEALTH_FEATURES ? 'شعلة Pro' : 'شعلة', icon: '✦', proOnly: true, vipOnly: false },
   { id: 'vip_gem', label: 'جوهرة VIP (مخفي)', icon: '◆', proOnly: true, vipOnly: true },
   { id: 'vip_shield', label: 'درع المؤسس (مخفي)', icon: '⛨', proOnly: true, vipOnly: true }

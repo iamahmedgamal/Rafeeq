@@ -10,7 +10,9 @@ import { PLACES_BY_SERVICE } from '../src/data/places.js'
 const seen = new Map()
 for (const list of Object.values(PLACES_BY_SERVICE)) for (const p of list) if (!seen.has(p.id)) seen.set(p.id, p)
 const rows = [...seen.values()]
-const SENTENCE = 'المواعيد مش منشورة في الدليل، اتصل قبل الزيارة'
+// Ahmed ruled out a phone prompt on this line: a blank reads as broken and «اتصل للتأكد» reads as our failure to
+// look it up. The honest sentence is that the source does not publish them.
+const SENTENCE = 'المواعيد مش منشورة رسميًا'
 
 test('no row prints an empty hours line: the list row, the nearest card and the sheet read one source', () => {
   const src = readFileSync('src/components/Places.jsx', 'utf8')

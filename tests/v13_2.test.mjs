@@ -45,7 +45,8 @@ test('V13.2 Mushaf PNG primary URL & HOLD moderation status', () => {
 test('V13.2 Admin.jsx declares tariffsUpdatedAt state, AdminCommunity has HOLD filter, zero keystore', () => {
   const adminSrc = fs.readFileSync('src/Admin.jsx', 'utf8')
   const adminCommSrc = fs.readFileSync('src/AdminCommunity.jsx', 'utf8')
-  assert.ok(adminSrc.includes('const [tariffsUpdatedAt,setTariffsUpdatedAt]'))
+  // retired in the settings cleanup: the field has no reader, so it lives in the retirement list, not in state
+  assert.ok(adminSrc.includes("'adsEnabled','tariffsUpdatedAt'"))
   assert.ok(adminCommSrc.includes("post.status === 'hold'") || adminCommSrc.includes("p.status === 'hold'"))
   assert.equal(fs.existsSync('android-debug.keystore'), false)
 })

@@ -18,6 +18,8 @@ test('payment approval commits renewal, request decision and audit together', as
     if (url === base + '/subscriptions/user') {
       return document({ tier: 'pro', status: 'active', expiresAt: '2099-01-01T00:00:00.000Z' }, 'subscription-version')
     }
+    // the reference is checked before the commit, so an approval cannot reuse another account's transfer
+    if (url.startsWith(base + '/confirmedPaymentReferences/')) return new Response(null, { status: 404 })
     assert.equal(url, base + ':commit')
     writes = JSON.parse(init.body).writes
     status = 'activated'
@@ -36,7 +38,8 @@ test('payment approval commits renewal, request decision and audit together', as
 
   const retried = await reviewPayment({ ...options, decision: 'activate' })
   assert.equal(retried.status, 200)
-  assert.equal(globalThis.fetch.mock.callCount(), 4)
+  // first approval: request, reference check, subscription, commit. The retry stops at the request read.
+  assert.equal(globalThis.fetch.mock.callCount(), 5)
   assert.equal((await reviewPayment({ ...options, decision: 'send_code' })).status, 409)
 })
 
@@ -51,7 +54,8 @@ test('owner approval requires verified transfer details and refuses a reused cro
   t.mock.method(globalThis, 'fetch', async (url) => {
     if (url.includes('/paymentRequests/')) return document({uid:'another-user',days:30,status:'processing',method:'InstaPay (EGP)',currency:'EGP',amount:39,txRef:'ref12345'},'req')
     if (url.includes('/subscriptions/')) return new Response(null,{status:404})
-    commits++
+    if (url.includes('/confirmedPaymentReferences/')) return new Response(null,{status:404})
+    if (url === base + ':commit') commits++
     return new Response(null,{status:409})
   })
   assert.equal((await reviewPayment({...options,decision:'activate',staff:{role:'superadmin'}})).status,403)
@@ -111,4 +115,20 @@ test('reviewed promo flags reject changes since displayed state and revoked paus
  state={paused:false,revoked:true}
  assert.equal((await updatePromoStatus({...update,field:'paused',expectedFlags:undefined})).status,409);assert.equal(commits,0)
  assert.equal((await updatePromoStatus({...update,expectedFlags:{paused:'false',revoked:false}})).status,400);assert.equal(commits,0)
+})
+
+test('a transfer already approved on another request is refused by name, before any write', async t => {
+  let commits = 0
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    if (url.includes('/paymentRequests/')) return document({uid:'user',days:30,status:'processing',method:'InstaPay (EGP)',currency:'EGP',amount:39,txRef:'REF-12345'},'req')
+    if (url.includes('/confirmedPaymentReferences/')) return document({ requestId: 'PAY-OTHER' }, 'ref')
+    commits++
+    return new Response(null,{status:409})
+  })
+  const result = await reviewPayment({ ...options, decision: 'activate' })
+  assert.equal(result.status, 409)
+  // the admin is told which request used it, instead of being told to refresh
+  assert.match(result.error, /PAY-OTHER/)
+  assert.match(result.error, /اتعمد قبل كده/)
+  assert.equal(commits, 0)
 })

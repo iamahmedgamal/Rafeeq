@@ -8,6 +8,7 @@ import {createExportSession} from './exportSession'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { createExportWriter } from './customerExportFormat'
 import {EXPORT_AUDIT_PAGE,exportAuditPage,mergeExportAudit,exportAuditDate} from './exportAuditPages'
+import {sectionText,auditField} from './exportAuditText'
 import DateInput from '../components/ui/DateInput.jsx'
 
 const SECTIONS = [['all','كل الأقسام'],['accounts','الحسابات والملفات الشخصية'],['payments','الاشتراكات والمدفوعات'],['support','تذاكر الدعم ورسائلها'],['community','المجتمع والبلاغات'],['rewards','الإحالات والنقاط'],['activity','النشاط والمواصلات'],['notifications','الإشعارات والأتمتة']]
@@ -215,7 +216,7 @@ export default function AdminCustomerExport() {
       {auditState==='ready'&&!audit.length?<p>مفيش عمليات تصدير مسجلة.</p>:null}
       {!!audit.length&&<><p className="text-xs">محمّل {audit.length} عملية. 20 عملية في الدفعة بترتيب ثابت للتواريخ المتساوية.</p><ul className="space-y-2 text-sm">
         {audit.map(row=><li key={row.id} className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl bg-paper p-2 dark:bg-night">
-          <bdi>{exportAuditDate(row.ts)}</bdi><bdi className="break-all">{row.id}</bdi><bdi>{row.by}</bdi><bdi>{row.section}</bdi><bdi>{row.collection}</bdi>
+          <bdi>{exportAuditDate(row.ts)}</bdi><span>معرّف العملية <bdi className="break-all">{auditField(row.id,'مش مسجّل')}</bdi></span><span>بواسطة <bdi>{auditField(row.by,'مش مسجّل')}</bdi></span><bdi>{sectionText(row.section,Object.fromEntries(SECTIONS))}</bdi><span>المجموعة <bdi>{auditField(row.collection,'مش مسجّلة')}</bdi></span>
           <span>{({ started:'بدأ',page:'دفعة',completed:'اكتمل',failed:'تعذر' })[row.status]||row.status} · {Number.isFinite(row.count)?row.count+' سجل':'عدد السجلات مش مسجّل'}</span>
         </li>)}
       </ul></>}

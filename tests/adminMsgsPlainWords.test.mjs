@@ -24,7 +24,7 @@ test('an unread count names its state instead of a dash', () => {
 })
 
 test('the health badge says what it counts', () => {
-  assert.match(health, /مفيش أخطاء · \$\{dataWarnings\.length\} تحذير/, 'warnings are named with their number')
+  assert.match(health, /مفيش أخطاء · \$\{dataWarningSummary\.distinct\} قيمة مش منشورة رسميًا/, 'warnings are named with their number')
   assert.match(health, /\$\{dataIssues\.length\} خطأ/, 'errors are named with their number')
   assert.match(health, /مفيش أخطاء ولا تحذيرات/, 'and a clean screen says so plainly')
   assert.ok(!health.includes("'الفحوص الهيكلية ناجحة'"), 'no green success badge that ignores the warnings')

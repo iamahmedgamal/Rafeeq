@@ -26,3 +26,10 @@ export function agedPaymentsFallback(rows, limit = AGED_FALLBACK_LIMIT) {
   const count = list.filter(row => REVIEW_STATES.includes(row?.status)).length
   return { count, scanned: list.length, partial: list.length >= limit }
 }
+
+// A proof whose alert never reached an owner is a request nobody was told about. alertedCount is written when the
+// alert runs, so this counts from the request documents rather than trusting that delivery worked.
+export function unannouncedAged(rows) {
+  return (Array.isArray(rows) ? rows : [])
+    .filter(row => REVIEW_STATES.includes(row?.status) && !(Number(row?.alertedCount) > 0)).length
+}

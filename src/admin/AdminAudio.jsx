@@ -43,7 +43,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                     const off=disabledTones.includes(t.id)
                     return <div key={t.id} className="flex items-center gap-1 rounded-xl border border-softgray bg-white px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night-2">
                       <button type="button" onClick={()=>previewRafeeqChime(t.id)} className="font-bold text-nile dark:text-mint">{t.label} 🔊</button>
-                      <button type="button" onClick={()=>setDisabledTones(p=>off?p.filter(x=>x!==t.id):[...p,t.id])} className={'rounded-lg px-2 py-0.5 text-[10px] font-bold '+(off?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700')}>{off?'معطل':'مفعل'}</button>
+                      <button type="button" onClick={()=>setDisabledTones(p=>off?p.filter(x=>x!==t.id):[...p,t.id])} className={'rounded-lg px-2 py-0.5 text-xs font-bold '+(off?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700')}>{off?'معطل':'مفعل'}</button>
                     </div>
                   })}
                 </div>
@@ -68,20 +68,20 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                   <label className="flex items-center gap-2 font-bold accent-brand"><input type="checkbox" checked={advQuietOn} onChange={e=>setAdvQuietOn(e.target.checked)}/>ساعات هدوء افتراضية للنصائح</label>
                   <label className="flex items-center gap-2 font-bold">من<input className={inp+' !w-32'} type="time" value={advQuietFrom} onChange={e=>setAdvQuietFrom(e.target.value)}/></label>
                   <label className="flex items-center gap-2 font-bold">إلى<input className={inp+' !w-32'} type="time" value={advQuietTo} onChange={e=>setAdvQuietTo(e.target.value)}/></label>
-                  <p className="text-[11px] text-slate-500 sm:col-span-3">دي القيم الافتراضية لمن لم يضبط ساعاته بنفسه. اختيار المستخدم المحفوظ على جهازه بيغلبها. الصلاة وتذكيراته بره الموضوع.</p>
+                  <p className="text-xs text-slate-500 sm:col-span-3">دي القيم الافتراضية لمن لم يضبط ساعاته بنفسه. اختيار المستخدم المحفوظ على جهازه بيغلبها. الصلاة وتذكيراته بره الموضوع.</p>
                 </div>
                 <div className="grid gap-2 rounded-xl border border-softgray p-2 sm:col-span-3 sm:grid-cols-5 dark:border-night-line">
                   {[['smartAdhkar','الأذكار'],['smartFasting','الصيام'],['smartServices','الخدمات'],['smartFamily','الأسرة'],['smartGeneral','عام']].map(([k,l])=><label key={k} className="flex flex-col gap-1 font-bold">{l}<select className={inp} value={advCats[k]} onChange={e=>setAdvCats(c=>({...c,[k]:e.target.value}))}><option value="sound">بصوت</option><option value="silent">صامت</option><option value="off">إيقاف</option></select></label>)}
-                  <p className="text-[11px] text-slate-500 sm:col-span-5">الحالة الافتراضية لكل نوع نصائح لمن لم يختر بنفسه. اختيار المستخدم المحفوظ بيغلبها.</p>
+                  <p className="text-xs text-slate-500 sm:col-span-5">الحالة الافتراضية لكل نوع نصائح لمن لم يختر بنفسه. اختيار المستخدم المحفوظ بيغلبها.</p>
                 </div>
                 <label className="flex flex-col gap-1 font-bold sm:col-span-3">نص إشعار التحديث (اختياري، 100 حرف، استخدم {'{version}'} للإصدار)<input className={inp} maxLength={100} value={updText} onChange={e=>setUpdText(e.target.value)} placeholder="الإصدار {version} جاهز. افتح رفيق وحدّث من حسابي."/></label>
-                <p className="text-[11px] text-slate-500 sm:col-span-3">الصلاة وتذكيرات المستخدم نفسه (دوا وأسرة ووثائق) مش بتتأثر بالإعدادات دي. اضغط «حفظ إعدادات الأصوات والإشعارات» اللي فوق عشان تتطبق.</p>
+                <p className="text-xs text-slate-500 sm:col-span-3">الصلاة وتذكيرات المستخدم نفسه (دوا وأسرة ووثائق) مش بتتأثر بالإعدادات دي. اضغط «حفظ إعدادات الأصوات والإشعارات» اللي فوق عشان تتطبق.</p>
               </div>
               {(()=>{
                 const on=smartTemplates.filter(t=>t&&t.enabled!==false)
                 const kept=pickAdviceTemplates(on,Math.max(0,Number(advMax)||0))
                 const dropped=on.filter(t=>!kept.includes(t))
-                return <p role="status" className={'rounded-xl px-3 py-2 text-[11px] font-bold '+(dropped.length?'bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-200':'bg-mint-wash text-nile dark:bg-brand/15 dark:text-mint')}>
+                return <p role="status" className={'rounded-xl px-3 py-2 text-xs font-bold '+(dropped.length?'bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-200':'bg-mint-wash text-nile dark:bg-brand/15 dark:text-mint')}>
                   التطبيق يرسل حد أقصى {advMax} نصائح في اليوم للمستخدم (مواقيت الصلاة وتذكيرات المستخدم نفسه مش محسوبة)، {advQuietOn?<>وبيوقفها بين {advQuietFrom} و{advQuietTo} ما لم يغيّر المستخدم ساعاته أو يقفل الهدوء،</>:<>وساعات الهدوء الافتراضية مقفولة (المستخدم يقدر يفعّلها)،</>} والحالة الافتراضية لكل فئة زي ما محدد فوق ومن غير ما المستخدم يختار.
                   {dropped.length?` القوالب دي لن تُرسل في الأيام المزدحمة: ${dropped.map(t=>t.title||t.id).join('، ')}.`:' كل القوالب المفعّلة داخل الحد.'}
                 </p>
@@ -90,18 +90,18 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                 {smartTemplates.map((tpl,idx)=>(
                   <div key={tpl.id||idx} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-2 dark:border-night-line dark:bg-night">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded-lg bg-brand/15 px-2 py-0.5 text-[10px] font-extrabold text-brand dark:text-mint">{(SMART_NOTIF_CATEGORIES.find(c=>c.key===tpl.cat)||{}).label||tpl.cat}</span>
+                      <span className="rounded-lg bg-brand/15 px-2 py-0.5 text-xs font-extrabold text-brand dark:text-mint">{(SMART_NOTIF_CATEGORIES.find(c=>c.key===tpl.cat)||{}).label||tpl.cat}</span>
                       <div className="flex items-center gap-2">
-                        <label className="flex items-center gap-1 font-bold text-[11px]">
+                        <label className="flex items-center gap-1 font-bold text-xs">
                           <input type="checkbox" className="accent-brand" checked={tpl.enabled!==false} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,enabled:e.target.checked}:x))}/> مفعل
                         </label>
-                        <button type="button" onClick={()=>setSmartTemplates(p=>p.filter((_,i)=>i!==idx))} className="text-rose-600 font-bold text-[11px]">حذف</button>
+                        <button type="button" onClick={()=>setSmartTemplates(p=>p.filter((_,i)=>i!==idx))} className="text-rose-600 font-bold text-xs">حذف</button>
                       </div>
                     </div>
                     <div className="grid gap-2 sm:grid-cols-4">
                       <input className={inp+' sm:col-span-2'} value={tpl.title||''} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,title:e.target.value}:x))} placeholder="عنوان الإشعار"/>
                       <div className="flex items-center gap-1">
-                        <span className="text-[10px] font-bold">الساعة:</span>
+                        <span className="text-xs font-bold">الساعة:</span>
                         <input type="number" min="0" max="23" className={inp} dir="ltr" value={tpl.hour??8} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,hour:Number(e.target.value)||0}:x))}/>
                         <span>:</span>
                         <input type="number" min="0" max="59" className={inp} dir="ltr" value={tpl.minute??0} onChange={e=>setSmartTemplates(p=>p.map((x,i)=>i===idx?{...x,minute:Number(e.target.value)||0}:x))}/>
@@ -168,7 +168,7 @@ export default function AdminAudio({smartTemplates,setSmartTemplates,advEnabled,
                 {customAdhkar.map(item=>(
                   <div key={item.id} className="flex items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
                     <div className="min-w-0 flex-1">
-                      <span className="font-bold text-brand">[{item.cat}]</span> <span className="truncate">{item.text}</span> <span className="text-[10px] text-slate-400">({item.count}× · {item.ref})</span>
+                      <span className="font-bold text-brand">[{item.cat}]</span> <span className="truncate">{item.text}</span> <span className="text-xs text-slate-400">({item.count}× · {item.ref})</span>
                     </div>
                     <button type="button" onClick={()=>setCustomAdhkar(p=>p.filter(x=>x.id!==item.id))} className="text-rose-600 font-bold">حذف</button>
                   </div>

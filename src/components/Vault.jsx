@@ -8,6 +8,8 @@ import { ENTITLEMENT_DEFAULTS, selectionWithinLimit } from '../utils/entitlement
 import { useModal } from '../utils/useModal'
 import { syncGroup } from '../utils/reminders'
 import {useEffect,useRef,useState} from 'react'
+import {createPortal} from 'react-dom'
+import { askConfirm } from '../utils/askConfirm'
 import {useSubscription} from '../utils/pro'
 import {Lock,Unlock,Plus,Trash2,Share2,Printer,Eye,X,AlertTriangle,Fingerprint} from 'lucide-react'
 import {ATTEMPTS_KEY,LEGACY_PIN_KEY,VAULT_META_KEY,checkKey,createVaultMeta,escapeHtml,legacyPinHash,lockoutRemainingMs,openVault,sealDoc,unsealDoc} from '../utils/vaultCrypto'
@@ -371,7 +373,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
   const removePinBody=async()=>{
     if(localStorage.getItem(VAULT_RESTORE_JOURNAL)||restoreLock.current)return
     if(!key&&meta){setErr(en?'Unlock Vault first':'افتح الخزنة الأول');return}
-    if(!confirm(en?'Remove lock? This will decrypt your documents on this device. Are you sure?':'إلغاء القفل هيفك تشفير مستنداتك على الجهاز. متأكد؟'))return
+    if(!(await askConfirm({message:en?'Remove lock? This will decrypt your documents on this device. Are you sure?':'إلغاء القفل هيفك تشفير مستنداتك على الجهاز. متأكد؟',confirmText:en?'Remove lock':'إلغاء القفل',danger:true})))return
     setBusy(true)
     try{
       for(const d of await dbGetAll())if(d.enc){const plain=await unsealDoc(key,d);assertVaultIdentity();await dbPut(plain)}
@@ -649,7 +651,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
       return <div key={d.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-start justify-between gap-2">
           <div><p className="font-bold text-sm">{d.title}</p><p className="text-xs text-slate-500">{d.cat} · {list.length} صورة{d.expiry?` · ينتهي ${dmy(d.expiry)}`:''}</p></div>
-          <button onClick={()=>{if(confirm('حذف المستند من الجهاز؟'))deleteDoc(d.id)}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
+          <button onClick={async()=>{if(await askConfirm({message:'حذف المستند من الجهاز؟',confirmText:'حذف',danger:true}))deleteDoc(d.id)}} className="text-slate-400 hover:text-red-600"><Trash2 size={16}/></button>
         </div>
         {locked&&<button type="button" onClick={()=>chooseActive(d.id)} className="rounded-lg border border-line px-3 py-2 text-xs">{en?'Keep active on Free':'اختار كمستند نشط'}</button>}
         {!locked&&<div className="flex gap-2 overflow-x-auto">{list.map((src,i)=><img key={i} src={src} alt={d.title} onClick={()=>setView(d)} className="h-24 w-32 shrink-0 cursor-pointer rounded-xl object-cover border border-slate-200 dark:border-night-line transition-opacity active:opacity-[.88]"/>)}</div>}
@@ -665,13 +667,13 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
 
     {!docs.length&&!adding&&<div className="rounded-3xl bg-white p-6 text-center text-xs text-slate-500 dark:bg-night-2">{en?'Vault is empty. Tap "Add Document" to safely store your ID or papers on this device.':'الخزنة فاضية. اضغط «إضافة مستند» لحفظ بطاقتك أو أوراقك على جهازك بأمان.'}</div>}
 
-    {view&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={()=>setView(null)}>
+    {view&&createPortal(<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" onClick={()=>setView(null)}>
       <div ref={viewPanelRef} role="dialog" aria-modal="true" aria-label="عرض المستند" tabIndex={-1} className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-4 dark:bg-night-2 space-y-3" onClick={e=>e.stopPropagation()}>
         <div className="flex items-center justify-between"><h3 className="font-bold">{view.title}</h3><button onClick={()=>setView(null)}><X size={20}/></button></div>
         {(view.images||[view.front,view.back].filter(Boolean)).map((src,i)=><img key={i} src={src} alt="" className="w-full rounded-xl"/>)}
       </div>
-    </div>}
-    {cropSrc&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3">
+    </div>, document.body)}
+    {cropSrc&&createPortal(<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3">
       <div ref={cropPanelRef} role="dialog" aria-modal="true" aria-label={en?'Scan document page':'ماسح صفحة المستند'} tabIndex={-1} className="max-h-[90dvh] w-full max-w-md space-y-3 overflow-auto rounded-3xl bg-white p-4 dark:bg-night-2">
         <div className="flex items-center justify-between"><h3 className="font-bold">{en?'Scan document page':'ماسح صفحة المستند'}{cropQueue.current.length>0&&<span className="ms-2 text-xs">{en?'Remaining':'باقي'} {cropQueue.current.length}</span>}</h3><button type="button" aria-label={en?'Close':'إغلاق'} disabled={cropBusy} onClick={skipScan}><X size={18}/></button></div>
         {cropPreview&&<div className="relative mx-auto w-fit max-w-full overflow-hidden rounded-xl" dir="ltr">
@@ -694,6 +696,7 @@ export default function Vault({policy=ENTITLEMENT_DEFAULTS,remoteCfg={},lang='ar
           <button type="button" disabled={cropBusy} onClick={()=>applyCrop()} className="flex-1 rounded-xl bg-brand py-2 font-bold text-white">{en?'Correct and add page':'صحّح وأضف الصفحة'}</button>
         </div>
       </div>
-    </div>}
+    </div>, document.body)}
   </div>
 }
+

@@ -39,9 +39,19 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
   const path = (collection, id) => `projects/${projectId}/databases/(default)/documents/${collection}/${id}`
   const patch = { status, delivered, handledBy: staff.email, handledAt: nowIso }
   const writes = []
+  let referenceKey = ''
+  const alreadyUsed = async () => {
+    if (!referenceKey) return null
+    const readRef = await fetch(`${base}/confirmedPaymentReferences/${referenceKey}`, { headers })
+    if (!readRef.ok) return null
+    const used = fromFsDoc(await readRef.json())
+    return used.requestId && used.requestId !== requestId ? used.requestId : null
+  }
   if (delivered) {
-    const key = createHash('sha256').update(JSON.stringify([payment.method, reference])).digest('hex')
-    writes.push(partialUpdateWrite(path('confirmedPaymentReferences', key), { requestId, matchedAt:nowIso }, { exists:false }))
+    referenceKey = createHash('sha256').update(JSON.stringify([payment.method, reference])).digest('hex')
+    const usedBy = await alreadyUsed()
+    if (usedBy) return { status: 409, error: `المرجع ده اتعمد قبل كده في طلب تاني (${usedBy}). راجع الطلب ده قبل ما تفعّل.` }
+    writes.push(partialUpdateWrite(path('confirmedPaymentReferences', referenceKey), { requestId, matchedAt:nowIso }, { exists:false }))
     patch.transferVerifiedAt = nowIso
   }
   let expiresAt
@@ -104,6 +114,11 @@ export async function reviewPayment({ base, projectId, headers, staff, requestId
     prevStatus: payment.status || 'pending', nextStatus: status, ts: nowIso
   }, { exists: false }))
   const committed = await fetch(`${base}:commit`, { method: 'POST', headers, body: JSON.stringify({ writes }) })
-  if (!committed.ok) return { status: 409, error: 'تعذر اعتماد القرار. حدّث القائمة وحاول مرة أخرى.' }
+  if (!committed.ok) {
+    // The commit can lose a race on the reference, and that is a different thing from a stale list.
+    const usedBy = await alreadyUsed()
+    if (usedBy) return { status: 409, error: `المرجع ده اتعمد قبل كده في طلب تاني (${usedBy}). راجع الطلب ده قبل ما تفعّل.` }
+    return { status: 409, error: 'تعذر اعتماد القرار. حدّث القائمة وحاول مرة أخرى.' }
+  }
   return { status: 200, uid, clearedGrace, result: { ok: true, status, expiresAt } }
 }

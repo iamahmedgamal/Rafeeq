@@ -1,12 +1,12 @@
 export function isReceiptImage(value) {
-  return typeof value === 'string' && value.length <= 220000 &&
+  return typeof value === 'string' && value.length <= 1400000 &&
     /^data:image\/(?:jpeg|png|webp|gif|avif|bmp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(value)
 }
 
-export const MAX_RECEIPT_PDF_BYTES = 480000
+export const MAX_RECEIPT_PDF_BYTES = 1000000
 
 export function isReceiptPdf(value) {
-  if (typeof value !== 'string' || value.length > 640028 ||
+  if (typeof value !== 'string' || value.length > 1400000 ||
       !/^data:application\/pdf;base64,JVBERi0[A-Za-z0-9+/]*={0,2}$/.test(value)) return false
   try {
     const data = atob(value.split(',')[1])
@@ -19,3 +19,4 @@ export function cleanPaymentReference(value) {
   const text = typeof value === 'string' ? value.normalize('NFKC').trim().toUpperCase().replace(/[٠-٩۰-۹]/g, char => digits.indexOf(char) % 10).replace(/[\s-]/g, '') : ''
   return /^[A-Z0-9]{5,64}$/.test(text) ? text : ''
 }
+

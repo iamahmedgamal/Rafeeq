@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
-import { fromFsDoc, partialUpdateWrite, toFsDoc } from './_firebaseAdmin.js'
+import { fromFsDoc, partialUpdateWrite, toFsDoc, updateMaskQuery } from './_firebaseAdmin.js'
+import { notifyOwnersOfProof } from './_paymentAlerts.js'
 
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const DAILY_RECEIPTS = 5
@@ -52,7 +53,19 @@ export async function savePaymentSubmission({ base, headers, proof, fetcher = fe
       method: 'PATCH', headers, body: JSON.stringify({ fields: toFsDoc(payload) })
     })
   }
-  if (written.ok) return { status: 200, requestId }
+  if (written.ok) {
+    const alert = await notifyOwnersOfProof({ base, projectId, headers, requestId, email: proof.email, planLabel: proof.planLabel,
+      amount: proof.amount, currency: proof.currency, fetcher })
+    // The alert is best-effort, so the outcome is written where the health screen can see it: a request that sat
+    // unreviewed and was never announced is a warning in its own right, not a silence.
+    try {
+      await fetcher(`${path}?${updateMaskQuery(['alertedCount', 'alertedAt'])}`, {
+        method: 'PATCH', headers,
+        body: JSON.stringify({ fields: toFsDoc({ alertedCount: alert.notified, alertedAt: new Date().toISOString() }) })
+      })
+    } catch {}
+    return { status: 200, requestId }
+  }
   const failure = await written.json().catch(() => ({}))
   if (written.status === 409 || ['ALREADY_EXISTS', 'FAILED_PRECONDITION', 'ABORTED'].includes(failure.error?.status)) {
     return (await previousRequest()) || unavailable
