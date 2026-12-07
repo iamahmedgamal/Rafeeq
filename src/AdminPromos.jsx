@@ -41,6 +41,8 @@ const dayText = value => {
 
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
+const requestHasReceipt = rq => Boolean(rq?.hasReceipt || isReceiptImage(rq?.receiptData) || isReceiptPdf(rq?.receiptData))
+
 const PAGE_SIZE = 25
 const PAYMENT_TABS = [
   ['pending', 'مستنية المراجعة'], ['activated', 'اتفعّلت'], ['code_sent', 'الكود اتبعت'],
@@ -395,23 +397,33 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400">تاريخ إرسال الإثبات: <bdi>{paymentDay(rq.createdAt) || 'مش مسجّل'}</bdi></p>
             {(rq.handledBy || rq.reviewedBy) && <p className="text-xs text-slate-500 dark:text-slate-400">آخر قرار من: <bdi dir="ltr">{rq.handledBy || rq.reviewedBy}</bdi>{paymentDay(rq.handledAt || rq.reviewedAt) ? <> · <bdi>{paymentDay(rq.handledAt || rq.reviewedAt)}</bdi></> : null}</p>}
-            {(rq.payerAccount || rq.txRef) && (
-              <p className="text-xs font-bold text-brand">
-                {rq.payerAccount && <span>الحساب المحوّل منه: {rq.payerAccount}</span>}
-                {rq.txRef && <span className="mr-2 text-slate-500">· مرجع: {rq.txRef}</span>}
-              </p>
-            )}
+            <div className="grid gap-2 sm:grid-cols-3">
+              <div className="rounded-xl border border-slate-200 p-2 sm:col-span-2 dark:border-night-line">
+                <p className="text-xs font-bold">إيصال التحويل</p>
+                {isReceiptImage(rq.receiptData)
+                  ? <button type="button" onClick={()=>openReceipt(rq)} className="mt-1 block w-full" aria-label="عرض إيصال التحويل بالحجم الكامل">
+                      <img src={rq.receiptData} alt="إيصال التحويل" className="max-h-72 w-full rounded-lg border object-contain"/>
+                    </button>
+                  : requestHasReceipt(rq)
+                    ? <div className="mt-1"><Button onClick={()=>openReceipt(rq)}>اعرض الإيصال بالحجم الكامل{isReceiptPdf(rq.receiptData) ? ' أو نزّل PDF' : ''}</Button></div>
+                    : <p role="note" className="mt-1 text-xs font-bold text-amber-800 dark:text-amber-200">مفيش إيصال مرفق على الطلب ده — مينفعش يتفعّل من غيره.</p>}
+              </div>
+              <div className="space-y-1 rounded-xl border border-slate-200 p-2 dark:border-night-line">
+                <p className="text-xs"><span className="text-slate-500 dark:text-slate-400">المبلغ: </span><bdi className="font-extrabold">{paymentAmount(rq)}</bdi></p>
+                <p className="text-xs"><span className="text-slate-500 dark:text-slate-400">طريقة الدفع: </span><bdi className="font-extrabold">{rq.method || 'مش مسجّلة'}</bdi></p>
+                <p className="text-xs"><span className="text-slate-500 dark:text-slate-400">الباقة: </span>{rq.plan} ({rq.days} يوم)</p>
+                {rq.payerAccount && <p className="text-xs"><span className="text-slate-500 dark:text-slate-400">الحساب المحوّل منه: </span><bdi className="font-bold">{rq.payerAccount}</bdi></p>}
+              </div>
+            </div>
             {rq.renewalGraceUntil&&<p>مهلة التجديد لحد <bdi>{rq.renewalGraceUntil}</bdi></p>}
             {(rq.replies||[]).map(reply=><div key={reply.id} className="rounded-lg border border-line p-2 dark:border-night-line">
               <p className="whitespace-pre-wrap break-words">{reply.text}</p>
               {reply.attachmentId&&<Button onClick={()=>openReceipt({id:reply.attachmentId,hasReceipt:true})}>فتح إثبات الاستكمال</Button>}
             </div>)}
-            {(rq.hasReceipt||isReceiptImage(rq.receiptData))?<Button onClick={()=>openReceipt(rq)}>فتح الإيصال أو تنزيل PDF</Button>
-              :<p role="note" className="text-xs font-bold text-amber-800 dark:text-amber-200">مفيش إيصال مرفق على الطلب ده — التفعيل هيتسجل على المرجع المكتوب بس.</p>}
             <div className="flex flex-wrap gap-1.5">
               {!rq.delivered && REVIEW_STATES.includes(rq.status || 'pending') && <>
-              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'activate' })}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
-              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'send_code' })}} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
+              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info' || !requestHasReceipt(rq)} title={requestHasReceipt(rq)?undefined:'الطلب من غير إيصال — التفعيل مقفول لحد ما يوصل'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'activate' })}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
+              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info' || !requestHasReceipt(rq)} title={requestHasReceipt(rq)?undefined:'الطلب من غير إيصال — التفعيل مقفول لحد ما يوصل'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'send_code' })}} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
               <button type="button" disabled={!!reviewing} onClick={() => setDecision({ item: rq, value: 'reject' })} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
               {canApprove&&!rq.isTest&&!rq.renewalGraceUntil&&<Button disabled={!!reviewing} onClick={()=>{setReviewReference('');setDecision({item:rq,value:'grace'})}}>منح مهلة تجديد بعد مراجعة التحويل</Button>}
               {rq.status==='pending'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>بدء المراجعة</Button>}
