@@ -483,11 +483,11 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
           <p className="rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">الجدول المسجّل هنا هو جدول وزارة الصحة الروتيني من الولادة لحد 18 شهر، وبيخلص عند السن ده. بعد كده مفيش جرعات روتينية مسجّلة في رفيق، ولو الطفل محتاج جرعة اسأل الوحدة الصحية.</p>
           {confirmPast&&<div className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-3 text-xs dark:border-amber-500/40 dark:bg-night-2">
             <p className="font-bold">هتتعلّم الجرعات دي على إنها اتاخدت فعلًا. علّم عليها لو متأكد إنها اتاخدت بالفعل، مش لمجرد إن السن عدّى. فيتامين أ والإضافي مش داخلين.</p>
-            {pastItems().length===0?<p className="text-slate-500">مفيش جرعات إجبارية محتاجة تعليم.</p>:<ul className="list-disc space-y-0.5 pr-5">{pastItems().map(v=><li key={v.id}>{v.name} <span className="text-slate-500">({v.label})</span></li>)}</ul>}
+            {pastItems().length===0?<p className="text-slate-500">{tx('family-vac-past-none')}</p>:<ul className="list-disc space-y-0.5 pr-5">{pastItems().map(v=><li key={v.id}>{v.name} <span className="text-slate-500">({v.label})</span></li>)}</ul>}
             <div className="flex gap-2"><button onClick={tickPastVaccines} disabled={!pastItems().length} className="rounded-full bg-brand px-3 py-1.5 font-bold text-white disabled:opacity-40">أيوه، اتاخدت فعلًا</button><button onClick={()=>setConfirmPast(false)} className="rounded-full border border-slate-300 px-3 py-1.5 font-bold">إلغاء</button></div>
           </div>}
           <div className="flex gap-1.5">
-            {[['all','الكل'],['mandatory','تطعيمات الصحة'],['optional','التطعيمات الإضافية']].map(([fk,fl])=>(
+            {[['all',tx('family-vac-filter-all')],['mandatory',tx('family-vac-filter-mandatory')],['optional',tx('family-vac-filter-optional')]].map(([fk,fl])=>(
               <button type="button" key={fk} onClick={()=>setVacFilter(fk)} className={'flex-1 whitespace-nowrap rounded-full py-1.5 text-xs font-bold '+(vacFilter===fk?'bg-navy text-white dark:bg-brand':'bg-white border border-line text-slate-600 dark:bg-night-2 dark:border-night-line dark:text-slate-300')}>{fl}</button>
             ))}
           </div>
@@ -520,7 +520,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
                 </label>
                 {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
                   <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2" title="تاريخ أخذ التطعيم"/>
-                  <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / مكتب الصحة / رقم التشغيلة" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2"/>
+                  <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder={tx('family-vac-note-placeholder')} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2"/>
                 </div>}
               </div>
             }
@@ -539,7 +539,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
             </>
           })()}
           {vacFilter!=='mandatory'&&!!st.optional.length&&<>
-            <p className="mt-1 inline-block rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">اختياري</p>
+            <p className="mt-1 inline-block rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700 dark:bg-night-line dark:text-slate-200">{tx('family-vac-optional-badge')}</p>
             <p className="text-xs leading-5 text-slate-500">راجع «المصدر الطبي والحدود» لكل بند: فيه معلومات رسمية تخص منتجات بعينها، لكن مش جدول اختياري موحّد لكل الأطفال. عنوان العمر للترتيب فقط، مش توصية. التوفر والسعر مش متحققين، والقرار حسب المنتج وسجل الطفل والطبيب.</p>
             {st.optional.map(v=>{
               const ok=(active?.vaccines||[]).includes(v.id)
@@ -552,7 +552,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
                 <VaccineEvidence itemId={v.id} hasOverride={!!v.contentSource}/>
                 {ok&&<div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pr-6 pt-1">
                   <DateInput  value={vMeta.date||''} onChange={e=>updateVacMeta(v.id,'date',e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2"/>
-                  <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder="ملاحظة / فرع فاكسيرا" className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2"/>
+                  <input type="text" value={vMeta.note||''} onChange={e=>updateVacMeta(v.id,'note',e.target.value)} placeholder={tx('family-vac-note-faxera')} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-night-line dark:bg-night-2"/>
                 </div>}
               </div>
             })}

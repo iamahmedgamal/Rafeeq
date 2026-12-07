@@ -138,7 +138,14 @@ export const UI_TEXT = Object.freeze({
   'family-tab-growth': 'النمو',
   'family-tab-labs': 'التحاليل',
   'family-tab-qa': 'أسئلة تربوية',
-  'family-tab-firstaid': 'إسعافات وطوارئ'
+  'family-tab-firstaid': 'إسعافات وطوارئ',
+  'family-vac-filter-all': 'الكل',
+  'family-vac-filter-mandatory': 'تطعيمات الصحة',
+  'family-vac-filter-optional': 'التطعيمات الإضافية',
+  'family-vac-past-none': 'مفيش جرعات إجبارية محتاجة تعليم.',
+  'family-vac-note-placeholder': 'ملاحظة / مكتب الصحة / رقم التشغيلة',
+  'family-vac-note-faxera': 'ملاحظة / فرع فاكسيرا',
+  'family-vac-optional-badge': 'اختياري'
 })
 export const uiTextKeys = Object.keys(UI_TEXT)
 export const uiTextMax = key => Object.hasOwn(UI_TEXT, key) ? UI_TEXT[key].length : 0
