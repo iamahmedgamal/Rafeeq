@@ -67,3 +67,45 @@ test('no catalog row that states a rate can produce a number', () => {
   }
   assert.deepEqual(bad, [], `${bad.length} catalog rows still turn a stated rate into pounds`)
 })
+
+test('a piastre, per-unit or per-period figure yields no total, and a plain amount still does', () => {
+  // The electricity case: a piastre rate per kilowatt-hour whose string also carries the tier boundary, so the
+  // old parse invented a range in pounds (51 إلى 78) out of a rate that has one value.
+  const rates = [
+    '78 قرشًا للك.و.س للجزء من 51 إلى 100 (100 ك.و.س = 73 جنيهًا قبل الرسوم)',
+    '68 قرشًا للك.و.س (50 ك.و.س = 34 جنيهًا قبل الرسوم)',
+    '2.74 جنيه/ك.و.س (274 قرشًا)',
+    '1.40 جنيه للمتر (10 أمتار = 14 جنيهًا قيمة المياه)',
+    '1 قرش لكل متر مكعب',
+    '275 جنيهًا للأسطوانة',
+    '24 جنيهًا للتر',
+    '1 جنيه في الشهر',
+    'اشتراك شهري 15 جنيهًا',
+    '3 EGP(annually)',
+    '10 جنيهات عند استهلاك صفر، وبعد كده 5 جنيهات من متر واحد حتى 10 أمتار',
+  ]
+  for (const price of rates) {
+    assert.equal(parseFeeRange(price), null, 'a rate was read as an amount: ' + price)
+    assert.ok(isRateNotAmount(price), price)
+  }
+  // Genuine amounts must survive: no unit word, no period word, still a total.
+  assert.deepEqual(parseFeeRange('24 جنيهًا'), { min: 24, max: 24 })
+  assert.deepEqual(parseFeeRange('2700 جنيه (كان 2300)'), { min: 2700, max: 2700 })
+  assert.deepEqual(parseFeeRange('47 جنيهًا'), { min: 47, max: 47 })
+  assert.deepEqual(parseFeeRange('100-150'), { min: 100, max: 150 })
+  assert.deepEqual(parseFeeRange('مجاناً'), { min: 0, max: 0 })
+  assert.deepEqual(parseFeeRange('بدون رسوم'), { min: 0, max: 0 })
+})
+
+test('the catalog rows that carry a unit or a period no longer produce a total', () => {
+  const feeNum = p => { const n = parseInt(String(p).replace(/[^\d]/g, ''), 10); return isNaN(n) ? null : n }
+  const bad = []
+  for (const s of BUILTIN) for (const f of s.fees || []) {
+    const price = String(f.price || '')
+    if (!isRateNotAmount(price)) continue
+    if (parseFeeRange(price) !== null) bad.push(`${s.id}: parsed "${price}"`)
+    const { total } = tripFeeTotals([f], feeNum)
+    if (total !== 0) bad.push(`${s.id}: trips total ${total} from "${price}"`)
+  }
+  assert.deepEqual(bad, [], `${bad.length} rate rows still produce a total`)
+})

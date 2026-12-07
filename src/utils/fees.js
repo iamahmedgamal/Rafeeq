@@ -19,9 +19,23 @@ export function toLatinDigits(s = '') {
 // in thousands or millions, therefore yields no total anywhere; the page's own wording still shows as it is.
 const RATE_NOT_AMOUNT = /[%٪]|(?:^|[\s\d،,.:(])(?:ألف|الف|آلاف|الاف|مليون|ملايين|مليار|مليارات)(?=$|[\s،,.:)])/
 
+// The same rule, for the words that make a figure a rate in a different way. Kept as three explicit lists so the
+// vocabulary can be read rather than trusted.
+// Piastres: «78 قرشًا للك.و.س» is 78 piastres, not 78 pounds. Read as pounds it was the worst line in the tree,
+// because the same string carries the tier boundary, so the app invented a range (51 إلى 78 جنيه) out of a rate
+// that has one value — the same failure as a percentage read as a price, one step worse because a range looks
+// deliberate.
+const PIASTRE = /(?:^|[\s(،])(?:قرش|قروش|قرشًا|قروشًا|pt|piastre|piaster)(?=$|[\s،,.)])/i
+// Per-unit markers: the figure is the price of one kilowatt-hour, one cubic metre, one litre, one cylinder.
+// It is not a bill and must never be added to one as if it were.
+const PER_UNIT = /ك\.?\s*و\.?\s*س|كيلو\s*وات|كيلووات|للمتر|متر\s*مكعب|م\s*[³3](?![0-9])|(?:^|[\s(،])(?:متر|أمتار|لتر|أسطوانة)(?=$|[\s،,.)])|للأسطوانة|للتر|كجم|للكيلو(?:متر|وات)?|لكل\s+(?:متر|كيلو|وحدة|نسخة|لتر|شهر)|per\s*(?:kwh|kilowatt|cubic|litre|liter|cylinder|unit)/i
+// Period markers: a standing charge per month or year is not a one-off fee for the service.
+const PER_PERIOD = /في\s*الشهر|شهري[اًا]|لكل\s*شهر|سنوي[اًا]|(?:^|[\s(،])(?:شهري|سنوي)(?=$|[\s،,.)])|annually|annual|monthly|per\s*month/i
+
 export function isRateNotAmount(price) {
   if (price === null || price === undefined || typeof price === 'number') return false
-  return RATE_NOT_AMOUNT.test(toLatinDigits(price))
+  const t = toLatinDigits(price)
+  return RATE_NOT_AMOUNT.test(t) || PIASTRE.test(t) || PER_UNIT.test(t) || PER_PERIOD.test(t)
 }
 
 // Returns { min, max } in EGP, or null when the text has no usable number.
