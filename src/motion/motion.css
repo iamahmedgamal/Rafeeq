@@ -142,26 +142,11 @@
   .rf-stagger > *{ animation: m-fade 160ms linear !important; }
 }
 
-/* The press answer for links, restored.
-   a[href][class*="bg-"]:not([aria-disabled="true"]):active was added in 53dc59dc and
-   deleted in 963e2831, "fix: show honest dashboard and fee states" - a commit about
-   dashboard copy and fee states that had no business touching the press rules. Nine
-   action links and the Community gradient buttons lost their press answer with it and
-   nothing failed, because a silent link still works.
-   This restores it and widens it: every anchor that navigates answers on press, not only
-   the ones that paint a background. Measured with the rule in place on the deployed build:
-   a ministry row that answered dE 0.0 answers dE 6.5, and the daily-card source link
-   answers dE 4.1. Fill only, no scale: a full-width row that shrinks reads as the layout
-   moving, not as the row being pressed.
-   The exception is the product-card source links, which carry break-words: 143 of them in
-   one list on the product-swap screen, and 143 presses lighting up at once is noise rather
-   than feedback. They are excluded here, on purpose, so the next reader knows it was a
-   decision and not an oversight. This supersedes the older "an inline text link does not
-   answer" rule: an inline link that navigates now answers, except that one shape. */
-a[href]:not([aria-disabled="true"]):not([class*="break-words"]):active{
+/* Every link that navigates answers on press, including product-source links. */
+a[href]:not([aria-disabled="true"]):active{
   background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08));
 }
-.dark a[href]:not([aria-disabled="true"]):not([class*="break-words"]):active{
+.dark a[href]:not([aria-disabled="true"]):active{
   background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09));
 }
 
