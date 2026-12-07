@@ -444,7 +444,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         the last thing on a screen holding someone's medications and lab results. */}
     <FamilyHousehold activeChild={locked?null:active} meds={locked?[]:mMeds} isPro={isPro} hasFamilyPro={hasFamilyPro} onNotice={setNotice}/>
 
-    <div className="[mask-image:linear-gradient(to_right,transparent,black_32px)]"><SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab} scroll
+    <div className="min-w-0"><SectionSwitch label="أقسام متابعة الأسرة" value={tab} onChange={setTab} scroll
       options={ [['vaccines','التطعيمات',Syringe],['meds','الأدوية والجرعات',Pill],['vitals','قراءاتي',Activity],['emergency','طوارئ',ShieldCheck],['fever','سجل الحرارة',Thermometer],['growth','النمو',TrendingUp],['labs','التحاليل',FlaskConical],['qa','أسئلة تربوية',BookOpen],['firstaid','إسعافات وطوارئ',ShieldCheck]].filter(([key])=>!isAdultMem(active)||!['vaccines','growth'].includes(key)) } /></div>
 
     {!FAMILY_TOOL_TABS.includes(tab)&&<p role="status" className="rounded-xl bg-paper p-3 text-sm dark:bg-night dark:text-slate-200">القسم ده مش متاح في النسخة الحالية. اختار قسم تاني من فوق، أو ارجع لأقسام الأسرة.</p>}

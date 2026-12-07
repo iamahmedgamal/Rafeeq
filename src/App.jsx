@@ -69,7 +69,7 @@ import {foldSearchText} from './utils/globalSearch'
 import {getServiceGovernance} from './data/governance'
 import { isStoredUsername } from './utils/usernames'
 import {canReplyToTicket,getTicketStatusMeta,getTicketReceiptKey} from './utils/tickets'
-import {LoadingState,StatusBadge} from './components/ui/StateViews'
+import {CHIP_ROW_CLS,LoadingState,StatusBadge} from './components/ui/StateViews'
 import ProGate from './components/ProGate'
 import SubscriptionCard from './components/SubscriptionCard'
 import {ProBanner,ProLockIcon,ProUpsellHost,openProUpsell} from './components/ProUpsell'
@@ -368,7 +368,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
           <NearestOffice lang={lang} inline/>
         </div>
       </div>
-      <div role="group" aria-label="تصنيف الخدمات" className="-mx-1 flex gap-1.5 overflow-x-auto px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(to_right,transparent,black_32px)]">{['الكل',...Object.keys(SVC_CATS).filter(c=>HEALTH_FEATURES?true:c!=='صحة')].map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>setCat(c)} className={'rf-tap min-h-10 shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
+      <div role="group" aria-label="تصنيف الخدمات" className={CHIP_ROW_CLS}>{['الكل',...Object.keys(SVC_CATS).filter(c=>HEALTH_FEATURES?true:c!=='صحة')].map(c=><button key={c} type="button" aria-pressed={cat===c} onClick={()=>setCat(c)} className={'rf-tap min-h-10 shrink-0 whitespace-nowrap rounded-2xl px-4 py-2 text-center text-xs font-bold leading-4 '+(cat===c?'bg-brand text-white':'bg-slate-100 dark:bg-slate-700')}>{c}</button>)}</div>
     </div>
     {(()=>{
       const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' flex w-full cursor-pointer items-center justify-between gap-2 text-right font-bold'}>
