@@ -97,7 +97,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
     try {
       await setDoc(doc(db,'settings','automationJobs'),{...jobsPayload(next),updatedAt:serverTimestamp(),updatedBy:auth.currentUser?.email||''},{merge:true})
       setJobsSave('saved')
-      setMsg?.(`اتحفظ «${AUTOMATION_JOBS.find(job=>job.id===id)?.name||id}» ${next[id].enabled?'مفعّل':'متوقف'} في إعدادات الخادم.`)
+      setMsg?.(`اتحفظ «${AUTOMATION_JOBS.find(job=>job.id===id)?.name||id}» ${next[id].enabled?'مفعّل':'متوقف'} في إعدادات الخادم. ${next[id].enabled?'الجدولة اليومية بتنفّذ المهمة في موعدها.':'والجدولة اليومية بقت بتقرا الإعداد ده، ومش هتنفّذ المهمة طول ما هو متوقف.'}`)
     } catch {
       const reverted = { ...next, [id]: { ...(next[id] || {}), enabled: cur } }
       setJobsState(reverted)

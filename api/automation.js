@@ -70,7 +70,8 @@ export async function jobDisabledBySettings(jobId, sa = getServiceAccount(), fet
   } catch { return false }
 }
 
-export default async function handler(req, res) {
+// deps exists so the flag path can be exercised without a live Firestore; production passes nothing.
+export default async function handler(req, res, deps = {}) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
 
@@ -88,9 +89,11 @@ export default async function handler(req, res) {
 
   const sa = getServiceAccount()
 
-  // Cron runs are not gated by the dashboard flag: the screen says it is not a switch for the server schedule, and a
-  // scheduled job that quietly stops is worse than one that keeps running. Only a manual run asks the flag.
-  if (!isCron && action !== 'list_jobs' && await jobDisabledBySettings(jobId, sa)) {
+  // The dashboard flag is authoritative for the scheduled run too: a switch that reads «متوقف» while the cron keeps
+  // running is a lie on the screen. The read still fails open — no service account, an unreadable document, a missing
+  // row or a value we cannot read all mean the job runs — because a read failure must never silently stop a schedule.
+  const disabledBySettings = deps.jobDisabledBySettings || jobDisabledBySettings
+  if (action !== 'list_jobs' && await disabledBySettings(jobId, sa)) {
     return res.status(409).json({ ok: false, error: 'job_disabled', message: 'المهمة متوقفة من إعدادات الخدمة، والطلب ما اتنفذش. ده مش رفض صلاحية.' })
   }
 
