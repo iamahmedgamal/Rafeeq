@@ -14651,6 +14651,126 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'inferred-from-note'
   },
   {
+    id: 'BX540-1515',
+    brand: 'Fruit & Grain Bars',
+    company: 'Carrefour Egypt (Majid Al Futtaim Retail, UAE) - Snaxi is the retailer\'s own label, sold and shipped by Carrefour and exclusive to it',
+    tier: 'bds-priority',
+    source: 'https://world.openfoodfacts.org/product/6223017872260',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223017872260 passes the check digit. Open Food Facts records it under the brand string "snaxi" and the country Egypt, with the product name "Fruit & Grain Bars". Verdict, owner and tier are brand row BX436-002\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1516',
+    brand: 'Thousand Island Dry Dressing',
+    company: 'Mashreq for Business Development',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/6224009975648',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224009975648 passes the check digit. Open Food Facts records it under the brand string "bab-el-sham" and the country Egypt, with the product name "Thousand Island Dry Dressing". Verdict, owner and tier are brand row BX425-007\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1517',
+    brand: 'Full Cream Milk Eshta',
+    company: 'Edafco for Food Industries (إيدافكو للصناعات الغذائية) - Egyptian company, factory in 10th of Ramadan, brands include Milky Land, Viva, Froot and Breez',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6221046200139',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6221046200139 passes the check digit. Open Food Facts records it under the brand string "edafco" and the country Egypt, with the product name "Full Cream Milk Eshta". Verdict, owner and tier are brand row BX511-006\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1518',
+    brand: 'Frozen Strawberries',
+    company: 'Robert Mansour & Co. (Egypt, Alexandria) - Mansour family',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6223001336006',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223001336006 passes the check digit. Open Food Facts records it under the brand string "givrex" and the country Egypt, with the product name "Frozen Strawberries". Verdict, owner and tier are brand row BX279-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1519',
+    brand: 'Nature Ghee',
+    company: 'Abd El-Moneim Katilo & Sons (Egypt, family business since 1910)',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6223004834240',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223004834240 passes the check digit. Open Food Facts records it under the brand string "katilo" and the country Egypt, with the product name "Nature Ghee". Verdict, owner and tier are brand row BX284-002\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1520',
+    brand: 'Blue Cheese',
+    company: 'Mobi for Development and Processing (Egyptian cheese maker, Cairo, since 1990)',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6224000022013',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224000022013 passes the check digit. Open Food Facts records it under the brand string "mobi" and the country Egypt, with the product name "Blue Cheese". Verdict, owner and tier are brand row BX322-002\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1521',
+    brand: 'Natural Sea Salt',
+    company: 'Saudi Egyptian Company for Salt and Minerals (SECO), which sells the brand',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/6224007250464',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224007250464 passes the check digit. Open Food Facts records it under the brand string "oujaj" and the country Egypt, with the product name "Natural Sea Salt". Verdict, owner and tier are brand row BX426-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1522',
+    brand: 'Wafer Biscuits Sugar Free',
+    company: 'El Shamadan Co. for Food Industries S.A.E. (Al Kowery family, Alexandria, Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6221030011758',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6221030011758 passes the check digit. Open Food Facts records it under the brand string "rave" and the country Egypt, with the product name "Wafer Biscuits Sugar Free". Verdict, owner and tier are brand row BX453-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1523',
+    brand: 'vanilla mochi',
+    company: 'Smoochy - Egyptian mochi ice cream maker, New Cairo',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6224002300034',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224002300034 passes the check digit. Open Food Facts records it under the brand string "smoochy" and the country Egypt, with the product name "vanilla mochi". Verdict, owner and tier are brand row BX511-013\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1524',
+    brand: 'Frozen Mixed Veggies For Soup',
+    company: 'Sunbulah Group (Saudi Arabia, Jeddah)',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/6281073151743',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6281073151743 passes the check digit. Open Food Facts records it under the brand string "sunbulah" and the country Egypt, with the product name "Frozen Mixed Veggies For Soup". Verdict, owner and tier are brand row BX281-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1525',
+    brand: 'Golden White Tuna Meat In Water Brine',
+    company: 'Talas Group (Syria), which owns the Tolido brand; Egyptian branch in Qalubiya',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/6211101156013',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6211101156013 passes the check digit. Open Food Facts records it under the brand string "tolido" and the country Egypt, with the product name "Golden White Tuna Meat In Water Brine". Verdict, owner and tier are brand row BX301-004\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1526',
+    brand: 'Superior Light Soy Sauce',
+    company: 'Zumra Group / Zumra Food (Egypt) - ZUMRA and ZUMRAFOOD are its own trademarks',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/0725765663191',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 0725765663191 passes the check digit. Open Food Facts records it under the brand string "zumra" and the country Egypt, with the product name "Superior Light Soy Sauce". Verdict, owner and tier are brand row BX433-001\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name, not the brand. The brand row carries no evidence class, so this row carries none either; that the product identity rests on an Open Food Facts listing is a separate fact from how well the verdict is evidenced.',
+    tierSource: 'inferred-from-note'
+  },
+  {
     id: 'BX55-001',
     brand: 'Glad',
     company: 'Glad Products Company (Clorox/P&G joint venture; Clorox Company majority)',
