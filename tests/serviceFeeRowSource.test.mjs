@@ -26,3 +26,13 @@ test('nothing is invented when the record has neither', () => {
   assert.match(row, /feeSrc&&/, 'no empty link')
   assert.match(row, /feeDate&&/, 'no empty date')
 })
+
+test('the grid button stays clean and the selected fee names its source below it', () => {
+  const grid = app.split('\n').find(l => l.includes('opts.length>=2')) || ''
+  // No link inside the tap target: a link in a button is a coin flip between opening the link and choosing the type.
+  assert.ok(!/<a\s/.test(grid.split('service-option-source')[0]), 'the grid buttons carry no link')
+  assert.match(grid, /data-testid="service-option-source"/)
+  assert.match(grid, /مصدر الرسم المختار/)
+  assert.match(grid, /fs\[feePick\[cur\.id\]\|\|0\]/, 'it reads the fee the reader selected')
+  assert.match(grid, /href=\{src\}/)
+})
