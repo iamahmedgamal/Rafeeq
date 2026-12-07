@@ -15,7 +15,10 @@ test('non-https links never leave the device', () => {
 })
 test('route share card', () => {
   const card = buildRouteShareCard({ title: 'مترو', from: 'حلوان', to: 'السادات', price: 8, sourceLabel: 'الأنفاق', sourceUrl: 'https://www.nat.gov.eg/' })
-  assert.match(card, /من: حلوان/); assert.match(card, /8 ج/)
+  assert.match(card, /لقيتلك مسار من حلوان لـ السادات في رفيق:/)
+  assert.ok(card.includes('https://rafeeq-eg.pages.dev/'))
+  assert.ok(!card.includes('المصدر') && !card.includes('الأنفاق') && !card.includes('nat.gov.eg') && !card.includes('الأجرة'))
+  assert.equal(card.split('\n').length, 1)
 })
 test('wiring: wird shortcut, travel note, share buttons', () => {
   const w = fs.readFileSync('src/components/Worship.jsx', 'utf8')
@@ -23,4 +26,15 @@ test('wiring: wird shortcut, travel note, share buttons', () => {
   assert.match(fs.readFileSync('src/components/HomeHub.jsx', 'utf8'), /كمّل وردك/)
   assert.match(fs.readFileSync('src/App.jsx', 'utf8'), /buildServiceShareCard/)
   assert.match(fs.readFileSync('src/components/Transit.jsx', 'utf8'), /buildRouteShareCard/)
+})
+
+test('Worship copy derives per-prayer count from daily target and progress banner is scoped locally', () => {
+  const worship = fs.readFileSync('src/components/Worship.jsx', 'utf8')
+  const app = fs.readFileSync('src/App.jsx', 'utf8')
+  const banner = fs.readFileSync('src/components/MushafOfflineBar.jsx', 'utf8')
+  assert.match(worship, /Math\.ceil\(Math\.ceil\(604\/khatmahDays\)\/5\)/)
+  assert.match(worship, /<MushafOfflineBar lang=\{lang\}\/>/)
+  assert.doesNotMatch(app, /<MushafOfflineBar lang=\{lang\}\/>/)
+  assert.match(banner, /setDismissed\(true\)/)
+  assert.match(banner, /stopMushafRun\(\)/)
 })

@@ -243,7 +243,7 @@ test('the app reads the gate in one place and shows the run', () => {
   assert.ok(wifi.includes("type === WIFI") && wifi.includes("export const WIFI = 'wifi'"))
   const app = fs.readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
   assert.ok(app.includes('startMushafAutoWatch()'), 'the app starts the watch at open')
-  assert.ok(app.includes('<MushafOfflineBar lang={lang}/>'), 'the run is visible outside the mushaf screen')
+  assert.ok(app.includes("tab==='worship'&&<Worship"), 'the progress bar is shown through the Worship section')
   const w = fs.readFileSync(new URL('../src/components/Worship.jsx', import.meta.url), 'utf8')
   assert.ok(w.includes('startMushafRun') && w.includes('stopMushafRun'))
   assert.ok(!w.includes('downloadMushafRange'), 'one runner owns the download, so one stop and one progress source')

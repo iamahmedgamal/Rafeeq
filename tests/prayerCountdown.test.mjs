@@ -33,9 +33,10 @@ test('dated countdown never substitutes yesterday’s Fajr when the next day is 
 
 test('Egypt prayer times display as localized clock values and drop provider time-zone suffixes', async () => {
   const { formatPrayerTime, prayerInstant } = await import('../src/utils/prayerCalendar.js')
-  assert.equal(formatPrayerTime('04:55 (EET)'), '04:55 ص')
-  assert.equal(formatPrayerTime('18:18 (EEST)'), '06:18 م')
+  assert.equal(formatPrayerTime('04:55 (EET)'), '4:55 ص')
+  assert.equal(formatPrayerTime('18:18 (EEST)'), '6:18 م')
   assert.equal(formatPrayerTime('00:03','en'), '12:03 AM')
+  assert.equal(formatPrayerTime('14:37'), '2:37 م')
   assert.equal(prayerInstant('2026-11-20','04:55 (EET)','Africa/Cairo').toISOString(), '2026-11-20T02:55:00.000Z')
   assert.equal(prayerInstant('2026-07-20','04:55 (EEST)','Africa/Cairo').toISOString(), '2026-07-20T01:55:00.000Z')
 })

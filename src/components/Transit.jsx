@@ -261,7 +261,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} scroll
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
-      options={ [['metro',trEn('المترو',lang),Navigation],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الترددي BRT',lang),Bus],['lrt',trEn('قطار العاصمة',lang),Train],['monorail',trEn('المونوريل',lang),Train],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus]] } />
+      options={ [['metro',trEn('المترو',lang),Navigation],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الأتوبيس الترددي',lang),Bus],['lrt',trEn('قطار العاصمة',lang),Train],['monorail',trEn('المونوريل',lang),Train]] } />
     <div className="space-y-2 px-1">
       <div data-testid="transit-mini-actions" className="flex items-center gap-1.5">
         <button onClick={locateAnyTransit} aria-label="الأقرب ليا من كل المواصلات" disabled={nearAllBusy} className={"inline-flex min-h-11 min-w-0 flex-1 whitespace-nowrap items-center justify-center gap-1 rounded-full px-2 text-xs font-bold disabled:opacity-60 "+(nearAll?.hits?"bg-brand text-white":"border border-line bg-transparent text-nile dark:border-night-line dark:text-slate-200")}><Compass size={15}/>{nearAllBusy?'بنحدد...':'الأقرب ليا'}</button>
@@ -444,7 +444,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <span className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">5 – 35 ج</span>
         </div>
         <div className="rounded-2xl bg-paper p-3 dark:bg-night space-y-2.5 text-xs">
-          <p className="font-extrabold text-nile dark:text-mint"><Calculator size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> حاسبة مسار وتذكرة الأتوبيس الترددي (BRT)</p>
+          <p className="font-extrabold text-nile dark:text-mint"><Calculator size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> حاسبة مسار وتذكرة الأتوبيس الترددي</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <select value={brtFrom} onChange={e=>setBrtFrom(e.target.value)} className="rounded-xl border border-softgray bg-white p-2 text-xs font-bold dark:border-night-line dark:bg-night-2">
               {BRT_ROUTE.stations.map(s=><option key={s} value={s}>من: {s}</option>)}
@@ -453,6 +453,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               {BRT_ROUTE.stations.map(s=><option key={s} value={s}>إلى: {s}</option>)}
             </select>
           </div>
+          {(BRT_ROUTE.stationHints?.[brtFrom]||BRT_ROUTE.stationHints?.[brtTo])&&<p className="text-xs text-slate-500">{[BRT_ROUTE.stationHints?.[brtFrom]&&`من ${brtFrom}: ${BRT_ROUTE.stationHints[brtFrom]}`,BRT_ROUTE.stationHints?.[brtTo]&&`إلى ${brtTo}: ${BRT_ROUTE.stationHints[brtTo]}`].filter(Boolean).join(' · ')}</p>}
           {brtSolved&&(
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white p-2.5 dark:bg-night-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -477,7 +478,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <span className="mt-1.5 h-3 w-3 rounded-full bg-brand shrink-0"/>
             {idx<filteredBrt.length-1&&<span className="w-0.5 flex-1 my-0.5 bg-brand/40 min-h-[14px]"/>}
           </div>
-          <div className="flex flex-1 items-center justify-between gap-2 pb-2.5"><p className="text-xs font-semibold">{idx+1}. {s}</p><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("محطة الأتوبيس الترددي " + s + " الدائري القاهرة")}`} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night">موقعها ↗</a></div>
+          <div className="flex flex-1 items-center justify-between gap-2 pb-2.5"><div className="min-w-0"><p className="text-xs font-semibold">{idx+1}. {s}{BRT_ROUTE.stationHints?.[s]?` (${BRT_ROUTE.stationHints[s]})`:""}</p>{BRT_ROUTE.stationHints?.[s]&&<p className="mt-0.5 text-xs text-slate-500">{BRT_ROUTE.stationHints[s]}</p>}</div><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("محطة الأتوبيس الترددي " + s + " الدائري القاهرة")}`} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night">موقعها ↗</a></div>
         </div>)}
       </div>
       <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><p className="mt-1">المصدر: {BRT_ROUTE.source} · التعريفة المسجلة تحتاج مراجعة دورية قبل اعتمادها كسعر حالي.</p></details>
@@ -485,11 +486,11 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
 
     {(sub==='lrt'||sub==='monorail')&&<div className="w-full min-w-0 space-y-3">
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5 text-xs">
-        <p className="font-extrabold text-nile dark:text-mint"><TramFront size={16} className="mr-1 inline" aria-hidden="true"/>حاسبة رحلات قطار العاصمة (LRT) والمونوريل</p>
+        <p className="font-extrabold text-nile dark:text-mint"><TramFront size={16} className="mr-1 inline" aria-hidden="true"/>حاسبة رحلات قطار العاصمة والمونوريل</p>
         <div className="flex flex-wrap gap-1.5">
           {LRT_AND_MONORAIL.map(n=>(
             <button key={n.id} type="button" onClick={()=>{setLrtNet(n.id);setLrtFrom(n.stations[0]?.name||'');setLrtTo(n.stations[Math.min(5,n.stations.length-1)]?.name||'')}} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(lrtNet===n.id?'bg-brand text-white':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>
-              {n.id==='lrt'?'قطار العاصمة LRT':n.id==='monorail_east'?'مونوريل شرق النيل':'مونوريل غرب النيل'}
+              {n.id==='lrt'?'قطار العاصمة':n.id==='monorail_east'?'مونوريل شرق النيل':'مونوريل غرب النيل'}
             </button>
           ))}
         </div>

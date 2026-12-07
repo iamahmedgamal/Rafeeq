@@ -271,7 +271,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         </div>}
         {sectionActive('abroad')&&fx?.rates?.USD&&<button data-testid="home-fx-original" type="button" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-tap '+TAP+' flex items-center gap-1.5 rounded-2xl border border-line bg-white px-3 py-1.5 dark:border-night-line dark:bg-night-2'} dir="ltr">
           <DollarSign size={12} className="shrink-0 text-brand"/>
-          <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400">1 USD =</span>
+          <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400">الدولار يساوي</span>
           <span className="rf-num text-[15px] font-bold leading-none text-nile dark:text-white">{exchangeRateLabel(fx.rates.USD)}</span>
           <span className="text-[12px] font-bold text-slate-500 dark:text-slate-400">ج.م</span>
         </button>}
@@ -292,7 +292,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         <h2 className="text-[14px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
         <span className="flex items-center gap-2">
           {userOrder&&!editOrder&&<button type="button" onClick={()=>{saveOrder(null);setEditOrder(false)}} className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><RotateCcw size={12}/>{lang==='en'?'Reset order':'رجّع الترتيب الأصلي'}</button>}
-          <button type="button" onClick={()=>{haptic(8);setEditOrder(v=>!v)}} className="inline-flex min-h-9 items-center rounded-full bg-mint-wash px-3 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">{editOrder?(lang==='en'?'Done':'تم'):(lang==='en'?'Arrange':'ترتيب')}</button>
+          <button type="button" onClick={()=>{haptic(8);setEditOrder(v=>!v)}} className="inline-flex min-h-9 items-center rounded-full bg-mint-wash px-3 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">{editOrder?(lang==='en'?'Done':'تم'):(lang==='en'?'Arrange':'ترتيب الأقسام')}</button>
           {editOrder&&<button type="button" onClick={()=>saveOrder(null)} disabled={!userOrder} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-xs font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{lang==='en'?'Reset to default':'رجّع الترتيب الأصلي'}</button>}
         </span>
       </div>
@@ -319,8 +319,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 {ex&&<div data-testid="home-expenses-row" className={'col-span-1 flex min-h-[116px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
                   <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block w-full text-start'}>
                     <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
-                    <span className="mt-1 block text-[19px] font-bold rf-num text-nile dark:text-white">{noSpend?'—':spent}</span>
-                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{noSpend?'لسه مسجلتش مصروف الشهر ده':'تقرير الشهر في برو'}</span>
+                    <span className="mt-1 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
+                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{noSpend?'مصروفات الشهر':'إجمالي المصروفات، والتفاصيل في برو'}</span>
                   </button>
                   <button type="button" onClick={onAddExpense} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-brand px-2 text-[12px] font-bold text-white">سجّل مصروف</button>
                 </div>}
@@ -328,7 +328,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   <button type="button" onClick={()=>openPortal('cards')} className={'rf-tap '+TAP+' block w-full text-start'}>
                     <span className="block text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span>
                   </button>
-                  <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">بطاقة النهارده</button>
+                  <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">بطاقة اليوم</button>
                 </div>}
                 {ask&&<div className={'flex min-h-[94px] flex-col justify-between bg-violet-50 dark:bg-violet-500/10 '+shell}>
                   <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
@@ -344,7 +344,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 </div>}
               </div>
               {billCard&&bill&&<button type="button" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex min-h-[70px] w-full items-center justify-between gap-3 bg-mint-wash dark:bg-brand/15 '+shell}>
-                <span className="min-w-0"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">آخر حساب · {bill} ج.م</span></span>
+                <span className="min-w-0"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">فواتير الكهرباء والمياه والغاز · {bill} ج.م</span></span>
                 <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
               </button>}
               {(()=>{const tiles=showFamily?rest.filter(c=>c.id!=='family'):rest;return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">

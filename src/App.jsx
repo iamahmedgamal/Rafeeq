@@ -659,7 +659,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled',en?'Black':'أسود',Moon],['system',en?'Auto':'تلقائي']]}/>
 
 
-        <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Touch vibration':'اهتزاز اللمس'}</p>
+        <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Vibration strength':'قوة الاهتزاز'}</p>
         <PfSegment value={hapticLvl} onChange={v=>{const next=setHapticLevel(v,true);setHapticLvl(next)}} options={HAPTIC_LEVELS.map(h=>[h.id,h.label])}/>
       </div>
       <PfRow icon={Palette} label={en?'Color themes':'ثيمات الألوان'} hint={themeName} onClick={()=>setSheet('themes')}/>
@@ -718,7 +718,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <label className="block"><span className="mb-1 block text-[12px] font-semibold text-slate-500">اسم المستخدم</span><input value={cUsername} onChange={e=>setCUsername(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm dark:border-night-line dark:bg-night"/><span className="mt-1 block text-xs text-slate-500">الاسم المخصص من الإدارة هيفضل محفوظ طالما ما غيّرتوش. اختيار اسم جديد يخضع للحدود العادية.</span></label>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">النوع</p><div className="flex flex-wrap gap-1.5">{GENDERS.map(g=><button type="button" key={g.id} onClick={()=>setCGen(g.id)} className={'rounded-xl px-3 py-1.5 text-[12px] font-bold '+(cGen===g.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{g.label}</button>)}</div></div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الصورة الرمزية</p>
-          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.vipOnly||a.id===cAv||avatarOwned(a.id)),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[])].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg still avatarId={a.id} frameId="default" isPro={a.proOnly} size="sm"/>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 inline-flex items-center gap-0.5 rounded bg-nile px-1 text-xs font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
+          <div className="grid grid-cols-5 gap-1.5 sm:grid-cols-7">{[...AVATARS.filter(a=>!a.proOnly&&!a.vipOnly),...(Array.isArray(remoteCfg?.customAvatars)?remoteCfg.customAvatars.filter(ca=>ca.public||ca.url===cAv).map(ca=>({id:ca.url,proOnly:false,vipOnly:false})):[]),...AVATARS.filter(a=>a.proOnly&&!a.vipOnly||a.vipOnly&&(a.id===cAv||avatarOwned(a.id)))].map(a=>{const lk=!allowedCosmetic(a,avatarOwned(a.id));return <button type="button" key={a.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevAv(a.id);return}setPrevAv('');setCAv(a.id)}} className={'relative flex flex-col items-center rounded-xl p-1 '+(cAv===a.id?'bg-mint-wash ring-2 ring-brand dark:bg-brand/15':'')+(lk?' opacity-40':'')}><AvatarSvg still avatarId={a.id} frameId="default" isPro={a.proOnly} size="sm"/>{a.proOnly&&!IS_PLAY_BUILD&&<span className="mt-0.5 inline-flex items-center gap-0.5 rounded bg-nile px-1 text-xs font-bold text-brass">{lk&&<ProLockIcon size={8}/>}{a.vipOnly?'VIP':'PRO'}</span>}</button>})}</div>
         </div>
         <div><p className="mb-1.5 text-[12px] font-semibold text-slate-500">الإطار</p><div className="flex flex-wrap gap-1.5">{AVATAR_FRAMES.filter(f=>!f.vipOnly||f.id===cFrame||frameOwned(f.id)).map(f=>{const lk=!allowedCosmetic(f,frameOwned(f.id));return <button type="button" key={f.id} aria-disabled={lk} onClick={()=>{if(lk){setPrevFrame(f.id);return}setPrevFrame('');setCFrame(f.id)}} className={'rounded-xl px-2.5 py-1.5 text-xs font-bold '+(cFrame===f.id?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')+(lk?' opacity-40':'')}>{f.label}{f.proOnly?' ★':''}</button>})}</div></div>
         {studioAssets.length>0&&<div className="space-y-3">
@@ -1582,7 +1582,6 @@ export default function SuperApp({theme,setTheme}){
       </div>}
 
     <OfflineModeNotice lang={lang}/>
-    <MushafOfflineBar lang={lang}/>
     {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-brand p-3.5 text-xs text-white shadow-sm">
       <div><p className="font-bold">{pushBanner.title}</p><p className="mt-0.5">{pushBanner.body}</p></div>
       <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>

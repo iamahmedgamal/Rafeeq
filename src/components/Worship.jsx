@@ -30,6 +30,7 @@ import {
 import { allowMushafAutoDownload, getMushafRunState, mushafLinkNoteShown, startMushafRun, stopMushafRun, subscribeMushafRun } from '../utils/mushafOffline'
 import { canTellLinkType, subscribeConnection } from '../utils/mushafWifi'
 import MushafLinkNote from './MushafLinkNote'
+import MushafOfflineBar from './MushafOfflineBar'
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import QiblaCard from './QiblaCard'
 import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, getNotificationPermissionState, requestAllNotificationPermissions, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
@@ -1249,6 +1250,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }
 
   return <>
+    <MushafOfflineBar lang={lang}/>
     {audioErr && <p role="status" className="mb-2 text-center text-xs font-bold text-amber-600">{audioErr}</p>}
     {playingAudio && !readingOpen && (
       <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] z-40 flex justify-center px-4">
@@ -1507,7 +1509,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                   <option value={60}>ختمة 60 يوماً</option>
                 </select>
               </div>
-              <p className="text-slate-600 dark:text-slate-300">الورد اليومي: <strong className="text-brand">{Math.ceil(604/khatmahDays)} صفحة يومياً</strong> (حوالي {Math.ceil(604/khatmahDays/5)} صفحات بعد كل صلاة).</p>
+              <p className="text-slate-600 dark:text-slate-300">الورد اليومي: <strong className="text-brand">{Math.ceil(604/khatmahDays)} صفحة يومياً</strong> (حوالي {Math.ceil(Math.ceil(604/khatmahDays)/5)} صفحات بعد كل صلاة).</p>
               <p className="text-xs text-slate-500 dark:text-slate-400">تقدمك الحالي: صفحة {lastPage} من 604 ({Math.round((lastPage/604)*100)}%).</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <button type="button" aria-pressed={!!khatmahDone[khatmaDay]} onClick={toggleKhatmahToday} className="rf-tap rounded-xl border border-brand/30 px-3 py-2 text-xs font-extrabold text-brand aria-pressed:bg-brand aria-pressed:text-white dark:text-mint">{khatmahDone[khatmaDay] ? '✓ خلّصت ورد النهاردة' : 'علّم إني خلّصت ورد النهاردة'}</button>

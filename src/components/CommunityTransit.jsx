@@ -18,8 +18,8 @@ const TRANSPORT_MODES = [
   { id: 'intercity', labelAr: 'سوبر جيت / سفر', labelEn: 'Intercity Coach', prefix: 'باص سفر' },
   { id: 'train', labelAr: 'قطارات', labelEn: 'Rail', prefix: 'قطار' },
   { id: 'metro', labelAr: 'مترو الأنفاق', labelEn: 'Metro', prefix: 'مترو' },
-  { id: 'brt', labelAr: 'الترددي BRT', labelEn: 'BRT', prefix: 'BRT' },
-  { id: 'lrt', labelAr: 'قطار العاصمة LRT', labelEn: 'LRT', prefix: 'LRT' },
+  { id: 'brt', labelAr: 'الأتوبيس الترددي', labelEn: 'BRT', prefix: 'BRT' },
+  { id: 'lrt', labelAr: 'قطار العاصمة', labelEn: 'LRT', prefix: 'LRT' },
   { id: 'monorail', labelAr: 'المونوريل', labelEn: 'Monorail', prefix: 'مونوريل' }
 ]
 
@@ -127,8 +127,8 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
     if (selectedMode === 'bus') return BUS_OPERATORS
     if (selectedMode === 'train') return (TRAIN_CLASSES || []).map(c => c.label).filter(Boolean)
     if (selectedMode === 'metro') return ['مترو الأنفاق']
-    if (selectedMode === 'brt') return ['الأتوبيس الترددي BRT']
-    if (selectedMode === 'lrt') return ['قطار العاصمة LRT']
+    if (selectedMode === 'brt') return ['الأتوبيس الترددي']
+    if (selectedMode === 'lrt') return ['قطار العاصمة']
     if (selectedMode === 'monorail') return ['مونوريل شرق النيل', 'مونوريل غرب النيل']
     // Microbus hubs are origin/destination places, not transport operators.
     return []

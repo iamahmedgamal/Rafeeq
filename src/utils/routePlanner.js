@@ -131,7 +131,7 @@ function monorailFare(stations) {
 }
 
 const MODE_LABEL = {
-  metro: 'المترو', brt: 'الأتوبيس الترددي BRT', lrt: 'القطار الكهربائي LRT',
+  metro: 'المترو', brt: 'الأتوبيس الترددي', lrt: 'القطار الكهربائي',
   monorail: 'المونوريل', train: 'القطار', bus: 'أتوبيس', microbus: 'ميكروباص', walk: 'مشي'
 }
 
@@ -187,9 +187,10 @@ function buildNetwork() {
   // BRT: سلسلة واحدة من 30 محطة.
   const brt = BRT_ROUTE.stations || []
   brt.forEach((raw, i) => {
-    const name = baseStationName(raw)
-    addNode({ id: 'brt:' + name, name, network: 'brt', line: 'brt', rawName: raw, hint: parenthetical(raw) })
-    if (i > 0) link('brt:' + baseStationName(brt[i - 1]), 'brt:' + name, {
+    const name = raw
+    const hint = BRT_ROUTE.stationHints?.[raw] || ''
+    addNode({ id: 'brt:' + name, name, network: 'brt', line: 'brt', rawName: raw, hint })
+    if (i > 0) link('brt:' + BRT_ROUTE.stations[i - 1], 'brt:' + name, {
       mode: 'brt', network: 'brt', line: 'brt', minutes: BRT_MINUTES_PER_STATION, stations: 1, certainty: 'data'
     })
   })
@@ -721,7 +722,7 @@ function legSentence(leg, index, previous) {
   } else if (leg.mode === 'brt') {
     bits.push(`${index === 0 ? 'خد' : 'وبعدين خد'} الأتوبيس الترددي من ${leg.from} ${toPrefix(leg.to)}`)
   } else if (leg.mode === 'lrt') {
-    bits.push(`${index === 0 ? 'خد' : 'وبعدين خد'} القطار الكهربائي LRT من ${leg.from} ${toPrefix(leg.to)}`)
+    bits.push(`${index === 0 ? 'خد' : 'وبعدين خد'} القطار الكهربائي من ${leg.from} ${toPrefix(leg.to)}`)
   } else if (leg.mode === 'monorail') {
     bits.push(`${index === 0 ? 'خد' : 'وبعدين خد'} المونوريل من ${leg.from} ${toPrefix(leg.to)}`)
   } else if (leg.mode === 'microbus') {
@@ -910,8 +911,8 @@ function servingModes(node) {
     const lines = [...new Set(METRO_STATIONS.filter(s => s.name === node.name).flatMap(s => s.lines || []))]
     for (const line of lines) out.push(`مترو ${LINE_LABEL[line] || line}`)
   }
-  if (node.network === 'brt') out.push('الأتوبيس الترددي BRT')
-  if (node.network === 'lrt') out.push('القطار الكهربائي LRT')
+  if (node.network === 'brt') out.push('الأتوبيس الترددي')
+  if (node.network === 'lrt') out.push('القطار الكهربائي')
   if (node.network === 'monorail_east') out.push('مونوريل شرق النيل')
   if (node.network === 'hub') out.push('موقف ميكروباص')
   const key = foldRouteText(node.name)
@@ -1295,15 +1296,15 @@ function cheapestComparison(parsed, railAnswer) {
 // أرخص طريقة: بنقارن الأوضاع اللي عندنا تعريفة مؤكدة ليها.
 export function cheapestOverview() {
   const rows = [
-    { mode: 'الأتوبيس الترددي BRT', fare: 5, note: 'حتى 4 محطات' },
+    { mode: 'الأتوبيس الترددي', fare: 5, note: 'حتى 4 محطات' },
     { mode: 'المترو', fare: 10, note: 'حتى 9 محطات' },
-    { mode: 'القطار الكهربائي LRT', fare: 10, note: 'حتى 3 محطات' },
+    { mode: 'القطار الكهربائي', fare: 10, note: 'حتى 3 محطات' },
     { mode: 'مونوريل شرق النيل', fare: 20, note: 'حتى 5 محطات' }
   ]
   return {
     status: 'cheapest-overview',
     rows,
-    sentence: `أرخص وسيلة عندنا بأجرة معلنة هي الأتوبيس الترددي BRT من 5 ج.م، بعده المترو وLRT من 10 ج.م، والمونوريل من 20 ج.م. قولي رايح منين وفين وأنا أحسب المسار والأجرة.`,
+    sentence: `أرخص وسيلة عندنا بأجرة معلنة هي الأتوبيس الترددي من 5 ج.م، بعده المترو والقطار الكهربائي من 10 ج.م، والمونوريل من 20 ج.م. قولي رايح منين وفين وأنا أحسب المسار والأجرة.`,
     unknowns: ['أجرة الميكروباص وأتوبيسات النقل العام بتختلف بالخط وكتير منها مش منشور، فمش داخلة المقارنة.']
   }
 }

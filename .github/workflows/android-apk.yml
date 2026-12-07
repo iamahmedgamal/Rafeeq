@@ -79,6 +79,16 @@ jobs:
           npm run build
           if [[ -f "$RUNNER_TEMP/android-plan.json" ]]; then
             cp "$RUNNER_TEMP/android-plan.json" dist/version.json
+            node --input-type=module - <<'NODE'
+          import fs from 'node:fs'
+          const plan = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + '/android-plan.json', 'utf8'))
+          const info = JSON.parse(fs.readFileSync('dist/build-info.json', 'utf8'))
+          const release = JSON.parse(fs.readFileSync('dist/version.json', 'utf8'))
+          if (info.sha !== process.env.GITHUB_SHA) throw new Error(`Web bundle SHA mismatch: ${info.sha} != ${process.env.GITHUB_SHA}`)
+          if (info.version !== plan.version || Number(info.build) !== Number(plan.build)) throw new Error('Web bundle version/build differ from Android plan')
+          if (Number(release.build) !== Number(plan.build) || release.version !== plan.version) throw new Error('Shipped version.json differs from Android plan')
+          console.log(`Verified APK web bundle from ${info.sha}, v${info.version}, build ${info.build}`)
+          NODE
           fi
       - name: Upload production web bundle
         uses: actions/upload-artifact@v5

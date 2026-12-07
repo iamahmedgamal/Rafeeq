@@ -61,7 +61,7 @@ test('«أرخص طريقة»: أرخص أجرة معلنة أولًا', () => {
   const answer = answerRouteQuery('أرخص طريقة')
   assert.equal(answer.status, 'cheapest-overview')
   assert.equal(answer.rows[0].fare, 5)
-  assert.match(answer.sentence, /BRT/)
+  assert.match(answer.sentence, /الأتوبيس الترددي/)
   assert.match(answer.sentence, /5 ج/)
 })
 

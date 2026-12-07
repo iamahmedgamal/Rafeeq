@@ -59,26 +59,10 @@ export function buildServiceShareCard(service = {}) {
 }
 
 export function buildRouteShareCard(route = {}) {
-  const title = cleanLine(route?.title, 90)
   const from = cleanLine(route?.from, 60)
   const to = cleanLine(route?.to, 60)
-  if (!title && !(from && to)) return ''
-  const heading = title || `${from} ← ${to}`
-  const lines = [`*${heading}* — مسار في رفيق`]
-  if (from) lines.push(`من: ${from}`)
-  if (to) lines.push(`إلى: ${to}`)
-  const line = cleanLine(route?.line, 60)
-  if (line) lines.push(`الخط: ${line}`)
-  const price = priceLine(route?.price)
-  if (price) lines.push(`الأجرة: ${price}`)
-  const sourceLabel = cleanLine(route?.sourceLabel, 90)
-  const sourceUrl = firstUrl(route?.sourceUrl)
-  const source = [sourceLabel, sourceUrl].filter(Boolean).join(' — ')
-  if (source) lines.push(`المصدر: ${source}`)
-  const date = cleanLine(route?.date, 40)
-  if (date) lines.push(`آخر مراجعة: ${date}`)
-  lines.push(`التفاصيل في تطبيق رفيق: ${SHARE_SITE}`)
-  return lines.join('\n')
+  if (!from || !to) return ''
+  return `لقيتلك مسار من ${from} لـ ${to} في رفيق: ${SHARE_SITE}`
 }
 
 export function whatsappShareUrl(text) {
