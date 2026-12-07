@@ -7,7 +7,27 @@ import fs from 'node:fs'
 import { BUILTIN } from '../src/data/services.js'
 import { serviceVisible } from '../src/utils/playContent.js'
 import { hostOf, serviceOfficialLinks } from '../src/utils/officialLinks.js'
+import { REMOVED_SERVICES } from '../src/data/servicesRemoved.js'
 const esc = v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+// A merged page keeps its reader. When a service page was folded into a curated record, its id no longer
+// has a page of its own - functions/_middleware.js 301s the old address to the record that carries the
+// document now - so its source line has to live under that record's article, named for the document it
+// belongs to. Otherwise a source a person could read this morning becomes unreadable because the page
+// merged. A row with no mergedInto merged nothing: it is gone, and it gets nothing.
+const MERGED_SOURCES = (() => {
+  const byParent = {}
+  for (const row of REMOVED_SERVICES) {
+    if (!row.mergedInto || !row.sourceUrl) continue
+    let url
+    try {
+      const parsed = new URL(row.sourceUrl)
+      if (parsed.protocol !== 'https:' || parsed.username || parsed.password) continue
+      url = row.sourceUrl
+    } catch { continue }
+    ;(byParent[row.mergedInto] ||= []).push({ name: row.name, url })
+  }
+  return byParent
+})()
 export const sourceRows = (rows) => rows.map(row=>{
   const links=serviceOfficialLinks(row)
   const urls=[...new Set([row.sourceUrl,row.link,...(Array.isArray(row.extraSources)?row.extraSources:[])].filter(u=>{try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password}catch{return false}}))]
@@ -76,12 +96,43 @@ const playNote=`<p>بعض المواقع الرسمية المصرية لا تف
 const playPageOmits=u=>hostOf(u)==='tagned.mod.gov.eg'||u==='https://www.ewra.gov.eg/'
 function render(play){
   const rows=sourceRows(BUILTIN.filter(row=>serviceVisible(row,!play))).map(row=>play?{...row,urls:[...new Set(row.urls.filter(u=>!playPageOmits(u)).map(u=>u.startsWith('https://moj.gov.eg/press-release/')?'https://moj.gov.eg/':u))]}:row)
-  const article=rows.map(row=>`<article><h2>${esc(row.name)}</h2>${row.urls.length?`<ul>${row.urls.map(u=>`<li><a href="${esc(u)}" rel="noopener noreferrer" target="_blank"><bdi dir="ltr">${esc(hostOf(u))}</bdi> — فتح المرجع</a></li>`).join('')}</ul>`:'<p>لا يوجد رابط مباشر في البيانات المدمجة؛ راجع الجهة المختصة.</p>'}</article>`).join('\n')
+  // One line per document: the parent's own sources stay as they are, then every merged document with the
+  // source it belongs to. A URL already listed on the article is not linked twice - the document is named
+  // and pointed at the reference above - so the same official source never appears as two lines.
+  // The host is stated once for the block and the document name carries the link: twenty-five lines
+  // each ending in the same "open the reference" phrase hide the one thing the reader came for, which
+  // document has which source.
+  const mergedBlock=(row,own)=>{
+    const docs=MERGED_SOURCES[row.id]
+    if(!docs||!docs.length)return ''
+    const byHost=new Map()
+    for(const d of docs){
+      const shown=play&&d.url.startsWith('https://moj.gov.eg/press-release/')?'https://moj.gov.eg/':d.url
+      if(play&&playPageOmits(shown))continue
+      const host=hostOf(shown)
+      if(!byHost.has(host))byHost.set(host,new Map())
+      const urls=byHost.get(host)
+      if(!urls.has(shown))urls.set(shown,[])
+      urls.get(shown).push(d.name)
+    }
+    if(!byHost.size)return ''
+    const parts=[...byHost].map(([host,urls])=>{
+      const items=[...urls].map(([url,names])=>{
+        const label=esc(names.join('، '))
+        // The source is already listed on the parent above: name the document, do not link the same URL twice.
+        if(own.has(url))return `<li>${label} <span class="src-note">— نفس المرجع المذكور فوق</span></li>`
+        return `<li><a href="${esc(url)}" rel="noopener noreferrer" target="_blank">${label}</a></li>`
+      }).join('')
+      return `<p class="src-host"><bdi dir="ltr">${esc(host)}</bdi></p><ul>${items}</ul>`
+    }).join('')
+    return `<h3>مستندات الخدمة ومصادرها</h3>${parts}`
+  }
+  const article=rows.map(row=>`<article><h2>${esc(row.name)}</h2>${row.urls.length?`<ul>${row.urls.map(u=>`<li><a href="${esc(u)}" rel="noopener noreferrer" target="_blank"><bdi dir="ltr">${esc(hostOf(u))}</bdi> — فتح المرجع</a></li>`).join('')}</ul>`:'<p>لا يوجد رابط مباشر في البيانات المدمجة؛ راجع الجهة المختصة.</p>'}${mergedBlock(row,new Set(row.urls))}</article>`).join('\n')
   const title=play?'مصادر المعلومات في رفيق':'مصادر المعلومات الحكومية'
   const intro=play
     ?'دي قائمة المصادر الرئيسية لكل ميزة في نسخة Google Play من رفيق. كل سجل جوه التطبيق بيعرض مصدره جنبه، والسجلات المضافة عن بعد بتعرض مراجعها بنفس الطريقة. القائمة مش إثبات إن الروابط شغالة أو إن الرسوم محدثة؛ الروابط والمعلومات ممكن تتغير. راجع الجهة الرسمية قبل أي إجراء.'
     :'هذه قائمة مراجع البيانات المدمجة في نسخة الموقع الكاملة، وليست إثباتًا لصلاحية الروابط أو حداثة الرسوم. قد تتغير الروابط والمعلومات. راجع الجهة الرسمية قبل أي إجراء. السجلات المضافة عن بعد قد تحتوي مراجع أخرى تظهر داخل التطبيق.'
   const govSection=`<h2 class="sec">المعاملات والخدمات الحكومية</h2><p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>${play?playNote:''}<p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`}</main></body></html>`
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} | رفيق</title><link rel="stylesheet" href="/privacy-style.css"><style>article{border-top:1px solid #dce6e3;padding:1rem 0;overflow-wrap:anywhere}li{margin:.5rem 0}h2{font-size:1rem}h3{font-size:.92rem;margin:1rem 0 .3rem;color:#0f3a3f}.src-host{margin:.1rem 0 .2rem;font-size:.85rem;color:#5b6b6e}.src-note{color:#5b6b6e}${play?'h2.sec{font-size:1.15rem;margin:2rem 0 .5rem}':''}</style></head><body><main><nav><a href="/">رفيق</a><a href="/${play?'privacy-play':'privacy'}.html">الخصوصية</a></nav><h1>${title}</h1><p class="identity">رفيق تطبيق مستقل وغير حكومي، ولا يمثل أي جهة حكومية ولا ينفذ المعاملات نيابة عن المستخدم. المعلومات استرشادية.</p>${play?playNote:''}<p>${intro}</p>${play?govSection+playFeatureSections:`<p>بوابات مرجعية: <a href="https://digital.gov.eg/">مصر الرقمية</a> · <a href="https://psm.gov.eg/">دليل الخدمات العامة</a> · <a href="https://moi.gov.eg/">وزارة الداخلية</a></p>${article}`}</main></body></html>`
 }
 for(const play of [false,true])fs.writeFileSync(`public/official-sources${play?'-play':''}.html`,render(play))
