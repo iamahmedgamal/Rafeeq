@@ -987,18 +987,21 @@ function AdminSession({s}){
           {tab==='social'&&can(s,'settings')&&<div className="space-y-4">
             <PageHeader title="بطاقات السوشيال ميديا" subtitle="مولّد بوست جاهز للنشر بهوية رفيق: بتعمل صورة وتحمّلها، ومش إعداد من إعدادات الموقع." />
             <div className={card+' space-y-3'}>
-              <h3 className="font-bold text-sm">مولّد بطاقات السوشيال ميديا التلقائي (Auto Social Media Card PNG 1080×1080)</h3>
+              <h3 className="font-bold text-sm">مولّد بطاقات السوشيال ميديا</h3>
               <p className="text-xs text-slate-500">صمّم وحمّل بوست سوشيال ميديا رسمي بهوية رفيق (أخضر نيلي + زمردي + ذهبي) جاهز للنشر على فيسبوك وإنستجرام بضغطة زر وبدون أي برامج تصميم.</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 <input className={inp} value={socialPostTitle} onChange={e=>setSocialPostTitle(e.target.value)} placeholder="عنوان البوست الرئيسي"/>
-                <input className={inp} value={socialPostTag} onChange={e=>setSocialPostTag(e.target.value)} placeholder="الشارة العلوية (Tag)"/>
+                <input className={inp} value={socialPostTag} onChange={e=>setSocialPostTag(e.target.value)} placeholder="الشارة العلوية"/>
                 <textarea rows={2} className={inp+' sm:col-span-2'} value={socialPostBody} onChange={e=>setSocialPostBody(e.target.value)} placeholder="نص البوست التفصيلي..."/>
               </div>
               <button type="button" onClick={async()=>{
-                const blob=await generateSocialPostCardPng({tag:socialPostTag,title:socialPostTitle,body:socialPostBody})
-                await shareOrDownloadPngBlob(blob,`rafeeq-social-${today()}.png`,socialPostTitle||'بوست رفيق')
-                setMsg('تم توليد وتحميل بطاقة السوشيال ميديا (1080×1080 PNG) بشعار وهوية رفيق بنجاح ✓')
-              }} className={btn+' bg-nile text-white dark:bg-brand'}>تحميل بطاقة البوست (PNG 1080×1080) ⬇️</button>
+                if(!socialPostTitle.trim()&&!socialPostBody.trim()){setMsg('اكتب عنوان أو نص للبوست الأول. البطاقة الفاضية مش هتتولّد.');return}
+                try{
+                  const blob=await generateSocialPostCardPng({tag:socialPostTag,title:socialPostTitle,body:socialPostBody})
+                  await shareOrDownloadPngBlob(blob,`rafeeq-social-${today()}.png`,socialPostTitle||'بوست رفيق')
+                  setMsg('البطاقة اتولّدت وطلبنا تحميلها أو مشاركتها، مربعة بمقاس 1080 في 1080.')
+                }catch{setMsg('تعذر توليد البطاقة أو تحميلها. ما اتحمّلش أي ملف. جرّب تاني.')}
+              }} className={btn+' bg-nile text-white dark:bg-brand'}>تحميل بطاقة البوست</button>
             </div>
           </div>}
 
