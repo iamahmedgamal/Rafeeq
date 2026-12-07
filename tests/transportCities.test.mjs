@@ -1,0 +1,43 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { cityOf, cityKey, cityNames } from '../src/utils/transportCities.js'
+
+const table = JSON.parse(readFileSync('src/data/transportCities.json', 'utf8'))
+const rows = readdirSync('src/data/transportPrices/bus').flatMap(f => JSON.parse(readFileSync(`src/data/transportPrices/bus/${f}`, 'utf8')))
+
+test('the city table carries its source and the date it was read', () => {
+  assert.match(table.meta.sourceUrl, /^https:\/\//)
+  assert.equal(table.meta.readAt, '2026-12-07')
+  assert.ok(table.meta.source.includes('city list'), 'the source line must say it is a city list')
+  assert.equal(table.cities.length, table.meta.cities)
+  assert.equal(Object.keys(table.stations).length, table.meta.stationsMapped)
+})
+
+test('every city comes from the operator, with its own id and Arabic, and none is invented', () => {
+  for (const c of table.cities) {
+    assert.match(String(c.id), /^\d+$/, c.nameAr)
+    assert.ok(c.nameAr && c.nameAr.trim() === c.nameAr && c.nameAr.length > 1, c.id)
+  }
+  assert.equal(new Set(table.cities.map(c => c.id)).size, table.cities.length)
+})
+
+test('a station maps to a city the table actually holds, and an unmapped station maps to nothing', () => {
+  const names = new Set(cityNames(table))
+  for (const [station, city] of Object.entries(table.stations)) assert.ok(names.has(city), station + ' -> ' + city)
+  assert.equal(cityOf(table, 'رمسيس'), '', 'a station the list does not place must stay unplaced')
+  assert.equal(cityOf(table, ''), '')
+})
+
+test('two spellings of one city resolve to one city row, and the rows keep their own strings', () => {
+  assert.equal(cityOf(table, 'الغردقة'), cityOf(table, 'الغردقه'))
+  assert.equal(cityKey('الغردقة'), cityKey('الغردقه'))
+  assert.notEqual(cityKey('الغردقة'), cityKey('القاهرة'))
+  const spellings = new Set(rows.flatMap(r => [r.originAr, r.destinationAr]).filter(Boolean))
+  assert.ok(spellings.has('الغردقه') && spellings.has('الغردقة'), 'the price rows must keep both spellings')
+})
+
+test('every station the table places is a station the price data actually carries', () => {
+  const inData = new Set(rows.flatMap(r => [r.originAr, r.destinationAr]).filter(Boolean))
+  for (const station of Object.keys(table.stations)) assert.ok(inData.has(station), station)
+})
