@@ -80,6 +80,11 @@ html.dark { --c-brand-ink: var(--c-brand-light); }
 input::placeholder, textarea::placeholder { color: #475569; }
 .dark input::placeholder, .dark textarea::placeholder { color: #9ca3af; }
 
+/* A sheet is modal: while one is open the tab bar is dimmed and out of reach. It renders above the
+   sheet's own backdrop, so without this a tab tap switched sections underneath the open sheet.
+   Same treatment the bar already gets while the keyboard is open. */
+[data-modal-open] .rf-tabbar { opacity: .4; pointer-events: none; }
+
 /* Calm surfaces: hairlines instead of drop shadows; depth only where something floats */
 .shadow-sm { box-shadow: 0 0 0 1px rgb(var(--c-line)) !important; }
 .dark .shadow-sm { box-shadow: 0 0 0 1px rgb(var(--c-night-line)) !important; }

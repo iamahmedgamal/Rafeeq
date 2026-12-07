@@ -258,7 +258,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const filteredBrt=BRT_ROUTE.stations.filter(s=>!brtQ.trim()||s.includes(brtQ.trim()))
   const totalLoggedSpend=tripLogs.reduce((s,x)=>s+(Number(x.cost)||0),0)
 
-  return <div className="space-y-4">
+  return <div className="space-y-4 pb-14">
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} wrap
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
