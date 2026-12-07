@@ -30,12 +30,25 @@ export function getPlaceStatus(hours='',now=new Date()){
   return{isOpen,isEvening,label:isOpen?'مفتوح الآن':'مغلق حالياً'}
 }
 
+// A registry name can carry a parenthetical, and the parenthetical is a disambiguator, not the identity. The
+// brackets used to be read first, so «سجل مدني الإسماعيلية 3 (الشيخ زايد)» landed under الجيزة و6 أكتوبر: «زايد» is
+// a Giza keyword and the office sits in حي الشيخ زايد inside الإسماعيلية, not in مدينة الشيخ زايد. The name before
+// the bracket decides, and the bracket is consulted only when the name itself names no governorate.
+const GOVERNORATE_RULES=[
+  ['الجيزة و6 أكتوبر',/(أكتوبر|زايد|الشيخ زايد|الجيزة|الدقي|العجوزة|فيصل|الهرم|بولاق الدكرور|حدائق الأهرام|العمرانية|البكاري|داندي|مول العرب|مول مصر|دولفين)/],
+  ['الإسكندرية',/(الإسكندرية|المنتزه|محرم بك|سموحة|تيفولي|برج العرب|جرين بلازا|حي غرب)/],
+  ['القاهرة',/(القاهرة|التحرير|العباسية|مدينة نصر|المعادي|التجمع|حلوان|شبرا|الساحل|النزهة|رمسيس|مصر الجديدة|السيدة زينب|المقطم|العبور|الفجالة|عين شمس|قصر العيني|سيتي ستارز|كايرو فيستيفال)/],
+  // القناطر is القليوبية, and قنا is only الصعيد when it is not the start of القناطر: the two rules used to
+  // overlap, so «شبين القناطر (القليوبية)» was read as الصعيد the moment the name was tested on its own.
+  ['الدلتا والقناة',/(المنصورة|الدقهلية|طنطا|الغربية|الزقازيق|الشرقية|بنها|القليوبية|القناطر|شبين الكوم|المنوفية|دمنهور|البحيرة|كفر الشيخ|الإسماعيلية|بورسعيد|السويس|دمياط)/],
+  ['الصعيد',/(أسيوط|سوهاج|المنيا|أسوان|قنا(?!طر)|بني سويف|الفيوم|الأقصر)/],
+]
+const governorateOf=text=>{
+  const s=String(text||'')
+  for(const [gov,re] of GOVERNORATE_RULES)if(re.test(s))return gov
+  return null
+}
 export function getGovernorate(name=''){
   const s=String(name||'')
-  if(/(أكتوبر|زايد|الشيخ زايد|الجيزة|الدقي|العجوزة|فيصل|الهرم|بولاق الدكرور|حدائق الأهرام|العمرانية|البكاري|داندي|مول العرب|مول مصر|دولفين)/.test(s))return 'الجيزة و6 أكتوبر'
-  if(/(الإسكندرية|المنتزه|محرم بك|سموحة|تيفولي|برج العرب|جرين بلازا|حي غرب)/.test(s))return 'الإسكندرية'
-  if(/(القاهرة|التحرير|العباسية|مدينة نصر|المعادي|التجمع|حلوان|شبرا|الساحل|النزهة|رمسيس|مصر الجديدة|السيدة زينب|المقطم|العبور|الفجالة|عين شمس|قصر العيني|سيتي ستارز|كايرو فيستيفال)/.test(s))return 'القاهرة'
-  if(/(المنصورة|الدقهلية|طنطا|الغربية|الزقازيق|الشرقية|بنها|القليوبية|شبين الكوم|المنوفية|دمنهور|البحيرة|كفر الشيخ|الإسماعيلية|بورسعيد|السويس|دمياط)/.test(s))return 'الدلتا والقناة'
-  if(/(أسيوط|سوهاج|المنيا|أسوان|قنا|بني سويف|الفيوم|الأقصر)/.test(s))return 'الصعيد'
-  return 'أخرى'
+  return governorateOf(s.split(/[(（]/)[0])||governorateOf(s)||'أخرى'
 }
