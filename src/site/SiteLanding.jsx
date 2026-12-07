@@ -301,7 +301,7 @@ export default function SiteLanding() {
               <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
-            <p className="rs-cta-note">{tx('رفيق دليل مستقل وغير حكومي، ولا يمثل أي جهة رسمية. راجع المصدر الحكومي قبل أي إجراء.', 'Rafeeq is an independent information guide, not a government service. Verify information with the relevant authority before acting.')} <a className="rs-inline-link" href={HEALTH_FEATURES?'/official-sources.html':'/official-sources-play.html'}>{tx('المصادر الرسمية','Official references')}</a> <a className="rs-inline-link" href="/install.html">{tx('أول مرة تثبّت من برّه المتجر؟ خطوات التثبيت','Installing outside the store? Install steps')}</a></p>
+            <p className="rs-cta-note">{tx('رفيق دليل مستقل وغير حكومي، ولا يمثل أي جهة رسمية. راجع المصدر الحكومي قبل أي إجراء.', 'Rafeeq is an independent information guide, not a government service. Verify information with the relevant authority before acting.')} <a className="rs-inline-link" href={HEALTH_FEATURES?'/official-sources.html':'/official-sources-play.html'}>{tx('المصادر الرسمية','Official references')}</a>{' · '}<a className="rs-inline-link" href="/install.html">{tx('أول مرة تثبّت من برّه المتجر؟ خطوات التثبيت','Installing outside the store? Install steps')}</a></p>
             <ul className="rs-trust">
               {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('شغال من غير حساب', 'Works without an account')], [BookOpen, tx('مصحف كامل، أوفلاين بعد أول تحميل', 'The full Mushaf, offline after the first download')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
@@ -461,7 +461,7 @@ export default function SiteLanding() {
               <p>{tx('رفيق مجاني وبيفضل مجاني للكل.', 'Rafeeq is free, and stays free for everyone.')}</p>
               <p>{tx('لو ساعدك، دعمك بيخلّينا نكمّل ونضيف أكتر.', 'If it helped you, your support keeps us building.')}</p>
               <div className="rs-support">
-                {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="rs-support-btn"><span className="rs-pay-chip"><InstaPayLogo className="h-4 w-4" /></span>{tx('انستاباي', 'InstaPay')}</a>}
+                {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="rs-support-btn"><span className="rs-pay-chip"><InstaPayLogo className="h-4 w-4" /></span>{tx('إنستاباي', 'InstaPay')}</a>}
                 {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer" className="rs-support-btn"><span className="rs-pay-chip"><PayPalLogo /></span>{tx('باي بال', 'PayPal')}</a>}
               </div>
             </div>}
