@@ -4,11 +4,14 @@ import { CARD_FORMATS, CARD_SKINS, publicCardsStudio } from '../utils/cardsStudi
 import DailyCardHome from './DailyCardHome'
 import { cairoDay, dailyCardHistory, dailyCardOn } from '../utils/dailyCards'
 import { usePublishedConfig } from '../utils/publishedConfig'
+import { normalizeAppContent } from '../utils/appContent'
+import { uiTextMap } from '../utils/uiText'
 import { useSubscription } from '../utils/pro'
 import { requestOpenSubscription } from './ProUpsell'
 import { generateStudioCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 
 export function CardPreview({ template, format='square', lang='ar', skin='', isPro=false }) {
+  const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const [image,setImage]=useState(null)
   const en=lang==='en'
   const [width,height]=CARD_FORMATS[format]||CARD_FORMATS.square
@@ -25,13 +28,14 @@ export function CardPreview({ template, format='square', lang='ar', skin='', isP
   return <article className="mx-auto max-w-lg space-y-2">
     <h2 dir="auto" className="sr-only">{template.title}</h2>
     {image?<img src={image} alt={template.body} width={width} height={height} className="mx-auto h-auto max-h-[72vh] w-auto max-w-full rounded-2xl shadow-sm"/>:
-      image===false?<p role="status">{en?'Preview could not be generated.':'المعاينة ما اتجهّزتش.'}</p>:
-      <div className="rf-skeleton mx-auto w-full max-w-80 rounded-2xl" style={{aspectRatio:`${width}/${height}`}} role="status" aria-label={en?'Generating preview':'جاري تجهيز المعاينة'}/>}
-    <a href={template.source} target="_blank" rel="noreferrer" className="block text-center text-sm font-bold underline">{template.attribution||(en?'Source':'المصدر')}</a>
+      image===false?<p role="status">{en?'Preview could not be generated.':tx('cards-preview-failed')}</p>:
+      <div className="rf-skeleton mx-auto w-full max-w-80 rounded-2xl" style={{aspectRatio:`${width}/${height}`}} role="status" aria-label={en?'Generating preview':tx('cards-preview-generating')}/>}
+    <a href={template.source} target="_blank" rel="noreferrer" className="block text-center text-sm font-bold underline">{template.attribution||(en?'Source':tx('cards-source'))}</a>
   </article>
 }
 
 export default function CardsGallery({ lang='ar', initialId='', title }) {
+  const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
   const en=lang==='en'
   const {value:config,status}=usePublishedConfig('cardTemplates',publicCardsStudio,true)
   const [selected,setSelected]=useState(initialId)
@@ -55,35 +59,35 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
       const image=await generateStudioCardPng(current,format,{skin,isPro})
       if(!image)throw new Error('empty image')
       await shareOrDownloadPngBlob(image,'rafeeq-'+current.id+'.png',current.title,{preview:true})
-    } catch { setMessage(en?'Could not export the card.':'البطاقة ما اتصدّرتش.') }
+    } catch { setMessage(en?'Could not export the card.':tx('cards-export-failed')) }
     finally { setBusy(false) }
   }
   return <section className="space-y-3">
-    <h1 className="sr-only">{title||(en?'Card of the day':'بطاقة اليوم')}</h1>
+    <h1 className="sr-only">{title||(en?'Card of the day':tx('cards-title'))}</h1>
     <DailyCardHome config={config} lang={lang} openCard={setSelected} titleHidden/>
-    <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{en?'A new card every day: a reminder, a tip or a dua you can save as an image and share.':'كل يوم بطاقة جديدة: تذكرة أو معلومة أو دعاء تقدر تحفظها كصورة وتبعتها لحد.'}</p>
-    {current?<>{isToday&&<p className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand dark:bg-brand/20 dark:text-mint">{en?'Today':'بطاقة النهارده'}</p>}
-    <div role="group" aria-label={en?'Image format':'مقاس الصورة'} className="flex flex-wrap gap-1.5">{Object.entries(CARD_FORMATS).map(([id,[,,ratio]])=><button key={id} type="button" aria-pressed={format===id} onClick={()=>setFormat(id)} className={'min-h-9 rounded-full px-3 text-xs font-bold '+(format===id?'bg-brand text-white':'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200')}>{ratio}</button>)}</div>
+    <p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{en?'A new card every day: a reminder, a tip or a dua you can save as an image and share.':tx('cards-subtitle')}</p>
+    {current?<>{isToday&&<p className="inline-block rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand dark:bg-brand/20 dark:text-mint">{en?'Today':tx('cards-today')}</p>}
+    <div role="group" aria-label={en?'Image format':tx('cards-format-label')} className="flex flex-wrap gap-1.5">{Object.entries(CARD_FORMATS).map(([id,[,,ratio]])=><button key={id} type="button" aria-pressed={format===id} onClick={()=>setFormat(id)} className={'min-h-9 rounded-full px-3 text-xs font-bold '+(format===id?'bg-brand text-white':'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200')}>{ratio}</button>)}</div>
       <div key={current.id} className="rf-page-enter"><CardPreview template={current} format={format} lang={lang} skin={skin} isPro={isPro}/></div>
-      <div role="group" aria-label={en?'Card style':'شكل البطاقة'} className="flex flex-wrap items-center gap-1.5">
-        <button type="button" aria-pressed={!skin} onClick={()=>setSkin('')} className={'rounded-full border px-3 py-1 text-xs font-bold '+(!skin?'border-brand bg-brand text-white':'border-line')}>{en?'Classic':'الكلاسيك'}</button>
+      <div role="group" aria-label={en?'Card style':tx('cards-style-label')} className="flex flex-wrap items-center gap-1.5">
+        <button type="button" aria-pressed={!skin} onClick={()=>setSkin('')} className={'rounded-full border px-3 py-1 text-xs font-bold '+(!skin?'border-brand bg-brand text-white':'border-line')}>{en?'Classic':tx('cards-classic')}</button>
         {Object.entries(CARD_SKINS).map(([id,s])=><button key={id} type="button" aria-pressed={skin===id&&isPro} aria-disabled={!isPro} onClick={()=>{if(isPro){setSkinNote('');setSkin(id)}else setSkinNote(en?(HEALTH_FEATURES?'This style is for Rafeeq Pro subscribers.':'This style is for subscribers.'):(HEALTH_FEATURES?'الشكل ده لمشتركي رفيق برو.':'الشكل ده للمشتركين.'))}} className={'rounded-full border px-3 py-1 text-xs font-bold '+(skin===id&&isPro?'border-brand bg-brand text-white':'border-line')+(!isPro?' opacity-60':'')}>{s.label}</button>)}
       </div>
       {skinNote&&!isPro&&<div className="flex flex-wrap items-center gap-2">
         <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{skinNote}</p>
         <button type="button" onClick={()=>requestOpenSubscription()} className="rounded-full border border-brand px-3 py-1 text-xs font-bold text-brand">{en?'See plans':'شوف الباقات'}</button>
       </div>}
-      <div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white" disabled={busy} onClick={share}>{en?'Share or save image':'احفظها أو ابعتها كصورة'}</button>
+      <div className="flex flex-wrap gap-2"><button type="button" className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white" disabled={busy} onClick={share}>{en?'Share or save image':tx('cards-share')}</button>
 </div>
     </>:status==='loading'?<div role="status" className="space-y-2">
-      <p className="text-sm">{en?'Checking for published cards…':'جاري تحميل البطاقات المنشورة…'}</p>
+      <p className="text-sm">{en?'Checking for published cards…':tx('cards-loading')}</p>
       <div className="rf-skeleton h-36 rounded-2xl" aria-hidden="true"/>
-    </div>:!unavailable&&<p role="status" className="text-sm">{selected?(en?'This card is no longer available.':'البطاقة دي مش متاحة.'):(en?'No cards have been published yet.':'لسه مفيش بطاقات منشورة.')}</p>}
+    </div>:!unavailable&&<p role="status" className="text-sm">{selected?(en?'This card is no longer available.':tx('cards-gone')):(en?'No cards have been published yet.':tx('cards-none'))}</p>}
     {unavailable&&<p role="status" className="text-sm">{status==='offline'
-      ? (en?'Could not refresh cards. Check your connection.':'ما قدرناش نحدّث البطاقات. راجع الاتصال.')
-      : (en?'Published cards could not be loaded right now.':'البطاقات المنشورة مش متاحة حاليًا.')}</p>}
+      ? (en?'Could not refresh cards. Check your connection.':tx('cards-offline'))
+      : (en?'Published cards could not be loaded right now.':tx('cards-unavailable'))}</p>}
     {!!archive.length&&<details className="rounded-xl border border-line p-3">
-      <summary className="cursor-pointer text-sm font-bold">{en?'Recent daily cards':'بطاقات الأيام اللي فاتت'}</summary>
+      <summary className="cursor-pointer text-sm font-bold">{en?'Recent daily cards':tx('cards-archive')}</summary>
       <ul className="mt-2 space-y-2">{archive.map(({day,card})=><li key={day}><button className="w-full text-start text-sm underline" type="button" onClick={()=>setSelected(card.id)}><time dateTime={day} dir="ltr">{day}</time> · <bdi>{card.title}</bdi></button></li>)}</ul>
     </details>}
     {message&&<p role="status" className="text-sm">{message}</p>}

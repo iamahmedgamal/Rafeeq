@@ -19,7 +19,7 @@ test('every shipped string is a real sentence with a key the dashboard can addre
 })
 
 // Which screen owns each key, by prefix. A key whose screen does not read it is a key nobody can see change.
-const OWNERS = { report: 'src/components/RateReport.jsx', tour: 'src/components/SectionTutorial.jsx', goals: 'src/components/Goals.jsx' }
+const OWNERS = { report: 'src/components/RateReport.jsx', tour: 'src/components/SectionTutorial.jsx', goals: 'src/components/Goals.jsx', cards: 'src/components/CardsGallery.jsx' }
 test('every key the dashboard can edit is a string its own screen actually reads', () => {
   const sources = {}
   for (const key of uiTextKeys) {

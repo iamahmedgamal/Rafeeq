@@ -76,7 +76,24 @@ export const UI_TEXT = Object.freeze({
   'goals-empty-filter': 'مفيش أهداف في الفلتر ده',
   'goals-empty-none': 'لسه مفيش أهداف',
   'goals-empty-hint': 'ابدأ بهدف صغير، وكل خطوة هتفرق.',
-  'goals-achievements': 'إنجازاتك'
+  'goals-achievements': 'إنجازاتك',
+  'cards-preview-failed': 'المعاينة ما اتجهّزتش.',
+  'cards-preview-generating': 'جاري تجهيز المعاينة',
+  'cards-source': 'المصدر',
+  'cards-export-failed': 'البطاقة ما اتصدّرتش.',
+  'cards-title': 'بطاقة اليوم',
+  'cards-subtitle': 'كل يوم بطاقة جديدة: تذكرة أو معلومة أو دعاء تقدر تحفظها كصورة وتبعتها لحد.',
+  'cards-today': 'بطاقة النهارده',
+  'cards-format-label': 'مقاس الصورة',
+  'cards-style-label': 'شكل البطاقة',
+  'cards-classic': 'الكلاسيك',
+  'cards-share': 'احفظها أو ابعتها كصورة',
+  'cards-loading': 'جاري تحميل البطاقات المنشورة…',
+  'cards-gone': 'البطاقة دي مش متاحة.',
+  'cards-none': 'لسه مفيش بطاقات منشورة.',
+  'cards-offline': 'ما قدرناش نحدّث البطاقات. راجع الاتصال.',
+  'cards-unavailable': 'البطاقات المنشورة مش متاحة حاليًا.',
+  'cards-archive': 'بطاقات الأيام اللي فاتت'
 })
 export const uiTextKeys = Object.keys(UI_TEXT)
 export const uiTextMax = key => Object.hasOwn(UI_TEXT, key) ? UI_TEXT[key].length : 0
