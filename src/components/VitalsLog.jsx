@@ -23,7 +23,7 @@ function Spark({ values, color }) {
 
 const localInput = ms => { const d = new Date(ms), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}` }
 
-export default function VitalsLog({ member, adult, vitals, setVitals, readOnly = false }) {
+export default function VitalsLog({ member, adult, ageMonths = null, vitals, setVitals, readOnly = false }) {
   const [typeId, setTypeId] = useState('bp')
   const [form, setForm] = useState({})
   const [when, setWhen] = useState(() => localInput(Date.now()))
@@ -43,7 +43,7 @@ export default function VitalsLog({ member, adult, vitals, setVitals, readOnly =
     if (!next) { setError('راجع الأرقام، في قيمة ناقصة أو خارج المدى المعقول.'); return }
     setVitals(next); setForm({}); setError(''); setWhen(localInput(Date.now()))
   }
-  const latest = rows[0], verdict = latest ? classifyReading(latest, { adult }) : null
+  const latest = rows[0], verdict = latest ? classifyReading(latest, { adult, ageMonths }) : null
   return <div className="space-y-4">
     <div className="rounded-2xl bg-gradient-to-br from-brand to-emerald-700 p-4 text-white shadow-sm">
       <div className="flex items-center gap-2 text-sm font-extrabold"><Activity size={18} aria-hidden="true"/> قراءات {member.name}</div>
@@ -51,7 +51,7 @@ export default function VitalsLog({ member, adult, vitals, setVitals, readOnly =
     </div>
     <div className="grid grid-cols-2 gap-2.5">
       {VITAL_TYPES.map(t => {
-        const last = latestOf(t.id), v = last ? classifyReading(last, { adult }) : null, Icon = ICONS[t.id], tone = TONE[v?.level || 'none'], active = t.id === typeId
+        const last = latestOf(t.id), v = last ? classifyReading(last, { adult, ageMonths }) : null, Icon = ICONS[t.id], tone = TONE[v?.level || 'none'], active = t.id === typeId
         return <button key={t.id} type="button" onClick={() => { setTypeId(t.id); setForm({}); setError('') }} aria-pressed={active}
           className={'rounded-2xl border p-3 text-start shadow-sm transition ' + (active ? 'border-brand bg-mint-wash ring-2 ring-brand/30 dark:bg-brand/15' : 'border-line bg-white dark:border-night-line dark:bg-night-2')}>
           <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400"><span>{t.label}</span><Icon size={15} aria-hidden="true"/></div>
@@ -82,7 +82,7 @@ export default function VitalsLog({ member, adult, vitals, setVitals, readOnly =
     <div className="space-y-2">
       <h3 className="text-sm font-extrabold text-nile dark:text-white">السجل ({rows.length})</h3>
       {!rows.length && <p className="rounded-xl bg-paper p-3 text-xs text-slate-500 dark:bg-night">لسه مفيش قراءات {type.label}.</p>}
-      {visibleReadings(rows, showAll).map(r => { const v = classifyReading(r, { adult }), tone = TONE[v.level]
+      {visibleReadings(rows, showAll).map(r => { const v = classifyReading(r, { adult, ageMonths }), tone = TONE[v.level]
         return <div key={r.id} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-white p-2.5 dark:border-night-line dark:bg-night-2">
           <div className="min-w-0">
             <div className="flex items-baseline gap-1"><span className="text-lg font-extrabold tabular-nums">{formatReading(r)}</span><span className="text-xs text-slate-500">{type.unit}</span>{r.pulse ? <span className="text-xs text-slate-500 tabular-nums">· نبض {r.pulse}</span> : null}</div>

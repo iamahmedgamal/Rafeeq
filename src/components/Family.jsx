@@ -754,7 +754,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
     </div>}
 
     {/* 6. Offline Pediatric & Household First-Aid Guide (Non-diagnostic) */}
-    {tab==='vitals'&&active&&<VitalsLog member={active} adult={isAdultMem(active)} vitals={vitals} setVitals={setVitals} readOnly={locked}/>}
+    {tab==='vitals'&&active&&<VitalsLog member={active} adult={isAdultMem(active)} ageMonths={active.birthDate&&!calcAge(active.birthDate).invalid?calcAge(active.birthDate).months:null} vitals={vitals} setVitals={setVitals} readOnly={locked}/>}
     {tab==='emergency'&&active&&<EmergencyCard member={active} readOnly={locked} onSave={medicalCard=>setMembers(members.map(m=>m.id===active.id?{...m,medicalCard}:m))}/>}
     {tab==='firstaid'&&<div className="space-y-3">
       <div className="rounded-2xl border border-amber-300/70 bg-amber-50 p-3 text-xs font-semibold text-amber-950 dark:border-amber-600/40 dark:bg-amber-950/30 dark:text-amber-100">
