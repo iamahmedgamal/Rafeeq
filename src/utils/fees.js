@@ -13,6 +13,17 @@ export function toLatinDigits(s = '') {
     .replace(/٬/g, ',')
 }
 
+// A rate is not an amount. A page that publishes «10% من وعاء الضريبة» or «حتى 8 ملايين جنيه» has stated a
+// figure, but reading it as pounds would print 10 جنيه for a flat and 85 for a discount, and the row is
+// state current so nothing on screen marks it unconfirmed. A price that states a percentage, or a quantity
+// in thousands or millions, therefore yields no total anywhere; the page's own wording still shows as it is.
+const RATE_NOT_AMOUNT = /[%٪]|(?:^|[\s\d،,.:(])(?:ألف|الف|آلاف|الاف|مليون|ملايين|مليار|مليارات)(?=$|[\s،,.:)])/
+
+export function isRateNotAmount(price) {
+  if (price === null || price === undefined || typeof price === 'number') return false
+  return RATE_NOT_AMOUNT.test(toLatinDigits(price))
+}
+
 // Returns { min, max } in EGP, or null when the text has no usable number.
 export function parseFeeRange(price) {
   if (price === null || price === undefined) return null
@@ -21,6 +32,8 @@ export function parseFeeRange(price) {
   if (!raw) return null
   // A zero the authority states in words is a zero here too, so a free service never totals as «متغيرة».
   if (/مجان|بدون رسوم|free/i.test(raw) && !/\d/.test(raw)) return { min: 0, max: 0 }
+  // A percentage or a thousands/millions quantity is a rate, not a price: it never becomes a total.
+  if (isRateNotAmount(raw)) return null
   // thousands separators: "1,200" → 1200 (a comma between digit groups of 3)
   const cleaned = raw.replace(/(\d),(?=\d{3}\b)/g, '$1')
   const nums = (cleaned.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(Number.isFinite)
@@ -86,7 +99,7 @@ export function feeEstimate(baseFee, depFees = []) {
 export function tripFeeTotals(fees = [], toNumber) {
   let total = 0, unknown = 0
   for (const f of fees) {
-    const n = f && !feeIsUnconfirmed(f) ? toNumber(f.price) : null
+    const n = f && !feeIsUnconfirmed(f) && !isRateNotAmount(f.price) ? toNumber(f.price) : null
     if (n === null || n === undefined) unknown++
     else total += n
   }
