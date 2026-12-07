@@ -17,11 +17,12 @@ test('version.json is never intercepted: the static manifest keeps serving', () 
 
 import { REMOVED_SERVICES } from '../src/data/servicesRemoved.js'
 
-// 118 pages left the catalogue: 86 were folded into a curated service and keep their old address, 19 carried
-// nothing of their own and send a reader to the services index, and 13 were portal tools that were never services
-// and must stay a 404. The map is not allowed to drift from the record of what was removed, in either direction,
-// so this reads servicesRemoved.js rather than a hand-kept list.
-test('a merged page redirects to the service that carries it, a page with nothing to merge goes to the index, and a portal tool still 404s', () => {
+// 118 pages left the catalogue: 86 were folded into a curated service and keep their old address, and 32 send a
+// reader to the services index - 19 that carried nothing of their own, and 13 portal tools that were never
+// services. The 13 used to 404; they now go to the index for the same reason as the 19, because a bookmarked tool
+// is still a person following a link and a dead end is the worse answer. The map is not allowed to drift from the
+// record of what was removed, in either direction, so this reads servicesRemoved.js rather than a hand-kept list.
+test('a merged page redirects to the service that carries it, and every page that merged nothing goes to the services index', () => {
   const map = new Map([...src.matchAll(/^\s*\["([^"]+)", "([^"]+)"\],$/gm)].map(m => [m[1], m[2]]))
   const merged = REMOVED_SERVICES.filter(r => r.mergedInto)
   const redirected = REMOVED_SERVICES.filter(r => !r.mergedInto && r.redirectTo)
@@ -35,7 +36,7 @@ test('a merged page redirects to the service that carries it, a page with nothin
   }
   for (const row of merged) assert.equal(map.get(row.id), row.mergedInto, 'a merged page has no redirect: ' + row.id)
   for (const row of redirected) assert.equal(map.get(row.id), row.redirectTo, 'a page that merged nothing has no redirect: ' + row.id)
-  for (const row of empty) assert.ok(!map.has(row.id), 'a portal tool that was never a service must 404, not redirect: ' + row.id)
+  assert.equal(empty.length, 0, 'a removed record with nothing to merge must still say where a reader goes: ' + empty.map(r => r.id).join(', '))
   const listed = new Set([...src.matchAll(/^\s*"([^"]+)",$/gm)].map(m => m[1]))
   for (const parent of map.values()) assert.ok(listed.has(parent), 'redirect target is not a served page: ' + parent)
   for (const id of map.keys()) assert.ok(!listed.has(id), 'a redirected id is still listed as a page: ' + id)

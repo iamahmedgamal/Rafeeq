@@ -139,8 +139,9 @@ const SERVICE_PAGES = new Set([
 // A merged page keeps its old address. The portal row was folded into a curated service as a request case, so
 // the URL that search engines and old links already know points at the service that now carries its documents
 // and conditions instead of 404ing. A page that merged nothing still gets an answer: the services index, because
-// a bookmark or an indexed link should not land on a 404. tests/pagesMiddleware.test.mjs ties this map to
-// servicesRemoved.js in both directions.
+// a bookmark or an indexed link should not land on a 404. The 13 portal tools that were never services take the same
+// route: «حاسبة الرسوم» and «تتبع شحنتك» are things a person bookmarks, and a dead end is the worse answer.
+// tests/pagesMiddleware.test.mjs ties this map to servicesRemoved.js in both directions.
 const SERVICE_REDIRECTS = new Map([
   ["dg-215c88a7", "ration-card-service"],
   ["dg-6399bc3d", "ration-card-service"],
@@ -247,6 +248,19 @@ const SERVICE_REDIRECTS = new Map([
   ["dg-f2c13c94", "/services"],
   ["dg-f5ba7c36", "/services"],
   ["dg-f9d48f59", "/services"],
+  ["dg-977ffc1f", "/services"],
+  ["dg-7111a7cf", "/services"],
+  ["dg-8a53d257", "/services"],
+  ["dg-5ddcb8de", "/services"],
+  ["dg-5b11659c", "/services"],
+  ["dg-93cc515a", "/services"],
+  ["dg-4332cea5", "/services"],
+  ["dg-50707b27", "/services"],
+  ["dg-280134a9", "/services"],
+  ["dg-fa3efd00", "/services"],
+  ["dg-8000467b", "/services"],
+  ["dg-221954fc", "/services"],
+  ["dg-6a20faca", "/services"],
 ]);
 
 

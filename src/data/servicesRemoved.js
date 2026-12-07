@@ -3,6 +3,8 @@
 // mergedInto: the curated record that now carries its sourced facts (null = nothing to merge).
 // redirectTo: where a page that merged nothing still sends a reader. The services index, never a 404: the link
 // may be bookmarked or indexed, and a dead end reads worse than a page that says the thing moved.
+// The 13 portal tools that were never services carry it too: a bookmarked «حاسبة الرسوم» should land on the index,
+// not on a dead page, and the app promises the reader can always reach something.
 export const REMOVED_SERVICES=[
   {
     "id": "dg-215c88a7",
@@ -170,78 +172,91 @@ export const REMOVED_SERVICES=[
     "id": "dg-977ffc1f",
     "name": "معاملاتي المميكنة",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-7111a7cf",
     "name": "استعلام عن كثافة فروع المكاتب المميكنة",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-8a53d257",
     "name": "حجوزاتي",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-5ddcb8de",
     "name": "الاستعلام عن المكاتب",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-5b11659c",
     "name": "أين تجدنا",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-93cc515a",
     "name": "حاسبة الرسوم",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-4332cea5",
     "name": "طلب تنزيل كراسة الشروط",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-50707b27",
     "name": "سداد الرسوم أونلاين",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-280134a9",
     "name": "استعراض الإعلانات وشراء كراسة الشروط",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-fa3efd00",
     "name": "خدمات متابعة طلب وحدة سكنية",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-8000467b",
     "name": "الرقم البريدي",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-221954fc",
     "name": "تتبع شحنتك",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
     "id": "dg-6a20faca",
     "name": "احسب شحنتك",
     "mergedInto": null,
+    "redirectTo": "/services",
     "why": "صفحة تنقل أو أداة جوه بوابة مصر الرقمية، مش خدمة حكومية"
   },
   {
