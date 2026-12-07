@@ -983,7 +983,7 @@ function Support({tickets,listState='loading',retryTickets}){
     {!tickets.length&&!nw&&listState==='ready'&&<div className={cardCls+' flex flex-col items-center gap-2 py-8 text-center'}>
       <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-2xl bg-paper text-brand dark:bg-night dark:text-mint"><MessageSquare size={20}/></span>
       <p className="text-sm font-bold text-nile dark:text-white">لسه مفيش محادثات.</p>
-      <p className="max-w-[36ch] text-xs leading-5 text-slate-500 dark:text-slate-400">اضغط "رسالة جديدة" وابعتلنا أي حاجة على بالك.</p>
+      <p className="max-w-[36ch] text-xs leading-5 text-slate-500 dark:text-slate-400">اضغط «رسالة جديدة» وابعتلنا أي حاجة على بالك.</p>
     </div>}
   </div>
 }
