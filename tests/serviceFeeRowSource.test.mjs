@@ -15,7 +15,7 @@ test('the fee row reads its own record, not the block above', () => {
 
 test('a sourced fee shows an openable link and the review date on the row', () => {
   assert.match(row, /href=\{feeSrc\}/)
-  assert.match(row, /المصدر/)
+  assert.match(row, /sourceLabel\(cur,feeSrc\)/, 'the link is labelled with the site, not with the word source')
   assert.match(row, /مُراجع/)
   assert.match(row, /dmyOf\(Date\.parse\(feeDate\)\)/)
 })
@@ -35,4 +35,5 @@ test('the grid button stays clean and the selected fee names its source below it
   assert.match(grid, /مصدر الرسم المختار/)
   assert.match(grid, /fs\[feePick\[cur\.id\]\|\|0\]/, 'it reads the fee the reader selected')
   assert.match(grid, /href=\{src\}/)
+  assert.match(grid, /sourceLabel\(cur,src\)/, 'the link is labelled with the site')
 })
