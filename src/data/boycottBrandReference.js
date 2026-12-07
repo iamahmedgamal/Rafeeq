@@ -14771,6 +14771,296 @@ export const BOYCOTT_BRAND_REFERENCE = [
     tierSource: 'inferred-from-note'
   },
   {
+    id: 'BX540-1528',
+    brand: 'flamin\'hot أشكيف',
+    company: 'PepsiCo (US - boycotted; basis: PepsiCo\'s own 10-K, BX89)',
+    tier: 'us-parent-rule',
+    source: 'https://world.openfoodfacts.org/product/6221333000732',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6221333000732 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Doritos flamin\'hot أشكيف", which begins with the brand name "doritos"; that name matches live brand row BX119-003 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1529',
+    brand: 'quinoa red',
+    company: 'Abu Auf (Egypt, founded 2010)',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6223004760563',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223004760563 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "abu auf-quinoa red", which begins with the brand name "abu auf"; that name matches live brand row BX283-001 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1530',
+    brand: 'plus mixed berries',
+    company: 'Almarai (Saudi Arabia); Beyti is its Egyptian subsidiary',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/6223007525299',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223007525299 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Beyti plus mixed berries", which begins with the brand name "beyti"; that name matches live brand row BX289-001 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1531',
+    brand: 'mures&framboises',
+    company: 'The Fini Company (Molina de Segura, Murcia, Spain) - Fini Golosinas',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/0457054116742',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 0457054116742 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Fini mures&framboises", which begins with the brand name "fini"; that name matches live brand row BX342-002 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1532',
+    brand: 'Clover Blossom Honey',
+    company: 'Imtenan (Egypt, Cairo)',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6221078768973',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6221078768973 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Imtenan Clover Blossom Honey", which begins with the brand name "imtenan"; that name matches live brand row BX281-002 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1533',
+    brand: 'granola dried fruit',
+    company: 'Lychee (Egypt) - brand\'s own site, Cairo, own production lines',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6224008913955',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224008913955 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "lychee granola dried fruit", which begins with the brand name "lychee"; that name matches live brand row BX504-003 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1534',
+    brand: 'after shave',
+    company: 'EVA Group for Cosmetics (Egypt) - Man Look is the group\'s men\'s grooming line',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6223004372995',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223004372995 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Man look after shave", which begins with the brand name "man look"; that name matches live brand row BX434-002 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1535',
+    brand: 'hair cream with balsam',
+    company: 'Dr. Chabrawichi factories (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6222014504976',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6222014504976 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "mink hair cream with balsam", which begins with the brand name "mink"; that name matches live brand row BX492-001 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1536',
+    brand: 'fruit musli',
+    company: 'Sante sp. z o.o. (Poland)',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/5900617007919',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 5900617007919 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "sante fruit musli", which begins with the brand name "sante"; that name matches live brand row BX427-005 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1537',
+    brand: 'coconut bar',
+    company: 'LifeSnacks Co. (Cairo, Egypt) - Scrunch is its first brand, launched 2020',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6224010124141',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224010124141 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Scrunch coconut bar", which begins with the brand name "scrunch"; that name matches live brand row BX461-001 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1538',
+    brand: 'teabiscuit',
+    company: 'Ulker (Yildiz Holding, Turkish)',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/6222024103459',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6222024103459 passes the check digit. Open Food Facts carries this record with no brand string, so the brand is derived from the product name "Ulker teabiscuit", which begins with the brand name "ulker"; that name matches live brand row BX59-003 exactly, and the product is in that row\'s range. Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed, not the brand. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1539',
+    brand: 'كريمة فطر',
+    company: 'Unilever (boycotted; consolidated YES family per BX109)',
+    tier: 'israeli-registered-subsidiary',
+    source: 'https://world.openfoodfacts.org/product/6221155002174',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6221155002174 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX119-007, read by hand against that row\'s range. Product name "كنور كريمة فطر". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1540',
+    brand: 'وجبة الدجاج مع بطاطس',
+    company: 'Americana Group (Kuwait-origin, Dubai-based), Egyptian Americana brand',
+    tier: 'egypt-boycott-americana',
+    source: 'https://world.openfoodfacts.org/product/6223001823537',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223001823537 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX301-002, read by hand against that row\'s range. Product name "كوكي وجبة الدجاج مع بطاطس". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1541',
+    brand: 'فريسكا بروتين بافس جبنه',
+    company: 'Senyorita, part of Americana Foods (Americana Group, Kuwait)',
+    tier: 'egypt-boycott-americana',
+    source: 'https://world.openfoodfacts.org/product/6223000412763',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223000412763 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX269-002, read by hand against that row\'s range. Product name "ليون فريسكا  بروتين بافس  جبنه". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1542',
+    brand: 'قهوه مثلجه',
+    company: 'King Car Group (Taiwan)',
+    tier: 'owner-ruling',
+    source: 'https://world.openfoodfacts.org/product/4710085207312',
+    checkedAt: '2026-12-07',
+    note: 'Owner ruling 07/12/2026: Barcode 4710085207312 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX443-002, read by hand against that row\'s range. Product name "مستر براون قهوه مثلجه". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'transcript'
+  },
+  {
+    id: 'BX540-1543',
+    brand: 'ميكسي طماطم',
+    company: 'Kemet for Natural Food (Egypt)',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6223001200086',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223001200086 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX269-007, read by hand against that row\'s range. Product name "بريتزو ميكسي طماطم". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1544',
+    brand: 'بلس برتقال',
+    company: 'Almarai (Saudi Arabia); Beyti is its Egyptian subsidiary',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/6223007525275',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223007525275 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX289-001, read by hand against that row\'s range. Product name "بيتي بلس برتقال". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1545',
+    brand: 'وجبة دجاج كاملة مقلية',
+    company: 'Cairo Three A (Cairo 3A) Poultry, Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6223002611577',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223002611577 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX427-003, read by hand against that row\'s range. Product name "شهد وجبة دجاج كاملة مقلية". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1546',
+    brand: 'خلطة ارز الكبسة',
+    company: 'EGEU Foods (Egypt, Nasr City head office, factory in 10th of Ramadan City)',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6224008070436',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224008070436 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX321-001, read by hand against that row\'s range. Product name "شيفي ميكس خلطة ارز الكبسة". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1547',
+    brand: 'مفروم بقري',
+    company: 'Al Shaheen Food Company (Fresh Farm) - Obour City, Egypt',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6224008853978',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224008853978 passes the check digit. Open Food Facts carries this record with no brand string; the Arabic product name begins with the Arabic brand name of live brand row BX446-001, read by hand against that row\'s range. Product name "فريش فارم مفروم بقري". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1548',
+    brand: 'Lays stax',
+    company: 'PepsiCo (US - boycotted; basis: PepsiCo\'s own 10-K, BX89)',
+    tier: 'rafeeq-verified-family-policy',
+    source: 'https://world.openfoodfacts.org/product/8850718804573',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 8850718804573 passes the check digit. Open Food Facts records it under the brand string "lay-s", which differs from live brand row BX119-005\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Lays stax". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1549',
+    brand: 'Cherry & Wild Berries Energy Drink',
+    company: 'Red Bull GmbH (Austria)',
+    tier: 'israeli-registered-subsidiary',
+    source: 'https://world.openfoodfacts.org/product/90486111',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 90486111 passes the check digit. Open Food Facts records it under the brand string "Redbull", which differs from live brand row BX130-002\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Cherry & Wild Berries Energy Drink". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1550',
+    brand: 'Fruit Rings',
+    company: 'Mars, Incorporated (US) - Temmy\'s is the Egyptian cereal brand of Mass Food Group, which Kellogg bought outright in 2015 and Mars now owns through Kellanova',
+    tier: 'us-parent-rule',
+    source: 'https://world.openfoodfacts.org/product/6221012003870',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6221012003870 passes the check digit. Open Food Facts records it under the brand string "Temmys", which differs from live brand row BX277-001\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Fruit Rings". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1551',
+    brand: 'Easy Rice',
+    company: 'Al Doha Group (Egypt) - Egyptian food manufacturer since 1981, per the company\'s own site',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6223000660164',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6223000660164 passes the check digit. Open Food Facts records it under the brand string "aldoha", which differs from live brand row BX92-001\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Easy Rice". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1552',
+    brand: 'Fava Beans With Chickpeas',
+    company: 'Ayman Shahin Group (Egypt) - own label',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6224007581988',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224007581988 passes the check digit. Open Food Facts records it under the brand string "altahya", which differs from live brand row BX328-002\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Fava Beans With Chickpeas". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1553',
+    brand: 'Dry Sweet And Sour Dressing',
+    company: 'Mashreq for Business Development',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/6224009975624',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224009975624 passes the check digit. Open Food Facts records it under the brand string "bab-elsham", which differs from live brand row BX425-007\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Dry Sweet And Sour Dressing". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1554',
+    brand: 'Iso Complex Chocolate',
+    company: 'Max Muscle (Egypt) - supplement and functional-food brand company operating since 2013, contact info@maxmuscle.com.eg',
+    tier: 'egypt-local-verified',
+    source: 'https://world.openfoodfacts.org/product/6222023702165',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6222023702165 passes the check digit. Open Food Facts records it under the brand string "Maxmuscle", which differs from live brand row BX511-002\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Iso Complex Chocolate". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1555',
+    brand: 'Whole Wheat Flour',
+    company: 'El-Forat for Food Industries',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/6224007972885',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224007972885 passes the check digit. Open Food Facts records it under the brand string "Sonbolat Elforat", which differs from live brand row BX425-001\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Whole Wheat Flour". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. The brand row carries no evidence class, so this row carries none either.',
+    tierSource: 'inferred-from-note'
+  },
+  {
+    id: 'BX540-1556',
+    brand: 'Spicy Tangerine Fruit Drink',
+    company: 'CO-RO A/S (Denmark, foundation-owned since 1942)',
+    tier: 'not-boycotted-verified',
+    source: 'https://world.openfoodfacts.org/product/6224002046147',
+    checkedAt: '2026-12-07',
+    note: 'Barcode 6224002046147 passes the check digit. Open Food Facts records it under the brand string "sun-top", which differs from live brand row BX77-010\'s name only by separators or case, so the two are the same brand and the join is the corpus\'s, not a guess. Product name "Spicy Tangerine Fruit Drink". Verdict and tier are the brand row\'s, inherited unchanged; no barcode source decided a verdict. Display is the product\'s own name with the brand token removed. Evidence class sentence-sourced is the brand row\'s own.',
+    tierSource: 'inferred-from-note'
+  },
+  {
     id: 'BX55-001',
     brand: 'Glad',
     company: 'Glad Products Company (Clorox/P&G joint venture; Clorox Company majority)',
