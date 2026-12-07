@@ -268,7 +268,7 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
           <button type="button" onClick={()=>loadRuns(false)} disabled={historyState==='loading'||!!busyJob} className="text-xs font-bold text-brand underline">تحديث السجل</button>
         </div>
         <label className="block text-xs font-bold">نطاق سجل التشغيل<select aria-label="نطاق سجل التشغيل" className="mt-2 block w-full rounded-xl border border-line bg-white px-2 py-3 dark:bg-night" value={historyScope} disabled={historyState==='loading'||!!busyJob} onChange={e=>loadRuns(false,e.target.value)}><option value="dated">المؤرخ بالأحدث</option><option value="all">كل التشغيلات بالهوية، يشمل بدون تاريخ</option></select></label>
-        <p className="text-xs text-slate-500 dark:text-slate-300">{historyState==='ready'?`محمّل ${runs.length} تشغيل، 25 في الدفعة. `:(historyState==='error'?'السجل ما اتقرأش، فمفيش عدد محمّل. ':'السجل لسه ما اتقرأش، فمفيش عدد محمّل. ')}{historyScope==='all'?'ترتيب الهوية، يشمل اللي بدون تاريخ، مش ترتيب زمني.':'ترتيب تاريخ التنفيذ ثم الهوية، السجلات بدون تاريخ تنفيذ مش ضمن القراءة.'} القراءة مش لقطة ثابتة لكل التاريخ.</p>
+        {historyState==='ready'&&<p className="text-xs text-slate-500 dark:text-slate-300" title={`25 في الدفعة. ${historyScope==='all'?'ترتيب الهوية، يشمل اللي بدون تاريخ، مش ترتيب زمني.':'ترتيب تاريخ التنفيذ ثم الهوية، السجلات بدون تاريخ تنفيذ مش ضمن القراءة.'} القراءة مش لقطة ثابتة لكل التاريخ.`}>محمّل {runs.length} تشغيل</p>}
         <div className="max-h-56 overflow-y-auto space-y-1.5 text-xs">
           {runs.map(r => (
             <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 dark:bg-night">

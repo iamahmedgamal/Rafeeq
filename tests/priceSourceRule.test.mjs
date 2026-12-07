@@ -29,8 +29,8 @@ test('the screen refuses the bare name before it opens the review, and says why'
 
 test('the log count waits for the read and its sentence is whole', () => {
   assert.ok(!source.includes('محمّل {log.length} تغيير،30في الدفعة'), 'the broken count sentence is gone')
-  assert.match(source, /historyState==='ready'\?`محمّل \$\{log\.length\} تغيير، 30 في الدفعة\.`/, 'a read log counts what it holds')
-  assert.match(source, /السجل لسه ما اتقراش، فمفيش عدد محمّل/, 'an unread log says so')
+  assert.match(source, /\{historyState==='ready'&&<p className="text-xs" title=/, 'a read log counts what it holds')
+  assert.match(source, /محمّل \{log\.length\} تغيير/, 'and the count is the whole visible line')
 })
 
 test('a list cut to six rows says it is cut', () => {

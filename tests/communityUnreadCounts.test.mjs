@@ -6,7 +6,7 @@ test('community tab labels and list counts print a number only after the data wa
   assert.doesNotMatch(src, /dataLoaded\?[^:]*:'\.\.\.'/)
   assert.match(src, /`البوستات\$\{dataLoaded\?` \(\$\{posts\.length\}\)`:''\}`/)
   assert.match(src, /dataLoaded\?posts\.length:'لسه ما اتقرأتش'/)
-  assert.match(src, /البلاغات لسه ما اتقرأتش/)
+  assert.match(src, /\{dataLoaded&&<p title="80 في الدفعة/, 'the report count waits for the read')
 })
 
 test('the legacy report count waits for the read and a profile without a post counter prints no number', () => {

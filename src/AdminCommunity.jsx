@@ -490,7 +490,7 @@ export default function AdminCommunity({ onInspectUser }) {
 
       {sub === 'reports' && (
         <div className="space-y-2.5">
-          <div className={card+' space-y-2 text-xs'}><p>{dataLoaded?`محمّل ${reports.length} بلاغ محتوى`:'البلاغات لسه ما اتقرأتش'}، 80 في الدفعة بترتيب الهوية مش الأحدث، بما فيها السجلات بدون تاريخ. العدد فوق للمفتوح في المحمّل فقط. الدفعات مش لقطة ثابتة.</p>{reportMore&&<button type="button" disabled={reportBusy||dataLoading} onClick={loadMoreReports} className="rounded-xl border border-line px-3 py-2 font-bold">تحميل 80 بلاغ تالي</button>}{reportBusy&&<p role="status">جاري قراءة دفعة البلاغات…</p>}{reportError&&<p role="alert">{reportError}</p>}</div>
+          <div className={card+' space-y-2 text-xs'}>{dataLoaded&&<p title="80 في الدفعة بترتيب الهوية مش الأحدث، بما فيها السجلات بدون تاريخ. العدد فوق للمفتوح في المحمّل فقط. الدفعات مش لقطة ثابتة.">محمّل {reports.length} بلاغ محتوى</p>}{reportMore&&<button type="button" disabled={reportBusy||dataLoading} onClick={loadMoreReports} className="rounded-xl border border-line px-3 py-2 font-bold">تحميل 80 بلاغ تالي</button>}{reportBusy&&<p role="status">جاري قراءة دفعة البلاغات…</p>}{reportError&&<p role="alert">{reportError}</p>}</div>
           {reports.map(r => (
             <div key={r.id} className={card + ' space-y-2 text-xs'}>
               <div className="flex items-center justify-between">
