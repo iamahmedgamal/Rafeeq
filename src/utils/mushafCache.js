@@ -224,6 +224,8 @@ export async function downloadMushafRange(startPage, endPage, onProgress, signal
 
   for (let p = from; p <= to; p++) {
     if (signal?.aborted) break
+    // The caller can stop the run between pages, e.g. when the link is no longer Wi-Fi.
+    if (options.shouldContinue && !options.shouldContinue(p)) break
     if (await isMushafPageCached(p)) {
       skipped++
       done++

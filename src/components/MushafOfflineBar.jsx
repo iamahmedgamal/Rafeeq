@@ -1,0 +1,22 @@
+import { useEffect, useState } from 'react'
+import { getMushafRunState, stopMushafRun, subscribeMushafRun } from '../utils/mushafOffline'
+
+// The automatic mushaf download is the only thing that fills the offline store without a tap,
+// so it says so while it runs and offers the stop. It renders nothing when no run is in flight.
+export default function MushafOfflineBar({ lang = 'ar' }) {
+  const [run, setRun] = useState(getMushafRunState)
+  useEffect(() => subscribeMushafRun(setRun), [])
+  if (!run.busy || !run.total) return null
+  const en = lang === 'en'
+  const pct = Math.max(0, Math.min(100, Math.round((run.done / run.total) * 100)))
+  return <div className="mb-3 rounded-2xl border border-line bg-white p-3 shadow-sm dark:border-night-line dark:bg-night-2" role="status" aria-live="polite">
+    <div className="flex items-center justify-between gap-2">
+      <p className="text-xs font-bold text-nile dark:text-white">{en ? 'Downloading the mushaf for offline reading' : 'بيتم تحميل المصحف للقراءة من غير نت'}</p>
+      <button type="button" onClick={() => stopMushafRun()} className="rounded-xl px-2.5 py-1 text-xs font-bold text-coral">{en ? 'Stop' : 'إيقاف'}</button>
+    </div>
+    <div className="mt-2 h-2 overflow-hidden rounded-full bg-softgray dark:bg-night-line">
+      <div className="h-full bg-brand transition-all" style={{ width: `${pct}%` }} />
+    </div>
+    <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{en ? `Page ${run.done} of ${run.total}` : `${run.done} من ${run.total} صفحة`}</p>
+  </div>
+}

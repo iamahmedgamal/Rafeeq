@@ -72,6 +72,8 @@ import HomeHub from './components/HomeHub'
 import { SHARE_SITE, buildServiceShareCard, shareTextCard } from './utils/shareCard'
 import GlobalSearch from './components/GlobalSearch'
 import OfflineModeNotice from './components/OfflineModeNotice'
+import MushafOfflineBar from './components/MushafOfflineBar'
+import {startMushafAutoWatch} from './utils/mushafOffline'
 import NearestOffice from './components/NearestOffice'
 import {foldSearchText} from './utils/globalSearch'
 import {getServiceGovernance} from './data/governance'
@@ -1097,6 +1099,8 @@ const searchKey=value=>foldSearchText(value)
 export default function SuperApp({theme,setTheme}){
   const [themeIntro,setThemeIntro]=useState(()=>{try{return localStorage.getItem('rfq_theme_intro_pending')==='1'}catch{return false}})
   useEffect(()=>{document.documentElement.classList.add('rf-app-on');return()=>document.documentElement.classList.remove('rf-app-on')},[])
+  // On Wi-Fi the whole mushaf downloads by itself at first open so a page never waits.
+  useEffect(()=>{startMushafAutoWatch()},[])
   const closeThemeIntro=()=>{try{localStorage.removeItem('rfq_theme_intro_pending');localStorage.setItem('rfq_theme_intro_done','1')}catch{}setThemeIntro(false)}
   const [whatsNewInstalled,setWhatsNewInstalled]=useState({version:APP_VERSION,build:APP_BUILD})
   useEffect(()=>{installedAppVersion().then(setWhatsNewInstalled)},[])
@@ -1558,6 +1562,7 @@ export default function SuperApp({theme,setTheme}){
       </div>}
 
     <OfflineModeNotice lang={lang}/>
+    <MushafOfflineBar lang={lang}/>
     {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-brand p-3.5 text-xs text-white shadow-sm">
       <div><p className="font-bold">{pushBanner.title}</p><p className="mt-0.5">{pushBanner.body}</p></div>
       <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>

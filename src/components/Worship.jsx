@@ -20,7 +20,6 @@ import { ADHKAR, ADHKAR_CATS, buildEveryAyahUrls, RECITER_URLS, RECITERS, SURAH_
 import {
   clearMushafCache,
   countCachedMushafPages,
-  downloadMushafRange,
   fetchAndCacheMushafPage,
   firstSurahInSvg,
   JUZ_START_PAGES,
@@ -28,6 +27,7 @@ import {
   mushafDirectImageCandidates,
   surahForPage
 } from '../utils/mushafCache'
+import { allowMushafAutoDownload, getMushafRunState, startMushafRun, stopMushafRun, subscribeMushafRun } from '../utils/mushafOffline'
 import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
 import QiblaCard from './QiblaCard'
 import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, getNotificationPermissionState, requestAllNotificationPermissions, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
@@ -186,7 +186,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   const [cachedCount, setCachedCount] = useState(0)
   const [dlState, setDlState] = useState({ busy: false, done: 0, total: 0, failed: 0 })
-  const dlAbortRef = useRef(null)
+  const [runAuto, setRunAuto] = useState(() => getMushafRunState().auto)
 
   // Audio playback state: 'page' = Ayah-by-Ayah starting from current page, 'surah' = Full Surah
   const [reciter, setReciter] = useState(() => ls.get('rafeeq_reciter') || RECITERS[0].id)
@@ -480,13 +480,17 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
   const startDownload = async (from, to) => {
     if (dlState.busy) return
-    const ctrl = new AbortController()
-    dlAbortRef.current = ctrl
-    setDlState({ busy: true, done: 0, total: to - from + 1, failed: 0 })
-    const res = await downloadMushafRange(from, to, p => setDlState({ busy: true, ...p }), ctrl.signal)
-    setDlState({ busy: false, ...res })
-    countCachedMushafPages().then(setCachedCount)
+    // Asking for the whole mushaf also lifts a stop, so the automatic download may resume.
+    if (from === 1 && to === 604) allowMushafAutoDownload()
+    await startMushafRun({ from, to })
   }
+
+  // One run feeds both bars: the strip at the top of the app and this screen's own bar.
+  useEffect(() => subscribeMushafRun(s => {
+    setDlState({ busy: s.busy, done: s.done, total: s.total, failed: s.failed })
+    setRunAuto(s.auto)
+    if (!s.busy && s.cached) setCachedCount(s.cached)
+  }), [])
 
   useEffect(() => {
     const mn = typeof window !== 'undefined' ? window.Capacitor?.Plugins?.MediaNotif : null
@@ -1334,13 +1338,13 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 تحميل المصحف كاملاً
               </button>
               {dlState.busy && (
-                <button onClick={() => dlAbortRef.current?.abort()} className="rounded-xl bg-coral px-3 py-2 text-xs font-bold text-white">إيقاف</button>
+                <button onClick={() => stopMushafRun()} className="rounded-xl bg-coral px-3 py-2 text-xs font-bold text-white">إيقاف</button>
               )}
               {cachedCount > 0 && !dlState.busy && (
                 <button onClick={() => clearMushafCache().then(() => setCachedCount(0))} className="rounded-xl bg-softgray p-2 text-slate-600 dark:bg-night-line dark:text-softgray" aria-label="مسح الكاش"><Trash2 size={14} /></button>
               )}
             </div>
-            {dlState.total > 0 && (
+            {dlState.total > 0 && !runAuto && (
               <div className="mt-2.5 space-y-1">
                 <div className="h-2 overflow-hidden rounded-full bg-softgray dark:bg-night">
                   <div className="h-full bg-brand transition-all" style={{ width: `${Math.round((dlState.done / dlState.total) * 100)}%` }} />
