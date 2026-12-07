@@ -350,7 +350,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       <span className="flex w-full items-start justify-between"><span className="grid h-9 w-9 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><Ic size={17}/></span></span>
       <span className="mt-2 block min-w-0 break-words text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
     </div>})(),document.body)}
-    <div data-testid="home-tour-card" className="rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+    <div data-testid="home-tour-card" className="rounded-2xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2">
       <div className="flex items-start gap-3">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><HelpCircle size={18}/></span>
         <div className="min-w-0 flex-1">
