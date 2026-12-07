@@ -8,7 +8,7 @@ import {PLACES_BY_SERVICE} from '../data/places'
 import {getCurrentCoords} from '../utils/location'
 import {getGovernorate,getPlaceStatus} from '../utils/placeStatus'
 import {haptic} from '../utils/haptics'
-import {placeMapUrl,placePinVerified,nearestPlace} from '../utils/placeDiscovery'
+import {placeMapUrl,placePinVerified,nearestPlace,officesToggleLabel} from '../utils/placeDiscovery'
 import {isValidHttpsUrl} from '../utils/dataValidation'
 import {placePhoneIsSourced} from '../utils/placesSchema'
 import {telHref} from '../utils/telHref'
@@ -80,12 +80,14 @@ export default function Places({id}){
       <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)} كم خط مستقيم تقريبًا)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours} · <span className="text-amber-700 dark:text-amber-200">دبوس المكتب ومواعيده محتاجين تأكيد، مش تقدير لوقت القيادة</span></p>{textEvidence(nearest.p)}</div>
       <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{placePinVerified(nearest.p)?tx('places-route'):tx('places-search-map')}</a>
     </div>}
-    {list.length>1&&<button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?tx('places-hide-branches'):`كل المكاتب (${list.length})`}</button>}
+    {list.length>1&&<button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?tx('places-hide-branches'):officesToggleLabel(filteredList.length,list.length)}</button>}
     {!!list.length&&<div className="space-y-2">
+      {/* A chip filters the rows, so pressing one opens them. While the list was collapsed a press changed the
+          filter and nothing on screen, which reads as a chip that did nothing. */}
       {list.length>1&&<div className="flex flex-wrap gap-1.5">
-        {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
-        <button onClick={()=>{haptic(6);setEveOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(eveOnly?'bg-amber-600 text-white':'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300')}>{tx('places-evening-filter')}</button>
-        <button onClick={()=>{haptic(6);setFavOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>⭐ المفضلة ({favPlaces.length})</button>
+        {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g);setShowAll(true)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
+        <button onClick={()=>{haptic(6);setEveOnly(v=>!v);setShowAll(true)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(eveOnly?'bg-amber-600 text-white':'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300')}>{tx('places-evening-filter')}</button>
+        <button onClick={()=>{haptic(6);setFavOnly(v=>!v);setShowAll(true)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>⭐ المفضلة ({favPlaces.length})</button>
       </div>}
       <div className="space-y-1.5">
         {(showAll?filteredList:filteredList.slice(0,1)).map((p,i)=>{
@@ -105,7 +107,9 @@ export default function Places({id}){
         {!filteredList.length&&<p className="text-xs text-slate-500 py-2">{tx('places-no-match')}</p>}
       </div>
     </div>}
-    <p className="text-xs text-slate-500 dark:text-slate-400">المسافة خط مستقيم تقريبي، اتصل بالمكتب قبل ما تتحرك.</p>
+    {/* The caveat belongs to the distance above it. With no location there is no distance, so the sentence used to
+        sit alone under a list that showed none and read as a leftover. */}
+    {nearest&&<p className="text-xs text-slate-500 dark:text-slate-400">المسافة خط مستقيم تقريبي، اتصل بالمكتب قبل ما تتحرك.</p>}
 
     {sheet&&createPortal(<div onClick={()=>setSheet(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
       <div onClick={e=>e.stopPropagation()} className="rf-sheet-panel max-h-[90dvh] overflow-y-auto w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-white p-5 shadow-xl dark:bg-night-2 space-y-3">

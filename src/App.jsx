@@ -3,6 +3,7 @@ import { arCount, REQUEST_TYPES_FORMS } from './utils/arPlural'
 import HolidaysCard from './components/HolidaysCard'
 import SupportChoiceDialog from './components/SupportChoiceDialog'
 import {feedbackDue} from './utils/feedbackTiming.js'
+import {tripToastText,TRIP_TOAST_MS} from './utils/tripNotice'
 import SocialLinks from './components/SocialLinks'
 import {mergeServiceRequestCases,mergeBundledRequestCases} from './utils/serviceRequestCases'
 import {SERVICE_REQUEST_CASES} from './data/serviceRequestCases'
@@ -49,7 +50,7 @@ import {googleErrorText,signInWithGoogle,signOutEverywhere} from './utils/google
 import {wipeVault} from './utils/vaultCrypto'
 import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
-import {feeEstimate,feeIsUnconfirmed,feeStateTag,formatFeeRange,tripFeeTotals,feeShareLine} from './utils/fees'
+import {feeEstimate,feeIsUnconfirmed,feeStateTag,formatFeeRange,tripFeeTotals,tripFeeLine,feeShareLine} from './utils/fees'
 import {PLAY_LISTING_URL,UPDATE_FALLBACK_URL,decideUpdateUi,releaseNotes,settleOfferedBuild,shouldShowWhatsNew} from './utils/releases'
 import OfficialSources from './components/OfficialSources'
 import IndependenceBanner from './components/IndependenceBanner'
@@ -165,6 +166,10 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const [q,setQ]=useState(''),[cat,setCat]=useState('الكل')
   const [favs,setFavs]=useState(()=>{const v=ls.getJson('rafeeq_fav_services',[]);return Array.isArray(v)?v:[]})
   const [feePick,setFeePick]=useState({})
+  // Adding to مشاويري used to show nothing but the button label flipping. The toast says it once and fades.
+  const [tripToast,setTripToast]=useState(null),tripToastTimer=useRef(null)
+  const flashTrip=msg=>{setTripToast(msg);clearTimeout(tripToastTimer.current);tripToastTimer.current=setTimeout(()=>setTripToast(null),TRIP_TOAST_MS)}
+  useEffect(()=>()=>clearTimeout(tripToastTimer.current),[])
   const toggleFav=(e,id)=>{e?.stopPropagation?.();haptic(8);const next=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];setFavs(next);ls.set('rafeeq_fav_services',JSON.stringify(next))}
   const [varPick,setVarPick]=useState(()=>lsJ('rfq_svc_var',{})),[docHave,setDocHave]=useState(()=>lsJ('rfq_svc_have',{})),[trips,setTrips]=useState(()=>{const v=lsJ('rfq_trips',[]);return Array.isArray(v)?v:[]})
   useEffect(()=>{if(initialId){setOpenId(initialId);setStack([]);setView('list');onClearInitial?.()}},[initialId])
@@ -188,7 +193,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const dk=(s,v,i)=>`${s.id}.${v?v.id:'x'}.${v?.customVariant&&Array.isArray(v.documentKeys)?v.documentKeys[i]:!v&&Array.isArray(s.documentKeys)?s.documentKeys[i]??i:i}`
   const tripKey=(s,v)=>`${s.id}.${v?v.id:'x'}`
   const inTrip=(s,v)=>trips.some(t=>t.k===tripKey(s,v))
-  const toggleTrip=(s,v)=>{haptic(10);setTrips(t=>inTrip(s,v)?t.filter(x=>x.k!==tripKey(s,v)):[...t,{k:tripKey(s,v),svc:s.id,name:s.name,v:v?v.id:null,fee:feePick[s.id]||0}])}
+  const toggleTrip=(s,v)=>{haptic(10);const added=!inTrip(s,v);setTrips(t=>added?[...t,{k:tripKey(s,v),svc:s.id,name:s.name,v:v?v.id:null,fee:feePick[s.id]||0,feePicked:feePick[s.id]!=null}]:t.filter(x=>x.k!==tripKey(s,v)));flashTrip(tripToastText(added,s.name))}
+  const tripToastEl=tripToast&&<div role="status" aria-live="polite" data-testid="trip-toast" className="rf-toast-down fixed inset-x-4 bottom-24 z-50 mx-auto max-w-md rounded-2xl bg-nile px-4 py-2.5 text-center text-xs font-bold text-white shadow-xl">{tripToast}</div>
   const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(t,s.id)
     return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-night-line">
       <button onClick={()=>setDocHave(p=>({...p,[key]:!p[key]}))} className="flex items-center gap-2 text-right">{docHave[key]?<CheckSquare size={18} className="text-emerald"/>:<Square size={18}/>}<span className={docHave[key]?'line-through opacity-60':''}>{t}</span></button>
@@ -211,7 +217,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       {rows.map(({t,s,v})=>{const ds=docsOf(s,v),done=ds.filter((_,i)=>docHave[dk(s,v,i)]).length,f=feesOf(s,v)[t.fee]||feesOf(s,v)[0]
         return <div key={t.k} className={cardCls+' space-y-1.5 text-sm'}>
           <p className="font-bold">{s.name}{v?` — ${v.name}`:''}</p>
-          <p className="text-xs text-slate-500">الأوراق: {v?.removedVariant?'غير متاحة':`${done} من ${ds.length}`}{f?` · الرسوم: ${f.label} ${f.price} ج`:''}</p>
+          <p className="text-xs text-slate-500">الأوراق: {v?.removedVariant?'غير متاحة':`${done} من ${ds.length}`}{tripFeeLine(f,t.feePicked===false&&feesOf(s,v).length>1)}</p>
           <div className="flex gap-2 pt-1 text-xs"><button onClick={()=>{if(v)setVarPick(p=>({...p,[s.id]:v.id}));goSvc(s.id)}} className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand dark:text-mint">افتح</button><button onClick={()=>setTrips(x=>x.filter(y=>y.k!==t.k))} className="rounded-lg bg-slate-100 px-3 py-1.5 font-bold dark:bg-slate-700">شيل</button></div>
         </div>})}
       {!!rows.length&&<div className={cardCls+' space-y-2 text-xs'}>
@@ -252,12 +258,15 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       </div>}
           {(()=>{
             const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(d,cur.id)?.fees?.[0]).filter(Boolean)
-            const est=feeEstimate(pf,depFees),feeUnconfirmed=est.unconfirmed,extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
+            const est=feeEstimate(pf,depFees),feeUnconfirmed=feeIsUnconfirmed(pf),extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
+            // A dated reported fee is a stated amount, so it gets the same expected total the trips screen shows.
+            // The tag rides on the number when the figure is not the authority's own current tariff.
+            const feeTagNow=feeTag(pf),showTotal=!!totalRange&&ds.length>0&&(extraDocsFee>0||!!feeTagNow)
             const dynDur=dynamicDuration(pf?.label,pf?.state,feeUnconfirmed,estDuration)
             return <>
-              {!feeUnconfirmed&&ds.length>0&&extraDocsFee>0&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-xs flex items-center justify-between gap-2">
-                <span className="font-bold text-nile dark:text-mint">إجمالي تقديري (الإجراء + أوراق ناقصة):</span>
-                <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}</span>
+              {showTotal&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-xs flex items-center justify-between gap-2">
+                <span className="font-bold text-nile dark:text-mint">{extraDocsFee>0?'إجمالي تقديري (الإجراء + أوراق ناقصة):':'إجمالي تقديري:'}</span>
+                <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}{extraDocsFee===0&&feeTagNow&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{feeTagNow}</span>}</span>
               </div>}
               {(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
                 if(opts.length>=2&&known.length)return <div className="space-y-1"><div data-testid="service-options" className="grid grid-cols-2 gap-2">{opts.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex flex-col items-start gap-1 rounded-2xl border px-3 py-2 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile dark:text-white':'border-slate-200 bg-white dark:border-night-line dark:bg-night-2')}><span className="font-extrabold">{o.label}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span>}{o.duration&&<span className="text-slate-500 dark:text-slate-400">{o.duration}</span>}{channelBadge(o.channel)&&<span className="rounded-full bg-mint-wash px-2 py-0.5 font-bold text-nile dark:bg-brand/20 dark:text-mint">{channelBadge(o.channel)}</span>}</button>})}</div>{(()=>{const raw=fs[feePick[cur.id]||0]||{},src=/^https:\/\//.test(raw.sourceUrl||'')?raw.sourceUrl:'',dt=/^\d{4}-\d{2}-\d{2}$/.test(raw.sourceDate||'')?raw.sourceDate:'';return (src||dt)?<p data-testid="service-option-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{'مصدر الرسم المختار: '}{src&&<a href={src} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,src)}</bdi></a>}{src&&dt&&' · '}{dt&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}</p>:null})()}</div>
@@ -339,6 +348,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
 
           <div id="svc-places"><Places id={cur.id}/><OfficesDirectory id={cur.id}/></div>
           <button onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
+          {tripToastEl}
           {(()=>{
             const SN_RE=/مصادر إخبارية|قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/
             const isSn=t=>String(t).length>140||SN_RE.test(String(t))
@@ -843,11 +853,14 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
 
 function Report({s}){
   const [open,setO]=useState(false),[t,setT]=useState(''),[st,setSt]=useState('')
+  // The button is disabled while the field is empty. Before, pressing it with nothing typed returned early and
+  // said nothing at all - no request, no write, no status line - so a reader pressed again and could not tell
+  // whether a blank report had been filed. The guard stays as the last line of defence.
   const send=async()=>{if(!t.trim())return;try{const u=await ensureAuth();let ip='',country='',countryName='',city='';try{const geo=await (await fetch(apiUrl('/api/ip'))).json();ip=geo.ip||'';country=geo.country||'';countryName=geo.countryName||'';city=geo.city||''}catch{}const ua=navigator.userAgent||'';const appType=isNative()?'تطبيق أندرويد (APK)':'نسخة الويب (Web / PWA)';const androidMatch=ua.match(/Android\s+([0-9.]+)(?:;\s*([^;)]+))?/i);const deviceModel=androidMatch?`Android ${androidMatch[1]}${androidMatch[2]?' · '+androidMatch[2].replace(/Build\/.*/i,'').trim():''}`:/iPhone|iPad/i.test(ua)?'آيفون iOS':/Windows/i.test(ua)?'كمبيوتر Windows':'متصفح ويب';const payload={text:t.trim(),serviceId:s.id,serviceName:s.name,uid:u.uid,email:u.email||'',name:u.displayName||'',ip,country,countryName,city,appType,appVersion:`v${APP_VERSION} (Build ${APP_BUILD})`,deviceModel,device:ua.slice(0,160),status:'open',lastBy:'user',updatedAt:serverTimestamp(),ts:serverTimestamp()}
     if(u.isAnonymous){await setDoc(doc(db,'tickets',u.uid+'_'+Math.floor(Date.now()/864e5)),payload)}else{await addDoc(collection(db,'tickets'),payload)}
     setSt('تم الإرسال، شكراً ليك. هتلاقي الرد في قسم تواصل معانا.');setT('');setO(false)}catch(e){setSt(e?.code==='permission-denied'?'وصلت لحد البلاغات المتاح النهارده. تقدر تبعت بلاغ تاني بكرة، أو سجّل دخولك بحساب Google.':'مقدرناش نوصّل البلاغ دلوقتي. حاول تاني بعد شوية.')}}
   return <div>{!open&&<button className="text-xs underline" onClick={()=>{setO(true);setSt('')}}>بلّغ عن غلطة في المعلومة</button>}
-    {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="إيه الغلطة اللي لاحظتها؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white" onClick={send}>إرسال</button></div>}
+    {open&&<div className="space-y-2"><textarea className="w-full rounded-xl border border-slate-300 bg-white p-2 text-sm dark:bg-slate-700" rows={3} maxLength={900} placeholder="إيه الغلطة اللي لاحظتها؟" value={t} onChange={e=>setT(e.target.value)}/><button className="rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white disabled:opacity-60" onClick={send} disabled={!t.trim()}>إرسال</button></div>}
     {st&&<p className="text-xs">{st}</p>}</div>
 }
 

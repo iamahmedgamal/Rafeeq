@@ -109,9 +109,12 @@ export function feeIsUnconfirmed(fee) {
 }
 
 // Wizard estimate. baseFee: the selected fee entry. depFees: first fee entry of each missing document's
-// source service (undefined when the document has none). Any unconfirmed input means no total at all.
+// source service (undefined when the document has none). Every input has to state an amount for a total to
+// exist, and a fee states an amount by the same predicate the trips total uses: 'current' is the authority's
+// own dated tariff and 'reported' is a dated published figure. A fee that says nothing about its amount still
+// withholds the total, because there is no number to add.
 export function feeEstimate(baseFee, depFees = []) {
-  const unconfirmed = feeIsUnconfirmed(baseFee) || depFees.some(f => f && feeIsUnconfirmed(f))
+  const unconfirmed = !feeStatesAmount(baseFee) || depFees.some(f => f && !feeStatesAmount(f))
   const base = parseFeeRange(baseFee?.price, baseFee?.label)
   const extra = depFees.reduce((acc, f) => {
     const r = f ? parseFeeRange(f.price, f.label) : null
@@ -120,15 +123,43 @@ export function feeEstimate(baseFee, depFees = []) {
   return { unconfirmed, base, extra, total: !unconfirmed && base ? addRanges(base, extra) : null }
 }
 
-// "My trips" total: only current fees with a numeric price are added; the rest are counted as unspecified.
+// The states that state an amount. 'current' is the authority's own dated tariff; 'reported' is a dated figure
+// a published report carries, which the service screen already prints with its source and its date. Both are
+// numbers the reader is shown, so both are numbers the total adds: one predicate decides the row and the total,
+// and a screen can no longer state a fee in one line and call the same fee unannounced in the next.
+// A state that says the amount is unknown, undated or contradictory ('not_published', 'undated', 'conflict',
+// 'unconfirmed', or no state at all) states no amount and stays out, because there is no number to add.
+const STATED_AMOUNT_STATES = new Set(['current', 'reported'])
+export function feeStatesAmount(fee) {
+  return !!fee && STATED_AMOUNT_STATES.has(fee.state)
+}
+
+// "My trips" total: every fee that states an amount is added; the rest are counted as unspecified.
 export function tripFeeTotals(fees = [], toNumber) {
   let total = 0, unknown = 0
   for (const f of fees) {
-    const n = f && !feeIsUnconfirmed(f) && !isRateNotAmount(f.price) && !UNIT_TAIL.test(toLatinDigits(f.label || '')) ? toNumber(f.price) : null
+    const n = feeStatesAmount(f) && !isRateNotAmount(f.price) && !UNIT_TAIL.test(toLatinDigits(f.label || '')) ? toNumber(f.price) : null
     if (n === null || n === undefined) unknown++
     else total += n
   }
   return { total, unknown }
+}
+
+// The fee fragment on a trip entry row, built from the same predicate as the total above so the two cannot part.
+// A stated amount is printed with its state when the state is not the authority's own current tariff; a fee that
+// states no amount is printed as unannounced rather than as a currency sign with nothing in front of it. When the
+// reader never picked a category the row says the one in force is the default, so the note under the total is not
+// describing a choice that was never made.
+export function tripFeeLine(fee, isDefault = false) {
+  if (!fee) return ''
+  const label = String(fee.label || '').trim()
+  const price = String(fee.price ?? '').trim()
+  const tag = feeStateTag(fee)
+  const stated = feeStatesAmount(fee) && price !== ''
+  const body = [label, price].filter(Boolean).join(' ') + (stated ? ' ج' : '')
+  const dflt = isDefault ? ' · الفئة الافتراضية' : ''
+  if (!body) return ' · الرسوم: غير معلنة'
+  return ` · الرسوم: ${body}${dflt}${tag ? ` · ${tag}` : ''}`
 }
 
 // One readable line per fee for share text. Fees are objects ({label, price, ...}); never print them raw.
