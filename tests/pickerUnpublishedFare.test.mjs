@@ -19,7 +19,8 @@ test('no row carries a fare field that is not an amount', () => {
 
 test('a row with no published fare says so and prints no price', () => {
   const unpublished = PUBLIC_BUSES.filter(row => row.fareUnpublished === true && !row.hidden)
-  assert.equal(unpublished.length, 207)
+  // Corridor 910 was merged into 912 because the 2021 and 2025 editions printed the same route twice, removed rather than hidden.
+  assert.equal(unpublished.length, 206)
   // plus the hidden rows, which are out of the list and carry no amount either
   assert.equal(PUBLIC_BUSES.filter(row => row.fareUnpublished === true && row.hidden).length, 16)
   for (const row of unpublished) {

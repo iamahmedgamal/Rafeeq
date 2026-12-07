@@ -60,6 +60,10 @@ test('how much of the catalog the document reaches, so a change in either file s
   const ctaRows = PUBLIC_BUSES.filter((row) => isCtaBusRow(row))
   const joined = ctaRows.filter((row) => printedRouteForBusRow(row))
   const numbers = new Set(joined.map((row) => String(row.no).replace(/[^\d]/g, '')))
-  assert.equal(numbers.size, 202, `joined ${numbers.size} distinct CTA numbers, expected 202`)
-  assert.ok(joined.length >= 202)
+  // 202 became 201 on 2026-12-07: cta_910 was merged into cta_912, so line 910 is no longer a row of
+  // its own and no longer joins. The printed document still prints 910; the catalogue now answers it
+  // with the row that carries both editions.
+  assert.equal(numbers.size, 201, `joined ${numbers.size} distinct CTA numbers, expected 201`)
+  // Corridor 910 was merged into 912 because the 2021 and 2025 editions printed the same route twice, removed rather than hidden.
+  assert.ok(joined.length >= 201)
 })

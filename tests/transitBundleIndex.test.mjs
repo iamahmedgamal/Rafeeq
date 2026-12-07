@@ -11,7 +11,8 @@ import { buildBundleIndex } from '../scripts/buildTransitBundleIndex.mjs'
 // so the index is regenerated here and compared with what is shipped.
 test('the shipped index is exactly what the current bundled data generates', () => {
   assert.equal(TRANSIT_BUNDLE_INDEX_SOURCE, 'src/data/transit.js')
-  assert.equal(TRANSIT_BUNDLE_ROWS, PUBLIC_BUSES.length)
+  // The operator's 2021 and 2025 editions print corridor 910 and 912 as the same route, so 910 was merged into 912, removed rather than hidden.
+  assert.equal(TRANSIT_BUNDLE_ROWS, 637)
   assert.deepEqual(TRANSIT_BUNDLE_INDEX, buildBundleIndex(PUBLIC_BUSES))
 })
 
@@ -41,7 +42,9 @@ test('counts', () => {
   const oneEnd = unindexed.filter(row => lineNumberKey(row.no) && !endpointHash(row))
   console.log(`bundled_rows=${PUBLIC_BUSES.length} indexed=${TRANSIT_BUNDLE_INDEX.length} unindexed=${unindexed.length} no_line_number=${noNumber.length} one_endpoint_only=${oneEnd.length}`)
   assert.equal(unindexed.length, noNumber.length + oneEnd.length)
-  assert.equal(TRANSIT_BUNDLE_INDEX.length + unindexed.length, PUBLIC_BUSES.length)
+  // The operator's 2021 and 2025 editions print corridor 910 and 912 as the same route, so 910 was merged into 912, removed rather than hidden.
+  assert.equal(TRANSIT_BUNDLE_INDEX.length + unindexed.length, 637)
+
   assert.ok(noNumber.every(row => !lineNumberKey(row.no)))
   assert.ok(oneEnd.every(row => lineNumberKey(row.no) && !endpointHash(row)))
 })

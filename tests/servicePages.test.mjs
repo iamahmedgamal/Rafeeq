@@ -57,11 +57,10 @@ test('the passport page prints the ministry fee rows with the page they were rea
   assert.ok(!fs.readFileSync(path.join(repo, 'src/data/services.js'), 'utf8').includes('الرسم المنشور 705 جنيه'), 'the one-line summary is back in the data and would suppress the rows')
 })
 
-test('a service whose only figures come from a press report says that, with the report date', () => {
+test('the id-card page no longer repeats an unofficial press price removed from the bundled record', () => {
   const html = page('id-card')
-  assert.match(html, new RegExp(PRESS_NOTE), 'the page does not say where its figures come from')
-  assert.match(html, /بتاريخ \d\d\/\d\d\/\d{4}/, 'the page does not carry the date of the report')
-  assert.doesNotMatch(html, new RegExp(NO_NUMBERS), 'the page claims no tariff exists while the app shows a dated figure')
+  assert.doesNotMatch(html, /50\/125\/175\/515\/800|من تقرير صحفي|بتاريخ \d\d\/\d\d\/\d{4}/, 'the removed press price or its report disclosure is still shown')
+  assert.match(html, /مفيش تعريفة رسمية منشورة|الرسم بيتحدد في الفرع/, 'the fee verdict sentence is missing')
 })
 
 test('no page both disclaims its numbers and shows them', () => {

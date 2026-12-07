@@ -49,7 +49,7 @@ test('the rows no official document prints are out of the list and recorded verb
 })
 
 test('the count is the count', () => {
-  // 638 in the bundle, 622 in the list: the 16 unsourced rows are hidden, not gone
-  assert.ok(PUBLIC_BUSES.length >= 638, `bus rows dropped to ${PUBLIC_BUSES.length}`)
-  assert.equal(PUBLIC_BUSES.filter(row => !row.hidden).length, 622)
+  // 637 in the bundle, 621 in the list: 16 unsourced rows are hidden, not gone. Corridor 910 was merged into 912 because the 2021 and 2025 editions printed the same route twice, removed rather than hidden.
+  assert.ok(PUBLIC_BUSES.length >= 637, `bus rows dropped to ${PUBLIC_BUSES.length}`)
+  assert.equal(PUBLIC_BUSES.filter(row => !row.hidden).length, 621)
 })

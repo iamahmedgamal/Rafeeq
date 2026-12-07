@@ -3,7 +3,7 @@
 // Rows without a source document are counted on the index and are not printed (see SOURCE_RULES).
 import fs from 'node:fs'
 import path from 'node:path'
-import { PUBLIC_BUSES, INTERCITY_BUSES, MICROBUS_HUBS, GIZA_YARDS, CTA_FARE_SECTION_NOTE } from '../src/data/transit.js'
+import { PUBLIC_BUSES, INTERCITY_BUSES, MICROBUS_HUBS, GIZA_YARDS, CTA_FARE_SECTION_NOTE, CTA_ROUTE_DOCUMENT_EDITION } from '../src/data/transit.js'
 
 // The date this snapshot was exported from the bundle. Fixed, not the build clock: check-generated
 // re-runs every generator and diffs the output, so a moving date would fail the build every day.
@@ -53,11 +53,13 @@ function busRow(r) {
   // "not with a number and not with a phrase in its place". So only a withheld fare gets a phrase.
   const fare = r.fare ? `<p>${esc(r.fare)}</p>` : (r.fareWithheld ? `<p class="flag">${FARE_WITHHELD}</p>` : '')
   const date = r.sourceDocumentDate ? ` · <bdi dir="ltr">${esc(r.sourceDocumentDate)}</bdi>` : ''
+  const edition = r.sourceEdition ? ` · ${esc(r.sourceEdition)}` : ''
   const src = isSourced(r)
-    ? `<p class="src-host"><a href="${esc(r.source)}" rel="noopener noreferrer" target="_blank">${esc(hostOf(r.source) || r.sourceDocumentTitle)}</a>${date}</p>`
+    ? `<p class="src-host"><a href="${esc(r.source)}" rel="noopener noreferrer" target="_blank">${esc(hostOf(r.source) || r.sourceDocumentTitle)}</a>${date}${edition}</p>`
     : ''
   const unc = r.unconfirmed ? `<p class="flag">${UNCONFIRMED}</p>` : ''
-  return `<article><h2>${esc(r.no)}</h2><p class="route">من ${esc(r.from)} إلى ${esc(r.to)}</p><p class="route">${esc(r.route)}</p>${fare}${src}${unc}</article>`
+  const merged = r.mergedFromNote ? `<p class="src-note">${esc(r.mergedFromNote)}</p>` : ''
+  return `<article><h2>${esc(r.no)}</h2><p class="route">من ${esc(r.from)} إلى ${esc(r.to)}</p><p class="route">${esc(r.route)}</p>${fare}${src}${merged}${unc}</article>`
 }
 
 function busPage({ slug, title, rows, note = '' }) {
@@ -70,8 +72,13 @@ ${list.map(busRow).join('\n')}`
   return list.length
 }
 
+const ctaPublished = PUBLIC_BUSES.filter(busGroups[0].match).filter(published)
+const ctaOldEdition = ctaPublished.filter(r => r.source === CTA_ROUTE_DOCUMENT_EDITION.url).length
+const ctaCurrent = ctaPublished.length - ctaOldEdition
+const ctaCurrentDates = [...new Set(ctaPublished.filter(r => r.source !== CTA_ROUTE_DOCUMENT_EDITION.url).map(r => r.sourceDocumentDate).filter(Boolean))]
+const ctaEditionNote = `${ctaCurrent} خط منشور من مستند المشغل${ctaCurrentDates.length === 1 ? ` (نسخة ${ctaCurrentDates[0]})` : ''}، و${ctaOldEdition} خط منشور من نسخة 2021 من مستند المشغل. النسخة 2021 تطبع أرقام الخطوط والمسارات بس، ومفيش فيها تاريخ مطبوع: تاريخ ملف الـ PDF نفسه 27 ديسمبر 2021، فمش بنقدمه كتاريخ نشر.`
 const busCounts = {}
-for (const g of busGroups) busCounts[g.slug] = busPage({ slug: g.slug, title: g.title, rows: PUBLIC_BUSES.filter(g.match) })
+for (const g of busGroups) busCounts[g.slug] = busPage({ slug: g.slug, title: g.title, rows: PUBLIC_BUSES.filter(g.match), note: g.slug === 'cta' ? ctaEditionNote : '' })
 for (const [slug, name] of gizaDistricts) {
   busCounts[`giza/${slug}`] = busPage({ slug: `giza/${slug}`, title: `خطوط حي ${name}`, note: 'صفحات الأحياء على موقع المحافظة بتطبع الخطوط والمسارات، ومش بتطبع أجرة؛ الخطوط دي بتظهر من غير سعر.', rows: PUBLIC_BUSES.filter(r => String(r.type || '').includes(`حي ${name}`)) })
 }

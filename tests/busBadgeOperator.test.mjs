@@ -42,7 +42,9 @@ test('stripping the operator never costs a digit, and only operator-led badges c
       assert.ok(String(before).startsWith(String(row.type).replace(/\s*\([^)]*\)\s*/g, ' ').trim()), `${row.id}: changed without a leading operator name`)
     }
   }
-  assert.equal(changed, 333, `changed ${changed} badges, expected 333`)
+  // The operator's 2021 and 2025 editions print corridor 910 and 912 as the same route, so 910 was merged into 912, removed rather than hidden.
+  // The operator's 2021 and 2025 editions print corridor 910 and 912 as the same route, so 910 was merged into 912, removed rather than hidden.
+  assert.equal(changed, 332, `changed ${changed} badges, expected 332`)
 })
 
 test('the badge and the operator together identify a line, and today two rows still share one', () => {
