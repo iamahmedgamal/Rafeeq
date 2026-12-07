@@ -213,6 +213,9 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
   // itself asks no source for anything.
   const queueAllPending = visibleQueue.length > 0 && visibleQueue.every(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value == null)
   const queueNote = queueAllPending ? sourceMessage(queueStateLabel(visibleQueue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)).find(c => c?.state)?.state, familyStates.queues?.state)) : ''
+  // The card is the page's reason for existing, so it is always on screen: the rows that still have work, and while
+  // nothing has been read yet, the rows themselves with a quiet placeholder where the number will land.
+  const queueRows = visibleQueue.length ? visibleQueue : queue
   const openTickets = overviewTicketCount(queueCounts, ticketCount)
   const openTicketState = overviewTicketState(queueCounts, ticketCount)
   const queueNeeds = (() => { const vals = queue.map(item => queueCounts[item.tab]?.value).filter(v => typeof v === 'number'); return vals.length ? vals.reduce((a, b) => a + b, 0) : null })()
@@ -229,6 +232,22 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         subtitle="ملخص الاستخدام والمحتاج مراجعة."
         actions={<Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
       />
+      <div className="mb-4">
+        <Card title="محتاج انتباهك" pad={false}>
+          {queueNote && <p className="px-5 pt-3 text-xs text-slate-500 dark:text-slate-400">{queueNote}</p>}
+          <ul className="divide-y divide-line dark:divide-night-line">
+            {queueRows.map(item => {
+              const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
+              return <li key={item.tab}>
+                <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-start hover:bg-paper dark:hover:bg-night">
+                  <span className="min-w-0 text-[13px] font-semibold text-nile dark:text-white">{item.label}</span>
+                  <span className={count?.value == null ? 'rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300' : 'text-end text-xs font-bold text-brand dark:text-mint'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
+                </button>
+              </li>
+            })}
+          </ul>
+        </Card>
+      </div>
       {allowedTabs.includes('services')&&<GovernmentQuality lang={lang}/>}
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>
@@ -252,24 +271,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           {androidRelease.workflowRunId&&<a className="underline" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
         </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}
       </div>
-      <div className="mb-4">
-        {visibleQueue.length > 0 && <Card title="محتاج انتباهك" pad={false}>
-          {queueNote && <p className="px-5 pt-3 text-xs text-slate-500 dark:text-slate-400">{queueNote}</p>}
-          <ul className="divide-y divide-line dark:divide-night-line">
-            {visibleQueue.map(item => {
-              const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
-              return <li key={item.tab}>
-                <button onClick={() => setTab(item.tab)} className="flex w-full items-center justify-between gap-3 px-5 py-3.5 text-start hover:bg-paper dark:hover:bg-night">
-                  <span className="min-w-0 text-[13px] font-semibold text-nile dark:text-white">{item.label}</span>
-                  <span className={count?.value == null ? 'rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-bold text-slate-600 dark:border-slate-500 dark:text-slate-300' : 'text-end text-xs font-bold text-brand dark:text-mint'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
-                </button>
-              </li>
-            })}
-          </ul>
-        </Card>}
-      </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <Stat label={`سجلات المستخدمين ${LAUNCH_LABEL}`} value={fmtNum(total)} icon={Users} foot={status('users') || 'سجلات مستخدمين محفوظة في التطبيق، مش حسابات دخول. حذف السجل مش بيمسح الحساب.'} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
+
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
         <Stat label="كل سجلات المستخدمين" value={fmtNum(uc?.all)} icon={Users} foot={uc ? 'عدّ مباشر من الخادم لكل السجلات، مش حسابات دخول' : status('userCounts')} />
         <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={fmtNum(uc?.active30)} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
