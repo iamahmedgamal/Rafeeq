@@ -1,3 +1,10 @@
+import { isValidHttpsUrl } from '../utils/dataValidation.js'
+
+// A price a person typed by hand needs a page anyone can open. A name alone cannot be checked later, so the screen
+// refuses it before it becomes a stored number: this is the same rule the service editor applies to a fee change.
+export const priceSourceError = source =>
+  isValidHttpsUrl(String(source || '').trim()) ? '' : 'تعديل سعر محتاج رابط HTTPS للمصدر، مش اسم بس. الصق رابط الصفحة اللي فيها السعر.'
+
 // A manual price entry is not an official field review. Never carry old fee evidence
 // onto new amounts or drop per-row metadata from untouched fees.
 export function servicePricePatch(current, nextFees, source, recordedAt) {
