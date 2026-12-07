@@ -170,3 +170,17 @@ test('water rows carry the regulator calculator, are undated, and the record say
   assert(/مش فاتورة جاهزة/.test(r.note),'the note does not say the figures are rates and not a bill')
   assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
 })
+test('income-tax rows open the Gazette law, carry a read date, and the collapse table is stated',()=>{
+  const r=row('income-tax')
+  assert(r.fees.length>=8,'the eight bracket rows are missing')
+  for(const f of r.fees){
+    assert.equal(f.state,'current','the law is dated, so its rows are current')
+    assert(/law_no\.7-2024\.pdf/.test(f.source||''),'the row does not open the Gazette law: '+f.price)
+    assert.equal(f.sourceKind,'official','the Gazette is the source kind')
+  }
+  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/١٥١ لسنة ٢٠٢٦/.test(r.note),'the note does not record the later amendment check')
+  assert(/من ٩٠٠ ألف لمليون و٢٠٠ ألف/.test(r.note),'the collapse bands are not stated')
+  assert(!(r.unresolvedFields||[]).includes('bracket-collapse-boundaries-600k-to-1.2m'),'the collapse field is still listed as unresolved')
+  assert.equal(r.checkedAt,'2026-12-07','the record still carries an older read date')
+})
