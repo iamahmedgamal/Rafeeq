@@ -213,10 +213,10 @@ export default function AdminCustomerExport() {
       {auditState==='loading'&&<p role="status">جاري تحميل السجل…</p>}
       {auditState==='error'&&<p role="alert">دفعة سجل التصدير ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين، أعد المحاولة.</p>}
       {auditState==='ready'&&!audit.length?<p>مفيش عمليات تصدير مسجلة.</p>:null}
-      {!!audit.length&&<><p className="text-xs">محمّل {audit.length} عملية.20 عملية في الدفعة بترتيب ثابت للتواريخ المتساوية.</p><ul className="space-y-2 text-sm">
+      {!!audit.length&&<><p className="text-xs">محمّل {audit.length} عملية. 20 عملية في الدفعة بترتيب ثابت للتواريخ المتساوية.</p><ul className="space-y-2 text-sm">
         {audit.map(row=><li key={row.id} className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl bg-paper p-2 dark:bg-night">
           <bdi>{exportAuditDate(row.ts)}</bdi><bdi className="break-all">{row.id}</bdi><bdi>{row.by}</bdi><bdi>{row.section}</bdi><bdi>{row.collection}</bdi>
-          <span>{({ started:'بدأ',page:'دفعة',completed:'اكتمل',failed:'تعذر' })[row.status]||row.status} · {row.count} سجل</span>
+          <span>{({ started:'بدأ',page:'دفعة',completed:'اكتمل',failed:'تعذر' })[row.status]||row.status} · {Number.isFinite(row.count)?row.count+' سجل':'عدد السجلات مش مسجّل'}</span>
         </li>)}
       </ul></>}
       {auditMore&&<Button disabled={auditState==='loading'} onClick={()=>loadAudit(true)}>تحميل 20 عملية أقدم</Button>}
