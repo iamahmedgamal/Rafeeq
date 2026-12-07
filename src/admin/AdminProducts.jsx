@@ -17,6 +17,9 @@ import { productReviewBatch, PRODUCT_REVIEW_LEADS } from '../utils/productReview
 import { dmy } from '../utils/dateFormat.js'
 
 const fields = {name:'اسم عربي',nameEn:'اسم إنجليزي',gtin:'الباركود',brand:'العلامة التجارية',parent:'الشركة الأم',origin:'بلد المنشأ',manufacture:'بلد التصنيع',ownership:'بلد الملكية',source:'مصدر بيانات المنتج HTTPS',verifiedAt:'تاريخ التحقق',campaign:'الحملة أو قائمة الحملات المراجعة',campaignSource:'مصدر الحملة HTTPS',reason:'السبب أو نطاق المراجعة'}
+// A count in a sentence is a claim about a read: it prints only when the read landed.
+const readLanded=state=>state==='ready'||state==='empty'
+const CLASSIFICATION_LABELS={unknown:'معندناش معلومات كفاية',reviewed:'غير مدرج ضمن الحملات المراجعة',listed:'مدرج ضمن حملة موثقة'}
 const clean = () => ({classification:'unknown',alternatives:[]})
 
 export default function AdminProducts({ canSetCriteria=false, canClearWatchers = false }) {
@@ -85,7 +88,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       if(epoch!==pendingEpoch.current)return
       setPendingCursor(page.at(-1)||null);setPendingMore(snapshot.docs.length>50)
       setResult(current=>({...current,pending:{state:value.length?'ready':'empty',value:append?[...new Map([...(current.pending?.value||[]),...value].map(row=>[row.id,row])).values()]:value}}))
-    }catch{if(epoch===pendingEpoch.current){setMessage('دفعة اقتراحات Radar ما اتحمّلتش. السجلات السابقة والمؤشر محفوظين، جرّب تاني.');setResult(current=>({...current,pending:current.pending||{state:'error',value:[]}}))}}
+    }catch{if(epoch===pendingEpoch.current){setMessage('دفعة اقتراحات الرادار ما اتحمّلتش. السجلات السابقة والمؤشر محفوظين، جرّب تاني.');setResult(current=>({...current,pending:current.pending||{state:'error',value:[]}}))}}
     finally{pendingLock.current=false;setPendingBusy(false)}
   }
   useEffect(()=>()=>{pendingEpoch.current++},[])
@@ -164,7 +167,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
     try{
       const response=await adminApi('/api/account',{action:'product_stage_batch',value:batchPreview})
       if(response.ok){setBatchText('');setBatchPreview(null);await refresh()}
-      setMessage(response.ok?`اتحفظ ${response.staged} سجل في Radar للمراجعة.`:response.error)
+      setMessage(response.ok?`اتحفظ ${response.staged} سجل في الرادار للمراجعة.`:response.error)
     }finally{setBusy(false)}
   }
   const products = result.products?.value || []
@@ -172,11 +175,11 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
   return <div className="space-y-4">
     <PageHeader title="دليل المنتجات والبدائل" subtitle="انشر السجلات بعد مراجعة المصدر والترخيص. الإيقاف العام للنشر في التحكم المباشر." actions={<Button disabled={busy||pendingBusy||listBusy} onClick={()=>{if(abandon()){pick();setBatchText('');setBatchPreview(null);refresh();loadCriteria()}}}>تحديث</Button>}/>
     <p role="status" className="text-sm">منشور من اللوحة (تعديلات فوق الدليل المدمج): {result.publishedCount?.value??sourceMessage(result.publishedCount?.state||'loading')} · قيد المراجعة: {result.pendingCount?.value??sourceMessage(result.pendingCount?.state||'loading')}</p>
-    {result.publishedCount?.value===0&&<p className="rounded-xl border border-line p-3 text-sm dark:border-night-line">مفيش تعديلات منشورة من اللوحة لسه. ده مش معناه إن الدليل فاضي: الدليل المدمج في التطبيق شغال زي ما هو. لو عايز تضيف أو تصحح سجل، افتح سجل جديد أو راجع اقتراح من Radar، سجّل المصدر وتاريخ المراجعة، وانشر من هنا.</p>}
+    {result.publishedCount?.value===0&&<p className="rounded-xl border border-line p-3 text-sm dark:border-night-line">مفيش تعديلات منشورة من اللوحة لسه. ده مش معناه إن الدليل فاضي: الدليل المدمج في التطبيق شغال زي ما هو. لو عايز تضيف أو تصحح سجل، افتح سجل جديد أو راجع اقتراح من الرادار، سجّل المصدر وتاريخ المراجعة، وانشر من هنا.</p>}
     <Card title="استيراد دفعة للمراجعة">
       <div className="space-y-2">
         <label className="grid gap-1 text-sm">سجلات JSON<textarea dir="ltr" rows={4} maxLength={16000} className={inputCls} value={batchText} onChange={event=>{setBatchText(event.target.value);setBatchPreview(null)}}/></label>
-        <div className="flex flex-wrap gap-2"><Button onClick={()=>{if(!batchText.trim()||window.confirm('تستبدل مسودة الدفعة بالمراجع المرشحة؟')){setBatchText(JSON.stringify(PRODUCT_REVIEW_LEADS,null,2));setBatchPreview(null)}}}>حمّل مراجع البحث المرشحة</Button><Button onClick={inspectBatch}>معاينة الدفعة</Button><Button disabled={busy||!batchPreview} onClick={stageBatch}>حفظ في Radar</Button></div>
+        <div className="flex flex-wrap gap-2"><Button onClick={()=>{if(!batchText.trim()||window.confirm('تستبدل مسودة الدفعة بالمراجع المرشحة؟')){setBatchText(JSON.stringify(PRODUCT_REVIEW_LEADS,null,2));setBatchPreview(null)}}}>حمّل مراجع البحث المرشحة</Button><Button onClick={inspectBatch}>معاينة الدفعة</Button><Button disabled={busy||!batchPreview} onClick={stageBatch}>حفظ في الرادار</Button></div>
         {batchPreview&&<ul className="space-y-1">{batchPreview.map(row=><li key={row.key} className="break-words text-sm">{row.name} · <a href={row.source} target="_blank" rel="noreferrer" className="underline">المصدر المرشح</a></li>)}</ul>}
       </div>
     </Card>
@@ -187,7 +190,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       </label>)}</div>
       <Button disabled={busy||criteria===undefined} onClick={publishCriteria}>نشر المعايير وإعادة السجلات للمراجعة</Button>
     </Card>}
-    <Card title="اقتراحات Radar"><p className="text-xs">ترتيب ثابت بالهوية، 50 في الدفعة، مش الأحدث. محمّل {suggestions.length} اقتراح. الدفعات قراءة متغيرة مش لقطة ثابتة، تحديث القائمة بيرجع لأول دفعة. العدد فوق من الخادم مستقل عن الدفعات المحمّلة.</p>
+    <Card title="اقتراحات الرادار"><p className="text-xs">ترتيب ثابت بالهوية، 50 في الدفعة، مش الأحدث. {readLanded(result.pending?.state)?`محمّل ${suggestions.length} اقتراح.`:'عدد الاقتراحات المحمّلة مش معروف لأن القراءة ما اكتملتش.'} الدفعات قراءة متغيرة مش لقطة ثابتة، تحديث القائمة بيرجع لأول دفعة. العدد فوق من الخادم مستقل عن الدفعات المحمّلة.</p>
       <p role="status" className="text-sm">{result.pending ? sourceMessage(result.pending.state) || (!suggestions.length?'مفيش اقتراحات مستنية المراجعة ضمن النتائج.':''):'جاري التحميل…'}</p>
       <ul className="space-y-2">{suggestions.map(row=><li key={row.id} className="flex flex-wrap items-center gap-2 text-sm">
         <span className="min-w-0 break-words font-bold">{row.title}</span>
@@ -197,7 +200,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       {pendingBusy&&<p role="status">جاري تحميل دفعة الاقتراحات…</p>}{pendingMore&&<Button disabled={busy||pendingBusy} onClick={()=>pageSuggestions(true)}>تحميل 50 اقتراح منتج آخر</Button>}
     </Card>
     <Card title="السجلات">
-      <p className="text-xs leading-6">50 سجل بالهوية في الصفحة، مش ترتيب الأحدث. الصفحة الحالية {pageNumber}، محمّل فيها {products.length} سجل فقط. العدد المنشور فوق مستقل عن الصفحة. التحديث بيرجع لأول صفحة، ومش معناه إنك شفت كل الدليل.</p>
+      <p className="text-xs leading-6">50 سجل بالهوية في الصفحة، مش ترتيب الأحدث. الصفحة الحالية {pageNumber}، {readLanded(result.products?.state)?`محمّل فيها ${products.length} سجل فقط.`:'وعدد السجلات المحمّلة فيها مش معروف لأن القراءة ما اكتملتش.'} العدد المنشور فوق مستقل عن الصفحة. التحديث بيرجع لأول صفحة، ومش معناه إنك شفت كل الدليل.</p>
       <CatalogExactLookup key={JSON.stringify(draft)} collectionName="products" disabled={busy||listBusy||imageBusy||preview} renderResult={row=>{const value=productLookupRecord(row);return <><p className="break-words text-sm font-bold">{productLookupLabel(row.data)}</p>{value?<Button disabled={busy||listBusy} onClick={()=>{if(abandon())pick(value)}}>فتح المنتج للمراجعة</Button>:<p className="text-xs text-amber-800 dark:text-amber-200">السجل بصيغة غير مدعومة للمحرر. لم يتم تغييره أو إضافة قيم بديلة.</p>}</>}}/>
 
       <p role="status" className="text-sm">{result.products ? sourceMessage(result.products.state):'جاري التحميل…'}</p>
@@ -235,7 +238,7 @@ export default function AdminProducts({ canSetCriteria=false, canClearWatchers =
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         <Button disabled={busy||imageBusy} onClick={()=>{setPreview(true);setReviewed(false)}}>معاينة</Button>
-        {draft.listed&&<Button disabled={busy} onClick={()=>{if(window.confirm('إخفاء المنتج مع الاحتفاظ بتاريخه؟\n الاسم: '+(draft.name||draft.nameEn||'بدون اسم')+'\n الهوية: '+draft.id+'\n التصنيف المسجل: '+draft.classification+'\n إلغاء بدون أي تغيير.'))send('product_unpublish')}}>إيقاف عرض المنتج</Button>}
+        {draft.listed&&<Button disabled={busy} onClick={()=>{if(window.confirm('إخفاء المنتج مع الاحتفاظ بتاريخه؟\n الاسم: '+(draft.name||draft.nameEn||'بدون اسم')+'\n الهوية: '+draft.id+'\n التصنيف المسجل: '+(CLASSIFICATION_LABELS[draft.classification]||'غير معروف')+'\n إلغاء بدون أي تغيير.'))send('product_unpublish')}}>إيقاف عرض المنتج</Button>}
         {suggestion&&<Button disabled={busy} onClick={()=>{if(window.confirm('ترفض الاقتراح ده؟'))send('product_reject')}}>رفض الاقتراح</Button>}
       </div>
       {preview&&(normalized?<div className="mt-3 space-y-2 rounded-xl bg-paper p-3 dark:bg-night">
