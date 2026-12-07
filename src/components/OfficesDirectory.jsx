@@ -1,6 +1,9 @@
 import {useState,useMemo} from 'react'
 import {isValidHttpsUrl} from '../utils/dataValidation'
 import {OFFICE_CATS_BY_SERVICE,HIDDEN_OFFICE_CATS} from '../utils/officeCats'
+import {usePublishedConfig} from '../utils/publishedConfig'
+import {normalizeAppContent} from '../utils/appContent'
+import {uiTextMap} from '../utils/uiText'
 
 // Offices we have no map pin for. Plain list by governorate (or tax region), with the source and its date on every row.
 const CAT_LABEL={civil:'سجلات مدنية',traffic:'مرور',tax:'مأموريات ضرائب',courts:'محاكم'}
@@ -8,6 +11,7 @@ const dmy=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?`
 
 export default function OfficesDirectory({id}){
   const cat0=OFFICE_CATS_BY_SERVICE[id],cat=HIDDEN_OFFICE_CATS.includes(cat0)?undefined:cat0
+  const tx=uiTextMap(usePublishedConfig('appContent',normalizeAppContent))
   const [rows,setRows]=useState(null)
   const [err,setErr]=useState(false)
   const [group,setGroup]=useState('')
@@ -20,13 +24,13 @@ export default function OfficesDirectory({id}){
   if(!cat)return null
   return <details data-testid="offices-directory" onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
     <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{CAT_LABEL[cat]} في باقي المحافظات (قائمة بدون خريطة)</summary>
-    {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">القائمة ما اتحمّلتش. جرّب تاني.</p>}
-    {!rows&&!err&&<p role="status" className="mt-2 text-slate-500">جاري التحميل…</p>}
+    {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">{tx('offices-load-error')}</p>}
+    {!rows&&!err&&<p role="status" className="mt-2 text-slate-500">{tx('offices-loading')}</p>}
     {rows&&<div className="mt-2 space-y-2">
       <p className="leading-6 text-slate-500 dark:text-slate-400">مكاتب مؤكدة من مصدر رسمي أو من مصدرين. مفيش لها موقع على الخريطة، وبعضها من غير مواعيد أو تليفون. راجع المكتب قبل ما تروح.</p>
       <div className="grid grid-cols-2 gap-2">
-        <select aria-label={cat==='tax'?'المنطقة الضريبية':'المحافظة'} value={group} onChange={e=>setGroup(e.target.value)} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"><option value="">{cat==='tax'?'المنطقة':'المحافظة'}</option>{groups.map(g=><option key={g} value={g}>{g}</option>)}</select>
-        <input aria-label="ابحث بالاسم أو العنوان" placeholder="ابحث" value={q} onChange={e=>setQ(e.target.value)} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"/>
+        <select aria-label={cat==='tax'?tx('offices-region-label'):tx('offices-governorate-label')} value={group} onChange={e=>setGroup(e.target.value)} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"><option value="">{cat==='tax'?tx('offices-all-regions'):tx('offices-all-governorates')}</option>{groups.map(g=><option key={g} value={g}>{g}</option>)}</select>
+        <input aria-label={tx('offices-search-label')} placeholder={tx('offices-search-placeholder')} value={q} onChange={e=>setQ(e.target.value)} className="min-h-11 rounded-xl border border-slate-300 bg-white px-2 dark:border-night-line dark:bg-night"/>
       </div>
       <p className="text-slate-500 dark:text-slate-400"><bdi className="rf-num">{shown.length}</bdi> من <bdi className="rf-num">{mine.length}</bdi></p>
       <ul className="max-h-[60vh] space-y-2 overflow-y-auto">
@@ -40,7 +44,7 @@ export default function OfficesDirectory({id}){
         </li>)}
       </ul>
       {shown.length>60&&<button type="button" onClick={()=>setShowAll(v=>!v)} className="min-h-11 w-full rounded-xl border border-slate-300 py-2 font-bold text-brand dark:border-night-line">{showAll?'اعرض أول 60 بس':`عرض باقي النتائج (${shown.length-60})`}</button>}
-      {!shown.length&&<p className="text-slate-500">مفيش نتائج.</p>}
+      {!shown.length&&<p className="text-slate-500">{tx('offices-no-results')}</p>}
     </div>}
   </details>
 }

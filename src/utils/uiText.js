@@ -108,7 +108,16 @@ export const UI_TEXT = Object.freeze({
   'places-route': 'ابدأ المسار',
   'places-search-map': 'ابحث في الخريطة',
   'places-search-name': 'ابحث بالاسم والعنوان',
-  'places-website': 'الموقع'
+  'places-website': 'الموقع',
+  'offices-load-error': 'القائمة ما اتحمّلتش. جرّب تاني.',
+  'offices-loading': 'جاري التحميل…',
+  'offices-region-label': 'المنطقة الضريبية',
+  'offices-governorate-label': 'المحافظة',
+  'offices-all-regions': 'المنطقة',
+  'offices-all-governorates': 'المحافظة',
+  'offices-search-label': 'ابحث بالاسم أو العنوان',
+  'offices-search-placeholder': 'ابحث',
+  'offices-no-results': 'مفيش نتائج.'
 })
 export const uiTextKeys = Object.keys(UI_TEXT)
 export const uiTextMax = key => Object.hasOwn(UI_TEXT, key) ? UI_TEXT[key].length : 0

@@ -24,6 +24,9 @@ export default function Places({id}){
   const [locBusy,setLocBusy]=useState(false)
   const [locErr,setLocErr]=useState('')
   const [showAll,setShowAll]=useState(false)
+  // «الكل» is not a chip label. The state starts on it and the filter below compares against it,
+  // so a dashboard edit would leave the comparison looking for a string nothing can produce.
+  // A sentinel value stays in code; the governorate chips themselves come from the data.
   const [gov,setGov]=useState('الكل')
   const [eveOnly,setEveOnly]=useState(false)
   const [favOnly,setFavOnly]=useState(false)
