@@ -17,16 +17,16 @@ export default function AdminBrandReference() {
   const [published, setPublished] = useState([]), [version, setVersion] = useState(null)
   const [text, setText] = useState(''), [removed, setRemoved] = useState([])
   const [parsed, setParsed] = useState(null), [message, setMessage] = useState('')
-  const [review, setReview] = useState(null), [reviewError, setReviewError] = useState(''), [busy, setBusy] = useState(false), [loading, setLoading] = useState(true)
+  const [review, setReview] = useState(null), [reviewError, setReviewError] = useState(''), [busy, setBusy] = useState(false), [loading, setLoading] = useState(true), [readFailed, setReadFailed] = useState(false)
   const lock = useRef(false)
   const load = async () => {
-    setLoading(true); setVersion(null)
+    setLoading(true); setVersion(null); setReadFailed(false); setMessage('')
     try {
       const snap = await getDocFromServer(doc(db, 'settings', 'brandReference'))
       const normalized = normalizeBrandOverlay(snap.exists() ? snap.data() : null)
-      if (!normalized) { setMessage('الإصدار المنشور مش صالح. النشر مقفول لحد ما يتصلح.'); return }
+      if (!normalized) { setReadFailed(true); setMessage('الإصدار المنشور مش صالح. النشر مقفول لحد ما يتصلح.'); return }
       setPublished(normalized.rows); setVersion(snap.data()?.version || '')
-    } catch { setMessage('تعذر تحميل الإعدادات المنشورة. النشر مقفول.') } finally { setLoading(false) }
+    } catch { setReadFailed(true); setMessage('تعذر تحميل الإعدادات المنشورة. النشر مقفول.') } finally { setLoading(false) }
   }
   useEffect(() => { load() }, [])
   const preview = () => { setMessage(''); setReview(null); setParsed(parseBrandRows(text)) }
@@ -62,10 +62,11 @@ export default function AdminBrandReference() {
       {diff.length > 0 && <table className="mt-3 w-full text-start text-xs" aria-label="معاينة"><thead><tr><th>العلامة</th><th>الشركة</th><th>الحكم</th><th>الحالة</th></tr></thead><tbody>{diff.map(({ row, before, status }) => <tr key={row.brand}><td>{row.brand}</td><td>{row.company}</td><td>{verdictWord(row)}{before && before.tier !== row.tier ? ` (كان: ${verdictWord(before)})` : ''}</td><td>{statusLabel[status]}</td></tr>)}</tbody></table>}
       {message && <p role="status" className="mt-3 text-sm">{message}</p>}
     </Card>
-    <Card title={`الصفوف المنشورة من الداشبورد (${published.length})`}>
+    <Card title={loading || readFailed ? 'الصفوف المنشورة من الداشبورد' : `الصفوف المنشورة من الداشبورد (${published.length})`}>
+      {readFailed && <p role="alert" className="text-sm">القراءة فشلت، فمش معروف كام صف منشور. اضغط «تحديث» وجرّب تاني.</p>}
       {loading && <p role="status">جاري التحميل…</p>}
       {!loading && version ? <p className="text-xs text-slate-600">النسخة المنشورة الحالية: <bdi dir="ltr">{version}</bdi></p> : null}
-      {!loading && !published.length && <p className="text-sm">مفيش صفوف منشورة. القائمة المدمجة في التطبيق هي المعتمدة.</p>}
+      {!loading && !readFailed && !published.length && <p className="text-sm">مفيش صفوف منشورة. القائمة المدمجة في التطبيق هي المعتمدة.</p>}
       {published.map(row => { const key = canonicalBrandKey(row.brand), off = removed.includes(key); return <label key={key} className="flex items-center gap-2 py-1 text-sm accent-brand"><input type="checkbox" checked={off} onChange={e => setRemoved(old => e.target.checked ? [...old, key] : old.filter(k => k !== key))} /><span className={off ? 'line-through' : ''}>{row.brand} · {verdictWord(row)} · {row.checkedAt}</span>{off && <span className="text-xs">هيتشال عند النشر</span>}</label> })}
     </Card>
     <ConfirmModal open={!!review} title="مراجعة نشر قائمة المقاطعة" confirmText="تأكيد النشر" confirmDisabled={busy || !!reviewError} cancelDisabled={busy} error={reviewError} onCancel={() => { if (!busy) setReview(null) }} onConfirm={publish}
