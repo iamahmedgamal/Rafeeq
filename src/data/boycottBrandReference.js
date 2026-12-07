@@ -665,7 +665,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX122-002',
     brand: 'Imodium',
-    company: 'Kenvue (US - Imodium in Kenvue\'s own brand stable)',
+    company: 'Kimberly-Clark Corporation (US, Delaware) - Imodium is a Kenvue brand, and Kimberly-Clark completed its acquisition of Kenvue on 2 November 2026 (formerly: Kenvue (US - Imodium in Kenvue\'s own brand stable))',
     tier: 'us-parent-rule',
     source: 'https://eldawaelmasry.com/product/%d8%a7%d9%8a%d9%85%d9%88%d8%af%d9%8a%d9%88%d9%85-6-%d9%83%d8%a8%d8%b3%d9%88%d9%84/',
     checkedAt: '2026-12-05',
@@ -2192,7 +2192,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX153-003',
     brand: 'Benadryl',
-    company: 'Kenvue (US)',
+    company: 'Kimberly-Clark Corporation (US, Delaware) - Benadryl is a Kenvue brand, and Kimberly-Clark completed its acquisition of Kenvue on 2 November 2026 (formerly: Kenvue (US))',
     tier: 'us-parent-rule',
     source: 'https://www.kenvue.com/',
     checkedAt: '2026-12-05',
@@ -15125,7 +15125,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX57-002',
     brand: 'Johnson\'s Baby',
-    company: 'Kenvue Inc.',
+    company: 'Kimberly-Clark Corporation (US, Delaware) - Johnson\'s Baby is a Kenvue brand, and Kimberly-Clark completed its acquisition of Kenvue on 2 November 2026 (formerly: Kenvue Inc.)',
     tier: 'us-parent-rule',
     source: 'https://www.kenvuebrands.com/il',
     checkedAt: '2026-12-05',
@@ -15135,7 +15135,7 @@ export const BOYCOTT_BRAND_REFERENCE = [
   {
     id: 'BX57-005',
     brand: 'Aveeno',
-    company: 'Kenvue Inc.',
+    company: 'Kimberly-Clark Corporation (US, Delaware) - Aveeno is a Kenvue brand, and Kimberly-Clark completed its acquisition of Kenvue on 2 November 2026 (formerly: Kenvue Inc.)',
     tier: 'us-parent-rule',
     source: 'https://www.kenvuebrands.com/il',
     checkedAt: '2026-12-05',
