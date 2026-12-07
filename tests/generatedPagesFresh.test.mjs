@@ -6,11 +6,9 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// The committed pages under public/ are generated from src/data/services.js. Nothing rebuilt them on a data
-// commit, so the site kept printing facts the app had already corrected, and every test still passed because
-// each one read whichever side it was written for. This test regenerates into a temp directory and compares,
-// so a data change that never reached the site fails here instead of shipping a public page that disagrees
-// with the app.
+// The committed pages under public/ are generated from the same three generators used by check:generated.
+// This test regenerates into a temp directory and compares, so any generated page owned by any generator
+// fails here if the committed version disagrees.
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 const walk = dir => {
@@ -27,8 +25,11 @@ test('the committed public pages match a fresh generator run', () => {
   const tmp = mkdtempSync(path.join(tmpdir(), 'rfq-seo-'))
   try {
     mkdirSync(path.join(tmp, 'public'), { recursive: true })
-    const run = spawnSync(process.execPath, [path.join(repo, 'scripts/gen-seo.mjs')], { cwd: tmp, encoding: 'utf8' })
-    assert.equal(run.status, 0, 'the generator itself failed: ' + (run.stderr || run.stdout))
+    const generators = ['scripts/gen-seo.mjs', 'scripts/gen-government-sources.mjs', 'scripts/gen-transit-pages.mjs']
+    for (const generator of generators) {
+      const run = spawnSync(process.execPath, [path.join(repo, generator)], { cwd: tmp, encoding: 'utf8' })
+      assert.equal(run.status, 0, `${generator} failed: ` + (run.stderr || run.stdout))
+    }
     const generated = walk(path.join(tmp, 'public'))
     assert.ok(generated.length > 100, 'the generator produced almost nothing: ' + generated.length + ' files')
     const stale = []
@@ -46,7 +47,7 @@ test('the committed public pages match a fresh generator run', () => {
       if (!entry.isDirectory()) continue
       if (!fresh.has(path.join('services', entry.name, 'index.html'))) stale.push(path.join('services', entry.name, 'index.html') + ' (no longer generated)')
     }
-    assert.deepEqual(stale, [], 'public/ is out of date with src/data/services.js. Run npm run seo and commit the output. Stale: ' + stale.join(', '))
+    assert.deepEqual(stale, [], 'public/ is out of date with the generators used by check:generated. Run the relevant generator and commit the output. Stale: ' + stale.join(', '))
   } finally {
     rmSync(tmp, { recursive: true, force: true })
   }
