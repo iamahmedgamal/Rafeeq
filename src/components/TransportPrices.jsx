@@ -104,7 +104,7 @@ export default function TransportPrices({kind}){
       </label>}
       <div className="grid grid-cols-2 gap-2">
         <select aria-label="من" value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">من</option>{origins.map(x=><option key={x.origin} value={x.origin}>{x.origin}</option>)}</select>
-        <select aria-label="إلى" value={to} onChange={e=>{setTo(e.target.value);setLimit(PAGE)}} className={sel} disabled={!from||!rows}><option value="">إلى</option>{tos.map(x=><option key={x} value={x}>{x}</option>)}</select>
+        <select aria-label="إلى" value={to} onChange={e=>{setTo(e.target.value);setLimit(PAGE)}} className={sel} disabled={!from||!rows}><option value="">{from&&!rows?'جاري تحميل الوجهات…':'إلى'}</option>{tos.map(x=><option key={x} value={x}>{x}</option>)}</select>
       </div>
       {entry&&rowsErr&&<p role="alert" className="text-rose-700 dark:text-rose-300">أسعار الخط ده ما اتحمّلتش. جرّب تاني.</p>}
       {entry&&!rows&&!rowsErr&&<p role="status" className="text-slate-500">جاري تحميل أسعار الخط…</p>}
