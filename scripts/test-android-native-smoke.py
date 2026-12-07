@@ -34,7 +34,7 @@ dump_budget_remaining=180.0
 diagnostic_warnings=[]
 provider_restarts=0
 
-def adb(*args,check=True,timeout=35):
+def adb(*args,check=True,timeout=60):
  return subprocess.run(['adb',*args],capture_output=True,check=check,timeout=timeout).stdout.decode('utf-8',errors='replace').strip()
 
 def bounds(node):
@@ -77,7 +77,7 @@ def dump_tree(name):
    accessibility_disabled=True;diagnostic_warnings.append('Accessibility dump budget exhausted; remaining captures are unverified screenshots');return None
   started=time.monotonic()
   try:
-   res=subprocess.run(['adb','shell','uiautomator','dump',remote],capture_output=True,timeout=min(15 if attempt==0 else 30,max(1,int(dump_budget_remaining))))
+   res=subprocess.run(['adb','shell','uiautomator','dump',remote],capture_output=True,timeout=min(60,max(1,int(dump_budget_remaining))))
    ok=res.returncode==0 and b'dumped to' in res.stdout
   except subprocess.TimeoutExpired:
    ok=False
@@ -97,7 +97,7 @@ def dump_tree(name):
  return None
 
 def capture(name,with_tree=True):
- image=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,check=True,timeout=20).stdout
+ image=subprocess.run(['adb','exec-out','screencap','-p'],capture_output=True,check=True,timeout=60).stdout
  assert image.startswith(b'\x89PNG\r\n\x1a\n');(out/(name+'.png')).write_bytes(image)
  return dump_tree(name) if with_tree else None
 
@@ -190,15 +190,59 @@ def find_card(root,label):
 
 results=[];errors=[];product_regression=[]
 isolation_before=False;isolation_after=False;cold_launched=False
+FIREWALL_BINARIES=('iptables','ip6tables')
+FIREWALL_RULE=('OUTPUT','!','-o','lo','-j','REJECT')
+FIREWALL_RULE_TEXT='-A OUTPUT ! -o lo -j REJECT'
+def firewall_check(binary):
+ res=subprocess.run(['adb','shell',binary,'-C',*FIREWALL_RULE],capture_output=True,timeout=60)
+ return res.returncode==0
+
+def firewall_diagnostics(stage,missing,failed=False):
+ target=errors if failed else diagnostic_warnings
+ for binary in missing:
+  target.append(f'{stage}: missing required rule in {binary}: {FIREWALL_RULE_TEXT}')
+ for binary in FIREWALL_BINARIES:
+  res=subprocess.run(['adb','shell',binary,'-S'],capture_output=True,timeout=60)
+  output=(res.stdout or b'').decode('utf-8',errors='replace')
+  stderr=(res.stderr or b'').decode('utf-8',errors='replace')
+  details=f'exit={res.returncode}\n{output}'
+  if stderr:details+='\nstderr:\n'+stderr
+  (out/f'{stage}-{binary}-S.txt').write_text(details)
+  target.append(f'{stage}: captured full {binary} -S output (exit {res.returncode}) in {stage}-{binary}-S.txt')
+
+def install_and_verify_firewall():
+ missing=[]
+ for binary in FIREWALL_BINARIES:
+  install=subprocess.run(['adb','shell',binary,'-I','OUTPUT','1','!','-o','lo','-j','REJECT'],capture_output=True,timeout=60)
+  if install.returncode!=0:diagnostic_warnings.append(f'isolation install returned {install.returncode} for {binary}: {install.stderr.decode("utf-8",errors="replace")}')
+  if install.returncode!=0 or not firewall_check(binary):missing.append(binary)
+ if missing:
+  firewall_diagnostics('isolation-install-first-check',missing)
+  for binary in missing:
+   retry=subprocess.run(['adb','shell',binary,'-I','OUTPUT','1','!','-o','lo','-j','REJECT'],capture_output=True,timeout=60)
+   if retry.returncode!=0:diagnostic_warnings.append(f'isolation retry install returned {retry.returncode} for {binary}: {retry.stderr.decode("utf-8",errors="replace")}')
+  still_missing=[binary for binary in missing if not firewall_check(binary)]
+  if still_missing:
+   firewall_diagnostics('isolation-install-retry-failed',still_missing,failed=True)
+   raise RuntimeError('firewall rule missing after one install retry: '+', '.join(still_missing))
+ for binary in FIREWALL_BINARIES:
+  rules=subprocess.run(['adb','shell',binary+'-save'],capture_output=True,timeout=60).stdout.decode('utf-8',errors='replace')
+  if FIREWALL_RULE_TEXT not in rules:
+   firewall_diagnostics('isolation-install-save-check',[binary],failed=True)
+   raise RuntimeError('firewall save output does not contain required rule: '+binary)
+  (out/(binary+'-rules.txt')).write_text(rules)
+
+def verify_firewall_after():
+ missing=[binary for binary in FIREWALL_BINARIES if not firewall_check(binary)]
+ if missing:
+  firewall_diagnostics('isolation-final-check',missing,failed=True)
+  raise RuntimeError('required firewall rule missing at final check: '+', '.join(missing))
+
 try:
  adb('shell','am','force-stop',package)
  adb('shell','svc','wifi','disable');adb('shell','svc','data','disable');adb('shell','cmd','connectivity','airplane-mode','enable')
  assert adb('shell','id','-u')=='0','Rooted disposable emulator required'
- for binary in ['iptables','ip6tables']:
-  adb('shell',binary,'-I','OUTPUT','1','!','-o','lo','-j','REJECT')
-  adb('shell',binary,'-C','OUTPUT','!','-o','lo','-j','REJECT')
-  rules=adb('shell',binary+'-save');assert '-A OUTPUT ! -o lo -j REJECT' in rules
-  (out/(binary+'-rules.txt')).write_text(rules)
+ install_and_verify_firewall()
  isolation_before=True
  for k in ('window_animation_scale','transition_animation_scale','animator_duration_scale'):
   adb('shell','settings','put','global',k,'0')
@@ -282,7 +326,7 @@ except Exception as e:
  except Exception:pass
 finally:
  try:
-  for binary in ['iptables','ip6tables']:adb('shell',binary,'-C','OUTPUT','!','-o','lo','-j','REJECT')
+  verify_firewall_after()
   isolation_after=True
  except Exception as e:
   errors.append('Final isolation check failed: '+type(e).__name__)

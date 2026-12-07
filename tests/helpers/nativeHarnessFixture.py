@@ -3,7 +3,7 @@ import json,os,re,runpy,subprocess,sys,time
 from pathlib import Path
 script,mode,target=sys.argv[1:]
 os.environ['RUNNER_TEMP']=target
-state={'page':'home','started':False,'checks':0,'dumps':0,'starts':0}
+state={'page':'home','started':False,'checks':0,'dumps':0,'starts':0,'inserts':0}
 # The simulated UI has to say what the real one says, so both labels are read from the app source the same way
 # scripts/test-android-native-smoke.py reads them. A copy change must not leave the fixture behind.
 repo=Path(script).resolve().parent.parent
@@ -40,7 +40,12 @@ def fake_run(cmd,**kw):
  elif a[:4]==['shell','input','keyevent','4']:state['page']='home'
  elif a[:2]==['shell','pidof']:s='' if mode in ['provider-death','generic-death'] and state['starts']==1 else '1234' if state['started'] else ''
  elif a[:1]==['logcat'] and mode=='provider-death':s='ActivityManager: Killing 4239:eg.rafeeq.app/u0a193 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent'
+ elif len(a)>2 and a[1] in ['iptables','ip6tables'] and a[2]=='-I':
+  state['inserts']+=1
+  if mode=='install-race' and state['inserts']==1:rc=1
  elif a[:2] in [['shell','iptables-save'],['shell','ip6tables-save']]:s='-A OUTPUT ! -o lo -j REJECT'
+ elif len(a)>2 and a[1] in ['iptables','ip6tables'] and a[2]=='-S':s='-P OUTPUT ACCEPT\n-A OUTPUT ! -o lo -j REJECT'
+ elif len(a)>2 and a[1] in ['iptables','ip6tables'] and a[2]=='-save':s='-A OUTPUT ! -o lo -j REJECT'
  elif len(a)>2 and a[1] in ['iptables','ip6tables'] and a[2]=='-C':
   state['checks']+=1
   if mode=='post-isolation-failure' and state['checks']>2:rc=1
