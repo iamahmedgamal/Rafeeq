@@ -2,6 +2,8 @@
 // the length cap: the layout was built for this sentence, so a dashboard value may only ever be shorter than it.
 // A key that is not listed here cannot be overridden, which keeps a typo in the dashboard from creating a string
 // nobody reads.
+import { HEALTH_FEATURES } from './features.js'
+
 export const UI_TEXT = Object.freeze({
   'report-rate-section': 'قيّم أو بلّغ',
   'report-rate-button': 'قيّم رفيق',
@@ -132,7 +134,7 @@ export const UI_TEXT = Object.freeze({
   'family-sections-label': 'أقسام متابعة الأسرة',
   'family-tab-vaccines': 'التطعيمات',
   'family-tab-meds': 'الأدوية والجرعات',
-  'family-tab-vitals': 'قراءاتي',
+  'family-tab-vitals': HEALTH_FEATURES ? 'قراءاتي' : '',
   'family-tab-emergency': 'طوارئ',
   'family-tab-fever': 'سجل الحرارة',
   'family-tab-growth': 'النمو',
