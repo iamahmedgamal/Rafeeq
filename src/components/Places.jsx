@@ -1,5 +1,6 @@
 import {createPortal} from 'react-dom'
 import {usePublishedConfig} from '../utils/publishedConfig'
+import {uiTextMap} from '../utils/uiText'
 import {normalizeAppContent} from '../utils/appContent'
 import {mergePlaceOverrides} from '../utils/placeContent'
 import {useEffect,useState,useMemo} from 'react'
@@ -16,6 +17,7 @@ import CatalogEvidence from './ui/CatalogEvidence'
 import {MapPin,Phone,ExternalLink,X} from 'lucide-react'
 export default function Places({id}){
   const content=usePublishedConfig('appContent',normalizeAppContent)
+  const tx=uiTextMap(content)
   const list=useMemo(()=>mergePlaceOverrides(PLACES_BY_SERVICE[id]||[],content.items,id),[id,content.items])
   const [nearestValue,setNearest]=useState(null)
   const nearest=nearestValue?nearestPlace(list,nearestValue.lat,nearestValue.lng):null
@@ -51,7 +53,7 @@ export default function Places({id}){
     const res=await getCurrentCoords()
     if(!res.ok){setLocErr(res.error);setLocBusy(false);return}
     const best=nearestPlace(list,res.lat,res.lng)
-    if(!best){setLocErr('مفيش إحداثيات صالحة للمقارنة في الدليل ده. ابحث بالاسم والعنوان.');setLocBusy(false);return}
+    if(!best){setLocErr(tx('places-locate-error'));setLocBusy(false);return}
     setNearest({lat:res.lat,lng:res.lng});setLocBusy(false)
   }
 
@@ -67,19 +69,19 @@ export default function Places({id}){
   return <div className="space-y-2.5">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <button onClick={locate} disabled={locBusy} className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white active:scale-[0.98] transition-transform">
-        <MapPin size={14}/>{locBusy?'بنحدد موقعك...':'أقرب مكتب ليا'}
+        <MapPin size={14}/>{locBusy?tx('places-locating'):tx('places-nearest-button')}
       </button>
     </div>
     {locErr&&<p className="rounded-xl bg-amber-50 p-2.5 text-xs font-semibold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">{locErr}</p>}
     {nearest&&<div className="flex flex-col items-stretch gap-2 rounded-xl border border-emerald/40 sm:flex-row sm:items-center sm:justify-between bg-emerald/10 p-2.5 text-xs">
       <div><p className="font-bold">{nearest.p.name} ({nearest.km.toFixed(1)} كم خط مستقيم تقريبًا)</p><p className="text-slate-600 dark:text-slate-300">{nearest.p.hours} · <span className="text-amber-700 dark:text-amber-200">دبوس المكتب ومواعيده محتاجين تأكيد، مش تقدير لوقت القيادة</span></p>{textEvidence(nearest.p)}</div>
-      <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{placePinVerified(nearest.p)?'ابدأ المسار':'ابحث في الخريطة'}</a>
+      <a className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-brand px-3 py-2 font-bold text-white" href={placeMapUrl(nearest.p)} target="_blank" rel="noreferrer"><MapPin size={13}/>{placePinVerified(nearest.p)?tx('places-route'):tx('places-search-map')}</a>
     </div>}
-    {list.length>1&&<button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?'إخفاء باقي الفروع':`كل المكاتب (${list.length})`}</button>}
+    {list.length>1&&<button onClick={()=>{haptic(6);setShowAll(v=>!v)}} className="text-xs font-bold text-brand underline dark:text-mint">{showAll?tx('places-hide-branches'):`كل المكاتب (${list.length})`}</button>}
     {!!list.length&&<div className="space-y-2">
       {list.length>1&&<div className="flex flex-wrap gap-1.5">
         {govs.map(g=><button key={g} onClick={()=>{haptic(6);setGov(g)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(gov===g?'bg-nile text-white dark:bg-brand':'bg-white text-slate-600 dark:bg-night-2 dark:text-slate-300')}>{g}</button>)}
-        <button onClick={()=>{haptic(6);setEveOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(eveOnly?'bg-amber-600 text-white':'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300')}>فترة مسائية</button>
+        <button onClick={()=>{haptic(6);setEveOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(eveOnly?'bg-amber-600 text-white':'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300')}>{tx('places-evening-filter')}</button>
         <button onClick={()=>{haptic(6);setFavOnly(v=>!v)}} className={'rounded-full px-2.5 py-1 text-xs font-bold transition-colors '+(favOnly?'bg-brand text-white':'bg-mint-wash text-brand dark:bg-night-2 dark:text-mint')}>⭐ المفضلة ({favPlaces.length})</button>
       </div>}
       <div className="space-y-1.5">
@@ -90,14 +92,14 @@ export default function Places({id}){
               <div className="flex flex-wrap items-center gap-1.5">
                 <p className="text-xs font-bold">{p.name}</p>
                 <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">المواعيد غير مؤكدة، اتصل قبل الزيارة</span>
-                {st.isEvening&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">مسائي</span>}
+                {st.isEvening&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">{tx('places-evening-badge')}</span>}
               </div>
               <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 truncate">{p.hours}</p>
             </div>
-            <span className="mt-0.5 shrink-0 self-start rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-night dark:text-mint">التفاصيل</span>
+            <span className="mt-0.5 shrink-0 self-start rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-night dark:text-mint">{tx('places-details')}</span>
           </div>
         })}
-        {!filteredList.length&&<p className="text-xs text-slate-500 py-2">لا توجد فروع مطابقة للفلتر الحالي.</p>}
+        {!filteredList.length&&<p className="text-xs text-slate-500 py-2">{tx('places-no-match')}</p>}
       </div>
     </div>}
     <p className="text-xs text-slate-500 dark:text-slate-400">المسافة خط مستقيم تقريبي، اتصل بالمكتب قبل ما تتحرك.</p>
@@ -110,19 +112,19 @@ export default function Places({id}){
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{getGovernorate(sheet.name)}</span>
             <h4 className="mt-1.5 text-sm font-extrabold text-nile dark:text-white">{sheet.name}</h4>
           </div>
-          <button onClick={()=>setSheet(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700" aria-label="إغلاق"><X size={16}/></button>
+          <button onClick={()=>setSheet(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-slate-700" aria-label={tx('places-close')}><X size={16}/></button>
         </div>
         {sheet.address&&<p className="text-xs">العنوان: {sheet.address}</p>}
         {sheet.coordinateNote&&<p data-testid="place-coordinate-note" className="text-xs leading-5 text-amber-800 dark:text-amber-200">{sheet.coordinateNote}</p>}
         <p className="text-xs text-slate-600 dark:text-slate-300">المواعيد الواردة في الدليل، مش حالة تشغيل حية: {latinDigits(sheet.hours)}</p><p className="text-xs text-amber-800 dark:text-amber-200">{placePinVerified(sheet)?'دبوس الإحداثيات له مصدر وتاريخ مستقلان. باقي الحقول مش مؤكدة تلقائيًا.':'الإحداثيات تقريبية وغير مؤكدة. البحث بالاسم والعنوان، مش توجيه مباشر للدبوس.'}</p>
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-paper px-3 py-2 text-xs dark:bg-night">
           <div><CatalogEvidence record={sheet}/>{textEvidence(sheet)}</div>
-          <button type="button" onClick={e=>toggleFavPlace(e,sheet)} className="font-extrabold text-amber-600 dark:text-brass">{placeIsFavorite(sheet)?'★ محفوظ في المفضلة':'☆ حفظ في المفضلة'}</button>
+          <button type="button" onClick={e=>toggleFavPlace(e,sheet)} className="font-extrabold text-amber-600 dark:text-brass">{placeIsFavorite(sheet)?tx('places-fav-on'):tx('places-fav-off')}</button>
         </div>
         <div className="flex flex-wrap gap-2 pt-1">
           {telHref(sheet.phone)&&<a href={telHref(sheet.phone)} className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-paper border border-softgray px-4 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line" dir="ltr"><Phone size={14}/>{sheet.phone}</a>}
-          <a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{placePinVerified(sheet)?'ابدأ المسار':'ابحث بالاسم والعنوان'}</a>
-          {isValidHttpsUrl(sheet.url)&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>الموقع</a>}
+          <a href={placeMapUrl(sheet)} target="_blank" rel="noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-brand px-4 py-2.5 text-xs font-bold text-white"><MapPin size={14}/>{placePinVerified(sheet)?tx('places-route'):tx('places-search-name')}</a>
+          {isValidHttpsUrl(sheet.url)&&<a href={sheet.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1 rounded-2xl bg-paper border border-softgray px-3 py-2.5 text-xs font-bold dark:bg-night dark:border-night-line"><ExternalLink size={14}/>{tx('places-website')}</a>}
           {telHref(sheet.phone)&&!placePhoneIsSourced(sheet)&&<p data-testid="place-phone-unconfirmed" className="w-full text-xs leading-5 text-amber-800 dark:text-amber-200">الرقم غير مؤكد، اتصل وتأكد</p>}
         </div>
       </div>

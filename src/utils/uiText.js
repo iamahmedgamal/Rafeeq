@@ -93,7 +93,22 @@ export const UI_TEXT = Object.freeze({
   'cards-none': 'لسه مفيش بطاقات منشورة.',
   'cards-offline': 'ما قدرناش نحدّث البطاقات. راجع الاتصال.',
   'cards-unavailable': 'البطاقات المنشورة مش متاحة حاليًا.',
-  'cards-archive': 'بطاقات الأيام اللي فاتت'
+  'cards-archive': 'بطاقات الأيام اللي فاتت',
+  'places-locate-error': 'مفيش إحداثيات صالحة للمقارنة في الدليل ده. ابحث بالاسم والعنوان.',
+  'places-locating': 'بنحدد موقعك...',
+  'places-nearest-button': 'أقرب مكتب ليا',
+  'places-hide-branches': 'إخفاء باقي الفروع',
+  'places-evening-filter': 'فترة مسائية',
+  'places-evening-badge': 'مسائي',
+  'places-details': 'التفاصيل',
+  'places-no-match': 'لا توجد فروع مطابقة للفلتر الحالي.',
+  'places-close': 'إغلاق',
+  'places-fav-on': '★ محفوظ في المفضلة',
+  'places-fav-off': '☆ حفظ في المفضلة',
+  'places-route': 'ابدأ المسار',
+  'places-search-map': 'ابحث في الخريطة',
+  'places-search-name': 'ابحث بالاسم والعنوان',
+  'places-website': 'الموقع'
 })
 export const uiTextKeys = Object.keys(UI_TEXT)
 export const uiTextMax = key => Object.hasOwn(UI_TEXT, key) ? UI_TEXT[key].length : 0
