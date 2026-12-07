@@ -320,7 +320,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   <button type="button" onClick={()=>openPortal('cards')} className={'rf-tap '+TAP+' block w-full text-start'}>
                     <span className="block text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span>
                   </button>
-                  <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">بطاقة اليوم</button>
+                  <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">شوف البطاقة</button>
                 </div>}
                 {ex&&<div data-testid="home-expenses-row" className={'col-span-1 flex min-h-[116px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
                   <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block w-full text-start'}>
