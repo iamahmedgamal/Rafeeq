@@ -143,11 +143,11 @@ const YES_KINDS = new Set(['boycott', 'primary', 'press'])
 // allowed by name and stays classless: it gets no kind, so no row on it can pass as a verdict, and the
 // app's own presentation shows it as needs-review until the owner supplies the wording.
 const TIERS_PENDING = new Set(['us-brand-owner-licence'])
-const badTier = live.filter((r) => (!TIERS[r.tier]
-  ? !TIERS_PENDING.has(r.tier)
-  : YES_KINDS.has(TIERS[r.tier].kind) !== (r.bo === 'yes')))
+const badTier = live.filter((r) => r.bo === 'not_ruled'
+  ? r.tier !== 'not-ruled' && r.tier !== 'brand-identity'
+  : r.tier === 'not-ruled' || (!TIERS[r.tier] ? !TIERS_PENDING.has(r.tier) : YES_KINDS.has(TIERS[r.tier].kind) !== (r.bo === 'yes')))
 if (badTier.length) {
-  console.error(`GUARD FAILED: ${badTier.length} rows whose verdict disagrees with their tier class: ${badTier.slice(0, 10).map((r) => r.id).join(', ')}`)
+  console.error(`GUARD FAILED: ${badTier.length} rows counted as verdicts without a matching verdict tier: ${badTier.slice(0, 20).map((r) => `${r.id} (verdict ${r.bo} on tier ${r.tier})`).join(', ')}`)
   process.exit(1)
 }
 
