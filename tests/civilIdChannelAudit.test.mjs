@@ -119,3 +119,16 @@ test('the criminal-record fee table opens the ministry page it was read from, an
   assert(/مش منزّلة تاريخ/.test(r.fieldProvenance['current-fees']||''),'the provenance does not record that the page is undated')
   assert(/7 ديسمبر 2026/.test(r.note),'the note does not carry the read date')
 })
+test('travel-movements figures open the passports page they were read from, and the undated page stays undated',()=>{
+  const r=row('travel-movements-cert')
+  const priced=r.fees.filter(f=>/[0-9]/.test(f.price))
+  assert(priced.length>=6,'the six published bands are missing')
+  for(const f of priced){
+    assert.equal(f.state,'undated','a figure from a page with no update date is not marked current')
+    assert(/moi\.gov\.eg\/passports\/certificate/.test(f.source||''),'the row does not open the page it was read from: '+f.price)
+    assert.equal(f.sourceKind,'official','the passports page is the source kind')
+  }
+  assert(priced.some(f=>/55\.50/.test(f.price))&&priced.some(f=>/58\.50/.test(f.price)),'the half-pound figures are rounded away')
+  assert(/7\/12\/2026/.test(r.fieldProvenance['current-fees']||''),'the read date is not recorded')
+  assert(/7 ديسمبر 2026/.test(r.note),'the note does not carry the read date')
+})

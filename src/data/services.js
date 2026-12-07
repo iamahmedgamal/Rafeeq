@@ -19,40 +19,58 @@ export const BUILTIN=[
       {
         "label": "شهادة تحركات من سنة إلى 8 سنوات",
         "price": "47 جنيهًا",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://moi.gov.eg/passports/certificate",
+        "sourceKind": "official"
       },
       {
         "label": "من 9 إلى 16 سنة",
         "price": "51 جنيهًا",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://moi.gov.eg/passports/certificate",
+        "sourceKind": "official"
       },
       {
         "label": "من 17 إلى 25 سنة",
         "price": "55.50 جنيهًا",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://moi.gov.eg/passports/certificate",
+        "sourceKind": "official"
       },
       {
         "label": "من 26 إلى 28 سنة",
         "price": "57 جنيهًا",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://moi.gov.eg/passports/certificate",
+        "sourceKind": "official"
       },
       {
         "label": "من 29 إلى 31 سنة",
         "price": "58.50 جنيهًا",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://moi.gov.eg/passports/certificate",
+        "sourceKind": "official"
       },
       {
         "label": "خدمة عاجلة اختيارية",
         "price": "+100 جنيه",
-        "state": "undated"
+        "state": "undated",
+        "source": "https://moi.gov.eg/passports/certificate",
+        "sourceKind": "official"
       }
     ],
     "link": "https://moi.gov.eg/passports/certificate",
-    "note": "التعريفة المنشورة على صفحة الجوازات (غير مؤرخة، قُرئت 26 نوفمبر 2026): من 47 إلى 58.50 جنيهًا حسب عدد السنوات وخدمة عاجلة اختيارية 100 جنيه، أُدرجت في الرسوم بعلامة بدون تاريخ. حُذف وعد 3 إلى 5 أيام والتقديم الإلكتروني المؤكد غير المثبتين في الصفحات المقروءة. للجهات القضائية شروط صفة ومصلحة وتصريح خاص، وليست نفس طلب كل الجهات. بعض النص الرسمي مبتور، فاسأل الإدارة عن الاستثناء الخاص بجهة التنظيم والإدارة بدل تعميمه.",
+    "note": "التعريفة المنشورة على صفحة الجوازات (غير مؤرخة، قُرئت 26 نوفمبر 2026): من 47 إلى 58.50 جنيهًا حسب عدد السنوات وخدمة عاجلة اختيارية 100 جنيه، أُدرجت في الرسوم بعلامة بدون تاريخ. حُذف وعد 3 إلى 5 أيام والتقديم الإلكتروني المؤكد غير المثبتين في الصفحات المقروءة. للجهات القضائية شروط صفة ومصلحة وتصريح خاص، وليست نفس طلب كل الجهات. بعض النص الرسمي مبتور، فاسأل الإدارة عن الاستثناء الخاص بجهة التنظيم والإدارة بدل تعميمه. تحديث 7 ديسمبر 2026: أعدنا قراءة الجدول على الصفحة نفسها؛ الأرقام الستة كما هي بلا تغيير، وكلها في قسم ظاهر مش خلف لوحة، والصفحة مش منزّلة تاريخ تحديث.",
     "legacyVerifiedAt": "2026-11-17",
     "sourceUrl": "https://moi.gov.eg/passports/certificate",
     "sourceTitle": "وزارة الداخلية: شهادات التحركات وإجراءاتها",
     "checkedAt": "2026-11-26",
+    "feesReadAt": "2026-12-07",
+    "feesBasis": "وزارة الداخلية: الإدارة العامة للجوازات والهجرة والجنسية، صفحة شهادات التحركات، قسم «الرسوم والمبالغ المطلوبة» (الصفحة مش منزّلة تاريخ تحديث)",
+    "fieldProvenance": {
+      "current-fees": "جدول الرسوم ظاهر على الصفحة نفسها في قسم «الرسوم والمبالغ المطلوبة» مش جوه لوحة: من سنة إلى 8 سنوات 47 ج، ومن 9 إلى 16 سنة 51 ج، ومن 17 إلى 25 سنة 55.50 ج، ومن 26 إلى 28 سنة 57 ج، ومن 29 إلى 31 سنة 58.50 ج، والخدمة العاجلة الاختيارية 100 ج (moi.gov.eg/passports/certificate، اتقرأ 7/12/2026 في المتصفح). الصفحة مش منزّلة تاريخ تحديث، فالحالة «بدون تاريخ»."
+    },
+
     "checkedFields": [
       "published-docs",
       "application-channel",
