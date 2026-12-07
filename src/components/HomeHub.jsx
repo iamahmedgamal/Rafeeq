@@ -305,27 +305,53 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         return <div key={grp.title} className="space-y-1.5 pt-0.5">
           {grp.title&&<p className="px-0.5 text-xs font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>}
           {!editOrder?(
-          (()=>{const lead=items.slice(0,5),rest=items.slice(5)
+          (()=>{const rest=items.slice(5)
             const e=(()=>{try{return expensesWidgetData(localStorage)}catch{return {}}})()
             const spent=String(e.expMain||'').trim()
-            const noSpend=!spent||/^0(\.0+)?\s*(ج\.م)?$/.test(spent)
+            const noSpend=!spent||/^0(0+)?\s*(ج\.م)?$/.test(spent)
+            const bill=(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_bill_calc_last')||'null');if(!v)return null;const t=(Number(v.elec)||0)+(Number(v.water)||0)+(Number(v.gas)||0);return t>0?t:null}catch{return null}})()
+            const byId=id=>items.find(c=>c.id===id)
+            const card=(id)=>byId(id)
+            const ex=card('expenses'),day=card('cards'),prod=card('products'),ask=card('community'),billCard=card('bills')
+            const shell='rounded-[18px] border border-line p-3 text-start dark:border-night-line'
             return <>
-              <div data-testid="home-lead-cards" className="grid grid-cols-2 items-stretch gap-3">{lead.map((c,i)=>{const Icon=c.I;const wide=lead.length%2===1&&i===lead.length-1;return <div key={c.id} data-testid={c.id==='expenses'?'home-expenses-row':undefined} className={'flex min-h-[96px] flex-col rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(wide?'col-span-2':'')}>
-                <button type="button" onClick={()=>openPortal(c.id)} className={'rf-tap flex flex-1 gap-2.5 p-3 text-start '+(wide?'flex-row items-center':'flex-col items-start')}>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={28}/></span>
-                  <span className="block min-w-0">
-                    <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
-                    {(c.liveDescription||cardDesc(c))&&<span className="mt-0.5 block text-xs leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>}
-                    {c.id==='expenses'&&<span className="mt-1 block text-xs font-bold text-brand dark:text-mint">{noSpend?'لسه مسجلتش مصروف الشهر ده':<>الشهر ده: <span className="rf-num">{spent}</span></>}</span>}
-                  </span>
-                </button>
-                {c.id==='expenses'&&<div className="px-3 pb-3"><button type="button" onClick={onAddExpense} className="rf-tap inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 text-xs font-bold text-white"><Plus size={15}/>سجّل مصروف</button></div>}
-              </div>})}</div>
-              {(()=>{const tiles=showFamily?rest.filter(c=>c.id!=='family'):rest;return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[86px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-3 text-center dark:border-night-line dark:bg-night-2">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={22}/></span>
+              <div data-testid="home-lead-cards" className="grid grid-cols-2 gap-3">
+                {ex&&<div data-testid="home-expenses-row" className={'col-span-1 flex min-h-[116px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
+                  <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
+                    <span className="mt-1 block text-[19px] font-bold rf-num text-nile dark:text-white">{noSpend?'—':spent}</span>
+                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{noSpend?'لسه مسجلتش مصروف الشهر ده':'تقرير الشهر في برو'}</span>
+                  </button>
+                  <button type="button" onClick={onAddExpense} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-brand px-2 text-[12px] font-bold text-white">سجّل مصروف</button>
+                </div>}
+                {day&&<div className={'flex min-h-[116px] flex-col justify-between bg-amber-50 dark:bg-amber-500/10 '+shell}>
+                  <button type="button" onClick={()=>openPortal('cards')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="block text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span>
+                  </button>
+                  <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">بطاقة النهارده</button>
+                </div>}
+                {ask&&<div className={'flex min-h-[94px] flex-col justify-between bg-violet-50 dark:bg-violet-500/10 '+shell}>
+                  <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="block text-[13px] font-bold text-violet-900 dark:text-violet-200">{ask.liveTitle||cardTitle(ask)}</span>
+                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
+                  </button>
+                </div>}
+                {prod&&<div className={'flex min-h-[94px] flex-col justify-between '+shell}>
+                  <button type="button" onClick={()=>openPortal('products')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="block text-[13px] font-bold text-nile dark:text-white">{prod.liveTitle||cardTitle(prod)}</span>
+                    <span className="mt-0.5 block text-[12px] text-slate-500 dark:text-slate-400">امسح باركود أو اكتب الاسم</span>
+                  </button>
+                </div>}
+              </div>
+              {billCard&&bill&&<button type="button" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex min-h-[70px] w-full items-center justify-between gap-3 bg-mint-wash dark:bg-brand/15 '+shell}>
+                <span className="min-w-0"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">آخر حساب · {bill} ج.م</span></span>
+                <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
+              </button>}
+              {(()=>{const tiles=showFamily?rest.filter(c=>c.id!=='family'):rest;return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={20}/></span>
                 <span className="text-[12px] font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
               </button>})}</div>})()}
-              {showFamily&&<section aria-label="بيتك" className="rounded-[20px] border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
+              {showFamily&&<section aria-label="بيتك" className="rounded-[18px] border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
                 <div className="flex items-baseline justify-between gap-2">
                   <h2 className="text-[15px] font-bold text-nile dark:text-white">بيتك</h2>
                   <span className="text-[13px] text-slate-500 dark:text-slate-400">{famList.length} أفراد</span>
