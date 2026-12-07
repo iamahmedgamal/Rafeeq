@@ -906,7 +906,7 @@ function AdminSession({s}){
                 <span className="text-xs text-brand">{openSet.dashTools?'إخفاء ▲':'فتح ▼'}</span>
               </button>
               {openSet.dashTools&&<div className="mt-3 flex flex-wrap gap-2">
-              {top&&<button className={btn+' bg-brand text-white'} onClick={exportFullDashboardJson}>تصدير ملخص الداشبورد (JSON)</button>}
+              {top&&<button className={btn+' bg-brand text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400'} onClick={exportFullDashboardJson}>تصدير ملخص الداشبورد (JSON)</button>}
               {d.usersLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-users-${today()}.csv`,['طريقة التسجيل','نظام جهاز آخر دخول','الإصدار'],d.users.map(publicUserRow))}>تصدير ملخص المستخدمين (CSV)</button>}
               {d.paymentsLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-payments-${today()}.csv`,['الباقة','الطريقة','المبلغ','العملة','الحالة'],d.payReqs.map(publicPaymentRow))}>تصدير ملخص المدفوعات (CSV)</button>}
               {can(s,'tickets')&&d.ticketsLoaded&&<button className={btn+' bg-slate-100 dark:bg-night dark:text-line'} onClick={()=>exportCsv(`rafeeq-tickets-${today()}.csv`,['الحالة'],d.tickets.map(publicTicketRow))}>تصدير ملخص التذاكر (CSV)</button>}
@@ -947,7 +947,7 @@ function AdminSession({s}){
             <PageHeader title="إعدادات الموقع" subtitle="عدّل النصوص والأقسام والروابط اللي بتظهر للزوّار."
               actions={<Button variant="primary" onClick={saveWebsiteSettings} disabled={saving||staticLoading||!settingsReady||![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())}>{saving?'جاري الحفظ…':'حفظ إعدادات الموقع'}</Button>}/>
             {!staticLoading&&!settingsReady&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الموقع ما اتحمّلتش. <Button size="sm" onClick={loadStatic}>حاول تاني</Button></p>}
-            {settingsReady&&![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())&&<p role="status" className="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">مفيش نصوص محمّلة، فالحفظ مقفول لحد ما تتحمّل.</p>}
+            {settingsReady&&![landingTitle,landingSubtitle,landingNotice,landingBadge,landingCta,...Object.values(landingEnglish||{})].some(v=>String(v||'').trim())&&<p role="status" className="mb-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">القراءة نجحت، بس مفيش نصوص للموقع متخزّنة. الموقع بيعرض نصه الافتراضي دلوقتي. اكتب نص في أي خانة والحفظ هيتفتح.</p>}
             <Segmented value={websiteSection} onChange={setWebsiteSection} options={ [['copy','النصوص'],['sections','الأقسام والأسئلة'],['links','الروابط والأسعار']] }/>
             {websiteSection==='copy'&&<Card title="النصوص بالعربي والإنجليزي">
               <div className="grid gap-3 sm:grid-cols-2">
@@ -958,8 +958,8 @@ function AdminSession({s}){
                   ['landingBadge','شارة الإصدار',landingBadge,setLandingBadge],
                   ['landingCta','زر التحميل',landingCta,setLandingCta]
                 ].map(([key,label,value,setValue])=><div key={key} className="grid gap-2 rounded-xl bg-paper p-3 dark:bg-night">
-                  <label className="grid gap-1 text-xs font-bold">{label} بالعربي<input className={inp} value={value} onChange={e=>setValue(e.target.value)} /></label>
-                  <label className="grid gap-1 text-xs font-bold">{label} بالإنجليزي<input className={inp} dir="ltr" lang="en" value={landingEnglish[key]||''} onChange={e=>setLandingEnglish(old=>({...old,[key]:e.target.value}))} /></label>
+                  <label className="grid gap-1 text-xs font-bold">{label} بالعربي<input className={inp} value={value} placeholder={settingsReady?'مفيش نص مخزّن، الموقع بيعرض النص الافتراضي':''} onChange={e=>setValue(e.target.value)} /></label>
+                  <label className="grid gap-1 text-xs font-bold">{label} بالإنجليزي<input className={inp} dir="ltr" lang="en" value={landingEnglish[key]||''} placeholder={settingsReady?'مفيش نص مخزّن، الموقع بيعرض النص الافتراضي':''} onChange={e=>setLandingEnglish(old=>({...old,[key]:e.target.value}))} /></label>
                 </div>)}
               </div>
             </Card>}
@@ -1202,7 +1202,7 @@ function AdminSession({s}){
 
               </div>}
               <Button disabled={saving||staticLoading||!!settingsReview} onClick={()=>loadStatic(false,['settings'])}>إعادة قراءة الإعدادات من الخادم</Button>
-              <button disabled={saving||staticLoading||!settingsReady||!!settingsReview} className={btn+' bg-brand text-white'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
+              <button disabled={saving||staticLoading||!settingsReady||!!settingsReview} className={btn+' bg-brand text-white disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500 dark:disabled:bg-night-line dark:disabled:text-slate-400'} onClick={()=>saveAllSettings('الإعدادات العامة')}>{lang==='en'?'Save Settings':'حفظ الإعدادات'}</button>
             </div>
 
             <div className={card+' space-y-2.5'}>

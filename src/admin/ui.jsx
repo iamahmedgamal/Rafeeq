@@ -36,8 +36,8 @@ export function Card({ title, subtitle, actions, children, className = '', pad =
 
 export function Button({ variant = 'secondary', size = 'md', className = '', ...p }) {
   const v = {
-    primary: 'bg-brand text-white hover:bg-brand/90',
-    dark: 'bg-nile text-white hover:bg-nile/90 dark:bg-brand',
+    primary: 'bg-brand text-white hover:bg-brand/90 disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 disabled:opacity-100 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line',
+    dark: 'bg-nile text-white hover:bg-nile/90 dark:bg-brand disabled:bg-slate-200 disabled:text-slate-500 disabled:hover:bg-slate-200 disabled:opacity-100 dark:disabled:bg-night-line dark:disabled:text-slate-400 dark:disabled:hover:bg-night-line',
     secondary: 'border border-line bg-white text-nile hover:bg-paper dark:border-night-line dark:bg-night-2 dark:text-slate-200 dark:hover:bg-night',
     ghost: 'text-nile hover:bg-nile/5 dark:text-slate-200 dark:hover:bg-white/5',
     danger: 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-300'
