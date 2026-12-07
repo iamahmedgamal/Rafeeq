@@ -295,8 +295,8 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             <button type="button" aria-pressed={chartView === 'events'} onClick={() => setChartView('events')} className={'rounded-lg px-3 py-1.5 ' + (chartView === 'events' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>الأحداث</button>
           </div>
           {chartView === 'first' ? (serverFirst?<LineChart data={serverFirst} label="أول فتح للتطبيق يومياً" valueLabel="أول فتح" />:d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />) : (serverActivity?<LineChart data={serverActivity} label="نشاط التطبيق" valueLabel="حدث" />:events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />)}
-          {serverRows && <p role="status" className="mt-2 text-[11px] leading-5 text-slate-500 dark:text-slate-400">{storedSeries?.asOf ? `الرسم من نسخة محفوظة في المتصفح من آخر قراءة ناجحة على الخادم، بتاريخ ${dmyTime(new Date(storedSeries.asOf))}. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.` : 'الرسم من نسخة محفوظة في المتصفح من قراءة سابقة، من غير تاريخ محفوظ. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.'}</p>}
-          {serverRows && !seriesIsProd && <p role="status" className="mt-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">الرقم ده مش محدّث: الرسم بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.</p>}
+          {serverRows && <p role="status" className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{storedSeries?.asOf ? `الرسم من نسخة محفوظة في المتصفح من آخر قراءة ناجحة على الخادم، بتاريخ ${dmyTime(new Date(storedSeries.asOf))}. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.` : 'الرسم من نسخة محفوظة في المتصفح من قراءة سابقة، من غير تاريخ محفوظ. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.'}</p>}
+          {serverRows && !seriesIsProd && <p role="status" className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">الرقم ده مش محدّث: الرسم بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.</p>}
         </Card>
       </div>
 
@@ -304,7 +304,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
         <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل للمسجلين من الإطلاق، مش كل الطرق المرتبطة'}>
           {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} scaleToTotal /> : <Empty title={status('users')} />}
           {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
-          {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من نظام الدخول غير متاحة: {authErr}</p>}
+          {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من نظام الدخول غير متاحة: {authErr}</p>}
         </Card>
       </div>
 
@@ -323,7 +323,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
             { label: 'سجلات ربط إشعارات (الكل، مش مفلترة بالإطلاق)', value: d.tokensCount },
             { label: 'علامة Pro ضمن عينة الملفات', value: d.profilesLoaded?proUsersCount:null }
           ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{item.text || (item.value == null ? 'مش متاح' : fmtNum(item.value))}</dd></div>)}</dl>
-          <p className="mt-2 text-[11px] leading-5 text-slate-500 dark:text-slate-400" data-testid="download-click-note">{DOWNLOAD_CLICK_NOTE}</p>
+          <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400" data-testid="download-click-note">{DOWNLOAD_CLICK_NOTE}</p>
         </Card>
       </div>
       <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="about-numbers">
@@ -346,7 +346,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
           {METRIC_DEFINITIONS.map(([label, definition]) => <div key={label}><dt className="font-bold">{label}</dt><dd className="mt-1 leading-7 text-slate-600 dark:text-slate-300">{definition}</dd></div>)}
         </dl>
       </details>
-      <p className="mt-4 flex items-center gap-1.5 text-[11px] text-slate-400"><Bell size={12} />سجلات التطبيق المحمّلة: {d.usersLoaded?fmtNum(users.length):'لسه ما اتقرأتش'} · الإجمالي المحفوظ: {total==null?'لسه ما اتقراش':fmtNum(total)}.</p>
+      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-400"><Bell size={12} />سجلات التطبيق المحمّلة: {d.usersLoaded?fmtNum(users.length):'لسه ما اتقرأتش'} · الإجمالي المحفوظ: {total==null?'لسه ما اتقراش':fmtNum(total)}.</p>
       </details>
     </div>
   )

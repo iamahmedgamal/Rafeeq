@@ -33,5 +33,7 @@ test('hand-made variants keep their own ids and get only the mapped research', (
 
 test('a zero-start duration range reads as same day, not "0 to 1 day"', async () => {
   const { normalizeOptions } = await import('../src/utils/serviceTemplate.js')
-  assert.equal(normalizeOptions({ options: [{ label: 'x', duration: '0 إلى 1 يوم (تقدير)' }] }, null, [])[0].duration, 'نفس اليوم إلى 1 يوم (تقدير)')
+  const row = normalizeOptions({ options: [{ label: 'x', duration: '0 إلى 1 يوم', durationState: 'estimate' }] }, null, [])[0]
+  assert.equal(row.duration, 'نفس اليوم إلى 1 يوم')
+  assert.equal(row.durationTag, 'تقدير')
 })

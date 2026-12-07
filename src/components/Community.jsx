@@ -25,7 +25,7 @@ import { OWNER_EMAIL, OWNER_EMAILS } from '../config'
 import { signInWithGoogle, googleErrorText } from '../utils/googleAuth'
 import { useSubscription } from '../utils/pro'
 import RankInsignia from './RankInsignia'
-import { BADGE_DEFS, COMMUNITY_ROOMS, formatPoints, getTierForPoints, pickDefaultAvatar, POST_TAGS } from '../utils/communityProfile'
+import { BADGE_DEFS, COMMUNITY_ROOMS, computeEarnedBadges, formatPoints, getTierForPoints, pickDefaultAvatar, POST_TAGS } from '../utils/communityProfile'
 import { isSoundMuted, playLikeSound, playPostSound, playReplySound, setSoundMuted } from '../utils/soundFx'
 import { haptic } from '../utils/haptics'
 import AvatarSvg from './AvatarSvg'
@@ -372,6 +372,9 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
     if ((!uid && !isOfficial) || !user?.email) return
     const revision = ++profileRevision.current, viewerUid = auth.currentUser?.uid
     if (isOfficial || fallbackAvatar === 'rafeeq_official') {
+      // The رفيق account is the app itself, not a member, and it has no profile doc behind it. This card is written by
+      // hand on purpose and its badges do not come from the award rule, so do not "fix" it into one: the founder mark
+      // has nothing to earn it from and the card would lose it.
       setProfileModal({
         loading: false,
         uid: 'rafeeq_official',
@@ -1123,11 +1126,16 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
               <div><div className="font-extrabold text-brand">{shownModal.commentsCount || 0}</div><div className="text-xs text-slate-500">تعليقات</div></div>
               <div><div className="font-extrabold text-brass">{shownModal.bestAnswersCount || 0}</div><div className="text-xs text-slate-500">أفضل إجابة</div></div>
             </div>
-            {!!(shownModal.badges || []).length && (
-              <div className="flex flex-wrap gap-1.5">
-                {shownModal.badges.map(b => BADGE_DEFS[b] && <span key={b} className={`rounded-full px-2.5 py-1 text-xs font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
-              </div>
-            )}
+            {(() => {
+              // The same rule as the member's own card: an award is what computeEarnedBadges grants from the stats on
+              // this doc, not whatever ids the doc carries, so a badge the app never gave does not appear on someone
+              // else's screen either. رفيق برو is a subscription and not an award: it is dropped from this row, and the
+              // header already shows it through publicAppearance, which stops showing it once the recorded expiry has
+              // passed. The subscription doc itself is not readable for another member, so that expiry is the source.
+              const earned = computeEarnedBadges(shownModal).filter(b => b !== 'pro_supporter' && BADGE_DEFS[b])
+              if (!earned.length) return null
+              return <div className="flex flex-wrap gap-1.5">{earned.map(b => <span key={b} className={`rounded-full px-2.5 py-1 text-xs font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}</div>
+            })()}
             {!!shownModal.posts?.length && (
               <div className="space-y-1.5 pt-1">
                 <p className="text-xs font-bold">آخر المشاركات:</p>

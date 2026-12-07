@@ -29,7 +29,7 @@ export function normalizeOptions(rec, v, fees) {
   if (raw) return raw.map((o, idx) => {
     const fee = Number.isFinite(Number(o.feeEgp)) && o.feeEgp !== null && o.feeEgp !== '' && o.feeState !== 'unconfirmed' ? Number(o.feeEgp) : null
     const range = Array.isArray(o.feeRangeEgp) && o.feeRangeEgp.length === 2 && o.feeState === 'estimate' ? `${o.feeRangeEgp[0]} إلى ${o.feeRangeEgp[1]} جنيه` : ''
-    return { idx, label: shortSpeedLabel(o.label), fee: range || (fee == null ? '' : `${fee} جنيه`), feeTag: o.feeState === 'estimate' ? 'تقدير' : '', duration: String(o.duration || durationText(o)).replace(/^0 إلى (\d+) (يوم|ساعة)/, 'نفس اليوم إلى $1 $2').replace('نفس اليوم إلى 1 ساعة','حتى ساعة'), channel: o.channel || 'unknown' }
+    return { idx, label: shortSpeedLabel(o.label), fee: range || (fee == null ? '' : `${fee} جنيه`), feeTag: o.feeState === 'estimate' ? 'تقدير' : '', verdict: String(o.verdictText || '').trim(), durationTag: o.durationState === 'estimate' && String(o.duration || '').trim() ? 'تقدير' : '', durationNote: String(o.durationNote || ''), duration: String(o.duration || durationText(o)).replace(/^0 إلى (\d+) (يوم|ساعة)/, 'نفس اليوم إلى $1 $2').replace('نفس اليوم إلى 1 ساعة','حتى ساعة'), channel: o.channel || 'unknown' }
   })
   return (fees || []).map((f, idx) => {
     const unconfirmed = f.state === 'unconfirmed' || /غير مؤكد/.test(String(f.price || ''))

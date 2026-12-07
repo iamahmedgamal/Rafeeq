@@ -165,6 +165,18 @@ export function getTierForPoints(points = 0) {
   return cur
 }
 
+// The badges computeEarnedBadges can award, and what each one counts, so a card can show a badge that is not earned
+// yet as progress towards it instead of as an award. Anything else in BADGE_DEFS is granted by hand or comes from a
+// subscription, so it is never shown as something a member is still working towards.
+export const EARNED_BADGE_IDS = ['first_post', 'helper_5', 'best_answer', 'liked_10', 'top_expert']
+export const EARNED_BADGE_PROGRESS = {
+  first_post: { stat: 'postsCount', target: 1 },
+  helper_5: { stat: 'commentsCount', target: 5 },
+  best_answer: { stat: 'bestAnswersCount', target: 1 },
+  liked_10: { stat: 'likesReceived', target: 10 },
+  top_expert: { stat: 'points', target: 200 }
+}
+
 export function computeEarnedBadges(stats = {}) {
   const out = Array.isArray(stats.manualBadges) ? [...stats.manualBadges] : []
   if ((stats.postsCount || 0) >= 1 && !out.includes('first_post')) out.push('first_post')

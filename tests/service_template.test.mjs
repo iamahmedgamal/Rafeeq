@@ -59,6 +59,24 @@ test('research data: every docs row is within 60 chars, steps within 2 x 80, pas
   assert.ok(SERVICE_RESEARCH['vehicle-data-certificate'][0].options.some(o => o.feeEgp === 260))
 })
 
+test('duration: the hedge is a badge, never part of the value, and a row with no duration says so', () => {
+  for (const types of Object.values(SERVICE_RESEARCH)) for (const t of types) for (const o of t.options || []) {
+    assert.ok(!/تقدير|غير مؤكد/.test(String(o.duration || '')), `${o.label} carries the word in the value: ${o.duration}`)
+    assert.ok(!(o.duration && o.durationNote), `${o.label} carries a duration and a note at once`)
+    if (o.durationNote) assert.ok(String(o.durationNote).length > 10, `${o.label} note says nothing`)
+    if (o.durationNote) assert.ok(!/غير مؤكد|تقديري/.test(o.durationNote), o.durationNote)
+  }
+  const est = normalizeOptions({ options: [{ label: 'x', duration: '3 يوم', durationState: 'estimate' }] }, null, [])[0]
+  assert.equal(est.duration, '3 يوم')
+  assert.equal(est.durationTag, 'تقدير')
+  const bare = normalizeOptions({ options: [{ label: 'z', duration: '', durationState: 'estimate' }] }, null, [])[0]
+  assert.equal(bare.durationTag, '')
+  const none = normalizeOptions({ options: [{ label: 'y', duration: '', durationNote: 'مفيش مدة منشورة' }] }, null, [])[0]
+  assert.equal(none.duration, '')
+  assert.equal(none.durationTag, '')
+  assert.equal(none.durationNote, 'مفيش مدة منشورة')
+})
+
 test('hand mappings: criminal-record gets speed options on every purpose variant, driving renewal and lost map to private-licence types', async () => {
   const { overlayVariants } = await import('../src/utils/serviceTemplate.js')
   const { SERVICE_RESEARCH } = await import('../src/data/serviceResearch.js')

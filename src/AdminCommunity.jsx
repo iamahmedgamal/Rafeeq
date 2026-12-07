@@ -552,7 +552,10 @@ export default function AdminCommunity({ onInspectUser }) {
                   </div>
                 </div>
                 {!!(pr.badges || []).length && (
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap items-center gap-1">
+                    {/* The ids stored on the profile doc, which is what a correction writes. They are not the earned set,
+                        so a stale badge and an earned one look the same here on purpose: this panel shows the data. */}
+                    <span className="text-[10px] font-bold text-slate-400">مخزّنة:</span>
                     {pr.badges.map(b => BADGE_DEFS[b] && <span key={b} className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${BADGE_DEFS[b].color}`}>{BADGE_DEFS[b].label}</span>)}
                   </div>
                 )}
