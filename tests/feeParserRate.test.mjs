@@ -109,3 +109,22 @@ test('the catalog rows that carry a unit or a period no longer produce a total',
   }
   assert.deepEqual(bad, [], `${bad.length} rate rows still produce a total`)
 })
+
+test('the unit in the label makes the row a rate, not an amount',()=>{
+  // A fuel row states its unit in the label and leaves the price bare: «بنزين 95 (لتر)» / «24 جنيهًا».
+  assert.equal(parseFeeRange('24 جنيهًا','بنزين 95 (لتر)'),null,'a litre price still parsed as an amount')
+  assert.equal(parseFeeRange('13 جنيهًا','غاز تموين السيارات (المتر المكعب)'),null,'a cubic metre price still parsed as an amount')
+  assert.equal(parseFeeRange('275 جنيهًا للأسطوانة','أنبوبة البوتاجاز 12.5 كجم'),null)
+  // A label with no unit word must not stop a real amount from totalling.
+  assert.deepEqual(parseFeeRange('100 جنيه','رسم استخراج (مرة واحدة)'),{min:100,max:100})
+  // Neither must a descriptive label that merely mentions a measurement.
+  assert.deepEqual(parseFeeRange('225 جنيهًا','رخصة ملاكي بنزين 1000 سم³ أو أقل، شاملة التأمين الإجباري لعام واحد'),{min:225,max:225})
+  assert.deepEqual(parseFeeRange('300 جنيه','ترخيص التشغيل لكل حظيرة سنويًا حتى 300 م² (ويضاف 20 قرشًا لكل متر فوق الـ300)'),{min:300,max:300})
+  assert.deepEqual(parseFeeRange('1000 جنيه','ترخيص التشغيل لمركز تجميع ألبان حتى 10 آلاف طن سنويًا'),{min:1000,max:1000})
+  assert.deepEqual(parseFeeRange('600 جنيه','صورة طبق الأصل للعقد وشهادة التأسيس'),{min:600,max:600})
+  assert.deepEqual(parseFeeRange('50 جنيه + 10 طوابع','رسم استخراج'),{min:60,max:60})
+  // The trip total counts a labelled rate as unspecified instead of adding it.
+  const t=tripFeeTotals([{label:'بنزين 95 (لتر)',price:'24 جنيهًا',state:'current'},{label:'رسم استخراج',price:'100 جنيه',state:'current'}],p=>parseInt(String(p).replace(/[^\d]/g,''),10))
+  assert.equal(t.total,100,'the trip total added a litre price')
+  assert.equal(t.unknown,1,'the litre price was not counted as unspecified')
+})

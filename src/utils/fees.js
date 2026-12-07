@@ -28,9 +28,15 @@ const RATE_NOT_AMOUNT = /[%٪]|(?:^|[\s\d،,.:(])(?:ألف|الف|آلاف|ال�
 const PIASTRE = /(?:^|[\s(،])(?:قرش|قروش|قرشًا|قروشًا|pt|piastre|piaster)(?=$|[\s،,.)])/i
 // Per-unit markers: the figure is the price of one kilowatt-hour, one cubic metre, one litre, one cylinder.
 // It is not a bill and must never be added to one as if it were.
-const PER_UNIT = /ك\.?\s*و\.?\s*س|كيلو\s*وات|كيلووات|للمتر|متر\s*مكعب|م\s*[³3](?![0-9])|(?:^|[\s(،])(?:متر|أمتار|لتر|أسطوانة)(?=$|[\s،,.)])|للأسطوانة|للتر|كجم|للكيلو(?:متر|وات)?|لكل\s+(?:متر|كيلو|وحدة|نسخة|لتر|شهر)|per\s*(?:kwh|kilowatt|cubic|litre|liter|cylinder|unit)/i
+// The Arabic article is optional in front of each unit word, because a label says «(المتر المكعب)» where a price
+// line says «متر مكعب». That is the same word, not a fourth list.
+const PER_UNIT = /ك\.?\s*و\.?\s*س|كيلو\s*وات|كيلووات|للمتر|(?:ال)?متر\s*(?:ال)?مكعب|م\s*[³3](?![0-9])|(?:^|[\s(،])(?:ال)?(?:متر|أمتار|لتر|أسطوانة)(?=$|[\s،,.)])|للأسطوانة|للتر|كجم|للكيلو(?:متر|وات)?|لكل\s+(?:متر|كيلو|وحدة|نسخة|لتر|شهر)|per\s*(?:kwh|kilowatt|cubic|litre|liter|cylinder|unit)/i
 // Period markers: a standing charge per month or year is not a one-off fee for the service.
 const PER_PERIOD = /في\s*الشهر|شهري[اًا]|لكل\s*شهر|سنوي[اًا]|(?:^|[\s(،])(?:شهري|سنوي)(?=$|[\s،,.)])|annually|annual|monthly|per\s*month/i
+
+// A label states the unit once and the price stays bare: «بنزين 95 (لتر)» / «24 جنيهًا». Only a parenthetical
+// that holds a unit and nothing else is read that way, so a descriptive label never turns an amount into a rate.
+const UNIT_TAIL = /\(\s*(?:ال)?(?:لتر|متر(?:\s*(?:ال)?مكعب)?|كجم|كيلو(?:جرام|وات)?|ك\.?\s*و\.?\s*س|أسطوانة|طن)\s*\)\s*$/i
 
 export function isRateNotAmount(price) {
   if (price === null || price === undefined || typeof price === 'number') return false
@@ -39,7 +45,7 @@ export function isRateNotAmount(price) {
 }
 
 // Returns { min, max } in EGP, or null when the text has no usable number.
-export function parseFeeRange(price) {
+export function parseFeeRange(price, label = '') {
   if (price === null || price === undefined) return null
   if (typeof price === 'number') return Number.isFinite(price) ? { min: price, max: price } : null
   const raw = toLatinDigits(price).trim()
@@ -47,7 +53,12 @@ export function parseFeeRange(price) {
   // A zero the authority states in words is a zero here too, so a free service never totals as «متغيرة».
   if (/مجان|بدون رسوم|free/i.test(raw) && !/\d/.test(raw)) return { min: 0, max: 0 }
   // A percentage or a thousands/millions quantity is a rate, not a price: it never becomes a total.
-  if (isRateNotAmount(raw)) return null
+  // The unit can also live in the label and nowhere in the price: «بنزين 95 (لتر)» with a bare «24 جنيهًا» is a
+  // litre price, and read as an amount it would enter a trip total as a 24 pound service fee. Only a label that
+  // ends in a unit and nothing else counts as stating the unit. Running the whole word lists over the label
+  // instead swallowed eight genuine amounts: five «رخصة ملاكي بنزين 1000 سم³ أو أقل…» fees (225 to 673.79) and
+  // three dg licences whose labels carry «م²» or «آلاف طن سنويًا» (300, 1000, 2000). A label is not a price line.
+  if (isRateNotAmount(raw) || UNIT_TAIL.test(toLatinDigits(label || ''))) return null
   // thousands separators: "1,200" → 1200 (a comma between digit groups of 3)
   const cleaned = raw.replace(/(\d),(?=\d{3}\b)/g, '$1')
   const nums = (cleaned.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(Number.isFinite)
@@ -101,9 +112,9 @@ export function feeIsUnconfirmed(fee) {
 // source service (undefined when the document has none). Any unconfirmed input means no total at all.
 export function feeEstimate(baseFee, depFees = []) {
   const unconfirmed = feeIsUnconfirmed(baseFee) || depFees.some(f => f && feeIsUnconfirmed(f))
-  const base = parseFeeRange(baseFee?.price)
+  const base = parseFeeRange(baseFee?.price, baseFee?.label)
   const extra = depFees.reduce((acc, f) => {
-    const r = f ? parseFeeRange(f.price) : null
+    const r = f ? parseFeeRange(f.price, f.label) : null
     return r ? addRanges(acc, r) : acc
   }, { min: 0, max: 0 })
   return { unconfirmed, base, extra, total: !unconfirmed && base ? addRanges(base, extra) : null }
@@ -113,7 +124,7 @@ export function feeEstimate(baseFee, depFees = []) {
 export function tripFeeTotals(fees = [], toNumber) {
   let total = 0, unknown = 0
   for (const f of fees) {
-    const n = f && !feeIsUnconfirmed(f) && !isRateNotAmount(f.price) ? toNumber(f.price) : null
+    const n = f && !feeIsUnconfirmed(f) && !isRateNotAmount(f.price) && !UNIT_TAIL.test(toLatinDigits(f.label || '')) ? toNumber(f.price) : null
     if (n === null || n === undefined) unknown++
     else total += n
   }
