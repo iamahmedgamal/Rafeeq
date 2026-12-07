@@ -18,6 +18,8 @@ public class MediaNotifPlugin extends Plugin {
   private static final int NOTIF_ID = 9902;
   private static final String ACT_STOP = "eg.rafeeq.app.MEDIA_STOP";
   private static final String ACT_TOGGLE = "eg.rafeeq.app.MEDIA_TOGGLE";
+  // A recitation needs a hard stop in the shade; the radio's own stop keeps its pause semantics.
+  private static final String ACT_STOP_QURAN = "eg.rafeeq.app.MEDIA_STOP_QURAN";
   private BroadcastReceiver receiver;
   private MediaSession mediaSession;
 
@@ -57,6 +59,11 @@ public class MediaNotifPlugin extends Plugin {
           emitAction("pause");
         } else if (ACT_TOGGLE.equals(a)) {
           emitAction("toggle");
+        } else if (ACT_STOP_QURAN.equals(a)) {
+          emitAction("stopQuran");
+        } else if (RafeeqAudioService.ACT_PLAYBACK_STATE.equals(a)) {
+          String pb = i.getStringExtra("state");
+          emitAction(pb != null ? pb : "stopped");
         } else if (RafeeqAudioService.ACT_TRACK_ENDED.equals(a)) {
           emitAction("ended");
         }
@@ -66,6 +73,8 @@ public class MediaNotifPlugin extends Plugin {
     f.addAction(ACT_STOP);
     f.addAction(ACT_TOGGLE);
     f.addAction(RafeeqAudioService.ACT_TRACK_ENDED);
+    f.addAction(ACT_STOP_QURAN);
+    f.addAction(RafeeqAudioService.ACT_PLAYBACK_STATE);
     f.addAction(RafeeqAudioService.ACT_RADIO_STATE);
     ContextCompat.registerReceiver(getContext(), receiver, f, ContextCompat.RECEIVER_NOT_EXPORTED);
   }
@@ -172,6 +181,8 @@ public class MediaNotifPlugin extends Plugin {
     PendingIntent togglePi = PendingIntent.getBroadcast(ctx, 2, toggleIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     Intent stopIntent = new Intent(ACT_STOP).setPackage(ctx.getPackageName());
     PendingIntent stopPi = PendingIntent.getBroadcast(ctx, 1, stopIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    Intent hardStopIntent = new Intent(ACT_STOP_QURAN).setPackage(ctx.getPackageName());
+    PendingIntent hardStopPi = PendingIntent.getBroadcast(ctx, 4, hardStopIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
 
     Notification.Builder b = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
@@ -187,9 +198,10 @@ public class MediaNotifPlugin extends Plugin {
       .setColor(0xFF0F766E)
       .setVisibility(Notification.VISIBILITY_PUBLIC)
       .addAction(new Notification.Action.Builder(paused ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause, paused ? "تشغيل" : "إيقاف مؤقت", togglePi).build());
+    b.addAction(new Notification.Action.Builder(android.R.drawable.ic_menu_close_clear_cancel, "إيقاف", hardStopPi).build());
     if (art != null) b.setLargeIcon(art);
     if (mediaSession != null) {
-      b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken()).setShowActionsInCompactView(0));
+      b.setStyle(new Notification.MediaStyle().setMediaSession(mediaSession.getSessionToken()).setShowActionsInCompactView(0, 1));
     }
     NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
     if (nm != null) nm.notify(NOTIF_ID, b.build());

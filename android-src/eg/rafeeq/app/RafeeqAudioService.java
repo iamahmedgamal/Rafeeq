@@ -43,6 +43,8 @@ public class RafeeqAudioService extends Service {
   public static final String ACT_PAUSE_ONLY = "eg.rafeeq.app.AUDIO_PAUSE_ONLY";
   // A non-live track reached its end: the web layer advances to the next surah and reposts the notification.
   public static final String ACT_TRACK_ENDED = "eg.rafeeq.app.TRACK_ENDED";
+  // Recitation state, so the page knows the service is playing even when the page did not start it.
+  public static final String ACT_PLAYBACK_STATE = "eg.rafeeq.app.PLAYBACK_STATE";
 
   private MediaPlayer player;
   // Experimental live-radio path: Media3 ExoPlayer with a small start buffer. Any failure before audio starts falls back to the MediaPlayer path below.
@@ -184,6 +186,7 @@ public class RafeeqAudioService extends Service {
       } else {
         resumePlayback();
       }
+      if (!liveStream) publishPlayback("playing");
       updateSessionState();
       showNotification();
       return START_STICKY;
@@ -437,6 +440,7 @@ public class RafeeqAudioService extends Service {
     }
     dropWifi();
     isPlaying = false;
+    if (!liveStream) publishPlayback("paused");
     updateSessionState();
     showNotification();
   }
@@ -450,6 +454,7 @@ public class RafeeqAudioService extends Service {
     } else if (curUrl != null && !curUrl.isEmpty()) {
       startUrl(curUrl);
     }
+    if (!liveStream && isPlaying) publishPlayback("playing");
     updateSessionState();
     showNotification();
   }
@@ -475,12 +480,20 @@ public class RafeeqAudioService extends Service {
 
   private void shutdownService() {
     stopPlayer();
+    // The page stops showing the recitation as playing, whatever stopped it.
+    publishPlayback("stopped");
     if (!"failed".equals(radioStatus)) publishRadio("idle");
     if (mediaSession != null) {
       try { mediaSession.setActive(false); } catch (Exception ignored) {}
     }
     stopForeground(true);
     stopSelf();
+  }
+
+  private void publishPlayback(String state) {
+    try {
+      sendBroadcast(new Intent(ACT_PLAYBACK_STATE).setPackage(getPackageName()).putExtra("state", state).putExtra("title", curTitle));
+    } catch (Exception ignored) {}
   }
 
   private void publishRadio(String status) {
@@ -566,6 +579,13 @@ public class RafeeqAudioService extends Service {
       try { mediaSession.release(); } catch (Exception ignored) {}
     }
     super.onDestroy();
+  }
+
+  @Override
+  public void onTaskRemoved(Intent rootIntent) {
+    // A recitation must not outlive the app. The live radio is a stream and keeps playing.
+    if (!liveStream) shutdownService();
+    super.onTaskRemoved(rootIntent);
   }
 
   @Override
