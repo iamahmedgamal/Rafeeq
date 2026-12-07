@@ -1504,7 +1504,7 @@ export default function SuperApp({theme,setTheme}){
       </div>
     </header>
       {!['worship','vault','emergency'].includes(tab)&&['active','maintenance'].includes(liveSection(live,'ask').state)&&<div className="flex shrink-0 items-center" data-testid="assistant-floating-host">
-        {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'}/>}
+        {liveSection(live,'ask').state==='active'&&<AiAssistant remoteCfg={remoteCfg} lang={lang} tab={tab} autoOpen={tab==='ask'} openService={id=>openPortal('services',{service:id})}/>}
         {liveSection(live,'ask').state==='maintenance'&&tab!=='ask'&&<button type="button" onClick={()=>openPortal('ask')}  className="mb-3 min-h-[44px] rounded-full bg-nile px-2.5 py-1.5 text-[12px] font-bold text-white">{lang==='en'?'Ask Rafeeq':'اسأل رفيق'}</button>}
       </div>}
 

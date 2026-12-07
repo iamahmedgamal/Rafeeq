@@ -2,14 +2,12 @@ import { BUILTIN, EMERGENCY } from '../data/services.js'
 import { HEALTH_FEATURES } from './features.js'
 import { METRO_STATIONS, INTERCITY_BUSES } from '../data/transit.js'
 import { SCHOOLS } from '../data/schools.js'
+import { maskPrivateQuestion } from './privacyMask.js'
+
+export { maskPrivateQuestion }
 
 const normalize = value => String(value||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْ]/g,'').trim()
 
-export function maskPrivateQuestion(value) {
-  return String(value||'')
-    .replace(/[0-9٠-٩۰-۹][0-9٠-٩۰-۹ .-]{9,}[0-9٠-٩۰-۹]/g,'[رقم محجوب]')
-    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,'[بريد محجوب]')
-}
 
 export function localSmartAnswer(value, lang='ar') {
   const question=normalize(value)

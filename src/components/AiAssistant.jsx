@@ -1,16 +1,20 @@
 import { createPortal } from 'react-dom'
-import { dmyTime } from '../utils/dateFormat'
+import { dmy, dmyTime } from '../utils/dateFormat'
 import { HEALTH_FEATURES } from '../utils/features'
 import { useEffect, useRef, useState } from 'react'
 import { useModal } from '../utils/useModal'
-import { Check, Copy, History, Plus, RotateCw, Send, Sparkles, Trash2, X } from 'lucide-react'
+import { BookOpen, Check, Copy, History, Plus, RotateCw, Send, Sparkles, Trash2, X } from 'lucide-react'
 import { auth } from '../firebase'
 import { apiUrl } from '../utils/apiBase'
 import { localSmartAnswer, maskPrivateQuestion } from '../utils/assistantGuidance'
+import { buildServiceAnswer, matchService, servicePromptContext } from '../utils/assistantService'
+import { tidyAnswer } from '../utils/assistantText'
 
 const WELCOME_AR = (HEALTH_FEATURES?'أهلاً! أنا رفيق. اسألني عن أي مصلحة حكومية، مشوار مترو أو مواصلات، أو حاجة تخص الأسرة والأطفال.':'أهلاً! أنا رفيق. اسألني عن أي مصلحة حكومية، مشوار مترو أو مواصلات.')
 const WELCOME_EN = (HEALTH_FEATURES?"Hi, I'm Rafeeq. Ask me about government services, metro and transit routes, or family care.":"Hi, I'm Rafeeq. Ask me about government services, metro and transit routes.")
 export const CLIENT_TIMEOUT_MS = 25000
+// A smart answer that has not landed by now is not worth making someone stare at: show the saved directory answer instead.
+export const SOFT_WAIT_MS = 9000
 const STORE_KEY = 'rfq_ai_chats_v1'
 const MAX_LOCAL_CHATS = 15
 
@@ -23,11 +27,53 @@ export function historyForServer(messages) {
   return messages.filter(m => (m.role === 'user' || (m.role === 'assistant' && m.mode === 'ai')) && m.text).slice(-12).map(m => ({ role: m.role, text: m.text }))
 }
 
+// What the screen says while it works. Every line is true of the step actually running.
+const WAIT_STEPS = {
+  ar: [[0, 'بدور في دليل رفيق'], [1400, 'مراجعة الخدمات والمواصلات'], [3200, 'بسأل المساعد الذكي']],
+  en: [[0, 'Searching Rafeeq’s directory'], [1400, 'Checking services and transit'], [3200, 'Asking the smart assistant']]
+}
+const waitLabel = (lang, elapsed) => {
+  const steps = WAIT_STEPS[lang] || WAIT_STEPS.ar
+  let label = steps[0][1]
+  for (const [at, text] of steps) if (elapsed >= at) label = text
+  return label
+}
+
 function Avatar({ size = 28 }) {
   return <img src="/icon.svg" alt="" width={size} height={size} className="shrink-0 rounded-full ring-2 ring-white dark:ring-night-2" style={{ width: size, height: size }} />
 }
 
-export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home', autoOpen = false }) {
+// The renderer prints plain text, so bold markers that survive the server are shown as bold instead of asterisks.
+function RichText({ text }) {
+  const parts = String(text || '').split(/(\*\*[^*]+\*\*)/g)
+  return <>{parts.map((part, i) => (part.startsWith('**') && part.endsWith('**') && part.length > 4
+    ? <strong key={i} className="font-bold">{part.slice(2, -2)}</strong>
+    : <span key={i}>{part}</span>))}</>
+}
+
+// An answer built from the app's own service data: the service's steps, papers, fee and office, plus the way in.
+function ServiceAnswer({ data, isEn, onOpen }) {
+  return (
+    <div>
+      <p className="text-[13px] font-bold text-nile dark:text-white">{data.name}</p>
+      <div className="mt-1 whitespace-pre-line text-[14px] leading-6"><RichText text={data.text} /></div>
+      {data.facts?.length > 0 && <dl className="mt-2 space-y-1.5 border-t border-line pt-2 dark:border-night-line">
+        {data.facts.map(fact => <div key={fact.label} className="flex gap-1.5 text-[12px] leading-5">
+          <dt className="shrink-0 font-bold text-slate-500 dark:text-slate-400">{fact.label}</dt>
+          <dd className="min-w-0 text-ink dark:text-slate-100">{fact.value}</dd>
+        </div>)}
+      </dl>}
+      {data.checkedAt && <p className="mt-2 text-[11px] leading-4 text-slate-400">
+        {isEn ? 'Last checked ' : 'آخر مراجعة '}{dmy(data.checkedAt)}{data.sourceTitle ? ' · ' + data.sourceTitle : ''}
+      </p>}
+      <button type="button" onClick={onOpen} className="mt-2 inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-[12px] font-bold text-white transition active:scale-95">
+        <BookOpen size={13} />{isEn ? 'Open the service in Rafeeq' : 'افتح الخدمة جوه رفيق'}
+      </button>
+    </div>
+  )
+}
+
+export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home', autoOpen = false, openService = null }) {
   const isEn = lang === 'en'
   const welcome = { role: 'assistant', text: isEn ? WELCOME_EN : WELCOME_AR, welcome: true }
   const [open, setOpen] = useState(false)
@@ -35,6 +81,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   const [view, setView] = useState('chat')
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(false)
+  const [waited, setWaited] = useState(0)
   const [meta, setMeta] = useState(null)
   const [chats, setChats] = useState(loadChats)
   const [chatId, setChatId] = useState(() => newId())
@@ -52,6 +99,14 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
   useEffect(() => { if (!available) setOpen(false) }, [available])
   const panelRef = useModal(visible, () => setOpen(false))
   useEffect(() => () => abortRef.current?.abort(), [])
+
+  // A live clock while the assistant works, so the wait is visible instead of frozen.
+  useEffect(() => {
+    if (!busy) { setWaited(0); return }
+    const startedAt = Date.now()
+    const timer = setInterval(() => setWaited(Date.now() - startedAt), 300)
+    return () => clearInterval(timer)
+  }, [busy])
 
   useEffect(() => {
     let timer
@@ -79,9 +134,23 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     setQ('')
     const base = retry ? messages.filter(m => !m.error) : [...messages, { role: 'user', text: query }]
     setMessages(base)
+
+    // 1. Rafeeq's own data first: if the app holds this service, the answer is built from it here,
+    //    in the app's dialect, with no model call and no daily quota used.
+    const matched = matchService(query)
+    const own = matched && !isEn ? buildServiceAnswer(matched, { lang, question: query }) : null
+    if (own) {
+      const next = [...base, { role: 'assistant', mode: 'data', text: own.text, service: own }]
+      setMessages(next); persist(chatId, next)
+      return
+    }
+
+    // 2. Otherwise the smart assistant, with the local directory answer as the safety net.
     setBusy(true)
     const ctrl = new AbortController(); abortRef.current = ctrl
-    const timer = setTimeout(() => ctrl.abort(), CLIENT_TIMEOUT_MS)
+    const hard = setTimeout(() => ctrl.abort(), CLIENT_TIMEOUT_MS)
+    let slow = false
+    const soft = setTimeout(() => { slow = true; ctrl.abort() }, SOFT_WAIT_MS)
     let next
     try {
       const tok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => '') : ''
@@ -89,21 +158,27 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
       const r = await fetch(apiUrl('/api/ai'), {
         method: 'POST', signal: ctrl.signal,
         headers: { 'Content-Type': 'application/json', ...(tok ? { Authorization: `Bearer ${tok}` } : {}) },
-        body: JSON.stringify({ action: 'ask', question: query, conversationId: chatId, history: historyForServer(base.slice(0, -1)) })
+        body: JSON.stringify({ action: 'ask', question: query, conversationId: chatId, history: historyForServer(base.slice(0, -1)), service: servicePromptContext(matched) })
       })
       const j = await r.json().catch(() => ({}))
       if (j?.remaining !== undefined) setMeta({ remaining: j.remaining, limit: j.limit })
       if(j?.reason==='section_disabled')next=[...base,{role:'assistant',text:isEn?'The assistant is unavailable right now.':'المساعد غير متاح حاليًا.'}]
-      else if (j?.answer) next = [...base, { role: 'assistant', text: j.answer, mode: 'ai' }]
+      else if (j?.answer) next = [...base, { role: 'assistant', text: tidyAnswer(j.answer), mode: 'ai' }]
       else {
         const why = j?.reason === 'daily_limit' ? (isEn ? 'Daily limit reached.' : 'وصلت للحد اليومي للأسئلة الذكية.') : j?.reason === 'no_key' ? (isEn ? 'Smart answers are not enabled yet.' : 'الإجابات الذكية مش مفعّلة لسه.') : j?.error || (isEn ? 'Smart answers are unavailable right now.' : 'الإجابات الذكية مش متاحة دلوقتي.')
         next = [...base, { role: 'assistant', text: local, mode: 'local', note: why + (isEn ? ' The guidance below uses Rafeeq’s saved directory.' : ' الإرشاد ده من دليل رفيق المحفوظ.') }]
       }
     } catch (e) {
-      const timedOut = e?.name === 'AbortError'
-      next = [...base, { role: 'assistant', error: true, retryText: query, text: timedOut ? (isEn ? 'The answer took too long.' : 'الرد اتأخر أكتر من اللازم.') : (isEn ? 'Could not reach the server. Check your connection.' : 'مقدرتش أوصل للسيرفر. اتأكد من النت.') }]
+      const aborted = e?.name === 'AbortError'
+      const local = localSmartAnswer(query,lang)
+      if (aborted && slow) {
+        // No answer in nine seconds is a wait, not a result: give the saved answer now and say so.
+        next = [...base, { role: 'assistant', text: local, mode: 'local', note: isEn ? 'The smart answer was taking too long, so this comes from Rafeeq’s saved directory.' : 'الإجابة الذكية اتأخرت، فده من دليل رفيق المحفوظ.' }]
+      } else {
+        next = [...base, { role: 'assistant', error: true, retryText: query, text: aborted ? (isEn ? 'The answer took too long.' : 'الرد اتأخر أكتر من اللازم.') : (isEn ? 'Could not reach the server. Check your connection.' : 'مقدرتش أوصل للسيرفر. اتأكد من النت.') }]
+      }
     } finally {
-      clearTimeout(timer); abortRef.current = null
+      clearTimeout(hard); clearTimeout(soft); abortRef.current = null
       setBusy(false)
     }
     setMessages(next)
@@ -131,6 +206,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     } catch { setReported(x => ({ ...x, [i]: 'error' })) }
   }
   const copy = async (text, i) => { try { await navigator.clipboard.writeText(text); setCopied(i); setTimeout(() => setCopied(-1), 1500) } catch {} }
+  const openServicePage = service => { try { openService?.(service.serviceId) } catch {} setOpen(false) }
 
   const chips = isEn ? ['Lost National ID steps?', 'Nearest metro to Ramses', 'Emergency numbers'] : ['بطاقتي ضاعت أعمل إيه؟', 'أقرب مترو لرمسيس', 'أرقام الطوارئ']
 
@@ -151,7 +227,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
               <div className="relative"><Avatar size={38} /><span className="absolute bottom-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500 dark:border-night-2" style={{ insetInlineEnd: 0 }} /></div>
               <div className="min-w-0 flex-1">
                 <h3 className="truncate text-[15px] font-bold text-nile dark:text-white">{isEn ? 'Rafeeq' : 'رفيق'}</h3>
-                <p className="truncate text-xs text-slate-500 dark:text-slate-400">{busy ? (isEn ? 'Typing…' : 'بيكتب…') : meta ? (isEn ? `${meta.remaining} of ${meta.limit} smart answers left today` : `فاضل ${meta.remaining} من ${meta.limit} إجابة ذكية النهارده`) : (isEn ? 'Smart assistant' : 'المساعد الذكي')}</p>
+                <p className="truncate text-xs text-slate-500 dark:text-slate-400">{busy ? waitLabel(lang, waited) : meta ? (isEn ? `${meta.remaining} of ${meta.limit} smart answers left today` : `فاضل ${meta.remaining} من ${meta.limit} إجابة ذكية النهارده`) : (isEn ? 'Smart assistant' : 'المساعد الذكي')}</p>
               </div>
               <button type="button" onClick={() => setView(v => (v === 'history' ? 'chat' : 'history'))} className="rf-icon-btn" aria-label={isEn ? 'Conversations' : 'المحادثات'}><History size={18} /></button>
               <button type="button" onClick={startNew} className="rf-icon-btn" aria-label={isEn ? 'New chat' : 'محادثة جديدة'}><Plus size={19} /></button>
@@ -178,12 +254,13 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                     <Avatar size={28} />
                     <div className="max-w-[82%]">
                       <div className={'whitespace-pre-line rounded-[20px] rounded-es-md px-3.5 py-2.5 text-[14px] leading-6 ' + (m.error ? 'border border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200' : 'bg-white text-ink dark:bg-night-2 dark:text-slate-100')}>
-                        {m.text}
+                        {m.service ? <ServiceAnswer data={m.service} isEn={isEn} onOpen={() => openServicePage(m.service)} /> : <RichText text={m.text} />}
                         {m.note && <span className="mt-1.5 block border-t border-line pt-1.5 text-xs text-slate-500 dark:border-night-line dark:text-slate-400">{m.note}</span>}
                       </div>
                       {!m.welcome && <div className="mt-1 flex items-center gap-3 px-1 text-xs text-slate-400">
                         {m.error ? <button onClick={() => ask(m.retryText, { retry: true })} className="inline-flex items-center gap-1 font-semibold text-brand"><RotateCw size={12} />{isEn ? 'Try again' : 'حاول تاني'}</button>
-                          : <button onClick={() => copy(m.text, idx)} className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white">{copied === idx ? <Check size={12} /> : <Copy size={12} />}{copied === idx ? (isEn ? 'Copied' : 'اتنسخ') : (isEn ? 'Copy' : 'نسخ')}</button>}
+                          : <button onClick={() => copy(m.service ? `${m.service.name}\n${m.text}` : m.text, idx)} className="inline-flex items-center gap-1 hover:text-nile dark:hover:text-white">{copied === idx ? <Check size={12} /> : <Copy size={12} />}{copied === idx ? (isEn ? 'Copied' : 'اتنسخ') : (isEn ? 'Copy' : 'نسخ')}</button>}
+                        {m.mode === 'data' && <span className="inline-flex items-center gap-1"><BookOpen size={11} />{isEn ? 'From Rafeeq’s data' : 'من بيانات رفيق'}</span>}
                         {m.mode === 'ai' && <span className="inline-flex items-center gap-1"><Sparkles size={11} />{isEn ? 'Smart answer' : 'إجابة ذكية'}</span>}
                         {m.mode === 'ai' && (reported[idx] === 'sent'
                           ? <span className="inline-flex items-center gap-1 text-brand"><Check size={12} />{isEn ? 'Reported, thank you' : 'اتبلّغ، شكرًا'}</span>
@@ -194,11 +271,13 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
                     </div>
                   </div>
                 ))}
-                {busy && <div className="flex items-end gap-2"><Avatar size={28} /><div className="rounded-[20px] rounded-es-md bg-white px-4 py-3 dark:bg-night-2" aria-label={isEn ? 'Typing' : 'بيكتب'}><span className="rf-typing"><i /><i /><i /></span></div></div>}
+                {busy && <div className="flex items-end gap-2"><Avatar size={28} /><div className="rounded-[20px] rounded-es-md bg-white px-4 py-3 dark:bg-night-2" aria-label={isEn ? 'Typing' : 'بيكتب'}>
+                          <span className="rf-typing"><i /><i /><i /></span>
+                          <span className="mt-1.5 block text-[11px] leading-4 text-slate-400">{waitLabel(lang, waited)}{waited >= 3200 ? (isEn ? ` · ${Math.round(waited / 1000)}s` : ` · ${Math.round(waited / 1000)} ث`) : ''}</span>
+                        </div></div>}
                 {messages.length <= 1 && !busy && <div className="flex flex-wrap gap-2 pt-1">{chips.map(chip => <button key={chip} type="button" onClick={() => ask(chip)} className="rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-semibold text-nile hover:border-brand/40 dark:border-night-line dark:bg-night-2 dark:text-slate-100">{chip}</button>)}</div>}
               </div>
             )}
-
             <div className="shrink-0 border-t border-line bg-white px-3 pb-[calc(env(safe-area-inset-bottom,0px)+10px)] pt-2.5 dark:border-night-line dark:bg-night-2">
               <p className="mb-1.5 px-1 text-xs leading-4 text-slate-500 dark:text-slate-400">{isEn ? 'Smart answers are AI-generated guidance and can be wrong. They do not replace a doctor or a lawyer.' : 'إجابات المساعد الذكي مولّدة بالذكاء الاصطناعي، للإرشاد فقط وقد تكون غير دقيقة. مش بديل عن طبيب أو محامي.'}</p>
               <form onSubmit={e => { e.preventDefault(); if (view !== 'chat') setView('chat'); ask() }} className="flex items-end gap-2">
