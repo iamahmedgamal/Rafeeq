@@ -35,6 +35,32 @@ export const RECITER_URLS = {
   'ar.shaatree': 'https://server11.mp3quran.net/shatri'
 }
 
+// A second host for the same recitation. mp3quran's own CDN serves the murattal surahs of every reciter above
+// under /audio/<name>/r<n>/, so one failing host no longer ends the surah. Checked 8 Dec 2026: every entry below
+// returned audio/mpeg for 001, 078 and 114.
+export const RECITER_MIRRORS = {
+  'ar.husary': 'https://cdn.mp3quran.net/audio/mahmoud-husary/r1',
+  'ar.minshawi': 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1',
+  'ar.abdulbasit': 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3',
+  'ar.alafasy': 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1',
+  'ar.muaiqly': 'https://cdn.mp3quran.net/audio/maher-muaiqly/r1',
+  'ar.sudais': 'https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1',
+  'ar.dussary': 'https://cdn.mp3quran.net/audio/yasser-dosari/r1',
+  'ar.shaatree': 'https://cdn.mp3quran.net/audio/abubakr-shatri/r1'
+}
+
+// [primary, ...mirrors] for one surah. The service walks these in order, so a host that answers with an error
+// hands over to the next one instead of leaving a gap in the recitation.
+export function surahAudioUrls(reciterId, surahNum) {
+  const n = String(Math.max(1, Math.min(114, Number(surahNum) || 1))).padStart(3, '0')
+  const base = RECITER_URLS[reciterId]
+  const mirror = RECITER_MIRRORS[reciterId]
+  return [
+    base ? `${base}/${n}.mp3` : `${WORSHIP_META.audioCdn}/${n}.mp3`,
+    ...(mirror ? [`${mirror}/${n}.mp3`] : [])
+  ]
+}
+
 export const EVERYAYAH_FOLDERS = {
   'ar.husary': 'Husary_128kbps',
   'ar.minshawi': 'Minshawy_Murattal_128kbps',

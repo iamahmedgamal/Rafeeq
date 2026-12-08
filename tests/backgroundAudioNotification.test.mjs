@@ -135,3 +135,43 @@ test('the next ayah is prepared while this one plays, and every failure falls ba
   const release = service.slice(service.indexOf('private void releasePlayer()'), service.indexOf('private void shutdownService()'))
   assert.match(release, /releaseArmedNext\(\);/)
 })
+
+test('a queue entry that cannot be played is skipped, not the whole recitation', () => {
+  // An ayah or surah whose sources all fail used to walk the service into its retry limit and shut the
+  // recitation down. A queue entry now hands over to the next entry; retrying the same URL stays for the live
+  // stream, which has no next entry to move to.
+  const failure = service.slice(service.indexOf('private void handleStreamFailure()'), service.indexOf('private ArrayList<QueueItem> readQueueItems'))
+  assert.match(failure, /boolean fromQueue = !liveStream && !queue\.isEmpty\(\);/)
+  const queueBranch = failure.slice(failure.indexOf('} else if (fromQueue) {'), failure.indexOf('} else if (retryCount++'))
+  assert.match(queueBranch, /if \(queueIndex \+ 1 < queue\.size\(\)\) \{ playQueueItem\(queueIndex \+ 1\); return; \}/)
+  assert.ok(queueBranch.indexOf('playQueueItem(queueIndex + 1)') < queueBranch.indexOf('shutdownService()'), 'the next entry is tried before the recitation ends')
+  assert.match(failure, /retryCount\+\+ >= \(liveStream \? 8 : 2\)/)
+})
+
+test('every surah in the queue carries a second host, like the ayah queue', () => {
+  // The ayah queue had two sources per ayah; the surah queue had none, so one failing host ended a whole surah.
+  const worshipData = read('src/data/worship.js')
+  const reciters = [...worshipData.matchAll(/'ar\.[a-z]+': 'https:\/\/server/g)].length
+  const mirrors = [...worshipData.matchAll(/'ar\.[a-z]+': 'https:\/\/cdn\.mp3quran\.net/g)].length
+  assert.ok(reciters >= 8, 'the reciter list is read')
+  assert.equal(mirrors, reciters, `every reciter needs a mirror host (${mirrors}/${reciters})`)
+  assert.match(worshipData, /export function surahAudioUrls\(reciterId, surahNum\)/)
+  assert.match(worship, /const \[url, \.\.\.alternatives\] = surahAudioUrls\(reciterId, n\)/)
+  assert.doesNotMatch(worship, /title: `سورة \$\{name\}`, alternatives: \[\] \}/)
+})
+
+test('reopening the app shows the recitation that never stopped instead of starting it again', () => {
+  // The page kept no memory of the service across a restart, so it showed the recitation as stopped and the
+  // next tap started a fresh queue over the one that was still playing.
+  assert.match(plugin, /public void getPlaybackState\(PluginCall call\)/)
+  for (const field of ['state', 'title', 'url', 'index', 'queueLength']) {
+    assert.match(plugin, new RegExp(`out\\.put\\("${field}"`), `getPlaybackState must return ${field}`)
+  }
+  assert.match(service, /public void fillPlaybackSnapshot\(org\.json\.JSONObject out\)/)
+  assert.match(service, /instance = this;/)
+  assert.match(service, /instance = null;/)
+  assert.match(player, /export async function syncWithService\(\)/)
+  assert.match(worship, /useEffect\(\(\) => \{ syncWithService\(\) \}, \[\]\)/)
+  // A play request for the track the service is already on adopts that state instead of restarting the queue.
+  assert.match(player, /live\.url === list\[0\]\.url/)
+})

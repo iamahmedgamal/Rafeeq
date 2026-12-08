@@ -16,7 +16,7 @@ import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera } from 'lucide-react'
-import { ADHKAR, ADHKAR_CATS, buildEveryAyahUrls, RECITER_URLS, RECITERS, SURAH_START_PAGES, SURAHS, TAFSIR_EDITIONS, WORSHIP_META } from '../data/worship'
+import { ADHKAR, ADHKAR_CATS, buildEveryAyahUrls, RECITERS, SURAH_START_PAGES, SURAHS, TAFSIR_EDITIONS, WORSHIP_META, surahAudioUrls } from '../data/worship'
 import {
   clearMushafCache,
   countCachedMushafPages,
@@ -38,7 +38,7 @@ import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils
 import { registerNativePushToken } from '../firebase'
 import { haptic } from '../utils/haptics'
 import { markWirdRead, readWirdResume, saveAudioResume, wirdResumeLabel } from '../utils/wirdResume'
-import { appendRecitationQueue, playRecitation, stopRecitation, playerState, subscribePlayer } from '../utils/quranPlayer'
+import { appendRecitationQueue, playRecitation, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
 import { apiUrl } from '../utils/apiBase'
 
 
@@ -71,12 +71,12 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
 // The surahs from the chosen one on, wrapping at the end, as one queue for the service. Both players use it:
 // the listening screen from the surah it is on, the mushaf from the surah its page falls in.
 function surahQueue(startNum, reciterId) {
-  const baseUrl = RECITER_URLS[reciterId]
   const list = []
   for (let i = 0; i < 114; i += 1) {
     const n = ((Math.max(1, Number(startNum) || 1) - 1 + i) % 114) + 1
     const name = (SURAHS.find(x => x[0] === n) || [n, 'سورة'])[1]
-    list.push({ url: baseUrl ? `${baseUrl}/${String(n).padStart(3, '0')}.mp3` : `${WORSHIP_META.audioCdn}/${n}.mp3`, title: `سورة ${name}`, alternatives: [] })
+    const [url, ...alternatives] = surahAudioUrls(reciterId, n)
+    list.push({ url, title: `سورة ${name}`, alternatives })
   }
   return list
 }
@@ -542,6 +542,10 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     if (!s.busy && s.cached) setCachedCount(s.cached)
   }), [])
 
+  // The service keeps playing after the page is gone. Reading its state on mount is what stops the app from
+  // showing a recitation as stopped and starting a fresh queue over the one that never stopped.
+  useEffect(() => { syncWithService() }, [])
+
   useEffect(() => {
     const mn = typeof window !== 'undefined' ? window.Capacitor?.Plugins?.MediaNotif : null
     if (!mn?.addListener) return
@@ -641,11 +645,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
     // Fallback or explicit 'surah' mode: play the Surah of the current page
     const sNum = topSurah || (pageMeta?.page === page ? pageMeta?.surahNum : 0) || surahForPage(page) || 1
-    const baseUrl = RECITER_URLS[reciter]
-    const surahUrl = baseUrl ? `${baseUrl}/${String(sNum).padStart(3, '0')}.mp3` : `${WORSHIP_META.audioCdn}/${sNum}.mp3`
+    const [surahUrl, ...surahAlts] = surahAudioUrls(reciter, sNum)
     readerQueueMapRef.current = []
     const ok = await playRecitation({
       url: surahUrl,
+      alternatives: surahAlts,
       title: curSurahName || 'تلاوة القرآن الكريم',
       artist: RECITERS.find(r => r.id === reciter)?.name || 'رفيق',
       source: 'reader',
@@ -1740,14 +1744,15 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
   const [on,setOn]=useState(()=>{const st=playerState();return !!st.playing&&st.source==='listen'})
   useEffect(()=>subscribePlayer(st=>setOn(!!st.playing&&st.source==='listen')),[])
   const goRef=useRef(null)
-  const urlFor=(r,n)=>`${RECITER_URLS[r]}/${String(n).padStart(3,'0')}.mp3`
+  const urlsFor=(r,n)=>surahAudioUrls(r,n)
   const go=async (n,r=rec)=>{
     window.dispatchEvent(new Event('rfq_stop_radio'))
     const nm=(SURAHS.find(x=>x[0]===n)||[n,'سورة'])[1]
     const art=(RECITERS.find(x=>x.id===r)||{}).name||'تطبيق رفيق'
     setErr('');setSura(n);ls.set('rafeeq_listen_surah',String(n));ls.set('rafeeq_listen_reciter',r)
     const ok=await playRecitation({
-      url:urlFor(r,n),
+      url:urlsFor(r,n)[0],
+      alternatives:urlsFor(r,n).slice(1),
       title:'سورة '+nm,
       artist:art,
       source:'listen',

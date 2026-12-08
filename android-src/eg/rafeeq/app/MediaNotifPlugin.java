@@ -95,6 +95,25 @@ public class MediaNotifPlugin extends Plugin {
     call.resolve(state);
   }
 
+  // What the service is playing right now, even if this page was closed and reopened while it played. The page
+  // reads this on mount so it shows the recitation as playing instead of handing over a new queue over it.
+  @PluginMethod
+  public void getPlaybackState(PluginCall call) {
+    JSObject out = new JSObject();
+    RafeeqAudioService svc = RafeeqAudioService.instance();
+    if (svc != null) {
+      svc.fillPlaybackSnapshot(out);
+    } else {
+      out.put("state", "idle");
+      out.put("title", "");
+      out.put("url", "");
+      out.put("index", -1);
+      out.put("queueLength", 0);
+      out.put("source", "");
+    }
+    call.resolve(out);
+  }
+
   @Override
   protected void handleOnDestroy() {
     if (receiver != null) getContext().unregisterReceiver(receiver);
@@ -129,6 +148,7 @@ public class MediaNotifPlugin extends Plugin {
     if (!queue.isEmpty()) svc.putExtra("queue", queue);
     svc.putExtra("title", title);
     svc.putExtra("artist", artist);
+    svc.putExtra("source", call.getString("source", ""));
     try {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) ctx.startForegroundService(svc);
       else ctx.startService(svc);

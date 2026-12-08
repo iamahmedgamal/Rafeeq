@@ -22,6 +22,14 @@ const mediaNotif = () => {
   try { return NATIVE() ? window.Capacitor?.Plugins?.MediaNotif || null : null } catch { return null }
 }
 
+// What the service reports it is doing right now. The service outlives the WebView, so a page that has just
+// started has no other way to know that a recitation is already playing.
+async function serviceState() {
+  const mn = mediaNotif()
+  if (!mn?.getPlaybackState) return null
+  try { return await mn.getPlaybackState() } catch { return null }
+}
+
 let audio = null
 let listening = false
 let current = { url: '', title: '', artist: '', alternatives: [], queue: [], source: '', meta: null, onEnded: null, onTrack: null }
@@ -125,6 +133,18 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
     .map(item => ({ url: item?.url || '', title: item?.title || '', alternatives: Array.isArray(item?.alternatives) ? item.alternatives : [] }))
     .filter(item => item.url)
   if (!list.length) return false
+  // Reopening the app while the service is still on this track must not cut it: take over the state it reports
+  // instead of handing over a queue that starts the same track again from the beginning.
+  const live = await serviceState()
+  if (live && live.url && live.url === list[0].url && (live.state === 'playing' || live.state === 'loading' || live.state === 'paused')) {
+    current = { url: list[0].url, title: list[0].title || title, artist, alternatives, queue: list, source: source || live.source || '', meta, onEnded, onTrack, serviceIndex: typeof live.index === 'number' ? live.index : -1, serviceQueueLength: typeof live.queueLength === 'number' ? live.queueLength : 0 }
+    listenOnce()
+    playing = live.state !== 'paused'
+    starting = live.state === 'loading'
+    emit()
+    if (live.state === 'paused') resumeRecitation()
+    return true
+  }
   current = { url: list[0].url, title: list[0].title || title, artist, alternatives, queue: list, source, meta, onEnded, onTrack }
   starting = true
   playing = false
@@ -142,6 +162,7 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
         artist: artist || 'رفيق',
         alternatives,
         live: false,
+        source,
         queue: list
       })
       starting = false
@@ -218,6 +239,30 @@ export function stopRecitation() {
   starting = false
   current = { ...current, url: '', queue: [], onEnded: null, onTrack: null }
   emit()
+}
+
+// Called when a screen mounts: the service may have been playing the whole time the page was closed, and the
+// page has to show that instead of offering to start it again.
+export async function syncWithService() {
+  const mn = mediaNotif()
+  if (!mn?.getPlaybackState) return null
+  listenOnce()
+  const live = await serviceState()
+  if (!live) return null
+  const state = live.state || 'idle'
+  if (state !== 'playing' && state !== 'loading' && state !== 'paused') return null
+  playing = state === 'playing'
+  starting = state === 'loading'
+  current = {
+    ...current,
+    url: live.url || current.url,
+    title: live.title || current.title,
+    source: live.source || current.source,
+    serviceIndex: typeof live.index === 'number' ? live.index : -1,
+    serviceQueueLength: typeof live.queueLength === 'number' ? live.queueLength : 0
+  }
+  emit()
+  return live
 }
 
 export function isRecitationPlaying() { return playing }

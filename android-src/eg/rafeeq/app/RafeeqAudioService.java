@@ -54,6 +54,11 @@ public class RafeeqAudioService extends Service {
   // Recitation state, so the page knows the service is playing even when the page did not start it.
   public static final String ACT_PLAYBACK_STATE = "eg.rafeeq.app.PLAYBACK_STATE";
 
+  // The running service, for the plugin's getPlaybackState: the page has to read what is playing before it decides
+  // to start anything, and this service outlives the WebView that started it.
+  private static volatile RafeeqAudioService instance;
+  public static RafeeqAudioService instance() { return instance; }
+
   private MediaPlayer player;
   // Experimental live-radio path: Media3 ExoPlayer with a small start buffer. Any failure before audio starts falls back to the MediaPlayer path below.
   private androidx.media3.exoplayer.ExoPlayer exo;
@@ -69,6 +74,9 @@ public class RafeeqAudioService extends Service {
   private String curTitle = "إذاعة القرآن الكريم — رفيق";
   private String curArtist = "بث مباشر";
   private String curUrl = "";
+  // Which screen handed the recitation over ("reader" or "listen"), so a page that reopens shows it as playing on
+  // the right screen instead of starting a second queue over the one that never stopped.
+  private String curSource = "";
   private boolean liveStream = false;
   private boolean isPlaying = false;
   private boolean preparing = false;
@@ -156,6 +164,7 @@ public class RafeeqAudioService extends Service {
   @Override
   public void onCreate() {
     super.onCreate();
+    instance = this;
     audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       NotificationChannel ch = new NotificationChannel(CH_ID, "تشغيل الصوت والراديو", NotificationManager.IMPORTANCE_LOW);
@@ -224,6 +233,8 @@ public class RafeeqAudioService extends Service {
       traceReset();
       trace("play");
       liveStream = intent.getBooleanExtra("live", false);
+      String src = intent.getStringExtra("source");
+      curSource = src == null ? "" : src;
       boolean hadRecitation = !queue.isEmpty();
       readQueue(intent);
       if (liveStream && hadRecitation) {
@@ -497,9 +508,19 @@ public class RafeeqAudioService extends Service {
   }
 
   private void handleStreamFailure() {
+    // A queue entry that cannot be played is not the end of the recitation: the next entry takes over. Retrying
+    // the same URL is for the live stream only, where there is no next entry to move to.
+    boolean fromQueue = !liveStream && !queue.isEmpty();
     stopPlayer();
     if (!alternatives.isEmpty()) {
       curUrl = alternatives.remove(0);
+    } else if (fromQueue) {
+      if (queueIndex + 1 < queue.size()) { playQueueItem(queueIndex + 1); return; }
+      // Nothing left after this entry: end it the way the end of the queue ends, so no notification is left
+      // behind an idle service.
+      try { sendBroadcast(new Intent(ACT_TRACK_ENDED).setPackage(getPackageName())); } catch (Exception ignored) {}
+      shutdownService();
+      return;
     } else if (retryCount++ >= (liveStream ? 8 : 2)) {
       if (liveStream) publishRadio("failed");
       shutdownService();
@@ -709,7 +730,23 @@ public class RafeeqAudioService extends Service {
         .putExtra("state", state)
         .putExtra("title", curTitle)
         .putExtra("url", curUrl)
-        .putExtra("index", queue.isEmpty() ? -1 : queueIndex));
+        .putExtra("index", queue.isEmpty() ? -1 : queueIndex)
+        .putExtra("source", curSource == null ? "" : curSource));
+    } catch (Exception ignored) {}
+  }
+
+  // What the page reads when it comes back: whether this service is playing, what, which queue entry, and how long
+  // the queue is. Only the service knows, because it is what keeps playing while the page is not running.
+  public void fillPlaybackSnapshot(org.json.JSONObject out) {
+    if (out == null) return;
+    String state = isPlaying ? "playing" : (preparing ? "loading" : (player != null && curUrl != null && !curUrl.isEmpty() ? "paused" : "idle"));
+    try {
+      out.put("state", state);
+      out.put("title", curTitle == null ? "" : curTitle);
+      out.put("url", curUrl == null ? "" : curUrl);
+      out.put("index", queue.isEmpty() ? -1 : queueIndex);
+      out.put("queueLength", queue.size());
+      out.put("source", curSource == null ? "" : curSource);
     } catch (Exception ignored) {}
   }
 
@@ -803,6 +840,7 @@ public class RafeeqAudioService extends Service {
 
   @Override
   public void onDestroy() {
+    instance = null;
     stopPlayer();
     if (!"failed".equals(radioStatus)) publishRadio("idle");
     if (noisyReceiver != null) {

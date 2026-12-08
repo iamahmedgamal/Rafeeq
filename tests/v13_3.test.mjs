@@ -186,7 +186,14 @@ test('V1.1.0 Visual Identity 2.0, ConfirmModal, SWR sw.js, PNG og:image, Family 
 test('V1.1.0 Complete Polish: InstaPay PNG, Quran Fit-Screen & Audio, Tasbih Tab, 27 Govs, Soft Delete, Family Chart, Transit BRT & Structured Radar', () => {
   assert.ok(fs.existsSync('public/instapay-logo.png'))
   const w = fs.readFileSync('src/components/Worship.jsx', 'utf8')
-  assert.ok(w.includes('RECITER_URLS') && w.includes('createPortal') && w.includes('object-contain') && /\['tasbih',\s*'المسبحة'\]/.test(w) && fs.readFileSync('src/utils/prayerCities.js', 'utf8').includes('South Sinai'))
+  // The surah audio URLs now come from surahAudioUrls (a primary host plus a mirror per surah), so the guard
+  // follows that shape instead of the old literal: the player asks for the URLs, and the worship data still owns
+  // the reciter URL map they are built from.
+  const worshipData = fs.readFileSync('src/data/worship.js', 'utf8')
+  assert.ok(w.includes('surahAudioUrls'), 'the Quran player builds its surah URLs from surahAudioUrls')
+  assert.ok(worshipData.includes('export const RECITER_URLS'), 'the reciter URL map still lives in the worship data')
+  assert.match(worshipData, /export function surahAudioUrls\(reciterId, surahNum\)[\s\S]{0,400}RECITER_URLS\[reciterId\]/, 'surahAudioUrls still reads the reciter URL map')
+  assert.ok(w.includes('createPortal') && w.includes('object-contain') && /\['tasbih',\s*'المسبحة'\]/.test(w) && fs.readFileSync('src/utils/prayerCities.js', 'utf8').includes('South Sinai'))
   const st = fs.readFileSync('src/components/SectionTutorial.jsx', 'utf8')
   assert.equal(st.includes('بوصلة القبلة'), false)
   const cm = fs.readFileSync('src/components/Community.jsx', 'utf8')
