@@ -56,6 +56,8 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
             uploadedKeys: result.uploadedKeys,
             restored: restored.restoredByCollection || {},
             restoredCount: restored.restoredCount || 0,
+            removed: restored.removedByCollection || {},
+            removedCount: restored.removedCount || 0,
             line: restored.line || null,
             keptOnDevice: result.trimmed || [],
             keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
@@ -67,11 +69,19 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
   // A screen that is already open read its records when it opened. A record that came down from the
   // account has to reach that screen now, not on the next launch: signing in on a new phone and then
   // seeing an empty expenses screen until the app is restarted is the same data, shown as missing.
-  announceRestored(restored.restoredByCollection || {}, win)
+  // A delete that landed on this device is as much a change to a screen as a record that arrived, so
+  // both directions are announced with the same events.
+  const announced = {}
+  for (const map of [restored.restoredByCollection || {}, restored.removedByCollection || {}]) {
+    for (const [collection, count] of Object.entries(map)) announced[collection] = (announced[collection] || 0) + Number(count || 0)
+  }
+  announceRestored(announced, win || (typeof window === 'undefined' ? null : window))
   return {
     ...result,
     restoredByCollection: restored.restoredByCollection || {},
     restoredCount: restored.restoredCount || 0,
+    removedByCollection: restored.removedByCollection || {},
+    removedCount: restored.removedCount || 0,
     line: restored.line || null,
     keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
   }

@@ -170,7 +170,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const [khatmahDone, setKhatmahDone] = useState(() => { const v = ls.get('rfq_khatmah_done'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {} })
   const [khatmahRemind, setKhatmahRemind] = useState(() => ls.get('rfq_khatmah_remind') || '')
   const [khatmahNote, setKhatmahNote] = useState('')
-  const toggleKhatmahToday = () => { const next = { ...khatmahDone }; if (next[khatmaDay]) delete next[khatmaDay]; else next[khatmaDay] = true; const keys = Object.keys(next).sort().slice(-400); const trimmed = Object.fromEntries(keys.map(k => [k, true])); setKhatmahDone(trimmed); ls.set('rfq_khatmah_done', trimmed) }
+  const toggleKhatmahToday = () => { const next = { ...khatmahDone }; const removed = Boolean(next[khatmaDay]); if (removed) delete next[khatmaDay]; else next[khatmaDay] = true; const keys = Object.keys(next).sort().slice(-400); const trimmed = Object.fromEntries(keys.map(k => [k, true])); setKhatmahDone(trimmed); ls.set('rfq_khatmah_done', trimmed); if (removed) import('../utils/syncDeletion.js').then(m => m.tombstoneNow('khatma', [{ date: khatmaDay }], 'rfq_khatmah_done')).catch(() => {}) }
   const khatmahStreak = (() => { let n = 0; const d = new Date(); if (!khatmahDone[d.toLocaleDateString('en-CA')]) d.setDate(d.getDate() - 1); while (khatmahDone[d.toLocaleDateString('en-CA')]) { n++; d.setDate(d.getDate() - 1) } return n })()
   const setKhatmahReminder = async time => {
     setKhatmahRemind(time); ls.set('rfq_khatmah_remind', time); setKhatmahNote('')

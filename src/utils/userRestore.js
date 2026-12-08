@@ -20,7 +20,7 @@
 import {
   LOCAL_SOURCES, LAST_WRITE_WINS_KINDS, DOCUMENT_FIELDS, fingerprintFor,
   sourcesForCollection, sourceForDocument,
-  documentIdForSource,
+  documentIdForSource, documentIdFor,
   SINGLE_DOCUMENT_KINDS,
 } from './userSync.js'
 
@@ -200,8 +200,52 @@ export function planRestore(remoteByCollection = {}, storage) {
   }
 
   const restoredCount = Object.values(restoredByCollection).reduce((sum, count) => sum + count, 0)
+  // A tombstone is a delete that has to land on every device that still holds the record, not only
+  // stop being restored. The device that deleted the entry knows its document id; a device that still
+  // has it learns the id from the tombstone and drops its copy. The id is what identity a tombstone
+  // can still carry, because it holds no fields to fingerprint; the fingerprint is also checked so a
+  // tombstone written before this rule, which still carried its record, is recognised too.
+  const removedByCollection = {}
+  for (const [collection, documents] of Object.entries(remoteByCollection || {})) {
+    const dead = (documents || []).filter((document) => document?.deleted === true)
+    if (!dead.length) continue
+    const deadIds = new Set(dead.map((document) => String(document?.documentId || document?.id || '')).filter(Boolean))
+    const deadPrints = new Set(dead.map((document) => fingerprintFor(collection, document)))
+    for (const source of sourcesForCollection(collection)) {
+      // A setting is not a record the user counts, and a delete of one is a value change: the device
+      // that already holds it keeps it, exactly as rule 3 says.
+      if (isSingleValueSource(source)) continue
+      const index = writes.findIndex((write) => write.key === source.key)
+      const existing = index >= 0 ? writes[index].value : readLocal(storage, source.key)
+      if (!has(existing)) continue
+      let kept = existing
+      let removed = 0
+      if (source.kind === 'day-map') {
+        const days = { ...(existing && typeof existing === 'object' ? existing : {}) }
+        for (const day of Object.keys(days)) {
+          if (deadIds.has(documentIdFor(collection, { date: day })) || deadPrints.has(fingerprintFor(collection, { date: day }))) {
+            delete days[day]
+            removed += 1
+          }
+        }
+        kept = days
+      } else if (Array.isArray(existing)) {
+        kept = existing.filter((entry) => {
+          if (deadIds.has(documentIdFor(collection, { ...entry, sourceKey: source.key }))) return false
+          return !deadPrints.has(fingerprintFor(collection, entry))
+        })
+        removed = existing.length - kept.length
+      }
+      if (!removed) continue
+      removedByCollection[collection] = (removedByCollection[collection] || 0) + removed
+      if (index >= 0) writes[index] = { ...writes[index], value: kept, removed }
+      else writes.push({ key: source.key, value: kept, action: 'removed', removed })
+    }
+  }
+
   return {
     writes, restoredByCollection, restoredCount, createdKeys, mergedKeys, keptLocalKeys, skippedCount,
+    removedByCollection, removedCount: Object.values(removedByCollection).reduce((sum, count) => sum + count, 0),
   }
 }
 
@@ -247,6 +291,9 @@ export function restoreLocalFromAccount({ remoteByCollection, storage } = {}) {
     writes: plan.writes,
     restoredByCollection: plan.restoredByCollection,
     restoredCount: plan.restoredCount,
+    removedByCollection: plan.removedByCollection,
+    removedCount: plan.removedCount,
+    removedKeys: plan.writes.filter((write) => write.removed > 0).map((write) => write.key),
     restoredKeys: [...plan.createdKeys, ...plan.mergedKeys],
     keptLocalKeys: plan.keptLocalKeys,
     restoreSkippedCount: plan.skippedCount,

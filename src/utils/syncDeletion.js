@@ -43,12 +43,27 @@ export async function noteDeletedEntry(collection, entry, { user, db, storage, a
 }
 
 // The app's entry point. Fire and forget: a screen calls it after it has already saved the delete.
-export async function tombstoneNow(collection, entry) {
+// One record or several: deleting a family member takes their medications and their records with
+// them, and every one of those has to stop existing on the account too. The cap is there so one
+// delete can never turn into hundreds of writes on a free-tier day; anything over it stays on the
+// account rather than being dropped silently, and the next sync has nothing to upload for it.
+export const MAX_TOMBSTONES_PER_ACTION = 200
+
+export async function tombstoneNow(collection, entries, sourceKey = '') {
+  const list = (Array.isArray(entries) ? entries : (entries ? [entries] : []))
+    .filter((entry) => entry && typeof entry === 'object')
+    .slice(0, MAX_TOMBSTONES_PER_ACTION)
+  if (!list.length) return { ok: false, reason: 'no-entry', written: 0 }
   try {
     const { auth, db } = await import('../firebase')
     const storage = typeof localStorage === 'undefined' ? null : localStorage
-    return await noteDeletedEntry(collection, entry, { user: auth.currentUser, db, storage })
+    let written = 0
+    for (const entry of list) {
+      const result = await noteDeletedEntry(collection, sourceKey ? { ...entry, sourceKey } : entry, { user: auth.currentUser, db, storage })
+      if (result.ok) written += 1
+    }
+    return { ok: written > 0, written, attempted: list.length }
   } catch {
-    return { ok: false, reason: 'failed' }
+    return { ok: false, reason: 'failed', written: 0 }
   }
 }
