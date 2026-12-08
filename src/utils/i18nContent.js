@@ -525,6 +525,7 @@ const EN_UI = {
   'للجرام': 'per gram',
   'للجنيه': 'per pound',
   'غير متاح': 'Not available',
+  'الرسوم مش مؤكدة عندنا؛ اتأكد من الجهة الرسمية قبل الدفع.': 'The fee is not confirmed on our side; check the official authority before paying.',
   'بلّغ عن مشكلة': 'Report a problem',
   'اكتب كلمتين على الأقل عشان نفهم المشكلة.': 'Write at least a couple of words so we can understand the problem.',
   'البلاغ ما اتبعتش. اتأكد من النت وجرّب تاني، وكلامك لسه موجود.': 'The report was not sent. Check your connection and try again; your text is still here.',
