@@ -19,7 +19,7 @@ import { groupBusRuns } from '../utils/provenance.js'
 import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus } from './BusRowParts'
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
-import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, placeAddsNothing } from '../utils/transitHubs'
+import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, hubLabelCollisions, hubLabelKey, placeAddsNothing } from '../utils/transitHubs'
 import { SectionSwitch } from './ui/StateViews'
 import { createPortal } from 'react-dom'
 import { useModal } from '../utils/useModal'
@@ -277,6 +277,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   // rules as every other cloud row, and a merge that fails leaves the bundled row alone.
   const remoteHubs=remoteTransit.filter(x=>x.type==='hub')
   const allHubs=mergeById(MICROBUS_HUBS,remoteHubs,{validate:row=>rowPasses('transitData',row)}).map(normalizeTransitHub)
+  // Only the rows whose name and stand are shared by another row need their town printed; every other card stays as it is.
+  const hubLabelClash=hubLabelCollisions(allHubs)
   const allBuses=useMemo(()=>[...mergeBusCatalog(PUBLIC_BUSES,remoteTransit),...gizaBusRows()].filter(b=>!b.hidden),[remoteTransit])
   const busQn=busQ.trim().toLowerCase()
   const busMatches=useMemo(()=>allBuses.filter(b=>!busQn||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQn)),[allBuses,busQn])
@@ -670,6 +672,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                 <span className="shrink-0 rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand-ink">{h.locationLabel}</span>
               </div>
               {h.place&&!placeAddsNothing(h.place,h.hub)&&<p className="text-xs font-semibold text-nile dark:text-slate-200">{h.place}</p>}
+              {hubLabelClash.has(hubLabelKey(h))&&h.centre&&<p data-testid="hub-centre" className="text-xs font-semibold text-slate-600 dark:text-slate-300">{h.centre}</p>}
               {h.verification&&h.verification.source
                 ? <p className="text-xs text-slate-600 dark:text-slate-300 leading-5">الخطوط: {(h.routes||[]).join(' · ')}</p>
                 : <p className="text-xs text-slate-500 dark:text-slate-400 leading-5">مفيش مصدر رسمي للموقف ده لحد الآن، فالخطوط والاتجاهات مش معروضة.</p>}

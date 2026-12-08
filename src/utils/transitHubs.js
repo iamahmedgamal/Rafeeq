@@ -16,6 +16,20 @@ export function placeAddsNothing(place, name) {
   return n.includes(p) || p.includes(n)
 }
 
+// Two hubs can carry the same name and the same stand: «موقف القاهرة» beside the railway station exists in more than one
+// town, and the card already prints the city pill, so the two cards read identically. The town is what tells them apart.
+export function hubLabelKey(hub) {
+  return `${String(hub?.hub || '').trim()}|${String(hub?.place || '').trim()}`
+}
+export function hubLabelCollisions(hubs) {
+  const counts = new Map()
+  for (const hub of Array.isArray(hubs) ? hubs : []) {
+    const key = hubLabelKey(hub)
+    counts.set(key, (counts.get(key) || 0) + 1)
+  }
+  return new Set([...counts].filter(([, count]) => count > 1).map(([key]) => key))
+}
+
 export function hubMatchesCity(hub, city) {
   return city === 'الكل' || (hub.city ? hub.city === city : typeof hub.area === 'string' && hub.area.includes(city))
 }
