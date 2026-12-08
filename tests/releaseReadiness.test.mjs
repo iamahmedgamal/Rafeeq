@@ -48,7 +48,9 @@ test('the sentences are the form validation\u2019s, and they name what is being 
   for (const message of [mismatch, unread]) assert.doesNotMatch(message, /[A-Za-z]/, 'no Latin letters in the refusal')
   assert.equal(releaseFormError(validForm, { state: 'ready', build: 400 }), '', 'the same build is not a refusal')
   assert.equal(releaseFormError(validForm), '', 'a caller that compares nothing still validates the fields')
-  assert.match(releaseFormError({ ...validForm, latestBuild: '0' }, { state: 'ready', build: 0 }), /رقم إصدار/, 'the field warning comes before the published-release refusal')
+  // the field warnings now name their own field, so a bad build says «رقم بناء»; what this holds is that a field
+  // warning still wins over the published-release refusal
+  assert.match(releaseFormError({ ...validForm, latestBuild: '0' }, { state: 'ready', build: 0 }), /رقم بناء/, 'the field warning comes before the published-release refusal')
 })
 
 test('the screen keeps no sentence of its own and shows the refusal with the action that settles it', () => {
@@ -63,9 +65,9 @@ test('the screen keeps no sentence of its own and shows the refusal with the act
 })
 
 test('no count is printed for the build sample before the sample was read', () => {
-  const tile = screen.split('\n').find(row => row.includes('سجلات بناء غير مدعومة'))
-  assert.match(tile, /sample\.state !== 'ready' \? \(sample\.state === 'loading' \? 'جاري' : 'مش متاح'\)/, 'an unread sample is a state word, not «not applicable»')
-  assert.match(tile, /sample\.state !== 'ready' \? sourceMessage\(sample\.state\)/, 'and its foot says why instead of counting from a list nobody fetched')
+  // the sample card is one line now, and the count only appears on the branch where the sample was read
+  assert.match(screen, /sample\.state !== 'ready'\) sentence = `مش مقروءة \(\$\{sourceMessage\(sample\.state\)\}\)، فمفيش عدد\.`/, 'an unread sample says so and why, with no count')
+  assert.ok(!/sample\.state !== 'ready' \? fmtNum/.test(screen), 'and it never counts from a list nobody fetched')
 })
 
 test('the published-release tile names its source once, in the line under it', () => {

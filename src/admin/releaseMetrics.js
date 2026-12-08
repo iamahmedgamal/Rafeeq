@@ -21,7 +21,11 @@ export function releaseSample(d, minimum) {
 }
 
 export function releaseFormError(r, published) {
-  if (!validReleaseManifest({ version: r.latestVersion, build: Number(r.latestBuild), apkUrl: r.apkUrl })) return 'اكتب رقم إصدار من تلات أرقام مفصولة بنقط، ورقم بناء صحيح أكبر من صفر، ورابط تحميل آمن.'
+  // One message per field. The three used to share one sentence, so a reader whose version number was fine got a
+  // complaint about the version number when the missing piece was the download link.
+  if (!/^\d+\.\d+\.\d+$/.test(String(r.latestVersion || ''))) return 'رقم إصدار لازم يكون تلات أرقام مفصولة بنقط، زي 2.10.58.'
+  if (!validBuild(r.latestBuild)) return 'رقم بناء لازم يكون رقم صحيح أكبر من صفر.'
+  if (!isValidHttpsUrl(r.apkUrl)) return 'رابط تحميل التطبيق ناقص أو مش رابط آمن.'
   const minimum = r.minSupportedBuild
   if (minimum !== '' && minimum !== 0 && minimum !== '0' && (!validBuild(minimum) || Number(minimum) > Number(r.latestBuild))) return 'أقل بناء مدعوم لازم يكون صفراً أو عدداً صحيحاً لا يتجاوز بناء الإصدار.'
   if (!['optional', 'mandatory', 'silent'].includes(r.updateMode)) return 'طريقة التحديث غير صالحة.'

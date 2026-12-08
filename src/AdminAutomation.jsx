@@ -5,6 +5,8 @@ import { Activity, AlertTriangle, Clock, Play, ShieldCheck, ToggleLeft, ToggleRi
 import { collection, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, setDoc, startAfter, documentId, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from './firebase'
 import { readAdminSource, sourceMessage } from './admin/sourceStatus'
+import CardState from './admin/CardState'
+import { withDeadline } from './admin/queueState'
 import { AUTOMATION_JOBS_CACHE_KEY, jobsKnown, jobsMapFrom, jobsPayload } from './admin/automationJobsStore'
 import { adminApi } from './admin/api'
 import { Button, Empty, PageHeader } from './admin/ui'
@@ -43,7 +45,8 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
     historyRetry.current={append,scope}
     setHistoryState('loading')
     try {
-      const snap = await getDocsFromServer(query(collection(db, 'automationRuns'), ...(scope==='all'?[orderBy(documentId(),'asc')]:[orderBy('executedAt', 'desc'),orderBy(documentId(),'desc')]),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(26)))
+      const snap = await withDeadline(getDocsFromServer(query(collection(db, 'automationRuns'), ...(scope==='all'?[orderBy(documentId(),'asc')]:[orderBy('executedAt', 'desc'),orderBy(documentId(),'desc')]),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(26))))
+      if (snap?.timedOut) throw new Error('timeout')
       if(ticket!==historyRevision.current)return
       const page=snap.docs.slice(0,25)
       historyScopeRef.current=scope;setHistoryScope(scope)
@@ -282,9 +285,13 @@ export default function AdminAutomation({ setMsg,canReviewCommunity=false,canRev
               <span className="text-xs text-slate-400" dir="ltr">{formatRunDate(r.executedAt)}</span>
             </div>
           ))}
-          {historyState==='loading'&&<p role="status">جاري تحميل السجل…</p>}
-          {historyState==='error'&&<div role="alert"><Empty title="تعذر تحميل دفعة السجل. اللي اتحمّل قبل كده محفوظ، مش إثبات لحالة الخادم دلوقتي." /><button type="button" className="underline" onClick={()=>loadRuns(historyRetry.current.append,historyRetry.current.scope)}>إعادة محاولة سجل التشغيل</button></div>}
-          {historyState==='ready'&&!runs.length&&<Empty title="مفيش مهام مسجلة لحد دلوقتي" />}
+          <CardState
+            state={historyState}
+            empty={!runs.length}
+            text={historyState==='error'?'تعذر تحميل دفعة السجل. اللي اتحمّل قبل كده محفوظ، مش إثبات لحالة الخادم دلوقتي.':historyState==='ready'?'مفيش مهام مسجلة لحد دلوقتي.':''}
+            next={historyState==='ready'?'أول تشغيل لمهمة من فوق هيظهر هنا بنتيجته.':historyState==='error'?'دوس «إعادة محاولة سجل التشغيل» وجرّب تاني.':'دوس «تحديث السجل».'}
+            action={historyState==='error'?<button type="button" className="underline" onClick={()=>loadRuns(historyRetry.current.append,historyRetry.current.scope)}>إعادة محاولة سجل التشغيل</button>:null}
+          />
         </div>
         {historyMore&&<Button disabled={historyState==='loading'||!!busyJob} onClick={()=>loadRuns(true)}>تحميل 25 تشغيل أقدم</Button>}
       </div>

@@ -636,7 +636,7 @@ function AdminSession({s}){
     ['ai','المساعد الذكي','community',can(s,'ai')||can(s,'settings')],
     ['promos','الاشتراكات والمدفوعات','revenue',can(s,'settings')||can(s,'payments')],
     ['rewards','متجر المكافآت','revenue',role==='owner'],
-    ['entitlements','حدود \u2066Free\u2069 و \u2066Pro\u2069','revenue',can(s,'settings')],
+    ['entitlements','حدود Free و Pro','revenue',can(s,'settings')],
     ['live','التحكم المباشر','product',can(s,'settings')],
     ['releases','الإصدارات','product',can(s,'settings')],
     ['website','الموقع','product',can(s,'settings')],

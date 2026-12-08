@@ -27,12 +27,14 @@ test('each build number on the screen is named with what it actually is',()=>{
   assert.match(explainer.slice(preview),/مش محفوظ ومش منشور/,'and the sentence says it is neither saved nor published')
 })
 
-test('the outdated-builds tile names its two empty states instead of printing a dash',()=>{
-  const tile=growth.split('\n').find(row=>row.includes('سجلات بناء غير مدعومة'))
-  assert.ok(tile,'the tile is still on the screen')
-  assert.match(tile,/settingsState !== 'ready' \? 'مش متاح'/,'before the settings read settles it says they are unavailable')
-  assert.match(tile,/'مش منطبق'/,'when no minimum build is set it says the count does not apply')
-  assert.ok(!/fmtNum\(settingsState === 'ready' \? sample\.outdated : null\)/.test(tile),'it no longer renders a bare number-or-nothing')
+test('the build sample is one sentence: the count when it is known, the reason when it is not',()=>{
+  // The card became a line (the parent's ruling: a card that only says «not applicable» is noise, but «we cannot
+  // read this» is information). The guarantees stay: no bare number before the read, and a reason for every state.
+  assert.ok(!/label="سجلات بناء غير مدعومة"/.test(growth),'the not-applicable tile is gone')
+  assert.match(growth,/settingsState !== 'ready'\) sentence = `مش مقروءة \(\$\{sourceMessage\(settingsState\)\}\)/,'unread settings say so and why')
+  assert.match(growth,/sample\.state !== 'ready'\) sentence = `مش مقروءة \(\$\{sourceMessage\(sample\.state\)\}\)/,'an unread sample says so and why')
+  assert.match(growth,/'مفيش حد أدنى للبناء محدد في الإعدادات، فمفيش حاجة تتقارن\.'/,'no minimum build is its own sentence')
+  assert.match(growth,/fmtNum\(sample\.outdated \?\? 0\)/,'a read sample shows the count, not a dash')
 })
 
 test('the saved release fields say they are the server copy, not the running panel',()=>{

@@ -255,12 +255,29 @@ export function AdminReleases({ d, setMsg }) {
         <Button className="mt-2" onClick={saveState === 'build-mismatch' ? syncFromManifest : () => setReloadRelease(value => value + 1)}>{saveState === 'build-mismatch' ? 'استخدم أرقام الإصدار المنشور' : 'إعادة قراءة إعدادات الإصدار'}</Button>
       </div>}
       {settingsState === 'ready' && formError && !saveState && <p role="alert" className="mb-3 text-sm text-amber-700 dark:text-amber-300">{formError}</p>}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <p className="mb-3 text-sm leading-6">
+        {manifest
+          ? <>آخر نسخة نزلت للناس: <bdi dir="ltr">v{manifest.version}</bdi> (بناء {manifest.build}).</>
+          : manifestState === 'loading'
+            ? 'بنقرا آخر نسخة نزلت للناس من GitHub دلوقتي.'
+            : <>مش قادرين نقرا آخر نسخة نزلت للناس، فمش هنكتب رقم: {sourceMessage(manifestState)}.</>}
+        {' '}اللوحة اللي بتقرا منها دلوقتي شغالة على <bdi dir="ltr">v{APP_VERSION}</bdi> (بناء {APP_BUILD}).
+      </p>
+      <div className="grid grid-cols-2 gap-3">
         <Stat label="نسخة لوحة التحكم" value={`v${APP_VERSION}`} foot={`بناء ${APP_BUILD}`} icon={Rocket} />
         <Stat label="آخر إصدار منشور" value={manifest ? `v${manifest.version}` : manifestState === 'loading' ? 'جاري' : manifestState === 'not_requested' ? 'لسه' : 'مش متاح'} foot={manifest ? `بناء ${manifest.build} · من إصدار GitHub الحالي` : manifestState === 'loading' ? 'بنقرا الإصدار من GitHub دلوقتي.' : manifestState === 'not_requested' ? 'اضغط «إعادة قراءة إعدادات الإصدار» عشان يتقرا الإصدار المنشور.' : sourceMessage(manifestState)} />
-        <Stat label="سجلات بناء غير مدعومة" value={settingsState !== 'ready' ? 'مش متاح' : sample.state !== 'ready' ? (sample.state === 'loading' ? 'جاري' : 'مش متاح') : (sample.outdated === null || sample.outdated === undefined) ? 'مش منطبق' : fmtNum(sample.outdated)} tone={sample.outdated ? 'warn' : 'brand'} foot={settingsState !== 'ready' ? 'إعدادات الحد الأدنى ما وصلتش من الخادم، فالمؤشر مش محسوب.' : sample.state !== 'ready' ? sourceMessage(sample.state) : (r.minSupportedBuild && Number(r.minSupportedBuild) > 0) ? `من ${fmtNum(sample.count)} سجل محمّل، دول اللي بناءهم أقدم من ${r.minSupportedBuild}.` : 'مفيش حد أدنى للبناء محدد، فالمؤشر مش منطبق.'} />
-        <Stat label="شكل التحديث للمستخدم" value={settingsState !== 'ready' ? 'مش متاح' : (RELEASE_MODE_LABELS[preview] || 'مش منطبق')} foot={`معاينة لبناء ${previewCurrentBuild} · أقل بناء مدعوم ${previewMinBuild || 'مفيش'}`} />
       </div>
+      {(() => {
+        // One line for the build-sample card the parent asked to fold away: the count when it is known, and
+        // otherwise exactly what is unknown and why. No dash, and no bare number before the read.
+        let sentence
+        if (settingsState !== 'ready') sentence = `مش مقروءة (${sourceMessage(settingsState)})، فمفيش عدد.`
+        else if (sample.state !== 'ready') sentence = `مش مقروءة (${sourceMessage(sample.state)})، فمفيش عدد.`
+        else if (!(r.minSupportedBuild && Number(r.minSupportedBuild) > 0)) sentence = 'مفيش حد أدنى للبناء محدد في الإعدادات، فمفيش حاجة تتقارن.'
+        else sentence = `${fmtNum(sample.outdated ?? 0)} من ${fmtNum(sample.count)} سجل محمّل بناءهم أقدم من ${fmtNum(r.minSupportedBuild)}، يعني محتاجين تحديث إجباري.`
+        return <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">سجلات البناء: {sentence}</p>
+      })()}
+
       <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">كل رقم بناء على الشاشة دي معناه مختلف: <b>بناء {APP_BUILD}</b> هو نسخة اللوحة اللي بتقرا منها دلوقتي، {publishedRelease ? <><b>بناء {publishedRelease}</b> هو آخر إصدار منشور، اللي بيتقرا من صفحة الإصدارات</> : <><b>آخر إصدار منشور</b> ما اتقراش لسه، فمفيش رقم بناء ليه في الجملة دي</>}، و<b>بناء {r.latestBuild || 'مفيش'}</b> هو المسودة المحفوظة على الخادم (v{r.latestVersion || 'مفيش'}) اللي هتتنشر لما تحفظ، و<b>بناء {previewCurrentBuild}</b> مجرد افتراض للمعاينة تحت، مش محفوظ ومش منشور.</p>
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card className="xl:col-span-2" title="بيانات الإصدار" subtitle="المحفوظ على الخادم، مش نسخة اللوحة اللي شغالة.">

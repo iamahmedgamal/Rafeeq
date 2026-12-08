@@ -3,11 +3,13 @@ import { GoogleAuthProvider, onAuthStateChanged, reauthenticateWithPopup } from 
 import { collection, documentId, getDocsFromServer, limit, orderBy, query, startAfter } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { Button, Card, PageHeader, inputCls } from './ui'
+import CardState from './CardState'
 import { adminApi } from './api'
 import {createExportSession} from './exportSession'
 import {useAdminDraftProtection} from './useAdminDraftProtection'
 import { createExportWriter } from './customerExportFormat'
 import {EXPORT_AUDIT_PAGE,exportAuditPage,mergeExportAudit,exportAuditDate} from './exportAuditPages'
+import { withDeadline } from './queueState'
 import {sectionText,auditField} from './exportAuditText'
 import DateInput from '../components/ui/DateInput.jsx'
 
@@ -90,7 +92,9 @@ export default function AdminCustomerExport() {
     const stamp=session.current.capture(),epoch=++auditEpoch.current
     setAuditState('loading')
     try {
-      const records=await getDocsFromServer(query(collection(db,'customerExportAudit'),orderBy('ts','desc'),orderBy(documentId(),'desc'),...(append&&auditCursor?[startAfter(auditCursor)]:[]),limit(EXPORT_AUDIT_PAGE+1)))
+      const records=await withDeadline(getDocsFromServer(query(collection(db,'customerExportAudit'),orderBy('ts','desc'),orderBy(documentId(),'desc'),...(append&&auditCursor?[startAfter(auditCursor)]:[]),limit(EXPORT_AUDIT_PAGE+1))))
+      // A read that never settles has to reach a state the reader can act on, not sit on «جاري التحميل».
+      if(records?.timedOut)throw new Error('timeout')
       if(epoch!==auditEpoch.current||!session.current.valid(stamp,auth.currentUser?.uid))return
       const page=exportAuditPage(records.docs)
       setAudit(previous=>append?mergeExportAudit(previous,page.rows):page.rows)
@@ -211,10 +215,13 @@ export default function AdminCustomerExport() {
       </form>
     </Card>
     <Card title="سجل التصدير" actions={<Button disabled={auditState==='loading'} onClick={()=>loadAudit(false)}>تحديث سجل التصدير</Button>}>
-      {auditState==='loading'&&<p role="status">جاري تحميل السجل…</p>}
-      {auditState==='idle'&&<p className="text-sm text-slate-500 dark:text-slate-400">لسه ما اتحمّلش. دوس «تحديث سجل التصدير».</p>}
-      {auditState==='error'&&<p role="alert">دفعة سجل التصدير ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين، أعد المحاولة.</p>}
-      {auditState==='ready'&&!audit.length?<p>مفيش عمليات تصدير مسجلة. أول تصدير هيتسجل هنا بعد ما تدوس «ابدأ التصدير» فوق.</p>:null}
+      <CardState
+        state={auditState}
+        empty={!audit.length}
+        text={auditState==='error'?'دفعة سجل التصدير ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين.':auditState==='ready'?'مفيش عمليات تصدير مسجلة.':''}
+        next={auditState==='ready'?'أول تصدير هيتسجل هنا بعد ما تدوس «ابدأ التصدير» فوق.':auditState==='error'?'دوس «إعادة محاولة السجل» وجرّب تاني.':'دوس «تحديث سجل التصدير».'}
+        action={auditState==='error'?<Button onClick={()=>loadAudit(false)}>إعادة محاولة السجل</Button>:null}
+      />
       {!!audit.length&&<><p className="text-xs">محمّل {audit.length} عملية. 20 عملية في الدفعة بترتيب ثابت للتواريخ المتساوية.</p><ul className="space-y-2 text-sm">
         {audit.map(row=><li key={row.id} className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl bg-paper p-2 dark:bg-night">
           <bdi>{exportAuditDate(row.ts)}</bdi><span>معرّف العملية <bdi className="break-all">{auditField(row.id,'مش مسجّل')}</bdi></span><span>بواسطة <bdi>{auditField(row.by,'مش مسجّل')}</bdi></span><bdi>{sectionText(row.section,Object.fromEntries(SECTIONS))}</bdi><span>المجموعة <bdi>{auditField(row.collection,'مش مسجّلة')}</bdi></span>

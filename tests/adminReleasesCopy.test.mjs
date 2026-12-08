@@ -52,9 +52,9 @@ test('the build number is Arabic everywhere a person reads it', () => {
   assert.match(source, /label="أقل بناء مدعوم"/, 'the field label is Arabic')
 })
 
-test('the unsupported-build card is a sentence, not concatenated fields', () => {
+test('the build sample is a sentence, not concatenated fields', () => {
   const source = readFileSync(new URL('../src/admin/AdminGrowth.jsx', import.meta.url), 'utf8')
-  assert.match(source, /label="سجلات بناء غير مدعومة"/, 'a title a person can read')
-  assert.match(source, /من \$\{fmtNum\(sample\.count\)\} سجل محمّل، دول اللي بناءهم أقدم من/, 'the numbers are one sentence with the threshold')
-  assert.match(source, /مفيش حد أدنى للبناء محدد، فالمؤشر مش منطبق/, 'and no threshold is its own sentence')
+  assert.match(source, /سجلات البناء: \{sentence\}/, 'one line a person can read')
+  assert.match(source, /\$\{fmtNum\(sample\.outdated \?\? 0\)\} من \$\{fmtNum\(sample\.count\)\} سجل محمّل/, 'the numbers are one sentence with the threshold')
+  assert.match(source, /مفيش حد أدنى للبناء محدد في الإعدادات، فمفيش حاجة تتقارن/, 'and no threshold is its own sentence')
 })

@@ -6,6 +6,8 @@ import {auth,db} from './firebase'
 import {BUILTIN} from './data/services'
 import {priceSourceError,servicePricePatch} from './admin/servicePricePatch'
 import ConfirmModal from './components/ui/ConfirmModal'
+import CardState from './admin/CardState'
+import { withDeadline } from './admin/queueState'
 import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import {sameService} from './admin/serviceEditor'
 import {serviceReviewStatus} from './admin/serviceReviewStatus'
@@ -32,7 +34,16 @@ export default function AdminPrices(){
   const loadHistory=async(append=false,scope=historyScopeRef.current)=>{
     if(historyLock.current)return
     historyLock.current=true;historyRetry.current={append,scope};const revision=++historyRevision.current;setHistoryState('loading')
-    try{const snap=await getDocsFromServer(query(collection(db,'priceLog'),...(scope==='all'?[orderBy(documentId())]:[orderBy('ts','desc'),orderBy(documentId(),'desc')]),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(31))),page=snap.docs.slice(0,30),rows=page.map(d=>({...d.data(),id:d.id}));if(revision!==historyRevision.current)return;historyScopeRef.current=scope;setHistoryScope(scope);setLog(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setHistoryCursor(page.at(-1)||null);setHistoryMore(snap.docs.length>30);setHistoryState('ready')}
+    try{
+      const snap=await withDeadline(getDocsFromServer(query(collection(db,'priceLog'),...(scope==='all'?[orderBy(documentId())]:[orderBy('ts','desc'),orderBy(documentId(),'desc')]),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(31))))
+      // A read that never settles has to reach a state the reader can act on, not sit on «جاري التحميل».
+      if(snap?.timedOut)throw new Error('timeout')
+      const page=snap.docs.slice(0,30),rows=page.map(d=>({...d.data(),id:d.id}))
+      if(revision!==historyRevision.current)return
+      historyScopeRef.current=scope;setHistoryScope(scope)
+      setLog(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows)
+      setHistoryCursor(page.at(-1)||null);setHistoryMore(snap.docs.length>30);setHistoryState('ready')
+    }
     catch{if(revision===historyRevision.current)setHistoryState('error')}finally{historyLock.current=false}
   }
   useEffect(()=>{load();return()=>{historyRevision.current++}},[])
@@ -113,8 +124,12 @@ export default function AdminPrices(){
     {historyState==='ready'&&<p className="text-xs" title={`30 في الدفعة. ${historyScope==='all'?'ترتيب الهوية، يشمل اللي بدون تاريخ، مش ترتيب زمني.':'ترتيب حقل التاريخ ثم الهوية، والسجلات بدون تاريخ مش ضمن القراءة.'} الدفعات مش لقطة ثابتة لكل التاريخ.`}>محمّل {log.length} تغيير</p>}
     <div className="flex flex-wrap gap-2"><Button disabled={historyState==='loading'||saving} onClick={()=>loadHistory(false)}>تحديث سجل الأسعار</Button>{historyMore&&<Button disabled={historyState==='loading'||saving} onClick={()=>loadHistory(true)}>تحميل 30 تغيير إضافي</Button>}</div>
     {log.map(x=><div key={x.id} className={card+' text-sm'}><p className="font-bold">{x.svcName} · {x.label}</p><p>{x.old} ج ← {x.new} ج</p><p className="text-xs text-slate-500 dark:text-slate-400" dir="ltr">{x.source||''} · {x.by}</p></div>)}
-    {historyState==='loading'&&<p role="status" className="text-sm">جاري تحميل السجل…</p>}
-    {historyState==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">سجل الأسعار ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.<button type="button" onClick={()=>loadHistory(historyRetry.current.append,historyRetry.current.scope)} className="ms-2 underline">إعادة محاولة سجل الأسعار</button></p>}
-    {historyState==='ready'&&!log.length&&<p className="text-sm text-slate-500 dark:text-slate-400">لسه مفيش تغييرات متسجلة.</p>}
+    <CardState
+      state={historyState}
+      empty={!log.length}
+      text={historyState==='error'?'سجل الأسعار ما اتحمّلش. النتائج السابقة والمؤشر محفوظين.':historyState==='ready'?'لسه مفيش تغييرات متسجلة.':''}
+      next={historyState==='ready'?'عدّل سعر من فوق واحفظه، والتغيير هيظهر هنا باسم اللي عمله.':historyState==='error'?'دوس «إعادة محاولة سجل الأسعار» وجرّب تاني.':'دوس «تحديث سجل الأسعار».'}
+      action={historyState==='error'?<button type="button" onClick={()=>loadHistory(historyRetry.current.append,historyRetry.current.scope)} className="underline">إعادة محاولة سجل الأسعار</button>:null}
+    />
   </div>
 }

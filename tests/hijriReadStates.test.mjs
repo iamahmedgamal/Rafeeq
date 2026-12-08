@@ -18,7 +18,10 @@ test('a failed revision read no longer claims the months were not read', () => {
 })
 
 test('the failed-read line announces itself, and the last column says whose name it is', () => {
-  assert.match(src, /role="alert"[^>]*>الشهور مش مقروءة من الخادم/)
+  // the failed-read sentence is passed on the error branch, and CardState draws a failed read as role="alert"
+  // (tests/adminCardState.test.mjs holds that mapping)
+  assert.match(src, /loadState === 'error' \? 'الشهور مش مقروءة من الخادم/)
+  assert.match(readFileSync(new URL('../src/admin/CardState.jsx', import.meta.url), 'utf8'), /line\.role === 'alert' \? ALARM : MUTED/)
   assert.match(src, /بواسطة <bdi>\{row\.confirmedBy \|\| 'مش مسجّل'\}<\/bdi>/)
   assert.ok(!/<span className="text-slate-400">\{row\.confirmedBy\}<\/span>/.test(src))
 })

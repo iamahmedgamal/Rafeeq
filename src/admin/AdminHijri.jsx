@@ -6,6 +6,8 @@ import { Button, Card, PageHeader, inputCls } from './ui'
 import { dmy, dmyTime, dmyToIso, maskDmy } from '../utils/dateFormat.js'
 import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths.js'
 import { REVISION_UNREAD, saveBlockedReason } from './hijriSaveGate.js'
+import CardState from './CardState'
+import { withDeadline } from './queueState'
 
 // بداية الشهر الهجري: the month file, set by hand when the watcher missed or a statement is late. Every row
 // says who set it and on what, and a month set by hand can always be given back to the announcement.
@@ -32,7 +34,8 @@ export default function AdminHijri() {
     // the list, and an unread revision already blocks the save and says so in the amber line under the form.
     let loaded = null
     try {
-      const snapshot = await getDocFromServer(doc(db, 'settings', HIJRI_MONTHS_DOC))
+      const snapshot = await withDeadline(getDocFromServer(doc(db, 'settings', HIJRI_MONTHS_DOC)))
+      if (snapshot?.timedOut) throw new Error('timeout')
       const data = snapshot.exists() ? snapshot.data() : {}
       loaded = mergeMonthRows(data.rows || [])
       setRows(loaded)
@@ -122,9 +125,12 @@ export default function AdminHijri() {
       {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{`البيان ماجاش في ليلة ${dmy(missed.night)}. الشهر لسه مش محدد.`}</div>}
       <Card title="الشهور المحفوظة">
         <div className="divide-y">
-          {loadState === 'loading' && <p role="status" className="py-3 text-sm text-slate-500 dark:text-slate-400">جاري تحميل الشهور من الخادم…</p>}
-          {loadState === 'error' && <p role="alert" className="py-3 text-sm font-bold text-amber-800 dark:text-amber-200">الشهور مش مقروءة من الخادم. القائمة فاضية لأن القراءة فشلت، مش لأن مفيش شهور.</p>}
-          {loadState === 'ready' && rows.length === 0 && <p className="py-3 text-sm text-slate-500">مفيش شهور محفوظة لحد الآن.</p>}
+          <CardState
+            state={loadState}
+            empty={rows.length === 0}
+            text={loadState === 'loading' ? 'جاري تحميل الشهور من الخادم…' : loadState === 'error' ? 'الشهور مش مقروءة من الخادم. القائمة فاضية لأن القراءة فشلت، مش لأن مفيش شهور.' : 'مفيش شهور محفوظة لحد الآن.'}
+            next={loadState === 'error' ? 'حدّث الصفحة وجرّب تاني.' : 'أول شهر بتحفظه من الفورم اللي تحت هيظهر هنا.'}
+          />
           {rows.map(row => (
             <div key={`${row.hy}-${row.hm}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
               <span>{`${row.hm}/${row.hy}`}{row.monthName ? ` — ${row.monthName}` : ''}</span>
