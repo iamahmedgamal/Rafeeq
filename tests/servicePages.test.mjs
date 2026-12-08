@@ -60,7 +60,12 @@ test('the passport page prints the ministry fee rows with the page they were rea
 test('the id-card page no longer repeats an unofficial press price removed from the bundled record', () => {
   const html = page('id-card')
   assert.doesNotMatch(html, /50\/125\/175\/515\/800|من تقرير صحفي|بتاريخ \d\d\/\d\d\/\d{4}/, 'the removed press price or its report disclosure is still shown')
-  assert.match(html, /مفيش تعريفة رسمية منشورة|الرسم بيتحدد في الفرع/, 'the fee verdict sentence is missing')
+  // The ministry tariff replaced the no-tariff verdict, so the page prints the four form prices it publishes.
+  for (const row of ['استمارة عادية', 'استمارة مستعجلة', 'استمارة فورية', 'استمارة عاجلة']) {
+    assert.ok(html.includes(row), 'the published tariff row is missing: ' + row)
+  }
+  assert.ok(!html.includes('مفيش تعريفة رسمية منشورة'), 'the old no-tariff verdict is still on the page')
+  assert.ok(html.includes('https://cso.moi.gov.eg/about'), 'the tariff rows do not open the ministry page')
 })
 
 test('no page both disclaims its numbers and shows them', () => {

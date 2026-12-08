@@ -390,23 +390,64 @@ export const BUILTIN=[
     ],
 "fees": [
       {
-        "label": "رسم البطاقة",
+        "label": "استمارة عادية — الاستلام بعد 15 يوم",
+        "price": "50 ج.م",
+        "state": "current",
+        "source": "https://cso.moi.gov.eg/about",
+        "sourceKind": "official",
+        "sourceDate": "2026-12-08"
+      },
+      {
+        "label": "استمارة مستعجلة — الاستلام بعد 72 ساعة",
+        "price": "125 ج.م",
+        "state": "current",
+        "source": "https://cso.moi.gov.eg/about",
+        "sourceKind": "official",
+        "sourceDate": "2026-12-08"
+      },
+      {
+        "label": "استمارة فورية — الاستلام بعد 24 ساعة",
+        "price": "175 ج.م",
+        "state": "current",
+        "source": "https://cso.moi.gov.eg/about",
+        "sourceKind": "official",
+        "sourceDate": "2026-12-08"
+      },
+      {
+        "label": "استمارة عاجلة — الاستلام في نفس اليوم",
+        "price": "305 ج.م",
+        "state": "current",
+        "source": "https://cso.moi.gov.eg/about",
+        "sourceKind": "official",
+        "sourceDate": "2026-12-08"
+      },
+      {
+        "label": "توصيل بالبريد المصري — لكل خمس وثائق",
+        "price": "50 ج.م",
+        "state": "current",
+        "source": "https://cso.moi.gov.eg/about",
+        "sourceKind": "official",
+        "sourceDate": "2026-12-08"
+      },
+      {
+        "label": "عمولة التحصيل الإلكتروني",
         "price": "",
         "state": "not_published",
-        "verdictText": "مفيش تعريفة رسمية منشورة. الرسم بيتحدد في الفرع حسب الحالة والقناة، وبيظهر جوه الطلب على مصر الرقمية.",
-        "source": "https://www.khadamatmisr.gov.eg/node/63",
+        "verdictText": "المصلحة بتقول إن فيه عمولة تحصيل إلكتروني حسب وسيلة الدفع، من غير ما تنشر رقمًا ثابتًا.",
+        "source": "https://cso.moi.gov.eg/about",
         "sourceKind": "official",
-        "note": "مركز خدمات مصر ينشر الأوراق المطلوبة، مش جدول رسوم."
+        "sourceDate": "2026-12-08"
       }
     ],
     "fieldProvenance": {
-      "current-tariff": "لا تعريفة رسمية منشورة على صفحات الأحوال المدنية ولا مركز خدمات مصر (7/12/2026). أسعار الاستمارات حسب السرعة كانت في هذه الخدمة من خبر صحفي، وأُزيلت: صفحة رسمية تنشر الأوراق، مش جدول رسوم."
+      "current-tariff": "جدول الرسوم المقررة منشور على صفحة مصلحة الأحوال المدنية (مصدرات القطاع ← استخراج بطاقات الرقم القومي المميكنة ← خامساً: الرسوم المقررة)، مقروء 8/12/2026: 50 ج للعادية (استلام بعد 15 يوم)، 125 ج للمستعجلة (72 ساعة)، 175 ج للفورية (24 ساعة)، 305 ج للعاجلة في نفس اليوم، وتوصيل بريدي 50 ج لكل خمس وثائق، وعمولة تحصيل إلكتروني حسب وسيلة الدفع."
     },
     "link": "https://www.khadamatmisr.gov.eg/node/63",
     "linkEvidence": "إصدار بطاقة رقم قومي أول مرة، مركز خدمات مصر (وزارة الداخلية)",
     "note": "أسئلة القطاع غير مؤرخة وفيها بند يرجع إلى 2009. شرط التصوير بعد سبع سنوات لمن دون 60 ورد لبدل الفاقد والتالف، مش قاعدة تجديد عامة مؤكدة حاليًا. أرقام 48 و72 ساعة المنشورة ليست وعد تسليم حاليًا. لم نثبت تعريفة حديثة، فحذفنا جداول الأسعار ومدد السرعات الإخبارية القديمة من هذه الخدمة.",
     "legacyVerifiedAt": "2026-11-14",
     "checkedAt": "2026-11-26",
+    "feesReadAt": "2026-12-08",
     "sourceUrl": "https://www.khadamatmisr.gov.eg/node/63",
     "sourceTitle": "مركز خدمات مصر: قوائم مستندات حسب نوع الطلب، غير مؤرخة",
     "checkedFields": [
@@ -416,8 +457,6 @@ export const BUILTIN=[
       "first-issue-in-person-faq-scope"
     ],
     "unresolvedFields": [
-      "current-tariff",
-      "current-delivery-time",
       "complete-first-issue-documents",
       "personal-case-documents",
       "current-online-renewal-policy",
@@ -428,6 +467,7 @@ export const BUILTIN=[
       "https://www.khadamatmisr.gov.eg/node/61",
       "https://www.khadamatmisr.gov.eg/node/64",
       "https://cso.moi.gov.eg/questions",
+      "https://cso.moi.gov.eg/about",
       "https://digital.gov.eg/categories/terms/%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%B1%D9%82%D9%85-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A",
       "https://digital.gov.eg/categories/terms/%D8%A8%D8%AF%D9%84-%D8%AA%D8%A7%D9%84%D9%81-%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%B1%D9%82%D9%85-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A"
     ],
