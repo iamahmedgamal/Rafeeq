@@ -63,7 +63,7 @@ import SourcesPage from './components/SourcesPage'
 import PfPage from './components/PfPage'
 import IndependenceBanner from './components/IndependenceBanner'
 import {serviceOfficialLinks} from './utils/officialLinks'
-import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera, Crown} from 'lucide-react'
+import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,SunMoon,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera, Crown} from 'lucide-react'
 import {IcWallet,IcBag,IcCard,IcAsk,IcBolt,IcPapers,IcTransit,IcWorship,IcFamily,IcVault,IcSchool,IcEmergency,IcGoals,IcAbroad,IcHome,IcProfile} from './components/homeIcons'
 import {loadRefCollection} from './utils/refCache'
 import {runUserDataSync} from './utils/userDataSyncRunner'
@@ -761,7 +761,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
     <PfGroup id="pf-look" title={en?'Appearance and haptics':'المظهر والاهتزاز'}>
       <div className="space-y-3 border-b border-line p-4 dark:border-night-line">
         <p className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Mode':'الوضع'}</p>
-        <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled',en?'Black':'أسود',Moon],['system',en?'Auto':'تلقائي']]}/>
+        <PfSegment value={theme} onChange={setTheme} options={[['light',en?'Light':'فاتح',Sun],['dark',en?'Dark':'غامق',Moon],['amoled',en?'Black':'أسود',Moon],['system',en?'Auto':'تلقائي',SunMoon]]}/>
 
 
         <p className="pt-1 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{en?'Vibration strength':'قوة الاهتزاز'}</p>
@@ -1820,7 +1820,7 @@ export default function SuperApp({theme,setTheme}){
     </div>
     <PfSheet open={themeIntro} onClose={closeThemeIntro} title="مظهر التطبيق">
       <p className="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">رفيق فاتح أو غامق أو تلقائي. التلقائي بيمشي على إعداد موبايلك، يعني غامق لو موبايلك غامق. تقدر تغيّره في أي وقت من «حسابي».</p>
-      <div className="mb-3"><PfSegment value={theme} onChange={setTheme} options={[['light','فاتح',Sun],['dark','غامق',Moon],['system','تلقائي']]}/></div>
+      <div className="mb-3"><PfSegment value={theme} onChange={setTheme} options={[['light','فاتح',Sun],['dark','غامق',Moon],['system','تلقائي',SunMoon]]}/></div>
       <button type="button" onClick={closeThemeIntro} className="w-full rounded-2xl bg-brand px-4 py-3 text-sm font-bold text-white">تمام</button>
     </PfSheet>
     <main id="app-content" tabIndex={-1} className="pb-[calc(env(safe-area-inset-bottom,0px)+172px)]">
