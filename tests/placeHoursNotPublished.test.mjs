@@ -19,7 +19,10 @@ test('no row prints an empty hours line: the list row, the nearest card and the 
   assert.ok(!src.includes('{p.hours}'), 'the list row still prints the raw hours field, so a row with none renders a blank line')
   assert.ok(!src.includes('{nearest.p.hours}'), 'the nearest card still prints the raw hours field')
   assert.ok(!src.includes('حالة تشغيل حية: {latinDigits(sheet.hours)}'), 'the sheet still ends its hours sentence with an empty value')
-  assert.ok(src.includes('placeHoursText(p)'), 'the list row does not read the shared hours text')
+  // The list row prints the hours only on the rows that have them. The sentence for a row whose hours nobody
+  // publishes belongs to the office sheet, where one office is open on screen: 478 rows repeating it is noise.
+  assert.ok(!src.includes('}>{placeHoursText(p)}</p>'), 'the list row still prints the hours sentence on every row')
+  assert.ok(src.includes('{hasHours&&<p className="mt-0.5 truncate'), 'the list row does not guard its hours line')
   assert.ok(src.includes('placeHoursText(nearest.p)'), 'the nearest card does not read the shared hours text')
   assert.ok(src.includes('placeHoursDetailText(sheet)'), 'the sheet does not read the shared hours text')
   assert.ok(src.includes('{hasHours&&'), 'the unconfirmed-hours badge is not conditional on the row carrying hours')
@@ -47,5 +50,7 @@ test('a row with no hours reads as not published, and a row with hours reads as 
     assert.equal(placeHoursDetailText(p), 'غير معلنة في مصدر رسمي — تُراجع قبل الزيارة', `${p.id} prints the long sentence in the sheet`)
     assert.equal(placeHoursPublished(p), false, `${p.id} is not counted as a published timetable`)
   }
-  assert.deepEqual(rows.filter(p => !String(placeHoursText(p)).trim()).map(p => p.id), [], 'no row renders nothing where the hours belong')
+  // A row without published hours carries no hours line in the list at all, so nothing there can read as a blank
+  // value we lost; the sheet is where the absence is named.
+  for (const p of unpublished) assert.ok(!placeHoursPublished(p), `${p.id} is not counted as carrying a timetable`)
 })

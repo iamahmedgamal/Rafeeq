@@ -100,7 +100,7 @@ export default function Places({id}){
                 {hasHours&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">المواعيد غير مؤكدة</span>}
                 {st.isEvening&&<span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">{tx('places-evening-badge')}</span>}
               </div>
-              <p className={'mt-0.5 text-xs text-slate-500 dark:text-slate-400'+(hasHours?' truncate':'')}>{placeHoursText(p)}</p>
+              {hasHours&&<p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{placeHoursText(p)}</p>}
             </div>
             <span className="mt-0.5 shrink-0 self-start rounded-xl bg-paper px-2.5 py-1.5 text-xs font-bold text-nile dark:bg-night dark:text-mint">{tx('places-details')}</span>
           </div>
