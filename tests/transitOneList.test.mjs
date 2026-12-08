@@ -19,7 +19,12 @@ test('one filter sheet filters that one list', () => {
   const list = t.indexOf('<EnrDatedSamples')
   const sheet = t.indexOf('<TrainsFilters')
   assert.ok(list > -1 && sheet > -1 && sheet > list, 'the one filter sheet sits after the list it narrows')
-  assert.match(t, /<EnrDatedSamples period=\{trainFilters\.period\} klass=\{trainFilters\.klass\} sort=\{trainFilters\.sort\} fromName=\{trainRoute\.from\} toName=\{trainRoute\.to\} remoteRows=\{remoteTransit\}\/>/, 'the list receives the sheet filters, the route the search handed it, and the dashboard rows read for it')
+  const oneList = /<EnrDatedSamples period=\{trainFilters\.period\} klass=\{trainFilters\.klass\} sort=\{trainFilters\.sort\} fromName=\{trainRoute\.from\} toName=\{trainRoute\.to\} remoteRows=\{remoteTransit\}\/>/
+  assert.match(t, oneList, 'the list receives the sheet filters, the route the search handed it, and the dashboard rows read for it')
+  // The braces are escaped so the pattern proves the literal props, and this line proves it can still fail:
+  // the same line with the route's other end in it must not match.
+  const wrongList = '<EnrDatedSamples period={trainFilters.period} klass={trainFilters.klass} sort={trainFilters.sort} fromName={trainRoute.to} toName={trainRoute.to} remoteRows={remoteTransit}/>'
+  assert.doesNotMatch(wrongList, oneList, 'the pattern tells one end of the route from the other')
   assert.equal(t.includes('setTrainPeriod'), false, 'no loose period chips are left on the tab body')
 })
 
