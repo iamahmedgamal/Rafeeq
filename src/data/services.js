@@ -112,7 +112,10 @@ export const BUILTIN=[
         "label": "رسوم البدل (الصفحة الرسمية مش بتذكرها)",
         "price": "",
         "state": "not_published",
-        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
+        "verdictText": "صفحة الشروط والأحكام بتذكر الشروط والمستندات، ومفيش فيها قسم رسوم ولا مبلغ.",
+        "source": "https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx",
+        "sourceKind": "official",
+        "note": "الصفحة اتقرأت 8/12/2026: شروط ومستندات بس، من غير أي مبلغ منشور."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx",
@@ -3605,7 +3608,10 @@ export const BUILTIN=[
         "label": "الصفحة الرسمية لا تذكر مبلغًا للنقل غير سداد رسوم النماذج؛ المبلغ الحالي غير مؤكد",
         "price": "",
         "state": "not_published",
-        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
+        "verdictText": "الصفحة بتقول إن رسوم النماذج بتتسدد في الجهة المنقول إليها المركبة، ومفيش مبلغ منشور.",
+        "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2",
+        "sourceKind": "official",
+        "note": "الصفحة اتقرأت 8/12/2026: الرسوم محالة على سداد رسوم النماذج في الجهة المنقول إليها المركبة، من غير مبلغ."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2",
@@ -3657,7 +3663,10 @@ export const BUILTIN=[
         "label": "ماقدرناش نتأكد من الرسوم",
         "price": "",
         "state": "not_published",
-        "verdictText": "غير مؤكد."
+        "verdictText": "صفحة تفاصيل الخدمة على بوابة مرور مصر بتقول «سداد الرسوم المقررة طبقاً لقانون المرور ولائحته التنفيذية»، ومفيش مبلغ منشور.",
+        "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=6",
+        "sourceKind": "official",
+        "note": "الصفحة اتقرأت 8/12/2026: الرسوم محالة على قانون المرور ولائحته، من غير مبلغ."
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%85%D8%B1%D9%83%D8%A8%D8%A9",
@@ -3880,7 +3889,10 @@ export const BUILTIN=[
         "label": "الضرائب والرسوم حسب قانون المرور ولائحته (الملاكي حسب سعة المحرك)؛ المبلغ غير منشور في الصفحة",
         "price": "",
         "state": "not_published",
-        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
+        "verdictText": "الصفحة بتحدد أساس الضرائب: السعة اللترية للملاكي، وعدد الركاب للأجرة والأتوبيس، والوزن للنقل؛ ومفيش مبلغ منشور.",
+        "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3",
+        "sourceKind": "official",
+        "note": "الصفحة اتقرأت 8/12/2026: أساس الحساب مذكور، والمبلغ نفسه مش منشور."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3",
@@ -3930,7 +3942,10 @@ export const BUILTIN=[
         "label": "الرسوم حسب قانون المرور ولائحته؛ المبلغ غير منشور في الصفحة",
         "price": "",
         "state": "not_published",
-        "verdictText": "الرسوم مش منشورة على الموقع الرسمي."
+        "verdictText": "الصفحة بتقول «سداد الرسوم المقررة طبقاً لقانون المرور ولائحته التنفيذية»، ومفيش مبلغ منشور.",
+        "source": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7",
+        "sourceKind": "official",
+        "note": "الصفحة اتقرأت 8/12/2026: الرسوم محالة على القانون، من غير مبلغ."
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7",
