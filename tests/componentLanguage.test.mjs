@@ -36,8 +36,7 @@ const LEGACY_AR_ONLY = [
   'VaccineEvidence.jsx',
   'VitalsLog.jsx',
   'ui/ConfirmModal.jsx',
-  'ui/DateInput.jsx',
-  'ui/DateTimeInput.jsx',
+    'ui/DateTimeInput.jsx',
   'ui/RoleSourceError.jsx',
   'ui/StateViews.jsx',
 ]

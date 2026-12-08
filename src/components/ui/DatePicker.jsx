@@ -10,14 +10,16 @@ const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي�
 // The week starts on Saturday in Egypt.
 const WEEKDAYS = ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج']
 
-export default function DatePicker({ value = '', onChange, min = '', lang = 'ar', label = 'يوم السفر', className = '' }) {
+export default function DatePicker({ value = '', onChange, min = '', max = '', lang = 'ar', label = 'التاريخ', className = '', disabled = false, id, title, required = false }) {
   const [open, setOpen] = useState(false)
   const [view, setView] = useState(() => monthKey(value) || monthKey(min) || monthKey(new Date().toISOString()))
   const cells = useMemo(() => monthCells(view), [view])
   const [year, month] = view.split('-').map(Number)
   const pick = iso => { onChange?.(iso); setOpen(false) }
+  // A day outside what the caller allows is shown but cannot be chosen, so the grid never hides a day that exists.
+  const outOfRange = iso => (Boolean(min) && iso < min) || (Boolean(max) && iso > max)
   return <>
-    <button type="button" onClick={() => { setView(monthKey(value) || view); setOpen(true) }} aria-label={label} data-testid="date-picker-open" className={`inline-flex min-h-11 items-center justify-center gap-1.5 ${className}`}>
+    <button type="button" id={id} title={title} disabled={disabled} aria-required={required || undefined} onClick={() => { setView(monthKey(value) || view); setOpen(true) }} aria-label={label} data-testid="date-picker-open" className={`inline-flex min-h-11 items-center justify-center gap-1.5 ${className}`}>
       <CalendarDays size={14} aria-hidden="true" />
       <bdi dir="ltr" className="font-extrabold">{value ? isoToDmy(value) : 'يوم/شهر/سنة'}</bdi>
     </button>
@@ -32,7 +34,7 @@ export default function DatePicker({ value = '', onChange, min = '', lang = 'ar'
           {WEEKDAYS.map(day => <span key={day} className="pb-1 text-xs font-bold text-slate-400">{day}</span>)}
           {cells.map((cell, index) => cell === null
             ? <span key={`blank-${index}`} />
-            : <button key={cell.iso} type="button" onClick={() => pick(cell.iso)} disabled={Boolean(min) && cell.iso < min} aria-pressed={cell.iso === value} className={`min-h-10 rounded-xl text-xs font-bold ${cell.iso === value ? 'bg-brand text-white' : Boolean(min) && cell.iso < min ? 'text-slate-300 dark:text-slate-600' : 'text-nile hover:bg-paper dark:text-slate-100 dark:hover:bg-night'}`}>{cell.day}</button>)}
+            : <button key={cell.iso} type="button" onClick={() => pick(cell.iso)} disabled={outOfRange(cell.iso)} aria-pressed={cell.iso === value} className={`min-h-10 rounded-xl text-xs font-bold ${cell.iso === value ? 'bg-brand text-white' : outOfRange(cell.iso) ? 'text-slate-300 dark:text-slate-600' : 'text-nile hover:bg-paper dark:text-slate-100 dark:hover:bg-night'}`}>{cell.day}</button>)}
         </div>
         <div className="mt-3 flex items-center gap-2">
           {min && <button type="button" onClick={() => pick(min)} className="min-h-11 flex-1 rounded-xl border border-line text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300">النهارده</button>}

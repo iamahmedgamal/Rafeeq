@@ -41,11 +41,12 @@ test('a card dated today or later asks about the card\'s own date',()=>{
   const future='2099-03-04'
   const markup=renderSeat({...card,cardDate:future})
   assert.match(markup,/اعرف المقاعد المتاحة/,'a card that has not passed keeps the check')
-  assert.match(markup,new RegExp(`value="${dmy(future)}"`),'the date field starts on the card date, not today')
+  // The day is a picker button now, so it carries the date as the text a person reads rather than an input value.
+  assert.ok(markup.includes(dmy(future)),'the date field starts on the card date, not today')
 })
 
 test('a card with no date of its own still asks about today',()=>{
   const markup=renderSeat(card)
   assert.match(markup,/اعرف المقاعد المتاحة/)
-  assert.match(markup,new RegExp(`value="${dmy(todayCairo())}"`),'without a card date the field still starts today')
+  assert.ok(markup.includes(dmy(todayCairo())),'without a card date the field still starts today')
 })
