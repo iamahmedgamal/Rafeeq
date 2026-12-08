@@ -232,6 +232,7 @@ jobs:
             VITE_PLAY_BUILD=1 npm run build
             node scripts/verify-play-web.mjs dist
             cp "$RUNNER_TEMP/android-plan.json" dist/version.json
+            node scripts/check-apk-assets.mjs dist --no-floor
             npx cap copy android
             bash scripts/play-sdk-bump.sh apply
             bash scripts/play-strip-health.sh apply
@@ -253,6 +254,7 @@ jobs:
             rm -f android/app/release.keystore
             npm run build
             cp "$RUNNER_TEMP/android-plan.json" dist/version.json
+            node scripts/check-apk-assets.mjs dist
             npx cap copy android
           else
             echo "Skipping Play AAB: ANDROID_KEYSTORE_BASE64 secret not set."

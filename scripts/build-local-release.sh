@@ -70,6 +70,10 @@ v.version=process.argv[1]; v.build=Number(process.argv[2]);
 fs.writeFileSync("dist/version.json", JSON.stringify(v));
 ' "$VERSION" "$BUILD"
 
+# The web bundle has to be complete before anything copies it into the APK. A dist that vite was still
+# writing ships with missing artwork and missing JS: three builds went out that way on 2026-12-08.
+node scripts/check-apk-assets.mjs dist || fail "dist is incomplete: nothing was packaged or signed"
+
 # 4. Android project, patched exactly as CI patches it.
 bash scripts/prepare-android-project.sh "$VERSION" "$BUILD" || fail "android project preparation failed"
 bash scripts/direct-apk-permissions.sh android/app/src/main/AndroidManifest.xml

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "npm run licences && vite build",
     "preview": "vite preview",
-    "cap:sync": "npm run build && npx cap sync android",
+    "cap:sync": "npm run build && node scripts/check-apk-assets.mjs dist && npx cap sync android",
     "test": "node --test tests/*.test.mjs",
     "lint": "eslint \"src/**/*.{js,jsx}\" \"api/**/*.js\" \"server/**/*.js\"",
     "test:rules": "firebase emulators:exec --only firestore --project rafeeq-rules-test \"node --test tests/emulator/*.test.mjs\"",
@@ -28,7 +28,8 @@
     "prebuild": "npm run brand:check && npm run brand:agreement && npm run release:check && npm run check:generated && npm run licences:check",
     "licences": "node licences/build.mjs",
     "licences:check": "node licences/build.mjs --check",
-    "check:generated": "node scripts/check-generated.mjs"
+    "check:generated": "node scripts/check-generated.mjs",
+    "build:check": "node scripts/check-apk-assets.mjs dist"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^7.0.0",
