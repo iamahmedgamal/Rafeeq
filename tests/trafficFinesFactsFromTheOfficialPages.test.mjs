@@ -13,10 +13,14 @@ test('current-tariff is settled as «no amount published», and the rest stay op
   // fields whose thing the pages still do not publish stay open.
   assert.ok(!svc.unresolvedFields.includes('current-tariff'),'current-tariff is settled by the «not published» answer')
   assert.match(svc.fieldProvenance['current-tariff'],/8\/12\/2026/,'and carries the day it was read')
-  for (const key of ['grievance-result','grievance-fee-and-deadline','payment-workflow','ppo-route','vehicle-payment-route']) {
+  for (const key of ['grievance-result','grievance-fee-and-deadline','payment-workflow','vehicle-payment-route']) {
     assert.ok(svc.unresolvedFields.includes(key),key+' is still not published')
   }
-  assert.equal(svc.checkedAt,'2026-12-08')
+  assert.equal(svc.checkedAt,'2026-12-09')
+  // ppo-route closed on 9 Dec 2026: بوابة النيابة العامة publishes «مخالفات رخص القيادة» with a request number,
+  // national ID or licence number, so the public-prosecution route is no longer an open question.
+  assert.ok(!svc.unresolvedFields.includes('ppo-route'))
+  assert.match(svc.fieldProvenance['ppo-route'],/9\/12\/2026/)
 })
 
 test('each fact that closed carries the page reading that closed it',()=>{
