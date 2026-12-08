@@ -264,14 +264,13 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
       </div>
 
       {/* Cost, time and where to go: first thing under the stepper */}
-      {!!vs.length&&<div className="grid grid-cols-2 gap-2">
-        {!BUILTIN_VARIANTS[cur.id]?.length&&<button onClick={()=>setVarPick(p=>({...p,[cur.id]:null}))} className="rounded-2xl border p-3 text-xs font-bold">الدليل الأساسي للخدمة</button>}
-        {vs.map((x,i)=>{const isAct=v&&v.id===x.id;const oddLast=vs.length%2===1&&i===vs.length-1;return <button key={x.id} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={(oddLast||x.goto?'col-span-2 ':'')+'flex flex-col items-center justify-center gap-1.5 rounded-2xl border bg-white p-3 text-center transition-all dark:bg-night-2 '+(isAct?'border-2 border-brand bg-brand/10 text-nile shadow-sm dark:bg-brand/20 dark:text-white':'border-slate-200/80 text-slate-600 dark:border-night-line dark:text-slate-300')}>
-          <span className={'grid h-8 w-8 place-items-center rounded-xl '+(isAct?'bg-brand text-white':'bg-paper text-brand dark:bg-night')}><FileText size={16}/></span>
-          <span className="text-xs font-extrabold leading-snug">{x.name}</span>
-          
-        </button>})}
-      </div>}
+      {!!vs.length&&<section aria-label="نوع الحالة" className="space-y-1.5">
+        <p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Your case':'1. اختار حالتك'}</p>
+        <div className="flex flex-wrap gap-1.5">
+          {!BUILTIN_VARIANTS[cur.id]?.length&&<button type="button" aria-pressed={!v} onClick={()=>setVarPick(p=>({...p,[cur.id]:null}))} className={'min-h-9 rounded-full border px-3 text-xs font-bold '+(v?'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300':'border-brand bg-brand/10 text-brand dark:text-mint')}>الدليل الأساسي للخدمة</button>}
+          {vs.map(x=>{const isAct=!!(v&&v.id===x.id);return <button key={x.id} type="button" aria-pressed={isAct} onClick={()=>x.goto?goSvc(x.goto):setVarPick(p=>({...p,[cur.id]:x.id}))} className={'min-h-9 rounded-full border px-3 text-xs font-bold '+(isAct?'border-brand bg-brand/10 text-brand dark:text-mint':'border-slate-200/80 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}>{x.name}</button>})}
+        </div>
+      </section>}
           {(()=>{
             const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(d,cur.id)?.fees?.[0]).filter(Boolean)
             const est=feeEstimate(pf,depFees),feeUnconfirmed=feeIsUnconfirmed(pf),extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
@@ -280,13 +279,8 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
             const feeTagNow=feeTag(pf),showTotal=!!totalRange&&ds.length>0&&(extraDocsFee>0||!!feeTagNow)
             const dynDur=dynamicDuration(pf?.label,pf?.state,feeUnconfirmed,estDuration)
             return <>
-              {showTotal&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
-                <span className="font-bold text-nile dark:text-mint">{extraDocsFee>0?'إجمالي تقديري (الإجراء + أوراق ناقصة):':'إجمالي تقديري:'}</span>
-                <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}{extraDocsFee===0&&feeTagNow&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{feeTagNow}</span>}</span>
-                {extraDocsFee>0&&<p data-testid="service-total-breakdown" className="basis-full text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">الرسم {formatFeeRange(est.base)} + أوراق ناقصة {formatFeeRange(est.extra)}</p>}
-              </div>}
-              {(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
-                if(opts.length>=2&&known.length)return <div className="space-y-1"><div data-testid="service-options" className="grid grid-cols-2 gap-2">{opts.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex flex-col items-start gap-1 rounded-2xl border px-3 py-2 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile dark:text-white':'border-slate-200 bg-white dark:border-night-line dark:bg-night-2')}><span className="font-extrabold">{o.label}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span>}{(o.duration||o.durationNote)&&<span className="text-slate-500 dark:text-slate-400">{o.duration}{o.durationTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.durationTag}</span>}{o.durationNote&&<span className="block text-xs leading-4">{o.durationNote}</span>}</span>}{channelBadge(o.channel)&&<span className="rounded-full bg-mint-wash px-2 py-0.5 font-bold text-nile dark:bg-brand/20 dark:text-mint">{channelBadge(o.channel)}</span>}</button>})}</div>{(()=>{const raw=fs[feePick[cur.id]||0]||{},src=/^https:\/\//.test(raw.sourceUrl||'')?raw.sourceUrl:'',dt=/^\d{4}-\d{2}-\d{2}$/.test(raw.sourceDate||'')?raw.sourceDate:'';return (src||dt)?<p data-testid="service-option-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{'مصدر الرسم المختار: '}{src&&<a href={src} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,src)}</bdi></a>}{src&&dt&&' · '}{dt&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}</p>:null})()}</div>
+              <section aria-label="نوع الطلب والسعر" className="space-y-1.5"><p className="px-1 text-xs font-bold text-slate-500 dark:text-slate-400">{lang==='en'?'Type and price':'2. النوع والسعر'}</p>{(()=>{const opts=normalizeOptions(cur,v,fs),known=opts.filter(o=>o.fee||o.duration),where=(v&&v.where)||cur.where||'',chan=(v&&v.channel)||cur.channel||'unknown',chanNote=(v&&v.channelNote)||cur.channelNote||''
+                if(opts.length>=2&&known.length)return <div className="space-y-1"><div data-testid="service-options" className="flex flex-wrap gap-1.5">{opts.map(o=>{const on=(feePick[cur.id]||0)===o.idx;return <button key={o.idx} type="button" onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile dark:text-white':'border-slate-200 bg-white dark:border-night-line dark:bg-night-2')}><span className="font-extrabold">{o.label}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}{o.feeTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.feeTag}</span>}</span>}{(o.duration||o.durationNote)&&<span className="text-slate-500 dark:text-slate-400">{o.duration}{o.durationTag&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{o.durationTag}</span>}{o.durationNote&&<span className="block text-xs leading-4">{o.durationNote}</span>}</span>}{channelBadge(o.channel)&&<span className="rounded-full bg-mint-wash px-2 py-0.5 font-bold text-nile dark:bg-brand/20 dark:text-mint">{channelBadge(o.channel)}</span>}</button>})}</div>{(()=>{const raw=fs[feePick[cur.id]||0]||{},src=/^https:\/\//.test(raw.sourceUrl||'')?raw.sourceUrl:'',dt=/^\d{4}-\d{2}-\d{2}$/.test(raw.sourceDate||'')?raw.sourceDate:'';return (src||dt)?<p data-testid="service-option-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{'مصدر الرسم المختار: '}{src&&<a href={src} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,src)}</bdi></a>}{src&&dt&&' · '}{dt&&<>مُراجع{'\u00A0'}<bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}</p>:null})()}</div>
                 // A price names its own source. The tariff block above is the estimate's basis, not this row's, so the
                 // row carries the fee's date and the link the record holds instead of leaving the reader to guess which
                 // of the links below belongs to the number.
@@ -323,18 +317,14 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
                   <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{askLine}</p>
                 </div>
                 const typeName=labels.length===1&&labels[0].label.length<=40&&!/(رسم|رسوم|تعريفة|غير مؤكد|منشور|لم نثبت)/.test(labels[0].label)?labels[0].label:''
-                return <p data-testid="service-options-unknown" className="text-xs leading-6 text-slate-500 dark:text-slate-400">{[typeName,askLine].filter(Boolean).join(' · ')}</p>})()}
+                return <p data-testid="service-options-unknown" className="text-xs leading-6 text-slate-500 dark:text-slate-400">{[typeName,askLine].filter(Boolean).join(' · ')}</p>})()}</section>
+              {showTotal&&<div className="rounded-2xl border border-brand/25 bg-brand/5 px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bold text-nile dark:text-mint">{extraDocsFee>0?'إجمالي تقديري (الإجراء + أوراق ناقصة):':'إجمالي تقديري:'}</span>
+                <span className="font-extrabold text-brand rf-num">{formatFeeRange(totalRange)}{extraDocsFee===0&&feeTagNow&&<span className="ms-1 rounded-md bg-gold/20 px-1.5 text-amber-700 dark:text-gold">{feeTagNow}</span>}</span>
+                {extraDocsFee>0&&<p data-testid="service-total-breakdown" className="basis-full text-xs font-normal leading-5 text-slate-500 dark:text-slate-400">الرسم {formatFeeRange(est.base)} + أوراق ناقصة {formatFeeRange(est.extra)}</p>}
+              </div>}
             </>
           })()}
-
-      {(()=>{const ol=serviceOfficialLinks(cur),en=lang==='en',cls='inline-flex min-h-9 items-center justify-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-brand underline dark:text-mint';return <div data-testid="service-official-links" className="mt-4 space-y-2">
-        {!ol.authority&&!ol.portal&&<p className="text-xs leading-6 text-amber-800 dark:text-amber-200">المصدر الحكومي المباشر غير متاح أو غير مصنف. راجع الجهة المختصة قبل الاعتماد على البيانات.</p>}
-        {(ol.authority||ol.portal||ol.other)&&<div className="flex flex-wrap gap-2">
-          {ol.authority&&<a data-testid="service-authority-link" className={cls} href={ol.authority.url} target="_blank" rel="noreferrer">{en?'Official site: ':'الموقع الرسمي: '}{ol.authority.label}<ExternalLink size={14}/></a>}
-          {ol.portal&&<a data-testid="service-portal-link" className={cls} href={ol.portal.url} target="_blank" rel="noreferrer">{ol.portal.label}<ExternalLink size={14}/></a>}
-          {ol.other&&<a data-testid="service-source-link" className={cls} href={ol.other.url} target="_blank" rel="noreferrer">{ol.other.label}<ExternalLink size={14}/></a>}
-        </div>}
-      </div>})()}
 
       <div className="empty:hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2 space-y-4 text-sm leading-7">
         {!tplHas&&(()=>{const ov=v&&v.online!==undefined?v.online:null,t=ov!==null?ov:(cur.online?pickLang(cur,'online',lang):'');const longT=t&&(String(t).length>140||/قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/.test(String(t)));return t?<p className="rounded-2xl bg-paper p-3 text-xs font-medium text-nile dark:bg-night dark:text-mint">{longT?'التقديم: في المكتب. الأونلاين غير مؤكد.':t}</p>:null})()}
@@ -352,7 +342,7 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
                   <button type="button" aria-pressed={r.checked} onClick={()=>{haptic(6);setDocHave(p=>({...p,[r.key]:!p[r.key]}))}} className="flex min-w-0 flex-1 items-center gap-2 text-right">
                     {r.checked
                       ?<span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand text-white"><CheckCircle2 size={13}/></span>
-                      :<span className="h-5 w-5 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600/>}
+                      :<span className="h-5 w-5 shrink-0 rounded-full border-2 border-slate-300 dark:border-slate-600"/>}
                     <span className={'min-w-0 text-xs font-bold leading-5 '+(r.checked?'text-slate-400 line-through':'text-nile dark:text-slate-100')}>{r.nm}{docCondition(docsRaw(cur,v)[r.i])&&<span className="ms-1.5 rounded-full bg-paper px-1.5 py-0.5 text-xs font-medium text-slate-500 dark:bg-night dark:text-slate-400">{docCondition(docsRaw(cur,v)[r.i])}</span>}</span>
                   </button>
                   {r.dep&&!r.checked&&<button type="button" onClick={()=>goSvc(r.dep.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">إزاي أطلعها؟</button>}
@@ -411,6 +401,14 @@ if(opts.length===1&&known.length){const o=opts[0],rawFee=fs[o.idx]||{},feeSrc=fe
             <button type="button" onClick={async()=>{const blob=await generateServiceSummaryCardPng(cur,v);await shareOrDownloadPngBlob(blob,`rafeeq-service-${cur.id||'guide'}.png`,`خلاصة ${cur.name} — رفيق`)}} className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-nile dark:border-night-line dark:bg-night-2 dark:text-white"><Camera size={14} aria-hidden="true"/>بطاقة المصلحة</button>
           </div>
       </div>
+      {(()=>{const ol=serviceOfficialLinks(cur),en=lang==='en',cls='inline-flex min-h-9 items-center justify-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-brand underline dark:text-mint';return <div data-testid="service-official-links" className="mt-4 space-y-2">
+        {!ol.authority&&!ol.portal&&<p className="text-xs leading-6 text-amber-800 dark:text-amber-200">المصدر الحكومي المباشر غير متاح أو غير مصنف. راجع الجهة المختصة قبل الاعتماد على البيانات.</p>}
+        {(ol.authority||ol.portal||ol.other)&&<div className="flex flex-wrap gap-2">
+          {ol.authority&&<a data-testid="service-authority-link" className={cls} href={ol.authority.url} target="_blank" rel="noreferrer">{en?'Official site: ':'الموقع الرسمي: '}{ol.authority.label}<ExternalLink size={14}/></a>}
+          {ol.portal&&<a data-testid="service-portal-link" className={cls} href={ol.portal.url} target="_blank" rel="noreferrer">{ol.portal.label}<ExternalLink size={14}/></a>}
+          {ol.other&&<a data-testid="service-source-link" className={cls} href={ol.other.url} target="_blank" rel="noreferrer">{ol.other.label}<ExternalLink size={14}/></a>}
+        </div>}
+      </div>})()}
     </div>}
 
   return <div className="space-y-3">
