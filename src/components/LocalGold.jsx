@@ -36,7 +36,7 @@ export default function LocalGold({active=true,onData,lang='ar'}){
     <p className="text-lg font-extrabold text-brand">{row.sellers.find(s=>s.name==='iSagha').sell.toLocaleString('ar-EG-u-nu-latn',{maximumFractionDigits:2})} {trEn('ج.م', lang)}</p>
    </div>)}</div>
    <p className="text-xs text-slate-500 dark:text-slate-400">{trEn('لا تشمل المصنعية والدمغة. اتأكد من التاجر قبل التعامل، وليست نصيحة استثمارية.', lang)}</p>
-   <p className="text-xs text-slate-500 dark:text-slate-400">{trEn('آي صاغة عبر دليلك', lang)}{sourceHost(LOCAL_GOLD_SOURCE)?<> · <bdi dir="ltr">{sourceHost(LOCAL_GOLD_SOURCE)}</bdi></>:null}<br/>{trEn('آخر تغيير في السعر', lang)}: {exchangeUpdatedLabel(snapshot.generatedAt)}<br/>{trEn('آخر فحص', lang)}: {value.lastSuccessMs?exchangeUpdatedLabel(value.lastSuccessMs):'غير متاح'}</p>
+   <p className="text-xs text-slate-500 dark:text-slate-400">{trEn('آي صاغة عبر دليلك', lang)}{sourceHost(LOCAL_GOLD_SOURCE)?<> · <bdi dir="ltr">{sourceHost(LOCAL_GOLD_SOURCE)}</bdi></>:null}<br/>{trEn('آخر تحديث من المصدر', lang)}: {exchangeUpdatedLabel(snapshot.generatedAt)}{value.lastSuccessMs?<><br/>{trEn('آخر فحص', lang)}: {exchangeUpdatedLabel(value.lastSuccessMs)}</>:null}</p>
   </>}
   <a href={LOCAL_GOLD_SOURCE} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-xs text-slate-500 underline dark:text-slate-400">{trEn('المصدر: دليلك', lang)}{sourceHost(LOCAL_GOLD_SOURCE)?<> · <bdi dir="ltr">{sourceHost(LOCAL_GOLD_SOURCE)}</bdi></>:null}</a>
   <DailyGoldAlerts/>

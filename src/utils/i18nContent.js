@@ -501,7 +501,7 @@ const EN_UI = {
   'العصر': 'Asr',
   'المغرب': 'Maghrib',
   'العشاء': 'Isha',
-  'آخر تغيير في السعر': 'Last price change',
+  'آخر تحديث من المصدر': 'Last update from the source',
   'آخر فحص': 'Last check',
   // Travel & gold
   'اختار السفارة أو القنصلية': 'Choose an embassy or consulate',
