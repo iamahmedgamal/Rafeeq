@@ -162,6 +162,22 @@ export function tripFeeLine(fee, isDefault = false) {
   return ` · الرسوم: ${body}${dflt}${tag ? ` · ${tag}` : ''}`
 }
 
+// The trips row prints the amount and the category on two lines instead of one run of four facts, and it prints
+// one currency unit: a price that already names a currency word keeps its number and takes «ج.م».
+const CURRENCY_WORD = /(جنيهًا|جنيه|جنيها|ج\.م\.?|ج)(?=$|\s)/
+export function withCurrencyUnit(price) {
+  const text = String(price ?? '').trim()
+  if (!text) return ''
+  return CURRENCY_WORD.test(text) ? text.replace(CURRENCY_WORD, 'ج.م') : text
+}
+export function tripFeeRows(fee, isDefault = false) {
+  if (!fee) return null
+  const label = String(fee.label || '').trim()
+  const price = String(fee.price ?? '').trim()
+  const stated = feeStatesAmount(fee) && price !== ''
+  return { amount: stated ? withCurrencyUnit(price) : '', tag: feeStateTag(fee), variant: label, defaultVariant: !!isDefault }
+}
+
 // One readable line per fee for share text. Fees are objects ({label, price, ...}); never print them raw.
 export function feeShareLine(fee) {
   if (fee == null) return ''

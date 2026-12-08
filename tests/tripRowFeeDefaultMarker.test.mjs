@@ -21,7 +21,7 @@ test('the row says the category is the default when none was picked', () => {
 test('the add records whether a category was picked, and the row reads it', () => {
   const src = read('src/App.jsx')
   assert.ok(src.includes('feePicked:feePick[s.id]!=null'), 'the trip entry remembers whether the fee was picked')
-  assert.ok(src.includes('tripFeeLine(f,t.feePicked===false&&feesOf(s,v).length>1)'), 'the row marks a default only where a choice existed')
+  assert.ok(src.includes('tripFeeRows(f,t.feePicked===false&&feesOf(s,v).length>1)'), 'the row marks a default only where a choice existed')
 })
 
 test('the note under the total keeps its meaning', () => {

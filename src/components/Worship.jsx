@@ -1584,19 +1584,20 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
             </div>
           )}
 
+          <p data-testid="adhkar-category" className="px-1 text-xs font-bold text-brand">{dhikrQ ? 'نتائج البحث في كل التصنيفات' : dhikrCat}</p>
+
           {filteredAdhkar.map(item => {
             const rem = dhikrCounts[item.id] ?? item.count
             return (
               <div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-                <div className="mb-1.5 flex items-center justify-between gap-2 text-xs text-slate-500">
-                  <span className="font-bold text-brand">{item.cat}</span>
+                <div className="mb-1.5 flex items-center justify-end gap-2 text-xs text-slate-500">
                   <span>{item.ref}</span>
                 </div>
                 <p className="mb-3 text-sm leading-8">{item.text}</p>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <button onClick={() => { haptic(8); setDhikrCounts(c => ({ ...c, [item.id]: Math.max(0, (c[item.id] ?? item.count) - 1) })) }} className={'rounded-xl px-4 py-1.5 text-xs font-bold text-white transition-all active:scale-95 ' + (rem === 0 ? 'bg-slate-400' : 'bg-brand')}>
-                      {rem === 0 ? <span className="inline-flex items-center gap-1"><Check size={13} />تم</span> : `متبقي ${rem}`}
+                      {rem === 0 ? <span className="inline-flex items-center gap-1"><Check size={13} />تم</span> : `التكرار: ${rem} من ${item.count}`}
                     </button>
                     <button
                       type="button"

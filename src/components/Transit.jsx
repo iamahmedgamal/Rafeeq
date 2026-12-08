@@ -26,7 +26,7 @@ import {enrSampleFor,enrSampleNote,enrRecordFlag,enrSampleDateLine,enrSampleSetS
 import {ENR_SAMPLE} from '../data/enrSampleFares'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { buildRouteShareCard, shareTextCard } from '../utils/shareCard'
-import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,Bus,X,Plus,MessageCircle,TramFront,Calculator,Route,Map as MapIcon, BookText, Coins } from 'lucide-react'
+import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,Bus,X,Plus,MessageCircle,TramFront,Calculator,Route,Map as MapIcon, BookText, Coins, ChevronDown } from 'lucide-react'
 import {SUPERJET_SAMPLE} from '../data/superjetSample'
 import {SUPERJET_SAMPLE_24} from '../data/superjetSample24'
 import {SUPERJET_APP_NOTES} from '../data/superjetAppNotes'
@@ -74,6 +74,27 @@ function ticketTier(count){
   return{name:'تذكرة صفراء',cls:'bg-yellow-100 text-yellow-900 dark:bg-yellow-900/40 dark:text-yellow-200'}
 }
 
+// Intercity rows arrive as one flat catalogue. The page groups them by destination area so a long list reads as a
+// few closed sections instead of hundreds of rows. A destination that is not in this table is never guessed into a
+// region: it stays under «وجهات أخرى» so the gap shows instead of being hidden by a plausible label.
+const IC_REGION_BY_CITY={
+  'القاهرة':'القاهرة الكبرى','الجيزة':'القاهرة الكبرى','حلوان':'القاهرة الكبرى','6 أكتوبر':'القاهرة الكبرى','الشيخ زايد':'القاهرة الكبرى','العاصمة الإدارية':'القاهرة الكبرى','القاهرة الجديدة':'القاهرة الكبرى','التجمع':'القاهرة الكبرى',
+  'الإسكندرية':'الدلتا والإسكندرية','دمياط':'الدلتا والإسكندرية','المنصورة':'الدلتا والإسكندرية','طنطا':'الدلتا والإسكندرية','المحلة':'الدلتا والإسكندرية','كفر الشيخ':'الدلتا والإسكندرية','دمنهور':'الدلتا والإسكندرية','الزقازيق':'الدلتا والإسكندرية','بنها':'الدلتا والإسكندرية','شبين الكوم':'الدلتا والإسكندرية','ميت غمر':'الدلتا والإسكندرية','بلطيم':'الدلتا والإسكندرية','رأس البر':'الدلتا والإسكندرية','جمصة':'الدلتا والإسكندرية',
+  'السويس':'القناة وخليج السويس','الإسماعيلية':'القناة وخليج السويس','بورسعيد':'القناة وخليج السويس','راس سدر':'القناة وخليج السويس','العين السخنة':'القناة وخليج السويس','الجلالة':'القناة وخليج السويس','الزعفرانة':'القناة وخليج السويس','أبو زنيمة':'القناة وخليج السويس',
+  'شرم الشيخ':'سيناء','دهب':'سيناء','نويبع':'سيناء','طابا':'سيناء','تابا هايتس':'سيناء','نبق':'سيناء','سانت كاترين':'سيناء','العريش':'سيناء','رأس محمد':'سيناء',
+  'الغردقة':'البحر الأحمر','سفاجا':'البحر الأحمر','القصير':'البحر الأحمر','مرسى علم':'البحر الأحمر','الجونة':'البحر الأحمر','سهل حشيش':'البحر الأحمر','سوما باي':'البحر الأحمر','مكادي':'البحر الأحمر','الرويسات':'البحر الأحمر','المشربة':'البحر الأحمر','شلاتين':'البحر الأحمر','برنيس':'البحر الأحمر','رأس غارب':'البحر الأحمر',
+  'المنيا':'الصعيد','أسيوط':'الصعيد','سوهاج':'الصعيد','قنا':'الصعيد','الأقصر':'الصعيد','أسوان':'الصعيد','ملوي':'الصعيد','قوص':'الصعيد','إسنا':'الصعيد','أرمنت':'الصعيد','قفط':'الصعيد','جرجا':'الصعيد','طهطا':'الصعيد','نجع حمادي':'الصعيد','إدفو':'الصعيد','كوم أمبو':'الصعيد','دراو':'الصعيد','بني سويف':'الصعيد','الفشن':'الصعيد','مغاغة':'الصعيد','سمالوط':'الصعيد','أبو تيج':'الصعيد','ديروط':'الصعيد','منفلوط':'الصعيد','البلينا':'الصعيد','أخميم':'الصعيد',
+  'مرسى مطروح':'الساحل الشمالي ومطروح','العلمين':'الساحل الشمالي ومطروح','الضبعة':'الساحل الشمالي ومطروح','الساحل الشمالي':'الساحل الشمالي ومطروح','سيدي عبد الرحمن':'الساحل الشمالي ومطروح','الحمام':'الساحل الشمالي ومطروح','فوكة':'الساحل الشمالي ومطروح','السلوم':'الساحل الشمالي ومطروح','سيوة':'الساحل الشمالي ومطروح',
+  'الفيوم':'الفيوم',
+}
+const IC_REGION_ORDER=['القاهرة الكبرى','الدلتا والإسكندرية','القناة وخليج السويس','سيناء','البحر الأحمر','الصعيد','الساحل الشمالي ومطروح','الفيوم','وجهات أخرى']
+const IC_REGION_OTHER='وجهات أخرى'
+const icCity=to=>String(to||'').split(/[/(]/)[0].trim()
+const icRegionOf=to=>IC_REGION_BY_CITY[icCity(to)]||IC_REGION_OTHER
+// One word for what kind of place a Cairo boarding point is, so the three Cairo entrances are not read as the same
+// stop. The word describes the place the operator names, not a verified pickup bay.
+const IC_FROM_KIND={'عدلي منصور (القاهرة)':'محطة','القاهرة (عبد المنعم رياض / التحرير)':'ميدان','القاهرة (رمسيس الجديد)':'موقف'}
+const icFromLabel=from=>IC_FROM_KIND[from]?`${from} · ${IC_FROM_KIND[from]}`:from
 const ROUTE_AR={Alexandria:'الإسكندرية',Sohag:'سوهاج',Minya:'المنيا','Port Said':'بورسعيد',Asyut:'أسيوط',Hurghada:'الغردقة','Sharm El-Sheikh':'شرم الشيخ'}
 export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=null,onConsumeFocus}){
   const siteContent=usePublishedConfig('siteContent',normalizeSiteContent)
@@ -127,7 +148,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   useEffect(()=>{
     if(!focus||typeof focus!=='object')return
     const valid=['metro','community','buses','brt','lrt','monorail','trains','intercity']
-    if(valid.includes(focus.sub))setSub(focus.sub)
+    if(focus.sub==='monorail'){setSub('lrt');setLrtNet('monorail_east')}else if(valid.includes(focus.sub))setSub(focus.sub)
     if(focus.sub==='metro'&&focus.from)setFromSt(focus.from)
     if(focus.sub==='trains'&&focus.query)setTrainQ(focus.query)
     if(focus.sub==='intercity'&&focus.query)setIcQ(focus.query)
@@ -136,6 +157,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [hubQ,setHubQ]=useState('')
   const [icFrom,setIcFrom]=useState(ALL)
   const [icTo,setIcTo]=useState(ALL)
+  const [icOpen,setIcOpen]=useState({})
   const [tlLine,setTlLine]=useState('line1')
   const [paxReg,setPaxReg]=useState(1)
   const [paxSen,setPaxSen]=useState(0)
@@ -262,7 +284,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} wrap
       onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
-      options={ [['metro',trEn('المترو',lang),Navigation],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الأتوبيس الترددي',lang),Bus],['lrt',trEn('قطار العاصمة',lang),Train],['monorail',trEn('المونوريل',lang),Train]] } />
+      options={ [['metro',trEn('المترو',lang),Navigation],['trains',trEn('القطارات',lang),Search],['intercity',trEn('سوبر جيت',lang),Bus],['community',trEn('المواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الأتوبيس الترددي',lang),Bus],['lrt',trEn('قطار العاصمة والمونوريل',lang),Train]] } />
     <div className="space-y-2 px-1">
       <div data-testid="transit-mini-actions" className="flex flex-wrap items-center gap-1.5">
         <button onClick={locateAnyTransit} aria-label="الأقرب ليا من كل المواصلات" disabled={nearAllBusy} className={"inline-flex min-h-11 min-w-0 flex-1 basis-[calc(50%-0.375rem)] whitespace-nowrap min-[380px]:basis-0 items-center justify-center gap-1 rounded-full px-2 text-xs font-bold disabled:opacity-60 "+(nearAll?.hits?"bg-brand text-white":"border border-line bg-transparent text-nile dark:border-night-line dark:text-slate-200")}><Compass size={15}/>{nearAllBusy?'بنحدد...':'الأقرب ليا'}</button>
@@ -442,7 +464,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <h3 className="font-bold text-sm">{BRT_ROUTE.name}</h3>
             <p className="text-xs text-slate-500">{BRT_ROUTE.stations.length} محطة · طول المسار {BRT_ROUTE.lengthKm} كم · يومياً 6 ص – 12 م (كل 5–10 د)</p>
           </div>
-          <span className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">5 – 35 ج</span>
+          <span className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">5 – 35 ج.م</span>
         </div>
         <div className="rounded-2xl bg-paper p-3 dark:bg-night space-y-2.5 text-xs">
           <p className="font-extrabold text-nile dark:text-mint"><Calculator size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> حاسبة مسار وتذكرة الأتوبيس الترددي</p>
@@ -744,6 +766,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         const q=icQ.trim().toLowerCase()
         return !q||String(x.company||'').toLowerCase().includes(q)||String(x.route||'').toLowerCase().includes(q)||String(x.to||'').toLowerCase().includes(q)
       })
+      const icNarrowed=!!icQ.trim()||icFrom!==ALL||icTo!==ALL||icCompany!==ALL
+      const icGroups=IC_REGION_ORDER.map(name=>({name,rows:filtered.filter(x=>icRegionOf(x.to)===name)})).filter(g=>g.rows.length)
       return <div className="w-full min-w-0 space-y-3">
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
           <div className="flex items-center justify-between gap-2">
@@ -755,7 +779,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <select value={icFrom} onChange={e=>setIcFrom(e.target.value)} className="rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
-              {froms.map(f=><option key={f} value={f}>{f===ALL?'من: الكل':`من: ${f}`}</option>)}
+              {froms.map(f=><option key={f} value={f}>{f===ALL?'من: الكل':`من: ${icFromLabel(f)}`}</option>)}
             </select>
             <select value={icTo} onChange={e=>setIcTo(e.target.value)} className="rounded-xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
               {tos.map(t=><option key={t} value={t}>{t===ALL?'إلى: الكل':`إلى: ${t}`}</option>)}
@@ -768,6 +792,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <Search size={15} className="absolute right-3 top-3 text-slate-400"/>
             <input value={icQ} onChange={e=>setIcQ(e.target.value)} placeholder="ابحث باسم مدينة أو شركة..." className="w-full rounded-2xl border border-line bg-paper pr-9 pl-3 py-2 text-xs dark:border-night-line dark:bg-night"/>
           </div>
+          {froms.some(f=>f!==ALL&&IC_FROM_KIND[f])&&<p data-testid="intercity-cairo-entrances" className="text-xs leading-5 text-slate-500 dark:text-slate-400">الكلمة اللي بعد اسم المدخل بتقول نوع المكان: موقف (موقف أتوبيسات) · محطة (محطة مترو أو سكة حديد) · ميدان. المدخل اللي من غير كلمة هو نقطة القيام اللي الشركة كتبتها من غير تحديد مدخل، فاتأكد منه قبل التحرك.</p>}
         </div>
         <details className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <summary className="cursor-pointer text-xs font-bold text-nile dark:text-mint">عينة مواعيد من القاهرة ليوم 22/11/2026</summary>
@@ -781,7 +806,13 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </ul>
           <a href="https://superjet.com.eg" target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-bold text-brand underline dark:text-mint">موقع سوبر جيت الرسمي للحجز</a>
         </details>
-        {filtered.map(item=><div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
+        {icGroups.map(g=>{const open=icNarrowed||!!icOpen[g.name];return <section key={g.name} data-testid="intercity-section" className="rounded-3xl bg-white p-3 shadow-sm dark:bg-night-2">
+          <button type="button" onClick={()=>{haptic(6);setIcOpen(o=>({...o,[g.name]:!o[g.name]}))}} aria-expanded={open} className="flex w-full items-center justify-between gap-2 px-1 py-1 text-right">
+            <span className="text-sm font-extrabold text-nile dark:text-mint">{g.name}</span>
+            <span className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">{g.rows.length} خط<ChevronDown size={16} aria-hidden="true" className={'transition-transform '+(open?'rotate-180':'')}/></span>
+          </button>
+          {open&&<div className="mt-2 space-y-2">
+          {g.rows.map(item=><div key={item.id} className="rounded-2xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="font-extrabold text-sm text-nile dark:text-white">{item.company}</span>
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{item.badge}</span>
@@ -805,6 +836,8 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <button type="button" onClick={()=>shareTripCard({title:item.company,from:item.from,to:item.to,price:item.fareVerifiedAt?item.fare:undefined,duration:item.duration,schedule:item.scheduleVerifiedAt?item.schedule:'راجع موقع الشركة',note:item.route,modeLabel:'رحلات الأتوبيس'},`rafeeq-bus-${item.id||'route'}.png`,`${item.company} — رفيق`)} className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-2 text-xs font-bold text-brand">معاينة البطاقة</button>
           </div>
         </div>)}
+          </div>}
+        </section>})}
       </div>
     })()}
     {sub==='intercity'&&<TransportPrices kind="bus"/>}

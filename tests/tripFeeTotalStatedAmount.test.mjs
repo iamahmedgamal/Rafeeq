@@ -56,6 +56,6 @@ test('a reported fee and an unannounced one on the same trip are counted apart',
 
 test('the trips row builds its fee fragment through tripFeeLine', () => {
   const src = read('src/App.jsx')
-  assert.ok(src.includes('{tripFeeLine(f,'), 'the row uses the shared line')
+  assert.ok(src.includes('tripFeeRows(f,'), 'the row uses the shared two-line reader')
   assert.ok(!src.includes('· الرسوم: ${f.label} ${f.price} ج'), 'the row no longer prints its own amount')
 })
