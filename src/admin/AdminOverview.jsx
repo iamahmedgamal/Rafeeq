@@ -141,8 +141,17 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       if(mounted.current){if(light.value){setEvents(light.value);setEventsStale(false);setEventsCap(EVENTS_SAMPLE_LIGHT)}else if(Array.isArray(events))setEventsStale(true);else setEvents(light.value);setEventStatus(light.state)}
     }finally{autoBusy.current=false}
   }
-  // No auto-load on mount: the overview reads Firestore only when someone presses تحديث.
-  // Opening the dashboard must not spend reads, and neither must switching back to this tab.
+  // The numbers load once per browser session: a staff member opening the dashboard should not meet four empty
+  // cards, and moving between tabs must not read again. تحديث still forces a fresh read whenever it is pressed.
+  useEffect(()=>{
+    const key='rfq_overview_autoload_v1'
+    let seen=false
+    try{seen=sessionStorage.getItem(key)==='1'}catch{}
+    if(seen)return
+    try{sessionStorage.setItem(key,'1')}catch{}
+    runAutoLoad()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[])
 
   const act = useMemo(() => activeUsers(users, metricNow), [users, metricNow])
   const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
@@ -241,7 +250,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
       {/* The card earns its place only when something is waiting on a person: rows that still have work,
           or one quiet line when nothing does. Rows that were never read are counted in that line instead of
           five dashed chips, so an unread source reads as a state, not as five broken numbers. */}
-      <div className="mb-4">
+      {(visibleQueue.length>0||canReadTickets)&&<div className="mb-4">
         <Card title="محتاج انتباهك" subtitle={queueNote||undefined} pad={false}>
           {visibleQueue.length ? (
             <ul className="divide-y divide-line dark:divide-night-line">
@@ -256,10 +265,10 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
               })}
             </ul>
           ) : (
-            <p className="px-4 py-3.5 text-[13px] text-slate-500 dark:text-slate-400">مفيش حاجة محتاجة انتباهك دلوقتي.</p>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5"><p className="text-[13px] text-slate-500 dark:text-slate-400">مفيش حاجة محتاجة انتباهك دلوقتي.</p>{allowedTabs.includes('tickets')&&<button type="button" onClick={()=>setTab('tickets')} className="shrink-0 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">افتح قائمة المراجعة</button>}</div>
           )}
         </Card>
-      </div>
+      </div>}
       {allowedTabs.includes('services')&&<GovernmentQuality lang={lang}/>}
       <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
         <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>

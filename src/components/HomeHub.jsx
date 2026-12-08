@@ -7,6 +7,7 @@ import { Check, Plus, ChevronLeft, ChevronRight, FileText, HelpCircle, MapPin, R
 import { fetchLocalWeather } from '../utils/freeApis'
 import { useExchangeRates } from '../utils/useExchangeRates'
 import { exchangeRateLabel } from '../utils/exchangeDisplay'
+import { createHoldTimer } from '../utils/pressHold'
 import { getDatedPrayerState, getFastingReminder, prayerDayLabel } from '../utils/worshipHelpers'
 import { HEALTH_FEATURES } from '../utils/features'
 import { getCoordsIfAllowed } from '../utils/location'
@@ -15,7 +16,7 @@ import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
 import { loadPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
 import { clearObsoleteGpsPrayerNotifications, scheduleWorshipNotifications } from '../utils/notificationPrefs'
 import { syncAllWidgets } from '../utils/widgets'
-import { expensesWidgetData } from '../utils/expensesStore'
+import { expensesCardCaption, expensesWidgetData } from '../utils/expensesStore'
 import { readWirdResume, wirdSurahLabel } from '../utils/wirdResume'
 import HomeSectionsHeader from './HomeSectionsHeader'
 import { arCount, MEMBERS_FORMS } from '../utils/arPlural'
@@ -105,14 +106,16 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // Long-press drag reordering (pointer events; no dependency). Arrows stay as the keyboard fallback.
   const cardRefs=useRef({})
   const pressRef=useRef(null)
-  const pressTimer=useRef(null)
+  const holdRef=useRef(null)
+  if(!holdRef.current)holdRef.current=createHoldTimer()
+  const hold=holdRef.current
   const dragState=useRef(null)
   const [drag,setDrag]=useState(null)
   const [ghost,setGhost]=useState(null)
 
   const finishDrag=cancel=>{
     const st=dragState.current
-    clearTimeout(pressTimer.current)
+    hold.stop()
     pressRef.current=null
     if(st&&!cancel){
       const ids=st.ids.slice(),from=ids.indexOf(st.id)
@@ -128,8 +131,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   const onCardPointerDown=(c,items,e)=>{
     if(e.target.closest&&e.target.closest('[data-rf-arrow]'))return
     pressRef.current={id:c.id,x:e.clientX,y:e.clientY,lastY:e.clientY,moved:false}
-    clearTimeout(pressTimer.current)
-    pressTimer.current=setTimeout(()=>{
+    hold.start(()=>{
       const p=pressRef.current
       if(!p||p.moved)return
       const ids=items.map(it=>it.id)
@@ -143,15 +145,17 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     },220)
   }
 
+  // The release listeners are attached for the whole screen, not only in arrange mode. Gated on editOrder a
+  // normal press reached the hold timer and turned the grid into arrange mode by itself, and a quick tap left
+  // the timer armed so its haptic landed after the card was already gone. Ahmed, 8 Dec.
   useEffect(()=>{
-    if(!editOrder)return
     const move=e=>{
       const p=pressRef.current
       if(!dragState.current){
         if(!p)return
         const dy=p.lastY-e.clientY
-        if(Math.abs(e.clientY-p.y)>8||Math.abs(e.clientX-p.x)>8){p.moved=true;clearTimeout(pressTimer.current)}
-        if(p.moved&&dy)window.scrollBy(0,dy)
+        if(Math.abs(e.clientY-p.y)>8||Math.abs(e.clientX-p.x)>8){p.moved=true;hold.stop()}
+        if(p.moved&&dy&&dragState.current)window.scrollBy(0,dy)
         p.lastY=e.clientY
         return
       }
@@ -163,13 +167,13 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       if(e.clientY<90)window.scrollBy(0,-14)
       else if(e.clientY>window.innerHeight-110)window.scrollBy(0,14)
     }
-    const up=()=>finishDrag(false)
-    const cancel=()=>finishDrag(true)
+    const up=()=>{hold.stop();if(dragState.current)finishDrag(false);else pressRef.current=null}
+    const cancel=()=>{hold.stop();if(dragState.current)finishDrag(true);else pressRef.current=null}
     window.addEventListener('pointermove',move,{passive:true})
     window.addEventListener('pointerup',up)
     window.addEventListener('pointercancel',cancel)
     return()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cancel)}
-  },[editOrder])
+  },[])
 
   useEffect(()=>{if(!editOrder)finishDrag(true)},[editOrder])
 
@@ -347,7 +351,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block w-full text-start'}>
                     <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
                     <span className="mt-1 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
-                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{noSpend?'مصروفات الشهر':'إجمالي المصروفات، والتفاصيل في برو'}</span>
+                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{expensesCardCaption(e,noSpend)}</span>
                   </button>
                   <button type="button" onClick={onAddExpense} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-brand px-2 text-[12px] font-bold text-white">سجّل مصروف</button>
                 </div>}

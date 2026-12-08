@@ -102,6 +102,9 @@ for (const service of BUILTIN) {
 }
 
 // الآيات: النص من quran.com بنصه، ورقم السورة والآية في الرابط والمعرّف.
+// تاريخ آخر مطابقة لنص كل آية مع الصفحة المنشورة (api.alquran.cloud · الرسم العثماني).
+// البطاقة بتعرضه على وشها زي بطاقات البيانات، عشان كل بطاقة تقول صفحتها وامتى اتقرت.
+const QURAN_READ_ON = '2026-12-08'
 const QURAN_CARDS = [
   { id: 'quran-2-152', title: 'ذكر وشكر', body: 'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ', attribution: 'البقرة · الآية 152', source: 'https://quran.com/2/152' },
   { id: 'quran-3-139', title: 'لا تهن', body: 'وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ', attribution: 'آل عمران · الآية 139', source: 'https://quran.com/3/139' },
@@ -115,7 +118,7 @@ const QURAN_CARDS = [
   { id: 'quran-62-10', title: 'ابتغ من فضل الله', body: 'فَإِذَا قُضِيَتِ الصَّلَاةُ فَانْتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِنْ فَضْلِ اللَّهِ وَاذْكُرُوا اللَّهَ كَثِيرًا لَعَلَّكُمْ تُفْلِحُونَ', attribution: 'الجمعة · الآية 10', source: 'https://quran.com/62/10' },
   { id: 'quran-90-4', title: 'كبد', body: 'لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي كَبَدٍ', attribution: 'البلد · الآية 4', source: 'https://quran.com/90/4' },
   { id: 'quran-99-8', title: 'مثقال ذرة شر', body: 'وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ', attribution: 'الزلزلة · الآية 8', source: 'https://quran.com/99/8' }
-].map(card => ({ ...card, kind: 'devotional', verifiedOn: '2026-12-08' }))
+].map(card => ({ ...card, kind: 'devotional', attribution: `${card.attribution} · قراءة ${QURAN_READ_ON}`, verifiedOn: QURAN_READ_ON }))
 
 // الترتيب: بيانات التطبيق، وآية كل خمس بطاقات. البطاقة بتتغيّر كل يوم بترتيب ثابت على التقويم
 // (شوف dailyCardOn في src/utils/dailyCards.js)، والدورة طول الديك.

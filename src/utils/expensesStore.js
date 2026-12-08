@@ -263,3 +263,11 @@ export function expensesWidgetData(storage, now = new Date()) {
     expStartDay: String(period.startDay)
   }
 }
+
+/** The home card counts the period the widget counts: it starts on the day the user chose, so the card
+    may not call it a month, and it is a cycle sum, not a lifetime total. */
+export function expensesCardCaption(widget,empty){
+  const from=fmtDay(widget?.expPeriodStart)
+  const base=from?`مصروف الدورة من ${from}`:'مصروف الدورة'
+  return empty?`${base} · لسه مفيش مصروفات`:`${base} · والتفاصيل في برو`
+}

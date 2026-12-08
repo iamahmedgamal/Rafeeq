@@ -54,6 +54,6 @@ test('a reconciled service shows only mapped lines, and none of the lines the ma
 // document lines all come from the map, and the count below is the acknowledgement that it happened.
 test('the services still waiting for the map are the ones listed, and the list only shrinks', () => {
   const waiting = Object.keys(MAP).filter(id => !reconciled(id)).sort()
-  assert.equal(waiting.length, 6, 'the number of services waiting for the map changed: ' + waiting.join(', '))
-  assert.deepEqual(waiting, ['car-poa', 'commercial-reg', 'dg-5dc26a2a', 'integrated-card', 'skill-measure-cert', 'traffic-fines'].sort())
+  assert.equal(waiting.length, 0, 'the number of services waiting for the map changed: ' + waiting.join(', '))
+  assert.deepEqual(waiting, [])
 })

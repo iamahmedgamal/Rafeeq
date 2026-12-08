@@ -3,6 +3,9 @@
 // list - the honest sentence instead of an empty section. The website prints the same sentence.
 export const NO_STEPS_SENTENCE = 'لم تُدرج الجهة الخطوات في صفحتها العامة، راجع الخدمة على مصر الرقمية.'
 
+// The same rule for papers: a service whose page publishes no document list says so instead of showing an empty section.
+export const DOCS_SENTENCE = 'الجهة مش ناشرة قائمة مستندات للخدمة دي؛ راجع تفاصيل الخدمة على صفحة الجهة.'
+
 const list = value => Array.isArray(value) ? value : []
 
 // Two openers are boilerplate that repeats on every service and tells a reader nothing.
@@ -34,6 +37,10 @@ export function cardLists(service, variant) {
 
 export function stepsNotice(service, variant) {
   return stepsFor(service, variant).length ? null : NO_STEPS_SENTENCE
+}
+
+export function docsNotice(service, variant) {
+  return papersOf(service, variant).docs.length ? null : DOCS_SENTENCE
 }
 
 // The portal's description-and-conditions block, shown as the authority wrote it. Short notes

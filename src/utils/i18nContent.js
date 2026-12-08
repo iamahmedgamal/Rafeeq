@@ -343,6 +343,7 @@ const EN_UI = {
   'مدارس': 'schools',
   'مدرسة': 'school',
   'المصادر': 'Sources',
+  'خطوط ومواقف': 'Lines & terminals',
   'خطوط الناس': "People's lines",
   'أتوبيسات السفر': 'Intercity buses',
   'تاريخ الاطلاع:': 'Date checked:',

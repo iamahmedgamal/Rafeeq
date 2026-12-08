@@ -100,8 +100,7 @@ export default function AdminLiveSettings({ kind }) {
     <fieldset disabled={busy||loading||version===null||!!review} className="min-w-0 space-y-4">
     <Card title="مسودة على الجهاز">
       {kind==='entitlements'?<div className="space-y-2">
-        <div className="flex flex-wrap items-center gap-2"><h3 className="text-sm font-bold">حدود Free و Pro</h3><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مسودة</span></div>
-        <p className="text-xs text-slate-500 dark:text-slate-400">التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.</p>
+        <div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مسودة</span><p className="text-xs text-slate-500 dark:text-slate-400">التغييرات هنا مش واصلة للمستخدمين لحد النشر. العمود «الحيّ» هو اللي شغال دلوقتي، ومقفول للقراءة.</p></div>
         <table className="w-full text-sm">
           <thead><tr className="text-xs text-slate-500 dark:text-slate-400"><th className="p-1 text-start">الحد</th><th className="p-1 text-start">الحيّ (شغال للمستخدمين)</th><th className="p-1 text-start">المسودة</th></tr></thead>
           <tbody>{Object.entries(ENTITLEMENT_BOUNDS).map(([key,[min,max]])=>{

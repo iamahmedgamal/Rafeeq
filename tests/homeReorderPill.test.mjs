@@ -61,4 +61,11 @@ test('the home screen has no arrange pill of its own, and a press-and-hold is th
   assert.equal(hub.includes('ترتيب الأقسام'), false, 'no arrange pill is drawn anywhere in the home screen')
   assert.ok(/if\(!editOrder\)\{holdEntry\.current=true;setEditOrder\(true\)\}/.test(hub), 'holding a card enters arrange mode')
   assert.ok(/if\(holdEntry\.current\)\{holdEntry\.current=false;return\}/.test(hub), 'and the hold does not also open the section')
+  // Those two lines say what a hold does. They said nothing about when it is allowed to fire, and that is where
+  // it went wrong: the release listeners were registered only in arrange mode, so a normal press reached the
+  // hold timer and the grid turned itself into arrange mode. Ahmed, 8 Dec.
+  const up = hub.indexOf("window.addEventListener('pointerup'")
+  assert.ok(up > 0, 'the release listener is registered')
+  assert.equal(/!editOrder/.test(hub.slice(hub.lastIndexOf('useEffect(', up), up)), false, 'and registered while browsing too, not only in arrange mode')
+  assert.ok(hub.slice(hub.indexOf('},[', up)).startsWith('},[])'), 'it attaches once for the whole screen')
 })

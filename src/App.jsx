@@ -71,7 +71,7 @@ import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushTok
 import {BUILTIN,EMERGENCY} from './data/services'
 import {serviceSortKey} from './data/serviceOrder'
 import {VARIANTS as BUILTIN_VARIANTS,VARIANTS_NOTE} from './data/variants'
-import {visibleNote,stepsFor,stepsNotice} from './utils/servicePapers'
+import {visibleNote,stepsFor,stepsNotice,docsNotice} from './utils/servicePapers'
 import {normalizeAppContent,mergeVariantOverrides,mergeEmergencyOverrides} from './utils/appContent'
 import {maskedVariantFields,VARIANT_FIELD_LABELS} from './utils/variantMask'
 import {DEV_NAME,INSTAPAY,PAYPAL,APK_URL,VAPID_KEY} from './config'
@@ -84,6 +84,7 @@ import {startMushafAutoWatch} from './utils/mushafOffline'
 import NearestOffice from './components/NearestOffice'
 import {searchWords, wordsHit} from './utils/searchWords'
 import {getServiceGovernance} from './data/governance'
+import {hasNearbyBlock} from './utils/serviceNearby'
 import { isStoredUsername } from './utils/usernames'
 import {canReplyToTicket,getTicketStatusMeta,getTicketReceiptKey} from './utils/tickets'
 import {CHIP_ROW_CLS,LoadingState,StatusBadge} from './components/ui/StateViews'
@@ -363,11 +364,12 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
               {depRows.length>0&&<div data-testid="service-docs-deps" className="space-y-1 rounded-xl bg-paper px-3 py-2 dark:bg-night">{depRows.map(d=><div key={d.id} className="flex items-center justify-between gap-2"><span className="text-xs font-medium leading-5 text-slate-600 dark:text-slate-300">محتاج {d.name}؟ اعملها الأول</span><button type="button" onClick={()=>goSvc(d.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">افتحها</button></div>)}</div>}
             </section>})()}
 
+          {!ds.length&&<p data-testid="docs-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{docsNotice(cur,v)}</p>}
           {<section aria-label="الخطوات" className="space-y-1.5"><h3 className="text-[13px] font-extrabold text-nile dark:text-white">الخطوات</h3>{st.length?<ol className="space-y-1">{stepsFor(cur,v).map((d,i)=><li key={i} className="flex items-start gap-2 text-xs leading-5 text-slate-600 dark:text-slate-300"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-paper text-xs font-extrabold text-brand rf-num dark:bg-night dark:text-mint">{i+1}</span><span className="min-w-0">{d}</span></li>)}</ol>:<p data-testid="steps-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{stepsNotice(cur,v)}</p>}</section>}
          {visibleNote(cur)&&<details data-testid="service-conditions" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">الشروط والتفاصيل من الجهة</summary><p className="mt-2 rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint"><ClampText text={visibleNote(cur)}/></p></details>}
 
 
-          <details data-testid="service-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id}/><OfficesDirectory id={cur.id}/></div></details>
+          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id}/><OfficesDirectory id={cur.id}/></div></details>}
           <button onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
           {tripToastEl}
           {(()=>{
