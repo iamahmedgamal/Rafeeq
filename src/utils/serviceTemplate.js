@@ -46,6 +46,9 @@ const docParts = d => {
   return at < 0 ? { text: raw, condition: '' } : { text: raw.slice(0, at).trim(), condition: raw.slice(at + 1).trim() }
 }
 export const docText = d => docParts(d).text
+// A paper's citation comes from its own field when the data has one. Nothing is inferred by cutting the text:
+// a paper's name is its whole sentence, and a step is never shown as if it were a source.
+export const docCitation = d => (d && typeof d === 'object' ? String(d.citation || d.cite || '').trim() : '')
 export const docCondition = d => docParts(d).condition.slice(0, 20)
 
 // ---- Research overlay: map researched request types onto repo services/variants by name ----

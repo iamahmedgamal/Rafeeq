@@ -14,7 +14,7 @@ import OfficesDirectory from './components/OfficesDirectory'
 import {serviceVisible} from './utils/playContent.js'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
-import {normalizeOptions,channelBadge,docText,docCondition,overlayVariants,overlayServices} from './utils/serviceTemplate'
+import {normalizeOptions,channelBadge,docText,docCondition,docCitation,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import {submissionChannel,UNSETTLED_LINE} from './utils/submissionChannel'
 import CatalogEvidence from './components/ui/CatalogEvidence'
 import {feeStateOf,feeSourceHref} from './utils/feeState'
@@ -256,7 +256,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?'مش متحققة':null)||'اسأل المكتب'
     const office=(v&&v.office)||cur.office||(cur.checkedAt?'راجع أقرب مكتب في الدليل':cur.source)||'راجع أقرب مكتب في الدليل'
     // Every citation the papers carry lives in the one «المصادر» fold, so no paper row shows a source of its own.
-    const docCites=(()=>{const out=[];ds.forEach((d,i)=>{const str=String(d);if(/^لم نثبت/.test(str))return;const m=str.length>60?str.match(/^(.{10,}?)\s*([(،].*)$/):null;if(!m)return;out.push({key:dk(cur,v,i),nm:m[1],cit:m[2].replace(/^،\s*/,'').replace(/^\(/,'').replace(/\)$/,'')})});return out})()
+    const docCites=ds.map((d,i)=>({key:dk(cur,v,i),nm:docText(d),cit:docCitation(d)})).filter(r=>r.cit)
     return <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <div className="w-full text-center">
@@ -304,7 +304,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                 if(tariff.length)return <div data-testid="service-options-tariff" className="space-y-2">
                   <p className="text-xs font-bold text-nile dark:text-white">التعريفة الرسمية للخدمة</p>
                   {(()=>{
-                    return <div data-testid="service-tariff-chips" className="flex flex-wrap gap-1.5">{tariff.map(o=>{const on=(feePick[cur.id]||0)===o.idx;const two=(()=>{const w=String(o.label||'').split(/[–—-]/)[0].trim().split(/\s+/);const t=w.length>3?w[0]+' '+w[1]:w.join(' ');return t.length>24?t.substring(0,24):t})();return <button key={o.idx} type="button" aria-pressed={on} onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile shadow-sm dark:text-white':'border-slate-200 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}><span className="font-extrabold">{two}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}</span>}</button>})}</div>
+                    return <div data-testid="service-tariff-chips" className="flex flex-wrap gap-1.5">{tariff.map(o=>{const on=(feePick[cur.id]||0)===o.idx;const two=(()=>{const w=String(o.label||'').split(/[–—-]/)[0].trim().split(/\s+/);const t=w.length>3?w[0]+' '+w[1]:w.join(' ');return t.length>24?t.substring(0,24):t})();return <button key={o.idx} type="button" aria-pressed={on} onClick={()=>setFeePick(p=>({...p,[cur.id]:o.idx}))} className={'flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-start text-xs '+(on?'border-brand bg-brand/10 text-nile shadow-sm dark:text-white':'border-slate-200 bg-white text-slate-600 dark:border-night-line dark:bg-night-2 dark:text-slate-300')}><span className="font-extrabold">{two}</span>{o.fee&&<span className="font-bold text-brand rf-num dark:text-mint">{o.fee}</span>}{(o.state&&o.state!=='current')||!o.fee?<span data-testid="service-tariff-state" className="rounded-md bg-gold/20 px-1 text-xs font-bold text-amber-700 dark:text-gold">{((feeStateOf(o)||{}).badge)||'غير مؤكد'}</span>:null}</button>})}</div>
                   })()}
 
 
@@ -333,8 +333,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
           })()}
 
       <div className="empty:hidden rounded-3xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5 text-sm leading-6">
-          {!!ds.length&&(()=>{const rows=ds.map((d,i)=>{const str=String(d),m=str.length>60?str.match(/^(.{10,}?)\s*([(،].*)$/):null
-              return {d,i,key:dk(cur,v,i),checked:!!docHave[dk(cur,v,i)],dep:findDep(d,cur.id),nm:m?m[1]:str,cit:m?m[2].replace(/^،\s*/,'').replace(/^\(/,'').replace(/\)$/,''):''}}).filter(r=>!/^لم نثبت/.test(String(r.d)))
+          {!!ds.length&&(()=>{const rows=ds.map((d,i)=>({d,i,key:dk(cur,v,i),checked:!!docHave[dk(cur,v,i)],dep:findDep(d,cur.id),nm:docText(d)})).filter(r=>!/^لم نثبت/.test(String(r.d)))
             if(!rows.length)return null
             // One line per linked service instead of a button on every paper that needs it.
             const depRows=[...new Map(rows.filter(r=>r.dep&&!r.checked).map(r=>[r.dep.id,r.dep])).values()]
