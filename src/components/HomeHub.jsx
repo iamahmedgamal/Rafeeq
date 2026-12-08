@@ -252,7 +252,15 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
     {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
     <section className="rf-home-intro space-y-3">
       <div className="px-0.5">
-        <div className="flex items-center justify-between gap-2"><p className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{todayStr}</p>{hijriToday&&<p data-testid="home-hijri-date" className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriToday}</p>}</div>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{todayStr}</p>
+          <div className="flex min-w-0 items-center gap-2">
+            {hijriToday&&<p data-testid="home-hijri-date" className="truncate text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriToday}</p>}
+            {/* The tour's way in, 8 Dec: it was a whole card under the prayer card. It is now a «؟» sitting with
+                the greeting it explains, so the screen stops spending a block on it while the way in stays. */}
+            {tourPending&&<button type="button" data-testid="home-tour-card" onClick={openTour} aria-label={t('tourTitle')} title={t('tourTitle')} className={'rf-tap '+TAP+' grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-brand dark:border-night-line dark:text-mint'}><HelpCircle size={14} aria-hidden="true"/></button>}
+          </div>
+        </div>
         <h2 className="overflow-hidden whitespace-nowrap text-[clamp(15px,5.2vw,18px)] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
         <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك.'}</p>
       </div>
@@ -265,7 +273,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         fill, and the dollar rate moved back onto that line, beside the place and the temperature, rather than
         sitting alone as its own row under the card. */}
     <div className="space-y-2">
-      {worshipActive&&<section aria-label="النهارده" className={'rf-prayer-card'+(showStrip||homeRate?'':' rf-no-strip')}>
+      {worshipActive&&<section aria-label="النهارده" className={'rf-prayer-card'+((showStrip||homeRate||(wird&&!editOrder))?'':' rf-no-strip')}>
         <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-prayer-body rf-tap '+TAP+' '+align}>
           <div className="flex items-center gap-2 text-[14px] font-normal leading-[18px]">
             <span aria-hidden="true" className="rf-prayer-dot shrink-0"/>
@@ -285,6 +293,15 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             <div className="h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
           </div>}
         </button>
+          {/* 8 Dec: the ward card was its own 66dp card under the prayer card. It is one line inside the card now,
+              on the same surface, and it keeps its own tap so resuming the Quran is still one press away. */}
+          {wird&&!editOrder&&<button type="button" data-testid="wird-resume" onClick={()=>openPortal('worship',{sub:'quran',page:wird.page})} className={'rf-prayer-wird rf-tap '+TAP}>
+            <span className="shrink-0 font-bold">وردك</span>
+            <span className="rf-num shrink-0 font-bold">{wird.page}</span>
+            <span className="shrink-0 opacity-70">·</span>
+            <span className="min-w-0 truncate">{wirdSurahLabel(wird)}</span>
+            <Chev size={14} className="ms-auto shrink-0 opacity-80" aria-hidden="true"/>
+          </button>}
           {(showStrip||homeRate)&&<div data-testid="home-prayer-strip" className="rf-prayer-strip">
           {stripPlace&&<span className="rf-prayer-strip-end"><MapPin size={12} className="shrink-0" aria-hidden="true"/><span>{weather?.temp!=null?`${stripPlace} ${LRI}${weather.temp}°${PDI}`:stripPlace}</span></span>}
           {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-prayer-strip-end rf-prayer-strip-rate rf-tap '+TAP}>
@@ -306,27 +323,10 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       </button>}
     </div>
 
-    {wird&&!editOrder&&<button type="button" data-testid="wird-resume" onClick={()=>openPortal('worship',{sub:'quran',page:wird.page})} className={'rf-tap '+TAP+' flex w-full items-center gap-3 rounded-[20px] border border-line bg-white px-3 py-2.5 text-start dark:border-night-line dark:bg-night-2'}>
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><span className="rf-num text-[19px] font-bold leading-none">{wird.page}</span></span>
-      <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold leading-tight text-nile dark:text-white">كمّل وردك</span><span className="mt-0.5 block truncate text-[12px] leading-tight text-slate-500 dark:text-slate-400">{wirdSurahLabel(wird)}{wird.audio&&wird.audio.page===wird.page?` · آخر تلاوة آية ${wird.audio.ayah}`:''}</span></span>
-    </button>}
-
     {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<div className="flex">
       {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className={'rf-tap '+TAP+' inline-flex min-h-11 max-w-full items-center gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-start text-[13px] font-bold text-brand dark:border-night-line dark:bg-night-2 dark:text-mint'}>{lang==='en'?live.banner.textEn:live.banner.text}<Chev size={15} className="shrink-0"/></button>:<p className="rounded-2xl border border-line bg-white px-3.5 py-2 text-sm dark:border-night-line dark:bg-night-2">{lang==='en'?live.banner.textEn:live.banner.text}</p>}
     </div>}
 
-    {tourPending&&<>
-      <div data-testid="home-tour-card" className="rounded-2xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2">
-        <div className="flex items-start gap-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><HelpCircle size={18}/></span>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-extrabold leading-snug text-nile dark:text-white">{t('tourTitle')}</p>
-            <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{t('tourCopy')}</p>
-          </div>
-        </div>
-        <button onClick={openTour} className="rf-press mt-3 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-white">{t('tourBtn')}</button>
-      </div>
-    </>}
     <section className="space-y-2.5">
       <HomeSectionsHeader title={t('mainSections')} lang={lang} editOrder={editOrder} hasUserOrder={Boolean(userOrder)} onDone={()=>{haptic(8);setEditOrder(false)}} onReset={()=>saveOrder(null)} onEnter={()=>{haptic(8);setEditOrder(true)}}/>
       {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
@@ -348,29 +348,30 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             const ProdIcon=prod&&prod.I,AskIcon=ask&&ask.I
             const shell='rounded-[18px] border border-line p-3 text-start dark:border-night-line'
             return <>
-              <div data-testid="home-lead-cards" className="grid grid-cols-2 gap-3">
-                {ex&&<div data-testid="home-expenses-row" className={'col-span-1 flex min-h-[116px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
-                  <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
-                    <span className="mt-1 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
-                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{expensesCardCaption(e,noSpend)}</span>
-                  </button>
-                  <button type="button" onClick={onAddExpense} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-brand px-2 text-[12px] font-bold text-white">سجّل مصروف</button>
+              {/* 8 Dec: «مصروفاتك», «بدّل منتجك» and «فواتيرك بكام؟» were three surfaces stacked in the same
+                  column. They are one card now: the spend keeps its number and its filled button, and the other
+                  two are compact rows inside the same card, each with its own tap. */}
+              <div data-testid="home-lead-cards" className="space-y-1.5 rounded-[18px] border border-line bg-white p-2.5 text-start dark:border-night-line dark:bg-night-2">
+                {ex&&<div data-testid="home-expenses-row" className="rounded-xl bg-mint-wash p-2.5 dark:bg-brand/15">
+                  <div className="flex items-end justify-between gap-2">
+                    <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block min-w-0 text-start'}>
+                      <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
+                      <span className="mt-0.5 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
+                      <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{expensesCardCaption(e,noSpend)}</span>
+                    </button>
+                    <button type="button" onClick={onAddExpense} className="rf-tap inline-flex min-h-9 shrink-0 items-center justify-center rounded-xl bg-brand px-3 text-[12px] font-bold text-white">سجّل مصروف</button>
+                  </div>
                 </div>}
-                {prod&&<div data-testid="home-products-card" className={'flex min-h-[116px] flex-col justify-between '+shell}>
-                  <button type="button" onClick={()=>openPortal('products')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="flex items-center gap-2">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><ProdIcon size={17}/></span>
-                      <span className="block min-w-0 text-[13px] font-bold text-nile dark:text-white">{prod.liveTitle||cardTitle(prod)}</span>
-                    </span>
-                    <span className="mt-1 block text-[12px] leading-4 text-slate-500 dark:text-slate-400">امسح باركود أو اكتب الاسم</span>
-                  </button>
-                </div>}
+                {prod&&<button type="button" data-testid="home-products-card" onClick={()=>openPortal('products')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><ProdIcon size={17}/></span>
+                  <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-white">{prod.liveTitle||cardTitle(prod)}</span><span className="mt-0.5 block truncate text-[12px] leading-4 text-slate-500 dark:text-slate-400">امسح باركود أو اكتب الاسم</span></span>
+                  <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
+                </button>}
+                {billCard&&bill&&<button type="button" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-xl px-1 py-1.5 text-start'}>
+                  <span className="min-w-0 flex-1"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">فواتير الكهرباء والمياه والغاز · تقدير من حاسبتك: {bill} ج.م</span></span>
+                  <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
+                </button>}
               </div>
-              {billCard&&bill&&<button type="button" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex min-h-[70px] w-full items-center justify-between gap-3 bg-mint-wash dark:bg-brand/15 '+shell}>
-                <span className="min-w-0"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">فواتير الكهرباء والمياه والغاز · تقدير من حاسبتك: {bill} ج.م</span></span>
-                <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
-              </button>}
               {(()=>{const tiles=homeTilesWithDayCard(rest,day,{showFamily});return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">
                 <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={20}/></span>
                 <span className="text-[12px] font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>

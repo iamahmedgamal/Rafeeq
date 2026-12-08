@@ -23,7 +23,12 @@ test('route share card', () => {
 test('wiring: wird shortcut, travel note, share buttons', () => {
   const w = fs.readFileSync('src/components/Worship.jsx', 'utf8')
   assert.match(w, /dar-alifta\.org\/ar\/articles\/details\/4085/); assert.match(w, /saveAudioResume/); assert.match(w, /markWirdRead/)
-  assert.match(fs.readFileSync('src/components/HomeHub.jsx', 'utf8'), /كمّل وردك/)
+  // 8 Dec: the ward card became one line inside the prayer card, so its label is «وردك» and the old
+  // «كمّل وردك» title is gone. What this line is for is the wiring: the shortcut still exists on the home
+  // screen and still opens the Quran at the page the reader stopped on.
+  const hub = fs.readFileSync('src/components/HomeHub.jsx', 'utf8')
+  assert.match(hub, /data-testid="wird-resume"/)
+  assert.match(hub, /openPortal\('worship',\{sub:'quran',page:wird\.page\}\)/)
   assert.match(fs.readFileSync('src/App.jsx', 'utf8'), /buildServiceShareCard/)
   assert.match(fs.readFileSync('src/components/Transit.jsx', 'utf8'), /buildRouteShareCard/)
 })
