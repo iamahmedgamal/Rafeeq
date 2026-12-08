@@ -296,6 +296,14 @@ export const VARIANTS = {
   "office": "مرور محل الإقامة، بعد مراجعة متطلبات الحالة",
   "sources": [
    {
+    "label": "المرور: المستندات المطلوبة للحصول على رخصة قيادة (الأسئلة الشائعة)",
+    "url": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx"
+   },
+   {
+    "label": "قرار وزير الداخلية: مادة 248، أربع صور شمسية",
+    "url": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/InteriorMinisterDecision/Pages/Licenses-driving-rapid-transport-vehicles.aspx"
+   },
+   {
     "label": "الإسكندرية: قائمة خاصة أو دراجة غير مؤرخة",
     "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html"
    },
@@ -362,6 +370,14 @@ export const VARIANTS = {
   "online": "القائمة المنشورة تصف التقديم بمرور محل الإقامة؛ لم نثبت طلب إصدار أو تجديد قيادة كامل أونلاين. تجديد رخصة المركبة خدمة مختلفة.",
   "office": "مرور محل الإقامة، بعد مراجعة متطلبات الحالة",
   "sources": [
+   {
+    "label": "المرور: المستندات المطلوبة للحصول على رخصة قيادة (الأسئلة الشائعة)",
+    "url": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx"
+   },
+   {
+    "label": "قرار وزير الداخلية: مادة 248، أربع صور شمسية",
+    "url": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/InteriorMinisterDecision/Pages/Licenses-driving-rapid-transport-vehicles.aspx"
+   },
    {
     "label": "الإسكندرية: قائمة خاصة أو دراجة غير مؤرخة",
     "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html"
@@ -438,6 +454,14 @@ export const VARIANTS = {
   "online": "القائمة المنشورة تصف التقديم بمرور محل الإقامة؛ لم نثبت طلب إصدار أو تجديد قيادة كامل أونلاين. تجديد رخصة المركبة خدمة مختلفة.",
   "office": "مرور محل الإقامة، بعد حسم مستندات وصور التجديد",
   "sources": [
+   {
+    "label": "المرور: المستندات المطلوبة للحصول على رخصة قيادة (الأسئلة الشائعة)",
+    "url": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx"
+   },
+   {
+    "label": "قرار وزير الداخلية: مادة 248، أربع صور شمسية",
+    "url": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/InteriorMinisterDecision/Pages/Licenses-driving-rapid-transport-vehicles.aspx"
+   },
    {
     "label": "الإسكندرية: تجديد، قائمة غير مؤرخة",
     "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license11.html"
