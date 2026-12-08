@@ -22,6 +22,26 @@ const mediaNotif = () => {
   try { return NATIVE() ? window.Capacitor?.Plugins?.MediaNotif || null : null } catch { return null }
 }
 
+// On Android 13 and 14 a denied notification permission hides the playback notification, and the lock screen's
+// controls are drawn from that notification: the sound still plays, so the only place left to stop it is the app.
+// The permission is asked for at the moment the person asks to listen, and the answer never stands between them and
+// the recitation: a refusal or a bridge that does not answer still lets the sound start.
+export async function ensurePlaybackNotification() {
+  try {
+    if (!NATIVE()) return true
+    const ln = window.Capacitor?.Plugins?.LocalNotifications
+    if (!ln?.checkPermissions || !ln?.requestPermissions) return true
+    const now = await ln.checkPermissions()
+    if (now?.display === 'granted') return true
+    // 'prompt' has never been asked; 'prompt-with-rationale' was declined once and can still be asked again.
+    if (now?.display !== 'prompt' && now?.display !== 'prompt-with-rationale') return false
+    const asked = await ln.requestPermissions()
+    return asked?.display === 'granted'
+  } catch {
+    return false
+  }
+}
+
 // What the service reports it is doing right now. The service outlives the WebView, so a page that has just
 // started has no other way to know that a recitation is already playing.
 async function serviceState() {
@@ -160,6 +180,9 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
 
   const mn = mediaNotif()
   if (mn?.playUrl) {
+    // The notification is the only control once the screen is off, so its permission is asked for here, in the call
+    // that starts the sound, and the answer is not allowed to block it.
+    await ensurePlaybackNotification()
     try {
       // No stop first. The service is told to play this queue, so its one notification is updated in place
       // instead of being removed and posted again between ayahs, which is what made it blink and left a gap.

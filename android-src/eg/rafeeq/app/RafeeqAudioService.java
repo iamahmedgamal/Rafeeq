@@ -996,7 +996,14 @@ public class RafeeqAudioService extends Service {
     }
     Notification n = b.build();
     try {
-      startForeground(NOTIF_ID, n);
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        // Android 14 requires a foreground service to run as a declared type, and this is where the service says
+        // which of its manifest types it is running as. mediaPlayback has no runtime prerequisite of its own; the
+        // permission it needs is FOREGROUND_SERVICE_MEDIA_PLAYBACK, which the generated manifest declares.
+        startForeground(NOTIF_ID, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+      } else {
+        startForeground(NOTIF_ID, n);
+      }
     } catch (Exception e) {
       NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
       if (nm != null) nm.notify(NOTIF_ID, n);

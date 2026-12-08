@@ -40,7 +40,7 @@ import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils
 import { registerNativePushToken } from '../firebase'
 import { haptic } from '../utils/haptics'
 import { markWirdRead, readWirdResume, saveAudioResume, wirdResumeLabel } from '../utils/wirdResume'
-import { appendRecitationQueue, pauseRecitation, playRecitation, resumeRecitation, setRecitationHandlers, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
+import { appendRecitationQueue, ensurePlaybackNotification, pauseRecitation, playRecitation, resumeRecitation, setRecitationHandlers, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
 import { listenButtonState } from '../utils/listenControls'
 import { readerRestoreFromService } from '../utils/readerQueueRestore'
 import { apiUrl } from '../utils/apiBase'
@@ -63,7 +63,11 @@ async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن 
     if (playing) {
       // Only the live stream starts the service from here: a recitation is handed over as a queue, by
       // utils/quranPlayer, in the call that begins it.
-      if (streamUrl && mn.playUrl) await mn.playUrl({ url: streamUrl, title, artist, alternatives, live })
+      if (streamUrl && mn.playUrl) {
+        // Android 13+ draws the lock-screen controls from this notification, so its permission is asked for first.
+        await ensurePlaybackNotification()
+        await mn.playUrl({ url: streamUrl, title, artist, alternatives, live })
+      }
     } else if (mn.stopNative) {
       await mn.stopNative()
     }

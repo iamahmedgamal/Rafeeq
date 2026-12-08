@@ -29,7 +29,7 @@ test('one notification owner: the service, never the page', () => {
   assert.doesNotMatch(worship, /mn\.hide/)
   assert.doesNotMatch(worship, /LocalNotifications\.schedule\(/)
   // Only the live stream is started from the page; a recitation is handed over as a queue by quranPlayer.
-  assert.match(worship, /if \(streamUrl && mn\.playUrl\) await mn\.playUrl/)
+  assert.match(worship, /if \(streamUrl && mn\.playUrl\) \{[\s\S]{0,200}await mn\.playUrl\(\{ url: streamUrl/)
   assert.match(player, /await mn\.playUrl\(\{[\s\S]{0,400}queue: list/)
   // One session in the app, and it is the service's.
   assert.doesNotMatch(plugin, /new MediaSession/)
