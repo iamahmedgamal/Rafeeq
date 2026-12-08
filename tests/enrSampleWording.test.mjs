@@ -5,7 +5,7 @@ import fs from 'node:fs'
 const src = fs.readFileSync(new URL('../src/components/EnrDatedSamples.jsx', import.meta.url), 'utf8')
 
 test('the dated train sample says what it is and where to book now', () => {
-  assert.match(src, /عينة أسعار قطارات \{sampleLabel\(dates\)\}/, 'the title names the sample and its dates')
+  assert.match(src, /أسعار قطارات من موقع الحجز \{sampleLabel\(dates\)\}/, 'the title names the sample and its dates')
   assert.match(src, /return `من \$\{days\} \$\{months\}`/, 'both days share one month name')
   assert.match(src, /مفيش جدول حالي هنا، شوف حجز السكة الحديد/)
   assert.match(src, /BOOKING_URL='https:\/\/obs\.enr\.gov\.eg\/o-city\/obs\/enr\/railway\/en\/booktickets'/)

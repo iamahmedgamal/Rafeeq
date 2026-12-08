@@ -57,3 +57,8 @@ test('the services still waiting for the map are the ones listed, and the list o
   assert.equal(waiting.length, 0, 'the number of services waiting for the map changed: ' + waiting.join(', '))
   assert.deepEqual(waiting, [])
 })
+
+test('the bundled module is the map, byte for byte', async () => {
+  const mod = (await import('../src/data/serviceSourceMap.js')).default
+  assert.deepEqual(mod, map, 'serviceSourceMap.js drifted from serviceSourceMap.json - run npm run seo')
+})

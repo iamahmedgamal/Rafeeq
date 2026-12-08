@@ -143,14 +143,16 @@ export const SURAHS = [
   [112, 'الإخلاص', 4, 'مكية'], [113, 'الفلق', 5, 'مكية'], [114, 'الناس', 6, 'مكية']
 ]
 
+// The order here is the order of the day, and the tab lists them in it (adhkarOrder.js). A set that is
+// due right now is lifted to the front at render time; it is not moved in this list.
 export const ADHKAR_CATS = [
   'أذكار الصباح',
   'أذكار المساء',
   'أذكار بعد الصلاة',
   'أذكار النوم والاستيقاظ',
+  'أذكار اليوم والليلة',
   'الاستخارة وأدعية الحاجة والفرج',
   'أذكار السفر والمنزل والطعام',
-  'أذكار اليوم والليلة',
   'الرقية والأدعية النبوية'
 ]
 

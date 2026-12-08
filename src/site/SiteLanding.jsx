@@ -344,7 +344,8 @@ export default function SiteLanding() {
               <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
-            <p className="rs-cta-note">{tx('رفيق دليل مستقل وغير حكومي، ولا يمثل أي جهة رسمية. راجع المصدر الحكومي قبل أي إجراء.', 'Rafeeq is an independent information guide, not a government service. Verify information with the relevant authority before acting.')} <a className="rs-inline-link" href="/official-sources">{tx('المصادر الرسمية','Official references')}</a>{' · '}<a className="rs-inline-link" href="/install.html">{tx('أول مرة تثبّت من برّه المتجر؟ خطوات التثبيت','Installing outside the store? Install steps')}</a></p>
+            <p className="rs-cta-note">{tx('محتاج أندرويد 7 أو أحدث. الملف بينزل من صفحة إصداراتنا على GitHub.','Needs Android 7 or newer. The file downloads from our GitHub releases page.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
+            <p className="rs-cta-note">{tx('رفيق دليل مستقل وغير حكومي، ولا يمثل أي جهة رسمية. راجع المصدر الحكومي قبل أي إجراء.', 'Rafeeq is an independent information guide, not a government service. Verify information with the relevant authority before acting.')} <a className="rs-inline-link" href="/official-sources">{tx('المصادر الرسمية','Official references')}</a></p>
             <ul className="rs-trust">
               {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('شغال من غير حساب', 'Works without an account')], [BookOpen, tx('مصحف كامل، أوفلاين بعد أول تحميل', 'The full Mushaf, offline after the first download')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>

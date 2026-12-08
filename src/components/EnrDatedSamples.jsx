@@ -31,7 +31,7 @@ export default function EnrDatedSamples(){
   const routeLabel=key=>key.split('->').map(s=>placeAr(evidence.stations[s]||s)).join(' ← ')
   const rows=useMemo(()=>groups[selected].filter(row=>!search||catalogSearchKey([row.no,...row.fares.map(f=>f[0])].join(' ')).includes(catalogSearchKey(search))),[groups,selected,search])
   return <section data-testid="enr-dated-observations" className="space-y-3 rounded-3xl border border-line bg-white p-4 text-xs dark:border-night-line dark:bg-night-2">
-    <h3 className="text-base font-extrabold text-nile dark:text-white">عينة أسعار قطارات {sampleLabel(dates)}</h3>
+    <h3 className="text-base font-extrabold text-nile dark:text-white">أسعار قطارات من موقع الحجز {sampleLabel(dates)}</h3>
     <p className="leading-6 text-slate-600 dark:text-slate-300">اتقرت <bdi>{isoToDmy(evidence.readOn)}</bdi> لرحلات بالتاريخين الموجودين هنا فقط. دي نتائج بحث مسجلة، مش جدول دائم أو سعر حالي أو تأكيد مقاعد. اختلاف النتائج بين يومين أو غياب رقم مش دليل إن خدمة اتلغت. كل الأسعار بالجنيه، لاتجاه واحد وبدون الخدمات الإضافية.</p>
     <div className="rounded-2xl border border-amber-300/70 bg-amber-50/60 px-3 py-2 dark:border-amber-500/30 dark:bg-amber-950/20">
       <p className="font-bold leading-6 text-amber-950 dark:text-amber-100">مفيش جدول حالي هنا، شوف حجز السكة الحديد.</p>
@@ -51,7 +51,7 @@ export default function EnrDatedSamples(){
         <h4 className="font-extrabold text-brand dark:text-mint">قطار <bdi>{row.no}</bdi>{typeByNo.get(row.no)?` · ${TRAIN_TYPE_AR[typeByNo.get(row.no)]||typeByNo.get(row.no)}`:''} · {routeLabel(selected)}</h4>
         <p>قيام <bdi>{row.dep.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.dep.slice(0,10))}</bdi><br/>وصول <bdi>{row.arr.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.arr.slice(0,10))}</bdi></p>
         <p className="font-bold">{row.fares.map(([label,fare],i)=><span key={label}>{i>0&&' · '}<bdi>{CLASS_AR[label]||label}: {Number(fare).toLocaleString('en-US')}</bdi> ج.م</span>)}</p>
-        {stops&&<details className="rounded-xl border border-line p-2 dark:border-night-line"><summary className="cursor-pointer font-bold">المحطات المقروءة لنفس الاتجاه والتاريخ</summary><p className="mt-2 break-words" dir="ltr">{stops.route.join(' → ')}</p><p className="mt-2 text-slate-500 dark:text-slate-400">الأسماء زي المصدر. مفيش مواعيد وصول وقيام لكل محطة في القراءة دي. «UPPER EGYPT» اسم مصدر، ومش هنحوّله لموقع تخميني.</p></details>}
+        {stops&&<details className="rounded-xl border border-line p-2 dark:border-night-line"><summary className="cursor-pointer font-bold">محطات القطار في القراءة دي</summary><p className="mt-2 break-words" dir="ltr">{stops.route.join(' → ')}</p><p className="mt-2 text-slate-500 dark:text-slate-400">الأسماء زي المصدر. مفيش مواعيد وصول وقيام لكل محطة في القراءة دي. «UPPER EGYPT» اسم مصدر، ومش هنحوّله لموقع تخميني.</p></details>}
       </article>
     })}
     {visible<rows.length&&<button type="button" onClick={()=>setVisible(v=>v+15)} className="min-h-10 w-full rounded-xl bg-brand px-3 py-2 font-bold text-white">عرض نتائج أكتر من العينة ({rows.length-visible})</button>}

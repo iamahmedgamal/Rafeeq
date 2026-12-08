@@ -15,7 +15,7 @@ import OfficesDirectory from './components/OfficesDirectory'
 import {serviceVisible} from './utils/playContent.js'
 import {mergeServiceCatalog,remoteServiceFields} from './utils/serviceCatalog'
 import {dynamicDuration} from './utils/feeDuration'
-import {normalizeOptions,channelBadge,docText,docCondition,docCitation,overlayVariants,overlayServices} from './utils/serviceTemplate'
+import {normalizeOptions,channelBadge,docText,docCondition,docCitation,docCitationUrl,docSources,sourceLabelWithDomain,overlayVariants,overlayServices} from './utils/serviceTemplate'
 import {submissionChannel,UNSETTLED_LINE} from './utils/submissionChannel'
 import CatalogEvidence from './components/ui/CatalogEvidence'
 import {feeStateOf,feeSourceHref,feeRowsForReader} from './utils/feeState'
@@ -210,7 +210,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const inTrip=(s,v)=>trips.some(t=>t.k===tripKey(s,v))
   const toggleTrip=(s,v)=>{haptic(10);const added=!inTrip(s,v);setTrips(t=>added?[...t,{k:tripKey(s,v),svc:s.id,name:s.name,v:v?v.id:null,fee:feePick[s.id]||0,feePicked:feePick[s.id]!=null}]:t.filter(x=>x.k!==tripKey(s,v)));flashTrip(tripToastText(added,s.name))}
   const tripToastEl=tripToast&&<div role="status" aria-live="polite" data-testid="trip-toast" className="rf-toast-down fixed inset-x-4 bottom-24 z-50 mx-auto max-w-md rounded-2xl bg-nile px-4 py-2.5 text-center text-xs font-bold text-white shadow-xl">{tripToast}</div>
-  const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(t,s.id)
+  const doc=(t,i,have,s,v)=>{const key=dk(s,v,i),dep=findDep(docText(t),s.id)
     return <div key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 dark:border-night-line">
       <button onClick={()=>setDocHave(p=>({...p,[key]:!p[key]}))} className="flex items-center gap-2 text-right">{docHave[key]?<CheckSquare size={18} className="text-emerald"/>:<Square size={18}/>}<span className={docHave[key]?'line-through opacity-60':''}>{t}</span></button>
       {dep&&!docHave[key]&&<button onClick={()=>goSvc(dep.id)} className="rounded-lg bg-emerald/15 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">إزاي أطلعها؟</button>}
@@ -219,7 +219,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   if(view==='trips'){
     const rows=trips.map(t=>({t,s:byId(t.svc)})).filter(r=>r.s).map(r=>({...r,v:varsOf(r.s).find(x=>x.id===r.t.v)||(r.t.v?.startsWith('custom-')?{id:r.t.v,removedVariant:true,name:'حالة إضافية لم تعد متاحة، راجع الخدمة',docs:[],steps:[],fees:[{label:'رسوم الحالة المحذوفة غير معروفة',price:'غير مؤكد',state:'unconfirmed'}]}:undefined)}))
     const missing={}
-    rows.forEach(({s,v})=>docsOf(s,v).forEach((d,i)=>{if(!docHave[dk(s,v,i)]){(missing[d]=missing[d]||[]).push(s)}}))
+    rows.forEach(({s,v})=>docsOf(s,v).forEach((d,i)=>{const t=docText(d);if(!docHave[dk(s,v,i)]){(missing[t]=missing[t]||[]).push(s)}}))
     const {total,unknown}=tripFeeTotals(rows.map(({t,s,v})=>feesOf(s,v)[t.fee]||feesOf(s,v)[0]),feeNum)
     return <div className="space-y-3">
       <div className={cardCls+' flex items-center justify-between gap-2'}><button onClick={()=>setView('list')} className="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold dark:bg-slate-700">رجوع</button><h2 className="flex-1 text-sm font-bold">مشاويري</h2></div>
@@ -252,14 +252,14 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
   const cur=openId?byId(openId):null
   if(cur){
     const vs=varsOf(cur),v=curVarOf(cur)
-    const ds=docsOf(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
+    const ds=docsRaw(cur,v),fs=feesOf(cur,v),st=stepsOf(cur,v),pf=fs[feePick[cur.id]||0]||fs[0]
     const tplHas=normalizeOptions(cur,v,fs).some(o=>o.fee||o.duration)
     const doneDocs=ds.filter((_,i)=>docHave[dk(cur,v,i)]).length
     const durChecked=!cur.checkedAt||(cur.checkedFields||[]).some(f=>/delivery-time|duration/.test(f))
     const estDuration=(v&&v.duration)||(durChecked?cur.duration:null)||(cur.checkedAt&&cur.duration?'مش متحققة':null)||'اسأل المكتب'
     const office=(v&&v.office)||cur.office||(cur.checkedAt?'راجع أقرب مكتب في الدليل':cur.source)||'راجع أقرب مكتب في الدليل'
     // Every citation the papers carry lives in the one «المصادر» fold, so no paper row shows a source of its own.
-    const docCites=ds.map((d,i)=>({key:dk(cur,v,i),nm:docText(d),cit:docCitation(d)})).filter(r=>r.cit)
+    const docCites=ds.map((d,i)=>({key:dk(cur,v,i),nm:docText(d),srcs:docSources(d,cur.id)})).filter(r=>r.srcs.length)
     return <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <div className="w-full text-center">
@@ -281,7 +281,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
         </div>
       </section>}
           {(()=>{
-            const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(d,cur.id)?.fees?.[0]).filter(Boolean)
+            const depFees=ds.map((d,i)=>docHave[dk(cur,v,i)]?null:findDep(docText(d),cur.id)?.fees?.[0]).filter(Boolean)
             const est=feeEstimate(pf,depFees),feeUnconfirmed=feeIsUnconfirmed(pf),extraRange=est.extra,totalRange=est.total,extraDocsFee=extraRange.max
             // A dated reported fee is a stated amount, so it gets the same expected total the trips screen shows.
             // The tag rides on the number when the figure is not the authority's own current tariff.
@@ -340,7 +340,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
           })()}
 
       <div className="empty:hidden rounded-3xl border border-slate-200/80 bg-white p-3 shadow-sm dark:border-night-line dark:bg-night-2 space-y-2.5 text-sm leading-6">
-          {!!ds.length&&(()=>{const rows=ds.map((d,i)=>({d,i,key:dk(cur,v,i),checked:!!docHave[dk(cur,v,i)],dep:findDep(d,cur.id),nm:docText(d)})).filter(r=>!/^لم نثبت/.test(String(r.d)))
+          {!!ds.length&&(()=>{const rows=ds.map((d,i)=>({d,i,key:dk(cur,v,i),checked:!!docHave[dk(cur,v,i)],dep:findDep(docText(d),cur.id),nm:docText(d)})).filter(r=>!/^لم نثبت/.test(String(r.nm)))
             if(!rows.length)return null
             // One line per linked service instead of a button on every paper that needs it.
             const depRows=[...new Map(rows.filter(r=>r.dep&&!r.checked).map(r=>[r.dep.id,r.dep])).values()]
@@ -378,7 +378,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             const isSn=t=>String(t).length>140||SN_RE.test(String(t))
             const lines=[v&&v.note,visibleNote(cur)?'':cur.note].flatMap(t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean))
             const onl=v&&v.online!==undefined?v.online:(cur.online?pickLang(cur,'online',lang):'')
-            const sn=[...lines.filter(isSn),...(onl&&isSn(onl)?[String(onl)]:[]),...ds.filter(d=>/^لم نثبت/.test(String(d)))],keep=lines.filter(l=>!isSn(l))
+            const sn=[...lines.filter(isSn),...(onl&&isSn(onl)?[String(onl)]:[]),...ds.filter(d=>/^لم نثبت/.test(docText(d)))],keep=lines.filter(l=>!isSn(l))
             const vname=String(v?.name||'')
             const passportFee=cur.id==='passport'||cur.id==='passport-renew'
             const passportSummary=passportFee?feesOf(cur,v).filter(f=>f?.label&&f?.price).map(f=>`${f.label}: ${f.price}`).join('، '):''
@@ -405,11 +405,11 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر: <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
             {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من فريق رفيق. المصدر: <a href={v.contentSource.url} target="_blank" rel="noreferrer" className="underline">{v.contentSource.url}</a> (تاريخ {v.contentSource.date})</p>}
                   <p className="text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
-                {docCites.length>0&&<div data-testid="service-docs-sources" className="space-y-1 border-t border-line pt-2 dark:border-night-line"><p className="font-bold">مصادر الأوراق ({docCites.length})</p><ul className="space-y-1">{docCites.map(r=><li key={r.key}><span className="font-bold text-slate-600 dark:text-slate-300">{r.nm}</span>{' — '}{r.cit}</li>)}</ul></div>}
+                {docCites.length>0&&<div data-testid="service-docs-sources" className="space-y-1 border-t border-line pt-2 dark:border-night-line"><p className="font-bold">مصادر الأوراق ({docCites.length})</p><ul className="space-y-1">{docCites.map(r=><li key={r.key}><span className="font-bold text-slate-600 dark:text-slate-300">{r.nm}</span>{' — '}{r.srcs.map((sc,k)=><span key={k}>{k>0?' · ':''}{/^https?:\/\//.test(sc.url)?<a href={sc.url} target="_blank" rel="noreferrer" className="underline">{sourceLabelWithDomain(sc.label,sc.url)}</a>:sc.label}</span>)}</li>)}</ul></div>}
                   {(()=>{const rows=(fs||[]).map((f,i)=>({f,i})).filter(({f})=>feeSourceHref(f)||/^\d{4}-\d{2}-\d{2}$/.test(String(f&&f.sourceDate||''))||Boolean(feeStateOf(f)))
         if(!rows.length)return null
         return <div data-testid="service-sources-panel" data-sources-hub="account" className="space-y-1.5 border-t border-line pt-2 dark:border-night-line">
-          <ul className="mt-2 space-y-1.5 leading-5 text-slate-600 dark:text-slate-300">{rows.map(({f,i})=>{const href=feeSourceHref(f)||'',dt=/^\d{4}-\d{2}-\d{2}$/.test(String(f&&f.sourceDate||''))?f.sourceDate:'';const shared=feeStateOf(f);return <li key={i}><span className="font-bold">{String(f.label||'رسم')}</span>{href&&<> · <a href={href} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,href)}</bdi></a></>}{dt&&<> · مُراجع <bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}{shared&&<span className="mt-0.5 block text-slate-500 dark:text-slate-400">{shared.badge}{' — '}{shared.line}</span>}</li>})}</ul>
+          <ul className="mt-2 space-y-1.5 leading-5 text-slate-600 dark:text-slate-300">{rows.map(({f,i})=>{const href=feeSourceHref(f)||'',dt=/^\d{4}-\d{2}-\d{2}$/.test(String(f&&f.sourceDate||''))?f.sourceDate:'';const shared=feeStateOf(f);return <li key={i}><span className="font-bold">{sourceLabelWithDomain(String(f.label||'رسم'),href)}</span>{href&&<> · <a href={href} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,href)}</bdi></a></>}{dt&&<> · مُراجع <bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}{shared&&<span className="mt-0.5 block text-slate-500 dark:text-slate-400">{shared.badge}{' — '}{shared.line}</span>}</li>})}</ul>
         </div>})()}
                 </div>
               </details>

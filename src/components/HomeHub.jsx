@@ -326,7 +326,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
       </div>
     </>}
     <section className="space-y-2.5">
-      <HomeSectionsHeader title={t('mainSections')} lang={lang} editOrder={editOrder} hasUserOrder={Boolean(userOrder)} onDone={()=>{haptic(8);setEditOrder(false)}} onReset={()=>saveOrder(null)}/>
+      <HomeSectionsHeader title={t('mainSections')} lang={lang} editOrder={editOrder} hasUserOrder={Boolean(userOrder)} onDone={()=>{haptic(8);setEditOrder(false)}} onReset={()=>saveOrder(null)} onEnter={()=>{haptic(8);setEditOrder(true)}}/>
       {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
         { title: '', ids: ['expenses','products','community','bills','cards','services','transit','worship','family','vault','schools','goals','emergency','abroad'] }
       ]).map(grp=>{
@@ -343,7 +343,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             const byId=id=>items.find(c=>c.id===id)
             const card=(id)=>byId(id)
             const ex=card('expenses'),day=card('cards'),prod=card('products'),ask=card('community'),billCard=card('bills')
-            const ProdIcon=prod&&prod.I
+            const ProdIcon=prod&&prod.I,DayIcon=day&&day.I,AskIcon=ask&&ask.I
             const shell='rounded-[18px] border border-line p-3 text-start dark:border-night-line'
             return <>
               <div data-testid="home-lead-cards" className="grid grid-cols-2 gap-3">
@@ -376,14 +376,14 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
               {(day||ask)&&<div data-testid="home-more-cards" className="grid grid-cols-2 gap-3">
                 {day&&<div className={'flex min-h-[104px] flex-col justify-between bg-amber-50 dark:bg-amber-500/10 '+shell}>
                   <button type="button" onClick={()=>openPortal('cards')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="block text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span>
+                    <span className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-500/20 text-amber-900 dark:bg-amber-500/25 dark:text-amber-200"><DayIcon size={17}/></span><span className="block min-w-0 text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span></span>
                     <span className="mt-1 block text-xs leading-4 text-amber-900/80 dark:text-amber-200/80">{cardDesc(day)}</span>
                   </button>
                   <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">شوف البطاقة</button>
                 </div>}
-                {ask&&<div data-testid="home-ask-card" className={'flex min-h-[104px] flex-col justify-between bg-violet-50 dark:bg-violet-500/10 '+shell}>
+                {ask&&<div data-testid="home-ask-card" className={'flex min-h-[104px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
                   <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="block text-[13px] font-bold text-violet-900 dark:text-violet-200">{ask.liveTitle||cardTitle(ask)}</span>
+                    <span className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/70 text-nile dark:bg-brand/25 dark:text-mint"><AskIcon size={17}/></span><span className="block min-w-0 text-[13px] font-bold text-nile dark:text-mint">{ask.liveTitle||cardTitle(ask)}</span></span>
                     <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
                   </button>
                 </div>}

@@ -85,6 +85,7 @@ const AdminCharts=lazy(()=>import('./AdminCharts'))
 const AdminCommunity=lazy(()=>import('./AdminCommunity'))
 const AdminAutomation=lazy(()=>import('./AdminAutomation'))
 const AdminHijri=lazy(()=>import('./admin/AdminHijri'))
+const AdminGuide=lazy(()=>import('./admin/AdminGuide'))
 const AdminNotifications=lazy(()=>import('./admin/AdminNotifications'))
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
@@ -617,8 +618,8 @@ function AdminSession({s}){
     ['schools','المدارس','content',can(s,'catalog')||can(s,'services')],
     ['family','الأسرة والخزنة','content',can(s,'catalog')],
     ['brands','قائمة المقاطعة','content',can(s,'settings')],
-    ['appContent','محتوى الخدمات والأسرة والسفر','content',can(s,'settings')],
-    ['siteContent','محتوى الموقع والقطارات','content',can(s,'settings')],
+    ['appContent','محتوى التطبيق','content',can(s,'settings')],
+    ['siteContent','محتوى الموقع','content',can(s,'settings')],
     ['cards','بطاقات رفيق','content',can(s,'settings')],
     ['profileAssets','أصول البروفايل','content',can(s,'settings')],
     ['audio','الأذان والنغمات','content',can(s,'settings')],
@@ -637,7 +638,8 @@ function AdminSession({s}){
     ['health','التكاملات وسجل التدقيق','product',top],
     ['export','تصدير بيانات العملاء','product',role==='owner'],
     ['hijri','بداية الشهر الهجري','system',can(s,'settings')],
-    ['set','الإعدادات العامة','product',can(s,'settings')]
+    ['set','الإعدادات العامة','product',can(s,'settings')],
+    ['guide','دليل الاستخدام','system',true]
   ].filter(x=>x[3])
   // Group ids stay what the rest of the repo knows them by; the sidebar shows six sections and
   // merges the two operations ids ('product', 'system') under one heading.
@@ -1016,26 +1018,32 @@ function AdminSession({s}){
                   const enDefault = landingCopyDefault(key,'en')
                   return <div key={key} className="grid gap-2 rounded-xl bg-paper p-3 dark:bg-night">
                   <label className="grid gap-1 text-xs font-bold">{label} بالعربي<input className={inp} value={value} placeholder={settingsReady?arDefault:''} onChange={e=>setValue(e.target.value)} /></label>
-                  {settingsReady&&!String(value||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400">{arDefault?'موروث: الموقع بيعرض النص الافتراضي المكتوب فوق دلوقتي.':'مفيش نص مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
+                  {settingsReady&&!String(value||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400" data-testid="inherited-copy">{arDefault?<>الموروث: «<bdi>{arDefault}</bdi>» — ده اللي الزائر بيشوفه دلوقتي.</>:'مفيش نص مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
                   <label className="grid gap-1 text-xs font-bold">{label} بالإنجليزي<input className={inp} dir="ltr" lang="en" value={landingEnglish[key]||''} placeholder={settingsReady?enDefault:''} onChange={e=>setLandingEnglish(old=>({...old,[key]:e.target.value}))} /></label>
-                  {settingsReady&&!String(landingEnglish[key]||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400">{enDefault?'موروث بالإنجليزي: الموقع بيعرض النص الافتراضي المكتوب فوق دلوقتي.':'مفيش نص إنجليزي مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
+                  {settingsReady&&!String(landingEnglish[key]||'').trim()&&<span className="text-xs font-normal text-slate-500 dark:text-slate-400" data-testid="inherited-copy-en">{enDefault?<>الموروث بالإنجليزي: «<bdi dir="ltr">{enDefault}</bdi>» — ده اللي الزائر بيشوفه دلوقتي.</>:'مفيش نص إنجليزي مخزّن، والموقع مش بيعرض حاجة هنا.'}</span>}
                 </div>})}
               </div>
             </Card>}
             {websiteSection==='sections'&&<Card title="الأقسام والأسئلة الشائعة">
-              <div className="grid gap-3 sm:grid-cols-2">
-                {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowPlans,setLandingShowPlans,'الباقات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'أزرار الدعم']].map(([checked,setChecked,label])=>
-                  <label key={label} className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{label}</label>)}
-              </div>
+              <fieldset className="mb-3" data-testid="landing-sections-toggle">
+                <legend className="mb-1 text-xs font-bold">اللي بيظهر للزوّار</legend>
+                <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">المعلّم بيظهر في صفحة الموقع، وغير المعلّم مخفي. دي مش تنقّل بين أقسام.</p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {[[landingShowMockups,setLandingShowMockups,'معاينة الشاشات'],[landingShowPlans,setLandingShowPlans,'الباقات'],[landingShowFaq,setLandingShowFaq,'الأسئلة الشائعة'],[landingShowSupport,setLandingShowSupport,'أزرار الدعم']].map(([checked,setChecked,label])=>
+                    <label key={label} className="flex min-h-11 items-center gap-2 text-sm accent-brand"><input type="checkbox" checked={checked} onChange={e=>setChecked(e.target.checked)}/>{label}<span className="text-xs text-slate-500 dark:text-slate-400">{checked?'ظاهر':'مخفي'}</span></label>)}
+                </div>
+              </fieldset>
               <WebsiteFaqEditor value={customFaqs} onChange={setCustomFaqs} disabled={saving||staticLoading||!settingsReady||!!settingsReview}/>
 
             </Card>}
             {websiteSection==='links'&&<Card title="الروابط والأسعار الاحتياطية"
               subtitle="أسعار الباقات المعتمدة بتتعدل من الاشتراكات والمدفوعات. الموقع بيستخدم الأسعار هنا لو إعدادات التسعير المستقلة مش متاحة.">
+              <p className="mb-2 text-xs text-slate-500 dark:text-slate-400">كل الروابط لازم تبدأ بـ https:// · سيب أي خانة فاضية لو مش عايزها تظهر.</p>
               <div className="grid gap-3 sm:grid-cols-2">
-                {[[fbUrl,setFbUrl,'فيسبوك'],[igUrl,setIgUrl,'إنستجرام'],[ttUrl,setTtUrl,'تيك توك'],[ytUrl,setYtUrl,'يوتيوب'],[shareUrl,setShareUrl,'رابط الدعوة']].map(([value,setValue,label])=>
-                  <label key={label} className="grid gap-1 text-xs font-bold">{label}<input className={inp} dir="ltr" value={value} onChange={e=>setValue(e.target.value)} /></label>)}
-                <label className="grid gap-1 text-xs font-bold">رسالة الدعوة ({'{CODE}'})<textarea className={inp} rows={2} value={shareMsg} onChange={e=>setShareMsg(e.target.value)}/></label>
+                {[[fbUrl,setFbUrl,'فيسبوك','https://www.facebook.com/'],[igUrl,setIgUrl,'إنستجرام','https://www.instagram.com/'],[ttUrl,setTtUrl,'تيك توك','https://www.tiktok.com/@'],[ytUrl,setYtUrl,'يوتيوب','https://www.youtube.com/@'],[shareUrl,setShareUrl,'رابط الدعوة',SHARE_SITE]].map(([value,setValue,label,placeholder])=>
+                  <label key={label} className="grid gap-1 text-xs font-bold">{label}<input className={inp} dir="ltr" inputMode="url" placeholder={placeholder} value={value} onChange={e=>setValue(e.target.value)} /></label>)}
+                {(()=>{const raw=String(shareUrl||'').trim();if(!raw)return null;let host='';try{host=new URL(raw).hostname}catch{return null}const canonical=new URL(SHARE_SITE).hostname;if(!host||host===canonical)return null;return <p className="text-xs font-normal text-amber-800 dark:text-amber-200 sm:col-span-2" data-testid="share-host-warning">{`رابط الدعوة على مضيف تاني (${host})، والمضيف الحالي للموقع ${canonical}. مش هيمنع الحفظ، والروابط اللي اتشاركت قبل كده بتفضل شغالة، بس كل دعوة جديدة هتتولد على ${host} طول ما القيمة دي متسجلة.`}</p>})()}
+                <label className="grid gap-1 text-xs font-bold">رسالة الدعوة ({'{CODE}'})<textarea className={inp} rows={2} value={shareMsg} onChange={e=>setShareMsg(e.target.value)}/><span className="text-xs font-normal text-slate-500 dark:text-slate-400">{'{CODE}'} هو كود دعوة المستخدم، وبيتستبدل بكوده لما يبعت الدعوة.</span></label>
                 <label className="grid gap-1 text-xs font-bold">شهري احتياطي بالجنيه<input type="number" min="1" className={inp} value={proPriceMonthly} onChange={e=>setProPriceMonthly(e.target.value)} /></label>
                 <label className="grid gap-1 text-xs font-bold">سنوي احتياطي بالجنيه<input type="number" min="1" className={inp} value={proPriceYearly} onChange={e=>setProPriceYearly(e.target.value)} /></label>
               </div>
@@ -1094,11 +1102,15 @@ function AdminSession({s}){
           {tab==='packs'&&(can(s,'settings')||can(s,'catalog'))&&<AdminPacks/>}
           {tab==='entitlements'&&<AdminLiveSettings key="entitlements" kind="entitlements"/>}
           {tab==='hijri'&&can(s,'settings')&&<AdminHijri/>}
+          {tab==='guide'&&<AdminGuide/>}
           {tab==='notifs'&&can(s,'settings')&&<AdminNotifications/>}
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
               <div className="space-y-2">
-                <h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
+                  <button type="button" onClick={()=>setTab('guide')} className="shrink-0 rounded-xl border border-line px-3 py-1.5 text-xs font-bold text-brand dark:border-night-line dark:text-mint">دليل الاستخدام</button>
+                </div>
                 <div className="rf-admin-subtabs flex flex-wrap gap-1.5">
                   {[['app','التطبيق والتحديثات'],['ui','المظهر والأقسام'],['content','الذكاء والأدوات'],['community','المجتمع والهاشتاجات']].map(([sk,sl])=>(
                     <button key={sk} type="button" onClick={()=>setSetSub(sk)} className={'shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold '+(setSub===sk?'bg-brand text-white':'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-200')}>{sl}</button>

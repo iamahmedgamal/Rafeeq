@@ -22,8 +22,11 @@ export default function AdminNavigation({ sidebarCollapsed, NAV, NAV_GROUPS, SEC
     {!sidebarCollapsed&&<div className="px-3 pb-3"><label className="sr-only" htmlFor={searchId}>بحث في الأقسام</label><input id={searchId} dir="auto" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="ابحث عن قسم…" className="w-full rounded-md border border-white/10 bg-white/[.04] px-2.5 py-1.5 text-[12px] text-white placeholder:text-white/45 outline-none focus:border-white/25"/></div>}
     <div className="flex-1 space-y-5 overflow-y-auto px-2.5 pb-4 rf-admin-scroll">
       {matches.length===0&&<p role="status" className="px-2.5 text-[13px] text-white/70">مفيش أقسام بالاسم ده.</p>}
-      {(SECTIONS||NAV_GROUPS.map(([g,gl])=>[gl,[g]])).map(([gl,ids])=>{const items=matches.filter(n=>ids.includes(n[2]));if(!items.length)return null;return <div key={gl}>
-        {!sidebarCollapsed&&<p className="mb-1 px-2.5 text-xs font-medium text-white/45">{gl}</p>}
+      {(SECTIONS||NAV_GROUPS.map(([g,gl])=>[gl,[g]])).map(([gl,ids])=>{const items=matches.filter(n=>ids.includes(n[2]));if(!items.length)return null;
+        // A section holding one screen named after itself would print the same words twice. Show it once.
+        const whole=NAV.filter(n=>ids.includes(n[2]));const selfNamed=whole.length===1&&whole[0][1]===gl;
+        return <div key={gl}>
+        {!sidebarCollapsed&&!selfNamed&&<p className="mb-1 px-2.5 text-xs font-medium text-white/45">{gl}</p>}
         <ul className="space-y-px">{items.map(([k,l,,,badge])=>{const Icon=TAB_ICONS[k]||LayoutDashboard;const on=tab===k;return <li key={k}><button type="button" title={l} aria-label={l} onClick={()=>go(k)} aria-current={on?'page':undefined} className={'group flex w-full items-center gap-2.5 rounded-md px-2.5 text-[13px] transition-colors '+(sidebarCollapsed?'justify-center py-2 ':'')+(on?'font-semibold text-white':'text-white/70 hover:text-white')} style={{minHeight:sidebarCollapsed?34:32}}><Icon size={16} className={'shrink-0 '+(on?'text-brand-light':'text-white/45 group-hover:text-white/70')}/>{!sidebarCollapsed&&<span className="min-w-0 flex-1 whitespace-normal break-words text-start leading-5">{l}</span>}{!sidebarCollapsed&&badge>0&&<span className="rounded-md bg-brass/90 px-1.5 text-xs font-bold text-nile rf-num">{badge}</span>}</button></li>})}</ul>
       </div>})}
     </div>

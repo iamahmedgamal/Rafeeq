@@ -35,10 +35,13 @@ let listening = false
 let current = { url: '', title: '', artist: '', alternatives: [], queue: [], source: '', meta: null, onEnded: null, onTrack: null }
 let playing = false
 let starting = false
+// Paused, not stopped: the audio element keeps its position, so resuming a surah does not go back to its first
+// file (and does not replay the isti'adha and basmala that sit at the start of it).
+let paused = false
 const listeners = new Set()
 
 export function playerState() {
-  return { playing, starting, ...current }
+  return { playing, starting, paused, ...current }
 }
 
 function emit() {
@@ -59,9 +62,9 @@ function webAudio() {
   audio = document.createElement('audio')
   audio.preload = 'none'
   audio.setAttribute('playsinline', '')
-  audio.addEventListener('ended', () => { const done = current.onEnded; playing = false; emit(); try { done?.() } catch {} })
+  audio.addEventListener('ended', () => { const done = current.onEnded; playing = false; paused = false; emit(); try { done?.() } catch {} })
   audio.addEventListener('pause', () => { if (playing && !audio.ended) { playing = false; emit() } })
-  audio.addEventListener('playing', () => { playing = true; starting = false; emit() })
+  audio.addEventListener('playing', () => { playing = true; starting = false; paused = false; emit() })
   return audio
 }
 
@@ -77,6 +80,7 @@ function handleNativeAction(ev) {
   if (action === 'playing') {
     playing = true
     starting = false
+    paused = false
     const index = typeof ev?.index === 'number' ? ev.index : -1
     const item = index >= 0 ? current.queue[index] : null
     if (item) current = { ...current, url: item.url, title: item.title || current.title }
@@ -85,12 +89,13 @@ function handleNativeAction(ev) {
     if (index >= 0) { try { current.onTrack?.({ index, title: ev?.title || current.title }) } catch {} }
     return
   }
-  if (action === 'paused') { playing = false; starting = false; emit(); return }
-  if (action === 'stopped') { playing = false; starting = false; emit(); return }
+  if (action === 'paused') { playing = false; starting = false; paused = true; emit(); return }
+  if (action === 'stopped') { playing = false; starting = false; paused = false; emit(); return }
   if (action === 'ended') {
     // The queue ran out: the next ayah or surah is now the page's call (a new page, a new queue).
     const done = current.onEnded
     playing = false
+    paused = false
     emit()
     try { done?.() } catch {}
     return
@@ -140,6 +145,7 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
     current = { url: list[0].url, title: list[0].title || title, artist, alternatives, queue: list, source: source || live.source || '', meta, onEnded, onTrack, serviceIndex: typeof live.index === 'number' ? live.index : -1, serviceQueueLength: typeof live.queueLength === 'number' ? live.queueLength : 0 }
     listenOnce()
     playing = live.state !== 'paused'
+    paused = live.state === 'paused'
     starting = live.state === 'loading'
     emit()
     if (live.state === 'paused') resumeRecitation()
@@ -148,6 +154,7 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
   current = { url: list[0].url, title: list[0].title || title, artist, alternatives, queue: list, source, meta, onEnded, onTrack }
   starting = true
   playing = false
+  paused = false
   emit()
   listenOnce()
 
@@ -199,21 +206,27 @@ export async function playRecitation({ url, alternatives = [], title = '', artis
 }
 
 export function resumeRecitation() {
+  paused = false
   const mn = mediaNotif()
   if (mn?.resumeNative) {
     try { Promise.resolve(mn.resumeNative()).catch(() => {}) } catch {}
+    emit()
     return
   }
   if (audio && current.url) audio.play().then(() => { playing = true; emit() }).catch(() => {})
+  else emit()
 }
 
 export function pauseRecitation() {
+  paused = true
   const mn = mediaNotif()
   if (mn?.pauseNative) {
     try { Promise.resolve(mn.pauseNative()).catch(() => {}) } catch {}
+    emit()
     return
   }
-  if (audio && !audio.paused) { try { audio.pause() } catch {} ; playing = false; emit() }
+  if (audio && !audio.paused) { try { audio.pause() } catch {} ; playing = false }
+  emit()
 }
 
 // Extends the queue the service is already playing, without touching what is audible. The reader uses it to
@@ -245,6 +258,7 @@ export function stopRecitation() {
   try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'none' } catch {}
   playing = false
   starting = false
+  paused = false
   current = { ...current, url: '', queue: [], onEnded: null, onTrack: null }
   emit()
 }

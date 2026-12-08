@@ -306,6 +306,10 @@
      "basis": "code-today",
      "sources": [
       {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html",
+       "title": "المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية"
+      },
+      {
        "url": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx",
        "title": "الأسئلة الشائعة - المرور"
       }
@@ -316,6 +320,10 @@
      "text": "أربع صور شمسية، وشهادة دراسية. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)",
      "basis": "code-today",
      "sources": [
+      {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html",
+       "title": "المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية"
+      },
       {
        "url": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx",
        "title": "الأسئلة الشائعة - المرور"
@@ -328,6 +336,10 @@
      "basis": "code-today",
      "sources": [
       {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html",
+       "title": "المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية"
+      },
+      {
        "url": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx",
        "title": "الأسئلة الشائعة - المرور"
       }
@@ -338,6 +350,10 @@
      "text": "نموذج طلب الحصول على رخصة قيادة، والنجاح في الاختبار الفني. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)",
      "basis": "code-today",
      "sources": [
+      {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html",
+       "title": "المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية"
+      },
       {
        "url": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx",
        "title": "الأسئلة الشائعة - المرور"
@@ -367,6 +383,10 @@
      "basis": "code-today",
      "sources": [
       {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license11.html",
+       "title": "المرور (الإسكندرية): تجديد رخصة قيادة خاصة أو دراجة نارية"
+      },
+      {
        "url": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx",
        "title": "الأسئلة الشائعة - المرور"
       }
@@ -374,12 +394,16 @@
     },
     {
      "n": 2,
-     "text": "أربع صور شمسية، واللياقة الطبية لرخصة القيادة بشهادتين طبيتين. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)",
+     "text": "أربع صور شمسية حسب صفحة الاستخراج، وثلاث صور حسب صفحة تجديد رخصة القيادة (العدد بيتختلف بين الصفحتين، فراجع صفحة محافظتك)، واللياقة الطبية بشهادتين طبيتين.",
      "basis": "code-today",
      "sources": [
       {
-       "url": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx",
-       "title": "الأسئلة الشائعة - المرور"
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license11.html",
+       "title": "المرور (الإسكندرية): تجديد رخصة قيادة خاصة أو دراجة نارية — ثلاث صور"
+      },
+      {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html",
+       "title": "المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية — أربع صور"
       }
      ]
     },
@@ -388,6 +412,10 @@
      "text": "نموذج طلب الحصول على رخصة قيادة، والنجاح في الاختبار الفني، وسداد الرسوم المقررة. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)",
      "basis": "code-today",
      "sources": [
+      {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license11.html",
+       "title": "المرور (الإسكندرية): تجديد رخصة قيادة خاصة أو دراجة نارية"
+      },
       {
        "url": "https://traffic.moi.gov.eg/Arabic/Pages/FAQ.aspx",
        "title": "الأسئلة الشائعة - المرور"
@@ -400,6 +428,11 @@
      "origN": 1,
      "text": "أربع صور شمسية، واللياقة الطبية لرخصة القيادة. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)",
      "reason": "النص اللي على الشاشة النهاردة كتب الصفحة نفسها بصياغة أدق"
+    },
+    {
+     "origN": 2,
+     "text": "أربع صور شمسية، واللياقة الطبية لرخصة القيادة بشهادتين طبيتين. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)",
+     "reason": "الصفحتان بتقولا عددين مختلفين للصور، فالسطر بقى يذكر الرقمين كل واحد بسنده"
     }
    ],
    "fallback": false
@@ -554,6 +587,10 @@
      "text": "للتالف بمركز خدمات مصر: البطاقة التالفة وشهادة الزواج في حالة الزوج أو الزوجة، بحسب قائمته المنشورة.",
      "basis": "code-today",
      "sources": [
+      {
+       "url": "https://www.khadamatmisr.gov.eg/node/64",
+       "title": "مركز خدمات مصر: إصدار بطاقة رقم قومي بدل تالف"
+      },
       {
        "url": "https://digital.gov.eg/categories/terms/%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%A8%D8%B7%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%B1%D9%82%D9%85-%D8%A7%D9%84%D9%82%D9%88%D9%85%D9%8A",
        "title": "مصر الرقمية - بدل-فاقد-بطاقة-الرقم-القومي"
@@ -880,6 +917,10 @@
      "basis": "docs-section",
      "sources": [
       {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license14.html",
+       "title": "المرور (الإسكندرية): بدل فاقد أو تالف لرخص القيادة"
+      },
+      {
        "url": "https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-lost.aspx",
        "title": "المرور - الشروط و الأحكام"
       }
@@ -901,6 +942,10 @@
      "text": "للتالف بس: تقديم الرخصة التالفة",
      "basis": "docs-section",
      "sources": [
+      {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license14.html",
+       "title": "المرور (الإسكندرية): بدل فاقد أو تالف لرخص القيادة"
+      },
       {
        "url": "https://traffic.moi.gov.eg/Arabic/Pages/terms-drivinglicense-replacement-of-damaged.aspx",
        "title": "المرور - الشروط والأحكام: بدل تالف رخصة القيادة"
@@ -1704,6 +1749,10 @@
      "basis": "docs-section",
      "sources": [
       {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license4.html",
+       "title": "المرور (الإسكندرية): تجديد رخصة تسيير مركبة"
+      },
+      {
        "url": "https://traffic.moi.gov.eg/Arabic/Pages/terms-vehicleslicense-renewal.aspx",
        "title": "المرور - الشروط و الأحكام"
       }
@@ -1714,6 +1763,10 @@
      "text": "شهادة براءة الذمة (شهادة المخالفات)",
      "basis": "docs-section",
      "sources": [
+      {
+       "url": "http://www.alexandria.gov.eg/services/traffic5/traffic_services/license4.html",
+       "title": "المرور (الإسكندرية): تجديد رخصة تسيير مركبة"
+      },
       {
        "url": "https://traffic.moi.gov.eg/Arabic/Pages/terms-vehicleslicense-renewal.aspx",
        "title": "المرور - الشروط و الأحكام"

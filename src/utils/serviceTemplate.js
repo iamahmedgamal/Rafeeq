@@ -1,4 +1,5 @@
 // Service page template helpers: options, channel, docs, steps with graceful fallback to today's fee rows.
+import SOURCE_MAP from '../data/serviceSourceMap.js'
 const CHANNEL_LABEL = { online: 'أونلاين', office: 'في المكتب', both: 'أونلاين أو مكتب' }
 export const channelBadge = c => CHANNEL_LABEL[c] || ''
 const AR_DIGITS = /[٠-٩]/g
@@ -40,16 +41,44 @@ export function normalizeOptions(rec, v, fees) {
 // the string as «text|condition», and nothing split on the pipe, so the row rendered with the pipe visible:
 // «بطاقة قديمة أو تالفة|إن وجدت». The split lives here because this is the one place a doc entry is read.
 const docParts = d => {
-  if (d && typeof d === 'object') return { text: String(d.text || ''), condition: String(d.condition || '') }
+  if (d && typeof d === 'object') return { text: String(d.text || ''), condition: String(d.condition || ''), citation: String(d.citation || d.cite || ''), citationUrl: String(d.citationUrl || ''), citationAlt: d.citationAlt && d.citationAlt.label ? { label: String(d.citationAlt.label), url: String(d.citationAlt.url || '') } : null }
   const raw = String(d ?? '')
   const at = raw.indexOf('|')
-  return at < 0 ? { text: raw, condition: '' } : { text: raw.slice(0, at).trim(), condition: raw.slice(at + 1).trim() }
+  return at < 0 ? { text: raw, condition: '', citation: '', citationUrl: '', citationAlt: null } : { text: raw.slice(0, at).trim(), condition: raw.slice(at + 1).trim(), citation: '', citationUrl: '', citationAlt: null }
 }
 export const docText = d => docParts(d).text
 // A paper's citation comes from its own field when the data has one. Nothing is inferred by cutting the text:
 // a paper's name is its whole sentence, and a step is never shown as if it were a source.
-export const docCitation = d => (d && typeof d === 'object' ? String(d.citation || d.cite || '').trim() : '')
+export const docCitation = d => docParts(d).citation.trim()
+export const docCitationUrl = d => docParts(d).citationUrl.trim()
 export const docCondition = d => docParts(d).condition.slice(0, 20)
+// A paper's sources live on the source map: one line, one page that prints it. A row may still carry its own
+// citation fields, and those win; otherwise the map answers, so a line never shows a source nobody read.
+const mapSources = (id, text) => {
+  const entry = (SOURCE_MAP.services || {})[id]
+  if (!entry) return []
+  const hit = (entry.kept || []).find(k => String(k.text || '').trim() === String(text || '').trim())
+  return hit && Array.isArray(hit.sources) ? hit.sources.map(s => ({ label: String(s.title || '').trim(), url: String(s.url || '').trim() })).filter(s => s.label) : []
+}
+// A government page speaks for itself. Any other host shows its site name and domain in the line itself, so a
+// reader knows who is speaking before clicking, and never mistakes a company page for an authority page.
+const GOV_HOST = /(^|\.)gov\.eg$/i
+export const sourceLabelWithDomain = (label, url) => {
+  const l = String(label || '').trim()
+  let host = ''
+  try { host = new URL(String(url || '')).hostname.replace(/^www\./, '') } catch { return l }
+  if (!host || GOV_HOST.test(host) || l.includes(host)) return l
+  return l ? l + ' (' + host + ')' : host
+}
+export const docSources = (d, serviceId) => {
+  const p = docParts(d)
+  if (p.citation) {
+    const own = [{ label: p.citation, url: p.citationUrl }]
+    if (p.citationAlt) own.push({ label: p.citationAlt.label, url: p.citationAlt.url })
+    return own.filter(s => s.label)
+  }
+  return mapSources(serviceId, docText(d))
+}
 
 // ---- Research overlay: map researched request types onto repo services/variants by name ----
 const STOP = new Set(['سنه', 'سنوات', 'سنة', 'او', 'أو', 'من', 'في', 'على', 'عن', 'مع', 'لو', 'الى', 'إلى', 'اول', 'أول'])

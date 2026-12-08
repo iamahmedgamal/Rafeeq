@@ -40,6 +40,23 @@ function lines(ctx, text, maxW, maxLines) {
   return out
 }
 
+// The height of the card and the place of its CTA strip come from what was measured, not from fixed reserves. A
+// two-line title used to run under the strip (the title block grew but the height did not), and a short card left a
+// dead band above the strip because 240px was reserved for a footer that is often one line or none.
+const STRIP_H = 100
+const STRIP_GAP = 40
+const BOTTOM_PAD = 40
+
+export function planInfoCard({ titleLines = 1, subtitle = false, rowHeights = [], truncated = false, footnoteCount = 0 } = {}) {
+  const titleTop = 230
+  const bodyTop = titleTop + Math.max(1, titleLines) * 68 + (subtitle ? 44 : 0) + 10
+  const afterRows = bodyTop + rowHeights.reduce((a, h) => a + h + 16, 0)
+  const afterTruncated = afterRows + (truncated ? 40 : 0)
+  const footnoteTop = afterTruncated + (footnoteCount ? 36 : 0)
+  const stripTop = footnoteTop + footnoteCount * 34 + STRIP_GAP
+  return { height: stripTop + STRIP_H + BOTTOM_PAD, titleTop, bodyTop, afterRows, afterTruncated, footnoteTop, stripTop }
+}
+
 // Dark 1080-wide card. Returns a PNG Blob, or null when the spec is not renderable.
 export async function generateInfoCardPng(input) {
   const v = validateSpec(input)
@@ -55,10 +72,11 @@ export async function generateInfoCardPng(input) {
     return { ...r, ls, h: numbered ? Math.max(92, 40 + ls.length * 44) : 96 }
   })
   const pad = 72
-  const headH = spec.subtitle ? 330 : 280
-  const rowsH = prepared.reduce((a, r) => a + r.h + 16, 0)
+  probe.font = `800 52px ${FONT}`
+  const titleLines = lines(probe, spec.title, W - pad * 2, 2)
   const fn = [].concat(spec.footnote || []).filter(Boolean)
-  const H = headH + rowsH + 60 + 150 + 30 + Math.max(0, fn.length - 1) * 34
+  const plan = planInfoCard({ titleLines: titleLines.length, subtitle: !!spec.subtitle, rowHeights: prepared.map(r => r.h), truncated: !!spec.truncated, footnoteCount: fn.length })
+  const H = plan.height
   const c = document.createElement('canvas')
   c.width = W; c.height = H
   const ctx = c.getContext('2d')
@@ -81,11 +99,10 @@ export async function generateInfoCardPng(input) {
     ctx.fillStyle = '#F4B942'; ctx.textAlign = 'center'; ctx.fillText(tag, pad + tw / 2, 104); ctx.textAlign = 'right'
   }
   ctx.fillStyle = '#FFFFFF'; ctx.font = `800 52px ${FONT}`
-  const tl = lines(ctx, spec.title, W - pad * 2, 2)
-  let y = 230
-  tl.forEach(l => { ctx.fillText(l, W - pad, y); y += 68 })
-  if (spec.subtitle) { ctx.fillStyle = '#BDE5D9'; ctx.font = `600 28px ${FONT}`; ctx.fillText(fit(ctx, spec.subtitle, W - pad * 2), W - pad, y - 4); y += 44 }
-  y = Math.max(y, headH - 20) + 10
+  let y = plan.titleTop
+  titleLines.forEach(l => { ctx.fillText(l, W - pad, y); y += 68 })
+  if (spec.subtitle) { ctx.fillStyle = '#BDE5D9'; ctx.font = `600 28px ${FONT}`; ctx.fillText(fit(ctx, spec.subtitle, W - pad * 2), W - pad, y - 4) }
+  y = plan.bodyTop
   prepared.forEach(r => {
     rr(ctx, pad, y, W - pad * 2, r.h, 26); ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.fill()
     if (r.numbered) {
@@ -103,10 +120,10 @@ export async function generateInfoCardPng(input) {
     }
     y += r.h + 16
   })
-  if (spec.truncated) { ctx.fillStyle = '#BDE5D9'; ctx.font = `600 24px ${FONT}`; ctx.fillText('والباقي جوه التطبيق', W - pad, y + 30); y += 40 }
+  if (spec.truncated) { ctx.fillStyle = '#BDE5D9'; ctx.font = `600 24px ${FONT}`; ctx.fillText('والباقي جوه التطبيق', W - pad, plan.afterRows + 30) }
   ctx.fillStyle = '#9FC9BC'; ctx.font = `600 24px ${FONT}`
-  fn.forEach((l, i) => ctx.fillText(fit(ctx, l, W - pad * 2), W - pad, y + 36 + i * 34))
-  const fy = H - 150
+  fn.forEach((l, i) => ctx.fillText(fit(ctx, l, W - pad * 2), W - pad, plan.footnoteTop + i * 34))
+  const fy = plan.stripTop
   rr(ctx, pad, fy, W - pad * 2, 100, 26); ctx.fillStyle = '#F4B942'; ctx.fill()
   drawRafeeqBrandLogo(ctx, W - pad - 90, fy + 14, 72)
   ctx.fillStyle = '#0B2529'; ctx.font = `800 28px ${FONT}`; ctx.textAlign = 'right'

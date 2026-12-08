@@ -6,7 +6,7 @@ const check=text=>ev('(()=>{if(!document.body.innerText.includes('+JSON.stringif
 const nav=text=>{ev('document.querySelector("[aria-label=القائمة]").click()',100);ev('[...document.querySelectorAll("nav button")].find(x=>x.textContent.trim().startsWith('+JSON.stringify(text)+')).click()',700)}
 ev('window.__rfqDevSignIn("staff2@example.test","synthetic-emulator-1").then(()=>1)',900)
 ev('(()=>{const f=window.fetch;window.fetch=(url,init)=>f(typeof url==="string"&&url.startsWith("https://rafeeq-eg.vercel.app")?url.replace("https://rafeeq-eg.vercel.app",location.origin):url,init);return true})()',100)
-ev('location.hash="admin"',1200);nav('محتوى الموقع والقطارات')
+ev('location.hash="admin"',1200);nav('محتوى الموقع')
 click('إضافة ملاحظة قطار');field('الملاحظة','ملاحظة اختبار محلية، ليست معلومة عن قطار حقيقي.');click('نشر المحتوى');check('اكتب رقم القطار')
 field('رقم القطار','12');field('تاريخ المراجعة','2026-02-31');click('نشر المحتوى');check('محتاج رقم صالح وملاحظة')
 field('تاريخ المراجعة','2026-11-22');field('رابط المصدر (HTTPS)','http://example.test/source');click('نشر المحتوى');check('رابط مصدر القطارات لازم يكون HTTPS')

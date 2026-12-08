@@ -3,12 +3,20 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 
 const home = fs.readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
-const day = home.slice(home.indexOf('data-testid="home-more-cards"'), home.indexOf('data-testid="home-more-cards"') + 900)
+const start = home.indexOf('data-testid="home-more-cards"')
+const end = home.indexOf('aria-label="بيتك"')
+const day = start >= 0 ? home.slice(start, end > start ? end : start + 3000) : ''
 
 // The 8 Dec home patch moved this card out of the lead-card row to the block below the section tiles.
+// The order is read from each part's own anchor rather than from a character distance between two of them: an icon
+// wrapper around the title is a shape change, not a reordering, and a distance-based span broke on exactly that.
 test('the day card says what it is below the section tiles', () => {
-  assert.ok(day.includes('cardDesc(day)'), 'the day card must render its description')
-  assert.ok(/cardDesc\(day\)[\s\S]{0,200}className="rf-tap mt-2/.test(day), 'the description sits between the title and the button')
+  const title = day.indexOf('cardTitle(day)')
+  const desc = day.indexOf('cardDesc(day)')
+  const button = day.indexOf('className="rf-tap mt-2')
+  assert.ok(title >= 0, 'the day card renders its title')
+  assert.ok(desc > title, 'the description comes after the title')
+  assert.ok(button > desc, 'and the button comes after the description')
 })
 
 test('the description it renders is the card data, not a written-in sentence', () => {

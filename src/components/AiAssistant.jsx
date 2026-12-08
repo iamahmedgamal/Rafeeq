@@ -230,7 +230,7 @@ export default function AiAssistant({ remoteCfg = {}, lang = 'ar', tab = 'home',
     <>
       {!visible&&<button type="button" data-testid="assistant-floating-entry" onClick={() => setOpen(true)} aria-label={isEn ? 'Ask Rafeeq' : tx('ai-ask')}
 
-        className={`rf-ai-entry fixed bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] right-3 z-20 inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-full bg-nile p-0 text-[12px] font-bold text-white shadow-lg hover:!opacity-100 focus:!opacity-100 dark:bg-brand dark:ring-night ${scrolling ? 'pointer-events-none translate-y-16 opacity-0' : ''}`}>
+        className={`rf-ai-entry rf-ai-invite fixed bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] right-3 z-20 inline-flex h-11 min-h-[44px] w-11 min-w-[44px] items-center justify-center rounded-full bg-nile p-0 text-[12px] font-bold text-white shadow-lg hover:!opacity-100 focus:!opacity-100 dark:bg-brand dark:ring-night ${scrolling ? 'pointer-events-none translate-y-16 opacity-0' : ''}`}>
         <Avatar size={24} /><span className="sr-only">{isEn ? 'Ask Rafeeq' : tx('ai-ask')}</span>
       </button>}
 

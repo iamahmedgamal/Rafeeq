@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { docText } from '../src/utils/serviceTemplate.js'
 import assert from 'node:assert/strict'
 import { BUILTIN } from '../src/data/services.js'
 import { latestProvenanceDate } from './helpers/recordDates.mjs'
@@ -47,6 +48,6 @@ test('id-lost: no in-person-only claim for the damaged card survives in the serv
 })
 
 test('id-lost: the center documents line is kept and attributed to the Egypt Services Center list', () => {
-  const l = by('id-lost').docs.find(d => d.startsWith('للتالف بمركز خدمات مصر'))
+  const l = by('id-lost').docs.map(docText).find(d => d.startsWith('للتالف بمركز خدمات مصر'))
   assert.ok(l && l.includes('بحسب قائمته المنشورة'))
 })

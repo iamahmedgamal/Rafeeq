@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { normalizeOptions, shortSpeedLabel, durationFromLabel, durationText, docText, docCondition, channelBadge } from '../src/utils/serviceTemplate.js'
+import { normalizeOptions, shortSpeedLabel, durationFromLabel, durationText, docText, docCondition, docCitation, docCitationUrl, channelBadge } from '../src/utils/serviceTemplate.js'
 
 test('speed labels shorten to the four template names', () => {
   assert.equal(shortSpeedLabel('خدمة عاجل (التسليم يوم العمل التالي)'), 'مستعجل')
@@ -86,4 +86,20 @@ test('hand mappings: criminal-record gets speed options on every purpose variant
   assert.deepEqual(o['criminal-record'][0].docs, ['x'])
   assert.ok(o.driving[0].options.every(x => x.feeEgp === null && x.feeState === 'not_published'))
   assert.ok(o.driving[1].options.every(x => x.feeEgp === null && x.feeState === 'not_published'))
+})
+
+test('a paper citation comes from its own field and never from cutting the text', () => {
+  assert.equal(docCitation('استمارة طلب بطاقة من مكتب السجل المدني، تُشترى وتُملأ. (دليل خدمات الدقهلية)'), '')
+  assert.equal(docCitation({ text: 'استمارة طلب بطاقة من مكتب السجل المدني', citation: 'دليل خدمات الدقهلية' }), 'دليل خدمات الدقهلية')
+  assert.equal(docCitation({ text: 'نص', cite: 'مصدر' }), 'مصدر')
+  assert.equal(docText({ text: 'استمارة طلب', citation: 'دليل' }), 'استمارة طلب')
+  assert.equal(docText('نص|شرط'), 'نص')
+})
+
+test('a paper citation can carry the page it came from', () => {
+  const d = { text: 'بطاقة رقم قومي سارية', citation: 'الداخلية: مستندات الجواز', citationUrl: 'https://moi.gov.eg/Passports/home/PassportRequiredPapers' }
+  assert.equal(docCitation(d), 'الداخلية: مستندات الجواز')
+  assert.equal(docCitationUrl(d), 'https://moi.gov.eg/Passports/home/PassportRequiredPapers')
+  assert.equal(docCitationUrl('نص عادي'), '')
+  assert.equal(docCitationUrl({ text: 'نص' }), '')
 })

@@ -1,6 +1,8 @@
 import { hijriApiToWords, remainingAr } from '../utils/dateFormat'
 import { PRAYER_CITIES, prayerCityLabel, prayerTownGov, prayerTownsFor } from '../utils/prayerCities'
 import { adhkarPeriodFor } from '../utils/adhkarPeriod'
+import { orderAdhkarSections } from '../utils/adhkarOrder'
+import { completeDhikr, dhikrRemaining, isSetComplete, resetDhikr, setProgress, stepDhikr } from '../utils/dhikrProgress'
 import { motion } from '../motion/motion.js'
 import { SectionSwitch } from './ui/StateViews'
 import { useModal } from '../utils/useModal'
@@ -38,7 +40,8 @@ import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils
 import { registerNativePushToken } from '../firebase'
 import { haptic } from '../utils/haptics'
 import { markWirdRead, readWirdResume, saveAudioResume, wirdResumeLabel } from '../utils/wirdResume'
-import { appendRecitationQueue, playRecitation, setRecitationHandlers, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
+import { appendRecitationQueue, pauseRecitation, playRecitation, resumeRecitation, setRecitationHandlers, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
+import { listenButtonState } from '../utils/listenControls'
 import { readerRestoreFromService } from '../utils/readerQueueRestore'
 import { apiUrl } from '../utils/apiBase'
 
@@ -261,6 +264,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       return adhkarPeriodFor(new Date(), snapshot?.timings, snapshot?.timezone) || ADHKAR_CATS[0]
     } catch { return ADHKAR_CATS[0] }
   })
+  // The set that is due at the person's own Fajr and Maghrib, read from the same prayer times the tab
+  // opens with. It lifts that chip to the front and marks it; it never reorders anything else.
+  const dueAdhkarCat = (() => {
+    try { return adhkarPeriodFor(new Date(), prayers?.timings, prayers?.timezone) || null } catch { return null }
+  })()
   const [dhikrQ, setDhikrQ] = useState('')
   // Adhkar counters roll over at midnight where the person is, not at Cairo midnight.
   const adhkarDay = () => localDateKey(new Date(), prayers?.timezone)
@@ -1041,7 +1049,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
     if (dhikrQ.trim()) return a.text.includes(dhikrQ.trim()) || (a.ref || '').includes(dhikrQ.trim()) || a.cat.includes(dhikrQ.trim())
     return a.cat === dhikrCat
   })
-  const catCompleted = !dhikrQ.trim() && filteredAdhkar.length > 0 && filteredAdhkar.every(item => (dhikrCounts[item.id] ?? item.count) === 0)
+  const dhikrProgress = setProgress(filteredAdhkar, dhikrCounts)
+  const catCompleted = !dhikrQ.trim() && isSetComplete(filteredAdhkar, dhikrCounts)
 
   const bumpTasbeeh = () => {
     haptic(10)
@@ -1659,37 +1668,56 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
               <input value={dhikrQ} onChange={e => setDhikrQ(e.target.value)} placeholder="ابحث في الأذكار أو الاستخارة أو السفر..." className="w-full bg-transparent text-xs outline-none" />
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {allAdhkarCats.map(c => (
-                <button key={c} onClick={() => { haptic(6); setDhikrCat(c); setDhikrQ('') }} className={'rounded-full px-3 py-1 text-xs font-bold transition-colors ' + (!dhikrQ && dhikrCat === c ? 'bg-nile text-white dark:bg-brand' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-300')}>
-                  {c}
-                </button>
-              ))}
+              {orderAdhkarSections(allAdhkarCats, dueAdhkarCat).map(c => {
+                const on = !dhikrQ && dhikrCat === c
+                return (
+                  <button key={c} onClick={() => { haptic(6); setDhikrCat(c); setDhikrQ('') }} aria-current={on ? 'true' : undefined} className={'rounded-full px-3 py-1 text-xs font-bold transition-colors ' + (on ? 'bg-nile text-white dark:bg-brand' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-300')}>
+                    {c}
+                    {c === dueAdhkarCat && <span className={'mr-1 ' + (on ? 'text-mint' : 'text-brand dark:text-mint')}>· الآن</span>}
+                  </button>
+                )
+              })}
             </div>
+            <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">مرتّبة على مدار اليوم: الصباح ثم المساء، ثم بعد الصلاة، ثم النوم والاستيقاظ، ثم أذكار المناسبات. واللي وقته الآن في أول الصف.</p>
             <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">كل ذكر هنا مصدره معه، ولم يُدرج إلا ما صحّ أو حَسُن.</p>
           </div>
 
           {catCompleted && (
             <div className="rounded-3xl border border-emerald-300 bg-emerald-50/90 p-4 text-center shadow-sm dark:border-emerald-800 dark:bg-emerald-950/40">
-              <p className="text-sm font-extrabold text-emerald-800 dark:text-mint">تقبّل الله! أتممت جميع «{dhikrCat}» اليوم</p>
-              <p className="mt-1 text-xs text-emerald-700 dark:text-mint">جعلها الله في ميزان حسناتك وحفظك بحفظه.</p>
+              <p className="text-sm font-extrabold text-emerald-800 dark:text-mint">تقبَّل الله منك</p>
+              <p className="mt-1 text-xs text-emerald-700 dark:text-mint">أتممت «{dhikrCat}» اليوم — {dhikrProgress.done} من {dhikrProgress.total} ذكراً، جعلها الله في ميزان حسناتك وحفظك بحفظه.</p>
+              <button
+                type="button"
+                onClick={() => { haptic(6); setDhikrCounts(c => filteredAdhkar.reduce((acc, item) => resetDhikr(acc, item), c)) }}
+                className="mt-2 rounded-xl border border-emerald-300 px-3 py-1 text-xs font-bold text-emerald-800 dark:border-emerald-800 dark:text-mint"
+              >
+                إعادة الأذكار
+              </button>
             </div>
           )}
 
           <p data-testid="adhkar-category" className="px-1 text-xs font-bold text-brand">{dhikrQ ? 'نتائج البحث في كل التصنيفات' : dhikrCat}</p>
+          {!dhikrQ.trim() && <p className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">اضغط على الذكر أو على العدّاد لكل تكرار، و«تم» تخلّص الذكر كله مرة واحدة.</p>}
 
           {filteredAdhkar.map(item => {
-            const rem = dhikrCounts[item.id] ?? item.count
+            const rem = dhikrRemaining(dhikrCounts, item)
+            const done = rem === 0
             return (
-              <div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+              <div key={item.id} className={'rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 ' + (done ? 'opacity-75' : '')}>
                 <div className="mb-1.5 flex items-center justify-end gap-2 text-xs text-slate-500">
                   <span>{item.ref}</span>
                 </div>
-                <p className="mb-3 text-sm leading-8">{item.text}</p>
+                <button type="button" onClick={() => { if (!done) { haptic(8); setDhikrCounts(c => stepDhikr(c, item)) } }} aria-label={done ? 'تم' : `باقي ${rem} من ${item.count} — اضغط للتسبيح`} className="block w-full text-right">
+                  <p className="mb-3 text-sm leading-8">{item.text}</p>
+                </button>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <button onClick={() => { haptic(8); setDhikrCounts(c => ({ ...c, [item.id]: Math.max(0, (c[item.id] ?? item.count) - 1) })) }} className={'rounded-xl px-4 py-1.5 text-xs font-bold text-white transition-all active:scale-95 ' + (rem === 0 ? 'bg-slate-400' : 'bg-brand')}>
-                      {rem === 0 ? <span className="inline-flex items-center gap-1"><Check size={13} />تم</span> : `التكرار: ${rem} من ${item.count}`}
+                    <button onClick={() => { if (!done) { haptic(8); setDhikrCounts(c => stepDhikr(c, item)) } }} aria-live="polite" className={'rounded-xl px-4 py-1.5 text-xs font-bold text-white transition-all active:scale-95 ' + (done ? 'bg-emerald-600' : 'bg-brand')}>
+                      {done ? <span className="inline-flex items-center gap-1"><Check size={13} />تم</span> : `التكرار: ${rem} من ${item.count}`}
                     </button>
+                    {!done && (
+                      <button onClick={() => { haptic(8); setDhikrCounts(c => completeDhikr(c, item)) }} className="rounded-xl border border-brand/30 px-3 py-1.5 text-xs font-bold text-brand dark:text-mint">تم</button>
+                    )}
                     <button
                       type="button"
                       onClick={async () => {
@@ -1704,7 +1732,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                       <Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة الذكر (صورة)
                     </button>
                   </div>
-                  <button onClick={() => setDhikrCounts(c => ({ ...c, [item.id]: item.count }))} className="text-slate-400" aria-label="إعادة"><RotateCcw size={14} /></button>
+                  <button onClick={() => setDhikrCounts(c => resetDhikr(c, item))} className="text-slate-400" aria-label="إعادة"><RotateCcw size={14} /></button>
                 </div>
               </div>
             )
@@ -1770,7 +1798,10 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
   // The playing state is the shared player's, not this screen's: a recitation started here keeps playing
   // after leaving the screen, and one started in the mushaf shows as playing when the person comes back.
   const [on,setOn]=useState(()=>{const st=playerState();return !!st.playing&&st.source==='listen'})
-  useEffect(()=>subscribePlayer(st=>setOn(!!st.playing&&st.source==='listen')),[])
+  // إيقاف used to throw the audio away, so the next press rebuilt the surah from its first file and the
+  // isti'adha and basmala played a second time. Pausing keeps the position and the same button picks it up.
+  const [paused,setPaused]=useState(()=>{const st=playerState();return !!st.paused&&st.source==='listen'})
+  useEffect(()=>subscribePlayer(st=>{setOn(!!st.playing&&st.source==='listen');setPaused(!!st.paused&&st.source==='listen')}),[])
   const goRef=useRef(null)
   const urlsFor=(r,n)=>surahAudioUrls(r,n)
   const go=async (n,r=rec)=>{
@@ -1794,20 +1825,22 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
   }
   goRef.current=go
   const stop=()=>stopRecitation()
+  const btn=listenButtonState({playing:on,paused})
+  const press=()=>{ if(btn.action==='pause')pauseRecitation(); else if(btn.action==='resume')resumeRecitation(); else go(sura) }
   return <div className="mb-3 rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3 text-center">
     <h3 className="text-base font-extrabold">{en ? 'Listen to Quran Recitations' : 'استماع للقرآن بدون فتح المصحف'}</h3>
     <p className="text-xs text-slate-500 dark:text-slate-400">اختر القارئ والسورة، وتنتقل للسورة التالية تلقائياً.</p>
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-      <select value={rec} onChange={e=>{setRec(e.target.value);if(on)go(sura,e.target.value);else ls.set('rafeeq_listen_reciter',e.target.value)}} className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
+      <select value={rec} onChange={e=>{setRec(e.target.value);if(on)go(sura,e.target.value);else{if(paused)stop();ls.set('rafeeq_listen_reciter',e.target.value)}}} className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
         {RECITERS.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}
       </select>
-      <select value={sura} onChange={e=>{const n=Number(e.target.value);if(on)go(n);else{setSura(n);ls.set('rafeeq_listen_surah',String(n))}}} className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
+      <select value={sura} onChange={e=>{const n=Number(e.target.value);if(on)go(n);else{if(paused)stop();setSura(n);ls.set('rafeeq_listen_surah',String(n))}}} className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
         {SURAHS.map(x=><option key={x[0]} value={x[0]}>{x[0]}. {x[1]}</option>)}
       </select>
     </div>
     <div className="flex items-center justify-center gap-2">
       <button type="button" onClick={()=>go(sura>1?sura-1:114)} className="rounded-xl bg-paper px-3 py-2 text-xs font-bold dark:bg-night">{en ? 'Prev' : 'السابقة'}</button>
-      <button type="button" onClick={()=>on?stop():go(sura)} className="rounded-2xl bg-brand px-6 py-2.5 text-sm font-bold text-white">{on?(en?'Stop':'إيقاف'):(en?'Play':'تشغيل')}</button>
+      <button type="button" onClick={press} className="rounded-2xl bg-brand px-6 py-2.5 text-sm font-bold text-white">{en?btn.labelEn:btn.label}</button>
       <button type="button" onClick={()=>go(sura<114?sura+1:1)} className="rounded-xl bg-paper px-3 py-2 text-xs font-bold dark:bg-night">{en ? 'Next' : 'التالية'}</button>
     </div>
     {err&&<p className="text-xs font-semibold text-rose-600">{err}</p>}

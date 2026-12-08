@@ -210,7 +210,7 @@ export default function AdminAppContent() {
     lock.current = false
   }
   return <fieldset disabled={busy || loading} className="min-w-0 space-y-4">
-    <PageHeader title="محتوى الخدمات والأسرة والسفر" subtitle="نصوص وإضافات بمصدر وتاريخ، ومراجعة قبل النشر. الإضافات تحتاج نسخة تطبيق تدعمها." actions={<Button disabled={busy || loading} onClick={() => { if (allowDraftBoundary()) load() }}>إعادة تحميل المحتوى</Button>}/>
+    <PageHeader title="محتوى التطبيق" subtitle="نصوص وإضافات بمصدر وتاريخ، ومراجعة قبل النشر. الإضافات تحتاج نسخة تطبيق تدعمها." actions={<Button disabled={busy || loading} onClick={() => { if (allowDraftBoundary()) load() }}>إعادة تحميل المحتوى</Button>}/>
     <details className="rounded-xl border border-line bg-white px-4 py-3 text-xs dark:border-night-line dark:bg-night-2"><summary className="cursor-pointer font-semibold text-nile dark:text-white">المحتوى المتاح وحدود التعديل</summary><p className="mt-2 max-w-3xl leading-6 text-slate-600 dark:text-slate-300">تعديل نصوص بمصدر وتاريخ ومراجعة. أنواع الطلبات، وملاحظات السفر وبنود أوراق التأشيرات وتصنيفها وخطوات وجهة التقديم، ورسوم أنواع الطلبات والتقديم والمدة، وأسماء اللقاحات وطريقة إعطائها ومكانها، ونصوص مسارات تقديم المدارس ودليل التعليم وبيانات عناوين وتواصل ومواعيد المكاتب الموجودة، وبنود أوراق المدارس، وإنشاء حالات طلب ودول وأنواع تأشيرات بمصدر وتاريخ. الإضافات تحتاج نسخة تطبيق تدعمها. مش كل بيانات التطبيق.</p></details>
     {message && <p role="status" className="break-words rounded-xl bg-paper p-3 text-sm dark:bg-night">{message}</p>}
     {!ready && <p role="alert" className="text-sm text-amber-700">{loading ? 'جاري تحميل نسخة مؤكدة من السيرفر...' : 'الحفظ موقوف لحد تحميل نسخة مؤكدة ومتوافقة من السيرفر. المسودة مش اتنشرت تلقائيًا.'}</p>}

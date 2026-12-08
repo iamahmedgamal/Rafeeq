@@ -4,7 +4,7 @@ import { PACK_CLASSES } from '../utils/packManifest.js'
 // The publishing door has one job: say what is live, what a publish would change, and who published last. The names
 // below are the same Arabic names the rest of the dashboard uses for these surfaces.
 export const PACK_LABELS = Object.freeze({
-  appContent: 'محتوى الخدمات والأسرة والسفر',
+  appContent: 'محتوى التطبيق',
   brandReference: 'مرجع الهوية والألوان',
   services: 'الخدمات الحكومية',
   transitData: 'بيانات المواصلات',

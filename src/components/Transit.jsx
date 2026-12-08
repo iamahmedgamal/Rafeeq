@@ -486,8 +486,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </div>
       </div>}
 
-      {TRANSIT_SOURCES.metro.verifiedAt&&<p data-testid="transit-data-date" className="px-2 text-xs text-slate-500 dark:text-slate-400">بيانات {TRANSIT_SOURCES.metro.verifiedAt}</p>}
-      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><CatalogEvidence record={TRANSIT_SOURCES.metro} lang={lang}/><p className="mt-1">المصدر: {TRANSIT_SOURCES.metro.source} · تاريخ مذكور في الدليل: {TRANSIT_SOURCES.metro.verifiedAt}. {TRANSIT_SOURCES.metro.note}</p></details>
     </div>}
 
     {sub==='brt'&&<div className="w-full min-w-0 space-y-3">
@@ -537,7 +535,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <div className="flex flex-1 items-center justify-between gap-2 pb-2.5"><div className="min-w-0"><p className="text-xs font-semibold">{idx+1}. {s}{BRT_ROUTE.stationHints?.[s]?` (${BRT_ROUTE.stationHints[s]})`:""}</p>{BRT_ROUTE.stationHints?.[s]&&<p className="mt-0.5 text-xs text-slate-500">{BRT_ROUTE.stationHints[s]}</p>}</div><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("محطة الأتوبيس الترددي " + s + " الدائري القاهرة")}`} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-paper px-2 py-0.5 text-xs font-bold text-brand dark:bg-night">موقعها ↗</a></div>
         </div>)}
       </div>
-      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><p className="mt-1">المصدر: {BRT_ROUTE.source} · التعريفة المسجلة تحتاج مراجعة دورية قبل اعتمادها كسعر حالي.</p></details>
     </div>}
 
     {(sub==='lrt'||sub==='monorail')&&<div className="w-full min-w-0 space-y-3">
@@ -689,9 +686,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     </div>}
     {sub==='trains'&&<div className="w-full min-w-0 space-y-3">
       <EnrDatedSamples/>
-      <details className="space-y-3 rounded-3xl border border-line p-3 dark:border-night-line">
-        <summary className="cursor-pointer text-xs font-bold text-amber-800 dark:text-amber-200">الدليل السابق ومحطاته، غير مراجع بالكامل</summary>
-        <p className="text-xs leading-6 text-amber-800 dark:text-amber-200">الدليل التالي فيه أرقام ومواعيد قديمة أو متعارضة. الاحتفاظ بالصفوف مش تأكيد لها. العينات المؤرخة فوق مرتبطة باتجاه وتاريخ ودرجة، ومش إذن بتعميمها على يوم تاني.</p>
+      <div className="space-y-3">
       <div className="flex flex-wrap gap-1.5">
         {[['all','الكل'],['dawn','فجراً'],['morning','صباحاً'],['afternoon','بعد الظهر'],['night','مساءً']].map(([pk,pl])=>(
           <button key={pk} type="button" onClick={()=>setTrainPeriod(pk)} className={'whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold '+(trainPeriod===pk?'bg-brand text-white':'bg-white border border-line text-slate-600 dark:bg-night-2 dark:border-night-line dark:text-slate-300')}>{pl}</button>
@@ -744,7 +739,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             </table>
           </div>
           <p className="my-2 leading-5 text-slate-600 dark:text-slate-300">الشرطة معناها إن توقيت المحطة مش متوفر من مصدر موثوق هنا. راجع الحجز الرسمي لتاريخ رحلتك.</p>
-          <CatalogEvidence record={{sourceUrl:t.scheduleSource||'https://obs.enr.gov.eg/',verifiedAt:t.scheduleVerifiedAt}} lang={lang}/>
         </details>
         {(()=>{
           const sample=enrSampleFor(t,allTrains)
@@ -759,9 +753,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           </div>
         })()}
       </div>)}
-      {TRANSIT_SOURCES.rail.verifiedAt&&<p data-testid="transit-data-date" className="px-2 text-xs text-slate-500 dark:text-slate-400">{TRANSIT_SOURCES.rail.verifiedAt.startsWith("غير") ? "بيانات " + TRANSIT_SOURCES.rail.verifiedAt.replace("غير مؤكد ","(غير مؤكدة) ").replace(/[()]/g,"") : "بيانات " + TRANSIT_SOURCES.rail.verifiedAt}</p>}
-      <details className="px-2 text-[13px] leading-[1.6] text-slate-600 dark:text-slate-400"><summary className="cursor-pointer font-bold">المصدر والتفاصيل</summary><CatalogEvidence record={TRANSIT_SOURCES.rail} lang={lang}/><p className="mt-1">المصدر: {TRANSIT_SOURCES.rail.source}. الأسعار والمواعيد في القائمة مش متراجعة كلها: القطارات اللي عليها «عينة أسعار» بس اتطابقت مع موقع الحجز {enrSampleSetSpan()}، وباقي الأسعار والمواعيد محتاجة تأكيد. {TRANSIT_SOURCES.rail.note}</p></details>
-      </details>
+      </div>
     </div>}
     {sub==='trains'&&<TransportPrices kind="train"/>}
 
