@@ -28,7 +28,9 @@ test('every field closed on the 9 Dec reading carries the page and the day it wa
       assert.match(p,/traffic\.moi\.gov\.eg|ServiceID=/ ,`${id}: ${f} names the page`)
     }
     assert.equal(svc.checkedAt,'2026-12-09',`${id} carries the day of the reading`)
-    assert.match(svc.note,/9\/12\/2026/,`${id}: the note records the reading too`)
+    // The reading is stated once, in checkedAt and in each field's provenance. A note that repeats the day goes
+    // stale the moment the page is read again, so it must not carry one - this line used to require «9/12/2026».
+    assert.doesNotMatch(svc.note,/(?:مقروءة|قراءة)\s+[٠-٩\d]/,`${id}: the note carries no hand-written read date`)
   }
 })
 

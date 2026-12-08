@@ -8,13 +8,10 @@ import { VARIANTS } from '../src/data/variants.js'
 // duplicates it and goes stale the moment the page is read again.
 const HAND_WRITTEN = /(?:مقروءة|قراءة)\s+[٠-٩\d]/
 
-// The six vehicle services below are another lane's rows: their notes still carry a hand-written
-// read date. They are listed here rather than edited from this patch, and the list shrinks as that
-// lane moves its dates into the sources list.
-const OTHER_LANE = new Set([
-  'car-license-renewal', 'vehicle-inspection-renew', 'vehicle-ownership-transfer',
-  'vehicle-license-lost', 'vehicle-first-license', 'vehicle-data-certificate',
-])
+// This list is empty: the six vehicle services that were on it moved their reading into checkedAt and
+// their page-and-day evidence into fieldProvenance, so the rule now holds for the whole catalogue. The
+// set stays, empty, so a row cannot be added back to it quietly instead of fixing the note.
+const OTHER_LANE = new Set([])
 
 test('no service note carries a hand-written read date', () => {
   const offenders = BUILTIN
