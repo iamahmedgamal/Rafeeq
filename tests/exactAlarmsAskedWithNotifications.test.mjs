@@ -24,8 +24,10 @@ test('it is a visible row too, so backing out of the system screen is not a dead
 })
 
 test('granting notifications from the profile asks in the same breath',()=>{
-  const allow=health.slice(health.indexOf('const allow = async'),health.indexOf('const granted = state'))
-  assert.match(allow,/if \(r\.ok && native && info && info\.sdk >= 31 && info\.exactAlarms === false\) await openExactAlarmSettings\(\)/)
+  const allow=health.slice(health.indexOf('const allow = async'),health.indexOf('const v = verdict'))
+  // 9 Dec: the card reads one verdict now (grant + the app's own notification switch + the rest of the
+  // chain in one snapshot), so the condition names the verdict instead of the raw device info.
+  assert.match(allow,/if \(r\.ok && native && verdict\?\.hasDeviceInfo && !verdict\?\.exactAlarms\) \{ await openExactAlarmSettings\(\)/)
 })
 
 test('the permission itself is never gated on the exact-alarm answer',()=>{

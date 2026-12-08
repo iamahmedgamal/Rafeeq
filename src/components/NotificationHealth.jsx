@@ -4,8 +4,9 @@
 // The ordinary test notification still runs from the notifications sheet; the instant test no longer exists.
 import { useEffect, useState } from 'react'
 import { AlarmClock, BatteryCharging, BellRing, CheckCircle2, Settings2, XCircle } from 'lucide-react'
-import { getNotificationPermissionState, requestAllNotificationPermissions } from '../utils/notificationPrefs'
-import { getDeviceNotificationInfo, isAggressiveOem, isNativeApp, openAppSettings, openExactAlarmSettings, openNotificationSettings } from '../utils/nativeSystem'
+import { requestAllNotificationPermissions } from '../utils/notificationPrefs'
+import { isAggressiveOem, isNativeApp, openAppSettings, openExactAlarmSettings, openNotificationSettings } from '../utils/nativeSystem'
+import { announceNotificationPermission, notificationSummary, onNotificationPermission, readNotificationPermission } from '../utils/permissionTruth'
 import { HEALTH_FEATURES } from '../utils/features'
 import { registerNativePushToken } from '../firebase'
 
@@ -18,7 +19,7 @@ function Row({ ok, warn, icon: I, title, note, action, onAction }) {
         <p className="text-[13px] font-semibold text-nile dark:text-white">{title}</p>
         {note && <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>}
       </div>
-      {ok ? <CheckCircle2 size={17} className="shrink-0 text-brand" />
+      {ok ? <CheckCircle2 size={17} className="shrink-0 text-brand dark:text-brand-light" />
         : action ? <button type="button" onClick={onAction} className="inline-flex min-h-11 basis-full items-center justify-center rounded-lg bg-nile px-2.5 py-2 text-xs font-bold text-white dark:bg-brand">{action}</button>
           : <XCircle size={17} className={'shrink-0 ' + tone} />}
     </li>
@@ -34,26 +35,26 @@ function batteryGuide(m) {
 }
 
 export default function NotificationHealth() {
-  const [state, setState] = useState('checking')
-  const [info, setInfo] = useState(null)
+  // One verdict object carries the chip, the summary line and every row, so the card cannot show a
+  // red «مقفولة» chip above a sentence that says everything is ready.
+  const [verdict, setVerdict] = useState(null)
   const [busy, setBusy] = useState('')
   const [result, setResult] = useState(null)
   const native = isNativeApp()
 
   const refresh = async () => {
-    let s = 'unknown'
-    try { s = await getNotificationPermissionState() } catch {}
-    setState(s)
+    const v = await readNotificationPermission().catch(() => null)
+    setVerdict(v)
     // coming back from Android settings with notifications now on: register for server pushes too
-    if (s === 'granted' && native) registerNativePushToken(false).catch(() => {})
-    if (native) setInfo(await getDeviceNotificationInfo())
+    if (v?.granted && native) registerNativePushToken(false).catch(() => {})
   }
   useEffect(() => {
     refresh()
     const onBack = () => { if (document.visibilityState !== 'hidden') refresh() }
+    const off = onNotificationPermission(refresh)
     window.addEventListener('focus', onBack)
     document.addEventListener('visibilitychange', onBack)
-    return () => { window.removeEventListener('focus', onBack); document.removeEventListener('visibilitychange', onBack) }
+    return () => { off(); window.removeEventListener('focus', onBack); document.removeEventListener('visibilitychange', onBack) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const run = async (key, fn) => {
@@ -72,58 +73,59 @@ export default function NotificationHealth() {
 
   const allow = async () => {
     // Android shows its dialog only while the permission has never been refused; after that, settings is the only way
-    if (state === 'denied' && native) {
+    if (verdict?.needsSettings && native) {
       if (await openNotificationSettings()) { setResult({ key: 'perm', ok: true, msg: 'فعّل «السماح بالإشعارات» وارجع للتطبيق، الكارت هيتحدث لوحده.' }); return }
     }
     run('perm', async () => {
       const r = await requestAllNotificationPermissions()
       // same Android permission covers server pushes: link this device right away instead of on the next launch
       if (r.ok && native) await registerNativePushToken(false).catch(() => {})
+      // every other screen that offers this request hears about it, so none of them asks again
+      if (r.ok) announceNotificationPermission()
       // Item 64: the adhan lands on the minute only with exact alarms, and Android grants those from
       // its own screen. Asking here, the moment notifications were just granted, is the same request
       // the first-run screen makes - the profile row stays for whoever backs out of it.
-      if (r.ok && native && info && info.sdk >= 31 && info.exactAlarms === false) await openExactAlarmSettings()
       if (!r.ok && native && r.state === 'denied') await openNotificationSettings()
-      if (r.ok && info && info.sdk < 33) return { ok: true, msg: 'نسخة أندرويد بتاعتك بتفعّل الإشعارات تلقائي من غير ما تسأل، وهي شغالة دلوقتي ✓' }
+      if (r.ok && native && verdict?.hasDeviceInfo && !verdict?.exactAlarms) { await openExactAlarmSettings(); return { ok: true, msg: 'الإشعارات اتفعّلت. فاضل المنبهات الدقيقة عشان الأذان يجي في معاده بالثانية.' } }
       return r
     })
   }
 
-  const granted = state === 'granted' && (!info || info.notificationsEnabled !== false)
-  const denied = state === 'denied' || (info && info.notificationsEnabled === false)
-  const exactOk = !info || info.exactAlarms !== false
-  const batteryOk = !info || info.batteryUnrestricted !== false
-  const blocked = info?.blockedChannels?.length || 0
-  const label = granted ? 'مفعّلة' : denied ? 'مقفولة' : state === 'unsupported' ? 'غير مدعومة' : state === 'checking' ? 'بنتأكد…' : 'مش مفعّلة'
-  const allGood = granted && exactOk && !blocked
+  const v = verdict
+  const granted = !!v?.granted
+  const denied = !!v?.needsSettings
+  const exactOk = !v || v.exactAlarms
+  const batteryOk = !v || v.batteryUnrestricted
+  const blocked = v?.blockedChannels || 0
+  const label = v ? v.label : 'بنتأكد…'
+  const summary = v ? notificationSummary(v, { blockedChannels: blocked, fixNote: HEALTH_FEATURES ? 'عشان توصلك أوقات الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.' : 'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.' }) : ''
+  const tone = granted ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200'
 
   return (
     <section className="rounded-[20px] border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" aria-label="حالة أذونات الإشعار">
       <div className="flex items-start gap-3">
-        <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (allGood ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300')}><BellRing size={19} /></span>
+        <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (granted && exactOk && batteryOk && !blocked ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300')}><BellRing size={19} /></span>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-bold text-nile dark:text-white">أذونات الإشعار <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20' : denied ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' : 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200')}>{label}</span></p>
-          {(granted||denied)&&<p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
-            {allGood ? 'كل حاجة جاهزة، والتنبيهات هتوصلك زي ما هي مضبوطة.' : (HEALTH_FEATURES?'عشان توصلك أوقات الصلاة والأدوية وتجديد أوراقك، صلّح البنود اللي تحت.':'عشان توصلك أوقات الصلاة وتجديد أوراقك، صلّح البنود اللي تحت.')}
-          </p>}
+          <p className="text-[15px] font-bold text-nile dark:text-white">أذونات الإشعار <span className={'mt-1 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold ' + tone}>{label}</span></p>
+          {v && v.status !== 'unknown' && v.status !== 'ask' && <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{summary}</p>}
         </div>
       </div>
 
-      {state !== 'unsupported' && (
+      {v?.status !== 'unsupported' && (
         <ul className="mt-2 divide-y divide-line dark:divide-night-line">
-          {(granted||denied)?<Row ok={granted} icon={BellRing} title="إذن الإشعارات"
-            note={granted ? null : denied ? (native ? 'اترفض قبل كده، فأندرويد مش هيسأل تاني. فعّله من الإعدادات.' : 'افتح إعدادات الموقع من علامة القفل جنب الرابط واسمح بالإشعارات.') : 'هيظهرلك طلب من أندرويد، اختار «السماح».'}
-            action={busy === 'perm' ? 'جاري…' : denied && native ? 'افتح الإعدادات' : 'اسمح'} onAction={allow} />:<li className="py-2"><button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="min-h-11 w-full rounded-xl bg-brand px-4 text-sm font-bold text-white disabled:opacity-60">{busy==='perm'?'جاري…':'اسمح'}</button></li>}
-          {native && info && info.sdk >= 31 && (
-            <Row ok={exactOk} warn icon={AlarmClock} title="المنبهات والتذكيرات"
-              note={exactOk ? null : (HEALTH_FEATURES?'من غيرها أندرويد ممكن يأخر الأذان والأدوية دقايق.':'من غيرها أندرويد ممكن يأخر الأذان والتذكيرات دقايق.')} action="فعّلها" onAction={async () => { await openExactAlarmSettings() }} />
-          )}
-          {native && info && blocked > 0 && (
+          {(granted || denied) ? <Row ok={granted} icon={BellRing} title="إذن الإشعارات"
+            note={granted ? null : denied ? (native ? (v?.appSwitchOff ? 'الإشعارات مقفولة لرفيق من إعدادات أندرويد.' : 'اترفض قبل كده، فأندرويد مش هيسأل تاني. فعّله من الإعدادات.') : 'افتح إعدادات الموقع من علامة القفل جنب الرابط واسمح بالإشعارات.') : 'هيظهرلك طلب من أندرويد، اختار «السماح».'}
+            action={busy === 'perm' ? 'جاري…' : denied && native ? 'افتح الإعدادات' : 'اسمح'} onAction={allow} /> : <li className="py-2"><button type="button" data-testid="notif-allow" onClick={allow} disabled={!!busy} className="min-h-11 w-full rounded-xl bg-brand px-4 text-sm font-bold text-white disabled:opacity-60">{busy === 'perm' ? 'جاري…' : 'اسمح'}</button></li>}
+          {native && v?.hasDeviceInfo && v.blockedChannels > 0 && (
             <Row ok={false} icon={Settings2} title={`${blocked} نوع إشعارات مقفول`} note="فيه قنوات إشعار لرفيق مقفولة من الإعدادات (زي الأذان أو العيلة)." action="افتح" onAction={openNotificationSettings} />
           )}
-          {native && info && (!batteryOk || isAggressiveOem(info.manufacturer)) && (
-            <Row ok={batteryOk && !isAggressiveOem(info.manufacturer)} warn icon={BatteryCharging} title="توفير البطارية"
-              note={batteryGuide(info.manufacturer)} action="افتح" onAction={openAppSettings} />
+          {native && v?.hasDeviceInfo && (
+            <Row ok={exactOk} warn icon={AlarmClock} title="المنبهات والتذكيرات"
+              note={exactOk ? null : (HEALTH_FEATURES ? 'من غيرها أندرويد ممكن يأخر الأذان والأدوية دقايق.' : 'من غيرها أندرويد ممكن يأخر الأذان والتذكيرات دقايق.')} action="فعّلها" onAction={async () => { await openExactAlarmSettings() }} />
+          )}
+          {native && v?.hasDeviceInfo && (!batteryOk || v.aggressiveOem) && (
+            <Row ok={batteryOk && !v.aggressiveOem} warn icon={BatteryCharging} title="توفير البطارية"
+              note={batteryGuide(v.manufacturer)} action="افتح" onAction={openAppSettings} />
           )}
         </ul>
       )}

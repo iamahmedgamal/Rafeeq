@@ -51,7 +51,8 @@ test('notification onboarding covers native and web; profile web activation regi
   const app = readFileSync('src/App.jsx', 'utf8')
   const prefs = readFileSync('src/utils/notificationPrefs.js', 'utf8')
   const firebase = readFileSync('src/firebase.js', 'utf8')
-  assert.ok(app.includes('getNotificationPermissionState().then(state=>'))
+  // 9 Dec: the home screen asks the shared verdict instead of reading the grant on its own.
+  assert.ok(app.includes('readNotificationPermission().then(v=>'))
   assert.ok(app.includes("if(isNative()){\n        r=await requestAllNotificationPermissions()"))
   assert.ok(app.includes("await enablePush(VAPID_KEY)"))
   assert.ok(app.includes('disabled={pushBusy}'))

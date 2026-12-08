@@ -7,22 +7,27 @@ import { useModal } from '../utils/useModal'
 import { onAuthStateChanged } from 'firebase/auth'
 import { AlarmClock, BatteryCharging, BellRing, CheckCircle2, Loader2, MapPin, User } from 'lucide-react'
 import { getCurrentCoords, getLocationPermissionState } from '../utils/location'
-import { getNotificationPermissionState, requestAllNotificationPermissions } from '../utils/notificationPrefs'
+import { requestAllNotificationPermissions } from '../utils/notificationPrefs'
 import { getDeviceNotificationInfo, isNativeApp, openAppSettings, openExactAlarmSettings, openNotificationSettings } from '../utils/nativeSystem'
+import { announceNotificationPermission, readNotificationPermission } from '../utils/permissionTruth'
 import { googleErrorText, signInWithGoogle } from '../utils/googleAuth'
 import { auth, registerNativePushToken } from '../firebase'
+import GoogleSignInButton from './GoogleSignInButton'
 
-function Row({ icon: I, title, note, state, busy, actionLabel, onAction }) {
+// The icon tile and the action button are the app's own brand tokens, not slate greys: on the dark
+// theme a slate tile is a near-black hole in a teal card, and on the light theme a slate button reads
+// as disabled. (Ahmed, 9 Dec: «الالوان بتاعتها مش مظبوطة».)
+function Row({ icon: I, title, note, state, busy, actionLabel, onAction, action }) {
   const granted = state === 'granted'
   return (
     <li className="flex items-start gap-3 py-3">
-      <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-slate-100 text-nile dark:bg-night dark:text-slate-200')}><I size={19} /></span>
+      <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (granted ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light' : 'bg-mint-wash text-brand-ink dark:bg-brand/15 dark:text-brand-light')}><I size={19} /></span>
       <div className="min-w-0 flex-1">
         <p className="text-[14px] font-bold text-nile dark:text-white">{title}</p>
         <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{note}</p>
-        {!granted && state !== 'checking' && <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAction} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 text-xs font-bold text-nile disabled:opacity-60 dark:bg-night dark:text-slate-100">{busy ? <><Loader2 size={14} className="motion-safe:animate-spin" aria-hidden="true"/>{actionLabel}</> : actionLabel}</button>}
+        {!granted && state !== 'checking' && (action || <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAction} className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand/30 bg-mint-wash px-4 text-xs font-bold text-brand-ink transition active:scale-[0.99] disabled:opacity-60 dark:border-brand/40 dark:bg-brand/15 dark:text-brand-light">{busy ? <><Loader2 size={14} className="motion-safe:animate-spin" aria-hidden="true" />{actionLabel}</> : actionLabel}</button>)}
       </div>
-      {granted && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand" />}
+      {granted && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand dark:text-brand-light" />}
     </li>
   )
 }
@@ -47,10 +52,16 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
   const [acctEmail, setAcctEmail] = useState(() => (auth.currentUser && !auth.currentUser.isAnonymous && auth.currentUser.email) ? (auth.currentUser.email || '') : '')
   const [acctErr, setAcctErr] = useState('')
 
+  // The row shows what the device says, not what the last call wished for: a grant with the app's
+  // own notification switch off still delivers nothing, so it reads as «needs settings» here.
+  const readNotif = () => readNotificationPermission().then(v => {
+    setNotif(v.granted ? 'granted' : v.needsSettings ? 'denied' : v.status === 'unsupported' ? 'unsupported' : 'ask')
+  }).catch(() => setNotif('unknown'))
+
   useEffect(() => {
     let live = true
     getLocationPermissionState().then(s => { if (live) setLoc(s) }).catch(() => { if (live) setLoc('unknown') })
-    getNotificationPermissionState().then(s => { if (live) setNotif(s) }).catch(() => { if (live) setNotif('unknown') })
+    readNotificationPermission().then(v => { if (live) setNotif(v.granted ? 'granted' : v.needsSettings ? 'denied' : v.status === 'unsupported' ? 'unsupported' : 'ask') }).catch(() => { if (live) setNotif('unknown') })
     if (native) getDeviceNotificationInfo().then(i => { if (!live) return
       setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted')
       setExact(i?.exactAlarms === false ? 'off' : 'ok')
@@ -74,7 +85,7 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
     const onBack = () => {
       if (document.visibilityState === 'hidden') return
       getLocationPermissionState().then(setLoc).catch(() => {})
-      getNotificationPermissionState().then(setNotif).catch(() => {})
+      readNotif()
       if (native) getDeviceNotificationInfo().then(i => {
         setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted')
         setExact(i?.exactAlarms === false ? 'off' : 'ok')
@@ -120,42 +131,50 @@ export default function FirstRunPermissions({ onClose, lang = 'ar' }) {
       if (native && notif === 'denied') { await openNotificationSettings(); return }
       const r = await requestAllNotificationPermissions()
       if (r?.ok) {
-        setNotif('granted')
         // same Android permission covers server pushes: link this device right away
         if (native) registerNativePushToken(false).catch(() => {})
+        // Re-read the whole chain before ticking: Android can report the grant while the app's own
+        // notification switch is off, and this screen must show what is true, not what the call said.
+        const v = await readNotificationPermission().catch(() => null)
+        if (v?.granted) setNotif('granted')
+        else setNotif('denied')
+        // every other screen that offers this request hears about it, so none of them asks again
+        announceNotificationPermission()
         // The notification grant is the moment to ask for exact alarms too, not the profile card a
         // week later. Android grants this only from its own screen, so the app takes the person there
         // once, right here, and the row below stays for anyone who backs out.
         if (native && sdk >= 31 && exact === 'off') await askExactAlarms()
-      } else setNotif(r?.state || 'denied')
+      } else setNotif(r?.state === 'denied' ? 'denied' : 'unknown')
     } finally { setBusy('') }
   }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5" role="dialog" aria-modal="true" aria-label={en ? 'App permissions' : 'صلاحيات التطبيق'}>
-      <div ref={panel} tabIndex={-1} dir={en ? 'ltr' : 'rtl'} className="max-h-[85vh] w-full max-w-sm overflow-y-auto rounded-3xl bg-white p-6 text-start shadow-xl dark:bg-night-2">
+      <div ref={panel} tabIndex={-1} dir={en ? 'ltr' : 'rtl'} className="flex max-h-[85vh] w-full max-w-sm flex-col overflow-hidden rounded-3xl bg-white text-start shadow-xl dark:bg-night-2">
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-2 pt-6">
         <h3 className="text-lg font-bold text-nile dark:text-white">{en ? 'Let us set Rafeeq up on your phone' : 'خلينا نظبط رفيق على موبايلك'}</h3>
         <p className="mb-2 mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{en ? 'A quick setup so the important services work properly. You can skip it now and come back any time from «Account».' : 'شوية ظبط سريع عشان الخدمات المهمة تشتغل صح. تقدر تتخطى دلوقتي وترجع لهم في أي وقت من «حسابي».'}</p>
         <ul className="divide-y divide-line dark:divide-night-line">
           <Row icon={MapPin} title={en ? 'Location (GPS)' : 'الموقع (GPS)'} note={en ? 'So prayer times and the weather match your exact place.' : 'عشان مواقيت الصلاة والطقس يتظبطوا على مكانك بالظبط.'} state={loc} busy={busy === 'loc'} actionLabel={native && loc === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow location' : 'اسمح بالموقع')} onAction={askLocation} />
           {native && sdk >= 31 && exact === 'off' && <Row icon={AlarmClock} title={en ? 'Alarms and reminders' : 'المنبهات والتذكيرات'} note={en ? 'Without it Android can delay the adhan and your reminders by minutes. It is asked together with the notifications, and you can change it any time from Account.' : 'من غيرها أندرويد ممكن يأخر الأذان وتذكيراتك دقايق. بنطلبها مع الإشعارات في نفس الخطوة، وتقدر تغيّرها في أي وقت من «حسابك».'} state={exact === 'ok' ? 'granted' : 'unknown'} busy={busy === 'exact'} actionLabel={en ? 'Allow exact alarms' : 'اسمح بالمنبهات الدقيقة'} onAction={askExactAlarms} />}
           <Row icon={BellRing} title={en ? 'Notifications' : 'الإشعارات'} note={en ? 'So the adhan alert and your important reminders arrive on time.' : 'عشان يوصلك تنبيه الأذان وتنبيهاتك المهمة في ميعادها.'} state={notif} busy={busy === 'notif'} actionLabel={native && notif === 'denied' ? (en ? 'Open settings' : 'افتح الإعدادات') : (en ? 'Allow notifications' : 'اسمح بالإشعارات')} onAction={askNotifications} />
-          <Row icon={User} title={acct === 'signed' ? (en ? 'Your account' : 'حسابك') : (en ? 'Sign in' : 'سجّل دخولك')} note={acct === 'signed' ? <span dir="ltr">{acctEmail}</span> : (en ? 'The app works without an account. If you sign in with Google, our replies and your messages reach you on any device, and you get an invite code and points.' : 'التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.')} state={acct === 'signed' ? 'granted' : acct} busy={busy === 'acct'} actionLabel={en ? 'Continue with Google' : 'المتابعة بجوجل'} onAction={askAccount} />
+          <Row icon={User} title={acct === 'signed' ? (en ? 'Your account' : 'حسابك') : (en ? 'Sign in' : 'سجّل دخولك')} note={acct === 'signed' ? <span dir="ltr">{acctEmail}</span> : (en ? 'The app works without an account. If you sign in with Google, our replies and your messages reach you on any device, and you get an invite code and points.' : 'التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.')} state={acct === 'signed' ? 'granted' : acct} busy={busy === 'acct'} actionLabel={en ? 'Continue with Google' : 'المتابعة بجوجل'} onAction={askAccount} action={acct === 'signed' ? null : <div className="mt-2"><GoogleSignInButton busy={busy === 'acct'} onClick={askAccount} lang={en ? 'en' : 'ar'} label={en ? 'Continue with Google' : 'المتابعة بجوجل'} /><p className="mt-1.5 text-center text-[12px] leading-5 text-slate-500 dark:text-slate-400">{en ? 'Signing in is optional: «Let\'s start» works without an account.' : 'مش لازم تسجّل دلوقتي — تقدر تكمّل من غير حساب وتفتح التطبيق.'}</p></div>} />
           {native && (
             <li className="flex items-start gap-3 py-3">
-              <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (battery === 'ok' ? 'bg-mint-wash text-brand dark:bg-brand/20' : 'bg-slate-100 text-nile dark:bg-night dark:text-slate-200')}><BatteryCharging size={19} /></span>
+              <span className={'grid h-10 w-10 shrink-0 place-items-center rounded-xl ' + (battery === 'ok' ? 'bg-mint-wash text-brand dark:bg-brand/20 dark:text-brand-light' : 'bg-mint-wash text-brand-ink dark:bg-brand/15 dark:text-brand-light')}><BatteryCharging size={19} /></span>
               <div className="min-w-0 flex-1">
                 <p className="text-[14px] font-bold text-nile dark:text-white">{en ? 'Battery saving' : 'توفير البطارية'}</p>
                 <p className="mt-0.5 text-xs leading-5 text-slate-500 dark:text-slate-400">{battery === 'ok' ? (en ? 'Rafeeq is unrestricted on battery. That makes a delayed adhan or alert less likely, though Android or the device settings can still affect it.' : 'بطارية رفيق من غير قيود. ده يقلل احتمال تأخير الأذان والتنبيهات، لكن أندرويد أو إعدادات الجهاز ممكن تأثر عليها.') : battery === 'restricted' ? (en ? 'This opens the app settings: go to «Battery» and set it to «Unrestricted» so the adhan and alerts are not delayed.' : 'هيفتحلك إعدادات التطبيق: ادخل على «البطارية» وخلّيها «بدون قيود» عشان الأذان والتنبيهات ما تتأخرش.') : (en ? 'We cannot check the battery setting right now.' : 'مش قادرين نتحقق من البطارية دلوقتي.')}</p>
-                {battery === 'restricted' && <button type="button" onClick={() => { Promise.resolve(openAppSettings()).catch(() => {}) }} className="mt-2 min-h-11 w-full rounded-xl bg-slate-100 px-4 text-xs font-bold text-nile dark:bg-night dark:text-slate-100">{en ? 'Open settings' : 'افتح الإعدادات'}</button>}
-                {battery === 'unknown' && <button type="button" onClick={() => { getDeviceNotificationInfo().then(i => setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted')).catch(() => setBattery('unknown')) }} className="mt-2 min-h-11 w-full rounded-xl bg-slate-100 px-4 text-xs font-bold text-nile dark:bg-night dark:text-slate-100">{en ? 'Check again' : 'اتأكد تاني'}</button>}
+                {battery === 'restricted' && <button type="button" onClick={() => { Promise.resolve(openAppSettings()).catch(() => {}) }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-brand/30 bg-mint-wash px-4 text-xs font-bold text-brand-ink active:scale-[0.99] dark:border-brand/40 dark:bg-brand/15 dark:text-brand-light">{en ? 'Open settings' : 'افتح الإعدادات'}</button>}
+                {battery === 'unknown' && <button type="button" onClick={() => { getDeviceNotificationInfo().then(i => setBattery(i?.batteryUnrestricted === true ? 'ok' : 'restricted')).catch(() => setBattery('unknown')) }} className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-brand/30 bg-mint-wash px-4 text-xs font-bold text-brand-ink active:scale-[0.99] dark:border-brand/40 dark:bg-brand/15 dark:text-brand-light">{en ? 'Check again' : 'اتأكد تاني'}</button>}
               </div>
-              {battery === 'ok' && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand" />}
+              {battery === 'ok' && <CheckCircle2 size={18} className="mt-2 shrink-0 text-brand dark:text-brand-light" />}
             </li>
           )}
         </ul>
         {acctErr && <p role="alert" className="mt-2 text-xs font-bold text-rose-600">{acctErr}</p>}
-        <div className="mt-3 flex items-center justify-between gap-2">
+        </div>
+        <div className="flex items-center justify-between gap-2 border-t border-line px-6 py-3 dark:border-night-line">
           <button type="button" onClick={() => onClose('skip')} className="inline-flex min-h-11 items-center px-2 text-xs font-semibold text-slate-500">{en ? 'Skip for now, open the app' : 'تخطي دلوقتي، افتح التطبيق'}</button>
           <button type="button" onClick={() => onClose('start')} className="min-h-11 rounded-xl bg-brand px-5 py-2.5 text-xs font-bold text-white">{en ? "Let's start" : 'يلا نبدأ'}</button>
         </div>

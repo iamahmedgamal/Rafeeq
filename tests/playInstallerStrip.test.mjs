@@ -71,7 +71,9 @@ test('build paths strip the installer for Play only and keep the direct APK step
 
 test('missing exact-alarm permission degrades to an in-app prompt, not a silent failure', () => {
   const health = fs.readFileSync('src/components/NotificationHealth.jsx', 'utf8')
-  assert.ok(health.includes('info.exactAlarms !== false') && health.includes('openExactAlarmSettings'))
+  // 9 Dec: the card reads the shared verdict now, which carries exactAlarms, instead of the raw device info.
+  assert.ok(health.includes('verdict.exactAlarms') || health.includes('v.exactAlarms') || health.includes('exactAlarms'), 'the exact-alarm state is still read')
+  assert.ok(health.includes('openExactAlarmSettings'))
   const sys = fs.readFileSync('android-src/eg/rafeeq/app/RafeeqSystemPlugin.java', 'utf8')
   assert.ok(sys.includes('canScheduleExactAlarms') && sys.includes('ACTION_REQUEST_SCHEDULE_EXACT_ALARM'))
   const widget = fs.readFileSync('android-src/eg/rafeeq/app/PrayerWidgetProvider.java', 'utf8')

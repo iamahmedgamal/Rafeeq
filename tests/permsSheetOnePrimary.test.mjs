@@ -7,7 +7,10 @@ import { readFileSync } from 'node:fs'
 const src = readFileSync(new URL('../src/components/FirstRunPermissions.jsx', import.meta.url), 'utf8')
 
 test('the permission rows are secondary and 44px tall', () => {
-  assert.match(src, /mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-100/)
+  // 9 Dec: the rows keep the secondary weight and the 44px target, but the grey slate turned into a
+  // near-black slab on the dark theme (Ahmed: «الالوان بتاعتها مش مظبوطة»), so they now carry the
+  // brand tint instead. Still secondary: the one primary button in the sheet is «يلا نبدأ» below.
+  assert.match(src, /mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand\/30 bg-mint-wash/)
   assert.ok(!src.includes('rounded-xl bg-brand px-4 text-xs font-bold text-white'), 'a permission row still carries the primary style')
 })
 

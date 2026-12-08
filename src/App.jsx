@@ -108,8 +108,10 @@ import {getCurrentCoords} from './utils/location'
 import ErrorBoundary from './components/ui/ErrorBoundary'
 import ConfirmModal from './components/ui/ConfirmModal'
 import FirstRunPermissions from './components/FirstRunPermissions'
+import GoogleSignInButton from './components/GoogleSignInButton'
+import { announceNotificationPermission, onNotificationPermission, readNotificationPermission, shouldAskForNotifications } from './utils/permissionTruth'
 import {useAppLang} from './utils/i18n'
-import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,getNotificationPermissionState,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
+import {ADHAN_STYLES,APP_TONES,MUEZZINS,SMART_NOTIF_CATEGORIES,DEFAULT_NOTIF_PREFS,DEFAULT_SMART_TEMPLATES,getAdvicePolicy,getNotifPrefs,previewAdhanSound,previewRafeeqChime,saveNotifPrefs,scheduleSmartNotifications,stopAdhanPreview,syncRemoteAudioConfig} from './utils/notificationPrefs'
 import {withReferral,referralFromInstallReferrer,referralFromSearch,rememberOwnReferral,ownReferral} from './utils/referralLink'
 import {APP_THEMES,AVATARS,AVATAR_FRAMES,BADGE_DEFS,EARNED_BADGE_IDS,EARNED_BADGE_PROGRESS,GENDERS,PRO_NAME_COLORS,getTierForPoints,normalizeUsername,pickDefaultAvatar,referralCodeForUid,suggestUsername,computeEarnedBadges} from './utils/communityProfile'
 import AvatarSvg from './components/AvatarSvg'
@@ -757,10 +759,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <span className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/15"><User size={26}/></span>
         <h2 className="text-base font-bold text-nile dark:text-white">{en?'Sign in to Rafeeq':'سجّل دخولك'}</h2>
         <p className="mx-auto mb-4 mt-1 max-w-xs text-xs leading-6 text-slate-500 dark:text-slate-400">التطبيق شغال من غير حساب. لو سجّلت بجوجل هتوصلك ردودنا ورسائلك على أي جهاز، وتاخد كود دعوة ونقاط.</p>
-        <button disabled={gBusy} onClick={async()=>{setAerr('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e))}finally{setGBusy(false)}}} className="flex w-full items-center justify-center gap-3 rounded-2xl bg-white py-3.5 text-base font-extrabold text-nile shadow-sm ring-1 ring-slate-300 active:scale-[0.98] disabled:opacity-60 dark:bg-night dark:text-white dark:ring-night-line">
-          <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.8-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
-          {gBusy?'جاري الدخول...':'المتابعة بجوجل'}
-        </button>
+        <GoogleSignInButton busy={gBusy} onClick={async()=>{setAerr('');setGBusy(true);try{await signInWithGoogle()}catch(e){setAerr(googleErrorText(e))}finally{setGBusy(false)}}} label={gBusy?'جاري الدخول...':'المتابعة بجوجل'} className="py-3.5 text-base font-extrabold"/>
         {aerr&&<p className="mt-2 text-xs text-red-600">{aerr}</p>}
         {cMsg&&<p className="mt-2 text-xs font-bold text-brand">{cMsg}</p>}
       </div>}
@@ -1348,6 +1347,27 @@ export default function SuperApp({theme,setTheme}){
   const [pushBusy,setPushBusy]=useState(false)
   const [pushStatus,setPushStatus]=useState('')
   const [pushDeniedHelp,setPushDeniedHelp]=useState(false)
+  // One reading of the notification permission for the whole home screen. The banner asks only while
+  // that reading says it is not granted, and it closes itself the moment any screen lands the grant.
+  const [pushVerdict,setPushVerdict]=useState(null)
+  useEffect(()=>{
+    let live=true
+    const read=()=>readNotificationPermission().then(v=>{if(live)setPushVerdict(v)}).catch(()=>{})
+    read()
+    const off=onNotificationPermission(read)
+    const onBack=()=>{if(document.visibilityState!=='hidden')read()}
+    window.addEventListener('focus',onBack);document.addEventListener('visibilitychange',onBack)
+    return()=>{live=false;off();window.removeEventListener('focus',onBack);document.removeEventListener('visibilitychange',onBack)}
+  },[])
+  // `push_prompt_shown` records that the banner was offered; it must not hide a banner that is already
+  // on screen, so the render only refuses while the verdict says granted, refused or snoozed.
+  // Closing the sheet is when the home banner must read again: the sheet is where most grants happen,
+  // and the banner underneath it must not still be asking for something just granted.
+  useEffect(()=>{
+    if(permsIntro)return
+    readNotificationPermission().then(v=>{if(v?.granted){setPushPrompt(false);ls.set('push_prompt_dismissed','1')}}).catch(()=>{})
+  },[permsIntro])
+  const pushAllowed=!!pushVerdict&&!pushVerdict.granted&&pushVerdict.status!=='unsupported'&&ls.get('push_prompt_dismissed')!=='1'&&Number(ls.get('push_prompt_snooze')||0)<=Date.now()
   // Live in-app notices. While the app is open, Android draws no push, and a person who has just opened
   // Rafeeq does not need one: the right surface is the one thing that is true at this minute - a prayer
   // that has just come in, the adhkar window, tonight's fast. Each notice carries a key, so it is shown
@@ -1593,14 +1613,10 @@ export default function SuperApp({theme,setTheme}){
 
   const handleDisclaimerAgree=()=>{
     ls.set('disclaimer','1');setOk(true)
-    getNotificationPermissionState().then(state=>{
-      if(state==='granted')return
-      if(state==='denied'){
-        if(ls.get('push_denied_seen')!=='1')setPushDeniedHelp(true)
-        return
-      }
-      if(ls.get('push_prompt_dismissed')==='1'||ls.get('push_prompt_shown')==='1'||Date.now()<Number(ls.get('push_prompt_snooze')||0))return
-      if(state==='default'||state==='prompt'||String(state).startsWith('prompt-')||state==='unknown'){ls.set('push_prompt_shown','1');setPushPrompt(true)}
+    readNotificationPermission().then(v=>{
+      if(!v)return
+      if(v.needsSettings){if(ls.get('push_denied_seen')!=='1')setPushDeniedHelp(true);return}
+      if(shouldAskForNotifications({verdict:v,dismissed:ls.get('push_prompt_dismissed')==='1',shown:ls.get('push_prompt_shown')==='1',snoozeUntil:Number(ls.get('push_prompt_snooze')||0)})){ls.set('push_prompt_shown','1');setPushPrompt(true)}
     }).catch(()=>{})
   }
 
@@ -1615,9 +1631,11 @@ export default function SuperApp({theme,setTheme}){
         if(r.ok){const detail=await ensurePermission();if(!detail.ok)r={...detail,ok:false};else r={...r,msg:'تم تفعيل إشعارات رفيق بنجاح. '+detail.msg}}
       }else r=await enablePush(VAPID_KEY)
       setPushStatus(r.msg||'')
-      const state=await getNotificationPermissionState()
-      if(r.ok&&state==='granted'){setPushPrompt(false);ls.set('push_prompt_dismissed','1');if(isNative())autoScheduleStartupReminders().catch(()=>{})}
-      else if(state==='denied'){setPushPrompt(false);ls.set('push_prompt_dismissed','1');if(ls.get('push_denied_seen')!=='1'){ls.set('push_denied_seen','1');setPushDeniedHelp(true)}}
+      // The banner is about the permission, not about the push token: a granted permission closes it
+      // even when the server token failed, or the same request keeps coming back from the top.
+      const v=await readNotificationPermission().catch(()=>null)
+      if(v?.granted){setPushPrompt(false);ls.set('push_prompt_dismissed','1');announceNotificationPermission();if(isNative())autoScheduleStartupReminders().catch(()=>{})}
+      else if(v?.needsSettings){setPushPrompt(false);ls.set('push_prompt_dismissed','1');if(ls.get('push_denied_seen')!=='1'){ls.set('push_denied_seen','1');setPushDeniedHelp(true)}}
     }catch(e){setPushStatus('تعذر تفعيل الإشعارات: '+(e?.message||'حاول مرة أخرى.'))}
     finally{setPushBusy(false)}
   }
@@ -1771,7 +1789,7 @@ export default function SuperApp({theme,setTheme}){
       <button type="button" aria-label="إغلاق" onClick={()=>setLiveNotice(null)} className="shrink-0 rounded-lg p-1 text-slate-400"><X size={15}/></button>
     </div>}
 
-    {pushPrompt&&!themeIntro&&tab==='home'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+    {pushPrompt&&pushAllowed&&!themeIntro&&tab==='worship'&&<div className="mb-4 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
       <h3 className="mb-1 flex items-center gap-2 font-bold"><Bell size={17} className="text-emerald"/>خليك على علم — من غير ما تفتح رفيق</h3>
       <p className="mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{HEALTH_FEATURES?'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، وتذكيرات الأدوية والتطعيمات، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.':'الإشعارات هي اللي بتوصلك وانت مش فاتح التطبيق: تنبيه الصلاة، أذكار الصباح والمساء، وتذكير صيام بكرة، ولو نزل تحديث جديد. مش هتوصلك إعلانات ولا رسائل تقولك «افتح التطبيق»، وكل نوع تقدر تقفله لوحده من حسابي.'}</p>
       <div className="flex gap-2">
@@ -1781,7 +1799,7 @@ export default function SuperApp({theme,setTheme}){
       {pushStatus&&<p role="status" className="mt-2 text-xs font-semibold leading-5 text-brand dark:text-mint">{pushStatus}</p>}
     </div>}
 
-    {pushDeniedHelp&&!themeIntro&&tab==='home'&&<div className="mb-4 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-xs leading-6 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
+    {pushDeniedHelp&&!themeIntro&&tab==='worship'&&<div className="mb-4 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-xs leading-6 text-amber-950 dark:border-amber-700/60 dark:bg-amber-950/30 dark:text-amber-200">
       <div className="flex items-start justify-between gap-2">
         <p className="font-bold">الإشعارات مقفولة على موبايلك</p>
         <button onClick={()=>{setPushDeniedHelp(false);ls.set('push_denied_seen','1')}}><X size={15}/></button>

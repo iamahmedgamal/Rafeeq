@@ -28,7 +28,11 @@ test('the thenable trap is real: awaiting a Capacitor-style proxy never settles'
 test('notification card: real Android state and one-tap fixes, with no test buttons on the card', () => {
   const card = read('src/components/NotificationHealth.jsx')
   // What the card is for: the real Android state and a fix for each broken link.
-  for (const s of ['openNotificationSettings', 'openExactAlarmSettings', 'getDeviceNotificationInfo']) assert.ok(card.includes(s), s)
+  for (const s of ['openNotificationSettings', 'openExactAlarmSettings']) assert.ok(card.includes(s), s)
+  // 9 Dec: the device chain is read once, in the shared verdict, so the card cannot pair a red chip with
+  // a green summary. The card still shows the real Android state - it just reads it from there.
+  assert.ok(card.includes('readNotificationPermission'), 'the card reads the one verdict')
+  assert.ok(read('src/utils/permissionTruth.js').includes('getDeviceNotificationInfo'), 'the verdict reads the device chain')
   // The ordinary test notification remains available from the notification sheet; the instant test and
   // diagnostics dump were removed. The instant test no longer exists anywhere.
   assert.ok(!card.includes('instantNotification'), 'the instant test is still on the card')
