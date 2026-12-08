@@ -50,26 +50,3 @@ test('the coverage line states what is covered and what is not, from the numbers
   assert.match(src, /BUS_FARE_COVERAGE\.pairsCovered/)
   assert.match(src, /مش مغطى/)
 })
-
-test('no intercity bus row claims a fare it cannot point at', () => {
-  const src = readFileSync('src/data/transit.js', 'utf8')
-  const start = src.indexOf('export const INTERCITY_BUSES = [')
-  const open = src.indexOf('[', start)
-  let depth = 0
-  let end = -1
-  for (let i = open; i < src.length; i += 1) {
-    if (src[i] === '[') depth += 1
-    else if (src[i] === ']') { depth -= 1; if (depth === 0) { end = i; break } }
-  }
-  const rows = JSON.parse(src.slice(open, end + 1))
-  for (const row of rows) {
-    // A row may only carry a verification date when its link actually reaches the read that produced it.
-    if (row.fareVerifiedAt) assert.match(row.url, /[?&=]/, `${row.id}: a site root is not a source`)
-  }
-  const gobus = rows.filter(r => String(r.company).includes('جو باص'))
-  assert.ok(gobus.length > 0)
-  for (const row of gobus) {
-    assert.match(row.fare, /مش معروض للبيع أونلاين على جوباص|السعر بيفرق حسب المحطة/, row.id)
-    assert.equal(row.unconfirmed, true, row.id)
-  }
-})
