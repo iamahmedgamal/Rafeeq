@@ -3,7 +3,7 @@ import { Search } from 'lucide-react'
 import { BUILTIN } from '../data/services.js'
 import MAP from '../data/serviceSourceMap.js'
 import { dmy } from '../utils/dateFormat.js'
-import { hostOf } from '../utils/officialLinks.js'
+import { hostOf, catalogueName } from '../utils/officialLinks.js'
 import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
 
 // Every source the app holds, in one place. The service screens show the papers, the fees and one link to the
@@ -63,14 +63,17 @@ export default function SourcesPage({ lang = 'ar' }) {
     const hay = [row.name, row.page ? hostOf(row.page.url) : '', ...row.hosts, ...row.lines.map(l => l.text), ...row.fees.map(f => f.label + ' ' + f.url), row.note].join(' ').toLowerCase()
     return hay.includes(term)
   }) : rows
-  const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, pages: a.pages + (r.page ? 1 : 0) }), { lines: 0, fees: 0, pages: 0 })
+  // A page on the portal or the service-centre directory is not the body's own page, so it is counted apart
+  // and named for what it is on its row, the same way the service screen names it.
+  const isCataloguePage = r => !!(r.page && catalogueName(hostOf(r.page.url)))
+  const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, bodyPages: a.bodyPages + (r.page && !isCataloguePage(r) ? 1 : 0), cataloguePages: a.cataloguePages + (isCataloguePage(r) ? 1 : 0) }), { lines: 0, fees: 0, bodyPages: 0, cataloguePages: 0 })
   return <div className="space-y-3 text-xs leading-7 text-slate-600 dark:text-slate-300">
     <p className="rounded-2xl bg-mint-wash/60 p-3 font-bold text-nile dark:bg-brand/15 dark:text-mint">
       {en ? 'Every source behind every line, in one place.' : 'كل مصدر وراء كل سطر، في مكان واحد.'}
     </p>
     <p data-testid="sources-totals">
-      {en ? `${totals.pages} services with a published page · ${totals.lines} document lines sourced · ${totals.fees} fees with a page or a date`
-        : `${totals.pages} خدمة ليها صفحة منشورة · ${totals.lines} سطر موثّق · ${totals.fees} رسم ليه صفحة أو تاريخ`}
+      {en ? `${totals.bodyPages} services with a page on the body's own site · ${totals.cataloguePages} with a page on a portal or a directory only · ${totals.lines} document lines sourced · ${totals.fees} fees with a page or a date`
+        : `${totals.bodyPages} خدمة ليها صفحة على موقع الجهة · ${totals.cataloguePages} صفحتها على بوابة أو دليل بس · ${totals.lines} سطر موثّق · ${totals.fees} رسم ليه صفحة أو تاريخ`}
     </p>
     <label className="flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2">
       <Search size={15} aria-hidden="true" />
@@ -89,7 +92,7 @@ export default function SourcesPage({ lang = 'ar' }) {
             {row.page
               ? <p data-testid="sources-page-line">
                   <a href={row.page.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{String(row.page.title || hostOf(row.page.url))}</a>
-                  {' · '}<bdi dir="ltr">{hostOf(row.page.url)}</bdi>
+                  {' · '}{isCataloguePage(row) ? <>{catalogueName(hostOf(row.page.url))} (<bdi dir="ltr">{hostOf(row.page.url)}</bdi>)</> : <bdi dir="ltr">{hostOf(row.page.url)}</bdi>}
                   {' · '}{isDate(row.page.readDate) ? (en ? 'read ' : 'اتقرأت ') + dmy(row.page.readDate) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
                 </p>
               : <p data-testid="sources-no-page" className="text-amber-800 dark:text-amber-200">{en ? 'No published page for this service.' : 'مفيش صفحة منشورة للخدمة دي.'}</p>}

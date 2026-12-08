@@ -36,9 +36,12 @@ test('the merged-references link is gone, because every source is already on the
   assert.ok(!page.includes('جميع المصادر والمراجع المدمجة'))
 })
 
-test('the honest totals stay at the top, above the search field', () => {
+test('the honest totals stay at the top, above the search field, and count the portal pages apart', () => {
   assert.ok(page.indexOf('sources-totals') > -1 && page.indexOf('sources-totals') < page.indexOf('sources-search'), 'the numbers come first')
-  assert.ok(page.includes('خدمة ليها صفحة منشورة') && page.includes('سطر موثّق') && page.includes('رسم ليه صفحة أو تاريخ'), 'and they say what they count')
+  assert.ok(page.includes('خدمة ليها صفحة على موقع الجهة') && page.includes('صفحتها على بوابة أو دليل بس') && page.includes('سطر موثّق') && page.includes('رسم ليه صفحة أو تاريخ'), 'and they say what they count')
+  assert.ok(!page.includes('totals.pages'), 'no single number that counts a directory page as a service page')
+  assert.match(page, /bodyPages: a\.bodyPages \+ \(r\.page && !isCataloguePage\(r\) \? 1 : 0\)/, 'the two counts come from the page host, not from the row')
+  assert.match(page, /catalogueName\(hostOf\(row\.page\.url\)\)/, 'and the row names the portal or the directory instead of showing only its host')
 })
 
 test('a service marked noPage never renders a link, even when its record carries a URL', () => {

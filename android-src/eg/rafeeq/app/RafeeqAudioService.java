@@ -24,6 +24,8 @@ import java.util.Map;
 public class RafeeqAudioService extends Service {
   public static final String CH_ID = "rafeeq_media_playback";
   public static final int NOTIF_ID = 9901;
+  // Where the recitation written down for a restart is kept.
+  private static final String RESUME_KEY = "state";
   public static final String ACT_PLAY = "eg.rafeeq.app.AUDIO_PLAY";
   public static final String ACT_PAUSE = "eg.rafeeq.app.AUDIO_PAUSE";
   static final String ACT_RADIO_STATE = "eg.rafeeq.app.RADIO_STATE";
@@ -106,6 +108,10 @@ public class RafeeqAudioService extends Service {
   }
   private ArrayList<QueueItem> queue = new ArrayList<>();
   private int queueIndex = 0;
+  // The recitation written down while it plays, so a service the system killed comes back on the same ayah at the
+  // same second instead of leaving the phone silent. PlaybackResume owns the format and the rules for resuming.
+  private android.content.SharedPreferences resumePrefs;
+  private int pendingSeekMs = 0;
   // The next track, prepared while this one plays and handed to the platform as its successor, so the recitation
   // runs on without the gap a fresh prepare leaves. Every failure falls back to the plain per-track start.
   private MediaPlayer armedNext;
@@ -183,6 +189,7 @@ public class RafeeqAudioService extends Service {
   public void onCreate() {
     super.onCreate();
     instance = this;
+    resumePrefs = getSharedPreferences("rafeeq_playback_resume", MODE_PRIVATE);
     audioManager = (AudioManager) getSystemService(AUDIO_SERVICE);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       NotificationChannel ch = new NotificationChannel(CH_ID, "تشغيل الصوت والراديو", NotificationManager.IMPORTANCE_LOW);
@@ -214,7 +221,12 @@ public class RafeeqAudioService extends Service {
 
   @Override
   public int onStartCommand(Intent intent, int flags, int startId) {
-    if (intent == null) return START_NOT_STICKY;
+    if (intent == null) {
+      // The system killed the app while it was playing and restarted the service with nothing attached. A recitation
+      // that dies with the screen off is the case a listener in a car hits, so it is picked up where it stopped
+      // instead of leaving the phone silent.
+      return restoreResume() ? START_STICKY : START_NOT_STICKY;
+    }
     String action = intent.getAction();
     if (ACT_STOP.equals(action)) {
       shutdownService();
@@ -405,11 +417,19 @@ public class RafeeqAudioService extends Service {
         handler.removeCallbacks(prepareTimeout);
         preparing = false;
         retryCount = 0; // a stream that played counts as healthy: later drops get a fresh set of retries
+        // A recitation the system interrupted resumes at the second it stopped, not at the start of the ayah.
+        if (pendingSeekMs > 0) {
+          try { mp.seekTo(pendingSeekMs); } catch (Exception e) { trace("seek:" + e.getClass().getSimpleName()); }
+          pendingSeekMs = 0;
+        }
         try { mp.start(); } catch (IllegalStateException error) { handleStreamFailure(); return; }
         isPlaying = true;
         if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.removeCallbacks(progressWatchdog); handler.postDelayed(progressWatchdog, 4000); }
         updateSessionState();
         showNotification();
+        persistResume();
+        handler.removeCallbacks(resumeTick);
+        handler.postDelayed(resumeTick, 10000);
         if (!liveStream) {
           publishPlayback("playing");
           armNext();
@@ -664,6 +684,7 @@ public class RafeeqAudioService extends Service {
     updateSessionState();
     showNotification();
     publishPlayback("playing");
+    persistResume();
     // Released just after the hand-over, or on the next teardown if that comes first: releasing the outgoing player
     // inside the completion callback can cut the first moment of the incoming one on some devices.
     retiring.retire(old, 600);
@@ -705,6 +726,8 @@ public class RafeeqAudioService extends Service {
     if (!liveStream) publishPlayback("paused");
     updateSessionState();
     showNotification();
+    // Nothing is audible now, so nothing should come back if the system takes the process.
+    persistResume();
   }
 
   private void resumePlayback() {
@@ -722,6 +745,9 @@ public class RafeeqAudioService extends Service {
     }
     updateSessionState();
     showNotification();
+    persistResume();
+    handler.removeCallbacks(resumeTick);
+    if (isPlaying) handler.postDelayed(resumeTick, 10000);
   }
 
   private void stopPlayer() {
@@ -753,7 +779,74 @@ public class RafeeqAudioService extends Service {
     }
   }
 
+  // The recitation is written down while it plays and cleared the moment it stops being audible, so what comes back
+  // after the system kills the app is a recitation that was actually playing, never a stale one.
+  private void persistResume() {
+    if (resumePrefs == null) return;
+    try {
+      if (liveStream || queue.isEmpty() || !isPlaying || player == null) { clearResume(); return; }
+      PlaybackResume.State state = new PlaybackResume.State();
+      state.index = queueIndex;
+      state.positionMs = player.getCurrentPosition();
+      state.title = curTitle;
+      state.artist = curArtist;
+      state.source = curSource;
+      for (QueueItem item : queue) state.queue.add(new PlaybackResume.Entry(item.url, item.title, item.meta, item.alts));
+      resumePrefs.edit().putString(RESUME_KEY, PlaybackResume.encode(state)).apply();
+    } catch (Exception e) {
+      trace("resume_write:" + e.getClass().getSimpleName());
+    }
+  }
+
+  private void clearResume() {
+    if (resumePrefs == null) return;
+    try { resumePrefs.edit().remove(RESUME_KEY).apply(); } catch (Exception e) { trace("resume_clear:" + e.getClass().getSimpleName()); }
+  }
+
+  // Position moves while it plays and nothing else writes it down, so it is saved on a slow tick as well as on every
+  // state change: a recitation killed mid-ayah comes back inside ten seconds of where it was.
+  private final Runnable resumeTick = new Runnable() {
+    @Override public void run() {
+      if (!isPlaying) return;
+      persistResume();
+      handler.postDelayed(this, 10000);
+    }
+  };
+
+  // Picks the recitation back up after the system killed the app. False when there was nothing worth resuming, and
+  // then the service is not sticky and simply goes away.
+  private boolean restoreResume() {
+    if (resumePrefs == null) return false;
+    PlaybackResume.State state;
+    try { state = PlaybackResume.decode(resumePrefs.getString(RESUME_KEY, "")); }
+    catch (Exception e) { trace("resume_read:" + e.getClass().getSimpleName()); return false; }
+    if (!PlaybackResume.shouldResume(state)) return false;
+    ArrayList<QueueItem> restored = new ArrayList<>();
+    for (PlaybackResume.Entry entry : state.queue) restored.add(new QueueItem(entry.url, entry.title, entry.alts, entry.meta));
+    queue = restored;
+    queueIndex = state.index;
+    QueueItem item = queue.get(queueIndex);
+    curUrl = item.url;
+    curTitle = state.title.isEmpty() ? item.title : state.title;
+    if (!state.artist.isEmpty()) curArtist = state.artist;
+    curSource = state.source;
+    alternatives = new ArrayList<>(item.alts);
+    liveStream = false;
+    pausedByFocusLoss = false;
+    retryCount = 0;
+    preparing = true;
+    // Applied once the entry is prepared: seeking before it is ready is a no-op.
+    pendingSeekMs = state.positionMs;
+    trace("resume_restore:" + queueIndex + "/" + queue.size());
+    publishRadio("idle");
+    updateSessionState();
+    showNotification();
+    startUrl(curUrl);
+    return true;
+  }
+
   private void shutdownService() {
+    clearResume();
     stopPlayer();
     // The page stops showing the recitation as playing, whatever stopped it.
     publishPlayback("stopped");
@@ -913,6 +1006,8 @@ public class RafeeqAudioService extends Service {
   @Override
   public void onDestroy() {
     instance = null;
+    // Written before the player goes, so a service the system tears down while it plays still comes back.
+    persistResume();
     stopPlayer();
     if (!"failed".equals(radioStatus)) publishRadio("idle");
     if (noisyReceiver != null) {

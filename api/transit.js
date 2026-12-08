@@ -9,6 +9,7 @@ export const ALLOWED_REPORT_REASONS = new Set([
   'fare_change',
   'cancelled',
   'stops_changed',
+  'stop_wrong_place',
   'outdated'
 ])
 
@@ -196,8 +197,8 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'سبب البلاغ غير صالح' })
     }
     const proposedText = String(proposed || '').trim().slice(0, 200)
-    if ((reason === 'fare_change' || reason === 'stops_changed') && !proposedText) {
-      return res.status(400).json({ error: 'اكتب الأجرة أو المسار الصحيح في رأيك' })
+    if ((reason === 'fare_change' || reason === 'stops_changed' || reason === 'stop_wrong_place') && !proposedText) {
+      return res.status(400).json({ error: reason === 'stop_wrong_place' ? 'اكتب المكان الصح للمحطة أو الموقف' : 'اكتب الأجرة أو المسار الصحيح في رأيك' })
     }
     const reportId = reportDocId(routeId, version, user.uid)
     if (await exists(`transitReports/${encodeURIComponent(reportId)}`)) {

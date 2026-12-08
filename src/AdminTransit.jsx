@@ -6,7 +6,7 @@ import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
 import { adminApi } from './admin/api'
 import { Button, PageHeader } from './admin/ui'
 import { useEffect, useState,useRef } from 'react'
-import { collection, getDocsFromServer, limit, orderBy, query,startAfter } from 'firebase/firestore'
+import { collection, doc, getDocsFromServer, limit, orderBy, query, serverTimestamp, startAfter, updateDoc } from 'firebase/firestore'
 import { db } from './firebase'
 import { ROUTE_STATUSES, REPORT_REASONS, REPORT_STATUSES, canApplyReport, fareEvidenceValid, proposalValue, promoteBlockedReason } from './utils/transitModeration'
 
@@ -18,6 +18,7 @@ const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:bor
 export default function AdminTransit({go,publishedBuild}) {
   const [routes, setRoutes] = useState([])
   const [reports, setReports] = useState([])
+  const [stops, setStops] = useState([])
   const [fareEvidence, setFareEvidence] = useState({})
   const [loadState, setLoadState] = useState('loading')
   const [reviewing, setReviewing] = useState('')
@@ -25,14 +26,14 @@ export default function AdminTransit({go,publishedBuild}) {
   const [proposal,setProposal]=useState(null),[reviewError,setReviewError]=useState('')
   const [promoteDecision,setPromoteDecision]=useState(null)
   const reviewLock=useRef(false),readLocks=useRef({}),readEpoch=useRef({}),mounted=useRef(true)
-  const [pages,setPages]=useState({routes:{state:'idle'},reports:{state:'idle'}}),[routeSearch,setRouteSearch]=useState(''),[reportSearch,setReportSearch]=useState('')
+  const [pages,setPages]=useState({routes:{state:'idle'},reports:{state:'idle'},stops:{state:'idle'}}),[routeSearch,setRouteSearch]=useState(''),[reportSearch,setReportSearch]=useState('')
   const [reportEvidence,setReportEvidence]=useState({}),[reportDecision,setReportDecision]=useState(null),[reportError,setReportError]=useState('')
 
   const loadPage=async(key,append=false)=>{
     if(readLocks.current[key])return
     readLocks.current[key]=true
     const ticket=(readEpoch.current[key]||0)+1;readEpoch.current[key]=ticket
-    const name=key==='routes'?'transitRoutes':'transitReports',size=key==='routes'?50:40,setRows=key==='routes'?setRoutes:setReports
+    const name=key==='routes'?'transitRoutes':key==='stops'?'transitStops':'transitReports',size=key==='routes'?50:40,setRows=key==='routes'?setRoutes:key==='stops'?setStops:setReports
     setPages(old=>({...old,[key]:{...old[key],state:'loading'}}))
     try{
       const snapshot=await getDocsFromServer(query(collection(db,name),orderBy('__name__'),...(append&&pages[key].cursor?[startAfter(pages[key].cursor)]:[]),limit(size+1))),page=snapshot.docs.slice(0,size)
@@ -42,7 +43,7 @@ export default function AdminTransit({go,publishedBuild}) {
     }catch{if(mounted.current&&readEpoch.current[key]===ticket)setPages(old=>({...old,[key]:{...old[key],state:'error'}}))}
     finally{readLocks.current[key]=false}
   }
-  const load=async()=>{setLoadState('loading');await Promise.all([loadPage('routes'),loadPage('reports')]);if(mounted.current)setLoadState('ready')}
+  const load=async()=>{setLoadState('loading');await Promise.all([loadPage('routes'),loadPage('reports'),loadPage('stops')]);if(mounted.current)setLoadState('ready')}
   useEffect(()=>{mounted.current=true;load();return()=>{mounted.current=false;readEpoch.current.routes++;readEpoch.current.reports++}},[]) // eslint-disable-line react-hooks/exhaustive-deps
   useAdminDraftProtection(!!proposal||!!reportDecision,!!reviewing)
 
@@ -87,6 +88,20 @@ export default function AdminTransit({go,publishedBuild}) {
     finally { setReviewing('');reviewLock.current=false }
   }
 
+
+  // A stop suggestion is closed, not applied: the rider's words stay as written, and the fix itself is a
+  // manual edit to the stop record, so nothing here can change what the screens read.
+  const decideStop = async (row, status) => {
+    if (reviewLock.current) return
+    reviewLock.current = true
+    setReviewing(row.id); setReviewError(''); setReviewMsg('')
+    try {
+      await updateDoc(doc(db, 'transitStops', row.id), { status, reviewedAt: serverTimestamp() })
+      setReviewMsg(status === 'reviewed' ? 'اتقفل اقتراح الموقف بعد المراجعة. نص الراكب زي ما هو.' : 'اترفض اقتراح الموقف من غير أي تغيير في البيانات المعروضة.')
+      await load()
+    } catch (error) { setReviewError(error.message || 'تعذر حفظ قرار اقتراح الموقف.') }
+    finally { setReviewing(''); reviewLock.current = false }
+  }
 
   const decideReport = async (decision) => {
     if(reviewLock.current)return;reviewLock.current=true
@@ -164,6 +179,30 @@ export default function AdminTransit({go,publishedBuild}) {
       </div>
 
       <ConfirmModal open={!!reportDecision} title={reportDecision?.kind==='apply'?'تطبيق تصحيح من بلاغ: '+(reportDecision?.report.routeName||''):'رفض بلاغ: '+(reportDecision?.report.routeName||'')} message={reportDecision?`البلاغ: ${reportDecision.report.id}. ${REPORT_REASONS.find(x=>x.id===reportDecision.report.reason)?.label||reportDecision.report.reason}. ${reportDecision.kind==='apply'?'هيظهر للمستخدمين بعد الحفظ: '+(reportDecision.field==='fare'?`أجرة «${reportDecision.value}» مع مراجعة مصدرها «${reportEvidence[reportDecision.report.id]||''}»`:`محطات «${(reportDecision.value||[]).join(' · ')}»`)+'. أي تغيير في بيانات الخط من حد تاني هيوقف القرار.':'الخط مش هيتغير، والبلاغ هيتقفل كمرفوض.'}`:''} confirmDisabled={!!reviewing||!!reportError} cancelDisabled={!!reviewing} error={reportError} onCancel={()=>{if(!reviewing)setReportDecision(null)}} onConfirm={()=>decideReport(reportDecision)}/>
+      <div className={card + ' space-y-2'}>
+        <h3 className="text-sm font-bold" title="مواقف ومحطات قال الراكب إنها ناقصة، مع مكانها. القرار هنا بيقفل الاقتراح بس، ومش بيغيّر البيانات المعروضة.">اقتراحات المحطات والمواقف ({loadedCount(pages.stops,stops.length)})</h3>
+        {pages.stops.state==='loading'&&<p role="status">لسه ما اتقرأتش: اقتراحات المحطات.</p>}
+        {pages.stops.state==='error'&&<p role="alert">قراءة اقتراحات المحطات فشلت. القرارات مقفولة لحد تحديث ناجح.</p>}
+        <Button disabled={!!reviewing||pages.stops.state==='loading'} onClick={()=>loadPage('stops')}>تحديث اقتراحات المحطات</Button>
+        {pages.stops.state==='ready'&&!stops.length&&<p>مفيش اقتراحات محطات في السجلات المحمّلة.</p>}
+        {stops.map(row => (
+          <div key={row.id} className="space-y-1.5 rounded-xl border border-slate-200 p-3 text-xs dark:border-night-line">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-bold">{row.name}{row.line?` · ${row.line}`:''}</span>
+              <span className="font-bold">{row.status==='reviewed'?'اتراجع':row.status==='rejected'?'مرفوض':'مستني مراجعة'}</span>
+            </div>
+            <p className="font-semibold">المكان: {row.place}</p>
+            {row.note&&<p className="text-slate-600 dark:text-slate-300">{row.note}</p>}
+            <p className="text-slate-500 dark:text-slate-400">{row.mode||''}{row.createdAt?.seconds?` · ${new Date(row.createdAt.seconds*1000).toISOString().slice(0,10)}`:''}</p>
+            {(row.status||'unconfirmed')==='unconfirmed'&&<div className="flex flex-wrap gap-1.5">
+              <button disabled={!!reviewing||pages.stops.state!=='ready'} onClick={()=>decideStop(row,'reviewed')} className="rounded-lg bg-brand px-2.5 py-1 font-bold text-white">اتراجع واتقفل</button>
+              <button disabled={!!reviewing||pages.stops.state!=='ready'} onClick={()=>decideStop(row,'rejected')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700">مرفوض</button>
+            </div>}
+          </div>
+        ))}
+        {pages.stops.more&&<Button disabled={!!reviewing||pages.stops.state!=='ready'} onClick={()=>loadPage('stops',true)}>تحميل اقتراحات أكتر</Button>}
+      </div>
+
       <div className={card + ' space-y-2'}>
         <h3 className="text-sm font-bold" title="ترتيب ثابت بالهوية. 40 سجل في الدفعة، البحث في المحمّل فقط، مش عدد البلاغات الكلي.">بلاغات الخطوط ({loadedCount(pages.reports,reports.length)})</h3>
         <label className="grid gap-1 text-xs">بحث البلاغات المحمّلة<input aria-label="بحث البلاغات المحمّلة" className="rounded-xl border p-2 dark:bg-night" value={reportSearch} onChange={e=>setReportSearch(e.target.value)}/></label>

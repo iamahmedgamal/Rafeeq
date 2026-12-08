@@ -108,9 +108,13 @@ export default function AdminHijri() {
       <Card title="الفحص الليلي">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <p>
-            {!watch ? 'حالة الفحص مش مقروءة من الخادم.' : watch.enabled === false ? 'الفحص الليلي متوقف من هنا، فمفيش بيان بيتقرا.' : 'الفحص الليلي شغال كل عشرين دقيقة في نافذة الليل.'}
-            {' '}
-            {watch?.lastRunAt ? `آخر فحص: ${dmyTime(new Date(watch.lastRunAt))}.` : 'لسه مفيش فحص مسجل.'}
+            {!watch ? 'حالة الفحص مش مقروءة من الخادم. حدّث الصفحة.' : (
+              <>
+                {watch.enabled === false ? 'الفحص الليلي متوقف من هنا، فمفيش بيان بيتقرا.' : 'الفحص الليلي شغال كل عشرين دقيقة في نافذة الليل.'}
+                {' '}
+                {watch.lastRunAt ? `آخر فحص: ${dmyTime(new Date(watch.lastRunAt))}.` : 'لسه مفيش فحص مسجل.'}
+              </>
+            )}
           </p>
           <Button disabled={busy || !watch} onClick={toggleWatch}>{watch?.enabled === false ? 'تشغيل الفحص' : 'إيقاف الفحص'}</Button>
         </div>

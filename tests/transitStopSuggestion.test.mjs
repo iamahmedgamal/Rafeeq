@@ -1,0 +1,72 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+
+const src=rel=>fs.readFileSync(new URL(`../${rel}`,import.meta.url),'utf8')
+
+const between=(text,start,end)=>{const a=text.indexOf(start);assert.notEqual(a,-1,`missing: ${start}`);const b=text.indexOf(end,a+start.length);return text.slice(a,b===-1?undefined:b)}
+
+const form=()=>src('src/components/CommunityTransit.jsx')
+const rules=()=>src('firestore.rules')
+const admin=()=>src('src/AdminTransit.jsx')
+
+// A rider who knows a stop exists where we do not list it needs somewhere to say so. That somewhere is a
+// record a reviewer reads, not a change to what everyone else sees.
+
+test('the form offers a whole line or a single stop, and it starts on a line',()=>{
+  const s=form()
+  assert.match(s,/const \[entry, setEntry\] = useState\('line'\)/,'a line is the default, so nothing changes for the usual report')
+  assert.ok(s.includes('أضف خط كامل'),'the line entry is offered')
+  assert.ok(s.includes('أضف محطة هنا'),'the stop entry is offered')
+  assert.match(s,/onSubmit=\{entry === 'line' \? submitRoute : submitStop\}/,'the one form submits whichever the rider picked')
+})
+
+test('each entry shows only its own fields',()=>{
+  const s=form()
+  assert.match(s,/\{entry === 'line' && <>/)
+  assert.match(s,/\{entry === 'stop' && <>/)
+  assert.ok(s.includes('ابعت اقتراح المحطة'),'the stop entry names what the button sends')
+})
+
+test('a stop suggestion goes to transitStops and never to the line records',()=>{
+  const body=between(form(),'const submitStop = async e => {','const submitRoute')
+  assert.ok(body.includes("addDoc(collection(db, 'transitStops')"),'the suggestion lands in its own collection')
+  assert.ok(body.includes("status: 'unconfirmed'"),'it arrives unconfirmed, so it cannot be shown as fact')
+  assert.ok(body.includes('createdBy: u.uid'),'it carries who sent it')
+  assert.ok(!body.includes('transitRoutes'),'a stop suggestion never writes a route record')
+  assert.ok(!body.includes('transitReports'),'and it is not filed as a line report')
+})
+
+test('the rule lets a signed-in rider create an unconfirmed suggestion in their own name',()=>{
+  const block=between(rules(),'match /transitStops/{sid} {','match /transitVotes')
+  assert.match(block,/allow create: if signedIn\(\)/)
+  assert.match(block,/request\.resource\.data\.status == 'unconfirmed'/)
+  assert.match(block,/request\.resource\.data\.createdBy == request\.auth\.uid/)
+  assert.match(block,/keys\(\)\.hasOnly\(\[[^\]]*'name'[^\]]*'status'[^\]]*\]\)/,'only the known fields are accepted')
+  assert.ok(!/allow create: if true/.test(block))
+})
+
+test('the rule lets a reviewer close a suggestion without rewriting the rider words',()=>{
+  const block=between(rules(),'match /transitStops/{sid} {','match /transitVotes')
+  assert.match(block,/allow read: if can\('catalog'\)/,'riders never read the queue')
+  assert.match(block,/allow update: if can\('catalog'\)/)
+  assert.match(block,/request\.resource\.data\.status in \['reviewed', 'rejected'\]/,'a reviewer closes it, that is all')
+  assert.match(block,/request\.resource\.data\.name == resource\.data\.name/)
+  assert.match(block,/request\.resource\.data\.place == resource\.data\.place/)
+  assert.match(block,/request\.resource\.data\.createdBy == resource\.data\.createdBy/)
+  assert.match(block,/allow delete: if can\('catalog'\)/)
+})
+
+test('a reviewer sees the suggestions in AdminTransit, beside the reports',()=>{
+  const s=admin()
+  assert.ok(s.includes("'transitStops'"),'the admin list reads the suggestion collection')
+  assert.ok(s.includes('اقتراحات المحطات والمواقف'),'the card is named for what it holds')
+  assert.match(s,/await Promise\.all\(\[loadPage\('routes'\),loadPage\('reports'\),loadPage\('stops'\)\]\)/,'it loads with the rest of the page')
+})
+
+test('closing a suggestion changes its status only',()=>{
+  const body=between(admin(),'const decideStop = async (row, status) => {','const decideReport')
+  assert.ok(body.includes("updateDoc(doc(db, 'transitStops', row.id), { status, reviewedAt: serverTimestamp() })"),'the write is the decision, nothing else')
+  assert.ok(!/\bname:/.test(body),'the rider name is never rewritten here')
+  assert.ok(!/\bplace:/.test(body),'nor the place they gave')
+})

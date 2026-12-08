@@ -1813,6 +1813,7 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
   // إيقاف used to throw the audio away, so the next press rebuilt the surah from its first file and the
   // isti'adha and basmala played a second time. Pausing keeps the position and the same button picks it up.
   const [paused,setPaused]=useState(()=>{const st=playerState();return !!st.paused&&st.source==='listen'})
+  const [listenOpen,setListenOpen]=useState(false)
   useEffect(()=>subscribePlayer(st=>{setOn(!!st.playing&&st.source==='listen');setPaused(!!st.paused&&st.source==='listen')}),[])
   const goRef=useRef(null)
   const urlsFor=(r,n)=>surahAudioUrls(r,n)
@@ -1839,8 +1840,16 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
   const stop=()=>stopRecitation()
   const btn=listenButtonState({playing:on,paused})
   const press=()=>{ if(btn.action==='pause')pauseRecitation(); else if(btn.action==='resume')resumeRecitation(); else go(sura) }
-  return <div className="mb-3 rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3 text-center">
-    <h3 className="text-base font-extrabold">{en ? 'Listen to Quran Recitations' : 'استماع للقرآن بدون فتح المصحف'}</h3>
+  // Listening is a thing you come to, not the first thing the Quran tab should offer: the reader opens the screen to
+  // read. The block folds behind its own name, and it opens itself whenever a recitation is running, so a person who
+  // is listening never has to open it to find pause.
+  const listenExpanded=listenOpen||on||paused
+  return <div className="mb-3 rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2">
+    <button type="button" onClick={()=>setListenOpen(v=>!v)} aria-expanded={listenExpanded} className="flex min-h-11 w-full items-center justify-between gap-2 text-start">
+      <span className="text-base font-extrabold">{en ? 'Listen to Quran Recitations' : 'استماع للقرآن بدون فتح المصحف'}</span>
+      <ChevronDown size={18} className={'shrink-0 text-slate-400'+(listenExpanded?' rotate-180':'')} aria-hidden="true"/>
+    </button>
+    {listenExpanded&&<div className="mt-3 space-y-3 text-center">
     <p className="text-xs text-slate-500 dark:text-slate-400">اختر القارئ والسورة، وتنتقل للسورة التالية تلقائياً.</p>
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
       <select value={rec} onChange={e=>{setRec(e.target.value);if(on)go(sura,e.target.value);else{if(paused)stop();ls.set('rafeeq_listen_reciter',e.target.value)}}} className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
@@ -1856,6 +1865,7 @@ function SurahPlayer({lang='ar'}){ const en=lang==='en';
       <button type="button" onClick={()=>go(sura<114?sura+1:1)} className="rounded-xl bg-paper px-3 py-2 text-xs font-bold dark:bg-night">{en ? 'Next' : 'التالية'}</button>
     </div>
     {err&&<p className="text-xs font-semibold text-rose-600">{err}</p>}
+    </div>}
   </div>
 }
 

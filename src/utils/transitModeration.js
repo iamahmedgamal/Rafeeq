@@ -12,6 +12,7 @@ export const REPORT_REASONS = [
   { id: 'fare_change', label: 'تغيير في الأجرة / التعريفة' },
   { id: 'cancelled', label: 'الخط توقف أو اتلغى' },
   { id: 'stops_changed', label: 'تغيير في المحطات أو الوقفات' },
+  { id: 'stop_wrong_place', label: 'محطة أو موقف مكانه غلط' },
   { id: 'outdated', label: 'معلومات قديمة أو مشبوهة' }
 ]
 
@@ -63,6 +64,9 @@ export function proposalValue(reason, proposed) {
 export function canApplyReport(report, route) {
   if (!report) return { ok: false, reason: 'البلاغ مش محمّل' }
   if (report.status && report.status !== 'open') return { ok: false, reason: 'البلاغ اتقفل قبل كده' }
+  // A stop in the wrong place is corrected in the stop's own record, not by writing a field on the line,
+  // so the reviewer is told where the fix belongs instead of being told the report changes nothing.
+  if (report.reason === 'stop_wrong_place') return { ok: false, reason: 'بلاغ عن مكان محطة أو موقف: بيتصلح في سجل المحطة نفسه، والنص اللي الراكب كتبه هو مكانها الصح.' }
   const field = REPORT_FIELD[report.reason]
   if (!field) return { ok: false, reason: 'نوع البلاغ مش بيغيّر بيانات الخط' }
   const value = proposalValue(report.reason, report.proposed)

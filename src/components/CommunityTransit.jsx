@@ -92,6 +92,9 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
   const [lastActionMs, setLastActionMs] = useState(0)
   const [msg, setMsg] = useState('')
   const [form, setForm] = useState({ name: '', origin: '', destination: '', stops: '', fare: '', schedule: '', description: '', serviceClass: '' })
+  // Two different things can be missing: a whole line, or one stop or موقف we do not carry at all.
+  const [entry, setEntry] = useState('line')
+  const [stop, setStop] = useState({ name: '', line: '', place: '', note: '' })
 
   useEffect(() => {
     // Capped at 100 routes and paused while the app is in the background (free-tier reads).
@@ -185,9 +188,48 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       setForm({ name: '', origin: '', destination: '', stops: '', fare: '', schedule: '', description: '', serviceClass: '' })
       setLineNo('')
       setShowForm(false)
-      setMsg(isEn ? 'Route submitted as unconfirmed until community/admin verification.' : 'تمت إضافة الخط بحالة "غير مؤكد" لحين تأكيد المجتمع أو مراجعة الإدارة.')
+      setMsg(isEn ? 'Your suggestion is saved as unconfirmed. Every suggestion is reviewed, and the ones that hold up help other riders find the line.' : 'وصلنا اقتراحك واتحفظ بحالة «غير مؤكد». كل اقتراح بيتراجع، واللي بيتأكد منه بيساعد ركاب تانيين يلاقوا الخط صح.')
     } catch {
       setMsg(isEn ? 'Failed to save route. Check your connection.' : tx('ct-save-failed'))
+    }
+  }
+
+  // A stop we do not carry goes to its own store, unconfirmed, and only a reviewer changes its state.
+  // It never touches transitRoutes or the data the screens read, so a suggestion cannot change what riders see.
+  const submitStop = async e => {
+    e.preventDefault()
+    const name = stop.name.trim()
+    const place = stop.place.trim()
+    if (name.length < 2 || place.length < 3) {
+      setMsg(isEn ? 'Write the stop name and where it actually stands.' : 'اكتب اسم الموقف ومكانه الصح.')
+      return
+    }
+    if (!canSubmitTransitAction(lastActionMs, 30000)) {
+      setMsg(isEn ? 'Please wait 30 seconds before sending another suggestion' : 'انتظر 30 ثانية قبل ما تبعت اقتراح تاني')
+      return
+    }
+    try {
+      const u = await ensureAuth()
+      if (u.isAnonymous) {
+        setMsg(isEn ? 'Please sign in with Google first to suggest a stop.' : 'سجّل الدخول بحساب جوجل الأول عشان تقترح موقف.')
+        return
+      }
+      await addDoc(collection(db, 'transitStops'), {
+        name: name.slice(0, 120),
+        mode: selectedMode,
+        line: stop.line.trim().slice(0, 120),
+        place: place.slice(0, 200),
+        note: stop.note.trim().slice(0, 500),
+        status: 'unconfirmed',
+        createdBy: u.uid,
+        createdAt: serverTimestamp()
+      })
+      setLastActionMs(Date.now())
+      setStop({ name: '', line: '', place: '', note: '' })
+      setShowForm(false)
+      setMsg(isEn ? 'We have your stop suggestion. Every suggestion is reviewed, and the ones that hold up help other riders find the stop.' : 'وصلنا اقتراح الموقف. كل اقتراح بيتراجع، واللي بيتأكد منه بيساعد ركاب تانيين يلاقوا الموقف.')
+    } catch {
+      setMsg(isEn ? 'The suggestion was not sent. Try again.' : 'الاقتراح مابعتش. جرّب تاني.')
     }
   }
 
@@ -247,7 +289,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       setReportId(null)
       setReportNote('')
       setReportProposed('')
-      setMsg('تم إرسال البلاغ للمراجعة دون حذف البيانات السابقة.')
+      setMsg('وصلنا بلاغك، وكل بلاغ بيتراجع. البيانات المعروضة مش هتتغير لحد ما يتراجع، والتصحيح اللي يطلع صح بيساعد ركاب تانيين.')
     } catch {
       setMsg(tx('ct-report-connect-failed'))
     }
@@ -273,7 +315,13 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
       {msg && <div className="rounded-2xl bg-mint/50 px-3.5 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</div>}
 
       {showForm && (
-        <form ref={formRef} onSubmit={submitRoute} className="scroll-mt-20 space-y-3 rounded-3xl border-2 border-brand/30 bg-white p-4 shadow-md dark:border-night-line dark:bg-night-2">
+        <form ref={formRef} onSubmit={entry === 'line' ? submitRoute : submitStop} className="scroll-mt-20 space-y-3 rounded-3xl border-2 border-brand/30 bg-white p-4 shadow-md dark:border-night-line dark:bg-night-2">
+          {/* What is missing: a whole line, or one stop we do not carry? */}
+          <div className="flex flex-wrap gap-1.5">
+            {[['line', isEn ? 'Add a whole line' : 'أضف خط كامل'], ['stop', isEn ? 'Add a stop here' : 'أضف محطة هنا']].map(([id, label]) => (
+              <button key={id} type="button" onClick={() => setEntry(id)} className={'rounded-xl px-3 py-1.5 text-xs font-extrabold transition ' + (entry === id ? 'bg-nile text-white dark:bg-brand' : 'bg-paper text-nile hover:bg-mint-wash dark:bg-night dark:text-slate-200')}>{label}</button>
+            ))}
+          </div>
           {/* Step 1: Select Transport Type */}
           <div className="space-y-1.5">
             <label className="block text-xs font-extrabold text-nile dark:text-mint">
@@ -293,6 +341,7 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
             </div>
           </div>
 
+          {entry === 'line' && <>
           {/* Step 2: Select Company / Hub / Train Class from existing data */}
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {providerOptions.length > 0 && <div>
@@ -397,8 +446,28 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
 
           <input className={inp} placeholder={isEn ? 'Intermediate stops separated by comma (Optional)' : tx('ct-stops')} value={form.stops} onChange={e => setForm({ ...form, stops: e.target.value })} />
           <textarea className={inp} rows={2} placeholder={isEn ? 'Helpful notes for passengers (e.g. where exactly it stands)...' : tx('ct-note-placeholder')} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
+          </>}
+
+          {entry === 'stop' && <>
+            <p className="text-xs leading-6 text-slate-500 dark:text-slate-400">{isEn ? 'A stop or موقف we do not carry. Say where it actually stands; a reviewer checks it before anything changes on the screen.' : 'موقف أو محطة مش موجودة عندنا. اكتب مكانها الصح، والاقتراح بيتراجع قبل ما أي حاجة تتغير على الشاشة.'}</p>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">{isEn ? 'Stop or station name:' : 'اسم الموقف أو المحطة:'}</label>
+                <input className={inp} value={stop.name} onChange={e => setStop({ ...stop, name: e.target.value })} placeholder={isEn ? 'e.g. the new Giza stand' : 'مثال: موقف الجيزة الجديد'}/>
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">{isEn ? 'Which line stands there (optional):' : 'الخط أو الميكروباص اللي بيقف هناك (اختياري):'}</label>
+                <input className={inp} value={stop.line} onChange={e => setStop({ ...stop, line: e.target.value })} placeholder={isEn ? 'e.g. microbus 956' : 'مثال: ميكروباص 956'}/>
+              </div>
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300">{isEn ? 'Where exactly is it? (a landmark a stranger can find)' : 'مكانها فين بالظبط؟ (علامة يعرفها اللي مش من هناك)'}</label>
+              <input className={inp} value={stop.place} onChange={e => setStop({ ...stop, place: e.target.value })} placeholder={isEn ? 'e.g. under the ring road bridge, beside the pharmacy' : 'مثال: تحت كوبري الدائري، جنب الصيدلية'}/>
+            </div>
+            <textarea className={inp} rows={2} placeholder={isEn ? 'Anything else that helps the reviewer (optional)' : 'أي حاجة تانية تساعد المراجع (اختياري)'} value={stop.note} onChange={e => setStop({ ...stop, note: e.target.value })} />
+          </>}
           <button type="submit" className="w-full rounded-xl bg-brand py-2.5 text-xs font-extrabold text-white shadow-sm">
-            {isEn ? 'Submit Route Suggestion' : tx('ct-publish')}
+            {entry === 'line' ? (isEn ? 'Submit Route Suggestion' : tx('ct-publish')) : (isEn ? 'Send the stop suggestion' : 'ابعت اقتراح المحطة')}
           </button>
         </form>
       )}
@@ -449,9 +518,9 @@ export default function CommunityTransit({ openSignal = 0, activeMode = 'communi
                 <select className={inp} value={reportReason} onChange={e => setReportReason(e.target.value)}>
                   {REPORT_REASONS.map(x => <option key={x.id} value={x.id}>{x.label}</option>)}
                 </select>
-                {(reportReason === 'fare_change' || reportReason === 'stops_changed') && <input className={inp} aria-label={tx('ct-correct-verdict')} placeholder={reportReason === 'fare_change' ? tx('ct-correct-fare') : tx('ct-correct-route')} value={reportProposed} onChange={e => setReportProposed(e.target.value)} />}
+                {(reportReason === 'fare_change' || reportReason === 'stops_changed' || reportReason === 'stop_wrong_place') && <input className={inp} aria-label={tx('ct-correct-verdict')} placeholder={reportReason === 'fare_change' ? tx('ct-correct-fare') : reportReason === 'stop_wrong_place' ? 'اكتب المكان الصح للمحطة أو الموقف' : tx('ct-correct-route')} value={reportProposed} onChange={e => setReportProposed(e.target.value)} />}
                 <input className={inp} placeholder={tx('ct-details-optional')} value={reportNote} onChange={e => setReportNote(e.target.value)} />
-                <p className="text-xs text-slate-500">اقتراحك بيروح للمراجعة. المعروض دلوقتي مش بيتغير لحد ما يتراجع.</p>
+                <p className="text-xs text-slate-500">اقتراحك بيروح للمراجعة، وكل بلاغ بيتراجع. اللي معروض دلوقتي مش بيتغير لحد ما يتراجع، والتصحيح اللي يطلع صح بيوصل لباقي الركاب.</p>
                 <button onClick={() => sendReport(r)} className="rounded-xl bg-coral px-4 py-1.5 text-xs font-bold text-white">إرسال البلاغ</button>
               </div>
             )}

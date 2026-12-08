@@ -326,6 +326,29 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if can('catalog');
     }
+    // A stop or موقف a rider says we do not carry, with where it actually stands. It is reviewed in
+    // AdminTransit before anything reaches the screens, so it can never change what riders see by itself.
+    match /transitStops/{sid} {
+      allow read: if can('catalog');
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name','mode','line','place','note','status','createdBy','createdAt','reviewedAt'])
+        && str(request.resource.data.name, 120) && request.resource.data.name.size() >= 2
+        && str(request.resource.data.get('mode', ''), 40)
+        && str(request.resource.data.get('line', ''), 120)
+        && str(request.resource.data.place, 200) && request.resource.data.place.size() >= 3
+        && str(request.resource.data.get('note', ''), 500)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'unconfirmed';
+      // The rider's own words are kept as written: a reviewer may only close the suggestion, never rewrite it.
+      allow update: if can('catalog')
+        && request.resource.data.keys().hasOnly(['name','mode','line','place','note','status','createdBy','createdAt','reviewedAt'])
+        && request.resource.data.name == resource.data.name
+        && request.resource.data.place == resource.data.place
+        && request.resource.data.get('line', '') == resource.data.get('line', '')
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.status in ['reviewed', 'rejected'];
+      allow delete: if can('catalog');
+    }
     match /transitVotes/{vid} {
       allow read: if authed();
       allow write: if false;

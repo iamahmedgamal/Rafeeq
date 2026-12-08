@@ -20,7 +20,7 @@ import ConfirmModal from './ui/ConfirmModal'
 import { communityDeletePrompt } from '../utils/communityDelete'
 import { collection, doc, documentId, getDoc, getDocs, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
 import { onAuthStateChanged } from 'firebase/auth'
-import { RefreshCw, Search, Award, BadgeCheck, Bookmark, CornerDownLeft, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, WifiOff, X } from 'lucide-react'
+import { RefreshCw, Search, Award, BadgeCheck, Bookmark, CornerDownLeft, Edit3, Flag, Lock, MessageSquare, Pin, Plus, Send, ShieldCheck, ThumbsDown, ThumbsUp, Trash2, Trophy, WifiOff, X, ChevronDown } from 'lucide-react'
 import { auth, db } from '../firebase'
 import { OWNER_EMAIL, OWNER_EMAILS } from '../config'
 import { signInWithGoogle, googleErrorText } from '../utils/googleAuth'
@@ -705,15 +705,20 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   if (!user?.email) {
     return (
       <div className="space-y-3">
-        <section aria-label="أمثلة على الأسئلة" data-testid="community-sample-questions" className="space-y-2 rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
-          <h2 className="text-sm font-extrabold text-nile dark:text-white">أمثلة على أسئلة بيسألها الناس هنا</h2>
+        <details data-testid="community-sample-questions-details" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+          <summary className="flex min-h-11 cursor-pointer select-none items-center justify-between gap-2 text-sm font-extrabold text-nile dark:text-white">
+            أمثلة على أسئلة بيسألها الناس هنا
+            <ChevronDown size={16} className="shrink-0 text-slate-400" aria-hidden="true" />
+          </summary>
+          <section aria-label="أمثلة على الأسئلة" data-testid="community-sample-questions" className="mt-2 space-y-2">
           <ul className="space-y-1.5 text-xs leading-5 text-slate-700 dark:text-slate-200">
             <li className="rounded-xl bg-paper px-3 py-2 dark:bg-night">أسهل طريقة أطلع بدل فاقد للبطاقة من الجيزة؟</li>
             <li className="rounded-xl bg-paper px-3 py-2 dark:bg-night">أنهي خط مواصلات أسرع من المعادي للتحرير الصبح؟</li>
             <li className="rounded-xl bg-paper px-3 py-2 dark:bg-night">حد جرّب يجدد رخصة العربية من غير ما يروح المرور؟</li>
           </ul>
-          <p className="text-xs text-slate-500 dark:text-slate-400">أمثلة فقط.</p>
-        </section>
+            <p className="text-xs text-slate-500 dark:text-slate-400">أمثلة فقط.</p>
+          </section>
+        </details>
         <div className="rounded-3xl bg-white p-6 text-center shadow-sm dark:bg-night-2 space-y-3">
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-night">
             <Lock size={26} />

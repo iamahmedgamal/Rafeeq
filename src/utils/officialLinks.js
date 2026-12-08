@@ -1,7 +1,7 @@
 // Labels the links shown on a service. A link is shown as an official authority page only when its host is a .gov.eg
 // site. digital.gov.eg is the national digital portal (a catalogue), so it is labelled as that and not as the issuing authority.
 const AUTHORITY_NAMES = {
-  'khadamatmisr.gov.eg': 'بوابة خدمات مصر',
+  'khadamatmisr.gov.eg': 'مركز خدمات مصر',
   'moi.gov.eg': 'وزارة الداخلية',
   'traffic.moi.gov.eg': 'المرور (وزارة الداخلية)',
   'cso.moi.gov.eg': 'الأحوال المدنية (وزارة الداخلية)',
@@ -21,7 +21,13 @@ const AUTHORITY_NAMES = {
   'eao.gov.eg': 'جهة حكومية (eao.gov.eg)',
   'eservices.eehc.gov.eg': 'الشركة القابضة لكهرباء مصر',
   'uhia.gov.eg': 'هيئة التأمين الصحي الشامل',
-  'moere.gov.eg': 'وزارة الكهرباء'
+  'moere.gov.eg': 'وزارة الكهرباء',
+  'tagned.mod.gov.eg': 'إدارة التجنيد والتعبئة (وزارة الدفاع)',
+  'seglat.mod.gov.eg': 'وزارة الدفاع',
+  'moss.gov.eg': 'وزارة التضامن الاجتماعي',
+  'rdis.moss.gov.eg': 'وزارة التضامن الاجتماعي',
+  'sys.ewra.gov.eg': 'جهاز تنظيم مياه الشرب والصرف الصحي',
+  'petroleum.gov.eg': 'وزارة البترول والثروة المعدنية'
 }
 const DIGITAL = 'digital.gov.eg'
 export const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, '').toLowerCase() } catch { return '' } }
@@ -39,6 +45,7 @@ export function authorityName(host) {
 // services directory, digital.gov.eg is the national portal and khadamatmisr.gov.eg is a service-centre network:
 // none of them is the body that publishes a service, so none of them may be shown as its official page.
 const CATALOGUES = { 'psm.gov.eg': 'دليل الخدمات العامة', 'digital.gov.eg': 'بوابة مصر الرقمية', 'khadamatmisr.gov.eg': 'مركز خدمات مصر' }
+export const catalogueName = host => CATALOGUES[catalogueOf(host)] || ''
 const catalogueOf = host => Object.keys(CATALOGUES).find(c => host === c || host.endsWith('.' + c)) || ''
 // A bare domain root, or a listing page, does not explain a service. It cannot back a line, so it is not a link.
 const hasPath = url => { try { const u = new URL(url); if (u.pathname.replace(/\/+$/, '') !== '') return true; return [...u.searchParams.keys()].some(k => !/^(utm_|fbclid|gclid)/i.test(k)) } catch { return false } }

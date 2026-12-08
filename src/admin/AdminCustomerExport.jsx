@@ -212,8 +212,9 @@ export default function AdminCustomerExport() {
     </Card>
     <Card title="سجل التصدير" actions={<Button disabled={auditState==='loading'} onClick={()=>loadAudit(false)}>تحديث سجل التصدير</Button>}>
       {auditState==='loading'&&<p role="status">جاري تحميل السجل…</p>}
+      {auditState==='idle'&&<p className="text-sm text-slate-500 dark:text-slate-400">لسه ما اتحمّلش. دوس «تحديث سجل التصدير».</p>}
       {auditState==='error'&&<p role="alert">دفعة سجل التصدير ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين، أعد المحاولة.</p>}
-      {auditState==='ready'&&!audit.length?<p>مفيش عمليات تصدير مسجلة.</p>:null}
+      {auditState==='ready'&&!audit.length?<p>مفيش عمليات تصدير مسجلة. أول تصدير هيتسجل هنا بعد ما تدوس «ابدأ التصدير» فوق.</p>:null}
       {!!audit.length&&<><p className="text-xs">محمّل {audit.length} عملية. 20 عملية في الدفعة بترتيب ثابت للتواريخ المتساوية.</p><ul className="space-y-2 text-sm">
         {audit.map(row=><li key={row.id} className="flex flex-wrap gap-x-3 gap-y-1 rounded-xl bg-paper p-2 dark:bg-night">
           <bdi>{exportAuditDate(row.ts)}</bdi><span>معرّف العملية <bdi className="break-all">{auditField(row.id,'مش مسجّل')}</bdi></span><span>بواسطة <bdi>{auditField(row.by,'مش مسجّل')}</bdi></span><bdi>{sectionText(row.section,Object.fromEntries(SECTIONS))}</bdi><span>المجموعة <bdi>{auditField(row.collection,'مش مسجّلة')}</bdi></span>

@@ -13,7 +13,7 @@ import { packRows, packDiffers, packVersionText, publishedAtText, publisherText,
 // when a class is over the cap, reads the manifest the server actually serves, and publishes every class in one go.
 const MANIFEST_READ = '/api/account?action=pack_manifest'
 
-export default function AdminPacks() {
+export default function AdminPacks({ publishedBuild = null }) {
   const [index, setIndex] = useState(null)
   const [indexState, setIndexState] = useState('loading')
   const [served, setServed] = useState(null)
@@ -71,10 +71,23 @@ export default function AdminPacks() {
     return () => { epoch.current++ }
   }, [])
 
-  const blocked = previewState !== 'ready' || !preview?.gate?.ok
-  const blockText = previewState === 'ready'
-    ? sizeBlockText(preview?.gate)
-    : 'أعداد السجلات ما اتقرأتش، فالنشر مقفول: مش هنشر باكدج من غير ما نعرف حجمها.'
+  const collections = previewState === 'ready' && Array.isArray(preview?.collections) ? preview.collections : []
+  const documents = previewState === 'ready' && Array.isArray(preview?.documents) ? preview.documents : []
+  // A read that came back with no classes is not a read that found everything under the cap.
+  const collectionsMissing = previewState === 'ready' && !collections.length
+  const blocked = previewState !== 'ready' || !preview?.gate?.ok || collectionsMissing
+  const blockText = previewState !== 'ready'
+    ? 'أعداد السجلات ما اتقرأتش، فالنشر مقفول: مش هنشر باكدج من غير ما نعرف حجمها.'
+    : collectionsMissing
+      ? 'الخادم رجّع قراءة من غير أي قسم، فمش عارفين حجم اللي هيتنشر. النشر مقفول لحد قراءة ناجحة.'
+      : sizeBlockText(preview?.gate)
+  const publishedBuildNumber = Number(publishedBuild) > 0 ? Number(publishedBuild) : 0
+  // Which builds can read a pack is a fact about the release, not about this screen. Saying it here went stale the
+  // moment a build carrying the reader shipped, so the line states the mechanism, prints the recorded build number,
+  // and sends the reader to the screen that owns that number instead of claiming the answer.
+  const readerLine = publishedBuildNumber === 0
+    ? 'الباكدج بتتخزن على الخادم. اللي بيستقبلها هو الجهاز اللي عليه بناء فيه قارئ الباكدجات؛ رقم البناء المسجّل مش مقروء، فراجعه في شاشة الإصدارات قبل ما تعتمد على النشر.'
+    : `الباكدج بتتخزن على الخادم. اللي بيستقبلها هو الجهاز اللي عليه بناء فيه قارئ الباكدجات؛ رقم البناء المسجّل دلوقتي ${publishedBuildNumber}، فراجعه في شاشة الإصدارات قبل ما تعتمد على النشر.`
 
   const publish = async () => {
     if (lock.current || blocked) return
@@ -103,8 +116,6 @@ export default function AdminPacks() {
 
   const rows = packRows(index, served)
   const publishedCount = rows.filter(row => row.published).length
-  const collections = previewState === 'ready' && Array.isArray(preview?.collections) ? preview.collections : []
-  const documents = previewState === 'ready' && Array.isArray(preview?.documents) ? preview.documents : []
 
   return <div className="space-y-4">
     <PageHeader title="نشر الباكدجات" subtitle="الباكدجات هي اللي بتخلي بيانات رفيق تتغير من غير تحديث التطبيق. النشر بيقرا البيانات الحية ويكتبها، مش بيبني ولا بيدبلوي." actions={<Button disabled={busy} onClick={read}>تحديث الحالة</Button>} />
@@ -132,7 +143,7 @@ export default function AdminPacks() {
           ? <p role="alert" className="mt-3 rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-800 dark:bg-rose-950/40 dark:text-rose-200">{blockText}</p>
           : <p className="mt-3 text-sm leading-6">كل الأقسام تحت الحد. النشر هيكتب باكدج لكل قسم باسم بصمة محتواه؛ اللي ما اتغيرش بياخد نفس البصمة، فالأجهزة مش هتنزّل حاجة.</p>}
       </>}
-      <p className="mt-3 text-sm leading-6">البناء المنشور دلوقتي على المتجر مفيهوش قارئ الباكدجات. أول بناء فيه القارئ هو اللي هيستقبل اللي هيتنشر؛ أي باكدج قبل كده بتتخزن ومش بتوصل لجهاز.</p>
+      <p className="mt-3 text-sm leading-6">{readerLine}</p>
     </Card>
     <Card title="حالة النشر" actions={<Button variant="primary" disabled={busy || indexState !== 'ready' || blocked} onClick={() => { setError(''); setConfirm(true) }}>{busy ? 'جاري النشر…' : 'نشر الباكدجات'}</Button>}>
       {indexState === 'loading' && <p role="status" className="text-sm">جاري قراءة سجل النشر…</p>}

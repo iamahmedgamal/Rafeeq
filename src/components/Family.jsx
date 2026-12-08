@@ -429,6 +429,14 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         </div>
         <button onClick={()=>{setEditId(null);setMName('');setMBirth('');setShowAddMem(!showAddMem)}} className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white shadow-sm"><Plus size={15}/>إضافة فرد</button>
       </div>
+      {/* The spending line used to be its own full-width box under this card: a second card, saying one thing,
+          costing a row of the screen. It belongs to the household it describes, so it lives in the card's own header
+          now. Nothing is hidden and nothing left the screen: the label, the amount and the way to expenses. */}
+      {budgetLine&&<p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs leading-5 text-slate-600 dark:text-slate-300">
+        <span>{budgetLine.label}</span>
+        <b className="whitespace-nowrap font-extrabold tabular-nums text-nile dark:text-mint">{budgetLine.amountText} ج.م</b>
+        {onOpenExpenses&&<button type="button" onClick={onOpenExpenses} className="inline-flex min-h-9 items-center whitespace-nowrap font-bold text-brand dark:text-mint">{tx('family-expenses-link')}</button>}
+      </p>}
       <div className="space-y-1">
         <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400"><span>{tx('family-members-label')}</span><span>{arCount(members.length,MEMBERS_FORMS)}</span></div>
         {members.length===1
@@ -449,11 +457,6 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
         {lastLab&&<p>آخر تحليل · <bdi className="font-extrabold text-nile dark:text-mint">{lastLab.name}</bdi></p>}
       </div>}
       {active&&calcAge(active.birthDate).invalid&&<p role="alert" className="rounded-xl border border-amber-400/60 bg-amber-50 p-2.5 text-xs font-bold leading-6 text-amber-950 dark:border-amber-500/40 dark:bg-night dark:text-amber-200">تاريخ الميلاد المسجّل بعد النهارده، فالتطعيمات مش هتتحسب صح. عدّله من «تعديل بيانات».</p>}
-      {budgetLine&&<div className="flex items-center gap-2 rounded-2xl border border-line bg-paper px-3 py-2.5 text-xs dark:border-night-line dark:bg-night-2">
-        <span className="min-w-0 text-slate-600 dark:text-slate-300">{budgetLine.label}</span>
-        <b className="shrink-0 whitespace-nowrap font-extrabold tabular-nums text-nile dark:text-mint">{budgetLine.amountText} ج.م</b>
-        {onOpenExpenses&&<button type="button" onClick={onOpenExpenses} className="ms-auto shrink-0 whitespace-nowrap font-bold text-brand dark:text-mint">{tx('family-expenses-link')}</button>}
-      </div>}
 
       {active&&<div className="space-y-2 text-xs">
         {/* One card, two controls. Who you are looking at, and the one thing you came here to do. Sharing the
@@ -559,13 +562,15 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
           </div>
         </div>
       })()}
-      {Object.entries(LEGACY_VACCINE_RECORDS).filter(([id])=>(active?.vaccines||[]).includes(id)).length>0&&<div className="rounded-3xl border border-amber-300 bg-amber-50 p-4 space-y-2 dark:border-amber-500/40 dark:bg-night-2">
-        <h3 className="text-sm font-bold">سجلات قديمة اتعدّل تصنيفها</h3>
+      {Object.entries(LEGACY_VACCINE_RECORDS).filter(([id])=>(active?.vaccines||[]).includes(id)).length>0&&<details className="rounded-3xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-500/40 dark:bg-night-2">
+        <summary className="flex min-h-11 cursor-pointer select-none items-center justify-between gap-2 text-sm font-bold">سجلات قديمة اتعدّل تصنيفها<ChevronDown size={16} className="shrink-0 text-amber-700 dark:text-amber-300" aria-hidden="true"/></summary>
+        <div className="mt-2 space-y-2">
         {Object.entries(LEGACY_VACCINE_RECORDS).filter(([id])=>(active?.vaccines||[]).includes(id)).map(([id,r])=><label key={id} className="flex items-start gap-2.5 rounded-2xl border border-slate-200 bg-white p-2.5 text-xs dark:border-night-line dark:bg-night">
           <input type="checkbox" checked onChange={()=>toggleVac(id)} className="mt-0.5 accent-brand"/>
           <div><p className="font-bold">{r.name}</p><p className="text-slate-500">{r.age} · سجل قديم زي ما اتسجل</p><p className="text-amber-700 dark:text-amber-300">{r.note} راجع البنود المصحّحة تحت وعلّم عليها بنفسك.</p></div>
         </label>)}
-      </div>}
+        </div>
+      </details>}
       {vaccines.map(st=><div key={st.stage} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
         <div className="flex items-center justify-between border-b border-slate-200 pb-2 dark:border-night-line">
           <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{st.label}</h3>

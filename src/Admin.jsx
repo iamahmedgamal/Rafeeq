@@ -1108,7 +1108,7 @@ function AdminSession({s}){
           {tab==='appContent'&&can(s,'settings')&&<AdminAppContent/>}
           {tab==='brands'&&can(s,'settings')&&<AdminBrandReference/>}
           {tab==='live'&&<AdminLiveSettings key="liveControl" kind="liveControl"/>}
-          {tab==='packs'&&(can(s,'settings')||can(s,'catalog'))&&<AdminPacks/>}
+          {tab==='packs'&&(can(s,'settings')||can(s,'catalog'))&&<AdminPacks publishedBuild={latestBuild}/>}
           {tab==='entitlements'&&<AdminLiveSettings key="entitlements" kind="entitlements"/>}
           {tab==='hijri'&&can(s,'settings')&&<AdminHijri/>}
           {tab==='guide'&&<AdminGuide/>}
