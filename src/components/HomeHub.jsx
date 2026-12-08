@@ -226,8 +226,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // The strip's two ends, and whether there is a strip at all: with neither value the card keeps its own
   // bottom corners instead of ending on an empty band.
   const stripPlace=worshipActive?prayerPlace:''
-  const stripRate=abroadActive&&fx?.rates?.USD?exchangeRateLabel(fx.rates.USD):''
-  const showStrip=Boolean(stripPlace||stripRate)
+  const homeRate=abroadActive&&fx?.rates?.USD?exchangeRateLabel(fx.rates.USD):''
+  const showStrip=Boolean(stripPlace)
   const align=lang==='en'?'text-left':'text-right'
   // Every control on this screen answers a press with the same named answer: 120ms on
   // cubic-bezier(.2,.7,.3,1), a small press-in. Written at the element that uses it so the duration and the
@@ -250,7 +250,8 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
 
     {/* The prayer card, 7 Dec: a 134dp body with the 28dp strip fused to its bottom edge, then the trip as a
         bare 34dp row 8dp under it. Nothing else lives on this block: the two pills are gone, and the weather
-        condition left the home with them (the temperature stayed, in the strip). */}
+        condition left the home with them (the temperature stayed, in the strip). 8 Dec: the dollar rate left the
+        strip too and became its own bare row under the trip, so the card carries the place and the temperature only. */}
     <div className="space-y-2">
       {sectionActive('worship')&&<section aria-label="النهارده" className={'rf-prayer-card'+(showStrip?'':' rf-no-strip')}>
         <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-prayer-body rf-tap '+TAP+' '+align}>
@@ -274,13 +275,17 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
         </button>
         {showStrip&&<div data-testid="home-prayer-strip" className="rf-prayer-strip">
           {stripPlace&&<span className="rf-prayer-strip-end"><MapPin size={12} className="shrink-0" aria-hidden="true"/><span>{weather?.temp!=null?`${stripPlace} ${LRI}${weather.temp}°${PDI}`:stripPlace}</span></span>}
-          {stripRate&&<button type="button" data-testid="home-rate-link" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-prayer-strip-end rf-tap '+TAP}>{`دولار = ${LRI}${stripRate}${PDI} ج.م`}</button>}
         </div>}
       </section>}
       {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
         <FileText size={16} className="shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
         <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>مشوار قادم</span>
         {nextTrip.name&&<span className="min-w-0 truncate text-[12.5px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>· {nextTrip.name}</span>}
+        <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
+      </button>}
+      {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-trip-row rf-tap '+TAP}>
+        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>دولار</span>
+        <span className="min-w-0 truncate text-[12.5px] font-normal leading-4 rf-num" style={{color:'var(--rf-card-2nd-ink)'}}>= {LRI}{homeRate}{PDI} ج.م</span>
         <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
       </button>}
     </div>

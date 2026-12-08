@@ -3,10 +3,10 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 // The home prayer card, 7 Dec. Ahmed rejected the two pills under it and drew the shape himself: one thin light
-// strip fused to the card's bottom edge, the place and the temperature at its right end, the dollar rate at its
-// left, and the trip as a bare row under it. These assertions hold the numbers and the two runs that cannot be
-// left to a stylesheet: the isolate around «13°» and around «54.12», and the currency label never separating
-// from its number.
+// strip fused to the card's bottom edge, the place and the temperature at its right end, and the trip as a bare
+// row under it. 8 Dec: the dollar rate left the strip and became its own bare row under the trip.
+// These assertions hold the numbers and the two runs that cannot be left to a stylesheet: the isolate around
+// «13°» and around «54.12», and the currency label never separating from its number.
 const home = readFileSync(new URL('../src/components/HomeHub.jsx', import.meta.url), 'utf8')
 const css = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8')
 
@@ -54,9 +54,9 @@ test('white prayer-card text clears AA contrast against every Nile token in ever
 test('the two runs are isolated and the currency label cannot separate from its number', () => {
   assert.ok(home.includes('const LRI=\'\\u2066\', PDI=\'\\u2069\''), 'the isolate pair is written as escapes, not invisible characters')
   assert.ok(home.includes('`${stripPlace} ${LRI}${weather.temp}°${PDI}`'), 'the temperature is isolated, degree sign U+00B0')
-  assert.ok(home.includes('`دولار = ${LRI}${stripRate}${PDI} ج.م`'), 'the rate is isolated and stays one unit')
-  assert.ok(home.includes('data-testid="home-rate-link"'), 'the rate end is its own tap target')
-  assert.ok(/home-rate-link[\s\S]{0,200}openPortal\('abroad',\{section:'currency'\}\)/.test(home), 'and it opens العملات')
+  assert.ok(home.includes('= {LRI}{homeRate}{PDI} ج.م'), 'the rate is isolated and stays one unit')
+  assert.ok(home.includes('data-testid="home-rate-row"'), 'the rate is its own tap target, in its own row')
+  assert.ok(/home-rate-row[\s\S]{0,200}openPortal\('abroad',\{section:'currency'\}\)/.test(home), 'and it opens العملات')
   assert.ok(/\.rf-prayer-strip-end\s*\{[^}]*white-space:\s*nowrap/.test(css), 'neither end may wrap mid-number')
 })
 
@@ -67,4 +67,7 @@ test('the pills are gone, the weather condition left the home, and the trip is a
   assert.equal(home.includes('rf-today'), false, 'the navy card is gone')
   assert.ok(home.includes('data-testid="home-prayer-strip"'))
   assert.ok(home.indexOf('data-testid="home-trip-row"') > home.indexOf('data-testid="home-prayer-strip"'), 'the trip row comes after the card')
+  const strip = home.slice(home.indexOf('data-testid="home-prayer-strip"'), home.indexOf('data-testid="home-trip-row"'))
+  assert.equal(strip.includes('home-rate-row'), false, 'the currency line is no longer inside the card strip')
+  assert.ok(home.indexOf('data-testid="home-rate-row"') > home.indexOf('data-testid="home-trip-row"'), 'the rate row sits under the card, after the trip row')
 })
