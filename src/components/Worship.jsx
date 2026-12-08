@@ -17,7 +17,7 @@ import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCar
 import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera } from 'lucide-react'
+import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera, ChevronDown } from 'lucide-react'
 import { ADHKAR, ADHKAR_CATS, buildEveryAyahUrls, RECITERS, SURAH_START_PAGES, SURAHS, TAFSIR_EDITIONS, WORSHIP_META, surahAudioUrls } from '../data/worship'
 import {
   clearMushafCache,
@@ -177,6 +177,8 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   }
   const [khatmahDays, setKhatmahDays] = useState(() => Number(ls.get('rfq_khatmah_days') || 30))
   const [showTools, setShowTools] = useState(false)
+  // The khatma planner is the one card in the prayer pane that is not about today's prayer.
+  const [prayerTools, setPrayerTools] = useState(false)
 
   // Tafsir state (Al-Muyassar / Al-Jalalayn)
   const [tafsirOpen, setTafsirOpen] = useState(false)
@@ -1055,8 +1057,9 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const bumpTasbeeh = () => {
     // Every tap on the misbaha is a deliberate count, not a burst of nested handlers. The shared
     // haptic path drops anything inside 350 ms of the last buzz (utils/haptics.js), so counting
-    // faster than about three a second went silent on some taps and not others. force bypasses
-    // that window for this one control; the user's level (off/light/medium/heavy) still applies.
+    // faster than about three a second went silent on some taps and not others - «أحياناً يعمل
+    // وأحياناً ما يعملش». force bypasses that window for this one control; the user's level
+    // (خفيف/متوسط/قوي/إيقاف) still applies.
     haptic(10, true)
     const next = tasbeeh + 1
     setTasbeeh(next)
@@ -1604,8 +1607,12 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
           <div>
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
+              <button type="button" aria-expanded={prayerTools} aria-controls="worship-prayer-tools" onClick={()=>{haptic(6);setPrayerTools(v=>!v)}} className="flex min-h-11 w-full items-center justify-between gap-2 text-start">
+                <span className="flex items-center gap-1.5 font-extrabold text-nile dark:text-white"><BookOpen size={16} aria-hidden="true"/>منظم ختمة القرآن</span>
+                <ChevronDown size={15} aria-hidden="true" className={'shrink-0 text-slate-400 transition-transform '+(prayerTools?'rotate-180':'')}/>
+              </button>
+              {prayerTools && <div id="worship-prayer-tools" className="space-y-1.5 border-t border-softgray pt-3 dark:border-night-line">
               <div className="flex items-center justify-between">
-                <p className="flex items-center gap-1.5 font-extrabold text-nile dark:text-white"><BookOpen size={16} aria-hidden="true"/>منظم ختمة القرآن</p>
                 <select value={khatmahDays} onChange={e=>{const d=Number(e.target.value)||30;setKhatmahDays(d);ls.set('rfq_khatmah_days',d)}} className="rounded-lg border border-line bg-paper px-2 py-0.5 text-xs font-bold dark:border-night-line dark:bg-night">
                   <option value={15}>ختمة 15 يوماً</option>
                   <option value={30}>ختمة 30 يوماً</option>
@@ -1626,6 +1633,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 {khatmahRemind && <button type="button" onClick={() => setKhatmahReminder('')} className="font-bold text-brand underline dark:text-mint">إلغاء</button>}
               </label>
               {khatmahNote && <p role="status" className="text-xs text-slate-500">{khatmahNote}</p>}
+              </div>}
             </div>
           </div>
 

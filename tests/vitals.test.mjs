@@ -38,10 +38,10 @@ test('temperature, spo2, pulse', () => {
   assert.equal(classifyReading(R({ type: 'pulse', v: 120 })).level, 'watch')
   assert.equal(classifyReading(R({ type: 'pulse', v: 35 })).level, 'red')
 })
-test('children get no adult judgment except temperature and oxygen', () => {
+test('children get no adult judgment at all, temperature and oxygen included', () => {
   assert.equal(classifyReading(R({ type: 'bp', sys: 150, dia: 95 }), { adult: false }).level, 'none')
-  assert.equal(classifyReading(R({ type: 'temp', v: 40.5 }), { adult: false }).level, 'red')
-  assert.equal(classifyReading(R({ type: 'spo2', v: 89 }), { adult: false }).level, 'red')
+  assert.equal(classifyReading(R({ type: 'temp', v: 40.5 }), { adult: false }).level, 'none')
+  assert.equal(classifyReading(R({ type: 'spo2', v: 89 }), { adult: false }).level, 'none')
 })
 test('list helpers: sorted, capped, per member, latin digits', () => {
   let list = []

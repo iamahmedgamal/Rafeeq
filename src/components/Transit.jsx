@@ -841,7 +841,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       </div>
     </div>,document.body)}
     <p data-testid="transit-source-line" className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">مصادر البيانات: {SOURCE_LINE_BY_TAB[sub]}. الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.</p>
-    {sub==='trains'&&<details className="mt-2 px-2 text-xs leading-6 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">عن المصدر</summary><p className="mt-1">الأسعار والمواعيد في قائمة القطارات دي نتائج بحث مسجلة من موقع حجز السكة الحديد الرسمي، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد. اختلاف النتائج بين يومين أو غياب رقم مش دليل إن خدمة اتلغت. كل الأسعار بالجنيه، لاتجاه واحد وبدون الخدمات الإضافية.</p></details>}
+    {sub==='trains'&&<details className="mt-2 px-2 text-xs leading-6 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">عن المصدر</summary><p className="mt-1">الأسعار والمواعيد في قائمة القطارات دي نتائج بحث مسجلة من موقع حجز السكة الحديد الرسمي، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد. أما عدد المقاعد فمش مسجل هنا: بيتقرأ من نفس الموقع لحظة ما تطلبه، ومكتوب جنبه وقت القراءة. اختلاف النتائج بين يومين أو غياب رقم مش دليل إن خدمة اتلغت. كل الأسعار بالجنيه، لاتجاه واحد وبدون الخدمات الإضافية.</p></details>}
   </div>
 }
 

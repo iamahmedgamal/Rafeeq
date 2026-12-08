@@ -21,6 +21,14 @@ Alexandria, Copyright 2022 The Alexandria Project Authors, under the SIL Open Fo
 - `assets/public/assets/alexandria-latin-700-normal-9QjHO7f_.woff2`
 - `assets/public/assets/alexandria-latin-700-normal-BBRdbUeB.woff`
 
+## خط أميري قرآن / Amiri Quran typeface
+Licence: SIL Open Font License 1.1 — Amiri Quran
+
+Amiri Quran, Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri), under the SIL Open Font License 1.1.
+
+1 file(s):
+- `assets/public/fonts/amiri-quran-arabic.woff2`
+
 ## أيقونات Lucide / Lucide icons
 Licence: ISC License + MIT License
 
@@ -212,6 +220,7 @@ The InstaPay mark belongs to InstaPay and is shown only to identify the payment 
 ## Licence texts
 
 - SIL Open Font License 1.1 — https://openfontlicense.org/ — `texts/OFL-1.1.txt`
+- SIL Open Font License 1.1 — Amiri Quran — https://openfontlicense.org/ — `texts/OFL-1.1-amiri-quran.txt`
 - ISC License — https://github.com/lucide-icons/lucide/blob/main/LICENSE — `texts/ISC.txt`
 - MIT License — https://github.com/feathericons/feather/blob/main/LICENSE — `texts/MIT.txt`
 - Creative Commons Zero 1.0 — https://creativecommons.org/publicdomain/zero/1.0/ — `texts/CC0-1.0.txt`

@@ -29,7 +29,7 @@ test('«بدّل منتجك» carries an icon like the cards around it', () => {
   assert.ok(card.includes('grid h-8 w-8 shrink-0 place-items-center rounded-lg'), 'in the same badge shape the tiles use')
 })
 
-test('«بطاقة اليوم» and «اسأل مجرب» sit with سفر وفلوس, under the tiles', () => {
+test('«بطاقة اليوم» sits with سفر وفلوس as a tile, and «اسأل مجرب» under the tiles', () => {
   const lead = hub.indexOf('data-testid="home-lead-cards"')
   const tiles = hub.indexOf('data-testid="home-small-tiles"')
   const more = hub.indexOf('data-testid="home-more-cards"')
@@ -39,10 +39,15 @@ test('«بطاقة اليوم» and «اسأل مجرب» sit with سفر وفل
   assert.ok(leadBlock.includes('home-products-card'), 'and the product card')
   assert.equal(leadBlock.includes('home-ask-card'), false, 'اسأل مجرب is not above the fold any more')
   assert.equal(leadBlock.includes('bg-amber-50'), false, 'and neither is بطاقة اليوم')
+  // This test was written for the wide amber card that sat under the tiles. Ahmed asked for that card to lose
+  // the colour and stop being the loudest thing on the screen, so it is now a tile in the row that ends with
+  // سفر وفلوس, placed there by homeTilesWithDayCard. What it used to prove is kept, one level down: the card is
+  // still below the lead row, still next to سفر وفلوس, still reachable, and the amber is gone from the file.
+  assert.equal(hub.includes('bg-amber-50'), false, 'the amber day card is drawn nowhere in the home screen')
+  assert.ok(hub.includes('homeTilesWithDayCard(rest,day'), 'the day card is placed in the tile row by the rule')
   const moreBlock = hub.slice(more, hub.indexOf('aria-label="بيتك"'))
-  assert.ok(moreBlock.includes('home-ask-card'))
-  assert.ok(moreBlock.includes('bg-amber-50'), 'بطاقة اليوم moved down with it')
-  assert.ok(moreBlock.includes('شوف البطاقة'), 'and keeps its own button')
+  assert.ok(moreBlock.includes('home-ask-card'), 'اسأل مجرب keeps its card below the tiles')
+  assert.equal(moreBlock.includes('بطاقة اليوم'), false, 'the day card is no longer a wide card below the tiles')
   assert.ok(more > hub.indexOf('abroad'), 'the tile grid that ends with سفر وفلوس comes before them')
 })
 

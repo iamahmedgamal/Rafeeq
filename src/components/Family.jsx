@@ -415,21 +415,10 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   const filteredQa=allQa.filter(q=>(qaFilterOk||q.age===qaAge)&&(!qaQ.trim()||q.q.includes(qaQ.trim())||q.a.includes(qaQ.trim())))
 
   return <div className="space-y-4"><div className="flex flex-wrap items-center gap-2 text-xs leading-5 text-slate-600 dark:text-slate-300"><span className="min-w-0 flex-1">{lang==='en'?"Family records stay on your device, not medical advice":"سجلات أسرتك على جهازك، مش نصيحة طبية"}</span><button type="button" aria-expanded={familyDetailsOpen} aria-controls="family-details-note" onClick={()=>setFamilyDetailsOpen(open=>!open)} className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-line bg-white px-3 text-xs font-bold text-brand shadow-sm active:scale-[0.98] dark:border-night-line dark:bg-night-2 dark:text-mint">{lang==='en'?(familyDetailsOpen?'Hide details':'Details'):(familyDetailsOpen?'إخفاء':'التفاصيل')}<ChevronDown size={14} aria-hidden="true" className={'transition-transform '+(familyDetailsOpen?'rotate-180':'')}/></button></div>{familyDetailsOpen&&<p id="family-details-note" className="text-xs leading-5 text-slate-600 dark:text-slate-400">{lang==='en'?"This section is for organising your family's records and reminders. It is not medical advice. Ask your doctor about any treatment.":'القسم ده لتنظيم سجلات وتذكيرات أسرتك بس، مش نصيحة طبية. اسأل دكتورك في أي علاج. بياناتك محفوظة على جهازك.'}</p>}<ConfirmModal open={!!delMemberId} danger title="حذف فرد من الأسرة" message={`هل تريد حذف ${active?.name||""} وكل بياناته؟`} onCancel={()=>setDelMemberId(null)} onConfirm={()=>{const id=delMemberId;setDelMemberId(null);const rest=members.filter(x=>x.id!==id);setMembers(rest);setSelId(rest[0]?.id||"");setMeds(meds.filter(x=>x.memberId!==id));setFevers(fevers.filter(x=>x.memberId!==id));setGrowth(growth.filter(x=>x.memberId!==id));setLabs(labs.filter(x=>x.memberId!==id));setVitals(vitals.filter(x=>x.memberId!==id))}}/>
-    {!famPro&&children.length>policy.freeChildren&&<div className="rounded-2xl bg-paper p-4 text-sm dark:bg-night">
-      <p>اختار {policy.freeChildren===1?'الطفل النشط في الباقة المجانية':`لحد ${policy.freeChildren} أطفال نشطين`}. باقي الملفات محفوظة للقراءة والتصدير والحذف.</p>
-      <div className="mt-2 flex flex-wrap gap-2">{children.map(child=><button type="button" key={child.id} aria-pressed={activeFree.includes(child.id)} onClick={()=>chooseFree(child.id)} className="rounded-lg border border-line px-3 py-2">{child.name}{activeFree.includes(child.id)?' ✓':''}</button>)}</div>
-      <button type="button" data-pro-locked="family-members" onClick={()=>openProLocked('ملفات أسرة أكتر')} className="mt-2 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">شوف رفيق برو · أفراد أكتر</button>
-    </div>}
-    {!famPro&&paidDeadline>0&&<section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
-      <p className="min-w-0 flex-1 basis-52 text-xs leading-6 text-slate-700 dark:text-slate-300">
-        {Date.now()<paidDeadline?<>التذكيرات الإضافية هتتوقف في <bdi className="font-bold">{dmyTime(paidDeadline)}</bdi>. صدّر جدول الجرعات وراجع بديل قبل الموعد.</>:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}
-      </p>
-    </section>}
     {storeWarn&&<div role="alert" className="rounded-2xl border border-amber-400/60 bg-amber-50 p-3 text-xs leading-6 text-amber-950 dark:border-amber-500/40 dark:bg-night-2 dark:text-amber-200">
       <b>مقدرناش نحفظ آخر تغيير على الموبايل.</b> مساحة التطبيق اتملّت، والتغييرات الجديدة مش محفوظة وممكن تضيع لو قفلت التطبيق. صدّر بيانات الأسرة دلوقتي، وبعدها امسح صور تحاليل قديمة عشان الحفظ يرجع.
       <button type="button" onClick={exportHealth} className="mt-2 block rounded-xl bg-brand px-3 py-2 font-bold text-white">صدّر بيانات الأسرة دلوقتي</button>
     </div>}
-    {notice&&limitHit&&<ProLimitCard text={notice}/>}
     {notice&&!limitHit&&<div className="rounded-2xl bg-brand p-3 text-xs font-bold text-white">{notice}</div>}
     {!locked&&active?.relation==='طفل'&&<InfantTracker activeChild={active} vitals={vitals} setVitals={setVitals}/>}
     {/* Family Switcher */}
@@ -509,6 +498,22 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
       </form>}
     </div>
 
+    {/* The plan and the family records are two different conversations. What the free plan allows, the
+        transition deadline and a Pro limit used to open the screen, so a person coming to look at their
+        family read three blocks of plan text first (Ahmed, 8 Dec: «رغي كتير»). They sit under the family
+        now. The one warning that must not be missed - this device is not saving - keeps its place at the
+        top, because that one is about losing the records, not about the plan. */}
+    {!famPro&&children.length>policy.freeChildren&&<div className="rounded-2xl bg-paper p-4 text-sm dark:bg-night">
+      <p>اختار {policy.freeChildren===1?'الطفل النشط في الباقة المجانية':`لحد ${policy.freeChildren} أطفال نشطين`}. باقي الملفات محفوظة للقراءة والتصدير والحذف.</p>
+      <div className="mt-2 flex flex-wrap gap-2">{children.map(child=><button type="button" key={child.id} aria-pressed={activeFree.includes(child.id)} onClick={()=>chooseFree(child.id)} className="rounded-lg border border-line px-3 py-2">{child.name}{activeFree.includes(child.id)?' ✓':''}</button>)}</div>
+      <button type="button" data-pro-locked="family-members" onClick={()=>openProLocked('ملفات أسرة أكتر')} className="mt-2 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white">شوف رفيق برو · أفراد أكتر</button>
+    </div>}
+    {!famPro&&paidDeadline>0&&<section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
+      <p className="min-w-0 flex-1 basis-52 text-xs leading-6 text-slate-700 dark:text-slate-300">
+        {Date.now()<paidDeadline?<>التذكيرات الإضافية هتتوقف في <bdi className="font-bold">{dmyTime(paidDeadline)}</bdi>. صدّر جدول الجرعات وراجع بديل قبل الموعد.</>:'الفترة الانتقالية خلصت. التذكيرات الإضافية متوقفة والجداول محفوظة.'}
+      </p>
+    </section>}
+    {notice&&limitHit&&<ProLimitCard text={notice}/>}
     {/* The Pro sharing card sits above the family's own records, not under them: an upsell is not
         the last thing on a screen holding someone's medications and lab results. */}
     <FamilyHousehold activeChild={locked?null:active} meds={locked?[]:mMeds} isPro={isPro} hasFamilyPro={hasFamilyPro} onNotice={setNotice}/>

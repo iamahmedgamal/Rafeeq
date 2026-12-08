@@ -8,7 +8,7 @@ import { SectionSwitch } from './ui/StateViews'
 import { generateServiceSummaryCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter } from 'firebase/firestore'
-import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search, Image, Wallet, CalendarDays, AlertTriangle, Layers } from 'lucide-react'
+import { ExternalLink, MapPin, Phone, GraduationCap, CheckSquare, Square, HelpCircle, Search, Image, Wallet, CalendarDays, AlertTriangle, Layers, ChevronDown } from 'lucide-react'
 import { db } from '../firebase'
 import { SCHOOLS, SCHOOLS_META, SCHOOL_PORTALS, EDUCATION_GUIDE, loadEgyptSchoolsInfo } from '../data/schools'
 import { feeView, schoolStages, UNCONFIRMED_LABEL } from '../utils/schoolFees'
@@ -53,6 +53,8 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
   const en = lang === 'en'
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const [sub, setSub] = useState(() => String(initialQuery || '').trim() ? 'dir' : 'wizard')
+  // The application guide is reference reading that sat under every Schools pane; it folds here.
+  const [guideOpen, setGuideOpen] = useState(false)
   const [flowId, setFlowId] = useState(SCHOOL_FLOWS[0].id)
   const [filter, setFilter] = useState('الكل')
   const [region, setRegion] = useState('الكل')
@@ -422,8 +424,11 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
 </details>
 
       <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
-        <h3 className="font-bold text-sm text-nile dark:text-white">{trEn('دليل التقديم والتربية والتعليم', lang)}</h3>
-        <div className="space-y-2.5">
+        <button type="button" aria-expanded={guideOpen} aria-controls="schools-education-guide" onClick={()=>setGuideOpen(v=>!v)} className="flex min-h-11 w-full items-center justify-between gap-2 text-start">
+          <span className="font-bold text-sm text-nile dark:text-white">{trEn('دليل التقديم والتربية والتعليم', lang)}</span>
+          <ChevronDown size={16} aria-hidden="true" className={'shrink-0 text-slate-400 transition-transform '+(guideOpen?'rotate-180':'')}/>
+        </button>
+        {guideOpen && <div id="schools-education-guide" className="space-y-2.5">
           {educationGuide.map(g => (
             <div key={g.id} className="rounded-2xl border border-line bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
               <p className="font-extrabold text-brand">{g.title}</p>
@@ -434,7 +439,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
               {(() => { let host = ''; try { host = new URL(g.url).hostname } catch {} return <a href={g.url} target="_blank" rel="noreferrer" className="inline-block pt-1 text-xs font-bold text-brand hover:underline">{lang === 'en' ? 'Official portal' : schoolPortalLabel(host)}</a> })()}
             </div>
           ))}
-        </div>
+        </div>}
       </div>
       <p className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">{trEn('مصدر جزء من البيانات: موقع egyptschools.info. المصروفات والتفاصيل تتغير، راجع المدرسة مباشرة.', lang)}</p>
     </div>

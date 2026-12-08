@@ -38,19 +38,23 @@ export function classifyReading(reading, { adult = true, ageMonths = null } = {}
   const r = reading
   if (!r) return L('none', '', '')
   if (r.type === 'weight') return L('none', 'تسجيل', 'الوزن بيتقيّم من خلال التغيّر بمرور الوقت، مش رقم واحد.')
-  if (r.type === 'temp') {
-    // A child keeps every red flag the adult bands below raise, and gains the sourced newborn ones here.
-    // Newborn cut-offs: WHO IMCI young-infant chart booklet (2019),
-    // https://iris.who.int/server/api/core/bitstreams/e5a2ace4-c5ae-462d-b28c-1ac1d1a351ca/content, read 2026-12-06.
-    // Under 2 months, 38 C or more and under 35.5 C are the danger grades, and they take precedence over the
-    // adult bands. The adult red flags stay in force for children of every age on purpose, because the two
-    // mistakes are not symmetric: a red flag on a child who turns out to be fine costs a frightened parent one
-    // night and an unnecessary call, and a downgraded flag on a child who is not fine costs something that
-    // cannot be undone. Do not turn this into "children are ungraded" without a source and a decision.
-    if (!adult && Number.isFinite(ageMonths) && ageMonths >= 0 && ageMonths < 2) {
+  // A child gets one grade and only one (ruling, 8 Dec): the WHO young-infant chart under 2 months.
+  // Every other child temperature and oxygen reading is ungraded, and the line under it sends the parent to a
+  // paediatrician. No adult cut-off (39, 40, 36.1, 94) may reach a child, so this guard returns before any adult
+  // band below is read; tests/vitalsChild.test.mjs fails if that order is ever flipped.
+  // Newborn cut-offs: WHO IMCI young-infant chart booklet (2019),
+  // https://iris.who.int/server/api/core/bitstreams/e5a2ace4-c5ae-462d-b28c-1ac1d1a351ca/content, read 2026-12-06.
+  if (!adult) {
+    const months = Number.isFinite(ageMonths) && ageMonths >= 0 ? ageMonths : null
+    if (r.type === 'temp' && months !== null && months < 2) {
       if (r.v >= 38) return L('red', 'حرارة عالية لرضيع أقل من شهرين', 'الرضيع أقل من شهرين بحرارة 38 أو أكتر محتاج تقييم طبي فورًا.', 'كلم دكتور أطفال أو روح الطوارئ دلوقتي.')
       if (r.v < 35.5) return L('red', 'حرارة منخفضة لرضيع أقل من شهرين', 'الرضيع أقل من شهرين بحرارة أقل من 35.5 محتاج تقييم طبي فورًا.', 'كلم دكتور أطفال أو روح الطوارئ دلوقتي.')
     }
+    return L('none', 'من غير تقييم للطفل', r.type === 'temp'
+      ? 'قراءة الحرارة عند الطفل مش بتتقيّم في التطبيق. كلم دكتور أطفال عشان يقيّمها. ولو الطفل أقل من شهرين وحرارته 38 أو أكتر أو أقل من 35.5، دي علامة خطر محتاجة دكتور فورًا.'
+      : 'قراءة ' + (typeOf(r.type)?.label || '') + ' عند الطفل مش بتتقيّم في التطبيق، لأن المعدل بيختلف مع السن. كلم دكتور أطفال عشان يقيّمها.')
+  }
+  if (r.type === 'temp') {
     if (r.v >= 40) return L('red', 'حرارة عالية جدًا', 'الحرارة 40 أو أكتر محتاجة تقييم طبي النهاردة.', 'روح الطوارئ أو كلم دكتور فورًا.')
     if (r.v >= 39) return L('high', 'حمى عالية', 'خد خافض حرارة مناسب لسنه ووزنه واشرب سوائل. لو مستمرة أكتر من يوم أو يومين كلم دكتور.')
     if (r.v >= 37.6) return L('watch', 'حمى خفيفة', 'ارتفاع بسيط. راقب الحرارة واشرب سوائل وارتاح.')
@@ -67,7 +71,6 @@ export function classifyReading(reading, { adult = true, ageMonths = null } = {}
     if (r.v < 95) return L('watch', 'أقل من المعتاد', 'قيس تاني وإيدك دافية ومرتاحة. لو فضل أقل من 95 اسأل دكتور.')
     return L('ok', 'طبيعي', 'نسبة الأكسجين في المعدل الطبيعي.')
   }
-  if (!adult) return L('none', 'للأطفال مدى مختلف', 'مدى ' + (typeOf(r.type)?.label || '') + ' بيختلف حسب السن عند الأطفال. اعرض القراءة على دكتور الأطفال.')
   if (r.type === 'bp') {
     if (r.sys >= 180 || r.dia >= 120) return L('red', 'ضغط مرتفع جدًا', 'القراءة دي في مستوى خطر.', 'اقعد ارتاح وقيس تاني بعد 5 دقايق. لو لسه كده أو معاك صداع شديد أو ألم صدر أو ضعف، روح الطوارئ.')
     if (r.sys < 80 || r.dia < 50) return L('red', 'ضغط منخفض جدًا', 'القراءة دي واطية جدًا.', 'اقعد أو نام وارفع رجليك. لو معاك دوخة أو إغماء روح الطوارئ.')

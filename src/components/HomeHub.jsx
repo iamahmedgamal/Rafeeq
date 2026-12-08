@@ -1,4 +1,5 @@
 import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
+import { homeTilesWithDayCard } from '../utils/homeTiles'
 import { dmyTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr } from '../utils/dateFormat'
 import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
 import { useEffect, useRef, useState } from 'react'
@@ -343,7 +344,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             const byId=id=>items.find(c=>c.id===id)
             const card=(id)=>byId(id)
             const ex=card('expenses'),day=card('cards'),prod=card('products'),ask=card('community'),billCard=card('bills')
-            const ProdIcon=prod&&prod.I,DayIcon=day&&day.I,AskIcon=ask&&ask.I
+            const ProdIcon=prod&&prod.I,AskIcon=ask&&ask.I
             const shell='rounded-[18px] border border-line p-3 text-start dark:border-night-line'
             return <>
               <div data-testid="home-lead-cards" className="grid grid-cols-2 gap-3">
@@ -369,18 +370,11 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 <span className="min-w-0"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">فواتير الكهرباء والمياه والغاز · تقدير من حاسبتك: {bill} ج.م</span></span>
                 <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
               </button>}
-              {(()=>{const tiles=showFamily?rest.filter(c=>c.id!=='family'):rest;return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">
+              {(()=>{const tiles=homeTilesWithDayCard(rest,day,{showFamily});return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">
                 <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={20}/></span>
                 <span className="text-[12px] font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
               </button>})}</div>})()}
-              {(day||ask)&&<div data-testid="home-more-cards" className="grid grid-cols-2 gap-3">
-                {day&&<div className={'flex min-h-[104px] flex-col justify-between bg-amber-50 dark:bg-amber-500/10 '+shell}>
-                  <button type="button" onClick={()=>openPortal('cards')} className={'rf-tap '+TAP+' block w-full text-start'}>
-                    <span className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-500/20 text-amber-900 dark:bg-amber-500/25 dark:text-amber-200"><DayIcon size={17}/></span><span className="block min-w-0 text-[13px] font-bold text-amber-900 dark:text-amber-200">{day.liveTitle||cardTitle(day)}</span></span>
-                    <span className="mt-1 block text-xs leading-4 text-amber-900/80 dark:text-amber-200/80">{cardDesc(day)}</span>
-                  </button>
-                  <button type="button" onClick={()=>openPortal('cards')} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-amber-500/20 px-2 text-[12px] font-bold text-amber-900 dark:text-amber-200">شوف البطاقة</button>
-                </div>}
+              {ask&&<div data-testid="home-more-cards" className="grid grid-cols-1 gap-3">
                 {ask&&<div data-testid="home-ask-card" className={'flex min-h-[104px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
                   <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
                     <span className="flex items-center gap-2"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/70 text-nile dark:bg-brand/25 dark:text-mint"><AskIcon size={17}/></span><span className="block min-w-0 text-[13px] font-bold text-nile dark:text-mint">{ask.liveTitle||cardTitle(ask)}</span></span>

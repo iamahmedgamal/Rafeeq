@@ -1,0 +1,80 @@
+import { useMemo, useState } from 'react'
+import { ExternalLink, Ticket } from 'lucide-react'
+import DateInput from './ui/DateInput'
+import { ENR_STATIONS, enrStationId } from '../data/enrStations.js'
+import { trEn } from '../utils/i18nContent'
+import { enrRouteLink, enrTrainNumber, fetchEnrSeats } from '../utils/enrSeats.js'
+
+const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+const clockCairo = value => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(value)
+
+// Live seats for one train, asked of the railway's own booking site when the person taps.
+// Nothing here is cached and nothing is polled. If the answer is not what we expect the screen
+// shows «—» and the official link, never a number we did not read.
+export default function EnrSeatCheck({ train, from, to, lang = 'ar' }) {
+  const [date, setDate] = useState(todayCairo)
+  // The caller may pass a route key in ENR's English («CAIRO»); the dropdown speaks the app's Arabic.
+  const [fromName, setFromName] = useState(() => enrStationId(from)?.ar || '')
+  const [toName, setToName] = useState(() => enrStationId(to)?.ar || '')
+  const [busy, setBusy] = useState(false)
+  const [result, setResult] = useState(null)
+  const number = enrTrainNumber(train?.no ?? train)
+  const link = useMemo(() => enrRouteLink({ from: fromName, to: toName, date }), [fromName, toName, date])
+
+  const ask = async () => {
+    setBusy(true)
+    setResult(null)
+    const answer = await fetchEnrSeats({ from: fromName, to: toName, trainNumber: number, date })
+    setResult(answer)
+    setBusy(false)
+  }
+
+  if (!number) return null
+
+  return (
+    <div data-testid="enr-seat-check" className="space-y-2 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
+      <p className="flex items-center gap-1 font-bold"><Ticket size={14} aria-hidden="true"/> {trEn('مقاعد متاحة من موقع الحجز الرسمي', lang)}</p>
+      <div className="grid grid-cols-2 gap-2">
+        <select aria-label={trEn('محطة قيام القطار للحجز', lang)} value={fromName} onChange={event => { setFromName(event.target.value); setResult(null) }} className="rounded-lg border border-line bg-white px-2 py-1.5 text-xs dark:border-night-line dark:bg-night-2">
+          <option value="">{trEn('من: اختار محطة', lang)}</option>
+          {ENR_STATIONS.map(station => <option key={station.id} value={station.ar}>{station.ar}</option>)}
+        </select>
+        <select aria-label={trEn('محطة وصول القطار للحجز', lang)} value={toName} onChange={event => { setToName(event.target.value); setResult(null) }} className="rounded-lg border border-line bg-white px-2 py-1.5 text-xs dark:border-night-line dark:bg-night-2">
+          <option value="">{trEn('إلى: اختار محطة', lang)}</option>
+          {ENR_STATIONS.map(station => <option key={station.id} value={station.ar}>{station.ar}</option>)}
+        </select>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <DateInput aria-label={trEn('تاريخ السفر للمقاعد', lang)} value={date} min={todayCairo()} onChange={event => { setDate(event.target.value); setResult(null) }} className="rounded-lg border border-line bg-white px-2 py-1.5 text-xs dark:border-night-line dark:bg-night-2"/>
+        <button type="button" onClick={ask} disabled={busy || !fromName || !toName} className="rounded-lg bg-nile px-3 py-1.5 text-xs font-bold text-white disabled:opacity-50 dark:bg-brand">
+          {busy ? trEn('بنسأل الحجز الرسمي…', lang) : trEn('اعرف المقاعد المتاحة', lang)}
+        </button>
+      </div>
+
+      {result?.state === 'ok' && (
+        <div data-testid="enr-seat-ok" className="space-y-1">
+          {result.classes.map(row => (
+            <p key={row.name} className="leading-5">
+              <bdi dir="ltr">{row.name}</bdi>: {row.price === null ? trEn('السعر على الموقع', lang) : <><bdi dir="ltr">{row.price.toLocaleString('en-US')}</bdi> {trEn('ج', lang)}</>} · {row.seats === 0 ? <b className="text-red-700 dark:text-red-300">{trEn('مكتمل', lang)}</b> : <><bdi dir="ltr">{row.seats}</bdi> {trEn('مقعد', lang)}</>}
+            </p>
+          ))}
+          <p data-testid="enr-seat-attribution" className="leading-5 text-slate-600 dark:text-slate-300">{trEn('عدد المقاعد من موقع السكة الحديد الرسمي، اتقرأ الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد بتتغير كل دقيقة، فاتأكد على الموقع قبل ما تحجز.', lang)}</p>
+        </div>
+      )}
+
+      {result?.state === 'not_found' && (
+        <p data-testid="enr-seat-not-found" className="leading-5 text-amber-800 dark:text-amber-200">{trEn('مالقيناش القطار ده على الحجز في التاريخ ده. يعني مش معروض للبيع في اليوم ده — إما الحجز لسه مفتحش، أو مش شغال على الخط ده النهاردة. ده مش معناها إن المقاعد خلصت.', lang)}</p>
+      )}
+
+      {result?.state === 'unlinked' && (
+        <p data-testid="enr-seat-unlinked" className="leading-5 text-amber-800 dark:text-amber-200">{trEn('المحطة دي مش من المحطات المربوطة بالحجز الرسمي، فمش بنقدر نسأل عن مقاعدها. شوف الحجز الرسمي.', lang)}</p>
+      )}
+
+      {result?.state === 'error' && (
+        <p data-testid="enr-seat-error" className="leading-5 text-amber-800 dark:text-amber-200">{trEn('— معرفناش نقرا المقاعد من الحجز الرسمي دلوقتي. مفيش رقم بنعرضه، شوف الحجز الرسمي.', lang)}</p>
+      )}
+
+      <a href={result?.link || link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-bold text-brand dark:text-mint">{trEn('الحجز الرسمي للخط والتاريخ ده', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
+    </div>
+  )
+}

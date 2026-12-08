@@ -3,6 +3,24 @@ import { SITE_HOST } from './apiBase.js'
 import { CARD_FORMATS, CARD_KINDS, CARD_PALETTES, skinColors, studioCardCopy } from './cardsStudio.js'
 
 const font = "Alexandria, system-ui, sans-serif"
+// خط الآيات: Alexandria ناقصها علامات الوقف والسكون الصغيرة (U+06D6…U+06ED)، فالآية بالرسم العثماني
+// بتطلع مربعات فاضية. بطاقات الآيات بس بتترسم بخط قرآني، والملف بيتحمّل عند أول بطاقة آية (مش في الحزمة
+// الأساسية)، والصورة بتفشل بدل ما تطلع بعلامات ناقصة، لأن البطاقة بتتشارك برّه التطبيق.
+const QURAN_FONT = "'Amiri Quran'"
+const quranFont = `${QURAN_FONT}, ${font}`
+let quranFontLoaded = null
+function ensureQuranFont(sample) {
+  if (!quranFontLoaded) {
+    quranFontLoaded = (async () => {
+      const url = `${import.meta.env.BASE_URL}fonts/amiri-quran-arabic.woff2`
+      const face = new FontFace('Amiri Quran', `url("${url}")`, { weight: '700', style: 'normal', display: 'block' })
+      await face.load()
+      document.fonts.add(face)
+      return true
+    })().catch(() => false)
+  }
+  return quranFontLoaded.then(ok => ok && document.fonts.check(`700 86px ${QURAN_FONT}`, sample))
+}
 const kindColors = {
   devotional:['#092E2D','#176457','#FFF9E9','#D9BC7F'],
   information:['#F9FCF9','#D4ECE1','#123F46','#168B78'],
@@ -34,17 +52,17 @@ function wrap(ctx,text,maxWidth) {
   return lines
 }
 
-function block(ctx,text,width,height,max,weight) {
+function block(ctx,text,width,height,max,weight,family=font) {
   for(let size=max;size>=18;size-=2){
-    ctx.font=`${weight} ${size}px ${font}`
+    ctx.font=`${weight} ${size}px ${family}`
     const lines=wrap(ctx,text,width)
-    if(lines.length*size*1.58<=height) return {lines,size,weight,height:lines.length*size*1.58}
+    if(lines.length*size*1.58<=height) return {lines,size,weight,family,height:lines.length*size*1.58}
   }
   throw new Error('Card copy does not fit this format')
 }
 
 function drawBlock(ctx,copy,x,y,width) {
-  ctx.font=`${copy.weight} ${copy.size}px ${font}`
+  ctx.font=`${copy.weight} ${copy.size}px ${copy.family||font}`
   copy.lines.forEach((line,index)=>{
     ctx.direction=textDirection(line)
     ctx.fillText(line,x,y+copy.size/2+index*copy.size*1.58,width)
@@ -61,6 +79,9 @@ async function officialLogo() {
 export async function generateStudioCardPng(template, format='square', { skin='', isPro=false } = {}) {
   const kind=studioCardKind(template)
   const [w,h]=CARD_FORMATS[format]||CARD_FORMATS.square
+  const devotional=kind==='devotional'
+  // الخط القرآني لازم يكون محمّل قبل ما الكانفس يرسم حرف واحد، وإلا الصورة تطلع بمربعات فاضية.
+  if(devotional&&!(await ensureQuranFont(template.body))) return null
   const logo=await officialLogo()
   await Promise.all([document.fonts?.load(`700 44px ${font}`,template.body),document.fonts?.load(`500 32px ${font}`,template.body)])
   const canvas=document.createElement('canvas')
@@ -76,7 +97,6 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   const surfaceEnd=darkPalette?palette.background:end
   const surfaceInk=darkPalette?palette.accent:ink
   const surfaceAccent=darkPalette?palette.accent:accent
-  const devotional=kind==='devotional'
   const gradient=ctx.createLinearGradient(0,0,w,h)
   gradient.addColorStop(0,kind==='information'&&!skinColors(skin,isPro)&&!darkPalette?(palette?.background||start):surfaceStart)
   gradient.addColorStop(1,surfaceEnd)
@@ -125,7 +145,7 @@ export async function generateStudioCardPng(template, format='square', { skin=''
   const available=h-265
   const heading=copy.title?block(ctx,copy.title,textWidth,available*.34,62,700):null
   const gap=heading?24:0
-  const body=block(ctx,copy.body,textWidth,available-(heading?.height||0)-gap,devotional?86:44,devotional?700:500)
+  const body=block(ctx,copy.body,textWidth,available-(heading?.height||0)-gap,devotional?86:44,devotional?700:500,devotional?quranFont:font)
   const height=(heading?.height||0)+gap+body.height
   const top=88+Math.max(0,(available-height)/2)
   ctx.fillStyle=surfaceInk
