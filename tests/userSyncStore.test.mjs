@@ -93,6 +93,9 @@ test('a delete is a tombstone at the same document id, never a removal', async (
   assert.equal(dead.data.deleted, true)
   assert.equal(dead.data.deletedAt, '2026-12-05T11:00:00.000Z')
   assert.equal(typeof dead.data.amount, 'undefined')
+  // The payload carries no record fields, and the write is a merge, so the document keeps them. Both
+  // halves are asserted: the name of this test is only true of the payload, not of what is stored.
+  assert.deepEqual(dead.options, { merge: true }, 'the tombstone merges into the document instead of replacing it')
 })
 
 test('a long import is split into batches a commit can carry', async () => {
@@ -166,7 +169,20 @@ test('a signed-in device with nothing local writes nothing and still reports the
   assert.equal(result.ok, true)
   assert.equal(result.written, 0)
   assert.equal(commits.length, 0)
-  assert.equal(result.deviceOnlyKeys.length, LOCAL_SOURCES.length)
+  assert.deepEqual([...result.deviceOnlyKeys].sort(), LOCAL_SOURCES.map((source) => source.key).sort(),
+    'every local key is named, not just counted')
+})
+
+test('the keys that stay on the device are named, not just counted', async () => {
+  const { api } = fakeFirestore()
+  const values = {
+    rfq_household_budget_history: JSON.stringify([{ id: 'e1', date: '2026-11-01', amount: 30, category: 'أكل', note: '' }]),
+  }
+  const storage = { getItem: (key) => (key in values ? values[key] : null) }
+  const result = await syncDeviceData({ db: {}, storage, user: account, deviceId: 'phone', now: '2026-12-05T10:00:00.000Z', api })
+  const expected = LOCAL_SOURCES.map((source) => source.key).filter((key) => key !== 'rfq_household_budget_history')
+  assert.deepEqual([...result.deviceOnlyKeys].sort(), expected.sort(),
+    'the key that went up is not named as staying behind, and every other key is')
 })
 
 test('a read hands back two ids on purpose: id for the record, documentId for the document the account holds', async () => {

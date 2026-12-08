@@ -4,7 +4,7 @@ import {
   planRestore, applyRestore, restoreLocalFromAccount, restoreLine, RESTORE_LABELS,
 } from '../src/utils/userRestore.js'
 import {
-  SYNC_COLLECTIONS, LOCAL_SOURCES, collectLocalEntries, toDocument, planImport, planMigration,
+  SYNC_COLLECTIONS, LOCAL_SOURCES, collectLocalEntries, toDocument, planImport, planMigration, documentIdFor,
 } from '../src/utils/userSync.js'
 import { restoreFromAccount, syncDocumentId } from '../src/utils/userSyncStore.js'
 import { runUserDataSync, SYNC_RUN_KEY, SYNC_EVENT } from '../src/utils/userDataSyncRunner.js'
@@ -448,17 +448,44 @@ test('a lab photo passes through whole, however long it is', () => {
   assert.equal(storage.value('rfq_fam_labs')[0].photo, photo)
 })
 
-test('a delete from a phone you no longer have does not empty the phone you do', () => {
+test('a delete from a phone you no longer have removes the record on the phone you do', () => {
+  // tombstoneEntry() writes the delete at syncDocumentId(collection, entry), so a record that carries
+  // its own id is deleted at meds_<id>. The fixture below is that document id, not the record's id.
   const storage = memoryStorage({ rfq_fam_meds: JSON.stringify([realMed]) })
+  const tombstone = {
+    id: 'meds_med_1764936000000', documentId: 'meds_med_1764936000000',
+    deleted: true, deletedAt: '2026-12-05T12:00:00.000Z', sourceKey: 'rfq_fam_meds',
+  }
+  const plan = planRestore({ [SYNC_COLLECTIONS.meds]: [tombstone] }, storage)
+  const removedWrite = plan.writes.find((write) => write.key === 'rfq_fam_meds')
+  assert.deepEqual(removedWrite, { key: 'rfq_fam_meds', value: [], action: 'removed', removed: 1 },
+    'the copy on this phone is dropped, not left behind')
+  assert.equal(plan.removedCount, 1)
+  assert.equal(plan.restoredByCollection[SYNC_COLLECTIONS.meds] || 0, 0, 'and the tombstone is not restored as a record')
+  assert.deepEqual(planImport(SYNC_COLLECTIONS.meds, [realMed], [tombstone]).toWrite, [],
+    'and the phone that still holds it does not push it back up')
+  applyRestore(plan, storage)
+  assert.deepEqual(storage.value('rfq_fam_meds'), [], 'and what the screen reads holds no trace of it')
+})
+
+test('a deleted khatma day leaves the day map without that day and keeps the others', () => {
+  const storage = memoryStorage({ rfq_khatmah_done: JSON.stringify({ '2026-11-01': true, '2026-11-02': true }) })
+  const dayId = documentIdFor(SYNC_COLLECTIONS.khatma, { date: '2026-11-01' })
+  const plan = planRestore({ [SYNC_COLLECTIONS.khatma]: [{ id: dayId, documentId: dayId, deleted: true, deletedAt: '2026-12-05T12:00:00.000Z' }] }, storage)
+  const write = plan.writes.find((item) => item.key === 'rfq_khatmah_done')
+  assert.deepEqual(write.value, { '2026-11-02': true }, 'only the deleted day goes')
+  assert.equal(plan.removedCount, 1)
+  applyRestore(plan, storage)
+  assert.deepEqual(storage.value('rfq_khatmah_done'), { '2026-11-02': true })
+})
+
+test('a tombstone for a record this phone never held writes nothing and is not counted as removed', () => {
+  const storage = memoryStorage()
   const plan = planRestore({
-    [SYNC_COLLECTIONS.meds]: [
-      { id: 'meds_fp_1a2b3c4d', ...realMed, deleted: true, deletedAt: '2026-12-05T12:00:00.000Z', sourceKey: 'rfq_fam_meds' },
-    ],
+    [SYNC_COLLECTIONS.meds]: [{ id: 'meds_med_1764936000000', documentId: 'meds_med_1764936000000', deleted: true, deletedAt: '2026-12-05T12:00:00.000Z', sourceKey: 'rfq_fam_meds' }],
   }, storage)
-  assert.equal(plan.writes.length, 0, 'nothing is written over the local copy')
-  assert.deepEqual(storage.value('rfq_fam_meds'), [realMed], 'the local record stays exactly as it was')
-  assert.deepEqual(planImport(SYNC_COLLECTIONS.meds, [realMed], [{ ...realMed, deleted: true }]).toWrite, [],
-    'and it is not pushed back up')
+  assert.deepEqual(plan.writes, [])
+  assert.equal(plan.removedCount, 0)
 })
 
 // The three keys the reviewer found collapsing: none of them carries date, amount, category or note,
