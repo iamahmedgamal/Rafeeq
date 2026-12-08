@@ -33,7 +33,7 @@ const DIGITAL = 'digital.gov.eg'
 export const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, '').toLowerCase() } catch { return '' } }
 const isGovHost = h => /(^|\.)gov\.eg$/.test(h)
 // Named public-sector operators are already cited in the catalogue. Domain identity is not evidence of fee accuracy.
-const OTHER_PUBLIC_HOSTS = {'dsp.hcww.com.eg':'بوابة خدمات مياه الشرب','hcww.com.eg':'الشركة القابضة لمياه الشرب والصرف الصحي','gcww.com.eg':'شركة مياه الشرب بالقاهرة','100millionseha.eg':'مبادرة 100 مليون صحة','smcegy.com':'المجالس الطبية المتخصصة'}
+const OTHER_PUBLIC_HOSTS = {'dsp.hcww.com.eg':'بوابة خدمات مياه الشرب','hcww.com.eg':'الشركة القابضة لمياه الشرب والصرف الصحي','gcww.com.eg':'شركة مياه الشرب بالقاهرة','100millionseha.eg':'مبادرة 100 مليون صحة','smcegy.com':'المجالس الطبية المتخصصة','egyptera.org':'جهاز تنظيم مرفق الكهرباء وحماية المستهلك'}
 const isHttps = u => { try { const x=new URL(u); return x.protocol==='https:' && !!x.hostname && !x.username && !x.password } catch { return false } }
 export function authorityName(host) {
   if (AUTHORITY_NAMES[host]) return AUTHORITY_NAMES[host]

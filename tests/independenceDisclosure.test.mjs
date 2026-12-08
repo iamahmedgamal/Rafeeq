@@ -46,7 +46,7 @@ test('every service row shows a page that explains it or says there is none, and
   assert.deepEqual(none, ['smart-electricity-meter'])
   const named = BUILTIN.map(s => ({ s, l: serviceOfficialLinks(s) })).filter(x => x.l.authority && x.l.authority.official === false)
   assert.deepEqual(named.map(x => x.s.id + '@' + hostOf(x.l.authority.url)).sort(),
-    ['marriage-health-cert@100millionseha.eg', 'state-treatment@smcegy.com', 'water-meter-install@gcww.com.eg'])
+    ['electricity-tariff@egyptera.org', 'marriage-health-cert@100millionseha.eg', 'state-treatment@smcegy.com', 'water-meter-install@gcww.com.eg'])
   for (const x of named) assert.ok(!/الرسمي/.test(x.l.authority.label), x.s.id)
 })
 
