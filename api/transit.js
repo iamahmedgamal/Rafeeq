@@ -1,7 +1,7 @@
 import { requireStaff } from '../server/_auth.js'
 import { applyTransitReport, dismissTransitReport, moderateTransitRoute, promoteTransitRoute, reviewTransitFare } from '../server/_transitModeration.js'
 import { applyCors } from '../server/_cors.js'
-import { readBusPlaces, readBusTrips } from '../server/_liveBus.js'
+import { readBusPlaces, readBusSeats, readBusTrips } from '../server/_liveBus.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
 export const ALLOWED_REPORT_REASONS = new Set([
@@ -37,6 +37,12 @@ export default async function handler(req, res) {
     }
     if (query.op === 'bus_trips') {
       const answer = await readBusTrips({ operator, from: String(query.from || ''), to: String(query.to || ''), date: String(query.date || '') })
+      res.setHeader('cache-control', 'no-store')
+      return res.status(answer.ok ? 200 : answer.error === 'bad_request' ? 400 : 502).json(answer)
+    }
+    if (query.op === 'bus_seats') {
+      const answer = await readBusSeats({ operator, tripDataId: String(query.tripDataId || ''), tripSubDataId: String(query.tripSubDataId || '') })
+      // A seat map is true for the moment it was read and no longer, so it is never stored.
       res.setHeader('cache-control', 'no-store')
       return res.status(answer.ok ? 200 : answer.error === 'bad_request' ? 400 : 502).json(answer)
     }

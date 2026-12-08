@@ -29,7 +29,7 @@ Route codes: CAI-HRG, CAI-ALE, CAI-SHM, CAI-MTR, CAI-LXR, CAI-PSD, CAI-ASI. Assi
 CAI -> ALE has shown no trips while ALE -> CAI runs five, every day from 3 Dec. Watch it each cycle. Once seven consecutive daily checks come back empty (that would be the 9 Dec check), treat it as a route suspension rather than a page quirk and say so to main.
 
 ## Super Jet (superjet.transport-ticket.com)
-Same engine family as Blue Bus, same URL shape plus `marketingCarrierCode=SUJT&retailerPartnerNumber=755737`. Prices are fractional (322.89, 484.33) and differ by fare class; keep the decimals.
+Same engine family as Blue Bus, same URL shape plus `marketingCarrierCode=SUJT&retailerPartnerNumber=<the carrier's own partner number>`. That number belongs to the carrier, not to us, so it is not written down here and the app never sends it. Prices are fractional (322.89, 484.33) and differ by fare class; keep the decimals.
 
 ## White Bus (whitebusegypt.com)
 `/ar?from=<id>&to=<id>&date=YYYY-MM-DD`. Station ids: 29 رمسيس, 30 نادي السكة, 31 السقالة, 32 الفيروز-الأحياء, 33 رأس غارب, 34 ش النصر, 35 الأقصر, 36 الاحوار المدنية, 37 قنا الجديدة, 39 مصنع الألومنيوم, 40 نجع حمادى, 41 6 أكتوبر-جامع الحصري, 42 ش مراد. No login needed to see trips and prices; login is only needed to book. The list shows seat counts and "مكتمل" for sold out, and no arrival time.

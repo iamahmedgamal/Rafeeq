@@ -17,11 +17,15 @@ import { apiUrl } from './apiBase.js'
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const codeOf = value => (/^\d{1,6}$/.test(String(value ?? '')) ? String(value) : '')
+// A trip id is longer than a station code, so it is checked on its own terms.
+const tripIdOf = value => (/^\d{1,12}$/.test(String(value ?? '')) ? String(value) : '')
 
 // Operators we can read live, in the order the section shows them.
 export const BUS_LIVE_OPERATORS = [
-  { id: 'gobus', name: 'GoBus', nameAr: 'جوباص', site: 'https://go-bus.com' },
-  { id: 'highjet', name: 'High Jet', nameAr: 'هاي جيت', site: 'https://www.new.highjet-eg.com' }
+  // Only GoBus publishes a seat map. High Jet's endpoint has no seat list, so it is not offered one
+  // here rather than being offered a button that can only fail.
+  { id: 'gobus', name: 'GoBus', nameAr: 'جوباص', site: 'https://go-bus.com', seatMap: true },
+  { id: 'highjet', name: 'High Jet', nameAr: 'هاي جيت', site: 'https://www.new.highjet-eg.com', seatMap: false }
 ]
 
 // Operators with no readable source. Each one keeps the official page a person can act on.
@@ -58,6 +62,11 @@ export function busTripsUrl({ operator, from, to, date }) {
   return apiUrl(`/api/transit?${params.toString()}`)
 }
 
+export function busSeatsUrl({ operator, tripDataId, tripSubDataId }) {
+  const params = new URLSearchParams({ op: 'bus_seats', operator: String(operator || ''), tripDataId: String(tripDataId ?? ''), tripSubDataId: String(tripSubDataId ?? '') })
+  return apiUrl(`/api/transit?${params.toString()}`)
+}
+
 const readJson = async (url, signal) => {
   const response = await fetch(url, { signal, headers: { accept: 'application/json' } })
   const body = await response.json().catch(() => null)
@@ -88,6 +97,43 @@ export async function fetchBusTrips({ operator, from, to, date, signal } = {}) {
     // Belt and braces: the relay already dropped other days, and this makes the promise local.
     .filter(trip => typeof trip?.departAt === 'string' && trip.departAt.startsWith(date))
   return { state: 'ok', operator: body.operator, date: body.date, trips, readAt: body.readAt, source: body.source, bookUrl: body.bookUrl, siteUrl: body.siteUrl }
+}
+
+// One trip's seat map, asked for when the person taps. Never on mount and never on a timer: a count
+// nobody asked for is a count that is already old by the time it is read.
+export async function fetchBusSeats({ operator, tripDataId, tripSubDataId, signal } = {}) {
+  const dataId = tripIdOf(tripDataId)
+  const subId = tripIdOf(tripSubDataId)
+  if (!BUS_LIVE_OPERATORS.some(op => op.id === operator && op.seatMap) || !dataId || !subId) return { state: 'error', reason: 'bad_request' }
+  const body = await readJson(busSeatsUrl({ operator, tripDataId: dataId, tripSubDataId: subId }), signal).catch(() => null)
+  if (!body) return { state: 'error', reason: 'unreachable' }
+  const counts = body.counts || {}
+  const int = value => (Number.isSafeInteger(value) && value >= 0 ? value : null)
+  return {
+    state: 'ok',
+    operator: body.operator,
+    seats: Array.isArray(body.seats) ? body.seats : [],
+    counts: { total: int(counts.total), free: int(counts.free), taken: int(counts.taken), unknown: int(counts.unknown) },
+    readAt: body.readAt,
+    source: body.source,
+    siteUrl: body.siteUrl
+  }
+}
+
+// The seat map in words. Only what the operator's own answer carried is printed; a seat whose state
+// the operator did not make clear is counted as unclear, never as free, and «نفدت المقاعد» needs a
+// real zero with no unclear seat standing in the way.
+export const seatCountsLine = ({ free, taken, unknown, total } = {}) => {
+  const has = value => Number.isSafeInteger(value) && value >= 0
+  if (!has(free) && !has(taken) && !has(unknown)) return 'التوافر مش متأكد'
+  const unclear = has(unknown) && unknown > 0
+  if (has(free) && free === 0 && !unclear) return 'نفدت المقاعد'
+  const parts = []
+  if (has(free)) parts.push(free === 1 ? 'فاضل مقعد واحد' : `فاضل ${free} مقعد`)
+  if (has(taken)) parts.push(`${taken} محجوز`)
+  if (unclear) parts.push(`${unknown} مقعد حالتهم مش واضحة`)
+  const of = has(total) && total > 0 ? ` من ${total}` : ''
+  return parts.join(' · ') + of
 }
 
 // A count is printed only when the operator said it. Zero is the operator's own zero, not an absence.

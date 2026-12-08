@@ -29,6 +29,9 @@ const READ_TIMEOUT_MS = 15000
 
 export const isIsoDate = value => ISO_DATE.test(String(value || ''))
 const codeOf = value => (/^\d{1,6}$/.test(String(value ?? '')) ? String(value) : '')
+// GoBus trip ids are longer than a station code (seven digits tonight), so they get their own check
+// rather than being squeezed through the station one.
+const tripIdOf = value => (/^\d{1,12}$/.test(String(value ?? '')) ? String(value) : '')
 const dmyOf = iso => (isIsoDate(iso) ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : '')
 const text = value => String(value ?? '').trim()
 
@@ -56,6 +59,7 @@ export const BUS_OPERATORS = {
     site: 'https://go-bus.com',
     networkUrl: 'https://go-bus.com/api/regionsWithStations',
     tripsUrl: ({ from, to, date }) => `https://go-bus.com/api/getTrips?from=${from}&to=${to}&tripDate=${dmyOf(date)}`,
+    seatsUrl: ({ tripDataId, tripSubDataId }) => `https://go-bus.com/api/getSeats?TripData_Id=${tripDataId}&TripSubData_Id=${tripSubDataId}`,
     bookUrl: ({ from, to }) => `https://go-bus.com/search?departureStation=${from}&arrivalStation=${to}&lang=ar`
   },
   highjet: {
@@ -95,6 +99,9 @@ export function normalizeGoBusTrips(payload, { date } = {}) {
     trips.push({
       id: `gobus:${row.TripData_Id}:${row.TripSubData_Id}`,
       operator: 'gobus',
+      // The two ids the seat map is asked with, kept as integers so no caller has to parse them.
+      tripDataId: Number.isSafeInteger(row.TripData_Id) ? row.TripData_Id : null,
+      tripSubDataId: Number.isSafeInteger(row.TripSubData_Id) ? row.TripSubData_Id : null,
       departAt,
       arriveAt: addMinutes(departAt, durationMin),
       durationMin,
@@ -233,6 +240,51 @@ export async function readBusTrips({ operator, from, to, date } = {}) {
     }
   } catch {
     return { ok: false, error: 'upstream_unreachable', operator, operatorName: op.name, date, source: url, siteUrl: op.site, bookUrl }
+  }
+}
+
+// GoBus's seat map for one trip: a row per seat with a number, a grid position and a price.
+// The operator publishes no legend for its Status field, so a seat is called taken only when the
+// answer carries a reservation id for it, free only when it carries none and the status is zero, and
+// unknown otherwise. An unknown seat is never counted as free, and a missing seat list is a failure
+// rather than an empty bus. Seat numbering starts at 1, and GoBus also sends a row 0 at grid 0/0 whose
+// own TotalChairs for that trip is one less than the rows it sends: that row is the driver's seat, and
+// counting it would overstate the bus by one.
+export function normalizeGoBusSeats(payload) {
+  if (!Array.isArray(payload) || !payload.length) return null
+  const seats = []
+  for (const row of payload) {
+    if (!Number.isSafeInteger(row?.SeatNo) || row.SeatNo < 1) continue
+    const reservation = Number.isSafeInteger(row?.ResID) ? row.ResID : 0
+    const status = Number.isSafeInteger(row?.Status) ? row.Status : null
+    const taken = reservation > 0 ? true : status === 0 ? false : null
+    seats.push({
+      no: row.SeatNo,
+      row: Number.isSafeInteger(row.row) ? row.row : null,
+      col: Number.isSafeInteger(row.col) ? row.col : null,
+      priceEgp: positiveEgp(row?.SeatPrice),
+      taken
+    })
+  }
+  if (!seats.length) return null
+  const countOf = state => seats.filter(seat => seat.taken === state).length
+  return { seats, counts: { total: seats.length, free: countOf(false), taken: countOf(true), unknown: countOf(null) } }
+}
+
+// One trip's seat map, read on request. Nothing is cached: a seat that was free at 19:20 can be gone
+// at 19:25, so the answer carries the time it was read and the caller is never given a stored one.
+export async function readBusSeats({ operator, tripDataId, tripSubDataId } = {}) {
+  const op = BUS_OPERATORS[operator]
+  const dataId = tripIdOf(tripDataId)
+  const subId = tripIdOf(tripSubDataId)
+  if (!op || typeof op.seatsUrl !== 'function' || !dataId || !subId) return { ok: false, error: 'bad_request' }
+  const url = op.seatsUrl({ tripDataId: dataId, tripSubDataId: subId })
+  try {
+    const map = normalizeGoBusSeats(await readJson(url))
+    if (!map) return { ok: false, error: 'upstream_unreadable', operator, operatorName: op.name, source: url, siteUrl: op.site }
+    return { ok: true, operator, operatorName: op.name, source: url, siteUrl: op.site, readAt: new Date().toISOString(), ...map }
+  } catch {
+    return { ok: false, error: 'upstream_unreachable', operator, operatorName: op.name, source: url, siteUrl: op.site }
   }
 }
 
