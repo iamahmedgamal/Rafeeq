@@ -42,6 +42,7 @@ import { readCachedPrayerSchedule } from './utils/prayerSchedule'
 import { EN_EMERGENCY, pickLang, trEn } from './utils/i18nContent'
 import { apiUrl } from './utils/apiBase'
 import {lazy,Suspense,useEffect,useMemo,useRef,useState} from 'react'
+import { syncWithService } from './utils/quranPlayer'
 import { motion } from './motion/motion.js'
 const UNPUBLISHED_TRIPS_FORMS = { one: 'مشوار واحد رسومه مش معلنة', two: 'مشوارين رسومهم مش معلنة', few: 'مشاوير رسومها مش معلنة', many: 'مشوار رسومها مش معلنة' }
 const REQUIRED_TRIPS_FORMS = { one: 'مشوار واحد', two: 'مشوارين', few: 'مشاوير', many: 'مشوار' }
@@ -1213,6 +1214,9 @@ export default function SuperApp({theme,setTheme}){
   useEffect(()=>{document.documentElement.classList.add('rf-app-on');return()=>document.documentElement.classList.remove('rf-app-on')},[])
   // On Wi-Fi the whole mushaf downloads by itself at first open so a page never waits.
   useEffect(()=>{startMushafAutoWatch()},[])
+  // The service keeps a recitation playing after the page is gone, so the app asks what it is doing as soon as it
+  // starts. Any screen that shows playback is then right on its first paint, not only after Worship is opened.
+  useEffect(()=>{syncWithService()},[])
   const closeThemeIntro=()=>{try{localStorage.removeItem('rfq_theme_intro_pending');localStorage.setItem('rfq_theme_intro_done','1')}catch{}setThemeIntro(false)}
   const [whatsNewInstalled,setWhatsNewInstalled]=useState({version:APP_VERSION,build:APP_BUILD})
   useEffect(()=>{installedAppVersion().then(setWhatsNewInstalled)},[])

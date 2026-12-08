@@ -175,3 +175,13 @@ test('reopening the app shows the recitation that never stopped instead of start
   // A play request for the track the service is already on adopts that state instead of restarting the queue.
   assert.match(player, /live\.url === list\[0\]\.url/)
 })
+
+test('the app reads the playing recitation at startup, not only inside Worship', () => {
+  // A recitation the service kept playing must be visible on whatever tab the app opens on, so the state is read
+  // by the app itself, and again whenever the page becomes visible: broadcasts sent while the WebView was paused
+  // are gone.
+  const app = read('src/App.jsx')
+  assert.match(app, /import \{ syncWithService \} from '\.\/utils\/quranPlayer'/)
+  assert.match(app, /useEffect\(\(\)=>\{syncWithService\(\)\},\[\]\)/)
+  assert.match(player, /visibilitychange[\s\S]{0,140}syncWithService\(\)/)
+})

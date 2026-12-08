@@ -266,3 +266,9 @@ export async function syncWithService() {
 }
 
 export function isRecitationPlaying() { return playing }
+
+// Coming back to the app is the same question as starting it: what is the service doing now? Broadcasts sent
+// while the WebView was paused are gone, so the state is read again whenever the page becomes visible.
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncWithService() })
+}
