@@ -840,6 +840,12 @@ html.amoled .rf-sheet-surface { background-color: rgb(var(--c-night-2)); }
 .rfa.rfa-breathe-slow{animation:rfa-breathe-slow 5s ease-in-out infinite}
 .rfa.rfa-beat{animation:rfa-beat 2.2s ease-in-out infinite}
 .rfa.rfa-still{animation:none!important}.rfa.rfa-still *{animation:none!important}
+/* One entrance for a free avatar (AvatarSvg). The loop stays a Pro perk; this is the only motion a
+   free avatar ever has, it runs once per mount, and reduce-motion keeps the fade and drops the scale. */
+.rf-av-in{animation:rf-av-in 260ms cubic-bezier(.23,1,.32,1) both}
+@keyframes rf-av-in{from{opacity:.35;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.rf-av-in{animation:rf-av-in-fade 200ms linear both}@keyframes rf-av-in-fade{from{opacity:.35}to{opacity:1}}}
+
 [data-avatar-card]:hover{outline:2px solid rgb(var(--c-brand) / .35);outline-offset:1px}
 [data-avatar-card]:active{transform:scale(.96)}
 

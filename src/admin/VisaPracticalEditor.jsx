@@ -5,6 +5,9 @@ import {VISA_COST_STATES,visaCostBaseRows} from '../utils/visaPractical'
 import {Button,Card,Field,inputCls,textareaCls} from './ui'
 import DateInput from '../components/ui/DateInput.jsx'
 const blank=()=>({label:'',amount:'غير متاح',kind:'other',state:'unknown'})
+// The number of types this editor covers is read from the same guides its two pickers read, so the line cannot
+// drift from what the screen offers.
+const visaTypeCount=VISA_GUIDES.reduce((n,g)=>n+(g.types?.length||0),0)
 export default function VisaPracticalEditor({items,ready,busy,propose,setMessage,abandon,markDirty}){
  const[country,setCountry]=useState(''),[typeId,setTypeId]=useState(''),[costs,setCosts]=useState([]),[medical,setMedical]=useState(''),[sourceUrl,setSourceUrl]=useState(''),[sourceDate,setSourceDate]=useState(''),[editCosts,setEditCosts]=useState(false),[editMedical,setEditMedical]=useState(false)
  const old=visaPracticalFor(items,country,typeId)
@@ -13,7 +16,7 @@ export default function VisaPracticalEditor({items,ready,busy,propose,setMessage
  const change=(set,value)=>{markDirty();set(value)}
  const rowChange=(i,key,value)=>change(setCosts,costs.map((r,n)=>n===i?{...r,[key]:value,...(key==='state'&&value==='unknown'?{amount:'غير متاح'}:{})}:r))
  const review=()=>{const patch={...(editCosts?{costs:costs.map(r=>Object.fromEntries(Object.entries(r).filter(([k,v])=>k!=='note'||v.trim())))}:{}),...(editMedical?{medical:medical.trim()}:{})};const next=upsertContentItem(items,{kind:'visaPractical',countryId:country,typeId,patch,sourceUrl:sourceUrl.trim(),sourceDate});if(!next){setMessage('راجع الحقول المختارة: من 1 إلى 20 بند تكلفة بحالة واضحة، ونص الفحص حتى 600 حرف، ومصدر HTTPSوتاريخ غير مستقبلي. البند المجهول بيتساب من غير رقم؛ لو عندك مبلغ غيّر حالته الأول.');return}propose({schemaVersion:1,items:next.items},`${guide.country} / ${type.name}: التكلفة والفحص الطبي`)}
- return <Card title="تكلفة التأشيرة والفحص الطبي" subtitle="نفس 12 نوع تأشيرة. تعديل ملخص بمصدر مستقل، مش تسعير حجز أو حساب إجمالي ولا قرار طبي. المصدر لازم يغطي كل الحقول المختارة. الحقول المنشورة تفضل مختارة، وإزالتها من مراجعة إزالة التعديل بالقائمة، مش بإلغاء العلامة. الأوراق والخطوات وعلامات التجهيز مش بتتغير.">
+ return <Card title="تكلفة التأشيرة والفحص الطبي" subtitle={`نفس ${visaTypeCount} نوع تأشيرة. تعديل ملخص بمصدر مستقل، مش تسعير حجز أو حساب إجمالي ولا قرار طبي. المصدر لازم يغطي كل الحقول المختارة. الحقول المنشورة تفضل مختارة، وإزالتها من مراجعة إزالة التعديل بالقائمة، مش بإلغاء العلامة. الأوراق والخطوات وعلامات التجهيز مش بتتغير.`}>
  <Field label="دولة التكلفة والفحص"><select aria-label="دولة التكلفة والفحص" className={inputCls} value={country} disabled={busy} onChange={e=>{if(abandon()){setCountry(e.target.value);setTypeId('')}}}><option value="">اختار الدولة...</option>{VISA_GUIDES.map(g=><option key={g.id} value={g.id}>{g.country}</option>)}</select></Field>
  {guide&&<Field label="نوع التكلفة والفحص"><select aria-label="نوع التكلفة والفحص" className={inputCls} value={typeId} disabled={busy} onChange={e=>{if(abandon())setTypeId(e.target.value)}}><option value="">اختار النوع...</option>{guide.types.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></Field>}
  {type&&<div className="mt-3 grid gap-3"><p className="rounded-xl bg-paper p-3 text-xs font-bold dark:bg-night" data-testid="visa-practical-identity">{guide.country} / {type.name}</p>

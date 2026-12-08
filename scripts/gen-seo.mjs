@@ -7,6 +7,7 @@ import { verifiedGuideFees } from '../src/site/settings.js'
 import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
 import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
 import { dmy } from '../src/utils/dateFormat.js'
+import { INSTAPAY, PAYPAL } from '../src/config.js'
 
 // Canonical origin for every generated page, the sitemap and robots.txt.
 const ORIGIN = SITE_ORIGIN
@@ -274,6 +275,20 @@ const simple = [
     + '<h2>لو لقيت حاجة غلط</h2><p>من داخل التطبيق عبر «تواصل معنا»، أو من <a href="/help/">صفحة المساعدة</a>.</p>']
 ]
 for (const [path, title, desc, body] of simple) { write(path, page({ path, title, desc, body })); urls.push(path) }
+// Support lives on its own page, linked from the landing footer and nowhere else: the landing should not ask a
+// stranger for money on the same screen that asks them to sideload an APK. The page carries no install push card.
+write('/support/', page({
+  path: '/support/',
+  title: 'ادعم رفيق',
+  desc: 'دعم رفيق اختياري عن طريق إنستاباي أو باي بال.',
+  body: '<h1>ادعم رفيق</h1>'
+    + '<p>رفيق مجاني وبيفضل مجاني للكل. لو ساعدك، دعمك بيخلّينا نكمّل ونضيف أكتر. الدعم اختياري تمامًا، والتطبيق شغال بالكامل من غيره.</p>'
+    + `<p style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0"><a class="cta" href="${esc(INSTAPAY)}" rel="noopener">إنستاباي</a><a class="cta" href="${esc(PAYPAL)}" rel="noopener">باي بال</a></p>`
+    + '<p class="note">اللينكات بتفتح بره الموقع في تطبيق الدفع بتاعك. رفيق مش بياخد بيانات دفع ومش بيحتفظ بحاجة عن التحويل.</p>'
+    + '<p><a href="/">الصفحة الرئيسية</a> · <a href="/help/">المساعدة</a> · <a href="/about/">عن رفيق</a></p>',
+  push: null
+}))
+urls.push('/support/')
 // One page per governorate, each row carrying its own source and its own review date.
 for (const [gov, rows] of govGroups) {
   const path = `/schools/${slugOf(gov)}/`

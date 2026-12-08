@@ -9,7 +9,7 @@ import { ArrowLeft, BookOpen, Bot, Check, ChevronDown, Download, Gift, Landmark,
 import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from '../firebase'
 import { downloadOnce, eventMeta } from '../utils/eventMeta.js'
-import { APK_URL, INSTAPAY, PAYPAL } from '../config'
+import { APK_URL } from '../config'
 import { isValidHttpsUrl } from '../utils/dataValidation'
 // One hour of landing settings on the device: the two documents behind the pricing block and the download card
 // change by hand, rarely, and a visitor does not need them to the second.
@@ -36,7 +36,6 @@ import { numberRevealGroups, startCounters } from './motion'
 import { landingCopyDefault, landingCopyLines } from './landingCopy'
 import { PLAN_PRICES } from '../utils/planPricing.js'
 import { normalizeSiteContent, featureCopy } from '../utils/siteContent'
-import { InstaPayLogo, PayPalLogo } from '../components/PayBrandLogos'
 import './site.css'
 
 // The Play state is not a constant in this file: it comes from settings/app, which the dashboard writes,
@@ -341,11 +340,11 @@ export default function SiteLanding() {
             </p>}
             <div className="rs-cta-row">
               <DownloadLink {...download} big />
-              <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
               {active && <a href="#features" className="rs-ghost">{tx('شوف المميزات', 'See features')}<ArrowLeft size={16} className="ltr:rotate-180" /></a>}
             </div>
-            <p className="rs-cta-note">{tx('محتاج أندرويد 7 أو أحدث. الملف بينزل من صفحة إصداراتنا على GitHub.','Needs Android 7 or newer. The file downloads from our GitHub releases page.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
+            <p className="rs-cta-note">{tx('محتاج أندرويد 7 أو أحدث. حوالي 19 ميجا، بينزل من صفحة إصداراتنا على GitHub، وأندرويد بيحذّرك مرتين قبل التثبيت: المتصفح، وبعده Play Protect.','Needs Android 7 or newer. About 19 MB, downloaded from our GitHub releases page, and Android warns you twice before it installs: your browser, then Play Protect.')} <a className="rs-inline-link" href="/install.html">{tx('خطوات التثبيت','Install steps')}</a></p>
             <p className="rs-cta-note">{tx('رفيق دليل مستقل وغير حكومي، ولا يمثل أي جهة رسمية. راجع المصدر الحكومي قبل أي إجراء.', 'Rafeeq is an independent information guide, not a government service. Verify information with the relevant authority before acting.')} <a className="rs-inline-link" href="/official-sources">{tx('المصادر الرسمية','Official references')}</a></p>
+            <p className="rs-play-row"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" /></p>
             <ul className="rs-trust">
               {[[Check, tx('مجاني', 'Free')], [ShieldCheck, tx('شغال من غير حساب', 'Works without an account')], [BookOpen, tx('مصحف كامل، أوفلاين بعد أول تحميل', 'The full Mushaf, offline after the first download')], [Lock, tx('أوراقك على موبايلك بس', 'Your papers stay on your phone')]].map(([I, l]) => <li key={l}><I size={15} aria-hidden="true" />{l}</li>)}
             </ul>
@@ -471,8 +470,8 @@ export default function SiteLanding() {
           <p className="rs-lead">{tx('مجاني، خفيف، وبيتحدث باستمرار.', 'Free, light, and constantly updated.')}</p>
           <div className="rs-cta-row" style={{ justifyContent: 'center' }}>
             <DownloadLink {...download} big />
-            <PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" />
           </div>
+          <p className="rs-play-row"><PlayBadge href={playHref} top={playSoonTop} name={playName} size="rs-play-lg" /></p>
         </div>
       </section>
 
@@ -500,20 +499,12 @@ export default function SiteLanding() {
               <li><a href="/terms.html">{tx('شروط الاستخدام', 'Terms of use')}</a></li>
               <li><a href={HEALTH_FEATURES?"/delete-account.html":"/delete-account-play.html"}>{tx('حذف الحساب', 'Delete account')}</a></li>
               <li><a href="mailto:rafeeqapp.eg@gmail.com" dir="ltr">rafeeqapp.eg@gmail.com</a></li>
+              <li><a href="/support/">{tx('ادعمنا','Support us')}</a></li>
             </ul>
-            {cfg.landingShowSupport !== false && (pricing?.instapayEnabled !== false || pricing?.paypalEnabled !== false) && <div className="rs-support-block">
-              <p className="rs-support-title">{tx('ادعمنا', 'Support us')}</p>
-              <p>{tx('رفيق مجاني وبيفضل مجاني للكل.', 'Rafeeq is free, and stays free for everyone.')}</p>
-              <p>{tx('لو ساعدك، دعمك بيخلّينا نكمّل ونضيف أكتر.', 'If it helped you, your support keeps us building.')}</p>
-              <div className="rs-support">
-                {pricing?.instapayEnabled!==false&&<a href={INSTAPAY} target="_blank" rel="noreferrer" className="rs-support-btn"><span className="rs-pay-chip"><InstaPayLogo className="h-4 w-4" /></span>{tx('إنستاباي', 'InstaPay')}</a>}
-                {pricing?.paypalEnabled!==false&&<a href={PAYPAL} target="_blank" rel="noreferrer" className="rs-support-btn"><span className="rs-pay-chip"><PayPalLogo /></span>{tx('باي بال', 'PayPal')}</a>}
-              </div>
-            </div>}
             {!!socials.length && <div className="rs-socials">{socials.map(([e, a, u]) => <a key={e} href={u} target="_blank" rel="noreferrer" aria-label={en ? e : a} title={en ? e : a}>{SOCIAL_LOGO_PATHS[e.toLowerCase()]?<SocialLogo platform={e.toLowerCase()} />:(en ? e : a)}</a>)}</div>}
           </div>
         </div>
-        <p className="rs-copy" dir="ltr">© {new Date().getFullYear()} Rafeeq</p>
+        <p className="rs-copy">© {new Date().getFullYear()} رفيق</p>
       </footer>
 
       {installHelp && <div className="rs-install" role="dialog" aria-labelledby="install-help-title">

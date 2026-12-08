@@ -433,16 +433,22 @@ export async function generateSocialPostCardPng({ tag = 'تحديث رسمي · 
   ctx.font = `600 22px ${RAFEEQ_FONT_FAMILY}`
   ctx.fillText('معاك في كل خطوة · الدليل اليومي للمصريين', w - 186, 158)
 
-  // Tag pill
-  drawRoundedRect(ctx, w - 420, 215, 348, 56, 28)
+  // Tag pill: the pill used to be a fixed 348 wide with the label right-aligned inside it, so a longer tag ran past
+  // the rounded edge and the last word was clipped. The pill now measures its own label and keeps its right edge fixed.
+  const tagText = String(tag || 'تحديث من رفيق').slice(0, 32)
+  ctx.font = `800 24px ${RAFEEQ_FONT_FAMILY}`
+  const tagW = Math.min(w - 144, Math.ceil(ctx.measureText(tagText).width) + 64)
+  const tagLeft = w - 72 - tagW
+  drawRoundedRect(ctx, tagLeft, 215, tagW, 56, 28)
   ctx.fillStyle = 'rgba(244, 185, 66, 0.18)'
   ctx.fill()
   ctx.strokeStyle = '#F4B942'
   ctx.lineWidth = 2
   ctx.stroke()
   ctx.fillStyle = '#F4B942'
-  ctx.font = `800 24px ${RAFEEQ_FONT_FAMILY}`
-  ctx.fillText(String(tag || 'تحديث من رفيق').slice(0, 32), w - 96, 252)
+  ctx.textAlign = 'center'
+  ctx.fillText(tagText, tagLeft + tagW / 2, 252)
+  ctx.textAlign = 'right'
 
   // Main Card Surface
   drawRoundedRect(ctx, 72, 305, w - 144, 560, 32)

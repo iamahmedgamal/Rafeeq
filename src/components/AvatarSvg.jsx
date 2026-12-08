@@ -471,9 +471,14 @@ export default function AvatarSvg({ avatarId, frameId = 'default', isOfficial = 
     </span>
   }
 
+  // A free avatar is a still picture by design: the looping motion stays a Pro perk, and the picker's
+  // twelve-card budget only ever counts pro cards. What it did not have was any sign of arriving, so a
+  // grid of them read as a wall of stickers. One entrance, 260 ms, no loop, opacity and scale only, and
+  // reduce-motion drops the scale and keeps the fade.
+  const entrance = !av.proOnly ? 'rf-av-in' : ''
   return (
     <div
-      className={`${dim} relative shrink-0 rounded-full ${animCls} ${frameCls}`}
+      className={`${dim} relative shrink-0 rounded-full ${animCls} ${frameCls} ${entrance}`}
       style={{ backgroundColor: av.bg }}
       title={av.label}
     >

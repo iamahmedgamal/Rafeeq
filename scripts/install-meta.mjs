@@ -114,7 +114,14 @@ export function installMeta({ version, apkUrl, release } = {}) {
     : 'آخر إصدار منشور للتحميل مش متاح دلوقتي، فالصفحة مش بتقول رقم.'
   const label = releaseVersion ? (size ? `حمّل رفيق ${releaseVersion} · ${size}` : `حمّل رفيق ${releaseVersion}`) : 'حمّل رفيق'
   const hash = /^[0-9a-f]{64}$/.test(String(release?.sha256 || ''))
-    ? `<section><h2>التأكد من الملف</h2><p>بصمة الملف اللي نزّلته من الرابط اللي فوق (<bdi dir="ltr" style="white-space:nowrap">SHA-256</bdi>) المفروض تكون:</p><p><code dir="ltr" style="word-break:break-all">${release.sha256}</code></p>${/^[0-9a-f]{64}$/.test(String(release?.signer || '')) ? `<p>وبصمة توقيع التطبيق: <code dir="ltr" style="word-break:break-all">${release.signer}</code>.</p>` : ''}<p>لو البصمة مش زي اللي فوق، الملف مش هو اللي نزّلناه من صفحة الإصدارات — امسحه ونزّله تاني من الرابط اللي فوق.</p></section>`
+    ? `<section><h2>التأكد من الملف</h2>`
+      + `<p>بصمة الملف اللي نزّلته من الرابط اللي فوق (<bdi dir="ltr" style="white-space:nowrap">SHA-256</bdi>) المفروض تكون:</p>`
+      + `<p class="hash"><button type="button" class="copy" data-copy="${release.sha256}">نسخ</button><code dir="ltr">${release.sha256}</code></p>`
+      + (/^[0-9a-f]{64}$/.test(String(release?.signer || ''))
+        ? `<p>وبصمة توقيع التطبيق بتثبت إن الملف اللي معاك متوقّع بنفس مفتاح رفيق اللي بننشر بيه، ومش نسخة اتعدّلت في الطريق. تقدر تشوفها بأي أداة بتقرا ملفات APK على الموبايل أو الكمبيوتر:</p>`
+          + `<p class="hash"><button type="button" class="copy" data-copy="${release.signer}">نسخ</button><code dir="ltr">${release.signer}</code></p>`
+        : '')
+      + `<p>لو البصمة مش زي اللي فوق، الملف مش هو اللي نزّلناه من صفحة الإصدارات — امسحه ونزّله تاني من الرابط اللي فوق.</p></section>`
     : ''
   return {
     url: apkUrl,

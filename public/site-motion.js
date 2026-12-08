@@ -28,3 +28,14 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
   blocks.forEach(el => io.observe(el))
 })()
+
+// Copy buttons on the static pages: a 64-character fingerprint cannot be selected by hand on a phone, so the
+// button copies the value it carries and says so for a moment. Nothing else on the page depends on this, and a
+// browser without the clipboard API leaves the text selectable exactly as before.
+document.addEventListener('click', event => {
+  const button = event.target.closest && event.target.closest('[data-copy]')
+  if (!button) return
+  const was = button.textContent
+  const done = () => { button.textContent = 'اتنسخ'; setTimeout(() => { button.textContent = was }, 1600) }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(button.dataset.copy).then(done).catch(() => {})
+})

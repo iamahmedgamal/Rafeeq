@@ -547,6 +547,8 @@ html:has(.rs-site) { scroll-behavior: smooth; }
 
 /* Play is not public yet: a plain line, not a button and not a link */
 .rs-play-line { display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .2px; color: var(--rs-faint); }
+/* Play is not public yet: the line sits under the buttons instead of in the row, so it never reads as a third button */
+.rs-play-row { margin: 10px 0 0; }
 /* Feature panel keeps its height when a tab has no screenshot (e.g. بدّل منتجك) */
 .rs-feature-shot { min-height: 600px; display: flex; align-items: center; justify-content: center; }
 @media (max-width: 1023px) { .rs-feature-shot { min-height: 480px; } }

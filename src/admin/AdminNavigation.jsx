@@ -2,6 +2,7 @@ import { catalogSearchKey } from '../utils/catalogBrowse'
 import { useId, useState } from 'react'
 import { LayoutDashboard, LogOut } from 'lucide-react'
 import { ADMIN_APPS, readAdminApp, saveAdminApp } from './adminApps'
+import { setPendingContentSearch } from './contentSearchHandoff'
 
 // The sidebar is a table of contents, not a toolbar: six sections, one line per screen,
 // nothing competing for attention. The active row is a quiet fill plus one accent hairline
@@ -12,6 +13,9 @@ export default function AdminNavigation({ sidebarCollapsed, NAV, NAV_GROUPS, SEC
   const appId=useId()
   const searchId=useId()
   const needle=catalogSearchKey(search)
+  // The content editors are not sections, so a search for one cannot match here. If this role can open
+  // «محتوى التطبيق», the empty state hands the words over instead of ending at a message saying there is nothing.
+  const canSearchContent=NAV.some(([key])=>key==='appContent')
   const matches=sidebarCollapsed?NAV:NAV.filter(([key,label])=>catalogSearchKey(label).includes(needle)||key.includes(needle))
   return <nav className="flex h-full flex-col" aria-label="أقسام لوحة التحكم">
     <div className="flex items-center gap-2.5 px-4 pb-3 pt-4">
@@ -21,7 +25,7 @@ export default function AdminNavigation({ sidebarCollapsed, NAV, NAV_GROUPS, SEC
     {!sidebarCollapsed&&<div className="px-3 pb-2.5"><label className="sr-only" htmlFor={appId}>التطبيق</label><select id={appId} value={app.id} onChange={e=>{if(saveAdminApp(e.target.value))setApp(readAdminApp())}} className="w-full rounded-md border border-white/10 bg-white/[.04] px-2 py-1.5 text-xs text-white/85 outline-none">{ADMIN_APPS.map(a=><option key={a.id} value={a.id} disabled={!a.ready} className="text-black">{a.ready?a.name:`${a.name} (قريباً)`}</option>)}</select></div>}
     {!sidebarCollapsed&&<div className="px-3 pb-3"><label className="sr-only" htmlFor={searchId}>بحث في الأقسام</label><input id={searchId} dir="auto" type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="ابحث عن قسم…" className="w-full rounded-md border border-white/10 bg-white/[.04] px-2.5 py-1.5 text-[12px] text-white placeholder:text-white/45 outline-none focus:border-white/25"/></div>}
     <div className="flex-1 space-y-5 overflow-y-auto px-2.5 pb-4 rf-admin-scroll">
-      {matches.length===0&&<p role="status" className="px-2.5 text-[13px] text-white/70">مفيش أقسام بالاسم ده.</p>}
+      {matches.length===0&&<div role="status" className="px-2.5 text-[13px] leading-6 text-white/70"><p>مفيش أقسام بالاسم ده.{canSearchContent?' جرّب البحث جوه «محتوى التطبيق».':''}</p>{canSearchContent&&search.trim()&&<button type="button" onClick={()=>{setPendingContentSearch(search);go('appContent')}} className="mt-1.5 w-full rounded-md border border-white/15 px-2 py-1.5 text-[12px] font-bold text-white/85 hover:bg-white/10">ابحث في محتوى التطبيق عن «{search.trim()}»</button>}</div>}
       {(SECTIONS||NAV_GROUPS.map(([g,gl])=>[gl,[g]])).map(([gl,ids])=>{const items=matches.filter(n=>ids.includes(n[2]));if(!items.length)return null;
         // A section holding one screen named after itself would print the same words twice. Show it once.
         const whole=NAV.filter(n=>ids.includes(n[2]));const selfNamed=whole.length===1&&whole[0][1]===gl;
