@@ -3,7 +3,7 @@ import {VISA_GUIDES} from '../src/data/visaGuides.js';import{EMBASSIES}from'../s
 const country=id=>VISA_GUIDES.find(c=>c.id===id),kind=(c,id)=>country(c).types.find(t=>t.id===id);
 test('Saudi new sponsor and employer steps are separate from unknown applicant totals',()=>{
  assert(kind('sa','family').eligibility.src.includes('mofa-family-conditions'));assert(kind('sa','work').steps[0].src.includes('hrsd-visa'));assert(kind('sa','work').costs.find(x=>x.kind==='total').unknown);
- const vat=kind('sa','tourist').costs.find(x=>x.src?.includes('zatca-vat'));assert(vat.unknown);assert(!vat.amount);assert(kind('sa','tourist').costs.find(x=>x.kind==='total').unknown);
+ const cost=kind('sa','tourist').costs;assert.equal(cost.length,1,'one line, not a stack of unknowns');assert(!cost[0].unknown);assert(cost[0].amount.startsWith('300 ريال سعودي'));assert(cost[0].amount.includes('مش مؤكدة عندنا'));assert(!cost.some(x=>x.kind==='total'),'no row claims a total');
 });
 test('Umrah directory query is not an endorsement and1447 reference is not current-season verification',()=>{
  assert(kind('sa','umrah').where.some(x=>x.src.includes('nusuk-agent-query')));assert(kind('sa','umrah').where.some(x=>x.src.includes('egypt-umrah-companies')));const old=country('sa').sources.find(s=>s.id==='moh-umrah-1447');assert.equal(old.currentSeasonVerified,false);assert.equal(old.season,'1447H (2026)');assert(kind('sa','umrah').medical.text.includes('1448'));
