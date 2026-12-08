@@ -12,7 +12,8 @@ test('the national ID card carries the ministry tariff, not a "no published tari
     assert.equal(f.state, 'current', f.label + ': a published ministry figure is current')
     assert.equal(f.source, 'https://cso.moi.gov.eg/about', f.label + ': the row opens the ministry page')
     assert.equal(f.sourceKind, 'official')
-    assert.equal(f.sourceDate, '2026-12-08')
+    assert.equal(f.sourceDate, card.feesReadAt, f.label + ': the row carries the day the page was read')
+    assert.equal(f.sourceDate, '2026-12-09', f.label + ': the tariff was re-read on 9 Dec')
   }
 })
 
@@ -45,5 +46,6 @@ test('the card carries no delivery or collection row, because the ministry page 
   const labels = card.fees.map(f => f.label).join(' | ')
   assert.ok(!/توصيل/.test(labels), 'no postal delivery row on the card')
   assert.ok(!/تحصيل/.test(labels), 'no collection commission row on the card')
-  assert.match(card.note, /مفيهاش أي توصيل ولا أي عمولة/, 'the note records why the two rows left')
+  assert.match(card.fieldProvenance['current-tariff'], /توصيل بريدي ولا عمولة تحصيل/, 'the provenance records why the two rows left')
+  assert.match(card.note, /مقروءة 9\/12\/2026/, 'the note carries the day the page was read')
 })

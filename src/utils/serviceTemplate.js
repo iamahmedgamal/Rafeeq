@@ -7,7 +7,10 @@ const latin = s => String(s || '').replace(AR_DIGITS, d => '٠١٢٣٤٥٦٧٨٩
 export function shortSpeedLabel(label) {
   const t = String(label || '')
   if (/vip/i.test(t) || /مميز/.test(t)) return 'VIP'
-  if (/عاجل|مستعجل/.test(t)) return 'مستعجل'
+  // Two chips on one screen must not read the same. The civil-status page sells «مستعجلة» (72 ساعة) and «عاجلة في
+  // نفس اليوم» side by side, and collapsing both to «مستعجل» gave the screen two identical buttons at 125 and 305.
+  if (/عاجل/.test(t)) return 'عاجل'
+  if (/مستعجل/.test(t)) return 'مستعجل'
   if (/(3|ثلاث)\s*(أيام|ايام)/.test(latin(t))) return 'في 3 أيام'
   if (/^\s*(عادي|عادية)/.test(t)) return 'عادي'
   return t.length > 44 ? t.slice(0, 43) + '…' : t

@@ -25,4 +25,8 @@ test('a checkedAt date without an https source is still unconfirmed', () => {
   assert.equal(catalogEvidence({ checkedAt: '2026-12-03' }, now).state, 'unknown')
   assert.equal(catalogEvidence({ url, checkedAt: '2026-13-01' }, now).state, 'unknown')
   assert.equal(catalogEvidence({ url, checkedAt: '2027-01-01' }, now).state, 'unknown')
+  // A review dated today is a review, not a future date: the stamp is a calendar day while `now` is an instant, and
+  // before local midnight the day's own date is still ahead in UTC. This is the id-card record on 9 Dec 2026.
+  assert.equal(catalogEvidence({ url, checkedAt: '2026-12-09' }, Date.parse('2026-12-09T00:18:00+02:00')).state, 'recorded')
+  assert.equal(catalogEvidence({ url, checkedAt: '2026-12-10' }, Date.parse('2026-12-09T00:18:00+02:00')).state, 'unknown')
 })

@@ -3,7 +3,11 @@ import assert from 'node:assert/strict'
 import { normalizeOptions, shortSpeedLabel, durationFromLabel, durationText, docText, docCondition, docCitation, docCitationUrl, channelBadge } from '../src/utils/serviceTemplate.js'
 
 test('speed labels shorten to the four template names', () => {
-  assert.equal(shortSpeedLabel('خدمة عاجل (التسليم يوم العمل التالي)'), 'مستعجل')
+  assert.equal(shortSpeedLabel('خدمة عاجل (التسليم يوم العمل التالي)'), 'عاجل')
+  // Same-day urgency and «مستعجل» are different products on the sector page, and two chips on one screen must not
+  // read the same: مستعجلة is 72 ساعة, عاجلة is نفس اليوم.
+  assert.notEqual(shortSpeedLabel('استمارة مستعجلة — الاستلام بعد 72 ساعة'), shortSpeedLabel('استمارة عاجلة — الاستلام في نفس اليوم'))
+  assert.equal(shortSpeedLabel('استمارة عاجلة — الاستلام في نفس اليوم'), 'عاجل')
   assert.equal(shortSpeedLabel('خدمة مميزة (التسليم في نفس اليوم)'), 'VIP')
   assert.equal(shortSpeedLabel('خلال 3 أيام'), 'في 3 أيام')
   assert.equal(shortSpeedLabel('عادي'), 'عادي')
