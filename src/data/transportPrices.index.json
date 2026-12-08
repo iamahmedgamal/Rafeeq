@@ -1,6 +1,6 @@
 {
  "meta": {
-  "dateScope": "This file holds four sets with different dates. Buses: three travel dates, 2026-12-07 (read 2026-12-05 and 2026-12-06), 2026-12-08 (read 2026-12-06 and 2026-12-08) and 2026-12-09 (read 2026-12-06 and 2026-12-08); the picker selects the date and each set carries its own origins and files. Trains: travel date 2026-12-08, read 2026-12-06. Every section reads its own set in `sets`, including fetchedFrom and fetchedTo when a set was read across more than one day.",
+  "dateScope": "This file holds four sets with different dates. Buses: three travel dates, 2026-12-07 (read 2026-12-05 and 2026-12-06), 2026-12-08 (read 2026-12-06 and 2026-12-08) and 2026-12-09 (read 2026-12-06 and 2026-12-08); the picker selects the date and each set carries its own origins and files. Trains: travel date 2026-12-09, read 2026-12-08. Every section reads its own set in `sets`, including fetchedFrom and fetchedTo when a set was read across more than one day.",
   "note": "startFrom is the lowest price seen for that route and class on the travel date, in EGP, excluding extra services (a starting price, not a fixed fare). Fares across other dates were not checked.",
   "trainsNote": "ENR coverage complete: 1482 of 1482 directed station pairs read for 2026-12-08 on 2026-12-06, 0 errors. ENR is availability-shaped: only trains with seats on sale between two online-sellable stations appear, so a missing train does not prove it does not run. One row per train, pair and class. trainTypeAr is shown only where ENR publishes Arabic. Per-stop times are not provided; departAr/arriveAr are the pair origin and destination. The 2026-12-02 export dropped 454 rows whose ENR class had no name; that class is PRIMUM VIP (code 1087711519230591973, created 2025-08-19) and it is now carried under the operator's own string PRI VIP, 461 rows on 8 trains. (صفوف القطارات هي قراءة 2026-12-06 لتاريخ 2026-12-08.)",
   "superjetNote": "Super Jet: 225 صفًّا لتاريخ 2026-12-07، قراءة 2026-12-05 (07:35 و13:46). أسماء المحطات إنجليزي من الشركة، والعربي اسم المدينة.",
@@ -26,12 +26,12 @@
     "fetchedTo": "2026-12-06"
    },
    "trains": {
-    "travelDate": "2026-12-08",
-    "fetchedAt": "2026-12-06",
-    "fetchedFrom": "2026-12-06",
-    "fetchedTo": "2026-12-06",
-    "rows": 19891,
-    "note": "قسم القطارات أُعيدت قراءته في 2026-12-06 لتاريخ 2026-12-08: 1482 من 1482 زوجًا، والصفوف كلها قراءة واحدة في يوم واحد."
+    "travelDate": "2026-12-09",
+    "fetchedAt": "2026-12-08",
+    "fetchedFrom": "2026-12-08",
+    "fetchedTo": "2026-12-08",
+    "rows": 19833,
+    "note": "قسم القطارات أُعيدت قراءته في 2026-12-08 لتاريخ 2026-12-09: 1482 من 1482 زوجًا، والصفوف كلها قراءة واحدة في يوم واحد."
    },
    "busesByDate": {
     "2026-12-07": {
@@ -58,8 +58,8 @@
   "superJetDecimalNote": "Super Jet startFrom is the Distribusion raw price in minor units (piastres) divided by 100: raw 37749 is stored as 377.49, matched at 100x against the operator's published page on three fares (80890->808.90, 53927->539.27, 48534->485.34). Go Bus rows are whole EGP with no conversion. The two conventions differ on purpose and neither is a defect. (التفصيل في priceUnitNote.)",
   "travelDateBuses": "2026-12-07",
   "fetchedAtBuses": "2026-12-05",
-  "travelDateTrains": "2026-12-08",
-  "fetchedAtTrains": "2026-12-06",
+  "travelDateTrains": "2026-12-09",
+  "fetchedAtTrains": "2026-12-08",
   "primumNote": "PRIMUM VIP: class 1087711519230591973, operator string «PRI VIP» (localization ar PRI VIP / en PRIMUM), created 2025-08-19, 461 rows on trains 2011, 996, 2010, 997, 1091, 1092, 905, 916, fares 150-700 EGP. The label is the operator's own and is not translated. HYPOTHESIS (unproven): the 454 rows dropped from the 2026-12-02 export as an unnamed ENR class are these same rows, which would make this a filter we got wrong rather than a class we never saw. Evidence: 454 dropped then against 461 now, same 8 trains, and the class carries a name in today's payload. What would settle it: the raw 2026-12-02 API payloads. Source panel line: «فئة PRI VIP (PRIMUM) من ENR، كود الدرجة 1087711519230591973، أُنشئت 2025-08-19».",
   "busSetsNote": "الأتوبيسات بقت ثلاثة مجموعات، واحدة لكل يوم سفر، بدل مجموعة واحدة: يوم 07/12 فيه 1,685 صفًّا (115 نقطة قيام)، ويوم 08/12 فيه 11 صفًّا (3 نقاط)، ويوم 09/12 فيه 1,013 صفًّا (71 نقطة). كل مجموعة في `buses.sets[التاريخ]` بمشاهيرها وملفاتها وتاريخ قراءتها، والقائمة تعرض اختيار اليوم قبل اختيار نقطة القيام. صف واحد لكل (مشغل، نقطة قيام، وجهة، درجة) في يوم واحد، والانطلاقاات في departureCount.",
   "intercityImportNote": "قراءة 2026-12-06 لملف أسعار الأتوبيسات المجمّع (4,388 صفًّا لعشرة مشغلين على ثلاثة أيام سفر). 3,435 صفًّا من سبعة مشغلين لقيت لها اسم محطة عربي على صفحة المشغل نفسه، وبقت 1,542 صفًّا بعد التجميع. 953 صفًّا ما دخلتش: سوبر جيت (400) موجود أصلًا بصفوف Distribusion، وBlue Bus (295) وOtobeesy (258) ما ظهرش عندهم اسم محطة عربي على صفحاتهم، فالصفوف دي اتسابت برة وما اتقدّرش لها اسم. 70 مجموعة كان فيها أكتر من سعر، وstartFrom هو أقل سعر فيها وdepartureCount عدد الانطلاقاات. 117 صفًّا المشغل ما نشرش لهم درجة، فالدرجة مش موجودة في الصف خالص ومش مكتوب مكانها أي حاجة. seats_left مش منقول في أي صف.",
@@ -67,7 +67,7 @@
   "destinationsNote": "قوائم الوجهات مش في الفهرس: الفهرس بقى 36 كيلوبايت بعد ما شيلنا منها 1,567 سلسلة وجهة كانت بتتكرر مع محتوى الملفات. القائمة التانية بتتقرا من صفوف الملف نفسه بعد ما يتحمّل، فمفيش نسختين ممكن يختلفوا. الفهرس فيه المشغل ونقطة القيام والملف وعدد الصفوف بس."
  },
  "trains": {
-  "total": 19891,
+  "total": 19833,
   "origins": [
    {
     "origin": "ابوتشت",
@@ -77,7 +77,7 @@
    {
     "origin": "ادفو",
     "file": "train-02.json",
-    "rows": 583
+    "rows": 582
    },
    {
     "origin": "اسنا",
@@ -87,22 +87,22 @@
    {
     "origin": "اسوان",
     "file": "train-04.json",
-    "rows": 604
+    "rows": 596
    },
    {
     "origin": "اسيوط",
     "file": "train-05.json",
-    "rows": 896
+    "rows": 888
    },
    {
     "origin": "الاسكندريه",
     "file": "train-06.json",
-    "rows": 567
+    "rows": 564
    },
    {
     "origin": "الاقصر",
     "file": "train-07.json",
-    "rows": 737
+    "rows": 735
    },
    {
     "origin": "البلينا",
@@ -112,7 +112,7 @@
    {
     "origin": "الجيزه",
     "file": "train-09.json",
-    "rows": 917
+    "rows": 911
    },
    {
     "origin": "الزقازيق",
@@ -122,7 +122,7 @@
    {
     "origin": "القاهره",
     "file": "train-11.json",
-    "rows": 1237
+    "rows": 1232
    },
    {
     "origin": "المراغه",
@@ -137,7 +137,7 @@
    {
     "origin": "المنيا",
     "file": "train-14.json",
-    "rows": 849
+    "rows": 847
    },
    {
     "origin": "ايتاي البارود",
@@ -192,17 +192,17 @@
    {
     "origin": "سوهاج",
     "file": "train-25.json",
-    "rows": 847
+    "rows": 837
    },
    {
     "origin": "سيدي جابر",
     "file": "train-26.json",
-    "rows": 563
+    "rows": 560
    },
    {
     "origin": "صعيد مصر",
     "file": "train-27.json",
-    "rows": 881
+    "rows": 878
    },
    {
     "origin": "طما",
@@ -212,7 +212,7 @@
    {
     "origin": "طنطا",
     "file": "train-29.json",
-    "rows": 590
+    "rows": 589
    },
    {
     "origin": "طهطا",
@@ -222,7 +222,7 @@
    {
     "origin": "قنا",
     "file": "train-31.json",
-    "rows": 737
+    "rows": 735
    },
    {
     "origin": "قوص",
@@ -247,7 +247,7 @@
    {
     "origin": "كوم امبو",
     "file": "train-36.json",
-    "rows": 584
+    "rows": 582
    },
    {
     "origin": "ملوي",
@@ -262,7 +262,7 @@
    {
     "origin": "نجع حمادي",
     "file": "train-39.json",
-    "rows": 760
+    "rows": 758
    }
   ],
   "note": "قطارات ENR غير مشمولة في ملفات هذا التصدير؛ هذا القسم يصف مجموعة القطارات الحالية بتاريخها 2026-12-02 وقراءتها 2026-11-30."
