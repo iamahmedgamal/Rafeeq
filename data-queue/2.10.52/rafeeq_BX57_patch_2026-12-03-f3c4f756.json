@@ -1,0 +1,80 @@
+{
+ "batch": "BX57",
+ "generated": "2026-12-03",
+ "scope": "Kenvue brands sold in Egypt (YES, US parent with own Israeli operations)",
+ "rows": [
+  {
+   "id": "BX57-001",
+   "name": "Listerine (Egypt)",
+   "bo": "yes",
+   "owner": "Kenvue Inc. (US, spun off from Johnson & Johnson 2023)",
+   "sources": [
+    "https://www.kenvuebrands.com/il",
+    "https://www.jumia.com.eg/listerine/",
+    "https://www.carrefouregypt.com/mafegy/en/root-maf-category/nonfood-navigation-category/beauty-personal-care/dental-care/mouthwash-floss/mouth-wash-hygiene/listerine-mouthwash-green-tea250m/p/459663"
+   ],
+   "note": "Kenvue is the US parent (J&J consumer spin-off, 2023): YES under the us-parent rule, and Kenvue runs its own Israel site (kenvuebrands.com/il), so own Israeli operations as well. Sold at Jumia and Carrefour Egypt."
+  },
+  {
+   "id": "BX57-002",
+   "name": "Johnson's Baby (Egypt)",
+   "bo": "yes",
+   "owner": "Kenvue Inc.",
+   "sources": [
+    "https://www.kenvuebrands.com/il",
+    "https://www.carrefouregypt.com/mafegy/en/baby-sahmpoo-conditioners/j-j-baby-bath-500-ml/p/626666",
+    "https://www.carrefouregypt.com/mafegy/en/baby-skin-care/johnsons-lotion-lavander-200ml/p/509540"
+   ],
+   "note": "Kenvue basis as BX57-001. Johnson's Baby SKUs at Carrefour Egypt."
+  },
+  {
+   "id": "BX57-003",
+   "name": "Neutrogena (Egypt)",
+   "bo": "yes",
+   "owner": "Kenvue Inc.",
+   "sources": [
+    "https://www.kenvuebrands.com/il",
+    "https://www.noon.com/egypt-en/neutrogena/"
+   ],
+   "note": "Kenvue basis as BX57-001. Neutrogena store at Noon Egypt."
+  },
+  {
+   "id": "BX57-004",
+   "name": "Clean & Clear (Egypt)",
+   "bo": "yes",
+   "owner": "Kenvue Inc.",
+   "sources": [
+    "https://www.kenvuebrands.com/il",
+    "https://www.carrefouregypt.com/mafegy/en/c/02028"
+   ],
+   "note": "Kenvue basis as BX57-001. Clean & Clear brand page at Carrefour Egypt."
+  },
+  {
+   "id": "BX57-005",
+   "name": "Aveeno (Egypt)",
+   "bo": "yes",
+   "owner": "Kenvue Inc.",
+   "sources": [
+    "https://www.kenvuebrands.com/il",
+    "https://tdawi.com/en_eg/brand/aveeno"
+   ],
+   "note": "Kenvue basis as BX57-001. Aveeno sold at Tdawi Egypt pharmacy."
+  },
+  {
+   "id": "BX57-006",
+   "name": "Carefree (Egypt)",
+   "bo": "yes",
+   "owner": "Kenvue Inc.",
+   "sources": [
+    "https://www.kenvuebrands.com/il",
+    "https://bloompharmacy.com/collections/carefree"
+   ],
+   "note": "Kenvue basis as BX57-001. Carefree sold at Bloom Pharmacy Egypt."
+  }
+ ],
+ "not_ruled": [],
+ "flags": [
+  "Kenvue Israel evidence is Kenvue's own country site (kenvuebrands.com/il); an Israeli registry hit exists for a Kenvue foreign-entity branch (kycisrael 560041154) but was not relied on. Verdict does not depend on it: US parent rule suffices.",
+  "Legacy Johnson & Johnson branding on packs: same products are Kenvue post-2023; a record keyed to 'Johnson & Johnson' should alias to the Kenvue parent."
+ ]
+}

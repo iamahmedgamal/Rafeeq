@@ -1,0 +1,75 @@
+import { useEffect, useRef, useState } from 'react'
+import { doc, getDocFromServer } from 'firebase/firestore'
+import { db } from '../firebase'
+import { adminApi } from './api'
+import ConfirmModal from '../components/ui/ConfirmModal'
+import { Button, Card, PageHeader, inputCls } from './ui'
+import { BOYCOTT_BRAND_REFERENCE } from '../data/boycottBrandReference'
+import { brandCardPresentation } from '../utils/brandPresentation'
+import { canonicalBrandKey } from '../data/brandAliases'
+import { BRAND_OVERLAY_MAX_ROWS, brandOverlayDiff, normalizeBrandOverlay, parseBrandRows } from '../utils/brandOverlay'
+
+const statusLabel = { new: 'جديد', replace: 'بيستبدل صف موجود', same: 'من غير تغيير' }
+// Same word the app shows on the card face, so the review list cannot disagree with what users see.
+const verdictWord = row => brandCardPresentation(row || null).ar
+
+export default function AdminBrandReference() {
+  const [published, setPublished] = useState([]), [version, setVersion] = useState(null)
+  const [text, setText] = useState(''), [removed, setRemoved] = useState([])
+  const [parsed, setParsed] = useState(null), [message, setMessage] = useState('')
+  const [review, setReview] = useState(null), [reviewError, setReviewError] = useState(''), [busy, setBusy] = useState(false), [loading, setLoading] = useState(true), [readFailed, setReadFailed] = useState(false)
+  const lock = useRef(false)
+  const load = async () => {
+    setLoading(true); setVersion(null); setReadFailed(false); setMessage('')
+    try {
+      const snap = await getDocFromServer(doc(db, 'settings', 'brandReference'))
+      const normalized = normalizeBrandOverlay(snap.exists() ? snap.data() : null)
+      if (!normalized) { setReadFailed(true); setMessage('الإصدار المنشور مش صالح. النشر مقفول لحد ما يتصلح.'); return }
+      setPublished(normalized.rows); setVersion(snap.data()?.version || '')
+    } catch { setReadFailed(true); setMessage('تعذر تحميل الإعدادات المنشورة. النشر مقفول.') } finally { setLoading(false) }
+  }
+  useEffect(() => { load() }, [])
+  const preview = () => { setMessage(''); setReview(null); setParsed(parseBrandRows(text)) }
+  const nextRows = () => {
+    const drop = new Set(removed)
+    const incoming = new Map((parsed?.rows || []).map(row => [canonicalBrandKey(row.brand), row]))
+    const kept = published.filter(row => !drop.has(canonicalBrandKey(row.brand)) && !incoming.has(canonicalBrandKey(row.brand)))
+    return [...kept, ...incoming.values()]
+  }
+  const diff = parsed && !parsed.errors.length ? brandOverlayDiff(BOYCOTT_BRAND_REFERENCE, published, parsed.rows) : []
+  const canPropose = version !== null && !busy && !loading && ((parsed && !parsed.errors.length && parsed.rows.length) || removed.length)
+  const propose = () => {
+    const rows = nextRows()
+    if (rows.length > BRAND_OVERLAY_MAX_ROWS) { setMessage('عدد الصفوف أكتر من الحد. ادمج الصفوف الجديدة في نسخة التطبيق الجاية.'); return }
+    setReviewError(''); setReview({ baseVersion: version, value: { schemaVersion: 1, rows } })
+  }
+  const publish = async () => {
+    if (lock.current || !review) return
+    lock.current = true; setBusy(true)
+    try {
+      const result = await adminApi('/api/account', { action: 'publish_settings', kind: 'brandReference', baseVersion: review.baseVersion, value: review.value })
+      if (result.ok) { const newVersion = result.version || ''; setReview(null); setParsed(null); setText(''); setRemoved([]); await load(); setMessage(newVersion ? `تم نشر نسخة جديدة. معرّف النسخة: ${newVersion}. التطبيقات بتشوفها خلال ساعات من غير تحديث.` : 'تم نشر نسخة جديدة. التطبيقات بتشوفها خلال ساعات من غير تحديث.') }
+      else setReviewError(result.error || 'تعذر الحفظ. حدّث الصفحة وراجع قبل المحاولة.')
+    } finally { lock.current = false; setBusy(false) }
+  }
+  return <div className="space-y-4">
+    <PageHeader title="قائمة المقاطعة (من غير تحديث للتطبيق)" actions={<Button disabled={busy||loading} onClick={load}>تحديث</Button>} />
+    <Card title="إضافة أو تصحيح علامات">
+      <p className="text-xs leading-6">الصف بيحل محل نفس العلامة في قائمة التطبيق المدمجة. الحقول: العلامة، الشركة، الحكم، المصدر (رابط https)، تاريخ المراجعة (سنة-شهر-يوم)، وملاحظة. الشرائح الخضرا (مش مقاطعة) لازم ملاحظة فيها الأساس. المحذوف من هنا بيرجّع الصف المدمج.</p>
+      <textarea className={inputCls + ' mt-2 min-h-40 font-mono text-xs'} dir="ltr" value={text} onChange={e => { setText(e.target.value); setParsed(null) }} placeholder='[{"brand":"…","company":"…","tier":"israeli-registered-subsidiary","source":"https://…","checkedAt":"2026-12-02","note":"…"}]' />
+      <div className="mt-2 flex gap-2"><Button disabled={!text.trim()||busy} onClick={preview}>معاينة</Button><Button variant="primary" disabled={!canPropose} onClick={propose}>مراجعة ونشر</Button></div>
+      {parsed?.errors.length > 0 && <ul role="alert" className="mt-3 list-disc space-y-1 pr-5 text-sm text-rose-800">{parsed.errors.map(error => <li key={error}>{error}</li>)}</ul>}
+      {diff.length > 0 && <table className="mt-3 w-full text-start text-xs" aria-label="معاينة"><thead><tr><th>العلامة</th><th>الشركة</th><th>الحكم</th><th>الحالة</th></tr></thead><tbody>{diff.map(({ row, before, status }) => <tr key={row.brand}><td>{row.brand}</td><td>{row.company}</td><td>{verdictWord(row)}{before && before.tier !== row.tier ? ` (كان: ${verdictWord(before)})` : ''}</td><td>{statusLabel[status]}</td></tr>)}</tbody></table>}
+      {message && <p role="status" className="mt-3 text-sm">{message}</p>}
+    </Card>
+    <Card title={loading || readFailed ? 'الصفوف المنشورة من الداشبورد' : `الصفوف المنشورة من الداشبورد (${published.length})`}>
+      {readFailed && <p role="alert" className="text-sm">القراءة فشلت، فمش معروف كام صف منشور. اضغط «تحديث» وجرّب تاني.</p>}
+      {loading && <p role="status">جاري التحميل…</p>}
+      {!loading && version ? <p className="text-xs text-slate-600">النسخة المنشورة الحالية: <bdi dir="ltr">{version}</bdi></p> : null}
+      {!loading && !readFailed && !published.length && <p className="text-sm">مفيش صفوف منشورة. القائمة المدمجة في التطبيق هي المعتمدة.</p>}
+      {published.map(row => { const key = canonicalBrandKey(row.brand), off = removed.includes(key); return <label key={key} className="flex items-center gap-2 py-1 text-sm accent-brand"><input type="checkbox" checked={off} onChange={e => setRemoved(old => e.target.checked ? [...old, key] : old.filter(k => k !== key))} /><span className={off ? 'line-through' : ''}>{row.brand} · {verdictWord(row)} · {row.checkedAt}</span>{off && <span className="text-xs">هيتشال عند النشر</span>}</label> })}
+    </Card>
+    <ConfirmModal open={!!review} title="مراجعة نشر قائمة المقاطعة" confirmText="تأكيد النشر" confirmDisabled={busy || !!reviewError} cancelDisabled={busy} error={reviewError} onCancel={() => { if (!busy) setReview(null) }} onConfirm={publish}
+      message={<span className="block max-h-[50dvh] space-y-1 overflow-y-auto break-words"><span className="block">عدد الصفوف بعد النشر: {review?.value.rows.length}</span>{(review?.value.rows || []).map(row => <span key={row.brand} className="block text-xs">{row.brand} · {verdictWord(row)}</span>)}</span>} />
+  </div>
+}

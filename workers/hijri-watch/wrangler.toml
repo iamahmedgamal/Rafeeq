@@ -1,0 +1,16 @@
+# The sighting-night trigger. A Worker cron, not GitHub Actions: 27 fires a night is about 800 runs a month,
+# and Actions minutes are a hard cap on this project. On the Workers free plan the trigger costs nothing.
+#
+# Cairo is UTC+2 in winter, so 15:30-00:00 UTC covers the 17:30-02:00 window the route enforces. Every fire
+# outside that window is one request to our own api and nothing else: the route refuses to open Dar al-Ifta's
+# pages before it has checked the window and the twenty-minute gap. The authority sees about 20 requests a
+# month either way.
+name = "rafeeq-hijri-watch"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/20 15-23 * * *"]
+
+[vars]
+API_BASE = "https://rafeeq-eg.pages.dev"

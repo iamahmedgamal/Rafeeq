@@ -1,0 +1,84 @@
+import { useEffect, useState } from 'react'
+import { ExternalLink, Share2, X } from 'lucide-react'
+import { alternativesFor, currentProductClassification, isValidProductImage, PRODUCT_CATEGORIES } from '../utils/products'
+import { isValidHttpsUrl } from '../utils/dataValidation'
+import { reportBarcodeMiss } from '../utils/barcodeMiss'
+import { CPA_COMPLAINT_URL, rightsChecklist, changeReportCode, takeChangeReportSlot } from '../utils/productRights'
+import { dmy } from '../utils/dateFormat.js'
+
+// Bottom sheet shown when a product is tapped or a barcode is scanned.
+// Same record the directory card uses; everything the record holds is on one screen.
+const BADGE = {
+  listed: ['مقاطعة', 'Boycott', 'bg-rose-100 text-rose-900 dark:bg-rose-950/40 dark:text-rose-200'],
+  unknown: ['معندناش حكم عليه', 'No verdict on it', 'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-300']
+}
+const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
+const productLogo = value => /^\/product-logos\/[A-Za-z0-9._-]+\.(?:webp|png|jpe?g)$/i.test(String(value || '').trim()) ? String(value).trim() : ''
+
+export default function ProductSheet({ row, criteria, lang = 'ar', onClose, onShare, sharing, scan = false }) {
+  const en = lang === 'en'
+  const tr = (ar, english) => en ? english : ar
+  const [reportState, setReportState] = useState('')
+  useEffect(() => {
+    const onKey = event => { if (event.key === 'Escape') onClose() }
+    document.addEventListener('keydown', onKey)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = previous }
+  }, [onClose])
+  if (!row) return null
+  const reportCode = changeReportCode(row)
+  const sendChangeReport = async () => { if (reportState === 'sending') return; if (!takeChangeReportSlot()) { setReportState('limit'); return } setReportState('sending'); const r = await reportBarcodeMiss(reportCode); setReportState(r === 'failed' ? 'failed' : 'sent') }
+  const raw = currentProductClassification(row, criteria)
+  const classification = raw === 'reviewed' ? 'unknown' : raw
+  const [badgeAr, badgeEn, tone] = BADGE[classification] || BADGE.unknown
+  const displayName = ((en ? row.nameEn : row.name) || row.name || row.nameEn || '').trim()
+  const secondaryName = ((en ? row.name : row.nameEn) || '').trim()
+  const imageSrc = isValidProductImage(row.imageUrl) ? row.imageUrl.trim() : productLogo(row.logo)
+  const category = PRODUCT_CATEGORIES[row.category] ? PRODUCT_CATEGORIES[row.category][en ? 1 : 0] : ''
+  const brandLevel = Boolean(row.brand) && displayName.toLowerCase() === String(row.brand).trim().toLowerCase()
+  const barcodeText = String(row.gtin || '').replace(/^0(?=\d{13}$)/, '')
+  const hasSource = isValidHttpsUrl(row.source)
+  const hasCampaignSource = isValidHttpsUrl(row.campaignSource)
+  return <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50" role="presentation" onClick={onClose}>
+    <div role="dialog" aria-modal="true" aria-labelledby="product-sheet-title" onClick={event => event.stopPropagation()}
+      className="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-t-3xl border-t border-line bg-white px-4 pb-7 pt-2.5 shadow-[0_-12px_40px_rgba(0,0,0,0.22)] dark:border-night-line dark:bg-night-2">
+      <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line dark:bg-night-line" aria-hidden="true"/>
+      <div className="flex items-start gap-3">
+        {imageSrc
+          ? <img src={imageSrc} alt={row.brand || row.name || ''} className="h-16 w-16 shrink-0 rounded-2xl border border-line bg-white object-contain p-1.5 dark:border-night-line dark:bg-[#F1F3F2]/90" onError={event => { event.currentTarget.style.display = 'none' }}/>
+          : <span aria-hidden="true" className={'grid h-16 w-16 shrink-0 place-items-center rounded-2xl text-2xl font-extrabold ' + (classification === 'listed' ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200' : 'bg-slate-100 text-slate-600 dark:bg-night dark:text-slate-300')}>{(displayName || '?').slice(0, 1)}</span>}
+        <div className="min-w-0 flex-1">
+          <h2 id="product-sheet-title" dir="auto" className="text-xl font-extrabold leading-snug text-nile dark:text-white">{displayName}</h2>
+          {secondaryName && secondaryName !== displayName && <p dir="auto" className="mt-0.5 text-sm font-medium text-slate-500 dark:text-slate-400">{secondaryName}</p>}
+          {scan && barcodeText && <p className="mt-0.5 text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{barcodeText}</bdi></p>}
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+            <span className={'rounded-full px-2.5 py-0.5 font-bold ' + tone}>{en ? badgeEn : badgeAr}</span>
+          </div>
+          {classification === 'unknown' && <p className="mt-2 text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.', 'This does not mean it is not boycotted.')}</p>}
+        </div>
+        <button type="button" onClick={onClose} aria-label={tr('إغلاق', 'Close')} className="rf-tap -me-1 grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-500 hover:bg-paper dark:text-slate-300 dark:hover:bg-night"><X size={18}/></button>
+      </div>
+      {brandLevel && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">{tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.')}</p>}
+      {!scan && classification !== 'unknown' && (row.campaign || row.reason) && <div className="mt-3 rounded-2xl border border-rose-100 bg-rose-50/70 p-3 text-xs dark:border-rose-900/40 dark:bg-rose-950/20">
+        <p className="font-bold text-rose-900 dark:text-rose-200">{tr('سبب التصنيف', 'Why it is listed')}</p>
+        {row.reason && <p className="mt-1 leading-6 text-slate-700 dark:text-slate-200">{row.reason}</p>}
+        {row.campaign && <p className="mt-1 text-slate-600 dark:text-slate-300">{row.campaign}</p>}
+        {hasCampaignSource && <a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('مصدر الحملة', 'Campaign source')}</a>}
+      </div>}
+      {!scan && classification !== 'unknown' && !!alternativesFor(row).items.length && <div className="mt-3 rounded-2xl bg-emerald-50/70 p-3 text-xs dark:bg-emerald-950/20">
+        <p className="font-bold text-emerald-900 dark:text-emerald-200">{alternativesFor(row).categoryLevel ? tr('بدائل مصرية في نفس القسم:', 'Egyptian alternatives in the same category:') : tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):', 'Alternatives named in the review record (not a current assessment):')}</p>
+        <ul className="mt-1.5 space-y-1.5">{alternativesFor(row).items.map(item => <li key={item.name + item.source}>
+          <a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>
+          {item.reason && <span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}
+        </li>)}</ul>
+      </div>}
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-300">
+        {hasSource && <a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر', 'Source')}</a>}
+      </div>
+      {hasSource && row.verifiedAt && onShare && <button type="button" disabled={Boolean(sharing)} onClick={() => onShare(row, classification)} className="rf-tap mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">
+        <Share2 size={15}/>{sharing === row.id ? tr('جاري تجهيز البطاقة…', 'Generating card…') : tr('شارك بطاقة المنتج', 'Share product card')}
+      </button>}
+    </div>
+  </div>
+}

@@ -1,0 +1,209 @@
+import {samePublicationSnapshot} from '../src/admin/publicationSnapshot.js'
+import { handleSiteContentPublication } from './_siteContentPublication.js'
+import { handleAppContentPublication } from './_appContentPublication.js'
+import { profileAssets, ASSET_SIZES, isStudioAssetId } from '../src/utils/profileAssets.js'
+import { productCriteria, PRODUCT_REVIEW_DIMENSIONS } from '../src/utils/products.js'
+import { cardsStudio, CARD_PALETTES, CARD_KINDS } from '../src/utils/cardsStudio.js'
+import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
+import { BOYCOTT_BRAND_REFERENCE, BOYCOTT_TIERS } from '../src/data/boycottBrandReference.js'
+import { canonicalBrandKey } from '../src/data/brandAliases.js'
+import { randomUUID } from 'node:crypto'
+import { requireStaff } from './_auth.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite } from './_firebaseAdmin.js'
+import { ENTITLEMENT_BOUNDS, entitlementPolicy } from '../src/utils/entitlements.js'
+import { normalizeBrandOverlay, brandOverlayRow, brandPrefixConflicts, mergeBrandReference, cleanPrefixes, BRAND_OVERLAY_MAX_ROWS, CLEAR_TIERS } from '../src/utils/brandOverlay.js'
+import { liveConfiguration } from '../src/utils/liveControl.js'
+
+export function validatePublication(kind, input) {
+  if (kind==='productCriteria') { const value=productCriteria(input);return value&&{required:value.required} }
+  if (kind==='brandReference') return normalizeBrandOverlay(input)
+  if (kind==='profileAssets') return profileAssets(input)
+  if (kind==='cardTemplates') return cardsStudio(input)
+  if (kind==='liveControl') {
+    const result = liveConfiguration(input)
+    return result && { ...result, states:Object.fromEntries(result.cards.filter(row=>row.state).map(row=>[row.id,row.state])) }
+  }
+  if (kind!=='entitlements'||input?.schemaVersion!==1) return null
+  if(Object.entries(ENTITLEMENT_BOUNDS).some(([key,[min,max]])=>input[key]!==undefined&&(!Number.isInteger(input[key])||input[key]<min||input[key]>max))) return null
+  const result=entitlementPolicy(input)
+  return result.vaultMiB>=result.documentMiB ? result : null
+}
+
+// Which field a refusal is about. This runs only after validatePublication has already refused the same
+// input, so it cannot disagree about whether the input is valid; its one job is to name the field,
+// because "راجع الحقول والحدود قبل النشر" tells a person no and hides why.
+const KIND_FIELDS = {
+  brandReference: 'brand, company, tier, source, checkedAt, note',
+  cardTemplates: 'templates[].id, title, body, source, palette',
+  productCriteria: 'required',
+  profileAssets: 'assets[].id, name, kind, access, image',
+  liveControl: 'schemaVersion, cards[].id, cards[].state',
+  entitlements: 'حدود Free وPro',
+}
+const refuse = text => `مفيش نشر: ${text}`
+const clean = (value, max) => typeof value === 'string' && value.trim() !== '' && value.trim().length <= max && !/[<>\u0000-\u001f]/.test(value.trim())
+const today = () => new Date().toISOString().slice(0, 10)
+const rowLabel = (index, brand) => brand ? `الصف رقم ${index + 1} (${brand})` : `الصف رقم ${index + 1}`
+
+function brandReferenceProblem(input) {
+  if (input === null || input === undefined) return refuse('قائمة المقاطعة جت فاضية من غير صفوف.')
+  if (!input || typeof input !== 'object' || Array.isArray(input) || input.schemaVersion !== 1) return refuse('الحقل schemaVersion في قائمة المقاطعة لازم يكون 1.')
+  if (!Array.isArray(input.rows)) return refuse('الصفوف (rows) لازم تكون مصفوفة.')
+  const extra = Object.keys(input).find(key => !['schemaVersion', 'rows', 'version', 'publishedAt'].includes(key))
+  if (extra) return refuse(`الحقل "${extra}" مش من حقول الوثيقة المعروفة (schemaVersion, rows).`)
+  if (input.rows.length > BRAND_OVERLAY_MAX_ROWS) return refuse(`عدد الصفوف ${input.rows.length} أكتر من الحد ${BRAND_OVERLAY_MAX_ROWS}.`)
+  const day = today(), seen = new Set()
+  for (let i = 0; i < input.rows.length; i++) {
+    const raw = input.rows[i]
+    const label = rowLabel(i, raw && typeof raw === 'object' && typeof raw.brand === 'string' ? raw.brand.trim() : '')
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return refuse(`${label} مش صف صالح.`)
+    const extraField = Object.keys(raw).find(key => !['brand', 'company', 'tier', 'source', 'checkedAt', 'note', 'prefixes'].includes(key))
+    if (extraField) return refuse(`الحقل "${extraField}" في ${label} مش من حقول الصف المعروفة.`)
+    if (!clean(raw.brand, 80)) return refuse(`اسم العلامة (brand) ناقص أو أطول من 80 حرف في ${label}.`)
+    if (!clean(raw.company, 140)) return refuse(`اسم الشركة (company) ناقص أو أطول من 140 حرف في ${label}.`)
+    if (!Object.hasOwn(BOYCOTT_TIERS, raw.tier)) return refuse(`التصنيف (tier) "${String(raw.tier ?? '')}" في ${label} مش من التصنيفات المعروفة.`)
+    let url = null
+    try { url = new URL(String(raw.source ?? '')) } catch { url = null }
+    if (!url || url.protocol !== 'https:' || url.username || url.password) return refuse(`المصدر (source) في ${label} لازم يكون لينك https من غير اسم مستخدم أو كلمة سر.`)
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(raw.checkedAt ?? '')) || String(raw.checkedAt) > day) return refuse(`تاريخ المراجعة (checkedAt) في ${label} لازم يكون بصيغة yyyy-mm-dd ومش في المستقبل.`)
+    if (raw.note !== undefined && raw.note !== '' && !clean(raw.note, 900)) return refuse(`الملاحظة (note) في ${label} طويلة أكتر من 900 حرف أو فيها رموز ممنوعة.`)
+    if (CLEAR_TIERS.includes(raw.tier) && String(raw.note || '').trim().length < 30) return refuse(`التصنيف "${raw.tier}" في ${label} محتاج ملاحظة (note) فيها أساس القرار، 30 حرف على الأقل.`)
+    if (raw.prefixes !== undefined && !cleanPrefixes(raw.prefixes)) return refuse(`البادئات (prefixes) في ${label} لازم تكون أرقام من 9 لـ 12 رقم، 8 بادئات على الأكثر.`)
+    const key = canonicalBrandKey(raw.brand)
+    if (seen.has(key)) return refuse(`العلامة "${raw.brand.trim()}" مكررة في ${label}.`)
+    seen.add(key)
+  }
+  const rows = input.rows.map(raw => brandOverlayRow(raw, day)).filter(Boolean)
+  const conflict = brandPrefixConflicts(mergeBrandReference(BOYCOTT_BRAND_REFERENCE, rows))[0]
+  if (conflict) return refuse(`تعارض في البادئات (prefixes) عند "${String(conflict).split(':')[0]}".`)
+  return refuse(`قائمة المقاطعة فيها حقل مش صالح من (${KIND_FIELDS.brandReference}).`)
+}
+
+function entitlementsProblem(input) {
+  if (input?.schemaVersion !== 1) return refuse('الحقل schemaVersion في حدود Free وPro لازم يكون 1.')
+  for (const [key, [min, max]] of Object.entries(ENTITLEMENT_BOUNDS)) {
+    const number = input[key]
+    if (number !== undefined && (!Number.isInteger(number) || number < min || number > max)) return refuse(`${key} لازم يكون رقم صحيح من ${min} لـ ${max}.`)
+  }
+  const policy = entitlementPolicy(input)
+  if (policy.vaultMiB < policy.documentMiB) return refuse(`vaultMiB (${policy.vaultMiB}) لازم يكون أكتر من أو يساوي documentMiB (${policy.documentMiB}).`)
+  return refuse(`حدود Free وPro فيها حقل مش صالح من (${KIND_FIELDS.entitlements}).`)
+}
+
+function productCriteriaProblem(input) {
+  const required = input?.required
+  if (!Array.isArray(required)) return refuse('قائمة الخدمات المطلوبة (required) لازم تكون مصفوفة.')
+  if (!required.includes('campaign')) return refuse('المفتاح campaign في required لازم يكون موجود.')
+  const unknown = required.find(key => !Object.hasOwn(PRODUCT_REVIEW_DIMENSIONS, key))
+  if (unknown !== undefined) return refuse(`المفتاح "${unknown}" في required مش من أبعاد المراجعة المعروفة.`)
+  return refuse(`قائمة الخدمات المطلوبة (required) فيها حقل مش صالح من (${KIND_FIELDS.productCriteria}).`)
+}
+
+function profileAssetsProblem(input) {
+  if (input?.schemaVersion !== 1) return refuse('الحقل schemaVersion في أصول البروفايل لازم يكون 1.')
+  if (!Array.isArray(input.assets)) return refuse('الحقل assets في أصول البروفايل لازم يكون مصفوفة.')
+  if (input.assets.length > 12) return refuse(`عدد الأصول ${input.assets.length} أكتر من الحد 12.`)
+  const seen = new Set()
+  for (let i = 0; i < input.assets.length; i++) {
+    const row = input.assets[i] || {}
+    const label = `الأصل رقم ${i + 1}${typeof row.name === 'string' && row.name.trim() ? ` (${row.name.trim().slice(0, 40)})` : ''}`
+    if (!(typeof row.name === 'string' && row.name.trim())) return refuse(`الاسم (name) ناقص في ${label}.`)
+    if (!isStudioAssetId(row.id)) return refuse(`المعرّف (id) في ${label} لازم يبدأ بـ studio_ وبحروف إنجليزية صغيرة وأرقام وشرطات.`)
+    if (seen.has(row.id)) return refuse(`المعرّف (id) "${row.id}" مكرر في ${label}.`)
+    if (!Object.hasOwn(ASSET_SIZES, row.kind)) return refuse(`النوع (kind) "${String(row.kind ?? '')}" في ${label} مش معروف.`)
+    if (!['free', 'pro'].includes(row.access)) return refuse(`الوصول (access) في ${label} لازم يكون free أو pro.`)
+    if (row.motion && !(row.motion === 'pulse' && row.kind !== 'background')) return refuse(`الحركة (motion) في ${label} مش مسموحة للنوع ده.`)
+    seen.add(row.id)
+    if (!profileAssets({ schemaVersion: 1, assets: [row] })) return refuse(`الصورة (image) في ${label} مش بالقياس المطلوب للنوع ${row.kind}.`)
+  }
+  return refuse(`أصول البروفايل فيها حقل مش صالح من (${KIND_FIELDS.profileAssets}).`)
+}
+
+function cardTemplatesProblem(input) {
+  if (input?.schemaVersion !== 1) return refuse('الحقل schemaVersion في بطاقات رفيق لازم يكون 1.')
+  if (!Array.isArray(input.templates)) return refuse('الحقل templates في بطاقات رفيق لازم يكون مصفوفة.')
+  if (input.templates.length > 20) return refuse(`عدد البطاقات ${input.templates.length} أكتر من الحد 20.`)
+  const seen = new Set()
+  for (let i = 0; i < input.templates.length; i++) {
+    const template = input.templates[i] || {}
+    const label = `البطاقة رقم ${i + 1}${template.id ? ` (${template.id})` : ''}`
+    if (!/^[a-z0-9_-]{1,40}$/.test(String(template.id ?? ''))) return refuse(`المعرّف (id) في ${label} لازم حروف إنجليزية صغيرة وأرقام وشرطات، 40 حرف على الأكثر.`)
+    if (seen.has(template.id)) return refuse(`المعرّف (id) "${template.id}" مكرر في ${label}.`)
+    seen.add(template.id)
+    if (!(typeof template.title === 'string' && template.title.trim())) return refuse(`العنوان (title) ناقص في ${label}.`)
+    if (!(typeof template.body === 'string' && template.body.trim())) return refuse(`النص (body) ناقص في ${label}.`)
+    if (!Object.hasOwn(CARD_PALETTES, template.palette)) return refuse(`اللوحة (palette) "${String(template.palette ?? '')}" في ${label} مش معروفة.`)
+    if (!isValidHttpsUrl(template.source)) return refuse(`المصدر (source) في ${label} لازم يكون لينك https.`)
+    if (template.kind && !Object.hasOwn(CARD_KINDS, template.kind)) return refuse(`النوع (kind) "${template.kind}" في ${label} مش معروف.`)
+  }
+  if (input.daily !== undefined && !cardsStudio(input)) return refuse('بطاقات اليوم (daily) فيها حقل مش صالح.')
+  return refuse(`بطاقات رفيق فيها حقل مش صالح من (${KIND_FIELDS.cardTemplates}).`)
+}
+
+function liveControlProblem(input) {
+  if (input?.schemaVersion !== 1) return refuse('الحقل schemaVersion في التحكم المباشر لازم يكون 1.')
+  return refuse(`التحكم المباشر فيه حقل مش صالح من (${KIND_FIELDS.liveControl}).`)
+}
+
+export function publicationProblem(kind, input) {
+  if (kind === 'brandReference') return brandReferenceProblem(input)
+  if (kind === 'entitlements') return entitlementsProblem(input)
+  if (kind === 'productCriteria') return productCriteriaProblem(input)
+  if (kind === 'profileAssets') return profileAssetsProblem(input)
+  if (kind === 'cardTemplates') return cardTemplatesProblem(input)
+  if (kind === 'liveControl') return liveControlProblem(input)
+  return refuse('نوع الإعدادات مش معروف.')
+}
+
+export async function handlePublishedSettings(req,res) {
+  if(req.body?.kind==='appContent')return handleAppContentPublication(req,res)
+  if(req.body?.kind==='siteContent')return handleSiteContentPublication(req,res)
+  const staff=await requireStaff(req,'settings')
+  if(!staff.ok)return res.status(staff.status).json({error:'تحتاج صلاحية تعديل الإعدادات.'})
+  const {kind,value,version,baseVersion=''}=req.body||{}
+  if(!['entitlements','liveControl','cardTemplates','productCriteria','profileAssets','brandReference'].includes(kind)|| (baseVersion&&!isSafeId(baseVersion)) || (version&&!isSafeId(version))) {
+    return res.status(400).json({error:'طلب النشر غير صالح.'})
+  }
+  const account=getServiceAccount()
+  if(!account)return res.status(503).json({error:'حفظ الإعدادات مش متاح حاليًا.'})
+  // Which step failed. The catch used to swallow the cause, so a 503 from any stage looked the same.
+  let stage='token'
+  try{
+    const root=`projects/${account.project_id}/databases/(default)/documents`
+    const base='https://firestore.googleapis.com/v1/'+root
+    const token=await getGoogleAccessToken(account,['https://www.googleapis.com/auth/datastore'])
+    const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'}
+    let input=value,restoreDocument=null
+    if(version){
+      stage='restore'
+      const published=await fetch(`${base}/settings/${kind}/versions/${version}`,{headers})
+      if(!published.ok)return res.status(404).json({error:'النسخة مش موجودة.'})
+      restoreDocument=await published.json()
+      input=fromFsDoc(restoreDocument).value
+      if(req.body.expectedRestoreValue!==undefined&&!samePublicationSnapshot(input,req.body.expectedRestoreValue))return res.status(409).json({error:'الإصدار المختار اتغير بعد المراجعة. ألغِ وحدّث السجل قبل الاسترجاع.'})
+    }
+    const normalized=validatePublication(kind,input)
+    if(!normalized)return res.status(400).json({error:publicationProblem(kind,input)})
+    stage='read'
+    const current=await fetch(`${base}/settings/${kind}`,{headers})
+    if(!current.ok&&current.status!==404)throw new Error('settings read '+current.status)
+    const document=current.ok?await current.json():null
+    if((document?fromFsDoc(document).version||'':'')!==baseVersion)return res.status(409).json({error:'فيه نسخة أحدث. حدّث الصفحة وراجعها قبل النشر.'})
+    const id=randomUUID()
+    const publishedAt=new Date().toISOString()
+    const publicValue=kind==='cardTemplates'?{...normalized,templates:normalized.templates.filter(row=>row.published)}:kind==='profileAssets'?{...normalized,assets:normalized.assets.filter(row=>row.enabled)}:normalized
+    stage='commit'
+    const result=await fetch(base+':commit',{method:'POST',headers,body:JSON.stringify({writes:[
+      ...(restoreDocument?[{verify:restoreDocument.name,currentDocument:{updateTime:restoreDocument.updateTime}}]:[]),
+      partialUpdateWrite(`${root}/settings/${kind}`,{...publicValue,version:id,publishedAt},document?{updateTime:document.updateTime}:{exists:false}),
+      partialUpdateWrite(`${root}/settings/${kind}/versions/${id}`,{value:normalized,publishedAt,by:staff.email,restoredFrom:version||''},{exists:false}),
+      partialUpdateWrite(`${root}/auditLog/${id}`,{action:version?'restore_settings':'publish_settings',detail:kind,ts:publishedAt,by:staff.email},{exists:false})
+    ]})})
+    if(!result.ok)return res.status(409).json({error:'النشر ما اتأكدش. حدّث الصفحة وحاول تاني.'})
+    return res.status(200).json({ok:true,version:id})
+  }catch(e){
+    const stageWord={token:'الاتصال بـ Google',restore:'قراءة النسخة',read:'قراءة الإعدادات الحالية',commit:'الكتابة'}[stage]||stage
+    console.error('published_settings_failed',stage,String(e?.message||e))
+    return res.status(503).json({error:`تعذر حفظ الإعدادات. (المرحلة: ${stageWord})`,stage})
+  }
+}

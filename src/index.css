@@ -1,0 +1,1126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────── Rafeeq visual identity v2.0 (V1.7.0) ─────────────────────────
+   One set of variables drives every color. Tailwind tokens (brand, nile, paper…)
+   read them, so light/dark mode and the app themes switch the whole app at once. */
+:root, [data-theme="classic"] {
+  --c-brand: 15 118 110;      /* #0F766E — readable white action labels (WCAG AA) */
+  --rf-brand-text: var(--c-brand); /* brand colour used as text; flips to the light tone in dark mode */
+  --c-brand-light: 126 218 199;/* mint-teal brand text on dark */
+  --c-nile: 18 63 70;         /* #123F46 headings, dark surfaces */
+  --c-paper: 244 247 246;     /* #F4F7F6 Crisp Porcelain background */
+  --c-line: 220 230 227;      /* #DCE6E3 hairlines */
+  --c-mint: 189 229 217;      /* #BDE5D9 */
+  --c-mint-wash: 228 242 238; /* #E4F2EE icon tiles */
+  --c-brass: 244 185 66;      /* #F4B942 Pro accent */
+  --c-brass-deep: 131 101 41; /* #836529 - was #8A6A2B, which sat at 4.27:1 on the light paper */
+  --c-ink: 23 42 46;          /* #172A2E body text */
+  --c-night: 9 29 32;         /* #091D20 */
+  --c-night-2: 15 41 45;      /* #0F292D deep teal surface */
+  --c-night-line: 44 78 84;   /* #2C4E54 dark teal borders, about 13% lighter than the base */
+  --rf-grad: linear-gradient(135deg, rgb(var(--c-nile)) 0%, rgb(var(--c-brand)) 100%);
+  --c-success: 16 185 129;    /* #10B981 */
+  --c-warning: 245 158 11;    /* #F59E0B */
+  --c-danger: 225 29 72;      /* #E11D48 */
+  --c-info: 2 132 199;        /* #0284C7 */
+  /* brand used as text on a brand or emerald tint: a shade darker than --c-brand, same hue, so a chip's label
+     clears AA instead of landing at 3.9-4.3:1. Defined per palette below. */
+  --c-brand-ink: 13 101 95;
+  --r-card: 20px;
+  --r-pill: 9999px;
+}
+[data-theme="royal_gold"]           { --c-brand: 139 94 19;  --c-brand-light: 240 196 110; --c-nile: 32 42 54;  --c-paper: 248 245 238; --c-mint-wash: 246 236 214; --c-mint: 236 216 172; --c-night: 18 22 28; --c-night-2: 28 34 43; --c-night-line: 50 58 70;  --c-brand-ink: 121 82 17;}
+[data-theme="emerald_night"]        { --c-brand: 4 120 87;    --c-brand-light: 110 220 170; --c-nile: 6 78 59;   --c-paper: 240 248 244; --c-mint-wash: 220 244 233; --c-mint: 180 230 205; --c-night: 4 26 20;  --c-night-2: 9 42 33;  --c-night-line: 22 70 56;  --c-brand-ink: 3 103 75;}
+[data-theme="midnight_indigo"]      { --c-brand: 3 105 161;   --c-brand-light: 125 200 245; --c-nile: 30 58 138; --c-paper: 242 246 252; --c-mint-wash: 224 236 252; --c-mint: 190 214 245; --c-night: 10 20 44;  --c-night-2: 17 32 66; --c-night-line: 36 56 100;  --c-brand-ink: 3 93 143;}
+[data-theme="burgundy_velvet"]      { --c-brand: 190 18 60;   --c-brand-light: 250 150 170; --c-nile: 76 5 25;   --c-paper: 250 244 245; --c-mint-wash: 252 228 233; --c-mint: 245 196 206; --c-night: 30 8 15;  --c-night-2: 48 13 26; --c-night-line: 80 28 45;  --c-brand-ink: 169 16 53;}
+[data-theme="royal_violet"]         { --c-brand: 109 40 217;  --c-brand-light: 196 170 250; --c-nile: 59 7 100;  --c-paper: 246 244 252; --c-mint-wash: 236 230 253; --c-mint: 214 202 250; --c-night: 22 9 38;  --c-night-2: 36 15 62; --c-night-line: 62 34 98;  --c-brand-ink: 107 39 213;}
+[data-theme="papyrus_sand"]         { --c-brand: 152 86 23;  --c-brand-light: 246 196 128; --c-nile: 92 52 18;  --c-paper: 250 246 238; --c-line: 232 222 204; --c-mint-wash: 245 235 215; --c-mint: 235 214 176; --c-night: 28 18 10; --c-night-2: 42 28 16; --c-night-line: 74 52 32;  --c-brand-ink: 134 76 20;}
+[data-theme="mediterranean_breeze"] { --c-brand: 0 112 169;   --c-brand-light: 125 211 252; --c-nile: 12 74 110; --c-paper: 242 248 252; --c-line: 216 232 244; --c-mint-wash: 224 242 254; --c-mint: 186 230 253; --c-night: 8 28 44;  --c-night-2: 14 42 66; --c-night-line: 30 68 102;  --c-brand-ink: 0 95 144;}
+[data-theme="nubian_terracotta"]    { --c-brand: 188 63 11;   --c-brand-light: 253 186 116; --c-nile: 124 45 18; --c-paper: 252 246 242; --c-line: 238 220 210; --c-mint-wash: 254 235 224; --c-mint: 254 215 170; --c-night: 32 14 8;  --c-night-2: 48 22 14; --c-night-line: 84 40 26;  --c-brand-ink: 160 54 9;}
+
+/* Legacy variables used by the landing page and older components */
+:root {
+  --rf-teal: rgb(var(--c-nile));
+  --rf-emerald: rgb(var(--c-brand));
+  --rf-mint: rgb(var(--c-mint));
+  --rf-bg: rgb(var(--c-paper));
+  --rf-surface: #FFFFFF;
+  --rf-border: rgb(var(--c-line));
+  --rf-ink: rgb(var(--c-ink));
+  --rf-accent-soft: rgb(var(--c-brand) / .12);
+}
+.dark {
+  --rf-bg: rgb(var(--c-night));
+  --rf-surface: rgb(var(--c-night-2));
+  --rf-border: rgb(var(--c-night-line));
+  --rf-ink: #E8F1EF;
+}
+/* Brand-colored text needs a lighter tone on dark backgrounds to stay readable (WCAG AA) */
+.dark .text-brand, .dark .text-emerald { color: rgb(var(--c-brand-light)); }
+/* in dark the tint sits on night, so the ink becomes the light brand: one variable, both modes */
+html.dark { --c-brand-ink: var(--c-brand-light); }
+.dark .text-slate-500:not([class*="dark:text-"]) { color: #94a3b8; }
+.dark { --rf-brand-text: var(--c-brand-light); }
+/* Muted body text sat at 4.41:1 on white, just under AA; one step darker keeps the hierarchy and clears it */
+.text-slate-500 { color: #5B6B7D; }
+/* Coral is not a theme token: it is one hardcoded hex in tailwind.config, so it cannot follow the theme.
+   #B4553F carries white at 4.87:1 as a fill; coral used as text needs its own value per mode.
+   These two rules must stay below @tailwind utilities: same specificity, last wins, so moving them up
+   would let a future text-coral dark:text-x lose the tie. */
+.text-coral { color: #96402A; }
+.dark .text-coral { color: #FF9A85; }
+.dark .text-rose-600:not([class*="dark:text-"]) { color: #fda4af; }
+
+/* Calm surfaces: hairlines instead of drop shadows; depth only where something floats */
+.shadow-sm { box-shadow: 0 0 0 1px rgb(var(--c-line)) !important; }
+.dark .shadow-sm { box-shadow: 0 0 0 1px rgb(var(--c-night-line)) !important; }
+/* Big radii were used everywhere; one card radius keeps the hierarchy readable */
+.rounded-3xl { border-radius: 20px; }
+
+html, body, #root { min-height: 100%; }
+
+body {
+  font-family: 'Alexandria', system-ui, sans-serif;
+  background: var(--rf-bg);
+  color: var(--rf-ink);
+  font-feature-settings: "kern";
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, .font-display {
+  font-family: 'Alexandria', system-ui, sans-serif;
+}
+
+/* Reduced motion means less movement, not less feedback. Nothing transforms and
+   nothing loops, but a screen still arrives as a fade and a "done" moment still
+   shows as a ring of colour, because the user asked for calm, not for silence. */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  .rf-page-enter, .rf-sheet-panel, .rf-sheet-up { animation: rf-fade .18s linear !important; }
+  .rf-tap:active, .rf-press:active, [data-m-press] { transform: none !important; }
+}
+@keyframes rf-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Metro route steps appear one after another so the trip reads as a path. Reduced motion shows them at once. */
+@keyframes rf-route-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rf-route-step { animation: rf-route-in .26s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .rf-route-step { animation: none; opacity: 1; transform: none; } }
+
+/* Rafeeq v9 — shared component foundation */
+:root {
+  color-scheme: light;
+  --rf-gold: #F4B942;
+  --rf-coral: #D77E6D;
+  --rf-blue: #6488B9;
+  --rf-lavender: #8175AD;
+  --rf-shadow: 0 12px 34px rgba(18, 63, 70, .07);
+}
+.dark { color-scheme: dark; --rf-shadow: 0 12px 34px rgba(0, 0, 0, .18); }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+/* Keep the anchor press overlay available in the main stylesheet too: these bg-filled anchors are not buttons. */
+a[href][class*="bg-"]:not([aria-disabled="true"]):active {
+  background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08));
+}
+.dark a[href][class*="bg-"]:not([aria-disabled="true"]):active {
+  background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09));
+}
+/* Give branded gradient actions the same short press ramp as the other controls. */
+.rf-grad-btn { transition: background-image .14s cubic-bezier(.23,1,.32,1); }
+.rf-grad-btn:not(:disabled):active {
+  background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08)), var(--rf-grad) !important;
+}
+.dark .rf-grad-btn:not(:disabled):active {
+  background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09)), var(--rf-grad) !important;
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--rf-emerald); outline-offset: 3px; }
+::selection { background: var(--rf-mint); color: var(--rf-teal); }
+
+/* Public website */
+.rf-landing { min-height: 100vh; overflow: hidden; background: var(--rf-bg); color: var(--rf-ink); }
+.rf-site-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: auto; padding: 14px 24px; background: color-mix(in srgb, var(--rf-bg) 92%, transparent); backdrop-filter: blur(16px); }
+.rf-site-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--rf-teal); font-size: 18px; font-weight: 800; }
+.rf-site-brand img { width: 38px; height: 38px; border-radius: 12px; }
+.rf-site-nav a:not(.rf-nav-cta) { text-decoration: none; }
+.rf-nav-cta { border-radius: 13px; padding: 10px 16px; background: var(--rf-teal); color: white; font-size: 12px; font-weight: 700; text-decoration: none; }
+.rf-hero { display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 56px; max-width: 1180px; min-height: 570px; margin: auto; padding: 64px 24px 74px; }
+.rf-hero-copy { max-width: 570px; }
+.rf-eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--rf-emerald); font-size: 12px; font-weight: 800; letter-spacing: .01em; }
+.rf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rf-gold); box-shadow: 0 0 0 5px rgba(244,185,66,.14); }
+.rf-hero h1 { margin: 22px 0 18px; color: var(--rf-teal); font-size: clamp(38px, 5vw, 62px); font-weight: 800; line-height: 1.35; letter-spacing: -.04em; }
+.rf-hero h1 em { color: var(--rf-emerald); font-style: normal; }
+.rf-hero-copy > p { max-width: 520px; color: #657477; font-size: 15px; line-height: 2.1; }
+.dark .rf-hero-copy > p { color: #B5C8C5; }
+.rf-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 27px; }
+.rf-primary, .rf-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; border-radius: 15px; padding: 12px 18px; font-size: 12px; font-weight: 800; text-decoration: none; }
+.rf-primary { background: var(--rf-emerald); color: white; box-shadow: 0 8px 20px rgba(22,139,120,.18); }
+.rf-secondary { border: 1px solid var(--rf-border); background: var(--rf-surface); color: var(--rf-teal); }
+.rf-proof { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 26px; color: #708083; font-size: 11px; }
+.rf-proof span { display: inline-flex; align-items: center; gap: 7px; }
+.rf-proof svg { color: var(--rf-emerald); }
+.rf-hero-art { position: relative; display: flex; align-items: center; justify-content: center; min-height: 350px; border: 1px solid #DDE5E0; border-radius: 36px; background: #EEF3EF; padding: 22px; }
+.rf-hero-art > img { display: block; width: 100%; max-width: 560px; height: auto; filter: drop-shadow(0 15px 25px rgba(18,63,70,.07)); }
+.rf-art-note { position: absolute; right: -14px; bottom: 22px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--rf-border); border-radius: 16px; background: var(--rf-surface); padding: 11px 14px; box-shadow: var(--rf-shadow); }
+.rf-note-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: #E2F1EC; color: var(--rf-emerald); }
+.rf-art-note b, .rf-art-note small { display: block; }
+.rf-art-note b { color: var(--rf-teal); font-size: 11px; }
+.rf-art-note small { margin-top: 3px; color: #778689; font-size: 9px; }
+.rf-intro-strip { display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 1132px; margin: 0 auto 76px; border: 1px solid var(--rf-border); border-radius: 20px; background: var(--rf-surface); padding: 17px 22px; }
+.rf-intro-strip div { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.rf-intro-strip b { color: var(--rf-teal); font-size: 12px; }
+.rf-intro-strip span { color: #718083; font-size: 11px; line-height: 1.8; }
+.rf-strip-mark { display: grid; flex: 0 0 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--rf-teal); color: white !important; font-weight: 800; }
+.rf-section { max-width: 1132px; margin: auto; padding: 0 24px 86px; }
+.rf-section-heading { margin-bottom: 28px; text-align: center; }
+.rf-section-heading h2, .rf-how h2, .rf-install h2 { margin: 10px 0 8px; color: var(--rf-teal); font-size: clamp(24px, 3vw, 34px); font-weight: 800; }
+.rf-section-heading p, .rf-how > div:first-child p, .rf-install p { color: #718083; font-size: 12px; line-height: 2; }
+.rf-feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+.rf-feature { position: relative; min-height: 190px; overflow: hidden; border: 1px solid var(--rf-border); border-radius: 23px; background: var(--rf-surface); padding: 20px; transition: transform .2s ease, box-shadow .2s ease; }
+.rf-feature:hover { transform: translateY(-3px); box-shadow: var(--rf-shadow); }
+.rf-feature-icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 14px; color: var(--rf-emerald); background: #E5F2EE; }
+.rf-tone-1 { color: #8175AD; background: #F0EDF7; } .rf-tone-2 { color: #D77E6D; background: #FAEEEA; } .rf-tone-3 { color: #B18A43; background: #F7F1E4; } .rf-tone-4 { color: #6488B9; background: #EDF2F8; } .rf-tone-5 { color: #4F8C70; background: #EAF2EC; }
+.rf-feature h3 { margin-top: 15px; color: var(--rf-teal); font-size: 13px; font-weight: 800; }
+.rf-feature p { margin-top: 7px; color: #718083; font-size: 11px; line-height: 1.9; }
+.rf-feature-index { position: absolute; left: 16px; bottom: 10px; color: #DDE5E0; font-size: 22px; font-weight: 800; }
+.rf-how { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; background: #EAF1ED; padding: 64px max(24px, calc((100% - 1084px)/2)); }
+.rf-steps { display: grid; gap: 11px; }
+.rf-steps > div { display: flex; align-items: center; gap: 15px; border: 1px solid #DDE5E0; border-radius: 17px; background: #F9FBF8; padding: 14px 16px; }
+.rf-steps > div > b { color: var(--rf-emerald); font-size: 18px; }
+.rf-steps strong, .rf-steps small { display: block; }
+.rf-steps strong { color: var(--rf-teal); font-size: 12px; }
+.rf-steps small { margin-top: 4px; color: #718083; font-size: 10px; }
+.rf-install { display: flex; align-items: center; justify-content: space-between; gap: 35px; max-width: 1084px; margin: auto; padding: 76px 24px; }
+.rf-install > div:first-child { max-width: 610px; }
+.rf-install .rf-primary { margin-top: 18px; }
+.rf-install-card { display: flex; min-width: 185px; flex-direction: column; align-items: center; border: 1px solid var(--rf-border); border-radius: 24px; background: var(--rf-surface); padding: 22px; box-shadow: var(--rf-shadow); }
+.rf-install-card img { width: 76px; height: 76px; border-radius: 21px; }
+.rf-install-card strong { margin-top: 10px; color: var(--rf-teal); font-size: 16px; }
+.rf-install-card span { margin-top: 4px; color: var(--rf-emerald); font-size: 10px; font-weight: 700; }
+.rf-install-card small { margin-top: 12px; color: #849194; font-size: 9px; }
+.rf-privacy { max-width: 1084px; margin: 0 auto 65px; border: 1px solid var(--rf-border); border-radius: 22px; background: var(--rf-surface); padding: 20px; }
+.rf-privacy > div:first-child { display: flex; align-items: flex-start; gap: 13px; }
+.rf-privacy > div:first-child > svg { flex: 0 0 auto; color: var(--rf-emerald); }
+.rf-privacy h2 { color: var(--rf-teal); font-size: 13px; font-weight: 800; }
+.rf-privacy p { margin-top: 6px; color: #718083; font-size: 11px; line-height: 1.9; }
+.rf-privacy > button { display: inline-flex; align-items: center; gap: 7px; margin: 14px 34px 0; color: var(--rf-emerald); font-size: 11px; font-weight: 800; }
+.rf-privacy-detail { margin-top: 12px; border-top: 1px solid var(--rf-border); padding-top: 12px; }
+.rf-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--rf-border); padding: 25px max(24px, calc((100% - 1084px)/2)); }
+.rf-footer-brand { display: flex; align-items: center; gap: 9px; }
+.rf-footer-brand img { width: 38px; height: 38px; border-radius: 12px; }
+.rf-footer-brand b, .rf-footer-brand small { display: block; }
+.rf-footer-brand b { color: var(--rf-teal); font-size: 13px; }
+.rf-footer-brand small { margin-top: 3px; color: #718083; font-size: 9px; }
+.rf-footer-links { display: flex; gap: 16px; font-size: 10px; font-weight: 700; }
+.rf-footer-links a { color: var(--rf-emerald); text-decoration: none; }
+.rf-footer > p { width: 100%; color: #879396; font-size: 9px; }
+@media (max-width: 760px) {
+  .rf-hero { grid-template-columns: 1fr; gap: 34px; min-height: 0; padding-top: 40px; }
+  .rf-hero h1 { font-size: clamp(36px, 10vw, 48px); }
+  .rf-hero-art { min-height: 220px; border-radius: 25px; padding: 12px; }
+  .rf-art-note { right: 8px; bottom: -15px; }
+  .rf-intro-strip { margin: 22px 16px 55px; padding: 14px; }
+  .rf-intro-strip div { display: block; }
+  .rf-intro-strip div span { display: block; margin-top: 5px; }
+  .rf-feature-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+  .rf-feature { min-height: 185px; padding: 14px; border-radius: 18px; }
+  .rf-how { grid-template-columns: 1fr; gap: 24px; padding: 48px 22px; }
+  .rf-install { padding: 54px 22px; }
+  .rf-install-card { min-width: 120px; padding: 14px; }
+  .rf-install-card img { width: 58px; height: 58px; }
+  .rf-privacy { margin: 0 16px 45px; }
+  .rf-footer { padding: 22px; }
+}
+@media (max-width: 390px) { .rf-install { align-items: flex-start; flex-direction: column; } .rf-feature { min-height: 200px; } }
+
+/* V10.9 UI polish: Bottom Sheets, Skeleton Shimmer & Completion Pop */
+@keyframes rf-sheet-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rf-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes rf-pop {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.rf-sheet-panel, .rf-sheet-up { animation: rf-sheet-up .4s cubic-bezier(.05,.7,.1,1) both; }
+.rf-pop { animation: rf-pop .28s ease-out both; }
+.rf-skeleton {
+  background: linear-gradient(90deg, rgba(18,63,70,.06) 25%, rgba(22,139,120,.12) 50%, rgba(18,63,70,.06) 75%);
+  background-size: 200% 100%;
+  animation: rf-shimmer 1.4s infinite linear;
+}
+
+/* V12.4 UI polish: smooth screen transitions & tap micro-interactions */
+/* The end state must be transform:none — a leftover transform turns the page wrapper into the
+   containing block for every position:fixed popup inside it, so modals opened lower down the page
+   appeared at the top of the page (the community profile bug). */
+@keyframes rf-page-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rf-page-enter {
+  animation: rf-page-enter .3s cubic-bezier(.23,1,.32,1) both;
+}
+.rf-tap {
+  transition: transform .14s cubic-bezier(.23,1,.32,1), box-shadow .18s linear, background-color .18s linear;
+}
+.rf-tap:active {
+  transform: scale(0.97);
+}
+
+.rf-press {
+  transition: transform .14s cubic-bezier(.23,1,.32,1), background-color .18s linear;
+}
+.rf-press:active {
+  transform: scale(0.97);
+}
+
+.rf-grad-btn { background: var(--rf-grad) !important; color: #fff !important; }
+.rf-theme-text { color: var(--rf-emerald); }
+@keyframes rf-flame { 0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 4px rgba(244,185,66,.6)); } 50% { transform: scale(1.07) translateY(-1.5px); filter: drop-shadow(0 0 9px rgba(249,115,22,.9)); } }
+@keyframes rf-pulse-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(244,185,66,.55); } 50% { box-shadow: 0 0 0 5px rgba(244,185,66,0); } }
+@keyframes rf-float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-2px) rotate(3deg); } }
+.rf-av-flame { animation: rf-flame 1.9s ease-in-out infinite; }
+@keyframes rf-av-ring { 0%, 100% { box-shadow: 0 0 0 2px rgb(245 158 11), 0 0 0 2px rgba(245,185,66,.5); } 50% { box-shadow: 0 0 0 2px rgb(245 158 11), 0 0 0 6px rgba(245,185,66,0); } }
+.rf-av-pulse { animation: rf-av-ring 2s ease-in-out infinite; }
+.rf-av-float { animation: rf-float 2.6s ease-in-out infinite; }
+.rf-pro-shimmer {
+  background: linear-gradient(110deg, #123F46 15%, #1f5f69 35%, #123F46 55%);
+  background-size: 200% 100%;
+  animation: rf-shimmer 2.8s infinite linear;
+}
+/* Crisp executive metallic Pro name style (replaces blurry neon pink text-shadow) */
+.rf-glow-name {
+  text-shadow: 0 1px 1px rgba(18, 63, 70, 0.12);
+  background: transparent !important;
+  letter-spacing: -0.01em;
+}
+
+.rf-num { font-variant-numeric: tabular-nums; }
+@keyframes rf-toast-down { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+.rf-toast-down { animation: rf-toast-down .22s cubic-bezier(.22,1,.36,1) both; }
+
+/* ───────── Identity v2: app chrome ───────── */
+.text-\[9px\], .text-\[10px\] { font-size: 12px !important; line-height: 1.5 !important; }
+.rf-appbar { background: rgb(var(--c-paper)); }
+.dark .rf-appbar { background: rgb(var(--c-night)); }
+.rf-icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: rgb(var(--c-nile)); transition: background-color .15s ease; }
+.rf-icon-btn:hover, .rf-icon-btn:active { background: rgb(var(--c-nile) / .07); }
+.dark .rf-icon-btn { color: #E4ECEA; }
+.dark .rf-icon-btn:hover, .dark .rf-icon-btn:active { background: rgb(255 255 255 / .07); }
+/* The home prayer card, 7 Dec. One object: a 134dp body and a 28dp strip fused to its bottom edge, then the
+   trip as a bare 34dp row 8dp under it. Numbers are the spec's dp at the 390dp frame, where 1dp is 1px; type
+   sizes are the spec's sp, which the app draws at the same px at its own scale.
+   The strip is the one light surface on a dark page, so it carries its own token: --rf-surface is the dark
+   surface in dark mode and would turn the strip into a dark band with 2:1 text, and the spec keeps the strip
+   at #F0F4F2 in all three modes. One token, defined once, never overridden by mode. */
+/* The body's wash is 30% on the light page and 20% at night. At 30% the dark card measured 2.50:1 against a page
+   whose every other card sits at 1.15:1 — not a distinct card but a lamp on a night screen. The lighter ink floor
+   only improves as the wash drops (the fasting line goes 4.91 -> 6.83), so nothing on the card depends on 30%.
+   The strip keeps its own fill and the join stays square: only the body's alpha changes.
+   Every ink on this card was measured against the fill it sits on (the mint body), not against the navy card
+   it replaced: --rf-card-ink 17.40 / 6.21 / 7.33, --rf-card-2nd-ink 5.22 / 4.71 / 5.49, --rf-fasting-ink
+   5.23 / 4.91 / 6.49, and the amber that used to be #F4B942 (1.67:1 on the light body) is now per mode. */
+:root {
+  --rf-strip: #F0F4F2; --rf-strip-ink: #5B6B68;
+  --rf-card-wash: .30;
+  --rf-card-ink: #101514; --rf-card-2nd-ink: #5C6C66;
+  --rf-card-amber: #7A4E12; --rf-card-amber-track: rgba(122,78,18,.20); --rf-card-amber-halo: rgba(122,78,18,.14);
+  --rf-fasting-ink: #7A5C15;
+}
+.dark {
+  --rf-card-wash: .20;
+  --rf-card-ink: #F2F5F3; --rf-card-2nd-ink: #CFD9D5;
+  --rf-card-amber: #E8B87A; --rf-card-amber-track: rgba(232,184,122,.20); --rf-card-amber-halo: rgba(232,184,122,.14);
+  --rf-fasting-ink: #FFD37A;
+}
+html.amoled {
+  --rf-card-wash: .20;
+  --rf-card-ink: #F4F7F5; --rf-card-2nd-ink: #CFD9D5;
+  --rf-card-amber: #E0AE6E; --rf-card-amber-track: rgba(255,255,255,.30); --rf-card-amber-halo: rgba(224,174,110,.14);
+  --rf-card-2nd-ink: #FFFFFF; --rf-fasting-ink: #FFFFFF;
+}
+.rf-prayer-card { display: block; --rf-card-ink: #fff; --rf-card-2nd-ink: #fff; --rf-fasting-ink: #fff; --rf-card-amber-track: rgb(255 255 255 / .30); --rf-card-amber: #fff; }
+.rf-prayer-body { box-sizing: border-box; display: flex; width: 100%; height: 134px; flex-direction: column;
+  padding: 14px 16px; border: 1px solid rgb(var(--c-line)); border-bottom: 1px solid rgb(255 255 255 / .18); border-radius: 20px 20px 0 0;
+  background: rgb(var(--c-nile)); color: #fff; }
+.dark .rf-prayer-body { border-color: rgb(var(--c-night-line)); border-bottom-color: rgb(255 255 255 / .18); }
+.rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom: 1px solid rgb(255 255 255 / .18); border-radius: 20px; }
+.dark .rf-prayer-card.rf-no-strip .rf-prayer-body { border-bottom-color: rgb(255 255 255 / .18); }
+/* The 7dp dot with its 5dp halo at 14% of the same amber, the card's one accent mark. */
+.rf-prayer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rf-card-amber); box-shadow: 0 0 0 5px var(--rf-card-amber-halo); }
+.rf-prayer-strip { box-sizing: border-box; display: flex; height: 28px; align-items: center;
+  justify-content: space-between; gap: 12px; padding: 0 15px; border: 1px solid rgb(var(--c-line));
+  border-top: 0; border-radius: 0 0 20px 20px; background: rgb(var(--c-nile)); color: #fff;
+  font-size: 13px; font-weight: 600; }
+/* Keep every descendant legible over the brand surface, even when it has a local text-color utility. */
+.dark .rf-prayer-strip { border-color: rgb(var(--c-night-line)); }
+.rf-prayer-body *, .rf-prayer-strip * { color: #fff !important; }
+/* Each end is one unbroken run: a currency label never separates from its number, at any width. */
+/* Each end is one unbroken run, and the rate's end is its own tap target into العملات while the card opens
+   الصلاة: the strip has two distinct ends, so neither route is lost. */
+.rf-prayer-strip-end { display: inline-flex; min-width: 0; align-items: center; gap: 4px; white-space: nowrap;
+  margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.rf-trip-row { display: flex; box-sizing: border-box; width: 100%; height: 34px; align-items: center;
+  gap: 8px; margin-top: 8px; padding: 0; text-align: start; }
+.rf-tabbar button:focus-visible { outline-offset: -4px; }
+.rf-seg { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rf-seg::-webkit-scrollbar { display: none; }
+
+/* v1.4.4 Eye-friendly themes + glowing community CTA */
+[data-theme="emerald_calm"] {
+  --c-brand: 15 118 110; --c-brand-light: 94 234 212; --c-nile: 11 79 74;
+  --c-paper: 244 251 249; --c-line: 214 232 226; --c-mint: 153 246 228;
+  --c-mint-wash: 225 247 242; --c-ink: 24 54 51; --c-night: 5 31 30;
+  --c-night-2: 10 45 43; --c-night-line: 32 76 72;
+ --c-brand-ink: 13 103 96;}
+[data-theme="nile_mist"] {
+  --c-brand: 29 78 216; --c-brand-light: 147 197 253; --c-nile: 30 58 138;
+  --c-paper: 244 247 255; --c-line: 220 228 245; --c-mint: 191 219 254;
+  --c-mint-wash: 232 240 255; --c-ink: 30 41 59; --c-night: 10 20 44;
+  --c-night-2: 17 32 66; --c-night-line: 36 56 100;
+ --c-brand-ink: 28 75 207;}
+[data-theme="graphite_slate"] {
+  --c-brand: 71 85 105; --c-brand-light: 203 213 225; --c-nile: 30 41 59;
+  --c-paper: 245 246 248; --c-line: 223 227 233; --c-mint: 203 213 225;
+  --c-mint-wash: 232 236 241; --c-ink: 24 30 40; --c-night: 12 14 18;
+  --c-night-2: 20 23 29; --c-night-line: 42 47 58;
+ --c-brand-ink: 71 85 105;}
+[data-theme="warm_night"] {
+  --c-brand: 174 80 8; --c-brand-light: 253 186 116; --c-nile: 120 53 15;
+  --c-paper: 255 251 242; --c-line: 238 226 207; --c-mint: 253 230 138;
+  --c-mint-wash: 250 240 218; --c-ink: 67 45 28; --c-night: 35 22 13;
+  --c-night-2: 52 33 20; --c-night-line: 91 60 36;
+ --c-brand-ink: 151 70 7;}
+@keyframes rfGlowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35), 0 4px 14px rgba(18, 63, 70, 0.14); }
+  50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0), 0 6px 20px rgba(16, 185, 129, 0.28); }
+}
+.rf-glow-comm {
+  animation: rfGlowPulse 2.4s ease-in-out infinite;
+  background: linear-gradient(135deg, rgb(var(--c-brand)), rgb(var(--c-nile)));
+  color: #fff;
+}
+
+/* V1.5.0 OLED Pure Black Mode & Pro Frame Animations */
+.dark[data-oled="true"] {
+  --c-night: 0 0 0;
+  --c-night-2: 10 10 12;
+  --c-night-line: 32 34 38;
+  --rf-bg: #000000;
+  --rf-surface: #0A0A0C;
+  --rf-border: #202226;
+}
+@keyframes rf-spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.rf-frame-spin { box-shadow: 0 0 0 2px #F4B942, 0 0 12px rgba(244,185,66,0.45); animation: rf-pulse-ring 2.6s ease-in-out infinite; }
+.rf-frame-flame { box-shadow: 0 0 0 2px #10B981, 0 0 12px rgba(16,185,129,0.5); animation: rf-flame 2.4s ease-in-out infinite; }
+.rf-frame-pulse { box-shadow: 0 0 0 2px #0EA5E9; animation: rf-pulse-ring 2s ease-in-out infinite; }
+.rf-frame-float { animation: rf-float 2.8s ease-in-out infinite; }
+
+/* V1.6.1 visual refinement — preserve existing component behavior */
+.rf-landing {
+  max-width: none;
+  min-height: 100vh;
+  padding: 0 0 28px;
+  overflow-x: clip;
+}
+.rf-site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: min(1180px, calc(100% - 32px));
+  margin: 12px auto 0;
+  border-color: rgb(var(--c-line) / .9);
+  background: rgb(var(--c-paper) / .9);
+  box-shadow: 0 8px 28px rgb(var(--c-nile) / .06);
+}
+.dark .rf-site-nav { background: rgb(var(--c-night) / .9); }
+.rf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  width: min(1180px, calc(100% - 40px));
+  min-height: 510px;
+  margin: 30px auto 54px;
+  padding: clamp(28px, 5vw, 58px);
+  border: 1px solid rgb(var(--c-nile) / .12);
+  border-radius: 34px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 8% 0%, rgb(var(--c-brand) / .5), transparent 42%),
+    linear-gradient(135deg, rgb(var(--c-nile)), rgb(var(--c-night-2)));
+  box-shadow: 0 22px 60px rgb(var(--c-nile) / .12);
+}
+.rf-hero-copy { max-width: 570px; }
+.rf-hero-copy h1 {
+  margin: 18px 0 12px;
+  font-size: clamp(34px, 4.6vw, 58px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -.035em;
+}
+.rf-hero-copy > p { max-width: 540px; color: rgb(255 255 255 / .84); line-height: 2; }
+.rf-hero-art {
+  min-height: 300px;
+  border-radius: 26px;
+  background: rgb(255 255 255 / .08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08);
+}
+.rf-hero-art img { width: 100%; min-height: 300px; object-fit: cover; }
+.rf-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: min(1132px, calc(100% - 40px));
+  margin: 0 auto 54px;
+}
+.rf-feature {
+  min-height: 0;
+  padding: 0;
+  border-color: rgb(var(--c-line));
+  border-radius: 22px;
+  background: var(--rf-surface);
+}
+.rf-feature img { width: 100%; height: 190px; object-fit: cover; }
+.rf-feature > div { padding: 18px 19px 20px; }
+.rf-feature h2 { font-size: 14px; line-height: 1.8; }
+.rf-feature p { font-size: 12px; line-height: 1.9; }
+.rf-landing > :not(.rf-site-nav):not(.rf-hero):not(.rf-feature-grid) {
+  width: min(1132px, calc(100% - 40px));
+  margin-left: auto;
+  margin-right: auto;
+}
+.rf-landing a, .rf-landing button { touch-action: manipulation; }
+.rf-landing button:focus-visible, .rf-landing a:focus-visible {
+  outline: 3px solid rgb(var(--c-brand) / .55);
+  outline-offset: 3px;
+}
+.rf-admin-shell {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(var(--c-brand) / .08), transparent 38%),
+    rgb(var(--c-paper));
+}
+.dark .rf-admin-shell {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(var(--c-brand) / .12), transparent 38%),
+    rgb(var(--c-night));
+}
+.rf-admin-header {
+  position: sticky;
+  top: 10px;
+  z-index: 25;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 20px;
+  background: rgb(255 255 255 / .92);
+  box-shadow: 0 10px 28px rgb(var(--c-nile) / .06);
+  backdrop-filter: blur(14px);
+}
+.dark .rf-admin-header { background: rgb(var(--c-night-2) / .94); border-color: rgb(var(--c-night-line)); }
+.rf-admin-sidebar {
+  border-color: rgb(var(--c-nile) / .15) !important;
+  background: linear-gradient(165deg, #123F46, #0B2529) !important;
+  color: #F7F8F4;
+  box-shadow: 0 16px 36px rgb(11 37 41 / .16) !important;
+}
+.rf-admin-sidebar .rf-admin-nav-group {
+  background: rgb(255 255 255 / .07) !important;
+  border: 1px solid rgb(255 255 255 / .07);
+}
+.rf-admin-sidebar .rf-admin-nav-label { color: #BDE5D9 !important; }
+.rf-admin-sidebar button {
+  color: #E8F3F0 !important;
+  border-radius: 10px;
+  min-height: 36px;
+}
+.rf-admin-sidebar button:hover { background: rgb(255 255 255 / .11) !important; }
+.rf-admin-sidebar button[aria-current="page"],
+.rf-admin-sidebar button[data-active="true"] {
+  background: rgb(var(--c-brand)) !important;
+  color: #fff !important;
+}
+.rf-admin-main { min-width: 0; }
+.rf-admin-card {
+  border-color: rgb(var(--c-line)) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 20px rgb(var(--c-nile) / .035) !important;
+}
+.dark .rf-admin-card {
+  border-color: rgb(var(--c-night-line)) !important;
+  background: rgb(var(--c-night-2)) !important;
+  box-shadow: none !important;
+}
+.rf-admin-shell input, .rf-admin-shell select, .rf-admin-shell textarea {
+  min-height: 40px;
+  border-radius: 12px;
+}
+.rf-admin-shell button { transition: background-color .16s ease, border-color .16s ease, transform .16s ease; }
+.rf-admin-shell button:active { transform: translateY(1px); }
+.rf-admin-shell :focus-visible { outline: 2px solid rgb(var(--c-brand) / .75); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .rf-hero { grid-template-columns: 1fr; min-height: 0; gap: 24px; margin-top: 18px; padding: 26px 20px; border-radius: 25px; }
+  .rf-hero-copy h1 { font-size: clamp(32px, 9vw, 44px); }
+  .rf-hero-art, .rf-hero-art img { min-height: 210px; max-height: 260px; }
+  .rf-feature-grid { grid-template-columns: 1fr; gap: 13px; }
+  .rf-feature img { height: 180px; }
+  .rf-admin-header { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rf-landing *, .rf-admin-shell * { scroll-behavior: auto !important; animation-duration: .01ms !important; }
+}
+
+/* V1.8.0 Button & Overflow Polish */
+button, a {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* Assistant typing indicator */
+.rf-typing { display: inline-flex; gap: 4px; align-items: center; height: 10px; }
+.rf-typing i { width: 6px; height: 6px; border-radius: 999px; background: rgb(var(--c-brand)); opacity: .35; animation: rf-typing 1.1s infinite ease-in-out; }
+.rf-typing i:nth-child(2) { animation-delay: .15s; } .rf-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes rf-typing { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+/* AMOLED true black: big surfaces are #000 so OLED pixels switch off; cards keep a hairline for depth */
+html.amoled { --c-night: 0 0 0; --c-night-2: 0 0 0; --c-night-line: 38 38 38; --rf-bg: #000; --rf-surface: #0a0a0a; --rf-border: #262626; }
+html.amoled body { background: #000 !important; }
+html.amoled .rf-appbar { background: rgb(0 0 0); }
+
+html, body { touch-action: pan-x pan-y; overscroll-behavior-y: contain; }
+
+/* Rafeeq 2.6.8: quiet, touch-first surfaces without changing Mushaf pages. */
+html { scrollbar-gutter: stable; }
+body { margin: 0; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+button, a, input, select, textarea { touch-action: manipulation; }
+button { -webkit-user-select: none; user-select: none; }
+button:disabled { cursor: not-allowed; }
+.rf-appbar button, .rf-admin-shell > div > header button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.rf-icon-btn { flex-shrink: 0; min-width: 40px; }
+.rf-home h2 { text-wrap: balance; }
+.rf-service-card { transition: border-color .16s ease, background-color .16s ease, transform .16s ease; }
+.rf-service-card:focus-visible { outline-offset: 3px; }
+@media (hover: hover) {
+  .rf-service-card:hover { border-color: rgb(var(--c-brand) / .55); background: rgb(var(--c-mint-wash) / .45); }
+  .dark .rf-service-card:hover { background: rgb(var(--c-brand) / .12); }
+}
+.rf-dialog-panel { max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+.rf-admin-shell { min-height: 100dvh; }
+.rf-admin-main table { width: 100%; border-collapse: collapse; }
+.rf-admin-main th { text-align: start; white-space: nowrap; }
+.rf-admin-main th, .rf-admin-main td { padding: 12px 14px; vertical-align: middle; }
+.rf-admin-scroll { overscroll-behavior: contain; scrollbar-width: thin; }
+.dark :focus-visible { outline-color: rgb(var(--c-brand-light)); }
+@media (max-width: 640px) {
+  /* 16px prevents focus zoom in mobile WebViews; layout still uses compact labels. */
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px; }
+  .rf-appbar { gap: 8px; }
+  .rf-admin-main { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Keep the focus treatment around the whole search field on touch and keyboard. */
+.rf-search:focus-within { border-color: rgb(var(--c-brand)); box-shadow: 0 0 0 2px rgb(var(--c-brand) / .2); }
+/* Rounded fields: draw the focus ring on the rounded container, never a square outline inside it. */
+.rf-field:focus-within { border-color: rgb(var(--c-brand)); box-shadow: 0 0 0 2px rgb(var(--c-brand) / .2); }
+.rf-field:focus-within, .rf-field:focus-visible, .rf-field input:focus-visible, .rf-field textarea:focus-visible, .rf-search input:focus-visible, .rf-search:focus-within { outline: none; }
+input.outline-none:focus-visible, textarea.outline-none:focus-visible, select.outline-none:focus-visible { outline: none; }
+.rf-search input::-webkit-search-cancel-button { display: none; }
+
+/* v2.10: smallest readable text on phones is 11px; 9px labels become 10.5px */
+html .text-\[10px\] { font-size: 11px; }
+html .text-\[9px\] { font-size: 10.5px; }
+
+.rf-pro-crown { background: linear-gradient(110deg, rgba(244,185,66,.22) 20%, rgba(255,236,170,.55) 45%, rgba(244,185,66,.22) 70%); background-size: 220% 100%; animation: rf-shimmer 4.5s linear infinite; box-shadow: 0 0 0 1px rgba(217,119,6,.35); }
+@media (prefers-reduced-motion: reduce) { .rf-pro-crown { animation: none; } }
+
+.rf-pro-crown { background: linear-gradient(110deg, rgba(244,185,66,.22) 20%, rgba(255,236,170,.55) 45%, rgba(244,185,66,.22) 70%); background-size: 220% 100%; animation: rf-shimmer 4.5s linear infinite; box-shadow: 0 0 0 1px rgba(217,119,6,.35); }
+@media (prefers-reduced-motion: reduce) { .rf-pro-crown { animation: none; } }
+
+/* PRO badge: a slow gentle shine. Off for people who asked for reduced motion. */
+.rf-pro-shimmer { background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%); background-size: 250% 100%; animation: rf-pro-shimmer 4.5s ease-in-out infinite; }
+@keyframes rf-pro-shimmer { 0% { background-position: 150% 0; } 60%, 100% { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .rf-pro-shimmer { animation: none; background-image: none; } }
+
+/* ===== Admin polish pass (2026-11-28) — visual only, no markup changes ===== */
+/* Sidebar: deeper gradient, glowing active item with inline-start accent bar */
+.rf-admin-sidebar {
+  background: linear-gradient(168deg, #10363d 0%, #0b2529 55%, #081d20 100%) !important;
+}
+.rf-admin-sidebar button {
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.rf-admin-sidebar button[aria-current="page"],
+.rf-admin-sidebar button[data-active="true"] {
+  background: rgb(var(--c-brand)) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 20px -8px rgb(var(--c-brand) / .55), inset -3px 0 0 0 rgb(var(--c-brand-light));
+}
+[dir="ltr"] .rf-admin-sidebar button[aria-current="page"],
+[dir="ltr"] .rf-admin-sidebar button[data-active="true"] {
+  box-shadow: 0 8px 20px -8px rgb(var(--c-brand) / .55), inset 3px 0 0 0 rgb(var(--c-brand-light));
+}
+/* Sidebar group labels: quieter, tracked */
+.rf-admin-sidebar p[class*="text-white/45"] {
+  letter-spacing: .07em;
+  font-weight: 600;
+  color: #9cc8bd !important;
+}
+/* Thin styled scrollbar for the nav */
+.rf-admin-scroll { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .22) transparent; }
+.rf-admin-scroll::-webkit-scrollbar { width: 8px; }
+.rf-admin-scroll::-webkit-scrollbar-thumb { background: rgb(255 255 255 / .2); border-radius: 8px; }
+.rf-admin-scroll::-webkit-scrollbar-track { background: transparent; }
+/* Sticky top bar: soft elevation so content slides under it cleanly */
+.rf-admin-shell header.sticky {
+  box-shadow: 0 1px 0 rgb(var(--c-line)), 0 14px 34px -22px rgb(var(--c-nile) / .3);
+}
+.dark .rf-admin-shell header.sticky {
+  box-shadow: 0 1px 0 rgb(var(--c-night-line)), 0 14px 34px -22px rgb(0 0 0 / .75);
+}
+/* Cards: gentle raise on the clickable ones (stat tiles, action cards) */
+.rf-a-card { transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease; }
+button.rf-a-card:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -16px rgb(var(--c-nile) / .28) !important; }
+.dark button.rf-a-card:hover { box-shadow: 0 16px 32px -16px rgb(0 0 0 / .65) !important; }
+/* Big numbers read like a dashboard, not a document */
+.rf-a-card .rf-num { letter-spacing: -.015em; }
+/* Tables: faint zebra so long lists stay scannable (hover color still wins) */
+.rf-admin-shell tbody tr:nth-child(even) td { background: rgb(var(--c-nile) / .016); }
+.dark .rf-admin-shell tbody tr:nth-child(even) td { background: rgb(255 255 255 / .02); }
+
+
+/* ——— Admin gate (pre-auth screens): always-dark brand sign-in ——— */
+.rf-admin-gate{
+  display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(760px 500px at 88% -12%, rgb(var(--c-brand) / .30), transparent 62%),
+    radial-gradient(620px 440px at 6% 110%, rgb(var(--c-brass) / .10), transparent 55%),
+    linear-gradient(163deg, rgb(var(--c-night-2)) 0%, rgb(var(--c-night)) 58%);
+}
+.rf-admin-gate::before{
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background-image: radial-gradient(rgb(255 255 255 / .05) 1px, transparent 1.5px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 42%, #000 30%, transparent 78%);
+          mask-image: radial-gradient(ellipse 90% 70% at 50% 42%, #000 30%, transparent 78%);
+}
+.rf-admin-gate-card{
+  position:relative;
+  background: rgb(var(--c-night-2) / .72);
+  border: 1px solid rgb(var(--c-night-line) / .9);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 28px 80px -24px rgb(0 0 0 / .6), inset 0 1px 0 rgb(255 255 255 / .06);
+}
+.rf-admin-gate-logo{
+  width:fit-content; border-radius:24px;
+  box-shadow: 0 0 0 6px rgb(var(--c-brand) / .14), 0 16px 38px -12px rgb(var(--c-brand) / .5);
+}
+.rf-admin-gate-btn{
+  background: linear-gradient(135deg, rgb(var(--c-brand)) 0%, rgb(var(--c-nile)) 135%);
+  box-shadow: 0 12px 28px -10px rgb(var(--c-brand) / .55);
+  transition: filter .16s ease, transform .16s ease;
+}
+.rf-admin-gate-btn:hover{ filter:brightness(1.1); transform:translateY(-1px); }
+.rf-admin-gate-btn:active{ transform:translateY(0); }
+
+/* Extra room under page content so the floating assistant button never covers the last card */
+/* Bottom inset must clear the floating assistant button: its bottom offset (84px)
+   + its height (44px) + a 4px gap. The 56px here was winning over the
+   pb-[calc(...172px)] class on <main id="app-content"> because an ID beats a
+   class, so the last row of any list could sit under the button. */
+#app-content { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 132px); }
+
+/* Light theme eye comfort (app only, classic theme): off-white cards on a soft grey-green page, no large pure white areas */
+html.rf-app-on[data-theme="classic"]:not(.dark){--c-paper:232 238 234;--c-line:214 223 219;--c-ink:30 43 40;--c-mint-wash:222 236 230;--rf-surface:#F0F4F2}
+html.rf-app-on[data-theme="classic"]:not(.dark) .bg-white{background-color:#F0F4F2}
+html.rf-app-on[data-theme="classic"]:not(.dark) body{color:#1E2B28}
+
+/* Release 2.10.49 — shared, accessible surface system. Keep existing component behavior. */
+.rf-home-intro { padding: 16px; border: 1px solid rgb(var(--c-line)); border-radius: 24px; background: linear-gradient(145deg, rgb(var(--c-mint-wash) / .8), rgb(var(--c-paper))); }
+.dark .rf-home-intro { border-color: rgb(var(--c-night-line)); background: linear-gradient(145deg, rgb(var(--c-brand) / .17), rgb(var(--c-night-2))); }
+html.amoled .rf-home-intro { background: #080808; border-color: #282828; }
+/* AMOLED is a mode, not a dark skin: the page and every card sit at true black, and separation comes from a
+   hairline instead of a lighter surface. Outline rather than box-shadow so existing rings and shadows survive. */
+html.amoled .bg-night-2 { outline: 1px solid #1c1c1c; outline-offset: -1px; }
+/* A plate behind brand artwork is a surface of its own: light enough for the logo, never pure white on black. */
+.rf-logo-plate { background-color: #FFFFFF; }
+html.dark .rf-logo-plate { background-color: #EDEFEE; }
+html.amoled .rf-logo-plate { background-color: #E4E6E5; }
+/* Sheets and tutorial panels follow the mode instead of borrowing the border colour as a background. */
+html.amoled .rf-sheet-surface { background-color: rgb(var(--c-night-2)); }
+.rf-home .rf-service-card { position: relative; min-width: 0; box-shadow: 0 2px 7px rgb(var(--c-nile) / .045); }
+.rf-home .rf-service-card > span:first-child { flex-shrink: 0; }
+.rf-home .rf-service-card:active { transform: scale(.985); }
+.rf-appbar { border-bottom: 1px solid rgb(var(--c-line) / .7); }
+.dark .rf-appbar { border-color: rgb(var(--c-night-line) / .75); }
+.rf-admin-page-header { padding: 20px; border-radius: 22px; background: linear-gradient(120deg,rgb(var(--c-mint-wash) / .8),rgb(var(--c-paper))); border:1px solid rgb(var(--c-line)); }
+.dark .rf-admin-page-header { background: linear-gradient(120deg,rgb(var(--c-brand) / .16),rgb(var(--c-night-2))); border-color:rgb(var(--c-night-line)); }
+.rf-admin-main .rf-a-card { box-shadow: 0 3px 16px -10px rgb(var(--c-nile) / .25); }
+.rf-admin-main table thead th { background: rgb(var(--c-paper)); color:rgb(var(--c-nile)); }
+.dark .rf-admin-main table thead th { background: rgb(var(--c-night)); color:rgb(var(--c-brand-light)); }
+@media (hover:hover) { .rf-admin-main tbody tr:hover td { background: rgb(var(--c-mint-wash) / .45); } .dark .rf-admin-main tbody tr:hover td { background: rgb(var(--c-brand) / .1); } }
+@media(max-width:380px){.rf-home-intro,.rf-admin-page-header{padding:12px}.rf-home .rf-service-card{overflow-wrap:anywhere}.rf-admin-main th,.rf-admin-main td{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.rf-home .rf-service-card,.rf-a-card,.rf-appbar{transition:none!important;animation:none!important}.rf-home .rf-service-card:active{transform:none}}
+
+/* VIP avatars have identity-scoped wrapper motion; shared glyph paths stay untouched. */
+.rfa.rfa-vip-1{transform-origin:50% 50%;animation:rfa-flame-dance 2.4s ease-in-out infinite}
+.rfa.rfa-vip-2{transform-origin:50% 50%;animation:rfa-star-turn 18s linear infinite}
+.rfa.rfa-vip-3{transform-origin:50% 50%;animation:rfa-ember-rise 2.8s ease-in-out infinite}
+.rfa.rfa-vip-4{transform-origin:50% 50%;animation:rfa-ring-breathe 2.6s ease-in-out infinite}
+.rfa.rfa-vip-5{transform-origin:50% 50%;animation:rfa-gem-shimmer 3.6s ease-in-out infinite}
+.rfa.rfa-vip-6{transform-origin:50% 50%;animation:rfa-star-twinkle 3.2s ease-in-out infinite}
+.rfa.rfa-breathe-slow{animation:rfa-breathe-slow 5s ease-in-out infinite}
+.rfa.rfa-beat{animation:rfa-beat 2.2s ease-in-out infinite}
+.rfa.rfa-still{animation:none!important}.rfa.rfa-still *{animation:none!important}
+[data-avatar-card]:hover{outline:2px solid rgb(var(--c-brand) / .35);outline-offset:1px}
+[data-avatar-card]:active{transform:scale(.96)}
+
+/* Animated avatars (AnimatedGlyphs.jsx). Scoped by .rfa; still/reduced-motion freeze them. Each character mixes its own head motion (rfa-m-*), eye lid and pupil path. */
+.rfa.rfa-still{animation:none!important}.rfa.rfa-still *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.rfa *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.rfa.rfa-bob,.rfa.rfa-sway,.rfa.rfa-flicker,.rfa.rfa-shine,.rfa.rfa-floaty,.rfa.rfa-spin,.rfa.rfa-tilt,.rfa.rfa-breathe-slow,.rfa.rfa-beat,.rfa[class*="rfa-vip-"]{animation:none!important}}
+.rfa [class*="rfa-"]{transform-box:fill-box;transform-origin:50% 50%}
+.rfa .rfa-pu{animation-duration:4.4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.rfa .rfa-p-look{animation-name:p-look}.rfa .rfa-p-up{animation-name:p-up;animation-duration:5.2s}.rfa .rfa-p-down{animation-name:p-down;animation-duration:6s}
+.rfa .rfa-p-dart{animation-name:p-dart;animation-duration:3s}.rfa .rfa-p-think{animation-name:p-think;animation-duration:5.5s}
+.rfa .rfa-lid-blink{animation:lid-blink 4s infinite}.rfa .rfa-lid-slow{animation:lid-slow 5.5s infinite}.rfa .rfa-lid-sleepy{animation:lid-sleepy 6s infinite}
+.rfa .rfa-lid-rare{animation:lid-blink 7s infinite}.rfa .rfa-lid-wink{animation:lid-wink 4.6s infinite}
+.rfa .rfa-lid-squint{animation:lid-squint 4.8s infinite}.rfa .rfa-arc{opacity:0;animation:arc-show 4.8s infinite}
+.rfa .rfa-m-pop{transform-origin:50% 100%;animation:m-pop 3.6s ease-in-out infinite}
+.rfa .rfa-m-tilt{transform-origin:50% 100%;animation:m-tilt 5s ease-in-out infinite}
+.rfa .rfa-m-roll{transform-origin:50% 100%;animation:m-roll 5s ease-in-out infinite}
+.rfa .rfa-m-swivel{transform-origin:50% 100%;animation:m-swivel 4.8s ease-in-out infinite}
+.rfa .rfa-m-nod{transform-origin:50% 100%;animation:m-nod 3.8s ease-in-out infinite}
+.rfa .rfa-m-shake{animation:m-shake 4s ease-in-out infinite}
+.rfa .rfa-m-hop{transform-origin:50% 100%;animation:m-hop 2.4s ease-in-out infinite}
+.rfa .rfa-m-droop{transform-origin:50% 100%;animation:m-droop 6s ease-in-out infinite}
+.rfa .rfa-m-snap{transform-origin:50% 100%;animation:m-snap 4.2s ease-in-out infinite}
+.rfa .rfa-m-waddle{transform-origin:50% 100%;animation:m-waddle 1.2s ease-in-out infinite}
+.rfa .rfa-m-sniff{transform-origin:50% 100%;animation:m-sniff 3.8s ease-in-out infinite}
+.rfa .rfa-m-breathe{transform-origin:50% 100%;animation:m-breathe 3.2s ease-in-out infinite}
+.rfa .rfa-m-think{transform-origin:50% 100%;animation:m-think 5.5s ease-in-out infinite}
+.rfa .rfa-m-type{transform-origin:50% 100%;animation:m-type 1.1s ease-in-out infinite}
+.rfa .rfa-m-slownod{transform-origin:50% 100%;animation:m-slownod 6s ease-in-out infinite}
+.rfa .rfa-m-sway{transform-origin:50% 100%;animation:m-sway 4.4s ease-in-out infinite}
+.rfa .rfa-m-bounce{transform-origin:50% 100%;animation:m-bounce 1.8s ease-in-out infinite}
+.rfa .rfa-m-swing{transform-origin:50% 100%;animation:m-swing 3s ease-in-out infinite}
+.rfa .rfa-breathe{transform-origin:50% 100%;animation:m-breathe 3.4s ease-in-out infinite}
+.rfa .rfa-ear-l{transform-origin:50% 100%;animation:ear 3.6s ease-in-out infinite}.rfa .rfa-ear-r{transform-origin:50% 100%;animation:ear 3.6s ease-in-out .9s infinite}
+.rfa .rfa-ear-flick{transform-origin:50% 100%;animation:ear-flick 3.2s ease-in-out infinite}
+.rfa .rfa-flop-l{transform-origin:50% 0%;animation:flop 1.6s ease-in-out infinite}.rfa .rfa-flop-r{transform-origin:50% 0%;animation:flop 1.6s ease-in-out .8s infinite reverse}
+.rfa .rfa-ear-swivel-l{animation:swivel 4s ease-in-out infinite}.rfa .rfa-ear-swivel-r{animation:swivel 4s ease-in-out 1.6s infinite reverse}
+.rfa .rfa-tail{transform-origin:0% 100%;animation:tail 1.6s ease-in-out infinite}
+.rfa .rfa-wing-l{transform-origin:100% 0%;animation:flap 4.8s ease-in-out infinite}.rfa .rfa-wing-r{transform-origin:0% 0%;animation:flap 4.8s ease-in-out infinite reverse}
+.rfa .rfa-mane{animation:mane 2.6s ease-in-out infinite}
+.rfa .rfa-pony{transform-origin:0% 0%;animation:tail 2.4s ease-in-out infinite}.rfa .rfa-hair{animation:hair 4.4s ease-in-out infinite}.rfa .rfa-curls{animation:mane 1.8s ease-in-out infinite}
+.rfa .rfa-bow{animation:wiggle 3.8s ease-in-out infinite}.rfa .rfa-cap{transform-origin:50% 100%;animation:captip 4.5s ease-in-out infinite}
+.rfa .rfa-tongue{transform-origin:50% 0%;animation:tongue 1.4s ease-in-out infinite}.rfa .rfa-nose{animation:nose 1.6s ease-in-out infinite}
+.rfa .rfa-stache{animation:stache 3.2s ease-in-out infinite}.rfa .rfa-grin{transform-origin:50% 50%;animation:grin 4.6s ease-in-out infinite}
+.rfa .rfa-chew{animation:chew 1.4s ease-in-out infinite}
+.rfa .rfa-glint{animation:glint 4s ease-in-out infinite}.rfa .rfa-mouth{animation:grin 2s ease-in-out infinite}
+.rfa.rfa-bob{animation:bobkf 2.6s ease-in-out infinite}.rfa.rfa-sway{transform-origin:50% 100%;animation:swaykf 3.2s ease-in-out infinite}
+.rfa.rfa-flicker{animation:flick 1.8s ease-in-out infinite}.rfa.rfa-shine{animation:shinekf 3s ease-in-out infinite}
+.rfa.rfa-floaty{animation:bobkf 3.4s ease-in-out infinite}.rfa.rfa-spin{animation:spinkf 5s ease-in-out infinite}.rfa.rfa-tilt{transform-origin:50% 100%;animation:m-tilt 4.8s ease-in-out infinite}
+@keyframes rfa-flame-dance{0%,100%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-1.2px) scale(.97,1.06)}70%{transform:translateY(-.4px) scale(1.02,.97)}}
+@keyframes rfa-ember-rise{0%{transform:translateY(0);opacity:.85}100%{transform:translateY(-2.2px);opacity:.5}}
+@keyframes rfa-star-turn{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+@keyframes rfa-star-twinkle{0%,100%{opacity:.85}50%{opacity:1}}
+@keyframes rfa-ring-breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+@keyframes rfa-gem-shimmer{0%,100%{transform:rotate(-3deg) scale(1);opacity:.9}50%{transform:rotate(3deg) scale(1.04);opacity:1}}
+@keyframes rfa-breathe-slow{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.4px)}}
+@keyframes rfa-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.05)}24%{transform:scale(1)}36%{transform:scale(1.03)}48%{transform:scale(1)}}
+
+@keyframes p-look{0%,12%,100%{transform:translateX(0)}25%,42%{transform:translateX(-.9px)}58%,76%{transform:translateX(.9px)}}
+@keyframes p-up{0%,15%,100%{transform:translate(0,0)}30%,48%{transform:translate(.4px,-.9px)}62%,80%{transform:translate(-.3px,.5px)}}
+@keyframes p-down{0%,20%,100%{transform:translate(0,0)}40%,70%{transform:translate(0,.9px)}}
+@keyframes p-dart{0%,18%{transform:translate(0,0)}22%,40%{transform:translate(.8px,-.5px)}44%,62%{transform:translate(-.8px,.3px)}66%,100%{transform:translate(0,0)}}
+@keyframes p-think{0%,15%,100%{transform:translate(0,0)}30%,60%{transform:translate(.8px,-.8px)}75%,88%{transform:translate(-.7px,-.6px)}}
+@keyframes lid-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes lid-slow{0%,70%,100%{transform:scaleY(1)}78%,84%{transform:scaleY(.12)}}
+@keyframes lid-sleepy{0%,100%{transform:scaleY(.55)}40%{transform:scaleY(.5)}55%,75%{transform:scaleY(.08)}88%{transform:scaleY(.6)}}
+@keyframes lid-wink{0%,86%,100%{transform:scaleY(1)}90%,95%{transform:scaleY(.08)}}
+@keyframes lid-squint{0%,55%,100%{opacity:1}60%,80%{opacity:0}}
+@keyframes arc-show{0%,55%,100%{opacity:0}60%,80%{opacity:1}}
+@keyframes m-pop{0%,10%{transform:translateY(8px)}22%,70%{transform:translateY(0)}82%,100%{transform:translateY(8px)}}
+@keyframes m-tilt{0%,15%,100%{transform:rotate(0)}30%,60%{transform:rotate(-9deg)}}
+@keyframes m-roll{0%,100%{transform:rotate(-6deg) translateX(-.5px)}50%{transform:rotate(6deg) translateX(.5px)}}
+@keyframes m-swivel{0%,15%,100%{transform:rotate(0) scaleX(1)}25%,40%{transform:rotate(-8deg) scaleX(.94)}55%,75%{transform:rotate(8deg) scaleX(.94)}}
+@keyframes m-nod{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateY(.8px)}50%{transform:rotate(3deg)}}
+@keyframes m-shake{0%,60%,100%{transform:translateX(0)}64%{transform:translateX(-.8px)}68%{transform:translateX(.8px)}72%{transform:translateX(-.8px)}76%{transform:translateX(.6px)}80%{transform:translateX(0)}}
+@keyframes m-hop{0%,40%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.04,.94)}22%{transform:translateY(-3px) scale(.97,1.04)}32%{transform:translateY(0) scale(1.04,.95)}}
+@keyframes m-droop{0%,100%{transform:rotate(0)}35%{transform:rotate(4deg) translateY(1px)}45%{transform:rotate(-1deg)}60%,80%{transform:rotate(5deg) translateY(1.4px)}}
+@keyframes m-snap{0%,20%,100%{transform:rotate(0)}24%,42%{transform:rotate(-14deg)}46%,70%{transform:rotate(12deg)}74%{transform:rotate(0)}}
+@keyframes m-waddle{0%,100%{transform:rotate(-6deg) translateX(-.8px)}50%{transform:rotate(6deg) translateX(.8px)}}
+@keyframes m-sniff{0%,20%,100%{transform:translateY(0) rotate(0)}30%,40%{transform:translateY(-1.2px) rotate(-5deg)}44%{transform:translateY(-.4px) rotate(-3deg)}50%,60%{transform:translateY(-1.2px) rotate(-5deg)}}
+@keyframes m-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@keyframes m-think{0%,15%,100%{transform:rotate(0)}30%,60%{transform:rotate(5deg) translateY(-.6px)}75%,85%{transform:rotate(-3deg)}}
+@keyframes m-type{0%,100%{transform:translateY(0)}30%{transform:translateY(.9px)}60%{transform:translateY(0)}80%{transform:translateY(.6px)}}
+@keyframes m-slownod{0%,100%{transform:rotate(0) translateY(0)}45%{transform:rotate(3deg) translateY(.9px)}70%{transform:rotate(0)}}
+@keyframes m-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes m-bounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-1.8px)}60%{transform:translateY(.3px)}}
+@keyframes m-swing{0%,100%{transform:rotate(-7deg) translateX(-.6px)}50%{transform:rotate(7deg) translateX(.6px)}}
+@keyframes ear{0%,30%,100%{transform:rotate(0)}38%{transform:rotate(-10deg)}46%{transform:rotate(5deg)}}
+@keyframes ear-flick{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-14deg)}66%{transform:rotate(3deg)}72%{transform:rotate(0)}}
+@keyframes flop{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+@keyframes swivel{0%,40%,100%{transform:rotate(-20deg)}55%{transform:rotate(-6deg)}70%{transform:rotate(-24deg)}}
+@keyframes tail{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(14deg)}}
+@keyframes flap{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-14deg)}80%{transform:rotate(0)}}
+@keyframes mane{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes hair{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}}
+@keyframes captip{0%,60%,100%{transform:rotate(0) translateY(0)}68%,80%{transform:rotate(-7deg) translateY(-.6px)}}
+@keyframes tongue{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes nose{0%,45%,100%{transform:scale(1)}52%{transform:scale(1.18)}60%{transform:scale(.95)}68%{transform:scale(1.15)}76%{transform:scale(1)}}
+@keyframes stache{0%,50%,100%{transform:scaleX(1) translateY(0)}58%{transform:scaleX(1.08) translateY(-.4px)}66%{transform:scaleX(.95)}}
+@keyframes grin{0%,60%,100%{transform:scale(1)}70%,85%{transform:scale(1.2,1.1)}}
+@keyframes glint{0%,60%,100%{opacity:0;transform:translateX(0)}70%{opacity:.9;transform:translateX(0)}85%{opacity:.9;transform:translateX(8px)}92%{opacity:0;transform:translateX(9px)}}
+@keyframes bobkf{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes swaykf{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes flick{0%,100%{opacity:1}40%{opacity:.82}70%{opacity:.95}}
+@keyframes shinekf{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+@keyframes spinkf{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(12deg)}90%{transform:rotate(-8deg)}}
+@keyframes chew{0%,100%{transform:translateX(-.8px)}50%{transform:translateX(.8px)}}
+/* Dashboard: dark page edge and scrollbar, no white strip at the corner. */
+:root:has(.rf-admin-shell) { color-scheme: dark; background-color: #0a1a1c; }
+/* The public website is a dark surface end to end. Declaring it here keeps the browser's own
+   chrome (scrollbars, overscroll, native controls) dark instead of light under a dark page. */
+:root:has(.rs-site) { color-scheme: dark; background-color: #061418; }
+:root:has(.rs-site) body { background-color: #061418; }
+
+/* Admin dark restyle (concept approved by Ahmed, Dec 3 19:36 preview, "نفذ"): deep navy,
+   glass cards, 20px corners, cyan/violet glow. Style only: no data, layout or logic changes.
+   Scoped to the dark admin shell so the public site and the app are untouched. */
+html.dark .rf-admin-shell.rf-admin-shell, .rf-admin-shell.dark.rf-admin-shell {
+  background:
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgb(var(--c-brand) / .10), transparent 70%),
+    #070B14 !important;
+}
+html.dark:has(.rf-admin-shell) { background-color: #070B14; }
+.dark .rf-admin-shell .rf-a-card,
+.dark .rf-admin-shell .rf-admin-card {
+  background: rgb(255 255 255 / .04) !important;
+  border: 1px solid rgb(255 255 255 / .08) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / .8) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.dark .rf-admin-shell button.rf-a-card:hover,
+.dark .rf-admin-shell .rf-a-card:hover {
+  border-color: rgb(var(--c-brand) / .38) !important;
+  box-shadow: 0 0 0 1px rgb(var(--c-brand) / .18), 0 14px 34px -16px rgb(var(--c-brand) / .30) !important;
+}
+.dark .rf-admin-shell .rf-a-card > header { border-color: rgb(255 255 255 / .07) !important; }
+.dark .rf-admin-shell .rf-admin-header {
+  background: rgb(10 16 30 / .72);
+  border-color: rgb(255 255 255 / .08);
+  border-radius: 20px;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.dark .rf-admin-shell .rf-admin-sidebar {
+  background: linear-gradient(165deg, #0B1324, #070B14) !important;
+  border-color: rgb(255 255 255 / .08) !important;
+  border-radius: 20px;
+}
+.dark .rf-admin-shell .rf-admin-sidebar button[aria-current="page"],
+.dark .rf-admin-shell .rf-admin-sidebar button[data-active="true"] {
+  background: rgb(var(--c-brand) / .30) !important;
+  color: #fff !important;
+  box-shadow: inset -3px 0 0 0 rgb(var(--c-brand-light)) !important;
+}
+[dir="ltr"] .dark .rf-admin-shell .rf-admin-sidebar button[aria-current="page"],
+[dir="ltr"] .dark .rf-admin-shell .rf-admin-sidebar button[data-active="true"] {
+  box-shadow: inset 3px 0 0 0 rgb(var(--c-brand-light)) !important;
+}
+/* KPI tiles: gradient number and a thin accent bar at the bottom, as in the concept. */
+.dark .rf-admin-shell .rf-a-stat { position: relative; overflow: hidden; }
+.dark .rf-admin-shell .rf-a-stat::after {
+  content: ''; position: absolute; inset-inline: 16px; bottom: 10px; height: 3px; border-radius: 3px;
+  background: rgb(var(--c-brand)); opacity: .9;
+}
+.dark .rf-admin-shell .rf-a-stat { padding-bottom: 26px; }
+/* A card whose value was never read carries no accent bar: the bar belongs to a number. */
+.dark .rf-admin-shell .rf-a-stat-empty::after { display: none; }
+.dark .rf-admin-shell .rf-a-stat .rf-a-stat-num bdi {
+  display: inline-block;
+  color: rgb(var(--c-brand-light));
+}
+@media (forced-colors: active) {
+  .dark .rf-admin-shell .rf-a-stat .rf-a-stat-num bdi { -webkit-text-fill-color: currentColor; color: CanvasText; background: none; }
+}
+/* Top bar, title banner and table heads follow the navy concept instead of the old teal. */
+html.dark .rf-admin-shell header.sticky {
+  background: rgb(10 16 30 / .78) !important;
+  border-color: rgb(255 255 255 / .08) !important;
+}
+html.dark .rf-admin-shell .rf-admin-page-header {
+  background:
+    rgb(var(--c-brand) / .12),
+    rgb(255 255 255 / .03) !important;
+  border-color: rgb(255 255 255 / .08) !important;
+  border-radius: 20px;
+}
+html.dark .rf-admin-shell .rf-admin-main table thead th { background: rgb(10 16 30); }
+
+/* ── Illustrated avatar frames (Dec 5 2026) ───────────────────────────────── */
+.rf-frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.rf-frame-gold{filter:drop-shadow(0 0 3px rgba(244,185,66,.45))}
+.rf-frame-vip{filter:drop-shadow(0 0 4px rgba(139,92,246,.5))}
+.rf-frame-ember{animation:rf-frame-ember 2.6s ease-in-out infinite}
+@keyframes rf-frame-ember{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(-1.1px)}}
+
+/* ── Pro avatar accessories (Dec 5 2026) ──────────────────────────────────── */
+.rfa .rfa-halo{animation:rfa-halo 4.6s ease-in-out infinite}
+@keyframes rfa-halo{0%,100%{opacity:.45}50%{opacity:.95}}
+.rfa .rfa-crown{animation:rfa-crown 4.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes rfa-crown{0%,72%,100%{transform:translateY(0) rotate(0)}80%{transform:translateY(-.5px) rotate(-2deg)}88%{transform:translateY(0) rotate(1.5deg)}}
+.rfa .rfa-flower{animation:rfa-flower 3.4s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes rfa-flower{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+.rfa .rfa-headset{animation:rfa-headset 3s ease-in-out infinite}
+@keyframes rfa-headset{0%,100%{opacity:.85}50%{opacity:1}}
+.rfa .rfa-m-aura{transform-origin:50% 100%;animation:rfa-aura 4.8s ease-in-out infinite}
+@keyframes rfa-aura{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0 rgba(244,185,66,0))}50%{transform:scale(1.03);filter:drop-shadow(0 0 3px rgba(244,185,66,.55))}}
+.rfa .rfa-m-glow{transform-origin:50% 100%;animation:rfa-glow 5.2s ease-in-out infinite}
+@keyframes rfa-glow{0%,100%{filter:drop-shadow(0 0 1px rgba(253,230,138,.35))}50%{filter:drop-shadow(0 0 4px rgba(253,230,138,.85))}}
+@media (prefers-reduced-motion:reduce){.rf-frame-ember,.rfa .rfa-halo,.rfa .rfa-crown,.rfa .rfa-flower,.rfa .rfa-headset,.rfa .rfa-m-aura,.rfa .rfa-m-glow{animation:none!important}}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Dashboard v2 (Dec 8 2026) — calm console
+   The dashboard runs on its own neutral surfaces so the app's teal themes and
+   the app's dark mode are untouched: these are the same --c-* variables the
+   app reads, redefined only inside .rf-admin-shell. Nothing outside the shell
+   changes. Layer order matters: this block is last, so it wins the ties left
+   by the earlier polish passes.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.rf-admin-shell.dark {
+  --c-night: 11 14 19;        /* #0B0E13 page */
+  --c-night-2: 18 22 28;      /* #12161C card surface */
+  --c-night-line: 34 41 51;   /* #222933 hairline */
+  --c-nile: 13 17 22;         /* #0D1116 sidebar and dark fills */
+  --c-paper: 22 27 34;        /* #161B22 raised row */
+  --c-line: 34 41 51;
+  --c-brand: 18 125 116;      /* #127D74 one accent, used only where something acts */
+  --c-brand-light: 126 214 197;
+  --c-mint-wash: 23 34 34;
+  color-scheme: dark;
+}
+.rf-admin-shell.dark {
+  background: rgb(var(--c-night)) !important;
+}
+/* Sidebar: one flat surface, no gradient, no glow. The active item is a quiet
+   fill plus a single accent hairline, so the eye lands on the section, not the chrome. */
+.rf-admin-shell.dark .rf-admin-sidebar {
+  background: rgb(var(--c-nile)) !important;
+  box-shadow: none !important;
+  border-inline-end: 1px solid rgb(var(--c-night-line));
+  border-color: rgb(var(--c-night-line)) !important;
+}
+.rf-admin-shell.dark .rf-admin-sidebar button[aria-current="page"],
+.rf-admin-shell.dark .rf-admin-sidebar button[data-active="true"] {
+  background: rgb(255 255 255 / .055) !important;
+  color: #fff !important;
+  box-shadow: inset -2px 0 0 0 rgb(var(--c-brand-light)) !important;
+}
+[dir="ltr"] .rf-admin-shell.dark .rf-admin-sidebar button[aria-current="page"],
+[dir="ltr"] .rf-admin-shell.dark .rf-admin-sidebar button[data-active="true"] {
+  box-shadow: inset 2px 0 0 0 rgb(var(--c-brand-light)) !important;
+}
+.rf-admin-shell.dark .rf-admin-sidebar button { color: rgb(226 232 240 / .78) !important; }
+.rf-admin-shell.dark .rf-admin-sidebar button:hover { background: rgb(255 255 255 / .04) !important; }
+.rf-admin-shell.dark .rf-admin-sidebar p[class*="text-white/45"] {
+  color: rgb(148 163 184 / .85) !important;
+  letter-spacing: .04em;
+  font-weight: 500;
+  font-size: 11px;
+}
+/* Top bar: a plain hairline strip that content slides under. */
+.rf-admin-shell header.sticky {
+  box-shadow: none !important;
+  background: rgb(var(--c-night) / .86) !important;
+  border-color: rgb(var(--c-night-line)) !important;
+  backdrop-filter: blur(12px);
+}
+/* Page header: a title and one line of context. The tinted banner is gone. */
+.rf-admin-page-header {
+  padding: 0 !important;
+  margin-bottom: 20px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+html.dark .rf-admin-shell .rf-admin-page-header { background: none !important; border: 0 !important; }
+/* Cards: one radius, one hairline, no drop shadow. */
+.rf-admin-shell .rf-admin-card,
+.rf-admin-shell .rf-a-card {
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+.rf-admin-shell .rf-a-card { background: rgb(var(--c-night-2)); }
+button.rf-a-card:hover,
+.dark button.rf-a-card:hover { transform: none !important; box-shadow: none !important; border-color: rgb(var(--c-brand) / .45) !important; }
+.rf-admin-shell .rf-a-card > header { padding: 13px 16px !important; }
+/* Tables: quiet header, roomy rows, no zebra. */
+.rf-admin-main table thead th,
+html.dark .rf-admin-shell .rf-admin-main table thead th {
+  background: transparent !important;
+  color: rgb(148 163 184) !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  letter-spacing: 0;
+}
+.rf-admin-main th, .rf-admin-main td { padding: 11px 16px !important; }
+.rf-admin-shell.dark tbody tr:nth-child(even) td { background: transparent !important; }
+@media (hover:hover) { .dark .rf-admin-shell .rf-admin-main tbody tr:hover td { background: rgb(255 255 255 / .025) !important; } }
+/* Buttons keep a single, small radius and never jump. */
+.rf-admin-shell button { transition: background-color .14s ease, border-color .14s ease, color .14s ease; }
+.rf-admin-shell button:active { transform: none !important; }
+
+/* Tickets tab (Dec 8 2026): the two columns must read as two columns. The gap was 12px, so
+   the empty conversation line sat at the same height as the filter chips and the identity
+   card and read as one line running across the page into them. The empty state is now its
+   own card at its own width, the list column gets 20px more room, and the stack inside it
+   breathes. Scoped to the one fieldset that declares md:grid-cols-[…]; no other screen. */
+.rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] { gap: 24px !important; }
+@media (min-width: 768px) {
+  .rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] { grid-template-columns: minmax(0, 340px) minmax(0, 1fr) !important; }
+}
+.rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] > div:first-child > * + * { margin-top: 12px !important; }
+.rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] > div:nth-child(2) > p:first-child {
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 14px;
+}
+.rf-admin-shell.dark .rf-admin-main fieldset[class*="md:grid-cols-["] > div:nth-child(2) > p:first-child {
+  border-color: rgb(var(--c-night-line));
+  background: rgb(var(--c-night-2));
+}
+/* A control and the line that explains it were touching: the paragraph under a select or an
+   input sat on the field's own edge, which reads as one overlapping block. Give the line under
+   a control its own space, and let the tickets count read as a caption under the search box. */
+.rf-admin-shell .rf-admin-main .rf-a-card label + p,
+.rf-admin-shell .rf-admin-main .rf-a-card input + p,
+.rf-admin-shell .rf-admin-main .rf-a-card select + p,
+.rf-admin-shell .rf-admin-main .rf-a-card label + div { margin-top: 10px !important; }
+.rf-admin-shell .rf-admin-main fieldset[class*="md:grid-cols-["] > div:first-child > p[role="status"] {
+  margin-top: 14px !important;
+  color: rgb(148 163 184) !important;
+  line-height: 1.7;
+}

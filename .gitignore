@@ -1,0 +1,14 @@
+node_modules
+dist/
+.env
+.env.*
+!.env.example
+*.pem
+*serviceAccount*
+*service-account*
+*.keystore
+*.jks
+.DS_Store
+*-debug.log
+*-tests.log
+android/

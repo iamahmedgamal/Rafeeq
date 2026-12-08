@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rafeeq-eg.pages.dev/sitemap.xml

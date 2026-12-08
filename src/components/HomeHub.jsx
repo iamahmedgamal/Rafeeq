@@ -1,0 +1,419 @@
+import { prayerCityLabel, PRAYER_CITY_COORDS } from '../utils/prayerCities'
+import { dmyTime, hijriApiToWords, hijriWords, weekdayAr, remainingAr } from '../utils/dateFormat'
+import { applyLiveCards, LIVE_CARD_IDS, liveSection } from '../utils/liveControl'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { Check, Plus, ChevronLeft, ChevronRight, FileText, HelpCircle, MapPin, RotateCcw } from 'lucide-react'
+import { fetchLocalWeather } from '../utils/freeApis'
+import { useExchangeRates } from '../utils/useExchangeRates'
+import { exchangeRateLabel } from '../utils/exchangeDisplay'
+import { getDatedPrayerState, getFastingReminder, prayerDayLabel } from '../utils/worshipHelpers'
+import { HEALTH_FEATURES } from '../utils/features'
+import { getCoordsIfAllowed } from '../utils/location'
+import { haptic } from '../utils/haptics'
+import { formatPrayerTime, localDateKey } from '../utils/prayerCalendar'
+import { loadPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
+import { clearObsoleteGpsPrayerNotifications, scheduleWorshipNotifications } from '../utils/notificationPrefs'
+import { syncAllWidgets } from '../utils/widgets'
+import { expensesWidgetData } from '../utils/expensesStore'
+import { readWirdResume, wirdResumeLabel } from '../utils/wirdResume'
+import { arCount, MEMBERS_FORMS } from '../utils/arPlural'
+import { FAMILY_VACCINES } from '../data/family'
+import { nextVaccineStage, isVerifiedVaccine } from '../utils/familyDates'
+import { isChildMember } from '../utils/entitlements'
+import { mergedTemps } from '../utils/healthMerge'
+
+const ls={
+  getJson:(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}},
+  setJson:(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val))}catch{}}
+}
+
+export default function HomeHub({live,cards,SearchComponent,searchSections=[],openPortal,openService,visited,recent=[],openTour,onAddExpense=()=>{},disabledTabs=[],setWorshipSub=()=>{},t=(k=>k),lang='ar',remoteCfg={}}){
+  const sectionActive=id=>liveSection(live,id).state==='active'
+  const worshipActive=sectionActive('worship')
+  const abroadActive=sectionActive('abroad')
+  const [weather,setWeather]=useState(null)
+  const {snapshot:fx}=useExchangeRates(abroadActive)
+  const [,setTick]=useState(0)
+  const [resume,setResume]=useState(0)
+  const [prayerMigrationError,setPrayerMigrationError]=useState(false)
+  const [schedule,setSchedule]=useState({snapshot:null,calendar:[]})
+  const pt=schedule.snapshot
+  const todayKey=localDateKey(new Date(),pt?.timezone||'Africa/Cairo')
+
+  useEffect(()=>{
+    const tick=()=>{if(!document.hidden){setTick(x=>x+1);setResume(x=>x+1)}}
+    const iv=setInterval(()=>setTick(x=>x+1),60000)
+    document.addEventListener('visibilitychange',tick)
+    return()=>{clearInterval(iv);document.removeEventListener('visibilitychange',tick)}
+  },[])
+
+  useEffect(()=>{
+    let live=true
+    const syncLocationData=async()=>{
+      // no permission dialog on launch: use GPS only if already allowed, otherwise the saved city
+      const pos=await getCoordsIfAllowed().catch(()=>({ok:false}))
+      const savedCity=prayerCityPreference()
+      const savedCoords=PRAYER_CITY_COORDS[savedCity]
+      // GPS when it is already allowed, otherwise the governorate the person picked. With neither we show no
+      // weather at all rather than Cairo's, because that would read as the person's own location.
+      const coords=pos?.ok&&Number.isFinite(pos.lat)&&Number.isFinite(pos.lng)?{lat:pos.lat,lng:pos.lng}
+        :savedCoords?{lat:savedCoords[0],lng:savedCoords[1],city:prayerCityLabel(savedCity)}:null
+      fetchLocalWeather(coords).then(w=>{if(live)setWeather(w||null)}).catch(()=>{})
+      if(!worshipActive||!live)return
+      const cleared=await clearObsoleteGpsPrayerNotifications()
+      if(!live)return
+      setPrayerMigrationError(!cleared)
+      if(!cleared){setSchedule({snapshot:null,calendar:[]});return}
+      // The country chosen on the prayers screen has to reach the widget and the notifications too,
+      // otherwise a user who picks Nigeria sees Nigeria's times on that screen and Cairo's on the home
+      // widget. «مصر» means the governorate and town picker, not the country point.
+      const prefCountry=prayerCountryPreference()
+      const prefCountryCity=prayerCountryCityPreference()
+      const location=prayerLocation(prayerCityPreference(),pos,prefCountry==='EG'?'':prefCountry,prefCountry==='EG'?'':prefCountryCity)
+      const cache=readPrayerSchedule(location)
+      setSchedule(cache)
+      try{
+        const next=await loadPrayerSchedule(location)
+        if(!live)return
+        savePrayerSchedule(next)
+        setSchedule(next)
+        if(next.refreshed&&next.snapshot.dateKey===localDateKey(new Date(),next.snapshot.timezone)){
+          scheduleWorshipNotifications(next.snapshot.timings,next.calendar,next.snapshot).catch(()=>{})
+          syncAllWidgets().catch(()=>{})
+        }
+      }catch{}
+    }
+    syncLocationData()
+    return()=>{live=false}
+  },[todayKey,worshipActive,abroadActive,resume])
+
+  const cardTitle=c=>c.id==='cards'?(lang==='en'?'Rafeeq cards':c.t):c.id==='products'?(lang==='en'?'Products & alternatives':c.t):(lang==='ar'&&remoteCfg?.labels?.[c.id]?.trim())||t('card_'+c.id+'_t')||c.t
+  const cardDesc=c=>c.id==='cards'?(lang==='en'?'Preview and share public cards':c.d):c.id==='products'?(lang==='en'?'Search by name or barcode':c.d):t('card_'+c.id+'_d')||c.d
+  const orderedCards=cards
+  // The order lives in localStorage under 'rfq_home_order' and nowhere else. It does not survive a
+  // reinstall, a cleared browser or a new device, and it is not part of the profile that follows the
+  // account. Do not read this key as a synced user preference: moving it to the profile is an open
+  // decision, not a missing line.
+  const [userOrder,setUserOrder]=useState(()=>{const v=ls.getJson('rfq_home_order',null);return Array.isArray(v)?v.filter(x=>typeof x==='string'):null})
+  const [editOrder,setEditOrder]=useState(false)
+  const saveOrder=next=>{setUserOrder(next);if(next)ls.setJson('rfq_home_order',next);else{try{localStorage.removeItem('rfq_home_order')}catch{}}}
+  const baseItems=(live?.cards?.length?applyLiveCards(orderedCards,live,lang):['expenses','products','community','bills','services','transit','worship','family','vault','schools','goals','emergency','abroad','cards'].map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
+  const userOrderedCards=userOrder?[...userOrder.map(id=>baseItems.find(c=>c.id===id)).filter(Boolean),...baseItems.filter(c=>!userOrder.includes(c.id))]:baseItems
+  const moveCard=(id,dir)=>{const ids=userOrderedCards.map(c=>c.id),i=ids.indexOf(id),j=i+dir;if(i<0||j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];saveOrder(ids)}
+  // Long-press drag reordering (pointer events; no dependency). Arrows stay as the keyboard fallback.
+  const cardRefs=useRef({})
+  const pressRef=useRef(null)
+  const pressTimer=useRef(null)
+  const dragState=useRef(null)
+  const [drag,setDrag]=useState(null)
+  const [ghost,setGhost]=useState(null)
+
+  const finishDrag=cancel=>{
+    const st=dragState.current
+    clearTimeout(pressTimer.current)
+    pressRef.current=null
+    if(st&&!cancel){
+      const ids=st.ids.slice(),from=ids.indexOf(st.id)
+      if(from>=0&&st.to!=null&&st.to!==from){ids.splice(from,1);ids.splice(st.to,0,st.id);saveOrder(ids)}
+    }
+    dragState.current=null;setDrag(null);setGhost(null)
+  }
+
+  const onCardPointerDown=(c,items,e)=>{
+    if(!editOrder)return
+    if(e.target.closest&&e.target.closest('[data-rf-arrow]'))return
+    pressRef.current={id:c.id,x:e.clientX,y:e.clientY,lastY:e.clientY,moved:false}
+    clearTimeout(pressTimer.current)
+    pressTimer.current=setTimeout(()=>{
+      const p=pressRef.current
+      if(!p||p.moved)return
+      const ids=items.map(it=>it.id)
+      const el=cardRefs.current[c.id]
+      const r=el?el.getBoundingClientRect():null
+      dragState.current={id:c.id,ids,to:ids.indexOf(c.id)}
+      setGhost(r?{x:r.left,y:r.top,w:r.width,h:r.height,dx:p.x-r.left,dy:p.y-r.top}:null)
+      setDrag({id:c.id,to:ids.indexOf(c.id),card:c})
+      haptic(12)
+    },220)
+  }
+
+  useEffect(()=>{
+    if(!editOrder)return
+    const move=e=>{
+      const p=pressRef.current
+      if(!dragState.current){
+        if(!p)return
+        const dy=p.lastY-e.clientY
+        if(Math.abs(e.clientY-p.y)>8||Math.abs(e.clientX-p.x)>8){p.moved=true;clearTimeout(pressTimer.current)}
+        if(p.moved&&dy)window.scrollBy(0,dy)
+        p.lastY=e.clientY
+        return
+      }
+      const st=dragState.current
+      let best=st.to,bd=1e9
+      st.ids.forEach((id,idx)=>{const el=cardRefs.current[id];if(!el)return;const r=el.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;const d=Math.hypot(e.clientX-cx,e.clientY-cy);if(d<bd){bd=d;best=idx}})
+      if(best!==st.to){st.to=best;setDrag(d=>d&&d.id===st.id?{...d,to:best}:d)}
+      setGhost(g=>g?{...g,x:e.clientX-g.dx,y:e.clientY-g.dy}:g)
+      if(e.clientY<90)window.scrollBy(0,-14)
+      else if(e.clientY>window.innerHeight-110)window.scrollBy(0,14)
+    }
+    const up=()=>finishDrag(false)
+    const cancel=()=>finishDrag(true)
+    window.addEventListener('pointermove',move,{passive:true})
+    window.addEventListener('pointerup',up)
+    window.addEventListener('pointercancel',cancel)
+    return()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cancel)}
+  },[editOrder])
+
+  useEffect(()=>{if(!editOrder)finishDrag(true)},[editOrder])
+
+  const famMeds=HEALTH_FEATURES?ls.getJson('rfq_fam_meds',[]):[]
+  const famMembers=HEALTH_FEATURES?ls.getJson('rfq_fam_members',[]):[]
+  const famVitals=HEALTH_FEATURES?ls.getJson('rfq_fam_vitals',[]):[]
+  const famFevers=HEALTH_FEATURES?ls.getJson('rfq_fam_fevers',[]):[]
+  const famLabs=HEALTH_FEATURES?ls.getJson('rfq_fam_labs',[]):[]
+  const famTemps=mergedTemps(famFevers,famVitals)
+  // بيتك: the members the app actually holds. With no members there is no face stack, and the family tile
+  // stays in the grid instead, so the section is never an empty decoration.
+  const famList=(HEALTH_FEATURES&&Array.isArray(famMembers)?famMembers:[]).filter(m=>m&&String(m.name||'').trim())
+  const familySummary=famList.map(member=>{
+    const vaccine=isChildMember(member)?nextVaccineStage(FAMILY_VACCINES,member.birthDate,stage=>stage.mandatory.filter(item=>!item.supplement&&isVerifiedVaccine(item)).some(item=>!(member.vaccines||[]).includes(item.id))):null
+    const med=(Array.isArray(famMeds)?famMeds:[]).find(item=>{
+      if(item.memberId!==member.id||item.stopped||(!item.ongoing&&(item.taken||0)>=(item.total||1)))return false
+      const started=new Date(item.startAt||Number(String(item.id).replace(/\D/g,''))||Date.now()).getTime()
+      return Number.isFinite(started)&&started+(item.taken||0)*(Number(item.hrs)||0)*3600000<=Date.now()
+    })
+    const fever=famTemps.find(item=>item.memberId===member.id&&Number(item.temp)>=38&&item.remindAt&&new Date(item.remindAt).getTime()>Date.now())
+    const lab=(Array.isArray(famLabs)?famLabs:[]).filter(item=>item.memberId===member.id&&String(item.name||'').trim()).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]
+    return {member,vaccine:vaccine?.overdue?vaccine:null,med,fever,lab}
+  })
+  const showFamily=HEALTH_FEATURES&&sectionActive('family')&&famList.length>0&&!editOrder
+  const wird=worshipActive?readWirdResume():null
+  const savedTrips=ls.getJson('rfq_trips',[])
+  const nextTrip=sectionActive('services')&&Array.isArray(savedTrips)&&savedTrips.length?savedTrips[0]:null
+
+  const calendar=schedule.calendar
+  const {next:np,progress:prayerProgress}=getDatedPrayerState(pt,calendar)
+  const prayerPlace=pt?.locationIsGps
+    ? (weather?.isGps&&weather.coordTag===pt.coordTag&&weather.city!=='موقعك الحالي'?weather.city:
+        pt.gov&&!/GPS|موقعك الحالي/.test(pt.gov)?pt.gov:'حسب موقع الجهاز')
+    : prayerCityLabel(pt?.city||pt?.gov)
+
+  const fr=pt?.dateKey===todayKey&&pt.hijri?getFastingReminder(pt.hijri,new Date(),pt.timezone):null
+  // The day of the next prayer, and only when it is not today: a countdown and a clock time say the rest.
+  const npDay=np?.dateKey?prayerDayLabel(np.dateKey,todayKey,lang):''
+  const hrs=np?Math.floor(np.minsLeft/60):0
+  const mins=np?np.minsLeft%60:0
+  const welcomeTitle=(lang==='ar'&&remoteCfg?.welcomeTitle?.trim())||(lang==='en'?'What would you like to get done today?':'إيه اللي محتاج تخلصه النهارده؟')
+  // The tour card is for someone who has not taken the tour. App marks tour_done when it closes, whether the
+  // person finished it or skipped it, so the card does not come back to a person who has already been through it.
+  const tourPending=(()=>{try{return localStorage.getItem('tour_done')!=='1'}catch{return true}})()
+  const Chev=lang==='en'?ChevronRight:ChevronLeft
+  // The two runs that must not reorder inside an Arabic line: the temperature and the rate's number. Written
+  // as escapes so the pair is readable in the source, U+2066 (LRI) opening and U+2069 (PDI) closing, and
+  // nothing else on the card is isolated.
+  const LRI='\u2066', PDI='\u2069'
+
+  // Home dates follow the prayer location; with no cached schedule they follow the phone's own zone, never Cairo.
+  const homeZone=pt?.timezone||(typeof Intl!=='undefined'?Intl.DateTimeFormat().resolvedOptions().timeZone:'')
+  const todayStr=`${weekdayAr(new Date(),homeZone)} ${dmyTime(new Date(),{time:false,timeZone:homeZone})}`
+  // One Hijri calendar everywhere: the date AlAdhan returns with the cached timings, so the header and the
+  // prayer card can never disagree and the date survives offline. The device's Umm al-Qura calendar is the
+  // first-run case only, before any schedule has ever loaded.
+  const todayHijri=calendar?.find?.(d=>d?.dateKey===todayKey)?.hijri||(pt?.dateKey===todayKey?pt?.hijri:'')
+  const hijriToday=todayHijri?hijriApiToWords(todayHijri):hijriWords(new Date(),homeZone)
+  // The strip's two ends, and whether there is a strip at all: with neither value the card keeps its own
+  // bottom corners instead of ending on an empty band.
+  const stripPlace=worshipActive?prayerPlace:''
+  const homeRate=abroadActive&&fx?.rates?.USD?exchangeRateLabel(fx.rates.USD):''
+  const showStrip=Boolean(stripPlace)
+  const align=lang==='en'?'text-left':'text-right'
+  // Every control on this screen answers a press with the same named answer: 120ms on
+  // cubic-bezier(.2,.7,.3,1), a small press-in. Written at the element that uses it so the duration and the
+  // curve are readable in the code and not only inside a stylesheet class name.
+  const TAP='transition-[transform,background-color,border-color,color] duration-[120ms] ease-[cubic-bezier(.2,.7,.3,1)] active:scale-[.97]'
+  // The screen is not still: the dot beside «الصلاة الجاية» pulses on its own, and the countdown and the bar
+  // under it move with the minute tick this component already runs. Nothing new is scheduled here; the only
+  // thing added is the pulse, and it is an animation, so the reduced-motion rules in index.css switch it off.
+
+  return <div className="rf-home space-y-4">
+    {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
+    <section className="rf-home-intro space-y-3">
+      <div className="px-0.5">
+        <div className="flex items-center justify-between gap-2"><p className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{todayStr}</p>{hijriToday&&<p data-testid="home-hijri-date" className="text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriToday}</p>}</div>
+        <h2 className="overflow-hidden whitespace-nowrap text-[clamp(15px,5.2vw,18px)] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
+        <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{lang==='en'?'Find a guide, plan a trip or open your daily tools.':'ابحث عن إجراء، خطّط لمشوارك أو افتح أدواتك.'}</p>
+      </div>
+      <SearchComponent openPortal={openPortal} openService={openService} sections={searchSections} t={t} lang={lang} remoteCfg={remoteCfg} live={live}/>
+    </section>
+
+    {/* The prayer card, 7 Dec: a 134dp body with the 28dp strip fused to its bottom edge, then the trip as a
+        bare 34dp row 8dp under it. Nothing else lives on this block: the two pills are gone, and the weather
+        condition left the home with them (the temperature stayed, in the strip). */}
+    <div className="space-y-2">
+      {sectionActive('worship')&&<section aria-label="النهارده" className={'rf-prayer-card'+((showStrip||homeRate)?'':' rf-no-strip')}>
+        <button onClick={()=>{setWorshipSub('prayers');openPortal('worship')}} className={'rf-prayer-body rf-tap '+TAP+' '+align}>
+          <div className="flex items-center gap-2 text-[14px] font-normal leading-[18px]">
+            <span aria-hidden="true" className="rf-prayer-dot shrink-0"/>
+            <span className="min-w-0 truncate">{np?'الصلاة الجاية':'مواقيت الصلاة'}</span>
+          </div>
+          {np
+            ?<div className="mt-2 flex items-end justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[18px] font-bold leading-[22px]">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</p>
+                <p className="mt-0.5 truncate text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{remainingAr((hrs||0)*60+mins)}</p>
+              </div>
+              <p className="rf-num shrink-0 whitespace-nowrap text-[34px] font-bold leading-[34px]">{formatPrayerTime(np.time,lang)}</p>
+            </div>
+            :<p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>}
+          {fr&&<p data-testid="home-fasting-reminder" className="mt-2 whitespace-nowrap text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-fasting-ink)'}}>{fr.title} · {fr.detail}</p>}
+          {np&&prayerProgress&&<div role="progressbar" aria-label={`الوقت الباقي حتى صلاة ${np.label}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={100-prayerProgress.pct} className="mt-auto h-1 w-full overflow-hidden rounded-full" style={{background:'var(--rf-card-amber-track)'}}>
+            <div className="h-full rounded-full" style={{width:`${100-prayerProgress.pct}%`,background:'var(--rf-card-amber)'}}/>
+          </div>}
+        </button>
+        {(showStrip||homeRate)&&<div data-testid="home-prayer-strip" className="rf-prayer-strip">
+          {stripPlace&&<span className="rf-prayer-strip-end"><MapPin size={12} className="shrink-0" aria-hidden="true"/><span>{weather?.temp!=null?`${stripPlace} ${LRI}${weather.temp}°${PDI}`:stripPlace}</span></span>}
+          {homeRate&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className="ms-auto min-h-8 shrink-0 px-1 text-[12px] font-semibold">دولار <bdi className="rf-num">{homeRate}</bdi> ج.م</button>}
+        </div>}
+      </section>}
+      {nextTrip&&<button type="button" data-testid="home-trip-row" onClick={()=>openPortal('services')} className={'rf-trip-row rf-tap '+TAP}>
+        <FileText size={16} className="shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
+        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>مشوار قادم</span>
+        {nextTrip.name&&<span className="min-w-0 truncate text-[12.5px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>· {nextTrip.name}</span>}
+        <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
+      </button>}
+      {homeRate&&!sectionActive('worship')&&<button type="button" data-testid="home-rate-row" onClick={()=>openPortal('abroad',{section:'currency'})} className={'rf-trip-row rf-tap '+TAP}>
+        <span className="shrink-0 text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-card-ink)'}}>دولار</span>
+        <span className="min-w-0 truncate text-[12.5px] font-normal leading-4 rf-num" style={{color:'var(--rf-card-2nd-ink)'}}>= {LRI}{homeRate}{PDI} ج.م</span>
+        <Chev size={16} className="ms-auto shrink-0" style={{color:'var(--rf-card-2nd-ink)'}} aria-hidden="true"/>
+      </button>}
+    </div>
+
+    {wird&&!editOrder&&<button type="button" data-testid="wird-resume" onClick={()=>openPortal('worship',{sub:'quran',page:wird.page})} className={'rf-tap '+TAP+' flex w-full items-center gap-3 rounded-[20px] border border-line bg-white px-3 py-2.5 text-start dark:border-night-line dark:bg-night-2'}>
+      <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold leading-tight text-nile dark:text-white">كمّل وردك</span><span className="mt-0.5 block truncate text-[12px] leading-tight text-slate-500 dark:text-slate-400">{wirdResumeLabel(wird)}{wird.audio&&wird.audio.page===wird.page?` · آخر تلاوة آية ${wird.audio.ayah}`:''}</span></span>
+    </button>}
+
+    {(lang==='en'?live?.banner?.textEn:live?.banner?.text)&&<div className="flex">
+      {live.banner.target&&!disabledTabs.includes(live.banner.target)?<button type="button" onClick={()=>openPortal(live.banner.target)} className={'rf-tap '+TAP+' inline-flex min-h-11 max-w-full items-center gap-2 rounded-2xl border border-line bg-white px-3.5 py-2 text-start text-[13px] font-bold text-brand dark:border-night-line dark:bg-night-2 dark:text-mint'}>{lang==='en'?live.banner.textEn:live.banner.text}<Chev size={15} className="shrink-0"/></button>:<p className="rounded-2xl border border-line bg-white px-3.5 py-2 text-sm dark:border-night-line dark:bg-night-2">{lang==='en'?live.banner.textEn:live.banner.text}</p>}
+    </div>}
+
+    {tourPending&&<>
+      <div data-testid="home-tour-card" className="rounded-2xl border border-line bg-white p-4 text-start dark:border-night-line dark:bg-night-2">
+        <div className="flex items-start gap-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><HelpCircle size={18}/></span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-extrabold leading-snug text-nile dark:text-white">{t('tourTitle')}</p>
+            <p className="mt-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{t('tourCopy')}</p>
+          </div>
+        </div>
+        <button onClick={openTour} className="rf-press mt-3 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-white">{t('tourBtn')}</button>
+      </div>
+    </>}
+    <section className="space-y-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <h2 className="text-[14px] font-bold text-nile dark:text-white">{t('mainSections')}</h2>
+        <span className="flex items-center gap-2">
+          {userOrder&&!editOrder&&<button type="button" onClick={()=>{saveOrder(null);setEditOrder(false)}} className="inline-flex min-h-9 items-center gap-1 rounded-full border border-line px-3 text-xs font-bold text-slate-600 dark:border-night-line dark:text-slate-300"><RotateCcw size={12}/>{lang==='en'?'Reset order':'رجّع الترتيب الأصلي'}</button>}
+          <button type="button" onClick={()=>{haptic(8);setEditOrder(v=>!v)}} className="inline-flex min-h-9 items-center rounded-full bg-mint-wash px-3 text-xs font-bold text-brand dark:bg-brand/15 dark:text-mint">{editOrder?(lang==='en'?'Done':'تم'):(lang==='en'?'Arrange':'ترتيب الأقسام')}</button>
+          {editOrder&&<button type="button" onClick={()=>saveOrder(null)} disabled={!userOrder} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 text-xs font-bold text-slate-600 disabled:opacity-40 dark:border-night-line dark:text-slate-300">{lang==='en'?'Reset to default':'رجّع الترتيب الأصلي'}</button>}
+        </span>
+      </div>
+      {editOrder&&<p className="rf-page-enter px-0.5 pb-0.5 text-xs font-semibold text-slate-500 dark:text-slate-400">{lang==='en'?'Press and hold a card, then drag it where you want.':'اضغط مطوّل على أي قسم واسحبه للمكان اللي تحبه.'}</p>}
+      {(userOrder?[{title:lang==='en'?'My order':'ترتيبي',ids:userOrder}]:live?.cards?.length?[{title:lang==='en'?'Explore Rafeeq':'أقسام رفيق',ids:LIVE_CARD_IDS}]:[
+        { title: '', ids: baseItems.map(c=>c.id) }
+      ]).map(grp=>{
+        const items=(userOrder?userOrderedCards:live?.cards?.length?applyLiveCards(orderedCards,live,lang):grp.ids.map(id=>orderedCards.find(c=>c.id===id))).filter(c=>c&&!(disabledTabs||[]).includes(c.id))
+        if(!items.length)return null
+        return <div key={grp.title} className="space-y-1.5 pt-0.5">
+          {grp.title&&<p className="px-0.5 text-xs font-extrabold text-slate-500 dark:text-slate-400">{grp.title}</p>}
+          {!editOrder&&!userOrder?(
+          (()=>{const featuredIds=new Set(['expenses','products','community'])
+            const e=(()=>{try{return expensesWidgetData(localStorage)}catch{return {}}})()
+            const spent=String(e.expMain||'').trim()
+            const noSpend=!spent||/^0([.,]0+)?\s*(ج\.م)?$/.test(spent)
+            const bill=(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_bill_calc_last')||'null');if(!v)return null;const t=(Number(v.elec)||0)+(Number(v.water)||0)+(Number(v.gas)||0);return t>0?t:null}catch{return null}})()
+            const byId=id=>items.find(c=>c.id===id)
+            const card=(id)=>byId(id)
+            const ex=card('expenses'),prod=card('products'),ask=card('community'),billCard=card('bills')
+            if(billCard&&bill)featuredIds.add('bills')
+            const rest=[...items.filter(c=>c.id!=='cards'&&!featuredIds.has(c.id)),...items.filter(c=>c.id==='cards')]
+            const shell='rounded-[18px] border border-line p-3 text-start dark:border-night-line'
+            return <>
+              <div data-testid="home-lead-cards" className="grid grid-cols-2 gap-3">
+                {ex&&<div data-testid="home-expenses-row" className={'col-span-1 flex min-h-[116px] flex-col justify-between bg-mint-wash dark:bg-brand/15 '+shell}>
+                  <button type="button" onClick={()=>openPortal('expenses')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="block text-[13px] font-bold text-nile dark:text-mint">{ex.liveTitle||cardTitle(ex)}</span>
+                    <span className="mt-1 block text-[19px] font-bold rf-num text-nile dark:text-white">{spent||'0.00 ج.م'}</span>
+                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{noSpend?'مصروفات الشهر':'إجمالي المصروفات، والتفاصيل في برو'}</span>
+                  </button>
+                  <button type="button" onClick={onAddExpense} className="rf-tap mt-2 inline-flex min-h-9 w-full items-center justify-center rounded-xl bg-brand px-2 text-[12px] font-bold text-white">سجّل مصروف</button>
+                </div>}
+                {ask&&<div className={'flex min-h-[94px] flex-col justify-between bg-amber-50 dark:bg-amber-500/10 '+shell}>
+                  <button type="button" onClick={()=>openPortal('community')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="flex items-center gap-2 text-[13px] font-bold text-amber-900 dark:text-amber-200"><span aria-hidden="true" className="rf-community-dot h-2 w-2 shrink-0 rounded-full bg-current"/>{ask.liveTitle||cardTitle(ask)}</span>
+                    <span className="mt-0.5 block text-[12px] text-slate-600 dark:text-slate-300">{ask.liveDescription||cardDesc(ask)}</span>
+                  </button>
+                </div>}
+                {prod&&<div className={'flex min-h-[94px] flex-col justify-between '+shell}>
+                  <button type="button" onClick={()=>openPortal('products')} className={'rf-tap '+TAP+' block w-full text-start'}>
+                    <span className="flex items-center gap-2 text-[13px] font-bold text-nile dark:text-white"><prod.I size={19} aria-hidden="true"/>{prod.liveTitle||cardTitle(prod)}</span>
+                    <span className="mt-0.5 block text-[12px] text-slate-500 dark:text-slate-400">امسح باركود أو اكتب الاسم</span>
+                  </button>
+                </div>}
+              </div>
+              {billCard&&bill&&<button type="button" onClick={()=>openPortal('bills')} className={'rf-tap '+TAP+' flex min-h-[70px] w-full items-center justify-between gap-3 bg-mint-wash dark:bg-brand/15 '+shell}>
+                <span className="min-w-0"><span className="block text-[13px] font-bold text-nile dark:text-mint">{billCard.liveTitle||cardTitle(billCard)}</span><span className="mt-0.5 block truncate text-[12px] text-slate-600 dark:text-slate-300">فواتير الكهرباء والمياه والغاز · تقدير من حاسبتك: {bill} ج.م</span></span>
+                <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
+              </button>}
+              {(()=>{const tiles=showFamily?rest.filter(c=>c.id!=='family'):rest;return tiles.length>0&&<div data-testid="home-small-tiles" className="grid grid-cols-3 gap-2.5">{tiles.map(c=>{const Icon=c.I;return <button key={c.id} type="button" onClick={()=>openPortal(c.id)} className="rf-service-card rf-tap flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-line bg-white px-1.5 py-2.5 text-center dark:border-night-line dark:bg-night-2">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint"><Icon size={20}/></span>
+                <span className="text-[12px] font-bold leading-tight text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+              </button>})}</div>})()}
+              {showFamily&&<section aria-label="بيتك" className="rounded-[18px] border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h2 className="text-[15px] font-bold text-nile dark:text-white">بيتك</h2>
+                  <span className="text-[13px] text-slate-500 dark:text-slate-400">{arCount(famList.length,MEMBERS_FORMS)}</span>
+                </div>
+                {famList.length>1&&<div className="mt-2 flex flex-wrap gap-1.5">{famList.map(member=><span key={member.id} className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-semibold text-nile dark:bg-brand/15 dark:text-mint">{member.name}</span>)}</div>}
+                <div className="mt-2 space-y-1.5 text-xs leading-5 text-slate-600 dark:text-slate-300">
+                  {familySummary.flatMap(({member,vaccine,med,fever,lab})=>[
+                    med&&<p key={member.id+'-med'}>{member.name}: الجرعة المستحقة · {med.name}</p>,
+                    vaccine&&<p key={member.id+'-vaccine'}>{member.name}: تطعيم متأخر · {vaccine.stage.label}</p>,
+                    fever&&<p key={member.id+'-fever'}>{member.name}: آخر حرارة · {fever.temp}°C</p>,
+                    lab&&<p key={member.id+'-lab'}>{member.name}: آخر تحليل · {lab.name}</p>
+                  ].filter(Boolean))}
+                </div>
+              </section>}
+            </>})()
+          ):(
+          <div className="grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
+            {items.map((c,cardIdx)=>{
+              const Icon=c.I,big=cardIdx<5
+              const tone='bg-mint/70 text-nile dark:bg-brand/30 dark:text-mint'
+              const isDragged=drag&&drag.id===c.id
+              const isTarget=drag&&drag.to===cardIdx&&drag.id!==c.id
+              return <button key={c.id} ref={el=>{cardRefs.current[c.id]=el}} onPointerDown={e=>onCardPointerDown(c,items,e)} onClick={()=>{if(!editOrder)openPortal(c.id)}} onKeyDown={e=>{if(editOrder&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveCard(c.id,e.key==='ArrowUp'?-1:1)}}} className={'rf-service-card rf-tap flex min-w-0 rounded-[18px] border border-line bg-white dark:border-night-line dark:bg-night-2 '+(big?'min-h-[96px] flex-col gap-2.5 p-3 ':'min-h-[56px] flex-row items-center gap-2.5 p-2.5 ')+align+(editOrder?' select-none border-brand ring-1 ring-brand/50 ':'')+(isDragged?' opacity-40 ':'')+(isTarget?' ring-2 ring-brand ring-offset-2 dark:ring-offset-night ':'')} style={editOrder?{touchAction:'none'}:undefined}>
+                <span className={(big?'w-full ':'shrink-0 ')+'flex items-start justify-between'}>
+                  <span className={(big?'h-11 w-11 ':'h-8 w-8 ')+'grid place-items-center rounded-xl '+tone}><Icon size={big?28:15}/></span>
+                  {editOrder&&<span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-brand text-white"><Check size={16}/></span>}
+                </span>
+                <span className="block min-w-0 break-words">
+                  <span className="block text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+                  {(c.liveDescription||cardDesc(c))&&<span className="mt-0.5 block text-xs leading-[1.45] text-slate-500 dark:text-slate-400">{c.liveDescription||cardDesc(c)}</span>}
+                </span>
+              </button>
+            })}
+          </div>
+          )}
+        </div>
+      })}
+    </section>
+
+    {drag&&ghost&&createPortal((()=>{const c=drag.card;const Ic=c.I;return <div aria-hidden="true" style={{position:'fixed',left:ghost.x,top:ghost.y,width:ghost.w,height:ghost.h,zIndex:95,pointerEvents:'none'}} className="rounded-[18px] border border-brand/60 bg-white p-3 shadow-2xl dark:border-brand dark:bg-night-2">
+      <span className="flex w-full items-start justify-between"><span className="grid h-9 w-9 place-items-center rounded-xl bg-mint-wash text-brand dark:bg-brand/15 dark:text-mint"><Ic size={17}/></span></span>
+      <span className="mt-2 block min-w-0 break-words text-sm font-bold leading-snug text-nile dark:text-white">{c.liveTitle||cardTitle(c)}</span>
+    </div>})(),document.body)}
+  </div>
+}
+

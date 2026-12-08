@@ -1,0 +1,81 @@
+// Pro is bought only through Google Play Billing, inside the Android app.
+// The plugin is loaded lazily and injected in tests. Nothing here runs on the web build.
+import { apiUrl } from './apiBase.js'
+
+export const PLAY_PLAN_IDS = Object.freeze({ monthly: 'rafeeq_pro_monthly', yearly: 'rafeeq_pro_yearly' })
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=eg.rafeeq.app'
+const TOKEN_KEY = 'rfq_play_token'
+const CHECK_KEY = 'rfq_play_checked'
+const DAY_MS = 86400000
+
+export function isAndroidApp(cap = globalThis.window?.Capacitor) {
+  return Boolean(cap?.isNativePlatform?.() && cap?.getPlatform?.() === 'android')
+}
+export function playProductIds(remote) {
+  const m = String(remote?.monthly || '').trim() || PLAY_PLAN_IDS.monthly
+  const y = String(remote?.yearly || '').trim() || PLAY_PLAN_IDS.yearly
+  return { monthly: m, yearly: y }
+}
+async function loadPlugin(injected) {
+  if (injected) return injected
+  const mod = await import('@capgo/native-purchases')
+  return mod.NativePurchases
+}
+export async function loadPlayPlans(ids = PLAY_PLAN_IDS, plugin) {
+  const p = await loadPlugin(plugin)
+  const sup = await p.isBillingSupported()
+  if (!sup?.isBillingSupported) return []
+  const { products } = await p.getProducts({ productIdentifiers: [ids.monthly, ids.yearly], productType: 'subs' })
+  return ['monthly', 'yearly'].map(id => {
+    const product = (products || []).find(x => x.identifier === ids[id])
+    return product ? { id, productId: product.identifier, priceString: product.priceString, title: product.title } : null
+  }).filter(Boolean)
+}
+export async function verifyWithServer(purchaseToken, getIdToken, fetchImpl = fetch) {
+  const idToken = await getIdToken()
+  const res = await fetchImpl(apiUrl('/api/promo'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+    body: JSON.stringify({ action: 'play_verify', purchaseToken })
+  })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw Object.assign(new Error(data.error || 'تعذر تفعيل الاشتراك'), { status: res.status })
+  return data
+}
+export async function buyPlayPlan(productId, { getIdToken, plugin, store = globalThis.localStorage, fetchImpl } = {}) {
+  const p = await loadPlugin(plugin)
+  // The Android plugin rejects a subscription purchase without planIdentifier and looks the product up by it.
+  const tx = await p.purchaseProduct({ productIdentifier: productId, planIdentifier: productId, productType: 'subs' })
+  const token = String(tx?.transactionId || '')
+  if (!token) throw new Error('جوجل بلاي ما رجّعش بيانات الشراء')
+  store?.setItem(TOKEN_KEY, token)
+  const out = await verifyWithServer(token, getIdToken, fetchImpl)
+  store?.setItem(CHECK_KEY, String(Date.now()))
+  return out
+}
+// At most one verification call per day, and only for accounts that bought through Play on this device.
+export function shouldRecheckPlay(store = globalThis.localStorage, nowMs = Date.now()) {
+  if (!store?.getItem(TOKEN_KEY)) return false
+  return nowMs - Number(store.getItem(CHECK_KEY) || 0) >= DAY_MS
+}
+export async function recheckPlaySubscription({ getIdToken, store = globalThis.localStorage, fetchImpl, nowMs = Date.now() } = {}) {
+  if (!shouldRecheckPlay(store, nowMs)) return null
+  store.setItem(CHECK_KEY, String(nowMs))
+  try { return await verifyWithServer(store.getItem(TOKEN_KEY), getIdToken, fetchImpl) } catch { return null }
+}
+// "Restore purchases" for a reinstall or a new phone. On Android the plugin's restorePurchases() returns no purchase data
+// (it only acknowledges pending purchases), so the token comes from this device when it is known. Pro itself lives on the
+// signed-in account, so signing in to the same account on a new phone already shows it; null means nothing to re-verify here.
+export async function restorePlayPurchase({ getIdToken, plugin, store = globalThis.localStorage, fetchImpl } = {}) {
+  let token = ''
+  try {
+    const p = await loadPlugin(plugin)
+    const res = await p.restorePurchases()
+    const txs = res?.customerInfo?.nonSubscriptionTransactions || []
+    token = String(txs[txs.length - 1]?.transactionId || '')
+  } catch { /* fall back to the token already stored on this device */ }
+  if (!token) token = String(store?.getItem(TOKEN_KEY) || '')
+  if (!token) return null
+  store?.setItem(TOKEN_KEY, token)
+  return verifyWithServer(token, getIdToken, fetchImpl)
+}

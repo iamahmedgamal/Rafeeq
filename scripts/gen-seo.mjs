@@ -1,0 +1,300 @@
+// Generates static, indexable public pages (Arabic) into public/. Run: npm run seo
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { BUILTIN } from '../src/data/services.js'
+import { SCHOOLS } from '../src/data/schools.js'
+import { arCount } from '../src/utils/arPlural.js'
+import { verifiedGuideFees } from '../src/site/settings.js'
+import { isValidHttpsUrl } from '../src/utils/dataValidation.js'
+import { SITE_ORIGIN } from '../src/site/siteOrigin.js'
+import { dmy } from '../src/utils/dateFormat.js'
+
+// Canonical origin for every generated page, the sitemap and robots.txt.
+const ORIGIN = SITE_ORIGIN
+// Stable link to the newest release APK (GitHub redirects to the latest tag).
+const APK_DOWNLOAD = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk'
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const slug = s => String(s.id || '').replace(/[^a-zA-Z0-9-_]/g, '-')
+
+const css = `body{margin:0;font-family:Alexandria,Tahoma,sans-serif;background:#F4F7F6;color:#123F46;line-height:1.9;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:24px 18px}a{color:#0F766E;font-weight:700}nav a{display:inline-block;padding:6px 0}
+h1{font-size:26px;margin:.2em 0}h2{font-size:18px;margin-top:1.4em}li{margin:.3em 0}
+.card{background:#fff;border:1px solid #B9CCC6;border-radius:18px;padding:16px;margin:12px 0}
+.cta{display:inline-block;background:#0F766E;color:#fff;border-radius:14px;padding:10px 22px;text-decoration:none}
+.note{font-size:12px;color:#5b6b6e}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.svc-filter{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #7C8F8C;border-radius:12px;font:inherit;background:Canvas;color:CanvasText;margin:0 0 12px}`
+
+// The push says what the app adds that the page cannot, in one sentence, then the button. Every page
+// carries it, and it closes the page: after the source line and after the disclaimer, never between the
+// numbers and the line that vouches for them. A card wedged there breaks the one association the site
+// is built on, and a download card above the answer reads as an ad on a government service page.
+// Only claims the shipped app delivers today (checked against the released APK v2.10.56):
+// the service data and every other service ship inside the APK, so they work with no connection.
+// The sentence stays fixed rather than growing: the steps truncation that once kept "the complete
+// steps" out of it is fixed in 2.10.56 (the list now renders whole), but the offices directory is
+// still partial - 19 service ids (8 civil, 8 traffic, 3 tax; courts excluded), no phone numbers at
+// all for passport or traffic offices - so the line keeps to what every service page can promise.
+const PUSH_SERVICE = 'في التطبيق باقي الخدمات، وبيشتغل من غير إنترنت.'
+const PUSH_DIRECTORY = 'الدليل هنا بيوصلك للخدمة. التطبيق فيه نفس الخدمات، وبيشتغل من غير إنترنت.'
+const installPush = line => `<div class="card"><strong>حمّل تطبيق رفيق مجاناً</strong><p>${line}</p><a class="cta" href="${APK_DOWNLOAD}" rel="noopener">حمّل التطبيق</a></div>`
+
+function page({ path, title, desc, body, push }) {
+  const url = `${ORIGIN}${path}`
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'ar', isPartOf: { '@type': 'WebSite', name: 'رفيق', url: ORIGIN } }).replace(/</g, '\\u003c')
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} | رفيق</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:image" content="${ORIGIN}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ORIGIN}/og.jpg">
+<link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/site-motion.css"><style>${css}</style><script type="application/ld+json">${ld}</script></head><body><main>
+<nav><a href="/">رفيق</a><a href="/services/">الخدمات الحكومية</a><a href="/transit/">المواصلات</a><a href="/schools/">المدارس</a><a href="/help/">مساعدة</a><a href="/about/">عن رفيق</a></nav>
+${body}
+<p class="note">رفيق تطبيق مصري مستقل وغير رسمي ولا يمثل أي جهة حكومية. راجع المصدر الرسمي دائماً قبل أي إجراء.</p>
+${push === null ? '' : (push || installPush(PUSH_SERVICE))}
+</main><script src="/site-motion.js" defer></script></body></html>`
+}
+
+function write(path, html) {
+  const dir = `public${path}`
+  mkdirSync(dir, { recursive: true })
+  writeFileSync(`${dir}index.html`, html)
+}
+
+const urls = ['/']
+const list = BUILTIN.filter(s => s && s.id && s.name)
+
+const reviewDate = s => s.checkedAt || s.verifiedAt || s.legacyVerifiedAt || ''
+// A date the record states as a fact rather than as the day we read the page: the day the ministry
+// statement was issued, the day a trial window opened, or the day a set of rates or steps was read.
+// It gets its own line so it cannot drift from a field, and so the prose does not have to carry it.
+const dateFacts = s => {
+  const parts = [
+    s.sourceDate ? `البيان الرسمي صادر في ${esc(dmy(s.sourceDate))}` : '',
+    s.effectiveFrom ? `ساري من ${esc(dmy(s.effectiveFrom))}` : '',
+    s.ratesAsOf ? `نسب الاشتراك دي قرأناها في ${esc(dmy(s.ratesAsOf))}` : '',
+    s.stepsAsOf ? `خطوات التسجيل دي قرأناها في ${esc(dmy(s.stepsAsOf))}` : ''
+  ].filter(Boolean)
+  return parts.length ? `\n<p class="note">${parts.join(' · ')}</p>` : ''
+}
+
+// The fees slot states only what the page can stand behind, and never prints "we show no numbers" above
+// numbers it does show. Two cases, in order: a fee the source publishes row by row; then the published
+// figures with the reference they came from. Rows win over feesLine: a single summary sentence prints a
+// figure with nothing to open, which is the one thing this slot exists to prevent. feesLine survives only
+// on pages with no publishable row, where it is the only thing there is, and a page with neither keeps the
+// sentence that says so.
+const publishedFeeRows = s => (Array.isArray(s.fees) ? s.fees : []).filter(f => f && (f.state === 'current' || f.state === 'undated') && String(f.label || '').trim() && String(f.price || '').trim())
+
+// A page whose fees slot already prints the source, the read date and the link does not need the
+// footer to say the same thing a third time; a page whose fees slot carries no provenance keeps it.
+function feesSectionStatesSource(s) {
+  return !verifiedGuideFees(s).length && publishedFeeRows(s).length > 0
+}
+
+function feesSection(s) {
+  const verified = verifiedGuideFees(s)
+  if (verified.length) return `<h2>رسوم لها دليل مستقل</h2><ul>${verified.map(f => `<li>${esc(f.label)}: ${esc(f.price)} · <a href="${esc(f.sourceUrl)}" rel="nofollow noopener">مصدر الرسم</a> · ${esc(f.sourceDate)}</li>`).join('')}</ul>`
+  const all = Array.isArray(s.fees) ? s.fees : []
+  const rows = publishedFeeRows(s)
+  const line = String(s.feesLine || '').trim()
+  if (!rows.length && line) return `<h2>الرسوم</h2><p>${esc(line)}</p>`
+  // A page with no publishable row must not read as "we have nothing": when the app carries figures from a press
+  // report, this page says that, with the report's date, instead of disclaiming the work. The number itself stays
+  // off the public page, because a press figure printed here would read as a tariff.
+  const press = all.filter(f => f && String(f.price || '').trim() && (f.state === 'reported' || f.state === 'unofficial' || f.sourceKind === 'news'))
+  if (!rows.length && press.length) {
+    const dates = [...new Set(press.map(f => String(f.sourceDate || '').trim()).filter(Boolean))].sort()
+    const when = dates.length ? ` بتاريخ ${dates.map(dmy).join(' و')}` : ''
+    return `<h2>الرسوم</h2><p>مفيش أرقام رسمية منشورة على صفحة الجهة. اللي في التطبيق أرقام من تقرير صحفي${when}، ومكتوب عليها إنها غير رسمية، ومش بنعرضها هنا كتعريفة. راجع الجهة الرسمية قبل الدفع.</p>`
+  }
+  if (!rows.length) return '<h2>الرسوم</h2><p>مفيش تعريفة رسمية منشورة على صفحة الجهة، وملناش نعرض أرقام المرجع القديم كأنها أسعار حالية؛ راجع الجهة الرسمية قبل الدفع.</p>'
+  // A row can name the page it was read from. When it does, that page is the one the slot links and the one the
+  // read date belongs to: the record's own review date can be older than the reading of the fee page.
+  const feeSource = rows.map(f => String((f && f.source) || '')).find(u => isValidHttpsUrl(u)) || ''
+  const date = s.feesReadAt || reviewDate(s)
+  const linkUrl = feeSource || s.sourceUrl || s.link
+  const sourceLink = isValidHttpsUrl(linkUrl) ? ` · <a href="${esc(linkUrl)}" rel="nofollow noopener">افتح المصدر</a>` : ''
+  // The source line closes the list instead of opening it: a citation placed above the claim has nothing
+  // to attach to, and in the small grey note style it reads as a condition on the section. It also says
+  // «قرأناه في», not «مسجلة في»: a reader hears the second as "the page was saved that day".
+  const readOn = date ? `، قرأناه في ${esc(dmy(date))}` : ''
+  const basisText = String(s.feesBasis || '').trim()
+  const authority = String(s.source || '').split(':')[0].trim() || String(s.source || '').trim()
+  const feeHost = (() => { try { return feeSource ? ` (${new URL(feeSource).host})` : '' } catch { return '' } })()
+  const provenance = feeSource
+    ? `<p class="note">الأرقام دي من صفحة الجهة الرسمية${esc(feeHost)}${readOn}${sourceLink}</p>`
+    : basisText && rows.every(f => f.state === 'current')
+      ? `<p class="note">الأرقام دي من ${esc(basisText)} على موقع ${esc(authority)}${readOn}${sourceLink}</p>`
+      : `<p class="note">الأرقام دي من صفحة ${esc(String(s.source || '').trim())}${readOn}${sourceLink}</p>`
+  const caveat = rows.some(f => f.state !== 'current')
+    ? 'الأرقام دي منشورة على صفحة الجهة، والصفحة نفسها مش مؤرخة، فاتأكد من الرسم عند الجهة قبل الدفع.'
+    : 'كل الأرقام دي منشورة على الجهة الرسمية، وأي تغيير معلن بعد كده ومش منشور على موقعها مش داخل فيها.'
+  const withheld = all.length > rows.length ? '<p class="note">فيه بنود تانية على الصفحة من غير رقم منشور، فسأل الجهة عنها.</p>' : ''
+  return `<h2>الرسوم</h2><ul>${rows.map(f => `<li>${esc(f.label)}: ${esc(f.price)}</li>`).join('')}</ul>${provenance}<p class="note">${caveat}</p>${withheld}`
+}
+
+for (const s of list) {
+  const p = `/services/${slug(s)}/`
+  const feesHasSource = feesSectionStatesSource(s)
+  const body = `<h1>${esc(s.name)}</h1>
+<p class="note">آخر مراجعة: ${reviewDate(s) ? esc(dmy(reviewDate(s))) : 'مش مسجلة على الصفحة دي'}</p>${dateFacts(s)}
+<p class="card"><strong>مرجع أولي، مش تأكيد حالي:</strong> بعض الأوراق والخطوات من بيانات قديمة أو جزئية. تأكد من الجهة المختصة قبل تجهيز الأوراق أو دفع أي مبلغ. تاريخ إنشاء الصفحة مش تاريخ تحقق جديد من كل بند.</p>
+${s.online ? `<p>${esc(s.online)}</p>` : ''}
+${(s.docs || []).length ? `<h2>الأوراق المطلوبة</h2><ul>${(s.docs || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : `<p>لم تُدرج الجهة الأوراق المطلوبة في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
+${(s.steps || []).length ? `<h2>الخطوات</h2><ol>${(s.steps || []).map(d => `<li>${esc(d)}</li>`).join('')}</ol>` : `<p>لم تُدرج الجهة الخطوات في صفحتها العامة، راجع الخدمة على مصر الرقمية.</p>`}
+${feesSection(s)}
+${s.note ? `<p class="card">${esc(s.note)}</p>` : ''}
+${feesHasSource ? '' : `<p class="note">المصدر: ${esc(s.source || '')}${s.checkedAt || s.verifiedAt ? ` · الأرقام اللي جوه المرجع ممكن تكون أقدم من تاريخ المراجعة اللي فوق` : ''}${isValidHttpsUrl(s.sourceUrl || s.link) ? ` · <a href="${esc(s.sourceUrl || s.link)}" rel="nofollow noopener">افتح المصدر</a>` : ''}</p>`}`
+  write(p, page({ path: p, title: s.name, desc: `مرجع أولي لأوراق وخطوات ${s.name} في مصر. تأكد من المتطلبات والرسوم من الجهة المختصة قبل أي إجراء.`.slice(0, 160), body }))
+  urls.push(p)
+}
+
+write('/services/', page({
+  path: '/services/', title: 'دليل الخدمات الحكومية في مصر',
+  desc: 'مرجع أولي لأوراق وخطوات خدمات مصر: البطاقة، جواز السفر، رخصة القيادة، الفيش، والمزيد. الرسوم والمتطلبات تحتاج تأكيد الجهة المختصة.',
+  body: `<h1>دليل الخدمات الحكومية في مصر</h1>
+${installPush(PUSH_DIRECTORY)}
+<input class="svc-filter" id="svc-filter" type="search" inputmode="search" autocomplete="off" placeholder="فلتر الخدمات بالاسم" aria-label="فلتر الخدمات بالاسم">
+<ul id="svc-list">${list.map(s => `<li><a href="/services/${slug(s)}/">${esc(s.name)}</a></li>`).join('')}</ul>
+<p class="note" id="svc-none" hidden>مفيش خدمة بالاسم ده.</p>
+<script src="/services/filter.js" defer></script>`,
+  push: null
+}))
+urls.push('/services/')
+
+// The About credit line and its link come from src/data/licences.json, so the page
+// and the licences page cannot drift apart.
+const licencesAbout = JSON.parse(readFileSync(new URL('../src/data/licences.json', import.meta.url), 'utf8')).about
+
+// ---------- schools by governorate ----------
+// 8 Dec, Ahmed: the schools page listed nothing. The 64 rows carry an area string that is not uniform — some name
+// the governorate and the district after a middot, some name only a district — so this table folds the ones that
+// name no governorate and everything else splits on the middot. A wrong fold puts a school on the wrong page, so
+// the table is the only place that decides a page and it is short enough to read.
+const AREA_GOV = {
+  '6 أكتوبر / طريق الواحات': 'الجيزة',
+  'أسوان الجديدة': 'أسوان',
+  'الأقصر (طيبة الجديدة)': 'الأقصر',
+  'الأندلس (القاهرة الجديدة)': 'القاهرة',
+  'التجمع الأول / البنفسج': 'القاهرة',
+  'التجمع الخامس': 'القاهرة',
+  'القاهرة الجديدة / التجمع الثالث': 'القاهرة',
+  'القاهرة الجديدة / التجمع الخامس': 'القاهرة',
+  'المريوطية / الهرم': 'الجيزة',
+  'المعادي': 'القاهرة',
+  'المعادي / دجلة': 'القاهرة',
+  'المعادي الجديدة / زهراء المعادي': 'القاهرة',
+  'الياسمين (القاهرة الجديدة)': 'القاهرة',
+  'حدائق أكتوبر / 6 أكتوبر': 'الجيزة',
+}
+// The address of a governorate page. A governorate with no slug here throws instead of getting a made-up URL.
+const GOV_SLUG = {
+  'القاهرة': 'cairo', 'الجيزة': 'giza', 'الإسكندرية': 'alexandria', 'الشرقية': 'sharqia',
+  'الدقهلية': 'daqahlia', 'دمياط': 'damietta', 'المنوفية': 'menoufia', 'الإسماعيلية': 'ismailia',
+  'أسوان': 'aswan', 'مرسى مطروح': 'matrouh', 'كفر الشيخ': 'kafr-elsheikh', 'قنا': 'qena',
+  'سوهاج': 'sohag', 'جنوب سيناء': 'south-sinai', 'بورسعيد': 'portsaid', 'المنيا': 'minya',
+  'الفيوم': 'fayoum', 'أسيوط': 'assiut', 'الأقصر': 'luxor', 'البحيرة': 'beheira',
+  'السويس': 'suez', 'الغربية': 'gharbia', 'القليوبية': 'qalyubia', 'بني سويف': 'beni-suef',
+  'الوادي الجديد': 'new-valley',
+  'شمال سيناء': 'north-sinai', 'البحر الأحمر': 'red-sea',
+}
+const SCHOOL_FORMS = { one: 'مدرسة واحدة', two: 'مدرستان', few: 'مدارس', many: 'مدرسة' }
+// A governorate written short in the data folds into the page that already exists for it.
+const GOV_ALIAS = { 'مطروح': 'مرسى مطروح' }
+const GOV_NAMES = Object.keys(GOV_SLUG).sort((a, b) => b.length - a.length)
+// A governorate named inside a longer area string still wins: دمياط الجديدة is دمياط, أسوان الجديدة is أسوان.
+const govOf = area => {
+  const text = String(area || '').trim()
+  if (AREA_GOV[text]) return AREA_GOV[text]
+  const head = text.split('·')[0].trim()
+  if (GOV_SLUG[head]) return head
+  if (GOV_ALIAS[head]) return GOV_ALIAS[head]
+  const named = GOV_NAMES.find(g => head.startsWith(g)) || GOV_NAMES.find(g => text.includes(g))
+  return named || head
+}
+const slugOf = gov => {
+  const slug = GOV_SLUG[gov]
+  if (!slug) throw new Error('no slug for governorate: ' + gov)
+  return slug
+}
+const govGroups = (() => {
+  const groups = new Map()
+  for (const s of SCHOOLS) {
+    const gov = govOf(s.area)
+    if (!groups.has(gov)) groups.set(gov, [])
+    groups.get(gov).push(s)
+  }
+  return [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'ar'))
+})()
+
+const schoolsIndexSection = () => '<h2>المدارس حسب المحافظة</h2>'
+  + '<p>الدليل مقسوم على صفحات بحسب المحافظة. كل صف على صفحته بيقول مصدره وتاريخ آخر مراجعة ليه، واللي لسه محتاج تأكيد مكتوب إنه كده.</p><ul>'
+  + govGroups.map(([gov, rows]) => `<li><a href="/schools/${slugOf(gov)}/">مدارس ${esc(gov)}</a> — ${esc(arCount(rows.length, SCHOOL_FORMS))}</li>`).join('')
+  + '</ul>'
+
+const hostOf = u => { try { return new URL(u).host.replace(/^www\./, '') } catch { return '' } }
+// A row prints only the fields it has. The source and the review date are on every row: a row that cannot name
+// where it came from says so, rather than reading like a checked fact.
+const schoolRow = s => {
+  const meta = [s.type, s.area].filter(Boolean).map(esc).join(' · ')
+  const src = isValidHttpsUrl(s.sourceUrl)
+    ? `<a href="${esc(s.sourceUrl)}" rel="nofollow noopener">${esc(hostOf(s.sourceUrl))}</a>`
+    : 'مصدر مش منشور'
+  return `<article><h2>${esc(s.name)}</h2>`
+    + (meta ? `<p class="note">${meta}</p>` : '')
+    + (s.address ? `<p>${esc(s.address)}</p>` : '')
+    + (s.fees ? `<p>${esc(s.fees)}</p>` : '')
+    + (s.phone ? `<p class="note">الهاتف: <bdi dir="ltr">${esc(s.phone)}</bdi></p>` : '')
+    + `<p class="note">المصدر: ${src}${s.checkedAt ? ' · آخر مراجعة: ' + esc(dmy(s.checkedAt)) : ' · تاريخ المراجعة مش مسجل'}</p></article>`
+}
+
+const simple = [
+  ['/transit/', 'دليل المواصلات داخل تطبيق رفيق', 'مترو القاهرة والقطار الكهربائي والمونوريل والأتوبيس الترددي والقطارات والسوبر جيت.', '<h1>دليل المواصلات داخل تطبيق رفيق</h1><p>تصفح أدلة المترو والقطار الكهربائي والمونوريل والأتوبيس الترددي، وقراءات قطارات مرتبطة بتاريخها داخل تطبيق رفيق. التغطية والمواعيد والأسعار مش كلها متحققة أو لحظية؛ راجع المشغل قبل السفر.</p>'
+    + '<h2>القسم بيغطي إيه</h2><ul><li>مترو القاهرة: الخطوط ومسار كل خط والمحطات.</li><li>القطار الكهربائي الخفيف (LRT) والمونوريل.</li><li>الأتوبيس الترددي (BRT) والقطارات والسوبر جيت.</li></ul>'
+    + '<h2>تقدر تعمل إيه</h2><p>تفتح الخط اللي بتركبه وتشوف مساره ومحطاته بالترتيب، وتقرا قراءات القطارات المرتبطة بتاريخها، ولو للخط مشغل رسمي تلاقي اللينك بتاعه في مكانه جوه الشاشة.</p>'
+    + '<h2>حدود البيانات</h2><p>المواعيد والأسعار بتتغير، والتغطية مش كاملة: فيه خطوط ومحطات ليها مصادر متحققة وأخرى لسه محتاجة تأكيد، وده مكتوب في مكانه. راجع المشغل قبل السفر، ومصادر القسم وتواريخ مراجعتها في <a href="/official-sources">صفحة المصادر</a>.</p>'
+    + '<p class="note">مصادر وروابط المراجعة وحدود التحقق موجودة في الشاشات ذات الصلة داخل التطبيق.</p>'],
+  ['/schools/', 'دليل المدارس داخل تطبيق رفيق', 'شروط التقديم والتحويل للمدارس داخل تطبيق رفيق.', '<h1>دليل المدارس</h1><p>تصفح دليل المدارس وبوابات التقديم داخل تطبيق رفيق. بعض الحقول لها مصدر مستقل وبعضها لسه محتاج تأكيد، ومش كل مدرسة لها هاتف أو موقع دقيق متحقق.</p>'
+    + '<h2>القسم بيغطي إيه</h2><ul><li>دليل مدارس بأنواعها ومراحلها.</li><li>شروط التقديم والتحويل.</li><li>بوابة التقديم الرسمية اللي بتفتحها، حيث تكون متاحة.</li></ul>'
+    + '<h2>تقدر تعمل إيه</h2><p>تدور على مدرسة، وتشوف شروط التقديم والتحويل المكتوبة عنها، وتفتح بوابة التقديم لو موجودة، وتقرا مصدر كل حقل وتاريخ مراجعته قبل ما تعتمد عليه.</p>'
+    + '<h2>حدود البيانات</h2><p>الدليل مش سجل رسمي شامل، ومش كل مدرسة لها هاتف أو موقع متحقق، وبعض الشروط بتتغير كل سنة. اتأكد من المدرسة أو من البوابة الرسمية قبل التقديم، والمصادر وتواريخ المراجعة في <a href="/official-sources">صفحة المصادر</a>.</p>'
+    + '<p class="note">المصادر تشمل صفحات رسمية وأدلة مرجعية. المصدر والتاريخ وحدود كل حقل موضحين حيث تتوفر الأدلة.</p>'
+    + schoolsIndexSection()],
+  ['/help/', 'مساعدة رفيق', 'أسئلة وإجابات عن استخدام تطبيق رفيق.', '<h1>مساعدة</h1><h2>هل التطبيق مجاني؟</h2><p>نعم، الخدمات الأساسية مجانية، وبرو اختياري وحدود مزاياه موضحة داخل التطبيق.</p><h2>هل مستندات الخزنة ترفع للإنترنت؟</h2><p>لا، صور المستندات تبقى على جهازك. التشفير مرتبط بتفعيل قفل الخزنة برقم سري؛ بعض الملفات القديمة غير المقفلة قد تكون محفوظة من غير تشفير.</p><h2>كيف أبلغ عن معلومة خاطئة؟</h2><p>من داخل التطبيق عبر «تواصل معنا».</p>'
+    + '<h2>هل رفيق تطبيق حكومي؟</h2><p>لأ. رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. المصادر وتواريخ المراجعة بتظهر حيث تتوفر، وفيه بيانات لسه محتاجة تحقق، فاتأكد من المصدر الرسمي قبل أي إجراء.</p>'
+    + '<h2>أنزّله إزاي على أندرويد؟</h2><p>اضغط «حمّل التطبيق»، افتح الملف بعد ما يخلص، ولو الموبايل سألك اسمح بالتثبيت من المتصفح، وبعدين «تثبيت». التحديثات الجاية بتوصلك من جوه التطبيق، والخطوات بالتفصيل في <a href="/install">صفحة التثبيت</a>.</p>'
+    + '<h2>بيشتغل من غير نت؟</h2><p>صفحات المصحف المحفوظة والخزنة متاحين من غير نت. المساعد الذكي وتحديث الأسعار محتاجين نت.</p>'
+    + '<h2>بياناتي في أمان؟</h2><p>صور الخزنة بتتحفظ على جهازك ومش بتترفع. محادثات المساعد بتتحفظ، فمتكتبش فيها بيانات حساسة. تقدر تحذف حسابك من التطبيق، وسجلات المعاملات والتدقيق ليها استثناءات موضحة في <a href="/privacy">سياسة الخصوصية</a>.</p>'
+    + '<p><a href="/privacy">الخصوصية</a> · <a href="/delete-account">حذف الحساب وحدوده</a> · <a href="/install">خطوات التثبيت</a></p>'],
+  ['/about/', 'عن رفيق', 'رفيق تطبيق مصري مستقل يجمع الخدمات الحكومية والمواصلات والعبادات في مكان واحد.', '<h1>عن رفيق</h1><p>رفيق تطبيق مجاني يساعدك في الخدمات الحكومية والمواصلات والمصحف. معاك في كل خطوة.</p>'
+    + '<h2>رفيق فيه إيه</h2><ul><li><a href="/services/">الخدمات الحكومية</a>: ورق المصالح وخطواتها ورسومها، ولكل خدمة صفحة بمصادرها.</li><li><a href="/transit/">المواصلات</a>: المترو والقطار الكهربائي والمونوريل والأتوبيس الترددي والقطارات.</li><li><a href="/schools/">المدارس</a>: دليل المدارس وشروط التقديم والتحويل.</li></ul><p>وفي التطبيق كمان المصحف أوفلاين ومواقيت الصلاة والخزنة المحلية.</p>'
+    + '<h2>مين بيقف وراه</h2><p>رفيق تطبيق مصري مستقل، مش تابع لأي جهة حكومية ومش بيمثلها. الخدمات الأساسية مجانية، وفيه برو اختياري حدوده موضحة جوه التطبيق.</p>'
+    + '<h2>البيانات منين</h2><p>كل حقل له مصدر وتاريخ مراجعة حيث تتوفر الأدلة، واللي لسه محتاج تأكيد مكتوب إنه كده. المصادر كلها في <a href="/official-sources">صفحة المصادر</a>، والتراخيص والنسب في <a href="' + licencesAbout.page + '/">صفحة التراخيص</a>.</p>'
+    + '<h2>لو لقيت حاجة غلط</h2><p>من داخل التطبيق عبر «تواصل معنا»، أو من <a href="/help/">صفحة المساعدة</a>.</p>']
+]
+for (const [path, title, desc, body] of simple) { write(path, page({ path, title, desc, body })); urls.push(path) }
+// One page per governorate, each row carrying its own source and its own review date.
+for (const [gov, rows] of govGroups) {
+  const path = `/schools/${slugOf(gov)}/`
+  const dates = rows.map(s => s.checkedAt).filter(Boolean).sort()
+  const newest = dates.length ? dates[dates.length - 1] : ''
+  write(path, page({
+    path,
+    title: `مدارس ${gov}`,
+    desc: `دليل مدارس ${gov}: ${arCount(rows.length, SCHOOL_FORMS)}، بالنوع والعنوان ومصدر كل صف وتاريخ مراجعته.`,
+    body: `<h1>مدارس ${esc(gov)}</h1>`
+      + `<p>${esc(arCount(rows.length, SCHOOL_FORMS))} في دليل رفيق. كل صف بيقول مصدره وتاريخ آخر مراجعة ليه، واللي لسه محتاج تأكيد مكتوب إنه كده.</p>`
+      + (newest ? `<p class="note">أحدث مراجعة على الصفحة دي: ${esc(dmy(newest))}</p>` : '')
+      + '<p class="note">دي نسخة من الدليل المدمج جوه تطبيق رفيق. الدليل مش سجل رسمي شامل، وبعض الشروط بتتغير كل سنة، فاتأكد من المدرسة أو من البوابة الرسمية قبل التقديم.</p>'
+      + rows.map(schoolRow).join('')
+      + '<p><a href="/schools/">كل المحافظات</a> · <a href="/official-sources">المصادر وتواريخ المراجعة</a></p>'
+  }))
+  urls.push(path)
+}
+// Pages Play Console and users link to; they are static HTML in public/.
+// Pages serves the extensionless path with 200 and 308s the .html form, so the sitemap
+// must list the URL that answers 200.
+urls.push('/privacy', '/delete-account')
+
+// No <lastmod>: every page is regenerated on each build, so a lastmod that always says
+// "today" is an unreliable signal and Google may ignore it.
+writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${ORIGIN}${u}</loc></url>`).join('\n')}\n</urlset>\n`)
+writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`)
+console.log('pages:', urls.length)

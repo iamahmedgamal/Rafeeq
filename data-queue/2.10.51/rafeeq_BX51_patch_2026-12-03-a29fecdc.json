@@ -1,0 +1,106 @@
+{
+ "batch": "BX51",
+ "generated": "2026-12-03",
+ "scope": "S.C. Johnson and Estee Lauder Companies brands sold in Egypt (YES, registered Israeli subsidiary / own Israeli operations)",
+ "rows": [
+  {
+   "id": "BX51-001",
+   "name": "Mr Muscle (Egypt)",
+   "bo": "yes",
+   "owner": "S.C. Johnson & Son",
+   "sources": [
+    "https://www.israel.com/companies/513650507",
+    "https://en.checkid.co.il/company/S.C.+JOHNSON+ISRAEL+LTD-0O3ejb1-513650507",
+    "https://www.carrefouregypt.com/mafegy/en/multi-purpose-cleaner/mr-muscle-mpc-glade-floral1l/p/403121"
+   ],
+   "note": "S.C. Johnson Israel Ltd, registered Israeli company no. 513650507 (israel.com + checkid). Mr Muscle sold at Carrefour Egypt."
+  },
+  {
+   "id": "BX51-002",
+   "name": "Glade (Egypt)",
+   "bo": "yes",
+   "owner": "S.C. Johnson & Son",
+   "sources": ["https://www.israel.com/companies/513650507", "https://www.jumia.com.eg/ar/glade/"],
+   "note": "SCJ basis as BX51-001; Glade sold at Jumia Egypt."
+  },
+  {
+   "id": "BX51-003",
+   "name": "Pledge (Egypt)",
+   "bo": "yes",
+   "owner": "S.C. Johnson & Son",
+   "sources": ["https://www.israel.com/companies/513650507", "https://www.jumia.com.eg/pledge/"],
+   "note": "SCJ basis as BX51-001; Pledge sold at Jumia Egypt."
+  },
+  {
+   "id": "BX51-004",
+   "name": "Baygon (Egypt)",
+   "bo": "yes",
+   "owner": "S.C. Johnson & Son",
+   "sources": [
+    "https://www.israel.com/companies/513650507",
+    "https://www.carrefouregypt.com/mafegy/en/insect-killer-spray-repellents/baygon-crawling-insect-kill-300m/p/4155",
+    "https://www.carrefouregypt.com/mafegy/en/insect-killer-spray-repellents/baygon-crawling-insect-kill-400m/p/4159"
+   ],
+   "note": "SCJ basis as BX51-001; Baygon SKUs at Carrefour Egypt."
+  },
+  {
+   "id": "BX51-005",
+   "name": "Raid (Egypt)",
+   "bo": "yes",
+   "owner": "S.C. Johnson & Son",
+   "sources": ["https://www.israel.com/companies/513650507", "https://www.jumia.com.eg/ar/pest-control-repellents/raid/"],
+   "note": "SCJ basis as BX51-001; Raid sold at Jumia Egypt."
+  },
+  {
+   "id": "BX51-006",
+   "name": "Estee Lauder (Egypt)",
+   "bo": "yes",
+   "owner": "The Estee Lauder Companies Inc.",
+   "sources": [
+    "https://www.esteelauder.co.il/corp_info",
+    "https://www.esteelauder.co.il/regulations",
+    "https://www.noon.com/egypt-en/estee_lauder/"
+   ],
+   "note": "Estee Lauder's own Israeli site (esteelauder.co.il) corporate-information page names Estee Lauder Israel at 4 HaNechoshet St, Or Towers, Tel Aviv: own Israeli operations. Sold in Egypt at Noon Egypt."
+  },
+  {
+   "id": "BX51-007",
+   "name": "MAC Cosmetics (Egypt)",
+   "bo": "yes",
+   "owner": "The Estee Lauder Companies Inc.",
+   "sources": [
+    "https://www.esteelauder.co.il/corp_info",
+    "https://www.mallofegypt.com/en/stores/mac"
+   ],
+   "note": "Estee Lauder basis as BX51-006. MAC has physical stores in Egypt (Mall of Egypt store directory)."
+  },
+  {
+   "id": "BX51-008",
+   "name": "Clinique (Egypt)",
+   "bo": "yes",
+   "owner": "The Estee Lauder Companies Inc.",
+   "sources": [
+    "https://www.esteelauder.co.il/corp_info",
+    "https://www.noon.com/egypt-en/beauty/skin-care-16813/clinique/",
+    "https://www.faces.eg/en/brands/clinique-skincare"
+   ],
+   "note": "Estee Lauder basis as BX51-006; Clinique sold at Noon Egypt and Faces Egypt."
+  },
+  {
+   "id": "BX51-009",
+   "name": "Bobbi Brown (Egypt)",
+   "bo": "yes",
+   "owner": "The Estee Lauder Companies Inc.",
+   "sources": [
+    "https://www.esteelauder.co.il/corp_info",
+    "https://www.noon.com/egypt-en/vitamin-enriched-face-base-beige/N37564539A/p/"
+   ],
+   "note": "Estee Lauder basis as BX51-006; Bobbi Brown SKUs at Noon Egypt."
+  }
+ ],
+ "not_ruled": [],
+ "flags": [
+  "S.C. Johnson verified at registry grade (S.C. Johnson Israel Ltd, 513650507). Estee Lauder verified via its own Israeli corporate site (own operations); registry number not retrieved, same evidence class as BX44-003 Bepanthen.",
+  "Other Estee Lauder Companies lines possibly in Egypt (La Mer, Jo Malone, Tom Ford Beauty) not checked this pass; same parent, can be added on request."
+ ]
+}

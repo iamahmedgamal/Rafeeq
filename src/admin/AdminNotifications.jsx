@@ -1,0 +1,163 @@
+// The copy a person reads in their inbox, edited from the panel instead of from a release.
+//
+// Nothing here sends anything. A change lands on the next message of that kind, and the code string stays the floor:
+// a template nobody touched, or one whose stored row stops validating, still goes out with the text in the repo.
+import { useEffect, useState } from 'react'
+import { adminApi } from './api'
+import { Button, Card, Field, PageHeader, inputCls, textareaCls } from './ui'
+import { NOTIFICATION_TEMPLATES, renderNotification, validNotificationTemplate } from '../utils/notificationTemplates.js'
+
+const same = (a, b) => JSON.stringify(a || null) === JSON.stringify(b || null)
+
+export default function AdminNotifications() {
+  const [loadState, setLoadState] = useState('loading')
+  const [stored, setStored] = useState({})
+  const [revision, setRevision] = useState(null)
+  const [drafts, setDrafts] = useState({})
+  const [review, setReview] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
+
+  const load = async () => {
+    setLoadState('loading'); setError('')
+    const result = await adminApi('/api/account', { action: 'notification_templates_read' })
+    if (!result.ok) {
+      setLoadState('error')
+      setError(result.error || 'النصوص مش مقروءة من الخادم.')
+      return
+    }
+    setStored(result.templates || {})
+    setRevision(result.revision || null)
+    setDrafts({})
+    setReview(null)
+    setLoadState('ready')
+  }
+  useEffect(() => { load() }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const valueOf = key => (drafts[key] !== undefined ? drafts[key] : (stored[key] || null))
+  const codeOf = key => NOTIFICATION_TEMPLATES.find(t => t.key === key)
+  const edit = (key, field, text) => {
+    setMessage(''); setReview(null)
+    setDrafts(current => {
+      const tpl = codeOf(key)
+      const base = valueOf(key) || { title: tpl.title, body: tpl.body }
+      return { ...current, [key]: { ...base, [field]: text } }
+    })
+  }
+  const backToCode = key => { setMessage(''); setReview(null); setDrafts(current => ({ ...current, [key]: null })) }
+
+  const changed = NOTIFICATION_TEMPLATES.filter(t => !same(valueOf(t.key), stored[t.key] || null))
+
+  const startReview = () => {
+    setError(''); setMessage('')
+    const next = {}
+    for (const tpl of NOTIFICATION_TEMPLATES) {
+      const value = valueOf(tpl.key)
+      if (!value) continue
+      const checked = validNotificationTemplate(tpl.key, value)
+      if (!checked.ok) { setError(checked.error); return }
+      next[tpl.key] = checked.value
+    }
+    setReview({ templates: next })
+  }
+
+  const confirm = async () => {
+    if (!review || busy) return
+    setBusy(true); setError('')
+    const result = await adminApi('/api/account', { action: 'notification_templates_save', templates: review.templates, confirmed: true, baseRevision: revision })
+    setBusy(false)
+    if (!result.ok) { setError(result.error || 'الحفظ ما اتأكدش.'); return }
+    setStored(result.templates || {})
+    setRevision(result.revision || null)
+    setDrafts({})
+    setReview(null)
+    setMessage('اتحفظت النصوص. الرسائل الجديدة هتستخدمها.')
+  }
+
+  return (
+    <div className="space-y-4">
+      <PageHeader title="نصوص الرسائل" subtitle="النص اللي المستخدم بيقراه في صندوقه. لو مفيش نص محفوظ، بيتبعت نص الكود زي ما هو." />
+      {loadState === 'loading' && <p role="status" className="text-sm text-slate-500 dark:text-slate-400">لسه ما اتقرأش: نصوص الرسائل.</p>}
+      {loadState === 'error' && (
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          <p>{error}</p>
+          <p className="mt-1">مفيش نص مقروء، فمش هقدر أوريك المحفوظ. الرسائل نفسها بتتبعت بنص الكود لحد ما القراءة ترجع.</p>
+          <Button size="sm" className="mt-2" onClick={load}>جرّب القراءة تاني</Button>
+        </div>
+      )}
+      {error && loadState !== 'error' && <p role="alert" className="rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm text-rose-900">{error}</p>}
+      {message && <p role="status" className="rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-sm text-emerald-900">{message}</p>}
+
+      {review && (
+        <Card title="مراجعة قبل الحفظ" subtitle="ده اللي هيوصل فعلاً بعد الحفظ، بمتغيرات تجريبية مكان القيم الحقيقية.">
+          <div className="space-y-3">
+            {Object.entries(review.templates).map(([key, value]) => {
+              const tpl = codeOf(key)
+              const preview = renderNotification(key, tpl.params, { [key]: value })
+              return (
+                <div key={key} className="rounded-xl border border-line p-3 dark:border-night-line">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{tpl.label}</p>
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مثال</span>
+                  </div>
+                  <p className="mt-1 font-semibold">{preview.title}</p>
+                  <p className="text-sm">{preview.body}</p>
+                </div>
+              )
+            })}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button variant="primary" disabled={busy} onClick={confirm}>{busy ? 'بيتحفظ…' : 'تأكيد الحفظ'}</Button>
+            <Button disabled={busy} onClick={() => setReview(null)}>رجوع للتعديل</Button>
+          </div>
+        </Card>
+      )}
+
+      {loadState === 'ready' && !changed.length && !review && (
+        <p className="rounded-xl border border-line p-3 text-sm text-slate-600 dark:border-night-line dark:text-slate-300">
+          {Object.keys(stored).length ? 'مفيش تعديل لسه محتاج حفظ.' : 'كل الرسائل بتروح بنص الكود دلوقتي، ومفيش نص مخصص محفوظ.'}
+        </p>
+      )}
+
+      {loadState === 'ready' && NOTIFICATION_TEMPLATES.map(tpl => {
+        const value = valueOf(tpl.key) || { title: tpl.title, body: tpl.body }
+        const preview = renderNotification(tpl.key, tpl.params, valueOf(tpl.key) ? { [tpl.key]: value } : null)
+        const isCustom = !!stored[tpl.key]
+        return (
+          <Card key={tpl.key} title={tpl.label} subtitle={tpl.where} actions={isCustom ? <Button size="sm" onClick={() => backToCode(tpl.key)}>رجّع نص الكود</Button> : null}>
+            <div className="grid gap-3 md:grid-cols-2">
+              <Field label="العنوان" hint={`${value.title.length} حرف`}>
+                <input className={inputCls} value={value.title} onChange={event => edit(tpl.key, 'title', event.target.value)} placeholder={tpl.title} />
+              </Field>
+              <Field label="النص" hint={`${value.body.length} حرف`}>
+                <textarea className={textareaCls} rows={3} value={value.body} onChange={event => edit(tpl.key, 'body', event.target.value)} placeholder={tpl.body} />
+              </Field>
+            </div>
+            <div className="mt-3 rounded-xl border border-line p-3 text-sm dark:border-night-line">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400">{isCustom ? 'هيوصل كده (نص مخصص):' : 'هيوصل كده (نص الكود):'}</p>
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">مثال</span>
+              </div>
+              <p className="mt-1 font-semibold">{preview.title}</p>
+              <p>{preview.body}</p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">القيم اللي جوه الأقواس مثال للتوضيح، مش بيانات مستخدم حقيقي.</p>
+            </div>
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              {`المتغيرات المتاحة: ${Object.keys(tpl.params).map(name => `{${name}}`).join(' ')} · لازم يفضل فيها ${tpl.required.map(name => `{${name}}`).join(' ')}`}
+            </p>
+          </Card>
+        )
+      })}
+
+      {loadState === 'ready' && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line p-3 dark:border-night-line">
+          <p className="text-sm text-slate-600 dark:text-slate-300">الحفظ بيغيّر الرسائل الجديدة بس. اللي اتبعت مش بيتغير.</p>
+          <Button variant="primary" disabled={busy || !changed.length} onClick={startReview}>
+            {`راجع وأكّد الحفظ${changed.length ? ` (${changed.length})` : ''}`}
+          </Button>
+        </div>
+      )}
+    </div>
+  )
+}

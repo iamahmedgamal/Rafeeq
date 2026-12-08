@@ -1,0 +1,5 @@
+# r299 automation history scope and gate
+
+Optional all-ID25pages/26lookahead includes missingexecutedAt. Dated mode retained. Timestamp values safely displayed, providerID authoritative. Readlock/revision/unmount, failed-switch keeps scope/rows/cursor, explicit retry repeats failed request, refresh keeps scope. No job executed, scheduling/policy/source verification unchanged.
+Actual73fixture: denied first scope switch retaineddated, retryall25/50/deniedretain50/retry73end, undatedtail visible, refresh25all. Timestamp-object render absent.320pixels inspected, explanation contrast corrected/rebuilt/rechecked.
+Exact final source gate977regular/98rules/lint/productionbuild/zeroProdVulns passed. Exact emulator build passed73automation and87price affected lifecycle reruns,31desktopmobile firstview compatibility. Montage overview inspected. Sequential reuse of auth seed failed due existing test account, isolated clean emulator reruns passed; not an app failure. Public55unchanged/not rerun. No deployment, production3513d8b unchanged. Score69.05 and broad outcome open.

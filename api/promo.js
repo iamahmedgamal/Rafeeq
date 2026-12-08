@@ -1,0 +1,488 @@
+import {paymentStatusMatches} from '../src/admin/paymentStatusReview.js'
+import { grantRenewalGrace } from '../server/_renewalGrace.js'
+import { submitPaymentReply } from '../server/_paymentReply.js'
+import { randomUUID } from 'node:crypto'
+import { PLAY_SCOPE, acknowledgePlaySubscription, allowedPlayProducts, cleanPlayToken, entitlementFromSubscriptionV2, fetchPlaySubscription, mergedExpiry, playTokenId } from '../server/_playVerify.js'
+import { isReceiptImage, isReceiptPdf } from '../src/utils/receiptImage.js'
+import { getProPlans } from '../src/utils/planPricing.js'
+import { savePaymentSubmission } from '../server/_paymentSubmission.js'
+import { reviewPayment } from '../server/_paymentReview.js'
+import { updatePromoStatus } from '../server/_promoStatus.js'
+import { applyCors } from '../server/_cors.js'
+import { requireStaff } from '../server/_auth.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsDoc, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
+
+// A code that activates Pro is the same entitlement as approving a payment, so minting one is the owner's call,
+// and a long code is a decision, not a keystroke: anything past the cap needs the owner to confirm it explicitly.
+export const PROMO_MAX_DAYS = 90
+
+export function promoDaysGuard(days, ownerConfirmed, what = 'الكود') {
+  if (!Number.isInteger(days) || days < 1 || days > 365) return 'المدة لازم تكون بين 1 و365 يوم.'
+  if (days > PROMO_MAX_DAYS && ownerConfirmed !== true) return `أقصى مدة ${what} من غير تأكيد إضافي ${PROMO_MAX_DAYS} يوم. الأطول محتاج تأكيد المالك صريح.`
+  return ''
+}
+
+export const RATE_WINDOW_MS = 15000
+export const HOURLY_WINDOW_MS = 3600000
+export const HOURLY_MAX_ATTEMPTS = 12
+
+export function cleanCode(c) {
+  return String(c || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '')
+}
+
+export function evaluatePromoRateLimit(record, nowMs = Date.now()) {
+  if (!record) {
+    return { allowed: true, nextWindowStart: nowMs, nextCount: 1 }
+  }
+  const lastAttemptMs = Number(record.lastAttemptMs || 0)
+  if (nowMs - lastAttemptMs < RATE_WINDOW_MS) {
+    return {
+      allowed: false,
+      reason: 'cooldown',
+      retryAfterSec: Math.ceil((RATE_WINDOW_MS - (nowMs - lastAttemptMs)) / 1000)
+    }
+  }
+  const windowStart = Number(record.windowStart || 0)
+  const inWindow = nowMs - windowStart < HOURLY_WINDOW_MS
+  const currentCount = inWindow ? Number(record.count || 0) : 0
+  if (currentCount >= HOURLY_MAX_ATTEMPTS) {
+    return {
+      allowed: false,
+      reason: 'hourly_cap',
+      retryAfterSec: Math.ceil((HOURLY_WINDOW_MS - (nowMs - windowStart)) / 1000)
+    }
+  }
+  return {
+    allowed: true,
+    nextWindowStart: inWindow ? windowStart : nowMs,
+    nextCount: currentCount + 1
+  }
+}
+
+async function syncUserFamiliesPro(base, fsHeaders, uid, newExpIso, expectedPrevious='') {
+  try {
+    const fq = await fetch(`${base}:runQuery`, {
+      method: 'POST',
+      headers: fsHeaders,
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'families' }],
+          where: { fieldFilter: { field: { fieldPath: 'memberUids' }, op: 'ARRAY_CONTAINS', value: { stringValue: uid } } },
+          limit: 5
+        }
+      })
+    })
+    if (!fq.ok) return
+    const rows = await fq.json()
+    for (const row of rows) {
+      if (!row?.document?.name) continue
+      const family = fromFsDoc(row.document)
+      if (family.ownerUid!==uid) continue
+      if (expectedPrevious ? family.proExpiresAt!==expectedPrevious : Date.parse(family.proExpiresAt)>=Date.parse(newExpIso)) continue
+      const write = partialUpdateWrite(row.document.name, {
+        proExpiresAt: newExpIso,
+        proUpdatedAt: new Date().toISOString()
+      }, { updateTime: row.document.updateTime })
+      await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [write] }) }).catch(() => {})
+    }
+  } catch {}
+}
+
+export default async function handler(req, res) {
+  if (applyCors(req, res, 'GET, POST, OPTIONS')) return
+  if (req.method === 'OPTIONS') return res.status(204).end()
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
+  const sa = getServiceAccount()
+  if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })
+
+  const { action } = req.body || {}
+  const base = `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)/documents`
+
+  try {
+    const accessToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/datastore'])
+    const fsHeaders = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' }
+
+    if (action === 'play_verify') {
+      const user = await verifyUserToken(req)
+      if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+      if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول', code: 'login_required' })
+      const purchaseToken = cleanPlayToken(req.body.purchaseToken)
+      if (!purchaseToken) return res.status(400).json({ error: 'بيانات الشراء غير صحيحة' })
+      const playSa = process.env.PLAY_SERVICE_ACCOUNT_JSON ? JSON.parse(process.env.PLAY_SERVICE_ACCOUNT_JSON) : sa
+      const playAccess = await getGoogleAccessToken(playSa, [PLAY_SCOPE])
+      const got = await fetchPlaySubscription(purchaseToken, playAccess)
+      if (got.error) return res.status(got.error === 404 || got.error === 410 ? 404 : 503).json({ error: 'تعذر التأكد من الاشتراك من جوجل بلاي. جرّب بعد شوية.' })
+      const ent = entitlementFromSubscriptionV2(got.data, allowedPlayProducts())
+      if (!ent.ok) return res.status(400).json({ error: 'الاشتراك مش فعّال حالياً على جوجل بلاي', reason: ent.reason })
+      const nowIso = new Date().toISOString()
+      const tokId = playTokenId(purchaseToken)
+      const tokRes = await fetch(`${base}/playPurchases/${tokId}`, { headers: fsHeaders })
+      const tokDoc = tokRes.ok ? await tokRes.json() : null
+      if (tokDoc && fromFsDoc(tokDoc).uid !== user.uid) return res.status(409).json({ error: 'الاشتراك ده مربوط بحساب تاني' })
+      const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
+      const subDoc = subRes.ok ? await subRes.json() : null
+      const curSub = subDoc ? fromFsDoc(subDoc) : null
+      const expiresAt = mergedExpiry(ent.expiresAt, curSub)
+      const startsAt = (curSub?.tier === 'pro' && curSub.startsAt) || ent.startsAt || nowIso
+      const docBase = `projects/${sa.project_id}/databases/(default)/documents`
+      const commit = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes: [
+        { currentDocument: tokDoc ? { updateTime: tokDoc.updateTime } : { exists: false }, update: { name: `${docBase}/playPurchases/${tokId}`, fields: toFsDoc({ uid: user.uid, productId: ent.productId, lastVerifiedAt: nowIso, state: ent.state }) } },
+        { currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false }, update: { name: `${docBase}/subscriptions/${user.uid}`, fields: { uid: toFsValue(user.uid), email: toFsValue(user.email), tier: toFsValue('pro'), packageName: toFsValue('Pro'), status: toFsValue('active'), startsAt: toFsValue(startsAt), expiresAt: toFsValue(expiresAt), source: toFsValue('google_play'), playProductId: toFsValue(ent.productId), updatedAt: toFsValue(nowIso) } } },
+        partialUpdateWrite(`${docBase}/communityProfiles/${user.uid}`, { isPro: true, proAppearanceUntil: expiresAt })
+      ] }) })
+      if (!commit.ok) return res.status(409).json({ error: 'تعذر تفعيل الاشتراك، حاول مرة أخرى' })
+      if (ent.needsAck) await acknowledgePlaySubscription(ent.productId, purchaseToken, playAccess).catch(() => false)
+      return res.status(200).json({ ok: true, tier: 'pro', packageName: 'Pro', startsAt, expiresAt, source: 'google_play' })
+    }
+
+    if (action === 'redeem') {
+      const user = await verifyUserToken(req)
+      if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+      // Anonymous sessions are unlimited and free, so they would bypass the per-account attempt limit.
+      if (user.isAnonymous || !user.email) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول عشان تفعّل الكود', code: 'login_required' })
+      const now = Date.now()
+      const nowIso = new Date(now).toISOString()
+
+      // Persistent Firestore-backed rate limiting across serverless instances
+      const rlId = `promo_${user.uid}`
+      const rlRes = await fetch(`${base}/rateLimits/${encodeURIComponent(rlId)}`, { headers: fsHeaders })
+      const rlRaw = rlRes.ok ? await rlRes.json() : null
+      const rlRecord = rlRaw ? fromFsDoc(rlRaw) : null
+      const rlEval = evaluatePromoRateLimit(rlRecord, now)
+      if (!rlEval.allowed) {
+        return res.status(429).json({
+          error: rlEval.reason === 'hourly_cap'
+            ? 'تم تجاوز الحد الأقصى لمحاولات تفعيل الأكواد، حاول لاحقاً'
+            : 'محاولات سريعة جداً، انتظر ثواني وحاول تاني',
+          retryAfterSec: rlEval.retryAfterSec
+        })
+      }
+
+      // Atomic: two parallel requests cannot both pass the same window (precondition on the read version).
+      const rlCommit = await fetch(`${base}:commit`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({
+          writes: [{
+            currentDocument: rlRaw?.updateTime ? { updateTime: rlRaw.updateTime } : { exists: false },
+            update: {
+              name: `projects/${sa.project_id}/databases/(default)/documents/rateLimits/${rlId}`,
+              fields: toFsDoc({ uid: user.uid, windowStart: rlEval.nextWindowStart, count: rlEval.nextCount, lastAttemptMs: now, updatedAt: nowIso })
+            }
+          }]
+        })
+      })
+      if (!rlCommit.ok) return res.status(429).json({ error: 'محاولات متزامنة سريعة، انتظر لحظة وجرّب تاني' })
+
+      const code = cleanCode(req.body.code)
+      if (code.length < 4 || code.length > 32) return res.status(400).json({ error: 'صيغة الكود غير صحيحة' })
+
+      const promoRes = await fetch(`${base}/promoCodes/${encodeURIComponent(code)}`, { headers: fsHeaders })
+      if (!promoRes.ok) return res.status(404).json({ error: 'كود الخصم غير موجود' })
+      const promoDoc = await promoRes.json()
+      const promo = fromFsDoc(promoDoc)
+
+      if (promo.reservedForUid && promo.reservedForUid !== user.uid) return res.status(404).json({ error: 'كود الخصم غير موجود' })
+      if (!promo.active || promo.paused || promo.revoked) return res.status(400).json({ error: 'هذا الكود متوقف حالياً' })
+      if (promo.startsAt && new Date(promo.startsAt).getTime() > now) return res.status(400).json({ error: 'الكود لم يبدأ تفعيله بعد' })
+      if (promo.expiresAt && new Date(promo.expiresAt).getTime() < now) return res.status(400).json({ error: 'انتهت صلاحية هذا الكود' })
+      if ((promo.usedCount || 0) >= (promo.maxUses || 1)) return res.status(400).json({ error: 'تم استنفاد الحد الأقصى لاستخدام الكود' })
+
+      const redId = `${code}_${user.uid}`
+      const redCheck = await fetch(`${base}/promoRedemptions/${encodeURIComponent(redId)}`, { headers: fsHeaders })
+      if (redCheck.ok) return res.status(400).json({ error: 'لقد استخدمت هذا الكود من قبل' })
+
+      const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك الحالي' })
+      const subDoc = subRes.ok ? await subRes.json() : null
+      const curSub = subDoc ? fromFsDoc(subDoc) : null
+      const days = Math.max(1, Number(promo.durationDays || 30))
+      const active = curSub?.tier === 'pro' && curSub.status === 'active' && Date.parse(curSub.expiresAt) > now
+      const baseStart = active ? Date.parse(curSub.expiresAt) : now
+      const startsAt = (active && curSub.startsAt) || nowIso
+      const expiresAt = new Date(baseStart + days * 86400000).toISOString()
+
+      const commitBody = {
+        writes: [
+          partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/promoCodes/${code}`, { usedCount: (promo.usedCount || 0) + 1 }, { updateTime: promoDoc.updateTime }),
+          {
+            currentDocument: { exists: false },
+            update: {
+              name: `projects/${sa.project_id}/databases/(default)/documents/promoRedemptions/${redId}`,
+              fields: {
+                code: toFsValue(code),
+                uid: toFsValue(user.uid),
+                email: toFsValue(user.email),
+                packageName: toFsValue(promo.packageName || 'Pro'),
+                durationDays: toFsValue(days),
+                redeemedAt: toFsValue(nowIso)
+              }
+            }
+          },
+          {
+            currentDocument: subDoc ? { updateTime: subDoc.updateTime } : { exists: false },
+            update: {
+              name: `projects/${sa.project_id}/databases/(default)/documents/subscriptions/${user.uid}`,
+              fields: {
+                uid: toFsValue(user.uid),
+                email: toFsValue(user.email),
+                tier: toFsValue('pro'),
+                packageName: toFsValue(promo.packageName || 'Pro'),
+                status: toFsValue('active'),
+                startsAt: toFsValue(startsAt),
+                expiresAt: toFsValue(expiresAt),
+                lastCode: toFsValue(code),
+                updatedAt: toFsValue(nowIso)
+              }
+            }
+          },
+          partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/communityProfiles/${user.uid}`,{isPro:true,proAppearanceUntil:expiresAt})
+        ]
+      }
+
+      const commitRes = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify(commitBody) })
+      if (!commitRes.ok) return res.status(409).json({ error: 'تعذر تفعيل الكود، حاول مرة أخرى' })
+      await fetch(`${base}/proAuditLogs`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ fields: { action: { stringValue: 'redeem' }, uid: { stringValue: String(user.uid) }, at: { stringValue: new Date().toISOString() } } }) }).catch(() => {})
+    return res.status(200).json({ ok: true, tier: 'pro', packageName: promo.packageName || 'Pro', startsAt, expiresAt })
+    }
+
+    if(action==='reply_payment_request'){
+      const user=await verifyUserToken(req)
+      if(!user?.emailVerified||user.isAnonymous)return res.status(401).json({error:'سجّل الدخول بحساب ببريد مؤكد.'})
+      const result=await submitPaymentReply({base,root:`projects/${sa.project_id}/databases/(default)/documents`,headers:fsHeaders,uid:user.uid,body:req.body})
+      return res.status(result.status).json(result.error?{error:result.error}:{ok:true,duplicate:Boolean(result.duplicate)})
+    }
+
+    if (action === 'submit_payment_proof') {
+      const user = await verifyUserToken(req)
+      if (!user) return res.status(401).json({ error: 'يجب تسجيل الدخول أولاً' })
+      if (user.isAnonymous || !user.email || !user.emailVerified) return res.status(403).json({ error: 'سجّل الدخول بحساب جوجل الأول لإرسال إثبات الدفع' })
+      const { days, method, amount, payerAccount = '', receiptData = '', submissionId = '' } = req.body || {}
+      const pricesRes = await fetch(`${base}/settings/pricing`, { headers: fsHeaders })
+      if (!pricesRes.ok) {
+        return res.status(pricesRes.status === 404 ? 409 : 503).json({ error: 'خطط الدفع غير متاحة حالياً' })
+      }
+      const pricing = fromFsDoc(await pricesRes.json())
+      if (pricing.showPlans !== true) return res.status(409).json({ error: 'خطط الدفع غير متاحة حالياً' })
+      const plan = getProPlans(pricing).find(item => item.days === days)
+      const isPaypal = method === 'PayPal (USD)'
+      if (!plan || (!isPaypal && method !== 'InstaPay (EGP)')) {
+        return res.status(400).json({ error: 'اختر باقة وطريقة دفع صالحتين' })
+      }
+      if (pricing[isPaypal ? 'paypalEnabled' : 'instapayEnabled'] === false) return res.status(409).json({ error:'طريقة الدفع غير متاحة حاليًا.' })
+      const currency = isPaypal ? 'USD' : 'EGP'
+      const price = isPaypal ? plan.usd : plan.egp
+      if (Number(amount) !== price) {
+        return res.status(409).json({ error: 'تغيّر سعر الباقة. حدّث الصفحة وتواصل مع الدعم إذا كنت قد حوّلت المبلغ.' })
+      }
+      const cleanPayer = String(payerAccount || '').trim().slice(0, 120)
+      if (cleanPayer.length < 2) return res.status(400).json({ error: 'اكتب حساب إنستا باي أو إيميل باي بال اللي حوّلت منه' })
+      const cleanReceipt = isReceiptImage(receiptData) || isReceiptPdf(receiptData) ? receiptData : ''
+      if (!cleanReceipt) return res.status(400).json({ error:'ارفق صورة إيصال أو PDF صالح في حدود الحجم المسموح.' })
+      if (submissionId && !isSafeId(submissionId)) return res.status(400).json({ error: 'معرّف محاولة الدفع غير صالح' })
+      const nowIso = new Date().toISOString()
+      let prof = {}
+      const pr = await fetch(`${base}/communityProfiles/${encodeURIComponent(user.uid)}`, { headers: fsHeaders })
+      if (pr.ok) prof = fromFsDoc(await pr.json())
+      const result = await savePaymentSubmission({ base, headers: fsHeaders, projectId:sa.project_id, proof: {
+        submissionId, uid: user.uid, email: user.email, displayName: String(prof.displayName || user.name || ''),
+        username: String(prof.username || ''), plan: plan.label, planLabel: plan.label, days: plan.days,
+        method, amount: price, currency, payerAccount: cleanPayer, txRef: '',
+        receiptData: cleanReceipt, createdAt: nowIso
+      } })
+      if (result.error) return res.status(result.status).json({ error: result.error })
+      return res.status(200).json({ ok: true, requestId: result.requestId, duplicate: !!result.duplicate })
+    }
+
+    if(action==='admin_grant_renewal_grace'){
+      const staff=await requireStaff(req,['payments','settings'])
+      if(!staff.ok)return res.status(staff.status).json({error:staff.error})
+      const result=await grantRenewalGrace({base,root:`projects/${sa.project_id}/databases/(default)/documents`,headers:fsHeaders,staff,body:req.body})
+      if(result.graceUntil)await syncUserFamiliesPro(base,fsHeaders,result.uid,result.graceUntil)
+      return res.status(result.status).json(result.error?{error:result.error}:{ok:true,graceUntil:result.graceUntil})
+    }
+
+    if (action === 'admin_review_payment') {
+      const staff = await requireStaff(req, ['payments', 'settings'])
+      if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+      const { requestId, decision, confirmedTransfer, verifiedReference } = req.body || {}
+      const reviewed = await reviewPayment({ base, projectId: sa.project_id, headers: fsHeaders, staff, requestId, decision, confirmedTransfer, verifiedReference })
+      if (reviewed.error) return res.status(reviewed.status).json({ error: reviewed.error })
+      if(reviewed.clearedGrace)await syncUserFamiliesPro(base,fsHeaders,reviewed.uid,reviewed.clearedGrace.expiresAt,reviewed.clearedGrace.was)
+      if (reviewed.result.expiresAt) {
+        await syncUserFamiliesPro(base, fsHeaders, reviewed.uid, reviewed.result.expiresAt)
+      }
+      return res.status(reviewed.status).json(reviewed.result)
+    }
+
+    // Staff actions
+    const staff = await requireStaff(req, action === 'admin_update_payment' ? ['payments', 'settings'] : 'settings')
+    if (!staff.ok) return res.status(staff.status).json({ error: staff.error })
+
+    // Minting Pro - as a code or as an extension - is the owner's decision, the same as approving a payment.
+    if (['admin_create', 'admin_extend'].includes(action) && staff.role !== 'owner') {
+      return res.status(403).json({ error: 'إنشاء أكواد البرومو وتمديد Pro محتاج المالك.' })
+    }
+
+    if (action === 'admin_update_code_status') {
+      const { code, field, value, expectedFlags } = req.body || {}
+      const changed = await updatePromoStatus({ base, projectId: sa.project_id, headers: fsHeaders, staff, code, field, value, expectedFlags })
+      if (changed.error) return res.status(changed.status).json({ error: changed.error })
+      return res.status(200).json({ ok: true })
+    }
+
+    if (action === 'admin_create') {
+      const { codes = [], packageName = 'Rafeeq Pro', durationDays = 30, maxUses = 1, startsAt = '', expiresAt = '' } = req.body
+      if (!Array.isArray(codes)) return res.status(400).json({ error: 'قائمة الأكواد غير صالحة' })
+      const requestedDays = Math.floor(Number(durationDays) || 30)
+      const daysError = promoDaysGuard(requestedDays, req.body?.ownerConfirmedLong)
+      if (daysError) return res.status(400).json({ error: daysError, maxDays: PROMO_MAX_DAYS })
+      const days = requestedDays
+      const uses = Math.max(1, Math.min(10000, Math.floor(Number(maxUses) || 1)))
+      const validIso = s => (s && Number.isFinite(Date.parse(s)) ? new Date(s).toISOString() : '')
+      const cleanList = codes.map(cleanCode).filter(c => c.length >= 4 && c.length <= 32).slice(0, 50)
+      if (!cleanList.length) return res.status(400).json({ error: 'لا توجد أكواد صالحة' })
+      const nowIso = new Date().toISOString()
+      const writes = cleanList.map(code => ({
+        currentDocument: { exists: false },
+        update: {
+          name: `projects/${sa.project_id}/databases/(default)/documents/promoCodes/${code}`,
+          fields: {
+            code: toFsValue(code),
+            packageName: toFsValue(String(packageName || 'Rafeeq Pro').slice(0, 60)),
+            durationDays: toFsValue(days),
+            maxUses: toFsValue(uses),
+            usedCount: toFsValue(0),
+            active: toFsValue(true),
+            paused: toFsValue(false),
+            revoked: toFsValue(false),
+            startsAt: toFsValue(validIso(startsAt) || nowIso),
+            expiresAt: toFsValue(validIso(expiresAt)),
+            createdBy: toFsValue(staff.email),
+            createdAt: toFsValue(nowIso)
+          }
+        }
+      }))
+      writes.push(partialUpdateWrite(`projects/${sa.project_id}/databases/(default)/documents/proAuditLogs/${randomUUID()}`,{action:'admin_create',uid:String(staff.email),createdCount:cleanList.length,at:nowIso},{exists:false}))
+      const r = await fetch(`${base}:commit`, { method: 'POST', headers: fsHeaders, body: JSON.stringify({ writes }) })
+      if (!r.ok) return res.status(400).json({ error: 'فشل حفظ الأكواد (ربما يوجد كود مكرر)' })
+    return res.status(200).json({ ok: true, created: cleanList.length })
+    }
+
+    if (action === 'admin_extend') {
+      // Handing out Pro is the owner's call. Reviewing a payment is owner-only (see _paymentReview), so granting
+      // the same entitlement through a permission must not be a way around that check.
+      if (staff.role !== 'owner') return res.status(403).json({ error: 'منح Pro أو تمديده محتاج المالك.' })
+      const { uid, addDays, days } = req.body
+      const daysNum = Number(addDays ?? days ?? 30)
+      if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
+      // The same ceiling covers an extension: handing out 365 days in one click is the same decision as minting a
+      // long code, and it lands on one account instead of a list.
+      const extendError = promoDaysGuard(daysNum, req.body?.ownerConfirmedLong, 'التمديد')
+      if (extendError) return res.status(400).json({ error: extendError, maxDays: PROMO_MAX_DAYS })
+      const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
+      if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك' })
+      const raw = subRes.ok ? await subRes.json() : null
+      const cur = raw ? fromFsDoc(raw) : {}
+      const now = Date.now()
+      const nowIso = new Date(now).toISOString()
+      const currentExpiry = Date.parse(cur.expiresAt)
+      const active = cur.tier === 'pro' && cur.status === 'active' && currentExpiry > now
+      const expiresAt = new Date((active ? currentExpiry : now) + daysNum * 86400000).toISOString()
+      const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const response = await fetch(`${base}:commit`, {
+        method: 'POST', headers: fsHeaders,
+        body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docPath}/subscriptions/${uid}`, {
+            uid, email: cur.email || '', tier: 'pro', packageName: cur.packageName || 'Pro (Admin Extended)',
+            status: 'active', startsAt: (active && cur.startsAt) || nowIso, expiresAt,
+            updatedAt: nowIso, extendedBy: staff.email
+          }, raw ? { updateTime: raw.updateTime } : { exists: false }),
+          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: true, proAppearanceUntil:expiresAt, updatedAt: nowIso }),
+          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
+            action: 'admin_extend', uid, by: staff.email, days: daysNum, at: nowIso
+          }, { exists: false }),
+          partialUpdateWrite(`${docPath}/auditLog/${randomUUID()}`, {
+            action: 'promo_extend', detail: `${uid} (+${daysNum}d)`, by: staff.email, ts: nowIso
+          }, { exists: false })
+        ] })
+      })
+      if (!response.ok) return res.status(409).json({ error: 'تعذر تمديد الاشتراك. حدّث القائمة وجرّب تاني.' })
+    return res.status(200).json({ ok: true, expiresAt })
+    }
+
+
+    if (action === 'admin_update_payment') {
+      const { requestId, status: newStatus, isTest, reason } = req.body || {}
+      if (!isSafeId(requestId)) return res.status(400).json({ error: 'requestId غير صالح' })
+      if ((isTest !== undefined && typeof isTest !== 'boolean') || (newStatus === undefined && isTest === undefined)) {
+        return res.status(400).json({ error: 'اختار تعديل صالح للطلب' })
+      }
+      if (!reason || String(reason).trim().length < 3) return res.status(400).json({ error: 'يجب كتابة سبب التعديل' })
+      const ALLOWED_PAY_STATUS = new Set(['pending', 'processing', 'needs_info', 'completed', 'trial', 'refunded', 'cancelled', 'failed', 'approved', 'rejected'])
+      if (newStatus !== undefined && !ALLOWED_PAY_STATUS.has(newStatus)) return res.status(400).json({ error: 'حالة دفع غير صالحة' })
+      const curRes = await fetch(`${base}/paymentRequests/${encodeURIComponent(requestId)}`, { headers: fsHeaders })
+      if (!curRes.ok) return res.status(404).json({ error: 'الطلب غير موجود' })
+      const raw = await curRes.json()
+      const cur = fromFsDoc(raw)
+      if(req.body.expectedPayment!==undefined&&!paymentStatusMatches(cur,req.body.expectedPayment))return res.status(409).json({error:'بيانات طلب الدفع اتغيرت بعد المراجعة. حدّث القائمة وراجع الطلب تاني.'})
+      if ((cur.delivered || ['activated', 'code_sent', 'refunded'].includes(cur.status)) && newStatus !== undefined && newStatus !== 'refunded') {
+        return res.status(409).json({ error: 'لا يمكن إعادة فتح طلب دفع تمت تسويته' })
+      }
+      if(cur.renewalGraceUntil&&!cur.delivered&&['rejected','cancelled','failed','refunded'].includes(newStatus)){
+        return res.status(409).json({error:'راجع وارفُض طلب التجديد الأول عشان وقف المهلة يتسجّل مع القرار.'})
+      }
+      const nowIso = new Date().toISOString()
+      const patch = { updatedAt: nowIso, updatedBy: staff.email, lastReason: String(reason).trim().slice(0, 200) }
+      if (newStatus !== undefined) patch.status = newStatus
+      if (newStatus==='needs_info') {
+        if (cur.status==='needs_info') return res.status(409).json({ error:'فيه طلب استكمال مفتوح بالفعل.' })
+        if (Array.isArray(cur.replies)&&cur.replies.length>=10) return res.status(409).json({error:'الطلب وصل للحد الأقصى من جولات الاستكمال.'})
+        patch.infoRequestId=randomUUID()
+      }
+      if (isTest !== undefined) patch.isTest = Boolean(isTest)
+      const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const history = {
+        action: 'admin_update_payment', requestId, by: staff.email, reason: patch.lastReason,
+        prevStatus: cur.status || 'pending', nextStatus: patch.status ?? cur.status ?? 'pending',
+        prevIsTest: Boolean(cur.isTest), nextIsTest: patch.isTest ?? Boolean(cur.isTest), ts: nowIso
+      }
+      const uRes = await fetch(`${base}:commit`, {
+        method: 'POST',
+        headers: fsHeaders,
+        body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docPath}/paymentRequests/${requestId}`, patch, { updateTime: raw.updateTime }),
+          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, history, { exists: false })
+        ] })
+      })
+      if (!uRes.ok) return res.status(409).json({ error: 'تعذر تحديث الطلب. حدّث القائمة وجرّب تاني.' })
+      return res.status(200).json({ ok: true, requestId, ...patch })
+    }
+
+    if (action === 'admin_revoke_sub') {
+      const { uid } = req.body || {}
+      if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
+      const nowIso = new Date().toISOString()
+      const docPath = `projects/${sa.project_id}/databases/(default)/documents`
+      const response = await fetch(`${base}:commit`, {
+        method: 'POST', headers: fsHeaders,
+        body: JSON.stringify({ writes: [
+          partialUpdateWrite(`${docPath}/subscriptions/${uid}`, {
+            uid, tier: 'free', status: 'revoked', expiresAt: nowIso, updatedAt: nowIso
+          }, { exists: true }),
+          partialUpdateWrite(`${docPath}/communityProfiles/${uid}`, { isPro: false, proAppearanceUntil:'', updatedAt: nowIso }),
+          partialUpdateWrite(`${docPath}/proAuditLogs/${randomUUID()}`, {
+            action: 'admin_revoke_sub', uid, by: staff.email, at: nowIso
+          }, { exists: false })
+        ] })
+      })
+      if (!response.ok) return res.status(409).json({ error: 'تعذر إلغاء الاشتراك. حدّث القائمة وجرّب تاني.' })
+      return res.status(200).json({ ok: true, uid, revoked: true })
+    }
+
+    return res.status(400).json({ error: 'Unknown action' })
+  } catch (e) {
+    return serverError(res, e)
+  }
+}

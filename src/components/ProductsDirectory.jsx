@@ -1,0 +1,589 @@
+import PublicProductHistory from './PublicProductHistory'
+import ProductSheet from './ProductSheet'
+import { prepareProductImage } from '../utils/productImageUpload'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { askConfirm } from '../utils/askConfirm'
+import { collection, doc, documentId, getDocFromServer, getDocsFromServer, limit, orderBy, query, startAfter, where } from 'firebase/firestore'
+import { Camera, ChevronDown, CupSoda, ExternalLink, Info, Package, PackageSearch, Search, SprayCan, Sparkles, UtensilsCrossed, Wheat } from 'lucide-react'
+import { auth, db } from '../firebase'
+import { apiUrl } from '../utils/apiBase'
+import { alternativesFor, codeFromScan, currentProductClassification, gs1CountryHint, isValidProductImage, PRODUCT_CATEGORIES, PRODUCT_REVIEW_DIMENSIONS, PRODUCT_SEARCH_MAX, productBrowseKey, productBrowseKeys, productCriteria, productSearchKeys, productSearchText } from '../utils/products'
+import { EGYPT_PRODUCTS_SEED } from '../data/productsSeed'
+import { mergeProductSources } from '../utils/productMerge'
+import { reportBarcodeMiss } from '../utils/barcodeMiss'
+import { watchBarcode, readWatched } from '../utils/barcodeWatch'
+import { brandAliasesFor, canonicalBrandKey } from '../data/brandAliases'
+import { productSearchText as normalizeBrandText } from '../utils/products'
+const brandGroupKey = canonicalBrandKey
+// A source can list one brand as "Almarai, المراعي". Use the part we have a reviewed reference for, so one brand is one entry.
+const resolveListedBrand = name => { if (!/[,،]/.test(name)) return name; const hit = name.split(/[,،]/).map(x => x.trim()).filter(Boolean).find(x => findBrandReference(x)); return hit || name }
+// Display name in one language: when a source gives "Almarai, المراعي", show the Arabic part.
+const oneLanguageBrand = name => {
+  const parts = String(name || '').split(/\s*[,،/]\s*/).filter(Boolean)
+  if (parts.length > 1) return parts.find(part => /[\u0600-\u06FF]/.test(part)) || parts[0]
+  return String(name || '')
+}
+// A product with no brand field but a known brand as its first word joins that brand's group.
+const inferBrandFromName = name => {
+  const first = String(name || '').trim().split(/\s+/)[0]
+  return first && brandAliasesFor(first).length ? first : ''
+}
+
+import { BrandSourceDetails, BRAND_STATUS_TONES } from './BrandReference'
+import BrandMark from './BrandMark'
+import { BRAND_POLICY_RELATIONSHIPS } from '../data/brandPolicyRelationships'
+import { useBrandReference } from '../utils/useBrandReference'
+import { brandCardPresentation, brandProminenceRank, findBrandReference, brandReferenceMatches, getBrandReferenceRows } from '../utils/brandPresentation'
+import { brandForBarcode } from '../utils/brandPrefix'
+import { usePublishedConfig } from '../utils/publishedConfig'
+import { normalizeAppContent } from '../utils/appContent'
+import { uiTextMap } from '../utils/uiText'
+import { isValidHttpsUrl } from '../utils/dataValidation'
+import { dmy } from '../utils/dateFormat.js'
+
+const input = 'min-w-0 w-full rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night'
+const action = 'rounded-xl bg-brand px-3 py-2 text-sm font-bold text-white disabled:opacity-50'
+const label = {
+  listed: ['مقاطعة', 'Boycott', 'bg-rose-100 text-rose-900'],
+  reviewed: ['مراجعة قديمة (مش حكم)', 'Earlier review (not a verdict)', 'bg-slate-100 text-slate-700'],
+  unknown: ['معندناش حكم عليه', 'No verdict on it', 'bg-slate-100 text-slate-700']
+}
+// The bundled directory is the source of truth. Search, browse and barcode lookups read no Firestore (free-tier limits).
+// Flip to true only to re-enable the old per-search server reads.
+const REMOTE_PRODUCTS = false
+const btnMain = 'flex w-full items-center justify-center gap-1 rounded-xl bg-brand px-4 py-2.5 text-center text-xs font-bold text-white disabled:opacity-60'
+const btnSoft = 'flex w-full items-center justify-center gap-1 rounded-xl border border-brand/40 bg-white px-4 py-2.5 text-center text-xs font-bold text-brand disabled:opacity-60 dark:border-mint/40 dark:bg-night-2 dark:text-mint'
+const link = 'inline-flex items-center gap-1 break-words font-bold text-brand underline dark:text-mint'
+
+
+const seedProductsList = EGYPT_PRODUCTS_SEED.map(row => ({
+  ...row,
+  searchKeys: productSearchKeys(row),
+  browseKeys: productBrowseKeys(row)
+}))
+// Neutral catalogue rows (classification 'unknown', no campaign label) taken from Open Food Facts
+// (ODbL). Loaded as a separate chunk the first time the directory opens.
+const offReady = import('../data/productsOpenFoodFacts.json').then(m => {
+  // Identity is the barcode, not the id: see productMerge.js for why.
+  const merged = mergeProductSources(EGYPT_PRODUCTS_SEED, m.default)
+  seedProductsList.length = 0
+  for (const row of merged) seedProductsList.push({ ...row, searchKeys: productSearchKeys(row), browseKeys: productBrowseKeys(row) })
+}).catch(() => {})
+// The seed's stored browse keys carry the criteria version of their import day; the live
+// classification filter stamps the CURRENT version, so a whole-key match can come back empty
+// and surface «الدليل ما اتحمّلش» even though local rows exist. Match facet by facet, and for
+// classification match the value (the card re-computes the verdict live under current criteria).
+function seedBrowseMatch(row, browseKey) {
+  if (!browseKey || browseKey === '[]') return true
+  if (row.browseKeys.includes(browseKey)) return true
+  let entries
+  try { entries = JSON.parse(browseKey) } catch { return false }
+  if (!Array.isArray(entries)) return false
+  return entries.every(([key, value]) => {
+    if (key === 'classification') {
+      const stamp = String(value).indexOf(':')
+      const want = stamp > -1 ? String(value).slice(stamp + 1) : String(value)
+      const version = stamp > -1 ? String(value).slice(0, stamp) : ''
+      if ((row.classification || 'unknown') !== want) return false
+      return !row.criteriaVersion || !version || row.criteriaVersion === version
+    }
+    return row.browseKeys.includes(JSON.stringify([[key, value]]))
+  })
+}
+function filterSeedProducts(term, browseKey, exact) {
+  if (exact) return seedProductsList.filter(r => r.gtin === exact || r.id === exact)
+  return seedProductsList.filter(r => {
+    if (term && !r.searchKeys.includes(term)) return false
+    if (!seedBrowseMatch(r, browseKey)) return false
+    return true
+  })
+}
+
+
+function mergeWithSeed(remoteRows, term, browseKey, exact) {
+  const seed = filterSeedProducts(term, browseKey, exact)
+  if (!remoteRows.length) return seed
+  // Plain browsing keeps the 25-row page: the bundled seed is only merged into searches.
+  if (!term && !exact) return remoteRows
+  const seen = new Set(remoteRows.flatMap(r => [r.id, r.gtin].filter(Boolean)))
+  return [...remoteRows, ...seed.filter(r => !seen.has(r.id) && !(r.gtin && seen.has(r.gtin))).slice(0, 25)]
+}
+const CATEGORY_ICONS = { drinks: CupSoda, food: Wheat, restaurants: UtensilsCrossed, personal: Sparkles, cleaning: SprayCan, home: Package, other: Package }
+
+export default function ProductsDirectory({ lang = 'ar', title, initialQuery = '', onConsumeInitialQuery }) {
+  const tx = uiTextMap(usePublishedConfig('appContent', normalizeAppContent))
+  const BOYCOTT_BRAND_REFERENCE = useBrandReference()
+  const en = lang === 'en'
+  const criteria=usePublishedConfig('productCriteria',productCriteria)
+  const tr = (ar, english) => en ? english : ar
+  const [search, setSearch] = useState(() => String(initialQuery || '').trim())
+  useEffect(() => {
+    const q = String(initialQuery || '').trim()
+    if (!q) return
+    setSearch(q)
+    onConsumeInitialQuery?.()
+  }, [initialQuery])
+  const [filters,setFilters] = useState({})
+  const [records, setRecords] = useState([])
+  const [page, setPage] = useState(null)
+  const [browseFallback,setBrowseFallback]=useState(false)
+  const [serverPage,setServerPage]=useState(false)
+  const [seedLimit,setSeedLimit]=useState(25)
+  const [reload, setReload] = useState(0)
+  const [match, setMatch] = useState(undefined)
+  const [watchState, setWatchState] = useState('')
+  const [state, setState] = useState('loading')
+  const [scanMessage, setScanMessage] = useState('')
+  const [camera, setCamera] = useState(false)
+  const video = useRef(null)
+  const [history, setHistory] = useState(null)
+  const [sheetRow, setSheetRow] = useState(null)
+  const [showSuggest, setShowSuggest] = useState(false)
+  const [suggestTarget,setSuggestTarget]=useState(null),[suggestDirty,setSuggestDirty]=useState(false)
+  const [status, setStatus] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [sharing,setSharing]=useState('')
+  const [suggestImg,setSuggestImg]=useState(''),[suggestImageBusy,setSuggestImageBusy]=useState(false),[suggestImageMessage,setSuggestImageMessage]=useState('')
+  const suggestRequest=useRef(null),suggestEpoch=useRef(0),suggestLock=useRef(false)
+  const cancelSuggestImage=()=>{suggestEpoch.current++;suggestRequest.current?.abort();suggestRequest.current=null;setSuggestImageBusy(false);setSuggestImageMessage('')}
+  const openSuggest=()=>{
+    if(busy||showSuggest)return
+    const target=visible.length===1?visible[0]:null
+    cancelSuggestImage();setSuggestImg('');setSuggestDirty(false);setStatus('')
+    setSuggestTarget({productId:target?.__bundled?'':target?.id||'',name:target?.name||'',gtin:exact||'',sourceOptional:!!exact})
+    setShowSuggest(true)
+  }
+  const toggleSuggest=async()=>{
+    if(busy)return
+    if(!showSuggest){openSuggest();return}
+    if((suggestDirty||suggestImg||suggestImageBusy)&&!(await askConfirm({message:tr('فيه اقتراح أو صورة غير مبعوتة. تتجاهل المسودة وتقفل؟','Discard this unsent suggestion and photo?'),confirmText:tr('تجاهل','Discard')})))return
+    cancelSuggestImage();setSuggestImg('');setSuggestTarget(null);setSuggestDirty(false);setShowSuggest(false)
+  }
+  useEffect(()=>()=>{suggestEpoch.current++;suggestRequest.current?.abort()},[])
+  const uploadSuggestImage=async event=>{
+    const picked=event.target.files?.[0];event.target.value=''
+    if(!picked||busy)return
+    cancelSuggestImage();const epoch=suggestEpoch.current,controller=new AbortController()
+    suggestRequest.current=controller;setSuggestImageBusy(true)
+    try{
+      const value=await prepareProductImage(picked,{signal:controller.signal})
+      if(epoch!==suggestEpoch.current)return
+      setSuggestImg(value);setSuggestDirty(true);setSuggestImageMessage(tr(tx('products-draft-photo-ready'),'Photo ready. Not sent yet.'))
+    }catch{if(epoch===suggestEpoch.current)setSuggestImageMessage(tr('اختار صورة JPG أو PNG أو WebP أو GIF سليمة، بحد أقصى 10 ميجابايت وأبعاد 8192 بكسل. الصورة السابقة محفوظة.','Use a valid JPG, PNG, WebP or GIF up to 10 MiB and 8192 pixels per edge. Previous photo kept.'))}
+    finally{if(epoch===suggestEpoch.current){suggestRequest.current=null;setSuggestImageBusy(false)}}
+  }
+  const file = useRef(null)
+  const size = 25
+  const exact = codeFromScan(search)
+  const brandRows = getBrandReferenceRows()
+  const brandHit = useMemo(() => exact && !match ? brandForBarcode(exact, brandRows) : null, [exact, match, brandRows])
+  const brandHitVerdict = brandHit ? brandCardPresentation(brandHit) : null
+  const term = productSearchText(search)
+  const browsing=!term&&!exact
+  const browseKey=browsing?productBrowseKey({...filters,classification:filters.classification?`${criteria?.version||'_'}:${filters.classification}`:''}):'[]'
+  const requestKey=exact||term||browseKey
+  const termRef = useRef('')
+  termRef.current = requestKey
+  const fetchPage = async (after = null, useDefaultOrder=false) => {
+    const filters = [where('listed', '==', true)]
+    if (term) filters.push(where('searchKeys','array-contains',term))
+    if (browseKey!=='[]') filters.push(where('browseKeys','array-contains',browseKey))
+    const sorting=browsing&&!useDefaultOrder?[orderBy('verifiedAt','desc'),orderBy(documentId(),'desc')]:[orderBy(documentId())]
+    const cursor = after ? [startAfter(after)] : []
+    return getDocsFromServer(query(collection(db,'products'), ...filters, ...sorting, ...cursor, limit(size+1)))
+  }
+  const readPublicPage=async (cursor='',barcode='')=>{
+    const params=new URLSearchParams(barcode?{barcode}:{term,facet:browseKey,...(cursor?{cursor}:{})})
+    const response=await fetch(apiUrl('/api/account?action=products_public&'+params),{signal:AbortSignal.timeout(9000)})
+    const payload=await response.json()
+    if(!response.ok){
+      const code={'section_inactive':'permission-denied','index_required':'failed-precondition'}[payload.error]
+      throw Object.assign(new Error('Public products unavailable'),{code})
+    }
+    return payload
+  }
+  const applySeedFallback = () => {
+    const seed = filterSeedProducts(term, browseKey, exact)
+    setRecords(seed)
+    setSeedLimit(25)
+    setPage(null)
+    setBrowseFallback(true)
+    setState('ready')
+  }
+  const applyPublicPage=(result,append)=>{
+    setServerPage(true)
+    setBrowseFallback(true)
+    const finalRows = append ? result.rows : mergeWithSeed(result.rows, term, browseKey, exact)
+    setRecords(previous=>append?[...previous,...finalRows]:finalRows)
+    setPage(result.next)
+    setState('ready')
+  }
+  const applyPage = (result, append) => {
+    const docs=result.docs.slice(0,size)
+    const rows=docs.map(row=>({...row.data(),id:row.id}))
+    const finalRows = append ? rows : mergeWithSeed(rows, term, browseKey, exact)
+    setRecords(previous=>append?[...previous,...finalRows]:finalRows)
+    setPage(result.docs.length>size ? docs.at(-1) : null)
+    setState('ready')
+  }
+  useEffect(() => {
+    let current = true
+    setRecords([]);setPage(null);setBrowseFallback(false);setServerPage(false)
+    setState(exact||term.length===1?'ready':'loading')
+    if (exact||term.length===1) return
+    const timer = setTimeout(() => {
+      const run=async()=>{
+        try{
+          await offReady
+          if(!REMOTE_PRODUCTS){if(current)applySeedFallback();return}
+          const result=await fetchPage()
+          if(!current)return
+          if(browsing&&browseKey==='[]'&&result.empty){
+            const byId=await fetchPage(null,true)
+            if(current){setBrowseFallback(true);applyPage(byId,false)}
+          }else applyPage(result,false)
+        }catch(error){
+          if(!current)return
+          if(browsing&&browseKey==='[]'&&error.code==='failed-precondition'){
+            try{
+              const result=await fetchPage(null,true)
+              if(current){setBrowseFallback(true);applyPage(result,false)}
+              return
+            }catch(retryError){error=retryError}
+          }
+          if(error.code==='permission-denied'||error.code==='failed-precondition'){
+            try{
+              const result=await readPublicPage()
+              if(current)applyPublicPage(result,false)
+              return
+            }catch(retryError){error=retryError}
+          }
+          if(current){const seed=filterSeedProducts(term,browseKey,exact);if(seed.length){applySeedFallback()}else setState(error.code==='failed-precondition'?'index':error.code==='permission-denied'?'denied':'error')}
+        }
+      }
+      run()
+    }, term?250:0)
+    return () => { current = false;clearTimeout(timer) }
+  }, [term, exact, browseKey, reload])
+  const more=async()=>{
+    if(!page||state==='loadingMore')return
+    setState('loadingMore')
+    try{
+      const result=serverPage?await readPublicPage(page):await fetchPage(page,browseFallback)
+      if(termRef.current===requestKey)(serverPage?applyPublicPage:applyPage)(result,true)
+    }catch{if(termRef.current===requestKey)setState('errorMore')}
+  }
+  useEffect(() => {
+    let current = true
+    setMatch(undefined)
+    if (exact&&!REMOTE_PRODUCTS) offReady.then(() => {if(current){const local=filterSeedProducts('', '[]', exact)[0]||null;setMatch(local);if(!local)reportBarcodeMiss(exact)}}).catch(()=>{if(current)setMatch(null)})
+    else if (exact) offReady.then(() => getDocFromServer(doc(db, 'products', exact)).then(result => {
+      if (current) setMatch(result.exists() && result.data().listed === true ? { ...result.data(), id:result.id } : (filterSeedProducts('', '[]', exact)[0] || null))
+    }).catch(async error => {
+      try{
+        if(error.code!=='permission-denied')throw error
+        const result=await readPublicPage('',exact)
+        if(current)setMatch(result.rows[0]||filterSeedProducts('', '[]', exact)[0]||null)
+      }catch{if(current)setMatch(filterSeedProducts('', '[]', exact)[0]||false)}
+    }))
+    return () => { current = false }
+  }, [exact,reload])
+  useEffect(()=>{
+    if(!exact||!match||typeof match!=='object')return
+    setSheetRow(current=>current&&current.id===match.id?current:match)
+  }, [exact,match])
+  const [showUnconfirmed,setShowUnconfirmed]=useState(false)
+  const [miss,setMiss]=useState('')
+  const defaultBrowse=browsing&&!filters.classification&&!filters.alternatives&&!filters.category&&!filters.origin&&!filters.company&&!filters.campaign
+  const confirmedRows=useMemo(()=>records.filter(row=>currentProductClassification(row,criteria)!=='unknown'),[records,criteria])
+  const hiddenCount=defaultBrowse&&!showUnconfirmed&&confirmedRows.length>0?records.length-confirmedRows.length:0
+  const allVisible = exact ? (match ? [match] : []) : hiddenCount?confirmedRows:records
+  // Offline/seed fallback pages locally: 25 at a time, like the server path.
+  const localPaged = !exact && browseFallback && !serverPage && !page
+  const visible = localPaged ? allVisible.slice(0, seedLimit) : allVisible
+  const hasLocalMore = localPaged && allVisible.length > visible.length
+  const pending = exact ? match === undefined : state === 'loading'
+  const failed = exact ? match === false : ['error','index','denied'].includes(state)
+  const shortSearch = !exact && term.length === 1
+  const independentRefs = !exact && !Object.values(filters).some(Boolean) ? [...BOYCOTT_BRAND_REFERENCE.map(row=>findBrandReference(row.brand)),...BRAND_POLICY_RELATIONSHIPS.filter(row=>!BOYCOTT_BRAND_REFERENCE.some(ref=>canonicalBrandKey(ref.brand)===canonicalBrandKey(row.brand))).map(row=>findBrandReference(row.brand))].filter(row=>brandReferenceMatches(row,search)) : []
+  const empty = !pending && !failed && !shortSearch && !visible.length && !independentRefs.length
+  const narrowed = Boolean(exact || term || browseKey !== '[]')
+  const errorText = state === 'index' && !exact
+    ? tr(tx('products-index-not-ready'), 'The search index is not ready. Try the full barcode.')
+    : state === 'denied' && !exact
+      ? tr(tx('products-directory-unavailable'), 'The public directory is currently unavailable.')
+      : tr(tx('products-directory-failed'), 'Could not load the directory. Check your connection and try again.')
+  useEffect(()=>{
+    if(!camera)return
+    let active=true
+    let scanner
+    const finish=(message,code='')=>{
+      if(!active)return
+      if(code)setSearch(code)
+      setScanMessage(message)
+      setCamera(false)
+    }
+    const timer=setTimeout(()=>finish(tx('products-no-barcode')),45000)
+    ;(async()=>{
+      const cap=window.Capacitor
+      if(cap?.isNativePlatform?.()&&cap?.Plugins?.RafeeqSystem?.ensureCameraPermission){
+        const perm=await cap.Plugins.RafeeqSystem.ensureCameraPermission().catch(()=>({granted:false}))
+        if(!active)return
+        if(!perm?.granted){finish('اسمح بإذن الكاميرا من إعدادات التطبيق أو اختار صورة باركود.');return}
+      }
+      const {scanProductVideo}=await import('../utils/productScanner')
+      if(!active)return
+      const controls=await scanProductVideo(video.current,code=>finish(code?'':tx('products-code-unknown'),code),message=>{if(active)setScanMessage(message)})
+      if(active)scanner=controls
+      else controls.stop()
+    })().catch(()=>finish(tx('products-camera-failed')))
+    return ()=>{active=false;clearTimeout(timer);scanner?.stop()}
+  },[camera])
+  const scan = async event => {
+    const image=event.target.files?.[0]
+    event.target.value=''
+    if(!image)return
+    setScanMessage(tx('products-reading-image'))
+    try {
+      if(image.size>12*1024*1024)throw new Error('large image')
+      const {scanProductImage}=await import('../utils/productScanner')
+      const code=await scanProductImage(image)
+      if(!code)throw new Error('missing code')
+      setSearch(code)
+      setScanMessage('')
+    }catch{setScanMessage(tx('products-barcode-unread'))}
+  }
+  const suggest = async event => {
+    event.preventDefault()
+    if(suggestLock.current||suggestImageBusy||suggestRequest.current)return
+    const data = new FormData(event.currentTarget)
+    const user = auth.currentUser
+    if (!user?.emailVerified) { setStatus(tr('سجّل الدخول بحساب ببريد مؤكد عشان تبعت الاقتراح.', 'Sign in with a verified email to submit.')); return }
+    suggestLock.current=true;setBusy(true); setStatus('')
+    try {
+      const response = await fetch(apiUrl('/api/account'), {
+        method:'POST', headers:{'Content-Type':'application/json',Authorization:'Bearer '+await user.getIdToken()},
+        body:JSON.stringify({action:'product_suggest',value:{...Object.fromEntries(data),productId:suggestTarget?.productId||'',...(suggestImg?{imageUrl:suggestImg}:{})}})
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error)
+      cancelSuggestImage();setShowSuggest(false);setSuggestTarget(null);setSuggestDirty(false); setSuggestImg(''); setStatus(tr('الاقتراح وصل لرادار للمراجعة.', 'Suggestion sent to Radar for review.'))
+    } catch (error) { setStatus(error.message || tr(tx('products-suggestion-failed'), 'Could not send the suggestion.')) }
+    finally { suggestLock.current=false;setBusy(false) }
+  }
+
+  const shareProduct=async(row,classification)=>{
+    if(sharing)return
+    setSharing(row.id);setStatus('')
+    try{
+      const {generateStudioCardPng,shareOrDownloadPngBlob}=await import('../utils/familyCard')
+      const name=(en?row.nameEn:row.name)||row.name||row.nameEn
+      const policy=findBrandReference(row.brand)
+      const inherited=policy?.tier==='rafeeq-verified-family-policy'
+      const cardHost=value=>{try{return new URL(value).hostname.replace(/^www\./,'')}catch{return String(value||'')}}
+      const policyNote=inherited?[
+        tr('مقاطعة حسب سياسة رفيق','Rafeeq policy boycott'),
+        policy.campaignTarget?tr('استهداف: ','Campaign target: ')+policy.campaignTarget:'',
+        policy.source?tr('المصدر: ','Source: ')+cardHost(policy.source):'',
+        policy.relationship?.source?tr('الملكية: ','Ownership: ')+cardHost(policy.relationship.source):''
+      ].filter(Boolean).join('\n'):''
+      const facts=[label[classification][en?1:0],policyNote,!inherited&&row.campaign&&classification!=='unknown'?[row.campaign,row.reason].filter(Boolean).join('\n'):'',
+        row.alternatives?.length?tr('بدائل لها مصادر: ','Sourced alternatives: ')+row.alternatives.map(item=>item.name).join(' · '):''].filter(Boolean)
+      const image=await generateStudioCardPng({title:name,kind:'product',source:row.source,
+        body:facts.join('\n').slice(0,650),attribution:tr('آخر مراجعة: ','Reviewed: ')+dmy(row.verifiedAt)+' · '+new URL(row.source).hostname},'portrait')
+      if(!image)throw new Error('empty card')
+      await shareOrDownloadPngBlob(image,'rafeeq-product.png',name,{preview:true})
+    }catch{setStatus(tr(tx('products-card-failed'),'The product card could not be generated.'))}
+    finally{setSharing('')}
+  }
+
+  return <div className="w-full min-w-0 space-y-3">
+    <div className="rf-field flex items-center gap-2 rounded-2xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2"><Search className="shrink-0 text-brand dark:text-mint" size={18} aria-hidden="true"/><input className="min-h-12 min-w-0 flex-1 bg-transparent text-sm" type="search" value={search} maxLength={PRODUCT_SEARCH_MAX} onChange={event=>setSearch(event.target.value)} aria-label={tr(tx('products-search-placeholder'), 'Product, company or barcode')} placeholder={tr(tx('products-search-placeholder'),'Product, company or barcode')}/></div>
+    {browsing&&<div className="space-y-3 rounded-2xl border border-line p-4 dark:border-night-line">
+      <div className="flex flex-wrap gap-2">
+        <button type="button" aria-pressed={!filters.classification&&!filters.alternatives} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-nile aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({})}>{tr('الكل','All')}</button>
+        <button type="button" aria-pressed={filters.classification==='listed'} className="rf-tap rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-sm font-bold text-rose-900 aria-pressed:bg-rose-600 aria-pressed:text-white dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200" onClick={()=>setFilters({classification:'listed'})}>{tr('مقاطعة','Boycott')}</button>
+        <button type="button" aria-pressed={filters.alternatives==='yes'} className="rf-tap rounded-xl border border-line px-3 py-1.5 text-sm font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters({alternatives:'yes'})}>{tr(tx('products-with-alternatives'),'With alternatives')}</button>
+      </div>
+      <div className="flex gap-1.5 overflow-x-auto px-1 pe-14 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label={tr(tx('products-categories'),'Categories')}>
+        {[['',tr(tx('products-all-sections'),'All categories')],...Object.entries(PRODUCT_CATEGORIES).map(([key,name])=>[key,name[en?1:0]])].map(([key,name])=>
+          <button key={key} type="button" aria-pressed={(filters.category||'')===key} className="rf-tap shrink-0 whitespace-nowrap rounded-full border border-line px-3 py-1 text-xs font-bold aria-pressed:bg-brand aria-pressed:text-white dark:border-night-line" onClick={()=>setFilters(current=>({...current,category:key}))}>{name}</button>)}
+      </div>
+      <details>
+        <summary className="cursor-pointer text-sm font-bold">{tr(tx('products-filter-heading'),'Filter records')}</summary>
+        <form key={Object.keys(filters).length===0?'empty':'filtered'} className="mt-3 grid gap-2 sm:grid-cols-2" onSubmit={event=>{
+          event.preventDefault()
+          const entries=Object.fromEntries(new FormData(event.currentTarget))
+          setFilters(current=>({...entries,category:current.category,alternatives:current.alternatives}))
+        }}>
+          {[['origin',tr(tx('products-field-origin'),'Country of origin')],['company',tr(tx('products-field-brand'),'Brand or company')],['campaign',tr(tx('products-field-campaign'),'Campaign name')]].map(([key,name])=><label key={key} className="grid gap-1 text-sm">{name}<input name={key} maxLength={90} defaultValue={filters[key]||''} className={input}/></label>)}
+          <label className="grid gap-1 text-sm">{tr(tx('products-review-result'),'Review result')}<select name="classification" defaultValue={filters.classification||''} className={input}>
+            <option value="">{tr('الكل','All')}</option><option value="listed">{tr('مدرج ضمن حملة','Listed by a campaign')}</option>
+          </select></label>
+          <div className="flex flex-wrap gap-2"><button className={action}>{tr(tx('products-apply-filters'),'Apply filters')}</button><button type="button" className={link} onClick={()=>setFilters({})}>{tr(tx('products-clear-filters'),'Clear filters')}</button></div>
+        </form>
+      </details>
+    </div>}
+        <div className="flex flex-wrap gap-2">
+      <button className={action} type="button" onClick={()=>{setScanMessage('');setCamera(value=>!value)}} aria-expanded={camera}><Camera className="me-1 inline" size={16} aria-hidden="true"/>{camera?tx('products-close-camera'):tx('products-scan-barcode')}</button>
+      <input hidden ref={file} type="file" accept="image/*" onChange={scan}/>
+      <button className="rounded-xl border border-line px-3 py-2 text-sm font-bold text-brand dark:border-night-line dark:text-mint" type="button" onClick={()=>{setCamera(false);file.current?.click()}}>اختار صورة باركود</button>
+    </div>
+    {camera&&<div className="space-y-2 rounded-2xl bg-paper p-3 dark:bg-night">
+      <div className="relative h-36 w-full overflow-hidden rounded-xl bg-night sm:h-44"><video ref={video} muted playsInline className="h-full w-full object-cover"/><span aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-1/2 h-0.5 -translate-y-1/2 bg-rose-500/80"/><span aria-hidden="true" className="pointer-events-none absolute inset-x-4 inset-y-5 rounded-lg border-2 border-white/70"/></div>
+      <p className="text-sm">وجّه الكاميرا للباركود وخلي الرقم واضح جوه الصورة.</p>
+    </div>}
+    {scanMessage&&<p role="status" className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:border-amber-900/40 dark:bg-amber-950/30 dark:text-amber-100"><Info className="mt-0.5 shrink-0" size={16} aria-hidden="true"/><span className="min-w-0">{scanMessage}</span></p>}
+    {!exact&&<header className="space-y-1.5 rounded-3xl border border-line bg-white p-3 sm:p-5 dark:border-night-line dark:bg-night-2">
+      <h1 className="sr-only">{title || tr(tx('products-switch-product'), 'Products & alternatives')}</h1>
+      <p className="max-w-prose text-xs leading-5 text-slate-600 dark:text-slate-300">{tr('«معندناش معلومات كفاية» معناها مفيش حكم عندنا، مش إن المنتج مش مقاطعة.','"Not enough information" means we have no judgement, not that a product is not boycotted.')}</p>
+      <details className="max-w-prose text-xs leading-5 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">{tr('عن البيانات والمصادر والرخصة','About the data, sources and licence')}</summary><p className="mt-1">{tr('الدليل بيعرض المنتجات اللي ليها مصادر، وتاريخ مراجعتها، والبدائل المتاحة في كل سجل. عدم ظهور منتج كمقاطعة مش معناه إنه مش مقاطعة. ','Browse sourced products, review dates and documented alternatives. Not being listed as boycotted does not mean a product is not boycotted. ')}{tr('منتجات «معندناش معلومات كفاية لتحديد موقفها» (الاسم والباركود والعلامة) فيها معلومات من ','Items marked as not having enough information to determine their boycott status (name, barcode, brand) contain information from ')}<a className={link} href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a>{tr(' (ومعاه مشروعيه الشقيقين: ',' (and its sister projects: ')}<bdi className="whitespace-nowrap">Open Beauty Facts</bdi>{tr(' و ',' and ')}<bdi className="whitespace-nowrap">Open Products Facts</bdi>{tr(')',')')}{tr('، المتاحة تحت رخصة ',', made available under the ')}<a className={link} href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL 1.0</a>{tr('. المقتطف المستخدم هنا متاح بنفس الرخصة (مشاركة بالمثل) من ','. The extract used here is offered under the same licence (share-alike) at ')}<a className={link} href="/open-data/OPEN_FOOD_FACTS_NOTICE.md" target="_blank" rel="noreferrer">{tr('صفحة الإشعار','the notice page')}</a>{tr('.','.')}</p><p className="mt-2">{tr('الإضافات اختيرت عبر مرشح مصر في المصدر، ومش تحقق مستقل من بلد التصنيع أو توافر المنتج حاليًا. التغطية جزئية، والتصنيف غير المؤكد مش حكم بالمقاطعة أو عدمها.', 'Additions were selected with the source Egypt filter, not independent verification of manufacturing origin or current availability. Coverage is partial; unknown status is not a boycott or no-boycott verdict.')}</p></details>
+    </header>}
+    {pending&&<p className="text-sm" role="status">{tr(tx('products-loading-records'), 'Loading listings…')}</p>}
+    {shortSearch&&<p className="text-sm" role="status">{tr(tx('products-min-two-chars'), 'Enter at least two characters.')}</p>}
+    {failed&&<div className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2">
+      <p role="alert" className="text-sm">{errorText}</p>
+      <button type="button" className={link} onClick={()=>setReload(value=>value+1)}>{tr(tx('products-retry'),'Retry')}</button>
+    </div>}
+    {empty&&<section className="space-y-2 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night-2" role="status">
+      <PackageSearch size={24} className="text-brand dark:text-mint" aria-hidden="true"/>
+      <h2 dir="auto" className="text-base font-bold text-nile dark:text-white">{exact?(brandHit?brandHit.brand:exact):narrowed?tr(tx('products-no-match'),'No matching products'):tr(tx('products-none-published'),'No products published yet')}</h2>
+      {exact&&brandHit&&<p className="text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{exact}</bdi></p>}
+      {exact&&<span className={'inline-block rounded-full px-2.5 py-0.5 text-xs font-bold '+(brandHit?BRAND_STATUS_TONES[brandHitVerdict.tone]:label.unknown[2])}>{brandHit?(en?brandHitVerdict.en:brandHitVerdict.ar):(en?label.unknown[1]:label.unknown[0])}</span>}
+      {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr(tx('products-not-added'),'This product is not added yet')}</p>}
+      {exact&&brandHit&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.')}</p>}
+      {exact&&brandHit&&isValidHttpsUrl(brandHit.source)&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs"><a className={link} href={brandHit.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر','Source')}</a></div>}
+      {exact&&!brandHit&&<p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
+      {!exact&&<p className="text-sm leading-6 text-slate-600 dark:text-slate-300">{narrowed?tr('جرّب اسم تاني أو امسح الفلاتر.','Try another name or clear the filters.'):tr('تقدر تبعت اسم منتج ورابط مصدره لرادار، ويتضاف للدليل بعد المراجعة والنشر.','Send a product name and its source to Radar for review and publication.')}</p>}
+      {!exact&&narrowed&&<button type="button" className={btnSoft} onClick={()=>{setFilters({});setSearch('')}}>{tr(tx('products-clear-search'),'Clear search and filters')}</button>}
+      {exact&&<p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{tr('اتبعت رقم الباركود بس للمراجعة، من غير أي بيانات عنك.','Only the barcode number was sent for review, with no personal data.')}</p>}
+      {exact&&<button type="button" className={btnMain} disabled={busy} onClick={openSuggest}>{tr(tx('products-add-data'),'Add the product details')}</button>}
+    </section>}
+    {!exact&&<button type="button" className={action} disabled={busy} onClick={toggleSuggest}>{tr(tx('products-suggest'), 'Suggest a product or correction')}</button>}
+    {showSuggest&&<form onSubmit={suggest} onChange={()=>setSuggestDirty(true)} className="grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-line p-3 dark:border-night-line">
+      <p className="text-xs break-words">{suggestTarget?.productId?tr('تصحيح للسجل: ','Correction for record: ')+suggestTarget.productId:tr('اقتراح للمراجعة، مش تعديل مباشر على سجل منشور.','Suggestion for review, not a direct edit to a published record.')}{tr(' تغيير البحث لا يغير هدف المسودة المفتوحة.',' Changing search does not change this draft target.')}</p>
+      <input type="hidden" name="productId" value={suggestTarget?.productId||''}/>
+      <label className="min-w-0">{tr(tx('products-name-label'),'Product name')}<input className={input} name="name" maxLength={100} required defaultValue={suggestTarget?.name||''}/></label>
+      <label className="min-w-0">{tr(tx('products-source-optional'),'Source (optional with barcode)')}<input className={input} name="source" type="url" maxLength={500} required={!suggestTarget?.sourceOptional} dir="ltr"/><span className="mt-1 block text-xs leading-4 text-slate-500 dark:text-slate-400">{tr('مفيش لينك؟ ارفع صورة المنتج تحت أو اكتب وصف قصير، والاقتراح بيروح للمراجعة زي أي اقتراح تاني.','No link? Add a product photo below or a short description; the suggestion goes to review like any other.')}</span></label>
+      <label className="min-w-0">{tr(tx('products-barcode-optional'),'Barcode if available')}<input className={input} name="gtin" inputMode="numeric" maxLength={14} defaultValue={suggestTarget?.gtin||''} dir="ltr"/></label>
+      <label className="grid min-w-0 gap-1 text-sm">{tr(tx('products-image-optional'),'Product photo or brand logo (optional)')}
+        <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={busy} className="min-w-0 w-full max-w-full text-xs" onChange={uploadSuggestImage}/>
+        {suggestImageMessage&&<span role="status" className="text-sm break-words">{suggestImageMessage}</span>}
+        {suggestImageBusy&&<span role="status">{tr(tx('products-image-preparing'),'Preparing photo…')} <button type="button" onClick={cancelSuggestImage} className={link}>{tr(tx('products-image-cancel'),'Cancel photo preparation')}</button></span>}
+        {suggestImg&&<span className="flex items-center gap-2"><img src={suggestImg} alt={tr(tx('products-suggestion-image-alt'),'Suggestion photo')} className="h-14 w-14 rounded-xl border border-line object-contain bg-white p-1"/><button type="button" disabled={busy} className={link} onClick={()=>{cancelSuggestImage();setSuggestImg('');setSuggestDirty(true)}}>{tr('حذف الصورة','Remove photo')}</button></span>}
+      </label>
+      <button className={action} type="submit" disabled={busy||suggestImageBusy}>{tr(tx('products-send-review'),'Send for review')}</button>
+    </form>}
+    {status&&<p role="status" className="text-sm">{status}</p>}
+    <div className="grid gap-3 lg:grid-cols-2">
+    {(()=>{const renderRow=row => {
+      const policyReference=findBrandReference(row.brand)
+      const inherited=policyReference?.tier==='rafeeq-verified-family-policy'
+      const rawClass=inherited?'listed':currentProductClassification(row,criteria)
+      // A row that carries its own corpus verdict keeps it on the card; only a row with no corpus verdict
+      // falls back to "not enough information".
+      const classification=rawClass==='reviewed'&&!row.verdict?'unknown':rawClass
+      const hasSource=isValidHttpsUrl(row.source)
+      const [ar, english, tone] = label[classification]
+      const displayName=((en?row.nameEn:row.name)||row.name||row.nameEn||'').trim()
+      const brandDuplicatesName=(row.brand||'').trim().toLowerCase()===displayName.toLowerCase()
+      const secondaryName=((en?row.name:row.nameEn)||'').trim()
+      const productLogoSrc=/^\/product-logos\/[A-Za-z0-9._-]+\.(?:webp|png|jpe?g)$/i.test(String(row.logo||'').trim())?String(row.logo).trim():''
+      const imageSrc=isValidProductImage(row.imageUrl)?row.imageUrl.trim():productLogoSrc
+      const brandLevel=Boolean(row.brand)&&(brandDuplicatesName||String(row.name||'').trim()===String(row.brand||'').trim())
+      const barcodeDigits=String(row.gtin||'').replace(/^0(?=\d{13}$)/,'')
+      const nameKey=displayName.toLowerCase()
+      const repeatedName=!exact&&!!barcodeDigits&&visible.some(item=>item.id!==row.id&&((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim().toLowerCase()===nameKey&&canonicalBrandKey(item.brand||'')===canonicalBrandKey(row.brand||''))
+      const variants=brandLevel&&exact?seedProductsList.filter(item=>item.id!==row.id&&canonicalBrandKey(item.brand||'')===canonicalBrandKey(row.brand||'')).slice(0,6):[]
+      const facts=[[tr(tx('products-brand-label'),'Brand'),row.brand],[tr('الشركة الأم (من السجل)','Parent company (from record)'),row.parent],[tr('المنشأ (من السجل)','Origin (from record)'),row.origin],[tr('التصنيع (من السجل، مش متحقق)','Manufacture (from record, unverified)'),row.manufacture],[tr('الملكية (من السجل)','Ownership (from record, unverified)'),row.ownership]].filter(([,value])=>value)
+      const scanView=exact
+      return <article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-white p-4 dark:border-night-line dark:bg-night">
+        <button type="button" onClick={()=>setSheetRow(row)} className="flex w-full items-center gap-3 text-start">
+          {imageSrc
+            ?<img src={imageSrc} alt={row.brand||row.name||''} loading="lazy" className="h-12 w-12 shrink-0 rounded-xl border border-line bg-white object-contain p-1 dark:border-night-line dark:bg-[#F1F3F2]/90" onError={e=>{e.currentTarget.style.display='none'}}/>
+            :(()=>{const Icon=CATEGORY_ICONS[row.category]||Package;return <span aria-hidden="true" className={'grid h-11 w-11 shrink-0 place-items-center rounded-xl '+(classification==='listed'?'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-200':classification==='unknown'?'bg-slate-100 text-slate-600 dark:bg-night-2 dark:text-slate-300':'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-mint')}><Icon size={22}/></span>})()}
+          <div className="min-w-0 flex-1">
+            <h2 dir="auto" className="text-lg font-bold leading-snug">{displayName}</h2>
+            {secondaryName&&secondaryName!==displayName&&<p dir="auto" className="text-xs font-medium text-slate-500 dark:text-slate-400">{secondaryName}</p>}
+            {brandLevel&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('ده سجل على مستوى العلامة، مش منتج بعينه.','This is a brand-level record, not one specific product.')}</p>}
+            {(repeatedName||scanView)&&barcodeDigits&&<p className="text-xs font-medium text-slate-500 dark:text-slate-400">{tr('باركود ','Barcode ')}<bdi>{barcodeDigits}</bdi></p>}
+            {!scanView&&!row.brand&&<p className="text-xs font-semibold text-amber-800 dark:text-amber-200">{tr('سجل منتج: هوية العلامة غير متحققة','Product record: brand identity unverified')}</p>}
+            {!scanView&&PRODUCT_CATEGORIES[row.category]&&<p className="text-xs font-medium text-slate-500">{PRODUCT_CATEGORIES[row.category][en?1:0]}</p>}
+          </div>
+        </button>
+        
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className={'inline-block rounded-full px-2.5 py-0.5 font-bold '+tone}>{en?english:ar}</span>
+          {!scanView&&row.brand&&!brandDuplicatesName&&<span className="font-semibold text-slate-600 dark:text-slate-300">{row.brand}</span>}
+        </div>
+        {scanView&&classification==='unknown'&&<p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{tr('ده مش معناه إنه مش مقاطعة.','This does not mean it is not boycotted.')}</p>}
+        {!scanView&&!!facts.length&&<dl className="grid grid-cols-2 gap-2 rounded-xl bg-paper p-2.5 text-xs dark:bg-night">{facts.map(([name,value])=><div key={name}><dt className="font-semibold">{name}</dt><dd className="break-words">{value}</dd></div>)}</dl>}
+        {!scanView&&classification!=='unknown'&&!!alternativesFor(row).items.length&&<div className="rounded-xl bg-emerald-50/70 p-2.5 text-xs dark:bg-emerald-950/20"><p className="font-bold text-emerald-900 dark:text-mint">{alternativesFor(row).categoryLevel?tr(tx('products-egyptian-alternatives'),'Egyptian alternatives in the same category:'):tr('بدائل مذكورة في سجل المراجعة (مش تقييم حالي):','Alternatives named in the review record (not a current assessment):')}</p><ul className="mt-1 space-y-1">{alternativesFor(row).items.map(item=><li key={item.name+item.source}><a className={link} href={item.source} target="_blank" rel="noreferrer">{item.name}</a>{item.reason&&<span className="text-slate-600 dark:text-slate-300"> — {item.reason}</span>}</li>)}</ul></div>}
+        {!scanView&&variants.length>0&&<div className="rounded-xl bg-paper p-2.5 text-xs dark:bg-night"><p className="font-bold">{tr(tx('products-same-brand'),'More products from this brand, with more detail:')}</p><ul className="mt-1 space-y-1">{variants.map(item=><li key={item.id}><button type="button" className={link} onClick={()=>setSearch(item.gtin||item.id)}>{((en?item.nameEn:item.name)||item.name||item.nameEn||'').trim()}</button>{item.gtin&&<bdi className="text-slate-500 dark:text-slate-400"> · {item.gtin}</bdi>}</li>)}</ul></div>}
+        {!scanView&&<details className="text-xs" open={Boolean(exact)}>
+          <summary className="cursor-pointer font-bold text-brand dark:text-mint">{tr(tx('products-details-sources'),'Details & sources')}</summary>
+          <div className="mt-2 space-y-2">
+            <p>{row.verifiedAt?<>{tr(tx('products-last-review'),'Last reviewed')} <bdi>{dmy(row.verifiedAt)}</bdi></>:tr(tx('products-review-date-missing'),'Review date unavailable')}</p>
+            {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr(tx('products-data-source'),'Product source')}</a>}
+            {rawClass==='reviewed'&&row.campaign&&<div><p className="font-semibold">{tr('سجل مراجعة قديم (مش حكم):','Earlier review note (not a verdict):')}</p><p>{row.campaign} · {row.reason} · <bdi>{dmy(row.verifiedAt)}</bdi></p>{isValidHttpsUrl(row.campaignSource)&&<a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr('المصدر','Source')}</a>}</div>}
+            {!row.brand&&<p>{tr('هوية العلامة التجارية مش متحققة في السجل ده. تشابه اسم المنتج وحده مش دليل إنه تابع لشركة بنفس الاسم.','This record has no verified brand identity. A matching product name alone does not prove ownership.')}</p>}
+            {classification==='unknown'&&<p>{tr('التصنيف محتاج مراجعة حسب المعايير الحالية.','Classification needs review under the current criteria.')}</p>}
+            {inherited&&<BrandSourceDetails row={policyReference} tr={tr}/>}
+            {classification==='listed'&&!inherited&&<p className="font-semibold">{tr('الذكر ده على مستوى العلامة أو الشركة في المصدر، مش حكم على المنتج ده بالذات.','The source names the brand or company, not this specific product.')}</p>}
+            {classification!=='unknown'&&row.campaign&&<div><p>{row.campaign} · {row.reason}</p><a className={link} href={row.campaignSource} target="_blank" rel="noreferrer">{tr(tx('products-campaign-source'),'Campaign source')}</a></div>}
+            {classification!=='unknown'&&Object.entries(row.evidence||{}).filter(([key])=>key!=='campaign').map(([key,item])=>
+              <p className="break-words" key={key}>{PRODUCT_REVIEW_DIMENSIONS[key]} · {item.reason} · <bdi>{item.date}</bdi> · <a className={link} target="_blank" rel="noreferrer" href={item.source}>{tr('المصدر','Source')}</a></p>)}
+            <div className="flex flex-wrap gap-3 pt-1">
+              <button type="button" className={link} onClick={()=>setHistory(current=>current===row.id?null:row.id)}>{tr(tx('products-view-record'),'Show classification history')}</button>
+              {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr(tx('products-card-preparing'),'Generating card…'):tr(tx('products-card-share'),'Share product card')}</button>}
+            </div>
+          </div>
+        </details>}
+        {history===row.id&&<PublicProductHistory key={row.id} productId={row.id} lang={lang}/>}
+        {scanView&&<div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-xs">
+          {hasSource&&<a className={link} href={row.source} target="_blank" rel="noreferrer"><ExternalLink size={13}/>{tr('المصدر','Source')}</a>}
+          {hasSource&&row.verifiedAt&&<button type="button" disabled={Boolean(sharing)} className={link} onClick={()=>shareProduct(row,classification)}>{sharing===row.id?tr(tx('products-card-preparing'),'Generating card…'):tr(tx('products-card-share'),'Share product card')}</button>}
+        </div>}
+      </article>
+    }
+    if(exact) return <>{visible.map(renderRow)}</>
+    const groups=new Map()
+    const loose=[]
+    for(const row of visible){
+      const name=resolveListedBrand(String(row.brand||'').trim())||inferBrandFromName(row.name)
+      if(!name){loose.push(row);continue}
+      const key=brandGroupKey(name)
+      if(!groups.has(key))groups.set(key,{brand:name,rows:[]})
+      groups.get(key).rows.push(row)
+    }
+    for(const reference of independentRefs){const key=brandGroupKey(reference.brand);if(!groups.has(key))groups.set(key,{brand:reference.brand,rows:[]})}
+    return <>
+      {[...groups.values()].sort((a,b)=>term||exact?0:(Number(b.rows.length>0||Boolean(findBrandReference(b.brand)?.source))-Number(a.rows.length>0||Boolean(findBrandReference(a.brand)?.source)))||brandProminenceRank(a.brand)-brandProminenceRank(b.brand)).slice(0,term||exact?undefined:seedLimit).map(group=>{
+        const reference=findBrandReference(group.brand), status=brandCardPresentation(reference)
+        const alias=brandAliasesFor(group.brand).find(item=>/[\u0600-\u06ff]/.test(item)&&normalizeBrandText(item)!==normalizeBrandText(group.brand))
+        return <details data-testid="unified-brand-result" key={brandGroupKey(group.brand)} open={Boolean(exact)} className="group min-w-0 rounded-2xl border border-line bg-white p-3 lg:col-span-2 dark:border-night-line dark:bg-night-2">
+          <summary className="flex cursor-pointer list-none items-center gap-3">
+            <BrandMark brand={group.brand}/>
+            <span className="min-w-0 flex-1">
+              <span dir="auto" className="block text-base font-extrabold text-nile dark:text-white">{!en&&alias?alias:oneLanguageBrand(group.brand)}</span>
+              {group.rows.length>0&&<span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">{group.rows.length===1?tr(tx('products-one-record'),'1 product record'):tr(group.rows.length+' منتجات مسجّلة',group.rows.length+' product records')}</span>}
+            </span>
+            <span className={'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold '+BRAND_STATUS_TONES[status.tone]}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current"/>{tr(status.ar,status.en)}</span>
+            <ChevronDown size={16} aria-hidden="true" className="shrink-0 text-slate-400 transition-transform group-open:rotate-180"/>
+          </summary>
+          <div className="mt-3 space-y-3 border-t border-line pt-3 dark:border-night-line"><BrandSourceDetails row={reference} tr={tr}/>{group.rows.length>0&&<details open={Boolean(exact)}><summary className="cursor-pointer text-sm font-bold">{tr(tx('products-available-for-brand'),'Available product records')}</summary><div className="mt-3 grid gap-3 lg:grid-cols-2">{group.rows.map(renderRow)}</div></details>}</div>
+        </details>
+      })}
+      {browsing?(loose.length>0&&<p className="text-xs leading-5 text-slate-500 lg:col-span-2">{tr(loose.length+' سجل بدون علامة تجارية معروفة بيظهر بالبحث بالاسم أو الباركود بس.',loose.length+' records without a known brand appear only in name or barcode search.')}</p>):loose.map(renderRow)}
+    </>
+  })()}
+    </div>
+    {hiddenCount>0&&<button type="button" className={link} onClick={()=>setShowUnconfirmed(true)}>{tr('اعرض '+hiddenCount+' منتج معندناش معلومات عن موقفه (من Open Food Facts)','Show '+hiddenCount+' items with no boycott status information (from Open Food Facts)')}</button>}
+    {(hasLocalMore||(!term&&!exact&&independentRefs.length>seedLimit))&&<button type="button" className={action} onClick={()=>setSeedLimit(n=>n+25)}>{tr('نتائج أكتر','More results')}</button>}
+    {!exact&&page&&<button type="button" className={action} disabled={state==='loadingMore'} onClick={more}>
+      {state==='loadingMore'?tr(tx('products-loading'),'Loading…'):state==='errorMore'?tr(tx('products-load-more-retry'),'Retry loading more'):tr(tx('products-more-results'),'More results')}
+    </button>}
+    {sheetRow&&<ProductSheet row={sheetRow} criteria={criteria} lang={lang} onClose={()=>setSheetRow(null)} onShare={shareProduct} sharing={sharing} scan={Boolean(exact)}/>}
+  </div>
+}
+

@@ -1,0 +1,83 @@
+// The release receipt published beside the APK in iamahmedgamal/Rafeeq-eg.
+//
+// Three places read this file's shape:
+//   - the app, src/utils/updater.js checkForAppUpdate(): packageName, semver version,
+//     integer build, 64 lowercase hex apkSha256, and apkUrl pinned to the versioned
+//     release URL. A manifest missing apkUrl is rejected with invalid_update_manifest.
+//   - the site's API, server/_androidRelease.js readAssetRelease(), which re-serves it.
+//   - scripts/publish-android-release.sh, which writes it.
+//
+// The writer used to omit apkUrl and nothing checked the file it produced, so the
+// published asset only worked because the API derived apkUrl on the way out. Anything
+// that served the asset itself handed the app a manifest it refuses. This module is
+// the single writer, and it validates the bytes it wrote before the release goes public.
+import { readFileSync, writeFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+
+export const PACKAGE_NAME = 'eg.rafeeq.app'
+
+// The exact URL checkForAppUpdate() compares against. Built from the same repo and tag
+// the release is published under, never from a string a human typed.
+export function apkUrlFor(repo, version) {
+  return `https://github.com/${repo}/releases/download/v${version}/rafeeq.apk`
+}
+
+export function buildAndroidReleaseManifest({ version, build, notes, apkSha256, signer, size, commitSha, workflowRunId, repo }) {
+  return {
+    version,
+    build,
+    notes: typeof notes === 'string' ? notes : '',
+    packageName: PACKAGE_NAME,
+    apkUrl: apkUrlFor(repo, version),
+    apkSha256,
+    signer,
+    size: Number(size),
+    commitSha: commitSha || '',
+    workflowRunId: workflowRunId || ''
+  }
+}
+
+// The conditions src/utils/updater.js applies before it offers an update, applied to the
+// file itself. Returns the list of failures; empty means the app will accept it.
+export function releaseManifestProblems(manifest, { version, size, repo }) {
+  const problems = []
+  const data = manifest || {}
+  const expected = apkUrlFor(repo, version)
+  if (data.packageName !== PACKAGE_NAME) problems.push(`packageName=${JSON.stringify(data.packageName)}`)
+  if (typeof data.version !== 'string' || !/^\d+\.\d+\.\d+$/.test(data.version)) problems.push(`version=${JSON.stringify(data.version)}`)
+  if (data.version !== version) problems.push(`version=${JSON.stringify(data.version)} but the release tag is v${version}`)
+  if (!Number.isInteger(data.build) || data.build <= 0) problems.push(`build=${JSON.stringify(data.build)}`)
+  if (!/^[a-f0-9]{64}$/.test(String(data.apkSha256 || ''))) problems.push('apkSha256 is not 64 lowercase hex')
+  if (!/^[a-f0-9]{64}$/.test(String(data.signer || ''))) problems.push('signer is not 64 lowercase hex')
+  if (data.apkUrl !== expected) problems.push(`apkUrl=${JSON.stringify(data.apkUrl)} expected ${expected}`)
+  if (Number(data.size) !== Number(size)) problems.push(`size=${JSON.stringify(data.size)} but the uploaded APK is ${size} bytes`)
+  return problems
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [, , planPath, outPath, repo, apkSha256, signer, size] = process.argv
+  if (!planPath || !outPath || !repo || !apkSha256 || !signer || !size) {
+    console.error('usage: android-release-manifest.mjs <plan.json> <out.json> <repo> <apkSha256> <signer> <size>')
+    process.exit(2)
+  }
+  const plan = JSON.parse(readFileSync(planPath, 'utf8'))
+  const manifest = buildAndroidReleaseManifest({
+    version: plan.version,
+    build: plan.build,
+    notes: plan.notes,
+    apkSha256,
+    signer,
+    size,
+    commitSha: process.env.GITHUB_SHA,
+    workflowRunId: process.env.GITHUB_RUN_ID,
+    repo
+  })
+  writeFileSync(outPath, JSON.stringify(manifest))
+  const problems = releaseManifestProblems(JSON.parse(readFileSync(outPath, 'utf8')), { version: plan.version, size, repo })
+  if (problems.length) {
+    console.error('::error::android-release.json would be rejected by the app updater (src/utils/updater.js): ' + problems.join('; '))
+    process.exit(1)
+  }
+  if (!/^[a-f0-9]{40}$/.test(String(manifest.commitSha || ''))) console.error('::warning::commitSha is not a 40-character commit; GITHUB_SHA was ' + JSON.stringify(process.env.GITHUB_SHA || ''))
+  console.log('android-release.json validated: v' + manifest.version + ' build ' + manifest.build + ' ' + manifest.size + ' bytes ' + manifest.apkUrl)
+}

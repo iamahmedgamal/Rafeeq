@@ -1,0 +1,176 @@
+{
+ "file": "rafeeq_corpus_rules",
+ "version": "1.7",
+ "dated": "2026-12-05",
+ "project": "Rafeeq brand verdict corpus",
+ "rules": [
+  {
+   "id": "R-01",
+   "name": "israeli-entity-test",
+   "text": "A brand is YES when the brand's owner owns or registers an Israeli entity of its own: a subsidiary, a foreign company registered with the Israeli Corporations Authority, or its own facility or operation in Israel. A brand is NO when its only Israeli link is an independent importer, distributor, franchisee or licensee. Importer and distributor evidence is context about how a product reaches the shelf, never proof of ownership.",
+   "evidence": "Huawei YES (owns Huawei Israel R&D Ltd / Toga Networks, Hod Hasharon); Panasonic YES (Panasonic Asia Pacific Pte Ltd registered in Israel, 560032435, plus a Yokneam Illit company); TCL NO (Electra Consumer Products), Sharp NO (Ralco), Midea NO (Hamilton Group), Vivo NO (Benda Magnetics), Realme NO (BUG), Honor NO (Cell-Now), Xiaomi NO (Hamilton), Oppo NO (Ronlight); Beko NO after Arcelik sold Beko Israel on 24 February 2025, which is the same test read backwards."
+  },
+  {
+   "id": "R-02",
+   "name": "boycotted-parent-test",
+   "text": "A brand owned by a boycotted parent is boycotted. Ahmed's rulings: Unilever, Nestle, Danone, Ferrero, Mondelez, Kellogg/Kellanova, PepsiCo including Lipton, Coca-Cola and Americana are boycotted.",
+   "evidence": "BX323 Domestos/Hellmann's/Pond's/Actimel; BX327 Bake Rolls after Mondelez closed Chipita."
+  },
+  {
+   "id": "R-03",
+   "name": "any-stake-test",
+   "text": "Any ownership share held by a boycotted company makes the product boycotted, controlling or not. Where the stake sits decides the row. A majority financial owner counts exactly like a strategic one: an American fund holding the majority of a brand's owner flips the brand, whether or not the fund runs the business.",
+   "evidence": "Unilever retained 19.85% of The Magnum Ice Cream Company, so Miko and Magnum are YES (BX324); Coca-Cola holds 50% of the Rani brand owner.",
+   "precedent": "Subway Egypt (BX329-005) has carried Roark Capital, an American fund, in its US parent line since it was written; Betadine (BX416-001) follows the same reading, with TPG holding the majority of iNova."
+  },
+  {
+   "id": "R-04",
+   "name": "divestment-and-importer-only",
+   "text": "A fully divested past presence is not boycotted, and an importer-only or distributor-only presence is not boycotted. A signed deal is not a completed sale; a completed disposal is.",
+   "evidence": "Beko after 24 February 2025 (BX326-005); Toshiba, Sharp, Electrolux, TCL, Midea, Vivo, Realme, Honor, Xiaomi, Oppo."
+  },
+  {
+   "id": "R-05",
+   "name": "source-classes",
+   "text": "Owner proof is: the owner's own corporate brand list or portfolio page, a corporate filing or official registry record, or reporting on an ownership transaction. Context only, never owner proof: the brand's own site or about page, retailer and marketplace pages, directories and aggregators, Wikipedia lines, social and LinkedIn pages.",
+   "evidence": "Directory-only audit, 181 rows found; Main's ruling of 5 December 2026."
+  },
+  {
+   "id": "R-06",
+   "name": "owner-portfolio-dating",
+   "text": "An owner-portfolio source is cited with the date it was read, because a portfolio page can be stale after a divestment. Where a divestment is plausible the date is what makes the row re-checkable.",
+   "evidence": "Main's ruling, 5 December 2026."
+  },
+  {
+   "id": "R-07",
+   "name": "licensing",
+   "text": "A brand made or sold under licence records both names in the row. A licence is not ownership, and a loosely described licensing arrangement is where a corpus goes quietly wrong.",
+   "evidence": "7UP: Keurig Dr Pepper holds the trademark, PepsiCo holds the brand outside the US and bottles it in Egypt; both US, both boycotted (BX324-004)."
+  },
+  {
+   "id": "R-08",
+   "name": "franchise-rule",
+   "text": "A franchise of a US brand is YES as a brand, judged on the brand's owner, not on the local franchisee's nationality.",
+   "evidence": "McDonald's Egypt: brand is McDonald's (US), Egyptian franchisee Manfoods/Mansour Group does not make it Egyptian."
+  },
+  {
+   "id": "R-09",
+   "name": "carrefour-house-labels",
+   "text": "A Carrefour Egypt product page whose structured data carries the food_carrefour house code marks a house label, and house labels follow Carrefour (tier bds-priority). Any other food_<name> code means an independent brand and the code must be read before claiming a house label.",
+   "evidence": "Main's ruling, 5 December 2026; BX315 flips; the correction that Funday, Al Tahya, Frooba, Fisherman and Sweetlife are Ayman Shahin Group labels, not house labels."
+  },
+  {
+   "id": "R-10",
+   "name": "tier-vocabulary",
+   "text": "Tier must be one of: us-parent-rule, albadeel-boycott-list, community-boycott-list, egypt-boycott-americana, israeli-registered-subsidiary, egypt-local-verified, not-boycotted-verified, brand-identity, bds-priority, bds-grassroots, bds-pressure, egypt-press-documented, egypt-press-reported-list, owner-ruling. No ambiguous value; conflicts go in tier_basis. rafeeq-verified-family-policy is never written.",
+   "evidence": "Standing schema rule."
+  },
+  {
+   "id": "R-11",
+   "name": "flip-handling",
+   "text": "A flip records both the old and the new source, the date and the reason inside the row. Sweeps that would flip existing rows are report-only unless the sources are as complete as the Bisco Misr pair, in which case apply and report.",
+   "evidence": "BX311 Bisco Misr; BX325-327 flips."
+  },
+  {
+   "id": "R-12",
+   "name": "complete-verdicts",
+   "text": "No half-checked rows. A brand without an owner source goes to not_ruled rather than carrying a guess, and a row whose verdict was decided by who distributes it is a row decided by the wrong fact.",
+   "evidence": "Ahmed's rule; Main's 5 December ruling on distribution-decided rows."
+  },
+  {
+   "id": "R-13",
+   "name": "sufficient-reasons",
+   "text": "A brand is boycotted when ANY ONE of these holds: the brand's company is American or Israeli; a boycotted parent owns it; a boycotted company holds any stake in it, controlling or not; or the brand's owner owns or registers an Israeli entity of its own. These are sufficient reasons, not competing tests, so a row needs one and never has to reconcile them.",
+   "evidence": "Main's ruling, 5 December 2026: Burger King is YES as an American brand company even though its Israeli operator is an independent franchisee; McDonald's is YES twice over (US parent and its own Israeli restaurants)."
+  },
+  {
+   "id": "R-14",
+   "name": "parent-runs-downward",
+   "text": "Status runs from a parent down to its brand, never sideways between siblings. Two brands sharing a parent are judged separately on their own company, their own parent chain and their own entities - unless the group's own status is what decides, in which case every brand under that group takes the group's verdict (see R-15).",
+   "evidence": "Amended 5 December 2026: Ahmed ruled that all four RBI rows are boycotted on the parent group, so Burger King, Popeyes and Tim Hortons now take one verdict. The earlier evidence line recorded the opposite outcome for Tim Hortons under the rule as it then stood."
+  },
+  {
+   "id": "R-15",
+   "name": "group-status-decides",
+   "rule": "The parent group's status decides for its brands in Egypt. If the group is boycotted, every brand under it is boycotted, whatever the nationality of the brand company that holds the trademark for the Egyptian operation.",
+   "why": "Ahmed's ruling, 5 December 2026, relayed by main: all four RBI rows are boycotted on the parent group. Restaurant Brands International is Canadian by incorporation and Miami by head office, while Burger King and Popeyes are American brand companies and Tim Hortons' is Canadian; the earlier brand-company reading gave the same group two answers, and he wants one.",
+   "guard": "This rule decides whose nationality is read, not what the evidence shows. A brand company that is American by ownership and also has a registered Israeli subsidiary still takes the subsidiary tier.",
+   "decided": "2026-12-05, by Ahmed in his own message; relayed by main.",
+   "applied_to": [
+    "BX124-002",
+    "BX125-005",
+    "BX188-007"
+   ],
+   "superseded_text": "A brand's verdict follows the brand company that holds the trademark for the operation in Egypt. The group governs only when the group itself is on a boycott list. (In force from 2026-12-05 until Ahmed's ruling the same day; kept here so the reversal is on the record.)",
+   "blast_radius": "Rows whose basis text still cites the brand-company reading: BX193-012 Speedo, BX215-007 Bonchon, BX222-006 Britax, BX342-001 Ilou, BX64-001 Bel. Each was decided on its own ownership facts, not on a group with mixed nationalities, so no verdict is expected to move; their basis lines should be re-worded to cite this rule as amended.",
+   "evidence": "Ahmed, WhatsApp +201027345020, 5 December 2026 13:02 EET: «مقاطعه 1 ... 3 كله مقاطعة», answering three numbered questions from Instinct where 1 was Puma and 3 was the RBI group (Burger King Egypt, Popeyes Egypt, Tim Hortons)."
+  },
+  {
+   "id": "R-16",
+   "name": "bds-completion-does-not-clear",
+   "text": "A brand that has ever been on a boycotted list stays boycotted, even when the reason for boycotting it goes away. A brand is never cleared because it dropped off a list, because BDS achieved the demand it was boycotting for, or because its owner's nationality turned out not to be American. Clearing takes affirmative evidence that the brand was never on a list and that no sufficient reason applies. A list published by a consumer site is not a boycotted list for this rule. It is triggered by the lists treated as sources of record, not by any page on the internet naming a brand; a brand named only on a foreign consumer list, with no Israeli entity and no boycotted stake behind it, is not flipped.",
+   "why": "Puma: BDS's own news of 26 November 2024 records that a five-year campaign forced PUMA to end its Israel Football Association sponsorship on 31 December 2024, and the 2024 targeting guide no longer lists Puma. Ahmed ruled on 5 December 2026 that Puma stays boycotted.",
+   "decided": "2026-12-05, by Ahmed in his own message; relayed by main.",
+   "applied_to": [
+    "BX187-003"
+   ],
+   "evidence": "Ahmed, WhatsApp +201027345020, 5 December 2026 13:02 EET: «مقاطعه 1 ... 3 كله مقاطعة», answering three numbered questions from Instinct where 1 was Puma and 3 was the RBI group (Burger King Egypt, Popeyes Egypt, Tim Hortons).",
+   "guard": "Apply this before writing any NO on a brand that has ever been listed: being right about the owner does not clear a brand that was already listed.",
+   "clarification": "Ahmed, 5 December 2026, on Indomie: a foreign outlet reporting that some consumer site put a brand on a list, with no Israeli entity or boycotted stake behind it, does not flip a NO. The row keeps the verdict and records the claim and why it was not enough. If a list from a body treated as a source of record names a brand, that goes to Ahmed rather than being decided by the writer."
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "Q-01",
+   "name": "owner-verdict-vs-operating-brand",
+   "raised": "2026-12-05",
+   "question": "Does the verdict follow the owner or the operating brand? If it follows the owner, all brands of a multi-brand owner move together and the owner's own domicile decides which way. If it follows the operating brand, the downward-only rule (R-14) needs a written exception.",
+   "why_it_arose": "Restaurant Brands International owns Tim Hortons, Burger King, Popeyes and Firehouse Subs under one roof. The corpus currently rows Burger King and Popeyes YES (us-parent-rule) and Tim Hortons NO, which is a per-operating-brand reading, not a per-owner one.",
+   "verified_facts": [
+    "RBI's own overview page (rbi.com/English/about-us/default.aspx, read live 5 Dec 2026) says it owns Tim Hortons, Burger King, Popeyes and Firehouse Subs, and that \"RBI's principal executive offices are in Miami, Florida\".",
+    "RBI's FY2025 Form 10-K on SEC EDGAR (0001618756-26-000017) lists jurisdiction of incorporation as Canada."
+   ],
+   "consequence_if_owner": "All four brands move together, and RBI's mixed domicile (Canadian incorporation, Miami executive offices, US domestic filer) has to be resolved before any of them can be settled.",
+   "consequence_if_brand": "Nothing moves today; R-14 gains a written exception saying a brand's own origin decides when the owner is a multi-brand group.",
+   "status": "open, awaiting the owner's ruling. Nothing changed in the corpus."
+  }
+ ],
+ "procedures": [
+  {
+   "id": "P-01",
+   "name": "egyptian-register-read",
+   "added": "2026-12-05",
+   "applies_to": "Every row shown in Egypt, before it is written.",
+   "steps": [
+    "Query the Egyptian office first: TMview, offices=EG, trade mark name, contains. Cite the office, the query and the date in the row.",
+    "Then run the exact-name query for the brand and for the corporate name (for example FINI GOLOSINAS as well as FINI).",
+    "For a contains query, read every page, not the first. Count the records on the result line and confirm the last page number reached it. Page size 100 works; two pages covers up to 200 records.",
+    "Scan every record for the brand mark and for the owner or any subsidiary as applicant. Another company matching the word is not a match: Ailou Egypt and Lilou patisserie are not Ilou, and FINISH is not Fini.",
+    "Write the result as a record with its application number, class, filing date and status, or as an absence that names the office, the queries run, the record count and the date."
+   ],
+   "warnings": [
+    "The starts-with criteria parameter (criteria=S) is broken on this TMview build: it returns an empty page, which looks exactly like a clean absence. Do not use it, and never record its empty page as a result.",
+    "TMview is not an official register and disclaims legal effect; always cite the application number and the office.",
+    "An error page is not an absence. If the register errors, hold the brand and say the read failed. Config-a answered when config-h returned error pages on the same queries."
+   ],
+   "evidence": "Ilou: 6 records, GOOD FRANCE BY ILOU registered to Soreal - Ilou, a French joint-stock company, EG/396041 class 30 and EG/396042 class 35, filed 04/08/2019. Fini: exact query no rows, contains query 158 records read across both pages, every match another mark."
+  }
+ ],
+ "change_log": [
+  {
+   "version": "1.5",
+   "date": "2026-12-05",
+   "change": "R-15 replaced by the group rule on Ahmed's ruling; R-14 evidence corrected; R-16 added (a BDS win does not clear a brand)."
+  },
+  {
+   "version": "1.6",
+   "date": "2026-12-05",
+   "change": "R-16 narrowed to lists treated as sources of record; a consumer-site list does not flip a row (Ahmed's ruling on Indomie)."
+  },
+  {
+   "version": "1.7",
+   "date": "2026-12-05",
+   "change": "R-03 extended to financial owners: a majority fund owner counts like a strategic owner, per the Subway/Roark precedent and the Betadine row."
+  }
+ ]
+}

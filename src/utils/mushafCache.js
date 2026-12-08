@@ -1,0 +1,340 @@
+export const MUSHAF_CACHE_NAME = 'rafeeq-mushaf-v12_1'
+// Pinned to an exact commit of the open-license MushafDatabase repo (folder "SVG V1.01").
+// Served from our own fork (iamahmedgamal) so upstream deletion can never break downloads;
+// same commit hash, served free via jsDelivr with the raw GitHub URL as fallback.
+export const MUSHAF_CDN_REF = 'ae5786ab08597f8123575dec4e774f1eca195e0f'
+export const MUSHAF_FOLDER = 'SVG%20V1.01'
+export const MUSHAF_CDN_BASE = `https://cdn.jsdelivr.net/gh/iamahmedgamal/MushafDatabase-Ligature-Based-SVG@${MUSHAF_CDN_REF}/${MUSHAF_FOLDER}`
+// Fallback if jsDelivr is blocked or refuses a large repo
+export const MUSHAF_RAW_BASE = `https://raw.githubusercontent.com/iamahmedgamal/MushafDatabase-Ligature-Based-SVG/${MUSHAF_CDN_REF}/${MUSHAF_FOLDER}`
+export const MIN_SVG_BYTES = 400
+
+// Official Madinah Mushaf 604-page Juz starting pages
+export const JUZ_START_PAGES = [
+  1, 22, 42, 62, 82, 102, 121, 142, 162, 182,
+  201, 222, 242, 262, 282, 302, 322, 342, 362, 382,
+  402, 422, 442, 462, 482, 502, 522, 542, 562, 582
+]
+
+export const pad3 = n => String(n).padStart(3, '0')
+export const mushafSvgUrl = p => `${MUSHAF_CDN_BASE}/${pad3(p)}.svg`
+export const mushafSvgFallbackUrl = p => `${MUSHAF_RAW_BASE}/${pad3(p)}.svg`
+export const mushafPngUrl = p => `https://cdn.islamic.network/quran/images/high-resolution/page${pad3(p)}.png`
+export const mushafCacheKeyUrl = p => `${MUSHAF_CDN_BASE}/${pad3(p)}.svg?v=170`
+
+// First page of each surah in the Madinah Mushaf (index 0 = surah 1)
+export const SURAH_START_PAGES = [
+  1, 2, 50, 77, 106, 128, 151, 177, 187, 208, 221, 235, 249, 255, 262, 267, 282, 293, 305, 312,
+  322, 332, 342, 350, 359, 367, 377, 385, 396, 404, 411, 415, 418, 428, 434, 440, 446, 453, 458, 467,
+  477, 483, 489, 496, 499, 502, 507, 511, 515, 518, 520, 523, 526, 528, 531, 534, 537, 542, 545, 549,
+  551, 553, 554, 556, 558, 560, 562, 564, 566, 568, 570, 572, 574, 575, 577, 578, 580, 582, 583, 585,
+  586, 587, 587, 589, 590, 591, 591, 592, 593, 594, 595, 595, 596, 596, 597, 597, 598, 598, 599, 599,
+  600, 600, 601, 601, 601, 602, 602, 602, 603, 603, 603, 604, 604, 604
+]
+export const surahForPage = p => {
+  let n = 1
+  for (let i = 0; i < SURAH_START_PAGES.length; i++) if (SURAH_START_PAGES[i] <= p) n = i + 1
+  return n
+}
+export const juzForPage = p => {
+  let j = 1
+  for (let i = 0; i < JUZ_START_PAGES.length; i++) if (JUZ_START_PAGES[i] <= p) j = i + 1
+  return j
+}
+// The SVG words carry data-surah; the first one is the surah at the top of the page.
+export const firstSurahInSvg = text => {
+  const m = /data-surah="(\d+)"/.exec(text || '')
+  const n = m ? Number(m[1]) : 0
+  return n >= 1 && n <= 114 ? n : 0
+}
+
+// Preserves full calligraphy margins and centers the Mushaf page without clipping left/right edges
+export function cropMushafSvg(svgText) {
+  if (typeof svgText !== 'string' || !svgText.includes('viewBox')) return svgText
+  return svgText.replace(/viewBox="([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)[\s,]+([\d.\-]+)"/, (_, x, y, w, h) => {
+    const nx = Number(x), ny = Number(y), nw = Number(w), nh = Number(h)
+    if (!Number.isFinite(nw) || !Number.isFinite(nh) || nw <= 0 || nh <= 0) return _
+    const padX = nw * 0.018
+    const padY = nh * 0.015
+    return `viewBox="${(nx - padX).toFixed(1)} ${(ny - padY).toFixed(1)} ${(nw + padX * 2).toFixed(1)} ${(nh + padY * 2).toFixed(1)}" preserveAspectRatio="xMidYMid meet"`
+  })
+}
+
+export const MUSHAF_SVG_TYPE = 'image/svg+xml'
+export const MUSHAF_GZIP_TYPE = 'application/gzip'
+
+const hasCompressionStream = () => typeof CompressionStream === 'function'
+const hasDecompressionStream = () => typeof DecompressionStream === 'function'
+// 'gzip' means pages are stored as compressed members and inflated per page on read.
+export const mushafStoreFormat = () => (hasCompressionStream() && hasDecompressionStream() ? 'gzip' : 'svg')
+
+async function gzipSvgBlob(blob) {
+  if (!hasCompressionStream() || !blob) return null
+  try {
+    const packed = await new Response(blob.stream().pipeThrough(new CompressionStream('gzip'))).blob()
+    return packed && packed.size > 0 ? packed : null
+  } catch {
+    return null
+  }
+}
+
+async function gunzipToText(blob) {
+  const stream = blob.stream().pipeThrough(new DecompressionStream('gzip'))
+  return new Response(stream).text()
+}
+
+export function isValidMushafSvg(text) {
+  if (typeof text !== 'string') return false
+  const trimmed = text.trim()
+  return trimmed.length >= MIN_SVG_BYTES && trimmed.includes('<svg') && trimmed.includes('</svg>')
+}
+
+export async function getCachedMushafBlobUrl(page) {
+  if (typeof caches === 'undefined') return null
+  try {
+    const cache = await caches.open(MUSHAF_CACHE_NAME)
+    const keyUrl = mushafCacheKeyUrl(page)
+    const plainUrl = mushafSvgUrl(page)
+    let res = await cache.match(keyUrl)
+    if (!res || !res.ok) {
+      res = await cache.match(plainUrl)
+    }
+    if (!res || !res.ok) return null
+    const ct = (res.headers.get('content-type') || '').toLowerCase()
+    if (ct.includes('image/png') || ct.includes('image/jpeg') || ct.includes('image/webp')) {
+      // Raster entries written by older builds. Still readable, never written again.
+      const legacyBlob = await res.blob()
+      if (!legacyBlob || legacyBlob.size < 3000) {
+        await cache.delete(keyUrl).catch(() => {})
+        await cache.delete(plainUrl).catch(() => {})
+        return null
+      }
+      return URL.createObjectURL(legacyBlob)
+    }
+    let rawTxt = ''
+    if (ct.includes('gzip')) {
+      if (!hasDecompressionStream()) {
+        await cache.delete(keyUrl).catch(() => {})
+        return null
+      }
+      try {
+        rawTxt = await gunzipToText(await res.blob())
+      } catch {
+        await cache.delete(keyUrl).catch(() => {})
+        await cache.delete(plainUrl).catch(() => {})
+        return null
+      }
+    } else {
+      rawTxt = await res.text()
+    }
+    // Validation runs on the inflated text, so a truncated member is caught here and dropped.
+    if (!isValidMushafSvg(rawTxt)) {
+      await cache.delete(keyUrl).catch(() => {})
+      await cache.delete(plainUrl).catch(() => {})
+      return null
+    }
+    const cropped = cropMushafSvg(rawTxt)
+    const blob = new Blob([cropped], { type: MUSHAF_SVG_TYPE })
+    if (blob.size < MIN_SVG_BYTES) {
+      await cache.delete(keyUrl).catch(() => {})
+      return null
+    }
+    return URL.createObjectURL(blob)
+  } catch {
+    return null
+  }
+}
+
+// Cheap completeness check: no body read, no inflate. Used to skip finished pages in a download.
+export async function isMushafPageCached(page) {
+  if (typeof caches === 'undefined') return false
+  try {
+    const cache = await caches.open(MUSHAF_CACHE_NAME)
+    const hit = (await cache.match(mushafCacheKeyUrl(page))) || (await cache.match(mushafSvgUrl(page)))
+    return !!(hit && hit.ok)
+  } catch {
+    return false
+  }
+}
+
+export async function fetchAndCacheMushafPage(page, signal) {
+  const url = mushafSvgUrl(page)
+  const keyUrl = mushafCacheKeyUrl(page)
+  const cached = await getCachedMushafBlobUrl(page)
+  if (cached) return { ok: true, blobUrl: cached, fromCache: true, cachedStored: true }
+
+  // Madinah Mushaf SVG (raw GitHub first, jsDelivr second). The old PNG step is gone: its CDN
+  // answers AccessDenied and it is cross-origin, so that branch could only ever fail and waste a request.
+  let text = ''
+  let lastErr = null
+  for (const u of [mushafSvgFallbackUrl(page), url]) {
+    try {
+      const res = await fetch(u, { signal })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const t = await res.text()
+      if (!isValidMushafSvg(t)) throw new Error('ملف الصفحة تالف أو غير مكتمل')
+      text = t
+      break
+    } catch (e) {
+      if (signal?.aborted) throw e
+      lastErr = e
+    }
+  }
+  if (!text) {
+    throw lastErr || new Error('تعذر تحميل الصفحة')
+  }
+  const blob = new Blob([cropMushafSvg(text)], { type: MUSHAF_SVG_TYPE })
+  let cachedStored = false
+  let quotaExceeded = false
+  let storeFormat = 'none'
+  if (typeof caches !== 'undefined') {
+    try {
+      const cache = await caches.open(MUSHAF_CACHE_NAME)
+      const packed = await gzipSvgBlob(blob)
+      if (packed) {
+        await cache.put(keyUrl, new Response(packed, { status: 200, headers: { 'Content-Type': MUSHAF_GZIP_TYPE } }))
+        storeFormat = 'gzip'
+      } else {
+        await cache.put(keyUrl, new Response(blob, { status: 200, headers: { 'Content-Type': MUSHAF_SVG_TYPE } }))
+        storeFormat = 'svg'
+      }
+      cachedStored = true
+    } catch (e) {
+      if (e?.name === 'QuotaExceededError' || /quota/i.test(String(e?.message || ''))) {
+        quotaExceeded = true
+      }
+    }
+  }
+  return { ok: true, blobUrl: URL.createObjectURL(blob), fromCache: false, cachedStored, quotaExceeded, storeFormat, topSurah: firstSurahInSvg(text) || surahForPage(page) }
+}
+
+// Downloads a page range. Pages already in the cache are skipped by a key lookup instead of being
+// read and inflated, so re-running after an interruption continues instead of re-walking page 1,
+// and a page that fails is retried before it is counted as a gap.
+export async function downloadMushafRange(startPage, endPage, onProgress, signal, options = {}) {
+  const from = Math.max(1, Math.min(604, Number(startPage) || 1))
+  const to = Math.max(from, Math.min(604, Number(endPage) || from))
+  const total = to - from + 1
+  const attempts = Math.max(1, Math.min(3, Number(options.attempts) || 2))
+  const yieldEvery = Math.max(0, Number(options.yieldEvery) || 8)
+  let done = 0
+  let failed = 0
+  let skipped = 0
+  let quotaStopped = false
+
+  for (let p = from; p <= to; p++) {
+    if (signal?.aborted) break
+    // The caller can stop the run between pages, e.g. when the link is no longer Wi-Fi.
+    if (options.shouldContinue && !options.shouldContinue(p)) break
+    if (await isMushafPageCached(p)) {
+      skipped++
+      done++
+      onProgress?.({ done, total, current: p, failed, skipped, quotaStopped })
+      continue
+    }
+    let stored = false
+    for (let attempt = 1; attempt <= attempts && !stored; attempt++) {
+      if (signal?.aborted) break
+      try {
+        const r = await fetchAndCacheMushafPage(p, signal)
+        if (r?.blobUrl) URL.revokeObjectURL(r.blobUrl)
+        if (r?.quotaExceeded) {
+          quotaStopped = true
+          break
+        }
+        stored = true
+      } catch {
+        if (signal?.aborted) break
+        if (attempt === attempts) failed++
+        else await new Promise(resolve => setTimeout(resolve, 400 * attempt))
+      }
+    }
+    if (quotaStopped) {
+      onProgress?.({ done: done + 1, total, current: p, failed, skipped, quotaStopped: true })
+      break
+    }
+    done++
+    onProgress?.({ done, total, current: p, failed, skipped, quotaStopped })
+    if (yieldEvery && done % yieldEvery === 0) await new Promise(resolve => setTimeout(resolve, 16))
+  }
+  return { done, total, failed, skipped, quotaStopped }
+}
+
+// Counts stored pages from the cache keys only. Reading 604 bodies on screen open is what made the
+// old counter expensive; a corrupt page is still caught and deleted the next time it is read.
+export async function countCachedMushafPages() {
+  if (typeof caches === 'undefined') return 0
+  try {
+    const cache = await caches.open(MUSHAF_CACHE_NAME)
+    const keys = await cache.keys()
+    if (!keys.length) return 0
+    const pages = new Set()
+    for (const req of keys) {
+      const u = String(req && req.url ? req.url : req)
+      const svg = /\/(\d{3})\.svg/i.exec(u)
+      if (svg) {
+        pages.add(svg[1])
+        continue
+      }
+      const png = /page(\d{3})\.png/i.exec(u)
+      if (png) pages.add(png[1])
+    }
+    return Math.min(604, pages.size)
+  } catch {
+    return 0
+  }
+}
+
+// Pages stored as plain SVG text by builds before compressed storage are re-packed in place:
+// no network, no re-download, and the store shrinks from ~397 MB to ~79 MB.
+export async function recompressLegacyMushafPages(onProgress) {
+  if (typeof caches === 'undefined' || !hasCompressionStream() || !hasDecompressionStream()) return { converted: 0 }
+  try {
+    const cache = await caches.open(MUSHAF_CACHE_NAME)
+    const keys = await cache.keys()
+    let converted = 0
+    for (const req of keys) {
+      const res = await cache.match(req)
+      if (!res || !res.ok) continue
+      const ct = (res.headers.get('content-type') || '').toLowerCase()
+      if (ct.includes('gzip') || !ct.includes('svg')) continue
+      const txt = await res.text()
+      if (!isValidMushafSvg(txt)) continue
+      const packed = await gzipSvgBlob(new Blob([txt], { type: MUSHAF_SVG_TYPE }))
+      if (!packed) continue
+      const put = await cache.put(req, new Response(packed, { status: 200, headers: { 'Content-Type': MUSHAF_GZIP_TYPE } })).then(() => true).catch(() => false)
+      if (!put) continue
+      converted++
+      onProgress?.(converted)
+      if (converted % 10 === 0) await new Promise(resolve => setTimeout(resolve, 16))
+    }
+    return { converted }
+  } catch {
+    return { converted: 0 }
+  }
+}
+
+export async function getMushafCacheStatus() {
+  const cachedPages = await countCachedMushafPages()
+  return {
+    cacheName: MUSHAF_CACHE_NAME,
+    cdnRef: MUSHAF_CDN_REF,
+    storeFormat: mushafStoreFormat(),
+    cachedPages,
+    totalPages: 604,
+    complete: cachedPages >= 604
+  }
+}
+
+export async function clearMushafCache() {
+  if (typeof caches === 'undefined') return false
+  return caches.delete(MUSHAF_CACHE_NAME)
+}
+
+
+export function mushafDirectImageCandidates(page) {
+  // Exactly the two URLs fetchAndCacheMushafPage reads, in the same order: the page a reader sees is the page a
+  // download stores. The third-party PNG mirror that used to lead this list is gone (Ahmed, 8 Dec) — it came
+  // from someone else's repository and it was never the page the cache held.
+  return [mushafSvgFallbackUrl(page), mushafSvgUrl(page)]
+}

@@ -1,0 +1,5 @@
+# r282 post-history scope
+
+Local only, production0b86bda unchanged. Existing newest-first dated mode retained. Optional all-records ID scope includes undated posts without pretending it is newest-first.80-row pages/81lookahead, synchronous read lock, source-refresh revision fence, retained rows/cursor on failure, refresh preserves selected scope. Manual refresh blocks while text draft open to avoid replacing source baseline under an active edit.
+
+Actual229post fixture, dated/undated/misleading embeddedIDs: all mode80/160, forced-denied nextpage retains160, retry229/end; refresh resets80 while staying all mode; switch back to dated mode succeeds.320px scope/count screenshot visually inspected, readable select/card/counter, long chosen option visually truncated by native select but explanatory paragraph below states full scope.976regular/lint/emulatorbuild pass. Earlier final switch test had duplicate top-level JS variable in harness, fixed and rerun passed. No production records changed.

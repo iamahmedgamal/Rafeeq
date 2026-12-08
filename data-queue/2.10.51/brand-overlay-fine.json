@@ -1,0 +1,16 @@
+{
+ "schemaVersion": 1,
+ "rows": [
+  {
+   "brand": "Fine",
+   "company": "Fine Hygienic Holding (Jordan), majority owned by the Nuqul family",
+   "tier": "not-boycotted-verified",
+   "source": "https://finehh.com/history/",
+   "checkedAt": "2026-12-02",
+   "note": "Majority owned by the Nuqul family of Jordan. 2015 minority investors: Standard Chartered Private Equity (now Affirma Capital, Singapore), United Al Saqer Group, Sheikh Al Rashed. No American or Israeli owner found. No current public shareholder register, and Affirma's 2022 exit attempt has no reported outcome. Not Fine Foods (Unilever).",
+   "prefixes": [
+    "629401880"
+   ]
+  }
+ ]
+}

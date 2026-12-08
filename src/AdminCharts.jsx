@@ -1,0 +1,97 @@
+function SvgLineChart({title,data=[],labels=[],stroke='#4F8D71',fill='rgba(79,141,113,0.14)'}){
+  const w=300,h=104,padX=18,padY=18
+  const max=Math.max(1,...data)
+  const stepX=data.length>1?(w-padX*2)/(data.length-1):0
+  const pts=data.map((v,i)=>{
+    const x=padX+i*stepX
+    const y=h-padY-((v/max)*(h-padY*2))
+    return{x:Math.round(x),y:Math.round(y),v,lbl:labels[i]||''}
+  })
+  const poly=pts.map(p=>`${p.x},${p.y}`).join(' ')
+  const area=pts.length?`${pts[0].x},${h-padY} ${poly} ${pts[pts.length-1].x},${h-padY}`:''
+
+  return <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
+    <div className="mb-2 flex items-center justify-between gap-2">
+      <p className="text-xs font-bold text-nile dark:text-line">{title}</p>
+      <span className="rounded-full bg-mint-wash px-2 py-0.5 text-xs font-bold text-brand dark:bg-brand/20 dark:text-mint">{data.reduce((a,b)=>a+b,0)}</span>
+    </div>
+    <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-28 overflow-visible" role="img" aria-label={title}>
+      {[0.25,0.5,0.75,1].map(r=>{
+        const gy=Math.round(h-padY-r*(h-padY*2))
+        return <line key={r} x1={padX} y1={gy} x2={w-padX} y2={gy} stroke="currentColor" strokeOpacity="0.1" strokeDasharray="3 3"/>
+      })}
+      {area&&<polygon points={area} fill={fill}/>}
+      {poly&&<polyline fill="none" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" points={poly}/>}
+      {pts.map((p,i)=><g key={i}>
+        <circle cx={p.x} cy={p.y} r="3.5" fill={stroke} stroke="#ffffff" strokeWidth="1.5"/>
+        <text x={p.x} y={p.y-7} textAnchor="middle" fontSize="9" fontWeight="700" fill="currentColor" opacity="0.8">{p.v}</text>
+        <text x={p.x} y={h-3} textAnchor="middle" fontSize="8.5" fill="currentColor" opacity="0.55">{p.lbl}</text>
+      </g>)}
+    </svg>
+  </div>
+}
+
+export default function AdminCharts({ users = [], tickets = [], events = [], redemptions = [], lang = 'ar' }) {
+  const isEn = lang === 'en'
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(Date.now() - (6 - i) * 86400000)
+    return d.toISOString().slice(0, 10)
+  })
+  const labels = days.map(d => d.slice(5))
+  const dailyUsers = days.map(day => users.filter(u => String(u.firstSeen || '').slice(0, 10) === day).length)
+
+  const dailyEvents = days.map(day => events.filter(e => {
+    const ms = e?.ts?.toMillis ? e.ts.toMillis() : (e?.ts?.seconds ? e.ts.seconds * 1000 : 0)
+    return ms ? new Date(ms).toISOString().slice(0, 10) === day : false
+  }).length)
+
+  const openT = tickets.filter(t => t.status === 'open').length
+  const ansT = tickets.filter(t => t.status === 'answered').length
+  const clsT = tickets.filter(t => t.status === 'closed').length
+  const maxT = Math.max(1, openT, ansT, clsT)
+
+  const secCounts = {}
+  events.forEach(e => {
+    if (e?.p && e.p !== 'install') secCounts[e.p] = (secCounts[e.p] || 0) + 1
+  })
+  const topSecs = Object.entries(secCounts).sort((a, b) => b[1] - a[1]).slice(0, 5)
+  const maxS = Math.max(1, ...topSecs.map(x => x[1]))
+
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <SvgLineChart title={isEn ? 'User Growth (Last 7 Days)' : 'نمو المستخدمين (آخر 7 أيام)'} data={dailyUsers} labels={labels} stroke="#4F8D71" fill="rgba(79,141,113,0.16)" />
+      <SvgLineChart title={isEn ? 'Daily App Activity (Last 7 Days)' : 'النشاط اليومي (آخر 7 أيام)'} data={dailyEvents} labels={labels} stroke="#6083B2" fill="rgba(96,131,178,0.16)" />
+
+      <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
+        <p className="mb-3 text-xs font-bold text-nile dark:text-line">{isEn ? `Tickets & Pro Activations (${redemptions.length})` : `حالة التذاكر وتفعيلات Pro (${redemptions.length})`}</p>
+        <div className="space-y-2 text-xs">
+          {[[isEn ? 'Open' : 'مفتوحة', openT, 'bg-gold'], [isEn ? 'Answered' : 'تم الرد', ansT, 'bg-brand'], [isEn ? 'Closed' : 'مقفولة', clsT, 'bg-slate-400']].map(([l, v, cls]) => (
+            <div key={l} className="space-y-1">
+              <div className="flex justify-between"><span>{l}</span><span className="font-bold">{v}</span></div>
+              <div className="h-2 overflow-hidden rounded-full bg-softgray dark:bg-night">
+                <div className={`h-full ${cls}`} style={{ width: `${Math.round((v / maxT) * 100)}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
+        <p className="mb-2.5 text-xs font-bold text-nile dark:text-line">{isEn ? 'Top Used Sections' : 'أكثر الأقسام استخداماً'}</p>
+        {topSecs.length ? (
+          <div className="space-y-1.5 text-xs">
+            {topSecs.map(([name, val]) => (
+              <div key={name} className="flex items-center gap-2">
+                <span className="w-24 truncate font-semibold">{name}</span>
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-softgray dark:bg-night">
+                  <div className="h-full bg-nile dark:bg-brand" style={{ width: `${Math.round((val / maxS) * 100)}%` }} />
+                </div>
+                <span className="w-8 text-left font-bold" dir="ltr">{val}</span>
+              </div>
+            ))}
+          </div>
+        ) : <p className="text-xs text-slate-500 dark:text-slate-400">{isEn ? 'No section events recorded yet.' : 'لا توجد أحداث مسجلة بعد.'}</p>}
+      </div>
+    </div>
+  )
+}

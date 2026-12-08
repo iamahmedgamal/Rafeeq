@@ -1,0 +1,25 @@
+{
+ "batch": "BX55",
+ "generated": "2026-12-03",
+ "scope": "Integrator consistency fix: align Glad with the Clorox us-parent-rule sourcing standard",
+ "rows": [
+  {
+   "id": "BX55-001",
+   "name": "Glad / جلاد (bags, wrap, Egypt)",
+   "bo": "yes",
+   "owner": "Glad Products Company (Clorox/P&G joint venture; Clorox Company majority)",
+   "sources": [
+    "https://www.jumia.com.eg/ar/glad/",
+    "https://www.jumia.com.eg/glad-glad-oven-bags-2-pcs-30840757.html",
+    "https://investors.thecloroxcompany.com/news/news-details/2004/Clorox-and-Procter--Gamble-Announce-Increased-PG-Investment-in-Glad-Products-Joint-Venture/default.aspx",
+    "https://www.thecloroxcompany.com/our-global-footprint/",
+    "https://www.israel.com/companies/513109249"
+   ],
+   "note": "Aligns the Glad row with the BX54 Clorox sourcing standard. Glad Products is the Clorox/P&G JV (Clorox investor release); Clorox is YES under the us-parent rule (BX54-005) and P&G is YES via its registered Israeli subsidiary (BX50-003). Either parent flips Glad to YES. Sold at Jumia Egypt."
+  }
+ ],
+ "not_ruled": [],
+ "flags": [
+  "Tier suggestion: move Glad from albadeel-boycott-list to us-parent-rule (Clorox JV basis), matching the Clorox row."
+ ]
+}

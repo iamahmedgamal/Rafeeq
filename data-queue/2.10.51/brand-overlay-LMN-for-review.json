@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "rows": [
+  {
+   "brand": "Big Babol",
+   "company": "Perfetti Van Melle (Netherlands/Italy)",
+   "tier": "not-boycotted-verified",
+   "source": "https://www.perfettivanmelle.it/prodotto/big-babol-2/",
+   "checkedAt": "2026-12-02",
+   "note": "Big Babol is a Perfetti Van Melle brand. The group is held by C+F Confectionery and Foods of Luxembourg. No American or Israeli owner found."
+  },
+  {
+   "brand": "Lino",
+   "company": "4A Nutrition (Egypt)",
+   "tier": "egypt-local-verified",
+   "source": "https://egyptianstreets.com/2023/03/12/ancient-grains-to-modern-mornings-lino-oats-brings-oats-to-egyptian-breakfast-tables/",
+   "checkedAt": "2026-12-02",
+   "note": "Lino Oats is an Egyptian brand made by its Egyptian co-founders (4A Nutrition)."
+  },
+  {
+   "brand": "Dina Farms",
+   "company": "Dina Farms (Egypt), Qalaa Holdings",
+   "tier": "egypt-local-verified",
+   "source": "https://www.dinafarms.com/about",
+   "checkedAt": "2026-12-02",
+   "note": "Egyptian private dairy farm company backed by Qalaa Holdings (Egypt). Ahmed ruled it not boycotted on Dec 2.",
+   "prefixes": [
+    "622401143"
+   ]
+  },
+  {
+   "brand": "El Rashidi El Mizan",
+   "company": "Olayan Group (Saudi Arabia)",
+   "tier": "not-boycotted-verified",
+   "source": "https://enterpriseam.com/egypt/2022/12/11/el-rashidi-el-mizan-to-embark-on-usd-150-mn-expansion-next-year/",
+   "checkedAt": "2026-12-02",
+   "note": "Olayan Group of Saudi Arabia bought Rashidi El-Mizan from Qalaa in 2015. Ahmed ruled it not boycotted on Dec 2."
+  },
+  {
+   "brand": "Halwani",
+   "company": "Halwani Bros (Saudi Arabia), 51% Sinad Holding",
+   "tier": "not-boycotted-verified",
+   "source": "https://www.marketscreener.com/quote/stock/HALWANI-BROS-CO-LTD-9908963/company-shareholders/",
+   "checkedAt": "2026-12-02",
+   "note": "The Egyptian business is a subsidiary of Saudi-listed Halwani Bros. Sinad Holding (Saudi) holds 51 percent, the Halwani family and Saudi investors hold most of the rest. About 32 percent of holders are not identified in the public list. No American or Israeli owner found."
+  },
+  {
+   "brand": "Sunbulah",
+   "company": "Sunbulah Group (Saudi Arabia)",
+   "tier": "not-boycotted-verified",
+   "source": "https://www.sunbulahgroup.com/aboutus/",
+   "checkedAt": "2026-12-02",
+   "note": "Sunbulah in Egypt is made by Alliance Food Manufacturing, a subsidiary of the Saudi Sunbulah Group. No American or Israeli owner found."
+  },
+  {
+   "brand": "Freymas",
+   "company": "Martis 09 Ltd (Bulgaria)",
+   "tier": "not-boycotted-verified",
+   "source": "https://freymas.com/en/",
+   "checkedAt": "2026-12-02",
+   "note": "Freyma's is a brand of Martis 09 Ltd of Bulgaria (made in Dulovo), sold in Egypt through Class A. No American or Israeli owner found."
+  },
+  {
+   "brand": "Lamar",
+   "company": "Alexandria Agriculture Company (Egypt), Talaat Mostafa family",
+   "tier": "egypt-local-verified",
+   "source": "https://www.lamaregypt.com/en/management",
+   "checkedAt": "2026-12-02",
+   "note": "Lamar is made by Alexandria Agriculture Company, chaired by Hany Talaat Mostafa. The Talaat Mostafa family holds a significant share since 2002. No foreign owner found, but no full shareholder register is public."
+  },
+  {
+   "brand": "Own",
+   "company": "OWN Snacks (Egypt), Gamali family",
+   "tier": "egypt-local-verified",
+   "source": "https://enterpriseam.com/egypt/2022/06/07/meet-our-founders-of-the-week-own-snacks-noor-gamali-and-ameer-gamali/",
+   "checkedAt": "2026-12-02",
+   "note": "OWN Snacks was founded and is run by the Gamali siblings (Noor, Ameer, Mariam) in Egypt. No outside investor found."
+  },
+  {
+   "brand": "Imtenan",
+   "company": "Imtenan (Egypt), founder-owned",
+   "tier": "egypt-local-verified",
+   "source": "https://imtenan.com/about",
+   "checkedAt": "2026-12-02",
+   "note": "Imtenan is a family-owned Cairo business whose founder and owner is Amr Farouk Abdelshafy. No outside investor found. Chairman named at alborsaanews.com/2016/01/21/797454 (https://www.alborsaanews.com/2016/01/21/797454)."
+  }
+ ]
+}

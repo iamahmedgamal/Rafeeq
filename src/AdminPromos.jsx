@@ -1,0 +1,581 @@
+import {paymentStatusSnapshot,paymentStatusReview} from './admin/paymentStatusReview'
+import {promoAvailability} from './admin/promoAvailability'
+import { cleanPaymentReference, isReceiptImage, isReceiptPdf } from './utils/receiptImage'
+import { Button, PageHeader } from './admin/ui'
+import ConfirmModal from './components/ui/ConfirmModal'
+import { isValidHttpsUrl } from './utils/dataValidation'
+import { csvCell } from './utils/csvCell'
+import { PLAN_PRICES } from './utils/planPricing'
+import { paymentAmount, usageText } from './admin/paymentRowText'
+import { useModal } from './utils/useModal'
+import { apiUrl } from './utils/apiBase'
+import { useEffect, useRef, useState } from 'react'
+import { collection, documentId, doc, getDocFromServer, getDocsFromServer, limit, orderBy, query, runTransaction, serverTimestamp, startAfter, where } from 'firebase/firestore'
+import { auth, db } from './firebase'
+import { audit } from './audit'
+import { adminApi } from './admin/api'
+import {promoCreateReview,promoExtendReview} from './admin/promoReview'
+import {sameService} from './admin/serviceEditor'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
+import { REVIEW_STATES } from './admin/paymentMetrics'
+import {promoInventoryPage,appendPromoInventory} from './admin/promoInventoryPage'
+import {readPromoSource} from './admin/promoSourceRead'
+import DateInput from './components/ui/DateInput.jsx'
+import { dmyTime, dmy } from './utils/dateFormat.js'
+import { paymentDestination } from './utils/paymentLinks.js'
+import { INSTAPAY, PAYPAL } from './config'
+
+// The day a request arrived, in Ahmed's order (dd/mm/yyyy). The record stores a Firestore timestamp, and the
+// row used to show the user, the plan and the amount without ever showing when it came in.
+const paymentDay = value => {
+  const date = typeof value?.toDate === 'function' ? value.toDate() : value ? new Date(value) : null
+  return date && Number.isFinite(date.getTime()) ? dmyTime(date, { time: false, timeZone: 'Africa/Cairo' }) : ''
+}
+// One formatter for every date on this screen: an ISO timestamp with milliseconds next to a human date reads as the
+// database leaking into the page.
+const dayText = value => {
+  if (!value) return null
+  const d = new Date(value)
+  return Number.isFinite(d.getTime()) ? dmy(d.toISOString().slice(0, 10)) : null
+}
+
+const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
+const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
+const requestHasReceipt = rq => Boolean(rq?.hasReceipt || isReceiptImage(rq?.receiptData) || isReceiptPdf(rq?.receiptData))
+
+const PAGE_SIZE = 25
+const PAYMENT_TABS = [
+  ['pending', 'مستنية المراجعة'], ['activated', 'اتفعّلت'], ['code_sent', 'الكود اتبعت'],
+  ['rejected', 'مرفوضة'], ['refunded', 'مستردة'], ['all', 'الكل']
+]
+const lbl = 'mb-1 block text-xs font-bold text-slate-600 dark:text-slate-300'
+
+function randCode(prefix = 'RFQ') {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  let out = prefix + '-'
+  // Cryptographically secure, 10 characters from a 32-symbol alphabet (~50 bits); 256 % 32 === 0 so no bias.
+  const bytes = crypto.getRandomValues(new Uint8Array(10))
+  for (const b of bytes) out += chars[b % chars.length]
+  return out
+}
+
+export function exportPromoCodesCsv(codes = []) {
+  const headers = ['Code', 'Package', 'DurationDays', 'MaxUses', 'UsedCount', 'StartsAt', 'ExpiresAt', 'Status', 'Active', 'Paused', 'Revoked']
+  const rows = codes.map(c => [
+    c.code,
+    c.packageName || 'Rafeeq Pro',
+    c.durationDays || 30,
+    c.maxUses || 1,
+    c.usedCount || 0,
+    c.startsAt || '',
+    c.expiresAt || '',
+    promoAvailability(c).key,
+    c.active===true,
+    c.paused===true,
+    c.revoked===true
+  ])
+  const csv = '\uFEFF' + [headers.map(csvCell).join(','), ...rows.map(r => r.map(csvCell).join(','))].join('\n')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+  a.download = `rafeeq-promos-${new Date().toISOString().slice(0, 10)}.csv`
+  a.click()
+}
+
+export default function AdminPromos({ managePricing, canApprove = false }) {
+  const [codes, setCodes] = useState([])
+  const [codesLoad,setCodesLoad]=useState('loading')
+  const [redemptionsLoad,setRedemptionsLoad]=useState('loading')
+  const loadRevision=useRef(0)
+  const inventoryLock=useRef(false),inventoryScopeRef=useRef('dated')
+  const [inventoryScope,setInventoryScope]=useState('dated'),[inventoryScopeBusy,setInventoryScopeBusy]=useState(false),[inventoryScopeError,setInventoryScopeError]=useState('')
+  const [codesCursor,setCodesCursor]=useState(null),[redemptionsCursor,setRedemptionsCursor]=useState(null)
+  const [codesMore,setCodesMore]=useState('ready'),[redemptionsMore,setRedemptionsMore]=useState('ready')
+  const [redemptions, setRedemptions] = useState([])
+  const [payReqs, setPayReqs] = useState([])
+  const [reqFilter, setReqFilter] = useState('pending')
+  const [cursors, setCursors] = useState([])
+  const [nextCursor, setNextCursor] = useState(null)
+  const [paymentLoad, setPaymentLoad] = useState('loading')
+  const [paymentRefresh, setPaymentRefresh] = useState(0)
+  const [pkg, setPkg] = useState('Rafeeq Pro')
+  const [days, setDays] = useState(30)
+  const [maxUses, setMaxUses] = useState(1)
+  const [count, setCount] = useState(1)
+  const [customCode, setCustomCode] = useState('')
+  const [expiresAt, setExpiresAt] = useState('')
+  const [extendUid, setExtendUid] = useState('')
+  const [extendDays, setExtendDays] = useState(30)
+  const [searchQ, setSearchQ] = useState('')
+  const [pricing, setPricing] = useState({
+    showPlans: false,
+    ...PLAN_PRICES,
+    instapayHandle: INSTAPAY,
+    paypalUrl: PAYPAL,
+    paymentEmails: 'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',
+    note: 'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.'
+  })
+  const [msg, setMsg] = useState('')
+  const [reviewing, setReviewing] = useState('')
+  const [reviewReference, setReviewReference] = useState('')
+  const [decision, setDecision] = useState(null)
+  const reviewLock = useRef(false)
+  const pricingLock = useRef(false)
+  const [pricingLoad, setPricingLoad] = useState('loading')
+  const [pricingSaving, setPricingSaving] = useState(false)
+  const [pricingBaseline,setPricingBaseline]=useState(null),[pricingLoaded,setPricingLoaded]=useState(null),[pricingReview,setPricingReview]=useState(null),[pricingError,setPricingError]=useState('')
+  const pricingDirty=pricingLoad==='ready'&&JSON.stringify(pricing)!==JSON.stringify(pricingLoaded)
+  useAdminDraftProtection(pricingDirty,pricingSaving)
+  const reloadPricing=()=>{if(pricingSaving||pricingReview)return;if(!pricingDirty||window.confirm('فيه إعدادات أسعار غير محفوظة. تستبدل المسودة بالنسخة من الخادم؟'))load()}
+  const [promoReview,setPromoReview]=useState(null),[promoBusy,setPromoBusy]=useState(false),[promoError,setPromoError]=useState('')
+  const promoLock=useRef(false)
+  useAdminDraftProtection(false,promoBusy)
+  const [flagReview,setFlagReview]=useState(null),[flagError,setFlagError]=useState('')
+  const flagLock=useRef(false)
+  const [updatingCode, setUpdatingCode] = useState(false)
+  useAdminDraftProtection(false,updatingCode)
+  const [receiptModal, setReceiptModal] = useState(null)
+  const [rcZoom, setRcZoom] = useState(1)
+  const receiptDialogRef = useModal(!!receiptModal,()=>setReceiptModal(null))
+
+  const load = async (skipPricing=false) => {
+    if(!managePricing||inventoryLock.current)return
+    const revision=++loadRevision.current
+    setCodesLoad('loading');setRedemptionsLoad('loading');if(!skipPricing)setPricingLoad('loading')
+    setCodes([]);setRedemptions([]);setCodesCursor(null);setRedemptionsCursor(null);setCodesMore('ready');setRedemptionsMore('ready')
+    await Promise.all([
+      (async()=>{try{
+        const cSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoCodes'),...(inventoryScopeRef.current==='all'?[orderBy(documentId())]:[orderBy('createdAt','desc')]),limit(81))))
+        if(revision!==loadRevision.current)return
+        const page=promoInventoryPage(cSnap,80);setCodes(page.rows);setCodesCursor(page.next);setCodesLoad('ready')
+      }catch{if(revision===loadRevision.current)setCodesLoad('error')}})(),
+      (async()=>{try{
+        const rSnap=await readPromoSource(()=>getDocsFromServer(query(collection(db,'promoRedemptions'),...(inventoryScopeRef.current==='all'?[orderBy(documentId())]:[orderBy('redeemedAt','desc')]),limit(41))))
+        if(revision!==loadRevision.current)return
+        const page=promoInventoryPage(rSnap,40);setRedemptions(page.rows);setRedemptionsCursor(page.next);setRedemptionsLoad('ready')
+      }catch{if(revision===loadRevision.current)setRedemptionsLoad('error')}})(),
+      (async()=>{try{
+        if(skipPricing)return
+        const pSnap=await readPromoSource(()=>getDocFromServer(doc(db,'settings','pricing')))
+        if(revision!==loadRevision.current)return
+        const next={showPlans:false,...PLAN_PRICES,instapayHandle:INSTAPAY,paypalUrl:PAYPAL,paymentEmails:'rafeeqapp.eg@gmail.com, iamahmedgamal.ag@gmail.com',note:'حوّل قيمة الباقة ثم أرسل إثبات الدفع بالإيميل مع إرفاق صورة الإيصال.',...(pSnap.data()||{})}
+        setPricingBaseline(pSnap.exists()?pSnap.data():null);setPricing(next);setPricingLoaded(next)
+        setPricingLoad('ready')
+      }catch{if(revision===loadRevision.current)setPricingLoad('error')}})()
+    ])
+  }
+
+  const resetInventoryScope=async scope=>{
+    if(inventoryLock.current||inventoryScopeBusy||promoBusy||updatingCode||flagReview||promoReview||codesLoad==='loading'||redemptionsLoad==='loading')return
+    inventoryLock.current=true;setInventoryScopeBusy(true);setInventoryScopeError('');const revision=loadRevision.current
+    try{const [c,r]=await Promise.all([getDocsFromServer(query(collection(db,'promoCodes'),...(scope==='all'?[orderBy(documentId())]:[orderBy('createdAt','desc')]),limit(81))),getDocsFromServer(query(collection(db,'promoRedemptions'),...(scope==='all'?[orderBy(documentId())]:[orderBy('redeemedAt','desc')]),limit(41)))]);if(revision!==loadRevision.current)return;const cp=promoInventoryPage(c,80),rp=promoInventoryPage(r,40);inventoryScopeRef.current=scope;setInventoryScope(scope);setCodes(cp.rows);setCodesCursor(cp.next);setRedemptions(rp.rows);setRedemptionsCursor(rp.next);setCodesLoad('ready');setRedemptionsLoad('ready');setCodesMore('ready');setRedemptionsMore('ready')}
+    catch{if(revision===loadRevision.current)setInventoryScopeError('تغيير نطاق المخزون ما اتأكدش. النطاق والنتائج والمؤشرات السابقة محفوظين.')}
+    finally{inventoryLock.current=false;setInventoryScopeBusy(false)}
+  }
+  const moreInventory=async kind=>{
+    const isCodes=kind==='codes',cursor=isCodes?codesCursor:redemptionsCursor
+    if(!managePricing||promoBusy||updatingCode||flagReview||promoReview||inventoryLock.current||!cursor||codesLoad==='loading'||redemptionsLoad==='loading')return
+    inventoryLock.current=true
+    const revision=loadRevision.current,setMore=isCodes?setCodesMore:setRedemptionsMore
+    setMore('loading')
+    try{
+      const snapshot=await readPromoSource(()=>getDocsFromServer(query(collection(db,isCodes?'promoCodes':'promoRedemptions'),...(inventoryScopeRef.current==='all'?[orderBy(documentId())]:[orderBy(isCodes?'createdAt':'redeemedAt','desc')]),startAfter(cursor),limit(isCodes?81:41))))
+      if(revision!==loadRevision.current)return
+      const page=promoInventoryPage(snapshot,isCodes?80:40)
+      ;(isCodes?setCodes:setRedemptions)(rows=>appendPromoInventory(rows,page.rows))
+      ;(isCodes?setCodesCursor:setRedemptionsCursor)(page.next);setMore('ready')
+    }catch{if(revision===loadRevision.current)setMore('error')}
+    finally{inventoryLock.current=false}
+  }
+
+  useEffect(() => { load();return()=>{loadRevision.current++} }, [managePricing])
+
+  useEffect(() => {
+    let active = true
+    setPaymentLoad('loading')
+    const cursor = cursors.at(-1)
+    const filters = reqFilter === 'all' ? [] : [
+      reqFilter === 'pending' ? where('status', 'in', REVIEW_STATES) : where('status', '==', reqFilter)
+    ]
+    const requests = query(collection(db, 'paymentRequests'), ...filters, orderBy('createdAt', 'desc'),
+      ...(cursor ? [startAfter(cursor)] : []), limit(PAGE_SIZE + 1))
+    readPromoSource(()=>getDocsFromServer(requests)).then(snapshot => {
+      if (!active) return
+      const page = snapshot.docs.slice(0, PAGE_SIZE)
+      setPayReqs(page.map(item => ({ ...item.data(), id: item.id })))
+      setNextCursor(snapshot.size > PAGE_SIZE ? page.at(-1) : null)
+      setPaymentLoad('ready')
+    }).catch(() => {
+      if (active) setPaymentLoad('error')
+    })
+    return () => { active = false }
+  }, [reqFilter, cursors, paymentRefresh])
+
+  const refreshPayments = () => setPaymentRefresh(n => n + 1)
+
+  const savePricing = async e => {
+    e.preventDefault()
+    if (pricingLock.current || pricingLoad !== 'ready') return
+    const amounts = Object.fromEntries(Object.keys(PLAN_PRICES).map(key => [key, Number(pricing[key])]))
+    if (Object.values(amounts).some(value => !Number.isFinite(value) || value <= 0)) { setMsg('اكتب أسعار موجبة لكل الباقات.'); return }
+    if (pricing.paypalUrl?.trim() && !isValidHttpsUrl(pricing.paypalUrl.trim())) { setMsg('رابط PayPal لازم يبدأ بـ HTTPS ويكون رابط صالح.'); return }
+    const patch={showPlans:!!pricing.showPlans,instapayEnabled:pricing.instapayEnabled!==false,paypalEnabled:pricing.paypalEnabled!==false,...amounts,instapayHandle:String(pricing.instapayHandle||'').trim(),paypalUrl:String(pricing.paypalUrl||'').trim(),paymentEmails:String(pricing.paymentEmails||'').trim(),note:String(pricing.note||'').trim()}
+    setPricingError('');setPricingReview({patch,expected:pricingBaseline})
+  }
+  const confirmPricing=async()=>{
+    if(pricingLock.current||!pricingReview||pricingError)return
+    pricingLock.current=true;setPricingSaving(true);setMsg('')
+    const approved=pricingReview
+    try{
+      const ref=doc(db,'settings','pricing'),auditRef=doc(collection(db,'auditLog'))
+      await runTransaction(db,async tx=>{
+        const fresh=await tx.get(ref)
+        if(!sameService(fresh.exists()?fresh.data():null,approved.expected))throw Error('إعدادات الأسعار أو حسابات الاستلام اتغيّرت من نسخة تانية. ألغِ المراجعة وحدّث المصدر قبل المحاولة. مسودتك لسه موجودة.')
+        tx.set(ref,{...approved.patch,updatedAt:new Date().toISOString()},{merge:true})
+        tx.set(auditRef,{action:'pricing_update',target:'settings/pricing',detail:'Reviewed pricing and payment destination settings',by:auth.currentUser?.email||'',ts:serverTimestamp()})
+      })
+      setPricingReview(null);setMsg('تم حفظ إعدادات الأسعار وطرق الاستلام وسجل التدقيق معًا.');await load()
+    }catch(err){setPricingError(err.message||'تعذر حفظ إعدادات الأسعار.')}
+    finally{pricingLock.current=false;setPricingSaving(false)}
+  }
+
+  const handlePayRequest = async (reqItem, decision, verifiedReference) => {
+    if (reviewLock.current) return
+    reviewLock.current = true
+    setReviewing(reqItem.id)
+    setMsg('')
+    try {
+      const tok = await auth.currentUser.getIdToken()
+      const res = await fetch(apiUrl('/api/promo'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+        body: JSON.stringify({ action: decision==='grace'?'admin_grant_renewal_grace':'admin_review_payment', requestId: reqItem.id, decision, verifiedReference, confirmedTransfer:decision!=='reject' })
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'تعذر حفظ قرار المراجعة')
+      if(data.graceUntil)setMsg('مهلة التجديد اتسجلت لحد '+data.graceUntil.slice(0,10)+'.')
+      else setMsg({ activated: 'تم تفعيل رفيق برو.', code_sent: 'تم إرسال كود التفعيل عبر الدعم.', rejected: 'تم رفض الطلب.' }[data.status])
+    } catch (err) {
+      setMsg(err.message)
+    } finally {
+      refreshPayments()
+      reviewLock.current = false
+      setReviewing('')
+    }
+  }
+
+  const openReceipt = async item => {
+    try {
+      let data = item.receiptData
+      if (item.hasReceipt) {
+        const result = await getDocFromServer(doc(db,'paymentReceipts',item.id))
+        data = result.data()?.data || data
+      }
+      if (isReceiptImage(data)) { setRcZoom(1);setReceiptModal(data);return }
+      if (!isReceiptPdf(data)) throw new Error('الإيصال غير متاح.')
+      const bytes = Uint8Array.from(atob(data.split(',')[1]), char=>char.charCodeAt(0))
+      const url = URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))
+      const anchor = document.createElement('a')
+      anchor.href=url;anchor.download='rafeeq-receipt.pdf';anchor.click()
+      setTimeout(()=>URL.revokeObjectURL(url),1000)
+    } catch { setMsg('الإيصال ما اتحمّلش. راجع الصلاحيات والاتصال وحاول تاني.') }
+  }
+
+  const updatePaymentStatus = async (reqItem, patch) => {
+    if (reviewLock.current) return
+    const reason = window.prompt('سبب تعديل حالة الطلب:', patch.isTest !== undefined ? 'تصنيف طلب تجريبي/حقيقي' : 'تحديث حالة الدفع')
+    if (!reason || reason.trim().length < 3) return
+    const expectedPayment=paymentStatusSnapshot(reqItem)
+    if(!window.confirm(paymentStatusReview(reqItem,patch,reason.trim())))return
+    reviewLock.current = true
+    setReviewing(reqItem.id)
+    setMsg('')
+    try {
+      const tok = await auth.currentUser.getIdToken()
+      const res = await fetch(apiUrl('/api/promo'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tok}` },
+        body: JSON.stringify({ action: 'admin_update_payment', requestId: reqItem.id, ...patch, reason: reason.trim(), expectedPayment })
+      })
+      const j = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(j.error || 'فشل التحديث')
+      setMsg('تم تحديث حالة الطلب بنجاح ✓')
+    } catch (e) {
+      setMsg('خطأ: ' + e.message)
+    } finally {
+      refreshPayments()
+      reviewLock.current = false
+      setReviewing('')
+    }
+  }
+
+  const generate = e => {
+    e.preventDefault()
+    if(promoLock.current||promoReview)return
+    try{
+      const list=Number(count)===1&&customCode.trim()?[customCode.trim()]:Array.from({length:Math.min(50,Math.max(1,Number(count)||1))},()=>randCode('RFQ'))
+      setPromoError('');setPromoReview(promoCreateReview({codes:list,packageName:pkg,durationDays:days,maxUses,expiresAt}));setMsg('')
+    }catch(err){setMsg(err.message)}
+  }
+  const confirmPromo=async()=>{
+    if(promoLock.current||!promoReview||promoError)return
+    const approved=promoReview
+    promoLock.current=true;setPromoBusy(true)
+    try{
+      const result=await adminApi('/api/promo',{...approved,ownerConfirmedLong:approved.long===true})
+      if(!result.ok)throw Error(result.error||'تعذر تنفيذ العملية.')
+      setPromoReview(null)
+      if(approved.action==='admin_create'){setCustomCode('');setMsg(`تم إنشاء ${result.created} كود بنجاح.`);await load(true)}
+      else{setExtendUid('');setMsg(`تم تمديد الاشتراك حتى ${dmy(result.expiresAt.slice(0,10))}`)}
+    }catch(err){setPromoError((err.message||'تعذر تأكيد النتيجة.')+' لو الاتصال انقطع، راجع الأكواد أو اشتراك المستخدم قبل إعادة العملية لتجنب التكرار.')}
+    finally{promoLock.current=false;setPromoBusy(false)}
+  }
+
+  const toggleFlag = (c,field)=>{
+    if(flagLock.current||flagReview)return
+    setFlagError('');setFlagReview({code:c.id,field,value:!c[field],expectedFlags:{paused:!!c.paused,revoked:!!c.revoked},packageName:c.packageName||'Rafeeq Pro',durationDays:c.durationDays,maxUses:c.maxUses,usedCount:c.usedCount})
+  }
+  const confirmFlag=async()=>{
+    if(flagLock.current||!flagReview||flagError)return
+    const approved=flagReview
+    flagLock.current=true;setUpdatingCode(true);setMsg('')
+    try{
+      const result=await adminApi('/api/promo',{action:'admin_update_code_status',code:approved.code,field:approved.field,value:approved.value,expectedFlags:approved.expectedFlags})
+      if(!result.ok)throw Error(result.error||'تعذر تعديل الكود.')
+      setCodes(rows=>rows.map(row=>row.id===approved.code?{...row,[approved.field]:approved.value}:row));setFlagReview(null);setMsg('تم تحديث حالة كود الخصم.')
+    }catch(err){setFlagError((err.message||'تعذر تأكيد النتيجة.')+' راجع الحالة الحالية قبل إعادة العملية.')}
+    finally{flagLock.current=false;setUpdatingCode(false)}
+  }
+
+  const extendSub=e=>{
+    e.preventDefault()
+    if(promoLock.current||promoReview)return
+    try{setPromoError('');setPromoReview(promoExtendReview(extendUid,extendDays));setMsg('')}catch(err){setMsg(err.message)}
+  }
+
+  const nq = searchQ.trim().toLowerCase()
+  const filteredCodes = codes.filter(c => !nq || `${c.code || ''} ${c.packageName || ''}`.toLowerCase().includes(nq))
+  return (
+    <div className="space-y-4">
+      <PageHeader title="الاشتراكات والمدفوعات" subtitle="راجع طلبات الدفع وأكواد Pro وإعدادات الأسعار." />
+      <ConfirmModal open={!!decision} danger={decision?.value==='reject'} title="تأكيد قرار الدفع"
+        confirmText={decision?.value==='reject'?'تأكيد الرفض':decision?.value==='grace'?'منح مهلة مؤقتة':'أكدت وصول التحويل'}
+        confirmDisabled={!!decision&&decision.value!=='reject'&&!cleanPaymentReference(reviewReference)}
+        message={decision?.value==='reject'?'الطلب هيتسجل كمرفوض.':<span className="block space-y-2">
+          <span className="block">تاريخ الطلب: <bdi>{paymentDay(decision?.item?.createdAt) || 'مش مسجّل'}</bdi> · {decision?.item?.plan} ({decision?.item?.days} يوم) · {paymentAmount(decision?.item)}</span>
+          <span className="block">الوجهة اللي المستخدم اتبعتلها: <bdi dir="ltr">{paymentDestination(decision?.item?.method, pricing)}</bdi></span>
+          {decision?.value!=='reject'&&!decision?.item?.hasReceipt&&!isReceiptImage(decision?.item?.receiptData)&&<span className="block font-bold text-amber-800 dark:text-amber-200">الطلب ده من غير إيصال مرفق. هتفعّله على المرجع اللي هتكتبه، والتفعيل هيتسجل كده.</span>}
+          <span className="block">راجع التحويل الفعلي في حساب الاستلام وطابق المبلغ والعملة. اكتب رقم العملية من حساب الاستلام.</span>
+          <label className="block">مرجع العملية اللي اتأكدت منها<input value={reviewReference} onChange={event=>setReviewReference(event.target.value)} className={inp} dir="ltr" maxLength={80}/></label>
+        </span>}
+        onCancel={()=>setDecision(null)} onConfirm={()=>{const {item,value}=decision;setDecision(null);handlePayRequest(item,value,reviewReference)}}/>
+      {msg && <p role="status" className="rounded-xl bg-mint/40 px-3 py-2 text-xs font-bold text-navy dark:bg-emerald/20 dark:text-mint">{msg}</p>}
+
+      <div className={card + ' space-y-3'}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-bold">طلبات الدفع والتفعيل</h2>
+          <div className="flex flex-wrap gap-1">
+            {PAYMENT_TABS.map(([k, l]) => (
+              <button key={k} type="button" onClick={() => { if(k!==reqFilter){setPaymentLoad('loading');setCursors([]);setReqFilter(k)} }} aria-pressed={reqFilter === k} className={'rounded-lg px-2.5 py-1 text-xs font-bold ' + (reqFilter === k ? 'bg-nile text-white dark:bg-brand' : 'bg-slate-100 dark:bg-night')}>{l}</button>
+            ))}
+          </div>
+        </div>
+        {paymentLoad === 'ready' && payReqs.map(rq => (
+          <div key={rq.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-2 dark:border-night-line dark:bg-night">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="font-extrabold text-brand" dir="ltr">{rq.requestId || rq.id}</span>
+                {' · '}
+                <span className="font-bold">{rq.displayName || 'مستخدم'}</span>
+                {rq.username && <span className="mr-1 text-slate-400" dir="ltr">@{rq.username}</span>}
+              </div>
+              <span className={'rounded-full px-2.5 py-0.5 text-xs font-bold ' + (rq.delivered ? 'bg-emerald/15 text-brand' : rq.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-900')}>
+                {rq.status === 'refunded' ? 'مسترد' : rq.delivered ? (rq.status === 'code_sent' ? `تم إرسال الكود (${rq.sentCode}) ✓` : 'تم التفعيل ✓') : rq.status === 'rejected' ? 'مرفوض' : rq.status==='needs_info'?'مطلوب استكمال':rq.status==='processing'?'قيد المراجعة':'جديد'}
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              <bdi dir="ltr">{rq.email}</bdi> · معرّف الحساب: <bdi dir="ltr">{rq.uid || 'مش مسجّل'}</bdi> · {rq.plan} ({rq.days} يوم) · {rq.method} ({paymentAmount(rq)})
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">تاريخ إرسال الإثبات: <bdi>{paymentDay(rq.createdAt) || 'مش مسجّل'}</bdi></p>
+            {(rq.handledBy || rq.reviewedBy) && <p className="text-xs text-slate-500 dark:text-slate-400">آخر قرار من: <bdi dir="ltr">{rq.handledBy || rq.reviewedBy}</bdi>{paymentDay(rq.handledAt || rq.reviewedAt) ? <> · <bdi>{paymentDay(rq.handledAt || rq.reviewedAt)}</bdi></> : null}</p>}
+            <div className="grid gap-2 sm:grid-cols-3">
+              <div className="rounded-xl border border-slate-200 p-2 sm:col-span-2 dark:border-night-line">
+                <p className="text-xs font-bold">إيصال التحويل</p>
+                {isReceiptImage(rq.receiptData)
+                  ? <button type="button" onClick={()=>openReceipt(rq)} className="mt-1 block w-full" aria-label="عرض إيصال التحويل بالحجم الكامل">
+                      <img src={rq.receiptData} alt="إيصال التحويل" className="max-h-72 w-full rounded-lg border object-contain"/>
+                    </button>
+                  : requestHasReceipt(rq)
+                    ? <div className="mt-1"><Button onClick={()=>openReceipt(rq)}>اعرض الإيصال بالحجم الكامل{isReceiptPdf(rq.receiptData) ? ' أو نزّل PDF' : ''}</Button></div>
+                    : <p role="note" className="mt-1 text-xs font-bold text-amber-800 dark:text-amber-200">مفيش إيصال مرفق على الطلب ده — مينفعش يتفعّل من غيره.</p>}
+              </div>
+              <div className="space-y-1 rounded-xl border border-slate-200 p-2 dark:border-night-line">
+                <p className="text-xs"><span className="text-slate-500 dark:text-slate-400">المبلغ: </span><bdi className="font-extrabold">{paymentAmount(rq)}</bdi></p>
+                <p className="text-xs"><span className="text-slate-500 dark:text-slate-400">طريقة الدفع: </span><bdi className="font-extrabold">{rq.method || 'مش مسجّلة'}</bdi></p>
+                <p className="text-xs"><span className="text-slate-500 dark:text-slate-400">الباقة: </span>{rq.plan} ({rq.days} يوم)</p>
+                {rq.payerAccount && <p className="text-xs"><span className="text-slate-500 dark:text-slate-400">الحساب المحوّل منه: </span><bdi className="font-bold">{rq.payerAccount}</bdi></p>}
+              </div>
+            </div>
+            {rq.renewalGraceUntil&&<p>مهلة التجديد لحد <bdi>{rq.renewalGraceUntil}</bdi></p>}
+            {(rq.replies||[]).map(reply=><div key={reply.id} className="rounded-lg border border-line p-2 dark:border-night-line">
+              <p className="whitespace-pre-wrap break-words">{reply.text}</p>
+              {reply.attachmentId&&<Button onClick={()=>openReceipt({id:reply.attachmentId,hasReceipt:true})}>فتح إثبات الاستكمال</Button>}
+            </div>)}
+            <div className="flex flex-wrap gap-1.5">
+              {!rq.delivered && REVIEW_STATES.includes(rq.status || 'pending') && <>
+              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info' || !requestHasReceipt(rq)} title={requestHasReceipt(rq)?undefined:'الطلب من غير إيصال — التفعيل مقفول لحد ما يوصل'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'activate' })}} className="rounded-lg bg-brand px-3 py-1.5 font-bold text-white">تفعيل Pro مباشرة</button>
+              <button type="button" disabled={!!reviewing || rq.isTest || !canApprove || rq.status==='needs_info' || !requestHasReceipt(rq)} title={requestHasReceipt(rq)?undefined:'الطلب من غير إيصال — التفعيل مقفول لحد ما يوصل'} onClick={() => {setReviewReference('');setDecision({ item: rq, value: 'send_code' })}} className="rounded-lg bg-nile px-3 py-1.5 font-bold text-brass">توليد وإرسال كود</button>
+              <button type="button" disabled={!!reviewing} onClick={() => setDecision({ item: rq, value: 'reject' })} className="rounded-lg bg-red-50 px-3 py-1.5 font-bold text-red-700 dark:bg-red-950/40 dark:text-red-300">رفض</button>
+              {canApprove&&!rq.isTest&&!rq.renewalGraceUntil&&<Button disabled={!!reviewing} onClick={()=>{setReviewReference('');setDecision({item:rq,value:'grace'})}}>منح مهلة تجديد بعد مراجعة التحويل</Button>}
+              {rq.status==='pending'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>بدء المراجعة</Button>}
+              {rq.status!=='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'needs_info'})}>اطلب استكمال</Button>}
+              {rq.status==='needs_info'&&<Button onClick={()=>updatePaymentStatus(rq,{status:'processing'})}>رجّع للمراجعة</Button>}
+              </>}
+                    {rq.status !== 'refunded' && <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { status: 'refunded' })} className="rounded-xl bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">سجّل إن المبلغ اترجع</button>}
+                    <button type="button" disabled={!!reviewing} onClick={() => updatePaymentStatus(rq, { isTest: !rq.isTest })} className="rounded-xl bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">{rq.isTest ? 'تحويل لحقيقي' : 'تمييز كتجريبي'}</button>
+            </div>
+          </div>
+        ))}
+        {paymentLoad === 'loading' && <p role="status" className="text-sm">جاري تحميل طلبات الدفع…</p>}
+        {paymentLoad === 'error' && <p role="status" className="text-sm">طلبات الدفع ما اتحمّلتش. <button type="button" onClick={refreshPayments} className="font-bold underline">جرّب تاني</button></p>}
+        {paymentLoad === 'ready' && payReqs.length === 0 && <p className="text-sm">{`مفيش طلبات دفع في تبويب ${(PAYMENT_TABS.find(([key]) => key === reqFilter) || [null, 'الكل'])[1]}.`}</p>}
+        {paymentLoad === 'ready' && (cursors.length > 0 || nextCursor) && <div className="flex items-center justify-between gap-3 text-sm">
+          <button type="button" disabled={!cursors.length} className="font-bold text-brand disabled:opacity-40" onClick={() => {setPaymentLoad('loading');setCursors(value => value.slice(0, -1))}}>السابق</button>
+          <span>صفحة {cursors.length + 1}</span>
+          <button type="button" disabled={!nextCursor} className="font-bold text-brand disabled:opacity-40" onClick={() => {setPaymentLoad('loading');setCursors(value => [...value, nextCursor])}}>التالي</button>
+        </div>}
+      </div>
+
+      {managePricing && <>
+      <form onSubmit={savePricing} className={card + ' space-y-3'}><fieldset disabled={pricingSaving||!!pricingReview||pricingLoad!=='ready'} className="min-w-0 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
+          <label className="flex items-center gap-2 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold dark:bg-night">
+            <input type="checkbox" className="accent-brand" checked={!!pricing.showPlans} onChange={e => setPricing(p => ({ ...p, showPlans: e.target.checked }))} />
+            إظهار الأسعار وطرق الدفع للمستخدمين
+          </label>
+        </div>
+        <div className="flex flex-wrap gap-3 text-xs">
+          {[['instapayEnabled','InstaPay'],['paypalEnabled','PayPal']].map(([key,label])=><label key={key} className="flex items-center gap-2 accent-brand"><input type="checkbox" checked={pricing[key]!==false} onChange={event=>setPricing(value=>({...value,[key]:event.target.checked}))}/> إظهار {label}</label>)}
+        </div>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="شهري InstaPay" required min="0.01" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>3 شهور InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور InstaPay" required min="0.01" value={pricing.quarterlyEgp} onChange={e => setPricing(p => ({ ...p, quarterlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>سنوي InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="سنوي InstaPay" required min="0.01" value={pricing.yearlyEgp} onChange={e => setPricing(p => ({ ...p, yearlyEgp: e.target.value }))} /></div>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-3">
+          <div><label className={lbl}>شهري PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="شهري PayPal" required min="0.01" value={pricing.monthlyUsd} onChange={e => setPricing(p => ({ ...p, monthlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>3 شهور PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور PayPal" required min="0.01" value={pricing.quarterlyUsd} onChange={e => setPricing(p => ({ ...p, quarterlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>سنوي PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="سنوي PayPal" required min="0.01" value={pricing.yearlyUsd} onChange={e => setPricing(p => ({ ...p, yearlyUsd: e.target.value }))} /></div>
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div><label className={lbl}>رابط / حساب InstaPay</label><input className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">الوجهة الفعلية للمستخدم: <bdi dir="ltr">{paymentDestination('InstaPay', pricing)}</bdi></p></div>
+          <div><label className={lbl}>رابط PayPal للدفع بالدولار</label><input className={inp} dir="ltr" value={pricing.paypalUrl} onChange={e => setPricing(p => ({ ...p, paypalUrl: e.target.value }))} placeholder="https://paypal.me/..." /><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">الوجهة الفعلية للمستخدم: <bdi dir="ltr">{paymentDestination('PayPal', pricing)}</bdi></p></div>
+        </div>
+        <div><label className={lbl}>إيميلات استلام إثباتات الدفع (افصل بفاصلة)</label><input className={inp} dir="ltr" value={pricing.paymentEmails} onChange={e => setPricing(p => ({ ...p, paymentEmails: e.target.value }))} placeholder="billing@rafeeq.eg, iamahmedgamal.ag@gmail.com" /></div>
+        <div><label className={lbl}>تعليمات الدفع للمستخدم</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>
+        <Button type="submit" variant="primary" disabled={pricingSaving||pricingLoad!=='ready'}>{pricingSaving?'جاري الحفظ…':'مراجعة إعدادات الأسعار'}</Button>
+        {pricingLoad==='loading'&&<p role="status" className="text-sm">جاري تحميل إعدادات الأسعار…</p>}
+        {pricingLoad==='error'&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">إعدادات الأسعار ما اتحمّلتش. <Button size="sm" onClick={reloadPricing}>حاول تاني</Button></p>}
+      </fieldset><Button disabled={pricingSaving||!!pricingReview||pricingLoad==='loading'} onClick={reloadPricing}>تحديث إعدادات الأسعار من الخادم</Button></form>
+      <ConfirmModal open={!!pricingReview} title="مراجعة الأسعار وطرق الاستلام" confirmText="تأكيد حفظ إعدادات الأسعار" confirmDisabled={pricingSaving||!!pricingError} cancelDisabled={pricingSaving} error={pricingError} onCancel={()=>{if(!pricingSaving)setPricingReview(null)}} onConfirm={confirmPricing} message={<span className="block max-h-[50dvh] space-y-2 overflow-y-auto break-words"><span className="block">تغيير الأسعار وحسابات الاستلام يؤثر على المستخدمين. راجع الوجهات والأرقام قبل التأكيد.</span>{pricingReview&&Object.entries(pricingReview.patch).map(([key,value])=><span key={key} className="block border-t pt-1"><b>{({showPlans:'إظهار الخطط',instapayEnabled:'InstaPay مفعّل',paypalEnabled:'PayPal مفعّل',monthlyEgp:'شهري ج.م',quarterlyEgp:'3 شهور ج.م',yearlyEgp:'سنوي ج.م',monthlyUsd:'شهري دولار',quarterlyUsd:'3 شهور دولار',yearlyUsd:'سنوي دولار',instapayHandle:'حساب InstaPay',paypalUrl:'رابط PayPal',paymentEmails:'إيميلات الإثبات',note:'تعليمات الدفع'})[key]||key}</b><span className="block">قبل: <bdi>{typeof pricingReview.expected?.[key]==='boolean'?(pricingReview.expected[key]?'نعم':'لا'):String(pricingReview.expected?.[key]??'غير مسجل')}</bdi></span><span className="block">بعد: <bdi>{typeof value==='boolean'?(value?'نعم':'لا'):String(value)}</bdi></span></span>)}<span className="block">أي تغيير متزامن يوقف الحفظ، والإلغاء يحافظ على المسودة.</span></span>}/>
+
+      <ConfirmModal open={!!flagReview} danger={flagReview?.value===true} title="مراجعة تغيير حالة الكود" confirmText="تأكيد تغيير الحالة" confirmDisabled={updatingCode||!!flagError} cancelDisabled={updatingCode} error={flagError} onCancel={()=>{if(!updatingCode)setFlagReview(null)}} onConfirm={confirmFlag} message={<span className="block space-y-2 break-words"><bdi className="block font-bold">{flagReview?.code}</bdi><span className="block">الباقة: {flagReview?.packageName}. المدة: {flagReview?.durationDays} يوم.</span><span className="block">الاستخدامات: {flagReview?.usedCount||0} من {flagReview?.maxUses||1}</span><span className="block">الحالة المعروضة: {flagReview?.expectedFlags.revoked?'ملغي':flagReview?.expectedFlags.paused?'موقوف مؤقتًا':'متاح'}</span><span className="block font-bold">الإجراء: {flagReview?.field==='revoked'?(flagReview?.value?'إلغاء الكود':'التراجع عن إلغاء الكود'):(flagReview?.value?'إيقاف مؤقت':'إعادة التشغيل')}</span><span className="block">لو الحالة اتغيّرت بعد عرضها، العملية هتتوقف. الإلغاء لا يغيّر الكود.</span></span>}/>
+      {!canApprove&&<p className="rounded-xl bg-paper p-3 text-xs font-bold dark:bg-night">إنشاء أكواد البرومو وتمديد Pro للمالك بس. الأكواد وسجل التفعيلات تحت للقراءة.</p>}
+      {canApprove&&<>
+      <form onSubmit={generate} className={card + ' space-y-3'}><fieldset disabled={promoBusy||!!promoReview} className="min-w-0 space-y-3">
+        <h2 className="font-bold">توليد أكواد البرومو والاشتراكات</h2>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div><label className={lbl}>اسم الباقة</label><input className={inp} value={pkg} onChange={e => setPkg(e.target.value)} placeholder="Rafeeq Pro" /></div>
+          <div><label className={lbl}>مدة الاشتراك (أيام)</label><input className={inp} type="number" min="1" value={days} onChange={e => setDays(e.target.value)} /></div>
+          <div><label className={lbl}>أقصى عدد استخدامات</label><input className={inp} type="number" min="1" value={maxUses} onChange={e => setMaxUses(e.target.value)} /></div>
+          <div><label className={lbl}>عدد الأكواد (1-50)</label><input className={inp} type="number" min="1" max="50" value={count} onChange={e => setCount(Number(e.target.value))} /></div>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {count === 1 && <div><label className={lbl}>كود مخصص (اختياري — مثل WELCOME7)</label><input className={inp} dir="ltr" value={customCode} onChange={e => setCustomCode(e.target.value)} placeholder="اتركه فارغاً للتوليد التلقائي" /></div>}
+          <div><label className={lbl}>تاريخ انتهاء صلاحية الكود (اختياري)</label><DateInput className={inp}  value={expiresAt} onChange={e => setExpiresAt(e.target.value)} /></div>
+        </div>
+        <button type="submit" className="rounded-xl bg-brand px-5 py-2 text-sm font-bold text-white">مراجعة إنشاء الأكواد</button>
+      </fieldset></form>
+
+      <form onSubmit={extendSub} className={card + ' space-y-2'}><fieldset disabled={promoBusy||!!promoReview} className="min-w-0 space-y-2">
+        <h3 className="text-sm font-bold">تفعيل / تمديد اشتراك مستخدم</h3>
+        <div className="flex flex-wrap items-end gap-2">
+          <div className="flex-1 min-w-[200px]"><label className={lbl}>معرّف المستخدم</label><input className={inp} dir="ltr" value={extendUid} onChange={e => setExtendUid(e.target.value)} placeholder="معرّف المستخدم من شاشة المستخدمين" /></div>
+          <div className="w-28"><label className={lbl}>أيام إضافية</label><input className={inp} type="number" min="1" value={extendDays} onChange={e => setExtendDays(e.target.value)} /></div>
+          <button type="submit" className="rounded-xl bg-nile px-4 py-2.5 text-xs font-bold text-white dark:bg-brand">مراجعة التمديد</button>
+        </div>
+      </fieldset></form>
+      </>}
+      <ConfirmModal open={!!promoReview} title={promoReview?.action==='admin_create'?'مراجعة إنشاء أكواد Pro':'مراجعة تمديد اشتراك'} confirmText="تأكيد العملية" confirmDisabled={promoBusy||!!promoError} cancelDisabled={promoBusy} error={promoError} onCancel={()=>{if(!promoBusy)setPromoReview(null)}} onConfirm={confirmPromo} message={<span className="block max-h-[45dvh] overflow-auto break-words space-y-2">{promoReview?.action==='admin_create'?<><span className="block">الباقة: {promoReview.packageName}</span><span className="block">المدة: {promoReview.durationDays} يوم. الاستخدامات لكل كود: {promoReview.maxUses}. العدد: {promoReview.codes.length}</span><span className="block">تنتهي الصلاحية: {promoReview.expiresAt||'بدون تاريخ انتهاء'}</span><bdi className="block whitespace-pre-wrap">{promoReview.codes.join('\n')}</bdi></>:<><span className="block">UID المستهدف: <bdi>{promoReview?.uid}</bdi></span><span className="block">إضافة {promoReview?.addDays} يوم Pro. راجع UID من ملف المستخدم قبل التأكيد. التاريخ النهائي يحسبه الخادم من الاشتراك الحالي.</span></>}{promoReview?.long&&<span className="block font-bold">المدة أطول من 90 يوم. التأكيد ده موافقة المالك الصريحة على المدة دي.</span>}<span className="block">لا يتم خصم أو تحويل مال. التأكيد يغيّر صلاحيات Pro أو ينشئ أكواد تمنحها. الإلغاء لا ينفّذ العملية.</span></span>}/>
+
+      <div className={card + ' space-y-2.5'}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold">الأكواد المطابقة في السجلات المحمّلة ({codesLoad==='ready'?filteredCodes.length:codesLoad==='error'?'ما اتقرأتش':'بتتحمّل…'})</h3><Button disabled={inventoryScopeBusy||updatingCode||promoBusy||!!flagReview||!!promoReview||codesLoad==='loading'} onClick={()=>load(true)}>تحديث الأكواد والتفعيلات</Button>
+          <div className="flex flex-wrap gap-2">
+            <input className={inp + ' max-w-xs'} placeholder="بحث بالكود أو الباقة..." value={searchQ} onChange={e => setSearchQ(e.target.value)} />
+            <button type="button" disabled={codesLoad!=='ready'||updatingCode||promoBusy||!!flagReview||!!promoReview} onClick={() => exportPromoCodesCsv(filteredCodes)} className="shrink-0 rounded-xl bg-amber-100 px-3 py-2 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">تصدير Excel / CSV</button>
+          </div>
+        </div>
+        <label className="block text-xs font-bold">نطاق مخزون الأكواد والتفعيلات<select aria-label="نطاق مخزون الأكواد والتفعيلات" className={inp} value={inventoryScope} disabled={inventoryScopeBusy||promoBusy||updatingCode||!!flagReview||!!promoReview||codesLoad==='loading'||redemptionsLoad==='loading'||codesMore==='loading'||redemptionsMore==='loading'} onChange={e=>resetInventoryScope(e.target.value)}><option value="dated">المؤرخ بالأحدث</option><option value="all">كل السجلات بالهوية، يشمل بدون تاريخ</option></select></label>
+        {inventoryScopeError&&<p role="alert" className="text-xs text-rose-600">{inventoryScopeError}</p>}
+        <p className="text-xs text-slate-500" title={inventoryScope==='all'?'ترتيب الهوية، مش ترتيب زمني. يشمل الأكواد والتفعيلات بدون تاريخ. 80 كود و40 تفعيل في الدفعة.':'نطاق السجلات المؤرخة فقط. 80 كود و40 تفعيل في الدفعة.'}>{inventoryScope==='all'?'كل السجلات بترتيب الهوية.':'السجلات المؤرخة بس.'}</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400" title={`البحث والتصدير في المحمّل فقط. ${inventoryScope==='dated'?'الأكواد بلا تاريخ إنشاء لا تظهر في الترتيب ده. ':''}لإدارة اشتراك مستخدم، افتح ملفه من قسم المستخدمين.`}>المعروض أكواد محمّلة، مش إحصاء لكل الأكواد. إلغاء الكود بيوقف استخدامه من دلوقتي.</p>
+        {filteredCodes.map(c => (
+          <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5 text-xs dark:border-night-line dark:bg-night">
+            <div>
+              <span className="font-bold" dir="ltr">{c.code}</span>
+              <span className="mr-2 text-slate-500 dark:text-slate-400">{c.packageName} · {c.durationDays} يوم · استخدام {usageText(c)}</span>
+              <p className="mt-1 font-bold">الحالة: {promoAvailability(c).label}</p>
+              <p className="mt-1 break-all text-slate-500 dark:text-slate-400">بداية الاستخدام: <bdi>{dayText(c.startsAt) || 'من غير موعد بداية'}</bdi> · آخر صلاحية: <bdi>{dayText(c.expiresAt) || 'من غير تاريخ انتهاء'}</bdi></p>
+            </div>
+            <div className="flex gap-1.5">
+              {/* One state, one action: a cancelled code can only be reversed, so it does not also offer pause. */}
+              {!c.revoked&&<button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'paused')} className="rounded-lg bg-slate-100 px-2.5 py-1 font-bold disabled:opacity-50 dark:bg-night-2 dark:text-line">{c.paused ? 'تشغيل' : 'إيقاف مؤقت'}</button>}
+              <button type="button" disabled={inventoryScopeBusy || updatingCode || codesMore==='loading'} onClick={() => toggleFlag(c, 'revoked')} className="rounded-lg bg-red-50 px-2.5 py-1 font-bold text-red-700 disabled:opacity-50 dark:bg-red-950/40 dark:text-red-300">{c.revoked ? 'التراجع عن إلغاء الكود' : 'إلغاء الكود'}</button>
+            </div>
+          </div>
+        ))}
+        {codesLoad==='loading'&&<p role="status">جاري تحميل أحدث 80 كود…</p>}
+        {codesLoad==='error'&&<p role="alert">قائمة الأكواد ما اتحمّلتش، ده مش معناه مفيش أكواد. <button type="button" className="underline" onClick={()=>load(true)}>إعادة المحاولة</button></p>}
+        {codesCursor&&<Button disabled={promoBusy||updatingCode||!!flagReview||!!promoReview||codesMore==='loading'||redemptionsMore==='loading'||codesLoad!=='ready'} onClick={()=>moreInventory('codes')}>{codesMore==='loading'?'جاري تحميل أكواد أقدم…':codesMore==='error'?'إعادة تحميل أكواد أقدم':'تحميل أكواد أقدم'}</Button>}
+        {codesMore==='error'&&<p role="alert">الصفحة التالية من الأكواد ما اتحمّلتش. السجلات المحمّلة محفوظة.</p>}
+        {codesLoad==='ready'&&!filteredCodes.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد أكواد مطابقة.</p>}
+      </div>
+
+      <div className={card + ' space-y-2'}>
+        <h3 className="text-sm font-bold">التفعيلات المحمّلة ({redemptionsLoad==='ready'?`${redemptions.length} سجل`:redemptionsLoad==='error'?'ما اتقرأتش':'بتتحمّل…'})</h3>
+        {redemptions.map(r => (
+          <div key={r.id} className="flex flex-wrap justify-between gap-x-3 gap-y-1 rounded-xl border border-slate-200 p-2 text-xs dark:border-night-line dark:bg-night">
+            <span className="min-w-0 break-all"><bdi dir="ltr">{r.code}</bdi> · {r.email ? <bdi dir="ltr">{r.email}</bdi> : <>معرّف الحساب: <bdi dir="ltr">{r.uid || 'مش مسجّل'}</bdi></>}</span>
+            <span className="text-slate-500 dark:text-slate-400">{String(r.redeemedAt?.toDate?.()?.toISOString()||r.redeemedAt||'').slice(0,10)}</span>
+          </div>
+        ))}
+        {redemptionsLoad==='loading'&&<p role="status">جاري تحميل أحدث التفعيلات…</p>}
+        {redemptionsLoad==='error'&&<p role="alert">سجل التفعيلات ما اتحمّلش، مش صفر. <button type="button" className="underline" onClick={()=>load(true)}>إعادة المحاولة</button></p>}
+        {redemptionsCursor&&<Button disabled={promoBusy||updatingCode||!!flagReview||!!promoReview||redemptionsMore==='loading'||codesMore==='loading'||redemptionsLoad!=='ready'} onClick={()=>moreInventory('redemptions')}>{redemptionsMore==='loading'?'جاري تحميل تفعيلات أقدم…':redemptionsMore==='error'?'إعادة تحميل تفعيلات أقدم':'تحميل تفعيلات أقدم'}</Button>}
+        {redemptionsMore==='error'&&<p role="alert">الصفحة التالية من التفعيلات ما اتحمّلتش. السجلات المحمّلة محفوظة.</p>}
+        <p className="text-xs text-slate-500">السجل المحمّل مش عدد كل التفعيلات. {inventoryScope==='dated'?'السجلات بلا تاريخ تفعيل لا تظهر في الترتيب ده.':'الترتيب بالهوية يشمل اللي بدون تاريخ تفعيل.'}</p>
+        {redemptionsLoad==='ready'&&!redemptions.length && <p className="text-xs text-slate-500 dark:text-slate-400">لا توجد تفعيلات مسجلة بعد.</p>}
+      </div>
+
+      </>}
+
+      {receiptModal && (
+        <div ref={receiptDialogRef} role="dialog" aria-modal="true" aria-label="معاينة إيصال الدفع" onClick={() => setReceiptModal(null)} className="fixed inset-0 z-50 flex flex-col bg-black/85 p-4">
+          <div onClick={e => e.stopPropagation()} className="flex items-center justify-between pb-3 text-white">
+            <span className="text-xs font-bold">معاينة إيصال التحويل</span>
+            <div className="flex items-center gap-2">
+              <button type="button" aria-label="صغّر صورة الإيصال" onClick={() => setRcZoom(z => Math.max(0.5, Number((z - 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">-</button>
+              <button type="button" onClick={() => setRcZoom(1)} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">100%</button>
+              <button type="button" aria-label="كبّر صورة الإيصال" onClick={() => setRcZoom(z => Math.min(3.5, Number((z + 0.25).toFixed(2))))} className="rounded-lg bg-white/15 px-3 py-1 text-xs font-bold">+</button>
+              <button type="button" onClick={() => setReceiptModal(null)} className="rounded-lg bg-rose-600 px-3 py-1 text-xs font-bold">إغلاق</button>
+            </div>
+          </div>
+          <div onClick={e => e.stopPropagation()} className="flex-1 overflow-auto flex items-center justify-center rounded-2xl bg-black/40 p-3">
+            <img src={receiptModal} alt="إيصال الدفع" style={{ transform: `scale(${rcZoom})`, transformOrigin: 'center center' }} className="max-h-full max-w-full rounded-xl transition-transform" />
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

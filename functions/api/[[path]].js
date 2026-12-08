@@ -1,0 +1,163 @@
+// Cloudflare Pages Functions entry point for all /api/* routes.
+// Adapts the existing Vercel-style (req, res) handlers to the Pages Functions
+// (context.request -> Response) contract so the tested handler code runs unchanged.
+//
+// Routing: /api/<name>[/...] -> api/<name>.js default export, same as Vercel.
+// Build notes for the repo:
+//   - This directory (functions/) must sit at the repository root.
+//   - Pages project settings: build command `npm run lint && npm test && npm run build`,
+//     output directory `dist`, compatibility flag `nodejs_compat` (for node:crypto in
+//     some handlers), NODE_VERSION 20.
+//   - Environment variables to recreate in the Pages project (Production + Preview):
+//     CRON_SECRET, EXCHANGERATE_API_KEY, FIREBASE_PROJECT_ID, FIREBASE_SERVICE_ACCOUNT,
+//     FIREBASE_WEB_API_KEY, GEMINI_API_KEY, GENEH_API_KEY, RAFEEQ_DAILY_GOLD_ENABLED.
+
+import accountHandler from '../../api/account.js'
+import aiHandler from '../../api/ai.js'
+import automationHandler from '../../api/automation.js'
+import communityHandler from '../../api/community.js'
+import familyHandler from '../../api/family.js'
+import healthHandler from '../../api/health.js'
+import ipHandler from '../../api/ip.js'
+import notifyHandler from '../../api/notify.js'
+import promoHandler from '../../api/promo.js'
+import radarHandler from '../../api/radar.js'
+import syncSchoolsHandler from '../../api/sync-schools.js'
+import transitHandler from '../../api/transit.js'
+
+const ROUTES = {
+  account: accountHandler,
+  ai: aiHandler,
+  automation: automationHandler,
+  community: communityHandler,
+  family: familyHandler,
+  health: healthHandler,
+  ip: ipHandler,
+  notify: notifyHandler,
+  promo: promoHandler,
+  radar: radarHandler,
+  'sync-schools': syncSchoolsHandler,
+  transit: transitHandler
+}
+
+function isWorkersRuntime() {
+  return typeof navigator !== 'undefined' && navigator.userAgent === 'Cloudflare-Workers'
+}
+
+// Handlers read configuration from process.env (Node convention). Bridge the Pages
+// env bindings into process.env so the same code path works on both platforms.
+function bridgeEnv(env) {
+  if (typeof process === 'undefined') {
+    globalThis.process = { env: {}, versions: {} }
+  }
+  if (!process.env) process.env = {}
+  for (const [key, value] of Object.entries(env || {})) {
+    if (typeof value === 'string') process.env[key] = value
+  }
+}
+
+function buildQuery(url) {
+  const query = {}
+  for (const [key, value] of url.searchParams) {
+    if (key in query) {
+      query[key] = Array.isArray(query[key]) ? [...query[key], value] : [query[key], value]
+    } else {
+      query[key] = value
+    }
+  }
+  return query
+}
+
+async function buildReq(request, url) {
+  const headers = {}
+  request.headers.forEach((value, key) => { headers[key.toLowerCase()] = value })
+  let body
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    const text = await request.text()
+    if (text) {
+      const type = headers['content-type'] || ''
+      body = type.includes('application/json') ? JSON.parse(text) : text
+    }
+  }
+  return {
+    method: request.method,
+    url: url.pathname + url.search,
+    headers,
+    query: buildQuery(url),
+    body,
+    // Cloudflare geo/metadata object (undefined on Vercel, which keeps the
+    // Vercel header path below authoritative there).
+    cf: request.cf || undefined,
+    socket: undefined,
+    on() {},
+    end() {}
+  }
+}
+
+function buildRes() {
+  const headers = new Headers()
+  const res = {
+    statusCode: 200,
+    headers: {},
+    on() {},
+    resume() {},
+    destroy() {},
+    setHeader(key, value) {
+      headers.set(key, String(value))
+      res.headers[key.toLowerCase()] = value
+      return res
+    },
+    status(code) {
+      res.statusCode = code
+      return res
+    },
+    json(payload) {
+      if (!headers.has('Content-Type')) headers.set('Content-Type', 'application/json; charset=utf-8')
+      res._body = JSON.stringify(payload)
+      return res
+    },
+    send(payload) {
+      res._body = typeof payload === 'string' ? payload : JSON.stringify(payload)
+      return res
+    },
+    end(payload) {
+      if (payload !== undefined) res._body = payload
+      return res
+    },
+    redirect(codeOrTarget, maybeTarget) {
+      const code = typeof codeOrTarget === 'number' ? codeOrTarget : 302
+      const target = typeof codeOrTarget === 'number' ? maybeTarget : codeOrTarget
+      res.statusCode = code
+      headers.set('Location', target)
+      return res
+    },
+    toResponse() {
+      return new Response(res._body ?? null, { status: res.statusCode, headers })
+    }
+  }
+  return res
+}
+
+export async function onRequest(context) {
+  bridgeEnv(context.env)
+  const url = new URL(context.request.url)
+  const name = url.pathname.replace(/^\/api\/?/, '').split('/').filter(Boolean)[0] || ''
+  const handler = ROUTES[name]
+  if (!handler) {
+    return new Response(JSON.stringify({ error: 'Not found' }), {
+      status: 404,
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    })
+  }
+  const req = await buildReq(context.request, url)
+  const res = buildRes()
+  try {
+    await handler(req, res)
+  } catch (error) {
+    if (!res._body) {
+      res.status(500).json({ error: 'Internal error' })
+    }
+    if (isWorkersRuntime()) console.error('api handler failed', name, error)
+  }
+  return res.toResponse()
+}

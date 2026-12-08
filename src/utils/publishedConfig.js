@@ -1,0 +1,98 @@
+import { useEffect, useState } from 'react'
+import { doc, getDoc, getDocFromServer, onSnapshot } from 'firebase/firestore'
+import { db } from '../firebase'
+import { createPublishedConfigSubscriptions } from './publishedConfigSubscriptions'
+import { keepStoredPublication, markRefused, clearRefused, refusedRecently } from './configPublication'
+import { readPackDocument, snapshotOf } from './packDocuments'
+import { createLiveControlClient } from './liveControlClient'
+import { apiUrl } from './apiBase'
+
+const subscribeConfig=createPublishedConfigSubscriptions({
+  watch:(kind,next,fail)=>onSnapshot(doc(db,'settings',kind),{includeMetadataChanges:true},next,fail),
+  probe:kind=>getDocFromServer(doc(db,'settings',kind))
+})
+
+// Content documents that change rarely: read once per ONE_SHOT_TTL_MS instead of holding a live listener (free-tier reads).
+export const ONE_SHOT_KINDS = Object.freeze(['appContent', 'siteContent', 'productCriteria', 'brandReference'])
+export const ONE_SHOT_TTL_MS = 6 * 3600e3
+export function oneShotFresh(kind, now = Date.now()) {
+  if (!ONE_SHOT_KINDS.includes(kind)) return false
+  try { const at = Number(localStorage.getItem('rfq_config_at_' + kind)); return at > 0 && at <= now + 60000 && now - at < ONE_SHOT_TTL_MS && localStorage.getItem('rfq_config_' + kind) !== null } catch { return false }
+}
+export function usePublishedConfig(kind, normalize, withStatus=false) {
+  const key='rfq_config_'+kind
+  const [value,setValue]=useState(()=>{
+    try{return normalize(JSON.parse(localStorage.getItem(key)))}catch{return normalize(null)}
+  })
+  const [status,setStatus]=useState('loading')
+  useEffect(()=>{
+    let active=true
+    const deadline=withStatus?setTimeout(()=>fail(),8000):undefined
+    // Returns true only when this document replaced the stored copy. A document that arrived but validated to
+    // nothing usable keeps the copy already on the device and its timestamp, so the next launch retries instead of
+    // sleeping a full TTL on a damaged document.
+    const apply=snapshot=>{
+      if(!active)return false
+      const raw=snapshot.exists()?snapshot.data():null
+      if(keepStoredPublication(normalize,raw)){markRefused(kind);if(withStatus){clearTimeout(deadline);setStatus('invalid')}return false}
+      const result=normalize(raw)
+      setValue(result)
+      if(withStatus){clearTimeout(deadline);setStatus(result?'ready':'invalid')}
+      try{localStorage.setItem(key,JSON.stringify(result))}catch{}
+      clearRefused(kind)
+      return true
+    }
+    const fail=error=>{
+      if(!active||!withStatus)return
+      clearTimeout(deadline)
+      setStatus(error?.code==='permission-denied'?'denied':'offline')
+    }
+    // The kill-switch is not a content document and it does not ride the content manifest: a section withdrawn
+    // because it is wrong has to stop being shown in minutes. Small payload, own short TTL, revalidated by the
+    // WebView's HTTP cache, and checked whenever the app comes to the foreground. If the endpoint is not deployed,
+    // this falls back once to the listener the app has always used, so a build ahead of the deploy still has a
+    // working switch.
+    if(kind==='liveControl'){
+      const client=createLiveControlClient({ url:()=>apiUrl('/api/account?action=live_control'), validate:normalize, storageKey:key })
+      let unsubscribe=null
+      let stopped=false
+      const applyValue=value=>{
+        if(!active||stopped||!value)return
+        setValue(value)
+        if(withStatus){clearTimeout(deadline);setStatus('ready')}
+        try{localStorage.setItem(key,JSON.stringify(value))}catch{}
+      }
+      const poll=async()=>{
+        let result=null
+        try{result=await client.refresh()}catch{}
+        if(!active||stopped||!result)return
+        if(result.ok){applyValue(result.value);return}
+        if(result.reason==='unavailable'&&!unsubscribe)unsubscribe=subscribeConfig('liveControl',event=>event.snapshot?apply(event.snapshot):fail(event.error))
+      }
+      poll()
+      const onVisible=()=>{try{if(document.visibilityState==='visible')poll()}catch{}}
+      try{document.addEventListener('visibilitychange',onVisible)}catch{}
+      return()=>{active=false;stopped=true;clearTimeout(deadline);try{document.removeEventListener('visibilitychange',onVisible)}catch{};if(unsubscribe)unsubscribe()}
+    }
+    if(ONE_SHOT_KINDS.includes(kind)){
+      if(oneShotFresh(kind)){if(withStatus){clearTimeout(deadline);setStatus('ready')}return()=>{active=false;clearTimeout(deadline)}}
+      // A document that was just refused is not asked for again inside the retry window: the answer will be the same
+      // and the read is paid for by the user's free tier.
+      if(refusedRecently(kind)){if(withStatus){clearTimeout(deadline);setStatus('invalid')}return()=>{active=false;clearTimeout(deadline)}}
+      // A pack first: it is the only path that needs no Firestore read on the device. When no pack answers - no
+      // endpoint deployed, or nothing published for this kind - the document read below runs exactly as it did, and
+      // when a pack did answer the freshness mark it just set skips that read.
+      readPackDocument(kind).then(packed=>{
+        if(!active||!packed)return
+        if(apply(snapshotOf(packed.document)))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}
+      }).catch(()=>{}).then(()=>{
+        if(!active||oneShotFresh(kind))return
+        return getDoc(doc(db,'settings',kind)).then(snapshot=>{if(apply(snapshot))try{localStorage.setItem('rfq_config_at_'+kind,String(Date.now()))}catch{}}).catch(fail)
+      })
+      return()=>{active=false;clearTimeout(deadline)}
+    }
+    const unsubscribe=subscribeConfig(kind,event=>event.snapshot?apply(event.snapshot):fail(event.error))
+    return()=>{active=false;clearTimeout(deadline);unsubscribe()}
+  },[kind,key,normalize,withStatus])
+  return withStatus?{value,status}:value
+}

@@ -1,0 +1,22 @@
+import { useId } from 'react'
+import { createPortal } from 'react-dom'
+import { useModal } from '../../utils/useModal'
+
+export default function ConfirmModal({ open, title = 'تأكيد الإجراء', message, confirmText = 'تأكيد', cancelText = 'إلغاء', danger = false, confirmDisabled = false, cancelDisabled = false, error = '', onConfirm, onCancel }) {
+  const titleId = useId()
+  const panelRef = useModal(open, onCancel)
+  if (!open) return null
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm" dir="rtl" onClick={onCancel}>
+      <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1} className="rf-dialog-panel w-full max-w-sm space-y-4 rounded-3xl bg-white p-5 text-right shadow-2xl dark:bg-night-2" onClick={e => e.stopPropagation()}>
+        <h3 id={titleId} className="text-base font-extrabold text-nile dark:text-white">{title}</h3>
+        <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{message}</p>
+        {error && <p role="alert" className="rounded-xl bg-rose-50 p-2 text-xs leading-6 text-rose-900 dark:bg-rose-950/40 dark:text-rose-100">{error}</p>}
+        <div className="flex flex-col gap-2 min-[380px]:flex-row">
+          <button type="button" onClick={onConfirm} disabled={confirmDisabled} className={'min-w-0 flex-1 whitespace-normal break-words rounded-2xl px-3 py-2.5 text-xs font-bold text-white disabled:opacity-50 ' + (danger ? 'bg-rose-600' : 'bg-brand')}>{confirmText}</button>
+          <button type="button" disabled={cancelDisabled} data-modal-initial-focus={danger ? '' : undefined} onClick={onCancel} className="min-w-0 flex-1 whitespace-normal break-words rounded-2xl bg-slate-100 px-3 py-2.5 text-xs font-bold text-slate-700 disabled:opacity-50 dark:bg-night dark:text-slate-200">{cancelText}</button>
+        </div>
+      </div>
+    </div>, document.body
+  )
+}

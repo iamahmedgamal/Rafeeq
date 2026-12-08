@@ -1,0 +1,110 @@
+{
+ "schema": "rafeeq-licences/2",
+ "generated": "2026-12-05",
+ "app": {
+  "name": "Reader (working name)",
+  "version": "0.1.22",
+  "build": null,
+  "nameAr": "التطبيق"
+ },
+ "note": "One entry per class of shipped asset. Each entry says what applies to it in its `licence` field: either an id from the `licences` list below, or a status when no licence applies (`trademark` for marks we hold no licence to and show only to identify the company or product, `public-domain` for works that are out of copyright). A blank field is not allowed. build.mjs renders this into the licences page, the Markdown and the About line, and refuses to build when an entry names no licence and no status, names an id that is not declared, or when a declared licence is used by no entry. Edit this file, never the output.",
+ "licences": [
+  {
+   "id": "OFL-1.1-Liberation",
+   "name": "SIL Open Font License 1.1 — Liberation, Reserved Font Name",
+   "url": "https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE",
+   "text": "texts/OFL-1.1-Liberation.txt"
+  },
+  {
+   "id": "CC-BY-SA-4.0",
+   "name": "Creative Commons Attribution-ShareAlike 4.0",
+   "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "text": "texts/CC-BY-SA-4.0.txt"
+  },
+  {
+   "id": "Apache-2.0",
+   "name": "Apache License 2.0",
+   "url": "https://www.apache.org/licenses/LICENSE-2.0",
+   "text": "texts/APACHE-2.0.txt"
+  }
+ ],
+ "statement": {
+  "id": "trademark",
+  "title": {
+   "ar": "العلامات التجارية",
+   "en": "Trademarks"
+  },
+  "text": {
+   "ar": "الصور والشعارات التجارية في رفيق مملوكة لأصحابها، وتُعرض هنا للتعريف بالشركة أو المنتج فقط، في دليل المقاطعة والبدائل. لا تدّعي رفيق أي ملكية لها ولا أي ترخيص من أصحابها، ولا يعني عرضها أنهم يوافقون على التطبيق أو على ما يقوله عنه.",
+   "en": "The brand logos and marks in Rafeeq belong to their owners. They appear only to identify the company or product they belong to, in the boycott and alternatives guide. Rafeeq claims no ownership of them and holds no licence from their owners, and showing them does not mean the owners endorse the app or anything it says."
+  }
+ },
+ "about": {
+  "ar": "يستخدم التطبيق أعمالًا لآخرين تحت تراخيص مفتوحة: نماذج قراءة النصوص من Tesseract (Apache 2.0)، وخط Liberation (OFL 1.1)، وقائمة كلمات عربية من FrequencyWords (CC BY-SA 4.0). التفاصيل والنصوص في صفحة التراخيص.",
+  "en": "This app uses third-party work under open licences: Tesseract OCR models (Apache 2.0), the Liberation font (OFL 1.1), and an Arabic word list from FrequencyWords (CC BY-SA 4.0). Details and licence texts are on the licences page.",
+  "page": "/licences"
+ },
+ "entries": [
+  {
+   "id": "tesseract-models",
+   "app": "reader",
+   "title": {
+    "ar": "نماذج قراءة النصوص (OCR)",
+    "en": "OCR models"
+   },
+   "licence": {
+    "id": "Apache-2.0"
+   },
+   "attributionRequired": true,
+   "credit": {
+    "ar": "نماذج Tesseract من مستودع tesseract-ocr/tessdata_fast الرسمي، بترخيص Apache 2.0، دون تعديل.",
+    "en": "Tesseract models from the official tesseract-ocr/tessdata_fast repository, Apache License 2.0, unmodified."
+   },
+   "source": "https://github.com/tesseract-ocr/tessdata_fast",
+   "assets": [
+    "app/src/main/assets/tessdata/ara.traineddata (1432056 bytes, sha256 e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729)",
+    "app/src/main/assets/tessdata/eng.traineddata (4113088 bytes, sha256 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2)"
+   ]
+  },
+  {
+   "id": "liberation",
+   "app": "reader",
+   "title": {
+    "ar": "خط Liberation",
+    "en": "Liberation font"
+   },
+   "licence": {
+    "id": "OFL-1.1-Liberation"
+   },
+   "attributionRequired": true,
+   "credit": {
+    "ar": "خط Liberation، حقوق النشر 2010 Google Corporation مع الاسم المحفوظ Liberation، بترخيص SIL Open Font License 1.1. يأتي مع مكتبة PDFBox للأندرويد.",
+    "en": "Liberation fonts, digitized data copyright 2010 Google Corporation with Reserved Font Name Liberation, SIL Open Font License 1.1. Bundled with the PDFBox for Android library."
+   },
+   "source": "https://github.com/liberationfonts/liberation-fonts",
+   "assets": [
+    "assets/com/tom_roush/pdfbox/resources/ttf/LiberationSans-Regular.ttf"
+   ]
+  },
+  {
+   "id": "frequency-words",
+   "app": "reader",
+   "title": {
+    "ar": "قائمة الكلمات العربية",
+    "en": "Arabic word list"
+   },
+   "licence": {
+    "id": "CC-BY-SA-4.0"
+   },
+   "attributionRequired": true,
+   "credit": {
+    "ar": "قائمة الكلمات العربية: FrequencyWords ar_50k للمطوّر Hermit Dave، مشتقة من OpenSubtitles، مختصرة إلى أعلى 40,000 كلمة، بترخيص CC BY-SA 4.0.",
+    "en": "Arabic word list: FrequencyWords ar_50k by Hermit Dave, derived from OpenSubtitles, truncated to the top 40,000 entries, CC BY-SA 4.0."
+   },
+   "source": "https://github.com/hermitdave/FrequencyWords",
+   "assets": [
+    "app/src/main/assets/ar_freq.txt (40,000 lines, the first 40,000 of ar_50k, content unmodified)"
+   ]
+  }
+ ]
+}

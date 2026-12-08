@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "include": [
+    "/*"
+  ],
+  "exclude": [
+    "/assets/*",
+    "/.well-known/*",
+    "/product-logos/*",
+    "/brand-logos/*",
+    "/audio/*",
+    "/profile-starter/*",
+    "/rank-insignia/*",
+    "/open-data/*",
+    "/*.css",
+    "/*.js",
+    "/*.mjs",
+    "/*.map",
+    "/*.json",
+    "/*.txt",
+    "/*.xml",
+    "/*.webmanifest",
+    "/*.ico",
+    "/*.png",
+    "/*.jpg",
+    "/*.jpeg",
+    "/*.webp",
+    "/*.avif",
+    "/*.gif",
+    "/*.svg",
+    "/*.woff",
+    "/*.woff2",
+    "/*.ttf",
+    "/*.otf",
+    "/*.mp3",
+    "/*.m4a",
+    "/*.ogg",
+    "/*.wav",
+    "/*.mp4",
+    "/*.webm"
+  ]
+}

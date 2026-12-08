@@ -1,0 +1,59 @@
+import { DAILY_CARD_DECK } from '../data/dailyCardDeck.js'
+export { readDailyCardLog, recordDailyCard, dailyCardHistory, DAILY_CARD_LOG_KEY, DAILY_CARD_LOG_LIMIT } from './dailyCardLog.js'
+
+const dayMs=86400000
+const cairoDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'})
+const cairoOffset=new Intl.DateTimeFormat('en',{timeZone:'Africa/Cairo',timeZoneName:'longOffset'})
+const dayString=day=>new Date(day*dayMs).toISOString().slice(0,10)
+const ordinal=date=>Math.floor(Date.parse(date+'T00:00:00Z')/dayMs)
+
+export function cairoDay(now=Date.now()) {
+  const fields=Object.fromEntries(cairoDate.formatToParts(now).map(part=>[part.type,part.value]))
+  return `${fields.year}-${fields.month}-${fields.day}`
+}
+
+export function normalizeDailyCards(raw, templates) {
+  const {pin='',from='',through='',hour=12,interval=1,notices=false}=raw||{}
+  const valid=date=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(ordinal(date))&&dayString(ordinal(date))===date
+  if(typeof notices!=='boolean'||!Number.isInteger(hour)||hour<7||hour>21||![1,2,3,7].includes(interval)||
+    (pin&&(!templates.some(row=>row.id===pin&&row.published)||!valid(from)||!valid(through)||ordinal(through)-ordinal(from)>30||from>through)))return null
+  return {pin,from:pin?from:'',through:pin?through:'',hour,interval,notices}
+}
+
+// البطاقة اليومية بتيجي من ديك محمّل مع التطبيق، وكل بطاقة فيه ليها مصدر منشور. الاختيار بيمشي على
+// التقويم بترتيب ثابت: النهاردة غير إمبارح دايمًا، ومفيش يوم بيرجع بطاقة الأسبوع اللي فات، والبطاقة
+// بترجع تاني بعد ما الدورة (طول الديك) تخلص. اللوحة تقدر تثبّت بطاقة لفترة بحد أقصى ٣٠ يوم.
+export function dailyCardOn(config, day) {
+  const index=ordinal(day)
+  if(!Number.isFinite(index))return null
+  const pin=config?.daily
+  if(pin?.pin&&day>=pin.from&&day<=pin.through){
+    const match=(config?.templates||[]).find(row=>row.id===pin.pin&&row.published)
+    if(match)return match
+  }
+  if(!DAILY_CARD_DECK.length)return null
+  return DAILY_CARD_DECK[((index%DAILY_CARD_DECK.length)+DAILY_CARD_DECK.length)%DAILY_CARD_DECK.length]
+}
+
+// كل اللي المستخدم يقدر يفتحه: الديك المحمّل الأول، وبعده البطاقات اللي متشيرة من لوحة التحكم.
+export function dailyCardLibrary(config) {
+  const published=(config?.templates||[]).filter(row=>row.published)
+  const ids=new Set(DAILY_CARD_DECK.map(row=>row.id))
+  return [...DAILY_CARD_DECK,...published.filter(row=>!ids.has(row.id))]
+}
+
+export function dailyCardReminders(config,now,isQuiet=()=>false) {
+  if(!config?.daily?.notices)return []
+  const {hour,interval}=config.daily
+  const start=ordinal(cairoDay(now))
+  return Array.from({length:7},(_,i)=>start+i).filter(day=>day%interval===0).flatMap(day=>{
+    const date=dayString(day)
+    const local=`${date}T${String(hour).padStart(2,'0')}:00:00`
+    const offset=cairoOffset.formatToParts(new Date(local+'Z')).find(part=>part.type==='timeZoneName')?.value.slice(3)
+    if(!/^[+-]\d\d:\d\d$/.test(offset||''))return []
+    const at=new Date(local+offset)
+    const card=dailyCardOn(config,date)
+    if(!card||at.getTime()<=now+2000||isQuiet(at))return []
+    return [{key:date,title:'بطاقة رفيق النهاردة',body:card.title,at,extra:{targetTab:'cards',cardId:card.id}}]
+  })
+}

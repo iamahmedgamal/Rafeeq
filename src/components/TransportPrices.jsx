@@ -1,0 +1,122 @@
+import {useState,useMemo,useEffect} from 'react'
+import {routePriceLabel} from '../utils/routePrice'
+import IndependenceBanner from './IndependenceBanner'
+import {priceDatesFor,priceSets,readRange,snapshotKey} from '../utils/transportPriceDates'
+
+// Dated starting prices for one day. The index (a few kB) loads when the section opens; the rows for one origin
+// load only when the user picks that origin, and are cached in memory plus localStorage so a repeat or offline lookup is instant.
+const dmy=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?`${m[3]}/${m[2]}/${m[1]}`:''}
+const PAGE=30
+const chunkLoaders=import.meta.glob('../data/transportPrices/*/*.json')
+const chunkCache=new Map()
+const LS_PREFIX='rfq_tp_'
+const LS_MAX=4
+const lsKeys=()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(LS_PREFIX))}catch{return []}}
+// The key carries the snapshot stamp (travel date and fetch date), so a new snapshot never reads old prices under a new date line.
+const lsKey=(ver,mode,file)=>LS_PREFIX+ver+'/'+mode+'/'+file
+const lsGet=(ver,mode,file)=>{try{const v=localStorage.getItem(lsKey(ver,mode,file));return v?JSON.parse(v):null}catch{return null}}
+const lsSet=(ver,mode,file,rows)=>{
+  try{
+    const key=lsKey(ver,mode,file)
+    for(const k of lsKeys())if(!k.startsWith(LS_PREFIX+ver+'/'))localStorage.removeItem(k)
+    localStorage.setItem(key,JSON.stringify(rows))
+    const extra=lsKeys().filter(k=>k!==key)
+    if(extra.length>=LS_MAX)for(const k of extra.slice(0,extra.length-(LS_MAX-1)))localStorage.removeItem(k)
+  }catch{/* quota or private mode: memory cache still covers this session */}
+}
+const loadChunk=(ver,mode,file)=>{
+  const key=ver+'/'+mode+'/'+file
+  if(chunkCache.has(key))return chunkCache.get(key)
+  const p=(async()=>{
+    const cached=lsGet(ver,mode,file)
+    if(cached)return cached
+    const loader=chunkLoaders[`../data/transportPrices/${mode}/${file}`]
+    if(!loader)throw new Error('missing chunk '+key)
+    const mod=await loader()
+    const rows=mod.default||mod
+    lsSet(ver,mode,file,rows)
+    return rows
+  })()
+  chunkCache.set(key,p)
+  p.catch(()=>{if(chunkCache.get(key)===p)chunkCache.delete(key)})
+  return p
+}
+
+export default function TransportPrices({kind}){
+  const mode=kind==='train'?'train':'bus'
+  const [index,setIndex]=useState(null)
+  const [err,setErr]=useState(false)
+  const [day,setDay]=useState('')
+  const [from,setFrom]=useState('')
+  const [to,setTo]=useState('')
+  const [rows,setRows]=useState(null)
+  const [rowsErr,setRowsErr]=useState(false)
+  const [limit,setLimit]=useState(PAGE)
+  const load=e=>{if(!e.target.open||index||err)return;import('../data/transportPrices.index.json').then(m=>setIndex(m.default||m)).catch(()=>setErr(true))}
+  // Each kind is dated by its own set. The scalar date pair in the index is the bus values only
+  // and must never be used for trains; priceDatesFor is the only place that decides.
+  const dates=useMemo(()=>index?priceDatesFor(index,mode,day):null,[index,mode,day])
+  const read=useMemo(()=>readRange(dates),[dates])
+  // Buses carry one set per travel date; the date is picked before the origin, and the origins are
+  // that set's own. A date the index does not hold shows an empty list, never another day's stations.
+  const busDates=useMemo(()=>index?priceSets(index).busesDates:[],[index])
+  const origins=useMemo(()=>{
+    if(!index)return []
+    if(mode==='train')return index.trains.origins
+    const set=(index.buses.sets||{})[dates.travelDate]
+    return set?set.origins:[]
+  },[index,mode,dates])
+  const entry=useMemo(()=>origins.find(o=>o.origin===from)||null,[origins,from])
+  // Destinations come from the loaded rows, not from the index: one copy of the list cannot drift
+  // from the rows it describes, and the index stays small enough to load when the section opens.
+  const tos=useMemo(()=>{
+    if(!rows)return []
+    const seen=new Set()
+    for(const r of rows){const d=String(r.destinationAr||r.destination||'').trim();if(d)seen.add(d)}
+    return [...seen].sort((a,b)=>a.localeCompare(b))
+  },[rows])
+  useEffect(()=>{
+    if(!entry){setRows(null);return}
+    let alive=true
+    setRowsErr(false);setRows(null)
+    loadChunk(snapshotKey(index,mode,dates.travelDate),mode,entry.file).then(r=>{if(alive)setRows(r)}).catch(()=>{if(alive)setRowsErr(true)})
+    return()=>{alive=false}
+  },[mode,entry,dates])
+  const shown=useMemo(()=>{
+    if(!rows||!to)return []
+    const r=rows.filter(x=>String(x.destinationAr||x.destination||'').trim()===to)
+    return mode==='train'?r.sort((a,b)=>String(a.departAr||'').localeCompare(String(b.departAr||''))):r.sort((a,b)=>a.startFrom-b.startFrom)
+  },[rows,to,mode])
+  const sel='min-h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm dark:border-night-line dark:bg-night'
+  return <details data-testid={'transport-prices-'+kind} onToggle={load} className="rounded-2xl border border-slate-200/80 bg-white p-3 text-xs dark:border-night-line dark:bg-night-2">
+    <summary className="cursor-pointer font-extrabold text-nile dark:text-white">{kind==='train'?'أسعار قطارات':'أسعار أتوبيسات جو باص وسوبر جيت'}{dates&&dates.travelDate?` ليوم ${dmy(dates.travelDate)} (عينة)`:' (عينة)'}</summary>
+    {err&&<p role="alert" className="mt-2 text-rose-700 dark:text-rose-300">القائمة ما اتحمّلتش. جرّب تاني.</p>}
+    {!index&&!err&&<p role="status" className="mt-2 text-slate-500">جاري التحميل…</p>}
+    {index&&<div className="mt-2 space-y-2">
+      <p data-testid="transport-price-sources" className="flex flex-wrap items-center gap-x-3 gap-y-1 leading-6 text-slate-600 dark:text-slate-300">المصدر:{kind==='train'
+        ?<><a href="https://obs.enr.gov.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">حجز تذاكر السكة الحديد (ENR)</a><span data-testid="primum-class-source">فئة PRI VIP (PRIMUM) من ENR، كود الدرجة 1087711519230591973، أُنشئت 2025-08-19</span></>
+        :<><a href="https://go-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">جو باص</a><a href="https://www.superjet.com.eg/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">سوبر جيت</a><a href="https://www.eg-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">إيجيبت باص</a><a href="https://whitebusegypt.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">وايت باص</a><a href="https://highbus-eg.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">هاي باص</a><a href="https://horustrans.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">حورس</a><a href="https://www.ontime-bus.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">أون تايم</a><a href="https://expresselwadi.com/" target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline dark:text-mint">إكسبريس الوادي</a></>}
+        <span>(مواقع الشركات نفسها، مش رفيق)</span></p>
+      <p className="leading-6 text-amber-800 dark:text-amber-200">أقل سعر ظاهر لرحلات يوم <bdi>{dmy(dates.travelDate)}</bdi> فقط، {read.single?<>اتقرا يوم <bdi>{dmy(read.from)}</bdi></>:<>اتقرا من <bdi>{dmy(read.from)}</bdi> إلى <bdi>{dmy(read.to)}</bdi></>}. مش سعر ثابت، وأيام تانية ممكن تفرق. {kind==='train'?'التغطية جزئية: القاهرة والإسكندرية لكل المحطات الأونلاين، وباقي الخطوط مش كلها.':'التغطية عينة: 7 مشغلين (جو باص، إيجيبت باص، وايت باص، هاي باص، حورس، أون تايم، إكسبريس الوادي) على 3 أيام سفر، مش كل خطوطهم ولا باقي الشركات. أسماء المحطات العربية من صفحة كل مشغل نفسه. صفوف سوبر جيت أسماء محطاتها إنجليزي فقط، والعربي المعروض هو اسم المدينة.'}{dates&&dates.disagree?<> القسمين مش على نفس اليوم: الأتوبيسات يوم <bdi>{dmy(dates.buses.travelDate)}</bdi> (اتقرات <bdi>{dmy(dates.buses.fetchedAt)}</bdi>)، والقطارات يوم <bdi>{dmy(dates.trains.travelDate)}</bdi> (اتقرات <bdi>{dmy(dates.trains.fetchedAt)}</bdi>).</>:null}</p>
+      {mode==='bus'&&busDates.length>1&&<label className="flex items-center gap-2">
+        <span className="font-bold text-nile dark:text-white">يوم السفر</span>
+        <select aria-label="يوم السفر" value={dates.travelDate} onChange={e=>{setDay(e.target.value);setFrom('');setTo('');setLimit(PAGE)}} className={sel}>{busDates.map(d=><option key={d.date} value={d.date}>{dmy(d.date)}</option>)}</select>
+      </label>}
+      <div className="grid grid-cols-2 gap-2">
+        <select aria-label="من" value={from} onChange={e=>{setFrom(e.target.value);setTo('');setLimit(PAGE)}} className={sel}><option value="">من</option>{origins.map(x=><option key={x.origin} value={x.origin}>{x.origin}</option>)}</select>
+        <select aria-label="إلى" value={to} onChange={e=>{setTo(e.target.value);setLimit(PAGE)}} className={sel} disabled={!from||!rows}><option value="">{from&&!rows?'جاري تحميل الوجهات…':'إلى'}</option>{tos.map(x=><option key={x} value={x}>{x}</option>)}</select>
+      </div>
+      {entry&&rowsErr&&<p role="alert" className="text-rose-700 dark:text-rose-300">أسعار الخط ده ما اتحمّلتش. جرّب تاني.</p>}
+      {entry&&!rows&&!rowsErr&&<p role="status" className="text-slate-500">جاري تحميل أسعار الخط…</p>}
+      {from&&to&&rows&&!shown.length&&<p className="text-slate-500">مفيش رحلات مقروءة للخط ده يوم العينة. ده مش معناه إن مفيش رحلات.</p>}
+      {shown.slice(0,limit).map(r=><div key={r.id} data-testid="transport-price-row" className="rounded-xl border border-slate-200 p-2 dark:border-night-line">
+        <p className="font-bold text-nile dark:text-white">{mode==='train'?<>قطار <bdi>{r.trainNumber}</bdi>{r.trainTypeAr?' · '+r.trainTypeAr:''}{r.serviceClassAr?' · '+r.serviceClassAr:''}</>:<>{r.operator}{r.serviceClass?<> · <bdi>{r.serviceClass}</bdi></>:null}</>}</p>
+        <p className="text-slate-600 dark:text-slate-300">{(r.originAr||r.origin)}{r.originStationAr?` (${r.originStationAr})`:''} ← {(r.destinationAr||r.destination)}{r.destinationStationAr?` (${r.destinationStationAr})`:''}{mode==='train'&&r.departAr&&r.arriveAr?<> · <bdi>{r.departAr}</bdi> ← <bdi>{r.arriveAr}</bdi></>:null}{r.durationMinutes?<> · <bdi>{r.durationMinutes}</bdi> دقيقة</>:null}</p>
+        {mode==='bus'&&r.origin&&(r.originAr||r.destinationAr)&&<p data-testid="superjet-station-en" dir="ltr" className="text-right text-xs text-slate-400 dark:text-slate-500">{r.origin} ← {r.destination}</p>}
+        <p data-testid="route-start-price" className="font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(r)}</p>
+      </div>)}
+      {shown.length>limit&&<button type="button" onClick={()=>setLimit(l=>l+PAGE)} className="min-h-11 w-full rounded-xl bg-brand/10 font-bold text-brand-ink">اعرض أكتر ({shown.length-limit})</button>}
+    </div>}
+    <IndependenceBanner compact className="mt-3"/>
+  </details>
+}

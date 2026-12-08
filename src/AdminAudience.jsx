@@ -1,0 +1,182 @@
+import {CAMPAIGN_HISTORY_PAGE,campaignHistoryPage,mergeCampaignHistory} from './admin/campaignHistory'
+import { dmyTime } from './utils/dateFormat.js'
+import DateTimeInput from './components/ui/DateTimeInput.jsx'
+import { toDate, providerOf, DAY } from './admin/analytics'
+import { useMetricClock } from './admin/useMetricClock'
+import { CAMPAIGN_GROUP_LIMIT, campaignPushBatches } from './admin/campaign'
+import ConfirmModal from './components/ui/ConfirmModal'
+import { adminApi } from './admin/api'
+import { Button, PageHeader } from './admin/ui'
+import { catalogSearchKey } from './utils/catalogBrowse'
+import {useEffect,useRef,useState} from 'react'
+import {doc,writeBatch,collection,getDocsFromServer,documentId,limit,orderBy,query,startAfter,serverTimestamp} from 'firebase/firestore'
+import {auth,db} from './firebase'
+import {useAdminDraftProtection} from './admin/useAdminDraftProtection'
+
+const inp='w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
+const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
+const days=(t,now=Date.now())=>{const date=toDate(t);const age=date?(now-date.getTime())/DAY:Infinity;return age<0?Infinity:age}
+const ago=t=>{const d=days(t);return d<1?'اليوم':d<2?'امبارح':d<999?Math.floor(d)+' يوم':'أقدم من 999 يوم'}
+const Sel=({v,set,opts})=><select className={inp} value={v} onChange={e=>set(e.target.value)}>{opts.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
+
+export default function AdminAudience({ canReadTickets }){
+  const [users,setUsers]=useState([]),[tickets,setTickets]=useState([]),[tokens,setTokens]=useState({}),[hist,setHist]=useState([])
+  const [historyState,setHistoryState]=useState('idle'),[historyCursor,setHistoryCursor]=useState(null),[historyMore,setHistoryMore]=useState(false),[historyError,setHistoryError]=useState('')
+  const historyLock=useRef(false),historyEpoch=useRef(0)
+  const [q,setQ]=useState(''),[authFlt,setAuthFlt]=useState('all'),[open,setOpen]=useState(null),[mode,setMode]=useState('all'),[picked,setPicked]=useState([])
+  const [flt,setFlt]=useState({auth:'any',push:'any',platform:'any',active:'any',installed:'any'})
+  const [m,setM]=useState({kind:'inbox',category:'general',targetTab:'home',scheduledFor:'',title:'',body:'',push:true}),[st,setSt]=useState('')
+  const [sources,setSources]=useState({}),[sending,setSending]=useState(false),[confirmation,setConfirmation]=useState(null)
+  const sendLock=useRef(false),mounted=useRef(true)
+  const [sendError,setSendError]=useState('')
+  useAdminDraftProtection(!!m.title||!!m.body,sending)
+  const loadRevision=useRef(0),audienceLock=useRef(false),audienceScopeRef=useRef('recent'),audienceRetry=useRef({scope:'recent',append:false})
+  const [audienceScope,setAudienceScope]=useState('recent'),[audienceCursor,setAudienceCursor]=useState(null),[audienceMore,setAudienceMore]=useState(false),[audienceBusy,setAudienceBusy]=useState(false),[audienceError,setAudienceError]=useState('')
+  const metricNow=useMetricClock()
+  const load=async()=>{
+    if(audienceLock.current)return
+    const revision=++loadRevision.current
+    setSources(previous=>({...previous,tickets:undefined,tokens:undefined}));setTickets([]);setTokens({});loadHistory(false);loadAudience(audienceScopeRef.current,false)
+    await Promise.all([
+      ['tokens',collection(db,'fcmTokens'),rows=>setTokens(Object.fromEntries(rows.filter(row=>row.token).map(row=>[row.id,true])))],
+      ...(canReadTickets?[['tickets',query(collection(db,'tickets'),orderBy('ts','desc'),limit(500)),setTickets]]:[])
+    ].map(async ([key,ref,update])=>{
+      try{
+        const snapshot=await getDocsFromServer(ref)
+        if(revision!==loadRevision.current)return
+        update(snapshot.docs.map(row=>({...row.data(),id:row.id,uid:row.data().uid||row.id})))
+        setSources(previous=>({...previous,[key]:'ready'}))
+      }catch{if(revision===loadRevision.current)setSources(previous=>({...previous,[key]:'error'}))}
+    }))
+  }
+  const loadAudience=async(scope=audienceScopeRef.current,append=false)=>{
+    if(audienceLock.current||append&&!audienceMore)return
+    audienceLock.current=true;audienceRetry.current={scope,append};setAudienceBusy(true);setAudienceError('');const revision=loadRevision.current
+    try{const snapshot=await getDocsFromServer(query(collection(db,'users'),...(scope==='all'?[orderBy(documentId())]:[orderBy('lastSeen','desc')]),...(append&&audienceCursor?[startAfter(audienceCursor)]:[]),limit(scope==='all'?101:1001))),page=snapshot.docs.slice(0,scope==='all'?100:1000),rows=page.map(row=>({...row.data(),id:row.id,uid:row.id}));if(!mounted.current||revision!==loadRevision.current)return;setUsers(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setAudienceCursor(page.at(-1)||null);setAudienceMore(snapshot.size>(scope==='all'?100:1000));audienceScopeRef.current=scope;setAudienceScope(scope);setSources(previous=>({...previous,users:'ready'}))}
+    catch{if(mounted.current&&revision===loadRevision.current){setAudienceError('دفعة الجمهور ما اتحمّلتش. النطاق والنتائج والمؤشر السابق محفوظين.');setSources(previous=>({...previous,users:previous.users||'error'}))}}
+    finally{audienceLock.current=false;if(mounted.current)setAudienceBusy(false)}
+  }
+  const loadHistory=async(append=false)=>{
+    if(historyLock.current||append&&!historyMore)return
+    historyLock.current=true;const epoch=++historyEpoch.current;setHistoryState('loading');setHistoryError('')
+    try{const snapshot=await getDocsFromServer(query(collection(db,'messages'),orderBy(documentId()),...(append&&historyCursor?[startAfter(historyCursor)]:[]),limit(CAMPAIGN_HISTORY_PAGE+1))),page=campaignHistoryPage(snapshot.docs);if(!mounted.current||epoch!==historyEpoch.current)return;setHist(previous=>append?mergeCampaignHistory(previous,page.rows):page.rows);setHistoryCursor(page.cursor);setHistoryMore(page.more);setHistoryState('ready')}
+    catch{if(mounted.current&&epoch===historyEpoch.current){setHistoryState('error');setHistoryError('دفعة سجل الحملات ما اتحمّلتش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.')}}
+    finally{historyLock.current=false}
+  }
+  useEffect(()=>{mounted.current=true;load();return()=>{mounted.current=false;loadRevision.current++}},[canReadTickets])
+  const nq=catalogSearchKey(q)
+  const isGoogle=user=>providerOf(user)==='google.com'
+  const shown=users.filter(u=>(authFlt==='all'||(authFlt==='google'?isGoogle(u):providerOf(u)==='anonymous'))&&(!nq||[u.name,u.email,u.uid,u.device].some(value=>catalogSearchKey(value).includes(nq)))).slice(0,60)
+  const match=u=>(flt.auth==='any'||(flt.auth==='yes'?isGoogle(u):providerOf(u)==='anonymous'))&&(flt.push==='any'||!!tokens[u.id])&&(flt.platform==='any'||u.platform===flt.platform)&&(flt.active==='any'||days(u.lastSeen,metricNow)<=+flt.active)&&(flt.installed==='any'||!!u.standalone)
+  const matches=mode==='all'?[]:mode==='filter'?users.filter(match):users.filter(u=>picked.includes(u.id))
+  const targets=matches.slice(0,CAMPAIGN_GROUP_LIMIT)
+  const pushCount=mode==='all'?Object.keys(tokens).length:targets.filter(u=>tokens[u.id]).length
+
+  const planSend=()=>{
+    if(!m.body.trim()){setSt('اكتب نص الرسالة.');return}
+    if(mode!=='all'&&audienceError){setSt('جمهور قديم محفوظ للمراجعة فقط. أعد قراءة ناجحة قبل الإرسال.');return}
+    if(audienceBusy){setSt('استنى اكتمال قراءة الجمهور قبل المراجعة.');return}
+    if(mode!=='all'&&(sources.users!=='ready'||!targets.length||(mode==='filter'&&flt.push!=='any'&&sources.tokens!=='ready'))){setSt('حمّل البيانات واختار مستلمين قبل الإرسال.');return}
+    const reach=m.push?pushCount:(mode==='all'?users.length:targets.length)
+    if(!reach){setSt(m.push?'مفيش سجل ربط إشعارات مربوط، فمفيش جهاز هيوصله Push. اختار «صامت في صندوق الوارد» أو مستلمين عندهم سجل إشعارات.':(mode==='all'?'مفيش سجلات جمهور محمّلة، فمش هنقدر نأكد إن فيه مستلم واحد. حمّل الجمهور الأول.':'مفيش مستلمين في المجموعة.'));return}
+    const scheduledForMs=m.scheduledFor?Date.parse(m.scheduledFor):0
+    if(m.scheduledFor&&(!Number.isFinite(scheduledForMs)||scheduledForMs<=Date.now()+30000)){setSt('اختار موعد في المستقبل.');return}
+    setSendError('');setConfirmation({ ...m, all:mode==='all', pushCount, reach, uids:targets.map(row=>row.id), scheduledForMs,id:doc(collection(db,'messages')).id,accountUid:auth.currentUser?.uid,by:auth.currentUser?.email,count:targets.length,loaded:users.length })
+  }
+
+  const send=async plan=>{
+    if(sendLock.current||sendError)return
+    sendLock.current=true;setSending(true);setSt('')
+    let inboxSaved=false
+    try{
+      if(!plan?.accountUid||auth.currentUser?.uid!==plan.accountUid)throw Error('جلسة الإدارة اتغيّرت.')
+      if(plan.scheduledForMs&&plan.scheduledForMs<=Date.now())throw Error('موعد الجدولة عدى. راجع الموعد من جديد.')
+      const d={title:plan.title.trim()||'رفيق',body:plan.body.trim(),kind:plan.kind,category:plan.category,targetTab:plan.targetTab,scheduledFor:plan.scheduledFor,scheduledForMs:plan.scheduledForMs,from:plan.by,ts:serverTimestamp()}
+      if(plan.all)d.to='all';else{d.to='group';d.toUids=plan.uids}
+      const batch=writeBatch(db);batch.set(doc(db,'messages',plan.id),d);batch.set(doc(db,'auditLog',plan.id),{by:plan.by,action:'إرسال رسالة',detail:plan.all?'للجميع':`مجموعة (${plan.uids.length})`,messageId:plan.id,ts:serverTimestamp()});await batch.commit();inboxSaved=true
+      if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
+      let result=plan.scheduledForMs?'تم حفظ الجدولة داخل التطبيق.':'تم حفظ الرسالة داخل التطبيق.'
+      if(plan.push&&!plan.scheduledForMs){
+        const batches=campaignPushBatches(plan.all,plan.uids)
+        let sent=0
+        let incomplete=false
+        for(const batch of batches){
+          if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
+          const response=await adminApi('/api/notify',{...batch,title:d.title,body:d.body,targetTab:plan.targetTab})
+          if(!response.ok||response.skipped){incomplete=true;continue}
+          sent+=Number(response.sent)||0
+        }
+        result+=sent?` خدمة الإشعارات قبلت ${sent} طلب إرسال، مش تأكيد وصول أو عدد أجهزة فريدة.`:' إشعار الموبايل ما اتأكدش.'
+        if(sent&&incomplete)result+=' بعض دفعات الإشعارات ما اتأكدتش.'
+      }
+      if(!mounted.current||auth.currentUser?.uid!==plan.accountUid)return
+      setConfirmation(null);setSt(result)
+      setM(previous=>({...previous,title:'',body:'',scheduledFor:''}))
+      await load()
+    }catch{if(mounted.current){const text=inboxSaved?'الرسالة اتحفظت في صندوق الوارد، لكن نتيجة إشعار الموبايل غير مؤكدة. متعيدش إرسال الرسالة.':'تعذر تأكيد حفظ الرسالة. ممكن تكون اتحفظت قبل انقطاع الرد. راجع السجل بالهوية قبل أي إعادة: '+plan.id;setSt(text);setSendError(text)}}
+    finally{sendLock.current=false;if(mounted.current)setSending(false)}
+  }
+  const o=open?users.find(u=>u.id===open):null
+  const oT=o?tickets.filter(t=>t.uid===o.uid):[]
+  return <div className="space-y-3">
+    <PageHeader title="الحملات والرسائل" subtitle="اختار الجمهور وراجع نطاق الإرسال قبل التأكيد."/>
+    <ConfirmModal open={!!confirmation} title="مراجعة الحملة" message={confirmation?<span className="block space-y-2 break-words [overflow-wrap:anywhere]"><b className="block">{confirmation.title.trim()||'رفيق'}</b><span className="block whitespace-pre-wrap">{confirmation.body.trim()}</span><span className="block">الجمهور: {confirmation.all?`كل مستخدمي التطبيق (محمّل ${confirmation.loaded||0} سجل جمهور)`:`مجموعة من ${confirmation.count||confirmation.uids.length} مستخدم`}</span><span className="block">القناة: {confirmation.push?`Push عبر FCM + صندوق الوارد · سجلات إشعارات مربوطة: ${confirmation.pushCount||0}`:confirmation.kind==='popup'?'تنبيه شاشة داخل التطبيق':'صامت في صندوق الوارد'}</span><span className="block">الحساب المرسل: <bdi dir="ltr" className="break-all">{confirmation.by||confirmation.accountUid||'غير معروف'}</bdi></span>{!confirmation.all&&<details><summary>هويات المستلمين الملتقطة</summary><span dir="ltr" className="block break-all">{confirmation.uids.join(', ')}</span></details>}<span className="block">النوع: {confirmation.kind} · التصنيف: {confirmation.category} · الوجهة: {confirmation.targetTab}</span><span className="block">{confirmation.scheduledForMs?'موعد صندوق الوارد: '+dmyTime(new Date(confirmation.scheduledForMs))+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone:'إرسال فوري'}</span><span className="block">{confirmation.push&&!confirmation.scheduledForMs?'طلب Push منفصل، مش ضمان وصول.':'بدون إرسال Push. الجدولة تخص صندوق الوارد داخل التطبيق فقط.'}</span><span className="block">هوية العملية: {confirmation.id}</span></span>:''}
+      cancelDisabled={sending} confirmDisabled={sending||!!sendError||!confirmation?.reach} error={sendError} cancelText="إلغاء المراجعة" confirmText="تأكيد الإرسال" onCancel={()=>{if(!sending){setConfirmation(null);setSendError('')}}} onConfirm={()=>send(confirmation)}/>
+    <fieldset disabled={sending||!!confirmation} className="space-y-3">
+    <div className={card+' space-y-2'}>
+      <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="min-w-0 font-bold">سجلات المستخدمين المحمّلة ({sources.users==='ready'?users.length:(sources.users==='error'?'القراءة فشلت':'لسه ما اتقرأتش')})</h2><button className="shrink-0 whitespace-nowrap text-xs underline" disabled={audienceBusy} onClick={load}>تحديث</button></div>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{audienceScope==='all'?'كل سجلات التطبيق بترتيب الهوية، ومعاها السجلات اللي ما اتسجلش لها آخر ظهور، مش كل حسابات الدخول.':'الأحدث بس من السجلات اللي ليها آخر ظهور مسجل.'}{audienceScope==='all'?100:1000} في الدفعة، والمعروض حتى60 نتيجة من المحمّل، مش بحث شامل. تغيير النطاق يبدّل السجلات المحمّلة، وإضافة دفعات ممكن تغيّر جمهور الفلتر اللي بيتثبت عند المراجعة. تاريخ الدعم من أحدث 500 تذكرة فقط، وسجل الحملات تحت بيكمل بدفعات 25 بترتيب الهوية، مش ترتيب زمني. البيانات هنا بيانات الحساب والجهاز وتاريخ الدعم فقط. مستندات الخزنة والأسرة على جهاز العميل ومبتوصلش لنا.</p>
+      <label className="block text-xs font-bold">نطاق جمهور التطبيق<select aria-label="نطاق جمهور التطبيق" className={inp} disabled={audienceBusy} value={audienceScope} onChange={e=>loadAudience(e.target.value)}><option value="recent">الأحدث بآخر ظهور</option><option value="all">كل السجلات بالهوية</option></select></label>
+      <p className="text-xs">{sources.users==='ready'?`محمّل ${users.length} سجل جمهور. `:(sources.users==='error'?'قراءة الجمهور فشلت، فمفيش عدد. ':'عدد سجلات الجمهور لسه ما اتقرأش. ')}أقصى حجم للمجموعة {CAMPAIGN_GROUP_LIMIT}، والهويات بتتراجع قبل الإرسال.</p>
+      {audienceError&&<p role="alert" className="text-xs text-rose-600">{audienceError}<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceRetry.current.scope,audienceRetry.current.append)} className="ms-2 underline">إعادة محاولة الجمهور</button></p>}
+      {audienceMore&&<button type="button" disabled={audienceBusy} onClick={()=>loadAudience(audienceScope,true)} className="rounded-xl border border-line p-2 text-xs">تحميل{audienceScope==='all'?100:1000} سجل جمهور إضافي</button>}
+      <div className="flex flex-wrap gap-1.5">{[['all','الكل'],['google','مسجلين بجوجل'],['guest','زوار']].map(([k,l])=><button type="button" key={k} onClick={()=>setAuthFlt(k)} className={'rounded-xl px-2.5 py-1 text-xs font-bold '+(authFlt===k?'bg-brand text-white':'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{l}</button>)}</div>
+      <input className={inp} placeholder="ابحث بالاسم أو البريد أو الجهاز..." value={q} onChange={e=>setQ(e.target.value)}/>
+      <div className="max-h-64 space-y-1.5 overflow-y-auto">{shown.map(u=><button key={u.id} onClick={()=>setOpen(u.id===open?null:u.id)} className={'w-full rounded-xl border p-2.5 text-right text-xs '+(open===u.id?'border-brand bg-emerald/10':'border-slate-200 dark:border-night-line')}>
+        <div className="flex justify-between gap-2"><span className="font-bold">{u.name||'زائر'} <span className="font-normal text-slate-500 dark:text-slate-400" dir="ltr">{u.email}</span></span><span className="text-slate-500 dark:text-slate-400">{ago(u.lastSeen)}</span></div>
+        <p className="text-slate-500 dark:text-slate-400">{u.platform||'منصة مش مسجلة'}{u.standalone?' · مثبّت':''}{tokens[u.uid]?' · سجل ربط إشعارات موجود':''}{sources.tickets==='ready'&&` · تذاكر في العينة: ${tickets.filter(t=>t.uid===u.uid).length}`}</p></button>)}
+        {sources.users==='error'&&<p role="alert" className="text-xs">قائمة المستخدمين ما اتحمّلتش.</p>}
+        {!sources.users&&<p role="status" className="text-xs">جاري تحميل المستخدمين…</p>}
+        {sources.users==='ready'&&!shown.length&&<p className="text-xs text-slate-500 dark:text-slate-400">مفيش مستخدمين مطابقين للبحث.</p>}</div>
+      {o&&<div className="space-y-1.5 rounded-xl bg-slate-50 dark:bg-night p-3 text-xs">
+        <p className="text-sm font-bold">{o.name||'زائر'}</p>
+        <p dir="ltr" className="text-slate-600">{o.email||'غير مسجل'} · {o.platform} · أول زيارة {dmyTime(toDate(o.firstSeen),{time:false})||'مش مسجلة'} · آخر ظهور {ago(o.lastSeen)}</p>
+        {sources.tickets==='ready'&&<p className="font-bold">تاريخ الدعم في العينة ({oT.length})</p>}
+        {oT.map(t=><p key={t.id} className="rounded-lg bg-white p-2">{(t.status||'open')==='open'?'[مفتوحة] ':(t.status==='answered'?'[تم الرد] ':'[مغلقة] ')}{(t.text||'').slice(0,120)}</p>)}
+        <button className="rounded-lg bg-emerald/15 px-3 py-1.5 font-bold text-brand" onClick={()=>{setMode('selected');setPicked(p=>p.includes(o.id)?p:[...p,o.id])}}>ضيفه لمجموعة الإرسال</button></div>}
+    </div>
+    <div className={card+' space-y-2'}>
+      <h2 className="font-bold">إرسال رسالة أو إشعار</h2>
+      <div className="flex flex-wrap gap-1.5">{[['all','كل المستخدمين'],['filter','بفلاتر'],['selected',`مختارين (${picked.length})`]].map(([k,l])=><button key={k} onClick={()=>setMode(k)} className={'rounded-xl px-3 py-1.5 text-xs font-bold '+(mode===k?'bg-navy text-white':'bg-slate-100 dark:bg-night dark:text-line')}>{l}</button>)}</div>
+      {mode==='filter'&&<div className="grid grid-cols-2 gap-2">
+        <Sel v={flt.auth} set={v=>setFlt({...flt,auth:v})} opts={[['any','الحساب: الكل'],['yes','مسجل بجوجل'],['no','زائر']]}/>
+        <Sel v={flt.push} set={v=>setFlt({...flt,push:v})} opts={[['any','Push: الكل'],['on','سجل ربط إشعارات موجود']]}/>
+        <Sel v={flt.platform} set={v=>setFlt({...flt,platform:v})} opts={[['any','الجهاز: الكل'],['android','أندرويد'],['ios','آيفون'],['desktop','كمبيوتر']]}/>
+        <Sel v={flt.active} set={v=>setFlt({...flt,active:v})} opts={[['any','النشاط: أي وقت'],['1','آخر يوم'],['7','آخر 7 أيام'],['30','آخر 30 يوم']]}/>
+        <Sel v={flt.installed} set={v=>setFlt({...flt,installed:v})} opts={[['any','التثبيت: الكل'],['yes','مثبّت كتطبيق']]}/></div>}
+      {mode==='selected'&&<p className="text-xs text-slate-500 dark:text-slate-400">اختار عملاء من القائمة فوق بزرار "ضيفه لمجموعة الإرسال". {picked.length>0&&<button className="underline" onClick={()=>setPicked([])}>مسح الكل</button>}</p>}
+      <p className="rounded-xl bg-emerald/10 px-3 py-2 text-xs font-semibold">الجمهور: {mode==='all'?'كل المستخدمين':(sources.users==='ready'?`${targets.length} من العينة`:'العينة لسه ما اتقرأتش')} · سجلات ربط إشعارات، مش إذن أو وصول مؤكد: {sources.tokens==='ready'?pushCount:(sources.tokens==='error'?'القراءة فشلت':'لسه ما اتقرأتش')}{matches.length>CAMPAIGN_GROUP_LIMIT?` · الحد الأقصى للمجموعة ${CAMPAIGN_GROUP_LIMIT}.`:''}</p>
+      <p className="text-xs text-slate-500 dark:text-slate-400">علامة التثبيت بتتسجل وقت الزيارة لما تكون من تطبيق مثبّت، مش كشف حالي بكل التطبيقات المثبتة. وعداد الربط بيعدّ سجلات ربط الإشعارات، مش أجهزة فريدة ولا توكنات صالحة.</p>
+      <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-3">
+        {[['push','Push عبر FCM للمتصفحات المدعومة','inbox',true],['popup','تنبيه شاشة داخل التطبيق','popup',false],['silent','صامت في صندوق الوارد','inbox',false]].map(([id,lbl,kd,ps])=>{
+          const active=(m.kind===kd&&m.push===ps)
+          return <button type="button" key={id} onClick={()=>setM({...m,kind:kd,push:ps})} className={'rounded-xl border px-3 py-2 text-xs font-bold '+(active?'border-brand bg-brand text-white':'border-softgray bg-slate-50 dark:border-night-line dark:bg-night')}>{lbl}</button>
+        })}
+      </div>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <Sel v={m.category} set={v=>setM({...m,category:v})} opts={[['general','التصنيف: إشعار عام'],['religious','ديني / أذكار / صيام'],['parenting','تربوي وصحة الأسرة'],['services','خدمات حكومية وفواتير'],['update','تحديث ومميزات التطبيق']]}/>
+        <Sel v={m.targetTab} set={v=>setM({...m,targetTab:v})} opts={[['home','عند الضغط يفتح: الرئيسية'],['worship','صلاتك والأذكار'],['family','بيتك وولادك'],['services','ورقك والمصالح'],['transit','المواصلات'],['bills','فواتيرك'],['vault','الخزنة'],['community','المجتمع']]}/>
+        <div>
+          <DateTimeInput className={inp} value={m.scheduledFor} onChange={e=>setM({...m,scheduledFor:e.target.value})} title="موعد الجدولة (اتركه فارغاً للإرسال الفوري)"/>
+        </div>
+      </div>
+      <input aria-label="عنوان الرسالة" className={inp} placeholder="العنوان" value={m.title} onChange={e=>setM({...m,title:e.target.value})}/>
+      <textarea aria-label="نص الحملة" className={inp} rows={3} placeholder="نص الرسالة" value={m.body} onChange={e=>setM({...m,body:e.target.value})}/>
+      <Button variant="primary" disabled={sending||!m.body.trim()} onClick={planSend}>{sending?'جاري الحفظ…':m.scheduledFor?'جدولة رسالة داخل التطبيق':'مراجعة الإرسال'}</Button>
+      {st&&<p role="status" className="text-xs font-semibold">{st}</p>}
+    </div>
+    </fieldset>
+    <div className={card+' space-y-2'}><h2 className="font-bold">سجل الرسائل والحملات</h2>{historyState==='ready'&&<p className="text-xs" title="25 في الدفعة بترتيب الهوية، مش الأحدث. يشمل الرسائل بلا تاريخ، والقراءة مش لقطة ثابتة. الجدولة وقت عرض داخل التطبيق، مش إثبات وصول.">محمّل {hist.length} رسالة</p>}<div className="flex flex-wrap gap-2"><Button disabled={sending||historyState==='loading'} onClick={()=>loadHistory(false)}>تحديث سجل الحملات</Button>{historyMore&&<Button disabled={sending||historyState==='loading'} onClick={()=>loadHistory(true)}>تحميل 25 رسالة تالية</Button>}</div>{historyState==='loading'&&<p role="status">جاري تحميل سجل الحملات…</p>}{historyError&&<p role="alert">{historyError}</p>}{historyState==='ready'&&!hist.length&&<p>مفيش رسائل في القراءة المؤكدة.</p>}</div>
+    {hist.map(x=><div key={x.id} className={card}><p className="text-xs text-slate-500 dark:text-slate-400">{x.to==='all'?'للجميع':x.to==='group'?`مجموعة${Array.isArray(x.toUids)&&x.toUids.length?` (${x.toUids.length})`:''}`:x.to} · {x.kind==='popup'?'منبثقة':'صندوق'} · {ago(x.ts)}</p><p className="break-all text-xs text-slate-500" dir="ltr">{x.id}</p><p className="font-semibold">{x.title}</p><p className="text-sm">{x.body}</p></div>)}
+  </div>
+}

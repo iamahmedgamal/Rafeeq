@@ -1,0 +1,68 @@
+{
+ "_note": "Folded Arabic alias -> the one brand that keeps it, with the reason it owns the word. Every other brand loses that alias in brandAliases.js (still findable by its Latin name). Basis: 'pack-arabic' means the Arabic form is printed on the product in Egypt; 'ruling-2026-12-05' means it came from the 2026-12-05 alias ruling and has not been re-checked against a pack. A pin without a reason is a guess with authority, so every entry carries one.",
+ "بيكو": {
+  "owner": "beko",
+  "basis": "pack-arabic",
+  "why": "Beko appliances are sold in Egypt with بيكو printed on the carton and the showroom signage; the word is the brand, not a description."
+ },
+ "ماجي": {
+  "owner": "maggi",
+  "basis": "pack-arabic",
+  "why": "Maggi's Egyptian packs and cubes print ماجي; a shopper asking for ماجي means Maggi and nothing else."
+ },
+ "كنور": {
+  "owner": "knorr",
+  "basis": "pack-arabic",
+  "why": "Knorr's Egyptian packs print كنور on the sachet and the cube."
+ },
+ "ليبتون": {
+  "owner": "lipton",
+  "basis": "pack-arabic",
+  "why": "Lipton tea is sold in Egypt with ليبتون on the box and the yellow pack."
+ },
+ "كومفورت": {
+  "owner": "comfort",
+  "basis": "pack-arabic",
+  "why": "Comfort fabric softener is sold in Egypt as كومفورت; the Arabic word is the product name on the bottle."
+ },
+ "هيلمانز": {
+  "owner": "hellmanns",
+  "basis": "pack-arabic",
+  "why": "Hellmann's Egyptian jars print هيلمانز."
+ },
+ "داك": {
+  "owner": "dac",
+  "basis": "pack-arabic",
+  "why": "DAC disinfectant is sold in Egypt as داك on the bottle and in the advertising."
+ },
+ "اكس": {
+  "owner": "axe",
+  "basis": "pack-arabic",
+  "why": "Axe deodorant is sold in Egypt as اكس on the can."
+ },
+ "اكسترا": {
+  "owner": "extra",
+  "basis": "pack-arabic",
+  "why": "Extra gum is sold in Egypt as إكسترا / اكسترا on the pack."
+ },
+ "جوي": {
+  "owner": "joy",
+  "basis": "pack-arabic",
+  "why": "Joy dishwashing liquid is sold in Egypt as جوي; the Arabic word is on the bottle."
+ },
+ "بيكرولز": {
+  "owner": "bakerolz",
+  "basis": "ruling-2026-12-05",
+  "why": "From the 2026-12-05 alias ruling: بيكرولز is the Arabic form used for Edita's Bakerolz. Not re-verified against a pack since, so if this pin is ever challenged, check the pack before defending it."
+ },
+ "دايم": {
+  "owner": "dayem",
+  "basis": "ruling-2026-12-05",
+  "why": "From the 2026-12-05 alias ruling: دايم is the Arabic form recorded for this brand. Not re-verified against a pack since; treat the pin as the ruling and the pack as unconfirmed."
+ },
+ "سوفي": {
+  "owner": "sofy",
+  "basis": "ruling-2026-12-05",
+  "why": "From the 2026-12-05 alias ruling: سوفي is the Arabic form used for Sofy sanitary pads. Not re-verified against a pack since."
+ }
+}

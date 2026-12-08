@@ -1,0 +1,365 @@
+import GovernmentQuality from './GovernmentQuality'
+import ActivityTimeline from './ActivityTimeline'
+import ManualPresence from './ManualPresence'
+import { dmyTime } from '../utils/dateFormat.js'
+import {requireMetricCount,apkDownloadsSince} from './metricCounts'
+import {LAUNCH_CUTOFF_MS,LAUNCH_DOWNLOAD_CUTOFF_MS,LAUNCH_LABEL} from './launchCutoff.js'
+import {overviewFamily} from './overviewFamilies'
+import {isDownloadClick,DOWNLOAD_CLICK_NOTE} from './eventKinds.js'
+import {EVENTS_SAMPLE_LIGHT,EVENTS_SAMPLE_LARGE,largeSampleLabel,canRefresh,afterRefresh,waitText} from './refreshPolicy.js'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { collection, getCountFromServer, getDocsFromServer, limit, orderBy, query, where } from 'firebase/firestore'
+import { db } from '../firebase'
+import { Activity, AlertTriangle, Bell, BellRing, Crown, LifeBuoy, RefreshCw, Sparkles, UserPlus, Users, Wifi } from 'lucide-react'
+import { BarList, Button, Card, Empty, PageHeader, Segmented, Skeleton, Stat, fmtNum } from './ui'
+import { LineChart } from './LineChart'
+import { queueStateLabel, withDeadline } from './queueState'
+import { cachedSeriesInfo, seriesForRange, seriesPoints } from './chartSeries'
+import { overviewQueueRowCount, overviewTicketCount, overviewTicketState } from './overviewTicketCount'
+import { DAY, PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, breakdown, dailySeries, pct, countSince, providerOf } from './analytics'
+import { validAuthMetricSummary, METRIC_DEFINITIONS } from './metricDefinitions'
+import { useMetricClock } from './useMetricClock'
+import { adminApi } from './api'
+import { readAdminSource, sourceMessage } from './sourceStatus'
+import { REVIEW_STATES } from './paymentMetrics'
+import { validAndroidRelease } from './releaseMetrics'
+import { ENV_STAMPED_FROM } from './SummaryStrip.jsx'
+import { apiUrl } from '../utils/apiBase'
+
+const QUEUES = [
+  { tab: 'tickets', collection: 'tickets', status: 'open', label: 'تذاكر دعم مفتوحة' },
+  { tab: 'promos', collection: 'paymentRequests', statuses: REVIEW_STATES, label: 'طلبات دفع مستنية المراجعة' },
+  { tab: 'community', collection: 'communityReports', status: 'open', label: 'بلاغات مجتمع مفتوحة' },
+  { tab: 'radar', collection: 'radarQueue', status: 'pending', label: 'تحديثات بيانات مستنية المراجعة' },
+  { tab: 'products', collection: 'barcodeMisses', all: true, label: 'باركودات وبلاغات تغيير منتجات' },
+  { tab: 'transit', collection: 'transitRoutes', status: 'needs_review', label: 'خطوط مواصلات محتاجة مراجعة' }
+]
+
+export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUsersCount, proUsersLoaded = false, totalEgp, totalUsd, aiStats, setTab, onRefresh, sourceBusy=false, lang = 'ar' }) {
+  const metricNow = useMetricClock()
+  const [range, setRange] = useState('launch')
+  const [chartView, setChartView] = useState('first')
+  const [events, setEvents] = useState(null)
+  const [authStats, setAuthStats] = useState(null)
+  const [authErr, setAuthErr] = useState('')
+  const [queueCounts, setQueueCounts] = useState({})
+  // One count, not a listener (see overviewTicketCount.js): the number has to be real without opening the
+  // tickets tab first, and opening the overview must not start a stream over the tickets collection.
+  const [ticketCount,setTicketCount]=useState({state:'not_requested',value:null})
+  const [familyStates,setFamilyStates]=useState({})
+  const locks=useRef(new Set()),mounted=useRef(true)
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
+  // Scoped to a boolean, not to the allowedTabs array: a new array on every render must not re-run the count.
+  const canReadTickets=allowedTabs.includes('tickets')
+  useEffect(()=>{
+    if(!canReadTickets)return
+    let alive=true
+    setTicketCount(old=>old.value==null?{state:'loading',value:null}:old)
+    readAdminSource(async()=>requireMetricCount((await getCountFromServer(query(collection(db,'tickets'),where('status','==','open')))).data().count))
+      .then(result=>{if(alive)setTicketCount({state:result.state,value:result.value})})
+      .catch(()=>{if(alive)setTicketCount({state:'error',value:null})})
+    return()=>{alive=false}
+  },[canReadTickets])
+  const [downloads,setDownloads]=useState({state:'not_requested',value:null})
+  const [publishedTags,setPublishedTags]=useState(null)
+  const [androidRelease,setAndroidRelease]=useState(null)
+  const [eventStatus,setEventStatus]=useState('not_requested')
+  const [eventsStale,setEventsStale]=useState(false)
+  const [gateNote,setGateNote]=useState('')
+  const gate=useRef({}),quotaSeen=useRef(false)
+  const guard=key=>{const g=canRefresh(gate.current[key]);if(!g.ok){setGateNote(g.reason==='quota'?`وصلنا لحد الاستخدام. المحاولة الجاية ${waitText(g.waitMs)}. المعروض آخر بيانات محفوظة.`:`استنى ${waitText(g.waitMs)} قبل التحديث تاني.`);return false}setGateNote('');return true}
+  const note=(key,outcome)=>{gate.current[key]=afterRefresh(gate.current[key],outcome)}
+  // Default window starts at the launch cutoff: pre-launch days are zero because nothing existed
+  // yet, and padding the chart with them says "no activity" where the truth is "not launched".
+  const days=range==='launch'?Math.max(1,Math.ceil((metricNow-LAUNCH_CUTOFF_MS)/DAY)+1):Number(range),users=d.users||[]
+  const rangeLabel=range==='launch'?'من الإطلاق':`آخر ${days} يوم`
+  const loadFamily=async id=>{
+    const family=overviewFamily(id)
+    if(!family||locks.current.size>0||sourceBusy)return
+    if(id==='auth'&&(!canReadAuthStats||!window.confirm('قراءة Auth قد تمسح حتى 20000 حساب وتعدّ طلبات الحذف. تبدأ القراءة المستقلة دي؟')))return
+    locks.current.add(id);setFamilyStates(old=>({...old,[id]:{state:'loading',asOf:null}}))
+    let result
+    try{
+      if(family.sources.length){await onRefresh(family.sources);result={state:'settled',value:null}}
+      else if(id==='events'){
+        if(!Array.isArray(events))setEvents(undefined);setEventStatus('loading')
+        result=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(EVENTS_SAMPLE_LARGE)));return snapshot.docs.map(row=>row.data())})
+        note('events',result.value?'ok':result.state==='quota'?'quota':'error')
+        if(mounted.current){if(result.value){setEvents(result.value);setEventsStale(false)}else if(Array.isArray(events))setEventsStale(true);else setEvents(result.value);setEventStatus(result.state)}
+      }else if(id==='auth'){
+        setAuthStats(null);setAuthErr('')
+        result=await readAdminSource(async()=>{const value=await adminApi('/api/account',{action:'auth_stats'},10000);if(!value.ok)throw value;if(!validAuthMetricSummary(value))throw {code:'invalid-response'};return value})
+        if(mounted.current){setAuthStats(result.value);setAuthErr(sourceMessage(result.state))}
+      }else if(id==='queues'){
+        if(mounted.current)setQueueCounts({})
+        const rows=await Promise.all(QUEUES.filter(row=>allowedTabs.includes(row.tab)).map(async item=>{
+          const records=item.all?query(collection(db,item.collection)):query(collection(db,item.collection),item.statuses?where('status','in',item.statuses):where('status','==',item.status))
+          return [item.tab,await readAdminSource(async()=>requireMetricCount((await getCountFromServer(records)).data().count))]
+        }))
+        if(mounted.current)setQueueCounts(Object.fromEntries(rows))
+        result={state:'settled',value:null}
+      }else if(id==='release'){
+        setAndroidRelease(null);setDownloads({state:'loading',value:null})
+        const [releaseResult,downloadResult]=await Promise.all([
+          readAdminSource(async()=>{const response=await fetch(apiUrl('/api/account?action=android_release'));if(!response.ok)throw {status:response.status};const value=await response.json();if(!validAndroidRelease(value))throw {code:'invalid-response'};return value}),
+          readAdminSource(async()=>{const response=await fetch('https://api.github.com/repos/iamahmedgamal/Rafeeq-eg/releases?per_page=100');if(!response.ok)throw {status:response.status};const list=await response.json();return {sum:apkDownloadsSince(list,LAUNCH_DOWNLOAD_CUTOFF_MS),tags:list.map(row=>String(row?.tag_name||'').replace(/^v/,'')).filter(Boolean)}})
+        ])
+        if(mounted.current){setAndroidRelease(releaseResult.value);setDownloads(downloadResult.state==='ready'&&downloadResult.value?{state:'ready',value:downloadResult.value.sum}:downloadResult);setPublishedTags(downloadResult.state==='ready'&&downloadResult.value?downloadResult.value.tags:null)}
+        result={state:'settled',value:null}
+      }
+    }catch{result={state:'error',value:null}}
+    finally{if(result?.state==='quota')quotaSeen.current=true;locks.current.delete(id);if(mounted.current)setFamilyStates(old=>({...old,[id]:{state:result?.state||'error',asOf:Date.now()}}))}
+  }
+
+  const AUTO_FAMILIES=['users','profilesPayments','ai','counts','queues','release']
+  const autoLoadStarted=useRef(false)
+  const autoBusy=useRef(false)
+  const [eventsCap,setEventsCap]=useState(EVENTS_SAMPLE_LIGHT)
+  const runAutoLoad=async()=>{
+    if(autoBusy.current||!guard('overview'))return
+    autoBusy.current=true;quotaSeen.current=false
+    try{
+      for(const id of AUTO_FAMILIES){
+        try{
+          const done=await withDeadline(loadFamily(id))
+          if(done&&done.timedOut&&mounted.current){
+            // The family never settled. Name it instead of leaving it as «not requested» behind a stalled sibling.
+            locks.current.delete(id)
+            setFamilyStates(old=>({...old,[id]:{state:'timeout',asOf:Date.now()}}))
+          }
+        }catch{}
+      }
+      if(quotaSeen.current){note('overview','quota');setGateNote(`وصلنا لحد الاستخدام. توقفت القراءة وهنعيد المحاولة ${waitText(30*60e3)}. المعروض آخر بيانات محفوظة.`);if(Array.isArray(events))setEventsStale(true);return}
+      const cacheKey='rfq_overview_events_v1'
+      let cached=null
+      try{const raw=sessionStorage.getItem(cacheKey);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.events)&&Date.now()-parsed.at<5*60*1000)cached=parsed}}catch{}
+      if(cached){if(mounted.current){setEvents(cached.events);setEventStatus('settled');setEventsStale(false);setEventsCap(EVENTS_SAMPLE_LIGHT)}note('overview','ok');return}
+      setEventStatus('loading')
+      const light=await readAdminSource(async()=>{const snapshot=await getDocsFromServer(query(collection(db,'events'),where('ts','>=',new Date(Math.max(Date.now()-90*DAY,LAUNCH_CUTOFF_MS))),orderBy('ts','desc'),limit(EVENTS_SAMPLE_LIGHT)));return snapshot.docs.map(row=>row.data())})
+      if(light.value)try{sessionStorage.setItem(cacheKey,JSON.stringify({at:Date.now(),events:light.value}))}catch{}
+      note('overview',light.value?'ok':light.state==='quota'?'quota':'error')
+      if(mounted.current){if(light.value){setEvents(light.value);setEventsStale(false);setEventsCap(EVENTS_SAMPLE_LIGHT)}else if(Array.isArray(events))setEventsStale(true);else setEvents(light.value);setEventStatus(light.state)}
+    }finally{autoBusy.current=false}
+  }
+  // No auto-load on mount: the overview reads Firestore only when someone presses تحديث.
+  // Opening the dashboard must not spend reads, and neither must switching back to this tab.
+
+  const act = useMemo(() => activeUsers(users, metricNow), [users, metricNow])
+  const signups = useMemo(() => dailySeries(users, u => u.firstSeen, days, metricNow), [users, days, metricNow])
+  // The client sample can only be trusted as far as its rows say they are production: rows with no env predate the stamp.
+  const activity = useMemo(() => dailySeries((events || []).filter(e => e && e.env === 'prod'), e => e.ts, days, metricNow), [events, days, metricNow])
+  // Server-side daily series first: it is counted on the server over the whole day, so it does not depend on the
+  // client sample loading. The sample stays as the fallback for a range the series does not cover.
+  const [storedSeries] = useState(() => cachedSeriesInfo())
+  const serverRows = useMemo(() => seriesForRange(storedSeries?.rows, days), [storedSeries, days])
+  const seriesIsProd = !!storedSeries?.prod
+  const serverFirst = serverRows ? seriesPoints(serverRows, 'firstOpens') : null
+  const serverActivity = serverRows ? seriesPoints(serverRows, 'events') : null
+  const providers = useMemo(() => {
+    if (authStats?.byProvider) return Object.entries(authStats.byProvider).map(([k, v]) => ({ label: PROVIDER_LABELS[k] || k, value: v }))
+    return breakdown(users, providerOf, PROVIDER_LABELS)
+  }, [authStats, users])
+  const platforms = useMemo(() => breakdown(users, u => u.platform, PLATFORM_LABELS), [users])
+  const uc = d.st?.userCounts
+  const usersCapped = users.length >= 1000
+  // Per-version split is counted on the server per version (see userCounts in Admin.jsx): top six, then "other" = records with a version minus those six.
+  const versions = useMemo(() => {
+    if (!uc) return []
+    const top = uc.versions.slice(0, 6).map(r => ({ label: 'v' + r.v, value: r.n }))
+    const rest = uc.withVer - top.reduce((a, r) => a + r.value, 0)
+    return rest > 0 ? [...top, { label: 'غير ذلك', value: rest }] : top
+  }, [uc])
+  const total = d.st?.usersTotal
+  const outdated = useMemo(() => {
+    const cur = String(androidRelease?.version || '').split('.').map(n => parseInt(n, 10))
+    if (cur.length < 2 || cur.some(Number.isNaN)) return null
+    const older = v => { const p = String(v).split('.').map(n => parseInt(n, 10)); for (let i = 0; i < cur.length; i++) { const x = Number.isNaN(p[i]) ? 0 : (p[i] || 0); if (x !== cur[i]) return x < cur[i] }; return false }
+    if (!uc) return null
+    return { old: uc.versions.filter(r => older(r.v)).reduce((a, r) => a + r.n, 0), of: uc.versions.reduce((a, r) => a + r.n, 0) }
+  }, [uc, androidRelease])
+  // Latest published version against the one before it. Installs only, from the same userCounts load the bars use,
+  // so the headline and the foot are two readings of one field set and cannot disagree. Web sessions are their own
+  // number: a session is not an install, and mixing them is how this screen once reported visitors as phones.
+  const versionCompare = useMemo(() => {
+    if (!uc?.nativeVersions?.length) return null
+    const key = v => String(v || '').split('.').map(n => parseInt(n, 10) || 0)
+    const cmp = (a, b) => { const A = key(a), B = key(b); for (let i = 0; i < Math.max(A.length, B.length); i++) { const d = (A[i] || 0) - (B[i] || 0); if (d) return d } return 0 }
+    const latestV = String(androidRelease?.version || '')
+    const rows = uc.nativeVersions.filter(r => r && r.n > 0)
+    const latest = latestV ? rows.find(r => r.v === latestV) : null
+    const below = rows.filter(r => !latestV || cmp(r.v, latestV) < 0).sort((a, b) => cmp(b.v, a.v))
+    const named = rows.reduce((a, r) => a + r.n, 0)
+    const web = (uc.webVersions || []).find(r => r.v === latestV)
+    return { latestV, latestCount: latest ? latest.n : null, previous: below[0] || null, installs: uc.native ?? null, other: uc.native == null ? null : Math.max(0, uc.native - named), webLatest: web ? web.n : null }
+  }, [uc, androidRelease])
+  // A version people report that no release ever published. The release list this screen already fetches decides it,
+  // and the row stays visible on the card instead of shrinking into a footnote.
+  const unpublishedVersion = useMemo(() => {
+    if (!uc || !Array.isArray(publishedTags) || !publishedTags.length) return null
+    const rows = (uc.versions || []).filter(r => r && r.n > 0 && !publishedTags.includes(String(r.v)))
+    if (!rows.length) return null
+    const top = [...rows].sort((a, b) => b.n - a.n)[0]
+    const web = (uc.webVersions || []).find(r => r.v === top.v)
+    const install = (uc.nativeVersions || []).find(r => r.v === top.v)
+    return { v: top.v, n: top.n, web: web ? web.n : null, installs: install ? install.n : null }
+  }, [uc, publishedTags])
+  const sampleCount = provider => d.usersLoaded ? users.filter(u => providerOf(u) === provider).length : null
+  const providerCount = provider => authStats?.byProvider ? authStats.byProvider[provider] ?? 0 : sampleCount(provider)
+  const googleAccountsCount = providerCount('google.com')
+  const guestsCount = sampleCount('anonymous')
+  const queue = QUEUES.filter(item => allowedTabs.includes(item.tab))
+  // A queue is listed when it has work above zero, or when it was never read: an unread queue carries a dashed
+  // pill, never a number, so it cannot be mistaken for a count. Queues read at zero drop out of the list.
+  const visibleQueue = queue.filter(item => { const c = overviewQueueRowCount(queueCounts, ticketCount, item.tab); return c?.value == null || c.value > 0 })
+  // One sentence for the whole card: when every visible row is waiting on the same read, it is said once above the
+  // list instead of five identical lines. Computed here, where the queue state is already resolved — the list
+  // itself asks no source for anything.
+  const queueAllPending = visibleQueue.length > 0 && visibleQueue.every(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value == null)
+  const queueNote = queueAllPending ? sourceMessage(queueStateLabel(visibleQueue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)).find(c => c?.state)?.state, familyStates.queues?.state)) : ''
+  const openTickets = overviewTicketCount(queueCounts, ticketCount)
+  const openTicketState = overviewTicketState(queueCounts, ticketCount)
+  const measuredQueues = queue.map(item => overviewQueueRowCount(queueCounts, ticketCount, item.tab)?.value).filter(Number.isFinite)
+  const queueNeeds = measuredQueues.filter(value => value > 0).length
+  const sources = d.sources || {}
+  const status = key => sourceMessage(sources[key] || 'not_requested')
+  const providerFoot = authStats ? `${authStats.truncated ? 'عينة محدودة من نظام الدخول' : 'من نظام الدخول'} · طرق مرتبطة، مش تاريخ التسجيل` : d.usersLoaded ? 'الطريقة المحفوظة في سجلات المسجلين من الإطلاق' : status('users')
+  const aiFallbackPct = pct(aiStats?.fallback || 0, aiStats?.total || 0)
+  const lastRefresh = Math.max(0, ...Object.values(familyStates).map(row => row?.asOf || 0)) || null
+
+  return (
+    <div>
+      <PageHeader
+        title="نظرة عامة"
+        subtitle="ملخص الاستخدام والمحتاج مراجعة."
+        actions={<Segmented value={range} onChange={setRange} options={[['launch', 'من الإطلاق'], ['7', '7 أيام'], ['30', '30 يوم'], ['90', '90 يوم']]} />}
+      />
+      <div className="mb-4 grid items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
+        <Stat label="كل سجلات المستخدمين من الإطلاق" value={fmtNum(uc?.all)} icon={Users} foot={uc ? 'عدّ مباشر من الخادم للسجلات المسجّلة من تاريخ الإطلاق، نفس تعريف القايمة اللي تحت، مش حسابات دخول' : status('userCounts')} />
+        <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={fmtNum(uc?.active30)} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
+        <Stat label="أقسام فيها شغل مستني" value={measuredQueues.length ? fmtNum(queueNeeds) : '—'} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={measuredQueues.length ? `اتراجع ${measuredQueues.length} من ${queue.length} أقسام` : sourceMessage(familyStates.queues?.state || 'not_requested')} />
+      </div>
+      {/* The card earns its place only when something is waiting on a person: rows that still have work,
+          or one quiet line when nothing does. Rows that were never read are counted in that line instead of
+          five dashed chips, so an unread source reads as a state, not as five broken numbers. */}
+      <div className="min-w-0">
+        <Card title="محتاج انتباهك" subtitle={queueNote||undefined} pad={false}>
+          {visibleQueue.length ? (
+            <ul className="divide-y divide-line dark:divide-night-line">
+              {visibleQueue.map(item => {
+                const count = overviewQueueRowCount(queueCounts, ticketCount, item.tab)
+                return <li key={item.tab}>
+                  <button type="button" onClick={() => setTab(item.tab)} className="flex min-h-12 w-full flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2.5 text-start transition-colors hover:bg-paper dark:hover:bg-white/[.03]">
+                    <span className="min-w-0 text-[13px] text-slate-700 dark:text-slate-200">{item.label}</span>
+                    <span className={count?.value == null ? 'shrink-0 rounded-full border border-dashed border-slate-400 px-2.5 py-0.5 text-end text-xs font-semibold text-slate-500 dark:border-slate-500 dark:text-slate-400' : 'shrink-0 text-end text-[13px] font-semibold text-brand-ink rf-num dark:text-brand-light'}>{count?.value == null ? (queueAllPending ? 'لسه ما اتقرأش' : sourceMessage(queueStateLabel(count?.state, familyStates.queues?.state))) : fmtNum(count.value)}</span>
+                  </button>
+                </li>
+              })}
+            </ul>
+          ) : (
+            <p className="px-4 py-3.5 text-[13px] text-slate-500 dark:text-slate-400">مفيش حاجة محتاجة انتباهك دلوقتي.</p>
+          )}
+        </Card>
+      </div>
+      </div>
+      {allowedTabs.includes('services')&&<GovernmentQuality lang={lang}/>}
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+        <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={runAutoLoad}><RefreshCw size={14}/>تحديث</Button>
+        <details className="relative" data-testid="overview-tools">
+          <summary className="cursor-pointer select-none rounded-xl border border-line px-3 py-1.5 font-bold dark:border-night-line">أدوات</summary>
+          <div className="absolute z-20 mt-1 flex w-64 flex-col gap-2 rounded-xl border border-line bg-white p-3 shadow-lg dark:border-night-line dark:bg-night-2" style={{insetInlineStart:0}}>
+        <Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.events?.state==='loading'} onClick={async()=>{if(!guard('events'))return;await loadFamily('events');if(mounted.current&&gate.current.events?.quotaAt===0)setEventsCap(EVENTS_SAMPLE_LARGE)}}>{largeSampleLabel()}</Button>
+        {canReadAuthStats&&<Button size="sm" disabled={autoBusy.current||sourceBusy||familyStates.auth?.state==='loading'} onClick={()=>loadFamily('auth')}>طرق الدخول من Auth</Button>}
+        <Button size="sm" disabled={autoBusy.current||sourceBusy} onClick={async()=>{if(!window.confirm('حذف الإشعارات اللي بوستاتها اتمسحت فقط؟ (للمالك)'))return;try{const r=await adminApi('/api/community',{action:'admin_cleanup_orphan_notifications'});window.alert(r.ok?('اتفحص '+r.scanned+' · يتيم '+r.orphans+' · اتمسح '+r.removed+(r.more?' · فيه كمان، شغّلها تاني':'')):(r.error||'تعذر التنظيف'))}catch(e){window.alert(e?.message||'تعذر التنظيف')}}}>تنظيف إشعارات البوستات المحذوفة</Button>
+          </div>
+        </details>
+        {lastRefresh&&<span className="text-slate-400">آخر تحديث: <time dateTime={new Date(lastRefresh).toISOString()}>{dmyTime(new Date(lastRefresh))}</time></span>}
+      </div>
+      {(gateNote||eventsStale)&&<p role="status" className="mb-3 text-xs text-amber-700 dark:text-amber-300">{gateNote}{eventsStale&&' بيانات الأحداث قديمة (من آخر قراءة ناجحة).'}</p>}
+      <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-line px-3 py-1.5 text-xs text-slate-600 dark:border-night-line dark:text-slate-300">
+        <b>آخر Android منشور</b>
+        {androidRelease?<>
+          <bdi>v{androidRelease.version} · Build {androidRelease.build}</bdi>
+          {androidRelease.publishedAt&&<time dateTime={androidRelease.publishedAt}>{dmyTime(new Date(androidRelease.publishedAt))}</time>}
+          <a className="underline" href={androidRelease.apkUrl}>تحميل APK</a>
+          {androidRelease.workflowRunId&&<a className="underline" href={`https://github.com/iamahmedgamal/Rafeeq/actions/runs/${androidRelease.workflowRunId}`}>تشغيل النشر المتحقق</a>}
+        </>:<span className="text-slate-500">بيانات النشر المتحقق منها مش متاحة حاليًا.</span>}
+      </div>
+
+      <details className="mt-3 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">مؤشرات تانية</summary>
+        <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="اشتراكات Pro سارية في العينة" value={fmtNum(proUsersLoaded?proUsersCount:null)} icon={Crown} foot={`${proUsersLoaded?'من سجلات الاشتراكات المحمّلة، حتى 300 سجل':status('subs')} · ${d.paymentsLoaded ? `مدفوعات مؤكدة ضمن آخر 200 طلب: ${fmtNum(totalEgp)} ج · ${fmtNum(totalUsd)} $` : status('payments')}`} onClick={allowedTabs.includes('promos') ? () => setTab('promos') : undefined} />
+        <Stat label={`تنزيلات APK ${LAUNCH_LABEL}`} value={fmtNum(downloads.value)} icon={Wifi} foot={sourceMessage(downloads.state) || 'إصدارات GitHub المنشورة بعد الإطلاق فقط. التنزيلات اللي حصلت بعد الإطلاق لإصدار أقدم مش محسوبة، والعداد بيشمل تنزيلاتك'} onClick={allowedTabs.includes('releases') ? () => setTab('releases') : undefined} />
+        <Stat label="حسابات مسجلة بـ Google" value={fmtNum(googleAccountsCount)} icon={Users} foot={providerFoot} onClick={allowedTabs.includes('users') ? () => setTab('users') : undefined} />
+        <Stat label="تذاكر مفتوحة" value={openTickets == null ? '—' : fmtNum(openTickets)} icon={LifeBuoy} foot={sourceMessage(allowedTabs.includes('tickets') ? queueStateLabel(openTicketState, familyStates.queues?.state) : 'forbidden')} tone={openTickets ? 'warn' : 'brand'} onClick={allowedTabs.includes('tickets') ? () => setTab('tickets') : undefined} />
+        <Stat label="زوار بدون حساب" value={fmtNum(guestsCount)} icon={UserPlus} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'من سجلات المسجلين من الإطلاق، كلها مقروءة'):status('users')} />
+        <Stat label="سجلات ربط الإشعارات" value={fmtNum(d.tokensCount)} icon={BellRing} foot={status('tokens') || 'كل سجلات الربط، مش مفلترة بالإطلاق. مش ضمان إذن أو وصول حالي'} onClick={allowedTabs.includes('msgs') ? () => setTab('msgs') : undefined} />
+        <Stat label="المساعد الذكي (آخر 100 سجل)" value={fmtNum(aiStats?.total)} icon={Sparkles} tone={aiFallbackPct > 30 ? 'bad' : 'brand'} foot={aiStats?.total==null?status('ai'):`${aiFallbackPct}% ردود احتياطية · متوسط ${aiStats?.avgMs==null?'—':fmtNum(aiStats.avgMs)+'ms'} من ${fmtNum(aiStats?.latencySamples)} قياس صالح`} onClick={allowedTabs.includes('ai') ? () => setTab('ai') : undefined} />
+        </div>
+      </details>
+
+      <ManualPresence />
+      <div className="mt-4 grid grid-cols-1 gap-4">
+        <Card title={chartView === 'first' ? (serverFirst ? 'أول فتح للتطبيق يومياً' : 'أول ظهور في السجلات يومياً') : 'نشاط التطبيق يومياً'} subtitle={chartView === 'first' ? `${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?`من العدّ اليومي على الخادم، بيئة الإنتاج بس من ${ENV_STAMPED_FROM.version} (${ENV_STAMPED_FROM.date})`:'من العدّ اليومي على الخادم'):'من سجلات التطبيق المحمّلة'}، مش تاريخ إنشاء الحساب` : `أحداث استخدام مسجلة، مش أشخاص فريدين · ${rangeLabel} بتوقيت القاهرة ${serverRows?(seriesIsProd?'من العدّ اليومي على الخادم، بيئة الإنتاج بس':'من العدّ اليومي على الخادم'):`من أحدث ${eventsCap} حدث، بيئة الإنتاج بس`}`}>
+          <div className="mb-3 inline-flex rounded-xl border border-line p-0.5 text-xs font-bold dark:border-night-line" role="group" aria-label="نوع الرسم">
+            <button type="button" aria-pressed={chartView === 'first'} onClick={() => setChartView('first')} className={'rounded-lg px-3 py-1.5 ' + (chartView === 'first' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>أول ظهور</button>
+            <button type="button" aria-pressed={chartView === 'events'} onClick={() => setChartView('events')} className={'rounded-lg px-3 py-1.5 ' + (chartView === 'events' ? 'bg-brand text-white' : 'text-slate-500 dark:text-slate-300')}>الأحداث</button>
+          </div>
+          {chartView === 'first' ? (serverFirst?<LineChart data={serverFirst} label="أول فتح للتطبيق يومياً" valueLabel="أول فتح" />:d.usersLoaded?<LineChart data={signups} label="أول ظهور في السجلات يومياً" valueLabel="سجل بأول ظهور" />:<Empty title={status('users')} />) : (serverActivity?<LineChart data={serverActivity} label="نشاط التطبيق" valueLabel="حدث" />:events === undefined ? <Skeleton className="h-40 w-full" /> : events===null?<Empty title={sourceMessage(eventStatus)} />:<LineChart data={activity} label="نشاط التطبيق" valueLabel="حدث" />)}
+          {serverRows && <p role="status" className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">{storedSeries?.asOf ? `الرسم من نسخة محفوظة في المتصفح من آخر قراءة ناجحة على الخادم، بتاريخ ${dmyTime(new Date(storedSeries.asOf))}. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.` : 'الرسم من نسخة محفوظة في المتصفح من قراءة سابقة، من غير تاريخ محفوظ. مش قراءة جديدة؛ زرار تحديث بيجيب أحدث.'}</p>}
+          {serverRows && !seriesIsProd && <p role="status" className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">الرقم ده مش محدّث: الرسم بيشمل تسجيلات من نسخ تجريبية. العدّ الصح بيتحسب من أول نسخة جديدة.</p>}
+        </Card>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <Card title="طرق الدخول المسجلة" subtitle={authStats ? 'طرق مرتبطة في Auth. الحساب متعدد الطرق يظهر في أكتر من صف؛ المجموع مش عدد الحسابات.' : 'الطريقة المحفوظة بكل سجل للمسجلين من الإطلاق، مش كل الطرق المرتبطة'}>
+          {authStats || d.usersLoaded ? <BarList items={providers} total={authStats?.total ?? users.length} scaleToTotal /> : <Empty title={status('users')} />}
+          {authStats && <p className="mt-3 text-xs leading-6 text-slate-500">{authStats.truncated?'تحميل محدود: ':''}{fmtNum(authStats.total)} حساب محمّل · {fmtNum(authStats.linkedMultiple)} متعدد الطرق. النسب من الحسابات المحمّلة، وممكن مجموعها يعدّي 100%. غياب الطريقة مش دليل إنه زائر.</p>}
+          {!authStats && authErr && <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-xs leading-5 text-slate-500 dark:bg-night dark:text-slate-400"><AlertTriangle size={12} className="me-1 inline" />الأرقام الدقيقة من نظام الدخول غير متاحة: {authErr}</p>}
+        </Card>
+      </div>
+
+      <div className="mt-4"><ActivityTimeline events={events===undefined?null:events} state={sourceMessage(eventStatus)} /></div>
+
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <Card title="نظام جهاز آخر دخول" subtitle={'مقروء من تعريف المتصفح وقت آخر ظهور، مش من التطبيق المثبّت. مثبّت ولا لأ له كارت لوحده. ' + (usersCapped ? 'المسجلين من الإطلاق، وصلنا لحد 1000 سجل' : 'كل المسجلين من الإطلاق')}>{d.usersLoaded ? <BarList items={platforms} total={users.length} scaleToTotal /> : <Empty title={status('users')} />}</Card>
+        <Card title="التطبيق مثبّت على الجهاز" subtitle={uc ? `من ${fmtNum(uc.all)} سجل، بالحقل native اللي التطبيق بيكتبه بنفسه` : undefined}>{uc ? <BarList sort={false} items={[{ label: 'مثبّت عليه التطبيق', value: uc.native }, { label: 'جلسة ويب أو متصفح', value: Math.max(0, uc.all - uc.native) }]} total={uc.all} scaleToTotal /> : <Empty title={status('userCounts')} />}</Card>
+        <Card title="إصدارات التطبيق المستخدمة" subtitle="معدود على الخادم لكل إصدار. الرقم هنا تثبيتات التطبيق، وجلسات الويب ليها رقم لوحدها. «غير ذلك» = الباقي">{uc && outdated && outdated.of > 0 && <p data-testid="outdated-versions" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold dark:bg-night">{outdated.old} من {outdated.of} على إصدار أقدم من <bdi dir="ltr">v{androidRelease.version}</bdi></p>}{unpublishedVersion && <p data-testid="unpublished-version" className="mb-2 rounded-xl bg-amber-50 p-2 text-xs font-bold leading-6 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><bdi dir="ltr">v{unpublishedVersion.v}</bdi> مش إصدار منشور على GitHub، و{fmtNum(unpublishedVersion.n)} سجل بيقولوا إنهم عليه{unpublishedVersion.installs != null ? `، منهم ${fmtNum(unpublishedVersion.installs)} سجل مثبّت عليه التطبيق` : ''}{unpublishedVersion.web ? ` و${fmtNum(unpublishedVersion.web)} جلسة ويب` : ''}. السجل بيقول إصدار مش موجود في الإصدارات، فده محتاج مراجعة مش تفسير.</p>}{versionCompare && <p data-testid="version-compare" className="mb-2 rounded-xl bg-paper p-2 text-xs font-bold leading-6 dark:bg-night">التطبيق على آخر إصدار مقابل اللي قبله: <bdi dir="ltr">{versionCompare.latestCount == null ? '—' : fmtNum(versionCompare.latestCount)} / {versionCompare.previous ? fmtNum(versionCompare.previous.n) : '—'}</bdi> — آخر إصدار <bdi dir="ltr">{versionCompare.latestV ? `v${versionCompare.latestV}${versionCompare.latestCount == null ? ' مش مسجل في العينة' : ''}` : 'مش محمّل'}</bdi> مقابل <bdi dir="ltr">{versionCompare.previous ? `v${versionCompare.previous.v}` : 'إصدار أقدم مش مسجل'}</bdi>. من {versionCompare.installs == null ? 'السجلات المثبّت عليها التطبيق' : fmtNum(versionCompare.installs) + ' سجل مثبّت عليه التطبيق'}{versionCompare.other ? `، منهم ${fmtNum(versionCompare.other)} على إصدارات تانية` : ''}. جلسات الويب (native false) مش محسوبة هنا{versionCompare.webLatest != null ? `: على آخر إصدار ${fmtNum(versionCompare.webLatest)} جلسة` : ''}.</p>}{uc ? <BarList items={versions} total={uc.withVer} scaleToTotal emptyText="لا توجد بيانات إصدار" /> : <Empty title={status('userCounts')} />}</Card>
+        <Card title="مؤشرات الاستخدام" subtitle="أرقام منفصلة من سجلات التطبيق ومصادر التحقق">
+          <dl className="divide-y divide-line dark:divide-night-line" data-testid="usage-metrics">{[
+            { label: `نقرات تحميل من الموقع ضمن أحدث ${eventsCap} حدث / 90 يوم`, value: Array.isArray(events)?countSince(events.filter(e=>isDownloadClick(e.p)),e=>e.ts,90*DAY,metricNow):null },
+            { label: `أحداث تثبيت مسجلة ${LAUNCH_LABEL}`, value: d.st?.installs, text: d.st?.installs == null && sources.installs === 'provisioning' ? 'جاري التجهيز' : null },
+            { label: `سجلات المستخدمين ${LAUNCH_LABEL}`, value: total },
+            { label: 'الطريقة المسجلة Google', value: googleAccountsCount },
+            { label: 'سجلات ربط إشعارات (الكل، مش مفلترة بالإطلاق)', value: d.tokensCount },
+            { label: 'اشتراكات Pro سارية ضمن عينة الاشتراكات', value: proUsersLoaded?proUsersCount:null }
+          ].map(item => <div key={item.label} className="flex items-start justify-between gap-3 py-2 text-xs"><dt className="leading-6">{item.label}</dt><dd className="shrink-0 pt-1 font-bold rf-num">{item.text || (item.value == null ? 'مش متاح' : fmtNum(item.value))}</dd></div>)}</dl>
+          <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400" data-testid="download-click-note">{DOWNLOAD_CLICK_NOTE}</p>
+        </Card>
+      </div>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="about-numbers">
+        <summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary>
+        <p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">المؤشرات بتتحمل تلقائيًا مع فتح الصفحة بقراءات محدودة تحفظ الحصة المجانية. قراءتين ثقيلتين بس يدويتين عند الحاجة: عينة أحداث أكبر وقراءة Auth. الشرطة (—) مش صفر.</p>
+      {import.meta.env.VITE_RAFEEQ_WEB_BUILD?.sha&&<p dir="ltr" className="mb-3 text-xs text-slate-500 dark:text-slate-400" title={import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha}>
+        نسخة الموقع · {import.meta.env.VITE_RAFEEQ_WEB_BUILD.sha.slice(0,12)}
+      </p>}
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line">
+        <summary className="cursor-pointer font-bold">حالة مصادر الداشبورد</summary>
+        <dl className="mt-2 grid gap-2 sm:grid-cols-2">
+          {Object.entries({ settings:'إعدادات التطبيق', users:'المستخدمين', usersTotal:'إجمالي المستخدمين', userCounts:'عدّ السجلات والإصدارات', events:'أحدث الأحداث', eventsTotal:'إجمالي الأحداث', installs:'التثبيتات', profiles:'ملفات المجتمع', payments:'طلبات الدفع', tokens:'الإشعارات', staff:'المشرفين', guides:'دليل الأسرة', ai:'سجل المساعد' }).map(([key,label]) =>
+            <div key={key}><dt className="font-semibold">{label}</dt><dd>{status(key) || 'اتحمّل من السيرفر'}</dd></div>
+          )}
+        </dl>
+      </details>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="metric-definitions">
+        <summary className="cursor-pointer font-bold">تعريف الأرقام وحدودها</summary>
+        <dl className="mt-3 space-y-4">
+          {METRIC_DEFINITIONS.map(([label, definition]) => <div key={label}><dt className="font-bold">{label}</dt><dd className="mt-1 leading-7 text-slate-600 dark:text-slate-300">{definition}</dd></div>)}
+        </dl>
+      </details>
+      <p className="mt-4 flex items-center gap-1.5 text-xs text-slate-400"><Bell size={12} />سجلات التطبيق المحمّلة: {d.usersLoaded?fmtNum(users.length):'لسه ما اتقرأتش'} · الإجمالي المحفوظ: {total==null?'لسه ما اتقراش':fmtNum(total)}.</p>
+      </details>
+    </div>
+  )
+}

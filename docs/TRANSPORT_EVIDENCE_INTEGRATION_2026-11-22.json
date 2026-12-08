@@ -1,0 +1,145 @@
+{
+  "readOn": "2026-11-22",
+  "enr": {
+    "source": "https://obs.enr.gov.eg/",
+    "travelDates": [
+      "2026-11-23",
+      "2026-11-24"
+    ],
+    "routeDateQueries": 24,
+    "quoteObservations": 451,
+    "uniqueTrainCountClaimed": false,
+    "permanentTariffClaimed": false,
+    "recordDeletionOr2032Merge": false,
+    "upperEgyptToBashtilMappingClaimed": false,
+    "perStopTimesClaimed": false
+  },
+  "superjet": {
+    "read_date": "2026-11-22",
+    "read_time_local": "19:21-19:22 EET (Africa/Cairo)",
+    "source": "SuperJet official booking engine, entered via https://www.superjet.com.eg/ (redirects to https://superjet.transport-ticket.com/ with retailer params; bare root 404s)",
+    "note": "Dated samples only. 'No trips' means the engine returned an empty result list for that date query; it does not prove the route never runs.",
+    "queries": [
+      {
+        "route": "Cairo (EGCAI) -> Alexandria (EGALE)",
+        "travel_date": "2026-11-24",
+        "departure_time_filter": "07:00",
+        "pax": 1,
+        "status": "trips_found",
+        "date_carousel_lowest_fares_EGP": {
+          "2026-11-23": 320.51,
+          "2026-11-24": 320.51,
+          "2026-11-25": 320.51
+        },
+        "trips": [
+          {
+            "dep": "07:00",
+            "arr": "09:45",
+            "duration": "2h45m",
+            "from_stop": "Cairo Torgoman Bus Station (1 El-Adaweya, Boulaq Num.3, Bulaq, Cairo)",
+            "to_stop": "Alexandria Moharam Bek (Al Kabary Fast Rd)",
+            "fare_EGP": 320.51,
+            "class": "5 stars",
+            "services": [
+              "Air Conditioning",
+              "Media System",
+              "Non-amendable",
+              "Non-refundable",
+              "+2"
+            ]
+          },
+          {
+            "dep": "07:15",
+            "arr": "09:45",
+            "duration": "2h30m",
+            "from_stop": "Cairo Abd Al Moneim Riad (El-Galaa St, Bulaq, Cairo)",
+            "to_stop": "Alexandria Moharam Bek",
+            "fare_EGP": 320.51,
+            "class": "5 stars"
+          },
+          {
+            "dep": "07:30",
+            "arr": "09:45",
+            "duration": "2h15m",
+            "from_stop": "Cairo Mourad",
+            "to_stop": "Alexandria Moharam Bek",
+            "fare_EGP": 320.51,
+            "class": "5 stars"
+          },
+          {
+            "dep": "08:00",
+            "arr": "11:30",
+            "duration": "3h30m",
+            "from_stop": "Cairo Ring Rd",
+            "to_stop": "Alexandria Moharam Bek",
+            "fare_EGP": 427.35,
+            "class": "Royal Stars",
+            "services": [
+              "Air Conditioning",
+              "Media System",
+              "Toilet",
+              "Wider seats",
+              "+3"
+            ]
+          }
+        ],
+        "consistency_check": "Matches SUPERJET_SAMPLE_24 (read 2026-11-22 for travel 2026-11-24): same fare points 320.51 (5 stars) and 427.35 (Royal Stars), same boarding stops. Fare classes filter shows only '5 stars' and 'Royal Stars' for this route/date.",
+        "available_filters_for_route": {
+          "departure_stations": [
+            "Cairo Torgoman Bus Station",
+            "Cairo Abd Al Moneim Riad",
+            "Cairo Mourad",
+            "Cairo Ring Rd"
+          ],
+          "arrival_stations": [
+            "Alexandria Moharam Bek"
+          ],
+          "fare_classes": [
+            "5 stars",
+            "Royal Stars"
+          ]
+        }
+      },
+      {
+        "route": "Cairo (EGCAI) -> Aswan (EGASW)",
+        "travel_date": "2026-11-24",
+        "status": "no_trips_returned",
+        "note": "Third dated empty result for Cairo-Aswan (after prior reads for travel 2026-11-22 and 2026-11-24). Empty on this booking engine for this date; not evidence the service never operates."
+      },
+      {
+        "route": "Cairo (EGCAI) -> Marsa Matrouh area (UI-VERIFIED target resolution)",
+        "status": "no_city_target_exists",
+        "ui_verified": "With From='Cairo, EG' selected in the UI, the To dropdown filtered by 'Matrouh' AND by 'Marsa' each offered exactly ONE option: the station 'Al Alameen City Alexandria - Marsa Matrouh Rd' (arrivalStation=EGJHFALL). No city-level 'Marsa Matrouh'/'Matrouh' destination is offered from Cairo on this engine (read 2026-11-22 ~19:25 EET).",
+        "station_probe": {
+          "station": "Al Alameen City Alexandria - Marsa Matrouh Rd (EGJHFALL)",
+          "results": [
+            {
+              "travel_date": "2026-11-23",
+              "status": "no_trips_returned",
+              "site_message": "There are no trips on Mon, 23 Nov"
+            },
+            {
+              "travel_date": "2026-11-24",
+              "status": "no_trips_returned",
+              "site_message": "There are no trips on Tue, 24 Nov"
+            },
+            {
+              "travel_date": "2026-11-25",
+              "status": "no_trips_returned",
+              "site_message": "There are no trips on Wed, 25 Nov"
+            }
+          ],
+          "note": "Dated absences for one station on three consecutive dates; not evidence that Matrouh-area service never operates."
+        },
+        "replaces": "The earlier EGMAT inferred-code probe is superseded by this UI-verified result and should be discarded."
+      }
+    ]
+  },
+  "limits": [
+    "Earlier inferred EGMAT query discarded. Actual selected Al Alameen station is not a city-level Matrouh route.",
+    "Dated absence is not service discontinuation.",
+    "CTA owning-source numeric fare bands remain unverified and are not displayed.",
+    "No general claim that a microbus registry does not exist.",
+    "Other unverified legacy fields are retained under the clearly labeled older directory, not promoted."
+  ]
+}

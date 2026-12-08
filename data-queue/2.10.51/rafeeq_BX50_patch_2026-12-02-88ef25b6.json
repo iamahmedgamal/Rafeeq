@@ -1,0 +1,146 @@
+{
+ "batch": "BX50",
+ "generated": "2026-12-02",
+ "scope": "Colgate-Palmolive and Procter & Gamble brands sold in Egypt (YES, registered Israeli subsidiaries)",
+ "rows": [
+  {
+   "id": "BX50-001",
+   "name": "Colgate (oral care, Egypt)",
+   "bo": "yes",
+   "owner": "Colgate-Palmolive Company (Colgate-Palmolive Egypt)",
+   "sources": [
+    "https://www.israel.com/companies/514850486",
+    "https://taagidim.co.il/company/514850486",
+    "https://www.sec.gov/Archives/edgar/data/21665/000002166526000006/exhibit2112312025.htm",
+    "https://www.jumia.com.eg/toothpaste/colgate/",
+    "https://www.jumia.com.eg/colgate-total-advanced-whitening-toothpaste-181g-135255559.html"
+   ],
+   "note": "Colgate Palmolive Israel Ltd, registered Israeli company no. 514850486, Petah Tikva (israel.com + Israeli registry aggregator); also listed in Colgate-Palmolive's own SEC 10-K subsidiary exhibit. Sold in Egypt at Jumia and Carrefour Egypt."
+  },
+  {
+   "id": "BX50-002",
+   "name": "Palmolive (Egypt)",
+   "bo": "yes",
+   "owner": "Colgate-Palmolive Company",
+   "sources": [
+    "https://www.israel.com/companies/514850486",
+    "https://www.jumia.com.eg/colgate-palmolive/",
+    "https://www.noon.com/egypt-en/palmolive/"
+   ],
+   "note": "Same Colgate-Palmolive basis (BX50-001). Palmolive sold in Egypt via Jumia and Noon Egypt."
+  },
+  {
+   "id": "BX50-003",
+   "name": "Ariel (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble (P&G Egypt)",
+   "sources": [
+    "https://www.israel.com/companies/513109249",
+    "https://en.checkid.co.il/company/PROCTER+&+GAMBLE+ISRAEL+M.D.O.+LTD-rM3LZxK-513109249",
+    "https://en-eg.pg.com/brands-and-products/"
+   ],
+   "note": "Procter & Gamble Israel M.D.O. Ltd, registered Israeli company no. 513109249 (israel.com + checkid). Ariel listed on P&G Egypt's official brands page. Pampers already ruled YES separately by Ahmed's standing ruling."
+  },
+  {
+   "id": "BX50-004",
+   "name": "Tide (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": ["https://www.israel.com/companies/513109249", "https://en-eg.pg.com/brands-and-products/"],
+   "note": "P&G basis as BX50-003; Tide on P&G Egypt official brands page."
+  },
+  {
+   "id": "BX50-005",
+   "name": "Downy (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": ["https://www.israel.com/companies/513109249", "https://en-eg.pg.com/brands-and-products/"],
+   "note": "P&G basis as BX50-003; Downy on P&G Egypt official brands page."
+  },
+  {
+   "id": "BX50-006",
+   "name": "Bonux (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": ["https://www.israel.com/companies/513109249", "https://en-eg.pg.com/brands-and-products/"],
+   "note": "P&G basis as BX50-003; Bonux on P&G Egypt official brands page."
+  },
+  {
+   "id": "BX50-007",
+   "name": "Always (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": ["https://www.israel.com/companies/513109249", "https://en-eg.pg.com/brands-and-products/"],
+   "note": "P&G basis as BX50-003; Always on P&G Egypt official brands page."
+  },
+  {
+   "id": "BX50-008",
+   "name": "Gillette / Gillette Venus (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": ["https://www.israel.com/companies/513109249", "https://en-eg.pg.com/brands-and-products/"],
+   "note": "P&G basis as BX50-003; Gillette and Gillette Venus on P&G Egypt official brands page."
+  },
+  {
+   "id": "BX50-009",
+   "name": "Braun (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": ["https://www.israel.com/companies/513109249", "https://en-eg.pg.com/brands-and-products/"],
+   "note": "P&G basis as BX50-003; Braun listed under P&G Egypt grooming."
+  },
+  {
+   "id": "BX50-010",
+   "name": "Head & Shoulders (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": ["https://www.israel.com/companies/513109249", "https://en-eg.pg.com/brands-and-products/"],
+   "note": "P&G basis as BX50-003."
+  },
+  {
+   "id": "BX50-011",
+   "name": "Pantene (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": ["https://www.israel.com/companies/513109249", "https://en-eg.pg.com/brands-and-products/"],
+   "note": "P&G basis as BX50-003."
+  },
+  {
+   "id": "BX50-012",
+   "name": "Herbal Essences (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": ["https://www.israel.com/companies/513109249", "https://en-eg.pg.com/brands-and-products/"],
+   "note": "P&G basis as BX50-003."
+  },
+  {
+   "id": "BX50-013",
+   "name": "Fairy (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": ["https://www.israel.com/companies/513109249", "https://en-eg.pg.com/brands-and-products/"],
+   "note": "P&G basis as BX50-003; Fairy listed under P&G Egypt home care."
+  },
+  {
+   "id": "BX50-014",
+   "name": "Oral-B (Egypt)",
+   "bo": "yes",
+   "owner": "Procter & Gamble",
+   "sources": [
+    "https://www.israel.com/companies/513109249",
+    "https://www.carrefouregypt.com/mafegy/en/tooth-brush/oral-b-gum-enamel-t-brush-x-soft/p/521043"
+   ],
+   "note": "P&G basis as BX50-003; Oral-B sold at Carrefour Egypt (multiple SKUs)."
+  }
+ ],
+ "not_ruled": [
+  {
+   "name": "Ajax (Egypt)",
+   "reason": "Colgate-Palmolive brand (YES parent), but Egyptian retail evidence was only generic Carrefour category pages; no brand-level listing found this pass."
+  }
+ ],
+ "flags": [
+  "Pampers intentionally not re-rowed: already covered by Ahmed's standing ruling (YES).",
+  "Both parents verified at registry grade: Colgate Palmolive Israel Ltd (514850486) and Procter & Gamble Israel M.D.O. Ltd (513109249), plus Colgate-Palmolive's own SEC subsidiary exhibit and P&G Egypt's official brands page for Egypt presence."
+ ]
+}

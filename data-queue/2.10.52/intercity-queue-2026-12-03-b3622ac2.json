@@ -1,0 +1,1157 @@
+{
+ "sampleDate": "2026-12-03 ~05:30 EET",
+ "travelDate": "2026-12-04",
+ "sources": [
+  "https://booking.bluebus.com.eg",
+  "https://superjet.transport-ticket.com",
+  "https://go-bus.com",
+  "https://whitebusegypt.com"
+ ],
+ "note": "Dated samples only, no booking. Blue Bus/Super Jet station names are English on site (not site-verified in Arabic). Go Bus and White Bus show Arabic station names on site (site-verified). Go Bus prices are 'starts from'; GoMini/Royal shown as ranges. White Bus requires login to book but prices visible.",
+ "samples": [
+  {
+   "operator": "bb",
+   "route": "ALE-CAI",
+   "fromCityAr": "الإسكندرية",
+   "toCityAr": "القاهرة",
+   "dep": "09:00",
+   "arr": "12:30",
+   "stations": [
+    "Alexandria Moharam Bek",
+    "Cairo Maadi Emarat Misr"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "283.00"
+  },
+  {
+   "operator": "bb",
+   "route": "ALE-CAI",
+   "fromCityAr": "الإسكندرية",
+   "toCityAr": "القاهرة",
+   "dep": "15:30",
+   "arr": "19:00",
+   "stations": [
+    "Alexandria Moharam Bek",
+    "Cairo New Ramses"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "283.00"
+  },
+  {
+   "operator": "bb",
+   "route": "ALE-CAI",
+   "fromCityAr": "الإسكندرية",
+   "toCityAr": "القاهرة",
+   "dep": "15:30",
+   "arr": "19:30",
+   "stations": [
+    "Alexandria Moharam Bek",
+    "Cairo Sekka Club"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "283.00"
+  },
+  {
+   "operator": "bb",
+   "route": "ALE-CAI",
+   "fromCityAr": "الإسكندرية",
+   "toCityAr": "القاهرة",
+   "dep": "23:00",
+   "arr": "01:45+1",
+   "stations": [
+    "Alexandria Moharam Bek",
+    "Cairo Maadi Emarat Misr"
+   ],
+   "cls": [
+    "Business Class"
+   ],
+   "priceEGP": "391.00"
+  },
+  {
+   "operator": "bb",
+   "route": "ALE-CAI",
+   "fromCityAr": "الإسكندرية",
+   "toCityAr": "القاهرة",
+   "dep": "23:59",
+   "arr": "02:45+1",
+   "stations": [
+    "Alexandria Moharam Bek",
+    "Cairo Maadi Emarat Misr"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "283.00"
+  },
+  {
+   "operator": "bb",
+   "route": "CAI-AMK",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "قوص",
+   "dep": "20:45",
+   "arr": "05:30+1",
+   "stations": [
+    "Cairo New Ramses",
+    "Qus"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "565.00"
+  },
+  {
+   "operator": "bb",
+   "route": "CAI-AMK",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "قوص",
+   "dep": "21:15",
+   "arr": "05:30+1",
+   "stations": [
+    "Cairo Sekka Club",
+    "Qus"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "565.00"
+  },
+  {
+   "operator": "bb",
+   "route": "CAI-QEN",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "قنا",
+   "dep": "20:45",
+   "arr": "05:00+1",
+   "stations": [
+    "Cairo New Ramses",
+    "Qena Qift"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "553.00"
+  },
+  {
+   "operator": "bb",
+   "route": "CAI-QEN",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "قنا",
+   "dep": "21:15",
+   "arr": "05:00+1",
+   "stations": [
+    "Cairo Sekka Club",
+    "Qena Qift"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "553.00"
+  },
+  {
+   "operator": "bb",
+   "route": "HRG-SPX",
+   "fromCityAr": "الغردقة",
+   "toCityAr": "الجيزة",
+   "dep": "11:30",
+   "arr": "19:45",
+   "stations": [
+    "Hurghada El Nasr Street",
+    "Giza (Mourad)"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "600.00"
+  },
+  {
+   "operator": "bb",
+   "route": "HRG-SPX",
+   "fromCityAr": "الغردقة",
+   "toCityAr": "الجيزة",
+   "dep": "11:30",
+   "arr": "20:30",
+   "stations": [
+    "Hurghada El Nasr Street",
+    "Giza 6 October - El Hussary"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "600.00"
+  },
+  {
+   "operator": "bb",
+   "route": "HRG-SPX",
+   "fromCityAr": "الغردقة",
+   "toCityAr": "الجيزة",
+   "dep": "12:00",
+   "arr": "19:45",
+   "stations": [
+    "Hurghada Watanya-Hrg",
+    "Giza (Mourad)"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "600.00"
+  },
+  {
+   "operator": "bb",
+   "route": "HRG-SPX",
+   "fromCityAr": "الغردقة",
+   "toCityAr": "الجيزة",
+   "dep": "13:00",
+   "arr": "20:00",
+   "stations": [
+    "Hurghada El Nasr Street",
+    "Giza Chillout - Cairo Alex Road"
+   ],
+   "cls": [
+    "Business Prime Class"
+   ],
+   "priceEGP": "1046.00",
+   "sourceNote": "price had thousands-comma split on page; restored, confirm"
+  },
+  {
+   "operator": "bb",
+   "route": "HRG-SPX",
+   "fromCityAr": "الغردقة",
+   "toCityAr": "الجيزة",
+   "dep": "13:30",
+   "arr": "20:00",
+   "stations": [
+    "Hurghada Watanya-Hrg",
+    "Giza Chillout - Cairo Alex Road"
+   ],
+   "cls": [
+    "Business Prime Class"
+   ],
+   "priceEGP": "1046.00",
+   "sourceNote": "price had thousands-comma split on page; restored, confirm"
+  },
+  {
+   "operator": "bb",
+   "route": "HRG-SPX",
+   "fromCityAr": "الغردقة",
+   "toCityAr": "الجيزة",
+   "dep": "14:00",
+   "arr": "21:15",
+   "stations": [
+    "Hurghada El Nasr Street",
+    "Giza (Mourad)"
+   ],
+   "cls": [
+    "Business Prime Class"
+   ],
+   "priceEGP": "1046.00",
+   "sourceNote": "price had thousands-comma split on page; restored, confirm"
+  },
+  {
+   "operator": "bb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "12:30",
+   "arr": "18:00",
+   "stations": [
+    "Cairo Maadi Emarat Misr",
+    "Hurghada Al Ahyaa"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "600.00"
+  },
+  {
+   "operator": "bb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "16:45",
+   "arr": "22:45",
+   "stations": [
+    "Cairo Sekka Club",
+    "Hurghada Al Ahyaa"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "600.00"
+  },
+  {
+   "operator": "bb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "17:15",
+   "arr": "22:45",
+   "stations": [
+    "Cairo Mehawar Elmoshier",
+    "Hurghada Al Ahyaa"
+   ],
+   "cls": [
+    "Comfort Class"
+   ],
+   "priceEGP": "600.00"
+  },
+  {
+   "operator": "sj",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "07:00",
+   "arr": "09:45",
+   "stations": [
+    "Cairo Torgoman Bus Station",
+    "Alexandria Moharam Bek"
+   ],
+   "cls": [
+    "5 stars"
+   ],
+   "priceEGP": "323.64"
+  },
+  {
+   "operator": "sj",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "07:15",
+   "arr": "09:45",
+   "stations": [
+    "Cairo Abd Al Moneim Riad",
+    "Alexandria Moharam Bek"
+   ],
+   "cls": [
+    "5 stars"
+   ],
+   "priceEGP": "323.64"
+  },
+  {
+   "operator": "sj",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "07:30",
+   "arr": "09:45",
+   "stations": [
+    "Cairo Mourad",
+    "Alexandria Moharam Bek"
+   ],
+   "cls": [
+    "5 stars"
+   ],
+   "priceEGP": "323.64"
+  },
+  {
+   "operator": "sj",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "08:00",
+   "arr": "11:30",
+   "stations": [
+    "Cairo Ring Rd",
+    "Alexandria Moharam Bek"
+   ],
+   "cls": [
+    "Royal Stars"
+   ],
+   "priceEGP": "431.52"
+  },
+  {
+   "operator": "sj",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "09:00",
+   "arr": "11:30",
+   "stations": [
+    "Cairo Torgoman Bus Station",
+    "Alexandria Moharam Bek"
+   ],
+   "cls": [
+    "Royal Stars"
+   ],
+   "priceEGP": "431.52"
+  },
+  {
+   "operator": "sj",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "09:00",
+   "arr": "12:30",
+   "stations": [
+    "Cairo Ring Rd",
+    "Alexandria Moharam Bek"
+   ],
+   "cls": [
+    "5 stars"
+   ],
+   "priceEGP": "323.64"
+  },
+  {
+   "operator": "sj",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "08:15",
+   "arr": "14:00",
+   "stations": [
+    "Cairo Mourad",
+    "Hurghada El-Nasr"
+   ],
+   "cls": [
+    "5 stars"
+   ],
+   "priceEGP": "485.46"
+  },
+  {
+   "operator": "sj",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "08:30",
+   "arr": "14:00",
+   "stations": [
+    "Cairo Abd Al Moneim Riad",
+    "Hurghada El-Nasr"
+   ],
+   "cls": [
+    "5 stars"
+   ],
+   "priceEGP": "485.46"
+  },
+  {
+   "operator": "sj",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "16:00",
+   "arr": "21:00",
+   "stations": [
+    "Cairo Abd Al Moneim Riad",
+    "Hurghada El-Nasr"
+   ],
+   "cls": [
+    "5 stars"
+   ],
+   "priceEGP": "485.46"
+  },
+  {
+   "operator": "sj",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "16:15",
+   "arr": "21:00",
+   "stations": [
+    "Cairo Mourad",
+    "Hurghada El-Nasr"
+   ],
+   "cls": [
+    "5 stars"
+   ],
+   "priceEGP": "485.46"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "01:00",
+   "arr": "08:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "01:15",
+   "arr": "08:15",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Business Class DD"
+   ],
+   "priceEGP": "850",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "01:45",
+   "arr": "08:45",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "02:00",
+   "arr": "09:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Aero First Class"
+   ],
+   "priceEGP": "1000",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "02:00",
+   "arr": "09:00",
+   "stations": [
+    "عبد المنعم رياض ( التحرير )",
+    "محطة جوباص - طريق النصر"
+   ],
+   "cls": [
+    "GoMini"
+   ],
+   "priceEGP": "700-735",
+   "priceNote": "starts from; range"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "02:15",
+   "arr": "09:15",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Royal"
+   ],
+   "priceEGP": "850-1275",
+   "priceNote": "starts from; range"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "02:30",
+   "arr": "09:30",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Elite Business Class M"
+   ],
+   "priceEGP": "850",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "03:30",
+   "arr": "10:30",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "04:00",
+   "arr": "11:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "04:15",
+   "arr": "11:15",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Royal"
+   ],
+   "priceEGP": "850-1275",
+   "priceNote": "starts from; range"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "04:30",
+   "arr": "11:30",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Aero First Class"
+   ],
+   "priceEGP": "1000",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "05:30",
+   "arr": "12:30",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Business Class DD"
+   ],
+   "priceEGP": "850",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "07:00",
+   "arr": "14:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "08:00",
+   "arr": "15:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Business Class DD"
+   ],
+   "priceEGP": "850",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "09:00",
+   "arr": "16:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "11:00",
+   "arr": "18:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "12:00",
+   "arr": "19:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Elite Business Class M"
+   ],
+   "priceEGP": "850",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "13:00",
+   "arr": "20:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "14:00",
+   "arr": "21:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Elite Business Class M"
+   ],
+   "priceEGP": "850",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "16:00",
+   "arr": "23:00",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Business Class DD"
+   ],
+   "priceEGP": "850",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "17:30",
+   "arr": "00:30+1",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Elite Business Class M"
+   ],
+   "priceEGP": "850",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "19:00",
+   "arr": "02:00+1",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "20:00",
+   "arr": "03:00+1",
+   "stations": [
+    "عبد المنعم رياض ( التحرير )",
+    "محطة جوباص - طريق النصر"
+   ],
+   "cls": [
+    "GoMini"
+   ],
+   "priceEGP": "700-735",
+   "priceNote": "starts from; range"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "21:00",
+   "arr": "04:00+1",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "23:00",
+   "arr": "06:00+1",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Elite Business Class M"
+   ],
+   "priceEGP": "850",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "23:59",
+   "arr": "06:59+1",
+   "stations": [
+    "عبد المنعم رياض",
+    "الغردقة"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "550",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "00:50",
+   "arr": "04:20",
+   "stations": [
+    "Tahrir (القاهرة | التحرير)",
+    "Alex - Moharam BK (محرم بك)"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "280",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "04:30",
+   "arr": "08:00",
+   "stations": [
+    "Tahrir (القاهرة | التحرير)",
+    "Alex - Moharam BK (محرم بك)"
+   ],
+   "cls": [
+    "Business Class DD"
+   ],
+   "priceEGP": "320",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "06:00",
+   "arr": "09:30",
+   "stations": [
+    "Tahrir (القاهرة | التحرير)",
+    "Alex - Moharam BK (محرم بك)"
+   ],
+   "cls": [
+    "Elite Business Class M"
+   ],
+   "priceEGP": "350",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "08:30",
+   "arr": "12:00",
+   "stations": [
+    "Tahrir (القاهرة | التحرير)",
+    "Alex - Moharam BK (محرم بك)"
+   ],
+   "cls": [
+    "Business Class DD"
+   ],
+   "priceEGP": "320",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "09:45",
+   "arr": "13:15",
+   "stations": [
+    "Tahrir (القاهرة | التحرير)",
+    "Alex - Moharam BK (محرم بك)"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "280",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "12:30",
+   "arr": "16:00",
+   "stations": [
+    "Tahrir (القاهرة | التحرير)",
+    "Alex - Moharam BK (محرم بك)"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "280",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "18:35",
+   "arr": "22:05",
+   "stations": [
+    "Tahrir (القاهرة | التحرير)",
+    "Alex - Moharam BK (محرم بك)"
+   ],
+   "cls": [
+    "Elite Business Class M"
+   ],
+   "priceEGP": "350",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "gb",
+   "route": "CAI-ALE",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الإسكندرية",
+   "dep": "21:30",
+   "arr": "01:00+1",
+   "stations": [
+    "Tahrir (القاهرة | التحرير)",
+    "Alex - Moharam BK (محرم بك)"
+   ],
+   "cls": [
+    "Super Go D"
+   ],
+   "priceEGP": "280",
+   "priceNote": "starts from"
+  },
+  {
+   "operator": "wb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "01:31",
+   "arr": null,
+   "stations": [
+    "رمسيس",
+    "ش النصر"
+   ],
+   "cls": [
+    "vip"
+   ],
+   "priceEGP": "500",
+   "availability": "available 45",
+   "arrivalNote": "arrival time not shown in list view"
+  },
+  {
+   "operator": "wb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "02:30",
+   "arr": null,
+   "stations": [
+    "رمسيس",
+    "ش النصر"
+   ],
+   "cls": [
+    "high_class"
+   ],
+   "priceEGP": "500",
+   "availability": "sold out",
+   "arrivalNote": "arrival time not shown in list view"
+  },
+  {
+   "operator": "wb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "11:30",
+   "arr": null,
+   "stations": [
+    "رمسيس",
+    "ش النصر"
+   ],
+   "cls": [
+    "high_class"
+   ],
+   "priceEGP": "500",
+   "availability": "available 41",
+   "arrivalNote": "arrival time not shown in list view"
+  },
+  {
+   "operator": "wb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "15:00",
+   "arr": null,
+   "stations": [
+    "رمسيس",
+    "ش النصر"
+   ],
+   "cls": [
+    "high_class"
+   ],
+   "priceEGP": "500",
+   "availability": "available 54",
+   "arrivalNote": "arrival time not shown in list view"
+  },
+  {
+   "operator": "wb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "18:30",
+   "arr": null,
+   "stations": [
+    "رمسيس",
+    "ش النصر"
+   ],
+   "cls": [
+    "high_class"
+   ],
+   "priceEGP": "500",
+   "availability": "available 40",
+   "arrivalNote": "arrival time not shown in list view"
+  },
+  {
+   "operator": "wb",
+   "route": "CAI-HRG",
+   "fromCityAr": "القاهرة",
+   "toCityAr": "الغردقة",
+   "dep": "23:30",
+   "arr": null,
+   "stations": [
+    "رمسيس",
+    "ش النصر"
+   ],
+   "cls": [
+    "standard"
+   ],
+   "priceEGP": "500",
+   "availability": "available 43",
+   "arrivalNote": "arrival time not shown in list view"
+  }
+ ],
+ "emptySearches": [
+  {
+   "operator": "bb",
+   "route": "CAI-ALE",
+   "note": "no trips listed on 2026-12-03 or 2026-12-04"
+  }
+ ]
+}

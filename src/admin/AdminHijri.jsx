@@ -1,0 +1,151 @@
+import { useEffect, useState } from 'react'
+import { doc, getDocFromServer } from 'firebase/firestore'
+import { db } from '../firebase'
+import { adminApi } from './api'
+import { Button, Card, PageHeader, inputCls } from './ui'
+import { dmy, dmyTime, dmyToIso, maskDmy } from '../utils/dateFormat.js'
+import { mergeMonthRows, monthRow, HIJRI_MONTHS_DOC } from '../utils/hijriMonths.js'
+import { REVISION_UNREAD, saveBlockedReason } from './hijriSaveGate.js'
+
+// بداية الشهر الهجري: the month file, set by hand when the watcher missed or a statement is late. Every row
+// says who set it and on what, and a month set by hand can always be given back to the announcement.
+const NEXT = (hy, hm) => (hm === 12 ? { hy: hy + 1, hm: 1 } : { hy, hm: hm + 1 })
+
+export default function AdminHijri() {
+  const [rows, setRows] = useState([])
+  const [revision, setRevision] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const [missed, setMissed] = useState(null)
+  // What the nightly watcher is doing, read with the revision so the screen needs one round trip.
+  const [watch, setWatch] = useState(null)
+  const [form, setForm] = useState({ hy: '', hm: '', start: '', source: '' })
+  // An empty list is not the same as a list that has not been read yet, and it is not the same as a read that failed.
+  const [loadState, setLoadState] = useState('loading')
+
+  const load = async () => {
+    setError('')
+    setLoadState('loading')
+    // The months and the revision are two separate reads. One flag for both used to print «الشهور مش مقروءة من
+    // الخادم» over a list that had been read fine, whenever only the revision call failed. The list now follows
+    // the list, and an unread revision already blocks the save and says so in the amber line under the form.
+    let loaded = null
+    try {
+      const snapshot = await getDocFromServer(doc(db, 'settings', HIJRI_MONTHS_DOC))
+      const data = snapshot.exists() ? snapshot.data() : {}
+      loaded = mergeMonthRows(data.rows || [])
+      setRows(loaded)
+      setLoadState('ready')
+    } catch {
+      setError('تعذر قراءة الشهور من الخادم. حدّث الصفحة.')
+      setLoadState('error')
+    }
+    // The revision is the store's own string, read from the server, not the SDK's Timestamp object.
+    try {
+      const head = await adminApi('/api/account', { action: 'hijri_month_revision' })
+      setRevision(head.ok ? head.revision || null : null)
+      setWatch(head.ok ? head.watch || null : null)
+    } catch {
+      setRevision(null)
+      setWatch(null)
+    }
+    if (!loaded) return
+    const last = loaded[loaded.length - 1]
+    const next = last ? NEXT(last.hy, last.hm) : { hy: 1448, hm: 7 }
+    setForm(current => (current.hy ? current : { ...current, hy: String(next.hy), hm: String(next.hm) }))
+    try {
+      const watch = await getDocFromServer(doc(db, 'settings', 'hijriWatch')).catch(() => null)
+      const missedRow = watch && watch.exists() ? watch.data().missed : null
+      setMissed(missedRow && Number(missedRow.hy) === next.hy && Number(missedRow.hm) === next.hm ? missedRow : null)
+    } catch { setMissed(null) }
+  }
+  useEffect(() => { load() }, [])
+
+  const selected = monthRow(rows, form.hy, form.hm)
+  const replacing = selected && selected.sourceKind === 'announced'
+
+  const startIso = dmyToIso(form.start)
+
+  const gate = saveBlockedReason(revision, startIso)
+
+  const save = async () => {
+    if (busy) return
+    // The amber line under the form already states the unread revision, so the click path adds no second copy.
+    if (gate) { if (gate !== REVISION_UNREAD) setError(gate); return }
+    if (replacing && !window.confirm('فيه بيان منشور للشهر ده. الحفظ اليدوي هيحل محله.')) return
+    setBusy(true); setError(''); setMessage('')
+    const result = await adminApi('/api/account', { action: 'hijri_month_save', hy: Number(form.hy), hm: Number(form.hm), start: startIso, source: form.source.trim(), baseRevision: revision })
+    setBusy(false)
+    if (!result.ok) { setError(result.error || 'تعذر الحفظ.'); return }
+    setMessage('اتحفظ. التطبيقات هتشوف الشهر من غير تحديث.')
+    await load()
+  }
+
+  const revert = async () => {
+    if (busy || !selected || selected.sourceKind !== 'manual') return
+    setBusy(true); setError(''); setMessage('')
+    const result = await adminApi('/api/account', { action: 'hijri_month_revert', hy: Number(form.hy), hm: Number(form.hm), baseRevision: revision })
+    setBusy(false)
+    if (!result.ok) { setError(result.error || 'تعذر الاسترجاع.'); return }
+    setMessage('اتحفظ. التطبيقات هتشوف الشهر من غير تحديث.')
+    await load()
+  }
+
+  const toggleWatch = async () => {
+    if (busy || !watch) return
+    setBusy(true); setError('')
+    const result = await adminApi('/api/account', { action: 'hijri_watch_toggle', enabled: watch.enabled === false })
+    setBusy(false)
+    if (!result.ok) { setError(result.error || 'تعذر تغيير حالة الفحص.'); return }
+    setWatch(current => ({ ...current, enabled: result.enabled }))
+    setMessage(result.enabled ? 'الفحص الليلي شغال تاني.' : 'الفحص الليلي متوقف من الداشبورد.')
+  }
+
+  return (
+    <div className="space-y-4">
+      <PageHeader title="بداية الشهر الهجري" subtitle="الشهر اللي بيتحفظ هنا هو اللي التطبيقات بتقراه، من غير تحديث." />
+      <Card title="الفحص الليلي">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <p>
+            {!watch ? 'حالة الفحص مش مقروءة من الخادم.' : watch.enabled === false ? 'الفحص الليلي متوقف من هنا، فمفيش بيان بيتقرا.' : 'الفحص الليلي شغال كل عشرين دقيقة في نافذة الليل.'}
+            {' '}
+            {watch?.lastRunAt ? `آخر فحص: ${dmyTime(new Date(watch.lastRunAt))}.` : 'لسه مفيش فحص مسجل.'}
+          </p>
+          <Button disabled={busy || !watch} onClick={toggleWatch}>{watch?.enabled === false ? 'تشغيل الفحص' : 'إيقاف الفحص'}</Button>
+        </div>
+      </Card>
+      {missed && <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{`البيان ماجاش في ليلة ${dmy(missed.night)}. الشهر لسه مش محدد.`}</div>}
+      <Card title="الشهور المحفوظة">
+        <div className="divide-y">
+          {loadState === 'loading' && <p role="status" className="py-3 text-sm text-slate-500 dark:text-slate-400">جاري تحميل الشهور من الخادم…</p>}
+          {loadState === 'error' && <p role="alert" className="py-3 text-sm font-bold text-amber-800 dark:text-amber-200">الشهور مش مقروءة من الخادم. القائمة فاضية لأن القراءة فشلت، مش لأن مفيش شهور.</p>}
+          {loadState === 'ready' && rows.length === 0 && <p className="py-3 text-sm text-slate-500">مفيش شهور محفوظة لحد الآن.</p>}
+          {rows.map(row => (
+            <div key={`${row.hy}-${row.hm}`} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+              <span>{`${row.hm}/${row.hy}`}{row.monthName ? ` — ${row.monthName}` : ''}</span>
+              <span>{dmy(row.start)}</span>
+              <span className="text-slate-500">{row.sourceKind === 'manual' ? 'تحديد يدوي' : 'بيان دار الإفتاء'}</span>
+              <span className="text-slate-500 dark:text-slate-400">بواسطة <bdi>{row.confirmedBy || 'مش مسجّل'}</bdi></span>
+            </div>
+          ))}
+        </div>
+      </Card>
+      <Card title="الشهر">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="text-sm">الشهر (1 لـ 12)<input className={inputCls} inputMode="numeric" value={form.hm} onChange={event => setForm({ ...form, hm: event.target.value })} /></label>
+          <label className="text-sm">أول يوم<input className={inputCls} inputMode="numeric" placeholder="يوم/شهر/سنة" value={form.start} onChange={event => setForm({ ...form, start: maskDmy(event.target.value) })} /></label>
+          <label className="text-sm sm:col-span-2">لينك البيان<input className={inputCls} inputMode="url" placeholder="https://www.dar-alifta.org/ar/articles/details/…" value={form.source} onChange={event => setForm({ ...form, source: event.target.value })} /></label>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Button onClick={save} disabled={busy || !!gate}>احفظ الشهر</Button>
+          {selected && selected.sourceKind === 'manual' && <Button variant="secondary" onClick={revert} disabled={busy}>رجّع لبيان دار الإفتاء</Button>}
+        </div>
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{form.hm && form.hy ? `هتحفظ شهر ${form.hm} سنة ${form.hy}.` : 'الشهر والسنة لسه مش متحددين.'}</p>
+        {loadState === 'ready' && !revision && <p className="mt-1 text-xs font-bold text-amber-700 dark:text-amber-300">{REVISION_UNREAD}</p>}
+        {message && <p className="mt-3 text-sm text-emerald-700">{message}</p>}
+        {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      </Card>
+    </div>
+  )
+}

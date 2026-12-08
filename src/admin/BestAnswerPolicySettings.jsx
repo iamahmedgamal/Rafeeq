@@ -1,0 +1,29 @@
+import {useEffect,useRef,useState} from 'react'
+import {adminApi} from './api'
+import {Button,Card,inputCls} from './ui'
+import ConfirmModal from '../components/ui/ConfirmModal'
+import {useAdminDraftProtection} from './useAdminDraftProtection'
+export default function BestAnswerPolicySettings(){
+ const [source,setSource]=useState(null),[draft,setDraft]=useState(null),[busy,setBusy]=useState(false)
+ const [readState,setReadState]=useState('reading'),[message,setMessage]=useState(''),[review,setReview]=useState(null),[error,setError]=useState('')
+ const lock=useRef(false),mounted=useRef(true)
+ const dirty=!!draft&&JSON.stringify(source?.policy)!==JSON.stringify(draft)
+ useAdminDraftProtection(dirty,busy)
+ const load=async()=>{if(lock.current)return;if(dirty&&!window.confirm('تسيب مسودة سياسة المكافآت؟'))return;lock.current=true;setBusy(true);setMessage('');setReadState('reading');try{const r=await adminApi('/api/community',{action:'points_catalog_policy_read'});if(!mounted.current)return;if(!r.ok){setSource(null);setMessage(r.error);setReadState('error');return}setSource(r);setDraft(r.policy);setReadState('ready')}finally{lock.current=false;if(mounted.current)setBusy(false)}}
+ useEffect(()=>{mounted.current=true;load();return()=>{mounted.current=false}},[])
+ const save=async()=>{if(lock.current||!review||error)return;lock.current=true;setBusy(true);try{const r=await adminApi('/api/community',{action:'points_catalog_policy_save',value:review.value,expectedRevision:review.revision});if(!mounted.current)return;if(!r.ok){setError(r.error+' راجع النتيجة قبل إعادة المحاولة.');return}setReview(null);setSource(null);setMessage('اتحفظت السياسة وسجلها. حدّث قبل تعديل جديد.')}finally{lock.current=false;if(mounted.current)setBusy(false)}}
+ return <Card title="سياسة أفضل إجابة الجديدة" subtitle="قيم الخادم للمكافآت الجديدة فقط. تغييرها لا يحتاج تحديث التطبيق بعد نشر المسار المتوافق.">
+  <details className="mb-3 text-sm" data-testid="answer-policy-rules"><summary className="cursor-pointer font-bold">قواعد البونص الثابتة</summary><p className="mt-2">البونص يتبع الإجابة المقبولة الحالية غير المحذوفة، بنفس قيمته وشهره الأصلي. الاستبدال ينقله، وإزالة الاختيار أو حذف الإجابة يسحبه من السمعة ورصيد المتجر. حذف صاحب السؤال للبوست لا يسحب مكافأة الإجابة. الفرق المصروف يتخصم من المكاسب الجاية، والمتاح يقف عند صفر. مفيش دين فلوس أو سحب مظهر سابق. الأرصدة والجوائز القديمة لا تتحوّل. القواعد دي ثابتة في الإصدار ده.</p></details>
+  {source?.configured===false&&<p role="status" className="mb-3 text-sm">السياسة الجديدة لسه مش محفوظة. مسار النقاط القديم مستمر من غير تغيير. الحفظ هنا يبدأ الإعداد الجديد للجوائز اللاحقة فقط.</p>}
+  {readState==='reading'&&<p role="status" className="mb-3 text-sm text-slate-500 dark:text-slate-400">جاري تحميل السياسة من الخادم… الحقول مقفولة لحد ما توصل.</p>}
+  {readState==='error'&&<p role="status" className="mb-3 text-sm text-slate-500 dark:text-slate-400">السياسة مش مقروءة من الخادم. الحقول مقفولة لحد ما القراءة تنجح.</p>}
+  <fieldset disabled={busy||!!review||!source} className="grid gap-3 sm:grid-cols-2">
+   <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 accent-brand" checked={draft?.enabled||false} onChange={e=>setDraft(d=>({...d,enabled:e.target.checked}))}/>منح بونص للإجابات الجديدة المؤهلة</label>
+   <label className="grid gap-1 text-sm">قيمة البونص الجديد (من 0 إلى 100)<input className={inputCls} type="number" min="0" max="100" value={draft?.bonus??''} onChange={e=>setDraft(d=>({...d,bonus:e.target.value===''?'':Number(e.target.value)}))}/></label>
+   <Button disabled={!dirty||!Number.isInteger(draft?.bonus)||draft.bonus<0||draft.bonus>100} onClick={()=>{setError('');setReview({value:structuredClone(draft),revision:source.revision})}}>مراجعة سياسة الإجابات</Button>
+  </fieldset>
+  <details className="my-2 text-sm"><summary className="cursor-pointer font-bold">لو أوقفت المنح</summary><p className="mt-2">إيقاف المنح لا يوقف نقل أو سحب الجوائز الجديدة المسجلة بالفعل. لن نغيّر قيمتها بعد تسجيلها.</p></details>
+  <Button disabled={busy||!!review} onClick={load}>تحديث سياسة الإجابات</Button>{message&&<p role="status">{message}</p>}
+  <ConfirmModal open={!!review} title="مراجعة سياسة الإجابات الجديدة" message={<span className="block space-y-2"><span className="block">الحالي: {source?.configured===false?'السياسة الجديدة غير محفوظة، القديم مستمر':source?.policy.enabled?'منح مفعل':'منح موقوف'} · {source?.policy.bonus} نقطة</span><span className="block">المقترح: {review?.value.enabled?'منح مفعل':'منح موقوف'} · {review?.value.bonus} نقطة</span><span className="block">لجوائز جديدة فقط. القديم لا يتغير، والمكافأة المسجلة تفضل بنفس قيمتها وشهرها.</span></span>} confirmText="تأكيد سياسة الإجابات" cancelText="إلغاء" confirmDisabled={busy||!!error} cancelDisabled={busy} error={error} onConfirm={save} onCancel={()=>{if(!busy){setReview(null);setError('')}}}/>
+ </Card>
+}

@@ -1,0 +1,5 @@
+# r301 catalog acceptance and exact-tree gate
+
+Stale batch UI rejects and blocks repeat submit, cancel/refresh/reopen replaces stale draft and publishes fresh captured snapshot. Reopen asks before abandoning changed local selection. Same-kind preview validation added. Actual schools publish/reject/rollback cancel paths passed. Product publish/cancel/rollback passed, grouped labels/nested alternatives readable, technical generated search fields collapsed after pixel review. School stale320/product bottom320 read directly.
+Updated route proof uses captured modal, actual published route read by customer without duplicate addition, rollback restores original after explicit refresh. Existing fare/source-age qualifications preserved. Customer route screenshot inspected.
+Final exact-source979regular/100rules/lint/productionbuild/zeroProdVulns and exact emulator build pass.31desktopmobile firstview compatibility pass. Public55unchanged/notrerun. No production writes, source certification, authored release notes or broad completion. Production3513d8b unchanged69.05open. No active processes.

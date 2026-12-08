@@ -1,0 +1,31 @@
+import { useState } from 'react'
+import { Share2, Loader2 } from 'lucide-react'
+import { generateInfoCardPng } from '../utils/shareCards'
+import { shareOrDownloadPngBlob } from '../utils/familyCard'
+
+// `spec` is a card spec object or a function returning one (called on tap, so the card shows current data).
+export default function ShareCardButton({ spec, filename = 'rafeeq-card.png', title = 'بطاقة من تطبيق رفيق', label = 'شارك كارت', className = '' }) {
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const run = async () => {
+    if (busy) return
+    setBusy(true); setErr('')
+    try {
+      const blob = await generateInfoCardPng(typeof spec === 'function' ? spec() : spec)
+      if (!blob) throw new Error('empty')
+      await shareOrDownloadPngBlob(blob, filename, title)
+    } catch {
+      setErr('الكارت ما اتجهزش. جرّب تاني.')
+    } finally { setBusy(false) }
+  }
+  return (
+    <div className={className}>
+      <button type="button" onClick={run} disabled={busy} aria-busy={busy}
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-2 text-xs font-bold text-white disabled:opacity-60 dark:bg-brand/90">
+        {busy ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Share2 size={16} aria-hidden="true" />}
+        {busy ? 'جاري تجهيز الكارت…' : label}
+      </button>
+      {err && <p role="alert" className="mt-1 text-xs text-red-700 dark:text-red-300">{err}</p>}
+    </div>
+  )
+}

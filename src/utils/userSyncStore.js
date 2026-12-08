@@ -1,0 +1,168 @@
+// The Firestore side of the user's own data. userSync.js decides what a document is and what an
+// import may do; this file is the only place that talks to the network, and it is small on purpose
+// so the rules above it stay testable without one.
+//
+// Two things it refuses to do. It never signs anyone in: ensureAuth() falls back to an anonymous
+// session, and an anonymous uid is a stranger's uid, so data written under it would be stranded the
+// moment the real sign-in happens. It also never hard-deletes: a delete is a tombstone document, so
+// a device that still holds the entry learns it was deleted instead of uploading it again.
+//
+// The firestore module is injected (and only imported lazily when it is not) so the tests run in
+// node against a fake, and nothing here needs a browser or a network to be checked.
+
+import {
+  SYNC_COLLECTIONS, planMigration, toDocument, fingerprintFor,
+  SINGLE_DOCUMENT_KINDS, sourceForDocument,
+  documentIdFor,
+} from './userSync.js'
+import { restoreLocalFromAccount } from './userRestore.js'
+import { MAX_BATCH_BYTES, documentBytes, planDocument } from './userSync.js'
+
+export const SYNC_ROOT = 'users'
+
+// Firestore rejects a batch over 500 writes. 400 leaves room for the commit itself and keeps one
+// failed batch small enough to retry without thinking about which half landed.
+export const MAX_BATCH = 400
+
+// A signed-in account is the only thing user data may be written under. isAnonymous is true on the
+// silent session ensureAuth() creates, and false on a real Google or email sign-in.
+export function isSyncAccount(user) {
+  return Boolean(user && typeof user.uid === 'string' && user.uid && user.isAnonymous !== true)
+}
+
+export function syncCollectionPath(uid, collection) {
+  return `${SYNC_ROOT}/${uid}/${collection}`
+}
+
+// The document id is decided in userSync.js, where the planner can see it too: a tombstone for an
+// entry that was never uploaded carries no fields to fingerprint, so the id is the only thing that
+// can recognise it. One implementation, imported here rather than written twice.
+export const syncDocumentId = (collection, entry) => documentIdFor(collection, entry)
+
+const loadFirestore = () => import('firebase/firestore')
+
+// Everything the account holds for one collection, with the document id kept so a caller can show
+// or update the same document later. A read without a uid is an empty answer, not a sign-in.
+export async function readUserCollection({ db, uid, collection, api }) {
+  if (!isSyncAccount({ uid })) return { ok: false, reason: 'not-signed-in', entries: [] }
+  const fs = api || (await loadFirestore())
+  const snapshot = await fs.getDocs(fs.collection(db, SYNC_ROOT, uid, collection))
+  // documentId is the document's own id, kept beside the record's id: a record that carries its own
+  // id keeps it, and the planner matches documents by documentId so a tombstone is recognised.
+  return { ok: true, entries: snapshot.docs.map((item) => ({ id: item.id, documentId: item.id, ...item.data() })) }
+}
+
+export async function writeUserEntries({
+  db, uid, collection, entries, deviceId, now, api, maxBatchBytes = MAX_BATCH_BYTES,
+}) {
+  if (!isSyncAccount({ uid })) return { ok: false, reason: 'not-signed-in', written: 0, trimmed: [], skipped: [] }
+  const list = entries || []
+  if (!list.length) return { ok: true, written: 0, trimmed: [], skipped: [] }
+  const fs = api || (await loadFirestore())
+  let written = 0
+  const trimmed = []
+  const skipped = []
+  let batch = fs.writeBatch(db)
+  let inBatch = 0
+  let batchBytes = 0
+  const commit = async () => {
+    if (!inBatch) return
+    await batch.commit()
+    batch = fs.writeBatch(db)
+    inBatch = 0
+    batchBytes = 0
+  }
+  for (const entry of list) {
+    const id = syncDocumentId(collection, entry)
+    const planned = planDocument(collection, entry, { uid, deviceId, now })
+    // A record that cannot fit even after its photo stays behind is reported, never sent: sending it
+    // would fail the commit and take every other record in the batch down with it.
+    if (planned.tooLarge) { skipped.push({ id, collection, reason: 'too-large' }); continue }
+    const size = documentBytes(planned.document)
+    if (inBatch && (inBatch >= MAX_BATCH || batchBytes + size > maxBatchBytes)) await commit()
+    batch.set(fs.doc(db, SYNC_ROOT, uid, collection, id), planned.document, { merge: true })
+    inBatch += 1
+    batchBytes += size
+    written += 1
+    if (planned.dropped.length) trimmed.push({ id, collection, dropped: planned.dropped })
+  }
+  await commit()
+  return { ok: true, written, trimmed, skipped }
+}
+
+// A delete is a fact about the entry, written to the same document id the entry lives at. Nothing
+// is removed, so a second device that still has the entry sees the tombstone instead of a gap.
+export async function tombstoneEntry({ db, uid, collection, entry, deviceId, now, api }) {
+  if (!isSyncAccount({ uid })) return { ok: false, reason: 'not-signed-in' }
+  const fs = api || (await loadFirestore())
+  const at = now || new Date().toISOString()
+  await fs.setDoc(
+    fs.doc(db, SYNC_ROOT, uid, collection, syncDocumentId(collection, entry)),
+    {
+      owner: uid,
+      collection,
+      deleted: true,
+      deletedAt: at,
+      updatedAt: at,
+      deviceId: deviceId || '',
+    },
+    { merge: true },
+  )
+  return { ok: true }
+}
+
+// The first sign-in, end to end: read what the account already holds, plan the upload against it,
+// then write only what is missing. It returns the plan as well as the count actually written so the
+// caller can say "5 expenses uploaded, 3 already there" instead of guessing, and so the keys that
+// deliberately stay on the device are named rather than implied.
+export async function syncDeviceData({ db, storage, user, deviceId, now, api }) {
+  if (!isSyncAccount(user)) {
+    return { ok: false, reason: 'not-signed-in', plans: {}, toWriteCount: 0, skippedCount: 0, written: 0, uploadedKeys: [], deviceOnlyKeys: [] }
+  }
+  const fs = api || (await loadFirestore())
+  const remoteByCollection = {}
+  for (const collection of Object.values(SYNC_COLLECTIONS)) {
+    const remote = await readUserCollection({ db, uid: user.uid, collection, api: fs })
+    remoteByCollection[collection] = remote.entries
+  }
+  const plan = planMigration(storage, remoteByCollection)
+  let written = 0
+  const trimmed = []
+  const tooLarge = []
+  for (const [collection, collectionPlan] of Object.entries(plan.plans)) {
+    if (!collectionPlan.toWrite.length) continue
+    const result = await writeUserEntries({
+      db, uid: user.uid, collection, entries: collectionPlan.toWrite, deviceId, now, api: fs,
+    })
+    written += result.written
+    // What had to stay on the phone travels up with the result, so a screen can say it.
+    if (result.trimmed?.length) trimmed.push(...result.trimmed)
+    if (result.skipped?.length) tooLarge.push(...result.skipped)
+  }
+  return { ok: true, ...plan, written, trimmed, tooLarge }
+}
+
+// Everything the account holds, read once. The restore uses it; the upload path below keeps its own
+// read, so this change does not touch the code that was already reviewed and working.
+export async function readAllCollections({ db, uid, api }) {
+  if (!isSyncAccount({ uid })) return {}
+  const fs = api || (await loadFirestore())
+  const byCollection = {}
+  for (const collection of Object.values(SYNC_COLLECTIONS)) {
+    const remote = await readUserCollection({ db, uid, collection, api: fs })
+    byCollection[collection] = remote.entries
+  }
+  return byCollection
+}
+
+// The restore: what the account holds comes back down into the local keys the screens read. It is
+// called before the upload pass, so by the time syncDeviceData() plans what to send, the restored
+// records are already on this device and already on the account, and nothing is sent back up twice.
+export async function restoreFromAccount({ db, storage, user, api }) {
+  if (!isSyncAccount(user)) {
+    return { ok: false, reason: 'not-signed-in', restoredCount: 0, restoredByCollection: {}, line: null }
+  }
+  const fs = api || (await loadFirestore())
+  const remoteByCollection = await readAllCollections({ db, uid: user.uid, api: fs })
+  return { ok: true, ...restoreLocalFromAccount({ remoteByCollection, storage }) }
+}

@@ -1,0 +1,156 @@
+import {requireMetricCount} from './admin/metricCounts'
+import { dmyTime } from './utils/dateFormat.js'
+import {toDate} from './admin/analytics'
+import { apiUrl } from './utils/apiBase'
+import {useEffect,useMemo,useRef,useState} from 'react'
+import {collection,documentId,getCountFromServer,getDocsFromServer,limit,orderBy,query,startAfter,where} from 'firebase/firestore'
+import {auth,db} from './firebase'
+import {BUILTIN} from './data/services'
+import {reviewFieldLabel,serviceReviewStatus} from './admin/serviceReviewStatus'
+import {runAllDataValidations} from './utils/dataValidation'
+import {PLACES_BY_SERVICE, PUBLIC_HOSPITALS_AND_STATIONS} from './data/places'
+import {SCHOOLS, SCHOOL_PORTALS} from './data/schools'
+import {EMERGENCY} from './data/services'
+import {METRO_STATIONS, BRT_ROUTE, LRT_AND_MONORAIL, TRAINS, TRAIN_STATIONS, TRANSIT_SOURCES} from './data/transit'
+import { readAdminSource } from './admin/sourceStatus'
+import { REVIEW_STATES, AGED_FALLBACK_LIMIT, agedPaymentsFallback, isMissingIndexError, unannouncedAged } from './admin/paymentMetrics'
+import { Button, Card, fmtNum } from './admin/ui'
+import AgedPaymentsStatus from './admin/AgedPaymentsStatus'
+import { summarizeDataWarnings, dataWarningSentence, recordedAbsences } from './admin/dataWarningSummary'
+
+const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
+const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
+const auditDate=value=>{try{return toDate(value)}catch{return null}}
+
+export default function AdminHealth(){
+  const [checks,setChecks]=useState([]),[busy,setBusy]=useState(false),[log,setLog]=useState([])
+  const [logState,setLogState]=useState('loading'),[logCursor,setLogCursor]=useState(null),[logMore,setLogMore]=useState(false),[logError,setLogError]=useState('')
+  const logLock=useRef(false),logScopeRef=useRef('dated'),logRevision=useRef(0),logRetry=useRef({append:false,scope:'dated'})
+  const [logScope,setLogScope]=useState('dated'),[logSearch,setLogSearch]=useState('')
+  const [agedPayments,setAgedPayments]=useState({state:'loading',value:null})
+  const [agedUnannounced,setAgedUnannounced]=useState({state:'loading',value:null})
+  const checkAgedPayments=async()=>{
+    setAgedPayments({state:'loading',value:null})
+    const cutoff=new Date(Date.now()-2*86400000).toISOString()
+    const result=await readAdminSource(async()=>{
+      const pending=query(collection(db,'paymentRequests'),where('status','in',REVIEW_STATES),where('createdAt','<=',cutoff),orderBy('createdAt','desc'))
+      try{
+        return requireMetricCount((await getCountFromServer(pending)).data().count)
+      }catch(error){
+        if(!isMissingIndexError(error))throw error
+        // The compound index is not active on this project. Read the newest old requests and count the open ones, and say when that is only a lower bound.
+        const rows=await getDocsFromServer(query(collection(db,'paymentRequests'),where('createdAt','<=',cutoff),orderBy('createdAt','desc'),limit(AGED_FALLBACK_LIMIT)))
+        return agedPaymentsFallback(rows.docs.map(d=>({status:d.data().status})))
+      }
+    })
+    setAgedPayments(result)
+    // Best-effort alerting is only safe if its failures are visible: count the aged requests that no owner was told about.
+    setAgedUnannounced(await readAdminSource(async()=>{
+      const rows=await getDocsFromServer(query(collection(db,'paymentRequests'),where('createdAt','<=',cutoff),orderBy('createdAt','desc'),limit(AGED_FALLBACK_LIMIT)))
+      return unannouncedAged(rows.docs.map(d=>d.data()))
+    }))
+  }
+  const [showSvcDates,setShowSvcDates]=useState(false)
+  // The validator speaks in code; the screen speaks to a person. The count is the sentence, the lines are the detail.
+  const [showDataDetail,setShowDataDetail]=useState(false)
+  const loadLog=async(append=false,scope=logScopeRef.current)=>{
+    if(logLock.current)return
+    logLock.current=true;logRetry.current={append,scope};const revision=++logRevision.current;setLogState('loading');setLogError('')
+    try{
+      const snap=await getDocsFromServer(query(collection(db,'auditLog'),...(scope==='all'?[orderBy(documentId())]:[orderBy('ts','desc'),orderBy(documentId(),'desc')]),...(append&&logCursor?[startAfter(logCursor)]:[]),limit(51)))
+      if(revision!==logRevision.current)return
+      const page=snap.docs.slice(0,50),rows=page.map(d=>({...d.data(),id:d.id,date:auditDate(d.data().ts)}))
+      setLog(previous=>append?[...new Map([...previous,...rows].map(row=>[row.id,row])).values()]:rows);setLogCursor(page.at(-1)||null);setLogMore(snap.docs.length>50)
+      logScopeRef.current=scope;setLogScope(scope);setLogState('ready')
+    }catch{if(revision!==logRevision.current)return;setLogError('سجل العمليات ما اتحمّلش. النتائج السابقة والمؤشر محفوظين، جرّب تاني.');setLogState('error')}finally{logLock.current=false}
+  }
+  useEffect(()=>{loadLog();checkAgedPayments();return()=>{logRevision.current++}},[])
+  const visibleLog=log.filter(row=>!logSearch.trim()||[row.action,row.detail,row.by,row.actor,row.id].some(value=>String(value||'').toLocaleLowerCase().includes(logSearch.trim().toLocaleLowerCase())))
+  const exportLogCsv=()=>{
+    const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}
+    const head=['الوقت','المنفّذ','الإجراء','التفاصيل','المعرّف']
+    const lines=visibleLog.map(r=>[Number.isFinite(r.date?.getTime())?r.date.toISOString():'',r.by||r.actor||'',r.action||'',r.detail||'',r.id])
+    const csv='\uFEFF'+[head,...lines].map(row=>row.map(cell).join(',')).join('\n')
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='audit-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+  }
+  const run=async()=>{
+    setBusy(true);const out=[]
+    try{
+    const tok='Bearer '+await auth.currentUser.getIdToken()
+    const probe=async(name,fn)=>{const t0=Date.now();try{const note=await fn();out.push({name,ok:true,ms:Date.now()-t0,note})}catch(e){out.push({name,ok:false,ms:Date.now()-t0,note:e.message||'فشل'})}setChecks([...out])}
+    await probe('طقس القاهرة',async()=>{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=30.04&longitude=31.23&current=temperature_2m',{signal:timeout(6000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);return 'شغال'})
+    await probe('أسعار الصرف',async()=>{const r=await fetch('https://open.er-api.com/v6/latest/USD',{signal:timeout(6000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);return 'شغال'})
+    await probe('رادار الأخبار',async()=>{const r=await fetch(apiUrl('/api/radar'),{headers:{Authorization:tok},signal:timeout(15000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);const j=await r.json();return (j.items?.length||0)+' خبر'})
+    await probe('الإشعارات',async()=>{const r=await fetch(apiUrl('/api/health'),{headers:{Authorization:tok},signal:timeout(8000)});if(!r.ok)throw new Error('الخادم رد بكود '+r.status);const j=await r.json();if(!j.pushConfigured)throw new Error('مفتاح الإرسال مش مضبوط على الخادم');return 'الإرسال مضبوط'})
+    }catch{setChecks([{name:'جلسة المشرف',ok:false,ms:0,note:'سجّل الدخول تاني وحاول مرة تانية.'}])}
+    finally{setBusy(false)}
+  }
+  const dataQuality=useMemo(()=>runAllDataValidations({placesByService:PLACES_BY_SERVICE,publicStations:PUBLIC_HOSPITALS_AND_STATIONS,schools:SCHOOLS,portals:SCHOOL_PORTALS,builtinServices:BUILTIN,emergencyServices:EMERGENCY,transit:{METRO_STATIONS,BRT_ROUTE,LRT_AND_MONORAIL,TRAINS,TRAIN_STATIONS,TRANSIT_SOURCES}}),[])
+  const dataIssues=[...dataQuality.places.errors,...dataQuality.schools.errors,...dataQuality.services.errors,...dataQuality.transit.errors]
+  const dataWarnings=[...dataQuality.places.warnings,...dataQuality.schools.warnings,...dataQuality.services.warnings,...dataQuality.transit.warnings]
+  // The card speaks in distinct problems, not in warning rows: one place is one problem even when the validator
+  // meets it in two services, and a value nobody publishes is not a defect.
+  const dataWarningSummary=useMemo(()=>summarizeDataWarnings(dataQuality),[dataQuality])
+  const dataWarningText=useMemo(()=>dataWarningSentence(dataWarningSummary),[dataWarningSummary])
+  // The validator stopped counting a recorded absence as a warning, so the number the owner cares about comes from
+  // the rows themselves. It is the admin's number; the office sheet already carries the sentence for the user.
+  const recordedAbsenceCount=useMemo(()=>recordedAbsences(PLACES_BY_SERVICE),[])
+  const rows=BUILTIN.map(service=>({id:service.id,name:service.name,...serviceReviewStatus(service)})).sort((a,b)=>b.days-a.days)
+  return <div className="space-y-3">
+    <div className={card+' space-y-2'}>
+      <div className="flex items-center justify-between"><h2 className="font-bold">صحة التكاملات</h2><button disabled={busy} onClick={run} className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">{busy?'بيفحص...':'افحص الآن'}</button></div>
+      {checks.map(c=><div key={c.name} className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><span>{c.name}</span><span className={c.ok?'font-bold text-emerald-700':'font-bold text-red-600'}>{c.ok?'شغال':'مشكلة'} · <bdi>{c.ms}</bdi> م.ث{c.note&&c.note!=='شغال'?` · ${c.note}`:''}</span></div>)}
+      {!checks.length&&<p className="text-xs text-slate-500 dark:text-slate-400">اضغط "افحص الآن" عشان تتأكد إن الخدمات الخارجية شغالة. مصدر صور المصحف بيتفحص من شاشة المصحف نفسها.</p>}
+    </div>
+    <Card title="حالة مراجعة المدفوعات" actions={<Button onClick={checkAgedPayments} disabled={agedPayments.state==='loading'}>تحديث</Button>}>
+      <AgedPaymentsStatus state={agedPayments.state} value={agedPayments.value} unannounced={agedUnannounced}/>
+    </Card>
+    <div className={card+' space-y-2'}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-bold">جودة بيانات التطبيق</h2>
+        <span className={'rounded-full px-2.5 py-1 text-xs font-bold '+(dataIssues.length?'bg-red-100 text-red-700':dataWarnings.length?'bg-amber-100 text-amber-800':'bg-emerald-100 text-emerald-800')}>{dataIssues.length?`${dataIssues.length} خطأ${dataWarningSummary.distinct?` · ${dataWarningSummary.distinct} قيمة مش منشورة`:''}`:dataWarningSummary.distinct?`مفيش أخطاء · ${dataWarningSummary.distinct} قيمة مش منشورة رسميًا`:'مفيش أخطاء ولا تحذيرات'}</span>
+      </div>
+      <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.places.stats.totalPlaces}</strong><p className="text-slate-500">مواقع وخدمات مكانية</p></div>
+        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.schools.stats.schools}</strong><p className="text-slate-500">مدارس</p></div>
+        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.services.stats.builtin}</strong><p className="text-slate-500">خدمات حكومية</p></div>
+        <div className="rounded-xl bg-paper p-2 dark:bg-night"><strong>{dataQuality.transit.stats.metroStations+dataQuality.transit.stats.trainStations+dataQuality.transit.stats.brtStations}</strong><p className="text-slate-500">محطات نقل مدرجة</p></div>
+      </div>
+      <p className="text-xs text-slate-500">الفحص يتحقق من البنية والإحداثيات والروابط والحقول المطلوبة؛ لا يثبت وحده أن السعر أو الموعد ما زال سارياً لدى الجهة الرسمية.</p>
+      {dataIssues.length>0&&<p className="text-xs font-semibold text-red-700">{dataIssues.length} ملاحظة هيكلية محتاجة معالجة في بيانات التطبيق.</p>}
+      {dataWarningSummary.distinct>0&&<p className="text-xs font-semibold text-amber-700">{dataWarningText}</p>}
+      {recordedAbsenceCount>0&&<p data-testid="recorded-absences" className="text-xs font-semibold text-amber-700">{fmtNum(recordedAbsenceCount)} مكان مواعيده مش منشورة رسميًا</p>}
+      {dataWarningSummary.repeatedRows>0&&<p className="text-xs text-slate-500 dark:text-slate-400">الفحص بيسجّل صف لكل خدمة، فعدد الصفوف {fmtNum(dataWarningSummary.rows)} لنفس الـ{fmtNum(dataWarningSummary.distinct)} قيمة.</p>}
+      {(dataIssues.length>0||dataWarnings.length>0)&&<button type="button" onClick={()=>setShowDataDetail(v=>!v)} className="text-xs font-bold text-brand">{showDataDetail?'إخفاء تفاصيل الفحص ▲':`عرض تفاصيل الفحص (${fmtNum(dataIssues.length+dataWarnings.length)} صف) ▼`}</button>}
+      {showDataDetail&&<div className="space-y-1" dir="ltr">{dataIssues.map((x,i)=><p key={'e'+i} className="break-words text-xs text-red-700">• {x}</p>)}{dataWarnings.map((x,i)=><p key={'w'+i} className="break-words text-xs text-amber-700">• {x}</p>)}</div>}
+      {!dataIssues.length&&!dataWarnings.length&&<p className="text-xs font-semibold text-emerald-700">لا توجد ملاحظات هيكلية في مجموعات البيانات المحلية.</p>}
+    </div>
+    <div className={card+' space-y-2'}>
+      <button type="button" onClick={()=>setShowSvcDates(v=>!v)} className="flex w-full items-center justify-between font-bold text-right">
+        <span>مواعيد مراجعة محتوى الخدمات ({rows.length})</span>
+        <span className="text-xs text-brand">{showSvcDates?'إخفاء ▲':'فتح ▼'}</span>
+      </button>
+      {showSvcDates&&<div className="space-y-2 pt-1"><p className="text-xs text-slate-500 dark:text-slate-400">التواريخ دي من قائمة الخدمات المدمجة في التطبيق، مش من نسخة قاعدة البيانات. تاريخ فحص بعض الحقول مش تأكيد إن كل الأوراق والرسوم سارية. تواريخ المراجع القديمة مش فحص جديد.</p>
+      {rows.map(r=><div key={r.id} data-service-review={r.id} className="rounded-xl border border-slate-200 dark:border-night-line p-2.5 text-sm"><div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:gap-4"><span className="min-w-0">{r.name}</span><div className={'text-start sm:max-w-[65%] sm:text-end '+(r.state==='stale'?'font-bold text-red-600':'font-bold text-amber-700 dark:text-amber-300')}><p>{r.label}</p><p className="mt-1 text-xs font-normal">{r.dateLabel}</p>{r.date&&<p className="text-xs font-normal"><bdi className="whitespace-nowrap">{r.date}</bdi></p>}<p className="text-xs font-normal">حقول مفحوصة: {r.checkedFields.length} · حقول غير محسومة: {r.unresolvedFields.length}</p></div></div><details className="mt-2 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer py-2">نطاق المراجعة والحقول غير المحسومة</summary>{r.unverified&&<p>السجل ما زال مصنفاً بحاجة للتحقق.</p>}<p className="break-words py-1">مفحوص: {r.checkedFields.length?r.checkedFields.map(reviewFieldLabel).join('، '):'لا يوجد فحص حقول مؤهل'}</p><p className="break-words py-1">غير محسوم: {r.unresolvedFields.length?r.unresolvedFields.map(reviewFieldLabel).join('، '):'لا توجد قائمة مسجلة؛ ده مش إثبات إن كل الحقول مفحوصة.'}</p>{r.sourceUrl&&<a href={r.sourceUrl} target="_blank" rel="noreferrer" className="inline-block py-2 text-brand underline">مصدر فحص الحقول</a>}</details></div>)}</div>}
+    </div>
+    <Card title="سجل العمليات الإدارية" actions={<div className="flex gap-2"><Button onClick={exportLogCsv} disabled={!visibleLog.length}>تصدير CSV (المعروض)</Button><Button onClick={()=>loadLog(false)} disabled={logState==='loading'}>تحديث السجل</Button></div>}>
+      {logState==='loading'&&<p role="status" className="text-sm">جاري تحميل السجل…</p>}
+      {logError&&<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{logError}<button type="button" disabled={logState==='loading'} onClick={()=>loadLog(logRetry.current.append,logRetry.current.scope)} className="ms-2 underline">إعادة محاولة السجل</button></p>}
+      <label className="block text-xs font-bold">نطاق العمليات<select aria-label="نطاق العمليات" value={logScope} disabled={logState==='loading'} onChange={e=>loadLog(false,e.target.value)} className="mt-1 w-full rounded-xl border border-line bg-white p-2 dark:bg-night"><option value="dated">السجلات المؤرخة</option><option value="all">كل العمليات بالهوية، يشمل بدون تاريخ</option></select></label>
+      <label className="block text-xs">بحث في الإجراء أو المنفّذ أو التفاصيل، في المحمّل فقط<input aria-label="بحث في العمليات المحملة" placeholder="بحث في المحمّل: الإجراء أو المنفّذ أو التفاصيل" value={logSearch} onChange={e=>setLogSearch(e.target.value)} className="w-full rounded-xl border border-line bg-white p-2 text-xs dark:bg-night"/></label>
+      {(logState==='ready'||log.length>0)&&<p className="text-xs" title={`50 في الدفعة. ${logScope==='all'?'ترتيب الهوية، يشمل السجلات بدون تاريخ، مش ترتيب زمني.':'ترتيب حقل التاريخ في قاعدة البيانات ثم الهوية.'} الدفعات مش لقطة ثابتة.`}>محمّل {log.length} عملية</p>}
+      {logSearch.trim()&&<p className="text-xs">نتائج البحث في المحمّل: {visibleLog.length}، مش بحث شامل في قاعدة البيانات.</p>}
+      {logMore&&<Button disabled={logState==='loading'} onClick={()=>loadLog(true)}>تحميل 50 عملية إضافية</Button>}
+      {(logState==='ready'||log.length>0)&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">مفيش عمليات متسجلة لسه.</p>:<ul className="space-y-2">
+        {visibleLog.map(row=><li key={row.id} className="break-words rounded-xl bg-paper p-3 text-xs dark:bg-night">
+          <p className="font-bold" dir="auto">{row.action}</p>
+          <p className="mt-1 text-slate-600 dark:text-slate-300" dir="auto">{row.detail}</p>
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-slate-500 dark:text-slate-400">
+            <bdi>{row.by||row.actor||'المنفّذ غير مسجل'}</bdi>
+            {Number.isFinite(row.date?.getTime())&&<time dateTime={row.date.toISOString()}>{dmyTime(row.date)}</time>}
+          </div>
+        </li>)}
+      </ul>)}
+    </Card>
+  </div>
+}

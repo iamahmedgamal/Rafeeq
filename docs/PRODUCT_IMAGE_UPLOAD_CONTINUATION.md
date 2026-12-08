@@ -1,0 +1,7 @@
+# Product image uploader continuation
+
+25November2026. Separate local continuation after full-source2e643b4. Frozen selected55aac80 and119-path handoff unchanged. No publication or score promotion.
+
+Existing Products image/logo operation now validates nonempty JPEG/PNG/WebP/GIF files up to10MiB, bounded dimensions8192px per edge/32MP, decode/canvas/encoded-output failures and15second timeout. Keeps old image on rejection. Releases object URLs/handlers, supports cancellation and fences late callbacks after cancellation, new upload, direct image edit/removal, draft switch and unmount. Review/publish disabled while image is pending. Source/rights review and unknown classification unchanged. GIF is flattened to its decoded frame, as previous canvas behavior, no animation guarantee.
+
+1130regular tests/lint/production build and emulator build pass. Three new unit tests cover file/dimension/output/decode/canvas/abort/timeout/resource cleanup. Actual isolated UI covers PNG and WebP decode/256x128resize, corrupt/oversize retention, retry, review disabled pending, cancel/late completion, switch-draft/late completion, retry after switch, existing review/publish/conflict/unpublish workflow. Synthetic fixtures only, no production reads/writes.320dark success/error pixels inspected. Initial feedback at form bottom was not visible next to uploader; moved feedback adjacent to upload and rechecked. Huge-dimension/output/timeout are unit-mock branches, not actual huge-file browser decode proofs. No native/physical acceptance claimed.

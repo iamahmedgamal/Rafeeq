@@ -1,0 +1,91 @@
+import { isValidHttpsUrl, isValidIsoDate } from './dataValidation.js'
+
+// One gate for every bus fare the picker prints. Flipping this to false puts the app back to
+// "only a staff-reviewed fare is shown" without touching any component.
+export const SHOW_DATED_SOURCE_FARES = true
+
+// Values that sit in the fare field but are not an amount. They never print as a price.
+const NOT_AN_AMOUNT = /غير مؤكد|غير معلن|غير متاح|حسب التعريفة/
+
+const clean = value => String(value ?? '').trim()
+
+// A printed fare is two parts: the amount the document printed, and the note that explains it.
+// The row prints the amount; the note travels with the source disclosure, so nothing is dropped
+// and nothing is shortened. «25 - 13 (كما وردت ...)» is the amount «25 - 13» and the note «(...)».
+export function splitPrintedFare(value) {
+  const printed = clean(value)
+  const cut = printed.indexOf('(')
+  if (cut <= 0) return { amount: printed, note: '' }
+  const amount = printed.slice(0, cut).replace(/[\s·،,;]+$/u, '').trim()
+  return { amount: amount || printed, note: printed.slice(cut).trim() }
+}
+
+// The amount is printed in chunks: a run of digits, units and separators is pinned so a fare pair
+// like «25 - 13» can never break across two lines, where a split price reads as two prices. Words in
+// the amount stay wrappable, so a long printed phrase still fits the cell instead of overflowing it.
+const PINNED_TOKEN = /^(?:[\d.,]+|ج|ج\.م|جنيه|قرش|[-–—/·:×]+)$/u
+
+export function fareAmountChunks(amount) {
+  const tokens = clean(amount).split(/\s+/).filter(Boolean)
+  const chunks = []
+  for (const token of tokens) {
+    const pinned = PINNED_TOKEN.test(token)
+    const last = chunks[chunks.length - 1]
+    if (pinned && last && last.pin) last.text += ` ${token}`
+    else chunks.push({ text: token, pin: pinned })
+  }
+  return chunks
+}
+
+// The date a fare prints belongs to the document the fare came from, and to nothing else.
+// When a row's fare came from its own document (fareSource different from source), that document's
+// date is fareSourceDocumentDate. The row never borrows sourceDocumentDate, which is the date of the
+// document the ROUTE came from: borrowing it is how a fare ends up printed beside the wrong date.
+export function fareDocumentDate(row) {
+  const ownDate = clean(row?.fareSourceDocumentDate)
+  const fareSource = clean(row?.fareSource)
+  const routeSource = clean(row?.source)
+  const fareHasOwnDocument = !!fareSource && !!routeSource && fareSource !== routeSource
+  if (fareHasOwnDocument) return isValidIsoDate(ownDate) ? ownDate : ''
+  const routeDocumentDate = clean(row?.sourceDocumentDate)
+  return isValidIsoDate(routeDocumentDate) ? routeDocumentDate : ''
+}
+
+// A fare prints only with the document and the date it came from, on the row itself:
+//   reviewed   a staff fare review recorded for this exact fare text (fareVerifiedAt)
+//   sourced    a dated printed source travels with the fare, and its URL
+//   unverified a fare field that is not an amount, or carries no dated source
+//   unpublished no fare field at all
+// A row whose fare has its own document prints the fare and its link even when that document's date
+// is not recorded yet, and prints no date at all: dateMissing marks that data gap for the report.
+export function fareDisplay(row, { showDatedSourceFares = SHOW_DATED_SOURCE_FARES } = {}) {
+  const fare = clean(row?.fare)
+  const label = clean(row?.fareSourceLabel)
+  const sourceUrl = clean(row?.fareSource || row?.source)
+  const reviewedAt = clean(row?.fareVerifiedAt)
+  const date = fareDocumentDate(row)
+  const fareSource = clean(row?.fareSource)
+  const routeSource = clean(row?.source)
+  const fareHasOwnDocument = !!fareSource && !!routeSource && fareSource !== routeSource
+  const { amount, note } = splitPrintedFare(fare)
+  const hidden = { fare: '', amount: '', note: '', date: '', dateMissing: false, label, source: '' }
+  if (!fare) return { state: 'unpublished', text: 'السعر غير منشور', ...hidden }
+  if (NOT_AN_AMOUNT.test(fare) || !/\d/.test(fare)) return { state: 'unverified', text: 'الأجرة غير موثقة حالياً', ...hidden }
+  if (reviewedAt) {
+    return { state: 'reviewed', text: fare, fare, amount, note, date: reviewedAt, dateMissing: false, label, source: sourceUrl }
+  }
+  if (!showDatedSourceFares) return { state: 'unverified', text: 'الأجرة غير موثقة حالياً', ...hidden }
+  if (fareHasOwnDocument && isValidHttpsUrl(sourceUrl)) {
+    return { state: 'sourced', text: fare, fare, amount, note, date, dateMissing: !date, label, source: sourceUrl }
+  }
+  if (date && isValidHttpsUrl(sourceUrl)) {
+    return { state: 'sourced', text: fare, fare, amount, note, date, dateMissing: false, label, source: sourceUrl }
+  }
+  return { state: 'unverified', text: 'الأجرة غير موثقة حالياً', ...hidden }
+}
+
+// Every row that prints a fare also prints that current operation is unconfirmed.
+export const showsFare = row => {
+  const state = fareDisplay(row).state
+  return state === 'sourced' || state === 'reviewed'
+}

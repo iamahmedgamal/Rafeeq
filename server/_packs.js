@@ -1,0 +1,294 @@
+// The server half of the pack layer. Three public read endpoints and one staff-only publisher.
+//
+// Why a publisher and not "render on every request": a manifest rendered from the live collections would read every
+// row on every cache miss, and the whole point is that the Firestore read count scales with cache misses rather than
+// with installs. So the packs are rendered once, when the owner publishes, into documents keyed by the hash of their
+// own content; the endpoints then read exactly one document per cache miss and answer with a long s-maxage.
+//
+// Nothing here is trusted by the device. The client re-checks the envelope, the content rules and the version hash,
+// so a damaged document is refused at the device even if it was stored here.
+import { createHash } from 'node:crypto'
+import { fromFsDoc, toFsDoc } from './_firebaseAdmin.js'
+import { requireStaff } from './_auth.js'
+import { PACK_CLASSES } from '../src/utils/packManifest.js'
+import { sanitizeRows } from '../src/utils/packValidation.js'
+import { liveConfiguration } from '../src/utils/liveControl.js'
+
+// A manifest changes when the owner publishes, which is rare; five minutes of edge caching costs nothing and keeps
+// the Firestore read count flat.
+export const MANIFEST_CACHE_SECONDS = 300
+// A pack body is addressed by the hash of its content, so the same URL can never mean two different things.
+export const PACK_CACHE_SECONDS = 31536000
+// The kill-switch is checked on foreground, so it must be cheap to revalidate and must never be served stale from
+// the edge for long.
+export const LIVE_CONTROL_CACHE_SECONDS = 60
+// The index document is what the manifest is rendered from.
+export const PACK_INDEX_PATH = 'settings/packIndex'
+// The device reader accepts at most this many rows per class, so a collection larger than this cannot be published
+// whole. A truncated pack is worse than no pack: it looks complete and silently drops rows, so the cap blocks.
+export const PACK_ROW_CAP = 600
+export const PACK_COLLECTIONS = ['services', 'transitData', 'intercityData', 'familyGuides']
+export const PACK_DOCUMENTS = ['appContent', 'brandReference']
+export const packDocPath = (name, version) => `packs/${name}_${version}`
+
+const VERSION = /^[a-f0-9]{16,64}$/i
+
+export const packHash = text => createHash('sha256').update(String(text), 'utf8').digest('hex').slice(0, 32)
+export const etagOf = text => '"' + packHash(text) + '"'
+
+export function cacheControl(seconds, { immutable = false } = {}) {
+  return immutable
+    ? `public, max-age=${seconds}, s-maxage=${seconds}, immutable`
+    : `public, max-age=0, s-maxage=${seconds}, must-revalidate`
+}
+
+export function ifNoneMatch(req) {
+  const raw = req?.headers?.['if-none-match'] || req?.headers?.['If-None-Match'] || ''
+  return String(raw).split(',').map(part => part.trim()).filter(Boolean)
+}
+
+// A conditional request that matches gets a 304 with no body, which is the whole cost of an unchanged kill-switch.
+export function notModified(req, etag) {
+  return ifNoneMatch(req).some(value => value === etag || value === 'W/' + etag)
+}
+
+function sendJson(req, res, payload, { seconds, immutable = false }) {
+  const text = JSON.stringify(payload)
+  const etag = etagOf(text)
+  res.setHeader('Cache-Control', cacheControl(seconds, { immutable }))
+  res.setHeader('ETag', etag)
+  if (notModified(req, etag)) return res.status(304).end()
+  res.setHeader('Content-Type', 'application/json; charset=utf-8')
+  return res.status(200).send(text)
+}
+
+// ---------- rendering ----------
+
+export function buildManifest(packs, publishedAt) {
+  const clean = {}
+  for (const [name, version] of Object.entries(packs || {})) {
+    if (!PACK_CLASSES.includes(name)) continue
+    if (typeof version !== 'string' || !VERSION.test(version)) continue
+    clean[name] = version.toLowerCase()
+  }
+  return { schemaVersion: 1, publishedAt, packs: clean }
+}
+
+export function buildPack(name, rows, publishedAt) {
+  const { docs } = sanitizeRows(name, Array.isArray(rows) ? rows : [])
+  const version = packHash(JSON.stringify(docs))
+  return { version, body: { schemaVersion: 1, class: name, version, publishedAt, rows: docs } }
+}
+
+export function buildPackDocument(name, document, publishedAt) {
+  const version = packHash(JSON.stringify(document))
+  return { version, body: { schemaVersion: 1, class: name, version, publishedAt, document } }
+}
+
+// An absent switch is not an error: it means nothing has been withdrawn, and every section keeps the state it has.
+export function buildLiveControl(raw, publishedAt) {
+  const config = liveConfiguration(raw) || { schemaVersion: 1, cards: [], banner: {} }
+  return { schemaVersion: 1, publishedAt, config }
+}
+
+// ---------- endpoints ----------
+
+function readFailure(res) { return res.status(503).json({ error: 'service_unavailable' }) }
+
+export async function handlePackManifest(req, res, { readDoc, now = () => new Date().toISOString() } = {}) {
+  if (!readDoc) return readFailure(res)
+  let doc
+  try { doc = await readDoc(PACK_INDEX_PATH) } catch { return readFailure(res) }
+  if (!doc || doc.ok === false) {
+    if (doc && doc.status === 404) return sendJson(req, res, buildManifest({}, now()), { seconds: MANIFEST_CACHE_SECONDS })
+    return readFailure(res)
+  }
+  const data = doc.data || {}
+  return sendJson(req, res, buildManifest(data.packs, typeof data.publishedAt === 'string' ? data.publishedAt : now()), { seconds: MANIFEST_CACHE_SECONDS })
+}
+
+export async function handlePack(req, res, { readDoc } = {}) {
+  if (!readDoc) return readFailure(res)
+  const name = String(req?.query?.name || '')
+  const version = String(req?.query?.v || '').toLowerCase()
+  if (!PACK_CLASSES.includes(name) || !VERSION.test(version)) return res.status(400).json({ error: 'invalid_request' })
+  let doc
+  try { doc = await readDoc(packDocPath(name, version)) } catch { return readFailure(res) }
+  if (!doc || doc.ok === false) {
+    if (doc && doc.status === 404) return res.status(404).json({ error: 'not_found' })
+    return readFailure(res)
+  }
+  const data = doc.data || {}
+  // The stored body is what was rendered at publish time. A stored document whose own version does not match the URL
+  // is not served: the URL is the contract, and a mismatch means something went wrong on the way here.
+  if (typeof data.body !== 'string' || (typeof data.version === 'string' && data.version.toLowerCase() !== version)) return res.status(404).json({ error: 'not_found' })
+  const etag = etagOf(data.body)
+  res.setHeader('Cache-Control', cacheControl(PACK_CACHE_SECONDS, { immutable: true }))
+  res.setHeader('ETag', etag)
+  if (notModified(req, etag)) return res.status(304).end()
+  res.setHeader('Content-Type', 'application/json; charset=utf-8')
+  return res.status(200).send(data.body)
+}
+
+export async function handleLiveControl(req, res, { readDoc, now = () => new Date().toISOString() } = {}) {
+  if (!readDoc) return readFailure(res)
+  let doc
+  try { doc = await readDoc('settings/liveControl') } catch { return readFailure(res) }
+  if (!doc || doc.ok === false) {
+    if (doc && doc.status === 404) return sendJson(req, res, buildLiveControl(null, now()), { seconds: LIVE_CONTROL_CACHE_SECONDS })
+    return readFailure(res)
+  }
+  return sendJson(req, res, buildLiveControl(doc.data, now()), { seconds: LIVE_CONTROL_CACHE_SECONDS })
+}
+
+// ---------- publishing ----------
+
+// Renders every pack and returns the writes. Kept pure so the publish path can be tested without a database: the
+// caller supplies the rows and the two published documents, and gets back exactly what to store.
+export function renderPacks({ collections = {}, documents = {}, now = () => new Date().toISOString() } = {}) {
+  const publishedAt = now()
+  const packs = {}
+  const writes = []
+  for (const name of PACK_COLLECTIONS) {
+    const { version, body } = buildPack(name, collections[name] || [], publishedAt)
+    // An empty pack says nothing. Left in the manifest it costs every install one fetch, and it makes a class that has
+    // no rows look like a class the owner emptied on purpose. A class the manifest does not name is already handled on
+    // the device: packClient answers 'not-published' and the read falls through to Firestore and then the built-ins.
+    if (!body.rows.length) continue
+    packs[name] = version
+    writes.push({ path: packDocPath(name, version), data: { class: name, version, publishedAt, body: JSON.stringify(body) } })
+  }
+  for (const name of ['appContent', 'brandReference']) {
+    const document = documents[name]
+    if (!document || typeof document !== 'object') continue
+    const { version, body } = buildPackDocument(name, document, publishedAt)
+    packs[name] = version
+    writes.push({ path: packDocPath(name, version), data: { class: name, version, publishedAt, body: JSON.stringify(body) } })
+  }
+  const manifest = buildManifest(packs, publishedAt)
+  writes.push({ path: PACK_INDEX_PATH, data: { schemaVersion: 1, publishedAt, packs: manifest.packs } })
+  return { manifest, writes }
+}
+
+// A count that could not be read is not a count under the cap: unreadable blocks the publish just as a large one does.
+export function packSizeGate(counts = {}, cap = PACK_ROW_CAP) {
+  const over = []
+  const unread = []
+  for (const name of PACK_COLLECTIONS) {
+    const value = counts[name]
+    if (value === null || value === undefined || !Number.isFinite(Number(value))) unread.push(name)
+    else if (Number(value) > cap) over.push({ name, rows: Number(value) })
+  }
+  return { ok: !over.length && !unread.length, over, unread }
+}
+
+// The index document is the only record of who published. The public manifest must not carry a staff email, so the
+// publisher goes on the stored index and on the response the dashboard reads back, never into what a device fetches.
+export function stampPublisher(manifest, writes, email) {
+  const by = typeof email === 'string' ? email.trim() : ''
+  const index = writes.find(write => write.path === PACK_INDEX_PATH)
+  if (index && by) index.data = { ...index.data, publishedBy: by }
+  return by ? { ...manifest, publishedBy: by } : manifest
+}
+
+// What the publish would read, before it writes anything: the row count of every collection class and whether each
+// document class exists. The screen blocks on this, and the publish path checks the same gate again.
+export async function handlePackPreview(req, res, access) {
+  const auth = await requireStaff(req, ['settings', 'catalog'])
+  if (!auth || auth.ok !== true) return res.status(auth?.status || 403).json({ error: auth?.error || 'Forbidden' })
+  if (!access || !access.countCollection || !access.readDoc) return readFailure(res)
+  const counts = {}
+  for (const name of PACK_COLLECTIONS) counts[name] = await access.countCollection(name)
+  const gate = packSizeGate(counts)
+  const documents = []
+  for (const name of PACK_DOCUMENTS) {
+    const doc = await access.readDoc('settings/' + name).catch(() => null)
+    documents.push({ name, present: Boolean(doc && doc.ok === true && doc.data) })
+  }
+  return res.status(200).json({ ok: true, cap: PACK_ROW_CAP, collections: PACK_COLLECTIONS.map(name => ({ name, rows: counts[name] })), documents, gate })
+}
+
+// Staff only. Renders every pack from the live collections and stores it keyed by its own content hash, then points
+// the manifest at them. Running it twice with unchanged data writes the same versions, so no device re-downloads.
+export async function handlePublishPacks(req, res, access, { now = () => new Date().toISOString() } = {}) {
+  const auth = await requireStaff(req, ['settings', 'catalog'])
+  if (!auth || auth.ok !== true) return res.status(auth?.status || 403).json({ error: auth?.error || 'Forbidden' })
+  if (!access || !access.readCollection || !access.readDoc || !access.writeDoc) return readFailure(res)
+  // A pack that would be cut at the cap is never written: the whole data or none of it.
+  if (typeof access.countCollection === 'function') {
+    const counts = {}
+    for (const name of PACK_COLLECTIONS) counts[name] = await access.countCollection(name)
+    const gate = packSizeGate(counts)
+    if (!gate.ok) return res.status(409).json({ error: 'pack_too_large', cap: PACK_ROW_CAP, over: gate.over, unread: gate.unread })
+  }
+  const collections = {}
+  for (const name of PACK_COLLECTIONS) {
+    const rows = await access.readCollection(name, { limit: PACK_ROW_CAP })
+    if (rows === null) return readFailure(res)
+    collections[name] = rows
+  }
+  const documents = {}
+  for (const kind of ['appContent', 'brandReference']) {
+    const doc = await access.readDoc('settings/' + kind)
+    if (doc && doc.ok === true && doc.data) documents[kind] = doc.data
+  }
+  const { manifest, writes } = renderPacks({ collections, documents, now })
+  const stamped = stampPublisher(manifest, writes, auth.email)
+  for (const write of writes) {
+    const result = await access.writeDoc(write.path, write.data)
+    if (!result || result.ok !== true) return res.status(503).json({ error: 'write_failed', path: write.path })
+  }
+  return res.status(200).json({ ok: true, manifest: stamped, written: writes.length })
+}
+
+// ---------- Firestore adapter ----------
+
+// One reader, one writer, both taking the service account the rest of the API already uses. `readDoc` returns
+// { ok, status, data } with data already converted from the REST value form.
+export function createFirestoreAccess(sa, { fetchImpl = (...args) => globalThis.fetch(...args), accessToken } = {}) {
+  const root = `projects/${sa.project_id}/databases/(default)/documents`
+  const base = 'https://firestore.googleapis.com/v1/' + root
+  const token = () => (typeof accessToken === 'function' ? accessToken() : Promise.resolve(accessToken))
+
+  async function headers() {
+    return { Authorization: 'Bearer ' + (await token()), 'Content-Type': 'application/json' }
+  }
+
+  async function readDoc(path) {
+    const res = await fetchImpl(`${base}/${path}`, { headers: await headers(), signal: AbortSignal.timeout(6000) })
+    if (res.status === 404) return { ok: false, status: 404 }
+    if (!res.ok) return { ok: false, status: res.status }
+    return { ok: true, status: 200, data: fromFsDoc(await res.json()) }
+  }
+
+  async function writeDoc(path, data) {
+    const res = await fetchImpl(`${base}/${path}`, { method: 'PATCH', headers: await headers(), body: JSON.stringify({ fields: toFsDoc(data) }) })
+    return { ok: res.ok, status: res.status }
+  }
+
+  // An aggregate count costs one document read per thousand rows, so asking «how many» before publishing is cheap.
+  // A null answer means the count itself failed, which the gate treats as a reason not to publish.
+  async function countCollection(name) {
+    const body = { structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: name }] }, aggregations: [{ alias: 'n', count: {} }] } }
+    try {
+      const res = await fetchImpl(`${base}:runAggregationQuery`, { method: 'POST', headers: await headers(), body: JSON.stringify(body), signal: AbortSignal.timeout(9000) })
+      if (!res.ok) return null
+      const rows = await res.json()
+      const first = Array.isArray(rows) ? rows.find(row => row && row.result) : null
+      const value = first?.result?.aggregateFields?.n?.integerValue
+      const n = Number(value)
+      return Number.isFinite(n) && n >= 0 ? n : null
+    } catch { return null }
+  }
+
+  // Bounded like the device read is: the pack is rendered from at most the number of rows the client would accept.
+  async function readCollection(name, { limit = 600 } = {}) {
+    const structuredQuery = { from: [{ collectionId: name }], limit }
+    const res = await fetchImpl(`${base}:runQuery`, { method: 'POST', headers: await headers(), body: JSON.stringify({ structuredQuery }), signal: AbortSignal.timeout(9000) })
+    if (!res.ok) return null
+    const rows = await res.json()
+    return (Array.isArray(rows) ? rows : []).filter(row => row && row.document).map(row => ({ id: String(row.document.name || '').split('/').pop(), ...fromFsDoc(row.document) }))
+  }
+
+  return { readDoc, writeDoc, readCollection, countCollection, base }
+}

@@ -1,0 +1,241 @@
+import { COMPANY_BRAND_LOGOS } from './brandLogosCompanies.js'
+import { FIRST_PARTY_BRAND_LOGOS } from './brandLogosFirstParty.js'
+import { BATCH2_BRAND_LOGOS } from './brandLogosBatch2.js'
+import { COMMONS_BRAND_LOGOS } from './brandLogosCommons.js'
+// Identification artwork from Simple Icons 16.38.1. Its package is CC0; individual artwork rights and trademark rules may differ. See each entry and the included disclaimer.
+const SIMPLE_ICONS_BRAND_LOGOS = {
+  "intel": {
+    "src": "/brand-logos/intel.svg",
+    "title": "Intel",
+    "source": "https://www.intel.com/content/www/us/en/newsroom/resources/press-kits-intel-overview.html",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "dell": {
+    "src": "/brand-logos/dell.svg",
+    "title": "Dell",
+    "source": "https://www.dell.com",
+    "license": null,
+    "guidelines": "https://brand.delltechnologies.com/logos/",
+    "packageVersion": "16.38.1"
+  },
+  "siemens": {
+    "src": "/brand-logos/siemens.svg",
+    "title": "Siemens",
+    "source": "https://siemens.com",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "hp": {
+    "src": "/brand-logos/hp.svg",
+    "title": "HP",
+    "source": "https://brandcentral.hp.com/us/en/elements/hp-logo.html",
+    "license": null,
+    "guidelines": "https://brandcentral.hp.com/us/en/elements/hp-logo.html",
+    "packageVersion": "16.38.1"
+  },
+  "carrefour": {
+    "src": "/brand-logos/carrefour.svg",
+    "title": "Carrefour",
+    "source": "https://en.wikipedia.org/wiki/File:Carrefour_logo_no_tag.svg",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "reebok": {
+    "src": "/brand-logos/reebok.svg",
+    "title": "Reebok",
+    "source": "https://www.reebok.com/us",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "mcdonalds": {
+    "src": "/brand-logos/mcdonalds.svg",
+    "title": "McDonald's",
+    "source": "https://www.mcdonalds.com/gb/en-gb/newsroom.html",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "cocacola": {
+    "src": "/brand-logos/cocacola.svg",
+    "title": "Coca-Cola",
+    "source": "https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "burgerking": {
+    "src": "/brand-logos/burgerking.svg",
+    "title": "Burger King",
+    "source": "https://www.bk.com",
+    "license": null,
+    "guidelines": "https://www.bk.com/trademarks",
+    "packageVersion": "16.38.1"
+  },
+  "wix": {
+    "src": "/brand-logos/wix.svg",
+    "title": "Wix",
+    "source": "https://www.wix.com/about/design-assets",
+    "license": null,
+    "guidelines": "https://www.wix.com/about/design-assets",
+    "packageVersion": "16.38.1"
+  },
+  "google": {
+    "src": "/brand-logos/google.svg",
+    "title": "Google",
+    "source": "https://partnermarketinghub.withgoogle.com",
+    "license": null,
+    "guidelines": "https://about.google/brand-resource-center/brand-elements/",
+    "packageVersion": "16.38.1"
+  },
+  "booking": {
+    "src": "/brand-logos/bookingdotcom.svg",
+    "title": "Booking.com",
+    "source": "https://www.bookingholdings.com/media-room",
+    "license": null,
+    "guidelines": "https://www.bookingholdings.com/media-room",
+    "packageVersion": "16.38.1"
+  },
+  "airbnb": {
+    "src": "/brand-logos/airbnb.svg",
+    "title": "Airbnb",
+    "source": "https://www.airbnb.com",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "expedia": {
+    "src": "/brand-logos/expedia.svg",
+    "title": "Expedia",
+    "source": "https://brandfolder.com/portals/brand-expedia",
+    "license": null,
+    "guidelines": "https://brandfolder.com/portals/brand-expedia",
+    "packageVersion": "16.38.1"
+  },
+  "kfc": {
+    "src": "/brand-logos/kfc.svg",
+    "title": "KFC",
+    "source": "https://global.kfc.com/asset-library/",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "starbucks": {
+    "src": "/brand-logos/starbucks.svg",
+    "title": "Starbucks",
+    "source": "https://starbucks.com",
+    "license": null,
+    "guidelines": "https://creative.starbucks.com",
+    "packageVersion": "16.38.1"
+  },
+  "tide": {
+    "src": "/brand-logos/tide.svg",
+    "title": "Tide",
+    "source": "https://www.tide.co/newsroom",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "adidas": {
+    "src": "/brand-logos/adidas.svg",
+    "title": "Adidas",
+    "source": "https://www.adidas.com",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "nike": {
+    "src": "/brand-logos/nike.svg",
+    "title": "Nike",
+    "source": "https://www.nike.com",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "zara": {
+    "src": "/brand-logos/zara.svg",
+    "title": "Zara",
+    "source": "https://www.zara.com",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "hm": {
+    "src": "/brand-logos/handm.svg",
+    "title": "H&M",
+    "source": "https://www2.hm.com/en_gb/index.html",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "unilever": {
+    "src": "/brand-logos/unilever.svg",
+    "title": "Unilever",
+    "source": "https://www.unilever.com/our-company/the-logo",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "netflix": {
+    "src": "/brand-logos/netflix.svg",
+    "title": "Netflix",
+    "source": "https://brand.netflix.com/en/assets/logos",
+    "license": null,
+    "guidelines": "https://brand.netflix.com/en/assets/logos",
+    "packageVersion": "16.38.1"
+  },
+  "ikea": {
+    "src": "/brand-logos/ikea.svg",
+    "title": "IKEA",
+    "source": "https://www.ikea.com",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "volvo": {
+    "src": "/brand-logos/volvo.svg",
+    "title": "Volvo",
+    "source": "https://www.media.volvocars.com/global/en-gb/logos",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  },
+  "scania": {
+    "src": "/brand-logos/scania.svg",
+    "title": "Scania",
+    "source": "https://digitaldesign.scania.com/resources/brand/logotype",
+    "license": null,
+    "guidelines": "https://digitaldesign.scania.com/resources/brand/logotype",
+    "packageVersion": "16.38.1"
+  },
+  "spotify": {
+    "src": "/brand-logos/spotify.svg",
+    "title": "Spotify",
+    "source": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo",
+    "license": null,
+    "guidelines": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo",
+    "packageVersion": "16.38.1"
+  },
+  "kodak": {
+    "src": "/brand-logos/kodak.svg",
+    "title": "Kodak",
+    "source": "https://www.kodak.com",
+    "license": null,
+    "guidelines": "https://www.kodak.com/en/company/page/site-terms",
+    "packageVersion": "16.38.1"
+  },
+  "ring": {
+    "src": "/brand-logos/ring.svg",
+    "title": "Ring",
+    "source": "https://store.ring.com/press",
+    "license": null,
+    "guidelines": null,
+    "packageVersion": "16.38.1"
+  }
+}
+
+export const BRAND_LOGOS = { ...SIMPLE_ICONS_BRAND_LOGOS, ...COMMONS_BRAND_LOGOS, ...FIRST_PARTY_BRAND_LOGOS, ...BATCH2_BRAND_LOGOS, ...COMPANY_BRAND_LOGOS }

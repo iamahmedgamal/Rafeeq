@@ -1,0 +1,1813 @@
+import { hijriApiToWords, remainingAr } from '../utils/dateFormat'
+import { PRAYER_CITIES, prayerCityLabel, prayerTownGov, prayerTownsFor } from '../utils/prayerCities'
+import { adhkarPeriodFor } from '../utils/adhkarPeriod'
+import { motion } from '../motion/motion.js'
+import { SectionSwitch } from './ui/StateViews'
+import { useModal } from '../utils/useModal'
+import { deviceTimeZone, formatPrayerTime, localDateKey, prayerMethodLabel } from '../utils/prayerCalendar'
+import { inferredPlace, loadPrayerSchedule, readCachedPrayerSchedule, prayerCityPreference, prayerCountryCityPreference, prayerCountryPreference, prayerLocation, readPrayerSchedule, savePrayerSchedule } from '../utils/prayerSchedule'
+import { PRAYER_COUNTRIES, prayerCityNameNote } from '../data/prayerCountries'
+import { wordsMatch } from '../utils/searchWords'
+import { prayerCountryCities } from '../data/prayerCountryCities'
+import { syncAllWidgets } from '../utils/widgets'
+import { onReconnect } from '../utils/reconnect'
+import { generateDhikrCardPng, shareOrDownloadPngBlob } from '../utils/familyCard'
+import { getCoordsIfAllowed, getCurrentCoords, getLocationPermissionState } from '../utils/location'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { BookOpen, Bookmark, Check, Clock, Download, Trash2, Volume2, VolumeX, RotateCcw, Search, ChevronRight, ChevronLeft, Play, Pause, Square, ArrowRight, Radio, Sparkles, CheckCircle2, Circle, X, Camera } from 'lucide-react'
+import { ADHKAR, ADHKAR_CATS, buildEveryAyahUrls, RECITERS, SURAH_START_PAGES, SURAHS, TAFSIR_EDITIONS, WORSHIP_META, surahAudioUrls } from '../data/worship'
+import {
+  clearMushafCache,
+  countCachedMushafPages,
+  fetchAndCacheMushafPage,
+  firstSurahInSvg,
+  JUZ_START_PAGES,
+  juzForPage,
+  mushafDirectImageCandidates,
+  surahForPage
+} from '../utils/mushafCache'
+import { allowMushafAutoDownload, getMushafRunState, mushafLinkNoteShown, startMushafRun, stopMushafRun, subscribeMushafRun } from '../utils/mushafOffline'
+import { canTellLinkType, subscribeConnection } from '../utils/mushafWifi'
+import MushafLinkNote from './MushafLinkNote'
+import MushafOfflineBar from './MushafOfflineBar'
+import {  getFastingReminder, getMonthPrayerCalendar, getDatedPrayerState } from '../utils/worshipHelpers'
+import QiblaCard from './QiblaCard'
+import { clearObsoleteGpsPrayerNotifications, cancelLocalNotification, getNotificationPermissionState, requestAllNotificationPermissions, scheduleCustomFamilyNotification, scheduleWorshipNotifications } from '../utils/notificationPrefs'
+import { isNativeApp, openAppSettings, openNotificationSettings } from '../utils/nativeSystem'
+import { registerNativePushToken } from '../firebase'
+import { haptic } from '../utils/haptics'
+import { markWirdRead, readWirdResume, saveAudioResume, wirdResumeLabel } from '../utils/wirdResume'
+import { appendRecitationQueue, playRecitation, setRecitationHandlers, stopRecitation, playerState, subscribePlayer, syncWithService } from '../utils/quranPlayer'
+import { readerRestoreFromService } from '../utils/readerQueueRestore'
+import { apiUrl } from '../utils/apiBase'
+
+
+// The native service owns the sound, the media session and the notification; the page only tells it what to
+// play. Nothing here posts a notification of its own, so there is never a second one to blink or to linger:
+// the shade shows exactly one entry, the service's, and it is updated in place on every state change.
+async function syncMediaPlaybackNotif(playing, title = 'إذاعة القرآن الكريم — القاهرة', artist = 'تطبيق رفيق', streamUrl = '', alternatives = [], live = false) {
+  try {
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'
+    }
+  } catch {}
+  const cap = typeof window !== 'undefined' ? window.Capacitor : null
+  if (!cap?.isNativePlatform?.()) return
+  const mn = cap?.Plugins?.MediaNotif
+  if (!mn) return
+  try {
+    if (playing) {
+      // Only the live stream starts the service from here: a recitation is handed over as a queue, by
+      // utils/quranPlayer, in the call that begins it.
+      if (streamUrl && mn.playUrl) await mn.playUrl({ url: streamUrl, title, artist, alternatives, live })
+    } else if (mn.stopNative) {
+      await mn.stopNative()
+    }
+  } catch (error) {
+    if (streamUrl) throw error
+  }
+}
+
+// The surahs from the chosen one on, wrapping at the end, as one queue for the service. Both players use it:
+// the listening screen from the surah it is on, the mushaf from the surah its page falls in.
+function surahQueue(startNum, reciterId) {
+  const list = []
+  for (let i = 0; i < 114; i += 1) {
+    const n = ((Math.max(1, Number(startNum) || 1) - 1 + i) % 114) + 1
+    const name = (SURAHS.find(x => x[0] === n) || [n, 'سورة'])[1]
+    const [url, ...alternatives] = surahAudioUrls(reciterId, n)
+    list.push({ url, title: `سورة ${name}`, alternatives })
+  }
+  return list
+}
+
+const ls = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null') } catch { return null } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+}
+
+// A snapshot that is not from a GPS fix, with neither country nor city chosen, means the times on screen are a
+// fallback. The two selects must say that too, or the control says «حسب موقعي» while the banner says otherwise.
+const usingFallbackLocation = (prayers, country, city) => !!prayers && !prayers.locationIsGps && !country && !city
+
+export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }) {
+  const en = lang === 'en'
+  const [sub, setSub] = useState(initialSub || 'prayers')
+  useEffect(() => { if (initialSub) setSub(initialSub) }, [initialSub])
+  useEffect(() => {
+    const applyIntent = () => {
+      try {
+        const raw = localStorage.getItem('rfq_worship_intent')
+        if (!raw) return
+        localStorage.removeItem('rfq_worship_intent')
+        const intent = JSON.parse(raw)
+        if (intent?.sub === 'adhkar') {
+          setSub('adhkar')
+          if (intent.cat) setDhikrCat(intent.cat)
+        } else if (intent?.sub === 'quran') {
+          setSub('quran')
+          if (intent.page) {
+            const p = Math.min(604, Math.max(1, Number(intent.page) || 1))
+            setPage(p)
+            setReadingOpen(true)
+          }
+        } else if (intent?.sub) {
+          setSub(intent.sub)
+        }
+      } catch {}
+    }
+    applyIntent()
+    window.addEventListener('rfq-worship-intent', applyIntent)
+    return () => window.removeEventListener('rfq-worship-intent', applyIntent)
+  }, [])
+  const [lastPage, setLastPage] = useState(() => { const n = Number(ls.get('rafeeq_last_mushaf_page')); return n >= 1 && n <= 604 ? n : 1 })
+  const [lastSurah, setLastSurah] = useState(() => ls.get('rafeeq_last_mushaf_surah') || { num: 1, name: 'الفاتحة' })
+  const [bookmarks, setBookmarks] = useState(() => { const b = ls.get('rafeeq_mushaf_bookmarks'); return Array.isArray(b) ? b : [] })
+  const [readingOpen, setReadingOpen] = useState(false)
+  const [readerControls, setReaderControls] = useState(true)
+  // The mushaf opens dark unless the person chose otherwise: a white page at night is the complaint
+  // that started this, so «day» is now a choice and not the default. The old night flag still counts
+  // when it was set to 0 by hand.
+  const [readerMode, setReaderMode] = useState(() => {
+    const saved = ls.get('rafeeq_mushaf_mode')
+    if (saved === 'day' || saved === 'sepia' || saved === 'night') return saved
+    return ls.get('rafeeq_mushaf_night') === '0' ? 'day' : 'night'
+  })
+  const readerNight = readerMode === 'night'
+  const [appDark, setAppDark] = useState(() => typeof document !== 'undefined' && document.documentElement.classList.contains('dark'))
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined
+    const root = document.documentElement
+    const read = () => setAppDark(root.classList.contains('dark'))
+    read()
+    const mo = new MutationObserver(read)
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] })
+    return () => mo.disconnect()
+  }, [])
+  const [page, setPage] = useState(() => { const n = Number(ls.get('rafeeq_last_mushaf_page')); return n >= 1 && n <= 604 ? n : 1 })
+  const [pageMeta, setPageMeta] = useState(null)
+  const [topSurah, setTopSurah] = useState(0)
+  const [blobUrl, setBlobUrl] = useState(null)
+  const [svgFailed, setSvgFailed] = useState(false)
+  const [imgCandidateIdx, setImgCandidateIdx] = useState(0)
+  const [showAyahOverlay, setShowAyahOverlay] = useState(false)
+  const longPressTimerRef = useRef(null)
+  const stopAudioRef = useRef(() => {})
+  const [loadingPage, setLoadingPage] = useState(false)
+  const [pageRetry, setPageRetry] = useState(0)
+  const [searchQ, setSearchQ] = useState('')
+  const [jumpInput, setJumpInput] = useState('')
+  const [juzPick, setJuzPick] = useState(1)
+  const khatmaDay = new Date().toLocaleDateString('en-CA')
+  const [khatmahDone, setKhatmahDone] = useState(() => { const v = ls.get('rfq_khatmah_done'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {} })
+  const [khatmahRemind, setKhatmahRemind] = useState(() => ls.get('rfq_khatmah_remind') || '')
+  const [khatmahNote, setKhatmahNote] = useState('')
+  const toggleKhatmahToday = () => { const next = { ...khatmahDone }; if (next[khatmaDay]) delete next[khatmaDay]; else next[khatmaDay] = true; const keys = Object.keys(next).sort().slice(-400); const trimmed = Object.fromEntries(keys.map(k => [k, true])); setKhatmahDone(trimmed); ls.set('rfq_khatmah_done', trimmed) }
+  const khatmahStreak = (() => { let n = 0; const d = new Date(); if (!khatmahDone[d.toLocaleDateString('en-CA')]) d.setDate(d.getDate() - 1); while (khatmahDone[d.toLocaleDateString('en-CA')]) { n++; d.setDate(d.getDate() - 1) } return n })()
+  const setKhatmahReminder = async time => {
+    setKhatmahRemind(time); ls.set('rfq_khatmah_remind', time); setKhatmahNote('')
+    if (!time) { await cancelLocalNotification(7001); return }
+    const [h, m] = time.split(':').map(Number); const at = new Date(); at.setHours(h, m, 0, 0); if (at <= new Date()) at.setDate(at.getDate() + 1)
+    const ok = await scheduleCustomFamilyNotification({ title: 'وردك اليومي من القرآن', body: 'خد دقايق النهاردة لوردك. ربنا يتقبل منك.', atDate: at, idNum: 7001, every: 'day', openTab: 'worship' })
+    if (!ok) setKhatmahNote('التذكير بيشتغل على تطبيق الأندرويد بعد ما تسمح بالإشعارات.')
+  }
+  const [khatmahDays, setKhatmahDays] = useState(() => Number(ls.get('rfq_khatmah_days') || 30))
+  const [showTools, setShowTools] = useState(false)
+
+  // Tafsir state (Al-Muyassar / Al-Jalalayn)
+  const [tafsirOpen, setTafsirOpen] = useState(false)
+  const [tafsirEdition, setTafsirEdition] = useState(() => ls.get('rafeeq_tafsir_ed') || 'ar.muyassar')
+  const [tafsirData, setTafsirData] = useState([])
+  const [loadingTafsir, setLoadingTafsir] = useState(false)
+
+  const [cachedCount, setCachedCount] = useState(0)
+  const [dlState, setDlState] = useState({ busy: false, done: 0, total: 0, failed: 0 })
+  const [runAuto, setRunAuto] = useState(() => getMushafRunState().auto)
+  // Whether this device can say what kind of connection it is on. When it cannot, the download
+  // screen explains itself instead of showing a download that never starts.
+  const [linkKnown, setLinkKnown] = useState(() => canTellLinkType())
+  useEffect(() => subscribeConnection(info => setLinkKnown(info.tells)), [])
+
+  // Audio playback state: 'page' = Ayah-by-Ayah starting from current page, 'surah' = Full Surah
+  const [reciter, setReciter] = useState(() => ls.get('rafeeq_reciter') || RECITERS[0].id)
+  const [playMode, setPlayMode] = useState(() => ls.get('rafeeq_quran_play_mode') || 'page')
+  const [playingAudio, setPlayingAudio] = useState(false)
+  const [audioErr, setAudioErr] = useState('')
+  const [activeAyahIdx, setActiveAyahIdx] = useState(0)
+  const [autoAdvancePage, setAutoAdvancePage] = useState(false)
+  const quranAudioRef = useRef(null)
+  // The native service reports the end of a track as mediaAction{action:'ended'}; the listener is registered
+  // once on mount, so it reaches the current handler through this ref (same pattern as SurahPlayer's goRef).
+  const endedRef = useRef(null)
+  // Set when the service reports its queue ran out, so the stop that follows does not cancel the page move.
+  const queueEndedRef = useRef(false)
+  const playingModeRef = useRef('')
+  // One player for the whole app (utils/quranPlayer): the reader and the listening screen mirror its state
+  // instead of owning playback, so the same recitation is what the notification's Stop button stops.
+  useEffect(() => subscribePlayer(st => setPlayingAudio(!!st.playing && st.source === 'reader')), [])
+
+  const [city, setCity] = useState(prayerCityPreference)
+  const [country, setCountry] = useState(prayerCountryPreference)
+  const [countryCity, setCountryCity] = useState(prayerCountryCityPreference)
+  // 44: the country list ran to every country in the world with no way to look one up.
+  const [countryQ, setCountryQ] = useState('')
+  // A saved value is either a governorate key (the original 27) or a town key that hangs under one.
+  const cityGov = prayerTownGov(city) || city
+  const cityTowns = prayerTownsFor(cityGov)
+  const [prayerResume,setPrayerResume]=useState(0)
+  const [gpsEnableError,setGpsEnableError]=useState('')
+  const [locPerm,setLocPerm]=useState('')
+  const [notifPerm,setNotifPerm]=useState('')
+  // The offer to move onto the user's own location, shown while the times come from a manual pick and
+  // location is not granted. Dismissing it hides the card, not the «حسب موقعي» option in the select above.
+  const [gpsPromptOff,setGpsPromptOff]=useState(() => ls.get('rafeeq_prayer_gps_prompt_off') === '1')
+  const [prayerError,setPrayerError]=useState(false)
+  // The country the phone's own time zone points at, used when nothing was picked and there is no
+  // fix. It is shown as the chosen country so the pickers and the times cannot disagree, and it is
+  // never written to storage: a real pick or a real fix always wins over it.
+  const [zoneCountry,setZoneCountry]=useState('')
+  // The city the zone named, when the country ships a city list that carries it. Empty means the
+  // country's own row is being used.
+  const [zoneCity,setZoneCity]=useState('')
+  const [prayers, setPrayers] = useState(() => readCachedPrayerSchedule().snapshot)
+  // The coordinates of the place the times on this screen were just computed for. The cached snapshot can be a day
+  // old and carry no qibla coordinate, so the freshly computed location wins over it for the card.
+  const [qiblaTag, setQiblaTag] = useState('')
+  const [prayerCalendar, setPrayerCalendar] = useState(() => readCachedPrayerSchedule().calendar)
+  const [prayerMigrationError,setPrayerMigrationError]=useState(false)
+  const [prayerClock, setPrayerClock] = useState(() => new Date())
+  const prayerDateKey = localDateKey(prayerClock, prayers?.timezone || deviceTimeZone())
+  const shownCountry = country || zoneCountry
+  const shownCountryCity = country ? countryCity : zoneCity
+  // Where the times are computed when the fix is missing, and why: the place that was chosen, the
+  // country the phone's time zone points at, or Cairo. The banner names it, so nothing on the screen
+  // claims a location the user never gave.
+  const fallbackPlace = prayers?.gov || 'القاهرة'
+  const zoneHint = !country && zoneCountry ? ' حسب توقيت الموبايل' : ''
+  // One source of truth for "which method is this": the provider's own method for the person's place,
+  // named when we know it. The Egyptian authority is only right for a manually chosen Egyptian city.
+  const methodPhrase = prayerMethodLabel(prayers?.method) || (prayers?.locationIsGps ? 'الحساب المعتمد في منطقتك' : 'الهيئة المصرية العامة للمساحة')
+  const [loadingPrayers, setLoadingPrayers] = useState(false)
+  const [prayerLog, setPrayerLog] = useState(() => { const p = ls.get('rfq_prayer_log'); return p && typeof p === 'object' && !Array.isArray(p) ? p : {} })
+
+  const touchXRef = useRef(null)
+
+  // Adhkar & Tasbeeh state
+  // The set that opens is the one due at the person's own Fajr and Maghrib, not a fixed hour.
+  const [dhikrCat, setDhikrCat] = useState(() => {
+    try {
+      const { snapshot } = readCachedPrayerSchedule()
+      return adhkarPeriodFor(new Date(), snapshot?.timings, snapshot?.timezone) || ADHKAR_CATS[0]
+    } catch { return ADHKAR_CATS[0] }
+  })
+  const [dhikrQ, setDhikrQ] = useState('')
+  // Adhkar counters roll over at midnight where the person is, not at Cairo midnight.
+  const adhkarDay = () => localDateKey(new Date(), prayers?.timezone)
+  const [dhikrCounts, setDhikrCounts] = useState(() => { const s = ls.get('rfq_dhikr_counts'); return s && s.day === adhkarDay() && s.counts ? s.counts : {} })
+  const [tasbeeh, setTasbeeh] = useState(() => ls.get('rfq_tasbeeh_count') || 0)
+  const [tasbeehTarget, setTasbeehTarget] = useState(() => Number(ls.get('rfq_tasbeeh_target')) || 33)
+  useEffect(() => { ls.set('rfq_dhikr_counts', { day: adhkarDay(), counts: dhikrCounts }) }, [dhikrCounts])
+  useEffect(() => { ls.set('rfq_tasbeeh_target', tasbeehTarget) }, [tasbeehTarget])
+
+  // Radio state
+  const [radioOn, setRadioOn] = useState(false)
+  const [radioErr, setRadioErr] = useState('')
+  const [radioLoading, setRadioLoading] = useState(false)
+  const [radioTiming, setRadioTiming] = useState('')
+  const radioWebPaused = useRef(false)
+  const webRadioCtl = useRef({})
+  useEffect(() => {
+    if (!radioLoading) return
+    const radioLoadingTimeout = setTimeout(() => {
+      setRadioLoading(false)
+      if (!radioOn) setRadioErr('البث أخد وقت طويل في الاتصال. جرّب تبديل السيرفر أو حاول تاني.')
+    }, 25000)
+    return () => clearTimeout(radioLoadingTimeout)
+  }, [radioLoading, radioOn])
+  useEffect(() => { if (radioOn) setRadioErr('') }, [radioOn])
+  const [radioIdx, setRadioIdx] = useState(0)
+  const radioRef = useRef(null)
+  // Each start gets a token; pressing stop while connecting bumps it so the old start gives up.
+  const radioToken = useRef(0)
+  const radioDetailRef = useRef('')
+  useEffect(() => {
+    // Only the WebView element is silenced here. A recitation starting now takes the same service over, so the
+    // stream is replaced inside it and the one notification is updated in place instead of blinking.
+    const stopRadio = () => { radioRef.current?.pause(); radioWebPaused.current = false; setRadioOn(false) }
+    window.addEventListener('rfq_stop_radio', stopRadio)
+    return () => window.removeEventListener('rfq_stop_radio', stopRadio)
+  }, [])
+
+  useEffect(() => { countCachedMushafPages().then(setCachedCount) }, [dlState.busy])
+
+  const readerDialog = useModal(readingOpen, () => { setReadingOpen(false); stopAudioRef.current?.() })
+  const tafsirDialog = useModal(tafsirOpen, () => setTafsirOpen(false))
+
+  const ensurePageMeta = async (pNum, signal) => {
+    const cacheKey = `rafeeq_mushaf_p_v2_${pNum}`
+    const cachedMeta = ls.get(cacheKey)
+    if (cachedMeta && Array.isArray(cachedMeta.ayahs) && cachedMeta.ayahs.length && cachedMeta.ayahs[0]?.sura) {
+      return cachedMeta
+    }
+    const r = await fetch(`${WORSHIP_META.quranApi}/page/${pNum}/${WORSHIP_META.quranEdition}`, { signal })
+    const j = await r.json()
+    if (j?.code === 200 && j?.data?.ayahs?.length) {
+      const ayahs = j.data.ayahs, first = ayahs[0]
+      const clean = {
+        page: pNum,
+        juz: first?.juz || juzForPage(pNum),
+        surahNum: first?.surah?.number || surahForPage(pNum),
+        surahName: first?.surah?.name || '',
+        ayahs: ayahs.map(a => ({
+          n: a.numberInSurah,
+          sura: a.surah?.number || surahForPage(pNum),
+          surah: a.surah?.name || '',
+          globalNum: a.number || 1,
+          t: a.text
+        }))
+      }
+      ls.set(cacheKey, clean)
+      return clean
+    }
+    return null
+  }
+
+  useEffect(() => {
+    const pNum = Math.min(604, Math.max(1, Number(page) || 1))
+    ls.set('rafeeq_last_mushaf_page', pNum)
+    setLastPage(pNum)
+    setActiveAyahIdx(0)
+
+    const ctrl = new AbortController()
+    let activeUrl = null
+
+    if (readingOpen) {
+      setSvgFailed(false)
+      setTopSurah(0)
+      setLoadingPage(true)
+
+      fetchAndCacheMushafPage(pNum, ctrl.signal)
+        .then(res => {
+          if (ctrl.signal.aborted) return
+          activeUrl = res.blobUrl
+          setBlobUrl(res.blobUrl)
+          setSvgFailed(false)
+          if (res.topSurah) setTopSurah(res.topSurah)
+          else fetch(res.blobUrl).then(r => r.text()).then(t => { const n = firstSurahInSvg(t); if (n && !ctrl.signal.aborted) setTopSurah(n) }).catch(() => {})
+          // warm the next page so swiping feels instant
+          if (pNum < 604) fetchAndCacheMushafPage(pNum + 1).then(r => r?.blobUrl && URL.revokeObjectURL(r.blobUrl)).catch(() => {})
+        })
+        .catch(() => {
+          if (!ctrl.signal.aborted) {
+            setBlobUrl(null)
+            setSvgFailed(true)
+          }
+        })
+        .finally(() => { if (!ctrl.signal.aborted) setLoadingPage(false) })
+    }
+
+    if (readingOpen) markWirdRead({ page: pNum, surahNum: lastSurah?.num, surahName: lastSurah?.name })
+    ensurePageMeta(pNum, ctrl.signal)
+      .then(clean => {
+        if (!clean || ctrl.signal.aborted) return
+        setPageMeta(clean)
+        if (readingOpen && clean.surahNum) markWirdRead({ page: pNum, surahNum: clean.surahNum, surahName: clean.surahName })
+        if (clean.surahNum) {
+          const sObj = { num: clean.surahNum, name: clean.surahName }
+          setLastSurah(sObj)
+          ls.set('rafeeq_last_mushaf_surah', sObj)
+        }
+      })
+      .catch(() => {})
+
+    return () => {
+      ctrl.abort()
+      if (activeUrl) URL.revokeObjectURL(activeUrl)
+    }
+  }, [page, readingOpen, pageRetry])
+
+  // Load Tafsir for current page when Tafsir drawer is open
+  useEffect(() => {
+    if (!tafsirOpen) return
+    const pNum = Math.min(604, Math.max(1, Number(page) || 1))
+    const tKey = `rafeeq_tafsir_${tafsirEdition}_p_${pNum}`
+    const cachedTafsir = ls.get(tKey)
+    if (Array.isArray(cachedTafsir) && cachedTafsir.length) {
+      setTafsirData(cachedTafsir)
+      return
+    }
+    const ctrl = new AbortController()
+    setLoadingTafsir(true)
+    Promise.all([
+      ensurePageMeta(pNum, ctrl.signal),
+      fetch(`${WORSHIP_META.quranApi}/page/${pNum}/${tafsirEdition}`, { signal: ctrl.signal }).then(r => r.json())
+    ])
+      .then(([meta, tj]) => {
+        if (ctrl.signal.aborted) return
+        if (tj?.code === 200 && Array.isArray(tj?.data?.ayahs)) {
+          const merged = tj.data.ayahs.map((ta, idx) => ({
+            n: ta.numberInSurah,
+            sura: ta.surah?.number || meta?.ayahs?.[idx]?.sura || surahForPage(pNum),
+            surahName: ta.surah?.name || meta?.ayahs?.[idx]?.surah || '',
+            uthmani: meta?.ayahs?.[idx]?.t || '',
+            tafsir: ta.text || ''
+          }))
+          ls.set(tKey, merged)
+          setTafsirData(merged)
+        }
+      })
+      .catch(() => {})
+      .finally(() => { if (!ctrl.signal.aborted) setLoadingTafsir(false) })
+    return () => ctrl.abort()
+  }, [tafsirOpen, page, tafsirEdition])
+
+  // Native playback goes through RafeeqAudioService (the same foreground service the radio uses), so a
+  // recitation keeps playing with the screen off. The WebView <audio> element stays as the web fallback.
+  const nativeMedia = () => (typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.() ? window.Capacitor?.Plugins?.MediaNotif : null)
+
+  // The rest of the page as one queue, and the pages after it are added to it while the app is still in the
+  // foreground, so a locked screen keeps reciting past the end of the page instead of stopping there. The page
+  // keeps a parallel map of where every queue entry came from, so it can show the right page and ayah for an
+  // entry the service started on its own.
+  const readerQueueMapRef = useRef([])
+  const readerBasePageRef = useRef(0)
+  const readerTopPageRef = useRef(0)
+  const ayahQueueFrom = (startIdx, map) => {
+    const list = pageMeta?.page === page && Array.isArray(pageMeta?.ayahs) ? pageMeta.ayahs : []
+    if (!list.length) return []
+    const start = Math.max(0, Math.min(list.length - 1, startIdx))
+    return list.slice(start).map((a, i) => {
+      const urls = buildEveryAyahUrls(reciter, a.sura || surahForPage(page), a.n || 1)
+      if (map) map.push({ page, idx: start + i })
+      // The entry carries where it came from, so the service can hand it back after the app is reopened.
+      return { url: urls[0], title: `${a.surah || curSurahName} — آية ${a.n}`, alternatives: urls.slice(1), meta: JSON.stringify({ page, idx: start + i }) }
+    })
+  }
+  const pageQueueItems = (pNum, meta) => {
+    const items = []
+    const entries = []
+    ;(meta?.ayahs || []).forEach((a, i) => {
+      const urls = buildEveryAyahUrls(reciter, a.sura || surahForPage(pNum), a.n || 1)
+      items.push({ url: urls[0], title: `${a.surah || curSurahName} — آية ${a.n}`, alternatives: urls.slice(1), meta: JSON.stringify({ page: pNum, idx: i }) })
+      entries.push({ page: pNum, idx: i })
+    })
+    return { items, entries }
+  }
+  // Three pages ahead of the recitation. Each one is fetched and cached now, while the app is in the foreground,
+  // so nothing has to be fetched at the moment the screen goes off.
+  const topUpReaderQueue = async () => {
+    if (!readerQueueMapRef.current.length) return
+    while (readerTopPageRef.current < 604 && readerTopPageRef.current < readerBasePageRef.current + 3) {
+      const nextPage = readerTopPageRef.current + 1
+      const meta = await ensurePageMeta(nextPage).catch(() => null)
+      if (!meta?.ayahs?.length) return
+      readerTopPageRef.current = nextPage
+      const { items, entries } = pageQueueItems(nextPage, meta)
+      readerQueueMapRef.current.push(...entries)
+      appendRecitationQueue(items)
+    }
+  }
+  const playSpecificAyah = async (ayahObj, idx = 0, mode = 'page') => {
+    if (!ayahObj) return false
+    const urls = buildEveryAyahUrls(reciter, ayahObj.sura || surahForPage(page), ayahObj.n || 1)
+    setActiveAyahIdx(idx)
+    setAudioErr('')
+    const map = []
+    const queue = mode === 'page' ? ayahQueueFrom(idx, map) : []
+    readerQueueMapRef.current = map
+    readerBasePageRef.current = page
+    readerTopPageRef.current = page
+    const ok = await playRecitation({
+      url: urls[0],
+      alternatives: urls.slice(1),
+      title: `${ayahObj.surah || curSurahName} — آية ${ayahObj.n}`,
+      artist: RECITERS.find(r => r.id === reciter)?.name || 'رفيق',
+      source: 'reader',
+      meta: { page, ayah: ayahObj.n, surah: ayahObj.sura, surahName: ayahObj.surah || curSurahName, reciter },
+      queue,
+      onEnded: () => endedRef.current?.(),
+      onTrack: ({ index }) => {
+        if (mode !== 'page' || index < 0) return
+        const entry = readerQueueMapRef.current[index]
+        if (entry) { setPage(entry.page); setActiveAyahIdx(entry.idx) }
+        topUpReaderQueue().catch(() => {})
+      }
+    })
+    if (!ok) {
+      readerQueueMapRef.current = []
+      setAudioErr('مقدرتش أشغّل التلاوة. اتأكد من اتصالك بالنت وحاول تاني.')
+      return false
+    }
+    playingModeRef.current = mode
+    saveAudioResume({ page, ayah: ayahObj.n, surah: ayahObj.sura, surahName: ayahObj.surah || curSurahName, mode: 'page', reciter })
+    topUpReaderQueue().catch(() => {})
+    return true
+  }
+
+  // Auto-start first ayah when autoAdvancePage flips to the next page
+  useEffect(() => {
+    if (!autoAdvancePage || !playingAudio) return
+    if (pageMeta?.page === page && pageMeta?.ayahs?.length) {
+      setAutoAdvancePage(false)
+      playSpecificAyah(pageMeta.ayahs[0], 0)
+    }
+  }, [pageMeta, page, autoAdvancePage, playingAudio])
+
+  const openPageFullScreen = pNum => {
+    const n = Math.max(1, Math.min(604, Number(pNum) || 1))
+    setTopSurah(0)
+    setSvgFailed(false)
+    setPage(n)
+    setReadingOpen(true)
+    setReaderControls(true)
+  }
+
+  const toggleBookmark = pNum => {
+    const exists = bookmarks.includes(pNum)
+    const next = exists ? bookmarks.filter(x => x !== pNum) : [...bookmarks, pNum].sort((a, b) => a - b)
+    setBookmarks(next)
+    ls.set('rafeeq_mushaf_bookmarks', next)
+  }
+
+  const startDownload = async (from, to) => {
+    if (dlState.busy) return
+    // Asking for the whole mushaf also lifts a stop, so the automatic download may resume.
+    if (from === 1 && to === 604) allowMushafAutoDownload()
+    await startMushafRun({ from, to })
+  }
+
+  // One run feeds both bars: the strip at the top of the app and this screen's own bar.
+  useEffect(() => subscribeMushafRun(s => {
+    setDlState({ busy: s.busy, done: s.done, total: s.total, failed: s.failed })
+    setRunAuto(s.auto)
+    if (!s.busy && s.cached) setCachedCount(s.cached)
+  }), [])
+
+  // The service keeps playing after the page is gone. Reading its state on mount is what stops the app from
+  // showing a recitation as stopped and starting a fresh queue over the one that never stopped, and the queue it
+  // hands back is what puts the reader on the ayah being recited instead of leaving the mushaf standing still.
+  useEffect(() => {
+    let cancelled = false
+    syncWithService().then(st => {
+      if (cancelled || !st || st.source !== 'reader') return
+      // The mapping lives in readerQueueRestore, so it is a function a test can call: a surah queue, a broken meta
+      // or another screen's recitation all come back as null and the reader is left alone.
+      const restore = readerRestoreFromService(st)
+      if (!restore) return
+      readerQueueMapRef.current = restore.map
+      readerBasePageRef.current = restore.basePage
+      readerTopPageRef.current = restore.topPage
+      setPage(restore.at.page)
+      setActiveAyahIdx(restore.at.idx)
+      playingModeRef.current = 'page'
+      setPlayingAudio(true)
+      setRecitationHandlers({
+        onEnded: () => endedRef.current?.(),
+        onTrack: ({ index }) => {
+          const entry = readerQueueMapRef.current[index]
+          if (entry) { setPage(entry.page); setActiveAyahIdx(entry.idx) }
+          topUpReaderQueue().catch(() => {})
+        }
+      })
+    }).catch(() => {})
+    return () => { cancelled = true }
+  }, [])
+
+  useEffect(() => {
+    const mn = typeof window !== 'undefined' ? window.Capacitor?.Plugins?.MediaNotif : null
+    if (!mn?.addListener) return
+    let active = true
+    const listeners = []
+    const listen = (event, fn) => Promise.resolve(mn.addListener(event, fn)).then(handle => {
+      if (active) listeners.push(handle)
+      else handle?.remove?.()
+    })
+    const reflectRadioState = ({ state, detail } = {}) => {
+      if (!active) return
+      setRadioLoading(state === 'loading')
+      setRadioOn(state === 'playing')
+      // One service, one thing playing: a radio that is starting or playing means the recitation it replaced is
+      // over, so the reader and the listening screen must not keep showing it as playing.
+      if (state === 'playing' || state === 'loading') {
+        playingModeRef.current = null
+        setPlayingAudio(false)
+        setAutoAdvancePage(false)
+        readerQueueMapRef.current = []
+      }
+      if (state === 'failed') {
+        if (detail) radioDetailRef.current = detail
+        const a = radioRef.current
+        if (a && radioUrlsRef.current?.urls?.length) {
+          a.src = radioUrlsRef.current.urls[0]
+          a.play().then(() => { if (active) { setRadioOn(true); setRadioLoading(false); setRadioErr('') } })
+            .catch(() => { if (active) setRadioErr('البث وقف أو تعذر تشغيله. اتأكد من الاتصال وحاول تاني.') })
+        } else {
+          setRadioErr('البث وقف أو تعذر تشغيله. اتأكد من الاتصال وحاول تاني.')
+        }
+      }
+    }
+    listen('mediaAction', ev => {
+      if (ev?.action === 'ended') { queueEndedRef.current = true; endedRef.current?.(); return }
+      if (ev?.action === 'toggle' && radioRef.current?.getAttribute('src') && !quranAudioRef.current?.getAttribute('src')) {
+        if (!webRadioCtl.current.pause?.()) webRadioCtl.current.resume?.()
+        return
+      }
+      if (ev?.action === 'pause' && radioRef.current?.getAttribute('src') && !quranAudioRef.current?.getAttribute('src')) {
+        webRadioCtl.current.pause?.()
+        return
+      }
+      // The service is the source of truth for what is audible, whichever screen started it.
+      if (ev?.action === 'playing') { setPlayingAudio(true); return }
+      if (ev?.action === 'paused' || ev?.action === 'stopped') {
+        // The queue ran out on its own: the page is already moving to the next one, and this stop must not
+        // cancel that move. Any other stop clears everything.
+        if (queueEndedRef.current) { queueEndedRef.current = false; return }
+        playingModeRef.current = null
+        setPlayingAudio(false)
+        setAutoAdvancePage(false)
+        return
+      }
+      if (ev?.action === 'stopQuran') { stopAudioRef.current?.(); return }
+      if (ev?.action === 'stop' || ev?.action === 'toggle' || ev?.action === 'pause') {
+        radioWebPaused.current = false
+        radioRef.current?.pause()
+        quranAudioRef.current?.pause()
+        // The sound comes from the foreground service, not from the WebView element: the service has to be told.
+        if (playingModeRef.current) { try { Promise.resolve(mn.stopNative?.()).catch(()=>{}) } catch {} }
+        playingModeRef.current = null
+        setPlayingAudio(false)
+        setAutoAdvancePage(false)
+        setRadioOn(false)
+      }
+    }).catch(()=>{})
+    if (mn.getRadioState) listen('radioState', reflectRadioState)
+      .then(()=>mn.getRadioState()).then(reflectRadioState).catch(()=>{})
+    return () => {
+      active = false
+      listeners.forEach(handle => handle?.remove?.())
+    }
+  }, [])
+
+  const toggleSurahAudio = async () => {
+    if (playingAudio) {
+      stopQuranAudio()
+      return
+    }
+    setAudioErr('')
+
+    if (playMode === 'page') {
+      let meta = pageMeta?.page === page ? pageMeta : null
+      if (!meta?.ayahs?.length) {
+        meta = await ensurePageMeta(page).catch(() => null)
+        if (meta) setPageMeta(meta)
+      }
+      if (meta?.ayahs?.length) {
+        const idx = Math.min(activeAyahIdx, meta.ayahs.length - 1)
+        const ok = await playSpecificAyah(meta.ayahs[idx], idx)
+        if (ok) return
+      }
+    }
+
+    // Fallback or explicit 'surah' mode: play the Surah of the current page
+    const sNum = topSurah || (pageMeta?.page === page ? pageMeta?.surahNum : 0) || surahForPage(page) || 1
+    const [surahUrl, ...surahAlts] = surahAudioUrls(reciter, sNum)
+    readerQueueMapRef.current = []
+    const ok = await playRecitation({
+      url: surahUrl,
+      alternatives: surahAlts,
+      title: curSurahName || 'تلاوة القرآن الكريم',
+      artist: RECITERS.find(r => r.id === reciter)?.name || 'رفيق',
+      source: 'reader',
+      meta: { page, surah: sNum, surahName: curSurahName, reciter },
+      queue: surahQueue(sNum, reciter),
+      onEnded: () => endedRef.current?.(),
+      // Listening to a whole surah takes the mushaf with it, surah by surah, so the page always shows what is
+      // being recited, including one the service started while the screen was off.
+      onTrack: ({ index }) => {
+        if (index <= 0) return
+        const n = ((sNum - 1 + index) % 114) + 1
+        const p = SURAH_START_PAGES[n - 1]
+        if (p) setPage(p)
+      }
+    })
+    if (!ok) { setAudioErr('مقدرتش أشغّل التلاوة. اتأكد من اتصالك بالنت وحاول تاني.'); return }
+    playingModeRef.current = 'surah'
+    saveAudioResume({ page, surah: sNum, surahName: curSurahName, mode: 'surah', reciter })
+  }
+
+  // The one stop path for the recitation: in-app control, the shade, leaving the reader, backgrounding.
+  const stopQuranAudio = () => {
+    stopRecitation()
+    readerQueueMapRef.current = []
+    playingModeRef.current = null
+    setPlayingAudio(false)
+    setAutoAdvancePage(false)
+    syncMediaPlaybackNotif(false)
+  }
+  stopAudioRef.current = stopQuranAudio
+
+  const handleAudioEnded = () => {
+    if (playingModeRef.current === 'page' && pageMeta?.page === page && pageMeta?.ayahs?.length) {
+      const nextIdx = activeAyahIdx + 1
+      if (nextIdx < pageMeta.ayahs.length) {
+        playSpecificAyah(pageMeta.ayahs[nextIdx], nextIdx)
+        return
+      }
+      if (page < 604) {
+        setAutoAdvancePage(true)
+        setPage(p => Math.min(604, p + 1))
+        return
+      }
+    }
+    setPlayingAudio(false)
+    syncMediaPlaybackNotif(false)
+  }
+
+  // Kept current on every render so the mount-time mediaAction listener always calls the latest one.
+  endedRef.current = handleAudioEnded
+
+  // A recitation is not stopped when the app leaves the foreground. It used to be, and that one listener was
+  // why locking the screen ended the recitation and took the notification down with it. The service owns
+  // playback now: it keeps reciting with the screen off, and the app, the notification and the lock screen
+  // are the only things that stop it.
+
+  useEffect(() => {
+    if (sub !== 'prayers') return
+    const updateClock = () => setPrayerClock(new Date())
+    updateClock()
+    const timer = setInterval(updateClock, 30000)
+    const resume=()=>{if(!document.hidden){updateClock();setPrayerResume(n=>n+1)}}
+    document.addEventListener('visibilitychange', resume)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', resume)
+    }
+  }, [sub])
+
+  useEffect(() => {
+    if (sub !== 'prayers') return
+    let cancelled = false
+    setLoadingPrayers(true)
+    setPrayerError(false)
+    const apply = ({snapshot,calendar}) => {setPrayers(snapshot);setPrayerCalendar(calendar)}
+    getCoordsIfAllowed().then(async pos => {
+      const cleared=await clearObsoleteGpsPrayerNotifications()
+      if(cancelled)return
+      setPrayerMigrationError(!cleared)
+      if(!cleared)throw Error('Old prayer notification cancellation failed')
+      if(readCachedPrayerSchedule().rejectedLegacyGps)await syncAllWidgets()
+      if(cancelled)return
+      // «مصر» in the country list means the governorate and town picker, not the country point.
+      // No fix and nothing picked: the country the phone's own time zone points at, so the times are
+      // the user's country instead of Cairo. A pick or a fix always wins over this.
+      const inferred = !country && !city && !pos?.ok ? inferredPlace() : { code: '', city: '' }
+      if (!cancelled) { setZoneCountry(inferred.code); setZoneCity(inferred.city) }
+      const place = country || inferred.code
+      const placeCity = country ? (country !== 'EG' ? countryCity : '') : inferred.city
+      const location=prayerLocation(city,pos,place==='EG'?'':place,placeCity)
+      if(!cancelled)setQiblaTag(location.qiblaCoordTag||'')
+      const cache=readPrayerSchedule(location)
+      apply(cache)
+      const next=await loadPrayerSchedule(location)
+      if(cancelled)return
+      savePrayerSchedule(next)
+      apply(next)
+      if(next.refreshed){
+        scheduleWorshipNotifications(next.snapshot.timings,next.calendar,next.snapshot).catch(()=>{})
+        syncAllWidgets().catch(()=>{})
+      }
+    }).catch(()=>{if(!cancelled)setPrayerError(true)}).finally(()=>{if(!cancelled)setLoadingPrayers(false)})
+    return ()=>{cancelled=true}
+  }, [sub, city, country, prayerDateKey, prayerResume])
+
+  // Deny-state awareness for the prayers screen: re-read both permission states on open and on
+  // returning from Android settings, so the grant cards below flip themselves without a reload.
+  useEffect(() => {
+    if (sub !== 'prayers') return
+    let live = true
+    const read = () => {
+      getLocationPermissionState().then(s => { if (live) setLocPerm(s) }).catch(() => {})
+      getNotificationPermissionState().then(s => { if (live) setNotifPerm(s) }).catch(() => {})
+    }
+    read()
+    const onVis = () => { if (document.visibilityState !== 'hidden') read() }
+    window.addEventListener('focus', onVis)
+    document.addEventListener('visibilitychange', onVis)
+    return () => { live = false; window.removeEventListener('focus', onVis); document.removeEventListener('visibilitychange', onVis) }
+  }, [sub, prayerResume])
+
+  // The error line promises the times load by themselves once there is a connection, so the screen
+  // refetches on reconnect rather than waiting for the retry tap.
+  useEffect(() => onReconnect(() => setPrayerResume(n => n + 1)), [])
+
+  // Explicit tap: allowed to prompt for the location permission, unlike the silent background read.
+  const useMyLocation = async () => {
+    setGpsEnableError('')
+    const res = await getCurrentCoords()
+    if (res?.ok) setPrayerResume(n => n + 1)
+    else setGpsEnableError(res?.error || 'تعذر تحديد موقعك حالياً.')
+  }
+  // Denied on Android: the system dialog never comes back, so the only path is the app's settings page.
+  const grantLocation = async () => {
+    if (isNativeApp() && locPerm === 'denied') { await openAppSettings(); return }
+    useMyLocation()
+  }
+  // Manual pick -> «حسب موقعي»: clear the country/city choice first, then ask for the permission the way the
+  // denied card does (settings on Android after a hard denial, the system prompt otherwise).
+  const switchToGps = () => {
+    ls.set('rafeeq_prayer_country', '')
+    ls.set('rafeeq_prayer_city_mode', 'auto')
+    ls.set('rafeeq_prayer_city', '')
+    ls.set('rafeeq_prayer_country_city', '')
+    setCountry('')
+    setCountryCity('')
+    setCity('')
+    grantLocation()
+  }
+  const dismissGpsPrompt = () => { ls.set('rafeeq_prayer_gps_prompt_off', '1'); setGpsPromptOff(true) }
+  const grantNotifications = async () => {
+    if (isNativeApp() && notifPerm === 'denied') { await openNotificationSettings(); return }
+    const r = await requestAllNotificationPermissions().catch(() => null)
+    if (r?.ok) {
+      setNotifPerm('granted')
+      // same Android permission covers server pushes: link this device right away
+      if (isNativeApp()) registerNativePushToken(false).catch(() => {})
+      return
+    }
+    // failed without a hard denial: re-read the real state; the card stays unless the system says granted
+    const np = await getNotificationPermissionState().catch(() => 'denied')
+    setNotifPerm(np === 'granted' ? 'granted' : 'denied')
+  }
+
+  const radioUrlsRef = useRef(null)
+  const radioOverride = remoteCfg?.radioStreamOverride
+  const radioExtraRef = useRef({ override: undefined, url: '', started: false })
+  const loadRadioUrls = async () => {
+    const list = [radioOverride, WORSHIP_META.radioStream, ...WORSHIP_META.radioFallbacks]
+      .filter(url => /^https:\/\//i.test(url || ''))
+    const extra = radioExtraRef.current
+    if (!extra.started || extra.override !== radioOverride) {
+      // Station lookup runs in the background so the first tap never waits on it.
+      radioExtraRef.current = { override: radioOverride, url: '', started: true }
+      const ctrl = new AbortController()
+      const timeout = setTimeout(() => ctrl.abort(), 4000)
+      fetch(WORSHIP_META.radioApi, { signal: ctrl.signal }).then(r => r.ok ? r.json() : null).then(data => {
+        const station = (data?.radios || []).find(radio =>
+          /إذاعة القرآن الكريم.*القاهرة/.test(radio?.name || '') && /^https:\/\//i.test(radio?.url || ''))
+        if (station) radioExtraRef.current.url = station.url
+      }).catch(() => {}).finally(() => clearTimeout(timeout))
+    }
+    if (radioExtraRef.current.url) list.push(radioExtraRef.current.url)
+    const urls = [...new Set(list)]
+    radioUrlsRef.current = { override: radioOverride, urls }
+    return urls
+  }
+
+  // Web-audio radio: a real pause keeps the notification (it switches to a Play button); only the close button dismisses it.
+  const pauseWebRadio = () => {
+    const a = radioRef.current
+    if (!a || !a.getAttribute('src') || a.paused) return false
+    a.pause()
+    radioWebPaused.current = true
+    setRadioOn(false)
+    syncMediaPlaybackNotif(false, '', '', '', [], false, true)
+    return true
+  }
+  const resumeWebRadio = async () => {
+    const a = radioRef.current
+    if (!radioWebPaused.current || !a || !a.getAttribute('src')) return false
+    try {
+      await a.play()
+      radioWebPaused.current = false
+      setRadioOn(true)
+      syncMediaPlaybackNotif(true)
+      return true
+    } catch {
+      radioWebPaused.current = false
+      try { a.removeAttribute('src'); a.load() } catch {}
+      return false
+    }
+  }
+  webRadioCtl.current = { pause: pauseWebRadio, resume: resumeWebRadio }
+
+  const toggleRadio = async (forceIdx = null) => {
+    const a = radioRef.current
+    if (radioLoading && forceIdx === null) {
+      radioToken.current++
+      setRadioLoading(false)
+      setRadioOn(false)
+      if (a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
+      syncMediaPlaybackNotif(false)
+      return
+    }
+    if (radioLoading) return
+    const token = ++radioToken.current
+    const stale = () => token !== radioToken.current
+    const cap = typeof window !== 'undefined' ? window.Capacitor : null
+    const isAndroidNative = !!(cap?.isNativePlatform?.() && cap?.Plugins?.MediaNotif?.playUrl)
+    setRadioErr('')
+    haptic(10)
+    if (radioOn && forceIdx === null) {
+      // Web-audio fallback playing: pause that first (the native service is not running in this case).
+      if (pauseWebRadio()) return
+      // Android: a real pause keeps the notification with Play/Pause; playing again restarts the live stream.
+      if (isAndroidNative && cap.Plugins.MediaNotif.pauseNative) {
+        try { await cap.Plugins.MediaNotif.pauseNative(); setRadioOn(false); return } catch {}
+      }
+      if (a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
+      setRadioOn(false)
+      syncMediaPlaybackNotif(false)
+      return
+    }
+    if (forceIdx === null && radioWebPaused.current && await resumeWebRadio()) return
+    radioWebPaused.current = false
+    if (forceIdx !== null && a) { try { a.pause(); a.removeAttribute('src'); a.load() } catch {} }
+    setRadioLoading(true)
+    const radioT0 = Date.now()
+    let nativeTrace = ''
+    let nativeNote = ''
+    setRadioTiming('')
+    const rawUrls = await loadRadioUrls()
+    if (stale()) return
+    const idx = (forceIdx !== null ? forceIdx : radioIdx) % Math.max(1, rawUrls.length)
+    const urls = [...rawUrls.slice(idx), ...rawUrls.slice(0, idx)]
+    if (isAndroidNative && urls[0]) {
+      try {
+        await syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق', urls[0], urls.slice(1), true)
+        if (stale()) { syncMediaPlaybackNotif(false); return }
+        if (!cap.Plugins.MediaNotif.getRadioState) { setRadioOn(true); setRadioLoading(false); return }
+        const okNative = await new Promise(resolve => {
+          let done = false
+          const finish = val => { if (!done) { done = true; resolve(val) } }
+          const t = setTimeout(() => finish(false), 15000)
+          const startedAt = Date.now()
+          let sawActive = false
+          const poll = setInterval(() => {
+            cap.Plugins.MediaNotif.getRadioState().then(r => {
+              if (r?.trace) nativeTrace = r.trace
+              if (r?.state === 'loading' || r?.state === 'playing') sawActive = true
+              if (r?.state === 'playing') { clearTimeout(t); clearInterval(poll); finish(true) }
+              // A "failed" read before the service reported loading is the previous attempt's leftover, not this one.
+              else if (r?.state === 'failed' && (sawActive || Date.now() - startedAt > 3000)) { clearTimeout(t); clearInterval(poll); radioDetailRef.current = r?.detail || ''; finish(false) }
+              // The service reports "loading" while it works, so a slow start keeps waiting up to 15 s; any other state after 9 s means it never started.
+              else if (Date.now() - startedAt > 9000 && r?.state !== 'loading') { clearTimeout(t); clearInterval(poll); finish(false) }
+            }).catch(() => {})
+          }, 250)
+          setTimeout(() => clearInterval(poll), 15200)
+        })
+        if (stale()) { syncMediaPlaybackNotif(false); return }
+        if (okNative) { setRadioOn(true); setRadioLoading(false); setRadioTiming('native · ' + ((Date.now() - radioT0) / 1000).toFixed(1) + ' s · ' + nativeTrace); return }
+        nativeNote = (radioDetailRef.current || 'timeout') + ' · ' + nativeTrace
+        syncMediaPlaybackNotif(false)
+      } catch {}
+    }
+    if (!a) { setRadioLoading(false); return }
+    // The station redirects to plain http, which a https page blocks; the app's own
+    // endpoint hands back the same stream over https, so try it first.
+    const webUrls = [apiUrl('/api/ip?radio=1'), ...urls]
+    for (const u of webUrls) {
+      let timeout
+      try {
+        if (stale()) return
+        a.src = u
+        await Promise.race([a.play(), new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('timeout')), 4500) })])
+        if (stale()) { a.pause(); a.removeAttribute('src'); a.load(); return }
+        setRadioOn(true)
+        setRadioLoading(false)
+        radioWebPaused.current = false
+        setRadioTiming('web · ' + ((Date.now() - radioT0) / 1000).toFixed(1) + ' s' + (nativeNote ? ' · native: ' + nativeNote : ''))
+        syncMediaPlaybackNotif(true, 'إذاعة القرآن الكريم — القاهرة', 'بث مباشر · تطبيق رفيق')
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: en ? 'Cairo Quran Radio (Live)' : 'إذاعة القرآن الكريم — القاهرة',
+              artist: 'بث مباشر · تطبيق رفيق',
+              artwork: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }]
+            })
+            navigator.mediaSession.setActionHandler('play', () => { webRadioCtl.current.resume?.() })
+            navigator.mediaSession.setActionHandler('pause', () => { webRadioCtl.current.pause?.() })
+            navigator.mediaSession.setActionHandler('stop', () => { radioRef.current?.pause(); setRadioOn(false); syncMediaPlaybackNotif(false) })
+          } catch {}
+        }
+        return
+      } catch {
+        a.pause()
+        a.removeAttribute('src')
+        a.load()
+      } finally {
+        clearTimeout(timeout)
+      }
+    }
+    if (stale()) return
+    setRadioLoading(false)
+    setRadioOn(false)
+    syncMediaPlaybackNotif(false)
+    setRadioErr('تعذر تشغيل البث حالياً — تأكد من الاتصال بالإنترنت وجرّب بعد شوية.' + (radioDetailRef.current ? ' (' + radioDetailRef.current + ')' : ''))
+  }
+
+  const now = new Date()
+  const cal = getMonthPrayerCalendar(prayerLog, now.getFullYear(), now.getMonth())
+  const todayKey = prayerDateKey
+  const todayPrayers = prayerLog[todayKey] || {}
+  const togglePrayerDone = k => { haptic(10); setPrayerLog(prev => {
+    const day = { ...(prev[todayKey] || {}) }
+    day[k] = !day[k]
+    const next = { ...prev, [todayKey]: day }
+    ls.set('rfq_prayer_log', next)
+    return next
+  }) }
+  const { today: prayerToday, next: nextPrayer, progress: prayerProg } = getDatedPrayerState(prayers, prayerCalendar, prayerClock)
+  const fasting = getFastingReminder(prayerToday?.hijri, prayerClock, prayers?.timezone)
+
+  const filteredSurahs = SURAHS.filter(s => !searchQ || s[1].includes(searchQ.trim()))
+  const prayerNames = [['Fajr', 'الفجر'], ['Sunrise', 'الشروق'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
+  const fardNames = [['Fajr', 'الفجر'], ['Dhuhr', 'الظهر'], ['Asr', 'العصر'], ['Maghrib', 'المغرب'], ['Isha', 'العشاء']]
+  const isBookmarked = bookmarks.includes(page)
+  // A resume line exists only when the person actually read something. A fresh install used to be told
+  // it would resume «الفاتحة · صفحة 1» it never opened.
+  const readResume = readWirdResume()
+  const curSurahNum = topSurah || (pageMeta?.page === page ? pageMeta?.surahNum : 0) || surahForPage(page)
+  const curSurahName = (SURAHS.find(x => x[0] === curSurahNum) || [])[1] || pageMeta?.surahName || 'المصحف الشريف'
+  const curJuz = juzForPage(page)
+  const curAyahObj = pageMeta?.page === page ? pageMeta?.ayahs?.[activeAyahIdx] : null
+
+  const customAdhkarList = Array.isArray(remoteCfg?.customAdhkar) ? remoteCfg.customAdhkar.filter(x => x && x.text && x.cat) : []
+  const allAdhkar = [...ADHKAR, ...customAdhkarList.map((x, idx) => ({ id: x.id || `cust_${idx}`, cat: x.cat, text: x.text, count: Math.max(1, Number(x.count) || 1), ref: x.ref || 'مضاف من إدارة رفيق' }))]
+  const allAdhkarCats = Array.from(new Set([...ADHKAR_CATS, ...customAdhkarList.map(x => x.cat).filter(Boolean)]))
+  const filteredAdhkar = allAdhkar.filter(a => {
+    if (dhikrQ.trim()) return a.text.includes(dhikrQ.trim()) || (a.ref || '').includes(dhikrQ.trim()) || a.cat.includes(dhikrQ.trim())
+    return a.cat === dhikrCat
+  })
+  const catCompleted = !dhikrQ.trim() && filteredAdhkar.length > 0 && filteredAdhkar.every(item => (dhikrCounts[item.id] ?? item.count) === 0)
+
+  const bumpTasbeeh = () => {
+    haptic(10, false, 70)
+    const next = (Number(tasbeeh) || 0) + 1
+    setTasbeeh(next)
+    ls.set('rfq_tasbeeh_count', next)
+  }
+
+  const cycleReaderMode = () => {
+    haptic(6)
+    const order = ['day', 'sepia', 'night']
+    const next = order[(order.indexOf(readerMode) + 1) % order.length]
+    setReaderMode(next)
+    ls.set('rafeeq_mushaf_mode', next)
+    ls.set('rafeeq_mushaf_night', next === 'night' ? '1' : '0')
+  }
+
+  const tafsirModal = tafsirOpen && (
+    <div onClick={() => setTafsirOpen(false)} className="fixed inset-0 z-[10001] flex items-end justify-center bg-black/55 p-0 sm:items-center sm:p-4" dir="rtl">
+      <div ref={tafsirDialog} role="dialog" aria-modal="true" aria-labelledby="tafsir-title" tabIndex={-1} onClick={e => e.stopPropagation()} className="rf-sheet-panel flex max-h-[84vh] w-full max-w-xl flex-col rounded-t-3xl bg-white p-4 shadow-2xl dark:bg-night-2 sm:rounded-3xl space-y-3">
+        <div className="flex items-center justify-between gap-2 border-b border-softgray pb-2.5 dark:border-night-line">
+          <div>
+            <h3 id="tafsir-title" className="text-sm font-extrabold text-nile dark:text-mint"><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> تفسير آيات صفحة {page} ({curSurahName})</h3>
+            <p className="text-xs text-slate-500">اضغط على أي آية للاستماع لتلاوتها مباشرة بصوت القارئ المختار</p>
+          </div>
+          <button onClick={() => setTafsirOpen(false)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-night"><X size={16} /></button>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex gap-1.5">
+            {TAFSIR_EDITIONS.map(ed => (
+              <button
+                key={ed.id}
+                onClick={() => { setTafsirEdition(ed.id); ls.set('rafeeq_tafsir_ed', ed.id) }}
+                className={'rounded-xl px-3 py-1.5 text-xs font-bold ' + (tafsirEdition === ed.id ? 'bg-brand text-white' : 'bg-paper text-nile dark:bg-night dark:text-slate-300')}
+              >
+                {ed.name}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-1">
+            <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className="rounded-lg bg-paper px-2.5 py-1 text-xs font-bold disabled:opacity-40 dark:bg-night">ص {Math.max(1, page - 1)}</button>
+            <button disabled={page >= 604} onClick={() => setPage(p => Math.min(604, p + 1))} className="rounded-lg bg-paper px-2.5 py-1 text-xs font-bold disabled:opacity-40 dark:bg-night">ص {Math.min(604, page + 1)}</button>
+          </div>
+        </div>
+        <div className="flex-1 overflow-y-auto space-y-2.5 pr-1">
+          {loadingTafsir ? (
+            <p className="py-8 text-center text-xs text-slate-500">جاري تحميل تفسير الصفحة {page}...</p>
+          ) : tafsirData.length ? (
+            tafsirData.map((item, idx) => (
+              <div key={`${item.sura}_${item.n}_${idx}`} className="rounded-2xl border border-softgray bg-paper p-3 text-xs space-y-1.5 dark:border-night-line dark:bg-night">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-extrabold text-brand-ink dark:text-mint">{item.surahName} · آية {item.n}</span>
+                  <button
+                    type="button"
+                    onClick={() => playSpecificAyah({ sura: item.sura, n: item.n, surah: item.surahName }, idx, 'ayah')}
+                    className="inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1 text-xs font-bold text-white"
+                  >
+                    <Volume2 size={12} /> استمع للآية
+                  </button>
+                </div>
+                {item.uthmani && <p className="text-sm font-bold leading-8 text-nile dark:text-white" style={{ fontFamily: "'Amiri', serif" }}>{item.uthmani}</p>}
+                <p className="leading-6 text-slate-700 dark:text-slate-300">{item.tafsir}</p>
+              </div>
+            ))
+          ) : (
+            <p className="py-6 text-center text-xs text-slate-500">تعذر جلب التفسير حالياً — تأكد من الاتصال بالإنترنت لمرة واحدة ليتم حفظه تلقائياً.</p>
+          )}
+        </div>
+        <p className="text-xs text-slate-400">المصدر: مجمع الملك فهد لطباعة المصحف الشريف عبر AlQuran Cloud API</p>
+      </div>
+    </div>
+  )
+
+  const renderReader = () => {
+    const night = readerNight
+    const sepia = readerMode === 'sepia'
+    const dim = appDark && !night
+    const darkShell = night || appDark
+    const bgClass = darkShell ? 'bg-[#091A1D] text-[#E8F0EE]' : sepia ? 'bg-[#F5E9D3] text-[#2B1E12]' : 'bg-[#FFFDF7] text-[#1A1A1A]'
+    const directCandidates = mushafDirectImageCandidates(page)
+    const activeImgSrc = blobUrl || directCandidates[imgCandidateIdx] || directCandidates[0]
+
+    const startLongPressAyah = (a, idx) => {
+      if (longPressTimerRef.current) clearTimeout(longPressTimerRef.current)
+      longPressTimerRef.current = setTimeout(() => {
+        haptic(20)
+        setPlayMode('page')
+        playSpecificAyah(a, idx)
+      }, 460)
+    }
+    const cancelLongPressAyah = () => {
+      if (longPressTimerRef.current) {
+        clearTimeout(longPressTimerRef.current)
+        longPressTimerRef.current = null
+      }
+    }
+
+    const readerEl = (
+      <div ref={readerDialog} role="dialog" aria-modal="true" aria-label={en?'Mushaf reader':'قارئ المصحف'} tabIndex={-1} className={'fixed inset-0 z-[9999] flex flex-col ' + bgClass} dir="rtl">
+        {readerControls && (
+          <div className={'fixed inset-x-0 top-0 z-20 flex items-center justify-between gap-1.5 border-b px-2.5 py-1.5 text-xs font-bold backdrop-blur-md ' + (darkShell ? 'border-white/10 bg-[#091A1D]/90' : sepia ? 'border-amber-300/70 bg-[#F5E9D3]/90' : 'border-amber-200/70 bg-white/90')}>
+            <button onClick={() => { setReadingOpen(false); stopAudioRef.current?.() }} className={'inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-bold ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-700')}>
+              <ArrowRight size={14} />رجوع
+            </button>
+            <div className="min-w-0 flex-1 text-center truncate px-1">
+              <span className={'text-xs font-extrabold ' + (darkShell ? 'text-mint' : 'text-nile')}>{curSurahName}</span>
+              <span className={'mx-1 text-xs ' + (darkShell ? 'text-white/60' : 'text-slate-500')}>· ص {page} · ج {curJuz}</span>
+            </div>
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setShowAyahOverlay(v => !v)}
+                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-extrabold ' + (showAyahOverlay ? 'border-brand bg-brand text-white' : (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile'))}
+              >
+                {showAyahOverlay ? 'صورة المصحف' : 'آيات الصفحة'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setTafsirOpen(true)}
+                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-extrabold ' + (darkShell ? 'border-mint/30 bg-mint/15 text-mint' : 'border-brand/30 bg-brand/10 text-brand')}
+              ><BookOpen size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> التفسير</button>
+              <button
+                type="button"
+                onClick={cycleReaderMode}
+                aria-label="وضع القراءة"
+                className={'whitespace-nowrap rounded-lg border px-2 py-1 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-slate-700')}
+              >{night ? 'ليلي' : sepia ? 'ورقي' : 'نهاري'}</button>
+              <button type="button" onClick={() => toggleBookmark(page)} aria-label="علامة مرجعية" className={'rounded-lg border p-1 ' + (isBookmarked ? 'border-brass-deep bg-brass-deep/15 text-brass-deep' : (darkShell ? 'border-white/20 bg-white/10 text-white/70' : 'border-amber-200 bg-white text-slate-500'))}>
+                <Bookmark size={13} fill={isBookmarked ? 'currentColor' : 'none'} />
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div
+          onTouchStart={e => { touchXRef.current = e.touches?.[0]?.clientX ?? null }}
+          onTouchEnd={e => {
+            if (touchXRef.current === null) return
+            const dx = (e.changedTouches?.[0]?.clientX ?? touchXRef.current) - touchXRef.current
+            touchXRef.current = null
+            if (dx > 45) setPage(p => Math.min(604, p + 1))
+            else if (dx < -45) setPage(p => Math.max(1, p - 1))
+          }}
+          onClick={() => setReaderControls(v => !v)}
+          className={'flex h-full w-full max-w-full flex-1 items-center justify-center overflow-hidden select-none touch-pan-y transition-all ' + (readerControls ? 'px-2 py-11' : 'px-1 py-1') + ' ' + bgClass}
+        >
+          {loadingPage && !activeImgSrc ? (
+            <div className="text-center space-y-2">
+              <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-brand border-t-transparent" />
+              <p className={'text-xs font-bold ' + (darkShell ? 'text-white/70' : 'text-slate-500')}>جاري تحميل صفحة {page} من مصحف المدينة...</p>
+            </div>
+          ) : !svgFailed && !showAyahOverlay && activeImgSrc ? (
+            <div className={'mx-auto flex h-full w-full max-w-[540px] flex-col items-center justify-between rounded-2xl border p-1.5 sm:p-2.5 shadow-sm ' + (night ? 'border-white/10 bg-[#0D2226]' : dim ? 'border-brass-deep/25 bg-[#E7DCC4]' : sepia ? 'border-amber-700/25 bg-[#FBF3E4]' : 'border-amber-200/80 bg-[#FFFDF9]')}>
+              <div className="relative flex flex-1 min-h-0 w-full items-center justify-center overflow-hidden">
+                <img
+                  src={activeImgSrc}
+                  onTouchStart={() => { if (pageMeta?.ayahs?.[activeAyahIdx]) startLongPressAyah(pageMeta.ayahs[activeAyahIdx], activeAyahIdx) }}
+                  onTouchEnd={cancelLongPressAyah}
+                  onTouchMove={cancelLongPressAyah}
+                  onMouseDown={() => { if (pageMeta?.ayahs?.[activeAyahIdx]) startLongPressAyah(pageMeta.ayahs[activeAyahIdx], activeAyahIdx) }}
+                  onMouseUp={cancelLongPressAyah}
+                  onMouseLeave={cancelLongPressAyah}
+                  onError={() => {
+                    if (blobUrl) {
+                      setBlobUrl(null)
+                      setImgCandidateIdx(0)
+                    } else if (imgCandidateIdx < directCandidates.length - 1) {
+                      setImgCandidateIdx(i => i + 1)
+                    } else {
+                      setSvgFailed(true)
+                    }
+                  }}
+                  alt={`صفحة ${page} من مصحف المدينة`}
+                  draggable={false}
+                  className={'max-h-full max-w-full h-full w-full object-contain mx-auto ' + (night ? 'brightness-95 contrast-125 invert-[0.92] hue-rotate-180' : dim ? 'brightness-[0.84] contrast-[0.94] sepia-[0.18]' : '')}
+                />
+              </div>
+
+            </div>
+          ) : pageMeta?.ayahs?.length ? (
+            <div className={'mx-auto max-h-full overflow-y-auto max-w-xl rounded-2xl border-2 p-4 text-right leading-10 shadow-sm ' + (night ? 'border-mint/30 bg-[#132226]' : dim ? 'border-brass-deep/50 bg-[#E7DCC4]' : 'border-brass-deep/50 bg-[#FFFDF7]')} style={{ fontFamily: "'Amiri', serif" }}>
+              <div className={'mb-2 flex items-center justify-between rounded-xl border px-3 py-1 text-xs font-bold ' + (night ? 'border-mint/20 bg-white/5 text-mint' : dim ? 'border-brass-deep/40 bg-[#EFE3C8] text-nile' : 'border-brass-deep/40 bg-[#FBF6E9] text-nile')}>
+                <span>{curSurahName} (اضغط مطولاً على أي آية لتشغيل تلاوتها)</span>
+                <span>ص {page}</span>
+              </div>
+              <p className={'text-lg leading-[2.3] ' + (night ? 'text-[#E8F0EE]' : 'text-[#1A1A1A]')}>
+                {pageMeta.ayahs.map((a, i) => (
+                  <span
+                    key={i}
+                    onTouchStart={() => startLongPressAyah(a, i)}
+                    onTouchEnd={cancelLongPressAyah}
+                    onTouchMove={cancelLongPressAyah}
+                    onMouseDown={() => startLongPressAyah(a, i)}
+                    onMouseUp={cancelLongPressAyah}
+                    onMouseLeave={cancelLongPressAyah}
+                    onContextMenu={e => { e.preventDefault(); e.stopPropagation(); playSpecificAyah(a, i) }}
+                    className={'cursor-pointer rounded px-0.5 transition-colors ' + (playingAudio && playMode === 'page' && activeAyahIdx === i ? 'bg-brand/20 text-brand font-bold' : '')}
+                  >
+                    {a.t} <span className={'mx-1 inline-flex h-5 w-5 items-center justify-center rounded-full border text-xs font-bold ' + (night ? 'border-mint/40 text-mint' : 'border-brass-deep/50 text-brand')}>{a.n}</span>{' '}
+                  </span>
+                ))}
+              </p>
+            </div>
+          ) : (
+            <div className={'max-w-sm rounded-2xl border p-5 text-center ' + (darkShell ? 'border-white/15 bg-white/5' : 'border-amber-200 bg-white/80')}>
+              <BookOpen size={25} className={'mx-auto ' + (darkShell ? 'text-mint' : 'text-brass-deep')} />
+              <p className={'mt-2 text-sm font-bold ' + (darkShell ? 'text-mint' : 'text-nile')}>تعذر تحميل الصفحة بدون إنترنت</p>
+              <p className={'mt-1 text-xs leading-6 ' + (darkShell ? 'text-white/60' : 'text-slate-500')}>تأكد من الاتصال بالإنترنت أو نزّل الصفحات من قائمة المصحف.</p>
+              <button onClick={e => { e.stopPropagation(); setSvgFailed(false); setImgCandidateIdx(0); setPageRetry(v => v + 1) }} className="mt-3 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white">إعادة المحاولة</button>
+            </div>
+          )}
+        </div>
+
+        {readerControls && (
+          <div className={'fixed inset-x-0 bottom-0 z-20 space-y-1 border-t px-2.5 py-1.5 text-xs backdrop-blur-md ' + (darkShell ? 'border-white/10 bg-[#091A1D]/90 text-white' : 'border-amber-200/70 bg-white/90 text-slate-800')}>
+            {pageMeta?.ayahs?.length > 0 && (
+              <div onClick={e => e.stopPropagation()} className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                <span className={'shrink-0 text-xs font-bold ' + (darkShell ? 'text-mint' : 'text-slate-500')}>تلاوة آية:</span>
+                {pageMeta.ayahs.map((a, idx) => {
+                  const isPlayingThis = playingAudio && playMode === 'page' && activeAyahIdx === idx
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => { haptic(12); setActiveAyahIdx(idx); setPlayMode('page'); playSpecificAyah(a, idx) }}
+                      className={'shrink-0 rounded-full border px-2 py-0.5 text-xs font-extrabold transition ' + (isPlayingThis ? 'border-brand bg-brand text-white' : (darkShell ? 'border-white/15 bg-white/10 text-mint' : 'border-amber-300 bg-amber-50/80 text-nile'))}
+                      title={`تلاوة الآية ${a.n}`}
+                    >
+                      ﴿{a.n}﴾
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+            {pageMeta?.ayahs?.length > 0 && (
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="truncate text-xs font-bold text-brand dark:text-mint">
+                  {playingAudio && curAyahObj ? `يتلو آية ${curAyahObj.n} (${curSurahName})` : 'اختر آية من الصفحة للاستماع المباشر:'}
+                </span>
+                <div className="flex items-center gap-1 shrink-0">
+                  <select
+                    value={activeAyahIdx}
+                    onChange={e => {
+                      const idx = Number(e.target.value) || 0
+                      setActiveAyahIdx(idx)
+                      if (pageMeta?.ayahs?.[idx]) {
+                        setPlayMode('page')
+                        playSpecificAyah(pageMeta.ayahs[idx], idx)
+                      }
+                    }}
+                    className={'rounded-lg border px-2 py-0.5 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-amber-50/70 text-nile')}
+                  >
+                    {pageMeta.ayahs.map((a, idx) => (
+                      <option key={idx} value={idx}>آية {a.n} ({a.surah || curSurahName})</option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => { const next = playMode === 'page' ? 'surah' : 'page'; setPlayMode(next); ls.set('rafeeq_quran_play_mode', next) }}
+                    className={'whitespace-nowrap rounded-lg border px-2 py-0.5 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-white/10 text-mint' : 'border-amber-200 bg-white text-nile')}
+                  >
+                    {playMode === 'page' ? 'تلاوة الصفحة' : 'تلاوة السورة'}
+                  </button>
+                </div>
+              </div>
+            )}
+            <div className="flex items-center justify-between gap-1.5">
+              <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} className={'inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2.5 py-1 font-bold shadow-sm disabled:opacity-40 ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-800')}>
+                <ChevronRight size={13} />السابقة
+              </button>
+              <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5">
+                <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className={'min-w-0 w-full rounded-lg border px-2 py-1 text-xs font-bold ' + (darkShell ? 'border-white/20 bg-[#0D2226] text-white' : 'border-amber-200 bg-white text-slate-800')}>
+                  {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name.replace(/\s*\(.*\)$/, '')}</option>)}
+                </select>
+              </div>
+              <button disabled={page >= 604} onClick={() => setPage(p => Math.min(604, p + 1))} className={'inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2.5 py-1 font-bold shadow-sm disabled:opacity-40 ' + (darkShell ? 'bg-white/10 text-white' : 'bg-slate-100 text-slate-800')}>
+                التالية<ChevronLeft size={13} />
+              </button>
+            </div>
+            <button type="button" onClick={toggleSurahAudio} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-extrabold text-white shadow-sm">
+              {playingAudio ? <Square size={18} fill="currentColor" /> : <Play size={18} />}
+              {playingAudio ? 'إيقاف التلاوة' : 'استماع للتلاوة'}
+            </button>
+          </div>
+        )}
+        {tafsirModal && createPortal(tafsirModal, document.body)}
+
+      </div>
+    )
+    return typeof document !== 'undefined' ? createPortal(readerEl, document.body) : readerEl
+  }
+
+  return <>
+    <MushafOfflineBar lang={lang}/>
+    {audioErr && <p role="status" className="mb-2 text-center text-xs font-bold text-amber-600">{audioErr}</p>}
+    {playingAudio && !readingOpen && (
+      <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+84px)] z-40 flex justify-center px-4">
+        <button type="button" onClick={stopQuranAudio} className="inline-flex items-center gap-2 rounded-full bg-night px-4 py-2 text-xs font-extrabold text-white shadow-lg ring-1 ring-white/10">
+          <Square size={12} fill="currentColor" /> إيقاف التلاوة
+        </button>
+      </div>
+    )}
+    <audio ref={quranAudioRef} preload="none" onEnded={handleAudioEnded} />
+        <audio ref={radioRef} preload="none" onError={() => {
+          if (!radioLoading && radioOn) {
+            setRadioOn(false)
+            syncMediaPlaybackNotif(false)
+            setRadioErr(en ? 'The stream stopped. Try another server.' : 'توقف البث. جرّب سيرفر تاني.')
+          }
+        }} />
+    {readingOpen ? renderReader() : <div className="space-y-4">
+      <SectionSwitch scroll compact label={en?'Worship sections':'أقسام العبادات'} value={sub} onChange={key=>{haptic(6);setSub(key)}}
+        options={ [['prayers','المواقيت'],['quran','المصحف'],['adhkar',en?'Adhkar':'الأذكار'],['radio','الاستماع'],['tasbih','المسبحة']] } />
+
+      {sub === 'quran' && (
+        <div className="space-y-3">
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-xs text-slate-500">{cachedCount === 0 && !dlState.busy ? 'المصحف كامل، أوفلاين بعد أول تحميل' : 'استكمال القراءة والتدبر'}</p>
+                <p className="text-sm font-bold">{readResume ? `كمّل من ${wirdResumeLabel(readResume)}` : 'هتبدأ من الفاتحة'}</p>
+                <p className="mt-0.5 text-xs text-slate-400">{cachedCount > 0 ? `${cachedCount} صفحة محفوظة أوفلاين` : 'حمّل جزءاً للقراءة بدون إنترنت'}</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button onClick={() => { setPage(lastPage); setTafsirOpen(true) }} className="inline-flex items-center gap-1.5 rounded-2xl border border-brand/30 bg-brand/10 px-3 py-2 text-xs font-extrabold text-brand-ink dark:text-mint"><BookOpen size={14} aria-hidden="true"/> التفسير الميسر</button>
+                <button onClick={() => setShowTools(v => !v)} className="rounded-2xl border border-softgray bg-cream px-3 py-2 text-xs font-bold text-ink dark:border-night-line dark:bg-night dark:text-softgray">{showTools ? 'إخفاء الإعدادات' : 'إعدادات والتحميل'}</button>
+                {cachedCount === 0 && !dlState.busy
+                  ? <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl border border-brand/40 bg-white px-5 py-2.5 text-sm font-extrabold text-brand shadow-sm dark:border-mint/30 dark:bg-night dark:text-mint">{readResume ? 'كمّل من هنا' : 'افتح المصحف'}</button>
+                  : <button onClick={() => openPageFullScreen(lastPage)} className="rounded-2xl bg-brand px-5 py-2.5 text-sm font-extrabold text-white shadow-sm">{readResume ? 'كمّل من هنا' : 'افتح المصحف'}</button>}
+              </div>
+            </div>
+            {cachedCount === 0 && !dlState.busy && (
+              <>
+                <p className="mt-2 text-xs leading-5 text-slate-400">حمّل الـ604 صفحة مرة واحدة (يُفضل على واي فاي) واقرأ بعدها من غير نت. لو التحميل اتقطع، دوس نفس الزرار وهيكمّل من حيث وقف — المحفوظ مش بيضيع.</p>
+                <button onClick={() => startDownload(1, 604)} className="mt-2.5 inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-extrabold text-white"><Download size={14} aria-hidden="true"/> تحميل المصحف كاملاً</button>
+              </>
+            )}
+            <MushafLinkNote lang={lang} show={mushafLinkNoteShown({ known: linkKnown, cachedPages: cachedCount, busy: dlState.busy })} />
+            <p className="mt-2 text-xs leading-5 text-slate-400">المصدر: مصحف المدينة المنورة برسم عثماني وتلاوة آية بآية من الصفحة الحالية + التفسير الميسر والجلالين.</p>
+            {showTools && <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-softgray pt-3 dark:border-night-line">
+              <select value={reciter} onChange={e => { setReciter(e.target.value); ls.set('rafeeq_reciter', e.target.value) }} className="flex-1 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
+                {RECITERS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
+              </select>
+              <input value={jumpInput} onChange={e => setJumpInput(e.target.value)} type="number" min="1" max="604" placeholder="صفحة 1-604" className="w-24 rounded-xl border border-slate-200 bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night" />
+              <button onClick={() => { const n = Number(jumpInput); if (n >= 1 && n <= 604) { setJumpInput(''); openPageFullScreen(n) } }} className="rounded-xl bg-navy px-3 py-2 text-xs font-bold text-white">فتح</button>
+            </div>}
+          </div>
+
+          {showTools && <div className="rounded-3xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-xs font-bold">التحميل مرة واحدة للقراءة بدون إنترنت — لو اتقطع يكمّل من حيث وقف</span>
+              <span className="text-xs font-bold text-emerald">{cachedCount} / 604 صفحة محفوظة</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <select value={juzPick} onChange={e => setJuzPick(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2.5 py-2 text-xs dark:border-night-line dark:bg-night">
+                {JUZ_START_PAGES.map((_, idx) => <option key={idx + 1} value={idx + 1}>الجزء {idx + 1}</option>)}
+              </select>
+              <button
+                disabled={dlState.busy}
+                onClick={() => {
+                  const start = JUZ_START_PAGES[juzPick - 1]
+                  const end = juzPick < 30 ? JUZ_START_PAGES[juzPick] - 1 : 604
+                  startDownload(start, end)
+                }}
+                className="inline-flex items-center gap-1 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white disabled:opacity-50"
+              >
+                <Download size={13} /> تحميل الجزء
+              </button>
+              <button disabled={dlState.busy} onClick={() => startDownload(1, 604)} className="rounded-xl bg-navy px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
+                تحميل المصحف كاملاً
+              </button>
+              {dlState.busy && (
+                <button onClick={() => stopMushafRun()} className="rounded-xl bg-coral px-3 py-2 text-xs font-bold text-white">إيقاف</button>
+              )}
+              {cachedCount > 0 && !dlState.busy && (
+                <button onClick={() => clearMushafCache().then(() => setCachedCount(0))} className="rounded-xl bg-softgray p-2 text-slate-600 dark:bg-night-line dark:text-softgray" aria-label="مسح الكاش"><Trash2 size={14} /></button>
+              )}
+            </div>
+            {dlState.total > 0 && !runAuto && (
+              <div className="mt-2.5 space-y-1">
+                <div className="h-2 overflow-hidden rounded-full bg-softgray dark:bg-night">
+                  <div className="h-full bg-brand transition-all" style={{ width: `${Math.round((dlState.done / dlState.total) * 100)}%` }} />
+                </div>
+                <p className="text-xs text-slate-500">تم تحميل {dlState.done} من {dlState.total} صفحة {dlState.failed ? `(تعذر ${dlState.failed})` : ''}</p>
+              </div>
+            )}
+          </div>}
+
+          {!!bookmarks.length && (
+            <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-white p-3 shadow-sm dark:bg-night-2">
+              <span className="text-xs font-bold text-gold">علامات مرجعية:</span>
+              {bookmarks.map(p => (
+                <button key={p} onClick={() => openPageFullScreen(p)} className="rounded-lg bg-gold/15 px-2.5 py-1 text-xs font-bold text-gold">صفحة {p}</button>
+              ))}
+            </div>
+          )}
+
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+            <h3 className="text-xs font-extrabold text-nile dark:text-white">انتقال سريع للسورة أو الجزء أو الصفحة</h3>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <select onChange={e => { const p = Number(e.target.value); if (p) openPageFullScreen(p) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-night-line dark:bg-night">
+                <option value="" disabled>اختر السورة للفتح مباشرة...</option>
+                {SURAHS.map(s => <option key={s[0]} value={SURAH_START_PAGES[s[0] - 1] || 1}>{s[0]}. {s[1]} ({s[3]} · ص {SURAH_START_PAGES[s[0] - 1] || 1})</option>)}
+              </select>
+              <select onChange={e => { const j = Number(e.target.value); if (j) openPageFullScreen(JUZ_START_PAGES[j - 1]) }} defaultValue="" className="rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-xs font-bold dark:border-night-line dark:bg-night">
+                <option value="" disabled>اختر الجزء (1 – 30)...</option>
+                {JUZ_START_PAGES.map((p, idx) => <option key={idx} value={idx + 1}>الجزء {idx + 1} (ص {p})</option>)}
+              </select>
+            </div>
+            <div className="rf-field flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night">
+              <Search size={15} className="text-slate-400" />
+              <input value={searchQ} onChange={e => setSearchQ(e.target.value)} placeholder="أو ابحث باسم السورة..." className="w-full bg-transparent text-xs outline-none" />
+            </div>
+            {searchQ.trim() && (
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {filteredSurahs.map(s => (
+                  <button key={s[0]} onClick={() => openPageFullScreen(SURAH_START_PAGES[s[0] - 1] || 1)} className="flex items-center justify-between rounded-2xl border border-softgray bg-cream px-3 py-2.5 text-right text-xs font-bold hover:border-emerald/40 dark:border-night-line dark:bg-night">
+                    <span>{s[0]}. {s[1]}</span>
+                    <span className="text-xs text-slate-500">ص {SURAH_START_PAGES[s[0] - 1] || 1}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          {tafsirModal && createPortal(tafsirModal, document.body)}
+
+        </div>
+      )}
+
+      {sub === 'prayers' && (
+        <div className="space-y-3">
+          {prayerProg && (
+            <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
+              {prayerProg && (
+                <div>
+                  <div className="flex items-center justify-between text-xs font-extrabold">
+                    <span className="min-w-0 truncate">الصلاة الجاية: {prayerProg.nextLabel}</span>
+                    <span className={'shrink-0 whitespace-nowrap tabular-nums '+(prayerProg.minsLeft <= 15 ? 'font-bold text-amber-700 dark:text-amber-300' : '')} style={prayerProg.minsLeft <= 15 ? undefined : { color: 'rgb(var(--rf-brand-text))' }}>{remainingAr(prayerProg.minsLeft)}</span>
+                  </div>
+                  <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-night">
+                    <div className="h-full rounded-full transition-all duration-500" style={{ width: `${prayerProg.pct}%`, backgroundColor: prayerProg.minsLeft <= 15 ? '#D9A93E' : 'rgb(var(--c-brand))' }} />
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+            <div className="mb-3 flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="flex items-center gap-2 font-bold"><Clock size={18} className="text-emerald" />مواقيت الصلاة</h3>
+              </div>
+              <div className="flex min-w-0 max-w-[62%] shrink flex-col gap-1">
+                <label htmlFor="rfq-prayer-country" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">الدولة</label>
+                <input type="search" value={countryQ} onChange={e=>setCountryQ(e.target.value)} placeholder="دوّر على الدولة" aria-label="بحث في الدول" className="w-full min-w-0 rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night" />
+                <select id="rfq-prayer-country" aria-label="دولة مواقيت الصلاة" value={shownCountry} onChange={e => {
+                  const value = e.target.value
+                  setCountry(value)
+                  setCountryCity(''); ls.set('rafeeq_prayer_country_city', '')
+                  if (value) { ls.set('rafeeq_prayer_country', value); ls.set('rafeeq_prayer_city_mode', 'country'); setCity('') }
+                  else { ls.set('rafeeq_prayer_country', ''); ls.set('rafeeq_prayer_city_mode', 'auto') }
+                }} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                  <option value="">حسب موقعي</option>
+                  <option value="EG">مصر (محافظات ومدن)</option>
+                  <optgroup label="دول أخرى">
+                    {PRAYER_COUNTRIES.filter(c => c.code !== 'EG' && (wordsMatch(c.name, countryQ) || c.code === shownCountry)).map(c => (
+                      <option key={c.code} value={c.code}>{c.name}</option>
+                    ))}
+                  </optgroup>
+                </select>
+                {countryQ.trim() && PRAYER_COUNTRIES.filter(c => c.code !== 'EG' && wordsMatch(c.name, countryQ)).length === 0 && (
+                  <p role="status" className="mt-1 text-xs font-semibold text-slate-500 dark:text-slate-400">مفيش دولة بالاسم ده. جرّب حروف أقل.</p>
+                )}
+                {shownCountry && shownCountry !== 'EG' && prayerCountryCities(shownCountry).length > 0 && (
+                  <>
+                    <label htmlFor="rfq-prayer-country-city" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>
+                    <select id="rfq-prayer-country-city" aria-label="مدينة مواقيت الصلاة جوه الدولة" value={shownCountryCity} onChange={e => {const value=e.target.value;setCountryCity(value);ls.set('rafeeq_prayer_country_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                      <option value="">{PRAYER_COUNTRIES.find(c => c.code === shownCountry)?.city || ''}</option>
+                      {prayerCountryCities(shownCountry).map(c => (
+                        <option key={c.ar} value={c.ar}>{c.ar}</option>
+                      ))}
+                    </select>
+                  </>
+                )}
+                {shownCountry && shownCountry !== 'EG' && prayerCountryCities(shownCountry).length === 0 && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">البلد دي معروضة بمدينتها الأكبر، مفيش قايمة مدن ليها.</p>
+                )}
+                {(!shownCountry || shownCountry === 'EG') && (
+                  <>
+                    <label htmlFor="rfq-prayer-gov" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">المحافظة</label>
+                    <select id="rfq-prayer-gov" aria-label="مدينة مواقيت الصلاة" value={shownCountry && shownCountry !== 'EG' ? '' : cityGov} onChange={e => {const value=e.target.value;setCountry('');ls.set('rafeeq_prayer_country','');setCity(value);ls.set('rafeeq_prayer_city_mode',value?'manual':'auto');if(value)ls.set('rafeeq_prayer_city',value)}} className="w-full min-w-0 truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                      <option value="">{usingFallbackLocation(prayers, country, city) ? `${prayers.gov || 'القاهرة'} (افتراضي)` : 'حسب موقعي'}</option>
+                      {PRAYER_CITIES.map(([v, l]) => (
+                        <option key={v} value={v}>{l}</option>
+                      ))}
+                    </select>
+                  </>
+                )}
+              </div>
+            </div>
+            {cityTowns.length > 0 && (
+              <div className="mb-2 flex flex-col gap-1">
+                <label htmlFor="rfq-prayer-town" className="text-[13px] font-bold text-slate-500 dark:text-slate-400">المدينة</label>
+                <select id="rfq-prayer-town" aria-label="مدينة المواقيت جوه المحافظة" value={prayerTownGov(city)?city:''} onChange={e => {const value=e.target.value||cityGov;setCity(value);ls.set('rafeeq_prayer_city_mode','manual');ls.set('rafeeq_prayer_city',value)}} className="w-full truncate rounded-xl border border-softgray bg-cream px-2.5 py-1.5 text-xs dark:border-night-line dark:bg-night">
+                  <option value="">{prayerCityLabel(cityGov)}</option>
+                  {cityTowns.map(([v, l]) => (
+                    <option key={v} value={v}>{l}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+            {prayers?.gov&&!(city===''&&!prayers?.locationIsGps)&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov}</p>}
+            <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {methodPhrase}</p>
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {fallbackPlace}{zoneHint}، ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
+            {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<div role="alert" data-testid="prayer-gps-fallback" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><p className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مش متاحة، فبنعرض مواقيت {fallbackPlace}{zoneHint}.</p><button type="button" onClick={useMyLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">استخدم موقعي الحالي</button></div>}
+            {city!==''&&prayers&&!prayers.locationIsGps&&locPerm!=='granted'&&!gpsPromptOff&&<div data-testid="prayer-switch-to-gps" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><div className="flex items-start justify-between gap-2"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">المواقيت على {prayers.gov||prayerCityLabel(city)||countryCity}. تحب تخلّيها حسب موقعك؟</p><button type="button" aria-label="إغلاق" onClick={dismissGpsPrompt} className="shrink-0 rounded-full p-1 text-amber-700 dark:text-amber-300"><X size={15}/></button></div><button type="button" onClick={switchToGps} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()&&locPerm==='denied'?'افتح الإعدادات وفعّل الموقع':'حسب موقعي'}</button></div>}
+            {notifPerm==='denied'&&<div data-testid="prayer-notif-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">الإشعارات مقفولة، فتنبيه الأذان ومواقيت الصلاة مش هيوصلك.</p><button type="button" onClick={grantNotifications} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الإشعارات':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالإشعارات، وبعدين اضغط الزرار ده تاني.</p>}</div>}
+            {gpsEnableError&&<p role="alert" className="mb-2 text-xs text-red-700">{gpsEnableError}</p>}
+            {prayerMigrationError&&<p role="alert" className="mb-2 text-xs text-red-700">تعذر إلغاء تنبيهات الموقع القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وجرّب التحديث تاني.</p>}
+            {prayerError&&<p className="mb-2 text-xs" role="status">المواقيت محتاجة نت عشان تتحمّل. وصّل النت وافتح رافِق مرة واحدة وهتتحمّل لوحدها. <button type="button" onClick={()=>setPrayerResume(n=>n+1)} className="font-bold text-brand underline">جرّب تاني</button></p>}
+            {loadingPrayers && !prayers && <p className="text-sm text-slate-500">جاري تحديث المواقيت...</p>}
+            {prayerToday?.timings && (
+              <div className="space-y-2">
+                {prayerToday.hijri && <p className="text-xs text-slate-500 dark:text-slate-400">{hijriApiToWords(prayerToday.hijri)} · {/^\d{4}-\d{2}-\d{2}$/.test(prayerToday.dateKey||'')?new Date(prayerToday.dateKey+'T12:00:00Z').toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):prayerToday.date}</p>}
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {prayerNames.map(([k, label]) => (
+                    <div key={k} className={'flex items-center justify-between rounded-2xl px-3 py-2.5 text-xs ' + (nextPrayer?.dateKey === prayerToday.dateKey && nextPrayer?.key === k ? 'border border-brand/40 bg-mint-wash dark:bg-brand/20' : 'bg-cream dark:bg-night')}>
+                      <span className="font-bold">{label}</span>
+                      <span className="font-bold text-brand dark:text-mint" dir="ltr">{formatPrayerTime(prayerToday.timings[k],lang)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            <details data-testid="prayer-travel-note" className="mt-3 rounded-xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
+              <summary className="cursor-pointer font-bold text-nile dark:text-white">الصلاة في السفر</summary>
+              <p>المواقيت دي محسوبة على: {prayers?.gov||prayerCityLabel(city)||'موقعك'} · {prayers?.timezone?(prayers.timezone==='Africa/Cairo'?'توقيت مصر (Africa/Cairo)':prayers.timezone):deviceTimeZone()}. {zoneCountry&&!country?'المدينة دي جاية من توقيت الموبايل مش من موقعك. لو مش مكانك، اسمح بصلاحية الموقع أو اختار مدينتك من القايمة فوق.':'لو انت مش في مصر، اختار «حسب موقعي» من القايمة فوق واسمح بصلاحية الموقع، والمواقيت هتتظبط على مكانك الحالي حسب طريقة البلد اللي انت فيها.'}</p>
+              <a href="https://www.dar-alifta.org/ar/articles/details/4085/" target="_blank" rel="noreferrer" className="font-bold text-brand underline dark:text-mint">إرشادات دار الإفتاء للصلاة في السفر</a>
+            </details>
+            <details className="mt-3 text-xs text-slate-600 dark:text-slate-300"><summary className="cursor-pointer font-bold">مصدر المواقيت</summary><p className="mt-2">AlAdhan · طريقة {methodPhrase}. قارن المواقيت بأذان مسجدك المحلي.</p><p className="mt-2" data-testid="prayer-single-method">كل المواقيت الخمسة محسوبة بطريقة واحدة للبلد اللي انت فيه، والعصر مش محسوب بطريقة مختلفة عن الفجر والظهر والمغرب والعشاء.</p>{prayerCityNameNote(country)&&<p className="mt-2" data-testid="prayer-city-name-note">{prayerCityNameNote(country)}</p>}</details>
+          </div>
+          {fasting && (
+            <div className="rounded-3xl border border-amber-300/60 bg-amber-50 p-4 text-xs dark:border-amber-700/50 dark:bg-amber-950/30">
+              <p className="flex items-center gap-1.5 font-extrabold text-amber-900 dark:text-amber-200"><Sparkles size={15} />{fasting.title}</p>
+              <p className="mt-1 text-amber-800 dark:text-amber-300">{fasting.detail}</p>
+            </div>
+          )}
+
+          <div>
+            <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
+              <div className="flex items-center justify-between">
+                <p className="flex items-center gap-1.5 font-extrabold text-nile dark:text-white"><BookOpen size={16} aria-hidden="true"/>منظم ختمة القرآن</p>
+                <select value={khatmahDays} onChange={e=>{const d=Number(e.target.value)||30;setKhatmahDays(d);ls.set('rfq_khatmah_days',d)}} className="rounded-lg border border-line bg-paper px-2 py-0.5 text-xs font-bold dark:border-night-line dark:bg-night">
+                  <option value={15}>ختمة 15 يوماً</option>
+                  <option value={30}>ختمة 30 يوماً</option>
+                  <option value={60}>ختمة 60 يوماً</option>
+                </select>
+              </div>
+              <p className="text-slate-600 dark:text-slate-300">الورد اليومي: <strong className="text-brand">{Math.ceil(604/khatmahDays)} صفحة يومياً</strong> (حوالي {Math.ceil(Math.ceil(604/khatmahDays)/5)} صفحات بعد كل صلاة).</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">تقدمك الحالي: صفحة {lastPage} من 604 ({Math.round((lastPage/604)*100)}%).</p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <button type="button" aria-pressed={!!khatmahDone[khatmaDay]} onClick={toggleKhatmahToday} className="rf-tap rounded-xl border border-brand/30 px-3 py-2 text-xs font-extrabold text-brand aria-pressed:bg-brand aria-pressed:text-white dark:text-mint">{khatmahDone[khatmaDay] ? '✓ خلّصت ورد النهاردة' : 'علّم إني خلّصت ورد النهاردة'}</button>
+                {khatmahStreak > 0 && <span className="text-xs font-bold text-slate-600 dark:text-slate-300">{khatmahStreak} {khatmahStreak === 1 ? 'يوم' : 'أيام'} ورا بعض</span>}
+              </div>
+              <label className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">تذكير يومي اختياري
+                <span className="relative inline-block min-w-[7rem]">
+                  <input type="time" aria-label="وقت التذكير اليومي" value={khatmahRemind} onChange={e => setKhatmahReminder(e.target.value)} className={"w-full rounded-lg border border-line bg-paper px-2 py-1 dark:border-night-line dark:bg-night" + (khatmahRemind ? "" : " [&::-webkit-datetime-edit]:opacity-0 [&::-webkit-calendar-picker-indicator]:opacity-0 text-transparent")} dir="ltr" />
+                  {!khatmahRemind && <span data-testid="khatmah-time-hint" className="pointer-events-none absolute inset-0 grid place-items-center text-xs font-semibold text-slate-500 dark:text-slate-400">اضغط لتحديد الوقت</span>}
+                </span>
+                {khatmahRemind && <button type="button" onClick={() => setKhatmahReminder('')} className="font-bold text-brand underline dark:text-mint">إلغاء</button>}
+              </label>
+              {khatmahNote && <p role="status" className="text-xs text-slate-500">{khatmahNote}</p>}
+            </div>
+          </div>
+
+          <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+            <div className="flex items-center justify-between">
+              <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">متابعة صلوات اليوم</h3>
+              <span role="status" aria-live="polite" className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">
+                {fardNames.filter(([k]) => !!todayPrayers[k]).length} / 5 فروض
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-1 min-[400px]:grid-cols-5">
+              {fardNames.map(([k, label]) => {
+                const done = !!todayPrayers[k]
+                return (
+                  <button key={k} type="button" aria-pressed={done} onClick={(e) => { motion.done(e.currentTarget, { haptic: false }); togglePrayerDone(k) }} className={'flex flex-col items-center gap-1 rounded-2xl border px-0.5 py-2 text-xs font-bold whitespace-nowrap transition-all active:scale-95 ' + (done ? 'border-brand bg-brand text-white' : 'border-softgray bg-cream text-slate-600 dark:border-night-line dark:bg-night dark:text-slate-300')}>
+                    {done ? <CheckCircle2 size={16} /> : <Circle size={16} />}
+                    <span>{label}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <details data-testid="prayer-month-log">
+              <summary className="cursor-pointer text-xs font-bold text-slate-500">سجل الشهر الحالي</summary>
+              <div className="mt-2 grid grid-cols-7 gap-1 text-center text-xs">
+                {Array.from({ length: cal.startWeekday }).map((_, i) => <span key={'e' + i} />)}
+                {cal.cells.map(c => (
+                  <div key={c.key} title={`${c.key}: ${c.done}/5`} className={'rounded-lg py-1 font-bold ' + (c.done === 5 ? 'bg-brand text-white' : c.done > 0 ? 'bg-mint text-nile dark:bg-brand/35 dark:text-mint' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-400')}>
+                    {c.day}
+                  </div>
+                ))}
+              </div>
+            </details>
+          </div>
+          <QiblaCard coordTag={qiblaTag || prayers?.qiblaCoordTag || prayers?.coordTag || ''} city={city} country={country} lang={lang} />
+        </div>
+      )}
+
+      {sub === 'adhkar' && (
+        <div className="space-y-3">
+          <div className="rounded-3xl bg-white p-3.5 shadow-sm dark:bg-night-2 space-y-2.5">
+            <div className="rf-field flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night">
+              <Search size={15} className="text-slate-400" />
+              <input type="search" aria-label="ابحث في الأذكار" value={dhikrQ} onChange={e => setDhikrQ(e.target.value)} placeholder="ابحث في الأذكار…" className="w-full bg-transparent text-sm outline-none" />
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {allAdhkarCats.map(c => (
+                <button key={c} type="button" aria-pressed={!dhikrQ && dhikrCat === c} onClick={() => { haptic(6); setDhikrCat(c); setDhikrQ('') }} className={'min-h-11 rounded-xl px-3 text-xs font-bold transition-colors ' + (!dhikrQ && dhikrCat === c ? 'bg-nile text-white dark:bg-brand' : 'bg-cream text-slate-600 dark:bg-night dark:text-slate-300')}>
+                  {c}
+                </button>
+              ))}
+            </div>
+            <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">كل ذكر هنا مصدره معه، ولم يُدرج إلا ما صحّ أو حَسُن.</p>
+          </div>
+
+          {catCompleted && (
+            <div role="status" className="rf-result-enter rounded-xl border border-emerald-300 bg-emerald-50 p-3 dark:border-emerald-800 dark:bg-emerald-950/40">
+              <p className="text-sm font-bold text-emerald-800 dark:text-mint">خلصت «{dhikrCat}» النهارده. تقبّل الله.</p>
+            </div>
+          )}
+
+          <p data-testid="adhkar-category" className="px-1 text-xs font-bold text-brand">{dhikrQ ? 'نتائج البحث في كل التصنيفات' : dhikrCat}</p>
+          {!filteredAdhkar.length&&<p role="status" className="px-1 text-sm text-slate-600 dark:text-slate-300">مفيش أذكار مطابقة. جرّب كلمة تانية.</p>}
+
+          {filteredAdhkar.map(item => {
+            const rem = dhikrCounts[item.id] ?? item.count
+            return (
+              <div key={item.id} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+                <div className="mb-1.5 flex items-center justify-end gap-2 text-xs text-slate-500">
+                  <span>{item.ref}</span>
+                </div>
+                <p className="mb-3 text-sm leading-8">{item.text}</p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <button type="button" disabled={rem === 0} onClick={() => { haptic(8); setDhikrCounts(c => ({ ...c, [item.id]: Math.max(0, (c[item.id] ?? item.count) - 1) })) }} className={'min-h-11 rounded-xl px-4 py-1.5 text-xs font-bold text-white transition-transform active:scale-95 ' + (rem === 0 ? 'bg-slate-600' : 'bg-brand')}>
+                      {rem === 0 ? <span className="inline-flex items-center gap-1"><Check size={13} />تم</span> : `عدّ مرة · فاضل ${rem}`}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        haptic(8)
+                        try {
+                          const blob = await generateDhikrCardPng({ cat: item.cat, text: item.text, ref: item.ref, count: item.count })
+                          await shareOrDownloadPngBlob(blob, `rafeeq-dhikr-${item.id}.png`, `${item.cat} — تطبيق رفيق`)
+                        } catch {}
+                      }}
+                      className="rounded-xl border border-brand/25 bg-mint-wash/70 px-2.5 py-1.5 text-xs font-extrabold text-brand dark:bg-brand/15 dark:text-mint"
+                    >
+                      <Camera size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> بطاقة الذكر (صورة)
+                    </button>
+                  </div>
+                  <button type="button" disabled={rem === item.count} onClick={() => setDhikrCounts(c => ({ ...c, [item.id]: item.count }))} className="grid h-11 w-11 place-items-center rounded-xl text-slate-600 disabled:opacity-40 dark:text-slate-300" aria-label="ابدأ العد من جديد"><RotateCcw size={16} /></button>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {sub === 'tasbih' && (
+        <div className="space-y-3">
+          <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 flex flex-col items-center gap-3 text-center">
+            <div className="flex w-full items-center justify-between">
+              <span className="text-xs font-bold text-slate-500">المسبحة الإلكترونية</span>
+              <div className="flex items-center gap-1.5">
+                <select value={tasbeehTarget} onChange={e => setTasbeehTarget(Number(e.target.value))} className="rounded-xl border border-softgray bg-cream px-2 py-1 text-xs dark:border-night-line dark:bg-night">
+                  <option value={33}>هدف 33</option>
+                  <option value={100}>هدف 100</option>
+                  <option value={1000}>هدف 1000</option>
+                </select>
+                <button onClick={() => { setTasbeeh(0); ls.set('rfq_tasbeeh_count', 0) }} className="rounded-xl bg-slate-100 p-1.5 text-slate-500 dark:bg-night" aria-label="تصفير"><RotateCcw size={14} /></button>
+              </div>
+            </div>
+            {(()=>{const pct=Math.max(0,Math.min(100,Math.round(((Number(tasbeeh)||0)/Math.max(1,Number(tasbeehTarget)||33))*100)))
+              return <button onClick={bumpTasbeeh} aria-label={`المسبحة: ${tasbeeh} من ${tasbeehTarget}`} className="mt-8 mb-4 grid h-44 w-44 place-items-center rounded-full p-1.5 shadow-lg transition-transform active:scale-95" style={{background:`conic-gradient(rgb(var(--c-brand)) ${pct}%, rgb(var(--c-line)) ${pct}% 100%)`}}>
+                <span className="grid h-full w-full place-items-center rounded-full bg-brand text-white">
+                  <span>
+                    <span className="block text-4xl font-extrabold leading-none tabular-nums">{tasbeeh}</span>
+                    <span className="mt-1 block text-xs font-bold text-mint">الهدف {tasbeehTarget}</span>
+                    <span className="mt-1 block text-xs font-bold text-mint">اضغط للتسبيح</span>
+                  </span>
+                </span>
+              </button>})()}
+          </div>
+        </div>
+      )}
+
+      {sub === 'radio' && <SurahPlayer lang={lang}/>}
+      {sub === 'radio' && (
+        <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-4 text-center">
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/20">
+            <Radio size={28} className={radioOn ? 'animate-pulse' : ''} />
+          </div>
+          <div>
+            <h3 className="text-base font-extrabold">إذاعة القرآن الكريم من القاهرة</h3>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">بث صوتي مباشر.</p>
+          </div>
+          <button type="button" onClick={() => toggleRadio(null)} className={'inline-flex items-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white transition-all active:scale-95 ' + (radioOn ? 'bg-amber-600' : 'bg-brand')}>
+            {radioLoading ? (en?'Starting… may take a moment · tap to cancel':'جاري التشغيل… قد ياخد لحظات · اضغط للإلغاء') : radioOn ? <><Volume2 size={18} aria-hidden="true" />{en?'Pause radio':'إيقاف مؤقت'}</> : <><VolumeX size={18} aria-hidden="true" />{en?'Play live radio':'تشغيل البث المباشر'}</>}
+          </button>
+          <button type="button" disabled={radioLoading} onClick={() => { const next = radioIdx + 1; setRadioIdx(next); toggleRadio(next) }} className="rounded-2xl bg-paper px-4 py-2 text-xs font-bold text-nile dark:bg-night dark:text-mint">{en ? 'Switch Server' : 'تبديل السيرفر'}</button>
+          {radioErr && !radioOn && !radioLoading && <p role="status" className="text-xs font-semibold text-rose-600">{radioErr}</p>}
+        </div>
+      )}
+    </div>}
+  </>
+}
+
+
+function SurahPlayer({lang='ar'}){ const en=lang==='en';
+  const [rec,setRec]=useState(()=>ls.get('rafeeq_listen_reciter')||RECITERS[0].id)
+  const [sura,setSura]=useState(()=>Number(ls.get('rafeeq_listen_surah'))||1)
+  const [err,setErr]=useState('')
+  // The playing state is the shared player's, not this screen's: a recitation started here keeps playing
+  // after leaving the screen, and one started in the mushaf shows as playing when the person comes back.
+  const [on,setOn]=useState(()=>{const st=playerState();return !!st.playing&&st.source==='listen'})
+  useEffect(()=>subscribePlayer(st=>setOn(!!st.playing&&st.source==='listen')),[])
+  const goRef=useRef(null)
+  const urlsFor=(r,n)=>surahAudioUrls(r,n)
+  const go=async (n,r=rec)=>{
+    window.dispatchEvent(new Event('rfq_stop_radio'))
+    const nm=(SURAHS.find(x=>x[0]===n)||[n,'سورة'])[1]
+    const art=(RECITERS.find(x=>x.id===r)||{}).name||'تطبيق رفيق'
+    setErr('');setSura(n);ls.set('rafeeq_listen_surah',String(n));ls.set('rafeeq_listen_reciter',r)
+    const ok=await playRecitation({
+      url:urlsFor(r,n)[0],
+      alternatives:urlsFor(r,n).slice(1),
+      title:'سورة '+nm,
+      artist:art,
+      source:'listen',
+      meta:{surah:n,reciter:r},
+      // The surahs from this one on, wrapping at the end: the service advances through them with the screen off.
+      queue:surahQueue(n,r),
+      onEnded:()=>{const cur=Number(n)||1;goRef.current?.(cur<114?cur+1:1,r)},
+      onTrack:({index})=>{ if(index<=0)return; const k=((n-1+index)%114)+1; setSura(k); ls.set('rafeeq_listen_surah',String(k)) }
+    })
+    if(!ok)setErr('تعذر تشغيل التلاوة. تأكد من الإنترنت وجرّب مرة تانية.')
+  }
+  goRef.current=go
+  const stop=()=>stopRecitation()
+  return <div className="mb-3 rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-3 text-center">
+    <h3 className="text-base font-extrabold">{en ? 'Listen to Quran Recitations' : 'استماع للقرآن بدون فتح المصحف'}</h3>
+    <p className="text-xs text-slate-500 dark:text-slate-400">اختر القارئ والسورة، وتنتقل للسورة التالية تلقائياً.</p>
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+      <select value={rec} onChange={e=>{setRec(e.target.value);if(on)go(sura,e.target.value);else ls.set('rafeeq_listen_reciter',e.target.value)}} className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
+        {RECITERS.map(r=><option key={r.id} value={r.id}>{r.name}</option>)}
+      </select>
+      <select value={sura} onChange={e=>{const n=Number(e.target.value);if(on)go(n);else{setSura(n);ls.set('rafeeq_listen_surah',String(n))}}} className="rounded-xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
+        {SURAHS.map(x=><option key={x[0]} value={x[0]}>{x[0]}. {x[1]}</option>)}
+      </select>
+    </div>
+    <div className="flex items-center justify-center gap-2">
+      <button type="button" onClick={()=>go(sura>1?sura-1:114)} className="rounded-xl bg-paper px-3 py-2 text-xs font-bold dark:bg-night">{en ? 'Prev' : 'السابقة'}</button>
+      <button type="button" onClick={()=>on?stop():go(sura)} className="rounded-2xl bg-brand px-6 py-2.5 text-sm font-bold text-white">{on?(en?'Stop':'إيقاف'):(en?'Play':'تشغيل')}</button>
+      <button type="button" onClick={()=>go(sura<114?sura+1:1)} className="rounded-xl bg-paper px-3 py-2 text-xs font-bold dark:bg-night">{en ? 'Next' : 'التالية'}</button>
+    </div>
+    {err&&<p className="text-xs font-semibold text-rose-600">{err}</p>}
+  </div>
+}
+

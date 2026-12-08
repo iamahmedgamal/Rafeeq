@@ -1,0 +1,144 @@
+import { validStoredFxSnapshot } from '../src/utils/fxSnapshot.js'
+import { normalizeGenehFx, GENEH_CODES } from '../src/utils/genehFx.js'
+import { fromFsDoc, getGoogleAccessToken, getServiceAccount, partialUpdateWrite, verifyUserToken } from './_firebaseAdmin.js'
+
+export const FX_REFRESH_MS = 60 * 60 * 1000
+export const FX_MONTHLY_CAP = 4500 // Each reserved bundle uses six calls; hourly demand stays below1000/day.
+const FUTURE = 5 * 60 * 1000
+const PROVIDER_URL = 'https://api.geneh.app/v1/rates/'
+let memory = null
+let pending = null
+
+export const validStoredFx = (value, now) => value?.source === 'geneh.app' && validStoredFxSnapshot(value, now)
+
+export function fxRefreshDecision(state, now) {
+  if (!Number.isFinite(now) || now <= 0) return { allow: false, reason: 'clock' }
+  const month = new Date(now).toISOString().slice(0, 7)
+  if (state?.month && (typeof state.month !== 'string' || state.month > month)) return { allow: false, reason: 'clock' }
+  if (state?.lastAttemptMs !== undefined && (!Number.isFinite(state.lastAttemptMs) || state.lastAttemptMs > now + FUTURE)) return { allow: false, reason: 'clock' }
+  const used = state?.month === month ? state.attempts : 0
+  if (!Number.isInteger(used) || used < 0 || used >= FX_MONTHLY_CAP) return { allow: false, reason: 'quota' }
+  const next = Math.max((state?.lastAttemptMs || 0) + FX_REFRESH_MS, Number.isFinite(state?.retryAtMs) ? state.retryAtMs : 0)
+  if (now < next) return { allow: false, reason: 'waiting', retryAtMs: next }
+  return { allow: true, month, attempts: used + 1, lastAttemptMs: now, retryAtMs: now + FX_REFRESH_MS }
+}
+
+function response(snapshot, stale, reason, retryAtMs, now, detail) {
+  const safe = validStoredFx(snapshot, now) ? snapshot : null
+  // providerUpdatedAt is the provider's own timestamp (CBE rates can sit unchanged for days);
+  // fetchedAt is when OUR last successful refresh ran. UIs must key staleness off fetchedAt only.
+  return { snapshot: safe, stale: Boolean(stale), reason, retryAtMs: Number.isFinite(retryAtMs) ? retryAtMs : null, providerUpdatedAt: safe?.updatedAt || null, fetchedAt: safe?.fetchedAt || null, ...(detail ? { detail } : {}) }
+}
+
+// Storage CAS reserves an attempt before any provider call. Failed calls/crashes consume the slot.
+// Dependencies make concurrency/quota/error behavior testable without a live database or credentials.
+export async function refreshSharedFx({ read, reserve, finish, upstream, now = Date.now() }) {
+  const row = await read()
+  const state = row?.state || {}
+  if (validStoredFx(state.snapshot, now) && now - Date.parse(state.snapshot.fetchedAt) < FX_REFRESH_MS) return response(state.snapshot, false, 'cache', state.retryAtMs, now)
+  const plan = fxRefreshDecision(state, now)
+  if (!plan.allow) return response(state.snapshot, true, plan.reason, plan.retryAtMs || state.retryAtMs, now)
+  const reserved = await reserve(row, { ...state, month: plan.month, attempts: plan.attempts, lastAttemptMs: now, retryAtMs: plan.retryAtMs })
+  if (!reserved) {
+    const winner = (await read())?.state || {}
+    return response(winner.snapshot, true, 'pending', winner.retryAtMs, now)
+  }
+  let retryAtMs = plan.retryAtMs
+  try {
+    const result = await upstream()
+    if (result.status === 429) {
+      const seconds = Number(result.retryAfter)
+      const until = Number.isFinite(seconds) && seconds >= 0 ? now + seconds * 1000 : Date.parse(result.retryAfter)
+      if (Number.isFinite(until)) retryAtMs = Math.max(retryAtMs, until)
+    }
+    if (!result.ok) throw Error('upstream_' + result.status)
+    const snapshot = normalizeGenehFx(result.body, now)
+    if (!snapshot) throw Error('invalid')
+    const saved = await finish(reserved, { snapshot, retryAtMs, lastSuccessMs: now })
+    // Do not claim durable success if the state write failed. The reserved slot still holds.
+    if (!saved) return response(state.snapshot, true, 'storage', retryAtMs, now)
+    return response(snapshot, false, 'refreshed', retryAtMs, now)
+  } catch (error) {
+    console.error('fx_refresh_failed', String(error?.message || error).slice(0, 80))
+    if (retryAtMs > plan.retryAtMs) await finish(reserved, { retryAtMs }).catch(() => false)
+    const detail = String(error?.message || error).replace(/[^A-Za-z0-9_ :.-]/g, '').slice(0, 40)
+    return response(state.snapshot, true, 'unavailable', retryAtMs, now, detail)
+  }
+}
+
+async function storageDependencies(key) {
+  const account = getServiceAccount()
+  if (!account) throw Error('configuration')
+  const token = await getGoogleAccessToken(account, ['https://www.googleapis.com/auth/datastore'])
+  const root = `projects/${account.project_id}/databases/(default)/documents`
+  const base = 'https://firestore.googleapis.com/v1/' + root
+  const name = root + '/internalFx/genehCbeSell'
+  const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }
+  const commit = async (fields, precondition) => {
+    const r = await fetch(base + ':commit', { method: 'POST', headers, signal: AbortSignal.timeout(6000), body: JSON.stringify({ writes: [partialUpdateWrite(name, fields, precondition)] }) })
+    if (r.status === 409 || r.status === 412) return null
+    if (!r.ok) throw Error('storage')
+    const result = await r.json()
+    return result.writeResults?.[0]?.updateTime || null
+  }
+  return {
+    read: async () => {
+      const r = await fetch(base + '/internalFx/genehCbeSell', { headers, signal: AbortSignal.timeout(6000) })
+      if (r.status === 404) return null
+      if (!r.ok) throw Error('storage')
+      const doc = await r.json()
+      if (!doc.updateTime) throw Error('storage')
+      return { state: fromFsDoc(doc), version: doc.updateTime }
+    },
+    reserve: (row, fields) => commit(fields, row ? { updateTime: row.version } : { exists: false }),
+    finish: async (version, fields) => Boolean(await commit(fields, { updateTime: version })),
+    upstream: async () => {
+      const rows = []
+      const signal = AbortSignal.timeout(18000)
+      for (const code of GENEH_CODES) {
+        if (rows.length) await new Promise(resolve => setTimeout(resolve, 1500))
+        const r = await fetch(PROVIDER_URL + code.toLowerCase(), { headers: { Authorization: 'Bearer ' + key, Accept: 'application/json', 'User-Agent': 'Rafeeq/1.0 (+https://rafeeq-eg.pages.dev)' }, signal })
+        if (!r.ok) return { ok: false, status: r.status, retryAfter: r.headers.get('retry-after'), body: null }
+        rows.push(await r.json())
+      }
+      return { ok: true, status: 200, body: rows }
+    }
+  }
+}
+
+// Secret-guarded hourly refresh (public-repo cron workflow). Bypasses user auth by design;
+// the hourly slot gate in fxRefreshDecision still bounds upstream calls to one per hour.
+export async function refreshFxFromCron() {
+  const key = process.env.GENEH_API_KEY
+  if (!key) return { ok: false, reason: 'configuration' }
+  const deps = await storageDependencies(key)
+  const r = await refreshSharedFx({ ...deps, now: Date.now() })
+  return { ok: Boolean(r.snapshot) && !r.stale, reason: r.reason, detail: r.detail || null,
+           fetchedAt: r.snapshot?.fetchedAt || null }
+}
+
+export async function handleExchangeRates(req, res) {
+  res.setHeader('Cache-Control', 'private, no-store')
+  if (req.method !== 'GET') return res.status(405).json({ error: 'method' })
+  if (req.query?.action !== 'exchange_rates_geneh_v1' || Object.keys(req.query || {}).some(key => key !== 'action')) return res.status(400).json({ error: 'request' })
+  const key = process.env.GENEH_API_KEY
+  if (!key) return res.status(503).json({ error: 'fx_unavailable' })
+  try {
+    // Existing anonymous Firebase users remain eligible. No membership or Pro gate.
+    const user = await verifyUserToken(req)
+    if (!user?.uid) return res.status(401).json({ error: 'auth' })
+    const now = Date.now()
+    if (memory && now < memory.until && validStoredFx(memory.result.snapshot, now)) return res.status(200).json(memory.result)
+    if (!pending) pending = (async () => {
+      const deps = await storageDependencies(key)
+      const result = await refreshSharedFx({ ...deps, now })
+      if (result.snapshot) memory = { result, until: now + Math.min(600000, Math.max(1000, (result.retryAtMs || now + 60000) - now)) }
+      return result
+    })().finally(() => { pending = null })
+    const result = await pending
+    return res.status(result.snapshot ? 200 : 503).json(result)
+  } catch (error) {
+    console.error('fx_handler_failed', String(error?.message || error).slice(0, 80))
+    return res.status(503).json({ error: 'fx_unavailable' })
+  }
+}

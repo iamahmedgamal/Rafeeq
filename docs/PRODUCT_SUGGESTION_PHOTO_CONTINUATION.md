@@ -1,0 +1,6 @@
+# Customer suggestion photo lifecycle
+
+Local-only continuation, frozen55aac and119-path handoff unchanged.
+Reuses bounded productImageUpload utility for existing customer attachment flow. Submit is guarded during image decode, cancel/close/unmount/newupload invalidate late callbacks, removal supported, rejected input retains old image, failure preserves form/image and success clears them. Double-submit lock lasts through token and request awaits.
+
+1132tests/lint/production+emulator build pass. Existing layout assertion updated from wildcard MIME to explicit supported formats while retaining width constraint. Actual isolated UI: valid256x128image, corrupt/oversize retention, delete, pending-submit disabled, close/reopen latecallback ignored, cancel latecallback ignored, retry image, failedsend preserves fields/image, successful retry writes exactly one Radar suggestion carrying image.320dark error/ready pixels inspected, feedback/actions readable above fixednav. Black rectangle is synthetic image. Initial harness failed because generic form selector matched unrelated persistent form, narrowed to suggestion name input; no app change for that harness issue. No production data/API/rules/policy change. No shipped/physical guarantee.

@@ -1,0 +1,124 @@
+import {sourceHasData, sourceMessage} from './sourceStatus'
+import { loadedShareFoot, totalFoot } from './userStatsFoot.js'
+import {dmyTime} from '../utils/dateFormat.js'
+import {computeSubscriptionStatus} from '../utils/proLogic.js'
+import UserDirectory from './UserDirectory.jsx'
+import { USER_EXPORT_HEADERS, publicUserRow } from './reportExport'
+import { catalogSearchKey } from '../utils/catalogBrowse'
+import { useMemo, useState } from 'react'
+import { Download, Search } from 'lucide-react'
+import { Badge, Button, Card, DataTable, PageHeader, Segmented, Stat, fmtNum, inputCls } from './ui'
+import { useMetricClock } from './useMetricClock'
+import { useAdminSummary } from './useAdminSummary.js'
+import { isStale } from './summaryModel.js'
+import { PLATFORM_LABELS, PROVIDER_LABELS, activeUsers, providerOf, toDate, userActivitySegment } from './analytics'
+
+const rel = v => {
+  const d = toDate(v); if (!d) return '—'
+  if (d.getTime() > Date.now()) return 'تاريخ مستقبلي'
+  const mins = Math.floor((Date.now() - d.getTime()) / 6e4)
+  if (mins < 1) return 'من أقل من دقيقة'
+  // Arabic spells out one and two, so the numeral is dropped there and kept from three up: «من ساعتين», «من 3 ساعات».
+  // The unit word already carries the dual, so «من 2 ساعتين» reads as machine Arabic.
+  if (mins < 60) return mins === 1 ? 'من دقيقة' : mins === 2 ? 'من دقيقتين' : `من ${mins} ${mins <= 10 ? 'دقايق' : 'دقيقة'}`
+  const h = Math.floor(mins / 60)
+  if (h < 24) return h === 1 ? 'من ساعة' : h === 2 ? 'من ساعتين' : `من ${h} ${h <= 10 ? 'ساعات' : 'ساعة'}`
+  const dd = Math.round(h / 24)
+  return dd < 60 ? (dd === 1 ? 'من يوم' : dd === 2 ? 'من يومين' : `من ${dd} ${dd <= 10 ? 'أيام' : 'يوم'}`) : dmyTime(d, { time: false })
+}
+
+export default function AdminUsers({ d, loading, reload, openUser360, exportCsv, isOwner = false }) {
+  const metricNow = useMetricClock()
+  const [q, setQ] = useState('')
+  // Opens on everyone. A provider filter that starts applied makes six Google accounts read as the whole population
+  // while the strip above says 426, and the only hint is a select box. The filter is still one click away.
+  const [prov, setProv] = useState('all')
+  const { summary, state: summaryState, reload: reloadSummary } = useAdminSummary()
+  const [seg, setSeg] = useState('all')
+  const profiles = useMemo(() => new Map((d.cProfs || []).map(p => [p.uid, p])), [d.cProfs])
+  // Pro comes from the subscription record. The profile's isPro flag is written on grant and never cleared on
+  // expiry, so counting it would show lapsed accounts as Pro.
+  const subs = useMemo(() => new Map((d.subs || []).map(s => [s.uid, s])), [d.subs])
+  const rows = useMemo(() => (d.users || []).map(u => {
+    const cp = profiles.get(u.uid) || {}
+    return { ...u, id: u.uid, displayName: cp.displayName || u.name || '', username: cp.username || '', sub: subs.get(u.uid) || null, pro: computeSubscriptionStatus(subs.get(u.uid)), points: Number(cp.points || 0), referrals: Number(cp.referralsCount || 0), provider: providerOf(u), firstAt: toDate(u.firstSeen)?.getTime() || 0, lastAt: toDate(u.lastSeen || u.firstSeen)?.getTime() || 0 }
+  }), [d.users, profiles, subs])
+
+  const needle = catalogSearchKey(q)
+  const filtered = rows.filter(r => {
+    if (prov !== 'all' && r.provider !== prov) return false
+    if (['active','dormant'].includes(seg) && userActivitySegment(r, metricNow) !== seg) return false
+    if (seg === 'pro' && !r.pro.isPro) return false
+    if (!needle) return true
+    return [r.displayName, r.username, r.email, r.uid, r.device].some(x => catalogSearchKey(x).includes(needle))
+  })
+  const proFilterUnavailable = seg === 'pro' && !d.subsLoaded
+  const act = activeUsers(d.users || [], metricNow)
+  const google = rows.filter(r => r.provider === 'google.com').length
+
+  const columns = [
+    { key: 'displayName', label: 'الحساب', render: r => (
+      <div className="min-w-0">
+        <button type="button" className="block max-w-full truncate text-start font-semibold text-brand hover:underline dark:text-mint" onClick={event=>{event.stopPropagation();openUser360(r.uid)}}>{r.displayName || (r.provider === 'anonymous' ? 'زائر' : 'بدون اسم')}{r.username && <span className="ms-1.5 text-xs font-normal text-brand" dir="ltr">@{r.username}</span>}</button>
+        <p className="break-all text-sm text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
+      </div>) },
+    { key: 'provider', label: 'طريقة محفوظة', render: r => <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge> },
+    { key: 'platform', label: 'نظام جهاز آخر دخول', render: r => <span className="text-sm">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion && <span className="ms-1 text-slate-400 rf-num" dir="ltr">v{r.appVersion}</span>}</span> },
+    { key: 'isPro', label: 'الباقة', sort: r => (r.pro.isPro ? 1 : 0), render: r => (r.pro.isPro ? <Badge tone="pro">Pro</Badge> : <span className="text-sm text-slate-600 dark:text-slate-400">{d.subsLoaded ? (r.sub ? (r.pro.tier === 'expired' ? `منتهي${r.pro.expiresAt ? ' ' + dmyTime(r.pro.expiresAt, { time: false, timeZone: 'Africa/Cairo' }) : ''}` : 'مجاني') : 'مفيش سجل اشتراك') : 'مش مقروء'}</span>) },
+    { key: 'points', label: 'النقاط', align: 'end', render: r => <span className="rf-num">{fmtNum(profiles.has(r.uid)?r.points:null)}</span> },
+    { key: 'firstAt', label: 'أول دخول', render: r => <span className="text-sm text-slate-500">{rel(r.firstSeen)}</span> },
+    { key: 'lastAt', label: 'آخر ظهور', render: r => <span className="text-sm">{rel(r.lastSeen || r.firstSeen)}</span> }
+  ]
+
+  if (!d.usersLoaded) return <div>
+    <PageHeader title="المستخدمون" actions={<Button onClick={reload} disabled={loading}>تحديث البيانات</Button>} />
+    {isOwner&&<details className="mt-4 rounded-xl border border-line p-3 dark:border-night-line"><summary className="cursor-pointer font-bold">أدوات متقدمة</summary><UserDirectory onOpen={openUser360}/></details>}<Card>{loading?<p role="status" className="text-sm">جاري تحميل المستخدمين…</p>:<p role="alert" className="text-sm text-rose-700 dark:text-rose-300">{sourceMessage(d.sources?.users)||'سجلات المستخدمين ما اتحمّلتش. اتأكد من الاتصال وحاول تاني.'}</p>}</Card>
+  </div>
+
+  return (
+    <div>
+      <PageHeader title="المستخدمون" subtitle="كل سجلات الحساب: المسجّلين والزوار بدون حساب. اضغط على أي صف لعرض ملفه."
+        actions={<><Button onClick={reload} disabled={loading}>تحديث البيانات</Button><details className="relative"><summary className="cursor-pointer rounded-xl border border-line px-3 py-2 text-xs font-bold dark:border-night-line">المزيد</summary><div className="absolute end-0 z-20 min-w-48 rounded-xl border border-line bg-white p-2 shadow-lg dark:border-night-line dark:bg-night-2"><Button disabled={proFilterUnavailable} onClick={() => exportCsv(`rafeeq-users-${new Date().toISOString().slice(0,10)}.csv`, USER_EXPORT_HEADERS, filtered.map(publicUserRow))}><Download size={14} />تصدير الملخص (CSV)</Button></div></details></>} />
+      <Card className="mt-4" pad={false}>
+        {summary && <p className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2 text-xs text-slate-600 dark:border-night-line dark:text-slate-300" role="status">
+          <span>{summary.live ? 'الملخص العام: قراءة حالية من الخادم' : 'الملخص العام: أرقام محفوظة من قراءة سابقة'} · آخر تحديث {dmyTime(new Date(summary.asOf))}{!summary.live && isStale(summary) ? ' · قديم' : ''}</span>
+          {!summary.live && <button type="button" onClick={reloadSummary} disabled={summaryState === 'loading'} className="font-bold text-brand underline disabled:opacity-50 dark:text-mint">{summaryState === 'loading' ? 'بيتحمّل…' : 'حدّث الملخص'}</button>}
+        </p>}
+        {!summary && summaryState === 'offline' && <p className="border-b border-line px-3 py-2 text-xs text-amber-700 dark:border-night-line dark:text-amber-300" role="status">حالة تحديث الملخص العام غير متاحة حالياً؛ الأرقام أسفل من المصادر المحددة بجانب كل رقم.</p>}
+        <div className="flex flex-wrap items-center gap-2 border-b border-line p-3 dark:border-night-line">
+          <div className="relative w-full flex-1 basis-56">
+            <Search size={15} className="pointer-events-none absolute top-1/2 -translate-y-1/2 text-slate-400 [inset-inline-start:12px]" />
+            <input type="search" dir="auto" aria-label="البحث في المستخدمين" value={q} onChange={e => setQ(e.target.value)} placeholder="ابحث بالاسم أو البريد أو معرّف المستخدم" className={inputCls + ' ps-9'} />
+          </div>
+          <select value={prov} onChange={e => setProv(e.target.value)} className={inputCls.replace('w-full', 'w-auto min-w-[170px]')} aria-label="طريقة التسجيل">
+            <option value="all">كل طرق التسجيل</option><option value="google.com">حسابات Google بس</option>
+            {Object.entries(PROVIDER_LABELS).filter(([k]) => k !== 'google.com').map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+          </select>
+          <Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['active', 'نشط'], ['dormant', 'خامل'], ['pro', 'Pro']]} />
+        </div>
+        {proFilterUnavailable ? <p role="alert" className="p-4 text-sm text-rose-700 dark:text-rose-300">ملفات المجتمع ما اتحمّلتش؛ فلتر Pro مش متاح دلوقتي. حدّث البيانات أو اختار فلتر تاني.</p> : <DataTable label="جدول المستخدمين" columns={columns} rows={filtered} onRowClick={r => openUser360(r.uid)} cardRender={r => (
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="truncate font-semibold text-brand dark:text-mint">{r.displayName || (r.provider === 'anonymous' ? 'زائر' : r.username || r.uid)}</p>
+              <p className="block max-w-full break-all text-sm text-slate-500 dark:text-slate-400" dir="ltr" style={{ textAlign: 'start' }}>{r.email || r.uid}</p>
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{PLATFORM_LABELS[r.platform] || r.platform || '—'}{r.appVersion ? ` · v${r.appVersion}` : ''} · {r.native ? 'التطبيق مثبّت' : 'جلسة ويب'} · آخر ظهور {rel(r.lastSeen || r.firstSeen)}</p>
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <Badge tone={r.provider === 'anonymous' ? 'neutral' : 'brand'}>{PROVIDER_LABELS[r.provider] || r.provider}</Badge>
+              {r.pro.isPro && <Badge tone="pro">Pro</Badge>}
+            </div>
+          </div>)} initialSort={{ key: 'lastAt', dir: 'desc' }} />}
+      </Card>
+      <details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line"><summary className="cursor-pointer font-bold">عن الأرقام وحدودها</summary><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">أحدث 1000 سجل بأول ظهور بعد تاريخ الإطلاق؛ السجلات الأقدم من الإطلاق مش في الجدول. الطريقة المحفوظة مش كل طرق حسابات الدخول. اضغط على أي صف لعرض ملفه.</p></details>
+      <div className="mt-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="سجلات محمّلة" value={fmtNum(rows.length)} foot={totalFoot(sourceHasData(d.sources?.usersTotal), d.st?.usersTotal, fmtNum)} />
+        <Stat label="Google في السجلات المحمّلة" value={fmtNum(google)} foot={loadedShareFoot(rows.length, google, fmtNum)} />
+        <Stat label="نشطين 30 يوم" value={fmtNum(act.mau)} foot={`يومي ${fmtNum(act.dau)} · آخر ظهور مسجل في العينة`} />
+        <Stat label="Pro" value={fmtNum(d.subsLoaded ? rows.filter(r => r.pro.isPro).length : null)} foot={d.subsLoaded ? 'من سجلات الاشتراكات المطابقة، مش من علم الملف' : 'سجلات الاشتراكات مش مقروءة'} />
+      </div>
+      </div>
+      {isOwner&&<details className="mt-4 rounded-xl border border-line px-4 py-3 text-sm dark:border-night-line" data-testid="users-advanced"><summary className="cursor-pointer font-bold">أدوات متقدمة</summary><div className="mt-3"><UserDirectory onOpen={openUser360}/></div></details>}
+    </div>
+  )
+}

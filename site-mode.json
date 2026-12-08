@@ -1,0 +1,9 @@
+{
+  "_comment": "publicLandingOnly=true makes the Cloudflare Pages project whose URL contains publicProjectHost build the landing page only (no app, dashboard or data tables, no data files). Other Pages projects and the Android CI keep the full build. Keep false until a separate dashboard project exists.",
+  "publicLandingOnly": true,
+  "publicProjectHost": "rafeeq-eg",
+  "dashboardProjectHosts": [
+    "ijimmy",
+    "rafeeq-panel"
+  ]
+}

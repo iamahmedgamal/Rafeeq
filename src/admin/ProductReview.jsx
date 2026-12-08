@@ -1,0 +1,17 @@
+import {PRODUCT_CATEGORIES,PRODUCT_REVIEW_DIMENSIONS} from '../utils/products'
+const fields={name:'الاسم العربي',nameEn:'الاسم الإنجليزي',gtin:'الباركود',brand:'العلامة التجارية',parent:'الشركة الأم',origin:'بلد المنشأ',manufacture:'بلد التصنيع',ownership:'بلد الملكية',source:'مصدر بيانات المنتج',verifiedAt:'تاريخ التحقق',campaign:'الحملة أو الحملات المراجعة',campaignSource:'مصدر الحملة',reason:'سبب التصنيف ونطاق المراجعة',imageUrl:'صورة المنتج'}
+const classifications={unknown:'معندناش معلومات كفاية لتحديد موقفه',reviewed:'غير مدرج ضمن الحملات المراجعة',listed:'مدرج ضمن حملة موثقة'}
+function Value({value}){return typeof value==='string'&&value.startsWith('https://')?<a href={value} target="_blank" rel="noreferrer" className="block break-all text-brand underline dark:text-mint" dir="ltr">{value}</a>:<span className="block whitespace-pre-wrap break-words" dir="auto">{value||'غير مسجل'}</span>}
+export default function ProductReview({product,evidence={}}){
+ return <div aria-label="تفاصيل المنتج قبل النشر" className="space-y-3 text-sm">
+  <p className="leading-6">دي القيم اللي هتتحفظ بعد التأكيد. راجع هوية المنتج ومصادره والتصنيف والبدائل.</p>
+  <dl className="grid gap-2 sm:grid-cols-2">{Object.entries(fields).map(([key,label])=><div key={key} className="min-w-0 rounded-lg border border-line p-2 dark:border-night-line"><dt className="mb-1 font-bold">{label}</dt><dd>{key==='imageUrl'&&product[key]?.startsWith('data:image/')?<><img src={product[key]} alt="الصورة المختارة للمنتج" className="mb-1 h-16 w-16 rounded-lg object-contain"/><span>صورة مرفوعة من الجهاز</span></>:<Value value={product[key]}/>}</dd></div>)}
+   <div className="min-w-0 rounded-lg border border-line p-2 dark:border-night-line"><dt className="font-bold">التصنيف</dt><dd><Value value={classifications[product.classification]}/></dd></div>
+   <div className="min-w-0 rounded-lg border border-line p-2 dark:border-night-line"><dt className="font-bold">الفئة</dt><dd><Value value={PRODUCT_CATEGORIES[product.category]?.[0]}/></dd></div>
+   <div className="min-w-0 rounded-lg border border-line p-2 dark:border-night-line"><dt className="font-bold">أسماء بديلة للبحث</dt><dd><Value value={(product.aliases||[]).join('، ')}/></dd></div>
+  </dl>
+  <section className="space-y-2"><h4 className="font-bold">البدائل المرشحة ({product.alternatives.length})</h4>{!product.alternatives.length&&<p>مفيش بدائل مسجلة.</p>}{product.alternatives.map((item,index)=><div key={index} className="space-y-1 rounded-lg border border-line p-2 dark:border-night-line"><b>{item.name}</b><span className="block font-bold">مصدر البديل</span><Value value={item.source}/><span className="block font-bold">سبب الترشيح</span><Value value={item.reason}/></div>)}</section>
+  <section className="space-y-2"><h4 className="font-bold">أدلة معايير المراجعة</h4>{!Object.keys(evidence).length&&<p>مفيش أدلة إضافية مسجلة.</p>}{Object.entries(evidence).map(([key,item])=><div key={key} className="space-y-1 rounded-lg border border-line p-2 dark:border-night-line"><b>{PRODUCT_REVIEW_DIMENSIONS[key]||key}</b><span className="block">نتيجة المراجعة وسببها</span><Value value={item.reason}/><span className="block">المصدر</span><Value value={item.source}/><span className="block">تاريخ التحقق</span><Value value={item.date}/></div>)}</section>
+  <details><summary className="cursor-pointer text-xs underline">بيانات تقنية اختيارية (JSON)</summary><pre dir="ltr" className="mt-2 whitespace-pre-wrap break-all text-left text-xs">{JSON.stringify({...product,evidence},null,2)}</pre></details>
+ </div>
+}

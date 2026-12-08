@@ -1,0 +1,18 @@
+/* Motion for the generated pages (services, schools, transit, help, about). One small file, no library, and nothing
+   here runs unless the device is happy with motion: every rule sits behind prefers-reduced-motion: no-preference.
+   The hidden state is scoped to html.motion, a class site-motion.js adds only after it has decided which blocks are
+   below the fold, so a reader without JavaScript - or with the script blocked - sees the whole page immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s cubic-bezier(.22,.61,.36,1); transition-delay: calc(var(--i, 0) * 55ms); }
+  html.motion .reveal.is-in { opacity: 1; transform: none; }
+  html.motion .card { transition: transform .18s ease, box-shadow .18s ease; }
+  html.motion .card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -16px rgba(18,63,70,.5); }
+  html.motion .cta { transition: transform .16s ease, box-shadow .16s ease; }
+  html.motion .cta:hover { transform: translateY(-1px); box-shadow: 0 10px 20px -12px rgba(15,118,110,.6); }
+  html.motion nav a { transition: color .15s ease; }
+  html.motion nav a:hover { color: #0B4F49; }
+}
+/* A device that asked for less motion still gets the page, just still. */
+@media (prefers-reduced-motion: reduce) {
+  html.motion .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}

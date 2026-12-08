@@ -1,0 +1,149 @@
+import { deviceTimeZone, fetchPrayerCalendar, localDateKey } from './prayerCalendar.js'
+import { resolveDeviceCity } from './freeApis.js'
+import { PRAYER_CITY_COORDS, prayerCityLabel } from './prayerCities.js'
+import { prayerCountry } from '../data/prayerCountries.js'
+import { prayerCountryCities } from '../data/prayerCountryCities.js'
+import { countryForTimeZone } from '../data/timeZoneCountries.js'
+
+const snapshotKey = 'rafeeq_prayer_times'
+const calendarKey = 'rfq_prayer_calendar'
+const read = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback }
+  catch { return fallback }
+}
+const requests = new Map()
+
+export function prayerCityPreference() {
+  const city=read('rafeeq_prayer_city','Cairo')
+  const mode=read('rafeeq_prayer_city_mode','')
+  return mode==='manual'||(!mode&&city!=='Cairo')?city:''
+}
+
+export function prayerCountryCityPreference() {
+  const key = read('rafeeq_prayer_country_city', '')
+  return typeof key === 'string' ? key : ''
+}
+
+// A phone's own time zone names the country it is in when there is no fix and no country was
+// picked, so a user in Riyadh is not shown Cairo times under a banner naming Cairo. Egypt is left to
+// the city path below, and a zone the app does not know leaves the Cairo fallback exactly as it was.
+export function inferredCountryCode(zone = deviceTimeZone()) {
+  const code = countryForTimeZone(zone)
+  return code && code !== 'EG' && prayerCountry(code) ? code : ''
+}
+
+// The zone names a city as well as a country (Asia/Riyadh). Where that country ships a city list
+// and the zone's own city is in it, the times are computed for that city, so a phone in Riyadh does
+// not get Jeddah's times. The country's own row stays the fallback when the city is not in the list.
+export function inferredPlace(zone = deviceTimeZone()) {
+  const code = inferredCountryCode(zone)
+  if (!code) return { code: '', city: '' }
+  const cityPart = String(zone || '').split('/').pop().replace(/_/g, ' ').trim()
+  const match = cityPart ? prayerCountryCities(code).find(entry => entry.en === cityPart || entry.ar === cityPart) : null
+  return { code, city: match ? match.ar : '' }
+}
+
+export function prayerLocation(city, pos, country = '', countryCity = '') {
+  // A country chosen from the picker wins over both: it brings its own coordinates and the method
+  // the provider applies there, so the screen shows the method actually used and the user can change it.
+  const row = country ? prayerCountry(country) : null
+  if (row) {
+    // A city picked under that country keeps the country's method and only moves the coordinates,
+    // so a user in Riyadh or Makkah is not limited to the row's own city.
+    const pick = countryCity ? prayerCountryCities(row.code).find(entry => entry.ar === countryCity) : null
+    if (pick) {
+      return { latitude: pick.lat, longitude: pick.lng, method: row.method, city: `country:${row.code}:${pick.ar}`,
+        countryName: row.name, cityName: pick.ar, coordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}`,
+        qiblaCoordTag: `${pick.lat.toFixed(2)},${pick.lng.toFixed(2)}` }
+    }
+    return { latitude: row.lat, longitude: row.lng, method: row.method, city: `country:${row.code}`,
+      countryName: row.name, cityName: row.city || '',
+      coordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}`,
+      qiblaCoordTag: `${row.lat.toFixed(2)},${row.lng.toFixed(2)}` }
+  }
+  const coords = !city && pos?.ok && Number.isFinite(pos.lat) && Number.isFinite(pos.lng)
+    ? { latitude: pos.lat, longitude: pos.lng } : {}
+  const coordTag = coords.latitude === undefined ? '' : `${coords.latitude.toFixed(2)},${coords.longitude.toFixed(2)}`
+  // The times on this screen are already computed from PRAYER_CITY_COORDS when there is no fix, so the qibla card
+  // can use the same coordinates. It is a separate field on purpose: coordTag is what marks a location as a GPS
+  // fix, and it decides the calculation method, the timezone check, the device label and the reverse geocode.
+  const cityCoords = PRAYER_CITY_COORDS[city || 'Cairo']
+  const qiblaCoordTag = coordTag || (cityCoords ? `${cityCoords[0].toFixed(2)},${cityCoords[1].toFixed(2)}` : '')
+  return { ...coords, city: city || 'Cairo', coordTag, qiblaCoordTag }
+}
+
+// The fields a prayer snapshot carries about where it was computed. One place, so the two snapshot paths cannot
+// drift and so the qibla coordinate is testable without a network call.
+export function prayerSnapshotFields(location, gov) {
+  return {
+    city: location.city,
+    coordTag: location.coordTag,
+    qiblaCoordTag: location.qiblaCoordTag || '',
+    locationIsGps: Boolean(location.coordTag),
+    gov
+  }
+}
+
+// What the prayers screen prints for a chosen country: the country, then the city the times are
+// computed for. The coordinates stay in coordTag, which is a cache key and never shown.
+function countryPlace(location) {
+  if (!location.countryName) return ''
+  return location.cityName ? `${location.countryName} · ${location.cityName}` : location.countryName
+}
+
+export function prayerCountryPreference() {
+  const code = read('rafeeq_prayer_country', '')
+  return typeof code === 'string' && prayerCountry(code) ? code : ''
+}
+
+export function readCachedPrayerSchedule() {
+  const snapshot=read(snapshotKey,null), calendar=read(calendarKey,[])
+  const rejectedLegacyGps=Boolean(snapshot?.locationIsGps||snapshot?.coordTag)&&snapshot?.timezoneVersion!==2
+  return rejectedLegacyGps?{snapshot:null,calendar:[],rejectedLegacyGps:true}:{snapshot,calendar:Array.isArray(calendar)?calendar:[],rejectedLegacyGps:false}
+}
+export function readPrayerSchedule(location) {
+  const cached=readCachedPrayerSchedule(),{snapshot}=cached
+  return snapshot?.city === location.city && (snapshot.coordTag || '') === location.coordTag
+    && Boolean(snapshot.locationIsGps) === Boolean(location.coordTag)
+    ? cached : {snapshot:null,calendar:[],rejectedLegacyGps:cached.rejectedLegacyGps}
+}
+
+export function loadPrayerSchedule(location, now = new Date()) {
+  const cached = readPrayerSchedule(location)
+  const today = localDateKey(now, cached.snapshot?.timezone || deviceTimeZone())
+  if (cached.snapshot?.dateKey === today && cached.calendar?.some(day => day.dateKey > today)) {
+    return Promise.resolve(cached)
+  }
+  // The cached month already carries today's row: a new day with no network must not leave the
+  // screen empty while the times sit in localStorage.
+  const cachedDay = cached.calendar?.find(day => day.dateKey === today)
+  const key = JSON.stringify([location.city, location.coordTag, today])
+  if (requests.has(key)) return requests.get(key)
+  const promise = (async () => {
+    let calendar
+    try {
+      calendar = await fetchPrayerCalendar(location, now, AbortSignal.timeout(15000))
+    } catch (error) {
+      if (!cachedDay) throw error
+      const offlineSnapshot = { ...cachedDay, timezoneVersion: 2,
+        ...prayerSnapshotFields(location, countryPlace(location) || cached.snapshot?.gov || (location.coordTag ? 'حسب موقع الجهاز' : prayerCityLabel(location.city))),
+        offline: true }
+      return { snapshot: offlineSnapshot, calendar: cached.calendar, refreshed: false }
+    }
+    const deviceCity=location.coordTag?await resolveDeviceCity(location.latitude,location.longitude):''
+    const current = calendar.find(day => day.dateKey === localDateKey(now, day.timezone))
+    if (!current) throw new Error('Prayer schedule is missing today')
+    const snapshot = { ...current, timezoneVersion: 2,
+      ...prayerSnapshotFields(location, countryPlace(location) || (location.coordTag ? (deviceCity || 'حسب موقع الجهاز') : prayerCityLabel(location.city))) }
+    return { snapshot, calendar, refreshed: true }
+  })().finally(() => requests.delete(key))
+  requests.set(key, promise)
+  return promise
+}
+
+export function savePrayerSchedule({ snapshot, calendar }) {
+  try {
+    localStorage.setItem(snapshotKey, JSON.stringify(snapshot))
+    localStorage.setItem(calendarKey, JSON.stringify(calendar))
+  } catch {}
+}

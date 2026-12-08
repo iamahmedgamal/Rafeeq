@@ -1,0 +1,20 @@
+# r99private checkpoint,23November2026
+Base:r97acceptedlocal6f49cb14018d556fce360793187ce9db1d8df390. Unfinishedr98consularresearch deliberately excluded.
+
+## Implemented
+- Namedbottom-rightAskRafeeq, no header-onlyR. Literalfloatingentryretained,withoutreservedopaquedockornestedscrollviewport. Idleopacity55%,scroll10%andpass-through;focus/hoverfullopacity. Finalnonobscuringassessmentremainspartial.44pxtarget,scrollpass-through,hidewhenassistantmodalopen.
+- Oneproduct/company/barcodesearch and unifiedcompanygroups, HPdedup, references and source details inside matchingcompanyresult. Smallerproductmargin.
+- No partial-boycott card face. Direct campaign category and conditions remain on tap, Rafeeqpolicy explicitly attributed.
+- Exact verifiedSprite/Fanta/Coca-ColaandPepsi/Chipsy/Lay’s/PepsiCo/SodaStreamchains. Shared classificationutilityused foridentifiedproductrows/barcodefeedback; card export includes policy/source/ownershipnote.
+- No rawOFFdata mutation. A product calledSpritewithblankbrandstaysidentity-unverified, with explanation. Nescaféisnotturnedgreenorredfromownershipalone.
+
+## Verification
+741/741regular tests,lint,emulatorbrowserbuildpass. Actualauth+Firestorecustomerflowpassed:search,HPdedup,Microsoftalias/binaryface/sourceconditions,Spritepolicy/ownershiplink,assistantopen/close/noownoverlay,scrollpass-through/return,320/390/768/1440overflow. Finalpixelsinspected at all widthsanddark. AnattemptedreservedopaqueFABdockwasrejectedbyparentascontrarytouserintent;itwasremovedafterthosepixels. Newfloatingpixelsstillrequired.
+741testsandUIproofpredatefinaldockremoval/opacityadjustment.NewbuildandUIrunpending. NoFirestore/API/ruleschanges. Previousr97rules81passnotreclaimedasnewr99run.
+
+## Remaining scope and limits
+Privatecheckpoint,NOTpublishedAPK/webrelease. No nativekeyboard/back/safeareadeviceproofyet. Exportpolicycontentschangedbutnewexportpixelsnotyetinspected. Mixedblank-brand/known-brandproductidentityneedsrow-by-rowevidence,notnameguessing. Nestlé/Nescafécurrentcampaignverificationopen. Floatingentrybehaviorneedsfinalsmall-screenpixelsandnativeproofbeforepromotion. No newnestedviewport. Savedscrollpositiononresizecanleave320screenshotpartwayscrolled;notlostcontent.
+Fixed21acceptanceunchanged57.14%:5done-local,14partial,2notdone. B4notpromoted. Published302bytesandfrozen303unchanged. No paidservices,newAPIentrypoint,productionwrites,outreachoraccountchanges.
+
+## Final checkpoint correction11:00
+Opaque dock removed as requested. Actual UI proofreranandpassedafterremoval;final320/Spritepixelsinspected. TransparencyaloneSTILLoverlapsSuggestProductat320andisnotacceptednonobscuringclosure. FABrequirementremainsPARTIAL. Contentusesnormaldocumentscroll,notnestedviewport. Spriteunverifiedproductnowhasfacewarningaswellasdetailwarning. Sourcepackagepreservesreversiblework,notreleaseacceptance.

@@ -1,0 +1,245 @@
+/* ============================================================================
+   Rafeeq — motion system  (v2, 2026-12-07)
+   Import after index.css. No dependencies, no library, no build step.
+
+   The numbers are one spec:
+     press      100-160 ms, scale .97, ease-out cubic-bezier(.23,1,.32,1)
+                never ease-in: it delays the exact moment the user is watching
+                never scale from 0: the tile goes 1 -> .97 and back
+     screen     300 ms
+     sheet      400 ms, emphasized decelerate
+     stagger    30-80 ms between items, decorative only, opt-in
+     haptic     10-20 ms (motion.js clamps it)
+     nothing over 500 ms except a change that has to be explained
+
+   Two rules sit above the numbers:
+     1. Animate only what changes by itself: the countdown, the gold tick, a
+        counter. A control that was tapped does not need an entrance.
+     2. A tap gets its response inside 100 ms, before any transition starts.
+
+   Reduce motion keeps opacity and colour and drops transforms.
+   ========================================================================== */
+
+:root{
+  /* Duration scale ------------------------------------------------------- */
+  --m-press: 140ms;      /* the press itself, inside the 100-160 band */
+  --m-press-back: 220ms; /* the release: no overshoot, no spring */
+  --m-state: 180ms;      /* a control changing state */
+  --m-screen: 300ms;     /* a screen arriving */
+  --m-sheet: 400ms;      /* a sheet or dialog arriving */
+  /* Easing --------------------------------------------------------------- */
+  --m-ease-out: cubic-bezier(.23,1,.32,1);   /* arriving: fast, then calm */
+  --m-ease-decel: cubic-bezier(.05,.7,.1,1); /* emphasized decelerate: sheets */
+  --m-ease-press: cubic-bezier(.23,1,.32,1); /* never ease-in on a tap */
+}
+
+@media (prefers-reduced-motion: no-preference){
+
+  /* 1. Press weight -------------------------------------------------------
+     Down in 140 ms on the same curve as everything else, back in 220 ms with
+     no spring. The response starts on touch-down, which is inside the 100 ms
+     the finger is watching for. */
+  .rf-tap, .rf-press, .rf-service-card{
+    transition:
+      transform var(--m-press-back) var(--m-ease-out),
+      box-shadow var(--m-state) linear,
+      background-color var(--m-state) linear,
+      border-color var(--m-state) linear,
+      color var(--m-state) linear;
+  }
+  .rf-tap:active, .rf-press:active{
+    transform: scale(.97);
+    transition-duration: var(--m-press);
+    transition-timing-function: var(--m-ease-press);
+  }
+  .rf-service-card:active{
+    transform: scale(.985);
+    transition-duration: var(--m-press);
+    transition-timing-function: var(--m-ease-press);
+  }
+  [data-m-press]{
+    transform: scale(.97);
+    transition: transform var(--m-press) var(--m-ease-press);
+  }
+
+  /* 2. Arrival ------------------------------------------------------------
+     A screen comes from where the user came from. Tab order in RTL runs to
+     the left, so "forward" enters from the left edge, "back" from the right,
+     and a drill-in rises 14px. 300 ms. */
+  .rf-page-enter{
+    animation: m-arrive-up var(--m-screen) var(--m-ease-out) both;
+  }
+  .rf-page-enter[data-m-dir="forward"]{ animation-name: m-arrive-fwd; }
+  .rf-page-enter[data-m-dir="back"]{ animation-name: m-arrive-back; }
+
+  /* Opt-in only. This used to land on every child of every screen, which is
+     twelve cards animating at a user who came to read them. A screen that
+     wants it puts .rf-stagger on a short row of chips or tiles. */
+  .rf-stagger > *{
+    animation: m-rise var(--m-state) var(--m-ease-out) both;
+  }
+  .rf-stagger > *:nth-child(1){ animation-delay: 0ms; }
+  .rf-stagger > *:nth-child(2){ animation-delay: 40ms; }
+  .rf-stagger > *:nth-child(3){ animation-delay: 80ms; }
+  .rf-stagger > *:nth-child(n+4){ animation-delay: 120ms; }
+
+  /* 3. Something happened -------------------------------------------------
+     One family for every "done" moment: prayer logged, wird marked, task
+     checked. A halo leaves the tile once, the icon draws itself, the tile
+     settles. No confetti, nothing loops, nothing over 500 ms. */
+  [data-m-done]{ animation: m-settle 260ms var(--m-ease-out); position: relative; }
+  [data-m-done]::after{
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+    animation: m-halo 420ms var(--m-ease-out) forwards;
+  }
+  [data-m-done] svg path{
+    stroke-dasharray: 26; stroke-dashoffset: 26;
+    animation: m-draw 260ms 40ms var(--m-ease-out) forwards;
+  }
+  [data-m-done] svg{ animation: m-icon-pop 260ms var(--m-ease-out); }
+  /* a counter that changed value rolls instead of swapping */
+  [data-m-roll]{ animation: m-roll 320ms var(--m-ease-out); }
+
+  /* 4. Sheets and dialogs -------------------------------------------------
+     The backdrop settles, the panel arrives over 400 ms on emphasized
+     decelerate. Sheets that already carry .rf-sheet-up keep that class and
+     are not given this attribute. */
+  [data-m-modal]{ animation: m-backdrop var(--m-state) linear both; }
+  [data-m-modal] > *{ animation: m-sheet var(--m-sheet) var(--m-ease-decel) both; }
+
+  /* 5. Icons with a state worth showing -----------------------------------
+     Only on change, and only when the screen calls motion.pop(). */
+  [data-m-tab-pop] svg{ animation: m-tab-pop 320ms var(--m-ease-out); }
+
+  /* 6. A refreshed surface -------------------------------------------------
+     One thin light sweep when data lands, instead of the row blinking. */
+  [data-m-sweep]{ position: relative; overflow: hidden; }
+  [data-m-sweep]::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background: linear-gradient(180deg, rgba(255,255,255,.10), transparent 45%);
+    animation: m-sweep 460ms var(--m-ease-out) both;
+  }
+
+  /* 7. Toast ------------------------------------------------------------- */
+  .rf-toast-down{ animation: m-toast 280ms var(--m-ease-out) both; }
+}
+
+/* --------------------------------------------------------------------------
+   Reduce motion: keep opacity and colour, drop every transform. A "done"
+   moment still shows, as a ring that fades out, because the user asked for
+   less movement, not for less feedback.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  /* index.css turns every animation off under reduce with !important; these
+     rules are the ones that survive it, and only because they are more
+     specific. Opacity and colour stay, transforms are gone. */
+  [data-m-done]{ animation: m-flash 240ms linear !important; }
+  [data-m-done]::after{ animation: none !important; }
+  [data-m-done] svg{ animation: none !important; }
+  [data-m-done] svg path{ animation: none !important; stroke-dashoffset: 0; }
+  [data-m-roll]{ animation: m-fade 160ms linear !important; }
+  [data-m-modal] > *{ animation: m-fade 160ms linear !important; }
+  .rf-stagger > *{ animation: m-fade 160ms linear !important; }
+}
+
+/* Every link that navigates answers on press, including product-source links. */
+a[href]:not([aria-disabled="true"]):active{
+  background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08));
+}
+.dark a[href]:not([aria-disabled="true"]):active{
+  background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09));
+}
+
+/* The gradient button's press answer, lost to the same commit.
+   .rf-grad-btn paints itself with `background: var(--rf-grad) !important` in
+   src/index.css, which outranks the overlay above, so the overlay is stacked in front of
+   the gradient inside the same declaration instead of replacing it: the gradient survives
+   and the label, which sits above both layers, keeps the contrast it had. The !important
+   is load-bearing for the same reason. */
+.rf-grad-btn:not(:disabled):active{
+  background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08)), var(--rf-grad) !important;
+}
+.dark .rf-grad-btn:not(:disabled):active{
+  background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09)), var(--rf-grad) !important;
+}
+
+/* --------------------------------------------------------------------------
+   The press answer that is always there.
+   Most controls in the tree never opted into .rf-tap/.rf-press, and under
+   reduce-motion index.css turns the transform off for the ones that did:
+     @media (prefers-reduced-motion: reduce){ .rf-tap:active, .rf-press:active,
+       [data-m-press] { transform: none !important; } }
+   So this is the answer nothing can take away: a fill overlay painted over the
+   background and under the label. No transform, no animation, nothing for a
+   reduce-motion rule to remove, and the label keeps the contrast it was designed
+   with.
+   Why an overlay and not an opacity fade. Measured on the three themes, fading
+   the whole control (opacity .72) takes a white label on the brand fill to
+   3.3:1 (light), 4.2:1 (dark) and 4.4:1 (AMOLED), under the 4.5:1 the app holds
+   its action labels to, and it moves a fill that already sits near the page by
+   almost nothing (white card on paper dE 1.0, night-2 card on AMOLED dE 1.4), so
+   there the press reads as the label greying out - a disabled state, not a
+   pressed one. The overlay leaves every label where it was and moves every fill
+   by dE 3.7-10.9, the two near-page fills included.
+   Light takes 8% black; dark and AMOLED take 9% white, because at 10% a white
+   label on the brand fill is down to 4.54:1.
+   -------------------------------------------------------------------------- */
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active,
+summary:active,
+.rf-tap:active,
+.rf-press:active,
+.rf-press-row:active,
+[data-m-press]{
+  background-image: linear-gradient(rgba(0,0,0,.08), rgba(0,0,0,.08));
+}
+.dark button:not(:disabled):active,
+.dark [role="button"]:not([aria-disabled="true"]):active,
+.dark summary:active,
+.dark .rf-tap:active,
+.dark .rf-press:active,
+.dark .rf-press-row:active,
+.dark [data-m-press]{
+  background-image: linear-gradient(rgba(255,255,255,.09), rgba(255,255,255,.09));
+}
+
+/* --------------------------------------------------------------------------
+   Keyframes live outside the media query so they can be referenced by name
+   from inline styles, but they are only attached above when motion is on.
+   -------------------------------------------------------------------------- */
+@keyframes m-arrive-up   { from{ opacity:0; transform: translate3d(0,14px,0) scale(.994); } to{ opacity:1; transform:none; } }
+@keyframes m-arrive-fwd  { from{ opacity:0; transform: translate3d(-22px,0,0); }              to{ opacity:1; transform:none; } }
+@keyframes m-arrive-back { from{ opacity:0; transform: translate3d(22px,0,0); }               to{ opacity:1; transform:none; } }
+@keyframes m-rise        { from{ opacity:0; transform: translate3d(0,8px,0); }                to{ opacity:1; transform:none; } }
+@keyframes m-settle      { from{ transform: scale(.97); }                                     to{ transform: scale(1); } }
+@keyframes m-halo        { 0%{ box-shadow: 0 0 0 0 rgba(45,212,191,.75), 0 0 0 0 rgba(244,185,66,0), inset 0 0 0 1px rgba(255,255,255,.35); } 45%{ box-shadow: 0 0 0 8px rgba(45,212,191,.28), 0 0 18px 2px rgba(45,212,191,.22), inset 0 0 0 1px rgba(255,255,255,.22); } 100%{ box-shadow: 0 0 0 18px rgba(45,212,191,0), 0 0 22px 4px rgba(45,212,191,0), inset 0 0 0 1px rgba(255,255,255,0); } }
+@keyframes m-icon-pop    { from{ transform: scale(.94); }                                     to{ transform: scale(1); } }
+@keyframes m-draw        { to{ stroke-dashoffset: 0; } }
+@keyframes m-roll        { 0%{ opacity:0; transform: translateY(60%); } 55%{ opacity:1; } 100%{ opacity:1; transform:none; } }
+@keyframes m-backdrop    { from{ opacity:0; } to{ opacity:1; } }
+@keyframes m-sheet       { from{ opacity:0; transform: translate3d(0,24px,0); } to{ opacity:1; transform:none; } }
+@keyframes m-tab-pop     { 0%{ transform:none; } 42%{ transform: translateY(-2px) scale(1.06); } 100%{ transform:none; } }
+@keyframes m-sweep       { from{ opacity:1; transform: translateY(-100%); } to{ opacity:0; transform: translateY(100%); } }
+@keyframes m-toast       { from{ opacity:0; transform: translate3d(0,-18px,0); } to{ opacity:1; transform:none; } }
+@keyframes m-flash       { from{ box-shadow: inset 0 0 0 2px rgba(45,212,191,.55); } to{ box-shadow: inset 0 0 0 2px rgba(45,212,191,0); } }
+@keyframes m-fade        { from{ opacity:0; } to{ opacity:1; } }
+
+/* The gradient button's press weight.
+   Its fill answer landed above, but it is the one control in the tree that answers with a fill
+   and no movement, and it is the app's loudest call to action: a press that only shifts the fill
+   reads as a hover. Measured on the deployed build with the fill alone, the Community button
+   moved dE 1.1, against 4.6 to 18.0 for every other control on the same screen.
+   Scoped to no-preference, so a reduce-motion user keeps the fill and gets no movement, and
+   :not(:disabled), so a dead button stays dead. */
+@media (prefers-reduced-motion: no-preference){
+  .rf-grad-btn:not(:disabled){
+    transition:
+      transform var(--m-press-back) var(--m-ease-out),
+      background-image var(--m-press) var(--m-ease-press);
+  }
+  .rf-grad-btn:not(:disabled):active{
+    transform: scale(.97);
+    transition-duration: var(--m-press);
+    transition-timing-function: var(--m-ease-press);
+  }
+}

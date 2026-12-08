@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-11-22",
+  "sourcesAdded": [
+    {
+      "country": "sa",
+      "id": "mofa-family-conditions",
+      "name": "الخارجية السعودية: شروط طلب الزيارة عند الداعي",
+      "url": "https://www.mofa.gov.sa/ar/eservices/Pages/svc13.aspx",
+      "kind": "official",
+      "checkedAt": "2026-11-22",
+      "sourceUpdatedAt": "2024-01-17"
+    },
+    {
+      "country": "sa",
+      "id": "hrsd-visa",
+      "name": "الموارد البشرية السعودية: طلب المنشأة لإصدار التأشيرات",
+      "url": "https://www.hrsd.gov.sa/en/ministry-services/services/%D8%B7%D9%84%D8%A8-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA",
+      "kind": "official",
+      "checkedAt": "2026-11-22",
+      "sourceUpdatedAt": "2026-09-08"
+    },
+    {
+      "country": "sa",
+      "id": "zatca-vat",
+      "name": "هيئة الزكاة والضريبة: المعدل العام للقيمة المضافة",
+      "url": "https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx",
+      "kind": "official",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "country": "sa",
+      "id": "nusuk-agent-query",
+      "name": "نسك مسار: الاستعلام عن الوكلاء الخارجيين المؤهلين",
+      "url": "https://masar.nusuk.sa/landing/services/details/2",
+      "kind": "official",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "country": "sa",
+      "id": "egypt-umrah-companies",
+      "name": "بوابة العمرة المصرية: البحث عن الشركات",
+      "url": "https://umrah.eg/companies/list",
+      "kind": "official",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "country": "sa",
+      "id": "moh-umrah-index",
+      "name": "الصحة السعودية: صفحة متطلبات الحج والعمرة",
+      "url": "https://www.moh.gov.sa/en/healthawareness/pilgrims-health/pages/default.aspx",
+      "kind": "official",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "country": "sa",
+      "id": "moh-umrah-1447",
+      "name": "مرجع متطلبات العمرة الموسوم 1447هـ (2026)، وليس تأكيدًا لموسم آخر",
+      "url": "https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf",
+      "kind": "official",
+      "checkedAt": "2026-11-22",
+      "season": "1447H (2026)",
+      "currentSeasonVerified": false
+    },
+    {
+      "country": "ae",
+      "id": "dubaihealth-exam",
+      "name": "دبي الصحية: فحص اللياقة للإقامة",
+      "url": "https://dubaihealth.ae/service/medical-fitness-exam",
+      "kind": "official",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "country": "ae",
+      "id": "dubaihealth-packages",
+      "name": "دبي الصحية: باقات فحص اللياقة",
+      "url": "https://dubaihealth.ae/documents/d/dubai-health/medical-fitness-packages",
+      "kind": "official",
+      "checkedAt": "2026-11-22"
+    },
+    {
+      "country": "tr",
+      "id": "cairo-mission",
+      "name": "الخارجية التركية: تواصل سفارة القاهرة",
+      "url": "https://kahire-be.mfa.gov.tr/Mission/Contact",
+      "kind": "official",
+      "checkedAt": "2026-11-22"
+    }
+  ],
+  "unchangedUnknowns": [
+    "Saudi exam/visa totals and insurance amounts",
+    "Family-service identity equivalence and consolidated processing-time promise",
+    "Actual current-season1448 health rules",
+    "Turkish current visa-center operator, appointment route and fees",
+    "Dubai package tax inclusion and whole-residency totals"
+  ],
+  "seasonBoundedReferenceOnly": true,
+  "manamaSource": "https://www.mofa.gov.bh/en/foreign-missions-and-accredited-organizations",
+  "manamaLimits": "Address and phone only, no coordinates or opening-hours verification."
+}
