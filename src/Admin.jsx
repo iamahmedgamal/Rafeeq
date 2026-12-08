@@ -985,7 +985,7 @@ function AdminSession({s}){
               actions={<>{can(s,'services')&&<Button variant="primary" disabled={saving} onClick={()=>run(async()=>{
                 const result=await adminApi('/api/sync-schools',{},60000)
                 if(!result.ok||!Number.isInteger(result.count))throw new Error(result.error||'فشلت مزامنة دليل المدارس.')
-                return `تمت مزامنة ${result.count} مدرسة من المصدر الخارجي.`
+                return `تمت مزامنة ${result.count} مدرسة من المصدر الخارجي. جديد ${result.added||0} · اتشال ${result.removed||0} · اتغير ${result.changed||0}. ${result.revertible?'نسخة القائمة اللي قبل المزامنة محفوظة في «تاريخ مزامنة دليل المدارس».':'القائمة كبيرة عن إن نسخة منها تتحفظ، فالمزامنة دي مش قابلة للاستعادة.'}`
               })}>مزامنة دليل المدارس</Button>}
               {can(s,'settings')&&<Button onClick={()=>{setSetSub('app');setOpenSet(old=>({...old,patcher:true}));go('set')}}>فتح مستورد JSON</Button>}</>}/>
             <AdminSchools canEdit={can(s,'catalog')||can(s,'services')}/>
