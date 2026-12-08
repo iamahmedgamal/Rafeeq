@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { enrClassAr, enrSeatsLabel, parseEnrDay } from '../src/utils/enrDay.js'
+import { ENR_STATIONS } from '../src/data/enrStations.js'
 import { parseEnrSeats } from '../src/utils/enrSeats.js'
 
 // Shapes below are trimmed from a real answer of the railway's own search
@@ -125,4 +126,16 @@ test('the answer repeats the station ids as numbers that JavaScript rounds; the 
   answer.steps[0].to = { id: ALEX }
   assert.equal(parseEnrDay([answer], expect).state, 'ok')
   assert.equal(parseEnrSeats([answer], '2025', expect).state, 'ok')
+})
+
+
+test('day-board rejects rounded station numbers when their double collides', () => {
+  const luxor = '606535391914229829'
+  const luxorDouble = JSON.parse(luxor)
+  const answer = [route({ no: '903', toId: luxorDouble, availableSeats: 4, coaches: [coach('AC 2', '1210001', 4, 30000)] })]
+  assert.equal(parseEnrDay(answer, { ...expect, toId: luxor, toEn: 'LUXOR' }).state, 'error', 'LUXOR shares this rounded value with IDFU and ISNA')
+  const cairo = ENR_STATIONS.find(station => station.en === 'CAIRO').id
+  const alex = ENR_STATIONS.find(station => station.en === 'ALEXANDRIA').id
+  const unique = [route({ no: '903', fromId: JSON.parse(cairo), toId: JSON.parse(alex), availableSeats: 4, coaches: [coach('AC 2', '1210001', 4, 30000)] })]
+  assert.equal(parseEnrDay(unique, { ...expect, fromEn: 'CAIRO', toEn: 'ALEXANDRIA' }).state, 'ok', 'unique station doubles remain a safe fallback')
 })

@@ -17,7 +17,7 @@
 // - Seats are per class and per segment, counted the way the railway counts them for the two stations
 //   asked about. A zero is a real zero and reads «نفدت».
 
-import { enrStationId } from '../data/enrStations.js'
+import { ENR_STATIONS, enrStationId } from '../data/enrStations.js'
 import { enrRouteLink } from './enrSeats.js'
 import { dmyToIso, isoToDmy } from './dateFormat.js'
 
@@ -51,6 +51,16 @@ const digits = value => {
   return /^\d+$/.test(text) ? Number(text) : value
 }
 const nonNegativeInteger = value => Number.isSafeInteger(value) && value >= 0
+const roundedStationId = value => /^\d+$/.test(String(value ?? '')) ? Number(String(value)) : null
+const stationDoubleIsUnique = id => {
+  const rounded = roundedStationId(id)
+  return rounded !== null && ENR_STATIONS.filter(station => roundedStationId(station.id) === rounded).length === 1
+}
+const answerStationMatches = (station, flatId, expectedId, expectedName) => {
+  if (station?.id != null) return String(station.id) === String(expectedId)
+  if (station?.name) return String(station.name).trim().toUpperCase() === String(expectedName ?? '').trim().toUpperCase()
+  return flatId != null && roundedStationId(flatId) === roundedStationId(expectedId) && stationDoubleIsUnique(expectedId)
+}
 
 // Arabic counts a seat differently at 1, 2, 3-10, 11-99 and 100+. A bare number reads like a machine.
 export function enrSeatsLabel(seats) {
@@ -69,13 +79,10 @@ function readTrain(route, expect) {
   const steps = route?.steps
   if (!Array.isArray(steps) || steps.length !== 1) return null
   const step = steps[0]
-  // The answer carries the two station ids twice: as numbers on the step and as strings on the station
-  // objects. The numeric copies are too long for a JavaScript number and come back rounded
-  // (606534187276566625 reads 606534187276566700), so the object id is the only one that can be compared.
-  const fromId = step?.from?.id ?? step?.fromId
-  const toId = step?.to?.id ?? step?.toId
-  if (String(fromId ?? '') !== String(expect.fromId)) return null
-  if (String(toId ?? '') !== String(expect.toId)) return null
+  // The flat ids can be rounded and may collide between stations, so they prove a route only when
+  // the expected station's rounded value is unique; prefer the exact nested id or station name.
+  if (!answerStationMatches(step?.from, step?.fromId, expect.fromId, expect.fromEn)) return null
+  if (!answerStationMatches(step?.to, step?.toId, expect.toId, expect.toEn)) return null
   const day = String(step?.fromDate ?? '').slice(0, 10)
   if (day !== expect.date) return null
   const no = String(step?.train?.name ?? '').trim()
@@ -164,7 +171,7 @@ export async function fetchEnrDay({ from, to, date }) {
   try {
     const response = await fetch(`${SEARCH_URL}?${query.toString()}`, { signal: controller.signal, headers: { Accept: 'application/json' } })
     if (!response.ok) return { state: 'error', reason: `HTTP ${response.status}`, readAt: new Date(), link }
-    const parsed = parseEnrDay(await response.json(), { fromId: fromStation.id, toId: toStation.id, date })
+    const parsed = parseEnrDay(await response.json(), { fromId: fromStation.id, toId: toStation.id, fromEn: fromStation.en, toEn: toStation.en, date })
     return { ...parsed, readAt: new Date(), link }
   } catch (error) {
     return { state: 'error', reason: String(error?.name || error), readAt: new Date(), link }
