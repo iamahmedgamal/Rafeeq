@@ -3,6 +3,8 @@ import { TRIP_LOG_LIMIT, appendTripLog, tripLogTotal } from '../utils/tripLog'
 import EnrDatedSamples from './EnrDatedSamples'
 import TransportPrices from './TransportPrices'
 import { mergeBusCatalog } from '../utils/busCatalog'
+import { mergeById } from '../utils/refMerge'
+import { rowPasses } from '../utils/packValidation'
 import { gizaBusRows } from '../utils/gizaLines'
 import { groupBusRuns } from '../utils/provenance.js'
 import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGroup, BusProvenanceNote, BusBadge, BusOperator, BusPrintedRoute, BusSourceStatus } from './BusRowParts'
@@ -202,10 +204,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     return true
   }
 
-  // Cloud rows win over the bundled row they carry the id of, so an edit is never shown twice.
+  // A cloud row that carries the id of a bundled row is that record edited: field by field, through the same row
+  // rules as every other cloud row, and a merge that fails leaves the bundled row alone.
   const remoteHubs=remoteTransit.filter(x=>x.type==='hub')
-  const remoteHubIds=new Set(remoteHubs.map(x=>x.id).filter(Boolean))
-  const allHubs=[...MICROBUS_HUBS.filter(x=>!remoteHubIds.has(x.id)),...remoteHubs].map(normalizeTransitHub)
+  const allHubs=mergeById(MICROBUS_HUBS,remoteHubs,{validate:row=>rowPasses('transitData',row)}).map(normalizeTransitHub)
   const allBuses=useMemo(()=>[...mergeBusCatalog(PUBLIC_BUSES,remoteTransit),...gizaBusRows()].filter(b=>!b.hidden),[remoteTransit])
   const busQn=busQ.trim().toLowerCase()
   const busMatches=useMemo(()=>allBuses.filter(b=>!busQn||`${b.no} ${b.type} ${b.route}`.toLowerCase().includes(busQn)),[allBuses,busQn])
@@ -766,8 +768,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     </div>}
 
     {sub==='intercity'&&(()=>{
-      const remoteIcIds=new Set(remoteIntercity.map(x=>x.id).filter(Boolean))
-      const allIc=[...INTERCITY_BUSES.filter(x=>!remoteIcIds.has(x.id)),...remoteIntercity]
+      const allIc=mergeById(INTERCITY_BUSES,remoteIntercity,{validate:row=>rowPasses('intercityData',row)})
       const companies=[ALL,...Array.from(new Set(allIc.map(x=>x.company).filter(Boolean)))]
       const froms=[ALL,...Array.from(new Set(allIc.map(x=>x.from).filter(Boolean)))]
       const tos=[ALL,...Array.from(new Set(allIc.map(x=>x.to).filter(Boolean)))]

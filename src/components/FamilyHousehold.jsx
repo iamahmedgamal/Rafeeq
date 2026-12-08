@@ -23,6 +23,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   const [myUid, setMyUid] = useState('')
   const [myRole, setMyRole] = useState('husband')
   const [joinCode, setJoinCode] = useState('')
+  const [proOpen, setProOpen] = useState(false)
   const [inviteRole, setInviteRole] = useState('wife')
   const [generatedInvite, setGeneratedInvite] = useState(() => { try { const j = JSON.parse(localStorage.getItem('rfq_family_invite') || 'null'); return (j && j.code && j.expiresAt > Date.now()) ? j.code : '' } catch { return '' } })
   const [syncErr, setSyncErr] = useState(false)
@@ -190,7 +191,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
     e.preventDefault()
     const code = joinCode.trim().toUpperCase()
     if (busy) return
-    if (!/^[A-Z2-9]{8}$/.test(code)) { notifyMsg('أدخل كود الدعوة المكوّن من 8 حروف وأرقام.'); return }
+    if (!/^[A-Z2-9]{8,10}$/.test(code)) { notifyMsg('أدخل كود الدعوة المكوّن من 8 إلى 10 حروف وأرقام.'); return }
     setBusy(true); setLocalMsg('')
     try {
       const u = await ensureAuth()
@@ -278,16 +279,21 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
   }
 
   return (
-    <details data-testid="family-pro-card" className="group space-y-3 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-2">
-        <h3 className="flex items-center gap-2 text-sm font-bold text-nile dark:text-white">
-          <Users size={17} className="text-brand" /> مشاركة العائلة (Pro) <span aria-hidden="true" className="transition-transform group-open:rotate-180">⌄</span>
-        </h3>
-        <div className="flex items-center gap-1.5">
-          {isPro && <span className="inline-flex items-center gap-1 rounded-full bg-brass/20 px-2.5 py-0.5 text-xs font-bold text-nile dark:text-brass"><Crown size={11} /> مشاركة العائلة</span>}
-          {family && <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-bold text-brand-ink dark:text-mint">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
-        </div>
-      </summary>
+    <section data-testid="family-pro-card" className="space-y-3 rounded-3xl border border-slate-200/70 bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2">
+      {/* A disclosure the keyboard and a screen reader both announce: the header is a real button carrying its own
+          expanded state, not a summary whose role depends on the user agent. The body stays mounted and is hidden. */}
+      <h3 className="text-sm font-bold text-nile dark:text-white">
+        <button type="button" aria-expanded={proOpen} aria-controls="family-pro-body" onClick={() => setProOpen(open => !open)} className="flex w-full items-center justify-between gap-2 text-start">
+          <span className="flex items-center gap-2">
+            <Users size={17} className="text-brand" /> مشاركة العائلة (Pro) <span aria-hidden="true" className={'transition-transform ' + (proOpen ? 'rotate-180' : '')}>⌄</span>
+          </span>
+          <span className="flex items-center gap-1.5">
+            {isPro && <span className="inline-flex items-center gap-1 rounded-full bg-brass/20 px-2.5 py-0.5 text-xs font-bold text-nile dark:text-brass"><Crown size={11} /> مشاركة العائلة</span>}
+            {family && <span className="rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-bold text-brand-ink dark:text-mint">{FAMILY_ROLES[myMemberRole]?.label || 'عضو'}</span>}
+          </span>
+        </button>
+      </h3>
+      <div id="family-pro-body" className="space-y-3" hidden={!proOpen}>
 
       <details className="rounded-2xl bg-paper px-3 py-2 text-xs leading-5 text-slate-600 dark:bg-night dark:text-slate-300">
         <summary className="cursor-pointer select-none font-bold">إزاي بتشتغل؟</summary>
@@ -308,7 +314,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
             <button type="button" data-pro-locked="family-sharing" disabled={busy} onClick={()=>{if(!isPro){openProLocked('مشاركة الأسرة');return}createFamily()}} className="rounded-xl bg-brand px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الإنشاء...' : 'إنشاء أسرة مشتركة'}{!isPro&&' · للبرو'}</button>
           </div>
           <form onSubmit={acceptInvite} className="flex gap-2">
-            <input aria-label="كود دعوة الأسرة" maxLength={8} autoCapitalize="characters" autoComplete="off" value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="أو أدخل كود الدعوة (8 حروف)" dir="ltr" className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-paper px-3 py-2 uppercase dark:border-night-line dark:bg-night" />
+            <input aria-label="كود دعوة الأسرة" maxLength={10} autoCapitalize="characters" autoComplete="off" value={joinCode} onChange={e => setJoinCode(e.target.value.toUpperCase())} placeholder="أو أدخل كود الدعوة (8 أو 10 حروف)" dir="ltr" className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-paper px-3 py-2 uppercase dark:border-night-line dark:bg-night" />
             <button type="submit" disabled={busy} className="shrink-0 whitespace-nowrap rounded-xl bg-nile px-4 py-2 font-bold text-white disabled:opacity-50">{busy ? 'جاري الانضمام…' : 'انضمام'}</button>
           </form>
         </div>
@@ -383,6 +389,7 @@ export default function FamilyHousehold({ activeChild, meds = [], isPro = false,
           )}
         </div>
       )}
-    </details>
+      </div>
+    </section>
   )
 }

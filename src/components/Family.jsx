@@ -5,6 +5,8 @@ import EmergencyCard from './EmergencyCard'
 import { arCount, MEMBERS_FORMS } from '../utils/arPlural'
 import VitalsLog from './VitalsLog'
 import { usePublishedConfig } from '../utils/publishedConfig'
+import { mergeById } from '../utils/refMerge'
+import { rowPasses } from '../utils/packValidation'
 import { normalizeAppContent, mergeFamilyVaccineOverrides } from '../utils/appContent'
 import { familyHealthWorkbook, medicationsWorkbook } from '../utils/xlsx'
 import { buildFamilyItems } from '../utils/familyReminders'
@@ -397,12 +399,11 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
   })():null
   const openFever=mFevers.find(x=>Number(x.temp)>=38&&x.remindAt&&new Date(x.remindAt).getTime()>Date.now())||null
   const lastLab=mLabs.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]||null
-  // A cloud row that carries the id of a bundled row replaces it: an edit made in the dashboard shows once, on the row
-  // it came from, instead of arriving as a second row beside it. A row with no matching id is added, which is how a
-  // guide written in the dashboard appears at all.
+  // A cloud row that carries the id of a bundled row is that question edited: field by field, and only if the result
+  // still passes the row rules. A row with no matching id is an addition, which is how a guide written in the
+  // dashboard appears at all.
   const remoteQa=remoteGuides.filter(x=>!x.type||x.type==='qa')
-  const remoteQaIds=new Set(remoteQa.map(x=>x.id).filter(Boolean))
-  const allQa=[...PARENTING_QA.filter(x=>!remoteQaIds.has(x.id)),...remoteQa]
+  const allQa=mergeById(PARENTING_QA,remoteQa,{validate:row=>rowPasses('familyGuides',row)})
   // Chips come from the data itself: an age label that is not listed still gets its own chip,
   // so a question can never disappear just because its age wording changed.
   const qaAgeOrder=['0-3 شهور','3-6 شهور','6-12 شهر','1-3 سنوات','3-6 سنوات','6-12 سنة','0-12 شهر','0-3 سنوات','3-12 سنة']
