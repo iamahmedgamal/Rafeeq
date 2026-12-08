@@ -704,7 +704,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   // Strict Google Login Gate (even for viewing posts & comments)
   if (!user?.email) {
     return (
-      <div className="space-y-3">
+      <div className="rf-pane-in space-y-3">
         <details data-testid="community-sample-questions-details" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <summary className="flex min-h-11 cursor-pointer select-none items-center justify-between gap-2 text-sm font-extrabold text-nile dark:text-white">
             أمثلة على أسئلة بيسألها الناس هنا
@@ -737,7 +737,7 @@ export default function Community({ initialRoom = 'services', remoteCfg = {}, la
   }
 
   return (
-    <div className="space-y-3">
+    <div className="rf-pane-in space-y-3">
             {isAdminUser && (
         <div className="flex items-center justify-between gap-2 rounded-2xl border border-blue-300/60 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-200">
           <span><ShieldCheck size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> أنت مشرف في اسأل مجرب — يظهر للناس شارة «مشرف اسأل مجرب» بجانب اسمك</span>

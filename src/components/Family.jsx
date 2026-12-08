@@ -450,7 +450,9 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
             </button>)}
           </div>}
       </div>
-      {active&&(dueDose||lateVaccine||openFever||lastLab)&&<div className="space-y-1 rounded-2xl bg-paper p-3 text-xs leading-5 text-slate-700 dark:bg-night dark:text-slate-300">
+      {/* Switching member swapped the whole summary in one frame: no sense of which way the card moved. The app's
+          own pane rise, keyed by the member, so it reads as the same card changing rather than a new screen. */}
+      {active&&(dueDose||lateVaccine||openFever||lastLab)&&<div key={active.id} className="rf-pane-in space-y-1 rounded-2xl bg-paper p-3 text-xs leading-5 text-slate-700 dark:bg-night dark:text-slate-300">
         {dueDose&&<p>الجرعة المستحقة · <bdi className="font-extrabold text-nile dark:text-mint">{dueDose.name}</bdi></p>}
         {lateVaccine&&<p>تطعيم متأخر · <bdi className="font-extrabold text-nile dark:text-mint">{lateVaccine.label}</bdi></p>}
         {openFever&&<p>آخر حرارة · <bdi className="rf-num font-extrabold text-nile dark:text-mint">{openFever.temp}°C</bdi></p>}
