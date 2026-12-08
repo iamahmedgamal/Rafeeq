@@ -2,7 +2,7 @@ import { HEALTH_FEATURES } from '../utils/features.js'
 import { useEffect, useState } from 'react'
 import { CARD_FORMATS, CARD_FREE_SKINS, CARD_SKINS, publicCardsStudio } from '../utils/cardsStudio'
 import DailyCardHome from './DailyCardHome'
-import { cairoDay, dailyCardLibrary, dailyCardOn } from '../utils/dailyCards'
+import { cairoDay, dailyCardById, dailyCardLibrary, dailyCardOn } from '../utils/dailyCards'
 import { dailyCardHistory, recordDailyCard } from '../utils/dailyCardLog'
 import { usePublishedConfig } from '../utils/publishedConfig'
 import { normalizeAppContent } from '../utils/appContent'
@@ -55,9 +55,9 @@ export default function CardsGallery({ lang='ar', initialId='', title }) {
   const todayCard=dailyCardOn(config,today)
   // كل يوم البطاقة بتظهر فيه بيتكتب لها صف في السجل، والسجل ده هو اللي بيبني «بطاقات الأيام اللي فاتت».
   useEffect(()=>{if(todayCard)recordDailyCard(today,todayCard)},[today,todayCard?.id])
-  const current=templates.find(row=>row.id===selected)||(!selected?(todayCard||templates[0]):null)
-  const isToday=!!current&&!!todayCard&&current.id===todayCard.id
   const archive=dailyCardHistory(today,{days:7})
+  const current=dailyCardById(templates,archive,selected)||(!selected?(todayCard||templates[0]):null)
+  const isToday=!!current&&!!todayCard&&current.id===todayCard.id
   const unavailable=status==='denied'||status==='offline'||status==='invalid'
   const share=async()=>{
     if(busy||!current)return

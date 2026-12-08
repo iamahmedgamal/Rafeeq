@@ -3,7 +3,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
-import { cairoDay, dailyCardLibrary, dailyCardOn, dailyCardReminders, normalizeDailyCards } from '../src/utils/dailyCards.js'
+import { cairoDay, dailyCardById, dailyCardLibrary, dailyCardOn, dailyCardReminders, normalizeDailyCards } from '../src/utils/dailyCards.js'
 import { dailyCardHistory, readDailyCardLog, recordDailyCard } from '../src/utils/dailyCardLog.js'
 import { CARD_PALETTES, STARTER_CARDS, cardsStudio } from '../src/utils/cardsStudio.js'
 import { SERVICE_RESEARCH } from '../src/data/serviceResearch.js'
@@ -198,4 +198,20 @@ test('only today is written to the log, so no past day can appear in the history
   assert.deepEqual(dailyCardHistory('2026-12-08', { storage }), [], 'and it cannot show up as a past card')
   recordDailyCard('2026-12-08', DAILY_CARD_DECK[0], { storage, now })
   assert.deepEqual(readDailyCardLog(storage).map(row => row.day), ['2026-12-08'], 'today still writes')
+})
+
+test('a card in the history still opens after the deck changes under it', () => {
+  const storage = memory()
+  const retired = { id: 'data-fees-passport-old', title: 'رسوم جواز السفر', body: 'الرسم 705 جنيه مصري.', source: 'https://moi.gov.eg/passports', attribution: 'وزارة الداخلية · قراءة 2026-12-07', kind: 'information', palette: 'nile' }
+  recordDailyCard('2026-12-06', retired, { storage, now: Date.parse('2026-12-06T09:00:00Z') })
+  const archive = dailyCardHistory('2026-12-08', { storage })
+  assert.equal(archive.length, 1)
+  const opened = dailyCardById(DAILY_CARD_DECK, archive, retired.id)
+  assert.ok(opened, 'the saved card opens even though its id left the deck')
+  assert.equal(opened.body, retired.body, 'it opens with the text the person actually saw')
+  assert.equal(opened.palette, 'nile', 'and with the colours it was drawn in')
+  recordDailyCard('2026-12-07', DAILY_CARD_DECK[2], { storage, now: Date.parse('2026-12-07T09:00:00Z') })
+  const withDeckCard = dailyCardHistory('2026-12-08', { storage })
+  assert.equal(dailyCardById(DAILY_CARD_DECK, withDeckCard, DAILY_CARD_DECK[2].id), DAILY_CARD_DECK[2], 'a card still in the deck opens as the deck has it today, not as the saved copy')
+  assert.equal(dailyCardById(DAILY_CARD_DECK, archive, 'never-existed'), null)
 })

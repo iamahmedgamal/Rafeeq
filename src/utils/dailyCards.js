@@ -42,6 +42,17 @@ export function dailyCardLibrary(config) {
   return [...DAILY_CARD_DECK,...published.filter(row=>!ids.has(row.id))]
 }
 
+// البطاقة اللي المعرض بيفتحها: المكتبة الحالية الأول، وبعدها البطاقة اللي السجل حفظها بنصها.
+// الديك بيتغيّر مع كل تحديث، فسطر في «الأيام اللي فاتت» ممكن يكون أيدره خرج من المكتبة؛ من غير ده
+// المستخدم بيضغط على بطاقة شافها إمبارح فيطلعله إنها مش متاحة، رغم إن نصها محفوظ عنده.
+export function dailyCardById(library, archived, id) {
+  if (!id) return null
+  const inLibrary=(library||[]).find(row=>row.id===id)
+  if (inLibrary) return inLibrary
+  const saved=(archived||[]).find(row=>row?.card?.id===id)
+  return saved?saved.card:null
+}
+
 export function dailyCardReminders(config,now,isQuiet=()=>false) {
   if(!config?.daily?.notices)return []
   const {hour,interval}=config.daily
