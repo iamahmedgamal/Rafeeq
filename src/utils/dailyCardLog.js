@@ -37,7 +37,8 @@ export function readDailyCardLog(storage=defaultStore()) {
 export function recordDailyCard(day,card,{storage=defaultStore(),now=Date.now()}={}) {
   const rows=readDailyCardLog(storage)
   if(!storage||!dayPattern.test(String(day||''))||!card||!card.id)return rows
-  if(day>cairoToday(now))return rows
+  // يوم واحد بس بيتكتب: النهاردة. مفيش يوم فات بيتكتب بأثر رجعي، ومفيش يوم جاي قبل ما يحصل.
+  if(day!==cairoToday(now))return rows
   if(rows.some(row=>row.day===day))return rows
   const next=[{day,card:storedCard(card),at:new Date(now).toISOString()},...rows]
     .sort((a,b)=>a.day<b.day?1:a.day>b.day?-1:0)

@@ -6,6 +6,8 @@ import { DAILY_CARD_DECK } from '../src/data/dailyCardDeck.js'
 import { cairoDay, dailyCardLibrary, dailyCardOn, dailyCardReminders, normalizeDailyCards } from '../src/utils/dailyCards.js'
 import { dailyCardHistory, readDailyCardLog, recordDailyCard } from '../src/utils/dailyCardLog.js'
 import { CARD_PALETTES, STARTER_CARDS, cardsStudio } from '../src/utils/cardsStudio.js'
+import { SERVICE_RESEARCH } from '../src/data/serviceResearch.js'
+import { BUILTIN } from '../src/data/services.js'
 import fs from 'node:fs'
 
 const memory = () => {
@@ -125,4 +127,75 @@ test('the deck stays bundled and never becomes the published cardTemplates docum
   assert.ok(!/dailyCardLibrary|DAILY_CARD_DECK/.test(admin), 'the studio edits published cards only, never the bundled deck')
   const gallery = fs.readFileSync(new URL('../src/components/CardsGallery.jsx', import.meta.url), 'utf8')
   assert.ok(!/publish_settings|adminApi|setDoc|updateDoc/.test(gallery), 'the gallery never writes the deck back to settings')
+})
+
+const latinDigits = value => String(value).replace(/[\u0660-\u0669]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+
+test('every fee card carries the figure and the read date of one data row, never a total added up by hand', () => {
+  const services = new Map(BUILTIN.map(service => [service.id, service]))
+  const rows = []
+  for (const [id, list] of Object.entries(SERVICE_RESEARCH)) {
+    const service = services.get(id)
+    if (!service) continue
+    for (const row of list) for (const option of row.options || []) {
+      if (option.feeState !== 'official' || !(option.feeEgp > 0)) continue
+      rows.push({
+        fee: String(option.feeEgp).replace(/\.0+$/, ''),
+        source: option.source || service.sourceUrl,
+        readOn: service.feesReadAt || option.checkedAt
+      })
+    }
+  }
+  const fees = DAILY_CARD_DECK.filter(card => card.id.startsWith('fee-'))
+  assert.ok(fees.length >= 20, `the deck carries ${fees.length} official fees, not the whole fee table`)
+  const dataFees = new Set(rows.map(row => row.fee))
+  for (const card of fees) {
+    const row = rows.find(row => row.source === card.source && row.readOn === card.verifiedOn && card.body.includes(row.fee))
+    assert.ok(row, `${card.id} publishes a figure or a read date that no data row carries`)
+    assert.ok(card.attribution.includes(`قراءة ${row.readOn}`), `${card.id} does not say when the page was read`)
+    assert.doesNotMatch(card.body, /\+/, `${card.id} adds two rows up instead of quoting one`)
+    for (const figure of card.body.match(/\d+(?:\.\d+)?/g) || []) {
+      assert.ok(dataFees.has(figure), `${card.id} shows ${figure}, which is not a fee in the data`)
+    }
+  }
+})
+
+test('every required-papers card quotes the page and the papers the data lists for that service', () => {
+  const byPage = new Map()
+  for (const service of BUILTIN) {
+    if (!service.sourceUrl || !service.checkedAt) continue
+    const key = `${service.sourceUrl}|${service.checkedAt}`
+    byPage.set(key, [...(byPage.get(key) || []), service])
+  }
+  const docs = DAILY_CARD_DECK.filter(card => card.id.startsWith('doc-'))
+  assert.ok(docs.length >= 20, `the deck carries ${docs.length} papers cards`)
+  for (const card of docs) {
+    const services = byPage.get(`${card.source}|${card.verifiedOn}`) || []
+    assert.ok(services.length, `${card.id} points at a page and a read date the data does not carry`)
+    assert.ok(card.attribution.includes(`قراءة ${card.verifiedOn}`), `${card.id} does not say when the page was read`)
+    const parts = card.body.split(' · ').filter(part => part !== 'وغيرها على الصفحة.')
+    assert.ok(parts.length > 0, `${card.id} lists nothing`)
+    for (const part of parts) {
+      const text = latinDigits(part.replace(/…$/, ''))
+      assert.ok(services.some(service => service.docs.some(doc => latinDigits(doc).replace(/\s+/g, ' ').trim().startsWith(text))), `${card.id} prints "${text}", which the service page does not list`)
+    }
+  }
+})
+
+test('no two cards share a title, so the same heading never carries two different figures', () => {
+  const seen = new Map()
+  for (const card of DAILY_CARD_DECK) {
+    assert.ok(!seen.has(card.title), `"${card.title}" is on both ${seen.get(card.title)} and ${card.id}`)
+    seen.set(card.title, card.id)
+  }
+})
+
+test('only today is written to the log, so no past day can appear in the history', () => {
+  const storage = memory()
+  const now = Date.parse('2026-12-08T09:00:00Z')
+  recordDailyCard('2026-11-01', DAILY_CARD_DECK[0], { storage, now })
+  assert.deepEqual(readDailyCardLog(storage), [], 'a past day is not logged')
+  assert.deepEqual(dailyCardHistory('2026-12-08', { storage }), [], 'and it cannot show up as a past card')
+  recordDailyCard('2026-12-08', DAILY_CARD_DECK[0], { storage, now })
+  assert.deepEqual(readDailyCardLog(storage).map(row => row.day), ['2026-12-08'], 'today still writes')
 })

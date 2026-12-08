@@ -1,65 +1,132 @@
-// بطاقات رفيق اليومية. كل بطاقة ليها مصدر منشور بصفحته وتاريخ قراءته، ومفيش رقم من غير مصدر.
-// معظم البطاقات من بيانات رفيق نفسها (رسوم معلنة رسميًا، وأوراق مطلوبة لخدمات حكومية، بصفحة كل خدمة
-// وتاريخ قراءتها)، وواحدة من كل خمس تقريبًا آية من القرآن الكريم بنصها ورقمها ورابطها. البطاقة بتتغيّر
-// كل يوم بترتيب ثابت على التقويم (شوف dailyCardOn في src/utils/dailyCards.js)، فكل يوم بطاقة مختلفة،
-// والدورة 58 يوم. أي بطاقة جديدة تتضاف هنا لازم يكون معاها صفحة مصدر وتاريخ قراءة.
-export const DAILY_CARD_DECK = Object.freeze([
-  {id:'data-fee-mfa-attestation-1',title:'رسوم تصديق المستندات من الخارجية (مكاتب التصديقات)',body:'تصديق المستندات من الخارجية (مكاتب التصديقات) — تصديق عادي: 115 جنيه.',kind:'information',palette:'nile',attribution:'وزارة الخارجية · قراءة 2026-11-30',source:'https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure',sourceName:'وزارة الخارجية: إجراءات التعامل مع مكاتب التصديقات',verifiedOn:'2026-11-30'},
-  {id:'data-docs-address-change',title:'تغيير محل الإقامة في البطاقة',body:'الأوراق المطلوبة: بطاقة الرقم القومي القديمة (مركز خدمات مصر)، ما يفيد تغيير البيانات (مركز خدمات مصر)، وغيرها.',kind:'information',palette:'sand',attribution:'قطاع الأحوال المدنية · قراءة 2026-11-28',source:'https://cso.moi.gov.eg/questions',sourceName:'قطاع الأحوال المدنية: تغيير البيانات في الأسئلة الشائعة',verifiedOn:'2026-11-28'},
-  {id:'data-fee-mfa-attestation-2',title:'رسوم تصديق المستندات من الخارجية (مكاتب التصديقات)',body:'تصديق المستندات من الخارجية (مكاتب التصديقات) — تصديق تجاري: 410 جنيه.',kind:'information',palette:'sea',attribution:'وزارة الخارجية · قراءة 2026-11-30',source:'https://www.mfa.gov.eg/ar/RatificationOffices/AuthenticationProcedure',sourceName:'وزارة الخارجية: إجراءات التعامل مع مكاتب التصديقات',verifiedOn:'2026-11-30'},
-  {id:'data-docs-birth-cert',title:'شهادة الميلاد المميكنة',body:'الأوراق المطلوبة: الأول المميكن بشرط عدم استخراج شهادة ميلاد مميكنة سابقًا؛ النسخة بشرط…، مركز خدمات مصر يدرج بطاقة المواطن لكل من أول شهادة مميكنة والنسخة الم….',kind:'information',palette:'night',attribution:'مصر الرقمية ومركز خدمات مصر وقطاع الأحوال المدني · قراءة 2026-12-07',source:'https://digital.gov.eg/categories/terms/%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF',sourceName:'مصر الرقمية: أول شهادة مميكنة والنسخة؛ مركز خدمات مصر: قائمتا الحضور',verifiedOn:'2026-12-07'},
-  {id:'quran-2-152',title:'ذكر وشكر',body:'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ',kind:'devotional',palette:'nile',attribution:'البقرة · الآية 152',source:'https://quran.com/2/152',sourceName:'القرآن الكريم — سورة البقرة',verifiedOn:'2026-12-08'},
-  {id:'data-fee-notary-3',title:'رسوم توكيل في الأمور الزوجية',body:'توكيل في الأمور الزوجية — عادي: 31 جنيه.',kind:'information',palette:'sand',attribution:'مصر الرقمية · قراءة 2026-11-30',source:'https://www.cairo.gov.eg/ar/news/2026/8b7c4a89318a41ba89dd98bbfa2b97b6',sourceName:'مصر الرقمية: تحرير توكيل عام رسمي عن نفسه، نطاق واحد',verifiedOn:'2026-11-30'},
-  {id:'data-docs-cairo-giza-civil-malls',title:'مراكز السجل المدني المميكنة بالمولات (القاهرة والجيزة)',body:'الأوراق المطلوبة: خبر الماكينات يذكر التحقق بالبصمة للوثائق المميكنة؛ لا يثبت استخراج ا….',kind:'information',palette:'sea',attribution:'قطاع الأحوال المدنية · قراءة 2026-12-01',source:'https://cso.moi.gov.eg/news1',sourceName:'قطاع الأحوال المدنية: تشغيل السجل المدني الذكي',verifiedOn:'2026-12-01'},
-  {id:'data-fee-notary-4',title:'رسوم طلب سيارة توثيق متنقلة',body:'طلب سيارة توثيق متنقلة — سيارة توثيق تصلك في مكانك: 500 جنيه.',kind:'information',palette:'night',attribution:'مصر الرقمية · قراءة 2026-11-30',source:'https://www.cairo.gov.eg/ar/news/2026/8b7c4a89318a41ba89dd98bbfa2b97b6',sourceName:'مصر الرقمية: تحرير توكيل عام رسمي عن نفسه، نطاق واحد',verifiedOn:'2026-11-30'},
-  {id:'quran-3-139',title:'لا تهن',body:'وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ',kind:'devotional',palette:'nile',attribution:'ال عمران · الآية 139',source:'https://quran.com/3/139',sourceName:'القرآن الكريم — سورة ال عمران',verifiedOn:'2026-12-08'},
-  {id:'data-docs-cairo-giza-passport-offices',title:'مكاتب الجوازات في القاهرة والجيزة (الاختصاص المكاني)',body:'الأوراق المطلوبة: الأصل وصورة للمطابقة؛ بطاقة رقم قومي سارية ومحدثة لمن أتم 15 عامًا، و…، شهادة قيد دراسي للطلبة، ومستند التجنيد للذكور في الفئات التي تحددها ص…، وغيرها.',kind:'information',palette:'sand',attribution:'الإدارة العامة للجوازات · قراءة 2026-11-25',source:'https://moi.gov.eg/passports/home/index',sourceName:'الإدارة العامة للجوازات: أقسام الجيزة ودليل الخدمات',verifiedOn:'2026-11-25'},
-  {id:'data-fee-passport-5',title:'رسوم أول مرة / جديد',body:'أول مرة / جديد — عادي: 705 جنيه.',kind:'information',palette:'sea',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'data-docs-cairo-giza-traffic-units',title:'وحدات المرور المميكنة والملصق الإلكتروني (القاهرة والجيزة)',body:'الأوراق المطلوبة: المستندات تختلف حسب المعاملة والوحدة؛ للتجديد الإلكتروني تذكر البوابة…، بدل فاقد ملصق إلكتروني: صورة رخصة التسيير، ومحضر فقد الملصق الإلكترون…، وغيرها.',kind:'information',palette:'night',attribution:'بوابة مرور مصر · قراءة 2026-12-08',source:'https://traffic.moi.gov.eg/Arabic/Pages/default.aspx',sourceName:'بوابة مرور مصر: الخدمات المتاحة',verifiedOn:'2026-12-08'},
-  {id:'quran-6-17',title:'الخير والضر بيد الله',body:'وَإِنْ يَمْسَسْكَ اللَّهُ بِضُرٍّ فَلَا كَاشِفَ لَهُ إِلَّا هُوَ ۖ وَإِنْ يَمْسَسْكَ بِخَيْرٍ فَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',kind:'devotional',palette:'nile',attribution:'الأنعام · الآية 17',source:'https://quran.com/6/17',sourceName:'القرآن الكريم — سورة الأنعام',verifiedOn:'2026-12-08'},
-  {id:'data-fee-passport-6',title:'رسوم أول مرة / جديد',body:'أول مرة / جديد — عاجل (يوم العمل التالي): 805 جنيه.',kind:'information',palette:'sand',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'data-docs-car-license-renewal',title:'تجديد رخصة السيارة والفحص الفني',body:'الأوراق المطلوبة: الرخصة السابقة، صورة بطاقة الرقم القومي سارية والاطلاع على الأصل، وغيرها.',kind:'information',palette:'sea',attribution:'بوابة مرور مصر · قراءة 2026-12-07',source:'https://traffic.moi.gov.eg/Arabic/Pages/terms-vehicleslicense-renewal.aspx',sourceName:'بوابة مرور مصر: تجديد رخصة المركبة',verifiedOn:'2026-12-07'},
-  {id:'data-fee-passport-7',title:'رسوم أول مرة / جديد',body:'أول مرة / جديد — مميز (نفس اليوم): 1205 جنيه.',kind:'information',palette:'night',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'quran-13-28',title:'طمأنينة الذكر',body:'الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُمْ بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',kind:'devotional',palette:'nile',attribution:'الرعد · الآية 28',source:'https://quran.com/13/28',sourceName:'القرآن الكريم — سورة الرعد',verifiedOn:'2026-12-08'},
-  {id:'data-docs-car-poa',title:'توكيل بيع سيارة (الشهر العقاري)',body:'الأوراق المطلوبة: قسم المستندات في صفحة توكيل البيع يقول لا يوجد، لكن الشروط تطلب طالبً…، البيع في الصفحة للمركبات الملاكي ذات اللوحات الجديدة (أرقام وحروف)، ب…، وغيرها.',kind:'information',palette:'sand',attribution:'مصر الرقمية · قراءة 2026-12-07',source:'https://digital.gov.eg/categories/terms/%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1-%D8%AA%D9%88%D9%83%D9%8A%D9%84-%D8%A8%D9%8A%D8%B9-%D9%85%D8%B1%D9%83%D8%A8%D8%A9',sourceName:'مصر الرقمية: توكيل بيع مركبة، وإدارة المركبة ذات نص متعارض',verifiedOn:'2026-12-07'},
-  {id:'data-fee-passport-8',title:'رسوم تجديد',body:'تجديد — عادي: 705 جنيه.',kind:'information',palette:'sea',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'data-docs-case-inquiries-lawyer',title:'الاستعلام عن رول دعوى، أو حدوث استئناف، أو مطالبات (للمحا…',body:'الأوراق المطلوبة: الاستعلام عن الدعاوى في المحاكم الاقتصادية متاح أونلاين لأي مواطن، وا….',kind:'information',palette:'night',attribution:'مصر الرقمية · قراءة 2026-11-26',source:'https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85-%D8%B9%D9%86-%D8%B1%D9%88%D9%84-%D8%AF%D8%B9%D9%88%D9%89',sourceName:'مصر الرقمية: استعلام عن رول دعوى',verifiedOn:'2026-11-26'},
-  {id:'quran-17-35',title:'الكيل والميزان',body:'وَأَوْفُوا الْكَيْلَ إِذَا كِلْتُمْ وَزِنُوا بِالْقِسْطَاسِ الْمُسْتَقِيمِ ۚ ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا',kind:'devotional',palette:'nile',attribution:'الإسراء · الآية 35',source:'https://quran.com/17/35',sourceName:'القرآن الكريم — سورة الإسراء',verifiedOn:'2026-12-08'},
-  {id:'data-fee-passport-9',title:'رسوم تجديد',body:'تجديد — عاجل (يوم العمل التالي): 805 جنيه.',kind:'information',palette:'sand',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'data-docs-civil-case-filing-lawyer',title:'إقامة دعوى مدنية بتوكيل عن مدعين (للمحامين)',body:'الأوراق المطلوبة: التوكيلات، سند الدعوى، وغيرها.',kind:'information',palette:'sea',attribution:'مصر الرقمية · قراءة 2026-11-30',source:'https://digital.gov.eg/categories/terms/%D8%A5%D9%82%D8%A7%D9%85%D8%A9-%D8%AF%D8%B9%D9%88%D9%89-%D9%85%D8%AF%D9%86%D9%8A%D8%A9',sourceName:'مصر الرقمية: إقامة دعوى مدنية',verifiedOn:'2026-11-30'},
-  {id:'data-fee-passport-10',title:'رسوم تجديد',body:'تجديد — مميز (نفس اليوم): 1205 جنيه.',kind:'information',palette:'night',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'quran-29-69',title:'المجاهدة',body:'وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ',kind:'devotional',palette:'nile',attribution:'العنكبوت · الآية 69',source:'https://quran.com/29/69',sourceName:'القرآن الكريم — سورة العنكبوت',verifiedOn:'2026-12-08'},
-  {id:'data-docs-commercial-reg',title:'استخراج أو تجديد السجل التجاري',body:'الأوراق المطلوبة: للمستخرج: رقم السجل التجاري أو الرقم الضريبي أو الرقم الموحد. الشروط…، للتجديد: بيانات السجل التجاري والبطاقة الضريبية. صاحب الشأن فقط للمنش…، وغيرها.',kind:'information',palette:'sand',attribution:'مصر الرقمية · قراءة 2026-11-27',source:'https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%85%D8%B3%D8%AA%D8%AE%D8%B1%D8%AC-%D8%B3%D8%AC%D9%84-%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A',sourceName:'مصر الرقمية: مستخرج وتجديد وقيد أفراد، شروط كل مسار مستقلة',verifiedOn:'2026-11-27'},
-  {id:'data-fee-passport-11',title:'رسوم بدل فاقد أو تالف',body:'بدل فاقد أو تالف — عادي: 1155 جنيه.',kind:'information',palette:'sea',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'data-docs-criminal-record',title:'صحيفة الحالة الجنائية (الفيش)',body:'الأوراق المطلوبة: بطاقة الرقم القومي لمن بلغ 16 عامًا، أو جواز سفر ساري، شهادة ميلاد لمن هم دون 16 عامًا، وغيرها.',kind:'information',palette:'night',attribution:'مصر الرقمية · قراءة 2026-12-04',source:'https://digital.gov.eg/categories/terms/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B5%D8%AD%D9%8A%D9%81%D8%A9-%D8%AD%D8%A7%D9%84%D8%A9-%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9',sourceName:'مصر الرقمية: الشروط العامة لطلب إصدار صحيفة حالة جنائية مميكنة',verifiedOn:'2026-12-04'},
-  {id:'quran-33-21',title:'أسوة حسنة',body:'لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ لِمَنْ كَانَ يَرْجُو اللَّهَ وَالْيَوْمَ الْآخِرَ وَذَكَرَ اللَّهَ كَثِيرًا',kind:'devotional',palette:'nile',attribution:'الأحزاب · الآية 21',source:'https://quran.com/33/21',sourceName:'القرآن الكريم — سورة الأحزاب',verifiedOn:'2026-12-08'},
-  {id:'data-fee-passport-12',title:'رسوم بدل فاقد أو تالف',body:'بدل فاقد أو تالف — عاجل (يوم العمل التالي): 1255 جنيه.',kind:'information',palette:'sand',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'data-docs-death-cert',title:'شهادة الوفاة المميكنة (استخراج نسخة)',body:'الأوراق المطلوبة: اكتب اسم المتوفى واسم أم المتوفى ثلاثي أو رباعي؛ مقدم الطلب أحد أقارب….',kind:'information',palette:'sea',attribution:'مصر الرقمية · قراءة 2026-12-07',source:'https://digital.gov.eg/categories/terms/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D9%88%D9%81%D8%A7%D8%A9-%D9%85%D9%85%D9%8A%D9%83%D9%86%D8%A9-%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A9-%D9%85%D8%B3%D8%A8%D9%82%D8%A7',sourceName:'مصر الرقمية: اصدار شهادة وفاة مميكنة مطبوعة مسبقا',verifiedOn:'2026-12-07'},
-  {id:'data-fee-passport-13',title:'رسوم بدل فاقد أو تالف',body:'بدل فاقد أو تالف — مميز (نفس اليوم): 1655 جنيه.',kind:'information',palette:'night',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'quran-39-53',title:'لا تقنط',body:'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ',kind:'devotional',palette:'nile',attribution:'الزمر · الآية 53',source:'https://quran.com/39/53',sourceName:'القرآن الكريم — سورة الزمر',verifiedOn:'2026-12-08'},
-  {id:'data-docs-dg-0aa92537',title:'إستخراج موافقة فنية لمشروع ثروة حيوانية',body:'الأوراق المطلوبة: 1. سند ملكية، 3. رسم هندسي للمشروع المقترح، وغيرها.',kind:'information',palette:'sand',attribution:'مصر الرقمية - الزراعة · قراءة 2026-12-01',source:'https://digital.gov.eg/categories/terms/%D8%A5%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D9%86%D9%8A%D8%A9-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%AB%D8%B1%D9%88%D8%A9-%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D9%8A%D8%A9',sourceName:'مصر الرقمية - إستخراج موافقة فنية لمشروع ثروة حيوانية',verifiedOn:'2026-12-01'},
-  {id:'data-fee-passport-14',title:'رسوم طفل أقل من 16 سنة',body:'طفل أقل من 16 سنة — عادي: 705 جنيه.',kind:'information',palette:'sea',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'data-docs-dg-1e92e9c0',title:'طلب استخراج تراخيص تشغيل مزارع الانتاج الحيواني',body:'الأوراق المطلوبة: من مديرية الزراعة التابعة لها الأرض محل الأقامة، القرار الوزارى رقم 773 لسنة 2017، وغيرها.',kind:'information',palette:'night',attribution:'مصر الرقمية - الزراعة · قراءة 2026-12-07',source:'https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D9%85%D8%B2%D8%A7%D8%B1%D8%B9',sourceName:'مصر الرقمية - طلب استخراج تراخيص تشغيل مزارع الانتاج الحيواني',verifiedOn:'2026-12-07'},
-  {id:'quran-47-7',title:'انصر الله',body:'يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ تَنْصُرُوا اللَّهَ يَنْصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ',kind:'devotional',palette:'nile',attribution:'محمد · الآية 7',source:'https://quran.com/47/7',sourceName:'القرآن الكريم — سورة محمد',verifiedOn:'2026-12-08'},
-  {id:'data-fee-passport-15',title:'رسوم طفل أقل من 16 سنة',body:'طفل أقل من 16 سنة — عاجل (يوم العمل التالي): 805 جنيه.',kind:'information',palette:'sand',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'data-docs-dg-1fcfbe2e',title:'عمارة المساجد',body:'الأوراق المطلوبة: بيانات الرقم القومي، ادخال بيانات الطلب.',kind:'information',palette:'sea',attribution:'مصر الرقمية - الأوقاف · قراءة 2026-12-01',source:'https://digital.gov.eg/categories/terms/%D8%B9%D9%85%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AC%D8%AF',sourceName:'مصر الرقمية - عمارة المساجد',verifiedOn:'2026-12-01'},
-  {id:'data-fee-passport-16',title:'رسوم طفل أقل من 16 سنة',body:'طفل أقل من 16 سنة — مميز (نفس اليوم): 1205 جنيه.',kind:'information',palette:'night',attribution:'الداخلية · قراءة 2026-11-30',source:'https://www.moi.gov.eg/passports/home/getpassport',sourceName:'وزارة الداخلية: المستندات اللازمة لجواز السفر + صفحة استخراج جواز سفر (moi.gov.eg/passports/home/getpassport/1)',verifiedOn:'2026-11-30'},
-  {id:'quran-62-10',title:'ابتغ من فضل الله',body:'فَإِذَا قُضِيَتِ الصَّلَاةُ فَانْتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِنْ فَضْلِ اللَّهِ وَاذْكُرُوا اللَّهَ كَثِيرًا لَعَلَّكُمْ تُفْلِحُونَ',kind:'devotional',palette:'nile',attribution:'الجمعة · الآية 10',source:'https://quran.com/62/10',sourceName:'القرآن الكريم — سورة الجمعة',verifiedOn:'2026-12-08'},
-  {id:'data-docs-dg-3116c4f8',title:'طلب ترخيص مشتل لإنتاج شتلات الخضر',body:'الأوراق المطلوبة: بطاقة الحيازة أو صورة عقد الايجار (لغير الحائز)، رسم كروكي + محضر معاينه، وغيرها.',kind:'information',palette:'sand',attribution:'مصر الرقمية - الزراعة · قراءة 2026-12-07',source:'https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D9%85%D8%B4%D8%AA%D9%84-%D9%84%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D8%B4%D8%AA%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%B6%D8%B1',sourceName:'مصر الرقمية - طلب ترخيص مشتل لإنتاج شتلات الخضر',verifiedOn:'2026-12-07'},
-  {id:'data-fee-travel-movements-cert-17',title:'رسوم شهادة تحركات',body:'شهادة تحركات — عادي - من سنة إلى 8 سنوات: 47 جنيه.',kind:'information',palette:'sea',attribution:'وزارة الداخلية · قراءة 2026-11-30',source:'https://moi.gov.eg/passports/certificate',sourceName:'وزارة الداخلية: شهادات التحركات وإجراءاتها',verifiedOn:'2026-11-30'},
-  {id:'data-docs-dg-33434c39',title:'سداد الرسوم النهائية لتراخيص المحال العامة',body:'الأوراق المطلوبة: كاملة بعد مراجعة مركز التراخيص المختص قبل استلام التراخيص، 3 -يجب أن يتضمن طلب الترخيص جميع البيانات المتعلقة بنوع النشاط واسم ا…، وغيرها.',kind:'information',palette:'night',attribution:'مصر الرقمية - المحليات · قراءة 2026-12-01',source:'https://digital.gov.eg/categories/terms/%D8%B3%D8%AF%D8%A7%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9',sourceName:'مصر الرقمية - سداد الرسوم النهائية لتراخيص المحال العامة',verifiedOn:'2026-12-01'},
-  {id:'quran-90-4',title:'كبد',body:'لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي كَبَدٍ',kind:'devotional',palette:'nile',attribution:'البلد · الآية 4',source:'https://quran.com/90/4',sourceName:'القرآن الكريم — سورة البلد',verifiedOn:'2026-12-08'},
-  {id:'data-fee-travel-movements-cert-18',title:'رسوم شهادة تحركات',body:'شهادة تحركات — عادي - من 9 إلى 16 سنة: 51 جنيه.',kind:'information',palette:'sand',attribution:'وزارة الداخلية · قراءة 2026-11-30',source:'https://moi.gov.eg/passports/certificate',sourceName:'وزارة الداخلية: شهادات التحركات وإجراءاتها',verifiedOn:'2026-11-30'},
-  {id:'data-docs-dg-446c7c53',title:'طلب موافقة فحص أمني',body:'الأوراق المطلوبة: بجب سريان بطاقة الرقم القومى.',kind:'information',palette:'sea',attribution:'مصر الرقمية - السجل التجاري · قراءة 2026-12-01',source:'https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%81%D8%AD%D8%B5-%D8%A3%D9%85%D9%86%D9%8A',sourceName:'مصر الرقمية - طلب موافقة فحص أمني',verifiedOn:'2026-12-01'},
-  {id:'data-fee-travel-movements-cert-19',title:'رسوم شهادة تحركات',body:'شهادة تحركات — عادي - من 17 إلى 25 سنة: 55.5 جنيه.',kind:'information',palette:'night',attribution:'وزارة الداخلية · قراءة 2026-11-30',source:'https://moi.gov.eg/passports/certificate',sourceName:'وزارة الداخلية: شهادات التحركات وإجراءاتها',verifiedOn:'2026-11-30'},
-  {id:'quran-99-8',title:'مثقال ذرة شر',body:'وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ',kind:'devotional',palette:'nile',attribution:'الزلزلة · الآية 8',source:'https://quran.com/99/8',sourceName:'القرآن الكريم — سورة الزلزلة',verifiedOn:'2026-12-08'},
-  {id:'data-docs-dg-67a10574',title:'حجز دور المناسبات',body:'الأوراق المطلوبة: بيانات الرقم القومي، رقم بطاقة الرقم القومي.',kind:'information',palette:'sand',attribution:'مصر الرقمية - الأوقاف · قراءة 2026-12-01',source:'https://digital.gov.eg/categories/terms/%D8%AD%D8%AC%D8%B2-%D8%AF%D9%88%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA',sourceName:'مصر الرقمية - حجز دور المناسبات',verifiedOn:'2026-12-01'},
-  {id:'data-fee-travel-movements-cert-20',title:'رسوم شهادة تحركات',body:'شهادة تحركات — عادي - من 26 إلى 28 سنة: 57 جنيه.',kind:'information',palette:'sea',attribution:'وزارة الداخلية · قراءة 2026-11-30',source:'https://moi.gov.eg/passports/certificate',sourceName:'وزارة الداخلية: شهادات التحركات وإجراءاتها',verifiedOn:'2026-11-30'},
-  {id:'data-docs-dg-7551f8c9',title:'استمارة تحديث بيانات المواطن',body:'الأوراق المطلوبة: بطاقة الرقم القومي للاب، بطاقة الرقم القومي للام، وغيرها.',kind:'information',palette:'night',attribution:'مصر الرقمية - التموين · قراءة 2026-12-01',source:'https://digital.gov.eg/categories/terms/%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86',sourceName:'مصر الرقمية - استمارة تحديث بيانات المواطن',verifiedOn:'2026-12-01'},
-  {id:'data-fee-travel-movements-cert-21',title:'رسوم شهادة تحركات',body:'شهادة تحركات — عادي - من 29 إلى 31 سنة: 58.5 جنيه.',kind:'information',palette:'nile',attribution:'وزارة الداخلية · قراءة 2026-11-30',source:'https://moi.gov.eg/passports/certificate',sourceName:'وزارة الداخلية: شهادات التحركات وإجراءاتها',verifiedOn:'2026-11-30'},
-  {id:'data-docs-dg-7ef66d52',title:'طلب استخراج تراخيص مناحل و منتجاتها',body:'الأوراق المطلوبة: إفادة من الجمعية الزراعية الموجود بها المنحل تفيد بأن المواطن لديه من…، صورة البطاقة الشخصية، وغيرها.',kind:'information',palette:'sand',attribution:'مصر الرقمية - الزراعة · قراءة 2026-12-01',source:'https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC-%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D9%85%D9%86%D8%A7%D8%AD%D9%84-%D9%88-%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%87%D8%A7',sourceName:'مصر الرقمية - طلب استخراج تراخيص مناحل و منتجاتها',verifiedOn:'2026-12-01'},
-  {id:'data-fee-travel-movements-cert-22',title:'رسوم شهادة تحركات',body:'شهادة تحركات — مستعجل (إضافة اختيارية على الرسم): 100 جنيه.',kind:'information',palette:'sea',attribution:'وزارة الداخلية · قراءة 2026-11-30',source:'https://moi.gov.eg/passports/certificate',sourceName:'وزارة الداخلية: شهادات التحركات وإجراءاتها',verifiedOn:'2026-11-30'},
-  {id:'data-docs-dg-9d06dd0b',title:'طلب ترخيص مشتل لإنتاج شتلات الفراولة',body:'الأوراق المطلوبة: صورة بطاقة الحيازة الزراعية، شهادة تعقيم الأرض، وغيرها.',kind:'information',palette:'night',attribution:'مصر الرقمية - الزراعة · قراءة 2026-12-07',source:'https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5-%D9%85%D8%B4%D8%AA%D9%84-%D9%84%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D8%B4%D8%AA%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D9%88%D9%84%D8%A9',sourceName:'مصر الرقمية - طلب ترخيص مشتل لإنتاج شتلات الفراولة',verifiedOn:'2026-12-07'},
-  {id:'data-docs-dg-9d777963',title:'تسجيل اقرار الذمة المالية للموظفين',body:'الأوراق المطلوبة: رقم بطاقة رقم قومي.',kind:'information',palette:'nile',attribution:'مصر الرقمية - الكسب غير المشروع · قراءة 2026-12-01',source:'https://digital.gov.eg/categories/terms/%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A7%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%84%D9%84%D9%85%D9%88%D8%B8%D9%81%D9%8A%D9%86',sourceName:'مصر الرقمية - تسجيل اقرار الذمة المالية للموظفين',verifiedOn:'2026-12-01'},
-  {id:'data-docs-dg-b797442b',title:'طلب موافقة إحلال وتجديد مشروع الدواجن',body:'الأوراق المطلوبة: ترخيص التشغيل المنتهي، مستند الحيازة أو الملكية.',kind:'information',palette:'sand',attribution:'مصر الرقمية - الزراعة · قراءة 2026-12-01',source:'https://digital.gov.eg/categories/terms/%D8%B7%D9%84%D8%A8-%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D8%A5%D8%AD%D9%84%D8%A7%D9%84-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%AC%D9%86',sourceName:'مصر الرقمية - طلب موافقة إحلال وتجديد مشروع الدواجن',verifiedOn:'2026-12-01'}
-])
+// بطاقات رفيق اليومية.
+//
+// البطاقات اللي جاية من بيانات التطبيق مش مكتوبة بالإيد: بتتحسب من ملفات البيانات نفسها وقت التحميل —
+// الرقم من feeEgp، وتاريخ القراءة من feesReadAt (أو checkedAt بتاع الخدمة لو الرسوم ملهاش تاريخ قراءة)،
+// والصفحة من source بتاع الصف. يعني لو الرسم اتغيّر في البيانات، البطاقة بتتغيّر معاه في نفس اللحظة،
+// ومستحيل بطاقة تفضل بتنشر رقم قديم وتاريخ قراءة جديد.
+//
+// الآيات من القرآن بنصها ورقمها ورابطها، وواحدة من كل خمس بطاقات تقريبًا. الباقي من بيانات رفيق نفسها.
+// أي بطاقة جديدة تتضاف هنا لازم يكون معاها صفحة مصدر وتاريخ قراءة، ومفيش رقم من غير صف في البيانات.
+import { BUILTIN } from './services.js'
+import { SERVICE_RESEARCH } from './serviceResearch.js'
+
+const ARABIC_INDIC = '٠١٢٣٤٥٦٧٨٩'
+const latin = value => String(value ?? '').replace(/[\u0660-\u0669]/g, digit => String(ARABIC_INDIC.indexOf(digit)))
+const clean = value => latin(value).replace(/\s+/g, ' ').trim()
+const feeText = value => String(value).replace(/\.0+$/, '')
+const isDay = value => /^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))
+const isPage = value => /^https:\/\/[^\s]+$/.test(String(value || ''))
+const PALETTES = ['nile', 'sand', 'sea', 'night']
+const paletteAt = index => PALETTES[index % PALETTES.length]
+
+// «وزارة الداخلية: الإدارة العامة للجوازات…» ← «وزارة الداخلية». ده اللي بيتكتب على البطاقة كاسم الجهة.
+const authority = service => {
+  const text = clean(service?.source || service?.name || '')
+  return (text.split(/[:،]/)[0] || text).trim().slice(0, 40)
+}
+const serviceName = service => clean(service?.name || service?.id || '')
+
+const services = new Map(BUILTIN.map(service => [service.id, service]))
+
+// بطاقات الرسوم: صف واحد من البيانات لكل بطاقة، والرقم هو اللي في الصف نفسه مش مجموع محسوب.
+const feeRows = []
+const seenFees = new Set()
+for (const [serviceId, rows] of Object.entries(SERVICE_RESEARCH)) {
+  const service = services.get(serviceId)
+  if (!service) continue
+  for (const row of rows || []) {
+    for (const option of row?.options || []) {
+      if (option?.feeState !== 'official' || !(option.feeEgp > 0)) continue
+      const source = option.source || service.sourceUrl
+      const readOn = service.feesReadAt || option.checkedAt
+      if (!isPage(source) || !isDay(readOn)) continue
+      const label = clean(option.label)
+      // نفس الرقم لنفس الفئة في خدمتين (جواز السفر وتجديده) بطاقة واحدة، مش بطاقتين بتواريخ مختلفة.
+      const key = [clean(row.type), label, feeText(option.feeEgp)].join('|')
+      if (seenFees.has(key)) continue
+      seenFees.add(key)
+      feeRows.push({ serviceId, service, type: clean(row.type), label, fee: feeText(option.feeEgp), source, readOn })
+    }
+  }
+}
+
+// العنوان لازم يفرّق البطاقات عن بعض: «رسوم شهادة تحركات» لوحدها بتتكرر بأرقام مختلفة. الفئة اللي جوه
+// النص بتطلع للعنوان، ولو الاسم لوحده مش كفاية (جواز السفر فيه أول مرة وتجديد وبدل فاقد وطفل) بندخل
+// نوع الطلب كمان.
+const titleCounts = new Map()
+for (const row of feeRows) {
+  const base = `${serviceName(row.service)} — ${row.label}`
+  titleCounts.set(base, (titleCounts.get(base) || 0) + 1)
+}
+const feeCards = feeRows.map((row, position) => {
+  const base = `${serviceName(row.service)} — ${row.label}`
+  const title = titleCounts.get(base) > 1 && row.type ? `${serviceName(row.service)} — ${row.type} — ${row.label}` : base
+  const addOn = /إضافة|زيادة|على الرسم/.test(row.label)
+  return {
+    id: `fee-${row.serviceId}-${position + 1}`,
+    title,
+    body: addOn
+      ? `زيادة اختيارية على الرسم: ${row.fee} جنيه مصري.`
+      : `الرسم المعلن على صفحة الجهة: ${row.fee} جنيه مصري.`,
+    kind: 'information',
+    source: row.source,
+    sourceName: authority(row.service),
+    attribution: `${authority(row.service)} · قراءة ${row.readOn}`,
+    verifiedOn: row.readOn
+  }
+})
+
+// بطاقات الأوراق المطلوبة: نص الأوراق زي ما هو في بيانات الخدمة، ومصدر الخدمة وتاريخ قراءتها.
+// البنود اللي بتقول «مفيش قائمة منشورة» مش مستندات، ومش بتتحول لبطاقة.
+const skipDoc = /لا توجد|لا يعرض|غير مدرج|غير متاح|مش منزّل|بدون مستندات|لا تنطبق|لم تظهر|لم نتحقق|لم تتحقق|لم نثبت|لا يوجد في قسم المستندات/
+const docLine = text => {
+  const sentence = clean(text).split(/\.|؛/)[0].trim()
+  const line = sentence.length > 20 ? sentence : clean(text)
+  return line.length <= 130 ? line : `${line.slice(0, 130).replace(/\s+\S*$/, '')}…`
+}
+const docCards = []
+for (const service of BUILTIN) {
+  if (docCards.length >= 30) break
+  const docs = (service.docs || []).map(clean).filter(text => text.length > 15 && !skipDoc.test(text))
+  if (!docs.length || !isPage(service.sourceUrl) || !isDay(service.checkedAt)) continue
+  docCards.push({
+    id: `doc-${service.id}`,
+    title: `الأوراق المطلوبة: ${serviceName(service)}`,
+    body: `${docs.slice(0, 2).map(docLine).join(' · ')}${docs.length > 2 ? ' · وغيرها على الصفحة.' : ''}`,
+    kind: 'information',
+    source: service.sourceUrl,
+    sourceName: authority(service),
+    attribution: `${authority(service)} · قراءة ${service.checkedAt}`,
+    verifiedOn: service.checkedAt
+  })
+}
+
+// الآيات: النص من quran.com بنصه، ورقم السورة والآية في الرابط والمعرّف.
+const QURAN_CARDS = [
+  { id: 'quran-2-152', title: 'ذكر وشكر', body: 'فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ', attribution: 'البقرة · الآية 152', source: 'https://quran.com/2/152' },
+  { id: 'quran-3-139', title: 'لا تهن', body: 'وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ', attribution: 'آل عمران · الآية 139', source: 'https://quran.com/3/139' },
+  { id: 'quran-6-17', title: 'الخير والضر بيد الله', body: 'وَإِنْ يَمْسَسْكَ اللَّهُ بِضُرٍّ فَلَا كَاشِفَ لَهُ إِلَّا هُوَ ۖ وَإِنْ يَمْسَسْكَ بِخَيْرٍ فَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ', attribution: 'الأنعام · الآية 17', source: 'https://quran.com/6/17' },
+  { id: 'quran-13-28', title: 'طمأنينة الذكر', body: 'الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُمْ بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ', attribution: 'الرعد · الآية 28', source: 'https://quran.com/13/28' },
+  { id: 'quran-17-35', title: 'الكيل والميزان', body: 'وَأَوْفُوا الْكَيْلَ إِذَا كِلْتُمْ وَزِنُوا بِالْقِسْطَاسِ الْمُسْتَقِيمِ ۚ ذَٰلِكَ خَيْرٌ وَأَحْسَنُ تَأْوِيلًا', attribution: 'الإسراء · الآية 35', source: 'https://quran.com/17/35' },
+  { id: 'quran-29-69', title: 'المجاهدة', body: 'وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ', attribution: 'العنكبوت · الآية 69', source: 'https://quran.com/29/69' },
+  { id: 'quran-33-21', title: 'أسوة حسنة', body: 'لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ لِمَنْ كَانَ يَرْجُو اللَّهَ وَالْيَوْمَ الْآخِرَ وَذَكَرَ اللَّهَ كَثِيرًا', attribution: 'الأحزاب · الآية 21', source: 'https://quran.com/33/21' },
+  { id: 'quran-39-53', title: 'لا تقنط', body: 'قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ', attribution: 'الزمر · الآية 53', source: 'https://quran.com/39/53' },
+  { id: 'quran-47-7', title: 'انصر الله', body: 'يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ تَنْصُرُوا اللَّهَ يَنْصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ', attribution: 'محمد · الآية 7', source: 'https://quran.com/47/7' },
+  { id: 'quran-62-10', title: 'ابتغ من فضل الله', body: 'فَإِذَا قُضِيَتِ الصَّلَاةُ فَانْتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا مِنْ فَضْلِ اللَّهِ وَاذْكُرُوا اللَّهَ كَثِيرًا لَعَلَّكُمْ تُفْلِحُونَ', attribution: 'الجمعة · الآية 10', source: 'https://quran.com/62/10' },
+  { id: 'quran-90-4', title: 'كبد', body: 'لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي كَبَدٍ', attribution: 'البلد · الآية 4', source: 'https://quran.com/90/4' },
+  { id: 'quran-99-8', title: 'مثقال ذرة شر', body: 'وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ', attribution: 'الزلزلة · الآية 8', source: 'https://quran.com/99/8' }
+].map(card => ({ ...card, kind: 'devotional', verifiedOn: '2026-12-08' }))
+
+// الترتيب: بيانات التطبيق، وآية كل خمس بطاقات. البطاقة بتتغيّر كل يوم بترتيب ثابت على التقويم
+// (شوف dailyCardOn في src/utils/dailyCards.js)، والدورة طول الديك.
+const QURAN_EVERY = 5
+const mixed = []
+let nextVerse = 0
+const dataCards = [...feeCards, ...docCards]
+for (let index = 0; index < dataCards.length; index += 1) {
+  mixed.push(dataCards[index])
+  if ((index + 1) % QURAN_EVERY === 0 && nextVerse < QURAN_CARDS.length) mixed.push(QURAN_CARDS[nextVerse++])
+}
+while (nextVerse < QURAN_CARDS.length) mixed.push(QURAN_CARDS[nextVerse++])
+
+export const DAILY_CARD_DECK = Object.freeze(mixed.map((card, index) => ({ ...card, palette: paletteAt(index) })))
