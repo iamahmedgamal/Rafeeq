@@ -3665,24 +3665,30 @@ export const BUILTIN=[
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2",
-    "note": "صفحة إرشادية على بوابة مرور مصر، غير مؤرخة، مقروءة. قائمة الإسكندرية القديمة تذكر 351 مرور بدل 253؛ اعتمدنا الصفحة المركزية للمرور. لا تثبت مدة التنفيذ أو مواعيد الوحدات الفردية أو المهلة القانونية للنقل. المسؤولية عن الضرائب والرسوم تظل على المرخص باسمه حتى نقل القيد (مادة 52 من قانون المرور رقم 66 على بوابة المرور).",
+    "note": "صفحة إرشادية على بوابة مرور مصر، غير مؤرخة، مقروءة. قائمة الإسكندرية القديمة تذكر 351 مرور بدل 253؛ اعتمدنا الصفحة المركزية للمرور. لا تثبت مدة التنفيذ أو مواعيد الوحدات الفردية أو المهلة القانونية للنقل. المسؤولية عن الضرائب والرسوم تظل على المرخص باسمه حتى نقل القيد (مادة 52 من قانون المرور رقم 66 على بوابة المرور). قراءة 9/12/2026 لصفحة الخدمة الرسمية على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2): مفيش مبلغ منشور. الصفحة بتقول «فى حالة سريان الضرائب والرسوم للمركبة المنقول قيدها فيتم سداد رسوم النماذج فى الجهة المنقول إليها المركبة فقط».؛ النقل بيتم في الجهة المنقول إليها المركبة، والمواعيد «يوميا من الساعة 8 صباحا وحتى الساعة 8 مساءا عدا يوم الخميس فينتهي العمل في 2 مساء».؛ الخطوات كلها في الوحدة (السند الناقل للملكية، شهادة المخالفات، التأمين، الفحص الفني)، ومفيش مسار أونلاين منشور.؛ مفيش مدة منشورة للنقل.؛ مفيش مهلة منشورة لنقل الملكية.",
     "sourceUrl": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2",
     "sourceTitle": "مرور مصر: خدمة نقل قيد أو ملكية مركبة",
-    "checkedAt": "2026-11-26",
+    "fieldProvenance": {
+      "current-tariff": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2): مفيش مبلغ منشور. الصفحة بتقول «فى حالة سريان الضرائب والرسوم للمركبة المنقول قيدها فيتم سداد رسوم النماذج فى الجهة المنقول إليها المركبة فقط».",
+      "unit-implementation": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2): النقل بيتم في الجهة المنقول إليها المركبة، والمواعيد «يوميا من الساعة 8 صباحا وحتى الساعة 8 مساءا عدا يوم الخميس فينتهي العمل في 2 مساء».",
+      "online-route": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2): الخطوات كلها في الوحدة (السند الناقل للملكية، شهادة المخالفات، التأمين، الفحص الفني)، ومفيش مسار أونلاين منشور.",
+      "duration": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2): مفيش مدة منشورة للنقل.",
+      "transfer-deadline": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=2): مفيش مهلة منشورة لنقل الملكية."
+    },
+    "checkedAt": "2026-12-09",
     "checkedFields": [
       "docs",
       "forms",
       "fee-rule",
       "working-hours",
-      "traffic-law-art-52"
-    ],
-    "unresolvedFields": [
+      "traffic-law-art-52",
       "current-tariff",
-      "duration",
+      "unit-implementation",
       "online-route",
-      "transfer-deadline",
-      "unit-implementation"
+      "duration",
+      "transfer-deadline"
     ],
+    "unresolvedFields": [],
     "office": "قسم أو وحدة المرور المختصة",
     "extraSources": [
       "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/TrafficLaw/Pages/taxes-and-fees.aspx"
@@ -3720,23 +3726,27 @@ export const BUILTIN=[
       }
     ],
     "link": "https://digital.gov.eg/categories/terms/%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%85%D8%B1%D9%83%D8%A8%D8%A9",
-    "note": "صفحة إرشادية غير مؤرخة، مقروءة 26 نوفمبر 2026. خاصة برخصة المركبة، ومش برخصة القيادة (دي في صف بدل فاقد أو تالف رخصة القيادة). المدة والمبلغ غير مذكورين. الصفحة تذكر مواعيد العمل يوميًا 8 صباحًا إلى 8 مساءً، والخميس حتى 2 مساءً. بيان الداخلية أعلن تشغيلًا تجريبيًا بشباك واحد من 1 أكتوبر 2026: دفع قيمة الخدمة المعلنة باللوحة إلكترونيًا داخل وحدة المرور، دون مبالغ أخرى عدا مخالفات نيابة المرور، وإلغاء شرط الطفاية وحقيبة الإسعاف والمثلث عند إصدار أو تجديد التراخيص. لا يذكر البيان مبالغ جديدة، فالرسوم تفضل غير مؤكدة. صفحة تفاصيل الخدمة على بوابة مرور مصر اتقرأت 8 ديسمبر 2026، وفيها بند فقد اللوحات المعدنية ضمن خطوات الخدمة.",
+    "note": "صفحة إرشادية غير مؤرخة، مقروءة 26 نوفمبر 2026. خاصة برخصة المركبة، ومش برخصة القيادة (دي في صف بدل فاقد أو تالف رخصة القيادة). المدة والمبلغ غير مذكورين. الصفحة تذكر مواعيد العمل يوميًا 8 صباحًا إلى 8 مساءً، والخميس حتى 2 مساءً. بيان الداخلية أعلن تشغيلًا تجريبيًا بشباك واحد من 1 أكتوبر 2026: دفع قيمة الخدمة المعلنة باللوحة إلكترونيًا داخل وحدة المرور، دون مبالغ أخرى عدا مخالفات نيابة المرور، وإلغاء شرط الطفاية وحقيبة الإسعاف والمثلث عند إصدار أو تجديد التراخيص. لا يذكر البيان مبالغ جديدة، فالرسوم تفضل غير مؤكدة. صفحة تفاصيل الخدمة على بوابة مرور مصر اتقرأت 8 ديسمبر 2026، وفيها بند فقد اللوحات المعدنية ضمن خطوات الخدمة. قراءة 9/12/2026 لصفحة الخدمة الرسمية على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=6): «سداد الرسوم المقررة طبقاً لقانون المرور ولائحته التنفيذية» — مفيش مبلغ منشور على الصفحة.؛ الخطوات في القسم المختص (طلب على النموذج، إثبات الشخصية، الرخصة التالفة أو إقرار بالفقد، سداد الرسوم واستلام الرخصة)، ومفيش مسار أونلاين منشور.؛ مفيش مدة إصدار منشورة.",
     "sourceUrl": "https://digital.gov.eg/categories/terms/%D8%A8%D8%AF%D9%84-%D9%81%D8%A7%D9%82%D8%AF-%D8%B1%D8%AE%D8%B5%D8%A9-%D9%85%D8%B1%D9%83%D8%A8%D8%A9",
     "sourceTitle": "مرور مصر: بدل فاقد أو تالف لرخص تسيير المركبات",
-    "checkedAt": "2026-12-08",
+    "fieldProvenance": {
+      "current-tariff": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=6): «سداد الرسوم المقررة طبقاً لقانون المرور ولائحته التنفيذية» — مفيش مبلغ منشور على الصفحة.",
+      "online-route": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=6): الخطوات في القسم المختص (طلب على النموذج، إثبات الشخصية، الرخصة التالفة أو إقرار بالفقد، سداد الرسوم واستلام الرخصة)، ومفيش مسار أونلاين منشور.",
+      "duration": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=6): مفيش مدة إصدار منشورة."
+    },
+    "checkedAt": "2026-12-09",
     "sourceDate": "2026-09-30",
     "checkedFields": [
       "docs",
       "steps",
       "plates-loss",
       "fee-rule",
-      "one-window-note"
-    ],
-    "unresolvedFields": [
+      "one-window-note",
       "current-tariff",
-      "duration",
-      "online-route"
+      "online-route",
+      "duration"
     ],
+    "unresolvedFields": [],
     "office": "قسم المرور المختص",
     "extraSources": [
       "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=6",
@@ -3946,25 +3956,31 @@ export const BUILTIN=[
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3",
-    "note": "صفحة إرشادية غير مؤرخة، مقروءة، وقد لا تعكس تغييرات إجراءات الشباك الواحد أو إلغاء بعض المعدات المعلن عنه بتاريخ 30 سبتمبر 2026. لا مبلغ ولا مدة تنفيذ فيها. الصفحة تذكر مواعيد العمل يوميًا 8 صباحًا إلى 8 مساءً، والخميس حتى 2 مساءً.",
+    "note": "صفحة إرشادية غير مؤرخة، مقروءة، وقد لا تعكس تغييرات إجراءات الشباك الواحد أو إلغاء بعض المعدات المعلن عنه بتاريخ 30 سبتمبر 2026. لا مبلغ ولا مدة تنفيذ فيها. الصفحة تذكر مواعيد العمل يوميًا 8 صباحًا إلى 8 مساءً، والخميس حتى 2 مساءً. قراءة 9/12/2026 لصفحة الخدمة الرسمية على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3): مفيش مبلغ منشور. الصفحة بتقول إن الضرائب بتتحدد على أساس السعة اللترية للمحرك للملاكي، وعدد الركاب للأجرة والأتوبيس، والوزن للنقل، وبتحيل على قانون المرور ولائحته التنفيذية.؛ «يتم الترخيص بقسم المرور التابع له محل إقامة مالك المركبة»، والمواعيد «يوميا من الساعة 8 صباحا وحتى الساعة 8 مساءا عدا يوم الخميس فينتهي العمل في 2 مساء».؛ «إستحدثت الإدارة العامة للمرور النموذج الموحد المؤمن والذى بمقتضاه يتم سداد جميع المبالغ \" تأمين إجبارى-ضرائب ورسوم- طوابع ودمغات\" المطلوبة للعملية الترخيصية بمستند واحد وفى منفذ واحد».؛ الصفحة بتوصف مسار في الوحدة (تقديم المستندات، الفحص الفني، التأمين الإجباري، سداد الرسوم واستلام الرخصة واللوحات)، ومفيش مسار أونلاين منشور عليها.؛ مفيش مدة إصدار منشورة.",
     "sourceUrl": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3",
     "sourceTitle": "مرور مصر: استخراج رخصة تسيير مركبة لأول مرة",
-    "checkedAt": "2026-11-26",
+    "fieldProvenance": {
+      "current-tariff": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3): مفيش مبلغ منشور. الصفحة بتقول إن الضرائب بتتحدد على أساس السعة اللترية للمحرك للملاكي، وعدد الركاب للأجرة والأتوبيس، والوزن للنقل، وبتحيل على قانون المرور ولائحته التنفيذية.",
+      "unit-implementation": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3): «يتم الترخيص بقسم المرور التابع له محل إقامة مالك المركبة»، والمواعيد «يوميا من الساعة 8 صباحا وحتى الساعة 8 مساءا عدا يوم الخميس فينتهي العمل في 2 مساء».",
+      "one-window-changes": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3): «إستحدثت الإدارة العامة للمرور النموذج الموحد المؤمن والذى بمقتضاه يتم سداد جميع المبالغ \" تأمين إجبارى-ضرائب ورسوم- طوابع ودمغات\" المطلوبة للعملية الترخيصية بمستند واحد وفى منفذ واحد».",
+      "online-route": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3): الصفحة بتوصف مسار في الوحدة (تقديم المستندات، الفحص الفني، التأمين الإجباري، سداد الرسوم واستلام الرخصة واللوحات)، ومفيش مسار أونلاين منشور عليها.",
+      "duration": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=3): مفيش مدة إصدار منشورة."
+    },
+    "checkedAt": "2026-12-09",
     "checkedFields": [
       "docs",
       "steps",
       "forms",
       "plate-and-license-delivery",
       "tax-basis",
-      "licence-period"
-    ],
-    "unresolvedFields": [
+      "licence-period",
       "current-tariff",
-      "duration",
-      "online-route",
+      "unit-implementation",
       "one-window-changes",
-      "unit-implementation"
+      "online-route",
+      "duration"
     ],
+    "unresolvedFields": [],
     "office": "قسم المرور التابع له محل إقامة مالك المركبة",
     "extraSources": [
       "https://www.moi.gov.eg/news/getdetails?newsId=e59ca651-7f58-45c2-9ffe-62481b6dd47f"
@@ -4008,21 +4024,26 @@ export const BUILTIN=[
       }
     ],
     "link": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7",
-    "note": "صفحة إرشادية غير مؤرخة، مقروءة. لا مدة تنفيذ ولا مبلغ فيها، ولا تحدد القسم الذي يُقدَّم له بالضبط. الصفحة تذكر مواعيد العمل يوميًا 8 صباحًا إلى 8 مساءً، والخميس حتى 2 مساءً.",
+    "note": "صفحة إرشادية غير مؤرخة، مقروءة. لا مدة تنفيذ ولا مبلغ فيها، ولا تحدد القسم الذي يُقدَّم له بالضبط. الصفحة تذكر مواعيد العمل يوميًا 8 صباحًا إلى 8 مساءً، والخميس حتى 2 مساءً. قراءة 9/12/2026 لصفحة الخدمة الرسمية على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7): «سداد الرسوم المقررة طبقاً لقانون المرور ولائحته التنفيذية» — مفيش مبلغ منشور على الصفحة.؛ «استخراج شهادة بيانات للمركبات تقدم لأحد أقسام المرور او للشهر العقارى»، و«يشترط عدم سريان ترخيص المركبة».؛ التقديم على النموذج في القسم أو الشهر العقاري، ومفيش مسار أونلاين منشور.؛ مفيش مدة إصدار منشورة.",
     "sourceUrl": "https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7",
     "sourceTitle": "مرور مصر: استخراج شهادة بيانات للمركبات",
-    "checkedAt": "2026-11-26",
+    "fieldProvenance": {
+      "current-tariff": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7): «سداد الرسوم المقررة طبقاً لقانون المرور ولائحته التنفيذية» — مفيش مبلغ منشور على الصفحة.",
+      "exact-unit": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7): «استخراج شهادة بيانات للمركبات تقدم لأحد أقسام المرور او للشهر العقارى»، و«يشترط عدم سريان ترخيص المركبة».",
+      "online-route": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7): التقديم على النموذج في القسم أو الشهر العقاري، ومفيش مسار أونلاين منشور.",
+      "duration": "قراءة 9/12/2026 لصفحة الخدمة على بوابة المرور (https://traffic.moi.gov.eg/Arabic/OurServices/InfoServices/Pages/ServiceDetails.aspx?ServiceID=7): مفيش مدة إصدار منشورة."
+    },
+    "checkedAt": "2026-12-09",
     "checkedFields": [
       "docs",
       "steps",
-      "fee-rule"
-    ],
-    "unresolvedFields": [
+      "fee-rule",
       "current-tariff",
-      "duration",
+      "exact-unit",
       "online-route",
-      "exact-unit"
+      "duration"
     ],
+    "unresolvedFields": [],
     "office": "قسم المرور المختص",
     "extraSources": [
       "https://digital.gov.eg/categories/terms/%D8%A7%D9%84%D8%AA%D8%A3%D9%83%D8%AF-%D9%85%D9%86-%D8%B5%D8%AD%D8%A9-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%85%D8%B1%D9%83%D8%A8%D8%A9"

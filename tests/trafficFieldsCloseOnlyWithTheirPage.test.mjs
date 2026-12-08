@@ -1,0 +1,42 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {BUILTIN} from '../src/data/services.js'
+
+// The traffic records' open fields close one way only: the official page is read, the sentence that answers the
+// field is recorded with the day it was read, and the field leaves unresolvedFields. Where the page publishes no
+// number or no duration, «not published» is the answer, with the same evidence behind it - never a guess.
+const READ='9/12/2026'
+const closed={
+  'vehicle-first-license':['current-tariff','unit-implementation','one-window-changes','online-route','duration'],
+  'vehicle-ownership-transfer':['current-tariff','unit-implementation','online-route','duration','transfer-deadline'],
+  'vehicle-data-certificate':['current-tariff','exact-unit','online-route','duration'],
+  'vehicle-license-lost':['current-tariff','online-route','duration'],
+}
+
+test('every field closed on the 9 Dec reading carries the page and the day it was read',()=>{
+  for (const [id,fields] of Object.entries(closed)) {
+    const svc=BUILTIN.find(s=>s.id===id)
+    assert.ok(svc,id+' is still in the catalogue')
+    for (const f of fields) {
+      assert.ok(!(svc.unresolvedFields||[]).includes(f),`${id}: ${f} left unresolved`)
+      assert.ok(svc.checkedFields.includes(f),`${id}: ${f} is recorded as checked`)
+      const p=svc.fieldProvenance[f]
+      assert.ok(p,`${id}: ${f} carries its provenance`)
+      assert.match(p,new RegExp(READ.replace('/','\\/')),`${id}: ${f} says when it was read`)
+      assert.match(p,/traffic\.moi\.gov\.eg|ServiceID=/ ,`${id}: ${f} names the page`)
+    }
+    assert.equal(svc.checkedAt,'2026-12-09',`${id} carries the day of the reading`)
+    assert.match(svc.note,/9\/12\/2026/,`${id}: the note records the reading too`)
+  }
+})
+
+test('no closed field invents a number the page does not publish',()=>{
+  for (const [id,fields] of Object.entries(closed)) {
+    const svc=BUILTIN.find(s=>s.id===id)
+    for (const f of fields) {
+      if (f!=='current-tariff') continue
+      assert.match(svc.fieldProvenance[f],/مفيش مبلغ منشور|مفيش مبلغ/,`${id}: the tariff answer is «nothing published»`)
+      assert.ok(!/جنيه|مليم|ج\.م/.test(svc.fieldProvenance[f]),`${id}: the tariff provenance carries no amount`)
+    }
+  }
+})
