@@ -63,6 +63,16 @@ const mapSources = (id, text) => {
 // A government page speaks for itself. Any other host shows its site name and domain in the line itself, so a
 // reader knows who is speaking before clicking, and never mistakes a company page for an authority page.
 const GOV_HOST = /(^|\.)gov\.eg$/i
+// The channel button names where it actually goes: a reader who taps «افتح الخدمة على مصر الرقمية» knows what
+// opens, where «افتح المكان الرسمي» left them guessing and made an about page look like the service itself.
+export const channelLinkLabel = url => {
+  let host = ''
+  try { host = new URL(String(url || '')).hostname.replace(/^www\./, '') } catch { return 'افتح صفحة الجهة الرسمية' }
+  if (/digital\.gov\.eg$/i.test(host)) return 'افتح الخدمة على مصر الرقمية'
+  if (/khadamatmisr\.gov\.eg$/i.test(host)) return 'افتح الخدمة على مركز خدمات مصر'
+  if (/moi\.gov\.eg$/i.test(host)) return 'افتح صفحة وزارة الداخلية'
+  return 'افتح صفحة الجهة الرسمية'
+}
 export const sourceLabelWithDomain = (label, url) => {
   const l = String(label || '').trim()
   let host = ''

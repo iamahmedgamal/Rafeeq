@@ -144,15 +144,19 @@ function Human({ skin = 'tan', body = '#168B78', hair = INK, style = 'short', gl
   const s = SK[skin] || skin
   const sc = scarf || '#7C3AED'
   const faceId = `h-${style}`
+  // The head motion wraps the whole figure, the way the animals already do it (rfa-m-pop around the
+  // face and the body together). It used to sit on the head group alone, so any motion with a
+  // translate lifted the head off the shoulders, which is what the owner saw on his own avatar
+  // (19:07). A head that nods or pops now takes the body with it, and nothing detaches.
   return (
-    <g>
+    <g className={`rfa-m-${m}`}>
       <g className="rfa-breathe"><Blob id="hbody" fill={body} d="M6.500 40c0-8.500 6-11.500 13.500-11.500S33.500 31.500 33.500 40z" />
         <path d="M16.500 29c1 2.500 6 2.500 7 0z" fill={s} opacity=".9" />
         {style === 'hijab' && <Blob id="hscarf" fill={sc} d="M7.500 40c-1-9.500 3.500-14.500 12.500-14.500S33.500 30.500 32.500 40z" />}
         {robe && <g fill="none" stroke={robe} strokeWidth="1.3" strokeLinecap="round" strokeOpacity=".95"><path d="M15 30.4c2 2.2 8 2.2 10 0" /><path d="M20 31.6v8.4" /><path d="M14.2 33.6l2.6 2.2M25.8 33.6l-2.6 2.2" /></g>}
         {bowtie && <g><path d="M16.4 30.6l3 1.9-3 1.9zM23.6 30.6l-3 1.9 3 1.9z" fill={bowtie} stroke="#1f2937" strokeWidth=".4" /><circle cx="20" cy="32.5" r="1.1" fill={bowtie} stroke="#1f2937" strokeWidth=".4" /></g>}
         {brooch && <g><circle cx="20" cy="31.8" r="1.7" fill={brooch} stroke="#7C5A0F" strokeWidth=".45" /><circle cx="20" cy="31.8" r=".6" fill="#FFF7D6" /></g>}</g>
-      <g className={`rfa-m-${m}`}>
+      <g>
         {halo && <ellipse className="rfa-halo" cx="20" cy="9.2" rx="9.6" ry="2.7" fill="none" stroke={halo} strokeWidth="1.7" strokeOpacity=".85" />}
         {style === 'long' && <g className="rfa-hair"><path d="M8.500 21c-1.500-10.500 5-15.500 11.500-15.500S33 10.500 31.500 21c0 6 .5 10 2 12.500-3.500 1-6.500-.500-7.500-4h-12c-1 3.500-4 5-7.500 4 1.500-2.500 2-6.500 2-12.500z" fill={hair} /></g>}
         {style === 'hijab' && <g className="rfa-hair"><Blob id="hijab" fill={sc} d="M8 22.500c-1-10.500 4-17 12-17s13 6.500 12 17c0 5.500-3.500 9.500-12 9.500S8 28 8 22.500z" /></g>}

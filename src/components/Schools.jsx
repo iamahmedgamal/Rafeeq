@@ -229,7 +229,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
       </div>
 
       {sub === 'wizard' && (
-        <div className="space-y-3">
+        <div className="rf-pane-in space-y-3">
           <div className="rounded-3xl bg-white p-4 dark:bg-night-2 space-y-2.5">
             <h3 className="flex items-center gap-2 text-sm font-bold"><HelpCircle size={16} className="text-emerald" />{trEn('اختار حالتك:', lang)}</h3>
             <div className="flex flex-wrap gap-1.5">
@@ -279,7 +279,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
       )}
 
       {sub === 'portals' && (
-        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
+        <div className="rf-pane-in rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
           <div className="space-y-2">
             {mergeSchoolPortalOverrides(SCHOOL_PORTALS, appContent.items).map((p, i) => (
               <a key={i} href={p.url} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-2xl bg-slate-50 px-3.5 py-2.5 text-sm font-semibold dark:bg-slate-700/60">
@@ -292,7 +292,7 @@ export default function Schools({ onOpenService, lang='ar', initialQuery = '', o
       )}
 
       {sub === 'dir' && (
-        <div className="w-full min-w-0 space-y-3">
+        <div className="rf-pane-in w-full min-w-0 space-y-3">
           <div data-testid="school-source-status" role="status" className={'space-y-2 rounded-2xl border p-3 text-xs leading-6 ' + (bulkState === 'ready' && managedState === 'ready' && egyptState !== 'failed' ? 'border-slate-200 bg-slate-50 text-slate-700 dark:border-night-line dark:bg-night-2 dark:text-slate-200' : 'border-amber-200 bg-amber-50 text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100')}>
             {egyptState === 'loading' && <p>{trEn('جاري تحميل مدارس egyptschools.info من التطبيق.', lang)}</p>}
             {egyptState === 'failed' && <p>{trEn('مدارس egyptschools.info ما اتحمّلتش.', lang)} <button type="button" onClick={() => setEgyptRetry(v => v + 1)} className="min-h-10 font-bold underline">{trEn('جرّب تاني', lang)}</button></p>}

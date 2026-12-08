@@ -60,11 +60,16 @@ test('legs without dates claim nothing', () => {
   assert.equal(enrSampleDateLine([]), '')
 })
 
-test('the component prints the dates of the legs it shows, not the dataset scalars', () => {
+test('the sample block takes its dates from the recorded days, not from a dataset scalar', () => {
+  // The sample is its own panel now, so the rule is checked where the dates are printed: the panel's day
+  // label is built from the recorded days themselves, and the read date carries how old that read is.
+  const samples = readFileSync('src/components/EnrDatedSamples.jsx', 'utf8')
+  assert.ok(/const dates=Object\.keys\(evidence\.dates\)/.test(samples), 'the days come from the recorded read itself')
+  assert.ok(/أسعار قطارات من موقع الحجز \{sampleLabel\(dates\)\}/.test(samples), 'the title dates come from those days')
+  assert.ok(/return `من \$\{days\} \$\{months\}`/.test(samples), 'the label is built from the days themselves, not typed')
+  assert.ok(samples.includes('{dmyAge(evidence.readOn)}'), 'the read date is printed with its age')
+  assert.ok(samples.includes('بدون الخدمات الإضافية'), 'the fares still say they exclude extra services')
   const comp = readFileSync('src/components/Transit.jsx', 'utf8')
-  assert.ok(!/ENR_SAMPLE\.tripDate/.test(comp), 'Transit.jsx must not print ENR_SAMPLE.tripDate; use enrSampleDateLine(sample)')
-  assert.ok(!/ENR_SAMPLE\.observedOn/.test(comp), 'Transit.jsx must not print ENR_SAMPLE.observedOn; use enrSampleDateLine(sample)')
-  assert.ok(/enrSampleDateLine\(sample\)/.test(comp), 'the sample block must derive its date line from the legs on screen')
-  assert.ok(!/dmy\(ENR_SAMPLE\.note\)/.test(comp), 'ENR_SAMPLE.note is a sentence, not a date; it must not go through dmy')
-  assert.ok(/\{ENR_SAMPLE\.note\}/.test(comp), 'the note is user-facing copy and must still render')
+  assert.ok(!/ENR_SAMPLE\.tripDate/.test(comp), 'Transit.jsx must not print ENR_SAMPLE.tripDate')
+  assert.ok(!/ENR_SAMPLE\.observedOn/.test(comp), 'Transit.jsx must not print ENR_SAMPLE.observedOn')
 })

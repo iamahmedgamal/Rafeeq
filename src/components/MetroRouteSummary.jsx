@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { ArrowDown, ArrowLeft, Bookmark, ChevronDown, ChevronUp, Clock, Image, MapPin, Plus, Ticket, Train } from 'lucide-react'
 import { METRO_LINE_STYLE, metroRouteLegs } from '../utils/metroPresentation'
+import { arabicCount, BETWEEN_COUNT } from '../utils/arabicCount'
 
 export default function MetroRouteSummary({ route, tier, stations = [], onShare, onSave, onExpense }) {
   const [expanded, setExpanded] = useState(false)
@@ -8,7 +9,7 @@ export default function MetroRouteSummary({ route, tier, stations = [], onShare,
   const legs = metroRouteLegs(route)
   const hasIntermediate = legs.some(leg => leg.stations.length > 2)
   const planned = legs.some(leg => leg.line === 'line4')
-  return <section aria-label="ملخص مسار المترو" className="overflow-hidden rounded-3xl border border-line bg-white shadow-sm dark:border-night-line dark:bg-night-2">
+  return <section aria-label="ملخص مسار المترو" className="rf-route-card overflow-hidden rounded-3xl border border-line bg-white shadow-sm dark:border-night-line dark:bg-night-2">
     <header className="space-y-4 bg-nile p-4 text-white sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 text-xs font-bold text-white/75"><Train size={15}/>ملخص مشوارك</p>
@@ -46,7 +47,7 @@ export default function MetroRouteSummary({ route, tier, stations = [], onShare,
               <ol className="relative me-1 space-y-0 border-s-[3px] ps-4" style={{ borderColor: style.color }}>
                 {leg.stations.map((name, stationIndex) => {
                   const first = stationIndex === 0, last = stationIndex === leg.stations.length - 1
-                  if (!expanded && !first && !last) return stationIndex === 1 ? <li key="intermediate" className="py-2 text-xs text-slate-500 dark:text-slate-400">{leg.stations.length - 2} محطات بينية</li> : null
+                  if (!expanded && !first && !last) return stationIndex === 1 ? <li key="intermediate" className="py-2 text-xs text-slate-500 dark:text-slate-400">{arabicCount(leg.stations.length - 2,BETWEEN_COUNT)}</li> : null
                   return <li key={`${name}-${stationIndex}`} className={'relative flex items-start justify-between gap-2 ' + (last ? '' : 'pb-3')}><span aria-hidden="true" className="absolute -start-[23px] top-1 h-3 w-3 rounded-full border-2 bg-white dark:bg-night-2" style={{ borderColor: style.color }}/><p className={'min-w-0 text-xs leading-6 ' + (first || last ? 'font-extrabold text-nile dark:text-white' : 'text-slate-600 dark:text-slate-300')}>{name}</p>{(first || last) && <span className="shrink-0 pt-1 text-xs text-slate-500">{first ? index === 0 ? 'ركوب' : 'اركب هنا' : index === legs.length - 1 ? 'نزول' : 'بدّل هنا'}</span>}</li>
                 })}
               </ol>

@@ -57,8 +57,9 @@ test('a fare attaches only when the departure is visible on both sides', () => {
   // A row that recorded its departure still matches, and the card says the classes vary by day.
   const matched = enrSampleFor({ no: '980', stops: ['القاهرة', 'أسوان'], dep: '08:00' }, [])
   assert.ok(matched && matched[0].classes.some(([label]) => label === 'AC 2'), '980 keeps its recorded fare')
-  const card = fs.readFileSync(new URL('../src/components/Transit.jsx', import.meta.url), 'utf8')
-  assert.ok(card.includes('الدرجات المتاحة بتختلف من يوم ليوم'))
+  // The classes-on-sale warning lives on the recorded sample panel now, which is where the train fares are shown.
+  const samples = fs.readFileSync(new URL('../src/components/EnrDatedSamples.jsx', import.meta.url), 'utf8')
+  assert.ok(samples.includes('الدرجات المتاحة بتختلف من يوم ليوم'), 'the panel says the classes on sale change by day')
 })
 
 test('records that do not match exactly stay unconfirmed instead of borrowing a nearby fare', () => {
@@ -73,9 +74,13 @@ test('records that do not match exactly stay unconfirmed instead of borrowing a 
 
 test('the train card keeps the unconfirmed fallback and links the official source', () => {
   const card = fs.readFileSync(new URL('../src/components/Transit.jsx', import.meta.url), 'utf8')
-  assert.ok(card.includes('السعر الحالي غير موثق'))
-  assert.ok(card.includes('عينة أسعار من موقع الحجز الرسمي'))
-  assert.ok(card.includes('ENR_SAMPLE.source'))
+  assert.ok(card.includes('السعر الحالي غير موثق'), 'an unverified fare still says so')
+  // The recorded sample has its own panel now: it names itself with the days it was read for and links the
+  // official booking page, instead of the old inline «عينة أسعار» card inside the train list.
+  const samples = fs.readFileSync(new URL('../src/components/EnrDatedSamples.jsx', import.meta.url), 'utf8')
+  assert.match(samples, /أسعار قطارات من موقع الحجز \{sampleLabel\(dates\)\}/, 'the recorded sample names itself and its days')
+  assert.match(samples, /BOOKING_URL='https:\/\/obs\.enr\.gov\.eg\//, 'the link is the ENR booking host')
+  assert.match(samples, /href=\{BOOKING_URL\}/, 'the official booking page is linked')
 })
 
 import { enrRecordFlag } from '../src/utils/enrSample.js'

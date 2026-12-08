@@ -72,6 +72,11 @@
   .rf-page-enter[data-m-dir="forward"]{ animation-name: m-arrive-fwd; }
   .rf-page-enter[data-m-dir="back"]{ animation-name: m-arrive-back; }
 
+  /* A section that swaps in place (Worship, Schools): opacity only, 180 ms, no transform.
+     The screen itself already arrives with a 14px rise from .rf-page-enter, so a transform
+     here would compound with it and move the content twice as far. Fade is the whole move. */
+  .rf-pane-in{ animation: m-fade var(--m-state) linear both; }
+
   /* Opt-in only. This used to land on every child of every screen, which is
      twelve cards animating at a user who came to read them. A screen that
      wants it puts .rf-stagger on a short row of chips or tiles. */
@@ -138,6 +143,8 @@
   [data-m-done] svg{ animation: none !important; }
   [data-m-done] svg path{ animation: none !important; stroke-dashoffset: 0; }
   [data-m-roll]{ animation: m-fade 160ms linear !important; }
+  /* A section pane is opacity only in the first place, so reduce-motion keeps it as it is. */
+  .rf-pane-in{ animation: m-fade var(--m-state) linear both !important; }
   [data-m-modal] > *{ animation: m-fade 160ms linear !important; }
   .rf-stagger > *{ animation: m-fade 160ms linear !important; }
 }

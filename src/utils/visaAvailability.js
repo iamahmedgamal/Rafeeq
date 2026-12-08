@@ -27,12 +27,12 @@ export const VISA_AVAILABILITY = {
   'schengen/short-stay': ['center'],
   'uk/standard-visitor': ['online', 'center'],
   'us/b1-b2': ['center'],
-  // No badge: see VISA_AVAILABILITY_UNREAD for why each one is empty.
-  'libya/visit-and-work-entry': [],
+  'libya/visit-and-work-entry': ['center'],
   'sudan/visit': ['center'],
+  // No badge: see VISA_AVAILABILITY_UNREAD for why it is empty.
   'malaysia/tourist-social-visit': [],
   'canada/visitor-visa-trv': ['online', 'center'],
-  'australia/visitor-600': [],
+  'australia/visitor-600': ['online'],
   'kuwait/tourist': ['online', 'third'],
   'kuwait/family-visit': ['center'],
   'kuwait/work': ['third', 'center'],
@@ -45,8 +45,6 @@ export const VISA_AVAILABILITY = {
 //   no-sentence                 the type carries no «تقدّم فين» line at all
 //   sentence-has-no-applicant   the line names an authority but never says who applies, so it cannot be read
 export const VISA_AVAILABILITY_UNREAD = {
-  'libya/visit-and-work-entry': 'no-sentence',
   'malaysia/tourist-social-visit': 'no-sentence',
-  'australia/visitor-600': 'no-sentence',
 }
 export const visaAvailabilityFor = (countryId, typeId) => VISA_AVAILABILITY[countryId + '/' + typeId] || []

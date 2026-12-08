@@ -822,7 +822,8 @@ const EN_UI = {
   'قطار سكة حديد': 'Railway Train',
   'مترو / ترددي BRT / مونوريل': 'Metro / BRT / Monorail',
   'تلاوة آية محددة': 'Recite Specific Ayah',
-  'اضغط على رقم الآية لتلاوتها مباشرة': 'Tap any Ayah number to recite it directly'
+  'اضغط على رقم الآية لتلاوتها مباشرة': 'Tap any Ayah number to recite it directly',
+  'إحنا بنغطي الأنواع اللي في القايمة دي بس. فيه أنواع تانية للدولة دي زي تأشيرة الطالب أو تصريح العمل مش مغطاة عندنا، فشوف كل الأنواع على البوابة الرسمية': 'We cover only the types listed here. Other types for this country, such as a student visa or a work permit, are not covered by us, so check every type on the official portal'
 }
 
 export function trEn(text, lang = 'ar', values = {}) {

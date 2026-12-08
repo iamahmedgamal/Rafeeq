@@ -1053,7 +1053,11 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
   const catCompleted = !dhikrQ.trim() && isSetComplete(filteredAdhkar, dhikrCounts)
 
   const bumpTasbeeh = () => {
-    haptic(10)
+    // Every tap on the misbaha is a deliberate count, not a burst of nested handlers. The shared
+    // haptic path drops anything inside 350 ms of the last buzz (utils/haptics.js), so counting
+    // faster than about three a second went silent on some taps and not others. force bypasses
+    // that window for this one control; the user's level (off/light/medium/heavy) still applies.
+    haptic(10, true)
     const next = tasbeeh + 1
     setTasbeeh(next)
     ls.set('rfq_tasbeeh_count', next)
@@ -1366,7 +1370,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
         options={ [['prayers','المواقيت'],['quran','المصحف'],['adhkar',en?'Adhkar':'الأذكار'],['radio','الاستماع'],['tasbih','المسبحة']] } />
 
       {sub === 'quran' && (
-        <div className="space-y-3">
+        <div className="rf-pane-in space-y-3">
           <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -1481,7 +1485,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       )}
 
       {sub === 'prayers' && (
-        <div className="space-y-3">
+        <div className="rf-pane-in space-y-3">
           {prayerProg && (
             <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
               {prayerProg && (
@@ -1562,7 +1566,6 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </select>
               </div>
             )}
-            {prayers?.gov&&!(city===''&&!prayers?.locationIsGps)&&<p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{prayers.gov}</p>}
             <p data-testid="prayer-method-line" className="mb-2 text-xs text-slate-600 dark:text-slate-300">المواقيت حسب طريقة {methodPhrase}</p>
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm==='denied'&&<div data-testid="prayer-gps-denied" className="mb-2 rounded-xl bg-amber-50 px-3 py-2.5 dark:bg-amber-950/40"><p className="text-xs leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مقفولة، فبنعرض مواقيت {fallbackPlace}{zoneHint}، ومش متظبطة على مكانك.</p><button type="button" onClick={grantLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">{isNativeApp()?'افتح الإعدادات وفعّل الموقع':'اسمح من إعدادات المتصفح'}</button>{!isNativeApp()&&<p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-300">من شريط العنوان فوق: اضغط على علامة القفل واسمح بالموقع، وبعدين اضغط الزرار ده تاني.</p>}</div>}
             {city===''&&prayers&&!prayers.locationIsGps&&locPerm!=='denied'&&<div role="alert" data-testid="prayer-gps-fallback" className="mb-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 dark:border-amber-800 dark:bg-amber-950/40"><p className="text-xs font-bold leading-5 text-amber-800 dark:text-amber-200">صلاحية الموقع مش متاحة، فبنعرض مواقيت {fallbackPlace}{zoneHint}.</p><button type="button" onClick={useMyLocation} className="mt-2 min-h-9 rounded-lg bg-brand px-4 text-xs font-bold text-white">استخدم موقعي الحالي</button></div>}
@@ -1661,7 +1664,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       )}
 
       {sub === 'adhkar' && (
-        <div className="space-y-3">
+        <div className="rf-pane-in space-y-3">
           <div className="rounded-3xl bg-white p-3.5 shadow-sm dark:bg-night-2 space-y-2.5">
             <div className="rf-field flex items-center gap-2 rounded-xl border border-softgray bg-cream px-3 py-2 dark:border-night-line dark:bg-night">
               <Search size={15} className="text-slate-400" />
@@ -1741,7 +1744,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
       )}
 
       {sub === 'tasbih' && (
-        <div className="space-y-3">
+        <div className="rf-pane-in space-y-3">
           <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 flex flex-col items-center gap-3 text-center">
             <div className="flex w-full items-center justify-between">
               <span className="text-xs font-bold text-slate-500">المسبحة الإلكترونية</span>
@@ -1771,7 +1774,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
 
       {sub === 'radio' && <SurahPlayer lang={lang}/>}
       {sub === 'radio' && (
-        <div className="rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-4 text-center">
+        <div className="rf-pane-in rounded-3xl bg-white p-5 shadow-sm dark:bg-night-2 space-y-4 text-center">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-mint-wash text-brand dark:bg-brand/20">
             <Radio size={28} className={radioOn ? 'animate-pulse' : ''} />
           </div>

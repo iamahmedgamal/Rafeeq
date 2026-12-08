@@ -11,6 +11,15 @@ test('static guides require independent dated HTTPS fee evidence, not a service-
   assert.deepEqual(verifiedGuideFees(null),[])
 })
 
+// What a reader sees inside one list item, with the markup taken out. The generator is allowed to wrap part of a
+// figure in a span - a parenthetical breakdown is kept on one line so the arithmetic cannot break across two - and a
+// byte-for-byte search of the source then calls a figure that is plainly printed a missing one. What this pins is
+// the row as it reads: the label and the figure still sit together in one list item, in that order, with nothing
+// between them but markup.
+const listItemText = html => (html.match(/<li>[\s\S]*?<\/li>/g) || []).map(item => item
+  .replace(/<[^>]*>/g, '')
+  .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"'))
+
 test('all generated service guides print only published figures and keep reference dates separate from field verification', () => {
   for(const service of BUILTIN.filter(s=>s?.id&&s.name)){
     const html=fs.readFileSync(new URL(`../public/services/${service.id}/index.html`,import.meta.url),'utf8')
@@ -32,11 +41,12 @@ test('all generated service guides print only published figures and keep referen
           // assertion names the meaning rather than one wording.
           const saysNoFigure=html.includes('مفيش تعريفة رسمية منشورة على صفحة الجهة')||html.includes('مفيش أرقام رسمية منشورة على صفحة الجهة')
           assert.equal(saysNoFigure,!line&&!published.length,service.id)
+          const items=listItemText(html)
           for(const fee of service.fees||[]){
-            const row=`<li>${fee.label}: ${fee.price}</li>`
+            const row=`${fee.label}: ${fee.price}`
             if(line)continue
-            if(fee.state==='current'||fee.state==='undated')assert.ok(html.includes(row),service.id+' must print its published figure')
-            else assert.ok(!html.includes(row),service.id+' must not print an unconfirmed figure')
+            if(fee.state==='current'||fee.state==='undated')assert.ok(items.includes(row),service.id+' must print its published figure')
+            else assert.ok(!items.includes(row),service.id+' must not print an unconfirmed figure')
     }
     }
     const ld=html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1]

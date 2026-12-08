@@ -13,6 +13,10 @@ const ORIGIN = SITE_ORIGIN
 // Stable link to the newest release APK (GitHub redirects to the latest tag).
 const APK_DOWNLOAD = 'https://github.com/iamahmedgamal/Rafeeq-eg/releases/latest/download/rafeeq.apk'
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+// A parenthesised breakdown - "(50 ك.و.س = 34 جنيهًا قبل الرسوم)" - is one quantity, and the page sets
+// overflow-wrap:anywhere, so left alone it breaks in the middle of the arithmetic. Keep each
+// parenthetical on one line; nothing else about the string changes.
+const keepWhole = v => esc(v).replace(/\(([^()]*)\)/g, '<span style="white-space:nowrap;overflow-wrap:normal">($1)</span>')
 const slug = s => String(s.id || '').replace(/[^a-zA-Z0-9-_]/g, '-')
 
 const css = `body{margin:0;font-family:Alexandria,Tahoma,sans-serif;background:#F4F7F6;color:#123F46;line-height:1.9;overflow-wrap:anywhere}
@@ -90,7 +94,7 @@ function feesSectionStatesSource(s) {
 
 function feesSection(s) {
   const verified = verifiedGuideFees(s)
-  if (verified.length) return `<h2>رسوم لها دليل مستقل</h2><ul>${verified.map(f => `<li>${esc(f.label)}: ${esc(f.price)} · <a href="${esc(f.sourceUrl)}" rel="nofollow noopener">مصدر الرسم</a> · ${esc(f.sourceDate)}</li>`).join('')}</ul>`
+  if (verified.length) return `<h2>رسوم لها دليل مستقل</h2><ul>${verified.map(f => `<li>${esc(f.label)}: ${keepWhole(f.price)} · <a href="${esc(f.sourceUrl)}" rel="nofollow noopener">مصدر الرسم</a> · ${esc(f.sourceDate)}</li>`).join('')}</ul>`
   const all = Array.isArray(s.fees) ? s.fees : []
   const rows = publishedFeeRows(s)
   const line = String(s.feesLine || '').trim()
@@ -127,7 +131,7 @@ function feesSection(s) {
     ? 'الأرقام دي منشورة على صفحة الجهة، والصفحة نفسها مش مؤرخة، فاتأكد من الرسم عند الجهة قبل الدفع.'
     : 'كل الأرقام دي منشورة على الجهة الرسمية، وأي تغيير معلن بعد كده ومش منشور على موقعها مش داخل فيها.'
   const withheld = all.length > rows.length ? '<p class="note">فيه بنود تانية على الصفحة من غير رقم منشور، فسأل الجهة عنها.</p>' : ''
-  return `<h2>الرسوم</h2><ul>${rows.map(f => `<li>${esc(f.label)}: ${esc(f.price)}</li>`).join('')}</ul>${provenance}<p class="note">${caveat}</p>${withheld}`
+  return `<h2>الرسوم</h2><ul>${rows.map(f => `<li>${esc(f.label)}: ${keepWhole(f.price)}</li>`).join('')}</ul>${provenance}<p class="note">${caveat}</p>${withheld}`
 }
 
 for (const s of list) {

@@ -6,11 +6,15 @@ const FORMS = {
   line: { one: 'خط', two: 'خطين', few: 'خطوط', many: 'خطًا' },
   station: { one: 'محطة', two: 'محطتين', few: 'محطات', many: 'محطة' },
   record: { one: 'سجل', two: 'سجلين', few: 'سجلات', many: 'سجلًا' },
+  trip: { one: 'رحلة', two: 'رحلتين', few: 'رحلات', many: 'رحلة' },
+  between: { one: 'محطة بينية', two: 'محطتين بينيتين', few: 'محطات بينية', many: 'محطة بينية' },
 }
 
 export const LINE_COUNT = FORMS.line
 export const STATION_COUNT = FORMS.station
 export const RECORD_COUNT = FORMS.record
+export const TRIP_COUNT = FORMS.trip
+export const BETWEEN_COUNT = FORMS.between
 
 // The last two digits decide the form: 103 counts like 3, 117 like 17, and 100 or 101 like 1.
 export function arabicCount(n, forms) {

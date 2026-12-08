@@ -33,7 +33,10 @@ const REVIEWED = {
   'family-record/family': 'online', // the variant's own line omits it, the service text states «المتاح عبر الإنترنت»
 }
 
+// An explicit channel in the data wins over anything the prose implies: a variant that says «حضور» in a
+// sentence the patterns cannot settle records `channel: 'office'` and stops being read as a guess.
 export function submissionChannel(service, variant) {
+  const stated = variant && (variant.channel === 'office' || variant.channel === 'online') ? variant.channel : ''
   const own = variant && Object.prototype.hasOwnProperty.call(variant, 'online') ? variant.online : service && service.online
   const text = normalise(own)
   const lines = sentencesOf(text)
@@ -42,8 +45,9 @@ export function submissionChannel(service, variant) {
   const settled = !online && (!text || DOUBT.test(text) || DENIED.test(text))
   const key = variant ? `${service && service.id}/${variant.id}` : String(service && service.id)
   const reviewed = REVIEWED[key]
-  const finalOnline = reviewed ? reviewed === 'online' : online
-  return { online: finalOnline, office, unsettled: finalOnline ? false : settled, reviewed: !!reviewed, text: String(own || '') }
+  const finalOnline = stated ? stated === 'online' : (reviewed ? reviewed === 'online' : online)
+  const finalOffice = stated ? stated === 'office' : office
+  return { online: finalOnline, office: finalOffice, unsettled: stated || reviewed ? false : settled, reviewed: !!(stated || reviewed), text: String(own || '') }
 }
 export const channelLabel = c => (c && c.online ? 'أونلاين' : 'حضوري')
 export const UNSETTLED_LINE = 'مفيش تأكيد رسمي إن الخدمة دي بتتعمل أونلاين، فالأضمن تروح المكتب.'

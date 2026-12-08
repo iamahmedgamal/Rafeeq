@@ -11,7 +11,6 @@ import { BusFare, BusFareDetails, BusRouteDetail, BusDocument, BusProvenanceGrou
 import { METRO_LINE_STYLE as LINE_STYLE } from '../utils/metroPresentation'
 import MetroRouteSummary from './MetroRouteSummary'
 import { normalizeTransitHub, hubMatchesCity, hubMatchesSearch, placeAddsNothing } from '../utils/transitHubs'
-import CatalogEvidence from './ui/CatalogEvidence'
 import { SectionSwitch } from './ui/StateViews'
 import { createPortal } from 'react-dom'
 import { useModal } from '../utils/useModal'
@@ -24,19 +23,18 @@ import { trEn } from '../utils/i18nContent'
 import { getCurrentCoords, getLocationPermissionState } from '../utils/location'
 import { isNativeApp, openAppSettings } from '../utils/nativeSystem'
 import { nearestAcross, distanceLabel } from '../utils/nearest'
-import { catalogSearchKey, hasCatalogCoordinates, trainDeparturePeriod, trainLeg } from '../utils/catalogBrowse'
+import { catalogSearchKey, hasCatalogCoordinates } from '../utils/catalogBrowse'
 import { wordsMatch } from '../utils/searchWords'
-import {enrSampleFor,enrSampleNote,enrRecordFlag,enrSampleDateLine,enrSampleSetSpan} from '../utils/enrSample'
-import {ENR_SAMPLE} from '../data/enrSampleFares'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { buildRouteShareCard, shareTextCard } from '../utils/shareCard'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,Bus,X,Plus,MessageCircle,TramFront,Calculator,Route,Map as MapIcon, BookText, Coins, ChevronDown } from 'lucide-react'
 import {SUPERJET_SAMPLE_24} from '../data/superjetSample24'
 import {SUPERJET_APP_NOTES} from '../data/superjetAppNotes'
-import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRAINS,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
+import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
 import {routePriceLabel} from '../utils/routePrice'
 import {haptic} from '../utils/haptics'
-import { arabicCount, LINE_COUNT, STATION_COUNT, RECORD_COUNT } from '../utils/arabicCount'
+import { arabicCount, LINE_COUNT, STATION_COUNT, RECORD_COUNT, TRIP_COUNT } from '../utils/arabicCount'
+import { dmyAge } from '../utils/readAge'
 import { orderBusesByFare, busHasDocumentedFare } from '../utils/busFareOrder'
 import { scheduleLine } from '../utils/intercitySchedule'
 import CommunityTransit from './CommunityTransit'
@@ -61,8 +59,8 @@ const SOURCE_LINE_BY_TAB={
   brt:'الهيئة القومية للأنفاق',
   lrt:'الهيئة القومية للأنفاق',
   trains:'الهيئة القومية لسكك حديد مصر (obs.enr.gov.eg)',
-  intercity:'مواقع شركات الأتوبيس نفسها (سوبر جيت، جو باص وغيرهم)، والمصدر مكتوب مع كل خط',
-  buses:'المصادر الرسمية المكتوبة مع كل خط',
+  intercity:'مواقع شركات الأتوبيس نفسها (سوبر جيت، جو باص وغيرهم)',
+  buses:'المصادر الرسمية للخطوط',
   community:'المصادر المكتوبة على كل سجل',
 }
 
@@ -143,9 +141,11 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       await shareOrDownloadPngBlob(blob,filename,title,{preview:true})
     }catch{setShareStatus('الصورة ما اتجهزتش. جرّب تاني.')}
   }
-  const [trainQ,setTrainQ]=useState('')
   const [trainPeriod,setTrainPeriod]=useState('all')
   const [trainClass,setTrainClass]=useState('all')
+  // A train station picked in the global search lands on the trains tab as the boarding station, because the
+  // tab is a recorded station pair now and a free-text train query has nowhere to go.
+  const [trainFocusQ,setTrainFocusQ]=useState('')
   const [remoteTransit,setRemoteTransit]=useState([])
   const [remoteIntercity,setRemoteIntercity]=useState([])
   const [icQ,setIcQ]=useState('')
@@ -154,8 +154,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [metroPanel,setMetroPanel]=useState(null)
   const [metroMapSlide,setMetroMapSlide]=useState(false)
   const [metroMapOpen,setMetroMapOpen]=useState(false)
-  const [trainFrom,setTrainFrom]=useState(ALL)
-  const [trainTo,setTrainTo]=useState(ALL)
   const [metroZoom,setMetroZoom]=useState(1)
   const [metroPan,setMetroPan]=useState({x:0,y:0})
   const [touchState,setTouchState]=useState(null)
@@ -169,7 +167,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     const valid=['metro','community','buses','brt','lrt','monorail','trains','intercity']
     if(focus.sub==='monorail'){setSub('lrt');setLrtNet('monorail_east')}else if(valid.includes(focus.sub))setSub(focus.sub)
     if(focus.sub==='metro'&&focus.from)setFromSt(focus.from)
-    if(focus.sub==='trains'&&focus.query)setTrainQ(focus.query)
+    if(focus.sub==='trains'&&focus.query)setTrainFocusQ(focus.query)
     if(focus.sub==='intercity'&&focus.query)setIcQ(focus.query)
     onConsumeFocus?.()
   },[focus])
@@ -193,6 +191,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [busFareView,setBusFareView]=useState('all')
   const [picker,setPicker]=useState(null) // 'from' | 'to' | null
   const pickerRef=useModal(!!picker,()=>setPicker(null))
+  // The station sheet opens at a usable height and can be dragged or tapped to take the full screen.
+  const [sheetTall,setSheetTall]=useState(false)
+  const sheetDrag=useRef(null)
   const metroToggleAt=useRef(0)
   const toggleMetroZoom=()=>{
     const now=Date.now()
@@ -231,16 +232,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   // a person can use; the rows without one keep the catalog order underneath them.
   const busShown=useMemo(()=>orderBusesByFare(busFareView==='fare'?busMatches.filter(busHasDocumentedFare):busMatches),[busMatches,busFareView])
   const busRuns=useMemo(()=>groupBusRuns(busShown),[busShown])
-  const trainNumber=no=>catalogSearchKey(no).split(' ')[0]
-  const managedTrains=remoteTransit.filter(item=>item.type==='train'&&item.no)
-  const managedNumbers=new Set(managedTrains.map(item=>trainNumber(item.no)))
-  const allTrains=[
-    ...TRAINS.filter(train=>!managedNumbers.has(trainNumber(train.no))),
-    ...managedTrains.map(item=>({...item,type:item.trainClass||'قطار'})),
-  ].map(train=>({
-    ...train,
-    stops:Array.isArray(train.stops)?train.stops.filter(stop=>typeof stop==='string'):[]
-  }))
   const metroLocations=new Map(remoteTransit.filter(x=>x.type==='metro'&&hasCatalogCoordinates(x)).map(s=>[s.name,s]))
   const allMetro=metroStationsView.map(station=>{
     const location=metroLocations.get(station.name)
@@ -279,7 +270,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     const next=[{id,from:route.from,to:route.to,count:route.count,fare:route.fare},...saved]
     setSaved(next);try{localStorage.setItem('rfq_metro_saved',JSON.stringify(next))}catch{}
   }
-  const railStations=[...new Set(allTrains.flatMap(train=>train.stops))].sort((a,b)=>a.localeCompare(b,'ar'))
   // The same recovery the prayers card offers: after a hard denial, retrying the permission does
   // nothing, so on Android the button opens the app's settings instead; on the web it re-asks.
   const grantTransitLocation=async()=>{
@@ -301,13 +291,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     setNearAll(hits.length?{hits}:{error:'لا تتوفر حالياً إحداثيات موثوقة للمواصلات القريبة للمقارنة.'})
     setNearAllBusy(false)
   }
-  const filteredTrains=allTrains.flatMap(train=>{
-    if(!wordsMatch([train.no,train.type,train.line,...train.stops].filter(Boolean).join(' '),trainQ))return []
-    if(trainClass!=='all'&&!String(train.type||'').includes(trainClass))return []
-    const leg=trainLeg(train,trainFrom,trainTo)
-    if(!leg||(trainPeriod!=='all'&&trainDeparturePeriod(leg.dep)!==trainPeriod))return []
-    return [{...train,leg}]
-  })
   const filteredBrt=BRT_ROUTE.stations.filter(s=>wordsMatch(s,brtQ))
   const totalLoggedSpend=tripLogTotal(tripLogs,tripLogArchive)
 
@@ -462,17 +445,17 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       {!!saved.length&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
         <p className="text-xs font-bold">مشاويرك المحفوظة:</p>
         {saved.map(t=><div key={t.id} onClick={()=>{haptic(8);setFromSt(t.from);setToSt(t.to)}} className="flex justify-between items-center rounded-2xl bg-paper p-3 text-xs cursor-pointer dark:bg-night active:scale-[0.99] transition-transform">
-          <span className="font-semibold">{t.from} ← {t.to} ({t.fare} ج · {t.count} محطة)</span>
+          <span className="font-semibold">{t.from} ← {t.to} ({t.fare} ج · {arabicCount(t.count,STATION_COUNT)})</span>
           <button onClick={e=>{e.stopPropagation();const nx=saved.filter(x=>x.id!==t.id);setSaved(nx);localStorage.setItem('rfq_metro_saved',JSON.stringify(nx))}} className="text-slate-400 hover:text-red-600"><Trash2 size={14}/></button>
         </div>)}
       </div>}
 
       {!!tripLogs.length&&<div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2 text-xs">
         <div className="flex items-center justify-between">
-          <span className="font-extrabold text-nile dark:text-mint"><BookText size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> سجل مصاريف مشاويري ({tripLogs.length} رحلة)</span>
+          <span className="font-extrabold text-nile dark:text-mint"><BookText size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> سجل مصاريف مشاويري ({arabicCount(tripLogs.length,TRIP_COUNT)})</span>
           <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-extrabold text-brand-ink">الإجمالي: {totalLoggedSpend} ج.م</span>
         </div>
-        {tripLogArchive.count>0&&<p className="text-xs text-slate-500 dark:text-slate-400">آخر {TRIP_LOG_LIMIT} رحلة محفوظة بالتفصيل؛ {tripLogArchive.count} رحلة أقدم محسوبة في الإجمالي.</p>}
+        {tripLogArchive.count>0&&<p className="text-xs text-slate-500 dark:text-slate-400">آخر {TRIP_LOG_LIMIT} رحلة محفوظة بالتفصيل؛ {arabicCount(tripLogArchive.count,TRIP_COUNT)} أقدم محسوبة في الإجمالي.</p>}
         <div className="max-h-36 overflow-y-auto space-y-1">
           {tripLogs.map(lg=>(
             <div key={lg.id} className="flex items-center justify-between rounded-xl bg-paper px-3 py-1.5 dark:bg-night">
@@ -493,7 +476,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="grid h-10 w-10 place-items-center rounded-full bg-emerald/10 text-brand-ink dark:text-mint">{BRT_ROUTE.name}</h3>
-            <p className="text-xs text-slate-500">{BRT_ROUTE.stations.length} محطة · طول المسار {BRT_ROUTE.lengthKm} كم · يومياً 6 ص – 12 م (كل 5–10 د)</p>
+            <p className="text-xs text-slate-500">{arabicCount(BRT_ROUTE.stations.length,STATION_COUNT)} · طول المسار {BRT_ROUTE.lengthKm} كم · يومياً 6 ص – 12 م (كل 5–10 د)</p>
           </div>
           <span className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-bold text-nile dark:bg-brand/20 dark:text-mint">{brtFareRange}</span>
         </div>
@@ -514,7 +497,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
                 {brtSolved.fare!=null
                   ?<span className="rounded-full bg-brand px-3 py-1 font-extrabold text-white">التذكرة: {brtSolved.fare} ج.م</span>
                   :<span className="rounded-full bg-slate-200 px-3 py-1 font-extrabold text-slate-600 dark:bg-night dark:text-slate-300">التذكرة: غير مؤكدة رسميًا</span>}
-                <span className="font-bold">{brtSolved.count} محطة · ~{brtSolved.minutes} دقيقة</span>
+                <span className="font-bold">{arabicCount(brtSolved.count,STATION_COUNT)} · ~{brtSolved.minutes} دقيقة</span>
               </div>
               {brtSolved.fare!=null&&<button type="button" onClick={()=>logTripExpense(`ترددي BRT: ${brtFrom} ← ${brtTo}`,brtSolved.fare)} className="rounded-lg bg-brand/10 px-2.5 py-1 text-xs font-bold text-brand-ink">+ سجل التكلفة</button>}
             </div>
@@ -663,7 +646,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               <BusRouteDetail row={b}/>
               <BusPrintedRoute row={b}/>
               <BusDocument row={b}/>
-              {!b.contentEdit&&b.sourceDocumentDate&&<CatalogEvidence record={{source:b.source,verifiedAt:b.sourceDocumentDate}} lang={lang}/>}
               <BusFareDetails row={b}/>
               {b.note&&<p className="text-xs text-slate-500 dark:text-slate-400">{b.note}</p>}
               {b.contentEdit&&<p data-testid="bus-manual-entry" className="text-xs text-amber-800 dark:text-amber-200">تعديل يدوي غير مؤكد · <bdi dir="ltr" className="whitespace-nowrap">{dmy(b.contentEdit.sourceDate)}</bdi> · <a href={b.contentEdit.sourceUrl} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. المصدر القديم مش تأكيد للمسار الجديد.</p>}
@@ -685,8 +667,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       </div>
     </div>}
     {sub==='trains'&&<div className="w-full min-w-0 space-y-3">
-      <EnrDatedSamples/>
-      <div className="space-y-3">
       <div className="flex flex-wrap gap-1.5">
         {[['all','الكل'],['dawn','فجراً'],['morning','صباحاً'],['afternoon','بعد الظهر'],['night','مساءً']].map(([pk,pl])=>(
           <button key={pk} type="button" onClick={()=>setTrainPeriod(pk)} className={'whitespace-nowrap rounded-full px-3 py-1 text-xs font-bold '+(trainPeriod===pk?'bg-brand text-white':'bg-white border border-line text-slate-600 dark:bg-night-2 dark:border-night-line dark:text-slate-300')}>{pl}</button>
@@ -697,68 +677,20 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <button key={tc.id} type="button" onClick={()=>setTrainClass(tc.id)} className={'whitespace-nowrap rounded-xl px-2.5 py-1 text-xs font-bold '+(trainClass===tc.id?'bg-nile text-white dark:bg-brand':'bg-paper text-nile dark:bg-night dark:text-slate-300')}>{tc.label}</button>
         ))}
       </div>
-      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
-        <div className="flex flex-wrap justify-between items-center gap-2">
-          <button onClick={()=>findNearest(TRAIN_STATIONS,setNearest)} className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold dark:bg-slate-700"><Compass size={14}/>أقرب محطة قطار ({arabicCount(TRAIN_STATIONS.length,STATION_COUNT)})</button>
-          <a href="https://obs.enr.gov.eg" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white">موقع الحجز الرسمي (سكك حديد مصر)<ExternalLink size={13}/></a>
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <select aria-label="محطة قيام القطار" value={trainFrom} onChange={e=>setTrainFrom(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
-            {[ALL,...railStations].map(f=><option key={f} value={f}>{f===ALL?'من: الكل':`من: ${f}`}</option>)}
-          </select>
-          <select aria-label="محطة وصول القطار" value={trainTo} onChange={e=>setTrainTo(e.target.value)} className="rounded-xl border border-line bg-paper px-2.5 py-2 text-xs font-bold dark:border-night-line dark:bg-night">
-            {[ALL,...railStations].map(t=><option key={t} value={t}>{t===ALL?'إلى: الكل':`إلى: ${t}`}</option>)}
-          </select>
-        </div>
-        <input type="search" aria-label="ابحث عن قطار" value={trainQ} onChange={e=>setTrainQ(e.target.value)} placeholder="ابحث برقم القطار أو المحطة أو الدرجة (مثال: 2023، تالجو، بشتيل، أسيوط)..." className="w-full rounded-xl border border-slate-300 bg-paper p-2.5 text-xs dark:border-night-line dark:bg-night"/>
-      </div>
-      {!filteredTrains.length&&<p role="status" className="text-center text-xs text-slate-500">مفيش قطارات مطابقة للبحث ده.</p>}
-      {filteredTrains.map(t=><div key={t.id||t.no} className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-1.5 text-xs">
-        <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
-          <span className="text-sm">قطار {t.no} — {enrRecordFlag(t)==='الدرجة غير مؤكدة'?'الدرجة حسب موقع الحجز':t.type}{enrRecordFlag(t)&&<span className="ms-2 rounded-lg bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-900 dark:bg-amber-900/40 dark:text-amber-200">{enrRecordFlag(t)}</span>}</span>
-          <div className="flex items-center gap-1.5">
-            <span className="text-brand">{t.line}</span>
-            <button type="button" onClick={()=>shareTripCard({title:`قطار ${t.no} · ${t.type}`,from:t.leg.from,to:t.leg.to,price:t.priceVerifiedAt?t.price:undefined,stationsCount:t.stops.length,schedule:t.leg.scheduled?`${t.leg.dep||'—'} · ${t.leg.arr||'—'}`:'راجع جدول الحجز',note:`المحطات المسجّلة: ${t.stops.join(' ← ')} · enr.gov.eg`,modeLabel:'سكك حديد مصر'},`rafeeq-train-${t.no}.png`,`قطار ${t.no} — رفيق`)} className="rounded-lg bg-brand/10 px-3 py-2 text-xs font-bold text-brand-ink">معاينة البطاقة</button>
-          </div>
-        </div>
-        {t.contentEdit?.verification==='unconfirmed'&&<p data-testid="train-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(t.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(t.contentEdit.sourceUrl||'')?t.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. رقم القطار ومحطاته محفوظة؛ المصدر القديم مش اعتماد للمواعيد أو الدرجة المعدلة. راجع الجهة لتاريخ رحلتك.</p>}
-        <p className="leading-5">{t.leg.scheduled?'المواعيد المجدولة':'مواعيد من الدليل، مش مؤكدة ليوم السفر'}: قيام {t.leg.dep||'—'} · وصول {t.leg.arr||'—'}</p>
-        {t.unconfirmed&&<p data-testid="train-unconfirmed" className="text-xs leading-6 text-amber-800 dark:text-amber-200">بيانات القطار غير مؤكدة رسمياً — اتأكد من موقع الحجز الرسمي لتاريخ رحلتك.</p>}
-        {routePriceLabel(t)&&<p data-testid="route-start-price" className="text-xs font-bold leading-6 text-amber-800 dark:text-amber-200">{routePriceLabel(t)}</p>}
-        {t.sampleDate&&<p data-testid="train-dated-sample" className="text-xs leading-6 text-amber-800 dark:text-amber-200">عينة مواعيد وأسعار ليوم <bdi>{dmy(t.sampleDate)}</bdi> من موقع الحجز الرسمي (اتقرا <bdi>{dmy(t.checkedAt)}</bdi>). المواعيد تتغير حسب اليوم والموسم — اتأكد قبل الحجز.</p>}
-        {siteContent.trainNotes[t.no]&&<p className="rounded-xl bg-amber-50 px-3 py-2 leading-5 text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">ملاحظة من فريق رفيق (آخر مراجعة <bdi dir="ltr" className="whitespace-nowrap">{dmy(siteContent.trainNotes[t.no].reviewedAt)}</bdi>): {siteContent.trainNotes[t.no].note}{siteContent.trainNotes[t.no].source&&<> <a className="font-bold underline" href={siteContent.trainNotes[t.no].source} target="_blank" rel="noopener noreferrer">المصدر</a></>}</p>}
-        <details className="rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
-          <summary className="cursor-pointer font-bold">المحطات والمواعيد</summary>
-          <div className="mt-2 overflow-x-auto">
-            <table className="w-full text-start text-xs">
-              <thead><tr className="border-b border-line text-start"><th scope="col" className="py-2 text-start">المحطة المسجّلة</th><th scope="col" className="text-start">الوصول</th><th scope="col" className="text-start">القيام</th></tr></thead>
-              <tbody>{t.stops.map((name,index)=>{
-                const stop=t.leg.stopTimes[index]
-                return <tr key={name+index} className="border-b border-line"><th scope="row" className="py-2 text-start font-medium">{name}</th><td>{stop?.arrival||'—'}</td><td>{stop?.departure||'—'}</td></tr>
-              })}</tbody>
-            </table>
-          </div>
-          <p className="my-2 leading-5 text-slate-600 dark:text-slate-300">الشرطة معناها إن توقيت المحطة مش متوفر من مصدر موثوق هنا. راجع الحجز الرسمي لتاريخ رحلتك.</p>
-        </details>
-        {(()=>{
-          const sample=enrSampleFor(t,allTrains)
-          if(!sample&&t.priceVerifiedAt)return <p className="font-bold">{`السعر المنشور: ${t.price}`}</p>
-          if(!sample)return <div className="space-y-1"><p className="font-bold">السعر الحالي غير موثق — راجع منصة الحجز الرسمية قبل السفر</p>{enrSampleNote(t)&&<p className="leading-5 text-amber-700 dark:text-amber-300">{enrSampleNote(t)}</p>}</div>
-          return <div className="space-y-1 rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
-            <p className="font-bold">عينة أسعار من موقع الحجز الرسمي</p>
-            {sample.map(l=><p key={l.to} className="leading-5">إلى {l.to}: {l.classes.map(([label,fare],i)=><span key={label}>{i>0&&' · '}<bdi dir="ltr">{label}: {Number(fare).toLocaleString('en-US')}</bdi> ج</span>)}{l.dep?` · قيام ${l.dep} حسب الموقع`:''}{l.depDiffers?` (موعد الدليل ${t.dep}، راجع الفرق قبل السفر)`:''}</p>)}
-            <p className="leading-5 text-slate-600 dark:text-slate-300">{enrSampleDateLine(sample)} {ENR_SAMPLE.note}. الدرجات المتاحة بتختلف من يوم ليوم، فدرجة مش معروضة للبيع في اليوم ده مش هتلاقي لها سعر هنا. ده مش سعر ثابت، راجع الموقع الرسمي قبل الحجز.</p>
-            {enrSampleNote(t)&&<p data-testid="enr-conflict-note" className="leading-5 text-amber-700 dark:text-amber-300">{enrSampleNote(t)}</p>}
-            <a href={ENR_SAMPLE.source} target="_blank" rel="noreferrer" className="font-bold text-brand dark:text-mint">موقع الحجز الرسمي</a>
-          </div>
-        })()}
-      </div>)}
-      </div>
+      <EnrDatedSamples period={trainPeriod} klass={trainClass} focusStation={trainFocusQ}/>
     </div>}
-    {sub==='trains'&&<TransportPrices kind="train"/>}
 
     {picker&&<div onClick={()=>setPicker(null)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
-      <div ref={pickerRef} role="dialog" aria-modal="true" aria-label={picker==='from'?'محطة الركوب':'محطة النزول'} onClick={e=>e.stopPropagation()} className="rf-sheet-panel flex max-h-[82vh] w-full max-w-md flex-col rounded-t-3xl bg-white p-4 shadow-xl dark:bg-night-2 sm:rounded-3xl space-y-3">
+      <div ref={pickerRef} role="dialog" aria-modal="true" aria-label={picker==='from'?'محطة الركوب':'محطة النزول'} onClick={e=>e.stopPropagation()} style={{height:sheetTall?'92vh':'70vh'}} className="rf-sheet-panel flex max-h-[92vh] w-full max-w-md flex-col rounded-t-3xl bg-white p-4 shadow-xl dark:bg-night-2 sm:rounded-3xl space-y-3">
+        <div role="button" tabIndex={0} aria-label="اسحب القائمة لتكبيرها أو تصغيرها"
+          onPointerDown={e=>{sheetDrag.current={y:e.clientY}}}
+          onPointerMove={e=>{if(!sheetDrag.current)return;const dy=e.clientY-sheetDrag.current.y;if(dy<-40){setSheetTall(true);sheetDrag.current=null}else if(dy>40){setSheetTall(false);sheetDrag.current=null}}}
+          onPointerUp={()=>{sheetDrag.current=null}}
+          onPointerCancel={()=>{sheetDrag.current=null}}
+          onClick={()=>setSheetTall(v=>!v)}
+          className="mx-auto mb-1 flex h-6 w-16 shrink-0 cursor-grab touch-none items-center justify-center rounded-full bg-slate-200 dark:bg-night">
+          <span className="h-1.5 w-10 rounded-full bg-slate-400 dark:bg-slate-500"/>
+        </div>
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-extrabold">{picker==='from'?'اختر محطة الركوب':'اختر محطة النزول'}</h3>
           <button onClick={()=>setPicker(null)} className="rounded-xl bg-slate-100 p-1.5 dark:bg-night" aria-label="إغلاق"><X size={16}/></button>
@@ -833,7 +765,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             <span className="font-extrabold text-sm text-nile dark:text-white">{item.company}</span>
             <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{item.badge}</span>
           </div>
-          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:<CatalogEvidence record={item}/>}{item.catalogBatch&&<p className="text-xs text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
+          <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:null}{item.catalogBatch&&<p className="text-xs text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             <span><Coins size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
             <span data-testid="intercity-schedule">{scheduleLine(item)}</span>
@@ -842,10 +774,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
             {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من الشركة قبل التحرك.</span>}
           </div>
           {(()=>{const n=SUPERJET_APP_NOTES[item.id];if(!n)return null;const m=SUPERJET_SAMPLE_24.meta
-            const txt=n.k==='quote'?`في موقع الحجز الرسمي يوم ${dmy(m.travelDate)} (اتقرا ${dmy(m.observedOn)}): ${n.lo===n.hi?`${n.lo} ج.م`:`${n.lo} إلى ${n.hi} ج.م`} لراكب واحد (${n.rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.`
-              :n.k==='multi'?`بحث موقع الحجز الرسمي ليوم ${dmy(m.travelDate)} (اتقرا ${dmy(m.observedOn)}) لكل وجهة لوحدها من نقطة القيام المعروفة: ${n.parts.map(([to,st,fare,dep])=>st==='quote'?`${to}: ${fare} ج.م لراكب واحد، قيام ${dep}`:st==='catalog'?`${to}: مش مسجلة كمدينة في الموقع`:`${to}: نتيجة فاضية`).join(' · ')}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.`
-              :n.k==='empty'?`بحث موقع الحجز الرسمي ليوم ${dmy(m.travelDate)} (اتقرا ${dmy(m.observedOn)}) رجّع نتيجة فاضية للخط ده. ده مش دليل إن الخط موقوف، راجع الموقع لتاريخ رحلتك.`
-              :`المدينة دي مش مسجلة كمدينة رئيسية في موقع الحجز الرسمي وقت القراءة (${dmy(m.observedOn)})، فمفيش سعر مؤكد من هناك.`
+            const txt=n.k==='quote'?`في موقع الحجز الرسمي يوم ${dmy(m.travelDate)} (اتقرا ${dmyAge(m.observedOn)}): ${n.lo===n.hi?`${n.lo} ج.م`:`${n.lo} إلى ${n.hi} ج.م`} لراكب واحد (${n.rides} رحلة في النتيجة). عينة يوم واحد، مش سعر ثابت ولا تأكيد إن فيه مقاعد.`
+              :n.k==='multi'?`بحث موقع الحجز الرسمي ليوم ${dmy(m.travelDate)} (اتقرا ${dmyAge(m.observedOn)}) لكل وجهة لوحدها من نقطة القيام المعروفة: ${n.parts.map(([to,st,fare,dep])=>st==='quote'?`${to}: ${fare} ج.م لراكب واحد، قيام ${dep}`:st==='catalog'?`${to}: مش مسجلة كمدينة في الموقع`:`${to}: نتيجة فاضية`).join(' · ')}. النتيجة الفاضية مش دليل إن الخط موقوف، والسعر عينة يوم واحد.`
+              :n.k==='empty'?`بحث موقع الحجز الرسمي ليوم ${dmy(m.travelDate)} (اتقرا ${dmyAge(m.observedOn)}) رجّع نتيجة فاضية للخط ده. ده مش دليل إن الخط موقوف، راجع الموقع لتاريخ رحلتك.`
+              :`المدينة دي مش مسجلة كمدينة رئيسية في موقع الحجز الرسمي وقت القراءة (${dmyAge(m.observedOn)})، فمفيش سعر مؤكد من هناك.`
             return <p data-testid="superjet-app-note" className="rounded-xl bg-paper p-2 text-xs leading-relaxed text-slate-600 dark:bg-night dark:text-slate-300">{txt}</p>})()}
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
             {isValidHttpsUrl(item.url)&&<a href={item.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand hover:bg-brand/10 dark:bg-night"><ExternalLink size={12}/>موقع الشركة المذكور</a>}
@@ -909,6 +841,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       </div>
     </div>,document.body)}
     <p data-testid="transit-source-line" className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">مصادر البيانات: {SOURCE_LINE_BY_TAB[sub]}. الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.</p>
+    {sub==='trains'&&<details className="mt-2 px-2 text-xs leading-6 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">عن المصدر</summary><p className="mt-1">الأسعار والمواعيد في قائمة القطارات دي نتائج بحث مسجلة من موقع حجز السكة الحديد الرسمي، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد. اختلاف النتائج بين يومين أو غياب رقم مش دليل إن خدمة اتلغت. كل الأسعار بالجنيه، لاتجاه واحد وبدون الخدمات الإضافية.</p></details>}
   </div>
 }
 
