@@ -502,6 +502,7 @@ const EN_UI = {
   'العصر': 'Asr',
   'المغرب': 'Maghrib',
   'العشاء': 'Isha',
+  'مصدر المواقيت:': 'Prayer times source:',
   'آخر تحديث من المصدر': 'Last update from the source',
   'آخر فحص': 'Last check',
   // Travel & gold

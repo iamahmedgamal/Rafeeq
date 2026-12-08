@@ -32,6 +32,9 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
   const appContent = usePublishedConfig('appContent', normalizeAppContent)
   const [sel, setSel] = useState(0)
   const [section, setSection] = useState(['visas','embassies','currency'].includes(initialSection)?initialSection:'currency')
+  // The footer names the sources the visible section actually uses. AlAdhan only feeds the prayer times, and those
+  // name it with its host on their own line, so the embassy footer does not claim it.
+  const footerSource = section === 'embassies' ? ABROAD_META.source.split(' · ').filter(s => !s.startsWith('AlAdhan')).join(' · ') : ABROAD_META.source
   useEffect(() => { setSection(['visas','embassies','currency'].includes(initialSection) ? initialSection : 'currency') }, [initialSection])
   const [prayer, setPrayer] = useState(null)
   const { snapshot: rates, loading: ratesLoading, refresh: refreshRates } = useExchangeRates()
@@ -176,6 +179,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
               </div>
             ))}
           </div>
+          <p data-testid="prayer-source" className="mt-2 text-xs text-slate-500 dark:text-slate-400">{trEn('مصدر المواقيت:', lang)} <a href={ABROAD_META.prayerApi} target="_blank" rel="noreferrer" className="font-bold text-brand underline">AlAdhan API · <bdi dir="ltr">api.aladhan.com</bdi></a></p>
         </div>
       )}
 
@@ -191,8 +195,8 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
         </div>
       </div>
       </div>
-      <p hidden={section==='currency'} className="text-center text-xs text-slate-500 dark:text-slate-400">
-        {ABROAD_META.note}<br />{trEn('المصدر:', lang)} {ABROAD_META.source}
+      <p hidden={section==='currency'||section==='visas'} className="text-center text-xs text-slate-500 dark:text-slate-400">
+        {ABROAD_META.note}<br />{trEn('المصدر:', lang)} {footerSource}
       </p>
       {section==='embassies'&&<div className="space-y-1 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
           <p data-testid="embassy-record-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">{trEn('مصدر بيانات البعثة:', lang)} <a href={/^https:\/\//.test(cur.url||'')?cur.url:undefined} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline">{(()=>{try{return new URL(cur.url).hostname.replace(/^www\./,'')}catch{return trEn('صفحة البعثة', lang)}})()}</a> {trEn('· اتراجع', lang)} <bdi dir="ltr" className="whitespace-nowrap">{dmy(EMBASSY_CHECKS[cur.cityEn]?.checkedAt || EMBASSY_CHECKED_AT)}</bdi>{(()=>{const ck=EMBASSY_CHECKS[cur.cityEn];const h=ck?.source?(()=>{try{return new URL(ck.source).hostname.replace(/^www\./,'')}catch{return ''}})():'';return h&&h!==(()=>{try{return new URL(cur.url).hostname.replace(/^www\./,'')}catch{return ''}})()?` · ${en?'and compare with':'ومقارنة مع'} ${h}`:''})()}</p>
