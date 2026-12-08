@@ -77,3 +77,22 @@ test('the button keeps its promise in words and in wiring', () => {
   assert.ok(!app.includes("ls.set('rfq_skip_uname_'"), 'the app must not write the skip flag any more')
   assert.ok(app.includes('disabled={unameCancelBusy}'), 'the control cannot be fired twice')
 })
+
+// The regression this file exists for: the old code wrote rfq_skip_uname_<uid> so the username step
+// never came back. This is the guard that keeps a write from creeping back in.
+test('the guest-return path never writes to storage, so the old skip flag cannot come back', async () => {
+  const ok = fakeStorage()
+  await returnToGuest({ uid: 'uid-a', signOut: async () => {}, ensureAuth: async () => ({ isAnonymous: true }), storage: ok })
+  const failed = fakeStorage()
+  await returnToGuest({ uid: 'uid-b', signOut: async () => { throw new Error('x') }, ensureAuth: async () => ({ isAnonymous: true }), storage: failed })
+  assert.deepEqual(ok.set, [], 'a successful cancel must not write any key')
+  assert.deepEqual(failed.set, [], 'a failed cancel must not write any key either')
+  const helper = read('../src/utils/guestReturn.js')
+  assert.ok(!helper.includes('setItem'), 'guestReturn.js must never write storage')
+  assert.ok(!app.includes("ls.set('rfq_skip_uname_'"), 'App.jsx must not write the skip flag')
+})
+
+test('the modal says where the tickets went instead of leaving an empty list to be read as a loss', () => {
+  assert.ok(app.includes('تذاكرك ونقاطك محفوظة على حساب جوجل، وترجع لما تسجّل بيه تاني.'), 'the Arabic line is there')
+  assert.ok(app.includes('stay on your Google account'), 'the English build says the same thing')
+})

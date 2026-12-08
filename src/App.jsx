@@ -1864,6 +1864,10 @@ export default function SuperApp({theme,setTheme}){
         {unameErr&&<p className="text-xs font-bold text-rose-600">{unameErr}</p>}
         <button type="submit" disabled={unameBusy||unameCancelBusy} className="rf-grad-btn w-full rounded-2xl py-2.5 text-sm font-bold">{unameBusy?(lang==='en'?'Saving...':'جاري الحفظ...'):(lang==='en'?'Confirm & Continue':'تأكيد وحفظ الحساب')}</button>
         <button type="button" onClick={dismissNeedUname} disabled={unameCancelBusy} className="w-full rounded-2xl py-1.5 text-xs font-bold text-slate-500 hover:text-rose-600 disabled:opacity-60">{unameCancelBusy?(lang==='en'?'Signing out…':'جاري الخروج…'):(lang==='en'?'Cancel sign-in and continue as guest':'إلغاء تسجيل الدخول والمتابعة كزائر')}</button>
+        {/* Signing out is honest, but the guest session that follows is a new anonymous uid, so their
+            tickets are not on the screen they come back to. Say where they went instead of leaving an
+            empty list to be read as a loss. */}
+        <p className="text-xs leading-5 text-slate-400 dark:text-slate-500">{lang==='en'?'Your tickets and points stay on your Google account, and come back when you sign in with it again.':'تذاكرك ونقاطك محفوظة على حساب جوجل، وترجع لما تسجّل بيه تاني.'}</p>
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
