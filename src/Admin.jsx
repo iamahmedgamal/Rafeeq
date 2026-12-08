@@ -511,7 +511,8 @@ function AdminSession({s}){
     if(!role||!pageVisible)return
     const unsubs=[]
     if(selectedTab==='tickets'&&can(s,'tickets'))unsubs.push(onSnapshot(query(col('tickets'),orderBy('ts','desc'),limit(150)),{includeMetadataChanges:true},snap=>{if(!snap.metadata.fromCache)setD(p=>({...p,tickets:snap.docs.map(x=>({...x.data(),id:x.id})),ticketsLoaded:true}))},()=>setD(p=>({...p,ticketsLoaded:false}))))
-    if(selectedTab==='msgs'&&can(s,'outbound'))unsubs.push(onSnapshot(query(col('messages'),orderBy('ts','desc'),limit(60)),snap=>setD(p=>({...p,msgs:snap.docs.map(x=>({...x.data(),id:x.id}))})),()=>{}))
+    // The messages tab renders the notify tools and the audience list; nothing reads a message list, so no listener is
+    // opened here. A listener that fed no screen only cost a read per visit, and its empty error handler hid that.
     // Presence is not polled globally. Its figure remains unavailable until a bounded source is requested.
     setPresenceRows(null)
     return()=>unsubs.forEach(stop=>stop())
