@@ -5,6 +5,7 @@ import {useMemo,useState} from 'react'
 import {ENR_DATED_READS as evidence} from '../data/enrDatedReads'
 import {catalogSearchKey,trainDeparturePeriod} from '../utils/catalogBrowse'
 import {ENR_SAMPLE_FARES} from '../data/enrSampleFares'
+import {fareText,mergeTrainSample} from '../utils/trainSampleRows'
 import {arabicCount, STATION_COUNT} from '../utils/arabicCount'
 import EnrSeatCheck from './EnrSeatCheck'
 
@@ -43,9 +44,12 @@ const CLASS_FILTERS={
 const BOOKING_URL='https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
 
 // `today` pins the day the split is made on so a test can hold it still; the screen always uses the phone's day.
-export default function EnrDatedSamples({period='all',klass='all',sort='time',fromName='',toName='',today}={}){
-  const dates=Object.keys(evidence.dates)
-  const pairs=useMemo(()=>dates.flatMap(d=>Object.keys(evidence.dates[d])),[dates])
+export default function EnrDatedSamples({period='all',klass='all',sort='time',fromName='',toName='',today,remoteRows=[]}={}){
+  // A dashboard row may replace the price of the train number it names, and only that: the times and the route stay the
+  // ones this sample recorded. A row that cannot name the page and the day its price was read from is not applied.
+  const sample=useMemo(()=>mergeTrainSample(evidence.dates,remoteRows),[remoteRows])
+  const dates=Object.keys(sample.dates)
+  const pairs=useMemo(()=>dates.flatMap(d=>Object.keys(sample.dates[d])),[dates,sample])
   const stationName=s=>placeAr(evidence.stations[s]||s)
   const froms=[...new Set(pairs.map(p=>p.split('->')[0]))]
   const destsFor=f=>[...new Set(pairs.filter(p=>p.split('->')[0]===f).map(p=>p.split('->')[1]))]
@@ -70,8 +74,8 @@ export default function EnrDatedSamples({period='all',klass='all',sort='time',fr
   const sortBy=sort
   // The route is the direction: no direction list to read, and no date to pick before anything shows.
   const routeKey=`${fromKey}->${to}`
-  const all=useMemo(()=>dates.flatMap(d=>(evidence.dates[d][routeKey]||[]).map(row=>({row,date:d}))),[dates,routeKey])
-  const minFare=row=>Math.min(...row.fares.map(([,fare])=>Number(fare)))
+  const all=useMemo(()=>dates.flatMap(d=>(sample.dates[d][routeKey]||[]).map(row=>({row,date:d}))),[dates,routeKey,sample])
+  const minFare=row=>Math.min(...row.fares.map(([,fare])=>Number(fare)).filter(Number.isFinite),Infinity)
   const filtered=useMemo(()=>{
     const classOk=CLASS_FILTERS[klass]||(()=>true)
     const kept=all.filter(({row})=>(period==='all'||trainDeparturePeriod(row.dep.slice(11,16))===period)&&classOk(row)&&(!search||catalogSearchKey([row.no,...row.fares.map(f=>f[0])].join(' ')).includes(catalogSearchKey(search))))
@@ -97,7 +101,7 @@ export default function EnrDatedSamples({period='all',klass='all',sort='time',fr
       return <article key={keyPrefix+routeKey+row.no+row.dep} className="space-y-2 rounded-2xl border border-line bg-paper p-3 leading-6 dark:border-night-line dark:bg-night">
         <h4 className="font-extrabold text-brand dark:text-mint">قطار <bdi>{row.no}</bdi>{typeByNo.get(row.no)?` · ${TRAIN_TYPE_AR[typeByNo.get(row.no)]||typeByNo.get(row.no)}`:''} · {stationName(fromKey)} ← {stationName(to)}{stops?` · ${arabicCount(stops.route.length,STATION_COUNT)}`:""}</h4>
         <p>قيام <bdi>{row.dep.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.dep.slice(0,10))}</bdi><br/>وصول <bdi>{row.arr.slice(11,16)}</bdi> يوم <bdi>{isoToDmy(row.arr.slice(0,10))}</bdi>{durationAr(tripMinutes)?<> · المدة <bdi>{durationAr(tripMinutes)}</bdi></>:null}</p>
-        <p className="font-bold">{row.fares.map(([label,fare],i)=><span key={label}>{i>0&&' · '}<bdi>{CLASS_AR[label]||label}: {Number(fare).toLocaleString('en-US')}</bdi> ج.م</span>)}</p>
+        <p className="font-bold">{row.fares.map(([label,fare,read],i)=><span key={label}>{i>0&&' · '}<bdi>{CLASS_AR[label]||label}: {fareText(fare)}{/^\d+(?:\.\d+)?$/.test(String(fare))?' ج.م':''}</bdi>{read?.source?<> <a href={read.source} target="_blank" rel="noreferrer" className="font-normal underline">المصدر</a></>:null}{read?.date?<> <bdi className="font-normal text-slate-500 dark:text-slate-400">{isoToDmy(read.date)}</bdi></>:null}</span>)}</p>
         {stops&&<details className="rounded-xl border border-line p-2 dark:border-night-line"><summary className="cursor-pointer font-bold">محطات القطار في القراءة دي</summary><p className="mt-2 break-words" dir="ltr">{stops.route.join(' → ')}</p><p className="mt-2 text-slate-500 dark:text-slate-400">الأسماء زي المصدر. مفيش مواعيد وصول وقيام لكل محطة في القراءة دي. «UPPER EGYPT» اسم مصدر، ومش هنحوّله لموقع تخميني.</p></details>}
         <EnrSeatCheck train={{no:row.no}} from={fromKey} to={to} cardDate={row.dep.slice(0,10)}/>
       </article>  }

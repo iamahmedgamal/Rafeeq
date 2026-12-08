@@ -9,6 +9,6 @@ test('the trips can be ordered by price, cheapest first', () => {
   const filters = fs.readFileSync(new URL('../src/components/TrainsFilters.jsx', import.meta.url), 'utf8')
   assert.match(src, /const sortBy=sort/)
   assert.match(filters, /\['cheap',\s*'الأرخص أولاً'\]/, 'the control is on the screen')
-  assert.match(src, /const minFare=row=>Math\.min\(\.\.\.row\.fares\.map\(\(\[,fare\]\)=>Number\(fare\)\)\)/, 'the order uses the cheapest class each train actually shows')
+  assert.match(src, /const minFare=row=>Math\.min\(\.\.\.row\.fares\.map\(\(\[,fare\]\)=>Number\(fare\)\)\.filter\(Number\.isFinite\),Infinity\)/, 'the order uses the cheapest class each train actually shows, and a fare printed as text is not a number to sort by')
   assert.match(src, /sortBy==='cheap'\?\[\.\.\.kept\]\.sort\(\(a,b\)=>minFare\(a\.row\)-minFare\(b\.row\)\):kept/, 'default stays in departure order')
 })

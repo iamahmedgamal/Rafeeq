@@ -19,7 +19,7 @@ test('one filter sheet filters that one list', () => {
   const list = t.indexOf('<EnrDatedSamples')
   const sheet = t.indexOf('<TrainsFilters')
   assert.ok(list > -1 && sheet > -1 && sheet > list, 'the one filter sheet sits after the list it narrows')
-  assert.match(t, /<EnrDatedSamples period=\{trainFilters\.period\} klass=\{trainFilters\.klass\} sort=\{trainFilters\.sort\} fromName={trainRoute.from} toName={trainRoute.to}\/>/, 'the list receives the sheet filters and the route the search handed it')
+  assert.match(t, /<EnrDatedSamples period=\{trainFilters\.period\} klass=\{trainFilters\.klass\} sort=\{trainFilters\.sort\} fromName=\{trainRoute\.from\} toName=\{trainRoute\.to\} remoteRows=\{remoteTransit\}\/>/, 'the list receives the sheet filters, the route the search handed it, and the dashboard rows read for it')
   assert.equal(t.includes('setTrainPeriod'), false, 'no loose period chips are left on the tab body')
 })
 

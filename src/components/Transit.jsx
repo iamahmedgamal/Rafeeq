@@ -753,7 +753,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
       <details className="rounded-2xl border border-line bg-white p-3 dark:border-night-line dark:bg-night-2">
         <summary className="cursor-pointer text-sm font-extrabold text-nile dark:text-white">{trEn('القراءات المسجّلة من الموقع الرسمي', lang)}{enrSampleDays()?` (${enrSampleDays()})`:' (أيام سابقة)'}</summary>
         <div className="mt-3 space-y-3">
-          <EnrDatedSamples period={trainFilters.period} klass={trainFilters.klass} sort={trainFilters.sort} fromName={trainRoute.from} toName={trainRoute.to}/>
+          <EnrDatedSamples period={trainFilters.period} klass={trainFilters.klass} sort={trainFilters.sort} fromName={trainRoute.from} toName={trainRoute.to} remoteRows={remoteTransit}/>
         </div>
       </details>
       <TrainsFilters lang={lang} open={filtersOpen} onClose={()=>setFiltersOpen(false)} value={trainFilters} boardClasses={boardClasses} readClasses={TRAIN_CLASSES}
