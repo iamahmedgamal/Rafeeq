@@ -51,6 +51,7 @@ bash "$RUNNER_TEMP/create-android.sh"
 
 echo "== 4/6 Play flavour web bundle (VITE_PLAY_BUILD=1: in-app APK self-update off)"
 VITE_PLAY_BUILD=1 npm run build
+node scripts/play-strip-web-health.mjs dist
 node scripts/verify-play-web.mjs dist
 cp "$RUNNER_TEMP/android-plan.json" dist/version.json
 npx cap copy android

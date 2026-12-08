@@ -230,6 +230,7 @@ jobs:
           if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
             # Play flavour: web bundle with the in-app APK self-update switched off, Play target API
             VITE_PLAY_BUILD=1 npm run build
+            node scripts/play-strip-web-health.mjs dist
             node scripts/verify-play-web.mjs dist
             cp "$RUNNER_TEMP/android-plan.json" dist/version.json
             node scripts/check-apk-assets.mjs dist --no-floor
