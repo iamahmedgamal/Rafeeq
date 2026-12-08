@@ -13,9 +13,11 @@ test('the checklist row shows the document, not the source it came from', () => 
   assert.ok(docs.includes('aria-pressed={r.checked}'), 'the row is a real toggle')
 })
 
-test('every citation is still in the app, one tap away', () => {
-  const srcs = app.slice(app.indexOf('data-testid="service-docs-sources"'))
-  assert.ok(srcs.includes('<details'), 'the sources are a disclosure, not a second wall')
+test('every citation is still in the app, inside the one المصادر fold', () => {
+  const at = app.indexOf('data-testid="service-docs-sources"')
+  assert.ok(at > app.indexOf('data-testid="service-source-row"'), 'the citations sit inside the المصادر fold, not on the paper rows')
+  assert.ok(at < app.indexOf('data-testid="service-sources-panel"'), 'and before the fee sources in the same fold')
+  const srcs = app.slice(at, app.indexOf('data-testid="service-sources-panel"'))
   assert.ok(srcs.includes('{r.cit}'), 'the citation is rendered')
   assert.ok(srcs.includes('مصادر الأوراق'), 'the block names itself')
 })
