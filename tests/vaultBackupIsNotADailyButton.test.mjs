@@ -12,7 +12,7 @@ const block=src.slice(start,src.indexOf('</details>',start))
 test('backup and restore are inside the fold',()=>{
   assert.ok(start>0)
   assert.match(block,/dbGetAll/,'the backup export is inside')
-  assert.match(block,/cursor-pointer inline-flex items-center gap-1 rounded-xl bg-paper/,'the restore picker is inside')
+  assert.match(block,/cursor-pointer inline-flex min-h-11 items-center gap-1 rounded-xl bg-paper/,'the restore picker is inside, and 44px tall')
 })
 
 test('the row says what it holds and is a 44px target',()=>{

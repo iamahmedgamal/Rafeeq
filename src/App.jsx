@@ -448,7 +448,8 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
     </div>
     {(()=>{
       const renderRow=s=>{const isFav=favs.includes(s.id);return <div key={s.id} onClick={()=>{setStack([]);setOpenId(s.id)}} className={cardCls+' rf-tap flex w-full cursor-pointer flex-col items-stretch gap-1 text-right font-bold'}>
-      <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex min-h-11 flex-1 items-center text-right font-bold">{s.name}{varsOf(s).length>0&&<span className="block text-xs font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</span>}</button>
+      <button type="button" onClick={e=>{e.stopPropagation();setStack([]);setOpenId(s.id)}} className="flex min-h-11 flex-1 items-center text-right font-bold">{s.name}</button>
+      {varsOf(s).length>0&&<p className="text-xs font-normal text-slate-500">{arCount(varsOf(s).length,REQUEST_TYPES_FORMS)}</p>}
       <div className="flex items-center justify-between gap-1">
       <button onClick={e=>toggleFav(e,s.id)} aria-label={isFav?`شيل ${s.name} من المفضلة`:`ثبّت ${s.name} في المفضلة`} aria-pressed={isFav} className={'grid h-11 w-11 shrink-0 place-items-center rounded-lg '+(isFav?'text-gold':'text-slate-500 dark:text-slate-400')}><Star size={16} fill={isFav?'currentColor':'none'}/></button>
       <span aria-hidden="true" className="rounded-xl bg-emerald/15 px-3 py-1 text-xs text-nile dark:text-mint">افتح</span>
