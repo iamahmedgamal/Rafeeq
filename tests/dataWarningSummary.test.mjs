@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { summarizeDataWarnings, dataWarningSentence } from '../src/admin/dataWarningSummary.js'
+import { summarizeDataWarnings, dataWarningSentence, recordedAbsences } from '../src/admin/dataWarningSummary.js'
 import { runAllDataValidations } from '../src/utils/dataValidation.js'
 import { HOURS_UNPUBLISHED } from '../src/utils/placeHours.js'
 import { PLACES_BY_SERVICE, PUBLIC_HOSPITALS_AND_STATIONS } from '../src/data/places.js'
@@ -61,4 +61,12 @@ test('the real catalogue: the absence is recorded in the row, so the card stops 
   assert.equal([...seen.values()].filter(p => p.hours === HOURS_UNPUBLISHED).length, 490)
   assert.equal(Object.values(PLACES_BY_SERVICE).flat().filter(p => p.hours === HOURS_UNPUBLISHED).length, 689)
   assert.equal(SCHOOLS.filter(s => s.coordinatesUnavailable === true).length, 75)
+})
+
+test('the card counts the recorded absences from the rows, once per place', () => {
+  // The number the owner asked to see: places whose own row says no official source publishes their hours. Two
+  // services sharing one unit is still one place, and a row with a published timetable is not counted.
+  assert.equal(recordedAbsences(PLACES_BY_SERVICE), 490)
+  assert.equal(recordedAbsences({}), 0)
+  assert.equal(recordedAbsences({ one: [{ id: 'a', hours: HOURS_UNPUBLISHED }, { id: 'a', hours: HOURS_UNPUBLISHED }, { id: 'b', hours: 'السبت إلى الخميس 8 ص - 3 م' }] }), 1)
 })

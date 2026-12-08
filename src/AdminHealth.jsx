@@ -16,7 +16,7 @@ import { readAdminSource } from './admin/sourceStatus'
 import { REVIEW_STATES, AGED_FALLBACK_LIMIT, agedPaymentsFallback, isMissingIndexError, unannouncedAged } from './admin/paymentMetrics'
 import { Button, Card, fmtNum } from './admin/ui'
 import AgedPaymentsStatus from './admin/AgedPaymentsStatus'
-import { summarizeDataWarnings, dataWarningSentence } from './admin/dataWarningSummary'
+import { summarizeDataWarnings, dataWarningSentence, recordedAbsences } from './admin/dataWarningSummary'
 
 const card='rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const timeout=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal}
@@ -92,6 +92,9 @@ export default function AdminHealth(){
   // meets it in two services, and a value nobody publishes is not a defect.
   const dataWarningSummary=useMemo(()=>summarizeDataWarnings(dataQuality),[dataQuality])
   const dataWarningText=useMemo(()=>dataWarningSentence(dataWarningSummary),[dataWarningSummary])
+  // The validator stopped counting a recorded absence as a warning, so the number the owner cares about comes from
+  // the rows themselves. It is the admin's number; the office sheet already carries the sentence for the user.
+  const recordedAbsenceCount=useMemo(()=>recordedAbsences(PLACES_BY_SERVICE),[])
   const rows=BUILTIN.map(service=>({id:service.id,name:service.name,...serviceReviewStatus(service)})).sort((a,b)=>b.days-a.days)
   return <div className="space-y-3">
     <div className={card+' space-y-2'}>
@@ -116,6 +119,7 @@ export default function AdminHealth(){
       <p className="text-xs text-slate-500">الفحص يتحقق من البنية والإحداثيات والروابط والحقول المطلوبة؛ لا يثبت وحده أن السعر أو الموعد ما زال سارياً لدى الجهة الرسمية.</p>
       {dataIssues.length>0&&<p className="text-xs font-semibold text-red-700">{dataIssues.length} ملاحظة هيكلية محتاجة معالجة في بيانات التطبيق.</p>}
       {dataWarningSummary.distinct>0&&<p className="text-xs font-semibold text-amber-700">{dataWarningText}</p>}
+      {recordedAbsenceCount>0&&<p data-testid="recorded-absences" className="text-xs font-semibold text-amber-700">{fmtNum(recordedAbsenceCount)} مكان مواعيده مش منشورة رسميًا</p>}
       {dataWarningSummary.repeatedRows>0&&<p className="text-xs text-slate-500 dark:text-slate-400">الفحص بيسجّل صف لكل خدمة، فعدد الصفوف {fmtNum(dataWarningSummary.rows)} لنفس الـ{fmtNum(dataWarningSummary.distinct)} قيمة.</p>}
       {(dataIssues.length>0||dataWarnings.length>0)&&<button type="button" onClick={()=>setShowDataDetail(v=>!v)} className="text-xs font-bold text-brand">{showDataDetail?'إخفاء تفاصيل الفحص ▲':`عرض تفاصيل الفحص (${fmtNum(dataIssues.length+dataWarnings.length)} صف) ▼`}</button>}
       {showDataDetail&&<div className="space-y-1" dir="ltr">{dataIssues.map((x,i)=><p key={'e'+i} className="break-words text-xs text-red-700">• {x}</p>)}{dataWarnings.map((x,i)=><p key={'w'+i} className="break-words text-xs text-amber-700">• {x}</p>)}</div>}

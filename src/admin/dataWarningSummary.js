@@ -2,6 +2,8 @@
 // «تحذير» on values nobody publishes. A reader saw 722 and read 722 defects. This summarises the same validator
 // output the way a person reads it — how many distinct things are missing a value, of what kind, and that a
 // documented omission is not an error.
+import { HOURS_UNPUBLISHED } from '../utils/placeHours.js'
+
 const MISSING_HOURS = /^Missing hours for "([^"]+)" in (.+)$/
 const SCHOOL_COORDS = /^School coordinates explicitly unavailable: "([^"]+)"$/
 
@@ -44,4 +46,18 @@ export function dataWarningSentence(summary) {
   if (!summary || !summary.distinct) return ''
   const parts = summary.groups.map(group => `${group.distinct} ${group.label}`).join('، و')
   return `${summary.distinct} قيمة مش منشورة رسميًا في بيانات التطبيق — دي مش أخطاء، دي حاجات الجهة الرسمية نفسها مش بتنشرها: ${parts}.`
+}
+
+// A place that records «غير معلنة في مصدر رسمي» is not a warning any more: the row says so itself, and the validator
+// has nothing to add. The owner still needs the number, so the card counts it from the data: one place is one place
+// even when two services share it. A user never sees this line; the sentence in the office sheet is for them.
+export function recordedAbsences(placesByService = {}) {
+  const seen = new Set()
+  for (const list of Object.values(placesByService)) {
+    if (!Array.isArray(list)) continue
+    for (const place of list) {
+      if (String(place?.hours || '').trim() === HOURS_UNPUBLISHED) seen.add(place?.id || place?.name)
+    }
+  }
+  return seen.size
 }
