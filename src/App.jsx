@@ -8,6 +8,7 @@ import {tripToastText,TRIP_TOAST_MS} from './utils/tripNotice'
 import SocialLinks from './components/SocialLinks'
 import ConfirmHost from './components/ConfirmHost'
 import { askConfirm } from './utils/askConfirm'
+import { returnToGuest } from './utils/guestReturn'
 import {mergeServiceRequestCases,mergeBundledRequestCases} from './utils/serviceRequestCases'
 import {SERVICE_REQUEST_CASES} from './data/serviceRequestCases'
 import Places from './components/Places'
@@ -1429,6 +1430,8 @@ export default function SuperApp({theme,setTheme}){
   },[])
   const [unameErr,setUnameErr]=useState('')
   const [unameBusy,setUnameBusy]=useState(false)
+  // Separate from unameBusy: the save button must not read «جاري الحفظ…» while the person is leaving.
+  const [unameCancelBusy,setUnameCancelBusy]=useState(false)
   const feedbackVisible=ok&&rateOpen&&!tour&&!needUname&&!popup
   const feedbackRef=useModal(feedbackVisible||supportChoiceOpen,()=>{ls.set('rfq_fb_last',String(Date.now()));setRateOpen(false);setSupportChoiceOpen(false);requestAnimationFrame(()=>document.getElementById('app-content')?.focus({preventScroll:true}))})
   useEffect(()=>{if(supportChoiceOpen)feedbackRef.current?.querySelector('button')?.focus({preventScroll:true})},[supportChoiceOpen])
@@ -1569,7 +1572,19 @@ export default function SuperApp({theme,setTheme}){
   const lastBackPressRef=useRef(0)
   const modalRef=useRef({})
   modalRef.current={needUname,tour,permsIntro,rateOpen,popup,seenPop,ok,themeIntro}
-  const dismissNeedUname=()=>{if(needUname?.uid)ls.set('rfq_skip_uname_'+needUname.uid,'1');setNeedUname(null);setUnameErr('')}
+  // «إلغاء تسجيل الدخول والمتابعة كزائر» has to mean it: sign the account out, restore the anonymous
+  // session, and drop the skip flag the old behaviour left behind. If the sign-out fails the modal stays
+  // open with the reason, instead of closing on a promise it did not keep.
+  const dismissNeedUname=async()=>{
+    if(unameCancelBusy)return
+    const uid=needUname?.uid
+    if(!uid){setNeedUname(null);setUnameErr('');return}
+    setUnameCancelBusy(true);setUnameErr('')
+    const r=await returnToGuest({uid,signOut:signOutEverywhere,ensureAuth,storage:window.localStorage}).catch(()=>({signedOut:false}))
+    setUnameCancelBusy(false)
+    if(!r.signedOut){setUnameErr('مقدرناش نلغي تسجيل الدخول. جرّب تاني.');return}
+    setNeedUname(null)
+  }
   useEffect(()=>{if(needUname){try{history.pushState({rfqModal:'uname'},'')}catch{}}},[!!needUname])
   useEffect(()=>{if(permsIntro&&ok&&!themeIntro){try{history.pushState({rfqModal:'perms'},'')}catch{}}},[permsIntro,ok,themeIntro])
   useEffect(()=>{
@@ -1831,10 +1846,10 @@ export default function SuperApp({theme,setTheme}){
     {popup&&!themeIntro&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-4"><div className="w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 text-right shadow-xl dark:bg-night-2"><h3 className="font-bold">{popup.title}</h3><p className="text-sm leading-7">{popup.body}</p><button onClick={()=>{const n=[...seenPop,popup.id];setSeenPop(n);ls.set('rfq_seen_pop',JSON.stringify(n))}} className="w-full rounded-2xl bg-brand py-2.5 text-sm font-bold text-white">تمام</button></div></div>}
 
     {needUname&&<div className="fixed inset-0 z-50 flex items-center justify-center bg-navy/70 p-4 backdrop-blur-sm">
-      <form onSubmit={async e=>{e.preventDefault();if(unameBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(unameRef.trim()){await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'claim_referral',code:unameRef.trim()})}).catch(()=>{})}setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
+      <form onSubmit={async e=>{e.preventDefault();if(unameBusy||unameCancelBusy)return;setUnameErr('');const clean=normalizeUsername(unameVal);const minL=Number(remoteCfg?.minUsernameLen)||5;if(clean.length<minL){setUnameErr(lang==='en'?`At least ${minL} English letters, numbers, or _ without spaces.`:`لازم ${minL} حروف إنجليزي أو أرقام على الأقل بدون مسافات.`);return}setUnameBusy(true);try{const tok=await needUname.getIdToken();const r=await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'update_profile',displayName:needUname.displayName||clean,username:clean,avatarId:unameAvatar||'av_1'})});const j=await r.json().catch(()=>({}));if(r.ok&&j.ok){if(unameRef.trim()){await fetch(apiUrl('/api/community'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({action:'claim_referral',code:unameRef.trim()})}).catch(()=>{})}setNeedUname(null)}else{const alt=suggestUsername(needUname.displayName,needUname.email,needUname.uid,Number(remoteCfg?.minUsernameLen)||5,true);setUnameErr((j.error||(lang==='en'?'Username taken':'الاسم مستخدم بالفعل'))+` — جرب: @${alt}`)}}catch(er){setUnameErr(er.message)}finally{setUnameBusy(false)}}} className={"w-full max-w-sm space-y-3 rounded-3xl bg-white p-5 shadow-2xl dark:bg-night-2 "+(lang==='en'?'text-left':'text-right')}>
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-base font-extrabold text-nile dark:text-mint">{lang==='en'?'Pick Your Avatar & Username':'اختار شخصيتك واسم المستخدم'}</h3>
-          <button type="button" onClick={dismissNeedUname} aria-label="إلغاء" className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-night"><X size={16}/></button>
+          <button type="button" onClick={dismissNeedUname} disabled={unameCancelBusy} aria-label="إلغاء" className="rounded-full p-1 text-slate-400 hover:bg-slate-100 disabled:opacity-50 dark:hover:bg-night"><X size={16}/></button>
         </div>
         <p className="text-xs leading-5 text-slate-500 dark:text-slate-300">{lang==='en'?`Choose an avatar and confirm your unique @username (min. ${Number(remoteCfg?.minUsernameLen)||5} characters) to finish signing in:`:`اختار شكل شخصيتك وأكّد اسم المستخدم الفريد (@username — ${Number(remoteCfg?.minUsernameLen)||5} حروف على الأقل) لإتمام تسجيل الدخول:`}</p>
         <div className="grid grid-cols-4 gap-2 max-h-36 overflow-y-auto rounded-2xl bg-paper p-2 dark:bg-night">
@@ -1847,8 +1862,8 @@ export default function SuperApp({theme,setTheme}){
         <input value={unameVal} onChange={e=>setUnameVal(normalizeUsername(e.target.value))} dir="ltr" placeholder="username" className="w-full rounded-2xl border border-softgray bg-paper px-3.5 py-2.5 text-sm font-bold dark:border-night-line dark:bg-night"/>
         <input value={unameRef} onChange={e=>setUnameRef(e.target.value.toUpperCase())} placeholder={lang==='en'?'Referral code (optional, e.g. RFQ1A2B3C)':'كود دعوة صديق (اختياري — مثال: RFQ1A2B3C)'} className="w-full rounded-2xl border border-softgray bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" dir="ltr"/>
         {unameErr&&<p className="text-xs font-bold text-rose-600">{unameErr}</p>}
-        <button type="submit" disabled={unameBusy} className="rf-grad-btn w-full rounded-2xl py-2.5 text-sm font-bold">{unameBusy?(lang==='en'?'Saving...':'جاري الحفظ...'):(lang==='en'?'Confirm & Continue':'تأكيد وحفظ الحساب')}</button>
-        <button type="button" onClick={dismissNeedUname} className="w-full rounded-2xl py-1.5 text-xs font-bold text-slate-500 hover:text-rose-600">{lang==='en'?'Cancel sign-in and continue as guest':'إلغاء تسجيل الدخول والمتابعة كزائر'}</button>
+        <button type="submit" disabled={unameBusy||unameCancelBusy} className="rf-grad-btn w-full rounded-2xl py-2.5 text-sm font-bold">{unameBusy?(lang==='en'?'Saving...':'جاري الحفظ...'):(lang==='en'?'Confirm & Continue':'تأكيد وحفظ الحساب')}</button>
+        <button type="button" onClick={dismissNeedUname} disabled={unameCancelBusy} className="w-full rounded-2xl py-1.5 text-xs font-bold text-slate-500 hover:text-rose-600 disabled:opacity-60">{unameCancelBusy?(lang==='en'?'Signing out…':'جاري الخروج…'):(lang==='en'?'Cancel sign-in and continue as guest':'إلغاء تسجيل الدخول والمتابعة كزائر')}</button>
       </form>
     </div>}
     {tour&&<Tour onClose={()=>{ls.set('tour_done','1');setTour(false)}}/>}
