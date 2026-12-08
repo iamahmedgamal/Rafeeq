@@ -447,29 +447,27 @@ export default function AdminPromos({ managePricing, canApprove = false }) {
 
       {managePricing && <>
       <form onSubmit={savePricing} className={card + ' space-y-3'}><fieldset disabled={pricingSaving||!!pricingReview||pricingLoad!=='ready'} className="min-w-0 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
-          <label className="flex items-center gap-2 rounded-xl bg-paper px-3 py-1.5 text-xs font-bold dark:bg-night">
+        <h2 className="font-bold">خطط الأسعار وإيميلات الاستلام (InstaPay &amp; PayPal)</h2>
+        <div className="rf-toggle-row flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+          <label className="flex items-center gap-2 rounded-xl bg-paper px-3 py-1.5 font-bold dark:bg-night">
             <input type="checkbox" className="accent-brand" checked={!!pricing.showPlans} onChange={e => setPricing(p => ({ ...p, showPlans: e.target.checked }))} />
             إظهار الأسعار وطرق الدفع للمستخدمين
           </label>
-        </div>
-        <div className="flex flex-wrap gap-3 text-xs">
           {[['instapayEnabled','InstaPay'],['paypalEnabled','PayPal']].map(([key,label])=><label key={key} className="flex items-center gap-2 accent-brand"><input type="checkbox" checked={pricing[key]!==false} onChange={event=>setPricing(value=>({...value,[key]:event.target.checked}))}/> إظهار {label}</label>)}
         </div>
         <div className="grid gap-2 sm:grid-cols-3">
-          <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="شهري InstaPay" required min="0.01" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>
-          <div><label className={lbl}>3 شهور InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور InstaPay" required min="0.01" value={pricing.quarterlyEgp} onChange={e => setPricing(p => ({ ...p, quarterlyEgp: e.target.value }))} /></div>
-          <div><label className={lbl}>سنوي InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="سنوي InstaPay" required min="0.01" value={pricing.yearlyEgp} onChange={e => setPricing(p => ({ ...p, yearlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>شهري InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="شهري InstaPay" required min="0.01" placeholder="0.00" value={pricing.monthlyEgp} onChange={e => setPricing(p => ({ ...p, monthlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>3 شهور InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور InstaPay" required min="0.01" placeholder="0.00" value={pricing.quarterlyEgp} onChange={e => setPricing(p => ({ ...p, quarterlyEgp: e.target.value }))} /></div>
+          <div><label className={lbl}>سنوي InstaPay (ج.م)</label><input className={inp} type="number" step="0.01" aria-label="سنوي InstaPay" required min="0.01" placeholder="0.00" value={pricing.yearlyEgp} onChange={e => setPricing(p => ({ ...p, yearlyEgp: e.target.value }))} /></div>
         </div>
         <div className="grid gap-2 sm:grid-cols-3">
-          <div><label className={lbl}>شهري PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="شهري PayPal" required min="0.01" value={pricing.monthlyUsd} onChange={e => setPricing(p => ({ ...p, monthlyUsd: e.target.value }))} /></div>
-          <div><label className={lbl}>3 شهور PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور PayPal" required min="0.01" value={pricing.quarterlyUsd} onChange={e => setPricing(p => ({ ...p, quarterlyUsd: e.target.value }))} /></div>
-          <div><label className={lbl}>سنوي PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="سنوي PayPal" required min="0.01" value={pricing.yearlyUsd} onChange={e => setPricing(p => ({ ...p, yearlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>شهري PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="شهري PayPal" required min="0.01" placeholder="0.00" value={pricing.monthlyUsd} onChange={e => setPricing(p => ({ ...p, monthlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>3 شهور PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="ثلاث شهور PayPal" required min="0.01" placeholder="0.00" value={pricing.quarterlyUsd} onChange={e => setPricing(p => ({ ...p, quarterlyUsd: e.target.value }))} /></div>
+          <div><label className={lbl}>سنوي PayPal ($)</label><input className={inp} type="number" step="0.01" aria-label="سنوي PayPal" required min="0.01" placeholder="0.00" value={pricing.yearlyUsd} onChange={e => setPricing(p => ({ ...p, yearlyUsd: e.target.value }))} /></div>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <div><label className={lbl}>رابط / حساب InstaPay</label><input className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">الوجهة الفعلية للمستخدم: <bdi dir="ltr">{paymentDestination('InstaPay', pricing)}</bdi></p></div>
-          <div><label className={lbl}>رابط PayPal للدفع بالدولار</label><input className={inp} dir="ltr" value={pricing.paypalUrl} onChange={e => setPricing(p => ({ ...p, paypalUrl: e.target.value }))} placeholder="https://paypal.me/..." /><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">الوجهة الفعلية للمستخدم: <bdi dir="ltr">{paymentDestination('PayPal', pricing)}</bdi></p></div>
+          <div><label className={lbl}>رابط / حساب InstaPay</label><input className={inp} dir="ltr" value={pricing.instapayHandle} onChange={e => setPricing(p => ({ ...p, instapayHandle: e.target.value }))} /><p className="rf-dest mt-1 text-xs text-slate-500 dark:text-slate-400" title={paymentDestination('InstaPay', pricing)}>الوجهة الفعلية للمستخدم: <bdi dir="ltr">{paymentDestination('InstaPay', pricing)}</bdi></p></div>
+          <div><label className={lbl}>رابط PayPal للدفع بالدولار</label><input className={inp} dir="ltr" value={pricing.paypalUrl} onChange={e => setPricing(p => ({ ...p, paypalUrl: e.target.value }))} placeholder="https://paypal.me/..." /><p className="rf-dest mt-1 text-xs text-slate-500 dark:text-slate-400" title={paymentDestination('PayPal', pricing)}>الوجهة الفعلية للمستخدم: <bdi dir="ltr">{paymentDestination('PayPal', pricing)}</bdi></p></div>
         </div>
         <div><label className={lbl}>إيميلات استلام إثباتات الدفع (افصل بفاصلة)</label><input className={inp} dir="ltr" value={pricing.paymentEmails} onChange={e => setPricing(p => ({ ...p, paymentEmails: e.target.value }))} placeholder="billing@rafeeq.eg, iamahmedgamal.ag@gmail.com" /></div>
         <div><label className={lbl}>تعليمات الدفع للمستخدم</label><input className={inp} value={pricing.note} onChange={e => setPricing(p => ({ ...p, note: e.target.value }))} /></div>

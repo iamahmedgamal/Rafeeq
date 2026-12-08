@@ -1097,9 +1097,9 @@ function AdminSession({s}){
           {tab==='notifs'&&can(s,'settings')&&<AdminNotifications/>}
           {tab==='set'&&can(s,'settings')&&<div className="space-y-4">
             <div className={card+' space-y-3'}>
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="space-y-2">
                 <h2 className="font-bold">{lang==='en'?'App Settings & Remote Config':'إعدادات التطبيق والتحكم عن بُعد (Remote Config)'}</h2>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="rf-admin-subtabs flex flex-wrap gap-1.5">
                   {[['app','التطبيق والتحديثات'],['ui','المظهر والأقسام'],['content','الذكاء والأدوات'],['community','المجتمع والهاشتاجات']].map(([sk,sl])=>(
                     <button key={sk} type="button" onClick={()=>setSetSub(sk)} className={'shrink-0 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-bold '+(setSub===sk?'bg-brand text-white':'bg-slate-100 text-slate-700 dark:bg-night dark:text-slate-200')}>{sl}</button>
                   ))}

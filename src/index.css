@@ -565,6 +565,30 @@ html.amoled {
 .rf-admin-shell button { transition: background-color .16s ease, border-color .16s ease, transform .16s ease; }
 .rf-admin-shell button:active { transform: translateY(1px); }
 .rf-admin-shell :focus-visible { outline: 2px solid rgb(var(--c-brand) / .75); outline-offset: 2px; }
+
+/* Sub-tabs get their own row and a hairline, so they read as navigation and not as the first field of the form */
+.rf-admin-subtabs { padding-bottom: 12px; border-bottom: 1px solid rgb(var(--c-brand) / .32); }
+.dark .rf-admin-subtabs { border-bottom-color: rgb(var(--c-brand) / .38); }
+.rf-admin-subtabs button { border: 1px solid transparent; }
+.dark .rf-admin-subtabs button:not(.bg-brand) { border-color: rgb(var(--c-night-line)); background: rgb(255 255 255 / .04) !important; }
+
+/* A value inside a field follows the theme ink, never the light-mode navy the field class carries */
+.rf-admin-shell input:not([type="checkbox"]):not([type="radio"]):not(:disabled),
+.rf-admin-shell textarea:not(:disabled),
+.rf-admin-shell select:not(:disabled) { color: var(--rf-ink) !important; }
+
+/* Field states: a field with a value keeps a clear border and a readable value; an empty one shows what goes in it */
+.rf-admin-shell input[placeholder]:not([type="checkbox"]):not([type="radio"]):not(:placeholder-shown),
+.rf-admin-shell textarea[placeholder]:not(:placeholder-shown) {
+  border-color: rgb(var(--c-brand) / .55) !important;
+  font-weight: 600;
+}
+.rf-admin-shell ::placeholder { opacity: 1; color: rgb(var(--c-ink) / .42); }
+.dark .rf-admin-shell ::placeholder { color: rgb(232 241 239 / .40); }
+
+/* The resolved payment destination stays on one line under its own field */
+.rf-dest { display: flex; align-items: baseline; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
+.rf-dest bdi { white-space: nowrap; }
 @media (max-width: 760px) {
   .rf-hero { grid-template-columns: 1fr; min-height: 0; gap: 24px; margin-top: 18px; padding: 26px 20px; border-radius: 25px; }
   .rf-hero-copy h1 { font-size: clamp(32px, 9vw, 44px); }
