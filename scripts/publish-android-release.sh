@@ -53,7 +53,12 @@ cp "$candidate" "$asset"
 digest=$(sha256sum "$asset" | cut -d ' ' -f 1)
 size=$(wc -c < "$asset" | tr -d '[:space:]')
 signer=$(cat "$approved")
-node -e 'const {version,build,notes}=require(process.argv[1]); console.log(JSON.stringify({version,build,notes,packageName:"eg.rafeeq.app",apkSha256:process.argv[2],signer:process.argv[3],size:Number(process.argv[4]),commitSha:process.env.GITHUB_SHA,workflowRunId:process.env.GITHUB_RUN_ID}))' "$plan" "$digest" "$signer" "$size" > "$manifest"
+# One writer for the receipt, and it validates the bytes it wrote before anything is published.
+# The app refuses a manifest whose apkUrl is not the versioned release URL (src/utils/updater.js
+# checkForAppUpdate), and the receipt published beside the APK carried no apkUrl at all: it only
+# worked because server/_androidRelease.js derives apkUrl on the way out. Anything that served the
+# asset itself handed the app a manifest it rejects, so the writer now fails the release instead.
+node scripts/android-release-manifest.mjs "$plan" "$manifest" "$repo" "$digest" "$signer" "$size"
 
 # A failed draft/upload leaves the former public alias in place.
 notes="Android Release v$version (Build $build) · Source $GITHUB_SHA · SHA-256 $digest · $size bytes"
