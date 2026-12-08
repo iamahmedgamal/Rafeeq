@@ -14,7 +14,7 @@
   "durationMinutes": 380,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGHRG&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGHRG&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 377.49,
   "departureCount": 1
  },
@@ -33,7 +33,7 @@
   "durationMinutes": 350,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGHRG&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGHRG&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 377.49,
   "departureCount": 1
  },
@@ -52,7 +52,7 @@
   "durationMinutes": 335,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGHRG&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGHRG&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 377.49,
   "departureCount": 1
  },
@@ -71,7 +71,7 @@
   "durationMinutes": 95,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 9
  },
@@ -90,7 +90,7 @@
   "durationMinutes": 15,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 9
  },
@@ -109,7 +109,7 @@
   "durationMinutes": 80,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 10
  },
@@ -128,7 +128,7 @@
   "durationMinutes": 45,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 11
  },
@@ -147,7 +147,7 @@
   "durationMinutes": 300,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 7
  },
@@ -166,7 +166,7 @@
   "durationMinutes": 330,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 7
  },
@@ -185,7 +185,7 @@
   "durationMinutes": 125,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 11
  },
@@ -204,7 +204,7 @@
   "durationMinutes": 110,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 8
  },
@@ -223,7 +223,7 @@
   "durationMinutes": 315,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 7
  },
@@ -242,7 +242,7 @@
   "durationMinutes": 285,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 7
  },
@@ -261,7 +261,7 @@
   "durationMinutes": 390,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 1
  },
@@ -280,7 +280,7 @@
   "durationMinutes": 360,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 2
  },
@@ -299,7 +299,7 @@
   "durationMinutes": 360,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 1
  },
@@ -318,7 +318,7 @@
   "durationMinutes": 420,
   "priceTravelDate": "2026-12-07",
   "priceFetchedAt": "2026-12-05",
-  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT&retailerPartnerNumber=755737",
+  "sourceUrl": "https://book.api.distribusion.com/api/connections?search_bounds[0][departure_location][type]=city&search_bounds[0][departure_location][value][]=EGSOH&search_bounds[0][arrival_location][type]=city&search_bounds[0][arrival_location][value][]=EGCAI&search_bounds[0][departure_date]=2026-12-07&search_bounds[0][departure_start_time]=00%3A00&search_bounds[0][is_requested]=true&pax=1&locale=en&currency=EGP&marketingCarrierCode=SUJT",
   "startFrom": 593.2,
   "departureCount": 2
  },
