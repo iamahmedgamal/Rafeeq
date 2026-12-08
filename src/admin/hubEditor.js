@@ -50,7 +50,9 @@ export function busDraft(form,before,today=new Date().toLocaleDateString('en-CA'
  if(!isValidHttpsUrl(form.sourceUrl)||!isValidIsoDate(form.sourceDate)||form.sourceDate>today)throw Error('اكتب مصدر HTTPS وتاريخ قراءة صحيح غير مستقبلي.')
  const fields=[];if(route!==before.route)fields.push('route');if(note!==String(before.note??''))fields.push('note');if(!fields.length)throw Error('مفيش تغيير في مسار أو ملاحظة الخط.')
  const after={...before,route,note,currentOperationConfirmed:false,contentEdit:{sourceUrl:form.sourceUrl,sourceDate:form.sourceDate,fields,verification:'unconfirmed'}}
- delete after.fareVerifiedAt;delete after.scheduleVerifiedAt
+ // Same rule as the hub, intercity and train editors: a stamp is evidence for a value, so only the stamp whose own field
+ // moved is dropped. This editor does not touch the fare, so the fare's day stays; a note-only save un-verifies nothing.
+ if(fields.includes('route'))delete after.scheduleVerifiedAt
  return after
 }
 
