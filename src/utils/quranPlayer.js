@@ -220,9 +220,17 @@ export function pauseRecitation() {
 // stay a few pages ahead while it is still in the foreground, so a locked screen does not stop at the page end.
 export function appendRecitationQueue(items) {
   if (!Array.isArray(items) || !items.length) return
-  const list = items
-    .map(item => ({ url: item?.url || '', title: item?.title || '', alternatives: Array.isArray(item?.alternatives) ? item.alternatives : [], meta: item?.meta || '' }))
-    .filter(item => item.url)
+  // The same ayah is the same file: an entry the queue already holds is not appended again. Two overlapping page
+  // top-ups, or a page sent again after the app was reopened, used to add the same ayahs twice and the recitation
+  // repeated them with nothing in the notification to say why.
+  const known = new Set((current.queue || []).map(item => item?.url).filter(Boolean))
+  const list = []
+  for (const item of items) {
+    const url = item?.url || ''
+    if (!url || known.has(url)) continue
+    known.add(url)
+    list.push({ url, title: item?.title || '', alternatives: Array.isArray(item?.alternatives) ? item.alternatives : [], meta: item?.meta || '' })
+  }
   if (!list.length) return
   current = { ...current, queue: [...current.queue, ...list] }
   const mn = mediaNotif()

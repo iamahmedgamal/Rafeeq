@@ -1,0 +1,60 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {BUILTIN} from '../src/data/services.js'
+
+// The sources map: every document line the app may show, with the page that prints it. It is the only place a
+// per-line source can live today - a service record carries one page, not one per line - so this file keeps the
+// map honest and names exactly which services have been moved onto it.
+const map = JSON.parse(fs.readFileSync(new URL('../src/data/serviceSourceMap.json', import.meta.url), 'utf8'))
+const MAP = map.services
+const docsOf = row => (row.docs || []).map(d => (d && typeof d === 'object' ? String(d.text || '') : String(d)))
+const keptOf = id => MAP[id].kept.slice().sort((a, b) => a.n - b.n).map(k => k.text)
+const reconciled = id => {
+  const row = BUILTIN.find(r => r.id === id)
+  if (!row) return false
+  const kept = keptOf(id), docs = docsOf(row)
+  return kept.length > 0 && kept.length === docs.length && kept.every(t => docs.includes(t))
+}
+
+test('every mapped line names the page that prints it, and the page carries a read date', () => {
+  for (const [id, entry] of Object.entries(MAP)) {
+    assert.ok(entry.page && /^https:\/\//.test(String(entry.page.url)), id + ': no https page')
+    // A numbers-only or no-page service may carry no title; a service with lines to show must name its page.
+    if (entry.kept.length) assert.ok(String(entry.page.title || '').trim(), id + ': the page has no title')
+    assert.match(String(entry.page.readDate || ''), /^\d{4}-\d{2}-\d{2}$/, id + ': the page has no read date')
+    for (const line of entry.kept) {
+      assert.ok(String(line.text || '').trim(), id + ' line ' + line.n + ': empty text')
+      assert.ok(Array.isArray(line.sources) && line.sources.length, id + ' line ' + line.n + ': no source')
+      for (const src of line.sources) {
+        assert.match(String(src.url || ''), /^https?:\/\//, id + ' line ' + line.n + ': source is not a URL')
+        assert.ok(String(src.title || '').trim(), id + ' line ' + line.n + ': source has no title')
+      }
+    }
+    for (const row of entry.removed) assert.ok(String(row.reason || '').trim(), id + ': a removed line carries no reason')
+  }
+})
+
+test('a reconciled service shows only mapped lines, and none of the lines the map removed', () => {
+  const done = Object.keys(MAP).filter(reconciled)
+  assert.ok(done.length > 0, 'no service is reconciled with the map')
+  for (const id of done) {
+    const row = BUILTIN.find(r => r.id === id)
+    const kept = new Set(keptOf(id))
+    for (const line of docsOf(row)) assert.ok(kept.has(line), id + ': a line is on screen that the map does not carry: ' + line)
+    const removed = new Set(MAP[id].removed.map(r => r.text))
+    for (const line of docsOf(row)) assert.ok(!removed.has(line), id + ': a line the map removed is still on screen: ' + line)
+  }
+})
+
+// The services still to be moved onto the map. The list may only shrink: moving a service onto the map means its
+// document lines all come from the map, and the count below is the acknowledgement that it happened.
+test('the services still waiting for the map are the ones listed, and the list only shrinks', () => {
+  const waiting = Object.keys(MAP).filter(id => !reconciled(id)).sort()
+  assert.equal(waiting.length, 20, 'the number of services waiting for the map changed: ' + waiting.join(', '))
+  assert.deepEqual(waiting, [
+    'car-poa', 'dg-1bd80d68', 'dg-36cd89bc', 'dg-3dc64d7b', 'dg-426679d0', 'dg-55a7e264', 'dg-5dc26a2a', 'dg-df0bbf4f',
+    'commercial-reg', 'electricity-tariff', 'fuel-prices', 'income-tax', 'integrated-card', 'marriage-health-cert',
+    'real-estate-tax', 'skill-measure-cert', 'social-insurance-limits', 'traffic-fines', 'water-meter-install', 'water-tariff'
+  ].sort())
+})

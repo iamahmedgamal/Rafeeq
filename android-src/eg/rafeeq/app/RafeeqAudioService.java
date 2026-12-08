@@ -69,6 +69,9 @@ public class RafeeqAudioService extends Service {
   private String exoUrl = "";
   private final Runnable exoStartTimeout = () -> { if (exo != null && !exoStarted) { radioDetail = "exo_start_timeout"; trace("exo_timeout"); exoFallback(exoUrl); } };
   private MediaSession mediaSession;
+  // Focus is taken once per listening session, not once per ayah: dropping and re-asking for it between tracks made
+  // other apps flap and could lose the recitation if another app grabbed focus in the gap.
+  private final AudioFocusSession focusSession = new AudioFocusSession();
   private AudioManager audioManager;
   private AudioFocusRequest focusRequest;
   private BroadcastReceiver noisyReceiver;
@@ -107,6 +110,15 @@ public class RafeeqAudioService extends Service {
   // runs on without the gap a fresh prepare leaves. Every failure falls back to the plain per-track start.
   private MediaPlayer armedNext;
   private int armedIndex = -1;
+  // The player a hand-over replaced, released a moment later or on the next teardown, whichever comes first. It used
+  // to be a bare postDelayed, and a pause inside those 600 ms cleared the callback and leaked the player.
+  private final PlayerRetirement<MediaPlayer> retiring = new PlayerRetirement<>(
+    new PlayerRetirement.Scheduler() {
+      @Override public void after(long delayMillis, Runnable action) { handler.postDelayed(action, delayMillis); }
+    },
+    new PlayerRetirement.Releaser<MediaPlayer>() {
+      @Override public void release(MediaPlayer player) { try { player.release(); } catch (Exception ignored) {} }
+    });
   // Some devices hand over to the armed successor without calling the completion listener; this notices that the
   // successor is the audible one and takes the state over, so the title and the notification never go stale.
   private final Runnable armedWatchdog = new Runnable() {
@@ -290,12 +302,17 @@ public class RafeeqAudioService extends Service {
         .setAudioAttributes(attrs)
         .setOnAudioFocusChangeListener(focusListener)
         .build();
-      return audioManager.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+      boolean granted = audioManager.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+      if (granted) focusSession.granted();
+      return granted;
     }
-    return audioManager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+    boolean granted = audioManager.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+    if (granted) focusSession.granted();
+    return granted;
   }
 
   private void abandonFocus() {
+    focusSession.released();
     if (audioManager == null) return;
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && focusRequest != null) {
       audioManager.abandonAudioFocusRequest(focusRequest);
@@ -305,8 +322,11 @@ public class RafeeqAudioService extends Service {
   }
 
   private void startUrl(String url) {
-    stopPlayer();
-    if (!requestFocus()) {
+    // The player is torn down without giving the focus up: whether focus is needed is the session's call, so a track
+    // change, a retry, a resume and a play request all take the same path and none of them can pass the wrong flag.
+    stopPlayerKeepingFocus();
+    if (focusSession.begin() == AudioFocusSession.Plan.REQUEST && !requestFocus()) {
+      // Focus was not held, so nothing of ours was audible: this is a start that cannot play.
       publishRadio(liveStream ? "failed" : "idle");
       shutdownService();
       return;
@@ -557,7 +577,16 @@ public class RafeeqAudioService extends Service {
   private void appendQueue(Intent intent) {
     // Nothing to extend while the radio is on: a live stream has no queue.
     if (queue.isEmpty()) return;
-    for (QueueItem item : readQueueItems(intent)) if (!item.url.isEmpty()) queue.add(item);
+    ArrayList<QueueItem> incoming = readQueueItems(intent);
+    java.util.List<String> have = new java.util.ArrayList<>();
+    for (QueueItem item : queue) have.add(item.url);
+    java.util.List<String> urls = new java.util.ArrayList<>();
+    for (QueueItem item : incoming) urls.add(item.url);
+    // A page the queue already holds is not added again: two overlapping top-ups, or a page re-sent after the app
+    // was reopened, used to append the same ayahs twice and the recitation repeated them.
+    for (int at : PlaybackQueue.indexesToAppend(have, urls)) queue.add(incoming.get(at));
+    // An entry that arrives after the queue looked finished is what the armed successor should now be.
+    armNext();
   }
 
   private void playQueueItem(int index) {
@@ -635,11 +664,9 @@ public class RafeeqAudioService extends Service {
     updateSessionState();
     showNotification();
     publishPlayback("playing");
-    if (old != null) {
-      // Released just after the hand-over: releasing the outgoing player inside the completion callback can cut
-      // the first moment of the incoming one on some devices.
-      handler.postDelayed(() -> { try { old.release(); } catch (Exception ignored) {} }, 600);
-    }
+    // Released just after the hand-over, or on the next teardown if that comes first: releasing the outgoing player
+    // inside the completion callback can cut the first moment of the incoming one on some devices.
+    retiring.retire(old, 600);
     // The platform starts the successor at the end of the current track. If it did not, start it here so the
     // recitation never falls silent waiting for a hand-over that failed.
     handler.postDelayed(() -> {
@@ -702,6 +729,12 @@ public class RafeeqAudioService extends Service {
     abandonFocus();
   }
 
+  // Tearing a track down inside one listening session: the focus stays ours, so the next track starts without a
+  // window in which another app can take it.
+  private void stopPlayerKeepingFocus() {
+    releasePlayer();
+  }
+
   private void releasePlayer() {
     startGen++;
     preparing = false;
@@ -710,6 +743,9 @@ public class RafeeqAudioService extends Service {
     dropWifi();
     releaseExoOnly();
     releaseArmedNext();
+    // Whatever the hand-over left waiting for its 600 ms is released here, so a pause or a stop inside that window
+    // cannot leave a player behind.
+    retiring.flush();
     if (player != null) {
       try { if (player.isPlaying()) player.stop(); } catch (Exception ignored) {}
       try { player.release(); } catch (Exception ignored) {}
