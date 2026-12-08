@@ -261,7 +261,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     const {logs:next,dropped}=appendTripLog(tripLogs,entry)
     setTripLogs(next)
     try{localStorage.setItem('rfq_transit_expense_log',JSON.stringify(next))}catch{}
-    if(dropped.length){const add=dropped.reduce((sum,row)=>sum+(Number(row.cost)||0),0);const archive={cost:Number((tripLogArchive.cost+add).toFixed(2)),count:tripLogArchive.count+dropped.length};setTripLogArchive(archive);try{localStorage.setItem('rfq_transit_expense_log_archive',JSON.stringify(archive))}catch{}}
+    if(dropped.length){const add=dropped.reduce((sum,row)=>sum+(Number(row.cost)||0),0);const archive={cost:Number((tripLogArchive.cost+add).toFixed(2)),count:tripLogArchive.count+dropped.length};setTripLogArchive(archive);try{localStorage.setItem('rfq_transit_expense_log_archive',JSON.stringify(archive))}catch{}
+      // The rows that left the list are still on the account, and the restore would put them back and
+      // count their money twice against the archived total. Their cost already lives in the archive.
+      import('../utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',dropped,'rfq_transit_expense_log')).catch(()=>{})}
     return true
   }
 
@@ -519,7 +522,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
               <span className="font-semibold">{lg.label}</span>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-brand">{lg.cost} ج</span>
-                <button type="button" onClick={()=>{const nx=tripLogs.filter(x=>x.id!==lg.id);setTripLogs(nx);try{localStorage.setItem('rfq_transit_expense_log',JSON.stringify(nx))}catch{}}} className="text-slate-400 hover:text-rose-600"><Trash2 size={12}/></button>
+                <button type="button" onClick={()=>{const nx=tripLogs.filter(x=>x.id!==lg.id);setTripLogs(nx);try{localStorage.setItem('rfq_transit_expense_log',JSON.stringify(nx))}catch{}
+                  // Same reason as the basket: a row that only stops being here is a row the restore
+                  // brings back. The delete has to reach the account as a tombstone, not as a gap.
+                  import('../utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',[lg],'rfq_transit_expense_log')).catch(()=>{})}} className="text-slate-400 hover:text-rose-600"><Trash2 size={12}/></button>
               </div>
             </div>
           ))}
