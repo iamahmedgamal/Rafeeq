@@ -84,18 +84,22 @@ test('a document id survives an id that firestore would reject', () => {
 
 test('a delete is a tombstone at the same document id, never a removal', async () => {
   const { api, commits } = fakeFirestore()
-  const entry = { date: '2026-12-05', amount: 45, category: 'مواصلات', note: 'مترو' }
+  // The record's own id is what the document id is built from, so the fixture carries it: without it
+  // the upload and the tombstone are not provably the same document.
+  const entry = { id: 'e1', date: '2026-12-05', amount: 45, category: 'مواصلات', note: 'مترو' }
   await writeUserEntries({ db: {}, uid: 'uid-ahmed', collection: 'expenses', entries: [entry], api })
   await tombstoneEntry({ db: {}, uid: 'uid-ahmed', collection: 'expenses', entry, now: '2026-12-05T11:00:00.000Z', api })
   const live = commits[0][0]
   const dead = commits[1][0]
   assert.equal(dead.path, live.path)
+  assert.equal(dead.path, 'users/uid-ahmed/expenses/expenses_e1')
   assert.equal(dead.data.deleted, true)
   assert.equal(dead.data.deletedAt, '2026-12-05T11:00:00.000Z')
-  assert.equal(typeof dead.data.amount, 'undefined')
-  // The payload carries no record fields, and the write is a merge, so the document keeps them. Both
-  // halves are asserted: the name of this test is only true of the payload, not of what is stored.
-  assert.deepEqual(dead.options, { merge: true }, 'the tombstone merges into the document instead of replacing it')
+  // The write replaces the document, so the fields the record had are gone and not merely hidden.
+  assert.equal(dead.options, undefined, 'a tombstone must replace the document, not merge into it')
+  for (const field of ['id', 'date', 'amount', 'category', 'note']) {
+    assert.equal(typeof dead.data[field], 'undefined', field + ' must not survive the delete')
+  }
 })
 
 test('a long import is split into batches a commit can carry', async () => {

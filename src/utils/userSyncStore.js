@@ -90,25 +90,36 @@ export async function writeUserEntries({
   return { ok: true, written, trimmed, skipped }
 }
 
-// A delete is a fact about the entry, written to the same document id the entry lives at. Nothing
-// is removed, so a second device that still has the entry sees the tombstone instead of a gap.
+// A delete is a fact about the entry, written to the same document id the entry lives at, so a
+// second device that still has the entry sees the tombstone instead of a gap.
+//
+// What a tombstone is NOT is a flag left on the record. Written with merge:true it used to keep every
+// field the record had: the name, the amount, the note, the phone number, the lab result, all still
+// sitting in Firestore and readable by anything that reads the collection, while the app showed the
+// row as gone. A delete that leaves the data behind is not a delete, and this app holds medical and
+// vault records, so the tombstone replaces the document instead of merging into it: the account
+// bookkeeping is all that is written, and the fields that were there are gone with the record.
+export const TOMBSTONE_FIELDS = Object.freeze(['owner', 'collection', 'deleted', 'deletedAt', 'updatedAt', 'deviceId'])
+
+export function tombstoneDocument({ uid, collection, deviceId, now }) {
+  const at = now || new Date().toISOString()
+  return {
+    owner: uid,
+    collection,
+    deleted: true,
+    deletedAt: at,
+    updatedAt: at,
+    deviceId: deviceId || '',
+  }
+}
+
 export async function tombstoneEntry({ db, uid, collection, entry, deviceId, now, api }) {
   if (!isSyncAccount({ uid })) return { ok: false, reason: 'not-signed-in' }
   const fs = api || (await loadFirestore())
-  const at = now || new Date().toISOString()
-  await fs.setDoc(
-    fs.doc(db, SYNC_ROOT, uid, collection, syncDocumentId(collection, entry)),
-    {
-      owner: uid,
-      collection,
-      deleted: true,
-      deletedAt: at,
-      updatedAt: at,
-      deviceId: deviceId || '',
-    },
-    { merge: true },
-  )
-  return { ok: true }
+  const document = tombstoneDocument({ uid, collection, deviceId, now })
+  // No merge: setDoc replaces the document, so nothing of the deleted record survives the write.
+  await fs.setDoc(fs.doc(db, SYNC_ROOT, uid, collection, syncDocumentId(collection, entry)), document)
+  return { ok: true, document }
 }
 
 // The first sign-in, end to end: read what the account already holds, plan the upload against it,
