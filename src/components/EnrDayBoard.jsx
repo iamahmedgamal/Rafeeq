@@ -9,6 +9,7 @@ import {
   boardCanShowRows, fetchEnrDay, fetchEnrTimetable, loadEnrStationNames, matchTripStops,
 } from '../utils/enrDay.js'
 
+const BOOKING_URL = 'https://obs.enr.gov.eg/o-city/obs/enr/railway/en/booktickets'
 const CAIRO_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' })
 const clockCairo = value => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(value)
 const timeCairo = iso => {
@@ -123,8 +124,14 @@ export default function EnrDayBoard({ lang = 'ar', fromName: fromProp, toName: t
   const stopsBody = (entry, train) => {
     if (!entry) return null
     if (entry.state === 'loading') return <p role="status" className="mt-2 text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('بنجيب مواعيد المحطات من الجدول الرسمي…', lang)}</p>
-    if (entry.state === 'error') return <p role="status" className="mt-2 text-xs leading-6 text-amber-800 dark:text-amber-200">{trEn('الجدول الرسمي مارجّعش بيانات المحطات دلوقتي. جرّب تفتح المحطات تاني بعد شوية.', lang)}</p>
-    if (entry.state === 'nomatch') return <p role="status" className="mt-2 text-xs leading-6 text-amber-800 dark:text-amber-200">{trEn('مش لاقيين مواعيد محطات القطار ده في جدول اليوم الرسمي، فمش بنعرضها. الحجز الرسمي تحت بيقولك المواعيد اللي بتبيعها السكة الحديد.', lang)}</p>
+    // A stop list we could not read leaves the person with nowhere to go, so both dead ends carry the official
+    // booking page for this route and day beside them.
+    if (entry.state === 'error' || entry.state === 'nomatch') return <div className="mt-2">
+      <p role="status" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{entry.state === 'error'
+        ? trEn('الجدول الرسمي مارجّعش بيانات المحطات دلوقتي. جرّب تفتح المحطات تاني بعد شوية.', lang)
+        : trEn('مش لاقيين مواعيد محطات القطار ده في جدول اليوم الرسمي، فمش بنعرضها. الحجز الرسمي بيقولك المواعيد اللي بتبيعها السكة الحديد.', lang)}</p>
+      <a href={result?.link || BOOKING_URL} target="_blank" rel="noreferrer" data-testid="enr-stops-booking" className="mt-1 inline-flex min-h-11 items-center gap-1 text-xs font-bold text-brand underline dark:text-mint">{trEn('افتح الحجز الرسمي للخط والتاريخ ده', lang)} <ExternalLink size={12} aria-hidden="true"/></a>
+    </div>
     const last = entry.rows.length - 1
     return <div className="mt-2 space-y-1">
       <ol className="space-y-1 text-xs">

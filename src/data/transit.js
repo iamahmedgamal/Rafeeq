@@ -427,7 +427,10 @@ export const TRAIN_CLASSES=[
   {id:'مكيف',label:'أسباني / ثانية مكيفة'},
   {id:'تهوية',label:'روسي تهوية / تحيا مصر'},
   {id:'نوم',label:'قطارات النوم'}
-  ,{id:'PRIMUM VIP',label:'PRIMUM VIP'}
+  ,
+// The railway's own class name is «PRIMUM VIP» in its API and the filter matches on that name, so the id keeps the
+// railway's spelling; only the label a person reads is Arabic, like every other class in this list.
+  {id:'PRIMUM VIP',label:'بريميوم VIP'}
 ]
 
 export const TRAINS=[
