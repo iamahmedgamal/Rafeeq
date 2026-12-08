@@ -121,14 +121,14 @@ export function solveMetroRoute(from,to,includeLine4=false){
   return {from,to,count,minutes,fare,interchanges,steps}
 }
 
-// حاسبة الأتوبيس الترددي الدائري (BRT) — الشرائح المؤكدة رسميًا فقط (بوابة محافظة القاهرة، صفحة BRT، وGARB عن وزارة النقل): حتى 4 محطات 5 ج، حتى 10 محطات 10 ج، حتى 14 محطة 15 ج. الشرائح الأعلى لم تتأكد من مصدر رسمي فلا يُعرض لها سعر (fare=null).
+// حاسبة الأتوبيس الترددي الدائري (BRT) — الشرائح المؤكدة رسميًا فقط (بوابة محافظة القاهرة، صفحة BRT، وGARB عن وزارة النقل): حتى 4 محطات 5 ج، حتى 9 محطات 10 ج، حتى 14 محطة 15 ج (نص الصفحة الرسمية، تحديث يونيو 2026، قُرئت 2026-12-08). الشرائح الأعلى لم تتأكد من مصدر رسمي فلا يُعرض لها سعر (fare=null).
 export function solveBrtRoute(from,to){
   const list=BRT_ROUTE.stations
   const i1=list.indexOf(from),i2=list.indexOf(to)
   if(i1===-1||i2===-1||i1===i2)return null
   const steps=i1<i2?list.slice(i1,i2+1):list.slice(i2,i1+1).reverse()
   const count=steps.length
-  const fare=count<=4?5:count<=10?10:count<=14?15:null
+  const fare=count<=4?5:count<=9?10:count<=14?15:null
   const minutes=Math.max(5,(count-1)*3)
   return {from,to,count,fare,minutes,steps}
 }
@@ -215,7 +215,7 @@ export const LRT_AND_MONORAIL=[
 // شرائح تعريفة المترو المنشورة، ونطاق اللي بتأكده. الأرقام نفسها في solveMetroRoute تحت.
 export const METRO_FARE_SOURCE={
   url:'https://www.mobilitycairo.com/en/tickets/choose-your-ticket',
-  checkedAt:'2026-12-06',
+  checkedAt:'2026-12-08',
   confirmedFor:'line3',
   unsourcedLines:['line1','line2','line4'],
   note:'الصفحة بتنشر شرائح 9/16/23/39 محطة للخط الثالث والقطار الخفيف. الخطوط 1 و2 و4 مشغّلها مش RATP، ومفيش عندنا مستند منهم، فالأرقام عليها متسقة مع المنشور ومش متأكدة من المشغّل.'
@@ -701,10 +701,11 @@ export const BRT_ROUTE = {
   lengthKm: 75,
   fares: [
     { label: 'حتى 4 محطات', price: '5 ج' },
-    { label: 'حتى 10 محطات', price: '10 ج' },
+    { label: 'حتى 9 محطات', price: '10 ج' },
     { label: 'حتى 14 محطة', price: '15 ج' }
   ],
-  faresSource: 'بوابة محافظة القاهرة (صفحة الأتوبيس الترددي BRT) والهيئة العامة لنقل الركاب بالإسكندرية (GARB)، عن وزارة النقل',
+  faresSource: 'بوابة محافظة القاهرة، صفحة الأتوبيس الترددي (https://www.cairo.gov.eg/ar/governorate-services/transportation-services/bus-rapid-transit/)، نص الصفحة: «التذكرة تبدأ من 5 جنيهات تشمل أربع محطات، و10 جنيهات لتسع محطات، و15 جنيهًا لأربع عشرة محطة»، «تاريخ التحديث: يونيو 2026»، قُرئت 2026-12-08. صفحة GARB لم تُراجع.',
+  faresCheckedAt: '2026-12-08',
   faresNote: 'رحلات أكثر من 14 محطة: السعر غير مؤكد من مصدر رسمي حاليًا، فلا نعرض له رقمًا.',
   stations: BRT_STATION_ROWS.map(row => row.name),
   stationHints: Object.fromEntries(BRT_STATION_ROWS.filter(row => row.interchange).map(row => [row.name, row.interchange])),
@@ -798,48 +799,48 @@ export const MICROBUS_HUBS = [
 // تحت عنوان مضلل «اسم الموقف» بأسماء أشخاص — لا تُستورد. وثمانية «مواقع مستقطعة عن رصيف شارع» في جنوب
 // أماكن انتظار على الرصيف وليست مواقف، وهي مستبعدة.
 export const GIZA_YARDS = [
-  {"id":"gizayard_dokki_tharwat","name":"موقف ثروت","address":"أسفل كوبري ثروت","kind":"موقف","district":"حى الدقى","status":"closed","statusText":"مغلق حالياً","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_gehad","name":"موقف الجهاد","address":"أسفل كوبري الدقي المعدني","note":"أمام مخبز الجهاد","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_radwan","name":"موقف رضوان","address":"أسفل كوبري الدقي المعدني","note":"أمام مطعم رضوان","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_dokki","name":"موقف الدقي","address":"أسفل كوبري الدقي المعدني","note":"ميدان الدقي","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_sentral","name":"موقف السنترال","address":"أسفل كوبري الدقي المعدني","note":"أمام سنترال الدقي","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_wezaret_elzeraa","name":"موقف وزارة الزراعة","address":"أمام مبنى وزارة الزراعة","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_nadi_elsaid","name":"موقف نادي الصيد","address":"أمام مركز بحوث البساتين","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_elmesaha","name":"موقف المساحة","address":"ميدان المساحة","note":"أمام فندق السفير","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_melhaq_a","name":"ملحق المساحة (أ )","address":"أمام شركة ألكات","note":"مؤجر لشركة الكات","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_melhaq_b","name":"ملحق المساحة (ب)","address":"أمام العقار 16 ميدان المساحة","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_sharea_elnil","name":"موقف شارع النيل","address":"شارع النيل","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_sharea_elthamar","name":"موقف شارع الثمار","address":"شارع الثمار","note":"بجوار مسجد مصطفى محمود","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_sharea_asad_ben_elfurat","name":"موقف شارع أسد بن الفرات","address":"شارع أسد الفرات","note":"بجوار مسجد مصطفى محمود","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_sharea_elnour","name":"موقف شارع النور","address":"بجوار المركز القومي للبحوث","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_elgam3a","name":"موقف الجامعة","address":"شارع السكري","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_mohieddin_abu_elezz","name":"شارع محي الدين أبو العز","address":"شارع محي الدين أبو العز","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_gam3et_eldowal","name":"شارع جامعة الدول العربية","address":"بطئ شارع جامعة الدول العربية","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_sheraton","name":"موقف شيراتون القاهرة","address":"شارع النيل","note":"أمام فندق الشيراتون &quot;مؤجر بعقد&quot;","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_elmasane3","name":"شارع المصانع","address":"شارع المصانع","note":"(مؤجر للمقاولون العرب)","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_dokki_michel_bakhoum","name":"شارع ميشبل خوم","address":"خلف نادي الصيد من ميشيل باخوم","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_15mayo","name":"15 مايو والملحق","address":"أسفل كوبرى 15 مايو","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_sphinx","name":"سفنكس","address":"أسفل امتداد 15 مايو","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_6october","name":"6  اكتوبر","address":"أسفل كوبرى 6 أكتوبر","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_elsudan","name":"السودان","address":"أسفل كوبرى احمد عرابى","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_syarat_elhadiqa","name":"سيارات الحديقة","address":"شارع احمد عرابى خلف بلوكات المساكن الشعبية","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_26july","name":"26  يوليو","address":"أسفل محور 26 يوليو","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_ahmed_orabi","name":"احمد عرابى","address":"شارع احمد عرابى","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_batee_gam3et_eldowal","name":"بطىء جامعة الدول العربية","address":"سور نادى الزمالك شارع جامعة الدول العربية","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_melhaq_sphinx","name":"ملحق سفنكس","address":"امتداد كوبرى 15 مايو","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_elameen","name":"موقف الامين","address":"شارع الامين مع شارع احمد عرابى","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_souria","name":"موقف سوريا","address":"تقاطع شارع سوريا مع السودان","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_gam3et_eldowal_sudan","name":"شارع جامعة الدول العربية مع شارع السودان","address":"تقاطع شارع جامعة الدول العربية مع شارع السودان","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_elmakhbaz_elali","name":"المخبز الالى","address":"خلف المخبز الالى","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_agoza_elmathaf_elzera3i","name":"المتحف الزراعى","address":"شارع المتحف الزراعى","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_bolak_elmashabek","name":"ساحة إنتظار المشابك","address":"المشابك - فيصل","kind":"ساحة","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_bolak_kobri_tharwat","name":"ساحة إنتظار كوبرى ثروت","address":"كوبرى ثروت","kind":"ساحة","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_bolak_serevis_elmashabek","name":"موقف سرفيس المشابك","address":"المشابك","kind":"موقف","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_bolak_serevis_kobri_elkhashab","name":"موقف سرفيس الكوبرى الخشب","address":"أعلى تغطية ترعة الزمر","kind":"موقف","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_bolak_serevis_kobri_hemfres","name":"موقف سرفيس كوبرى همفرس","address":"كوبرى همفرس","kind":"موقف","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_bolak_serevis_nahia","name":"موقف سرفيس ناهيا","address":"شارع ناهيا","kind":"موقف","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_haram_elmansouria","name":"ساحة انتظار المنصورية","address":"شارع الهرم بجوار مسجد الصباح","kind":"ساحة","district":"حى الهرم","source":"http://giza.gov.eg/areas/El-Haram/Parking.aspx","sourceCheckedAt":"2026-12-06"},
-  {"id":"gizayard_ganob_elrasmeya","name":"ساحة الإنتظار الرسمية","address":"خلف مجمع المصالح الحكومية","kind":"ساحة","district":"حى جنوب","source":"http://giza.gov.eg/areas/Ganob/Parking.aspx","sourceCheckedAt":"2026-12-06"},
+  {"id":"gizayard_dokki_tharwat","name":"موقف ثروت","address":"أسفل كوبري ثروت","kind":"موقف","district":"حى الدقى","status":"closed","statusText":"مغلق حالياً","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_gehad","name":"موقف الجهاد","address":"أسفل كوبري الدقي المعدني","note":"أمام مخبز الجهاد","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_radwan","name":"موقف رضوان","address":"أسفل كوبري الدقي المعدني","note":"أمام مطعم رضوان","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_dokki","name":"موقف الدقي","address":"أسفل كوبري الدقي المعدني","note":"ميدان الدقي","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_sentral","name":"موقف السنترال","address":"أسفل كوبري الدقي المعدني","note":"أمام سنترال الدقي","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_wezaret_elzeraa","name":"موقف وزارة الزراعة","address":"أمام مبنى وزارة الزراعة","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_nadi_elsaid","name":"موقف نادي الصيد","address":"أمام مركز بحوث البساتين","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_elmesaha","name":"موقف المساحة","address":"ميدان المساحة","note":"أمام فندق السفير","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_melhaq_a","name":"ملحق المساحة (أ )","address":"أمام شركة ألكات","note":"مؤجر لشركة الكات","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_melhaq_b","name":"ملحق المساحة (ب)","address":"أمام العقار 16 ميدان المساحة","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_sharea_elnil","name":"موقف شارع النيل","address":"شارع النيل","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_sharea_elthamar","name":"موقف شارع الثمار","address":"شارع الثمار","note":"بجوار مسجد مصطفى محمود","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_sharea_asad_ben_elfurat","name":"موقف شارع أسد بن الفرات","address":"شارع أسد الفرات","note":"بجوار مسجد مصطفى محمود","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_sharea_elnour","name":"موقف شارع النور","address":"بجوار المركز القومي للبحوث","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_elgam3a","name":"موقف الجامعة","address":"شارع السكري","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_mohieddin_abu_elezz","name":"شارع محي الدين أبو العز","address":"شارع محي الدين أبو العز","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_gam3et_eldowal","name":"شارع جامعة الدول العربية","address":"بطئ شارع جامعة الدول العربية","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_sheraton","name":"موقف شيراتون القاهرة","address":"شارع النيل","note":"أمام فندق الشيراتون &quot;مؤجر بعقد&quot;","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_elmasane3","name":"شارع المصانع","address":"شارع المصانع","note":"(مؤجر للمقاولون العرب)","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_dokki_michel_bakhoum","name":"شارع ميشبل خوم","address":"خلف نادي الصيد من ميشيل باخوم","kind":"موقف","district":"حى الدقى","source":"http://giza.gov.eg/areas/ElDoki/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_15mayo","name":"15 مايو والملحق","address":"أسفل كوبرى 15 مايو","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_sphinx","name":"سفنكس","address":"أسفل امتداد 15 مايو","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_6october","name":"6  اكتوبر","address":"أسفل كوبرى 6 أكتوبر","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_elsudan","name":"السودان","address":"أسفل كوبرى احمد عرابى","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_syarat_elhadiqa","name":"سيارات الحديقة","address":"شارع احمد عرابى خلف بلوكات المساكن الشعبية","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_26july","name":"26  يوليو","address":"أسفل محور 26 يوليو","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_ahmed_orabi","name":"احمد عرابى","address":"شارع احمد عرابى","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_batee_gam3et_eldowal","name":"بطىء جامعة الدول العربية","address":"سور نادى الزمالك شارع جامعة الدول العربية","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_melhaq_sphinx","name":"ملحق سفنكس","address":"امتداد كوبرى 15 مايو","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_elameen","name":"موقف الامين","address":"شارع الامين مع شارع احمد عرابى","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_souria","name":"موقف سوريا","address":"تقاطع شارع سوريا مع السودان","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_gam3et_eldowal_sudan","name":"شارع جامعة الدول العربية مع شارع السودان","address":"تقاطع شارع جامعة الدول العربية مع شارع السودان","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_elmakhbaz_elali","name":"المخبز الالى","address":"خلف المخبز الالى","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_agoza_elmathaf_elzera3i","name":"المتحف الزراعى","address":"شارع المتحف الزراعى","kind":"ساحة","district":"حى العجوزة","source":"http://giza.gov.eg/areas/agoza/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_bolak_elmashabek","name":"ساحة إنتظار المشابك","address":"المشابك - فيصل","kind":"ساحة","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_bolak_kobri_tharwat","name":"ساحة إنتظار كوبرى ثروت","address":"كوبرى ثروت","kind":"ساحة","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_bolak_serevis_elmashabek","name":"موقف سرفيس المشابك","address":"المشابك","kind":"موقف","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_bolak_serevis_kobri_elkhashab","name":"موقف سرفيس الكوبرى الخشب","address":"أعلى تغطية ترعة الزمر","kind":"موقف","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_bolak_serevis_kobri_hemfres","name":"موقف سرفيس كوبرى همفرس","address":"كوبرى همفرس","kind":"موقف","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_bolak_serevis_nahia","name":"موقف سرفيس ناهيا","address":"شارع ناهيا","kind":"موقف","district":"حى بولاق الدكرور","source":"http://giza.gov.eg/areas/Bolak/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_haram_elmansouria","name":"ساحة انتظار المنصورية","address":"شارع الهرم بجوار مسجد الصباح","kind":"ساحة","district":"حى الهرم","source":"http://giza.gov.eg/areas/El-Haram/Parking.aspx","sourceCheckedAt":"2026-12-08"},
+  {"id":"gizayard_ganob_elrasmeya","name":"ساحة الإنتظار الرسمية","address":"خلف مجمع المصالح الحكومية","kind":"ساحة","district":"حى جنوب","source":"http://giza.gov.eg/areas/Ganob/Parking.aspx","sourceCheckedAt":"2026-12-08"},
 ]
 
 // Removed after review: the student/discount sentence had no official source behind it, and an
@@ -1577,6 +1578,20 @@ export const METRO_SUBSCRIPTIONS = [
     { label: '60–70 سنة (ربع سنوي — 3 أو 4 مناطق)', price: '1125 ج' },
     { label: '60–70 سنة (ربع سنوي — أكثر من 4 مناطق)', price: '1270 ج' },
     { label: 'فوق 70 سنة (ببطاقة الرقم القومي)', price: 'مجاناً بالكامل' }
+  ]},
+  // mobilitycairo.com (RATPDev Mobility Cairo)، صفحة https://www.mobilitycairo.com/en/tickets/choose-your-ticket، قُرئت 2026-12-08
+  { group: 'طلاب قطار العاصمة (LRT) — اشتراك شهري', source: 'https://www.mobilitycairo.com/en/tickets/choose-your-ticket', checkedAt: '2026-12-08', items: [
+    { label: 'حتى 3 محطات', price: '240 ج' },
+    { label: 'حتى 7 محطات', price: '360 ج' },
+    { label: 'أكثر من 7 محطات', price: '480 ج' }
+  ]},
+  { group: 'طلاب قطار العاصمة (LRT) — اشتراك ربع سنوي (3 شهور)', source: 'https://www.mobilitycairo.com/en/tickets/choose-your-ticket', checkedAt: '2026-12-08', items: [
+    { label: 'حتى 3 محطات', price: '720 ج' },
+    { label: 'حتى 7 محطات', price: '1080 ج' },
+    { label: 'أكثر من 7 محطات', price: '1440 ج' }
+  ]},
+  { group: 'كارت المحفظة', source: 'https://www.mobilitycairo.com/en/tickets/choose-your-ticket', checkedAt: '2026-12-08', items: [
+    { label: 'كارت المحفظة (للدخول والخروج برصيد نقدي)', price: '65 ج' }
   ]},
   { group: 'قطار العاصمة (LRT — اشتراك شهري)', items: [
     { label: 'حتى 3 محطات', price: '300 ج' },
