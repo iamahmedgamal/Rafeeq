@@ -273,7 +273,7 @@ export default function AdminOverview({ allowedTabs, d, canReadAuthStats, proUse
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="نشطين آخر 30 يوم (مسجلين من الإطلاق)" value={fmtNum(d.usersLoaded?act.mau:null)} icon={Activity} foot={d.usersLoaded?(usersCapped?'وصلنا لحد 1000 سجل، الرقم تقريبي':'عدّ من سجلات المسجلين من الإطلاق مباشرة، مش اتصال حي'):status('users')} />
-        <Stat label="كل سجلات المستخدمين" value={fmtNum(uc?.all)} icon={Users} foot={uc ? 'عدّ مباشر من الخادم لكل السجلات، مش حسابات دخول' : status('userCounts')} />
+        <Stat label="كل سجلات المستخدمين من الإطلاق" value={fmtNum(uc?.all)} icon={Users} foot={uc ? 'عدّ مباشر من الخادم للسجلات المسجّلة من تاريخ الإطلاق، نفس تعريف القايمة اللي تحت، مش حسابات دخول' : status('userCounts')} />
         <Stat label="نشطين آخر 30 يوم (كل السجلات)" value={fmtNum(uc?.active30)} icon={Activity} foot={uc ? 'عدّ مباشر من الخادم حسب آخر ظهور، مش اتصال حي' : status('userCounts')} />
         <div className="col-span-2 lg:col-span-1"><Stat label="طوابير تحتاج إجراء" value={queueNeeds == null ? '—' : fmtNum(queueNeeds)} icon={LifeBuoy} tone={queueNeeds ? 'warn' : 'brand'} foot={queueNeeds == null ? sourceMessage(familyStates.queues?.state || 'not_requested') : 'مجموع الطوابير اللي ليها عدد محمّل. صفر معناه صفر فعلاً، والشرطة معناها لسه مش متقاس'} /></div>
       </div>

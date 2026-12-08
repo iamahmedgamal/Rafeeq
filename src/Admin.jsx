@@ -439,7 +439,7 @@ function AdminSession({s}){
       // none of those 100 land in "other" = records with a version minus the counted ones.
       userCounts:canReadUsers?async()=>{
         const since30=Timestamp.fromMillis(Date.now()-30*86400000)
-        const [all,active30,withVer,native,seed]=await Promise.all([cnt(col('users')),cnt(query(col('users'),where('lastSeen','>=',since30))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)])
+        const [all,active30,withVer,native,seed]=await Promise.all([cnt(query(col('users'),where('firstSeen','>=',LAUNCH_CUTOFF_ISO))),cnt(query(col('users'),where('lastSeen','>=',since30))),cnt(query(col('users'),where('appVersion','>=',''))),cnt(query(col('users'),where('native','==',true))),rows(query(col('users'),orderBy('lastSeen','desc'),limit(100)),x=>x.data().appVersion)])
         const names=[...new Set(seed.filter(v=>typeof v==='string'&&v))].slice(0,12)
         const counted=await Promise.all(names.map(async v=>({v,n:await cnt(query(col('users'),where('appVersion','==',v)))})))
         // Installs are users.native (!!window.Capacitor?.isNativePlatform?.()), never platform: platform is parsed from the
