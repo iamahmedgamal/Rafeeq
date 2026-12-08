@@ -95,3 +95,22 @@ test('a record the editor cannot read can still be discarded', () => {
   assert.throws(()=>serviceHistoryEntry({serviceId:'criminal-record',before:odd,after:odd,action:'save',by:'owner'}),/Invalid service history/)
   assert.throws(()=>serviceHistoryEntry({serviceId:'',before:odd,after:null,action:'delete',by:'owner'}),/Invalid service history/)
 })
+
+test('a stored verdict can be taken off the record by clearing its line', () => {
+  // Two verdicts on the record, both shown by the form. Deleting the second line is how a person removes it; before
+  // this the row came back on every save, so a verdict could be written and never taken away.
+  const row={id:'x',name:'خدمة',source:'https://www.khadamatmisr.gov.eg/node/63',fees:[
+    {label:'رسم البطاقة',verdictText:'مفيش تعريفة رسمية منشورة.',sourceUrl:'https://www.khadamatmisr.gov.eg/node/63',state:'not_published'},
+    {label:'حكم الأونلاين',verdictText:'مفيش تعريفة منشورة للطلب أونلاين.',sourceUrl:'https://www.khadamatmisr.gov.eg/node/63',state:'not_published'},
+  ]}
+  const form=serviceForm(row)
+  assert.equal(form.verdictLabel,'رسم البطاقة')
+  assert.match(form.verdictsMore,/حكم الأونلاين/)
+  assert.equal(serviceDraft(form,row),null)
+  const draft=serviceDraft({...form,verdictsMore:''},row)
+  assert.deepEqual(draft.patch.fees.map(f=>f.label),['رسم البطاقة'])
+  assert.ok(draft.changed.includes('fees'))
+  // and the first one goes the same way, through its own field
+  const both=serviceDraft({...form,verdictLabel:'',verdictText:'',verdictSource:'',verdictsMore:''},row)
+  assert.deepEqual(both.patch.fees,[])
+})

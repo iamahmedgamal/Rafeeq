@@ -138,8 +138,13 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString(),pas
   if(seenLabels.has(row.label))throw Error(`الحكم «${row.label}» مكتوب مرتين.`)
   seenLabels.add(row.label)
  }
- // Verdict rows the form did not author are carried through untouched, exactly as they arrived.
- const keptVerdicts=verdictPool.filter(entry=>entry&&!feeHasPrice(entry)&&!seenLabels.has(String(entry.label||'')))
+ // Which stored verdicts the screen is still showing: the first one in the three fields, the rest as box lines. A
+ // verdict whose line a person deleted is not shown, so it is not kept - deleting the line is how a stored verdict is
+ // removed, and before this the row came back on every save and the screen could not take one away at all.
+ const shownVerdictLabels=new Set([String(verdictLabel||'').trim(),...String(value.verdictsMore||'').split('\n').map(l=>l.split('|')[0].trim())].filter(Boolean))
+ // Verdict rows the form did not author are carried through untouched, exactly as they arrived - as long as the screen
+ // still shows them.
+ const keptVerdicts=verdictPool.filter(entry=>entry&&!feeHasPrice(entry)&&!seenLabels.has(String(entry.label||''))&&shownVerdictLabels.has(String(entry.label||'')))
  const feesWithVerdicts=[...fees,...keptVerdicts,...authoredVerdicts]
  const options=optionLines(value.options,baseline?.options),sources=sourceLines(value.sources,baseline?.sources)
  const patch={...value,docs,steps,fees:feesWithVerdicts}
@@ -165,7 +170,8 @@ export function serviceDraft(form,baseline=null,now=new Date().toISOString(),pas
  const changed=Object.keys(patch).filter(k=>k!=='fees'&&k!=='feesReplaced'&&k!=='verdictLabel'&&k!=='verdictText'&&k!=='verdictSource'&&k!=='verdictsMore'&&!sameService(patch[k],k==='source'?(baseline?.contentEdit?.sourceUrl||baseline?.contentEdit?.source||baseline?.source||''):baseline?.[k]??(['docs','steps','options','sources'].includes(k)?[]:'')))
  if(!sameService(fees,pricedBaseline))changed.push('fees')
  // A verdict that is the same as the one already stored is not an edit, so ticking nothing and saving nothing stays a no-op.
- const storedVerdicts=verdictPool.filter(entry=>entry&&!feeHasPrice(entry)&&seenLabels.has(String(entry.label||'')))
+ // Compared against every verdict the record holds, not only the ones still shown, so taking a verdict away is an edit.
+ const storedVerdicts=verdictPool.filter(entry=>entry&&!feeHasPrice(entry))
  const authoredKeys=new Set(authoredVerdicts.map(row=>JSON.stringify([row.label,row.verdictText,row.source||row.sourceUrl||'',row.state])))
  const storedKeys=new Set(storedVerdicts.map(row=>JSON.stringify([row.label,row.verdictText,row.source||row.sourceUrl||'',row.state])))
  if(authoredKeys.size!==storedKeys.size||[...authoredKeys].some(key=>!storedKeys.has(key)))changed.push('fees')
