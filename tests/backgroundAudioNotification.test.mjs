@@ -119,3 +119,19 @@ test('the radio and a recitation cannot fight over the service', () => {
   // And the reader stops showing a recitation as playing once the radio is the thing on.
   assert.match(worship, /if \(state === 'playing' \|\| state === 'loading'\) \{\s*\n\s*playingModeRef\.current = null\s*\n\s*setPlayingAudio\(false\)/)
 })
+
+test('the next ayah is prepared while this one plays, and every failure falls back', () => {
+  // The audible gap was a fresh MediaPlayer per ayah. The successor is now prepared in advance and handed to the
+  // platform, which starts it at the end of the current track.
+  assert.match(service, /current\.setNextMediaPlayer\(mp\)/)
+  const arm = service.slice(service.indexOf('private void armNext()'), service.indexOf('private boolean rotateToArmed()'))
+  assert.match(arm, /try \{\s*\n\s*current\.setNextMediaPlayer\(mp\);/, 'the hand-over is guarded')
+  assert.match(arm, /catch \(Exception e\) \{[\s\S]{0,240}armedNext = null; armedIndex = -1;/, 'a refused hand-over is dropped')
+  assert.match(arm, /armed\.setOnErrorListener[\s\S]{0,200}armedNext = null; armedIndex = -1;/, 'a successor that cannot load is dropped')
+  // The old path still exists and is what runs when no successor is armed.
+  const completion = service.slice(service.indexOf('player.setOnCompletionListener'), service.indexOf('trace("mp_start")'))
+  assert.ok(completion.indexOf('rotateToArmed()') < completion.indexOf('playQueueItem(queueIndex + 1)'), 'the armed successor wins, the plain start is the fallback')
+  // Nothing is left holding a released player.
+  const release = service.slice(service.indexOf('private void releasePlayer()'), service.indexOf('private void shutdownService()'))
+  assert.match(release, /releaseArmedNext\(\);/)
+})

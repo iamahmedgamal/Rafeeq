@@ -89,6 +89,21 @@ public class RafeeqAudioService extends Service {
   }
   private ArrayList<QueueItem> queue = new ArrayList<>();
   private int queueIndex = 0;
+  // The next track, prepared while this one plays and handed to the platform as its successor, so the recitation
+  // runs on without the gap a fresh prepare leaves. Every failure falls back to the plain per-track start.
+  private MediaPlayer armedNext;
+  private int armedIndex = -1;
+  // Some devices hand over to the armed successor without calling the completion listener; this notices that the
+  // successor is the audible one and takes the state over, so the title and the notification never go stale.
+  private final Runnable armedWatchdog = new Runnable() {
+    @Override public void run() {
+      if (liveStream || armedNext == null || player == null) return;
+      try {
+        if (!player.isPlaying() && armedNext.isPlaying()) { rotateToArmed(); return; }
+      } catch (Exception ignored) {}
+      handler.postDelayed(this, 2000);
+    }
+  };
   private int retryCount = 0;
   // Bumped on every release/start so a slow redirect lookup from an older start can never create a second player.
   private int startGen = 0;
@@ -358,7 +373,12 @@ public class RafeeqAudioService extends Service {
         if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.removeCallbacks(progressWatchdog); handler.postDelayed(progressWatchdog, 4000); }
         updateSessionState();
         showNotification();
-        if (!liveStream) publishPlayback("playing");
+        if (!liveStream) {
+          publishPlayback("playing");
+          armNext();
+          handler.removeCallbacks(armedWatchdog);
+          handler.postDelayed(armedWatchdog, 2500);
+        }
       });
       player.setOnErrorListener((mp, what, extra) -> {
         if (mp == player) { radioDetail = "mp_error:" + what + "/" + extra; trace("mp_err:" + what + "/" + extra); handleStreamFailure(); }
@@ -373,7 +393,10 @@ public class RafeeqAudioService extends Service {
       player.setOnCompletionListener(mp -> {
         if (mp != player) return;
         if (liveStream) { handleStreamFailure(); return; }
-        // The queue advances here so the next ayah or surah starts with the screen off and no page running.
+        // The prepared successor is what the platform started: take it over instead of starting a new player.
+        if (rotateToArmed()) return;
+        // No successor was ready: start the next track the plain way. The queue advances here, in the service, so
+        // the next ayah or surah starts with the screen off and no page running.
         if (queueIndex + 1 < queue.size()) { playQueueItem(queueIndex + 1); return; }
         // Nothing left: tell the page, then take the notification down with the service.
         try { sendBroadcast(new Intent(ACT_TRACK_ENDED).setPackage(getPackageName())); } catch (Exception ignored) {}
@@ -525,6 +548,87 @@ public class RafeeqAudioService extends Service {
     startUrl(curUrl);
   }
 
+  private void armNext() {
+    if (liveStream || player == null || armedNext != null) return;
+    final int nextIndex = queueIndex + 1;
+    if (nextIndex >= queue.size()) return;
+    final MediaPlayer current = player;
+    final int gen = startGen;
+    MediaPlayer next = null;
+    try {
+      next = new MediaPlayer();
+      next.setWakeMode(getApplicationContext(), PowerManager.PARTIAL_WAKE_LOCK);
+      next.setAudioAttributes(new AudioAttributes.Builder()
+        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+        .setUsage(AudioAttributes.USAGE_MEDIA)
+        .build());
+      Map<String, String> headers = new HashMap<>();
+      headers.put("User-Agent", "Mozilla/5.0 (Linux; Android 14) Rafeeq/2.8");
+      next.setDataSource(getApplicationContext(), Uri.parse(queue.get(nextIndex).url), headers);
+      final MediaPlayer armed = next;
+      armedNext = armed;
+      armedIndex = nextIndex;
+      armed.setOnPreparedListener(mp -> {
+        if (mp != armedNext || player != current || gen != startGen) return;
+        try {
+          current.setNextMediaPlayer(mp);
+        } catch (Exception e) {
+          // The platform refused the hand-over. Drop it; the completion path starts the track instead.
+          if (armedNext == mp) { armedNext = null; armedIndex = -1; }
+          try { mp.release(); } catch (Exception ignored) {}
+        }
+      });
+      armed.setOnErrorListener((mp, what, extra) -> {
+        if (mp == armedNext) { armedNext = null; armedIndex = -1; }
+        try { mp.release(); } catch (Exception ignored) {}
+        return true;
+      });
+      armed.prepareAsync();
+    } catch (Exception e) {
+      if (next != null) { try { next.release(); } catch (Exception ignored) {} }
+      armedNext = null;
+      armedIndex = -1;
+    }
+  }
+
+  private boolean rotateToArmed() {
+    if (armedNext == null || armedIndex != queueIndex + 1 || armedIndex >= queue.size()) return false;
+    final MediaPlayer old = player;
+    final MediaPlayer next = armedNext;
+    armedNext = null;
+    armedIndex = -1;
+    player = next;
+    queueIndex++;
+    QueueItem item = queue.get(queueIndex);
+    curUrl = item.url;
+    if (!item.title.isEmpty()) curTitle = item.title;
+    alternatives = new ArrayList<>(item.alts);
+    preparing = false;
+    isPlaying = true;
+    updateSessionState();
+    showNotification();
+    publishPlayback("playing");
+    if (old != null) {
+      // Released just after the hand-over: releasing the outgoing player inside the completion callback can cut
+      // the first moment of the incoming one on some devices.
+      handler.postDelayed(() -> { try { old.release(); } catch (Exception ignored) {} }, 600);
+    }
+    // The platform starts the successor at the end of the current track. If it did not, start it here so the
+    // recitation never falls silent waiting for a hand-over that failed.
+    handler.postDelayed(() -> {
+      try { if (player == next && !next.isPlaying()) next.start(); } catch (Exception ignored) {}
+    }, 250);
+    armNext();
+    return true;
+  }
+
+  private void releaseArmedNext() {
+    final MediaPlayer armed = armedNext;
+    armedNext = null;
+    armedIndex = -1;
+    if (armed != null) { try { armed.release(); } catch (Exception ignored) {} }
+  }
+
   private void skipTo(int delta) {
     if (liveStream || queue.isEmpty()) return;
     int next = queueIndex + delta;
@@ -558,7 +662,10 @@ public class RafeeqAudioService extends Service {
     } else if (curUrl != null && !curUrl.isEmpty()) {
       startUrl(curUrl);
     }
-    if (!liveStream && isPlaying) publishPlayback("playing");
+    if (!liveStream && isPlaying) {
+      publishPlayback("playing");
+      if (armedNext != null) { handler.removeCallbacks(armedWatchdog); handler.postDelayed(armedWatchdog, 2500); }
+    }
     updateSessionState();
     showNotification();
   }
@@ -575,6 +682,7 @@ public class RafeeqAudioService extends Service {
     handler.removeCallbacksAndMessages(null);
     dropWifi();
     releaseExoOnly();
+    releaseArmedNext();
     if (player != null) {
       try { if (player.isPlaying()) player.stop(); } catch (Exception ignored) {}
       try { player.release(); } catch (Exception ignored) {}
