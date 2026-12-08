@@ -4,6 +4,10 @@
 # Cheap pull-request signal only: lint + unit tests.
 # The full release gate runs ONLY via workflow_dispatch of android-apk.yml
 # for a batched release or a critical fix (batch mode).
+#
+# The JDK below is not for building the app: the audio playback tests compile and run the real Java classes with a
+# plain javac (PlaybackSnapshot, PlaybackSkip, PlayerRetirement, AudioFocusSession). Without it those tests skip,
+# and a run that skipped the only tests of background playback is green without proving anything.
 name: Rafeeq — PR check (lint + unit tests)
 on:
   workflow_dispatch:
@@ -22,6 +26,10 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Lint

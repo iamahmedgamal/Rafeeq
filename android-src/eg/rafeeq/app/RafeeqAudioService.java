@@ -236,8 +236,8 @@ public class RafeeqAudioService extends Service {
       resumePlayback();
       return START_STICKY;
     }
-    if (ACT_NEXT.equals(action)) { skipTo(1); return START_STICKY; }
-    if (ACT_PREV.equals(action)) { skipTo(-1); return START_STICKY; }
+    int skip = PlaybackSkip.deltaForAction(action, ACT_NEXT, ACT_PREV);
+    if (skip != 0) { skipTo(skip); return START_STICKY; }
     if (ACT_QUEUE_APPEND.equals(action)) { appendQueue(intent); return START_STICKY; }
     if (ACT_PLAY.equals(action)) {
       String t = intent.getStringExtra("title");
@@ -684,10 +684,10 @@ public class RafeeqAudioService extends Service {
   }
 
   private void skipTo(int delta) {
-    if (liveStream || queue.isEmpty()) return;
-    int next = queueIndex + delta;
-    if (next < 0) next = 0;
-    if (next >= queue.size()) return;
+    // Where a skip lands is decided in PlaybackSkip, which has no Android types so a test can run it: the ends of
+    // the queue and the live stream are behaviour, not a source line to match.
+    int next = PlaybackSkip.resolve(delta, queueIndex, queue.size(), liveStream);
+    if (next < 0) return;
     playQueueItem(next);
   }
 

@@ -24,7 +24,10 @@ test('a count is never printed before its read has settled', () => {
   assert.ok(studio.includes(`${gate}<p className="text-xs" title="15 في الدفعة`), 'studio count waits for the read')
   assert.match(live, /title="15 في الدفعة[^"]*">محمّل \{history\.length\} إصدار\./, 'the paging rules ride on the count line as a tooltip, the line itself says the count')
   assert.match(studio, /title="15 في الدفعة[^"]*">محمّل \{history\.length\} إصدار\./, 'same on the studio screen')
-  assert.ok(staff.includes("(state==='ready'||rows.length>0)&&<p className=\"mt-2 text-xs\""), 'staff count waits for the read')
+  // The staff count used to hang off the ready branch, so an empty list opened with «محمّل 0 حساب» above the sentence
+  // that says there is nothing here. It now rides on the rows themselves: no rows, no count.
+  assert.ok(staff.includes("{rows.length>0&&<p className=\"mt-2 text-xs\""), 'staff count waits for the read')
+  assert.ok(!staff.includes("(state==='ready'||rows.length>0)&&<p className=\"mt-2 text-xs\""), 'an empty staff list prints no zero count')
   assert.match(staff, /محمّل \{rows\.length\} حساب/, 'and once the read lands it is one short count line, not a paragraph')
   assert.ok(!live.includes('</Button><p className="text-xs">محمّل'), 'the live count no longer renders straight after the button, before any read')
   assert.ok(!staff.includes('</Button><p className="mt-2 text-xs">القائمة المحمّلة'), 'the staff count no longer renders straight after the button, before any read')

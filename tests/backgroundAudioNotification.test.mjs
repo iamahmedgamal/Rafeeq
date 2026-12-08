@@ -46,6 +46,8 @@ test('the notification carries previous, play-pause, next and stop', () => {
   assert.match(service, /setShowActionsInCompactView\(liveStream \? new int\[\]\{0, 1\} : new int\[\]\{0, 1, 2\}\)/)
   // The lock screen's buttons come from the session, so they are declared there too, not only in the shade.
   assert.match(service, /PlaybackState\.ACTION_SKIP_TO_NEXT \| PlaybackState\.ACTION_SKIP_TO_PREVIOUS/)
+  // These two are wiring, not behaviour: they say the session's callbacks are connected to the skip, and only a
+  // device can exercise them. What a skip actually does is run by tests/playbackSkipBehaviour.test.mjs.
   assert.match(service, /public void onSkipToNext\(\) \{ handler\.post\(\(\) -> skipTo\(1\)\); \}/)
   assert.match(service, /public void onSkipToPrevious\(\) \{ handler\.post\(\(\) -> skipTo\(-1\)\); \}/)
   assert.match(player, /export function pauseRecitation/)
@@ -54,9 +56,8 @@ test('the notification carries previous, play-pause, next and stop', () => {
 
 test('the queue advances inside the service, so the shade works with the screen off', () => {
   assert.match(service, /if \(queueIndex \+ 1 < queue\.size\(\)\) \{ playQueueItem\(queueIndex \+ 1\); return; \}/)
-  assert.match(service, /private void skipTo\(int delta\)/)
-  assert.match(service, /if \(ACT_NEXT\.equals\(action\)\) \{ skipTo\(1\); return START_STICKY; \}/)
-  assert.match(service, /if \(ACT_PREV\.equals\(action\)\) \{ skipTo\(-1\); return START_STICKY; \}/)
+  // The next and previous buttons are behaviour now, run by tests/playbackSkipBehaviour.test.mjs: matching the
+  // source line here was how a review emptied skipTo without a single test falling.
   // The page hands over the rest of the page's ayahs, and the surahs from here on for the listening screen.
   assert.match(worship, /const queue = mode === 'page' \? ayahQueueFrom\(idx, map\) : \[\]/)
   assert.match(worship, /queue:surahQueue\(n,r\)/)

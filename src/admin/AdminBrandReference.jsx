@@ -18,6 +18,8 @@ export default function AdminBrandReference() {
   const [text, setText] = useState(''), [removed, setRemoved] = useState([])
   const [parsed, setParsed] = useState(null), [message, setMessage] = useState('')
   const [review, setReview] = useState(null), [reviewError, setReviewError] = useState(''), [busy, setBusy] = useState(false), [loading, setLoading] = useState(true), [readFailed, setReadFailed] = useState(false)
+  // 273 rows in one wall: finding a brand meant scrolling. The filter reads the same rows the list renders.
+  const [query, setQuery] = useState('')
   const lock = useRef(false)
   const load = async () => {
     setLoading(true); setVersion(null); setReadFailed(false); setMessage('')
@@ -36,6 +38,8 @@ export default function AdminBrandReference() {
     const kept = published.filter(row => !drop.has(canonicalBrandKey(row.brand)) && !incoming.has(canonicalBrandKey(row.brand)))
     return [...kept, ...incoming.values()]
   }
+  const term = query.trim().toLowerCase()
+  const shown = term ? published.filter(row => `${row.brand} ${row.company || ''}`.toLowerCase().includes(term)) : published
   const diff = parsed && !parsed.errors.length ? brandOverlayDiff(BOYCOTT_BRAND_REFERENCE, published, parsed.rows) : []
   const canPropose = version !== null && !busy && !loading && ((parsed && !parsed.errors.length && parsed.rows.length) || removed.length)
   const propose = () => {
@@ -67,7 +71,8 @@ export default function AdminBrandReference() {
       {loading && <p role="status">جاري التحميل…</p>}
       {!loading && version ? <p className="text-xs text-slate-600">النسخة المنشورة الحالية: <bdi dir="ltr">{version}</bdi></p> : null}
       {!loading && !readFailed && !published.length && <p className="text-sm">مفيش صفوف منشورة. القائمة المدمجة في التطبيق هي المعتمدة.</p>}
-      {published.map(row => { const key = canonicalBrandKey(row.brand), off = removed.includes(key); return <label key={key} className="flex items-center gap-2 py-1 text-sm accent-brand"><input type="checkbox" checked={off} onChange={e => setRemoved(old => e.target.checked ? [...old, key] : old.filter(k => k !== key))} /><span className={off ? 'line-through' : ''}>{row.brand} · {verdictWord(row)} · {row.checkedAt}</span>{off && <span className="text-xs">هيتشال عند النشر</span>}</label> })}
+      {!loading && !readFailed && published.length > 0 && <div className="mt-2 flex flex-wrap items-center gap-2"><input aria-label="بحث في الصفوف المنشورة" className={inputCls} placeholder="دوّر بالعلامة أو الشركة" value={query} onChange={e => setQuery(e.target.value)} />{term && <p role="status" className="text-xs">{shown.length ? `بيظهر ${shown.length} من ${published.length} صف.` : 'مفيش صف مطابق. امسح البحث تشوف كل الصفوف.'}</p>}</div>}
+      {shown.map(row => { const key = canonicalBrandKey(row.brand), off = removed.includes(key); return <div key={key} className="py-1 text-sm"><label className="flex items-center gap-2 accent-brand"><input type="checkbox" checked={off} onChange={e => setRemoved(old => e.target.checked ? [...old, key] : old.filter(k => k !== key))} /><span className={off ? 'line-through' : ''}>{row.brand} · {verdictWord(row)} · {row.checkedAt}</span>{off && <span className="text-xs">هيتشال عند النشر</span>}</label><p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 ps-6 text-xs text-slate-600 dark:text-slate-400">{row.company && <span>{row.company}</span>}{row.source ? <a href={row.source} target="_blank" rel="noreferrer" dir="ltr" className="underline">المصدر</a> : <span>الصف ده من غير رابط مصدر مسجّل</span>}{row.note && <span className="w-full">{row.note}</span>}</p></div> })}
     </Card>
     <ConfirmModal open={!!review} title="مراجعة نشر قائمة المقاطعة" confirmText="تأكيد النشر" confirmDisabled={busy || !!reviewError} cancelDisabled={busy} error={reviewError} onCancel={() => { if (!busy) setReview(null) }} onConfirm={publish}
       message={<span className="block max-h-[50dvh] space-y-1 overflow-y-auto break-words"><span className="block">عدد الصفوف بعد النشر: {review?.value.rows.length}</span>{(review?.value.rows || []).map(row => <span key={row.brand} className="block text-xs">{row.brand} · {verdictWord(row)}</span>)}</span>} />

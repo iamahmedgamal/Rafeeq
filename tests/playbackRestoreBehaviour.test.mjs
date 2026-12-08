@@ -1,34 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { readerMapFromServiceQueue, readerRestoreFromService } from '../src/utils/readerQueueRestore.js'
+import { jdk } from './helpers/jdk.mjs'
 
 // These tests run the audio restore code instead of reading it. The three earlier ones matched source lines, and a
 // review broke all three without a single test falling: the snapshot could send an empty queue, syncWithService
 // could return nothing, and the reader could be told nothing about the page, all with the tests still green.
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-
-function jdk() {
-  const candidates = [
-    process.env.JAVAC,
-    process.env.JAVA_HOME ? join(process.env.JAVA_HOME, 'bin', 'javac') : null,
-    'javac'
-  ].filter(Boolean)
-  for (const javac of candidates) {
-    try {
-      execFileSync(javac, ['-version'], { stdio: 'ignore' })
-      const java = javac.includes('/') ? join(dirname(javac), 'java') : 'java'
-      if (javac.includes('/') && !existsSync(java)) continue
-      return { javac, java }
-    } catch {}
-  }
-  return null
-}
 
 test('the snapshot the page reads carries the queue and every entry page identity', (t) => {
   const tools = jdk()

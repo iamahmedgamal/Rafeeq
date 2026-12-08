@@ -18,6 +18,7 @@ import {referralAwardSettings,referralAwardInput,commitReferralAwards} from './r
 import { referralMetrics } from './referralMetrics'
 import { readAdminSource, sourceMessage } from './sourceStatus'
 import { useMetricClock } from './useMetricClock'
+import { ledgerAccountLabel } from './referralLabels'
 import { adminApi } from './api'
 import { notificationAcceptance, releaseFormError, releaseSample, validReleaseManifest, validReleaseSettings } from './releaseMetrics'
 import { RELEASE_MODE_LABELS, publishedOf, releaseSaveState } from './releaseReadiness'
@@ -76,7 +77,9 @@ export function AdminReferrals({ d, openUser360 }) {
   const total = metrics.total
   const withCode = (d.cProfs || []).filter(p => p.referralCode).length
   const series = dailySeries(metrics.rows, r => r.ts, 30, metricNow)
-  const nameOf = uid => { const p = profiles.get(uid); return p?.displayName || (p?.username ? '@' + p.username : String(uid).slice(0, 8) + '…') }
+  // A uid whose profile is not in the loaded sample is a state, not a name: the cell says so and keeps a short tail,
+  // and the whole uid stays one click away in user 360.
+  const accountCell = uid => { const label = ledgerAccountLabel(profiles.get(uid), uid); return label.unknown ? <span className="text-xs text-slate-500">{label.name}{label.sub && <span dir="ltr"> · {label.sub}</span>}</span> : label.name }
   return (
     <div>
       <ConfirmModal open={!!awardReview} title="مراجعة نقاط الدعوة الجديدة" confirmText="تأكيد حفظ نقاط الدعوة" confirmDisabled={awardSaving||!!awardError} cancelDisabled={awardSaving} error={awardError} onCancel={()=>{if(!awardSaving){setAwardReview(null);setAwardError('')}}} onConfirm={saveRefSettings} message={<span className="block space-y-2"><span className="block">الداعي الحالي: {awardReview?.baseline.referralInviter||'غير مسجل'}، المقترح: {awardReview?.form.referralInviter}</span><span className="block">المدعو الحالي: {awardReview?.baseline.referralInvitee||'غير مسجل'}، المقترح: {awardReview?.form.referralInvitee}</span><span className="block">القيم للتسجيلات الجديدة فقط. مفيش إعادة حساب أو سحب لمكافآت قديمة. الإعدادات وسجل المراجعة يتحفظوا مع بعض أو مفيش تغيير. الإلغاء يحتفظ بالمسودة.</span></span>}/>
@@ -135,8 +138,8 @@ export function AdminReferrals({ d, openUser360 }) {
         {ledger === null ? <div className="p-5 text-sm text-slate-500">{sourceMessage(ledgerState)}</div> :
           <DataTable rows={ledger} empty={<Empty title="مفيش دعوات مسجلة لسه" body="كل كود دعوة يتستخدم من دلوقتي هيظهر هنا." />} initialSort={{ key: 'ts', dir: 'desc' }}
             columns={[
-              { key: 'inviterUid', label: 'الداعي', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviterUid) }}>{nameOf(r.inviterUid)}</button> },
-              { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{nameOf(r.inviteeUid)}</button> },
+              { key: 'inviterUid', label: 'الداعي', render: r => <button className="font-semibold text-brand hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviterUid) }}>{accountCell(r.inviterUid)}</button> },
+              { key: 'inviteeUid', label: 'الحساب الجديد', render: r => <button className="hover:underline" onClick={e => { e.stopPropagation(); openUser360(r.inviteeUid) }}>{accountCell(r.inviteeUid)}</button> },
               { key: 'code', label: 'الكود', render: r => <span className="rf-num" dir="ltr">{r.code}</span> },
               { key: 'status', label: 'الحالة', render: r => r.status === 'registered' ? <Badge tone="good">اتسجّل</Badge> : r.status ? <span className="font-mono text-xs" dir="ltr">{r.status}</span> : <span className="text-xs text-slate-500">مفيش حالة مسجلة</span> },
               { key: 'ts', label: 'التاريخ', render: r => <span className="text-xs">{dmyTime(toDate(r.ts),{time:false}) || 'مفيش تاريخ مسجل'}</span> }

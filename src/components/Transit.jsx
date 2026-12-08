@@ -38,6 +38,7 @@ import {routePriceLabel} from '../utils/routePrice'
 import {haptic} from '../utils/haptics'
 import { arabicCount, LINE_COUNT, STATION_COUNT, RECORD_COUNT } from '../utils/arabicCount'
 import { orderBusesByFare, busHasDocumentedFare } from '../utils/busFareOrder'
+import { scheduleLine } from '../utils/intercitySchedule'
 import CommunityTransit from './CommunityTransit'
 import TransferTips from './TransferTips'
 import NileBusCard from './NileBusCard'
@@ -842,7 +843,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.route}</p>{item.contentEdit?.verification==='unconfirmed'?<p data-testid="intercity-manual-entry" className="text-xs leading-6 text-amber-800 dark:text-amber-200">اتعدّلت يدويًا ولسه ما اتأكدتش · <bdi>{dmy(item.contentEdit.sourceDate)}</bdi> · <a href={/^https:\/\//.test(item.contentEdit.sourceUrl||'')?item.contentEdit.sourceUrl:undefined} target="_blank" rel="noreferrer" className="underline">مصدر التعديل</a>. مش تأكيد سعر أو مقاعد أو جدول دائم.</p>:<CatalogEvidence record={item}/>}{item.catalogBatch&&<p className="text-xs text-amber-800 dark:text-amber-200">نص مسار من استيراد إداري مراجع، مش تأكيد جدول دائم أو سعر أو مقاعد.</p>}
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             <span><Coins size={14} className="ml-1 inline-block align-[-2px]" aria-hidden="true"/> <strong className="text-brand">{item.fareVerifiedAt ? item.fare : 'السعر الحالي غير موثق — راجع موقع الشركة'}</strong></span>
-            <span>{item.scheduleVerifiedAt?'الموعد المسجّل':'موعد غير مؤكد (اتأكد من الشركة)'}: {item.schedule||'راجع الشركة'}</span>
+            <span data-testid="intercity-schedule">{scheduleLine(item)}</span>
             {routePriceLabel(item)&&<span data-testid="route-start-price" className="w-full font-bold text-amber-800 dark:text-amber-200">{routePriceLabel(item)}</span>}
             {item.duration&&<span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true"/>{item.duration}</span>}
             {item.unconfirmed&&<span data-testid="intercity-unconfirmed" className="text-amber-800 dark:text-amber-200">بيانات الخط غير مؤكدة رسمياً — اتأكد من الشركة قبل التحرك.</span>}

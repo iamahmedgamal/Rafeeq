@@ -3192,7 +3192,8 @@
     }
    ],
    "fallback": false,
-   "numbersOnly": true
+   "numbersOnly": true,
+   "screenKept": "الأرقام منشورة على صفحة الجهة، ومفيش سطور مستندات ليها في الخريطة؛ السطور اللي على الشاشة بتفضل زي ما هي"
   },
   "real-estate-tax": {
    "page": {
@@ -3209,7 +3210,8 @@
     }
    ],
    "fallback": false,
-   "noPublishedPage": true
+   "noPublishedPage": true,
+   "screenKept": "مفيش صفحة منشورة للخدمة؛ الجملة في note والسطور اللي على الشاشة بتفضل زي ما هي"
   },
   "power-bill-installment": {
    "page": {
@@ -3302,7 +3304,8 @@
     }
    ],
    "fallback": false,
-   "noPublishedPage": true
+   "noPublishedPage": true,
+   "screenKept": "مفيش صفحة منشورة للخدمة؛ الجملة في note والسطور اللي على الشاشة بتفضل زي ما هي"
   },
   "electricity-tariff": {
    "page": {
@@ -3329,7 +3332,8 @@
     }
    ],
    "fallback": false,
-   "numbersOnly": true
+   "numbersOnly": true,
+   "screenKept": "الأرقام منشورة على صفحة الجهة، ومفيش سطور مستندات ليها في الخريطة؛ السطور اللي على الشاشة بتفضل زي ما هي"
   },
   "water-tariff": {
    "page": {
@@ -3356,7 +3360,8 @@
     }
    ],
    "fallback": false,
-   "numbersOnly": true
+   "numbersOnly": true,
+   "screenKept": "الأرقام منشورة على صفحة الجهة، ومفيش سطور مستندات ليها في الخريطة؛ السطور اللي على الشاشة بتفضل زي ما هي"
   },
   "fuel-prices": {
    "page": {
@@ -3378,7 +3383,8 @@
     }
    ],
    "fallback": false,
-   "numbersOnly": true
+   "numbersOnly": true,
+   "screenKept": "الأرقام منشورة على صفحة الجهة، ومفيش سطور مستندات ليها في الخريطة؛ السطور اللي على الشاشة بتفضل زي ما هي"
   },
   "marriage-health-cert": {
    "page": {
@@ -3400,7 +3406,8 @@
     }
    ],
    "fallback": false,
-   "noPublishedPage": true
+   "noPublishedPage": true,
+   "screenKept": "مفيش صفحة منشورة للخدمة؛ الجملة في note والسطور اللي على الشاشة بتفضل زي ما هي"
   },
   "post-services": {
    "page": {
@@ -3638,7 +3645,8 @@
     }
    ],
    "fallback": false,
-   "numbersOnly": true
+   "numbersOnly": true,
+   "screenKept": "الأرقام منشورة على صفحة الجهة، ومفيش سطور مستندات ليها في الخريطة؛ السطور اللي على الشاشة بتفضل زي ما هي"
   },
   "poison-centers": {
    "page": {
@@ -4930,7 +4938,10 @@
    },
    "kept": [],
    "removed": [],
-   "fallback": false
+   "fallback": false,
+   "pageSaysNoDocuments": true,
+   "pageWording": "لا يوجد.",
+   "screenKept": "صفحة الخدمة بتقول في قسم المستندات المطلوبة: لا يوجد. — فمفيش سطور مستندات تتسجل"
   },
   "dg-446c7c53": {
    "page": {
@@ -5050,7 +5061,10 @@
    },
    "kept": [],
    "removed": [],
-   "fallback": false
+   "fallback": false,
+   "pageSaysNoDocuments": true,
+   "pageWording": "لا يوجد",
+   "screenKept": "صفحة الخدمة بتقول في قسم المستندات المطلوبة: لا يوجد — فمفيش سطور مستندات تتسجل"
   },
   "dg-0aa92537": {
    "page": {
@@ -5896,7 +5910,9 @@
    },
    "kept": [],
    "removed": [],
-   "fallback": false
+   "fallback": false,
+   "pageGone": true,
+   "pageGoneNote": "الصفحة اللي السجل بيشير ليها رجّعت 404 النهاردة (8/12)"
   },
   "dg-1bd80d68": {
    "page": {
@@ -5906,7 +5922,10 @@
    },
    "kept": [],
    "removed": [],
-   "fallback": false
+   "fallback": false,
+   "pageSaysNoDocuments": true,
+   "pageWording": "لا يوجد",
+   "screenKept": "صفحة الخدمة بتقول في قسم المستندات المطلوبة: لا يوجد — فمفيش سطور مستندات تتسجل"
   },
   "dg-9c79a761": {
    "page": {
@@ -5949,7 +5968,10 @@
    },
    "kept": [],
    "removed": [],
-   "fallback": false
+   "fallback": false,
+   "pageSaysNoDocuments": true,
+   "pageWording": "لا يوجد",
+   "screenKept": "صفحة الخدمة بتقول في قسم المستندات المطلوبة: لا يوجد — فمفيش سطور مستندات تتسجل"
   },
   "dg-55a7e264": {
    "page": {
@@ -5959,7 +5981,10 @@
    },
    "kept": [],
    "removed": [],
-   "fallback": false
+   "fallback": false,
+   "pageSaysNoDocuments": true,
+   "pageWording": "لا يوجد",
+   "screenKept": "صفحة الخدمة بتقول في قسم المستندات المطلوبة: لا يوجد — فمفيش سطور مستندات تتسجل"
   },
   "dg-d586f7cd": {
    "page": {
@@ -6252,7 +6277,10 @@
    },
    "kept": [],
    "removed": [],
-   "fallback": false
+   "fallback": false,
+   "pageSaysNoDocuments": true,
+   "pageWording": "لا يوجد",
+   "screenKept": "صفحة الخدمة بتقول في قسم المستندات المطلوبة: لا يوجد — فمفيش سطور مستندات تتسجل"
   },
   "dg-33434c39": {
    "page": {

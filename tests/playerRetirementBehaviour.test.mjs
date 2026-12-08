@@ -1,10 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { jdk } from './helpers/jdk.mjs'
 
 // A hand-over replaces the playing MediaPlayer with the next one, and the outgoing player is released a moment
 // later. That release used to be a bare postDelayed, and a pause or a stop inside those 600 ms cleared every
@@ -12,23 +13,6 @@ import { fileURLToPath } from 'node:url'
 // first, the timer or a teardown, the player is released exactly once.
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-
-function jdk() {
-  const candidates = [
-    process.env.JAVAC,
-    process.env.JAVA_HOME ? join(process.env.JAVA_HOME, 'bin', 'javac') : null,
-    'javac'
-  ].filter(Boolean)
-  for (const javac of candidates) {
-    try {
-      execFileSync(javac, ['-version'], { stdio: 'ignore' })
-      const java = javac.includes('/') ? join(dirname(javac), 'java') : 'java'
-      if (javac.includes('/') && !existsSync(java)) continue
-      return { javac, java }
-    } catch {}
-  }
-  return null
-}
 
 test('a replaced player is released exactly once, by the timer or by the teardown', (t) => {
   const tools = jdk()

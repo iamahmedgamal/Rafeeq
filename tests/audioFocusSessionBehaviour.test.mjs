@@ -1,33 +1,17 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { jdk } from './helpers/jdk.mjs'
 
 // A recitation moves from one ayah to the next inside one listening session. Taking audio focus again for every
 // track released it first, so another app could resume for a moment and be paused again, and if that app took focus
 // in the gap our request was refused and the recitation ended. This runs the rule that replaced it.
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-
-function jdk() {
-  const candidates = [
-    process.env.JAVAC,
-    process.env.JAVA_HOME ? join(process.env.JAVA_HOME, 'bin', 'javac') : null,
-    'javac'
-  ].filter(Boolean)
-  for (const javac of candidates) {
-    try {
-      execFileSync(javac, ['-version'], { stdio: 'ignore' })
-      const java = javac.includes('/') ? join(dirname(javac), 'java') : 'java'
-      if (javac.includes('/') && !existsSync(java)) continue
-      return { javac, java }
-    } catch {}
-  }
-  return null
-}
 
 test('one listening session takes audio focus once, and a refusal cannot end it', (t) => {
   const tools = jdk()

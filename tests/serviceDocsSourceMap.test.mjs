@@ -10,12 +10,15 @@ const map = JSON.parse(fs.readFileSync(new URL('../src/data/serviceSourceMap.jso
 const MAP = map.services
 const docsOf = row => (row.docs || []).map(d => (d && typeof d === 'object' ? String(d.text || '') : String(d)))
 const keptOf = id => MAP[id].kept.slice().sort((a, b) => a.n - b.n).map(k => k.text)
-const reconciled = id => {
+// A service the map settles without lines - numbers published with no document list, or no published page at all -
+// keeps the lines it has on screen, by decision, and the map carries the reason for it.
+const onMap = id => {
   const row = BUILTIN.find(r => r.id === id)
   if (!row) return false
   const kept = keptOf(id), docs = docsOf(row)
   return kept.length > 0 && kept.length === docs.length && kept.every(t => docs.includes(t))
 }
+const reconciled = id => Boolean(MAP[id].screenKept) || onMap(id)
 
 test('every mapped line names the page that prints it, and the page carries a read date', () => {
   for (const [id, entry] of Object.entries(MAP)) {
@@ -36,7 +39,7 @@ test('every mapped line names the page that prints it, and the page carries a re
 })
 
 test('a reconciled service shows only mapped lines, and none of the lines the map removed', () => {
-  const done = Object.keys(MAP).filter(reconciled)
+  const done = Object.keys(MAP).filter(onMap)
   assert.ok(done.length > 0, 'no service is reconciled with the map')
   for (const id of done) {
     const row = BUILTIN.find(r => r.id === id)
@@ -51,10 +54,6 @@ test('a reconciled service shows only mapped lines, and none of the lines the ma
 // document lines all come from the map, and the count below is the acknowledgement that it happened.
 test('the services still waiting for the map are the ones listed, and the list only shrinks', () => {
   const waiting = Object.keys(MAP).filter(id => !reconciled(id)).sort()
-  assert.equal(waiting.length, 20, 'the number of services waiting for the map changed: ' + waiting.join(', '))
-  assert.deepEqual(waiting, [
-    'car-poa', 'dg-1bd80d68', 'dg-36cd89bc', 'dg-3dc64d7b', 'dg-426679d0', 'dg-55a7e264', 'dg-5dc26a2a', 'dg-df0bbf4f',
-    'commercial-reg', 'electricity-tariff', 'fuel-prices', 'income-tax', 'integrated-card', 'marriage-health-cert',
-    'real-estate-tax', 'skill-measure-cert', 'social-insurance-limits', 'traffic-fines', 'water-meter-install', 'water-tariff'
-  ].sort())
+  assert.equal(waiting.length, 6, 'the number of services waiting for the map changed: ' + waiting.join(', '))
+  assert.deepEqual(waiting, ['car-poa', 'commercial-reg', 'dg-5dc26a2a', 'integrated-card', 'skill-measure-cert', 'traffic-fines'].sort())
 })
