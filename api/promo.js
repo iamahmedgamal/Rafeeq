@@ -16,9 +16,9 @@ import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUp
 // and a long code is a decision, not a keystroke: anything past the cap needs the owner to confirm it explicitly.
 export const PROMO_MAX_DAYS = 90
 
-export function promoDaysGuard(days, ownerConfirmed) {
-  if (!Number.isInteger(days) || days < 1 || days > 365) return 'مدة الكود لازم تكون بين 1 و365 يوم.'
-  if (days > PROMO_MAX_DAYS && ownerConfirmed !== true) return `أقصى مدة كود من غير تأكيد إضافي ${PROMO_MAX_DAYS} يوم. الكود الأطول محتاج تأكيد المالك صريح.`
+export function promoDaysGuard(days, ownerConfirmed, what = 'الكود') {
+  if (!Number.isInteger(days) || days < 1 || days > 365) return 'المدة لازم تكون بين 1 و365 يوم.'
+  if (days > PROMO_MAX_DAYS && ownerConfirmed !== true) return `أقصى مدة ${what} من غير تأكيد إضافي ${PROMO_MAX_DAYS} يوم. الأطول محتاج تأكيد المالك صريح.`
   return ''
 }
 
@@ -377,7 +377,10 @@ export default async function handler(req, res) {
       const { uid, addDays, days } = req.body
       const daysNum = Number(addDays ?? days ?? 30)
       if (!isSafeId(uid)) return res.status(400).json({ error: 'uid مطلوب' })
-      if (!Number.isInteger(daysNum) || daysNum < 1 || daysNum > 365) return res.status(400).json({ error: 'عدد الأيام يجب أن يكون بين 1 و 365' })
+      // The same ceiling covers an extension: handing out 365 days in one click is the same decision as minting a
+      // long code, and it lands on one account instead of a list.
+      const extendError = promoDaysGuard(daysNum, req.body?.ownerConfirmedLong, 'التمديد')
+      if (extendError) return res.status(400).json({ error: extendError, maxDays: PROMO_MAX_DAYS })
       const subRes = await fetch(`${base}/subscriptions/${encodeURIComponent(uid)}`, { headers: fsHeaders })
       if (!subRes.ok && subRes.status !== 404) return res.status(503).json({ error: 'تعذر قراءة الاشتراك' })
       const raw = subRes.ok ? await subRes.json() : null

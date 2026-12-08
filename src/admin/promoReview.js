@@ -13,5 +13,5 @@ export function promoCreateReview({codes,packageName,durationDays,maxUses,expire
 export function promoExtendReview(uid,days){
  uid=String(uid||'').trim();days=Number(days)
  if(!uid||uid.length>128||!/^[A-Za-z0-9_-]+$/.test(uid)||!Number.isInteger(days)||days<1||days>365)throw Error('اكتب UID صحيح وأيام من1لـ365.')
- return {action:'admin_extend',uid,addDays:days}
+ return {action:'admin_extend',uid,addDays:days,long:days>PROMO_MAX_DAYS}
 }
