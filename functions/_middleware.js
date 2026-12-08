@@ -62,6 +62,7 @@ const PAGE_ROUTES = new Set([
   "/install",
   "/licences",
   "/terms",
+  "/support",
   // Unlinked design preview (three app screens). Not a site page: no nav, no sitemap entry.
   "/preview/screens",
 ]);

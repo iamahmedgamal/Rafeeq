@@ -2,6 +2,8 @@ import {isValidHttpsUrl} from '../utils/dataValidation'
 import { TRIP_LOG_LIMIT, appendTripLog, tripLogTotal } from '../utils/tripLog'
 import EnrDatedSamples from './EnrDatedSamples'
 import RailJourneyFinder from './RailJourneyFinder'
+import {LINE_INK,focusPan,routeOnMap} from '../utils/metroMapDraw'
+import {METRO_MAP_SIZE} from '../data/metroMapPixels'
 import TransportPrices from './TransportPrices'
 import { mergeBusCatalog } from '../utils/busCatalog'
 import { mergeById } from '../utils/refMerge'
@@ -157,6 +159,10 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const [metroMapOpen,setMetroMapOpen]=useState(false)
   const [metroZoom,setMetroZoom]=useState(1)
   const [metroPan,setMetroPan]=useState({x:0,y:0})
+  // The map is drawn at a measured size so the overlay's own coordinates land on the drawing's markers.
+  const [mapBox,setMapBox]=useState(null)
+  const mapFrameRef=useRef(null)
+  const mapFocusPending=useRef(false)
   const [touchState,setTouchState]=useState(null)
   const [hubCity,setHubCity]=useState(ALL)
   // The Delta's unit is the centre: a governorate chip can hold 28 terminals across 16 centres, so the
@@ -203,6 +209,23 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     if(metroZoom>1){setMetroZoom(1);setMetroPan({x:0,y:0})}else setMetroZoom(2.5)
   }
   const metroMapRef=useModal(metroMapOpen,()=>setMetroMapOpen(false))
+  // Opening the map on the boarding station: the frame is measured first, because the overlay's pixel positions
+  // are meaningless until we know how large the drawing is on this screen.
+  const openMetroMap=()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;mapFocusPending.current=true;setMetroMapOpen(true)}
+  useEffect(()=>{
+    if(!metroMapOpen||!mapFrameRef.current)return
+    const rect=mapFrameRef.current.getBoundingClientRect()
+    const fit=Math.min(rect.width/METRO_MAP_SIZE.width,rect.height/METRO_MAP_SIZE.height)
+    if(fit>0)setMapBox({width:Math.round(METRO_MAP_SIZE.width*fit),height:Math.round(METRO_MAP_SIZE.height*fit)})
+  },[metroMapOpen])
+  useEffect(()=>{
+    if(!metroMapOpen||!mapBox||!mapFocusPending.current)return
+    mapFocusPending.current=false
+    const board=mapRoute?.board
+    if(!board?.pixel)return
+    setMetroZoom(2.5)
+    setMetroPan(focusPan(board.station,{width:mapBox.width,height:mapBox.height,zoom:2.5}))
+  },[metroMapOpen,mapBox,mapRoute])
   const [stQ,setStQ]=useState('')
   const [stLine,setStLine]=useState('all')
   const [saved,setSaved]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_metro_saved')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
@@ -240,6 +263,9 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   })
 
   const route=fromSt&&toSt&&fromSt!==toSt?solveMetroRoute(fromSt,toSt,incLine4):null
+  // What the drawing can honestly carry for this route: segments only between markers that exist, and a list of
+  // the stations it cannot place so the map can say so instead of quietly drawing a shorter line.
+  const mapRoute=route?routeOnMap(route.steps):null
   const brtSolved=solveBrtRoute(brtFrom,brtTo)
   const lrtSolved=solveLrtOrMonorailRoute(lrtNet,lrtFrom,lrtTo)
 
@@ -372,11 +398,11 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
           <span className="rounded-xl bg-brand/10 px-3 py-1 text-xs font-bold text-brand-ink">{metroMapSlide?'إخفاء الخريطة ▲':'عرض الخريطة ▼'}</span>
         </button>
         {metroMapSlide&&<div className="space-y-2 pt-1">
-          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="block w-full overflow-hidden rounded-2xl border border-line dark:border-night-line">
+          <button type="button" onClick={openMetroMap} className="block w-full overflow-hidden rounded-2xl border border-line dark:border-night-line">
             {/* Provenance: this map image is user-supplied, not from the Cairo Metro authority. */}
             <img src="/cairo-metro-map-2024.jpg" alt="خريطة مترو القاهرة" className="w-full max-h-64 object-cover object-top"/>
           </button>
-          <button type="button" onClick={()=>{setMetroZoom(1);setMetroPan({x:0,y:0});setTouchState(null);window.__rfqMetroTap=0;setMetroMapOpen(true)}} className="w-full rounded-xl bg-paper py-1.5 text-xs font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة <Search size={12} className="inline-block" aria-hidden="true"/></button>
+          <button type="button" onClick={openMetroMap} className="w-full rounded-xl bg-paper py-1.5 text-xs font-bold text-brand dark:bg-night">اضغط على الخريطة للتكبير ملء الشاشة <Search size={12} className="inline-block" aria-hidden="true"/></button>
         </div>}
       </div>
       <div className="grid grid-cols-3 gap-1.5">
@@ -834,15 +860,29 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         }}
         style={{touchAction:'none'}}
         className="flex-1 min-h-0 overflow-hidden rounded-2xl bg-white/5 flex items-center justify-center relative"
+        ref={mapFrameRef}
       >
-        <img
-          src="/cairo-metro-map-hires.png"
-          alt="خريطة مترو القاهرة"
-          draggable={false}
-          style={{transform:`translate3d(${metroPan.x}px, ${metroPan.y}px, 0) scale(${metroZoom})`,transformOrigin:'center center'}}
-          className="max-h-full max-w-full object-contain transition-transform duration-75"
-        />
+        <div
+          style={{width:mapBox?mapBox.width:undefined,height:mapBox?mapBox.height:undefined,transform:`translate3d(${metroPan.x}px, ${metroPan.y}px, 0) scale(${metroZoom})`,transformOrigin:'center center'}}
+          className="relative transition-transform duration-75"
+        >
+          <img
+            src="/cairo-metro-map-hires.png"
+            alt="خريطة مترو القاهرة"
+            draggable={false}
+            className="block h-full w-full object-contain"
+          />
+          {mapRoute&&mapBox&&<svg viewBox={`0 0 ${METRO_MAP_SIZE.width} ${METRO_MAP_SIZE.height}`} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+            {mapRoute.segments.map((segment,index)=><line key={index} x1={segment.from.x} y1={segment.from.y} x2={segment.to.x} y2={segment.to.y} stroke={LINE_INK[segment.line]||'#111827'} strokeWidth={14} strokeLinecap="round" opacity={0.85}/>)}
+            {mapRoute.board?.pixel&&<circle cx={mapRoute.board.pixel.x} cy={mapRoute.board.pixel.y} r={30} fill="#ffffff" stroke="#0a7d4f" strokeWidth={12}/>}
+            {mapRoute.alight?.pixel&&<circle cx={mapRoute.alight.pixel.x} cy={mapRoute.alight.pixel.y} r={30} fill="#ffffff" stroke="#b4232a" strokeWidth={12}/>}
+          </svg>}
+        </div>
       </div>
+      {/* Three sentences, each printed only when it is true of this drawing and this route. */}
+      <p data-testid="metro-map-provenance" className="pt-2 text-center text-xs leading-5 text-white/70">الخريطة اللي تحت مرسومة ومرفوعة من المستخدم، مش صادرة من مشغّل المترو.</p>
+      {mapRoute&&mapRoute.missing.length>0&&<p data-testid="metro-map-unmarked" className="text-center text-xs leading-5 text-amber-300">الرسمة مش بتحدد كل المحطات، فالمسار مرسوم على المحطات اللي عليها علامة بس.</p>}
+      {mapRoute&&mapRoute.line4&&<p data-testid="metro-map-line4" className="text-center text-xs leading-5 text-amber-300">الرسمة دي مش فيها الخط الرابع.</p>}
     </div>,document.body)}
     <p data-testid="transit-source-line" className="mt-4 text-center text-xs leading-5 text-slate-600 dark:text-slate-400">مصادر البيانات: {SOURCE_LINE_BY_TAB[sub]}. الأسعار والمواعيد قد تتغير، راجع الجهة الرسمية.</p>
     {sub==='trains'&&<details className="mt-2 px-2 text-xs leading-6 text-slate-500 dark:text-slate-400"><summary className="cursor-pointer font-bold">عن المصدر</summary><p className="mt-1">الأسعار والمواعيد في قائمة القطارات دي نتائج بحث مسجلة من موقع حجز السكة الحديد الرسمي، مش جدول دائم ولا سعر حالي ولا تأكيد مقاعد. أما عدد المقاعد فمش مسجل هنا: بيتقرأ من نفس الموقع لحظة ما تطلبه، ومكتوب جنبه وقت القراءة. اختلاف النتائج بين يومين أو غياب رقم مش دليل إن خدمة اتلغت. كل الأسعار بالجنيه، لاتجاه واحد وبدون الخدمات الإضافية.</p></details>}

@@ -3,9 +3,16 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 test('both metro map entry paths reset previous pan, zoom and touch state',()=>{
  const source=readFileSync('src/components/Transit.jsx','utf8')
- const opens=[...source.matchAll(/onClick=\{\(\)=>\{([^}]*\{x:0,y:0\}[^;]*;[^}]*)setMetroMapOpen\(true\)\}\}/g)]
+ // Both entry points now call one opener, so the reset is asserted once on the opener and the two call sites are
+ // asserted to exist. The guarantee is the same: opening the map never inherits an old pan, zoom or touch state.
+ const opens=[...source.matchAll(/onClick=\{openMetroMap\}/g)]
  assert.equal(opens.length,2)
- for(const [entry]of opens){assert.match(entry,/setMetroZoom\(1\)/);assert.match(entry,/setMetroPan\(\{x:0,y:0\}\)/);assert.match(entry,/setTouchState\(null\)/);assert.match(entry,/__rfqMetroTap=0/)}
+ const opener=/const openMetroMap=\(\)=>\{([^\n]*)\}/.exec(source)
+ assert.ok(opener,'openMetroMap is defined')
+ assert.match(opener[1],/setMetroZoom\(1\)/)
+ assert.match(opener[1],/setMetroPan\(\{x:0,y:0\}\)/)
+ assert.match(opener[1],/setTouchState\(null\)/)
+ assert.match(opener[1],/__rfqMetroTap=0/)
 })
 test('metro fullscreen controls retain a 44px minimum touch target',()=>{
  const source=readFileSync('src/components/Transit.jsx','utf8').split('{metroMapOpen&&createPortal')[1].split('onDoubleClick={toggleMetroZoom}')[0]

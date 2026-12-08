@@ -8,7 +8,7 @@ test('every generated public page route is allowed by the Pages middleware (no v
   const services = fs.readdirSync('public/services', { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(`public/services/${d.name}/index.html`)).map(d => d.name)
   assert.ok(services.length > 0)
   for (const id of services) assert.ok(listed.has(id), 'missing service page in middleware: ' + id)
-  for (const top of ['about', 'help', 'schools', 'services', 'transit']) if (fs.existsSync(`public/${top}/index.html`)) assert.ok(listed.has('/' + top), 'missing /' + top)
+  for (const top of ['about', 'help', 'schools', 'services', 'support', 'transit']) if (fs.existsSync(`public/${top}/index.html`)) assert.ok(listed.has('/' + top), 'missing /' + top)
   for (const page of ['/privacy', '/privacy-play', '/privacy-play-en', '/delete-account', '/delete-account-play', '/official-sources-play', '/licences']) assert.ok(listed.has(page), page)
 })
 // 8 Dec: the schools pages are generated per governorate by scripts/gen-seo.mjs. A page that exists in public/
