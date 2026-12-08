@@ -95,6 +95,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -119,6 +120,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -143,6 +145,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -191,6 +194,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -216,6 +220,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -240,6 +245,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -264,6 +270,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -288,6 +295,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -425,6 +433,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -487,6 +496,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -509,6 +519,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -531,6 +542,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -774,6 +786,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -939,6 +952,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -961,6 +975,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -983,6 +998,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -1216,6 +1232,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -1554,6 +1571,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -1580,6 +1598,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -1790,6 +1809,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -1842,6 +1862,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
@@ -1873,6 +1894,7 @@ export const NEW_VISA_RECORDS = [
     "costs": [
      {
       "label": "الرسوم",
+      "unknown": true,
       "amount": "مش مؤكدة عندنا من مصدر رسمي مقروء؛ اتأكد من الجهة الرسمية قبل الدفع."
      }
     ],
