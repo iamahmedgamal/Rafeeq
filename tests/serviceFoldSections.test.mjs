@@ -50,3 +50,42 @@ test('the share buttons close the page', () => {
   assert.ok(share > app.indexOf('data-testid="service-official-links"'), 'share comes after the official links')
   assert.ok(share > app.indexOf('data-testid="service-source-row"'), 'share comes after the source block')
 })
+
+// The card above the folds had grown a second job: four prerequisite blocks stacked between the papers and
+// the steps, a trip button sitting loose next to the offices, and the same online sentence printed twice in
+// the المصادر fold. Fewer elements, one next step, and the same fold rule. Ahmed, 8 Dec.
+
+test('the prerequisites fold instead of stacking above the steps', () => {
+  const deps = tagAt('service-docs-deps')
+  const open = app.indexOf('>', deps.at)
+  assert.ok(!app.slice(deps.open, open).includes(' open'), 'closed by default: the papers are the action, the prerequisites are reference')
+  const inside = app.slice(deps.at, app.indexOf('</details>', deps.at))
+  assert.ok(inside.includes('depRows.map'), 'every prerequisite row still renders inside the fold')
+  assert.ok(inside.includes('goSvc(d.id)'), 'and every row still opens its service')
+  assert.ok(inside.includes('افتحها'), 'with the label it had before')
+  assert.ok(inside.includes('depRows.length'), 'the summary counts them, so the fold says how much is inside')
+})
+
+test('one office action: the trip button sits with the offices it applies to', () => {
+  const places = tagAt('service-places-fold')
+  const inside = app.slice(places.at, app.indexOf('</details>', places.at))
+  assert.ok(inside.includes('{tripBtn}'), 'the trip button is inside the offices fold')
+  assert.ok(app.includes('{!hasNearbyBlock(cur.id,appContent.items)&&tripBtn}'), 'and stays on the card when there is no offices fold to hold it')
+  assert.equal(app.split("'ضيف لمشاويري'").length - 1, 1, 'the button label is written once, so the card cannot show two trip buttons')
+})
+
+test('the next step after the steps is one filled button', () => {
+  const cta = app.indexOf('data-testid="service-nearest-office"')
+  assert.ok(cta > app.indexOf('aria-label="الخطوات"'), 'the one next step comes after the steps')
+  const clsAt = app.indexOf('className="', cta)
+  const cls = app.slice(clsAt, app.indexOf('"', clsAt + 11))
+  assert.match(cls, /(^|\s)bg-brand(\s|$)/, 'and carries the filled brand style, not the outline the folds wear')
+  assert.ok(!cls.includes('bg-brand/'), 'not the tinted outline the folds use')
+})
+
+test('the online line shows once: the sources fold does not repeat what the card already prints', () => {
+  const at = app.indexOf('const sn=[')
+  assert.ok(at > 0, 'the sources fold still builds its extra lines')
+  const line = app.slice(at, app.indexOf('\n', at))
+  assert.ok(line.includes('!tplHas'), 'the fold keeps the online line only when the card did not print it above')
+})

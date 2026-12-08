@@ -261,6 +261,7 @@ function Services({initialId,onClearInitial,remoteCfg={},onOpenCommunity,lang='a
     const office=(v&&v.office)||cur.office||(cur.checkedAt?'راجع أقرب مكتب في الدليل':cur.source)||'راجع أقرب مكتب في الدليل'
     // Every citation the papers carry lives in the one «المصادر» fold, so no paper row shows a source of its own.
     const docCites=ds.map((d,i)=>({key:dk(cur,v,i),nm:docText(d),srcs:docSources(d,cur.id)})).filter(r=>r.srcs.length)
+    const tripBtn=<button type="button" onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
     return <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <div className="w-full text-center">
@@ -363,7 +364,7 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
                   </button>
                 </li>)}
               </ul>
-              {depRows.length>0&&<div data-testid="service-docs-deps" className="space-y-1 rounded-xl bg-paper px-3 py-2 dark:bg-night">{depRows.map(d=><div key={d.id} className="flex items-center justify-between gap-2"><span className="text-xs font-medium leading-5 text-slate-600 dark:text-slate-300">محتاج {d.name}؟ اعملها الأول</span><button type="button" onClick={()=>goSvc(d.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">افتحها</button></div>)}</div>}
+              {depRows.length>0&&<details data-testid="service-docs-deps" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">محتاج ورق تاني الأول؟ ({depRows.length})</summary><div className="mt-2 space-y-1">{depRows.map(d=><div key={d.id} className="flex items-center justify-between gap-2"><span className="text-xs font-medium leading-5 text-slate-600 dark:text-slate-300">محتاج {d.name}؟ اعملها الأول</span><button type="button" onClick={()=>goSvc(d.id)} className="shrink-0 rounded-lg bg-brand/10 px-2 py-1 text-xs font-bold text-brand-ink dark:text-mint">افتحها</button></div>)}</div></details>}
             </section>})()}
 
           {!ds.length&&<p data-testid="docs-not-published" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{docsNotice(cur,v)}</p>}
@@ -371,16 +372,16 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
          {visibleNote(cur)&&<details data-testid="service-conditions" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">الشروط والتفاصيل من الجهة</summary><p className="mt-2 rounded-2xl bg-paper p-3 text-xs leading-6 text-nile dark:bg-night dark:text-mint"><ClampText text={visibleNote(cur)}/></p></details>}
 
 
-          {hasNearbyBlock(cur.id,appContent.items)&&<button type="button" data-testid="service-nearest-office" onClick={()=>{const d=document.getElementById('svc-places-fold');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}}} className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-brand/40 bg-brand/10 px-3 py-2 text-xs font-bold text-brand-ink dark:text-mint">أقرب مكتب ليا</button>}
-          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" id="svc-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang}/><OfficesDirectory id={cur.id} lang={lang}/></div></details>}
-          <button onClick={()=>toggleTrip(cur,v)} className={'rounded-xl px-4 py-2 text-xs font-bold '+(inTrip(cur,v)?'bg-slate-100 text-nile dark:bg-slate-700 dark:text-white':'border border-brand/40 bg-brand/10 text-brand')}>{inTrip(cur,v)?'شيل من مشاويري ✓':'ضيف لمشاويري'}</button>
+          {hasNearbyBlock(cur.id,appContent.items)&&<button type="button" data-testid="service-nearest-office" onClick={()=>{const d=document.getElementById('svc-places-fold');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}}} className="inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-brand px-3 py-2 text-xs font-bold text-white">أقرب مكتب ليا</button>}
+          {hasNearbyBlock(cur.id,appContent.items)&&<details data-testid="service-places-fold" id="svc-places-fold" className="rounded-xl border border-line px-3 py-2 text-xs dark:border-night-line"><summary className="cursor-pointer select-none font-bold text-nile dark:text-white">المكاتب والخدمات القريبة</summary><div id="svc-places" className="mt-2"><Places id={cur.id} lang={lang}/><OfficesDirectory id={cur.id} lang={lang}/><div className="mt-2">{tripBtn}</div></div></details>}
+          {!hasNearbyBlock(cur.id,appContent.items)&&tripBtn}
           {tripToastEl}
           {(()=>{
             const SN_RE=/مصادر إخبارية|قُرئت|مقروءة|غير مؤرخة|نوفمبر 2026|مش اعتماد|لم نثبت/
             const isSn=t=>String(t).length>140||SN_RE.test(String(t))
             const lines=[v&&v.note,visibleNote(cur)?'':cur.note].flatMap(t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean))
             const onl=v&&v.online!==undefined?v.online:(cur.online?pickLang(cur,'online',lang):'')
-            const sn=[...lines.filter(isSn),...(onl&&isSn(onl)?[String(onl)]:[]),...ds.filter(d=>/^لم نثبت/.test(docText(d)))],keep=lines.filter(l=>!isSn(l))
+            const sn=[...lines.filter(isSn),...(onl&&!tplHas&&isSn(onl)?[String(onl)]:[]),...ds.filter(d=>/^لم نثبت/.test(docText(d)))],keep=lines.filter(l=>!isSn(l))
             const vname=String(v?.name||'')
             const passportFee=cur.id==='passport'||cur.id==='passport-renew'
             const passportSummary=passportFee?feesOf(cur,v).filter(f=>f?.label&&f?.price).map(f=>`${f.label}: ${f.price}`).join('، '):''

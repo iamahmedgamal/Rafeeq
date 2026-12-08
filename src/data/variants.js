@@ -266,10 +266,10 @@ export const VARIANTS = {
   "id": "private",
   "name": "رخصة خاصة لأول مرة",
   "docs": [
-   {"text":"ما يثبت شخصيتك ومحل إقامتك وسنك: البطاقة الشخصية أو العائلية أو بطاقة الرقم القومي أو جواز السفر. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
-   {"text":"أربع صور شمسية، وشهادة دراسية. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
-   {"text":"اللياقة الطبية لرخصة القيادة الخاصة بشهادتين طبيتين. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
-   {"text":"نموذج طلب الحصول على رخصة قيادة، والنجاح في الاختبار الفني. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"}
+   {"text":"ما يثبت شخصيتك ومحل إقامتك وسنك: البطاقة الشخصية أو العائلية أو بطاقة الرقم القومي أو جواز السفر.","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
+   {"text":"أربع صور شمسية، وشهادة دراسية.","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
+   {"text":"اللياقة الطبية لرخصة القيادة الخاصة بشهادتين طبيتين.","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
+   {"text":"نموذج طلب الحصول على رخصة قيادة، والنجاح في الاختبار الفني.","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"}
   ],
   "steps": [
    "راجع مرور محل إقامتك في قبول حالتك والنماذج والمستندات الحالية.",
@@ -341,10 +341,10 @@ export const VARIANTS = {
   "id": "bike",
   "name": "رخصة دراجة نارية",
   "docs": [
-   {"text":"ما يثبت شخصيتك ومحل إقامتك وسنك: البطاقة الشخصية أو العائلية أو بطاقة الرقم القومي أو جواز السفر. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
-   {"text":"أربع صور شمسية، وشهادة دراسية. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
-   {"text":"اللياقة الطبية لرخصة القيادة الخاصة بشهادتين طبيتين. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
-   {"text":"نموذج طلب الحصول على رخصة قيادة، والنجاح في الاختبار الفني. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"}
+   {"text":"ما يثبت شخصيتك ومحل إقامتك وسنك: البطاقة الشخصية أو العائلية أو بطاقة الرقم القومي أو جواز السفر.","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
+   {"text":"أربع صور شمسية، وشهادة دراسية.","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
+   {"text":"اللياقة الطبية لرخصة القيادة الخاصة بشهادتين طبيتين.","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"},
+   {"text":"نموذج طلب الحصول على رخصة قيادة، والنجاح في الاختبار الفني.","citation":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html","citationDate":"2026-12-08"}
   ],
   "steps": [
    "راجع مرور محل إقامتك في قبول حالتك والنماذج والمستندات الحالية.",
@@ -426,9 +426,9 @@ export const VARIANTS = {
   "id": "private",
   "name": "تجديد رخصة خاصة",
   "docs": [
-   {"text":"ما يثبت شخصيتك ومحل إقامتك، وشهادة الوفاء بالغرامات المحكوم بها في المخالفات (في حالة التجديد). (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)","citation":"المرور (الإسكندرية): تجديد رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license11.html","citationDate":"2026-12-08"},
+   {"text":"ما يثبت شخصيتك ومحل إقامتك، وشهادة الوفاء بالغرامات المحكوم بها في المخالفات (في حالة التجديد).","citation":"المرور (الإسكندرية): تجديد رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license11.html","citationDate":"2026-12-08"},
    {"text":"أربع صور شمسية حسب صفحة الاستخراج، وثلاث صور حسب صفحة تجديد رخصة القيادة (العدد بيتختلف بين الصفحتين، فراجع صفحة محافظتك)، واللياقة الطبية بشهادتين طبيتين.","citation":"المرور (الإسكندرية): التجديد ثلاث صور · الاستخراج أربع صور","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license11.html","citationDate":"2026-12-08","citationAlt":{"label":"المرور (الإسكندرية): استخراج رخصة قيادة خاصة أو دراجة نارية — أربع صور","url":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license9.html"}},
-   {"text":"نموذج طلب الحصول على رخصة قيادة، والنجاح في الاختبار الفني، وسداد الرسوم المقررة. (المرور — المستندات المطلوبة (traffic.moi.gov.eg) وقرار وزير الداخلية مادة 248)","citation":"المرور (الإسكندرية): تجديد رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license11.html","citationDate":"2026-12-08"}
+   {"text":"نموذج طلب الحصول على رخصة قيادة، والنجاح في الاختبار الفني، وسداد الرسوم المقررة.","citation":"المرور (الإسكندرية): تجديد رخصة قيادة خاصة أو دراجة نارية","citationUrl":"http://www.alexandria.gov.eg/services/traffic5/traffic_services/license11.html","citationDate":"2026-12-08"}
   ],
   "steps": [
    "راجع مرور محل الإقامة في مستندات التجديد الحالية وجهة الكشف والرسوم.",
