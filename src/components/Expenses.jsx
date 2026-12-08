@@ -148,7 +148,12 @@ export default function Expenses({ focusAdd = false, lang = 'ar' }){
   const remove=id=>{
     if(confirmId!==id){setConfirmId(id);setTimeout(()=>setConfirmId(c=>c===id?'':c),3000);return}
     setConfirmId('')
+    const gone=rows.find(r=>r.id===id)
     persist(rows.filter(r=>r.id!==id))
+    // The account has to learn about the delete too. Without a tombstone the entry stays on the
+    // account, this device reads it as already uploaded, and the next phone that signs in restores an
+    // expense that was deleted. Fire and forget: the delete on this phone already happened.
+    if(gone)import('../utils/syncDeletion.js').then(m=>m.tombstoneNow('expenses',gone)).catch(()=>{})
   }
 
   const changeStartDay=v=>{

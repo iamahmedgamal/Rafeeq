@@ -66,7 +66,7 @@ import {serviceOfficialLinks} from './utils/officialLinks'
 import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,SunMoon,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera, Crown} from 'lucide-react'
 import {IcWallet,IcBag,IcCard,IcAsk,IcBolt,IcPapers,IcTransit,IcWorship,IcFamily,IcVault,IcSchool,IcEmergency,IcGoals,IcAbroad,IcHome,IcProfile} from './components/homeIcons'
 import {loadRefCollection} from './utils/refCache'
-import {runUserDataSync} from './utils/userDataSyncRunner'
+import {runUserDataSync,startUserDataSync} from './utils/userDataSyncRunner'
 import RankInsignia from './components/RankInsignia'
 import RefStatus from './components/RefStatus'
 import {auth,db,enablePush,ensureAuth,log,onForegroundPush,registerNativePushToken,syncUser} from './firebase'
@@ -614,7 +614,10 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   // Signing in carries this device's own records (expenses, budgets, khatma, family, meds) up to the
   // account once a day. Silent by design: it reports through the 'rfq-user-sync' event and never
   // blocks the screen, and an anonymous session is not an account so it never runs at all.
-  useEffect(()=>{if(!au?.uid||au.isAnonymous)return;runUserDataSync({user:au,storage:localStorage,db}).catch(()=>{})},[au?.uid])
+  // The trigger is the app coming back to the screen as well as the account appearing: an Android
+  // WebView can stay in memory for a week, and a phone that never restarted never caught up with the
+  // other device. The daily marker is still what decides whether anything is read.
+  useEffect(()=>{if(!au?.uid||au.isAnonymous)return;return startUserDataSync({user:au,storage:localStorage,db,doc:typeof document==='undefined'?null:document,win:typeof window==='undefined'?null:window})},[au?.uid])
   const saveCommunityProf=async e=>{
     e.preventDefault();if(!au?.email||cBusy)return
     setCBusy(true);setCMsg('')

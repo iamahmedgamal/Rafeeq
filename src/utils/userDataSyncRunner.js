@@ -7,6 +7,7 @@
 
 import { isSyncAccount, syncDeviceData, restoreFromAccount } from './userSyncStore.js'
 import { sizeLimitLine } from './userSync.js'
+import { watchVisibility, isVisible } from './pageVisibility.js'
 
 export const SYNC_RUN_KEY = 'rfq_user_sync_last'
 export const SYNC_DEVICE_KEY = 'rfq_device_id'
@@ -36,7 +37,7 @@ export function shouldRunSync(user, storage, now = Date.now()) {
 
 // Runs the first-sign-in upload and the daily catch-up. Returns the plan so a caller can show it;
 // an anonymous or signed-out device gets ok:false and no writes.
-export async function runUserDataSync({ user, storage, db, api, now = Date.now() }) {
+export async function runUserDataSync({ user, storage, db, api, win = null, now = Date.now() }) {
   if (!isSyncAccount(user)) return { ok: false, reason: 'not-signed-in', written: 0 }
   if (!shouldRunSync(user, storage, now)) return { ok: true, skipped: true, reason: 'recently-run', written: 0 }
   const deviceId = deviceIdFor(storage)
@@ -63,6 +64,10 @@ export async function runUserDataSync({ user, storage, db, api, now = Date.now()
       }
     } catch {}
   }
+  // A screen that is already open read its records when it opened. A record that came down from the
+  // account has to reach that screen now, not on the next launch: signing in on a new phone and then
+  // seeing an empty expenses screen until the app is restarted is the same data, shown as missing.
+  announceRestored(restored.restoredByCollection || {}, win)
   return {
     ...result,
     restoredByCollection: restored.restoredByCollection || {},
@@ -72,3 +77,56 @@ export async function runUserDataSync({ user, storage, db, api, now = Date.now()
   }
 }
 
+// The store events a restore has to ring, one per collection that has a screen listening today. A
+// collection with no listener is left out on purpose: an event nobody hears is noise, and the value
+// of this list is that each name is a real screen's refresh hook.
+export const RESTORED_EVENTS = Object.freeze({
+  expenses: 'rfq-expenses-changed',
+  family: 'rfq_family_changed',
+  meds: 'rfq_family_changed',
+})
+
+export const RESTORED_EVENT = 'rfq-local-data-restored'
+
+// Says which collections the restore wrote, and nudges the screens that hold them. Returns the event
+// names it rang so a caller (or a test) can see what was announced.
+export function announceRestored(restoredByCollection = {}, win = null) {
+  const collections = Object.keys(restoredByCollection || {})
+    .filter((key) => Number(restoredByCollection[key]) > 0)
+  if (!collections.length) return []
+  const names = [...new Set(collections.map((key) => RESTORED_EVENTS[key]).filter(Boolean))]
+  try {
+    if (win && typeof win.dispatchEvent === 'function') {
+      win.dispatchEvent(new CustomEvent(RESTORED_EVENT, { detail: { collections } }))
+      for (const name of names) win.dispatchEvent(new Event(name))
+    }
+  } catch {}
+  return names
+}
+
+// When the device-to-account sync runs, as a live thing rather than one moment.
+//
+// The daily marker is what keeps the free-tier reads down, and it stays the gate. What changes is
+// the trigger: an Android WebView is not a page that is opened and closed, it is a process that can
+// sit in memory for a week. With the mount-only trigger, a phone left open never ran the sync again,
+// so the records another device added never arrived and nothing on the phone said why. Now the check
+// also runs whenever the app comes back to the screen, and the marker decides whether it does any
+// work; a check inside the same day costs nothing because shouldRunSync() answers before a read.
+export function startUserDataSync({ user, storage, db, api, doc = null, win = null, now = Date.now, run = runUserDataSync }) {
+  if (!isSyncAccount(user)) return () => {}
+  let stopped = false
+  let inflight = null
+  const kick = () => {
+    if (stopped) return Promise.resolve(null)
+    if (!shouldRunSync(user, storage, now())) return Promise.resolve(null)
+    if (inflight) return inflight
+    inflight = Promise.resolve()
+      .then(() => run({ user, storage, db, api, win, now: now() }))
+      .catch(() => null)
+      .finally(() => { inflight = null })
+    return inflight
+  }
+  kick()
+  const detach = watchVisibility(doc, () => { if (isVisible(doc)) kick() })
+  return () => { stopped = true; detach() }
+}

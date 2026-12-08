@@ -86,3 +86,25 @@ export function createLiveControlClient(options = {}) {
     reset() { unavailable = false; inflight = null }
   }
 }
+
+// Every reason the app has to look again at a switch it already holds: it came back to the screen,
+// the window took focus (a Capacitor WebView does not always fire the first), the page came out of
+// the back/forward cache, or the phone came back online. That last one is the one that was missing:
+// an app opened with no signal kept the copy it had for the rest of the session, because the only
+// retry was to background the app and return. A check that is still fresh answers from the stored
+// copy without a request, so these can fire freely.
+export function watchLiveControlTriggers({ doc, win, onChange } = {}) {
+  const stops = []
+  const add = (target, type) => {
+    try {
+      if (!target || typeof target.addEventListener !== 'function') return
+      target.addEventListener(type, onChange)
+      stops.push(() => { try { target.removeEventListener(type, onChange) } catch {} })
+    } catch {}
+  }
+  add(doc, 'visibilitychange')
+  add(win, 'focus')
+  add(win, 'pageshow')
+  add(win, 'online')
+  return () => { stops.forEach((stop) => { try { stop() } catch {} }) }
+}

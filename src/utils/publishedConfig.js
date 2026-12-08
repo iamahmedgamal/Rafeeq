@@ -4,7 +4,7 @@ import { db } from '../firebase'
 import { createPublishedConfigSubscriptions } from './publishedConfigSubscriptions'
 import { keepStoredPublication, markRefused, clearRefused, refusedRecently } from './configPublication'
 import { readPackDocument, snapshotOf } from './packDocuments'
-import { createLiveControlClient } from './liveControlClient'
+import { createLiveControlClient, watchLiveControlTriggers } from './liveControlClient'
 import { apiUrl } from './apiBase'
 
 const subscribeConfig=createPublishedConfigSubscriptions({
@@ -70,9 +70,12 @@ export function usePublishedConfig(kind, normalize, withStatus=false) {
         if(result.reason==='unavailable'&&!unsubscribe)unsubscribe=subscribeConfig('liveControl',event=>event.snapshot?apply(event.snapshot):fail(event.error))
       }
       poll()
-      const onVisible=()=>{try{if(document.visibilityState==='visible')poll()}catch{}}
-      try{document.addEventListener('visibilitychange',onVisible)}catch{}
-      return()=>{active=false;stopped=true;clearTimeout(deadline);try{document.removeEventListener('visibilitychange',onVisible)}catch{};if(unsubscribe)unsubscribe()}
+      // Coming back to the screen is the trigger that matters, and so is the phone coming back online:
+      // an app opened with no signal used to keep the copy it had for the rest of the session, because
+      // the only retry was a background-and-return. A check that is still fresh costs no request.
+      const onTrigger=()=>{try{if(document.visibilityState==='hidden')return}catch{}poll()}
+      const detachTriggers=watchLiveControlTriggers({doc:typeof document==='undefined'?null:document,win:typeof window==='undefined'?null:window,onChange:onTrigger})
+      return()=>{active=false;stopped=true;clearTimeout(deadline);detachTriggers();if(unsubscribe)unsubscribe()}
     }
     if(ONE_SHOT_KINDS.includes(kind)){
       if(oneShotFresh(kind)){if(withStatus){clearTimeout(deadline);setStatus('ready')}return()=>{active=false;clearTimeout(deadline)}}
