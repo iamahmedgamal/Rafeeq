@@ -218,14 +218,6 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
     const fit=Math.min(rect.width/METRO_MAP_SIZE.width,rect.height/METRO_MAP_SIZE.height)
     if(fit>0)setMapBox({width:Math.round(METRO_MAP_SIZE.width*fit),height:Math.round(METRO_MAP_SIZE.height*fit)})
   },[metroMapOpen])
-  useEffect(()=>{
-    if(!metroMapOpen||!mapBox||!mapFocusPending.current)return
-    mapFocusPending.current=false
-    const board=mapRoute?.board
-    if(!board?.pixel)return
-    setMetroZoom(2.5)
-    setMetroPan(focusPan(board.station,{width:mapBox.width,height:mapBox.height,zoom:2.5}))
-  },[metroMapOpen,mapBox,mapRoute])
   const [stQ,setStQ]=useState('')
   const [stLine,setStLine]=useState('all')
   const [saved,setSaved]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rfq_metro_saved')||'[]');return Array.isArray(v)?v:[]}catch{return []}})
@@ -266,6 +258,14 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   // What the drawing can honestly carry for this route: segments only between markers that exist, and a list of
   // the stations it cannot place so the map can say so instead of quietly drawing a shorter line.
   const mapRoute=route?routeOnMap(route.steps):null
+  useEffect(()=>{
+    if(!metroMapOpen||!mapBox||!mapFocusPending.current)return
+    mapFocusPending.current=false
+    const board=mapRoute?.board
+    if(!board?.pixel)return
+    setMetroZoom(2.5)
+    setMetroPan(focusPan(board.station,{width:mapBox.width,height:mapBox.height,zoom:2.5}))
+  },[metroMapOpen,mapBox,mapRoute])
   const brtSolved=solveBrtRoute(brtFrom,brtTo)
   const lrtSolved=solveLrtOrMonorailRoute(lrtNet,lrtFrom,lrtTo)
 
