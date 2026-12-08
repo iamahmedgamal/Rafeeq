@@ -258,7 +258,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
             {hijriToday&&<p data-testid="home-hijri-date" className="truncate text-[12px] font-medium text-slate-600 dark:text-slate-400">{hijriToday}</p>}
             {/* The tour's way in, 8 Dec: it was a whole card under the prayer card. It is now a «؟» sitting with
                 the greeting it explains, so the screen stops spending a block on it while the way in stays. */}
-            {tourPending&&<button type="button" data-testid="home-tour-card" onClick={openTour} aria-label={t('tourTitle')} title={t('tourTitle')} className={'rf-tap '+TAP+' grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-brand dark:border-night-line dark:text-mint'}><HelpCircle size={14} aria-hidden="true"/></button>}
+            {tourPending&&<button type="button" data-testid="home-tour-card" onClick={openTour} aria-label={t('tourTitle')} title={t('tourTitle')} className={'rf-home-tour-q rf-tap '+TAP+' grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line text-brand dark:border-night-line dark:text-mint'}><HelpCircle size={14} aria-hidden="true"/></button>}
           </div>
         </div>
         <h2 className="overflow-hidden whitespace-nowrap text-[clamp(15px,5.2vw,18px)] font-extrabold leading-relaxed text-nile dark:text-white">{welcomeTitle}</h2>
@@ -384,20 +384,16 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                   </button>
                 </div>}
               </div>}
-              {showFamily&&<section aria-label="بيتك" className="rounded-[18px] border border-line bg-white p-3.5 dark:border-night-line dark:bg-night-2">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h2 className="text-[15px] font-bold text-nile dark:text-white">بيتك</h2>
-                  <span className="text-[13px] text-slate-500 dark:text-slate-400">{arCount(famList.length,MEMBERS_FORMS)}</span>
-                </div>
-                {famList.length>1&&<div className="mt-2 flex flex-wrap gap-1.5">{famList.map(member=><span key={member.id} className="rounded-full bg-mint-wash px-2.5 py-1 text-xs font-semibold text-nile dark:bg-brand/15 dark:text-mint">{member.name}</span>)}</div>}
-                <div className="mt-2 space-y-1.5 text-xs leading-5 text-slate-600 dark:text-slate-300">
-                  {familySummary.flatMap(({member,vaccine,med,fever,lab})=>[
-                    med&&<p key={member.id+'-med'}>{member.name}: الجرعة المستحقة · {med.name}</p>,
-                    vaccine&&<p key={member.id+'-vaccine'}>{member.name}: تطعيم متأخر · {vaccine.stage.label}</p>,
-                    fever&&<p key={member.id+'-fever'}>{member.name}: آخر حرارة · {fever.temp}°C</p>,
-                    lab&&<p key={member.id+'-lab'}>{member.name}: آخر تحليل · {lab.name}</p>
-                  ].filter(Boolean))}
-                </div>
+              {showFamily&&<section aria-label="بيتك">
+                {/* 8 Dec, from the critique: «بيتك» was a heading, a row of member chips and up to four lines of
+                    summaries. It is one row now - the count, then the two things actually due - and the row opens
+                    the family screen, where every member and every due item still lives. */}
+                <button type="button" onClick={()=>openPortal('family')} className={'rf-tap '+TAP+' flex w-full items-center gap-2 rounded-[18px] border border-line bg-white px-3.5 py-2.5 text-start dark:border-night-line dark:bg-night-2'}>
+                  <span className="shrink-0 text-[13px] font-bold text-nile dark:text-white">بيتك</span>
+                  <span className="shrink-0 text-[12px] font-semibold text-slate-500 dark:text-slate-400">{arCount(famList.length,MEMBERS_FORMS)}</span>
+                  <span className="min-w-0 flex-1 truncate text-[12px] text-slate-600 dark:text-slate-300">{(()=>{const due=familySummary.flatMap(({member,vaccine,med,fever,lab})=>[med&&`${member.name}: ${med.name}`,vaccine&&`${member.name}: ${vaccine.stage.label}`,fever&&`${member.name}: ${fever.temp}°C`,lab&&`${member.name}: ${lab.name}`].filter(Boolean)).slice(0,2);return due.length?due.join(' · '):'مفيش حاجة مستحقة'})()}</span>
+                  <Chev size={16} className="shrink-0 text-brand dark:text-mint"/>
+                </button>
               </section>}
             </>})()
           ):(
