@@ -99,13 +99,22 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
       <h3 className="text-base font-extrabold text-nile dark:text-white">{trEn('نتايج البحث في الدليل المحفوظ', lang)}</h3>
       <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-xl bg-brand px-3 text-sm font-bold text-white">{trEn('الحجز الرسمي', lang)}</a>
     </div>
+    {/* 8 Dec, designer pass: three explanatory paragraphs sat between the fields and the button, and the
+        sample note sat under it, so most of a screen went on caveats before the first result. Not a word is
+        deleted - they live in one fold that opens in place, and the official booking link stays visible. */}
+    <details data-testid="rail-notes-fold" className="rounded-xl border border-line bg-paper px-3 py-2 dark:border-night-line dark:bg-night">
+      <summary className="cursor-pointer text-xs font-bold text-nile dark:text-white">{trEn('مصدر البيانات والملاحظات', lang)}</summary>
+      <div className="mt-1.5 space-y-1.5 text-xs leading-6 text-slate-600 dark:text-slate-300">
+        <p>{trEn('التاريخ ده للحجز بس: النتايج من الدليل المحفوظ ومش بتتفلتر بالتاريخ، وكل نتيجة بتقول متقراة ليوم كام.', lang)}</p>
+        <p>{trEn('القايمة فيها المحطات اللي اتسجلت في العينة بس، مش كل محطات الشبكة.', lang)}</p>
+        <p>{trEn('النتائج من الدليل المحفوظ والمواعيد ممكن تتغير. السعر في كروت القراءة المسجلة تحت، ومفيش سعر تاني على الشاشة.', lang)}</p>
+      </div>
+    </details>
     {loadError && <p role="alert">{trEn('دليل القطارات ما اتحمّلش.', lang)} <button className="underline" type="button" onClick={() => { setLoadError(false); loadIndex().then(setIndex).catch(() => setLoadError(true)) }}>{trEn('جرّب تاني', lang)}</button></p>}
     {!index && !loadError && <p role="status">{trEn('جاري تحميل دليل القطارات…', lang)}</p>}
     {index && <form className="space-y-3" onSubmit={event => { event.preventDefault(); runSearch() }}>
       <label className="space-y-1 text-sm font-bold">{trEn('رقم القطار', lang)}<input className={field} type="search" inputMode="numeric" value={number} onChange={event => setNumber(event.target.value)} placeholder={trEn('مثال 2025', lang)} /></label>
-      <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('التاريخ ده للحجز بس: النتايج من الدليل المحفوظ ومش بتتفلتر بالتاريخ، وكل نتيجة بتقول متقراة ليوم كام.', lang)}</p>
       <button type="submit" className="min-h-11 w-full rounded-xl bg-brand px-3 text-sm font-bold text-white disabled:opacity-50" disabled={pastDate || (!number.trim() && !(from && to))}>{trEn('اعرض القطارات', lang)}</button>
-      <p className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('القايمة فيها المحطات اللي اتسجلت في العينة بس، مش كل محطات الشبكة.', lang)}</p>
       {pastDate && <p role="alert" className="text-sm">{trEn('اختار النهارده أو يوم بعده.', lang)}</p>}
     </form>}
     {search && <>
@@ -115,7 +124,6 @@ export default function RailJourneyFinder({lang = 'ar', from = '', to = '', date
         <p className="my-1 text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('استخدم نفس الاختيارات على بوابة السكة الحديد.', lang)}</p>
         <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-brand underline dark:text-mint">{trEn('شوف المقاعد في الحجز الرسمي', lang)}</a>
       </div>}
-      <p role="status" className="text-xs leading-6 text-slate-600 dark:text-slate-300">{trEn('النتائج من الدليل المحفوظ والمواعيد ممكن تتغير. السعر في كروت القراءة المسجلة تحت، ومفيش سعر تاني على الشاشة.', lang)}</p>
       {pending && <p role="status" className="text-xs text-slate-500 dark:text-slate-400">{trEn('بندور كمان في بقية العينة…', lang)}</p>}
       {matches.length > 0 && <div className="grid grid-cols-2 gap-2">
         <select className={field} aria-label={trEn('نوع القطار', lang)} value={type} onChange={event => { setType(event.target.value); setLimit(12) }}><option value="">{trEn('كل الأنواع', lang)}</option>{types.map(value => <option key={value}>{value}</option>)}</select>
