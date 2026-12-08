@@ -30,11 +30,13 @@ export function readerMapFromServiceQueue(queue) {
 }
 
 // What the reader should do with a snapshot from the service: where to open, and the map to keep following it.
+// `playing` is whether sound is coming out right now: a paused recitation still has a page to open, and the screen
+// must not claim it is playing one.
 export function readerRestoreFromService(state) {
   if (!state || state.source !== 'reader' || !RESTORABLE_STATES.includes(state.state)) return null
   const map = readerMapFromServiceQueue(state.queue)
   if (!map) return null
   const index = Number(state.index)
   const at = Number.isInteger(index) && index >= 0 && index < map.length ? map[index] : map[0]
-  return { map, at, basePage: map[0].page, topPage: map[map.length - 1].page }
+  return { map, at, basePage: map[0].page, topPage: map[map.length - 1].page, playing: state.state === 'playing' || state.state === 'loading' }
 }

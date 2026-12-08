@@ -732,6 +732,11 @@ public class RafeeqAudioService extends Service {
 
   private void resumePlayback() {
     if (preparing || exo != null) return;
+    // Nothing is loaded, so nothing may be resumed. A play request that does not come from the app — a media button,
+    // a headset, a car, the system's media card, audio focus coming back — must never invent a recitation out of the
+    // URL this service still remembers from earlier in the session. Only a queue the page handed over, or a
+    // recitation the system restored after killing the app, can be picked up here.
+    if (queue.isEmpty() && (curUrl == null || curUrl.isEmpty())) return;
     if (player != null) {
       if (requestFocus()) {
         try { player.start(); isPlaying = true; if (liveStream) { holdWifi(); lastPos = -1; frozenChecks = 0; handler.postDelayed(progressWatchdog, 4000); } } catch (Exception ignored) {}

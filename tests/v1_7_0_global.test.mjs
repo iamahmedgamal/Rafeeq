@@ -26,7 +26,10 @@ test('V1.7.0 Mushaf fixes: non-clipping viewBox padding, PNG/SVG MIME separation
   const sampleSvg = '<svg viewBox="0 0 1000 1500"><path d="M0 0"/></svg>'
   const cropped = cropMushafSvg(sampleSvg)
   assert.ok(cropped.includes('viewBox="-18.0 -22.5 1036.0 1545.0"'))
-  assert.ok(cropped.includes('preserveAspectRatio="xMidYMid meet"'))
+  // The crop rewrites the viewBox and nothing else. Adding preserveAspectRatio here is what broke every real
+  // page: the real roots already carry it, a repeated attribute makes the SVG unparseable, and the reader fell
+  // back to the raw CDN file. mushafPageCentred.test.mjs holds the general rule; this is the V1.7.0 sample.
+  assert.ok(!cropped.includes('preserveAspectRatio'))
   assert.equal(isValidMushafSvg('invalid binary png string'), false)
   assert.ok(mushafCacheKeyUrl(2).includes('002.svg?v=170'))
   assert.equal(mushafPngUrl(1), 'https://cdn.islamic.network/quran/images/high-resolution/page001.png')
