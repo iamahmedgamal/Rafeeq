@@ -11,6 +11,8 @@ const closed={
   'vehicle-ownership-transfer':['current-tariff','unit-implementation','online-route','duration','transfer-deadline'],
   'vehicle-data-certificate':['current-tariff','exact-unit','online-route','duration'],
   'vehicle-license-lost':['current-tariff','online-route','duration'],
+  'car-license-renewal':['inspection-requirements','fees','duration'],
+  'vehicle-inspection-renew':['current-tariff','individual-inspection','duration'],
 }
 
 test('every field closed on the 9 Dec reading carries the page and the day it was read',()=>{
@@ -34,7 +36,7 @@ test('no closed field invents a number the page does not publish',()=>{
   for (const [id,fields] of Object.entries(closed)) {
     const svc=BUILTIN.find(s=>s.id===id)
     for (const f of fields) {
-      if (f!=='current-tariff') continue
+      if (f!=='current-tariff'&&f!=='fees') continue
       assert.match(svc.fieldProvenance[f],/مفيش مبلغ منشور|مفيش مبلغ/,`${id}: the tariff answer is «nothing published»`)
       assert.ok(!/جنيه|مليم|ج\.م/.test(svc.fieldProvenance[f]),`${id}: the tariff provenance carries no amount`)
     }
