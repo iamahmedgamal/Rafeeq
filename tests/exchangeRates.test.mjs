@@ -92,7 +92,7 @@ test('FX actual fetch/cache path rejects indefinite fallback and coalesces in-fl
 test('FX display keeps the source time explicit and only rounds at presentation', () => {
   assert.equal(exchangeRateLabel(53.813894), '53.81')
   assert.equal(exchangeRateLabel(null), '—')
-  assert.equal(exchangeUpdatedLabel('invalid'), 'وقت المصدر غير متاح')
+  assert.equal(exchangeUpdatedLabel('invalid'), 'مش مسجل عندنا')
   assert.ok(exchangeUpdatedLabel('Sun, 22 Nov 2026 00:02:32 +0000').includes('02:02'))
   const ui = fs.readFileSync('src/components/Abroad.jsx', 'utf8')
   assert.ok(ui.includes('آخر تغيير في السعر:'))

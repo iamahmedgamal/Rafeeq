@@ -26,7 +26,7 @@ export default function LocalGold({active=true,onData,lang='ar'}){
  return <section aria-label={trEn('أسعار الدهب المحلي', lang)} className="space-y-3 rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2">
   <h3 className="text-sm font-bold text-nile dark:text-white">{trEn('الدهب في السوق المصري', lang)}</h3>
   {loading&&<p role="status">{trEn('جاري قراءة أسعار الدهب…', lang)}</p>}
-  {!loading&&!snapshot&&<p role="status">{trEn('أسعار الدهب المحلي غير متاحة حاليًا.', lang)}</p>}
+  {!loading&&!snapshot&&<p role="status">{trEn('مش قادرين نجيب أسعار الدهب دلوقتي.', lang)}</p>}
   {snapshot&&<>
    {value.lastSuccessMs&&Date.now()-value.lastSuccessMs>2*3600000&&<p role="status" className="text-amber-700 dark:text-amber-300">{trEn('الأسعار ممكن تكون قديمة، بنحاول نحدّث. المعروض آخر بيانات متاحة.', lang)}</p>}
    <p>{trEn('سعر بيع استرشادي للمشتري بالجنيه المصري.', lang)}</p>

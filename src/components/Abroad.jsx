@@ -72,7 +72,7 @@ export default function Abroad({ initialSection = 'currency', initialCountry = '
       </header>
       <div id="travel-panel-visas" role="tabpanel" aria-labelledby="travel-tab-visas" hidden={section!=='visas'}><VisaGuide initialCountry={initialCountry} lang={lang} /></div>
       <div id="travel-panel-currency" role="tabpanel" aria-labelledby="travel-tab-currency" hidden={section!=='currency'} className="space-y-4">
-      {!rates && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2"><p>{ratesLoading ? trEn('جارٍ التحقق من مصدر أسعار العملات…', lang) : trEn('أسعار العملات غير متاحة أو آخر سعر محفوظ أقدم من المسموح. مش هنعرض رقم قديم على إنه حالي.', lang)}</p><button type="button" onClick={refreshRates} disabled={ratesLoading} className="mt-2 rounded-xl border border-softgray px-3 py-1 font-bold text-brand disabled:opacity-50">{trEn('إعادة المحاولة', lang)}</button></div>}
+      {!rates && <div role="status" className="rounded-3xl bg-white p-4 text-xs leading-6 dark:bg-night-2"><p>{ratesLoading ? trEn('جارٍ التحقق من مصدر أسعار العملات…', lang) : trEn('مش قادرين نجيب أسعار العملات دلوقتي، أو آخر سعر محفوظ أقدم من المسموح. مش هنعرض رقم قديم على إنه حالي.', lang)}</p><button type="button" onClick={refreshRates} disabled={ratesLoading} className="mt-2 rounded-xl border border-softgray px-3 py-1 font-bold text-brand disabled:opacity-50">{trEn('إعادة المحاولة', lang)}</button></div>}
       {rates && (
         <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
