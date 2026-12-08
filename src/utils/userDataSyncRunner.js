@@ -59,6 +59,7 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
             removed: restored.removedByCollection || {},
             removedCount: restored.removedCount || 0,
             line: restored.line || null,
+            removedLine: restored.removedLine || null,
             keptOnDevice: result.trimmed || [],
             keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
           },
@@ -83,6 +84,7 @@ export async function runUserDataSync({ user, storage, db, api, win = null, now 
     removedByCollection: restored.removedByCollection || {},
     removedCount: restored.removedCount || 0,
     line: restored.line || null,
+    removedLine: restored.removedLine || null,
     keptOnDeviceLine: sizeLimitLine(result.trimmed || []),
   }
 }

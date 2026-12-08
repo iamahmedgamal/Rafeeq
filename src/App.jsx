@@ -81,6 +81,7 @@ import HomeHub from './components/HomeHub'
 import { SHARE_SITE, buildServiceShareCard, shareTextCard } from './utils/shareCard'
 import GlobalSearch from './components/GlobalSearch'
 import OfflineModeNotice from './components/OfflineModeNotice'
+import SyncNotice from './components/SyncNotice'
 import MushafOfflineBar from './components/MushafOfflineBar'
 import {startMushafAutoWatch} from './utils/mushafOffline'
 import NearestOffice from './components/NearestOffice'
@@ -1710,6 +1711,9 @@ export default function SuperApp({theme,setTheme}){
       </div>}
 
     <OfflineModeNotice lang={lang}/>
+    {/* Said once, only when there is something to say: records came back, or a record left because
+        another phone deleted it. Silence about a deletion is the defect this answers. */}
+    <SyncNotice lang={lang}/>
     {pushBanner&&<div className="mb-4 flex items-start justify-between gap-3 rounded-2xl bg-brand p-3.5 text-xs text-white shadow-sm">
       <div><p className="font-bold">{pushBanner.title}</p><p className="mt-0.5">{pushBanner.body}</p></div>
       <button onClick={()=>setPushBanner(null)} aria-label="إغلاق"><X size={16}/></button>

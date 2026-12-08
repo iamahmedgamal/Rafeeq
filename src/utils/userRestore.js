@@ -271,14 +271,56 @@ export const RESTORE_LABELS = Object.freeze({
   khatma: 'يوم ختمة',
 })
 
+// The same nouns in the English UI, so a notice is not the only Arabic sentence on an English screen.
+const RESTORE_LABELS_EN = Object.freeze({
+  meds: ['medication', 'medications'],
+  expenses: ['expense', 'expenses'],
+  family: ['family record', 'family records'],
+  khatma: ['khatma day', 'khatma days'],
+})
+
+const countLabel = (collection, count, lang) => {
+  if (lang === 'en') {
+    const [one, many] = RESTORE_LABELS_EN[collection]
+    return `${count} ${count === 1 ? one : many}`
+  }
+  return `${count} ${RESTORE_LABELS[collection]}`
+}
+
 // One quiet line, or nothing at all. Silence is the answer for an account with nothing to bring back:
 // a message that says "restored 0 records" teaches the user to ignore the message.
-export function restoreLine(restoredByCollection = {}) {
-  const parts = Object.entries(RESTORE_LABELS)
-    .filter(([collection]) => Number(restoredByCollection[collection] || 0) > 0)
-    .map(([collection, label]) => `${Number(restoredByCollection[collection])} ${label}`)
+export function restoreLine(restoredByCollection, lang = 'ar') {
+  const restored = restoredByCollection || {}
+  const parts = Object.keys(RESTORE_LABELS)
+    .filter((collection) => Number(restored[collection] || 0) > 0)
+    .map((collection) => countLabel(collection, Number(restored[collection]), lang))
   if (!parts.length) return null
+  if (lang === 'en') return `Restored from your account: ${parts.join(', ')}.`
   return `رجّعنا بياناتك من حسابك: ${parts.join('، ')}.`
+}
+
+// What a delete that landed on this device has to say out loud. A record can disappear because
+// another phone deleted it, and a screen that stays silent leaves the user thinking the app lost it.
+// The reason is named rather than implied: "اتحذف من جهاز تاني" is the whole answer to "فين مصروفي".
+// Nothing here fires for an account with nothing removed, because a line that says "0" teaches the
+// user to ignore the line.
+export function removalLine(removedByCollection, lang = 'ar') {
+  const removed = removedByCollection || {}
+  const parts = []
+  let total = 0
+  for (const collection of Object.keys(RESTORE_LABELS)) {
+    const count = Number(removed[collection] || 0)
+    if (!(count > 0)) continue
+    total += count
+    parts.push(lang === 'en' || count > 1 ? countLabel(collection, count, lang) : `${RESTORE_LABELS[collection]} واحد`)
+  }
+  if (!parts.length) return null
+  if (lang === 'en') {
+    if (total === 1) return `Removed here: ${parts[0]}. It was deleted on another device.`
+    return `Removed here: ${parts.join(', ')}. They were deleted on another device.`
+  }
+  if (total === 1) return `اتشال من هنا ${parts[0]} لأنه اتحذف من جهاز تاني.`
+  return `اتشالوا من هنا ${parts.join(' و')} لأنهم اتحذفوا من جهاز تاني.`
 }
 
 // Plan and apply in one call, shaped for the sync result: what came back, per collection, plus the
@@ -300,5 +342,6 @@ export function restoreLocalFromAccount({ remoteByCollection, storage } = {}) {
     applied: applied.applied,
     failedKeys: applied.failedKeys,
     line: restoreLine(plan.restoredByCollection),
+    removedLine: removalLine(plan.removedByCollection),
   }
 }
