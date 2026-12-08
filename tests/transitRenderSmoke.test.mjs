@@ -67,9 +67,11 @@ async function loadScreen({sub='metro'}={}){
     b.onLoad({filter:/\/components\/(Transit|TransportPrices|RailJourneyFinder)\.jsx$/},args=>{
       let text=fs.readFileSync(args.path,'utf8').replace(/import\.meta\.glob\([^)]*\)/g,'({})')
       if(!args.path.endsWith('/Transit.jsx'))return {contents:text,loader:'jsx',resolveDir:path.dirname(args.path)}
-      const subAnchor="const [sub,setSub]=useState('metro')"
+      const subAnchor="const [sub,setSub]=useState(()=>{"
       assert.ok(text.includes(subAnchor),'the screen no longer starts on a tab this test can move; update the anchor')
-      text=text.replace(subAnchor,`const [sub,setSub]=useState('${sub}')`)
+      const beforeSub=text
+      text=text.replace(/const \[sub,setSub\]=useState\(\(\)=>\{[\s\S]*?\n  \}\)/,`const [sub,setSub]=useState('${sub}')`)
+      assert.notEqual(text,beforeSub,'the tab default block moved; update the anchor')
       return {contents:text,loader:'jsx',resolveDir:path.dirname(args.path)}
     })
   }}

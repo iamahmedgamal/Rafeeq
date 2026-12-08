@@ -32,15 +32,17 @@ test('booking goes to the official ENR portal, not a commercial site', () => {
 
 // The finder used to carry its own from/to pickers and its own day field. The tab now has one search box, so the
 // finder must not grow a second route surface back: the day field it reads is the shared one, and that field is
-// the app's own DateInput rather than a native input that follows the phone's locale.
-test('the finder keeps no route or day field of its own, and the shared box uses the app date input', () => {
+// the app's own month grid rather than a typed field or a native input that follows the phone's locale.
+test('the finder keeps no route or day field of its own, and the shared box uses the app date picker', () => {
   const search = readFileSync(new URL('../src/components/TrainsSearch.jsx', import.meta.url), 'utf8')
   assert.ok(!src.includes("import DateInput from './ui/DateInput'"), 'the finder does not own a date field')
   assert.ok(!src.includes('<DateInput'), 'no date field on the finder')
   assert.ok(!src.includes('type="date"'))
   assert.ok(!src.includes('StationPicker'), 'no from/to pickers on the finder')
-  assert.ok(search.includes("import DateInput from './ui/DateInput'"), 'the one search box uses the app date input')
-  assert.ok(search.includes('<DateInput'))
+  assert.ok(search.includes("import DatePicker from './ui/DatePicker'"), 'the one search box uses the app date picker')
+  assert.ok(!search.includes("import DateInput from './ui/DateInput'"), 'the typed date field is gone from the box')
+  assert.ok(!/type="text"[^>]*inputMode="numeric"/.test(search), 'the day is not typed on a keypad')
+  assert.ok(search.includes('<DatePicker'), 'the box draws the month grid')
   assert.ok(!search.includes('type="date"'))
 })
 

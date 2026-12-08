@@ -128,7 +128,12 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   const appContent=usePublishedConfig('appContent',normalizeAppContent)
   const metroLinesView=mergeMetroLineOverrides(METRO_LINES,appContent?.items)
   const metroStationsView=mergeMetroStationOverrides(METRO_STATIONS,appContent?.items)
-  const [sub,setSub]=useState('metro')
+  // The tab remembers which of its screens was open. Without this it reopened on its own default screen whenever it
+  // remounted, so a person who had moved to another screen found themselves somewhere they had not chosen.
+  const [sub,setSub]=useState(()=>{
+    try{const saved=localStorage.getItem('rfq_transit_sub');if(saved&&['metro','trains','intercity','community','buses','brt','lrt'].includes(saved))return saved}catch{}
+    return 'metro'
+  })
   const [suggestSignal,setSuggestSignal]=useState(0)
   const [fromSt,setFromSt]=useState('')
   const [toSt,setToSt]=useState('')
@@ -355,7 +360,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
   return <div className="space-y-4">
     <RefStatus compact lang={lang} names={['transitData','intercityData']} onRefreshed={out=>{if(out[0]?.ok)setRemoteTransit(out[0].docs||[]);if(out[1]?.ok)setRemoteIntercity(out[1].docs||[])}}/>
     <SectionSwitch label={trEn('نوع المواصلة',lang)} value={sub} wrap
-      onChange={key=>{haptic(8);setSub(key);if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
+      onChange={key=>{haptic(8);setSub(key);try{localStorage.setItem('rfq_transit_sub',key)}catch{};if(key==='lrt')setLrtNet('lrt');if(key==='monorail')setLrtNet('monorail_east')}}
       options={ [['metro',trEn('المترو',lang),Navigation],['trains',trEn('القطارات',lang),Search],['intercity',trEn('أتوبيسات السفر',lang),Bus],['community',trEn('خطوط ومواقف',lang),MapPin],['buses',trEn('النقل العام',lang),Bus],['brt',trEn('الأتوبيس الترددي',lang),Bus],['lrt',trEn('قطار العاصمة والمونوريل',lang),Train]] } />
     {(sub==='community'||sub==='buses')&&<p data-testid="tab-scope-line" className="px-1 text-xs leading-5 text-slate-500 dark:text-slate-400">{sub==='community'?'خطوط مقترحة من الناس ونصايح تحويل، وأتوبيس النيل، ودليل المواقف الكبرى والميكروباصات.':'خطوط النقل العام والخطوط المغذية المسجّلة في القاهرة والجيزة.'}</p>}
     <div className="space-y-2 px-1">

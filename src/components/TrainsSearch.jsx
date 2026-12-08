@@ -1,9 +1,10 @@
 import { useMemo, useRef, useState } from 'react'
 import { ArrowLeftRight, Search, SlidersHorizontal } from 'lucide-react'
-import DateInput from './ui/DateInput'
+import DatePicker from './ui/DatePicker'
 import { ENR_STATIONS } from '../data/enrStations.js'
 import { trEn } from '../utils/i18nContent'
 import { enrPlaceAr } from '../utils/enrDay.js'
+import { todayIso } from '../utils/dateFormat.js'
 
 // One route and one day for the whole trains tab. Before this, the day board and the catalogue search each had
 // their own from/to pickers and their own day field, so two answers on the same screen could be about two
@@ -48,7 +49,7 @@ export default function TrainsSearch({ lang = 'ar', from = '', to = '', date = '
     </div>
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" onClick={() => set({ from: to, to: from })} className="inline-flex min-h-11 items-center gap-2 text-xs font-bold text-brand dark:text-mint"><ArrowLeftRight size={14} aria-hidden="true"/> {trEn('بدّل المحطتين', lang)}</button>
-      <DateInput aria-label={trEn('يوم السفر', lang)} value={date} onChange={event => set({ date: event.target.value })} className="min-h-11 w-32 rounded-xl border border-line bg-paper px-2 py-1.5 text-xs font-bold dark:border-night-line dark:bg-night" />
+      <DatePicker label={trEn('يوم السفر', lang)} value={date} min={todayIso()} onChange={next => set({ date: next })} className="rounded-xl border border-line bg-paper px-3 py-1.5 text-xs dark:border-night-line dark:bg-night" />
     </div>
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" onClick={() => onSearch?.()} disabled={!from || !to || from === to || !date} data-testid="trains-search-go" className="min-h-11 rounded-xl bg-nile px-4 text-sm font-bold text-white disabled:opacity-50 dark:bg-brand">{trEn('ابحث', lang)}</button>
