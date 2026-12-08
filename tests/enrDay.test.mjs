@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { enrClassAr, enrSeatsLabel, parseEnrDay } from '../src/utils/enrDay.js'
@@ -48,6 +49,8 @@ test('one day answer becomes the trains of that day, earliest first', () => {
 
 test('an empty day is empty, not an error and not sold out', () => {
   assert.deepEqual(parseEnrDay([], expect), { state: 'empty' })
+  const source = fs.readFileSync(new URL('../src/components/EnrDayBoard.jsx', import.meta.url), 'utf8')
+  assert.match(source, /جرّب يوم قريب من «يوم السفر» فوق/)
 })
 
 test('a train for another journey is dropped, never printed', () => {

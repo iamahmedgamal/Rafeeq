@@ -17,7 +17,7 @@ test('full and Play catalogue boundaries keep civil records and omit five medica
   assert.equal(serviceVisible({id:'new',name:'صحيفة الحالة الجنائية'},false),true)
 })
 test('source links reject credentials, HTTP and malformed schemes',()=>{
-  for(const link of ['https://evil@traffic.moi.gov.eg/','http://moi.gov.eg/','javascript:alert(1)','https://'])assert.deepEqual(serviceOfficialLinks({link}),{portal:null,authority:null,other:null})
+  for(const link of ['https://evil@traffic.moi.gov.eg/','http://moi.gov.eg/','javascript:alert(1)','https://']){const l=serviceOfficialLinks({link});for(const k of ['portal','authority','other','directory'])assert.equal(l[k],null,link+' '+k)}
   assert.ok(serviceOfficialLinks({sourceUrl:'https://example.org/guide'}).other)
 })
 test('Play static boundary removes medical guides, aliases policies and preserves unrelated data',()=>{

@@ -247,6 +247,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
   // under it move with the minute tick this component already runs. Nothing new is scheduled here; the only
   // thing added is the pulse, and it is an animation, so the reduced-motion rules in index.css switch it off.
 
+  const [prayerClock,prayerPeriod]=np?formatPrayerTime(np.time,lang).split(' '):['','']
   return <div className="rf-home space-y-4">
     {prayerMigrationError&&<p role="alert" className="rounded-xl border border-red-300 p-3 text-xs text-red-700">تعذر إلغاء تنبيهات الصلاة القديمة. ممكن أوقاتها تكون غير صحيحة؛ اقفل إشعارات رفيق من إعدادات الجهاز مؤقتاً وافتح قسم الصلاة لإعادة المحاولة.</p>}
     <section className="rf-home-intro space-y-3">
@@ -276,7 +277,7 @@ export default function HomeHub({live,cards,SearchComponent,searchSections=[],op
                 <p className="text-[18px] font-bold leading-[22px]">{np.label}{npDay?<span className="ms-1 text-[12px] font-normal" style={{color:'var(--rf-card-2nd-ink)'}}>{npDay}</span>:null}</p>
                 <p className="mt-0.5 truncate text-[12px] font-normal leading-4" style={{color:'var(--rf-card-2nd-ink)'}}>{remainingAr((hrs||0)*60+mins)}</p>
               </div>
-              <p className="rf-num shrink-0 whitespace-nowrap text-[34px] font-bold leading-[34px]">{formatPrayerTime(np.time,lang)}</p>
+              <p className="rf-num shrink-0 whitespace-nowrap text-[34px] font-bold leading-[34px]">{prayerClock}{prayerPeriod?<span className="ms-[3px] text-[16px] font-semibold leading-none">{prayerPeriod}</span>:null}</p>
             </div>
             :<p className="mt-2 text-[18px] font-bold leading-[22px]">{t('tapForPrayer')}</p>}
           {fr&&<p data-testid="home-fasting-reminder" className="mt-2 whitespace-nowrap text-[12.5px] font-semibold leading-4" style={{color:'var(--rf-fasting-ink)'}}>{fr.title} · {fr.detail}</p>}

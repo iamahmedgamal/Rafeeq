@@ -1,6 +1,7 @@
 import { requireStaff } from '../server/_auth.js'
 import { applyTransitReport, dismissTransitReport, moderateTransitRoute, promoteTransitRoute, reviewTransitFare } from '../server/_transitModeration.js'
 import { applyCors } from '../server/_cors.js'
+import { readBusPlaces, readBusTrips } from '../server/_liveBus.js'
 import { fromFsDoc, getGoogleAccessToken, getServiceAccount, isSafeId, partialUpdateWrite, serverError, toFsValue, verifyUserToken } from '../server/_firebaseAdmin.js'
 
 export const ALLOWED_REPORT_REASONS = new Set([
@@ -23,6 +24,23 @@ export const reportDocId = (routeId, version, uid) => `rep_${routeId}_v${version
 export default async function handler(req, res) {
   if (applyCors(req, res, 'GET, POST, OPTIONS')) return
   if (req.method === 'OPTIONS') return res.status(204).end()
+  // Public live bus reads. This must precede the POST-only guard; it uses fixed operator hosts and
+  // validated station/date values in _liveBus.js, without reading credentials or writing state.
+  if (req.method === 'GET') {
+    const query = req.query || {}
+    const operator = String(query.operator || '')
+    if (query.op === 'bus_places') {
+      const answer = await readBusPlaces({ operator })
+      res.setHeader('cache-control', answer.ok ? 'public, max-age=3600' : 'no-store')
+      return res.status(answer.ok ? 200 : answer.error === 'bad_request' ? 400 : 502).json(answer)
+    }
+    if (query.op === 'bus_trips') {
+      const answer = await readBusTrips({ operator, from: String(query.from || ''), to: String(query.to || ''), date: String(query.date || '') })
+      res.setHeader('cache-control', 'no-store')
+      return res.status(answer.ok ? 200 : answer.error === 'bad_request' ? 400 : 502).json(answer)
+    }
+    return res.status(400).json({ error: 'طلب غير معروف' })
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
   const sa = getServiceAccount()
   if (!sa) return res.status(503).json({ error: 'FIREBASE_SERVICE_ACCOUNT not configured' })

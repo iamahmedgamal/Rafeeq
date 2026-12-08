@@ -59,7 +59,8 @@ import NotificationHealth from './components/NotificationHealth'
 import {openNotificationSettings,getInstallReferrer} from './utils/nativeSystem'
 import {feeEstimate,feeIsUnconfirmed,feeStateTag,formatFeeRange,tripFeeTotals,tripFeeRows,feeShareLine} from './utils/fees'
 import {PLAY_LISTING_URL,UPDATE_FALLBACK_URL,decideUpdateUi,releaseNotes,settleOfferedBuild,shouldShowWhatsNew} from './utils/releases'
-import OfficialSources from './components/OfficialSources'
+import SourcesPage from './components/SourcesPage'
+import PfPage from './components/PfPage'
 import IndependenceBanner from './components/IndependenceBanner'
 import {serviceOfficialLinks} from './utils/officialLinks'
 import {Wallet,BellOff,Ban,Gift,Copy,Palette,RefreshCw,LogOut,Trash2,Volume2,Smartphone,ArrowLeft,CheckSquare,Square,ShoppingBag,Landmark,Siren,User,Sun,Moon,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Phone,Download,MapPin,Lock,Baby,Train,BookOpen,GraduationCap,Globe,Search,MessageSquare,HelpCircle,Bell,Home,Star,ArrowUpDown,ArrowUp,ArrowDown,ShieldCheck,X,Target,Share2,Zap,Heart,Users,Syringe,Pill,Calendar,FileText,FolderOpen,TrendingUp,CheckCircle2,Clock,ArrowRight,LayoutGrid, Camera, Crown} from 'lucide-react'
@@ -406,12 +407,6 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
             {v&&v.logisticsSource&&<p data-testid="variant-logistics-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">طريقة التقديم أو المدة أو الرسوم معدّلة من فريق رفيق. المصدر: <a href={v.logisticsSource.url} target="_blank" rel="noreferrer" className="underline">{v.logisticsSource.url}</a> (تاريخ {v.logisticsSource.date}). حالة كل رسم مستقلة، والمصدر لا يؤكد كل البيانات.</p>}
             {v&&v.contentSource&&<p data-testid="variant-content-source" className="text-xs leading-5 text-slate-500 dark:text-slate-400">محتوى معدّل من فريق رفيق. المصدر: <a href={v.contentSource.url} target="_blank" rel="noreferrer" className="underline">{v.contentSource.url}</a> (تاريخ {v.contentSource.date})</p>}
                   <p className="text-slate-500 dark:text-slate-400">{lang==='en'?'Rafeeq is independent and not affiliated with any government body. Confirm fees with the authority before you pay.':'رفيق تطبيق مصري مستقل ومش تابع لأي جهة حكومية. اتأكد من الرسوم مع الجهة قبل ما تدفع.'}</p>
-                {docCites.length>0&&<div data-testid="service-docs-sources" className="space-y-1 border-t border-line pt-2 dark:border-night-line"><p className="font-bold">مصادر الأوراق ({docCites.length})</p><ul className="space-y-1">{docCites.map(r=><li key={r.key}><span className="font-bold text-slate-600 dark:text-slate-300">{r.nm}</span>{' — '}{r.srcs.map((sc,k)=><span key={k}>{k>0?' · ':''}{/^https?:\/\//.test(sc.url)?<a href={sc.url} target="_blank" rel="noreferrer" className="underline">{sourceLabelWithDomain(sc.label,sc.url)}</a>:sc.label}</span>)}</li>)}</ul></div>}
-                  {(()=>{const rows=(fs||[]).map((f,i)=>({f,i})).filter(({f})=>feeSourceHref(f)||/^\d{4}-\d{2}-\d{2}$/.test(String(f&&f.sourceDate||''))||Boolean(feeStateOf(f)))
-        if(!rows.length)return null
-        return <div data-testid="service-sources-panel" data-sources-hub="account" className="space-y-1.5 border-t border-line pt-2 dark:border-night-line">
-          <ul className="mt-2 space-y-1.5 leading-5 text-slate-600 dark:text-slate-300">{rows.map(({f,i})=>{const href=feeSourceHref(f)||'',dt=/^\d{4}-\d{2}-\d{2}$/.test(String(f&&f.sourceDate||''))?f.sourceDate:'';const shared=feeStateOf(f);return <li key={i}><span className="font-bold">{sourceLabelWithDomain(String(f.label||'رسم'),href)}</span>{href&&<> · <a href={href} target="_blank" rel="noreferrer" className="font-bold underline"><bdi dir="ltr">{sourceLabel(cur,href)}</bdi></a></>}{dt&&<> · مُراجع <bdi dir="ltr">{dmyOf(Date.parse(dt))}</bdi></>}{shared&&<span className="mt-0.5 block text-slate-500 dark:text-slate-400">{shared.badge}{' — '}{shared.line}</span>}</li>})}</ul>
-        </div>})()}
                 </div>
               </details>
             </>
@@ -419,8 +414,9 @@ if(opts.length===1&&known.length){const o=opts[0];return <p data-testid="service
       </div>
       {(()=>{const ol=serviceOfficialLinks(cur),en=lang==='en',cls='inline-flex min-h-9 items-center justify-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-brand underline dark:text-mint';return <div data-testid="service-official-links" className="mt-4 space-y-2">
         {!ol.authority&&!ol.portal&&<p className="text-xs leading-6 text-amber-800 dark:text-amber-200">المصدر الحكومي المباشر غير متاح أو غير مصنف. راجع الجهة المختصة قبل الاعتماد على البيانات.</p>}
-        {(ol.authority||ol.portal||ol.other)&&<div className="flex flex-wrap gap-2">
-          {ol.authority&&<a data-testid="service-authority-link" className={cls} href={ol.authority.url} target="_blank" rel="noreferrer">{en?'Official site: ':'الموقع الرسمي: '}{ol.authority.label}<ExternalLink size={14}/></a>}
+        {(ol.authority||ol.portal||ol.other||ol.directory)&&<div className="flex flex-wrap gap-2">
+          {ol.authority&&<a data-testid="service-authority-link" className={cls} href={ol.authority.url} target="_blank" rel="noreferrer">{ol.authority.official===false?<>{ol.authority.label} · <bdi dir="ltr">{ol.authority.host}</bdi></>:<>{en?'Official site: ':'الموقع الرسمي: '}{ol.authority.label}</>}<ExternalLink size={14}/></a>}
+          {ol.directory&&<a data-testid="service-directory-link" className={cls} href={ol.directory.url} target="_blank" rel="noreferrer">{ol.directory.label}<ExternalLink size={14}/></a>}
           {ol.portal&&<a data-testid="service-portal-link" className={cls} href={ol.portal.url} target="_blank" rel="noreferrer">{ol.portal.label}<ExternalLink size={14}/></a>}
           {ol.other&&<a data-testid="service-source-link" className={cls} href={ol.other.url} target="_blank" rel="noreferrer">{ol.other.label}<ExternalLink size={14}/></a>}
         </div>}
@@ -550,6 +546,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
   const [prevFrame,setPrevFrame]=useState('')
   const [backgroundId,setBackgroundId]=useState('')
   const [sheet,setSheet]=useState(null)
+  const [page,setPage]=useState(null)
   const gridRef=useRef(null)
   const [liveIds,setLiveIds]=useState([])
   useEffect(()=>{
@@ -776,7 +773,7 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
       {onOpenSupport&&<PfRow icon={MessageSquare} label="تواصل معانا والرسائل" hint={en?'Questions, problems, suggestions':'سؤال، مشكلة، أو اقتراح'} badge={unreadSupport} onClick={onOpenSupport}/>}
       {!IS_PLAY_BUILD&&<PfRow icon={RefreshCw} label={en?'Check for updates':'التحقق من التحديثات'} hint={updMsg||`v${installed.version} (Build ${installed.build})`} onClick={checkUpdates}/>}
       <PfRow icon={BookOpen} label={en?'Information sources':'مصادر المعلومات'} hint={en?'Prices and how to verify them':'مصادر الأسعار وطريقة التحقق'} onClick={()=>setSheet('sources')}/>
-      <PfRow icon={Landmark} label={en?'Official sources':'المصادر الرسمية'} hint={en?'Official government websites':'روابط المواقع الحكومية الرسمية'} onClick={()=>setSheet('official')}/>
+      <PfRow icon={Landmark} label={en?'All sources':'كل المصادر'} hint={en?'Every line, the page that says it, and the date it was read':'كل سطر والصفحة اللي بتقوله وتاريخ قراءتها'} onClick={()=>setPage('sources')}/>
       <PfRow icon={ShieldCheck} label={en?'Privacy policy':'سياسة الخصوصية'} hint={en?'Local encryption & data rights':'خصوصية بياناتك وحذف الحساب'} onClick={()=>setSheet('privacy')}/>
       <PfRow icon={FileText} label={en?'Terms of use':'شروط الاستخدام'} hint={en?'The rules for using Rafeeq':'قواعد استخدام رفيق وحقوقك'} href="/terms.html"/>
     </PfGroup>
@@ -963,9 +960,9 @@ function Profile({theme,setTheme,appTheme="classic",setAppTheme=()=>{},showPush,
         <button type="button" className="w-full rounded-xl bg-brand py-2 text-white" onClick={closeSheet}>رجوع لحسابي</button>
       </div>
     </PfSheet>
-    <PfSheet open={sheet==='official'} onClose={closeSheet} title={en?'Official sources':'المصادر الرسمية'}>
-      <OfficialSources onClose={closeSheet} lang={lang}/>
-    </PfSheet>
+    <PfPage open={page==='sources'} onClose={()=>setPage(null)} title={en?'All sources':'كل المصادر'} lang={lang}>
+      <SourcesPage lang={lang}/>
+    </PfPage>
     <PfSheet open={sheet==='privacy'} onClose={closeSheet} title={en?'Privacy Policy & Data Rights':'سياسة الخصوصية وحذف البيانات'}>
       <div className="space-y-4 text-xs leading-7 text-slate-600 dark:text-slate-300">
         <p className="rounded-2xl bg-mint-wash/60 p-3 font-bold text-nile dark:bg-brand/15 dark:text-mint">{privacyIdentity}</p>

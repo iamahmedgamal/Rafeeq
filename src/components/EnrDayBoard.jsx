@@ -149,7 +149,7 @@ export default function EnrDayBoard({ lang = 'ar', focusStation = '' }) {
       <p data-testid="enr-day-attribution" className="text-xs leading-5 text-slate-600 dark:text-slate-300">{trEn('القطارات والمقاعد والأسعار دي من موقع السكة الحديد الرسمي، آخر قراءة الساعة', lang)} <bdi dir="ltr">{clockCairo(result.readAt)}</bdi>. {trEn('المقاعد ممكن تتغيّر بعد القراءة، فاتأكد على الموقع وقت الحجز.', lang)}</p>
     </div>}
 
-    {result?.state === 'empty' && <p data-testid="enr-day-empty" className="text-xs leading-6 text-amber-800 dark:text-amber-200"><b>{trEn('الموقع الرسمي مارجّعش قطارات للخط والتاريخ ده', lang)}</b> — {trEn('ده مش معناه إن مفيش قطارات، ولا إن التذاكر نفدت: الموقع بيسيب التواريخ اللي لسه مش بيبيعها فاضية، وكذلك الأيام اللي قطاراتها قامت. جرّب يوم قريب، أو راجع الحجز الرسمي.', lang)}</p>}
+    {result?.state === 'empty' && <p data-testid="enr-day-empty" className="text-xs leading-6 text-amber-800 dark:text-amber-200"><b>{trEn('الموقع الرسمي مارجّعش قطارات للخط والتاريخ ده', lang)}</b> — {trEn('ده مش معناه إن مفيش قطارات، ولا إن التذاكر نفدت: الموقع بيسيب التواريخ اللي لسه مش بيبيعها فاضية، وكذلك الأيام اللي قطاراتها قامت. جرّب يوم قريب من «يوم السفر» فوق، أو راجع الحجز الرسمي.', lang)}</p>}
 
     {result?.state === 'invalid' && <p data-testid="enr-day-invalid" className="text-xs leading-6 text-amber-800 dark:text-amber-200">{trEn('الاختيارات دي مش بتكوّن رحلة نسأل عنها. اختار محطتين مختلفتين ويوم النهارده أو بعده.', lang)}</p>}
 

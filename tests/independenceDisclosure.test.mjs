@@ -12,24 +12,42 @@ test('banner says independent and not a government body, in both languages, and 
   assert.ok(!/[٠-٩]/.test(INDEPENDENCE_TEXT_AR))
 })
 
-test('digital.gov.eg is labelled as the portal, a .gov.eg authority page is labelled with its authority, other hosts never read as official', () => {
+test('digital.gov.eg is the portal, a directory is never the authority, and a body publishing off gov.eg is named by its own name', () => {
   const a = serviceOfficialLinks({ link: 'https://digital.gov.eg/categories/terms/x', extraSources: ['https://traffic.moi.gov.eg/Arabic/Pages/a.aspx'] })
   assert.equal(a.portal.label, 'بوابة مصر الرقمية'); assert.match(a.authority.label, /المرور/); assert.equal(a.other, null)
-  const b = serviceOfficialLinks({ link: 'https://www.smcegy.com/site/Services/Details.aspx?id=860' })
-  assert.equal(b.authority, null); assert.equal(b.portal, null); assert.ok(b.other && !/الرسمي/.test(b.other.label))
+  // a directory entry is named as the directory, and the body that publishes the service still wins the authority line
+  const p = serviceOfficialLinks({ link: 'https://psm.gov.eg/services/17', sourceUrl: 'https://cso.moi.gov.eg/questions' })
+  assert.equal(p.directory.label, 'دليل الخدمات العامة'); assert.equal(hostOf(p.authority.url), 'cso.moi.gov.eg'); assert.match(p.authority.label, /الأحوال المدنية/)
+  // a body publishing on its own site is named by its real name, never «الرسمي», and a stray gov.eg page does not displace it
+  const b = serviceOfficialLinks({ link: 'https://www.smcegy.com/site/Services/Details.aspx?id=860', extraSources: ['https://banhahp.gov.eg/?page_id=1224'] })
+  assert.equal(b.authority.official, false); assert.equal(hostOf(b.authority.url), 'smcegy.com'); assert.ok(!/الرسمي/.test(b.authority.label))
+  assert.equal(hostOf(b.other.url), 'banhahp.gov.eg')
+  // a bare domain root is not a page that explains a service, so it is not a link
+  assert.equal(serviceOfficialLinks({ link: 'https://eservices.eehc.gov.eg/' }).authority, null)
+  assert.equal(serviceOfficialLinks({ link: 'https://eservices.eehc.gov.eg/' }).other, null)
   assert.equal(serviceOfficialLinks({ link: 'http://insecure.gov.eg/x' }).authority, null)
   assert.equal(hostOf('https://www.nosi.gov.eg/a'), 'nosi.gov.eg'); assert.match(authorityName('foo.moi.gov.eg'), /moi\.gov\.eg|الداخلية/)
 })
 
-test('every service row has at least one visible link, and only .gov.eg hosts are called official', () => {
+test('every service row shows a page that explains it or says there is none, and only .gov.eg hosts are called official', () => {
+  const none = []
   for (const s of BUILTIN) {
     const l = serviceOfficialLinks(s)
-    assert.ok(l.portal || l.authority || l.other, s.id)
-    if (l.authority) assert.match(hostOf(l.authority.url), /gov\.eg$/, s.id)
-    if (l.other) assert.ok(!/gov\.eg$/.test(hostOf(l.other.url)), s.id)
+    const shown = [l.authority, l.portal, l.other, l.directory].filter(Boolean)
+    if (!shown.length) { none.push(s.id); continue }
+    for (const link of shown) {
+      const u = new URL(link.url)
+      assert.ok(u.pathname.replace(/\/+$/, '') !== '' || u.search !== '', `${s.id}: ${link.url} is a bare root, not a page`)
+    }
+    if (l.authority) assert.equal(l.authority.official, /gov\.eg$/.test(hostOf(l.authority.url)), s.id)
+    if (l.other && l.authority) assert.notEqual(hostOf(l.other.url), hostOf(l.authority.url), s.id)
   }
-  const nonGov = BUILTIN.filter(s => { const l = serviceOfficialLinks(s); return l.other })
-  assert.deepEqual(nonGov.map(s => s.id).sort(), ['electricity-tariff', 'marriage-health-cert', 'water-meter-install'])
+  // the one record whose only URLs are a bare root: it says there is no published page instead of linking a homepage
+  assert.deepEqual(none, ['smart-electricity-meter'])
+  const named = BUILTIN.map(s => ({ s, l: serviceOfficialLinks(s) })).filter(x => x.l.authority && x.l.authority.official === false)
+  assert.deepEqual(named.map(x => x.s.id + '@' + hostOf(x.l.authority.url)).sort(),
+    ['marriage-health-cert@100millionseha.eg', 'state-treatment@smcegy.com', 'water-meter-install@gcww.com.eg'])
+  for (const x of named) assert.ok(!/الرسمي/.test(x.l.authority.label), x.s.id)
 })
 
 test('banner is wired on the four public-info tabs, the service detail, transport prices and nearest office keeps source or says none', () => {

@@ -396,7 +396,7 @@ export async function scheduleTestNotification(delaySec=5){
         id:9999,
         ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
         title:'تجربة تنبيه الصلاة — رفيق',
-        body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حان الآن وقت أذان الفجر — التنبيهات شغّالة بنجاح!',
+        body:prefs.adhanStyle==='silent'?'تنبيه صامت شغّال بنجاح!':'حان الآن موعد أذان الفجر — التنبيهات شغّالة بنجاح!',
         schedule:canExact?{at:new Date(Date.now()+delayMs),allowWhileIdle:true}:{at:new Date(Date.now()+delayMs)},
         sound:prefs.adhanStyle==='silent'?undefined:String(ch.sound||'').replace(/\.mp3$/i,'')
       }
@@ -465,7 +465,7 @@ async function writeWorshipNotifications(timings,calendar,snapshot){
       notifs.push({
         id:10000+dayIndex*5+prayerIndex,
         ...ANDROID_NOTIFICATION_BRAND,channelId:ch.id,
-        title:`حان الآن وقت صلاة ${label}`,
+        title:`حان الآن موعد أذان ${label}`,
         body:'حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.',
         schedule:{at,allowWhileIdle:true},
         sound:ch.sound,

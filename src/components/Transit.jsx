@@ -33,6 +33,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { buildRouteShareCard, shareTextCard } from '../utils/shareCard'
 import {Train,Navigation,Compass,MapPin,ArrowUpDown,Search,ExternalLink,Bookmark,Trash2,Clock,Ticket,Bus,X,Plus,MessageCircle,TramFront,Calculator,Route,Map as MapIcon, BookText, Coins, ChevronDown } from 'lucide-react'
 import {SUPERJET_SAMPLE_24} from '../data/superjetSample24'
+import BusLiveTrips from './BusLiveTrips'
 import {SUPERJET_APP_NOTES} from '../data/superjetAppNotes'
 import {METRO_LINES,METRO_STATIONS,solveMetroRoute,solveBrtRoute,solveLrtOrMonorailRoute,LRT_AND_MONORAIL,TRAIN_STATIONS,TRAIN_CLASSES,TRANSIT_SOURCES,BRT_ROUTE,MICROBUS_HUBS,PUBLIC_BUSES,METRO_SUBSCRIPTIONS,INTERCITY_BUSES} from '../data/transit'
 import {routePriceLabel} from '../utils/routePrice'
@@ -828,6 +829,7 @@ export default function Transit({onOpenCommunity,remoteCfg={},lang='ar',focus=nu
         </section>})}
       </div>
     })()}
+    {sub==='intercity'&&<BusLiveTrips/>}
     {sub==='intercity'&&<TransportPrices kind="bus"/>}
     {metroMapOpen&&createPortal(<div ref={metroMapRef} role="dialog" aria-modal="true" aria-label="خريطة مترو القاهرة" onClick={()=>setMetroMapOpen(false)} style={{height:'100dvh',paddingTop:'max(12px, env(safe-area-inset-top))',paddingBottom:'max(12px, env(safe-area-inset-bottom))'}} className="fixed inset-x-0 top-0 z-[140] flex flex-col bg-black px-3 select-none">
       <div onClick={e=>e.stopPropagation()} className="flex flex-wrap items-center justify-between gap-2 pb-2.5 text-white">

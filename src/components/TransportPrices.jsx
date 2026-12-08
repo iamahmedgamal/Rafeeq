@@ -122,7 +122,7 @@ export default function TransportPrices({kind}){
       </label>}
       {entry&&rowsErr&&<p role="alert" className="text-rose-700 dark:text-rose-300">أسعار الخط ده ما اتحمّلتش. جرّب تاني.</p>}
       {entry&&!rows&&!rowsErr&&<p role="status" className="text-slate-500">جاري تحميل أسعار الخط…</p>}
-      {from&&to&&rows&&!shown.length&&<p className="text-slate-500">مفيش رحلات مقروءة للخط ده يوم العينة. ده مش معناه إن مفيش رحلات.</p>}
+      {from&&to&&rows&&!shown.length&&<p className="text-slate-500">الخط ده مفيش له رحلات مقروءة يوم <bdi>{dmy(dates.travelDate)}</bdi>. جرّب يوم تاني من «يوم السفر» فوق، أو شوف أجرة الخط من غير مواعيد.</p>}
       {shown.slice(0,limit).map(r=><div key={r.id} data-testid="transport-price-row" className="rounded-xl border border-slate-200 p-2 dark:border-night-line">
         <p className="font-bold text-nile dark:text-white">{mode==='train'?<>قطار <bdi>{r.trainNumber}</bdi>{r.trainTypeAr?' · '+r.trainTypeAr:''}{r.serviceClassAr?' · '+r.serviceClassAr:''}</>:<>{r.operator}{r.serviceClass?<> · <bdi>{r.serviceClass}</bdi></>:null}</>}</p>
         <p className="text-slate-600 dark:text-slate-300">{(r.originAr||r.origin)}{r.originStationAr?` (${r.originStationAr})`:''} ← {(r.destinationAr||r.destination)}{r.destinationStationAr?` (${r.destinationStationAr})`:''}{mode==='train'&&r.departAr&&r.arriveAr?<> · <bdi>{r.departAr}</bdi> ← <bdi>{r.arriveAr}</bdi></>:null}{r.durationMinutes?<> · <bdi>{r.durationMinutes}</bdi> دقيقة</>:null}</p>

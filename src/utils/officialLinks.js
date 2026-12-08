@@ -35,14 +35,35 @@ export function authorityName(host) {
   return parent ? AUTHORITY_NAMES[parent] : 'الموقع الرسمي (' + host + ')'
 }
 // {portal:{url,label}|null, authority:{url,label}|null, other:{url,label}|null}
+// A host being government-run says who operates the site, not who issues the service. psm.gov.eg is a public
+// services directory, digital.gov.eg is the national portal and khadamatmisr.gov.eg is a service-centre network:
+// none of them is the body that publishes a service, so none of them may be shown as its official page.
+const CATALOGUES = { 'psm.gov.eg': 'دليل الخدمات العامة', 'digital.gov.eg': 'بوابة مصر الرقمية', 'khadamatmisr.gov.eg': 'مركز خدمات مصر' }
+const catalogueOf = host => Object.keys(CATALOGUES).find(c => host === c || host.endsWith('.' + c)) || ''
+// A bare domain root, or a listing page, does not explain a service. It cannot back a line, so it is not a link.
+const hasPath = url => { try { const u = new URL(url); if (u.pathname.replace(/\/+$/, '') !== '') return true; return [...u.searchParams.keys()].some(k => !/^(utm_|fbclid|gclid)/i.test(k)) } catch { return false } }
 export function serviceOfficialLinks(row = {}) {
   const urls = [row.link, row.sourceUrl, ...(Array.isArray(row.extraSources) ? row.extraSources : [])].filter(isHttps)
-  let portal = null, authority = null, other = null
+  let portal = null, authority = null, other = null, directory = null
+  const used = new Set()
   for (const url of urls) {
     const host = hostOf(url)
-    if (host === DIGITAL) { if (!portal) portal = { url, label: 'بوابة مصر الرقمية' } }
-    else if (isGovHost(host)) { if (!authority) authority = { url, label: authorityName(host) } }
+    if (used.has(host)) continue
+    const catalogue = catalogueOf(host)
+    if (catalogue) {
+      if (host === DIGITAL) { if (!portal && hasPath(url)) { portal = { url, label: 'بوابة مصر الرقمية', host }; used.add(host) } }
+      else if (!directory && hasPath(url)) { directory = { url, label: CATALOGUES[catalogue], host }; used.add(host) }
+      continue
+    }
+    if (!hasPath(url)) continue
+    if (!authority) {
+      if (isGovHost(host)) { authority = { url, label: authorityName(host), official: true, host }; used.add(host) }
+      else if (OTHER_PUBLIC_HOSTS[host]) { authority = { url, label: OTHER_PUBLIC_HOSTS[host], official: false, host }; used.add(host) }
+    } else if (!other) { other = { url, label: OTHER_PUBLIC_HOSTS[host] || 'رابط المصدر (' + host + ')', host }; used.add(host) }
   }
-  if (!portal && !authority && urls.length) other = { url: urls[0], label: OTHER_PUBLIC_HOSTS[hostOf(urls[0])] || 'رابط المصدر (' + hostOf(urls[0]) + ')' }
-  return { portal, authority, other }
+  if (!authority && !portal && !directory && urls.length) {
+    const first = urls.find(hasPath) || ''
+    if (first) other = { url: first, label: OTHER_PUBLIC_HOSTS[hostOf(first)] || 'رابط المصدر (' + hostOf(first) + ')', host: hostOf(first) }
+  }
+  return { portal, authority, other, directory }
 }

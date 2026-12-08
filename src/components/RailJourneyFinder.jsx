@@ -130,7 +130,7 @@ export default function RailJourneyFinder({lang = 'ar'}) {
         <select className={field} aria-label={trEn('الدرجة', lang)} value={fareClass} onChange={event => { setFareClass(event.target.value); setLimit(12) }}><option value="">{trEn('كل الدرجات', lang)}</option>{classes.map(value => <option key={value}>{value}</option>)}</select>
         {!numberOnly && <select className={field} aria-label={trEn('ترتيب النتائج', lang)} value={sort} onChange={event => { setSort(event.target.value); setLimit(12) }}><option value="time">{trEn('الأبكر أولًا', lang)}</option><option value="price">{trEn('الأقل سعرًا في العينة', lang)}</option></select>}
       </div>}
-      {!results.length && !pending && <p className="text-sm">{trEn('مفيش نتائج مطابقة في الدليل المحفوظ. جرّب تغيّر الاختيار أو ابحث في الحجز الرسمي.', lang)}</p>}
+      {!results.length && !pending && <p className="text-sm">{trEn('مفيش نتائج مطابقة في الدليل المحفوظ للبحث ده. امسح البحث أو رجّع الفلاتر على «الكل» وهتشوف كل اللي في الدليل.', lang)}</p>}
       {results.slice(0, limit).map(journey => {
         const stops = journey.stopsAr?.length > 1 ? journey.stopsAr : [journey.originAr || journey.origin, journey.destinationAr || journey.destination]
         const showFares = journey.fares.length > 0 && !numberOnly && (!search.date || search.date === journey.priceTravelDate)

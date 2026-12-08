@@ -54,9 +54,11 @@ test('«بطاقة اليوم» sits with سفر وفلوس as a tile, and «ا�
 test('a fee line shows its amount, and «منقول من تقرير» is not printed on it', () => {
   assert.equal(app.includes("(o.state&&o.state!=='current')||!o.fee"), false, 'a priced line no longer grows a state badge')
   assert.ok(app.includes('{!o.fee&&<span data-testid="service-tariff-state"'), 'a line with no amount still says why')
-  assert.ok(app.includes('||Boolean(feeStateOf(f)))'), 'and every fee row that carries a state is listed in «المصادر»')
-  assert.ok(app.includes('data-testid="service-sources-panel"'), 'which is the panel the source stays reachable from')
-  assert.ok(/service-sources-panel[\s\S]{0,900}feeSourceHref\(f\)/.test(app), 'with the page itself as the link')
+  const sourcesPage = fs.readFileSync(new URL('../src/components/SourcesPage.jsx', import.meta.url), 'utf8')
+  assert.ok(app.includes('||Boolean(feeStateOf(f)))') === false, 'the card no longer lists state-bearing fees in a panel')
+  assert.ok(!app.includes('data-testid="service-sources-panel"'), 'that panel is gone from the card')
+  assert.ok(sourcesPage.includes('feeStateOf(f)'), 'every fee row that carries a state is listed on the sources page')
+  assert.ok(sourcesPage.includes('href={fee.url}'), 'with the page itself as the link on the sources page')
 })
 
 test('the fasting indicator covers Monday and Thursday, and the card shows it', () => {

@@ -139,3 +139,32 @@ export function renderNotification(key, params = {}, overrides = null) {
     source: checked.ok ? 'custom' : 'code'
   }
 }
+
+// What one card in the panel shows, so the preview on the screen can never disagree with the message that goes out.
+// `drafts` holds the unsaved edits: a key that is absent means untouched, and `null` means «رجّع نص الكود».
+export function notificationEditorState(key, stored = {}, drafts = {}) {
+  const tpl = notificationTemplate(key)
+  if (!tpl) return null
+  const codeText = { title: tpl.title, body: tpl.body }
+  const baseline = stored[key] || codeText
+  const draft = Object.prototype.hasOwnProperty.call(drafts, key) ? drafts[key] : undefined
+  const editing = draft !== undefined && draft !== null
+  const reverted = draft === null && !!stored[key]
+  // After «رجّع نص الكود» the card shows the code text it is going back to, while the stored row is still what goes out.
+  const value = editing ? draft : (reverted ? codeText : baseline)
+  const check = editing ? validNotificationTemplate(key, draft) : { ok: true, value: baseline }
+  const problem = check.ok ? '' : check.error
+  const differs = reverted || JSON.stringify(value || null) !== JSON.stringify(baseline || null)
+  // A draft that cannot be saved is not what anyone receives: the stored row, or the code text, is still in force.
+  const outgoingFrom = problem ? (stored[key] ? 'stored' : 'code') : (editing ? 'draft' : (stored[key] ? 'stored' : 'code'))
+  const override = outgoingFrom === 'code' ? null : { [key]: outgoingFrom === 'draft' ? draft : stored[key] }
+  return {
+    value,
+    problem,
+    reverted,
+    differs,
+    outgoingFrom,
+    isCustom: !!stored[key],
+    preview: renderNotification(key, tpl.params, override)
+  }
+}

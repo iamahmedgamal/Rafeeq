@@ -18,8 +18,11 @@ for(const lang of ['ar','en']){
   assert.doesNotMatch(full,/التطعيمات|الأدوية|قسم الأسرة|vaccination|medication|family hub/i)
 }
 const rows=BUILTIN.filter(row=>serviceVisible(row,false))
-const missing=rows.filter(row=>!Object.values(serviceOfficialLinks(row)).some(Boolean))
-assert.deepEqual(missing.map(row=>row.id),[],'Play catalogue records without a visible source')
+// A record whose only URLs are a bare root now says "no published page" instead of linking a homepage. The list is
+// pinned, so a record that loses its page by accident still fails this gate.
+const NO_PAGE=['smart-electricity-meter']
+const missing=rows.filter(row=>!Object.values(serviceOfficialLinks(row)).some(Boolean)).map(row=>row.id).sort()
+assert.deepEqual(missing,[...NO_PAGE].sort(),'Play catalogue records without a visible source')
 const wn=[read('docs/play-store/whatsnew-ar.txt'),read('docs/play-store/whatsnew-en.txt')].join(' ')
 assert.doesNotMatch(wn,/صح|أسرة|قراءات|طوارئ|مقاطعة|health|family|reading|QR|boycott/i,'whatsnew must stay generic')
 for(const f of ['privacy-play.html','delete-account-play.html','official-sources-play.html'])assert.ok(fs.statSync('public/'+f).size>0)

@@ -141,7 +141,7 @@ export default function AdminHealth(){
       {(logState==='ready'||log.length>0)&&<p className="text-xs" title={`50 في الدفعة. ${logScope==='all'?'ترتيب الهوية، يشمل السجلات بدون تاريخ، مش ترتيب زمني.':'ترتيب حقل التاريخ في قاعدة البيانات ثم الهوية.'} الدفعات مش لقطة ثابتة.`}>محمّل {log.length} عملية</p>}
       {logSearch.trim()&&<p className="text-xs">نتائج البحث في المحمّل: {visibleLog.length}، مش بحث شامل في قاعدة البيانات.</p>}
       {logMore&&<Button disabled={logState==='loading'} onClick={()=>loadLog(true)}>تحميل 50 عملية إضافية</Button>}
-      {(logState==='ready'||log.length>0)&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">مفيش عمليات متسجلة لسه.</p>:<ul className="space-y-2">
+      {(logState==='ready'||log.length>0)&&(!log.length?<p className="text-sm text-slate-500 dark:text-slate-400">مفيش عمليات متسجلة لسه. أول إجراء من اللوحة (حفظ أو نشر أو حذف) بيظهر هنا لوحده، بسجل مين عمله ووقت إيه.</p>:<ul className="space-y-2">
         {visibleLog.map(row=><li key={row.id} className="break-words rounded-xl bg-paper p-3 text-xs dark:bg-night">
           <p className="font-bold" dir="auto">{row.action}</p>
           <p className="mt-1 text-slate-600 dark:text-slate-300" dir="auto">{row.detail}</p>

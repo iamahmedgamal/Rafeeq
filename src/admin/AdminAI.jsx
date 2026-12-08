@@ -142,6 +142,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
     }finally{convReadLock.current=false;if(revision===convReadRevision.current)setBusy(false)}
   }
   const retryConversations = async () => {
+    if (convReadLock.current) return
     setBusy(true)
     loadConvs({ retry: true })
   }
@@ -225,7 +226,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
             </form>
             <div className="w-full [&>div]:flex-wrap [&_button]:whitespace-nowrap"><Segmented value={seg} onChange={setSeg} options={[['all', 'الكل'], ['members', 'مسجلين'], ['guests', 'زوار'], ['fallback', 'رد احتياطي']]} /></div>
             <Button onClick={retryConversations} disabled={busy}><RefreshCw size={14} className={busy ? 'animate-spin' : ''} />تحديث</Button>
-            <Button onClick={exportList} disabled={!shown.length}><Download size={14} />CSV</Button>
+            <Button onClick={exportList} disabled={!shown.length}><Download size={14} />{`CSV${shown.length ? ` (${fmtNum(shown.length)})` : ''}`}</Button>
           </div>
           {(forUid || activeQ) && <div className="flex flex-wrap items-center gap-2 border-b border-line bg-mint-wash/40 px-3 py-2 text-xs dark:border-night-line dark:bg-brand/10">
             {forUid && <Badge tone="brand">مستخدم: {whoOf({ uid: forUid }).name}<button onClick={() => filterUser('')} aria-label="إزالة" className="ms-1"><X size={11} /></button></Badge>}
@@ -235,7 +236,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
             <div className={cx('min-h-0 overflow-y-auto border-line dark:border-night-line lg:border-e', opened && 'hidden lg:block')}>
               {convErr && !shown.length ? <Empty title="تعذر تحميل المحادثات" body={convErr} />
                 : convs === null ? <div className="p-5 text-sm text-slate-500">جاري التحميل…</div>
-                : !shown.length ? <Empty title={activeQ ? 'مفيش نتايج' : 'لسه مفيش محادثات'} body={activeQ ? 'جرّب كلمة تانية.' : 'كل محادثة جديدة مع المساعد هتظهر هنا تلقائياً، للمسجلين والزوار.'} />
+                : !shown.length ? <Empty title={activeQ ? 'مفيش نتايج' : 'لسه مفيش محادثات'} body={activeQ ? (convScope === 'all' || direct ? `البحث هنا في ${fmtNum((convs || []).length)} محادثة محمّلة بس، مش السجل كله. جرّب كلمة تانية.` : 'جرّب كلمة تانية.') : 'كل محادثة جديدة مع المساعد هتظهر هنا تلقائياً، للمسجلين والزوار.'} />
                 : <ul>
                   {shown.map(c => { const w = whoOf(c); const on = opened?.docId === c.docId; return (
                     <li key={c.docId}>
@@ -267,7 +268,7 @@ export default function AdminAI({ users = [], profiles = [], openUser360 = () =>
           <div className="mt-2"><Button disabled={usageLoading} onClick={retryStats}>تحديث إحصائيات المساعد</Button></div>
         </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Stat label="طلبات مسجلة خلال 7 أيام" value={fmtNum(usage?.total)} foot="في مصدر البيانات الموضح، مش كل تاريخ الأشخاص" />
+          <Stat label="طلبات مسجلة خلال 7 أيام" value={usage == null ? 'لسه ما اتقرأش' : fmtNum(usage.total)} foot={usage == null ? 'العدد لسه ما اتقرأش' : 'في مصدر البيانات الموضح، مش كل تاريخ الأشخاص'} />
           <Stat label="ردود Gemini المؤكدة" value={usageRate(usage?.geminiCount)} foot={usage == null ? 'العدد لسه ما اتقرأش' : `${fmtNum(usage.geminiCount)} سجل، ويشمل ردود الكاش`} />
           <Stat label="ردود احتياطية مسجلة" value={usageRate(usage?.fallback)} tone={pct(usage?.fallback, usage?.total) > 30 ? 'bad' : 'brand'} foot="الردود اللي رجعت للرد البديل في السجلات المحمّلة" />
           <Stat label="متوسط زمن مسجّل صالح" value={latencyValue} foot={usage == null ? 'القياس والكاش لسه ما اتقرأوش' : `${fmtNum(usage.latencySamples)} قياس صالح · ${fmtNum(usage.cache)} من الكاش`} />

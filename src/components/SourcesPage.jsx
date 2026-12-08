@@ -1,0 +1,130 @@
+import { useMemo, useState } from 'react'
+import { Search } from 'lucide-react'
+import { BUILTIN } from '../data/services.js'
+import MAP from '../data/serviceSourceMap.js'
+import { dmy } from '../utils/dateFormat.js'
+import { hostOf } from '../utils/officialLinks.js'
+import { feeSourceHref, feeStateOf } from '../utils/feeState.js'
+
+// Every source the app holds, in one place. The service screens show the papers, the fees and one link to the
+// authority; where each number and each line came from lives here, so a citation is never printed twice and a
+// missing one is visible as missing instead of being filled with something plausible.
+const SERVICES = (MAP && MAP.services) || {}
+const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''))
+
+function feeSources(service) {
+  const out = []
+  const take = list => {
+    for (const f of Array.isArray(list) ? list : []) {
+      const url = feeSourceHref(f) || ''
+      const date = isDate(f.sourceDate) ? f.sourceDate : ''
+      const state = feeStateOf(f)
+      if (url || date || state) out.push({ label: String(f.label || ''), url, date, state })
+    }
+  }
+  take(service.fees)
+  for (const v of Array.isArray(service.variants) ? service.variants : []) take(v.fees)
+  // One page, one sentence about that page: when several fees were read off the same undated page, the
+  // explanation is printed against the first of them instead of repeating under every fee.
+  const said = new Set()
+  for (const fee of out) {
+    if (!fee.state) continue
+    const key = [fee.url || '', fee.state.badge, fee.state.line].join('|')
+    if (said.has(key)) fee.state = null
+    else said.add(key)
+  }
+  return out
+}
+
+export default function SourcesPage({ lang = 'ar' }) {
+  const [query, setQuery] = useState('')
+  const en = lang === 'en'
+  const rows = useMemo(() => BUILTIN.map(service => {
+    const entry = SERVICES[service.id] || {}
+    // A page the map marks noPage was checked and does not back the service - a «قريباً» page is not a source,
+    // so it is named in the note and never offered as a link.
+    const page = !service.noPage && entry.page && /^https:\/\//.test(String(entry.page.url || '')) ? entry.page : null
+    const lines = (Array.isArray(entry.kept) ? entry.kept : []).map(k => ({ text: String(k.text || ''), sources: Array.isArray(k.sources) ? k.sources : [] }))
+    return {
+      id: service.id,
+      name: service.name,
+      page,
+      lines,
+      fees: feeSources(service),
+      note: String(service.noPage ? (service.noPageNote || entry.screenKept || '') : (service.sourceNote || entry.screenKept || '')),
+      manual: service.contentEdit && service.contentEdit.verification === 'unconfirmed'
+        ? { url: /^https:\/\//.test(String(service.contentEdit.sourceUrl || '')) ? service.contentEdit.sourceUrl : '', note: String(service.contentEdit.source || ''), date: isDate(String(service.contentEdit.recordedAt || '').slice(0, 10)) ? String(service.contentEdit.recordedAt).slice(0, 10) : '' }
+        : null,
+      hosts: [page && hostOf(page.url), ...(Array.isArray(service.extraSources) ? service.extraSources.map(hostOf) : [])].filter(Boolean)
+    }
+  }), [])
+  const term = query.trim().toLowerCase()
+  const shown = term ? rows.filter(row => {
+    const hay = [row.name, row.page ? hostOf(row.page.url) : '', ...row.hosts, ...row.lines.map(l => l.text), ...row.fees.map(f => f.label + ' ' + f.url), row.note].join(' ').toLowerCase()
+    return hay.includes(term)
+  }) : rows
+  const totals = rows.reduce((a, r) => ({ lines: a.lines + r.lines.length, fees: a.fees + r.fees.length, pages: a.pages + (r.page ? 1 : 0) }), { lines: 0, fees: 0, pages: 0 })
+  return <div className="space-y-3 text-xs leading-7 text-slate-600 dark:text-slate-300">
+    <p className="rounded-2xl bg-mint-wash/60 p-3 font-bold text-nile dark:bg-brand/15 dark:text-mint">
+      {en ? 'Every source behind every line, in one place.' : 'كل مصدر وراء كل سطر، في مكان واحد.'}
+    </p>
+    <p data-testid="sources-totals">
+      {en ? `${totals.pages} services with a published page · ${totals.lines} document lines sourced · ${totals.fees} fees with a page or a date`
+        : `${totals.pages} خدمة ليها صفحة منشورة · ${totals.lines} سطر موثّق · ${totals.fees} رسم ليه صفحة أو تاريخ`}
+    </p>
+    <label className="flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-3 dark:border-night-line dark:bg-night-2">
+      <Search size={15} aria-hidden="true" />
+      <input data-testid="sources-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={en ? 'Search a service, a site or a line' : 'دوّر على خدمة، موقع، أو سطر'}
+        className="w-full bg-transparent py-2 text-sm outline-none" />
+    </label>
+    <p>{en ? 'A page being linked does not confirm that a fee or a procedure is current. Each line carries the date its page was read.' : 'وجود الرابط مش تأكيد إن الرسم أو الإجراء ساري. كل سطر معاه تاريخ قراءة صفحته.'}</p>
+    <ul className="space-y-2">
+      {shown.map(row => <li key={row.id} className="rounded-xl border border-line dark:border-night-line">
+        <details data-testid={'sources-service-' + row.id}>
+          <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 p-3 font-bold text-nile dark:text-white">
+            <span className="min-w-0">{row.name}</span>
+            <span className="shrink-0 text-xs font-normal text-slate-500 dark:text-slate-400">{row.page ? hostOf(row.page.url) : (en ? 'no page' : 'مفيش صفحة')}</span>
+          </summary>
+          <div className="space-y-2 px-3 pb-3">
+            {row.page
+              ? <p data-testid="sources-page-line">
+                  <a href={row.page.url} target="_blank" rel="noreferrer" className="break-words font-bold text-brand underline dark:text-mint">{String(row.page.title || hostOf(row.page.url))}</a>
+                  {' · '}<bdi dir="ltr">{hostOf(row.page.url)}</bdi>
+                  {' · '}{isDate(row.page.readDate) ? (en ? 'read ' : 'اتقرأت ') + dmy(row.page.readDate) : (en ? 'no read date' : 'مفيش تاريخ قراءة')}
+                </p>
+              : <p data-testid="sources-no-page" className="text-amber-800 dark:text-amber-200">{en ? 'No published page for this service.' : 'مفيش صفحة منشورة للخدمة دي.'}</p>}
+            {row.note && <p className="text-slate-500 dark:text-slate-400">{row.note}</p>}
+            {row.manual && <p data-testid="sources-manual-edit">
+              {en ? 'Manually edited and not confirmed. Input source: ' : 'تعديل يدوي لسه ما اتأكدش. مصدر الإدخال: '}
+              {row.manual.url ? <a href={row.manual.url} target="_blank" rel="noreferrer" className="break-words underline"><bdi dir="ltr">{row.manual.url}</bdi></a> : row.manual.note}
+              {row.manual.date ? <> {' · '}{en ? 'recorded ' : 'اتسجل '}<bdi dir="ltr">{dmy(row.manual.date)}</bdi></> : null}
+            </p>}
+            {row.lines.length > 0 && <div>
+              <p className="font-bold">{en ? 'Document lines and the page that prints each one' : 'سطور الأوراق والصفحة اللي بتنشرها'} ({row.lines.length})</p>
+              <ul className="mt-1 space-y-1">
+                {row.lines.map((line, i) => <li key={i} className="rounded-lg bg-paper p-2 dark:bg-night">
+                  <span>{line.text}</span>
+                  {line.sources.length > 0
+                    ? <span className="mt-1 block">{line.sources.map((src, j) => <a key={j} href={src.url} target="_blank" rel="noreferrer" className="me-2 break-words underline"><bdi dir="ltr">{hostOf(src.url)}</bdi></a>)}</span>
+                    : <span className="mt-1 block text-amber-800 dark:text-amber-200">{en ? 'no page recorded for this line' : 'مفيش صفحة مسجلة للسطر ده'}</span>}
+                </li>)}
+              </ul>
+            </div>}
+            {row.fees.length > 0 && <div>
+              <p className="font-bold">{en ? 'Fees and where each one was read' : 'الرسوم ومنين اتقرأت'} ({row.fees.length})</p>
+              <ul className="mt-1 space-y-1">
+                {row.fees.map((fee, i) => <li key={i} className="flex flex-wrap items-center gap-x-2">
+                  <span className="font-bold">{fee.label || (en ? 'fee' : 'رسم')}</span>
+                  {fee.url ? <a href={fee.url} target="_blank" rel="noreferrer" className="break-words underline"><bdi dir="ltr">{hostOf(fee.url)}</bdi></a> : <span className="text-amber-800 dark:text-amber-200">{en ? 'no page' : 'مفيش صفحة'}</span>}
+                  {fee.date ? <span className="text-slate-500 dark:text-slate-400">{en ? 'reviewed ' : 'مُراجع '}<bdi dir="ltr">{dmy(fee.date)}</bdi></span> : <span className="text-slate-500 dark:text-slate-400">{en ? 'no date' : 'مفيش تاريخ'}</span>}
+                  {fee.state && <span className="block text-slate-500 dark:text-slate-400">{fee.state.badge}{' — '}{fee.state.line}</span>}
+                </li>)}
+              </ul>
+            </div>}
+          </div>
+        </details>
+      </li>)}
+    </ul>
+    {shown.length === 0 && <p data-testid="sources-empty">{en ? 'Nothing matches that search.' : 'مفيش حاجة بالبحث ده.'}</p>}
+  </div>
+}

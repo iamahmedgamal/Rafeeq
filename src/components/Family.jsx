@@ -746,7 +746,7 @@ export default function Family({onOpenCommunity,onOpenExpenses,lang='ar',policy=
             ))}
           </div>
         ) : (
-          <p className="py-4 text-center text-slate-400">لا توجد قراءات حرارة أو جرعات مسجلة بعد لهذا الفرد.</p>
+          <p className="py-4 text-center text-xs leading-6 text-slate-500 dark:text-slate-400">لسه مفيش قراءات حرارة ولا جرعات مسجّلة. سجّل أول قراءة من نفس الشاشة، وهتلاقيها هنا بالتاريخ ووقت القياس.</p>
         )}
       </div>
     </div>}

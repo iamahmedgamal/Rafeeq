@@ -14,16 +14,21 @@ export const HAPTIC_LEVELS=[
   {id:'heavy',label:'قوي'}
 ]
 
+// Off unless the member asks for it. The shake is a preference, not a default: a phone that buzzes on every tap
+// is the app deciding something for someone who never chose it (Ahmed, 8 Dec). Someone who wants it turns it on
+// from حسابي → «قوة الاهتزاز», and a level already chosen stays as it was.
+const DEFAULT_LEVEL='off'
+
 export function getHapticLevel(){
   try{
-    if(typeof localStorage==='undefined')return 'light'
+    if(typeof localStorage==='undefined')return DEFAULT_LEVEL
     const v=localStorage.getItem(HAPTIC_KEY)
-    return VALID_LEVELS.has(v)?v:'light'
-  }catch{return 'light'}
+    return VALID_LEVELS.has(v)?v:DEFAULT_LEVEL
+  }catch{return DEFAULT_LEVEL}
 }
 
 export function setHapticLevel(level,preview=false){
-  const next=VALID_LEVELS.has(level)?level:'light'
+  const next=VALID_LEVELS.has(level)?level:DEFAULT_LEVEL
   try{if(typeof localStorage!=='undefined')localStorage.setItem(HAPTIC_KEY,next)}catch{}
   if(preview&&next!=='off')haptic(12,true)
   return next

@@ -74,7 +74,7 @@ export function dueLiveNotice({ now = new Date(), snapshot = {}, calendar = [], 
     if (mins < 0 || mins > PRAYER_JUST_ARRIVED_MINUTES) continue
     const notice = {
       key: `prayer-${today}-${key}`,
-      title: `حان الآن وقت صلاة ${label}`,
+      title: `حان الآن موعد أذان ${label}`,
       body: 'حافظ على صلاتك في وقتها — رفيق معاك في كل خطوة.',
       targetTab: 'worship'
     }

@@ -111,7 +111,11 @@ export function LoadingState({ text = 'جاري التحميل...' }) {
   )
 }
 
-export function EmptyState({ title = 'لا توجد بيانات حالياً', description = '', action = null }) {
+// The default used to be «لا توجد بيانات حالياً» — a sentence that reports absence and nothing else, and the
+// kind of default that teaches every new screen to say nothing (Ahmed, from Aslak's build, 8 Dec). The default
+// now speaks like a person, and the rule that goes with it is enforced by test: every caller passes a
+// description that says what to do next, because a title alone is exactly the state he complained about.
+export function EmptyState({ title = 'لسه مفيش حاجة هنا.', description = '', action = null }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 rounded-3xl border border-softgray bg-white p-6 text-center shadow-sm dark:border-night-line dark:bg-night-2">
       <Inbox size={24} className="text-emerald" />

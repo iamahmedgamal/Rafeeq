@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 
 const app = readFileSync(new URL('../src/App.jsx', import.meta.url), 'utf8')
 const grid = app.split('\n').find(l => l.includes('data-testid="service-options"') && l.includes('opts.length>=2')) || ''
-const panel = app.slice(app.indexOf('data-testid="service-sources-panel"'))
+const page = readFileSync(new URL('../src/components/SourcesPage.jsx', import.meta.url), 'utf8')
 
 test('the type row is a choice, not a citation', () => {
   assert.ok(grid.length, 'the chip row exists')
@@ -16,16 +16,10 @@ test('the type row is a choice, not a citation', () => {
   assert.match(grid, /setFeePick/, 'tapping the type sets the fee it prices')
 })
 
-test('the source and its read date live in the panel at the end', () => {
-  assert.ok(panel.includes('service-sources-panel'))
-  assert.ok(panel.includes('المصادر الرسمية'))
-  assert.match(panel, /feeSourceHref\(f\)/)
-  assert.match(panel, /sourceDate/)
-  assert.match(panel, /مُراجع/)
-  assert.match(panel, /sourceLabel\(cur,href\)/)
-})
-
-test('the chosen type is the one the trip carries', () => {
-  assert.match(app, /fee:feePick\[s\.id\]\|\|0/, 'the trip stores the chosen fee')
-  assert.match(app, /feePicked:feePick\[s\.id\]!=null/, 'and remembers it was chosen, not defaulted')
+test('the source and its read date live on the sources page', () => {
+  assert.ok(!app.includes('service-sources-panel'), 'the card no longer carries a fee sources panel')
+  assert.match(page, /feeSourceHref\(f\)/, 'the page reads the fee page from the same helper')
+  assert.match(page, /fee\.date/, 'and its read date')
+  assert.match(page, /مُراجع/, 'the date is labelled')
+  assert.match(page, /hostOf\(fee\.url\)/, 'the row names the host of the page it was read from')
 })

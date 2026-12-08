@@ -19,6 +19,8 @@ import { BUILTIN } from './data/services'
 import { buildRadarChangeRecord, RADAR_CATEGORIES, RADAR_REVIEW_STATUSES } from './data/radarSchema'
 import { audit } from './audit'
 
+// A scan stages at most this many results, so every message after it has to say what was left out.
+const RADAR_STAGE_CAP = 8
 const card = 'rounded-2xl border border-softgray bg-white p-4 shadow-sm dark:border-night-line dark:bg-night-2'
 const inp = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-navy dark:border-night-line dark:bg-night dark:text-line'
 
@@ -105,10 +107,10 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
   useEffect(() => { loadAll() }, [])
 
   const stageItemsToQueue = async (items, modeOverride = section) => {
-    let added = 0
-    for (const item of items.slice(0, 8)) {
+    let added = 0, duplicates = 0
+    for (const item of items.slice(0, RADAR_STAGE_CAP)) {
       if (readState!=='ready'||pageState.radarQueue?.state!=='ready'||readErrors.includes('طابور المراجعة')) throw new Error('حدّث طابور المراجعة قبل إضافة نتائج جديدة.')
-      if (queue.some(q => q.title === item.title && q.mode === (item.mode || modeOverride))) continue
+      if (queue.some(q => q.title === item.title && q.mode === (item.mode || modeOverride))) { duplicates++; continue }
       await addDoc(collection(db, 'radarQueue'), {
         mode: item.mode || modeOverride,
         title: item.title || '',
@@ -130,7 +132,7 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       })
       added++
     }
-    return added
+    return { added, duplicates, found: items.length, cap: RADAR_STAGE_CAP, leftOut: Math.max(0, items.length - RADAR_STAGE_CAP) }
   }
 
   const scanOnline = async () => {
@@ -143,12 +145,14 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       if (!r.ok) throw new Error(j.error || 'تعذر قراءة المصدر')
       const items = j.items || []
       setRss({ loading: false, items, checkedAt: j.checkedAt || '' })
-      const added = await stageItemsToQueue(items, section)
-      if (added) {
-        setMsg(`تم استخراج ${items.length} سجل وإضافة ${added} عنصر لطابور المراجعة (من مرصود لمراجعة).`)
+      const staged = await stageItemsToQueue(items, section)
+      if (!items.length) {
+        setMsg('الفحص ما رجّعش نتايج في المرة دي، فمفيش حاجة اتضافت للطابور.')
+      } else if (staged.added) {
+        setMsg(`الفحص رجّع ${items.length} نتيجة، ودخل ${staged.added} منهم طابور المراجعة${staged.duplicates ? `، و${staged.duplicates} كانوا موجودين قبل كده` : ''}.${staged.leftOut ? ` ${staged.leftOut} مش مدخلين: الدفعة بتاخد ${staged.cap} نتيجة كحد أقصى، افحص تاني بعد ما تراجع دول.` : ''}`)
         loadAll()
       } else {
-        setMsg(`تم فحص ${items.length} نتيجة، وكلها موجودة مسبقاً في طابور المراجعة (منع التكرار تلقائياً).`)
+        setMsg(`الفحص رجّع ${items.length} نتيجة، وكلهم موجودين قبل كده في طابور المراجعة (منع التكرار تلقائياً).`)
       }
     } catch {
       setRss(r => ({ ...r, loading: false }))
@@ -171,11 +175,13 @@ export default function AdminRadar({ canPublishFamily, canPublishTips }) {
       const j = await r.json()
       if (!r.ok) throw new Error(j.error || 'تعذر قراءة المصدر')
       const items = j.items || []
-      const added = await stageItemsToQueue(items, section)
+      const staged = await stageItemsToQueue(items, section)
       setExtractUrl('')
       setExtractRaw('')
-      setMsg(`تم استخراج ${added} عنصر مهيكل من المصدر الخارجي وإضافته لطابور المراجعة والاعتماد!`)
-      loadAll()
+      setMsg(items.length
+        ? `المصدر رجّع ${items.length} عنصر، ودخل ${staged.added} منهم طابور المراجعة (من مرصود لمراجعة)${staged.duplicates ? `، و${staged.duplicates} كانوا موجودين قبل كده` : ''}${staged.leftOut ? `، و${staged.leftOut} مش مدخلين لأن الدفعة بتاخد ${staged.cap} كحد أقصى` : ''}. مفيش حاجة اتعمدت ولا اتنشرت، كله مستني مراجعتك.`
+        : 'المصدر ما رجّعش عناصر مهيكلة، فمفيش حاجة اتضافت للطابور.')
+      if (staged.added) loadAll()
     } catch (err) {
       setMsg('تعذر الاستخراج من الرابط: ' + (err?.message || ''))
     } finally {

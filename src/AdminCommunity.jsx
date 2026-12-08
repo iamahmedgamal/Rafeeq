@@ -483,6 +483,7 @@ export default function AdminCommunity({ onInspectUser }) {
               </section>}
             </div>
           ))}
+          {dataLoaded&&!filteredPosts.length&&<p className={card + ' text-xs text-slate-500'}>{posts.length?'مفيش منشور مطابق للبحث أو الفلتر الحالي. جرّب «كل البوستات» أو امسح البحث.':'مفيش منشورات في القراءة المؤكدة دي. اضغط «تحديث بيانات المجتمع» فوق، أو غيّر نطاق السجل لـ«كل السجلات بترتيب الهوية».'}</p>}
           <p className="text-xs text-slate-500">البحث والفلاتر في المنشورات المحمّلة: {dataLoaded?posts.length:'لسه ما اتقرأتش'}. {postScope==='all'?'بترتيب الهوية، يشمل بدون تاريخ والمحذوف.':'الأحدث أولًا للسجلات المؤرخة، بما فيها المحذوفة.'}</p>
           {postMore&&<button type="button" disabled={postBusy} onClick={loadOlderPosts} className="rounded-xl border border-line px-4 py-2 text-sm font-bold">{postBusy?'جاري التحميل…':(postScope==='all'?'تحميل 80 منشور تالي بالهوية':'تحميل منشورات أقدم')}</button>}
         </div>

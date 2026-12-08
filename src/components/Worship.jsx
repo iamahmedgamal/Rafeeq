@@ -1720,6 +1720,7 @@ export default function Worship({ remoteCfg = {}, initialSub = '', lang = 'ar' }
                 </div>
                 <button type="button" onClick={() => { if (!done) { haptic(8); setDhikrCounts(c => stepDhikr(c, item)) } }} aria-label={done ? 'تم' : `باقي ${rem} من ${item.count} — اضغط للتسبيح`} className="block w-full text-right">
                   <p className="mb-3 text-sm leading-8">{item.text}</p>
+                  {item.note&&<p className="mt-0.5 mb-3 text-xs leading-6 text-slate-600 dark:text-slate-300">{item.note}</p>}
                 </button>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">

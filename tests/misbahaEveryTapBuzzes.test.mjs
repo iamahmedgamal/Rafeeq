@@ -13,14 +13,14 @@ Object.defineProperty(globalThis,'navigator',{value:{vibrate:()=>{buzzes++;retur
 const {haptic}=await import('../src/utils/haptics.js')
 
 test('a throttled tap inside the window is dropped, which is the bug being fixed',()=>{
-  store.clear();buzzes=0
+  store.clear();store.set('rfq_haptic_level','light');buzzes=0
   haptic(10)
   haptic(10)
   assert.equal(buzzes,1,'the second unforced tap inside 350 ms is swallowed')
 })
 
 test('a forced tap always buzzes, so every misbaha count is felt',()=>{
-  store.clear();buzzes=0
+  store.clear();store.set('rfq_haptic_level','light');buzzes=0
   for(let i=0;i<16;i++)haptic(10,true)
   assert.equal(buzzes,16,'sixteen fast counts buzz sixteen times')
 })

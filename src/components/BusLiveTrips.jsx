@@ -1,0 +1,229 @@
+import { useEffect, useMemo, useState } from 'react'
+import { Clock, Coins, ExternalLink, Search } from 'lucide-react'
+import DateInput from './ui/DateInput'
+import { trEn } from '../utils/i18nContent'
+import { BUS_HANDOFFS, BUS_LIVE_OPERATORS, busClasses, busRouteStops, fareLine, fetchBusPlaces, fetchBusTrips, seatsLine } from '../utils/liveBusTrips'
+
+const todayCairo = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
+const clockOf = value => (typeof value === 'string' && value.length >= 16 ? value.slice(11, 16) : '')
+const dayOf = value => (typeof value === 'string' ? value.slice(0, 10) : '')
+const durationLine = minutes => {
+  if (!Number.isSafeInteger(minutes) || minutes <= 0) return ''
+  const hours = Math.floor(minutes / 60)
+  const rest = minutes % 60
+  if (!hours) return `${rest} دقيقة`
+  return rest ? `${hours} س ${rest} د` : `${hours} ساعة`
+}
+const readLine = iso => {
+  if (!iso) return ''
+  try {
+    return new Intl.DateTimeFormat('ar-EG', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo' }).format(new Date(iso))
+  } catch { return '' }
+}
+
+// Two searchable pickers over the operator's own station list, nothing renamed and nothing invented.
+function PlacePicker({ label, value, places, onPick, placeholder, testId }) {
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
+  const chosen = places.find(place => place.id === value) || null
+  const matches = useMemo(() => {
+    const needle = query.trim().toLowerCase()
+    const rows = needle
+      ? places.filter(place => `${place.name} ${place.region || ''}`.toLowerCase().includes(needle))
+      : places
+    return rows.slice(0, 8)
+  }, [places, query])
+  return (
+    <div className="relative">
+      <label className="mb-1 block text-xs font-bold text-slate-500 dark:text-slate-400">{label}</label>
+      <div className="relative">
+        <Search size={14} className="absolute right-3 top-3 text-slate-400" aria-hidden="true" />
+        <input
+          data-testid={testId}
+          value={open ? query : (chosen ? `${chosen.name}${chosen.region && chosen.region !== chosen.name ? ` — ${chosen.region}` : ''}` : '')}
+          onChange={event => { setQuery(event.target.value); setOpen(true); if (value) onPick('') }}
+          onFocus={() => { setQuery(''); setOpen(true) }}
+          placeholder={placeholder}
+          className="w-full rounded-2xl border border-line bg-paper pr-9 pl-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night"
+        />
+      </div>
+      {open && matches.length > 0 && (
+        <div className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-2xl border border-line bg-white shadow-lg dark:border-night-line dark:bg-night-2">
+          {matches.map(place => (
+            <button
+              key={place.id}
+              type="button"
+              onClick={() => { onPick(place.id); setOpen(false); setQuery('') }}
+              className="flex w-full items-center justify-between gap-2 px-3 py-2 text-start text-xs font-bold hover:bg-paper dark:hover:bg-night"
+            >
+              <span>{place.name}</span>
+              {place.region && place.region !== place.name && <span className="text-xs font-normal text-slate-500 dark:text-slate-400">{place.region}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+      {open && matches.length === 0 && (
+        <p role="status" className="absolute z-20 mt-1 w-full rounded-2xl border border-line bg-white px-3 py-2 text-xs font-semibold text-slate-500 shadow-lg dark:border-night-line dark:bg-night-2 dark:text-slate-400">مفيش محطة بالاسم ده في قايمة الشركة.</p>
+      )}
+    </div>
+  )
+}
+
+// Live intercity buses for one day, read from the operator's own endpoint when the person asks.
+// Nothing is polled and nothing is cached: every state carries the time of the read that produced it,
+// and every state that has no count says «التوافر مش متأكد» instead of borrowing one.
+export default function BusLiveTrips({ lang = 'ar' }) {
+  const [operator, setOperator] = useState('gobus')
+  const [network, setNetwork] = useState(null)
+  const [networkFailed, setNetworkFailed] = useState(false)
+  const [from, setFrom] = useState('')
+  const [to, setTo] = useState('')
+  const [date, setDate] = useState(todayCairo())
+  const [className, setClassName] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [answer, setAnswer] = useState(null)
+  const [openStops, setOpenStops] = useState('')
+
+  useEffect(() => {
+    let live = true
+    setNetwork(null); setNetworkFailed(false); setFrom(''); setTo(''); setAnswer(null); setOpenStops('')
+    fetchBusPlaces(operator).then(result => {
+      if (!live) return
+      if (result.state === 'ok') setNetwork(result)
+      else setNetworkFailed(true)
+    })
+    return () => { live = false }
+  }, [operator])
+
+  const places = network?.places || []
+  const routes = network?.routes || []
+  const classes = busClasses(answer?.state === 'ok' ? answer.trips : [])
+  const shown = (answer?.state === 'ok' ? answer.trips : []).filter(trip => !className || trip.className === className)
+  // A station the operator lists but does not sell from online is a real dead end, and the empty
+  // answer has to say so in its own words instead of letting the person think the line is dead.
+  const unsoldStations = operator === 'gobus'
+    ? [places.find(place => place.id === from), places.find(place => place.id === to)].filter(place => place && place.sells === false)
+    : []
+  const canAsk = Boolean(from && to && from !== to && date && date >= todayCairo())
+
+  const ask = async () => {
+    if (busy || !canAsk) return
+    setBusy(true); setAnswer(null); setOpenStops('')
+    const result = await fetchBusTrips({ operator, from, to, date })
+    setAnswer(result)
+    setBusy(false)
+  }
+
+  return (
+    <div data-testid="bus-live" className="w-full min-w-0 space-y-3">
+      <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-3">
+        <div>
+          <h3 className="text-sm font-bold text-nile dark:text-mint">{trEn('أتوبيسات السفر — قراءة مباشرة من الشركة', lang)}</h3>
+          <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">اختار الشركة والمحطتين واليوم، واقرأ الرحلات والأسعار والمقاعد من موقع الشركة نفسه وقت ما تطلبها.</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {BUS_LIVE_OPERATORS.map(op => (
+            <button
+              key={op.id}
+              type="button"
+              onClick={() => setOperator(op.id)}
+              aria-pressed={operator === op.id}
+              className={'rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (operator === op.id ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}
+            >{op.nameAr}</button>
+          ))}
+        </div>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <PlacePicker label="من" value={from} places={places} onPick={setFrom} placeholder="ابحث باسم المحطة" testId="bus-live-from" />
+          <PlacePicker label="إلى" value={to} places={places} onPick={setTo} placeholder="ابحث باسم المحطة" testId="bus-live-to" />
+          <div>
+            <label className="mb-1 block text-xs font-bold text-slate-500 dark:text-slate-400">يوم السفر</label>
+            <DateInput data-testid="bus-live-date" value={date} min={todayCairo()} onChange={event => setDate(event.target.value)} className="w-full rounded-2xl border border-line bg-paper px-3 py-2 text-xs font-bold dark:border-night-line dark:bg-night" />
+          </div>
+        </div>
+        {networkFailed && <p role="status" className="text-xs font-semibold text-amber-800 dark:text-amber-200">قايمة محطات الشركة مش راضية تفتح دلوقتي. جرّب تاني، أو احجز من موقع الشركة اللي تحت.</p>}
+        <button
+          type="button"
+          onClick={ask}
+          disabled={!canAsk || busy}
+          className="w-full rounded-2xl bg-brand px-3 py-2.5 text-xs font-extrabold text-white disabled:opacity-50"
+        >{busy ? 'بنسأل موقع الشركة…' : 'اعرض رحلات اليوم ده'}</button>
+        {!canAsk && <p className="text-xs text-slate-500 dark:text-slate-400">اختار محطتين مختلفتين ويوم من النهاردة أو بعده.</p>}
+      </div>
+
+      {classes.length > 1 && (
+        <div className="flex flex-wrap gap-2" data-testid="bus-live-classes">
+          <button type="button" onClick={() => setClassName('')} aria-pressed={!className} className={'rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (!className ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>كل الدرجات</button>
+          {classes.map(name => (
+            <button key={name} type="button" onClick={() => setClassName(name)} aria-pressed={className === name} className={'rounded-xl px-3 py-1.5 text-xs font-extrabold ' + (className === name ? 'bg-brand text-white' : 'bg-paper text-slate-600 dark:bg-night dark:text-slate-300')}>{name}</button>
+          ))}
+        </div>
+      )}
+
+      {answer?.state === 'error' && (
+        <div data-testid="bus-live-error" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
+          <p className="text-xs font-bold text-amber-800 dark:text-amber-200">موقع الشركة مردّش علينا دلوقتي، فالتوافر مش متأكد.</p>
+          <a href={BUS_LIVE_OPERATORS.find(op => op.id === operator)?.site} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand underline dark:text-mint">{trEn('افتح موقع الشركة الرسمي', lang)} <ExternalLink size={12} aria-hidden="true" /></a>
+        </div>
+      )}
+
+      {answer?.state === 'ok' && (
+        <div className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-bold text-slate-600 dark:text-slate-300">{shown.length} رحلة يوم {date.split('-').reverse().join('/')}</p>
+            {readLine(answer.readAt) && <p className="text-xs text-slate-500 dark:text-slate-400">اتقرأ من موقع الشركة {readLine(answer.readAt)}</p>}
+          </div>
+          {!shown.length && <p role="status" data-testid="bus-live-empty" className="rounded-2xl bg-paper p-3 text-xs font-semibold leading-6 text-slate-600 dark:bg-night dark:text-slate-300">مفيش رحلات ظاهرة بالشكل ده. ده مش دليل إن الخط موقوف — يمكن اليوم ده مفيش رحلة أو الحجز لسه مفتحش. راجع موقع الشركة للتأكيد.</p>}
+          {!shown.length && unsoldStations.length > 0 && <p data-testid="bus-live-unsold" className="rounded-2xl bg-amber-50 p-3 text-xs font-semibold leading-6 text-amber-900 dark:bg-night dark:text-amber-200">ومحطة «{unsoldStations.map(place => place.name).join('» و«')}» الشركة بتعرضها في قايمتها بس مش بتعرض البيع منها أونلاين، فممكن تفضل فاضية على طول. جرّب محطة تانية في نفس المدينة.</p>}
+          {shown.map(trip => {
+            const stops = busRouteStops(routes, trip.routeId)
+            const nextDay = trip.arriveAt && dayOf(trip.arriveAt) !== dayOf(trip.departAt)
+            return (
+              <div key={trip.id} data-testid="bus-live-trip" className="rounded-2xl border border-line bg-paper p-3 dark:border-night-line dark:bg-night space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm font-extrabold text-nile dark:text-white">{clockOf(trip.departAt)} ← {trip.arriveAt ? clockOf(trip.arriveAt) : '—'}{nextDay ? ' (اليوم اللي بعده)' : ''}</span>
+                  <span className="rounded-full bg-mint-wash px-2.5 py-0.5 text-xs font-bold text-brand dark:bg-brand/15">{trip.className || 'الدرجة مش معلنة على موقعهم'}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                  <span><Coins size={13} className="ml-1 inline-block align-[-2px]" aria-hidden="true" /> <strong className="text-brand">{fareLine(trip.fareEgp)}</strong></span>
+                  {trip.durationMin && <span className="inline-flex items-center gap-1"><Clock size={13} aria-hidden="true" />{durationLine(trip.durationMin)}</span>}
+                  <span data-testid="bus-live-seats" className={trip.seatsLeft === 0 ? 'font-bold text-rose-700 dark:text-rose-300' : 'font-bold'}>{seatsLine(trip.seatsLeft, trip.seatsTotal)}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a href={answer.bookUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-xl bg-brand/10 px-3 py-1.5 text-xs font-bold text-brand-ink">{trEn('احجز في موقع الشركة', lang)} <ExternalLink size={12} aria-hidden="true" /></a>
+                  {stops.length > 0 && (
+                    <button type="button" onClick={() => setOpenStops(openStops === trip.id ? '' : trip.id)} className="rounded-xl bg-paper px-3 py-1.5 text-xs font-bold text-brand dark:bg-night">
+                      {openStops === trip.id ? 'اقفل المحطات' : 'عرض المحطات'}
+                    </button>
+                  )}
+                </div>
+                {openStops === trip.id && stops.length > 0 && (
+                  <ol data-testid="bus-live-stops" className="space-y-1 rounded-xl bg-white p-2 text-xs dark:bg-night-2">
+                    {stops.map((stop, index) => (
+                      <li key={`${trip.id}-${stop.name}-${index}`} className="flex items-center justify-between gap-2">
+                        <span className="font-bold">{stop.name}</span>
+                        <span className="text-slate-500 dark:text-slate-400">{stop.canBoard ? 'تركب' : ''}{stop.canBoard && stop.canAlight ? ' · ' : ''}{stop.canAlight ? 'تنزل' : ''}</span>
+                      </li>
+                    ))}
+                    <li className="pt-1 text-xs text-slate-500 dark:text-slate-400">الشركة بتنشر ترتيب المحطات بس، مش ميعاد الوصول والقيام عند كل محطة.</li>
+                  </ol>
+                )}
+              </div>
+            )
+          })}
+          {answer.source && <a href={answer.source} target="_blank" rel="noreferrer" className="inline-block text-xs text-slate-500 underline dark:text-slate-400">المصدر اللي اتقرأ</a>}
+        </div>
+      )}
+
+      <div data-testid="bus-handoffs" className="rounded-3xl bg-white p-4 shadow-sm dark:bg-night-2 space-y-2">
+        <h4 className="text-xs font-extrabold text-nile dark:text-mint">شركات مفيش قراءة مباشرة لمصدرها</h4>
+        {BUS_HANDOFFS.map(item => (
+          <div key={item.id} className="rounded-2xl bg-paper p-2.5 dark:bg-night space-y-1">
+            <p className="text-xs font-bold text-slate-700 dark:text-slate-200">{item.nameAr}</p>
+            <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">{item.whyAr}. مفيش أرقام بنعرضها من عندنا.</p>
+            <a href={item.bookUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-brand underline dark:text-mint">{item.bookLabelAr} <ExternalLink size={12} aria-hidden="true" /></a>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
