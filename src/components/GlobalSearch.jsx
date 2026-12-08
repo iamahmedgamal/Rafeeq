@@ -190,12 +190,19 @@ export default function GlobalSearch({ openPortal, openService, sections = [], t
               optionIdx++
               const myIdx = optionIdx
               const active = myIdx === activeIdx
+              // An office record carries the governorate in its title and the service it serves in its subtitle,
+              // so two offices in the same governorate repeat it down the list. Offices print the service first
+              // and the governorate under it, the way every other result row reads; the governorate stays when
+              // the service line does not already name it.
+              const officeRow = g.group === 'offices' && !!record.subtitle
+              const primaryLine = officeRow ? record.subtitle : record.title
+              const secondaryLine = officeRow ? record.title : record.subtitle
               return <li key={record.id} id={`rfq-search-opt-${myIdx}`} role="option" aria-selected={active}>
                 <button type="button" onMouseDown={e => e.preventDefault()} onMouseEnter={() => setActiveIdx(myIdx)} onClick={() => choose(record)}
                   className={'flex min-h-11 w-full items-center justify-between gap-2 rounded-xl ps-3 pr-[60px] py-2 text-start text-sm ' + (active ? 'bg-mint-wash dark:bg-brand/15' : 'hover:bg-paper dark:hover:bg-night')}>
                   <span className="min-w-0">
-                    <span className="block break-words font-semibold" dir="auto">{record.title}</span>
-                    {record.subtitle && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400" dir="auto">{record.subtitle}</span>}
+                    <span className="block break-words font-semibold" dir="auto">{primaryLine}</span>
+                    {!!secondaryLine && !primaryLine.includes(secondaryLine) && <span className="block text-xs font-normal text-slate-500 dark:text-slate-400" dir="auto">{secondaryLine}</span>}
                   </span>
                 </button>
               </li>
